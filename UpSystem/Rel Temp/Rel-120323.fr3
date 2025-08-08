@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="2022.1.3" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;&#13;&#10;FDQuery1.Close;&#13;&#10;FDQuery1.ParamByName('datainicial').value := DateEdit1.date;&#13;&#10;FDQuery1.ParamByName('datafinal').value := DateEdit2.date;&#13;&#10;FDQuery1.ParamByName('status').value := copy(combobox1.text, 1, 1);&#13;&#10;FDQuery1.open;&#13;&#10;  &#13;&#10;end;&#13;&#10;&#13;&#10;procedure ComboBox1OnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;    &#13;&#10;end;&#13;&#10;&#13;&#10;procedure DateEdit1OnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;    DateEdit1.date := now - 30;&#13;&#10;  DateEdit2.date := now;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'ALVES LIMA  ARRIGHI LTDA'"/>
+    <item Name="NomeFantasia" Value="'TATA ALIMENTOS'"/>
+    <item Name="CNPJ" Value="'26.185.355/0001-96'"/>
+    <item Name="IE" Value="'5586401960083'"/>
+    <item Name="Endereco" Value="'RUA LEONIDAS MAROTTA'"/>
+    <item Name="Numero" Value="'175'"/>
+    <item Name="Bairro" Value="'JARDIM AMERICA'"/>
+    <item Name="CEP" Value="'36180-000'"/>
+    <item Name="Cidade" Value="'RIO POMBA'"/>
+    <item Name="Uf" Value="'MG'"/>
+    <item Name="Telefone" Value="'3235711990'"/>
+    <item Name="Celular" Value="'32999261990'"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'tataalimentos@gmail.com'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'11'"/>
+    <item Name="NomeUsuarioLogado" Value="'JULIVAN'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'0'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" HGuides.Text="" VGuides.Text="" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="select &#13;&#10;    tb_nota_fiscal.NF_DT_EMISSAO,        &#13;&#10;    tb_pessoa.pes_rsocial_nome,&#13;&#10;    tb_pessoa.pes_fantasia_apelido,&#13;&#10;    tb_nota_fiscal.NF_numero,&#13;&#10;    tb_nota_fiscal.NF_status,                        &#13;&#10;    tb_nota_fiscal.NF_PESSOA,&#13;&#10;    tb_nota_fiscal_item.NFi_produto,&#13;&#10;    tb_produto.prd_descricao,&#13;&#10;    tb_nota_fiscal_item.NFi_unIDADE,&#13;&#10;    tb_nota_fiscal_item.NFi_quantidade,&#13;&#10;    tb_nota_fiscal_item.NFi_valor_total,&#13;&#10;    tb_nota_fiscal_item.NFi_valor_unitario    ,&#13;&#10;    tb_nota_fiscal.NF_vendedor                                                          &#13;&#10;      &#13;&#10;   -- (select count(*) from tb_nota_fiscal_item x where x.pevi_pedido_venda = tb_nota_fiscal.nf_id) as quantidadepedido                                                                                                                        &#13;&#10;from tb_nota_fiscal_item&#13;&#10;   inner join tb_nota_fiscal  on (tb_nota_fiscal_item.nfi_nota_fiscal = tb_nota_fiscal.nf_id)&#13;&#10;   inner join tb_pessoa on (tb_nota_fiscal.NF_PESSOA = tb_pessoa.pes_id)&#13;&#10;   inner join tb_produto on (tb_nota_fiscal_item.nfi_produto = tb_produto.prd_id)&#13;&#10;&#13;&#10;   where  --tb_pedido_venda.PEV_status = :status and&#13;&#10;              --tb_nota_fiscal.nf_modelo = '65' and&#13;&#10;               tb_nota_fiscal.nf_entrada_saida = 'S'   and                                                                                                                          &#13;&#10;               tb_nota_fiscal.NF_DT_EMISSAO &#62;= :datainicial and&#13;&#10;               tb_nota_fiscal.NF_DT_EMISSAO &#60;= :datafinal&#13;&#10;&#13;&#10;   order by  tb_nota_fiscal.nf_id,tb_produto.prd_descricao&#13;&#10;&#13;&#10;&#13;&#10;   --tb_nota_fiscal&#13;&#10;   --tb_nota_fiscal_item                                          " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="100" Top="92">
+      <Parameters>
+        <item Name="status" DataType="ftString"/>
+        <item Name="datainicial" DataType="ftDate"/>
+        <item Name="datafinal" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+  </TfrxDataPage>
+  <TfrxDialogPage Name="DialogPage1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Tahoma" Font.Style="0" HGuides.Text="" VGuides.Text="" DoubleBuffered="False" Height="215" ClientHeight="176" Left="575" Top="304" Width="385" Scaled="True" ClientWidth="369" OnShow="DialogPage1OnShow">
+    <TfrxLabelControl Name="Label1" Left="0" Top="8" Width="223" Height="33" Font.Charset="1" Font.Color="0" Font.Height="-27" Font.Name="Tahoma" Font.Style="3" ParentFont="False" ShowHint="True" Alignment="taCenter" Caption="Vendas Analítico" Color="-16777201" OnClick="Label1OnClick"/>
+    <TfrxBevelControl Name="Bevel1" Left="4" Top="48" Width="376" Height="4" ShowHint="True"/>
+    <TfrxButtonControl Name="Ok" Left="288" Top="140" Width="75" Height="25" ShowHint="True" Caption="Ok" ModalResult="1" OnClick="OkOnClick"/>
+    <TfrxLabelControl Name="Label3" Left="44" Top="76" Width="53" Height="13" ShowHint="True" Caption="Data Inicial" Color="-16777201" OnClick="Label3OnClick"/>
+    <TfrxLabelControl Name="Label4" Left="44" Top="112" Width="48" Height="13" ShowHint="True" Caption="Data Final" Color="-16777201" OnClick="Label3OnClick"/>
+    <TfrxDateEditControl Name="DateEdit1" Left="108" Top="72" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="44908" Time="0,834236180555308" WeekNumbers="False" OnClick="DateEdit1OnClick"/>
+    <TfrxDateEditControl Name="DateEdit2" Left="108" Top="108" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="44908" Time="0,834236180555308" WeekNumbers="False"/>
+    <TfrxComboBoxControl Name="ComboBox1" Left="108" Top="136" Width="145" Height="21" ShowHint="True" Color="-16777211" Items.Text="A - ABERTO&#13;&#10;F - FATURADO&#13;&#10;C - CANCELADO" Text="A - ABERTO" ItemIndex="0" OnClick="ComboBox1OnClick"/>
+    <TfrxLabelControl Name="Label2" Left="64" Top="140" Width="31" Height="13" ShowHint="True" Caption="Status" Color="-16777201" OnClick="Label3OnClick"/>
+  </TfrxDialogPage>
+  <TfrxReportPage Name="Page1" HGuides.Text="" VGuides.Text="" PaperWidth="210" PaperHeight="297" PaperSize="256" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="18,89765" Left="0" Top="16" Width="718,1107">
+      <TfrxMemoView Name="Memo9" AllowVectorExport="True" Left="75,5906" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="ID"/>
+      <TfrxMemoView Name="Memo10" AllowVectorExport="True" Left="151,1812" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="CLIENTE"/>
+      <TfrxMemoView Name="Memo11" AllowVectorExport="True" Left="226,7718" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="COD_PROD"/>
+      <TfrxMemoView Name="Memo12" AllowVectorExport="True" Left="302,3624" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="QTDE"/>
+      <TfrxMemoView Name="Memo13" AllowVectorExport="True" Left="377,953" Top="0" Width="113,3859" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="VLR_UNIT"/>
+      <TfrxMemoView Name="Memo14" AllowVectorExport="True" Left="491,3389" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="UNID"/>
+      <TfrxMemoView Name="Memo16" AllowVectorExport="True" Left="566,9295" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="VALOR TOTAL"/>
+      <TfrxMemoView Name="Memo17" AllowVectorExport="True" Left="642,5201" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="STATUS"/>
+      <TfrxMemoView Name="Memo8" AllowVectorExport="True" Left="0" Top="0" Width="75,5906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="DATA"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="18,89765" Left="0" Top="56" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="FDQuery1" DataSetName="FDQuery1" RowCount="0">
+      <TfrxMemoView Name="FDQuery1PEVI_PRODUTO" AllowVectorExport="True" Left="0" Top="0" Width="75,5906" Height="18,89765" DataField="NF_DT_EMISSAO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;NF_DT_EMISSAO&#34;]"/>
+      <TfrxMemoView Name="FDQuery1PRD_DESCRICAO" AllowVectorExport="True" Left="75,5906" Top="0" Width="75,5906" Height="18,89765" DataField="NF_NUMERO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;NF_NUMERO&#34;]"/>
+      <TfrxMemoView Name="FDQuery1PEVI_UN_VENDA" AllowVectorExport="True" Left="491,3389" Top="0" Width="75,5906" Height="18,89765" DataField="NFI_UNIDADE" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;NFI_UNIDADE&#34;]"/>
+      <TfrxMemoView Name="FDQuery1PEVI_QUANTIDADE" AllowVectorExport="True" Left="566,9295" Top="0" Width="75,5906" Height="18,89765" DataField="NFI_VALOR_TOTAL" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;NFI_VALOR_TOTAL&#34;]"/>
+      <TfrxMemoView Name="FDQuery1PEV_DT_EMISSAO" AllowVectorExport="True" Left="151,1812" Top="0" Width="75,5906" Height="18,89765" DataField="NF_PESSOA" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;NF_PESSOA&#34;]"/>
+      <TfrxMemoView Name="FDQuery1PEV_ID" AllowVectorExport="True" Left="226,7718" Top="0" Width="75,5906" Height="18,89765" DataField="NFI_PRODUTO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;NFI_PRODUTO&#34;]"/>
+      <TfrxMemoView Name="Memo5" AllowVectorExport="True" Left="302,3624" Top="0" Width="75,5906" Height="18,89765" DataField="NFI_QUANTIDADE" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;NFI_QUANTIDADE&#34;]"/>
+      <TfrxMemoView Name="Memo7" AllowVectorExport="True" Left="377,953" Top="0" Width="113,3859" Height="18,89765" DataField="NFI_VALOR_UNITARIO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;NFI_VALOR_UNITARIO&#34;]"/>
+      <TfrxMemoView Name="Memo15" AllowVectorExport="True" Left="642,5201" Top="0" Width="75,5906" Height="18,89765" DataField="NF_STATUS" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;NF_STATUS&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

@@ -1,0 +1,104 @@
+unit UDMBalcao;
+
+interface
+
+uses
+  System.Classes, FireDAC.Comp.Client,
+
+
+  Data.DB, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet;
+
+type
+  TDMBalcao = class(TDataModule)
+    fdtrnsBalcao: TFDTransaction;
+    fdqryLISTA_BALCAO: TFDQuery;
+    fdqryTB_BALCAO: TFDQuery;
+    fdqryLISTA_BALCAO_ITEM: TFDQuery;
+    fdqryTB_BALCAO_ITEM: TFDQuery;
+    dsLISTA_BALCAO: TDataSource;
+    dsTB_BALCAO: TDataSource;
+    dsLISTA_BALCAO_ITEM: TDataSource;
+    dsTB_BALCAO_ITEM: TDataSource;
+    fdqryLISTA_BALCAOBLC_EMPRESA: TIntegerField;
+    fdqryLISTA_BALCAOBLC_ID: TIntegerField;
+    fdqryLISTA_BALCAOBLC_STATUS: TStringField;
+    fdqryLISTA_BALCAOBLC_DT_EMISSAO: TDateField;
+    fdqryLISTA_BALCAOBLC_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_BALCAOBLC_CLIENTE: TIntegerField;
+    fdqryLISTA_BALCAOBLC_NOTA_FISCAL: TIntegerField;
+    fdqryLISTA_BALCAOBLC_PDV: TIntegerField;
+    fdqryLISTA_BALCAOBLC_FORMA_PAGTO: TIntegerField;
+    fdqryLISTA_BALCAOBLC_USUARIO: TIntegerField;
+    fdqryLISTA_BALCAOBLC_VALOR_PRODUTOS: TBCDField;
+    fdqryLISTA_BALCAOBLC_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_BALCAOBLC_VALOR_TOTAL: TBCDField;
+    fdqryLISTA_BALCAOBLC_VALOR_RECEBER_AVISTA: TBCDField;
+    fdqryLISTA_BALCAOBLC_VALOR_RECEBER_APRAZO: TBCDField;
+    fdqryLISTA_BALCAOBLC_VALOR_RECEBIDO_DINHEIRO: TBCDField;
+    fdqryLISTA_BALCAOBLC_VALOR_RECEBIDO_CHEQUE: TBCDField;
+    fdqryLISTA_BALCAOBLC_VALOR_RECEBIDO_CARTAO: TBCDField;
+    fdqryLISTA_BALCAOBLC_VALOR_TOTAL_RECEBIDO: TBCDField;
+    fdqryLISTA_BALCAOCLI_RSOCIAL_NOME: TStringField;
+    fdqryTB_BALCAOCLI_RSOCIAL_NOME: TStringField;
+    fdqryTB_BALCAOBLC_EMPRESA: TIntegerField;
+    fdqryTB_BALCAOBLC_ID: TIntegerField;
+    fdqryTB_BALCAOBLC_STATUS: TStringField;
+    fdqryTB_BALCAOBLC_DT_EMISSAO: TDateField;
+    fdqryTB_BALCAOBLC_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryTB_BALCAOBLC_NATUREZA_OPERACAO: TIntegerField;
+    fdqryTB_BALCAOBLC_CLIENTE: TIntegerField;
+    fdqryTB_BALCAOBLC_NOTA_FISCAL: TIntegerField;
+    fdqryTB_BALCAOBLC_PDV: TIntegerField;
+    fdqryTB_BALCAOBLC_FORMA_PAGTO: TIntegerField;
+    fdqryTB_BALCAOBLC_USUARIO: TIntegerField;
+    fdqryTB_BALCAOBLC_VALOR_PRODUTOS: TBCDField;
+    fdqryTB_BALCAOBLC_VALOR_DESCONTO: TBCDField;
+    fdqryTB_BALCAOBLC_VALOR_TOTAL: TBCDField;
+    fdqryTB_BALCAOBLC_VALOR_RECEBER_AVISTA: TBCDField;
+    fdqryTB_BALCAOBLC_VALOR_RECEBER_APRAZO: TBCDField;
+    fdqryTB_BALCAOBLC_VALOR_RECEBIDO_DINHEIRO: TBCDField;
+    fdqryTB_BALCAOBLC_VALOR_RECEBIDO_CHEQUE: TBCDField;
+    fdqryTB_BALCAOBLC_VALOR_RECEBIDO_CARTAO: TBCDField;
+    fdqryTB_BALCAOBLC_VALOR_TOTAL_RECEBIDO: TBCDField;
+    fdqryTB_BALCAO_ITEMBLCI_EMPRESA: TIntegerField;
+    fdqryTB_BALCAO_ITEMBLCI_BALCAO: TIntegerField;
+    fdqryTB_BALCAO_ITEMBLCI_SEQUENCIA: TIntegerField;
+    fdqryTB_BALCAO_ITEMBLCI_PRODUTO: TIntegerField;
+    fdqryTB_BALCAO_ITEMBLCI_QUANTIDADE: TFMTBCDField;
+    fdqryTB_BALCAO_ITEMBLCI_UNIDADE: TStringField;
+    fdqryTB_BALCAO_ITEMBLCI_VALOR_UNITARIO: TFMTBCDField;
+    fdqryTB_BALCAO_ITEMBLCI_VALOR_SUB_TOTAL: TBCDField;
+    fdqryTB_BALCAO_ITEMBLCI_VALOR_DESCONTO: TBCDField;
+    fdqryTB_BALCAO_ITEMBLCI_VALOR_TOTAL: TBCDField;
+    fdqryLISTA_BALCAO_ITEMBLCI_EMPRESA: TIntegerField;
+    fdqryLISTA_BALCAO_ITEMBLCI_BALCAO: TIntegerField;
+    fdqryLISTA_BALCAO_ITEMBLCI_SEQUENCIA: TIntegerField;
+    fdqryLISTA_BALCAO_ITEMBLCI_PRODUTO: TIntegerField;
+    fdqryLISTA_BALCAO_ITEMBLCI_QUANTIDADE: TFMTBCDField;
+    fdqryLISTA_BALCAO_ITEMBLCI_UNIDADE: TStringField;
+    fdqryLISTA_BALCAO_ITEMBLCI_VALOR_UNITARIO: TFMTBCDField;
+    fdqryLISTA_BALCAO_ITEMBLCI_VALOR_SUB_TOTAL: TBCDField;
+    fdqryLISTA_BALCAO_ITEMBLCI_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_BALCAO_ITEMBLCI_VALOR_TOTAL: TBCDField;
+    fdqryLISTA_BALCAO_ITEMPRD_COD_ATACADO: TIntegerField;
+    fdqryLISTA_BALCAO_ITEMPRD_COD_BARRAS: TStringField;
+    fdqryLISTA_BALCAO_ITEMPRD_DESCRICAO: TStringField;
+    fdqryLISTA_BALCAO_ITEMPRD_DESCRICAO_REDUZIDA: TStringField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMBalcao: TDMBalcao;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+{$R *.dfm}
+
+end.

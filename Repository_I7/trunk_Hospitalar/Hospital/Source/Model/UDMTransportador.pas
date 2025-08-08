@@ -1,0 +1,86 @@
+unit UDMTransportador;
+
+interface
+
+uses
+  System.Classes,
+  Data.DB,
+  FireDAC.Comp.Client, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet;
+
+type
+  TDMTransportador = class(TDataModule)
+    fdtransTransportador: TFDTransaction;
+    fdqryLISTA_TRANSPORTADOR: TFDQuery;
+    dtsLISTA_TRANSPORTADOR: TDataSource;
+    fdqryTB_TRANSPORTADOR: TFDQuery;
+    dtsTB_TRANSPORTADOR: TDataSource;
+    fdqryPESQUISA_TRANSPORTADOR: TFDQuery;
+    dtsPESQUISA_TRANSPORTADOR: TDataSource;
+    fdqryTB_TRANSPORTADORTRANSP_ID: TIntegerField;
+    fdqryTB_TRANSPORTADORTRANSP_EMPRESA: TIntegerField;
+    fdqryTB_TRANSPORTADORTRANSP_RSOCIAL_NOME: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_FANTASIA: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_CPF_CNPJ: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_IE_RG: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_DT_CADASTRO: TDateField;
+    fdqryTB_TRANSPORTADORTRANSP_EMAIL: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_ENDERECO: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_FAX: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_CIDADE: TIntegerField;
+    fdqryTB_TRANSPORTADORTRANSP_OBS: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_TIPO_PESSOA: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_PLACA: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_ID: TIntegerField;
+    fdqryLISTA_TRANSPORTADORTRANSP_EMPRESA: TIntegerField;
+    fdqryLISTA_TRANSPORTADORTRANSP_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_FANTASIA: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_CPF_CNPJ: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_IE_RG: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_DT_CADASTRO: TDateField;
+    fdqryLISTA_TRANSPORTADORTRANSP_EMAIL: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_ENDERECO: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_FAX: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_CIDADE: TIntegerField;
+    fdqryLISTA_TRANSPORTADORTRANSP_OBS: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_TIPO_PESSOA: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_PLACA: TStringField;
+    fdqryPESQUISA_TRANSPORTADORTRANSP_ID: TIntegerField;
+    fdqryPESQUISA_TRANSPORTADORTRANSP_RSOCIAL_NOME: TStringField;
+    fdqryPESQUISA_TRANSPORTADORTRANSP_FANTASIA: TStringField;
+    fdqryPESQUISA_TRANSPORTADORTRANSP_CPF_CNPJ: TStringField;
+    fdqryPESQUISA_TRANSPORTADORTRANSP_PLACA: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_STATUS: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_STATUS: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_CEP: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_NUMERO: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_COMPLEMENTO: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_BAIRRO: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_CONTATO: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_CEP: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_NUMERO: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_COMPLEMENTO: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_BAIRRO: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_CONTATO: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_TELEFONE: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_TELEFONE: TStringField;
+    fdqryLISTA_TRANSPORTADORTRANSP_CELULAR: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_CELULAR: TStringField;
+    fdqryTB_TRANSPORTADORTRANSP_PLACA_UF: TStringField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMTransportador: TDMTransportador;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+{$R *.dfm}
+
+end.

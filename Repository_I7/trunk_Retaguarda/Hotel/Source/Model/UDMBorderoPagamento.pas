@@ -1,0 +1,437 @@
+unit UDMBorderoPagamento;
+
+interface
+
+uses
+  System.Classes, FireDAC.Comp.Client,
+
+
+  Data.DB, FireDAC.Comp.DataSet, frxClass, frxDBSet, FireDAC.Stan.Intf,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt;
+
+type
+  TDMBorderoPagamento = class(TDataModule)
+    fdtrnsBorderoPagamento: TFDTransaction;
+    fdqryLISTA_BORDERO_PAG: TFDQuery;
+    fdqryTB_BORDERO_PAG: TFDQuery;
+    dsLISTA_BORDERO_PAG: TDataSource;
+    dsTB_BORDERO_PAG: TDataSource;
+    fdqryLISTA_BORDERO_PAGBDP_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_ID: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_FORNECEDOR: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_BORDERO_PAGBDP_DT_EMISSAO: TDateField;
+    fdqryLISTA_BORDERO_PAGBDP_QTDE_CHEQUE_EMITIDO: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_CHEQUE_EMITIDO: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_QUANTIDADE_PAGAMENTO: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_PAGAMENTO: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_QUANTIDADE_CREDITO: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_CREDITO: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_QUANTIDADE_JUROS: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_JUROS: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_TOTAL_PAGAR: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_PAGO_DINHEIRO: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_QTDE_CHEQUE_REC: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_PAGO_CHEQUE_REC: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_PAGO_TOTAL: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_USUARIO: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_STATUS: TStringField;
+    fdqryLISTA_BORDERO_PAGFOR_RSOCIAL_NOME: TStringField;
+    fdqryTB_BORDERO_PAGBDP_EMPRESA: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_ID: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_FORNECEDOR: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryTB_BORDERO_PAGBDP_DT_EMISSAO: TDateField;
+    fdqryTB_BORDERO_PAGBDP_QTDE_CHEQUE_EMITIDO: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_CHEQUE_EMITIDO: TBCDField;
+    fdqryTB_BORDERO_PAGBDP_QUANTIDADE_PAGAMENTO: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_PAGAMENTO: TBCDField;
+    fdqryTB_BORDERO_PAGBDP_QUANTIDADE_CREDITO: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_CREDITO: TBCDField;
+    fdqryTB_BORDERO_PAGBDP_QUANTIDADE_JUROS: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_JUROS: TBCDField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_TOTAL_PAGAR: TBCDField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_PAGO_DINHEIRO: TBCDField;
+    fdqryTB_BORDERO_PAGBDP_QTDE_CHEQUE_REC: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_PAGO_CHEQUE_REC: TBCDField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_PAGO_TOTAL: TBCDField;
+    fdqryTB_BORDERO_PAGBDP_USUARIO: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_STATUS: TStringField;
+    fdqryLISTA_BORDERO_PAG_ITEM: TFDQuery;
+    dsLISTA_BORDERO_PAG_ITEM: TDataSource;
+    fdqryLISTA_BORDERO_PAG_CHEQUE: TFDQuery;
+    dsLISTA_BORDERO_PAG_CHEQUE: TDataSource;
+    fdqryLISTA_BORDERO_PAG_ITEMBPI_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_ITEMBPI_BORDERO_PAGAMENTO: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_ITEMBPI_SEQUENCIAL: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_ITEMBPI_PAGAMENTO: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_ABERTO: TBCDField;
+    fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_PAGO: TBCDField;
+    fdqryLISTA_BORDERO_PAG_ITEMPAG_TIPO: TStringField;
+    fdqryLISTA_BORDERO_PAG_ITEMPAG_STATUS: TStringField;
+    fdqryLISTA_BORDERO_PAG_ITEMPAG_DOCUMENTO: TStringField;
+    fdqryLISTA_BORDERO_PAG_ITEMPAG_DT_EMISSAO: TDateField;
+    fdqryLISTA_BORDERO_PAG_ITEMPAG_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_BORDERO_PAG_ITEMVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_BORDERO_PAG_CHEQUEBPIC_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_CHEQUEBPIC_BORDERO_PAGAMENTO: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_CHEQUEBPIC_SEQUENCIAL: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_CHEQUEBPIC_CHEQUE_RECEBIDO: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_ID: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_STATUS: TStringField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_SITUACAO: TStringField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_CLIENTE: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_NUMERO_CHEQUE: TStringField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_NUMERO_AGENCIA: TStringField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_NUMERO_CONTA: TStringField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_BANCO: TStringField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_VALOR_CHEQUE: TBCDField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_DT_EMISSAO: TDateField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_DT_VENCIMENTO: TDateField;
+    fdqryTB_BORDERO_PAGFC_QTDE_PAGAMENTO: TIntegerField;
+    fdqryTB_BORDERO_PAGFC_VALOR_PAGAMENTO: TFloatField;
+    fdqryTB_BORDERO_PAGFC_QTDE_CREDITO: TIntegerField;
+    fdqryTB_BORDERO_PAGFC_VALOR_CREDITO: TFloatField;
+    fdqryTB_BORDERO_PAGFC_QTDE_JUROS: TIntegerField;
+    fdqryTB_BORDERO_PAGFC_VALOR_JUROS: TFloatField;
+    fdqryTB_BORDERO_PAGFC_QTDE_CHEQUE_REC: TIntegerField;
+    fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_REC: TFloatField;
+    fdqryTB_BORDERO_PAGFC_QTDE_CHEQUE_EMI: TIntegerField;
+    fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_EMI: TFloatField;
+    fdqryTB_BORDERO_PAGFC_TOTAL_PAGO: TFloatField;
+    fdqryTB_BORDERO_PAGFC_TOTAL_DIFERENCA: TFloatField;
+    fdqryTB_BORDERO_PAGFC_TOTAL_PAGAR: TFloatField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_PAGO_CARTAO: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_PAGO_CARTAO: TBCDField;
+    fdqrySEL_PAGAMENTOS: TFDQuery;
+    dsSEL_PAGAMENTOS: TDataSource;
+    fdqrySEL_PAGAMENTOSPAG_SELECIONADO: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_TIPO: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_STATUS: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_ID: TIntegerField;
+    fdqrySEL_PAGAMENTOSPAG_DOCUMENTO: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_DT_EMISSAO: TDateField;
+    fdqrySEL_PAGAMENTOSPAG_DT_VENCIMENTO: TDateField;
+    fdqrySEL_PAGAMENTOSVALOR_DOCUMENTO: TBCDField;
+    fdqrySEL_PAGAMENTOSVALOR_ABERTO: TBCDField;
+    fdqryTB_BORDERO_PAGFC_TOTAL_CHEQUE: TFloatField;
+    dsLISTA_CHEQUE_EMITIDO: TDataSource;
+    fdqryLISTA_CHEQUE_EMITIDO: TFDQuery;
+    fdqryLISTA_CHEQUE_EMITIDOCHE_STATUS: TStringField;
+    fdqryLISTA_CHEQUE_EMITIDOCHE_ID: TIntegerField;
+    fdqryLISTA_CHEQUE_EMITIDOCHE_CONTA_BANCARIA: TStringField;
+    fdqryLISTA_CHEQUE_EMITIDOCHE_BANCO_AGENCIA: TStringField;
+    fdqryLISTA_CHEQUE_EMITIDOCHE_DT_EMISSAO: TDateField;
+    fdqryLISTA_CHEQUE_EMITIDOCHE_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_CHEQUE_EMITIDOCHE_VALOR_CHEQUE: TBCDField;
+    fdqryLISTA_CHEQUE_EMITIDOBCO_NOME_BANCO: TStringField;
+    fdqryLISTA_CHEQUE_EMITIDOCHE_BANCO: TStringField;
+    fdqryLISTA_CHEQUE_EMITIDOCHE_NUMERO_CHEQUE: TStringField;
+    fdqryLISTA_BORDERO_PAG_CHEQUEBCO_NOME_BANCO: TStringField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECLI_RSOCIAL_NOME: TStringField;
+    fdqryREL_BORDERO_PAG_ITEM: TFDQuery;
+    fdqryREL_BORDERO_PAG_CHEQUE: TFDQuery;
+    fdqryREL_BORDERO_PAG_CH_EMITIDO: TFDQuery;
+    frxdbdtstREL_BORDERO_PAG_ITEM: TfrxDBDataset;
+    frxdbdtstREL_BORDERO_PAG_CHEQUE: TfrxDBDataset;
+    frxdbdtstREL_BORDERO_PAG_CH_EMITIDO: TfrxDBDataset;
+    frxrprtREL_BORDERO_PAGAMENTO: TfrxReport;
+    fdqryREL_BORDERO_PAG: TFDQuery;
+    frxdbdtstREL_BORDERO_PAG: TfrxDBDataset;
+    fdqryREL_BORDERO_PAGBDP_EMPRESA: TIntegerField;
+    fdqryREL_BORDERO_PAGBDP_ID: TIntegerField;
+    fdqryREL_BORDERO_PAGBDP_FORNECEDOR: TIntegerField;
+    sqltmstmpfldREL_BORDERO_PAGBDP_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryREL_BORDERO_PAGBDP_DT_EMISSAO: TDateField;
+    fdqryREL_BORDERO_PAGBDP_QTDE_CHEQUE_EMITIDO: TIntegerField;
+    fdqryREL_BORDERO_PAGBDP_VALOR_CHEQUE_EMITIDO: TBCDField;
+    fdqryREL_BORDERO_PAGBDP_QUANTIDADE_PAGAMENTO: TIntegerField;
+    fdqryREL_BORDERO_PAGBDP_VALOR_PAGAMENTO: TBCDField;
+    fdqryREL_BORDERO_PAGBDP_QUANTIDADE_CREDITO: TIntegerField;
+    fdqryREL_BORDERO_PAGBDP_VALOR_CREDITO: TBCDField;
+    fdqryREL_BORDERO_PAGBDP_QUANTIDADE_JUROS: TIntegerField;
+    fdqryREL_BORDERO_PAGBDP_VALOR_JUROS: TBCDField;
+    fdqryREL_BORDERO_PAGBDP_VALOR_TOTAL_PAGAR: TBCDField;
+    fdqryREL_BORDERO_PAGBDP_VALOR_PAGO_DINHEIRO: TBCDField;
+    fdqryREL_BORDERO_PAGBDP_VALOR_PAGO_CARTAO: TBCDField;
+    fdqryREL_BORDERO_PAGBDP_QTDE_CHEQUE_REC: TIntegerField;
+    fdqryREL_BORDERO_PAGBDP_VALOR_PAGO_CHEQUE_REC: TBCDField;
+    fdqryREL_BORDERO_PAGBDP_VALOR_PAGO_TOTAL: TBCDField;
+    fdqryREL_BORDERO_PAGBDP_USUARIO: TIntegerField;
+    fdqryREL_BORDERO_PAGBDP_STATUS: TStringField;
+    fdqryREL_BORDERO_PAGFOR_RSOCIAL_NOME: TStringField;
+    fdqryREL_BORDERO_PAG_ITEMBPI_EMPRESA: TIntegerField;
+    fdqryREL_BORDERO_PAG_ITEMBPI_BORDERO_PAGAMENTO: TIntegerField;
+    fdqryREL_BORDERO_PAG_ITEMBPI_SEQUENCIAL: TIntegerField;
+    fdqryREL_BORDERO_PAG_ITEMBPI_PAGAMENTO: TIntegerField;
+    fdqryREL_BORDERO_PAG_ITEMBPI_VALOR_ABERTO: TBCDField;
+    fdqryREL_BORDERO_PAG_ITEMBPI_VALOR_PAGO: TBCDField;
+    fdqryREL_BORDERO_PAG_ITEMPAG_TIPO: TStringField;
+    fdqryREL_BORDERO_PAG_ITEMPAG_STATUS: TStringField;
+    fdqryREL_BORDERO_PAG_ITEMPAG_DOCUMENTO: TStringField;
+    fdqryREL_BORDERO_PAG_ITEMPAG_DT_EMISSAO: TDateField;
+    fdqryREL_BORDERO_PAG_ITEMPAG_DT_VENCIMENTO: TDateField;
+    fdqryREL_BORDERO_PAG_ITEMVALOR_DOCUMENTO: TBCDField;
+    fdqryREL_BORDERO_PAG_CHEQUEBPIC_EMPRESA: TIntegerField;
+    fdqryREL_BORDERO_PAG_CHEQUEBPIC_BORDERO_PAGAMENTO: TIntegerField;
+    fdqryREL_BORDERO_PAG_CHEQUEBPIC_SEQUENCIAL: TIntegerField;
+    fdqryREL_BORDERO_PAG_CHEQUEBPIC_CHEQUE_RECEBIDO: TIntegerField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_ID: TIntegerField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_STATUS: TStringField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_SITUACAO: TStringField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_CLIENTE: TIntegerField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_NUMERO_CHEQUE: TStringField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_NUMERO_AGENCIA: TStringField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_NUMERO_CONTA: TStringField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_BANCO: TStringField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_VALOR_CHEQUE: TBCDField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_DT_EMISSAO: TDateField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_DT_VENCIMENTO: TDateField;
+    fdqryREL_BORDERO_PAG_CHEQUEBCO_NOME_BANCO: TStringField;
+    fdqryREL_BORDERO_PAG_CHEQUECLI_RSOCIAL_NOME: TStringField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_EMPRESA: TIntegerField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_STATUS: TStringField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_ID: TIntegerField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_NUMERO_CHEQUE: TStringField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_CONTA_BANCARIA: TStringField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_BANCO_AGENCIA: TStringField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_DT_EMISSAO: TDateField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_DT_VENCIMENTO: TDateField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_VALOR_CHEQUE: TBCDField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOCHE_BANCO: TStringField;
+    fdqryREL_BORDERO_PAG_CH_EMITIDOBCO_NOME_BANCO: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOV: TFDQuery;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_EMPRESA: TIntegerField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID: TIntegerField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_BANCO: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_BANCO_AGENCIA: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_NUMERO_CONTA: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_DEBITO_CREDITO: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_DT_EMISSAO: TDateField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_VALOR: TBCDField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_COMPENSADO: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_DT_COMPENSADO: TDateField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_DT_AGENDADO: TDateField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_USUARIO: TIntegerField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_HISTORICO: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_OBSERVACAO: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ORIGEM: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID_ORIGEM: TIntegerField;
+    fdqryLISTA_CONTA_BANCARIA_MOVUSU_NOME: TStringField;
+    fdqryLISTA_CONTA_BANCARIA_MOVCBCM_STATUS: TStringField;
+    dsLISTA_CONTA_BANCARIA_MOV: TDataSource;
+    fdqryTB_BORDERO_PAGFC_VALOR_MOV_BANCARIA: TCurrencyField;
+    fdqryTB_BORDERO_PAGBDP_VALOR_MOV_BANCARIA: TBCDField;
+    fdqryLISTA_BORDERO_PAGBDP_VALOR_MOV_BANCARIA: TBCDField;
+    fdqryTB_BORDERO_PAGBDP_CAIXA: TIntegerField;
+    fdqryREL_BORDERO_PAG_CHEQUECHR_CAIXA: TIntegerField;
+    fdqryLISTA_BORDERO_PAG_CHEQUECHR_CAIXA: TIntegerField;
+    fdqryLISTA_BORDERO_PAGBDP_FECHAMENTO: TIntegerField;
+    fdqryTB_BORDERO_PAGBDP_CONTA: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTA: TFDQuery;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_EMPRESA: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_ID: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_EMISSAO: TDateField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_VALOR: TBCDField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_COMPENSADO: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_COMPENSADO: TDateField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_AGENDADO: TDateField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_USUARIO: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_HISTORICO: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_OBSERVACAO: TBlobField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_STATUS: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAUSU_NOME: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_ORIGEM: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_ID_ORIGEM: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_CONTA_DEBITO: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_CONTA_CREDITO: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_CODIGO_DB: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_DESCRICAO_DB: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_CODIGO_CR: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_DESCRICAO_CR: TStringField;
+    dsLISTA_MOVIMENTO_CONTA: TDataSource;
+    fdqryLISTA_BORDERO_PAG_ITEMPAG_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_BORDERO_PAG_ITEMPAG_VALOR_ACRESCIMO: TBCDField;
+    fdqryTB_BORDERO_PAGFC_TOTAL_DESCONTO: TCurrencyField;
+    fdqryTB_BORDERO_PAGFC_VALOR_JUROS_PAG: TCurrencyField;
+    fdqryTB_BORDERO_PAGFC_VALOR_DESCONTO_RECEBIDO: TCurrencyField;
+    fdqryLISTA_BORDERO_PAG_ITEMPAG_PARCELA: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_PARCELA: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_VALOR_DESCONTO: TBCDField;
+    fdqrySEL_PAGAMENTOSPAG_VALOR_ACRESCIMO: TBCDField;
+    fdqrySEL_PAGAMENTOSPAG_EMPRESA: TIntegerField;
+    fdqrySEL_PAGAMENTOSPAG_VALOR: TBCDField;
+    procedure fdqryTB_BORDERO_PAGCalcFields(DataSet: TDataSet);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMBorderoPagamento: TDMBorderoPagamento;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+uses UClassGlobal;
+
+
+
+{$R *.dfm}
+
+procedure TDMBorderoPagamento.fdqryTB_BORDERO_PAGCalcFields(DataSet: TDataSet);
+var
+  registro: TBookmark;
+begin
+  fdqryTB_BORDERO_PAGFC_TOTAL_PAGO.AsFloat := 0;
+  fdqryTB_BORDERO_PAGFC_TOTAL_DIFERENCA.AsFloat := 0;
+
+  fdqryTB_BORDERO_PAGFC_QTDE_CHEQUE_REC.AsInteger := 0;
+  fdqryTB_BORDERO_PAGFC_QTDE_CHEQUE_EMI.AsInteger := 0;
+  fdqryTB_BORDERO_PAGFC_QTDE_PAGAMENTO.AsInteger := 0;
+  fdqryTB_BORDERO_PAGFC_QTDE_CREDITO.AsInteger := 0;
+  fdqryTB_BORDERO_PAGFC_QTDE_JUROS.AsInteger := 0;
+
+  fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_REC.AsFloat := 0;
+  fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_EMI.AsFloat := 0;
+  fdqryTB_BORDERO_PAGFC_VALOR_PAGAMENTO.AsFloat := 0;
+  fdqryTB_BORDERO_PAGFC_VALOR_CREDITO.AsFloat := 0;
+  fdqryTB_BORDERO_PAGFC_VALOR_JUROS.AsFloat := 0;
+  fdqryTB_BORDERO_PAGFC_VALOR_MOV_BANCARIA.AsCurrency := 0;
+
+  fdqryTB_BORDERO_PAGFC_VALOR_JUROS_PAG.AsFloat := 0;
+  fdqryTB_BORDERO_PAGFC_VALOR_DESCONTO_RECEBIDO.AsFloat := 0;
+  fdqryTB_BORDERO_PAGFC_TOTAL_DESCONTO.AsFloat := 0;
+
+  registro := fdqryLISTA_BORDERO_PAG_ITEM.GetBookmark;
+  fdqryLISTA_BORDERO_PAG_ITEM.DisableControls;
+  try
+    fdqryLISTA_BORDERO_PAG_ITEM.First;
+    while not(fdqryLISTA_BORDERO_PAG_ITEM.Eof) do
+    begin
+      { separar os totais de crédito }
+      if (fdqryLISTA_BORDERO_PAG_ITEMPAG_TIPO.AsString = 'CR') then
+      begin
+        fdqryTB_BORDERO_PAGFC_QTDE_CREDITO.AsInteger := fdqryTB_BORDERO_PAGFC_QTDE_CREDITO.AsInteger + 1;
+        fdqryTB_BORDERO_PAGFC_VALOR_CREDITO.AsFloat := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_CREDITO.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_ABERTO.AsFloat, 2);
+      end
+      else
+      if (fdqryLISTA_BORDERO_PAG_ITEMPAG_TIPO.AsString = 'JR') then
+      begin
+        fdqryTB_BORDERO_PAGFC_QTDE_JUROS.AsInteger := fdqryTB_BORDERO_PAGFC_QTDE_JUROS.AsInteger + 1;
+        fdqryTB_BORDERO_PAGFC_VALOR_JUROS.AsFloat := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_JUROS.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_ABERTO.AsFloat, 2);
+        fdqryTB_BORDERO_PAGFC_TOTAL_DESCONTO.AsFloat     := fdqryTB_BORDERO_PAGFC_TOTAL_DESCONTO.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMPAG_VALOR_DESCONTO.AsFloat;
+        fdqryTB_BORDERO_PAGFC_VALOR_PAGAMENTO.AsFloat  := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_PAGAMENTO.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_ABERTO.AsFloat, 2);
+        if (fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_PAGO.AsFloat > 0) then
+          fdqryTB_BORDERO_PAGFC_VALOR_JUROS_PAG.AsFloat := fdqryTB_BORDERO_PAGFC_VALOR_JUROS_PAG.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_PAGO.AsFloat;
+
+        // Multa, Acrescimo e Desconto será lançado qdo Recebimento for todo Baixado ou seja Valor Recebido >= Valor em Aberto
+        if (fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_PAGO.AsFloat >= fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_ABERTO.AsFloat) then
+        begin
+          fdqryTB_BORDERO_PAGFC_VALOR_JUROS_PAG.AsFloat := fdqryTB_BORDERO_PAGFC_VALOR_JUROS_PAG.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMPAG_VALOR_ACRESCIMO.AsFloat ;
+          fdqryTB_BORDERO_PAGFC_VALOR_DESCONTO_RECEBIDO.AsFloat := fdqryTB_BORDERO_PAGFC_VALOR_DESCONTO_RECEBIDO.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMPAG_VALOR_DESCONTO.AsFloat;
+        end;
+      end
+      else
+      if (fdqryLISTA_BORDERO_PAG_ITEMPAG_TIPO.AsString = 'DP') then
+      begin
+        fdqryTB_BORDERO_PAGFC_QTDE_PAGAMENTO.AsInteger := fdqryTB_BORDERO_PAGFC_QTDE_PAGAMENTO.AsInteger + 1;
+        fdqryTB_BORDERO_PAGFC_VALOR_PAGAMENTO.AsFloat  := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_PAGAMENTO.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_ABERTO.AsFloat, 2);
+        fdqryTB_BORDERO_PAGFC_VALOR_JUROS.AsFloat := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_JUROS.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMPAG_VALOR_ACRESCIMO.AsFloat, 2);
+        fdqryTB_BORDERO_PAGFC_TOTAL_DESCONTO.AsFloat   := fdqryTB_BORDERO_PAGFC_TOTAL_DESCONTO.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMPAG_VALOR_DESCONTO.AsFloat;
+        // Multa, Acrescimo e Desconto será lançado qdo Recebimento for todo Baixado ou seja Valor Recebido >= Valor em Aberto
+        if (fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_PAGO.AsFloat >= fdqryLISTA_BORDERO_PAG_ITEMBPI_VALOR_ABERTO.AsFloat) then
+        begin
+          fdqryTB_BORDERO_PAGFC_VALOR_JUROS_PAG.AsFloat := fdqryTB_BORDERO_PAGFC_VALOR_JUROS_PAG.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMPAG_VALOR_ACRESCIMO.AsFloat;
+          fdqryTB_BORDERO_PAGFC_VALOR_DESCONTO_RECEBIDO.AsFloat := fdqryTB_BORDERO_PAGFC_VALOR_DESCONTO_RECEBIDO.AsFloat + fdqryLISTA_BORDERO_PAG_ITEMPAG_VALOR_DESCONTO.AsFloat;
+        end;
+      end;
+      fdqryLISTA_BORDERO_PAG_ITEM.Next;
+    end;
+  finally
+    if (Registro <> nil) and (fdqryLISTA_BORDERO_PAG_ITEM.RecordCount > 0) then
+    begin
+      fdqryLISTA_BORDERO_PAG_ITEM.GotoBookmark(Registro);
+      fdqryLISTA_BORDERO_PAG_ITEM.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_BORDERO_PAG_ITEM.EnableControls;
+  end;
+
+  // Cheque Recebido
+  registro := fdqryLISTA_BORDERO_PAG_CHEQUE.GetBookmark;
+  fdqryLISTA_BORDERO_PAG_CHEQUE.DisableControls;
+  try
+    fdqryLISTA_BORDERO_PAG_CHEQUE.First;
+    while not(fdqryLISTA_BORDERO_PAG_CHEQUE.Eof) do
+    begin
+      fdqryTB_BORDERO_PAGFC_QTDE_CHEQUE_REC.AsInteger := fdqryTB_BORDERO_PAGFC_QTDE_CHEQUE_REC.AsInteger + 1;
+      fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_REC.AsFloat := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_REC.AsFloat + fdqryLISTA_BORDERO_PAG_CHEQUECHR_VALOR_CHEQUE.AsFloat, 2);
+      fdqryLISTA_BORDERO_PAG_CHEQUE.Next;
+    end;
+  finally
+    if (Registro <> nil) and (fdqryLISTA_BORDERO_PAG_CHEQUE.RecordCount > 0) then
+    begin
+      fdqryLISTA_BORDERO_PAG_CHEQUE.GotoBookmark(Registro);
+      fdqryLISTA_BORDERO_PAG_CHEQUE.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_BORDERO_PAG_CHEQUE.EnableControls;
+  end;
+
+  // Cheque Emitido
+  registro := fdqryLISTA_CHEQUE_EMITIDO.GetBookmark;
+  fdqryLISTA_CHEQUE_EMITIDO.DisableControls;
+  try
+    fdqryLISTA_CHEQUE_EMITIDO.First;
+    while not(fdqryLISTA_CHEQUE_EMITIDO.Eof) do
+    begin
+      fdqryTB_BORDERO_PAGFC_QTDE_CHEQUE_EMI.AsInteger := fdqryTB_BORDERO_PAGFC_QTDE_CHEQUE_EMI.AsInteger + 1;
+      fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_EMI.AsFloat := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_EMI.AsFloat + fdqryLISTA_CHEQUE_EMITIDOCHE_VALOR_CHEQUE.AsFloat, 2);
+      fdqryLISTA_CHEQUE_EMITIDO.Next;
+    end;
+  finally
+    if (Registro <> nil) and (fdqryLISTA_CHEQUE_EMITIDO.RecordCount > 0) then
+    begin
+      fdqryLISTA_CHEQUE_EMITIDO.GotoBookmark(Registro);
+      fdqryLISTA_CHEQUE_EMITIDO.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_CHEQUE_EMITIDO.EnableControls;
+  end;
+
+  fdqryTB_BORDERO_PAGFC_TOTAL_CHEQUE.AsFloat := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_REC.AsFloat +
+                                                                               fdqryTB_BORDERO_PAGFC_VALOR_CHEQUE_EMI.AsFloat, 2);
+
+  registro := fdqryLISTA_CONTA_BANCARIA_MOV.GetBookmark;
+  fdqryLISTA_CONTA_BANCARIA_MOV.DisableControls;
+  try
+    fdqryLISTA_CONTA_BANCARIA_MOV.First;
+    while not(fdqryLISTA_CONTA_BANCARIA_MOV.Eof) do
+    begin
+      fdqryTB_BORDERO_PAGFC_VALOR_MOV_BANCARIA.AsCurrency := fdqryTB_BORDERO_PAGFC_VALOR_MOV_BANCARIA.AsCurrency + fdqryLISTA_CONTA_BANCARIA_MOVCBCM_VALOR.AsCurrency;
+      fdqryLISTA_CONTA_BANCARIA_MOV.Next;
+    end;
+  finally
+    if (Registro <> nil) and (fdqryLISTA_CONTA_BANCARIA_MOV.RecordCount > 0) then
+    begin
+      fdqryLISTA_CONTA_BANCARIA_MOV.GotoBookmark(Registro);
+      fdqryLISTA_CONTA_BANCARIA_MOV.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_CONTA_BANCARIA_MOV.EnableControls;
+  end;
+
+  fdqryTB_BORDERO_PAGFC_TOTAL_PAGO.AsFloat := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_CREDITO.AsFloat +
+                                                                             fdqryTB_BORDERO_PAGFC_TOTAL_CHEQUE.AsFloat +
+                                                                             fdqryTB_BORDERO_PAGFC_VALOR_MOV_BANCARIA.AsCurrency +
+                                                                             fdqryTB_BORDERO_PAGBDP_VALOR_PAGO_DINHEIRO.AsFloat +
+                                                                             fdqryTB_BORDERO_PAGBDP_VALOR_PAGO_CARTAO.AsFloat, 2);
+
+  fdqryTB_BORDERO_PAGFC_TOTAL_PAGAR.AsFloat   := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_VALOR_PAGAMENTO.AsFloat, 2);
+  fdqryTB_BORDERO_PAGFC_TOTAL_DIFERENCA.AsFloat := TGlobal.GetInstance.Arredondar(fdqryTB_BORDERO_PAGFC_TOTAL_PAGO.AsFloat - fdqryTB_BORDERO_PAGFC_TOTAL_PAGAR.AsFloat, 2);
+
+end;
+
+end.

@@ -1,0 +1,242 @@
+inherited frmManTelaRelatorios: TfrmManTelaRelatorios
+  Caption = 'Relat'#243'rios'
+  ClientHeight = 803
+  ExplicitWidth = 1163
+  ExplicitHeight = 841
+  TextHeight = 13
+  inherited pnlDados: TPanel
+    Top = 0
+    Height = 803
+    ExplicitWidth = 1147
+    ExplicitHeight = 556
+    inherited pnlControles: TPanel
+      Left = -52
+      Top = 32767
+      Width = 525
+      Align = alNone
+      Enabled = False
+      Visible = False
+      ExplicitLeft = -52
+      ExplicitTop = 32767
+      ExplicitWidth = 525
+      inherited btnIncluir: TcxButton
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnAlterar: TcxButton
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnVisualizar: TcxButton
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnExcluir: TcxButton
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnCancelar: TcxButton
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnImprimir: TcxButton
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnSair: TcxButton
+        LookAndFeel.SkinName = ''
+      end
+    end
+    inherited pnlFiltro: TPanel
+      Left = 109
+      Top = 32767
+      Width = 620
+      Align = alNone
+      Enabled = False
+      Visible = False
+      ExplicitLeft = 109
+      ExplicitTop = 32767
+      ExplicitWidth = 620
+      inherited lb1: TLabel
+        Left = -10
+      end
+      inherited cbbFiltro: TcxComboBox
+        ExplicitWidth = 216
+        Width = 0
+      end
+      inherited edtPesquisaRapida: TcxTextEdit
+        ExplicitWidth = 365
+        Width = 0
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 456
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 973
+      end
+      inherited btnConfigura: TcxButton
+        Left = 538
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = -78
+      end
+    end
+    inherited cxgrdCadastro: TcxGrid
+      Width = 0
+      Height = 383
+      Align = alNone
+      Enabled = False
+      Visible = False
+      ExplicitWidth = 0
+      ExplicitHeight = 383
+    end
+    inherited pnlButoon: TPanel
+      Top = 32767
+      Width = 1137
+      Align = alNone
+      Visible = False
+      ExplicitTop = 32767
+      ExplicitWidth = 1137
+      inherited acttb1: TActionToolBar
+        Left = 49
+        Width = 1139
+        Align = alNone
+        ExplicitLeft = 49
+        ExplicitWidth = 1139
+      end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Left = 6
+      Top = 32767
+      Align = alNone
+      ExplicitLeft = 6
+      ExplicitTop = 32767
+      ExplicitWidth = 1141
+      ExplicitHeight = 24
+    end
+    object pnlArvoreRelatorio: TJvRollOut
+      Left = 5
+      Top = 5
+      Width = 1141
+      Height = 793
+      Align = alClient
+      ButtonFont.Charset = DEFAULT_CHARSET
+      ButtonFont.Color = clWindowText
+      ButtonFont.Height = -13
+      ButtonFont.Name = 'Tahoma'
+      ButtonFont.Style = []
+      Caption = 'Relat'#243'rios'
+      Placement = plLeft
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Segoe UI'
+      Font.Style = []
+      ImageOptions.IndexCollapsed = 0
+      ImageOptions.IndexExpanded = 3
+      ParentFont = False
+      TabOrder = 5
+      ToggleAnywhere = False
+      ExplicitWidth = 964
+      FAWidth = 1141
+      FAHeight = 557
+      FCWidth = 22
+      FCHeight = 557
+      object tlb1: TToolBar
+        Left = 21
+        Top = 1
+        Width = 1119
+        Height = 26
+        ButtonHeight = 26
+        ButtonWidth = 31
+        Caption = 'tlb1'
+        Color = clBtnFace
+        Customizable = True
+        DrawingStyle = dsGradient
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        GradientEndColor = clSilver
+        GradientStartColor = clWhite
+        List = True
+        ParentColor = False
+        ParentFont = False
+        ParentShowHint = False
+        ShowHint = True
+        TabOrder = 0
+        Transparent = False
+        ExplicitWidth = 299
+        object btnRecolher: TToolButton
+          Left = 0
+          Top = 0
+          Hint = 'Fechar todos os n'#243's'
+          AutoSize = True
+          ImageIndex = 2
+        end
+        object btnExpandir: TToolButton
+          Left = 12
+          Top = 0
+          Hint = 'Abrir todos os n'#243's'
+          AutoSize = True
+          ImageIndex = 1
+        end
+        object btnBuscar: TToolButton
+          Left = 24
+          Top = 0
+          Caption = 'btnBuscar'
+          ImageIndex = 4
+        end
+        object btnLimpar: TToolButton
+          Left = 55
+          Top = 0
+          Caption = 'btnLimpar'
+          ImageIndex = 5
+        end
+      end
+    end
+  end
+  inherited pnlTitulo: TPanel
+    Top = 32767
+    Width = 1147
+    Align = alNone
+    ExplicitTop = 32767
+    ExplicitWidth = 1147
+  end
+  inherited cxstylrpstryCores: TcxStyleRepository
+    Left = 896
+    Top = 560
+    PixelsPerInch = 96
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 992
+    Top = 560
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Left = 1088
+    Top = 560
+  end
+  inherited cxGridPopupMenu1: TcxGridPopupMenu
+    Left = 920
+    Top = 376
+  end
+  inherited pmOpcoes: TPopupMenu
+    Left = 1648
+    Top = 416
+  end
+  inherited dxComponentPrinter: TdxComponentPrinter
+    Left = 920
+    Top = 440
+    PixelsPerInch = 96
+    inherited dxComponentPrinterLink1: TdxGridReportLink
+      ReportDocument.CreationDate = 45835.851275706020000000
+      PixelsPerInch = 96
+      BuiltInReportLink = True
+    end
+  end
+  inherited ilOpcoes: TcxImageList
+    FormatVersion = 1
+    DesignInfo = 18351224
+  end
+  inherited tmrPesquisa: TTimer
+    Left = 1360
+    Top = 376
+  end
+  inherited fdqryTB_FILTROS: TFDQuery
+    Left = 1616
+    Top = 280
+  end
+end

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="2022.1.3" DotMatrixReport="False" IniFile="C:\UpRepository\CodigoUp\UpDistribuidora\Bin\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="procedure OkOnKeyUp(Sender: TfrxComponent; var Key: Word; Shift: Integer);&#13;&#10;begin&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;&#13;&#10;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;  &#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'AGENCIA BF DIGITAL LTDA'"/>
+    <item Name="NomeFantasia" Value="'AGENCIA BF DIGITAL'"/>
+    <item Name="CNPJ" Value="'49.637.516/0001-30'"/>
+    <item Name="IE" Value="'0045516070015'"/>
+    <item Name="Endereco" Value="'R INDUSTRIAL'"/>
+    <item Name="Numero" Value="'S/N'"/>
+    <item Name="Bairro" Value="'INDUSTRIAL'"/>
+    <item Name="CEP" Value="'36793-000'"/>
+    <item Name="Cidade" Value="'SAO SEBASTIAO DA VARGEM ALEGRE'"/>
+    <item Name="Uf" Value="'MG'"/>
+    <item Name="Telefone" Value="'3298424462'"/>
+    <item Name="Celular" Value="''"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'DOMINIUMSOLUCOESCONTABEIS@GMAIL.COM'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'1'"/>
+    <item Name="NomeUsuarioLogado" Value="'SUPORTE'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'1'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" HGuides.Text="" VGuides.Text="" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="PEV_CLIENTE=PEV_CLIENTE&#13;&#10;PES_RSOCIAL_NOME=PES_RSOCIAL_NOME&#13;&#10;INTEVALO_MEDIO=INTEVALO_MEDIO&#13;&#10;QTD_VEZES=QTD_VEZES&#13;&#10;DATA_MAIS_RECENTE=DATA_MAIS_RECENTE&#13;&#10;PROXIMO_ATENDIMENTO=PROXIMO_ATENDIMENTO&#13;&#10;ESTA_ATRASADO=ESTA_ATRASADO&#13;&#10;DIAS_ATRASO=DIAS_ATRASO" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="with dados as (&#13;&#10;  select&#13;&#10;    atu.pev_cliente,&#13;&#10;    coalesce(p.pes_rsocial_nome || '-' || p.pes_telefone || '-' || p.pes_telefone, p.pes_rsocial_nome) as pes_rsocial_nome,&#13;&#10;&#13;&#10;    avg(datediff(day,ant.pev_dt_emissao,atu.pev_dt_emissao)) intevalo_medio,&#13;&#10;    count(atu.pev_id) qtd_vezes,&#13;&#10;    max(atu.pev_dt_emissao) data_mais_recente&#13;&#10;  from (&#13;&#10;    select&#13;&#10;      a.pev_id as id,&#13;&#10;      (select first 1 a1.PEV_ID from TB_PEDIDO_VENDA a1&#13;&#10;        where a1.pev_cliente = a.pev_cliente&#13;&#10;          and a1.pev_dt_emissao &#60; a.pev_dt_emissao&#13;&#10;          order by a1.pev_dt_emissao desc) id_ant&#13;&#10;    from TB_PEDIDO_VENDA a&#13;&#10;    where a.pev_status = 'F' and a.pev_dt_emissao &#62; current_date - 365 ) a&#13;&#10;    join  TB_PEDIDO_VENDA ant on ant.pev_id = a.id_ant&#13;&#10;    join  TB_PEDIDO_VENDA atu on atu.pev_id = a.id&#13;&#10;    join TB_PESSOA p on p.pes_id = atu.pev_cliente&#13;&#10;&#13;&#10;  group by atu.pev_cliente, p.pes_rsocial_nome,p.pes_telefone, p.pes_telefone )&#13;&#10;select&#13;&#10;  d.pev_cliente,&#13;&#10;  d.pes_rsocial_nome,&#13;&#10;  d.intevalo_medio,&#13;&#10;  d.qtd_vezes,&#13;&#10;  d.data_mais_recente,&#13;&#10;  d.data_mais_recente + d.intevalo_medio proximo_atendimento,&#13;&#10;  case&#13;&#10;    when d.data_mais_recente + d.intevalo_medio &#60; current_date then 'S'&#13;&#10;    else 'N'&#13;&#10;  end esta_atrasado,&#13;&#10;  current_date - (d.data_mais_recente + d.intevalo_medio) dias_atraso&#13;&#10;from dados d&#13;&#10;where d.qtd_vezes &#62;= 3 order by d.qtd_vezes desc&#13;&#10;&#13;&#10;                                           " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="80" Top="56"/>
+  </TfrxDataPage>
+  <TfrxReportPage Name="Page1" HGuides.Text="" VGuides.Text="" Orientation="poLandscape" PaperWidth="297" PaperHeight="210" PaperSize="256" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="64,47248" Left="0" Top="18,89765" Width="1046,92981">
+      <TfrxShapeView Name="Shape1" AllowVectorExport="True" Left="0" Top="0" Width="1043,15028" Height="59,71653299" Frame.Typ="0"/>
+      <TfrxMemoView Name="Memo4" AllowVectorExport="True" Left="0" Top="27,45671" Width="1043,15028" Height="15,11812" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Data Emissão: [Date]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo6" AllowVectorExport="True" Left="1" Top="1" Width="1042,01595795" Height="26,45671" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="0" Fill.BackColor="8421504" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Análise das Próximas Compras por Cliente"/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="26,45671" Left="0" Top="105,82684" Width="1046,92981">
+      <TfrxMemoView Name="Memo12" AllowVectorExport="True" Left="3,77953" Top="3,77953" Width="94,48825" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Cliente"/>
+      <TfrxMemoView Name="Memo13" AllowVectorExport="True" Left="510,23655" Top="3,77953" Width="105,82684" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Intervalo Médio"/>
+      <TfrxMemoView Name="Memo14" AllowVectorExport="True" Left="627,40198" Top="3,77953" Width="83,14966" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Vezes"/>
+      <TfrxMemoView Name="Memo15" AllowVectorExport="True" Left="725,66976" Top="3,77953" Width="94,48825" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Última Venda"/>
+      <TfrxMemoView Name="Memo16" AllowVectorExport="True" Left="823,93754" Top="3,77953" Width="102,04731" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Próxima Venda"/>
+      <TfrxMemoView Name="Memo17" AllowVectorExport="True" Left="929,76438" Top="3,77953" Width="41,57483" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Fora"/>
+      <TfrxMemoView Name="Memo18" AllowVectorExport="True" Left="1001,57545" Top="3,77953" Width="41,57483" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="Dias"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="26,45671" Left="0" Top="192,75603" Width="1046,92981" ColumnWidth="0" ColumnGap="0" DataSet="FDQuery1" DataSetName="FDQuery1" RowCount="0">
+      <TfrxMemoView Name="Memo1" AllowVectorExport="True" Left="7,55906" Top="3,77953" Width="94,48825" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;PEV_CLIENTE&#34;]"/>
+      <TfrxMemoView Name="Memo2" AllowVectorExport="True" Left="109,60637" Top="3,77953" Width="400,63018" Height="18,89765" DataField="PES_RSOCIAL_NOME" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;PES_RSOCIAL_NOME&#34;]"/>
+      <TfrxMemoView Name="Memo5" AllowVectorExport="True" Left="517,79561" Top="3,77953" Width="94,48825" Height="18,89765" DataField="INTEVALO_MEDIO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;INTEVALO_MEDIO&#34;]"/>
+      <TfrxMemoView Name="Memo7" AllowVectorExport="True" Left="620,62245" Top="4" Width="94,48825" Height="18,89765" DataField="QTD_VEZES" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;QTD_VEZES&#34;]"/>
+      <TfrxMemoView Name="Memo8" AllowVectorExport="True" Left="730,00835" Top="2,77953" Width="94,48825" Height="18,89765" DataField="DATA_MAIS_RECENTE" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;DATA_MAIS_RECENTE&#34;]"/>
+      <TfrxMemoView Name="Memo9" AllowVectorExport="True" Left="829,27613" Top="3" Width="94,48825" Height="18,89765" DataField="PROXIMO_ATENDIMENTO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;PROXIMO_ATENDIMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo10" AllowVectorExport="True" Left="935,66203" Top="3" Width="34,01577" Height="18,89765" DataField="ESTA_ATRASADO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;ESTA_ATRASADO&#34;]"/>
+      <TfrxMemoView Name="Memo11" AllowVectorExport="True" Left="975,45733" Top="3" Width="68,03154" Height="18,89765" DataField="DIAS_ATRASO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;DIAS_ATRASO&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

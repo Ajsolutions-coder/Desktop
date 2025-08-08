@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.4.6" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="43686,6367856597" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+  </Datasets>
+  <Variables>
+    <item Name="RazaoSocial"/>
+    <item Name="NomeFantasia"/>
+    <item Name="CNPJ"/>
+    <item Name="IE"/>
+    <item Name="Endereco"/>
+    <item Name="Numero"/>
+    <item Name="Bairro"/>
+    <item Name="CEP"/>
+    <item Name="Cidade"/>
+    <item Name="Uf"/>
+    <item Name="Telefone"/>
+    <item Name="Fax"/>
+    <item Name="EMail"/>
+    <item Name="CodigoEmpresa"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="select&#13;&#10;       cb.prdc_cod_barras, p.prd_id, p.prd_descricao, p.prd_preco_venda,p.prd_observacao, pn.*                                                                                                    &#13;&#10;&#13;&#10;from&#13;&#10;       tb_produto p&#13;&#10;&#13;&#10;left join&#13;&#10;       tb_produto_nutricional pn on pn.prdn_produto = p.prd_id&#13;&#10;&#13;&#10;left join &#13;&#10;       &#13;&#10;       tb_prod_codigo_barras cb on cb.prdc_produto = p.prd_id                                                                                &#13;&#10;&#13;&#10;WHERE&#13;&#10;&#13;&#10;       p.prd_id = :produto                                           &#13;&#10;  &#13;&#10;         &#13;&#10;&#13;&#10;&#13;&#10;           " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" PropData="05704C65667402640470546F70025C0A506172616D65746572730101063E204E616D653D2270726F6475746F222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B4944262336323B220000"/>
+  </TfrxDataPage>
+  <TfrxReportPage Name="Page1" PaperWidth="115" PaperHeight="30" PaperSize="256" LeftMargin="3,5" RightMargin="1" TopMargin="9,5" BottomMargin="2" Columns="3" ColumnWidth="34" ColumnPositions.Text="0&#13;&#10;34,50&#13;&#10;68,50" Frame.Typ="4" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="68,48825" Left="0" Top="18,89765" Width="417,638065">
+      <TfrxBarCodeView Name="BarCode1" Left="20,22047" Top="24,03154" Width="109" Height="41,01577" BarType="bcCode93" CalcCheckSum="True" Expression="&#60;FDQuery1.&#34;PRDC_COD_BARRAS&#34;&#62;" Frame.Width="0,5" Rotation="0" Text="12345678" WideBarRatio="2" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="1"/>
+      <TfrxMemoView Name="FDQuery1PRD_DESCRICAO" Left="9" Top="2,55906" Width="121,28355" Height="17,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaBottom" Text="[FDQuery1.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxBarCodeView Name="BarCode2" Left="151,22047" Top="26,57483" Width="109" Height="41,01577" BarType="bcCode93" CalcCheckSum="True" Expression="&#60;FDQuery1.&#34;PRDC_COD_BARRAS&#34;&#62;" Frame.Width="0,5" Rotation="0" Text="12345678" WideBarRatio="2" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="1"/>
+      <TfrxMemoView Name="Memo1" Left="139" Top="3,10235" Width="124,28355" Height="16,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaBottom" Text="[FDQuery1.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxBarCodeView Name="BarCode3" Left="291,22047" Top="26,57483" Width="109" Height="41,01577" BarType="bcCode93" CalcCheckSum="True" Expression="&#60;FDQuery1.&#34;PRDC_COD_BARRAS&#34;&#62;" Frame.Width="0,5" Rotation="0" Text="12345678" WideBarRatio="2" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="1"/>
+      <TfrxMemoView Name="Memo2" Left="273" Top="2,10235" Width="134,28355" Height="17,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaBottom" Text="[FDQuery1.&#34;PRD_DESCRICAO&#34;]"/>
+    </TfrxReportTitle>
+  </TfrxReportPage>
+</TfrxReport>

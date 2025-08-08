@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="6.5" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;var i: integer;&#13;&#10;pedido: string;&#13;&#10;mpedido: string;                                   &#13;&#10;begin&#13;&#10;pedido := '';&#13;&#10;for i:= 0 to checklistBox1.Items.Count - 1 do&#13;&#10;begin  &#13;&#10;  if CheckListBox1.Checked[i] then                                                                  &#13;&#10;  if pedido = '' then &#13;&#10;  pedido := ' and ( PDCI_PEDIDO_COMPRA = ''' + (Copy(checklistBox1.Items[i],1,6)) +  ''' '&#13;&#10;  else&#13;&#10;  pedido := pedido + ' or (PDCI_PEDIDO_COMPRA = ''' + (Copy(checklistBox1.Items[i],1,6)) +  ''') ';&#13;&#10;end;&#13;&#10;pedido := pedido + ' ) ';&#13;&#10;&#13;&#10;//ALIMENTANDO MEMO PEDIDOS&#13;&#10;mpedido := '';&#13;&#10;for i:= 0 to checklistBox1.Items.Count - 1 do&#13;&#10;begin  &#13;&#10;  if CheckListBox1.Checked[i] then                                                                  &#13;&#10;  if mpedido = '' then &#13;&#10;  mpedido := (Copy(checklistBox1.Items[i],1,6))+' '          &#13;&#10;  else&#13;&#10;  mpedido := mpedido +(Copy(checklistBox1.Items[i],1,6))+ ' ';&#13;&#10;end;&#13;&#10;mpedido := mpedido;    &#13;&#10;&#13;&#10;mPEDIDOS.Text := 'PEDIDOS:' + mpedido;    &#13;&#10;&#13;&#10;//showmessage(cidade);&#13;&#10;  &#13;&#10;FDQuery1.Close;&#13;&#10;FDquery1.SQL.add(pedido + 'ORDER BY PDCI_PRODUTO');&#13;&#10;FDQuery1.ParamByName('datainicial').value := DateEdit1.date;&#13;&#10;FDQuery1.ParamByName('datafinal').value := DateEdit2.date;&#13;&#10;//showmessage(FDquery1.SQL.text);&#13;&#10;  &#13;&#10;FDQuery1.open;&#13;&#10;&#13;&#10;      &#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure DialogPage1OnShow(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;DateEdit1.date := now;        &#13;&#10;DateEdit2.date := now;          &#13;&#10;end;&#13;&#10;&#13;&#10;procedure Button1OnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;FDQuery3.Close;&#13;&#10;FDQuery3.ParamByName('datainicial').value := DateEdit1.date;&#13;&#10;FDQuery3.ParamByName('datafinal').value := DateEdit2.date;&#13;&#10;FDQuery3.open;&#13;&#10;&#13;&#10;FdQuery3.First;&#13;&#10;checklistBox1.Items.Clear;&#13;&#10;  &#13;&#10;while not fdquery3.eof do&#13;&#10;begin&#13;&#10;checklistBox1.Items.Add(&#60;FDQuery3.&#34;PDC_ID&#34;&#62;);&#13;&#10;fdquery3.Next;                          &#13;&#10;end;          &#13;&#10;  &#13;&#10;end;&#13;&#10;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+    <item DataSet="FDQuery3" DataSetName="FDQuery3"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'RELATRIOS GO UP SISTEMAS'"/>
+    <item Name="NomeFantasia" Value="'RELATRIOS GO UP SISTEMAS'"/>
+    <item Name="CNPJ" Value="'00.429.046/0001-20'"/>
+    <item Name="IE" Value="'4399184870013'"/>
+    <item Name="Endereco" Value="'AV MARIA DE LOURDES ESTEVES'"/>
+    <item Name="Numero" Value="'1220'"/>
+    <item Name="Bairro" Value="'UNIÃO'"/>
+    <item Name="CEP" Value="'36888-045'"/>
+    <item Name="Cidade" Value="'MURIAE'"/>
+    <item Name="Uf" Value="'MG'"/>
+    <item Name="Telefone" Value="'3237224070'"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'YLAGAM@YLAGAM.COM.BR'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'1'"/>
+    <item Name="NomeUsuarioLogado" Value="'MIQUEIAS'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'0'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="PDCI_SEQUENCIA=PDCI_SEQUENCIA&#13;&#10;PDCI_PRODUTO=PDCI_PRODUTO&#13;&#10;PDCI_DESCRICAO=PDCI_DESCRICAO&#13;&#10;PDCI_QUANTIDADE=PDCI_QUANTIDADE&#13;&#10;SEQUENCIA=SEQUENCIA" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="SELECT &#13;&#10;PDCI.PDCI_SEQUENCIA,&#13;&#10;PDCI.PDCI_PRODUTO, &#13;&#10;PDCI.PDCI_DESCRICAO, &#13;&#10;PDCI.PDCI_QUANTIDADE,&#13;&#10;ROW_NUMBER() OVER(PARTITION BY PDCI_PRODUTO) AS SEQUENCIA&#13;&#10;FROM TB_PEDIDO_COMPRA_ITEM PDCI&#13;&#10;INNER JOIN TB_PEDIDO_COMPRA PDC ON (PDC.PDC_EMPRESA = PDCI.PDCI_EMPRESA) AND (PDC.PDC_ID = PDCI.PDCI_PEDIDO_COMPRA) &#13;&#10;WHERE PDCI.PDCI_EMPRESA = :EMPRESA AND &#13;&#10;PDC.PDC_DT_EMISSAO BETWEEN :DATAINICIAL AND :DATAFINAL" SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="100" Top="92">
+      <Parameters>
+        <item Name="EMPRESA" DataType="ftInteger" Expression="&#60;CodigoEmpresa&#62;"/>
+        <item Name="DATAINICIAL" DataType="ftDate"/>
+        <item Name="DATAFINAL" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+    <TfrxFDQuery Name="FDQuery3" UserName="FDQuery3" CloseDataSource="True" FieldAliases.Text="PDC_ID=PDC_ID" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="SELECT&#13;&#10;LPAD(PDC_ID, 6, '0') ||' - '|| FORN.PES_RSOCIAL_NOME ||' - R$ '|| PDC.PDC_VALOR_PEDIDO AS PDC_ID&#13;&#10;FROM TB_PEDIDO_COMPRA PDC&#13;&#10;LEFT OUTER JOIN TB_PESSOA FORN ON FORN.PES_ID = PDC.PDC_FORNECEDOR&#13;&#10;WHERE PDC.PDC_EMPRESA = :EMPRESA AND&#13;&#10;PDC.PDC_DT_EMISSAO BETWEEN :DATAINICIAL AND :DATAFINAL&#13;&#10;ORDER BY PDC.PDC_ID                                          " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="176" Top="92">
+      <Parameters>
+        <item Name="EMPRESA" DataType="ftInteger" Expression="&#60;CodigoEmpresa&#62;"/>
+        <item Name="DATAINICIAL" DataType="ftDate"/>
+        <item Name="DATAFINAL" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+  </TfrxDataPage>
+  <TfrxDialogPage Name="DialogPage1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Tahoma" Font.Style="0" DoubleBuffered="False" Height="491" ClientHeight="452" Left="452" Top="108" Width="501" Scaled="True" ClientWidth="485" OnShow="DialogPage1OnShow">
+    <TfrxBevelControl Name="Bevel2" Left="0" Top="0" Width="478" Height="454" ShowHint="True"/>
+    <TfrxLabelControl Name="Label1" Left="8" Top="4" Width="472" Height="33" Font.Charset="1" Font.Color="0" Font.Height="-24" Font.Name="Tahoma" Font.Style="1" ParentFont="False" ShowHint="True" Alignment="taCenter" AutoSize="False" Caption="Romaneio Pedidos de Compra" Color="-16777201" OnClick="Label1OnClick"/>
+    <TfrxBevelControl Name="Bevel1" Left="4" Top="68" Width="376" Height="4" ShowHint="True"/>
+    <TfrxButtonControl Name="Ok" Left="396" Top="416" Width="75" Height="25" ShowHint="True" Caption="Ok" ModalResult="1" OnClick="OkOnClick"/>
+    <TfrxLabelControl Name="Label3" Left="36" Top="84" Width="53" Height="13" ShowHint="True" Caption="Data Inicial" Color="-16777201" OnClick="Label3OnClick"/>
+    <TfrxLabelControl Name="Label4" Left="256" Top="84" Width="48" Height="13" ShowHint="True" Caption="Data Final" Color="-16777201" OnClick="Label3OnClick"/>
+    <TfrxDateEditControl Name="DateEdit1" Left="96" Top="80" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="43344" Time="0,834236180598964" WeekNumbers="False"/>
+    <TfrxDateEditControl Name="DateEdit2" Left="312" Top="80" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="44104" Time="0,834236180598964" WeekNumbers="False"/>
+    <TfrxButtonControl Name="Button1" Left="332" Top="108" Width="127" Height="25" ShowHint="True" Caption="Filtrar Pedidos" OnClick="Button1OnClick"/>
+    <TfrxCheckListBoxControl Name="checklistBox1" Left="24" Top="140" Width="441" Height="269" ShowHint="True" Color="-16777211" Items.Text=""/>
+  </TfrxDialogPage>
+  <TfrxReportPage Name="Page1" PaperWidth="210" PaperHeight="297" PaperSize="256" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="8" Height="94,70872" Left="0" Top="18,89765" Width="718,1107" Child="Child1">
+      <TfrxMemoView Name="mPEDIDOS" AllowVectorExport="True" Left="5,33859" Top="68,03154" Width="714,33117" Height="18,89765" OnBeforePrint="mPEDIDOSOnBeforePrint" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Pedidos:"/>
+      <TfrxMemoView Name="Memo6" AllowVectorExport="True" Left="3,77953" Top="23,89765" Width="1079,81125795" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Relatório Vendas por Vendedor"/>
+      <TfrxMemoView Name="RazaoSocial" AllowVectorExport="True" Left="4,77953" Top="11,33859" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[RazaoSocial]"/>
+      <TfrxMemoView Name="CNPJ" AllowVectorExport="True" Left="4,77953" Top="0" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[CNPJ]"/>
+      <TfrxMemoView Name="Memo36" AllowVectorExport="True" Left="4,77953" Top="45,91342" Width="796,34650795" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Período: [DateEdit1.date] e [DateEdit2.date]">
+        <Formats>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo4" AllowVectorExport="True" Left="515,3624" Top="3" Width="105,82684" Height="15,11812" DisplayFormat.FormatStr="dd/mm/yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Data: [(&#60;Date&#62;)]"/>
+      <TfrxMemoView Name="Memo2" AllowVectorExport="True" Left="632,18151" Top="3" Width="83,14966" Height="15,11812" DisplayFormat.FormatStr="hh:mm:ss" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Hora: [(&#60;Time&#62;)]"/>
+    </TfrxReportTitle>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="15" Height="30,23624" Left="0" Top="204,09462" Width="718,1107" Child="Child2" Condition="FDQuery1.&#34;PDCI_PRODUTO&#34;">
+      <TfrxMemoView Name="FDQuery1TIPO" AllowVectorExport="True" Left="132,62214" Top="3,77953" Width="347,71676" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;PDCI_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo1" AllowVectorExport="True" Left="3,77953" Top="3,77953" Width="120,94496" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.ThousandSeparator="." DisplayFormat.FormatStr="%g" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Produto: [FDQuery1.&#34;PDCI_PRODUTO&#34;]"/>
+    </TfrxGroupHeader>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="26,45671" Left="0" Top="287,24428" Width="718,1107" Columns="7" ColumnWidth="102,047244094488" ColumnGap="3,77952755905512" DataSet="FDQuery1" DataSetName="FDQuery1" RowCount="0">
+      <TfrxMemoView Name="Memo25" AllowVectorExport="True" Left="2,77953" Top="0" Width="26,45671" Height="18,89765" DataField="SEQUENCIA" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" Fill.BackColor="12632256" ParentFont="False" VAlign="vaCenter" Text="[FDQuery1.&#34;SEQUENCIA&#34;]"/>
+      <TfrxMemoView Name="Memo26" AllowVectorExport="True" Left="33,01577" Top="0" Width="64,25201" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="[FDQuery1.&#34;PDCI_QUANTIDADE&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="22,67718" Left="0" Top="427,08689" Width="718,1107">
+      <TfrxSysMemoView Name="SysMemo1" AllowVectorExport="True" Left="7,55906" Top="0" Width="68,03154" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[DATE]"/>
+      <TfrxSysMemoView Name="SysMemo2" AllowVectorExport="True" Left="83,14966" Top="0" Width="68,03154" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[TIME]"/>
+      <TfrxSysMemoView Name="SysMemo3" Align="baRight" AllowVectorExport="True" Left="623,62245" Top="0" Width="94,48825" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[PAGE#] de [TOTALPAGES#]"/>
+    </TfrxPageFooter>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="30,23624" Left="0" Top="336,37817" Width="718,1107">
+      <TfrxMemoView Name="Memo9" AllowVectorExport="True" Left="7,55906" Top="3,77953" Width="185,19697" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-15" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="PEÇAS:[MAX(&#60;FDQuery1.&#34;SEQUENCIA&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo17" AllowVectorExport="True" Left="459,11843" Top="4" Width="120,94496" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.FormatStr="%g" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-15" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="TOTAL ITENS:"/>
+      <TfrxMemoView Name="Memo19" AllowVectorExport="True" Left="587,38621" Top="3,77953" Width="124,72449" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.FormatStr="%g" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-15" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[SUM(&#60;FDQuery1.&#34;PDCI_QUANTIDADE&#34;&#62;,MasterData1)]"/>
+    </TfrxGroupFooter>
+    <TfrxChild Name="Child1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="7,55906" Left="0" Top="136,06308" Width="718,1107" ToNRows="0" ToNRowsMode="rmCount"/>
+    <TfrxChild Name="Child2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="7,55906" Left="0" Top="257,00804" Width="718,1107" ToNRows="0" ToNRowsMode="rmCount"/>
+  </TfrxReportPage>
+</TfrxReport>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="44221,6822328588" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;procedure Header1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if (&#60;vResumo&#62; = 1) then&#13;&#10;    ReportSummary1.Visible := False&#13;&#10;  else&#13;&#10;    ReportSummary1.Visible := True;                 &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstRel_Cx_Analitico_Forma_Pgto" DataSetName="frxDBDatasetCxAnaliticoFormaPgto"/>
+    <item DataSet="frxdbdtstRel_Cx_Analitico" DataSetName="frxDBDatasetCxAnalitico"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+    <item Name="vResumo"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelatorioFechamentoCxAnalitico" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89765" Left="0" Top="192,75603" Width="755,906" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstRel_Cx_Analitico" DataSetName="frxDBDatasetCxAnalitico" RowCount="0">
+      <TfrxMemoView Name="Memo29" Align="baClient" Left="0" Top="0" Width="755,906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="4" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="755,906" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo20" Left="3,77953" Top="1,66140999999999" Width="68,03154" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetCxAnalitico.&#34;RIT_DT_ACAO&#34;]"/>
+      <TfrxMemoView Name="Memo21" Left="75,5906" Top="1,66140999999999" Width="346,58272354" Height="15,11811024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[&#60;frxDBDatasetCxAnalitico.&#34;REC_CLIENTE&#34;&#62;] - [&#60;frxDBDatasetCxAnalitico.&#34;CLI_RSOCIAL_NOME&#34;&#62;]"/>
+      <TfrxMemoView Name="Memo23" Left="462,63018" Top="1,66140999999999" Width="75,5906" Height="15,11811024" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetCxAnalitico.&#34;RIT_VALOR&#34;]"/>
+      <TfrxMemoView Name="Memo25" Left="629,16574" Top="1,66140999999999" Width="120,94496" Height="15,11811024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[&#60;frxDBDatasetCxAnalitico.&#34;EST_SIGLA&#34;&#62;] - [&#60;frxDBDatasetCxAnalitico.&#34;CID_NOME&#34;&#62;]"/>
+      <TfrxMemoView Name="frxDBDatasetRESUMO_VENDASVDR_RSOCIAL_NOME" Left="542,1342" Top="1,66140999999999" Width="83,14966" Height="15,11812" DataField="VDR_FANTASIA_APELIDO" DataSet="frxdbdtstRel_Cx_Analitico" DataSetName="frxDBDatasetCxAnalitico" Text="[frxDBDatasetCxAnalitico.&#34;VDR_FANTASIA_APELIDO&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="19,89765" Left="0" Top="472,44125" Width="755,906">
+      <TfrxMemoView Name="Memo4" Left="0" Top="1" Width="0" Height="22,67718" AutoWidth="True" Text="[Date] [Time]"/>
+      <TfrxMemoView Name="Memo5" Align="baRight" Left="680,3154" Top="1" Width="75,5906" Height="15,11812" HAlign="haRight" Text="Página [Page#]"/>
+    </TfrxPageFooter>
+    <TfrxHeader Name="Header1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="105,82684" Left="0" Top="18,89765" Width="755,906" OnBeforePrint="Header1OnBeforePrint">
+      <TfrxMemoView Name="Memo1" Align="baWidth" Left="0" Top="84,82684" Width="755,906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo12" Left="3,77953" Top="2,77953" Width="374,17347" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vTituloRelatorio]"/>
+      <TfrxMemoView Name="Memo13" Left="3,77953" Top="37,01577" Width="374,17347" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordWrap="False" Text="[vDescFiltros]"/>
+      <TfrxMemoView Name="Memo14" Left="3,77953" Top="67,03154" Width="60,47248" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: "/>
+      <TfrxMemoView Name="Memo15" Left="155,74026" Top="67,03158394" Width="37,7953" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: "/>
+      <TfrxMemoView Name="Memo16" Left="68,81107" Top="67,03158394" Width="79,37013" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Date]"/>
+      <TfrxMemoView Name="Memo17" Left="196,53556" Top="67,03154" Width="94,48825" Height="15,11811024" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Time]"/>
+      <TfrxMemoView Name="Memo2" Left="3,77953" Top="86,60637" Width="68,03154" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Dt Recebido"/>
+      <TfrxMemoView Name="Memo6" Left="75,5906" Top="86,60637" Width="346,58270157" Height="15,11811024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Cliente"/>
+      <TfrxMemoView Name="Memo8" Left="462,63018" Top="86,60637" Width="75,5906" Height="15,11811024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Vlr Rcbo"/>
+      <TfrxMemoView Name="Memo19" Left="629,16574" Top="86,60637" Width="120,94496" Height="15,11811024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Estado / Cidade"/>
+      <TfrxMemoView Name="Memo9" Left="542,1342" Top="86,60637" Width="83,14966" Height="15,11811024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Vendedor"/>
+    </TfrxHeader>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="147,40167" Width="755,906" Condition="frxDBDatasetCxAnalitico.&#34;RIT_ESPECIE_MOEDA&#34;">
+      <TfrxMemoView Name="frxDBDatasetCxAnaliticoRIT_ESPECIE_MOEDA" Left="89,04731" Top="2" Width="113,3859" Height="18,89765" DataField="RIT_ESPECIE_MOEDA" DataSet="frxdbdtstRel_Cx_Analitico" DataSetName="frxDBDatasetCxAnalitico" Font.Charset="1" Font.Color="16711680" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[frxDBDatasetCxAnalitico.&#34;RIT_ESPECIE_MOEDA&#34;]"/>
+      <TfrxMemoView Name="Memo26" Left="3,77953" Top="2" Width="83,14966" Height="18,89765" Font.Charset="1" Font.Color="16711680" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Forma Pgto:"/>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="234,33086" Width="755,906">
+      <TfrxMemoView Name="Memo30" Align="baClient" Left="0" Top="0" Width="755,906" Height="22,67718" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBDatasetCxAnaliticoRIT_VALOR" Left="462,63018" Top="3,77952999999999" Width="79,37013" Height="15,11811024" DataSet="frxdbdtstRel_Cx_Analitico" DataSetName="frxDBDatasetCxAnalitico" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="16711680" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDatasetCxAnalitico.&#34;RIT_VALOR&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo27" Left="350,07885" Top="3,77952999999999" Width="113,3859" Height="15,11811024" Font.Charset="1" Font.Color="16711680" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Total da Forma Pgto:"/>
+    </TfrxGroupFooter>
+    <TfrxReportSummary Name="ReportSummary1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="131,67718" Left="0" Top="317,48052" Width="755,906">
+      <TfrxMemoView Name="frxDBDatasetCxAnaliticoRIT_VALOR1" Left="462,63018" Top="3,77953000000002" Width="79,37007874" Height="15,11811024" DataSet="frxdbdtstRel_Cx_Analitico" DataSetName="frxDBDatasetCxAnalitico" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="16711680" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDatasetCxAnalitico.&#34;RIT_VALOR&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo28" Left="350,07885" Top="3,77953000000002" Width="113,3859" Height="15,11811024" Font.Charset="1" Font.Color="16711680" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Total do Período:"/>
+      <TfrxSubreport Name="Subreport1" Align="baWidth" Left="0" Top="19,51948" Width="755,906" Height="106,89765" Page="Page2"/>
+      <TfrxMemoView Name="Memo7" Left="0" Top="0,519479999999987" Width="315,968503937008" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="8" ParentFont="False" Text="Resumo de Recebimento:"/>
+    </TfrxReportSummary>
+  </TfrxReportPage>
+  <TfrxReportPage Name="Page2" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="19,66141" Left="0" Top="18,89765" Width="755,906" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstRel_Cx_Analitico_Forma_Pgto" DataSetName="frxDBDatasetCxAnaliticoFormaPgto" RowCount="0">
+      <TfrxMemoView Name="Memo3" Left="0" Top="0" Width="315,96853567" Height="19,66141" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="11" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBDatasetCxAnaliticoFormaPgtoRIT_ESPECIE_MOEDA" Align="baLeft" Left="0" Top="0,763760000000001" Width="197,28355" Height="18,89765" DataField="RIT_ESPECIE_MOEDA" DataSet="frxdbdtstRel_Cx_Analitico_Forma_Pgto" DataSetName="frxDBDatasetCxAnaliticoFormaPgto" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[frxDBDatasetCxAnaliticoFormaPgto.&#34;RIT_ESPECIE_MOEDA&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetCxAnaliticoFormaPgtoRIT_VALOR" Align="baBottom" Left="199,90545567" Top="0,76376" Width="117,16543" Height="18,89765" DataSet="frxdbdtstRel_Cx_Analitico_Forma_Pgto" DataSetName="frxDBDatasetCxAnaliticoFormaPgto" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetCxAnaliticoFormaPgto.&#34;RIT_VALOR&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

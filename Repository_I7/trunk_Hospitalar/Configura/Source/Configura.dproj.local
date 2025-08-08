@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2017/09/11 14:11:43.000.413,E:\Repositorio\trunk\Configura\Source\Unit1.dfm=E:\Repositorio\trunk\Configura\Source\View\Cad\UManRelGerencial.dfm</Transaction>
+    <Transaction>2017/09/11 15:04:31.000.910,E:\Repositorio\trunk\Configura\Source\View\Cad\UManRelGerencial.dfm=E:\Repositorio\trunk\Configura\Source\View\Cad\UManECFRelGerencial.dfm</Transaction>
+    <Transaction>2018/04/04 15:05:05.000.454,E:\Repositorio\trunk\Configura\Source\View\Cad\UCadAliquotas.dfm=E:\Repositorio\trunk\Configura\Source\Unit1.dfm</Transaction>
+  </Transactions>
+</BorlandProject>

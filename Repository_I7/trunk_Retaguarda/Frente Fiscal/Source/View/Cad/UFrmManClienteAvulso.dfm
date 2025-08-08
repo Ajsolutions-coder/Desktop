@@ -1,0 +1,439 @@
+inherited frmManClienteAvulso: TfrmManClienteAvulso
+  Caption = 'Manuten'#231#227'o de Identifica'#231#227'o do Cliente'
+  ClientHeight = 406
+  ClientWidth = 624
+  OnKeyPress = FormKeyPress
+  ExplicitWidth = 630
+  ExplicitHeight = 435
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited pnlControles: TPanel
+    Top = 351
+    Width = 624
+    Height = 55
+    ExplicitTop = 351
+    ExplicitWidth = 624
+    ExplicitHeight = 55
+    object lbl2: TLabel [0]
+      Left = 11
+      Top = 19
+      Width = 144
+      Height = 16
+      Caption = '[Ctrl+F12]: Menu Fiscal'
+      Color = clBtnFace
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Arial'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      Transparent = True
+    end
+    object lbl3: TLabel [1]
+      Left = 81
+      Top = 15
+      Width = 4
+      Height = 16
+      Anchors = [akTop, akRight]
+      Color = clBtnFace
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Arial'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      Transparent = True
+    end
+    inherited btnFechar: TBitBtn
+      Left = 503
+      Top = 74
+      Height = 36
+      Enabled = False
+      Visible = False
+      ExplicitLeft = 497
+      ExplicitTop = 59
+      ExplicitHeight = 36
+    end
+    inherited btnConfirmar: TBitBtn
+      Top = 2
+      Height = 51
+      Align = alRight
+      ExplicitLeft = 389
+      ExplicitTop = 4
+      ExplicitHeight = 36
+    end
+    inherited btnCancelar: TBitBtn
+      Left = 378
+      Top = 2
+      Height = 51
+      Align = alRight
+      ExplicitLeft = 374
+      ExplicitTop = 5
+      ExplicitHeight = 36
+    end
+  end
+  inherited pnlDados: TPanel
+    Width = 624
+    Height = 351
+    ExplicitWidth = 624
+    ExplicitHeight = 360
+    inherited pgcManutencao: TPageControl
+      Width = 620
+      Height = 347
+      ExplicitWidth = 620
+      ExplicitHeight = 356
+      inherited tsDadosPrincipais: TTabSheet
+        ExplicitLeft = 4
+        ExplicitTop = 24
+        ExplicitWidth = 612
+        ExplicitHeight = 328
+        inherited pnlDadosPrincipais: TPanel
+          Width = 612
+          Height = 319
+          ExplicitWidth = 612
+          ExplicitHeight = 328
+          object lbl25: TLabel
+            Left = 16
+            Top = 25
+            Width = 239
+            Height = 18
+            Caption = 'Raz'#227'o Social - [F4 - Procurar Cliente]'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl23: TLabel
+            Left = 14
+            Top = 83
+            Width = 74
+            Height = 18
+            Caption = 'CNPJ / CPF'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl24: TLabel
+            Left = 308
+            Top = 81
+            Width = 152
+            Height = 18
+            Caption = 'Inscri'#231#227'o Estadual / RG'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl26: TLabel
+            Left = 16
+            Top = 141
+            Width = 60
+            Height = 18
+            Caption = 'Endere'#231'o'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl27: TLabel
+            Left = 511
+            Top = 143
+            Width = 52
+            Height = 18
+            Caption = 'N'#250'mero'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl28: TLabel
+            Left = 16
+            Top = 199
+            Width = 37
+            Height = 18
+            Caption = 'Bairro'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl29: TLabel
+            Left = 16
+            Top = 257
+            Width = 43
+            Height = 18
+            Caption = 'Cidade'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl30: TLabel
+            Left = 376
+            Top = 257
+            Width = 18
+            Height = 18
+            Caption = 'UF'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl31: TLabel
+            Left = 448
+            Top = 257
+            Width = 25
+            Height = 18
+            Caption = 'CEP'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl1: TLabel
+            Left = 430
+            Top = 201
+            Width = 57
+            Height = 18
+            Caption = 'Telefone'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object edtNome: TcxTextEdit
+            Left = 16
+            Top = 46
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Properties.MaxLength = 48
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 0
+            Width = 578
+          end
+          object edtCNPJCPF: TcxTextEdit
+            Left = 16
+            Top = 104
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Properties.MaxLength = 14
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 1
+            Width = 286
+          end
+          object edtIERG: TcxTextEdit
+            Left = 308
+            Top = 104
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Properties.MaxLength = 18
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 2
+            Width = 286
+          end
+          object edtEndereco: TcxTextEdit
+            Left = 16
+            Top = 162
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Properties.MaxLength = 48
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 3
+            Width = 489
+          end
+          object edtNumero: TcxTextEdit
+            Left = 511
+            Top = 162
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 4
+            Width = 83
+          end
+          object edtTelefone: TcxTextEdit
+            Left = 430
+            Top = 220
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Properties.MaxLength = 11
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 6
+            Width = 164
+          end
+          object edtBairro: TcxTextEdit
+            Left = 16
+            Top = 220
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Properties.MaxLength = 22
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 5
+            Width = 408
+          end
+          object edtCidade: TcxTextEdit
+            Left = 16
+            Top = 278
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Properties.MaxLength = 22
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 7
+            Width = 354
+          end
+          object edtUF: TcxTextEdit
+            Left = 376
+            Top = 279
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Properties.MaxLength = 2
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 8
+            Width = 66
+          end
+          object edtCEP: TcxTextEdit
+            Left = 448
+            Top = 278
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.CharCase = ecUpperCase
+            Properties.HideSelection = False
+            Properties.MaxLength = 8
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 9
+            Width = 146
+          end
+        end
+      end
+    end
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 296
+    Top = 448
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Top = 440
+  end
+  inherited cxstylrpstryCores: TcxStyleRepository
+    Left = 192
+    Top = 440
+    PixelsPerInch = 96
+  end
+  object ACBrEnterTab1: TACBrEnterTab
+    EnterAsTab = True
+    Left = 240
+    Top = 360
+  end
+end

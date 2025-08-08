@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.4.6" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Copies="5" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="procedure frxReport1OnStartReport(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;                                 &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;  &#13;&#10;end." OnStartReport="frxReport1OnStartReport">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+  </Datasets>
+  <Variables>
+    <item Name="RazaoSocial"/>
+    <item Name="NomeFantasia"/>
+    <item Name="CNPJ"/>
+    <item Name="IE"/>
+    <item Name="Endereco"/>
+    <item Name="Numero"/>
+    <item Name="Bairro"/>
+    <item Name="CEP"/>
+    <item Name="Cidade"/>
+    <item Name="Uf"/>
+    <item Name="Telefone"/>
+    <item Name="Fax"/>
+    <item Name="EMail"/>
+    <item Name="CodigoEmpresa"/>
+    <item Name="ID"/>
+    <item Name="ID2"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="select&#13;&#10;   tb_pedido_venda_item.*, tb_pedido_venda.*, tb_produto.*, tb_setor.*, tb_mesa.*, v.pes_rsocial_nome as NOME_VENDEDOR,&#13;&#10;  c.pes_rsocial_nome as NOME_CLIENTE&#13;&#10;     &#13;&#10;from tb_pedido_venda_item&#13;&#10;   inner join tb_pedido_venda on (tb_pedido_venda.pev_id = tb_pedido_venda_item.pevi_pedido_venda)&#13;&#10;   left outer join tb_pessoa v on (tb_pedido_venda_item.pevi_vendedor = v.pes_id)&#13;&#10;   left outer join tb_pessoa c on (tb_pedido_venda.pev_cliente = c.pes_id)&#13;&#10;   left outer join tb_produto on (tb_pedido_venda_item.pevi_produto = tb_produto.prd_id)&#13;&#10;   left outer join tb_setor on (tb_produto.prd_setor = tb_setor.set_id)&#13;&#10;   left outer join tb_mesa on (tb_mesa.msa_id = tb_pedido_venda.pev_mesa)&#13;&#10;     &#13;&#10;where&#13;&#10;      (tb_pedido_venda_item.pevi_empresa = :empresa)&#13;&#10;   and                &#13;&#10;      (tb_pedido_venda_item.pevi_pedido_venda = :pedido)&#13;&#10;   and &#13;&#10;      (tb_pedido_venda_item.pevi_sequencia = :seq)                                            " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" PropData="05704C65667402640470546F70025C0A506172616D657465727301010649204E616D653D22656D7072657361222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B436F6469676F456D7072657361262336323B220001063D204E616D653D2270656469646F222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B4944262336323B220001063B204E616D653D22736571222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B494432262336323B220000"/>
+  </TfrxDataPage>
+  <TfrxReportPage Name="Page1" PaperWidth="80" PaperHeight="50" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="0" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="" OnBeforePrint="Page1OnBeforePrint">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="154,96063236" Left="0" Top="18,89765" Width="302,3624" OnAfterPrint="MasterData1OnAfterPrint" ColumnWidth="0" ColumnGap="0" DataSet="FDQuery1" DataSetName="FDQuery1" RowCount="0" StartNewPage="True">
+      <TfrxMemoView Name="Memo5" Left="61,47248" Top="132,60637" Width="238,11039" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[FDQuery1.&#34;PEVI_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo8" Left="152,31509" Top="56,47248" Width="60,47248" Height="18,89765" DataSetName="FDQuery2" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;PEVI_PEDIDO_VENDA&#34;]"/>
+      <TfrxMemoView Name="Memo9" Left="107,3859" Top="56,25201" Width="41,57483" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Pedido:"/>
+      <TfrxMemoView Name="FDQuery1SET_DESCRICAO" Left="52,91342" Top="0" Width="249,44898" Height="23,81102362" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="16777215" ParentFont="False" Text="[FDQuery1.&#34;SET_DESCRICAO&#34;]"/>
+      <TfrxLineView Name="Line1" Left="0" Top="24,7953" Width="298,58287" Height="0" Color="0" Frame.Typ="4"/>
+      <TfrxMemoView Name="FDQuery1PEV_MESA" Left="52,91342" Top="30,23624" Width="245,66945" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-16" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[FDQuery1.&#34;MSA_CODIGO&#34;]"/>
+      <TfrxMemoView Name="Memo2" Left="0" Top="30,23624" Width="52,91342" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-16" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Mesa:"/>
+      <TfrxMemoView Name="Memo3" Left="0" Top="56,03154" Width="52,91342" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Comanda:"/>
+      <TfrxMemoView Name="FDQuery1PEV_COMANDA" Left="55,47248" Top="55,81107" Width="49,13389" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[FDQuery1.&#34;PEV_COMANDA&#34;]"/>
+      <TfrxMemoView Name="FDQuery1PEVI_DT_LANCAMENTO" Left="252,11039" Top="56,03154" Width="45,35436" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.FormatStr="hh:mm" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;PEVI_DT_LANCAMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo4" Left="219,21274" Top="56,03154" Width="30,23624" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Hora:"/>
+      <TfrxMemoView Name="FDQuery1PEVI_VENDEDOR" Left="55,69295" Top="82,48825" Width="241,88992" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[FDQuery1.&#34;PEVI_VENDEDOR&#34;] - [FDQuery1.&#34;NOME_VENDEDOR&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo6" Left="0" Top="82,48825" Width="52,91342" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Vendedor:"/>
+      <TfrxLineView Name="Line2" Left="0" Top="105,16543" Width="298,58287" Height="0" Color="0" Frame.Typ="4"/>
+      <TfrxMemoView Name="Memo1" Left="0" Top="108,72449" Width="52,91342" Height="15,11812" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="QTDE"/>
+      <TfrxMemoView Name="Memo10" Left="60,47248" Top="108,72449" Width="234,33086" Height="15,11812" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="DESCRICAO DO PRODUTO"/>
+      <TfrxLineView Name="Line3" Left="0" Top="131,06308" Width="298,58287" Height="0" Color="0" Frame.Typ="4"/>
+      <TfrxMemoView Name="FDQuery1PEVI_QUANTIDADE" Left="0" Top="133,06308" Width="52,91342" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="[FDQuery1.&#34;PEVI_QUANTIDADE&#34;]"/>
+      <TfrxMemoView Name="Memo7" Left="0" Top="0" Width="52,91342" Height="24,56692913" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="16777215" ParentFont="False" Text="Setor:"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

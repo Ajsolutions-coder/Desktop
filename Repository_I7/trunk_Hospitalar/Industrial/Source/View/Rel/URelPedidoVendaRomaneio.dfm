@@ -1,0 +1,129 @@
+inherited frmRelPedidoVendaRomaneio: TfrmRelPedidoVendaRomaneio
+  Caption = 'Imprimir Romaneio'
+  ClientHeight = 178
+  ClientWidth = 295
+  ExplicitWidth = 301
+  ExplicitHeight = 207
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited pnlControles: TPanel
+    Top = 132
+    Width = 295
+    inherited btnCancelar: TBitBtn
+      Left = 34
+    end
+    inherited btnConfirmar: TBitBtn
+      Left = 162
+      OnClick = btnConfirmarClick
+    end
+  end
+  inherited pnlDados: TPanel
+    Width = 295
+    Height = 132
+    inherited pgcManutencao: TPageControl
+      Width = 291
+      Height = 128
+      inherited tsFiltros: TTabSheet
+        ExplicitLeft = 4
+        ExplicitTop = 24
+        ExplicitWidth = 620
+        ExplicitHeight = 345
+        inherited pnlFiltros: TPanel
+          Width = 283
+          Height = 100
+          object grpCodigoPedido: TGroupBox
+            AlignWithMargins = True
+            Left = 5
+            Top = 5
+            Width = 273
+            Height = 90
+            Align = alClient
+            Caption = '| Intervalo de pedidos a serem Impressos |'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 0
+            ExplicitWidth = 269
+            ExplicitHeight = 86
+            object lbl1: TLabel
+              Left = 35
+              Top = 29
+              Width = 17
+              Height = 13
+              Caption = 'De:'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl2: TLabel
+              Left = 141
+              Top = 29
+              Width = 20
+              Height = 13
+              Caption = 'at'#233':'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object edtCodigoInicio: TcxTextEdit
+              Left = 35
+              Top = 45
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.CharCase = ecUpperCase
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.IsFontAssigned = True
+              TabOrder = 0
+              Width = 97
+            end
+            object edtCodigoFinal: TcxTextEdit
+              Left = 141
+              Top = 45
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.CharCase = ecUpperCase
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.IsFontAssigned = True
+              TabOrder = 1
+              Width = 97
+            end
+          end
+        end
+      end
+      inherited tsConfRDPrint: TTabSheet
+        ExplicitLeft = 4
+        ExplicitTop = 24
+        ExplicitWidth = 620
+        ExplicitHeight = 345
+        inherited pnlConfRDPrint: TPanel
+          Width = 283
+          Height = 100
+        end
+      end
+    end
+  end
+  inherited cxstylrpstryCores: TcxStyleRepository
+    PixelsPerInch = 96
+  end
+  inherited RDprint: TRDprint
+    Left = 552
+    Top = 288
+  end
+end

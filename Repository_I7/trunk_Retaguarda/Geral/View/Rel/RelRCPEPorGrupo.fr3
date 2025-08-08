@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="CutePDF Writer" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="43381,6256940856" ReportOptions.Description.Text="" ReportOptions.LastChange="43391,434817037" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10; if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;&#13;&#10; &#13;&#10;     &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO"/>
+  </Datasets>
+  <Variables>
+    <item Name=" New Category1"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelRCPEPorGrupo" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="" OnBeforePrint="RelRCPEPorGrupoOnBeforePrint">
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89765" Left="0" Top="347,71676" Width="718,1107">
+      <TfrxMemoView Name="Memo4" Left="0" Top="1" Width="680,3154" Height="15,11811024" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[Date] [Time]"/>
+      <TfrxMemoView Name="Memo5" Align="baRight" Left="642,5201" Top="1" Width="75,5906" Height="15,11811024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Página [Page#]"/>
+    </TfrxPageFooter>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="102,04731" Left="0" Top="18,89765" Width="718,1107">
+      <TfrxMemoView Name="Memo1" Align="baBottom" Left="-4" Top="83,14966" Width="1046,92981" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo12" Left="1,55906" Top="3,77953" Width="468,66172" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vTituloRelatorio]"/>
+      <TfrxMemoView Name="Memo13" Left="1,55906" Top="36,01577" Width="468,66172" Height="30,23623024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordWrap="False" Text="[vDescFiltros]"/>
+      <TfrxMemoView Name="Memo14" Left="1,55906" Top="66,03154" Width="60,47248" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: "/>
+      <TfrxMemoView Name="Memo15" Left="153,51979" Top="66,03158394" Width="37,7953" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: "/>
+      <TfrxMemoView Name="Memo16" Left="61,5906" Top="66,03158394" Width="79,37013" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Date]"/>
+      <TfrxMemoView Name="Memo18" Left="473,24482189" Top="3,77953" Width="241,88968811" Height="59,1181078" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo17" Left="191,31509" Top="66,03154" Width="94,48825" Height="15,11811024" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Time]"/>
+      <TfrxMemoView Name="Memo9" Left="-0,44094" Top="84,60637" Width="48,21259843" Height="15,11811024" Font.Charset="238" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Código"/>
+      <TfrxMemoView Name="Memo2" Left="50" Top="84,60637" Width="332,33071843" Height="15,11811024" Font.Charset="238" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Descrição do Produto"/>
+      <TfrxMemoView Name="Memo3" Left="384" Top="84,60637" Width="30,21259843" Height="15,11811024" Font.Charset="238" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Unid"/>
+      <TfrxMemoView Name="Memo6" Left="416" Top="84,60637" Width="73,77165843" Height="15,11811024" Font.Charset="238" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Saldo Ant."/>
+      <TfrxMemoView Name="Memo7" Left="492" Top="84,60637" Width="73,77165843" Height="15,11811024" Font.Charset="238" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Entradas"/>
+      <TfrxMemoView Name="Memo8" Left="568" Top="84,60637" Width="73,77165843" Height="15,11811024" Font.Charset="238" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Saídas"/>
+      <TfrxMemoView Name="Memo19" Left="644,33904157" Top="84,60637" Width="73,77165843" Height="15,11811024" Font.Charset="238" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Saldo Atual"/>
+    </TfrxPageHeader>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="181,41744" Width="718,1107" Condition="&#60;RCPE_GRUPO.&#34;PGRU_DESCRICAO&#34;&#62;">
+      <TfrxMemoView Name="Memo31" Align="baClient" Left="0" Top="0" Width="718,1107" Height="22,67718" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="4" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo27" Left="0" Top="1,88976378000001" Width="715,29134591" Height="18,8976378" Font.Charset="238" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Grupo: [RCPE_GRUPO.&#34;PRD_GRUPO&#34;] - [RCPE_GRUPO.&#34;PGRU_DESCRICAO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="19,0157578" Left="0" Top="268,34663" Width="718,1107">
+      <TfrxMemoView Name="Memo10" Align="baClient" Left="0" Top="0" Width="718,1107" Height="19,0157578" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo26" Left="416" Top="0,65337" Width="73,77165843" Height="15,11811024" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" DisplayFormat.FormatStr="%2.3n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;RCPE_GRUPO.&#34;RCPEP_ESTOQUE_ANT&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo28" Left="492" Top="0,653369999999995" Width="73,77165843" Height="15,11811024" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" DisplayFormat.FormatStr="%2.3n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;RCPE_GRUPO.&#34;RCPEP_TOTAL_ENT&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo29" Left="568" Top="0,653369999999995" Width="73,77165843" Height="15,11811024" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" DisplayFormat.FormatStr="%2.3n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;RCPE_GRUPO.&#34;RCPEP_TOTAL_SAIDA&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo30" Left="644,33904157" Top="0,65337" Width="73,77165843" Height="15,11811024" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" DisplayFormat.FormatStr="%2.3n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;RCPE_GRUPO.&#34;RCPEP_ESTOQUE_ATUAL&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo32" Left="319,72434843" Top="0,653369999999995" Width="94,48825" Height="15,11811024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Total do Grupo:"/>
+    </TfrxGroupFooter>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89765" Left="0" Top="226,7718" Width="718,1107" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" RowCount="0">
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="718,1107" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBDatasetRELATORIO_PEDIDOCLI_RSOCIAL_NOME" Left="-0,44094" Top="2" Width="48,21259843" Height="15,11811024" DataField="RCPEP_PRODUTO" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[RCPE_GRUPO.&#34;RCPEP_PRODUTO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo20" Left="50" Top="2" Width="332,33071843" Height="15,11811024" DataField="PRD_DESCRICAO" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[RCPE_GRUPO.&#34;PRD_DESCRICAO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo21" Left="384" Top="2" Width="30,21259843" Height="15,11811024" DataField="RCPEP_UN" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[RCPE_GRUPO.&#34;RCPEP_UN&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="mmAnterior" Left="416" Top="1" Width="73,77165843" Height="15,11811024" DataField="RCPEP_ESTOQUE_ANT" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[RCPE_GRUPO.&#34;RCPEP_ESTOQUE_ANT&#34;]"/>
+      <TfrxMemoView Name="Memo23" Left="492" Top="2" Width="73,77165843" Height="15,11811024" DataField="RCPEP_TOTAL_ENT" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[RCPE_GRUPO.&#34;RCPEP_TOTAL_ENT&#34;]"/>
+      <TfrxMemoView Name="Memo24" Left="568" Top="2" Width="73,77165843" Height="15,11811024" DataField="RCPEP_TOTAL_SAIDA" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[RCPE_GRUPO.&#34;RCPEP_TOTAL_SAIDA&#34;]"/>
+      <TfrxMemoView Name="Memo25" Left="644,33904157" Top="2" Width="73,77165843" Height="15,11811024" DataField="RCPEP_ESTOQUE_ATUAL" DataSet="frxdbRCPE_GRUPO" DataSetName="RCPE_GRUPO" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[RCPE_GRUPO.&#34;RCPEP_ESTOQUE_ATUAL&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

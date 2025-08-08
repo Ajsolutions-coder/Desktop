@@ -1,0 +1,29 @@
+Como instalar a versão mais recente do Indy
+
+Link para baixar: https://drive.google.com/open?id=15OcGAkgcdooW3G9d8O20HlIP14WVJkfg
+
+1. No Delphi, vá na opção Component\Install Packages, localize a biblioteca Indy, e remova a biblioteca clicando no botão Remove.
+
+
+2. Feche o Delphi, pois é preciso remover as referências do Indy anterior na pasta de instalação do delphi. Vá até a pasta onde o delphi está instalado, por padrão "C:\Program Files (x86)\Embarcadero\Studio\xx.x". Renomeie os arquivos do Indy (Pesquise por Indy) adicionando o sufixo indyOld, caso você queira restaurar em outro momento, ou apague os arquivos se sentir a vontade.
+  *\Bin\
+  *\Lib\
+  *\Source\
+
+Remova também todos os dcu's existentes dentro das pastas Lib e Lib\Debug, que tenham o nome iniciado com "id", por exemplo, "IdBaseComponent.dcu".
+
+
+3. Agora na pasta com a versão nova do Indy, vá para \Lib\ e execute o Fulld_xx.bat para compilar todos os packeges. (Escolha o .bat da sua versão do delphi)
+
+
+4. No diretório Indy, agora você deve ver alguns arquivos DCU compilados. Abra o IDE e vá para a guia "Tools > Environment options > Select Library". Agora adicione o caminho para seus arquivos na coleção de caminhos de arquivos. Clique OK.
+
+5. Agora instale os dois pacotes de tempo de design no IDE na seguinte ordem:
+  *dclIndyCoreX0.bpl
+  *dclIndyProtocolsX0.bpl
+
+Pronto. Agora você já pssui a última versão do Indy instalado!
+
+
+Fontes:
+http://ww2.indyproject.org/Sockets/Docs/Indy10Installation.EN.aspx

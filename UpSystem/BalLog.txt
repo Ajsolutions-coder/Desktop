@@ -1,0 +1,209 @@
+-- 24/04 17:29:25:102 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:29:25:102 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:29:28:765 -  - 17:29:28:765 TX -> 
+-- 24/04 17:29:30:988 -               UltimoPesoLido: -9 - Resposta:  - Protocolo: Não Definido
+-- 24/04 17:29:31:000 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:29:31:000 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:29:37:157 -  - 17:29:37:157 TX -> 
+-- 24/04 17:29:39:374 -               UltimoPesoLido: -9 - Resposta:  - Protocolo: Não Definido
+-- 24/04 17:29:39:395 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:29:39:395 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:29:40:029 -  - 17:29:40:029 TX -> 
+-- 24/04 17:29:42:242 -               UltimoPesoLido: -9 - Resposta:  - Protocolo: Não Definido
+-- 24/04 17:29:42:269 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:29:42:269 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:29:54:909 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:29:54:909 - Modelo: Toledo - Porta: COM4         Device: BAUD=2400 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:29:57:677 -  - 17:29:57:677 TX -> 
+-- 24/04 17:29:59:890 -               UltimoPesoLido: -9 - Resposta:  - Protocolo: Não Definido
+-- 24/04 17:29:59:901 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:29:59:901 - Modelo: Toledo - Porta: COM4         Device: BAUD=2400 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:30:07:702 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:30:07:702 - Modelo: Toledo 2090 - Porta: COM4         Device: BAUD=2400 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:30:10:325 -  - 17:30:10:325 TX -> 
+-- 24/04 17:30:12:534 -               UltimoPesoLido: -9 - Resposta: 
+-- 24/04 17:30:12:560 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:30:12:560 - Modelo: Toledo 2090 - Porta: COM4         Device: BAUD=2400 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:30:21:182 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:30:21:182 - Modelo: Toledo 2180 - Porta: COM4         Device: BAUD=2400 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:30:23:253 -  - 17:30:23:253 TX -> 
+-- 24/04 17:30:25:460 -               UltimoPesoLido: -9 - Resposta: 
+-- 24/04 17:30:25:476 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:30:25:476 - Modelo: Toledo 2180 - Porta: COM4         Device: BAUD=2400 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:42:30:021 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:42:30:021 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:42:31:717 -  - 17:42:31:717 TX -> 
+-- 24/04 17:42:31:928 -  - 17:42:31:928 RX <- 00180
+-- 24/04 17:42:31:929 -               UltimoPesoLido: 0,18 - Resposta: 00180 - Protocolo: Protocolo B
+-- 24/04 17:42:32:055 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:42:32:055 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:50:10:323 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:50:10:323 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:50:10:433 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:50:10:433 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:55:51:785 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:55:51:785 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:59:13:640 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:59:13:640 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:59:27:653 -  - 17:59:27:653 TX -> 
+-- 24/04 17:59:27:857 -  - 17:59:27:857 RX <- 00152
+-- 24/04 17:59:27:857 -               UltimoPesoLido: 0,152 - Resposta: 00152 - Protocolo: Protocolo B
+-- 24/04 17:59:34:030 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:59:34:030 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 17:59:44:172 -  - 17:59:44:172 TX -> 
+-- 24/04 17:59:44:386 -  - 17:59:44:386 RX <- 00152
+-- 24/04 17:59:44:386 -               UltimoPesoLido: 0,152 - Resposta: 00152 - Protocolo: Protocolo B
+-- 24/04 17:59:49:434 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 17:59:49:434 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:01:08:858 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:01:08:858 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:01:42:821 -  - 18:01:42:821 TX -> 
+-- 24/04 18:01:43:028 -  - 18:01:43:028 RX <- 00554
+-- 24/04 18:01:43:028 -               UltimoPesoLido: 0,554 - Resposta: 00554 - Protocolo: Protocolo B
+-- 24/04 18:01:44:267 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:01:44:267 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:01:52:068 -  - 18:01:52:068 TX -> 
+-- 24/04 18:01:52:279 -  - 18:01:52:279 RX <- IIIII
+-- 24/04 18:01:52:279 -               UltimoPesoLido: -1 - Resposta: IIIII - Protocolo: Protocolo B
+-- 24/04 18:01:52:814 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:01:52:814 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:01:55:773 -  - 18:01:55:773 TX -> 
+-- 24/04 18:01:55:978 -  - 18:01:55:978 RX <- IIIII
+-- 24/04 18:01:55:979 -               UltimoPesoLido: -1 - Resposta: IIIII - Protocolo: Protocolo B
+-- 24/04 18:01:56:528 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:01:56:528 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:01:57:989 -  - 18:01:57:989 TX -> 
+-- 24/04 18:01:58:190 -  - 18:01:58:190 RX <- 00374
+-- 24/04 18:01:58:190 -               UltimoPesoLido: 0,374 - Resposta: 00374 - Protocolo: Protocolo B
+-- 24/04 18:01:59:286 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:01:59:286 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:02:33:761 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:02:33:761 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:03:59:364 -  - 18:03:59:364 TX -> 
+-- 24/04 18:03:59:570 -  - 18:03:59:570 RX <- 00152
+-- 24/04 18:03:59:571 -               UltimoPesoLido: 0,152 - Resposta: 00152 - Protocolo: Protocolo B
+-- 24/04 18:04:00:728 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:04:00:728 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:04:06:525 -  - 18:04:06:525 TX -> 
+-- 24/04 18:04:06:727 -  - 18:04:06:727 RX <- 00152
+-- 24/04 18:04:06:727 -               UltimoPesoLido: 0,152 - Resposta: 00152 - Protocolo: Protocolo B
+-- 24/04 18:04:06:862 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:04:06:862 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:04:07:956 -  - 18:04:07:956 TX -> 
+-- 24/04 18:04:08:170 -  - 18:04:08:170 RX <- 00152
+-- 24/04 18:04:08:170 -               UltimoPesoLido: 0,152 - Resposta: 00152 - Protocolo: Protocolo B
+-- 24/04 18:04:08:319 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:04:08:319 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:04:09:181 -  - 18:04:09:181 TX -> 
+-- 24/04 18:04:09:393 -  - 18:04:09:393 RX <- 00152
+-- 24/04 18:04:09:393 -               UltimoPesoLido: 0,152 - Resposta: 00152 - Protocolo: Protocolo B
+-- 24/04 18:04:09:550 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:04:09:550 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:04:18:981 -  - 18:04:18:981 TX -> 
+-- 24/04 18:04:19:194 -  - 18:04:19:194 RX <- 00332
+-- 24/04 18:04:19:194 -               UltimoPesoLido: 0,332 - Resposta: 00332 - Protocolo: Protocolo B
+-- 24/04 18:04:19:917 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:04:19:917 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:04:45:732 -  - 18:04:45:732 TX -> 
+-- 24/04 18:04:45:939 -  - 18:04:45:939 RX <- 00554
+-- 24/04 18:04:45:939 -               UltimoPesoLido: 0,554 - Resposta: 00554 - Protocolo: Protocolo B
+-- 24/04 18:04:46:696 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:04:46:696 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+
+-- 24/04 18:04:49:101 -  - 18:04:49:101 TX -> 
+-- 24/04 18:04:49:305 -  - 18:04:49:305 RX <- 00554
+-- 24/04 18:04:49:306 -               UltimoPesoLido: 0,554 - Resposta: 00554 - Protocolo: Protocolo B
+-- 24/04 18:04:49:442 - 
+--------------------------------------------------------------------------------
+ATIVAR - 24/04/24 18:04:49:442 - Modelo: Toledo - Porta: COM4         Device: BAUD=9600 DATA=8 PARITY=N STOP=1 HANDSHAKE= MAXBANDWIDTH=0 SENDBYTESCOUNT=0 SENDBYTESINTERVAL=0
+--------------------------------------------------------------------------------
+

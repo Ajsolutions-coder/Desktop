@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="43026,6357951389" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstCotacao" DataSetName="frxDBDatasetCotacao"/>
+    <item DataSet="frxdbdtstCotacaoItens" DataSetName="frxDBDatasetCotacaoItens"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vDataPedido"/>
+    <item Name="vEndereco"/>
+    <item Name="vBairro"/>
+    <item Name="vCidade"/>
+    <item Name="vCEP"/>
+    <item Name="vTelefone"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelCotacaoFechamento" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="18,89765" Width="755,906" AllowSplit="True" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstCotacaoItens" DataSetName="frxDBDatasetCotacaoItens" RowCount="0">
+      <TfrxMemoView Name="frxDBDatasetCotacaoItensCOTI_DESCRICAO_PRODUTO" Left="5" Top="2,10235" Width="178,63018" Height="18,89765" DataField="COTI_DESCRICAO_PRODUTO" DataSet="frxdbdtstCotacaoItens" DataSetName="frxDBDatasetCotacaoItens" Text="[frxDBDatasetCotacaoItens.&#34;COTI_DESCRICAO_PRODUTO&#34;]"/>
+    </TfrxMasterData>
+    <TfrxDetailData Name="DetailData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="1046,92981" Left="221,67718" Top="0" Vertical="True" Width="96,67718" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstCotacaoItens" DataSetName="frxDBDatasetCotacaoItens" RowCount="0"/>
+    <TfrxMemoView Name="frxDBDatasetCotacaoItensCOTI_NOME_FORNECEDOR" Left="234" Top="58" Width="64,63018" Height="18,89765" DataField="COTI_NOME_FORNECEDOR" DataSet="frxdbdtstCotacaoItens" DataSetName="frxDBDatasetCotacaoItens" Text="[frxDBDatasetCotacaoItens.&#34;COTI_NOME_FORNECEDOR&#34;]"/>
+  </TfrxReportPage>
+</TfrxReport>

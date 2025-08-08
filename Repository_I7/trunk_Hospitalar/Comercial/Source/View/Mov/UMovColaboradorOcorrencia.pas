@@ -1,0 +1,145 @@
+unit UMovColaboradorOcorrencia;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxControls,
+  cxLookAndFeels, cxLookAndFeelPainters, cxStyles, cxCustomData, cxFilter,
+  cxData, cxDataStorage, cxEdit, cxNavigator, Data.DB, cxDBData, dxPSGlbl,
+  dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
+  dxPSFillPatterns, dxPSEdgePatterns, dxPSPDFExportCore, dxPSPDFExport,
+  cxDrawTextUtils, dxPSPrVwStd, dxPSPrVwRibbon, dxPSPrVwAdv,
+  dxPScxPageControlProducer, dxPScxGridLnk, dxPScxGridLayoutViewLnk,
+  dxPScxEditorProducers, dxPScxExtEditorProducers, Vcl.Menus, Vcl.ImgList,
+  dxPSCore, dxPScxCommon, cxGridCustomPopupMenu, cxGridPopupMenu, cxClasses,
+  ACBrBase, ACBrEnterTab, Vcl.AppEvnts, Vcl.StdCtrls, cxGridLevel,
+  cxGridCustomView, cxGridCustomTableView, cxGridTableView, cxGridDBTableView,
+  cxGrid, Vcl.Buttons, Vcl.ExtCtrls, dxGDIPlusClasses, cxImageComboBox,
+  dxSkinsCore, dxSkinBlack, dxSkinBlue, dxSkinBlueprint, dxSkinCaramel,
+  dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide, dxSkinDevExpressDarkStyle,
+  dxSkinDevExpressStyle, dxSkinFoggy, dxSkinGlassOceans, dxSkinHighContrast,
+  dxSkiniMaginary, dxSkinLilian, dxSkinLiquidSky, dxSkinLondonLiquidSky,
+  dxSkinMcSkin, dxSkinMetropolis, dxSkinMetropolisDark, dxSkinMoneyTwins,
+  dxSkinOffice2007Black, dxSkinOffice2007Blue, dxSkinOffice2007Green,
+  dxSkinOffice2007Pink, dxSkinOffice2007Silver, dxSkinOffice2010Black,
+  dxSkinOffice2010Blue, dxSkinOffice2010Silver, dxSkinOffice2013DarkGray,
+  dxSkinOffice2013LightGray, dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven,
+  dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
+  dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
+  dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
+  dxSkinXmas2008Blue, dxSkinscxPCPainter, dxSkinsdxBarPainter,
+  dxSkinsdxRibbonPainter, System.ImageList, cxButtons;
+
+type
+  TfrmMovColaboradorOcorrencia = class(TFrmMovPadrao)
+    img4: TImage;
+    lblAberto: TLabel;
+    lbl1: TLabel;
+    img5: TImage;
+    lbl3: TLabel;
+    img7: TImage;
+    cxgrdbclmnCadastroDBTableView1COC_STATUS: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1COC_ID: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1COC_DT_EMISSAO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1COC_VALOR: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1COL_NOME: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1COC_COLABORADOR: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1USU_NOME: TcxGridDBColumn;
+    procedure btnVisualizarClick(Sender: TObject);
+    procedure btnIncluirClick(Sender: TObject);
+    procedure btnAlterarClick(Sender: TObject);
+    procedure btnCancelarClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure btnFiltrarClick(Sender: TObject);
+  private
+    { Private declarations }
+    procedure AbrirFormularioManutencao();
+  public
+    { Public declarations }
+  end;
+
+var
+  frmMovColaboradorOcorrencia: TfrmMovColaboradorOcorrencia;
+
+implementation
+
+{$R *.dfm}
+
+uses UDMColaboradorOcorrencia, UClassColaboradorOcorrencia, UManColaboradorOcorrencia, UDMBase,
+  UFtrColaboradorOcorrencia;
+
+procedure TfrmMovColaboradorOcorrencia.AbrirFormularioManutencao;
+begin
+  if (DMColaboradorOcorrencia.fdqryLISTA_COL_OCOR.RecordCount = 0) and (vAcaoManutencao <> 'I') then
+    Exit;
+  try
+    ParametroAbertura.pInteger01 := DMColaboradorOcorrencia.fdqryLISTA_COL_OCORCOC_ID.AsInteger;
+    frmManColaboradorOcorrencia := TfrmManColaboradorOcorrencia.Create(Self, vAcaoManutencao, ParametroAbertura);
+    frmManColaboradorOcorrencia.ShowModal;
+  finally
+    frmManColaboradorOcorrencia.Release;
+  end;
+  DMColaboradorOcorrencia.fdqryLISTA_COL_OCOR.Refresh;
+  cxgrdCadastro.SetFocus;
+end;
+
+procedure TfrmMovColaboradorOcorrencia.btnAlterarClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TfrmMovColaboradorOcorrencia.btnCancelarClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TfrmMovColaboradorOcorrencia.btnFiltrarClick(Sender: TObject);
+begin
+  inherited;
+  frmFtrColaboradorOcorrencia.ShowModal;
+end;
+
+procedure TfrmMovColaboradorOcorrencia.btnIncluirClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TfrmMovColaboradorOcorrencia.btnVisualizarClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TfrmMovColaboradorOcorrencia.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  inherited;
+  UClassColaboradorOcorrencia.FecharQueryLista();
+  DMColaboradorOcorrencia.fdqryLISTA_COL_OCOR.SQL.Text := SqlPadrao;
+  FreeAndNil(frmFtrColaboradorOcorrencia);
+  frmMovColaboradorOcorrencia.Release;
+  frmMovColaboradorOcorrencia := nil;
+end;
+
+procedure TfrmMovColaboradorOcorrencia.FormShow(Sender: TObject);
+begin
+  inherited;
+  vAction := 'act_Mov_Colaborador_Ocorrencia';
+  inherited;
+  Self.Height := 640;
+  Self.Width := 895;
+  // Guarda Sql Query
+  SqlPadrao := DMColaboradorOcorrencia.fdqryLISTA_COL_OCOR.SQL.Text;
+  // Criar tela de filtro
+  Application.CreateForm(TfrmFtrColaboradorOcorrencia, frmFtrColaboradorOcorrencia);
+  // Abrir a Query que apresenta os dados no GRID
+  UClassColaboradorOcorrencia.FecharQueryLista;
+  UClassColaboradorOcorrencia.AbrirQueryLista();
+  cxgrdcadastro.SetFocus;
+end;
+
+end.

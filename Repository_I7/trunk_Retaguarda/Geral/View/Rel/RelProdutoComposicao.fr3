@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="43258,4489021412" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbREL_PROD_COMPOSICAO" DataSetName="frxDBREL_PROD_COMPOSICAO"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelProdutoComposicao" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="8" HGuides.Text="" VGuides.Text="">
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="105,82684" Left="0" Top="18,89765" Width="755,906">
+      <TfrxMemoView Name="Memo2" Left="0" Top="83,14966" Width="755,906" Height="22,67718" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo8" Left="0" Top="0" Width="374,17347" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vTituloRelatorio]"/>
+      <TfrxMemoView Name="vDescFiltro" Left="0" Top="34,23624" Width="374,17347" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordWrap="False" Text="[vDescFiltros]"/>
+      <TfrxMemoView Name="Memo9" Left="0" Top="64,25201" Width="60,47248" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: "/>
+      <TfrxMemoView Name="Memo26" Left="151,96073" Top="64,25205394" Width="37,7953" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: "/>
+      <TfrxMemoView Name="Date" Left="65,03154" Top="64,25205394" Width="79,37013" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Date]"/>
+      <TfrxMemoView Name="Time" Left="194,31509" Top="64,25201" Width="64,25201" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Time]"/>
+      <TfrxMemoView Name="vNomeEmpresa" Left="393,51206" Top="4,33859" Width="359,05535" Height="71,81107" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo10" Left="69" Top="84,92919" Width="52,91338827" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Código"/>
+      <TfrxMemoView Name="Memo11" Left="123,69295" Top="84,92919" Width="389,29159" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Descrição Composição"/>
+      <TfrxMemoView Name="Memo13" Left="547,38621" Top="84,92919" Width="68,03148142" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Prd. Custo"/>
+      <TfrxMemoView Name="Memo14" Left="616,85869" Top="84,92919" Width="68,03148142" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Quantidade"/>
+      <TfrxMemoView Name="Memo1" Left="687" Top="84,92919" Width="68,03148142" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Total Custo"/>
+      <TfrxMemoView Name="Memo12" Left="515" Top="85,10235" Width="30,23618142" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Unid."/>
+      <TfrxMemoView Name="Memo17" Left="1" Top="85,03937008" Width="65,76377953" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Dt. Inicio"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="24,56694378" Left="0" Top="230,55133" Width="755,906" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbREL_PROD_COMPOSICAO" DataSetName="frxDBREL_PROD_COMPOSICAO" RowCount="0">
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="755,906" Height="24,56694378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBDataset1PDV_VENDEDOR" Left="69" Top="3,88976378000001" Width="52,91338827" Height="18,89765" DataField="PRDC_MATERIA_PRIMA" DataSet="frxdbREL_PROD_COMPOSICAO" DataSetName="frxDBREL_PROD_COMPOSICAO" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBREL_PROD_COMPOSICAO.&#34;PRDC_MATERIA_PRIMA&#34;]"/>
+      <TfrxMemoView Name="frxDBDataset1VDR_RSOCIAL_NOME" Left="123,69295" Top="3,88976378000001" Width="389,29159" Height="18,89765" DataField="PRD_DESCRICAO_MAT_PRIMA" DataSet="frxdbREL_PROD_COMPOSICAO" DataSetName="frxDBREL_PROD_COMPOSICAO" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBREL_PROD_COMPOSICAO.&#34;PRD_DESCRICAO_MAT_PRIMA&#34;]"/>
+      <TfrxMemoView Name="frxDBDataset1VALOR_TOTAL" Left="547,38621" Top="3,88976378000001" Width="68,03148142" Height="18,89765" DataField="PRD_PRECO_CUSTO" DataSet="frxdbREL_PROD_COMPOSICAO" DataSetName="frxDBREL_PROD_COMPOSICAO" DisplayFormat.FormatStr="%2.3n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBREL_PROD_COMPOSICAO.&#34;PRD_PRECO_CUSTO&#34;]"/>
+      <TfrxMemoView Name="frxDBDataset1VALOR_COMISSAO" Left="616,85869" Top="3,88976378000001" Width="68,03148142" Height="18,89765" DataField="PRDC_QUANTIDADE" DataSet="frxdbREL_PROD_COMPOSICAO" DataSetName="frxDBREL_PROD_COMPOSICAO" DisplayFormat.FormatStr="%2.4n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBREL_PROD_COMPOSICAO.&#34;PRDC_QUANTIDADE&#34;]"/>
+      <TfrxMemoView Name="Memo15" Left="687" Top="3,88976378000001" Width="68,03148142" Height="18,89765" DataSetName="frxDBDatasetComissao" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[&#60;frxDBREL_PROD_COMPOSICAO.&#34;PRDC_QUANTIDADE&#34;&#62; * &#60;frxDBREL_PROD_COMPOSICAO.&#34;PRD_PRECO_CUSTO&#34;&#62;]"/>
+      <TfrxMemoView Name="Memo16" Left="515" Top="3,88976378000001" Width="30,23618142" Height="18,89765" DataField="PRDC_UNIDADE" DataSet="frxdbREL_PROD_COMPOSICAO" DataSetName="frxDBREL_PROD_COMPOSICAO" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBREL_PROD_COMPOSICAO.&#34;PRDC_UNIDADE&#34;]"/>
+      <TfrxMemoView Name="Memo18" Left="1" Top="3,88976378000001" Width="65,76377953" Height="18,89765" DataField="PRDC_DT_INICIO" DataSet="frxdbREL_PROD_COMPOSICAO" DataSetName="frxDBREL_PROD_COMPOSICAO" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBREL_PROD_COMPOSICAO.&#34;PRDC_DT_INICIO&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="362,83488" Width="755,906">
+      <TfrxMemoView Name="Memo5" Align="baRight" Left="680,3154" Top="0,826529999999991" Width="75,5906" Height="18,89765" HAlign="haRight" Text="Página [Page#]"/>
+      <TfrxMemoView Name="Memo4" Left="0" Top="0,826529999999991" Width="640,22851" Height="18,89765" AutoWidth="True" Text="[Date] [Time]"/>
+    </TfrxPageFooter>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="185,19697" Width="755,906" Condition="&#60;frxDBREL_PROD_COMPOSICAO.&#34;PRD_DESCRICAO&#34;&#62;">
+      <TfrxMemoView Name="Memo3" Left="0" Top="0,803030000000007" Width="755,906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="4" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Produto: [frxDBREL_PROD_COMPOSICAO.&#34;PRDC_PRODUTO&#34;] - [frxDBREL_PROD_COMPOSICAO.&#34;PRD_DESCRICAO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="279,68522" Width="755,906">
+      <TfrxMemoView Name="Memo19" Left="1" Top="1,31477999999998" Width="124,48825" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Qtde listado: [COUNT(MasterData1)]"/>
+      <TfrxMemoView Name="Memo20" Left="577,54323142" Top="1,31477999999998" Width="177,48825" Height="18,89765" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[SUM(&#60;frxDBREL_PROD_COMPOSICAO.&#34;PRDC_QUANTIDADE&#34;&#62; * &#60;frxDBREL_PROD_COMPOSICAO.&#34;PRD_PRECO_CUSTO&#34;&#62;,MasterData1)]"/>
+    </TfrxGroupFooter>
+  </TfrxReportPage>
+</TfrxReport>

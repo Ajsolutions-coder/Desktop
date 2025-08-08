@@ -1,0 +1,247 @@
+unit UDMPagamento;
+
+interface
+
+uses
+  System.Classes, FireDAC.Comp.Client,
+
+
+  Data.DB, frxClass, frxDBSet, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, RDprint;
+
+type
+  TDMPagamento = class(TDataModule)
+    fdtrnsPagamento: TFDTransaction;
+    fdqryLISTA_PAGAMENTO: TFDQuery;
+    fdqryTB_PAGAMENTO: TFDQuery;
+    fdqryLISTA_PAG_ITEM: TFDQuery;
+    dsLISTA_PAGAMENTO: TDataSource;
+    dsTB_PAGAMENTO: TDataSource;
+    dsLISTA_PAG_ITEM: TDataSource;
+    fdqryLISTA_PAGAMENTOPAG_ID: TIntegerField;
+    fdqryLISTA_PAGAMENTOPAG_EMPRESA: TIntegerField;
+    fdqryLISTA_PAGAMENTOPAG_TIPO: TStringField;
+    fdqryLISTA_PAGAMENTOPAG_STATUS: TStringField;
+    fdqryLISTA_PAGAMENTOPAG_FORNECEDOR: TIntegerField;
+    fdqryLISTA_PAGAMENTOPAG_DT_EMISSAO: TDateField;
+    fdqryLISTA_PAGAMENTOPAG_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_PAGAMENTOPAG_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_PAGAMENTOPAG_DOCUMENTO: TStringField;
+    fdqryLISTA_PAGAMENTOPAG_VALOR: TBCDField;
+    fdqryLISTA_PAGAMENTOPAG_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_PAGAMENTOPAG_VALOR_ACRESCIMO: TBCDField;
+    fdqryLISTA_PAGAMENTOPAG_USUARIO: TIntegerField;
+    fdqryLISTA_PAGAMENTOPAG_ABERTO: TStringField;
+    fdqryLISTA_PAGAMENTOPAG_SELECIONADO: TStringField;
+    fdqryLISTA_PAGAMENTOFOR_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_PAGAMENTOVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_PAGAMENTOVALOR_ABERTO: TBCDField;
+    fdqryTB_PAGAMENTOPAG_ID: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_EMPRESA: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_TIPO: TStringField;
+    fdqryTB_PAGAMENTOPAG_STATUS: TStringField;
+    fdqryTB_PAGAMENTOPAG_FORNECEDOR: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_DT_EMISSAO: TDateField;
+    fdqryTB_PAGAMENTOPAG_DT_VENCIMENTO: TDateField;
+    fdqryTB_PAGAMENTOPAG_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryTB_PAGAMENTOPAG_DOCUMENTO: TStringField;
+    fdqryTB_PAGAMENTOVALOR_DOCUMENTO: TBCDField;
+    fdqryTB_PAGAMENTOVALOR_ABERTO: TBCDField;
+    fdqryTB_PAGAMENTOPAG_VALOR: TBCDField;
+    fdqryTB_PAGAMENTOPAG_VALOR_DESCONTO: TBCDField;
+    fdqryTB_PAGAMENTOPAG_VALOR_ACRESCIMO: TBCDField;
+    fdqryTB_PAGAMENTOPAG_USUARIO: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_ABERTO: TStringField;
+    fdqryTB_PAGAMENTOPAG_SELECIONADO: TStringField;
+    fdqryLISTA_PAG_ITEMPIT_EMPRESA: TIntegerField;
+    fdqryLISTA_PAG_ITEMPIT_PAGAMENTO: TIntegerField;
+    fdqryLISTA_PAG_ITEMPIT_SEQUENCIAL: TIntegerField;
+    fdqryLISTA_PAG_ITEMPIT_ACAO: TStringField;
+    fdqryLISTA_PAG_ITEMPIT_DT_ACAO: TDateField;
+    fdqryLISTA_PAG_ITEMPIT_VALOR: TBCDField;
+    fdqryLISTA_PAG_ITEMPIT_HISTORICO: TStringField;
+    fdqryLISTA_PAG_ITEMPIT_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_PAG_ITEMPIT_ORIGEM_MOVIMENTO: TStringField;
+    fdqryLISTA_PAG_ITEMPIT_ORIGEM_NUMERO: TIntegerField;
+    fdqryLISTA_PAG_ITEMPIT_USUARIO: TIntegerField;
+    fdqryLISTA_PAG_ITEMUSU_NOME: TStringField;
+    fdqryLISTA_PAGAMENTOPAG_OBSERVACAO: TBlobField;
+    fdqryLISTA_PAGAMENTOPAG_ORIGEM: TStringField;
+    fdqryLISTA_PAGAMENTOPAG_ID_ORIGEM: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_OBSERVACAO: TBlobField;
+    fdqryTB_PAGAMENTOPAG_ORIGEM: TStringField;
+    fdqryTB_PAGAMENTOPAG_ID_ORIGEM: TIntegerField;
+    fdqryTB_PAGAMENTOFC_VALOR_TOTAL: TFloatField;
+    fdqryRELATORIO_PGTO_SINTETICO: TFDQuery;
+    frxdbdtstRELATORIO_PGTO_SINTETICO: TfrxDBDataset;
+    frxrprtRELATORIO_PGTO_SINTETICO: TfrxReport;
+    fdqryRELATORIO_PGTO_SINTETICOFOR_ID: TIntegerField;
+    fdqryRELATORIO_PGTO_SINTETICOFOR_RSOCIAL_NOME: TStringField;
+    fdqryRELATORIO_PGTO_SINTETICOVALOR_DOCUMENTO: TBCDField;
+    fdqryRELATORIO_PGTO_SINTETICOVALOR_ABERTO: TBCDField;
+    fdqryRELATORIO_PGTO_SINTETICOVALOR_PAGO: TBCDField;
+    fdqryRELATORIO_PGTO_ANALITICO: TFDQuery;
+    frxdbdtstRELATORIO_PGTO_ANALITICO: TfrxDBDataset;
+    frxrprtRELATORIO_PGTO_ANALITICO: TfrxReport;
+    fdqryRELATORIO_PGTO_ANALITICOFOR_ID: TIntegerField;
+    fdqryRELATORIO_PGTO_ANALITICOFOR_RSOCIAL_NOME: TStringField;
+    fdqryRELATORIO_PGTO_ANALITICOPAG_ID: TIntegerField;
+    fdqryRELATORIO_PGTO_ANALITICOPAG_TIPO: TStringField;
+    fdqryRELATORIO_PGTO_ANALITICOPAG_STATUS: TStringField;
+    fdqryRELATORIO_PGTO_ANALITICOPAG_DOCUMENTO: TStringField;
+    fdqryRELATORIO_PGTO_ANALITICOPAG_DT_EMISSAO: TDateField;
+    fdqryRELATORIO_PGTO_ANALITICOPAG_DT_VENCIMENTO: TDateField;
+    fdqryRELATORIO_PGTO_ANALITICOVALOR_DOCUMENTO: TBCDField;
+    fdqryRELATORIO_PGTO_ANALITICOVALOR_ABERTO: TBCDField;
+    fdqryRELATORIO_PGTO_ANALITICOVALOR_PAGO: TBCDField;
+    fdqryTB_PAGAMENTOPAG_PLANO_CONTAS: TIntegerField;
+    fdqryLISTA_PAGAMENTOPAG_PLANO_CONTAS: TIntegerField;
+    fdqryRELATORIO_PGTO_ANALITICOPIT_DT_ACAO: TDateField;
+    fdqryTB_PAGAMENTOPAG_CAIXA: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_SISTEMA: TStringField;
+    fdqryLISTA_PAG_ITEMPIT_ESPECIE_MOEDA: TStringField;
+    fdqryReciboLancamento: TFDQuery;
+    fdqryReciboLancamentoFOR_RSOCIAL_NOME: TStringField;
+    fdqryReciboLancamentoPAG_DT_EMISSAO: TDateField;
+    fdqryReciboLancamentoPAG_FORNECEDOR: TIntegerField;
+    fdqryReciboLancamentoPAG_DT_VENCIMENTO: TDateField;
+    fdqryReciboLancamentoPAG_DOCUMENTO: TStringField;
+    fdqryReciboLancamentoPAG_VALOR: TBCDField;
+    RDprint: TRDprint;
+    fdqryReciboLancamentoTIPO_PAGAMENTO: TStringField;
+    fdqryLISTA_PAGAMENTOPLC_CODIGO: TStringField;
+    fdqryLISTA_PAGAMENTOPLC_DESCRICAO: TStringField;
+    fdqryReciboLancamentoPAG_ID: TIntegerField;
+    fdqryReciboLancamentoPAG_OBSERVACAO: TBlobField;
+    fdqryLISTA_PAGAMENTODATA_ULT_PAG: TDateField;
+    fdqryLISTA_PAGAMENTOVALOR_PAGO: TBCDField;
+    fdqryTB_PAGAMENTOPAG_CONTA_DEBITO: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_CONTA_CREDITO: TIntegerField;
+    fdqryRELATORIO_PGTO_ANALITICOPAG_TIT_QUEBRA: TStringField;
+    fdqryRELATORIO_PGTO_ANALITICOPAG_QUEBRA: TStringField;
+    fdqryTB_PAGAMENTOPAG_INTERVALO_DIAS: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_QTDE_REPLICAR: TIntegerField;
+    fdqryLISTA_PAGAMENTO_REPLICADOS: TFDQuery;
+    dsLISTA_PAGAMENTO_REPLICADOS: TDataSource;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_ID: TIntegerField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_EMPRESA: TIntegerField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_TIPO: TStringField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_STATUS: TStringField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_FORNECEDOR: TIntegerField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_DT_EMISSAO: TDateField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_DOCUMENTO: TStringField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_VALOR: TBCDField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_VALOR_ACRESCIMO: TBCDField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSVALOR_ABERTO: TBCDField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_USUARIO: TIntegerField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_ABERTO: TStringField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_SELECIONADO: TStringField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_OBSERVACAO: TBlobField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_ORIGEM: TStringField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_PLANO_CONTAS: TIntegerField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_ID_ORIGEM: TIntegerField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSFOR_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPLC_CODIGO: TStringField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPLC_DESCRICAO: TStringField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_CONTA_DEBITO: TIntegerField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPAG_CONTA_CREDITO: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_PARCELA: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_NR_PARCELAS: TIntegerField;
+    fdqryLISTA_PAGAMENTOPARCELA: TStringField;
+    fdqryLISTA_PAGAMENTOPAG_CONTA_DEBITO: TIntegerField;
+    fdqryLISTA_PAGAMENTOPAG_CONTA_CREDITO: TIntegerField;
+    fdqryLISTA_PAGAMENTO_REPLICADOSPARCELA: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTA: TFDQuery;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_EMPRESA: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_ID: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_EMISSAO: TDateField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_VALOR: TBCDField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_COMPENSADO: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_COMPENSADO: TDateField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_AGENDADO: TDateField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_USUARIO: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_HISTORICO: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_OBSERVACAO: TBlobField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_STATUS: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAUSU_NOME: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_ORIGEM: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_ID_ORIGEM: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_CONTA_DEBITO: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_CONTA_CREDITO: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_CODIGO_DB: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_DESCRICAO_DB: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_CODIGO_CR: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_DESCRICAO_CR: TStringField;
+    dsLISTA_MOVIMENTO_CONTA: TDataSource;
+    fdqryTB_PAGAMENTOFC_TOTAL_PLANO_CONTAS: TCurrencyField;
+    fdqryLISTA_PAGAMENTOCONTA_CRED_COD: TStringField;
+    fdqryLISTA_PAGAMENTOCONTA_CRED_DESC: TStringField;
+    fdqryLISTA_PAGAMENTOCONTA_DEB_COD: TStringField;
+    fdqryLISTA_PAGAMENTOCONTA_DEB_DESC: TStringField;
+    fdqryRELATORIO_PGTO_ANALITICOPAG_SISTEMA: TStringField;
+    fdqryTB_PAGAMENTOPAG_DIA_FIXO: TIntegerField;
+    fdqryLISTA_PAGAMENTOPAG_SISTEMA: TStringField;
+    fdqryRELATORIO_PGTO_SINTETICOBDP_CAIXA: TIntegerField;
+    fdqryRELATORIO_PGTO_SINTETICOCAX_DESCRICAO: TStringField;
+    fdqryRELATORIO_PGTO_ANALITICOBDP_CAIXA: TIntegerField;
+    fdqryRELATORIO_PGTO_ANALITICOCAX_DESCRICAO: TStringField;
+    procedure fdqryTB_PAGAMENTOCalcFields(DataSet: TDataSet);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMPagamento: TDMPagamento;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+
+
+{$R *.dfm}
+
+procedure TDMPagamento.fdqryTB_PAGAMENTOCalcFields(DataSet: TDataSet);
+var
+  registro: TBookmark;
+begin
+  fdqryTB_PAGAMENTOFC_VALOR_TOTAL.AsFloat := (DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR.AsFloat
+                                              + DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_ACRESCIMO.AsFloat
+                                              - DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_DESCONTO.AsFloat);
+
+  // Plano de Contas
+  fdqryTB_PAGAMENTOFC_TOTAL_PLANO_CONTAS.AsCurrency := 0;
+  if (fdqryLISTA_MOVIMENTO_CONTA.Active) then
+  begin
+    registro := fdqryLISTA_MOVIMENTO_CONTA.GetBookmark;
+    fdqryLISTA_MOVIMENTO_CONTA.DisableControls;
+    try
+      fdqryLISTA_MOVIMENTO_CONTA.First;
+      while not(fdqryLISTA_MOVIMENTO_CONTA.Eof) do
+      begin
+        fdqryTB_PAGAMENTOFC_TOTAL_PLANO_CONTAS.AsCurrency := (fdqryTB_PAGAMENTOFC_TOTAL_PLANO_CONTAS.AsCurrency
+                                                              + fdqryLISTA_MOVIMENTO_CONTAMOV_VALOR.AsCurrency);
+
+
+        fdqryLISTA_MOVIMENTO_CONTA.Next;
+      end;
+    finally
+      if (Registro <> nil) and (fdqryLISTA_MOVIMENTO_CONTA.RecordCount > 0) then
+      begin
+        fdqryLISTA_MOVIMENTO_CONTA.GotoBookmark(Registro);
+        fdqryLISTA_MOVIMENTO_CONTA.FreeBookmark(Registro);
+      end;
+      fdqryLISTA_MOVIMENTO_CONTA.EnableControls;
+    end;
+  end;
+end;
+
+end.

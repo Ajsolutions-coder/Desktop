@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="6.5" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="procedure OkOnKeyUp(Sender: TfrxComponent; var Key: Word; Shift: Integer);&#13;&#10;begin&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;&#13;&#10;procedure BitBtn1OnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  FDQuery1.Close;&#13;&#10;  FDQuery1.ParamByName('data_inicial').Value:= edtDataInicial.Date;&#13;&#10;  FDQuery1.ParamByName('data_final').Value:= edtDataFinal.Date;&#13;&#10;  if (dbcbbGrupo.Text = '') then&#13;&#10;  begin            &#13;&#10;    FDQuery1.ParamByName('grupo').value := 0;&#13;&#10;  end            &#13;&#10;  else&#13;&#10;  begin            &#13;&#10;    FDQuery1.ParamByName('grupo').value := dbcbbGrupo.KeyValue;                 &#13;&#10;  end;  &#13;&#10;  FDQuery1.Open;                      &#13;&#10;end;&#13;&#10;&#13;&#10;procedure DialogPage1OnShow(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  edtDataInicial.Date := now;&#13;&#10;  edtDataFinal.Date   := now;                                                                 &#13;&#10;end;&#13;&#10;&#13;&#10;procedure memoZebraOnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;   if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;    memoZebra.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;    memoZebra.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;  &#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+    <item DataSet="FDQuery2" DataSetName="FDQuery2"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'RELATRIOS GO UP SISTEMAS'"/>
+    <item Name="NomeFantasia" Value="'RELATRIOS GO UP SISTEMAS'"/>
+    <item Name="CNPJ" Value="'00.429.046/0001-20'"/>
+    <item Name="IE" Value="'4399184870013'"/>
+    <item Name="Endereco" Value="'AV MARIA DE LOURDES ESTEVES'"/>
+    <item Name="Numero" Value="'1220'"/>
+    <item Name="Bairro" Value="'UNIÃO'"/>
+    <item Name="CEP" Value="'36888-045'"/>
+    <item Name="Cidade" Value="'MURIAE'"/>
+    <item Name="Uf" Value="'MG'"/>
+    <item Name="Telefone" Value="'3237224070'"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'YLAGAM@YLAGAM.COM.BR'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'1'"/>
+    <item Name="NomeUsuarioLogado" Value="'MIQUEIAS'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'0'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="PGRU_ID=PGRU_ID&#13;&#10;PGRU_DESCRICAO=PGRU_DESCRICAO&#13;&#10;PRD_CODIGO=PRD_CODIGO&#13;&#10;PRD_DESCRICAO=PRD_DESCRICAO" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="SELECT&#13;&#10;    COALESCE(PGRU_ID,0) AS PGRU_ID,&#13;&#10;    COALESCE(PGRU_DESCRICAO,'SEM GRUPO') AS PGRU_DESCRICAO,&#13;&#10;    PRD_CODIGO,&#13;&#10;    PRD_DESCRICAO&#13;&#10;FROM TB_PRODUTO&#13;&#10;LEFT OUTER JOIN TB_PROD_GRUPO ON TB_PROD_GRUPO.PGRU_ID = TB_PRODUTO.PRD_GRUPO&#13;&#10;WHERE PRD_ID NOT IN(&#13;&#10;                        SELECT&#13;&#10;                            PEVI_PRODUTO&#13;&#10;                        FROM TB_PEDIDO_VENDA_ITEM I&#13;&#10;                        INNER JOIN TB_PEDIDO_VENDA P ON P.PEV_ID = I.PEVI_PEDIDO_VENDA&#13;&#10;                        WHERE P.PEV_DT_FATURAMENTO BETWEEN :DATA_INICIAL AND :DATA_FINAL&#13;&#10;                        GROUP BY 1&#13;&#10;                    )&#13;&#10;AND&#13;&#10; (&#13;&#10;   ((COALESCE(:GRUPO, 0) &#62; 0) AND ( TB_PRODUTO.PRD_GRUPO = :GRUPO))&#13;&#10;   OR&#13;&#10;   ((COALESCE(:GRUPO, 0) = 0) AND (COALESCE(TB_PRODUTO.PRD_GRUPO, 0) &#62;= 0))&#13;&#10; )&#13;&#10;ORDER BY 1                             " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="188" Top="108">
+      <Parameters>
+        <item Name="DATA_INICIAL" DataType="ftDate"/>
+        <item Name="DATA_FINAL" DataType="ftDate"/>
+        <item Name="GRUPO" DataType="ftInteger"/>
+        <item Name="GRUPO" DataType="ftInteger"/>
+        <item Name="GRUPO" DataType="ftInteger"/>
+      </Parameters>
+    </TfrxFDQuery>
+    <TfrxFDQuery Name="FDQuery2" UserName="FDQuery2" CloseDataSource="True" FieldAliases.Text="PGRU_ID=PGRU_ID&#13;&#10;PGRU_DESCRICAO=PGRU_DESCRICAO" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="SELECT DISTINCT&#13;&#10;PG.PGRU_ID,&#13;&#10;PG.PGRU_DESCRICAO&#13;&#10;&#13;&#10;FROM TB_PRODUTO P&#13;&#10;INNER JOIN TB_PROD_GRUPO PG ON P.PRD_GRUPO = PG.PGRU_ID&#13;&#10;WHERE&#13;&#10;P.PRD_STATUS = 'A'  " MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="296" Top="108"/>
+  </TfrxDataPage>
+  <TfrxDialogPage Name="DialogPage1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" DoubleBuffered="False" Height="259" ClientHeight="220" Left="572" Top="159" Width="434" Scaled="True" ClientWidth="418" OnShow="DialogPage1OnShow">
+    <TfrxBevelControl Name="Bevel1" Left="0" Top="0" Width="418" Height="218" ShowHint="True"/>
+    <TfrxDateEditControl Name="edtDataInicial" Left="96" Top="64" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="44576" Time="0,48643541666388" WeekNumbers="False"/>
+    <TfrxDateEditControl Name="edtDataFinal" Left="96" Top="96" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="44576" Time="0,486481319443556" WeekNumbers="False"/>
+    <TfrxBitBtnControl Name="BitBtn1" Left="332" Top="180" Width="75" Height="25" ShowHint="True" Caption="OK" ModalResult="1" OnClick="BitBtn1OnClick"/>
+    <TfrxLabelControl Name="Label1" Left="24" Top="68" Width="64" Height="16" Hint="Data de Faturamento do Pedido de Venda" ShowHint="True" Caption="Data Inicial" Color="-16777201" OnClick="Label1OnClick"/>
+    <TfrxLabelControl Name="Label2" Left="24" Top="100" Width="59" Height="16" Hint="Data de Faturamento do Pedido de Venda" ShowHint="True" Caption="Data Final" Color="-16777201"/>
+    <TfrxLabelControl Name="Label3" Left="8" Top="4" Width="396" Height="29" Font.Charset="1" Font.Color="-16777208" Font.Height="-24" Font.Name="Tahoma" Font.Style="1" ParentFont="False" ShowHint="True" Caption="Produtos Sem Vendas no Período" Color="-16777201"/>
+    <TfrxBevelControl Name="Bevel2" Left="4" Top="36" Width="410" Height="6" ShowHint="True"/>
+    <TfrxLabelControl Name="Label4" Left="48" Top="144" Width="35" Height="16" Hint="Data de Faturamento do Pedido de Venda" ShowHint="True" Caption="Grupo" Color="-16777201"/>
+    <TfrxDBLookupComboBox Name="dbcbbGrupo" Left="96" Top="140" Width="313" Height="21" ShowHint="True" AutoOpenDataSet="True" DataSet="FDQuery2" DataSetName="FDQuery2" ListField="PGRU_DESCRICAO" KeyField="PGRU_ID" DropDownWidth="0" DropDownRows="7"/>
+  </TfrxDialogPage>
+  <TfrxReportPage Name="Page1" PaperWidth="210" PaperHeight="297" PaperSize="256" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="8" Height="68,25201" Left="0" Top="18,89765" Width="718,1107" Child="Child1">
+      <TfrxMemoView Name="Memo19" AllowVectorExport="True" Left="0" Top="23,89765" Width="1079,81125795" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Listagem Produtos Não Vendidos no Período"/>
+      <TfrxMemoView Name="RazaoSocial" AllowVectorExport="True" Left="1" Top="11,33859" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[RazaoSocial]"/>
+      <TfrxMemoView Name="CNPJ" AllowVectorExport="True" Left="1" Top="0" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[CNPJ]"/>
+      <TfrxMemoView Name="Memo36" AllowVectorExport="True" Left="1" Top="45,91342" Width="1079,81125795" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Período: [edtDataInicial.date] e [edtDataFinal.date]   Grupo: [dbcbbGrupo.Text]">
+        <Formats>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo4" AllowVectorExport="True" Left="511,58287" Top="3" Width="105,82684" Height="15,11812" DisplayFormat.FormatStr="dd/mm/yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Data: [(&#60;Date&#62;)]"/>
+      <TfrxMemoView Name="Memo24" AllowVectorExport="True" Left="628,40198" Top="3" Width="83,14966" Height="15,11812" DisplayFormat.FormatStr="hh:mm:ss" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Hora: [(&#60;Time&#62;)]"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="22,67718" Left="0" Top="272,12616" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="FDQuery1" DataSetName="FDQuery1" RowCount="0">
+      <TfrxMemoView Name="memoZebra" Align="baClient" AllowVectorExport="True" Left="0" Top="0" Width="718,1107" Height="22,67718" OnBeforePrint="memoZebraOnBeforePrint" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="FDQuery1PES_ID" AllowVectorExport="True" Left="1" Top="1,77953" Width="79,37013" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;PRD_CODIGO&#34;]"/>
+      <TfrxMemoView Name="FDQuery1PES_RSOCIAL_NOME" AllowVectorExport="True" Left="83,92919" Top="2" Width="631,18151" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;PRD_DESCRICAO&#34;]"/>
+    </TfrxMasterData>
+    <TfrxChild Name="Child1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="7,55906" Left="0" Top="109,60637" Width="718,1107" ToNRows="0" ToNRowsMode="rmCount"/>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="15" Height="45,35436" Left="0" Top="177,63791" Width="718,1107" Child="Child2" Condition="FDQuery1.&#34;PGRU_ID&#34;">
+      <TfrxMemoView Name="Memo2" AllowVectorExport="True" Left="0" Top="25,35436" Width="102,04731" Height="18,89765" DisplayFormat.DecimalSeparator="," Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Código"/>
+      <TfrxMemoView Name="Memo8" AllowVectorExport="True" Left="90,70872" Top="25,35436" Width="623,62245" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Descrição"/>
+      <TfrxMemoView Name="Memo5" AllowVectorExport="True" Left="0" Top="0" Width="661,41775" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Grupo: [&#60;FDQuery1.&#34;PGRU_ID&#34;&#62;] - [&#60;FDQuery1.&#34;PGRU_DESCRICAO&#34;&#62;]"/>
+      <TfrxLineView Name="Line1" AllowVectorExport="True" Left="1,889765" Top="23,23624" Width="714,33117" Height="0" Color="0" Frame.Typ="4"/>
+    </TfrxGroupHeader>
+    <TfrxChild Name="Child2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="3,77953" Left="0" Top="245,66945" Width="718,1107" ToNRows="0" ToNRowsMode="rmCount"/>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="3,77953" Left="0" Top="317,48052" Width="718,1107"/>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="22,67718" Left="0" Top="381,73253" Width="718,1107">
+      <TfrxSysMemoView Name="SysMemo1" AllowVectorExport="True" Left="616,06339" Top="3,77953" Width="98,26778" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[PAGE#] de [TOTALPAGES#]"/>
+    </TfrxPageFooter>
+  </TfrxReportPage>
+</TfrxReport>

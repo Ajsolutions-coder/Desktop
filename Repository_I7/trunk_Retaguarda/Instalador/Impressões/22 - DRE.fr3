@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.4.6" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="procedure OkOnKeyUp(Sender: TfrxComponent; var Key: Word; Shift: Integer);&#13;&#10;begin&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;  &#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+  </Datasets>
+  <Variables>
+    <item Name="RazaoSocial"/>
+    <item Name="NomeFantasia"/>
+    <item Name="CNPJ"/>
+    <item Name="IE"/>
+    <item Name="Endereco"/>
+    <item Name="Numero"/>
+    <item Name="Bairro"/>
+    <item Name="CEP"/>
+    <item Name="Cidade"/>
+    <item Name="Uf"/>
+    <item Name="Telefone"/>
+    <item Name="Fax"/>
+    <item Name="EMail"/>
+    <item Name="CodigoEmpresa"/>
+    <item Name="ID"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="select &#13;&#10;    tb_plano_conta.plc_codigo,&#13;&#10;    tb_plano_conta.plc_descricao,&#13;&#10;    tb_dre_contas.drec_saldo_periodo,&#13;&#10;    tb_dre_contas.drec_saldo_total,&#13;&#10;    tb_dre_contas.drec_conta,&#13;&#10;    tb_plano_conta.plc_tipo_conta,&#13;&#10;    tb_plano_conta.plc_pai&#13;&#10;from tb_dre_contas&#13;&#10;   inner join tb_plano_conta on (tb_dre_contas.drec_empresa = tb_plano_conta.plc_empresa) and (tb_dre_contas.drec_conta = tb_plano_conta.plc_id)&#13;&#10;where &#13;&#10;   (&#13;&#10;      (tb_dre_contas.drec_empresa = :empresa)&#13;&#10;   and &#13;&#10;      (tb_dre_contas.drec_dre = :id_dre)&#13;&#10;&#13;&#10;   and (tb_dre_contas.drec_saldo_periodo &#62; 0)                                     &#13;&#10;   )&#13;&#10;order by tb_plano_conta.plc_codigo                                           " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" PropData="05704C65667402640470546F70025C0A506172616D657465727301010649204E616D653D22656D7072657361222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B436F6469676F456D7072657361262336323B220001063D204E616D653D2269645F647265222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B6964262336323B220000"/>
+  </TfrxDataPage>
+  <TfrxReportPage Name="Page1" PaperWidth="210" PaperHeight="297" PaperSize="256" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="64,47248" Left="0" Top="18,89765" Width="718,1107">
+      <TfrxShapeView Name="Shape1" Left="0" Top="0" Width="718,1107" Height="59,71653299"/>
+      <TfrxMemoView Name="Memo3" Left="0" Top="45,57483" Width="718,1107" Height="18,89765" DisplayFormat.DecimalSeparator="," Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="09/05/2008 - 10:23:43"/>
+      <TfrxMemoView Name="Memo4" Left="0" Top="27,45671" Width="718,1107" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Código DRE: [ID]"/>
+      <TfrxMemoView Name="Memo6" Left="1" Top="1" Width="716,97637795" Height="26,45671" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="8421504" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="DRE"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="211,65368" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="FDQuery1" DataSetName="FDQuery1" RowCount="0">
+      <TfrxMemoView Name="FDQuery1PLC_CODIGO" Left="3,77953" Top="1,77953" Width="154,96073" Height="15,11812" DataField="PLC_CODIGO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[FDQuery1.&#34;PLC_CODIGO&#34;]"/>
+      <TfrxMemoView Name="FDQuery1PLC_DESCRICAO" Left="165,29932" Top="1,77953" Width="234,33086" Height="15,11812" DataField="PLC_DESCRICAO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[FDQuery1.&#34;PLC_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="FDQuery1DREC_SALDO_PERIODO" Left="411,96877" Top="2" Width="143,62214" Height="15,11812" DataField="DREC_SALDO_PERIODO" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[FDQuery1.&#34;DREC_SALDO_PERIODO&#34;]"/>
+      <TfrxMemoView Name="FDQuery1DREC_SALDO_TOTAL" Left="574,48856" Top="2" Width="136,06308" Height="15,11812" DataField="DREC_SALDO_TOTAL" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[FDQuery1.&#34;DREC_SALDO_TOTAL&#34;]"/>
+    </TfrxMasterData>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="45,35436" Left="0" Top="143,62214" Width="718,1107" Condition="FDQuery1.&#34;PLC_TIPO_CONTA&#34;">
+      <TfrxMemoView Name="Memo1" Left="3,77953" Top="24,67718" Width="393,07112" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Conta"/>
+      <TfrxMemoView Name="Memo2" Left="411,96877" Top="24,67718" Width="94,48825" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Saldo Período"/>
+      <TfrxMemoView Name="Memo5" Left="574,48856" Top="24,67718" Width="79,37013" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Saldo Total"/>
+      <TfrxMemoView Name="Memo7" Left="3,77953" Top="0" Width="393,07112" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="5" ParentFont="False" Text="Tipo Conta: [FDQuery1.&#34;PLC_TIPO_CONTA&#34;]"/>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="257,00804" Width="718,1107">
+      <TfrxSysMemoView Name="SysMemo1" Left="411,96877" Top="3,77953" Width="143,62214" Height="18,89765" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[SUM(&#60;FDQuery1.&#34;DREC_SALDO_PERIODO&#34;&#62;,MasterData1)]"/>
+      <TfrxSysMemoView Name="SysMemo2" Left="574,48856" Top="3,77953" Width="136,06308" Height="18,89765" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[SUM(&#60;FDQuery1.&#34;DREC_SALDO_TOTAL&#34;&#62;,MasterData1)]"/>
+    </TfrxGroupFooter>
+  </TfrxReportPage>
+</TfrxReport>

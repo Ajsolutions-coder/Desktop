@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.4.6" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;&#13;&#10;FDQuery1.Close;&#13;&#10;FDQuery1.open;&#13;&#10;  &#13;&#10;end;&#13;&#10;&#13;&#10;procedure ComboBox1OnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+  </Datasets>
+  <Variables>
+    <item Name="RazaoSocial"/>
+    <item Name="NomeFantasia"/>
+    <item Name="CNPJ"/>
+    <item Name="IE"/>
+    <item Name="Endereco"/>
+    <item Name="Numero"/>
+    <item Name="Bairro"/>
+    <item Name="CEP"/>
+    <item Name="Cidade"/>
+    <item Name="Uf"/>
+    <item Name="Telefone"/>
+    <item Name="Fax"/>
+    <item Name="EMail"/>
+    <item Name="CodigoEmpresa"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="select&#13;&#10;       cb.prdc_cod_barras, p.prd_id, p.prd_descricao, p.prd_preco_venda,p.prd_observacao, pn.*                                                                                                    &#13;&#10;&#13;&#10;from&#13;&#10;       tb_produto p&#13;&#10;&#13;&#10;left join&#13;&#10;       tb_produto_nutricional pn on pn.prdn_produto = p.prd_id&#13;&#10;&#13;&#10;left join &#13;&#10;       &#13;&#10;       tb_prod_codigo_barras cb on cb.prdc_produto = p.prd_id                                                                                &#13;&#10;&#13;&#10;WHERE&#13;&#10;&#13;&#10;       p.prd_id = :produto                                           &#13;&#10;  &#13;&#10;         &#13;&#10;&#13;&#10;&#13;&#10;           " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" PropData="05704C65667402640470546F70025C0A506172616D65746572730101063E204E616D653D2270726F6475746F222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B4944262336323B220000"/>
+  </TfrxDataPage>
+  <TfrxReportPage Name="Page1" PaperWidth="40" PaperHeight="40" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="0" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="212,65368" Left="0" Top="18,89765" Width="151,1812">
+      <TfrxMemoView Name="Memo10" Left="7,77953" Top="4,94496" Width="142,488188976378" Height="10,20472441" Font.Charset="1" Font.Color="-16777208" Font.Height="-8" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,1" Fill.BackColor="-16777211" HAlign="haCenter" ParentFont="False" Text="Quantidade por porção"/>
+      <TfrxMemoView Name="Memo11" Left="7,77953" Top="15,28355" Width="68,03150339" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="Valor Energético"/>
+      <TfrxMemoView Name="Memo12" Left="7,77953" Top="24,16543" Width="68,0314960629921" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="Carboidratos"/>
+      <TfrxMemoView Name="Memo13" Left="7,77953" Top="32,98425197" Width="68,0314960629921" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="Proteinas"/>
+      <TfrxMemoView Name="Memo14" Left="7,77953" Top="42,05511811" Width="68,0314960629921" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="Gorduras Totais"/>
+      <TfrxMemoView Name="Memo15" Left="7,77953" Top="51,02362205" Width="68,03149606" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="Gorduras Saturadas"/>
+      <TfrxMemoView Name="Memo16" Left="7,77953" Top="59,50402" Width="68,0314960629921" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="Gorduras Trans"/>
+      <TfrxMemoView Name="Memo17" Left="7,77953" Top="68,51979" Width="68,0314960629921" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="Fibra Alimentar"/>
+      <TfrxMemoView Name="Memo18" Left="7,77953" Top="77,20472441" Width="68,0314960629921" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="Sódio"/>
+      <TfrxMemoView Name="Memo19" Left="73,26778" Top="15,22047244" Width="45,35433071" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="        [FDQuery1.&#34;PRDN_VALOR_ENERGETICO&#34;]kcal =    [FDQuery1.&#34;PRDN_PART_INT&#34;]KJ">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo20" Left="73,26778" Top="24,18897638" Width="45,35433071" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="        [FDQuery1.&#34;PRDN_CARBOIDRATO&#34;]g"/>
+      <TfrxMemoView Name="Memo21" Left="73,26778" Top="32,98425197" Width="45,35433071" Height="9,07086614" DisplayFormat.FormatStr="%2.1f" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="        [FDQuery1.&#34;PRDN_PROTEINA&#34;]g"/>
+      <TfrxMemoView Name="Memo22" Left="73,26778" Top="42,05511811" Width="45,35433071" Height="9,07086614" DisplayFormat.FormatStr="%2.1f" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="        [FDQuery1.&#34;PRDN_GORDURA_TOTAL&#34;]g"/>
+      <TfrxMemoView Name="Memo23" Left="73,26778" Top="68,51181102" Width="45,35433071" Height="9,07086614" DisplayFormat.FormatStr="%2.1f" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="        [FDQuery1.&#34;PRDN_FIBRA&#34;]g"/>
+      <TfrxMemoView Name="Memo24" Left="73,26778" Top="77,20472441" Width="45,35433071" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="        [FDQuery1.&#34;PRDN_SODIO&#34;]mg"/>
+      <TfrxMemoView Name="Memo25" Left="73,26778" Top="50,84261" Width="45,35433071" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="        [FDQuery1.&#34;PRDN_GORDURA_SATURADA&#34;]"/>
+      <TfrxMemoView Name="Memo26" Left="73,26778" Top="59,40167" Width="45,35433071" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="        [FDQuery1.&#34;PRDN_GORDURA_TRANS&#34;]"/>
+      <TfrxMemoView Name="Memo27" Left="118,9765" Top="15,11811024" Width="30,23621803" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="[FDQuery1.&#34;PRDN_VALOR_ENERGETICO_VD&#34;]%"/>
+      <TfrxMemoView Name="Memo28" Left="118,9765" Top="24,18897638" Width="30,23624" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="[FDQuery1.&#34;PRDN_CARBOIDRATO_VD&#34;]%"/>
+      <TfrxMemoView Name="Memo29" Left="118,9765" Top="32,98425197" Width="30,23624" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="[FDQuery1.&#34;PRDN_PROTEINA_VD&#34;]%"/>
+      <TfrxMemoView Name="Memo30" Left="118,9765" Top="42,05511811" Width="30,23624" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="[FDQuery1.&#34;PRDN_GORDURA_TOTAL_VD&#34;]%"/>
+      <TfrxMemoView Name="Memo31" Left="118,9765" Top="68,51181102" Width="30,23624" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="[FDQuery1.&#34;PRDN_FIBRA_VD&#34;]%"/>
+      <TfrxMemoView Name="Memo32" Left="118,9765" Top="77,20472441" Width="30,23624" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="[FDQuery1.&#34;PRDN_SODIO_VD&#34;]%"/>
+      <TfrxMemoView Name="Memo33" Left="118,9765" Top="50,84261" Width="30,23624" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="[FDQuery1.&#34;PRDN_GORDURA_SATURADA_VD&#34;]%"/>
+      <TfrxMemoView Name="Memo34" Left="118,9765" Top="59,40167" Width="30,23624" Height="9,07086614" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="-16777211" ParentFont="False" Text="* *"/>
+      <TfrxMemoView Name="Memo35" Left="7,55906" Top="85,62214" Width="141,35433071" Height="52,91342" Font.Charset="1" Font.Color="-16777208" Font.Height="-7" Font.Name="Arial Narrow" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" Fill.BackColor="16777215" ParentFont="False" Text="[FDQuery1.&#34;PRD_OBSERVACAO&#34;]"/>
+    </TfrxReportTitle>
+    <TfrxMemoView Name="Memo8" Left="7,77953" Top="5,16543" Width="142,11023622" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-8" Font.Name="Arial" Font.Style="1" Frame.Typ="7" Frame.Width="0,1" Fill.BackColor="-16777211" HAlign="haCenter" ParentFont="False" Text="INFORMAÇÃO NUTRICIONAL"/>
+    <TfrxMemoView Name="Memo9" Left="7,77953" Top="14,28355" Width="142,11023622" Height="9,4488189" Font.Charset="0" Font.Color="-16777208" Font.Height="-7" Font.Name="Book Antiqua" Font.Style="1" Frame.Typ="3" Frame.Width="0,1" Fill.BackColor="-16777211" HAlign="haCenter" ParentFont="False" Text="[FDQuery1.&#34;PRDN_DESCRICAO&#34;]"/>
+  </TfrxReportPage>
+</TfrxReport>

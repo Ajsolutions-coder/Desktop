@@ -1,0 +1,330 @@
+unit UFtrNotaFiscalRecebida;
+
+interface
+
+uses
+  Winapi.Windows, System.SysUtils, System.Classes,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UManPadrao,
+  cxContainer, cxEdit, JvToolEdit,
+  cxDBLookupComboBox, Vcl.Buttons,
+  Vcl.StdCtrls, Vcl.Mask, cxTextEdit, JvCombobox,
+  Vcl.ComCtrls,
+  Vcl.ExtCtrls, UClassNaturezaOperacao, UClassCliente, UClassFornecedor,
+  UntPesquisar, UDMFornecedor, UDMCliente, UClassGlobal,
+  UClassNotaFiscalRecebida, cxGraphics, cxControls, cxLookAndFeels,
+  cxLookAndFeelPainters, cxMaskEdit, cxDropDownEdit, cxLookupEdit,
+  cxDBLookupEdit, JvExMask, JvExStdCtrls, cxStyles, cxClasses, Vcl.AppEvnts,
+  ACBrBase, ACBrEnterTab;
+
+type
+  TFrmFtrNotaFiscalRecebida = class(TFrmManPadrao)
+    pnl1: TPanel;
+    grpStatus: TGroupBox;
+    cbbStatus: TJvComboBox;
+    grp1: TGroupBox;
+    edtNumero: TcxTextEdit;
+    grpDataEmissao: TGroupBox;
+    lbl1: TLabel;
+    lbl2: TLabel;
+    edtEmissaoInicial: TJvDateEdit;
+    edtEmissaoFinal: TJvDateEdit;
+    pnl2: TPanel;
+    grp2: TGroupBox;
+    lbl3: TLabel;
+    lbl4: TLabel;
+    lbl5: TLabel;
+    edtDescricaoNatOp: TcxTextEdit;
+    edtCFOP: TcxTextEdit;
+    edtNaturezaOp: TJvComboEdit;
+    pnl3: TPanel;
+    grp4: TGroupBox;
+    cbbDestinatario: TJvComboBox;
+    grpCliente: TGroupBox;
+    btnPesquisarCliente: TSpeedButton;
+    cbbCliente: TcxLookupComboBox;
+    grpFornecedor: TGroupBox;
+    btnPerquisaFornecedor: TSpeedButton;
+    cbbFornecedor: TcxLookupComboBox;
+    pnl4: TPanel;
+    grp5: TGroupBox;
+    cbbTipoProduto: TJvComboBox;
+    grp6: TGroupBox;
+    edtChassi: TcxTextEdit;
+    Label2: TLabel;
+    lblChassi: TLabel;
+    procedure btnCancelarClick(Sender: TObject);
+    procedure btnPerquisaFornecedorClick(Sender: TObject);
+    procedure btnPesquisarClienteClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure edtNaturezaOpButtonClick(Sender: TObject);
+    procedure edtEmissaoInicialExit(Sender: TObject);
+    procedure cbbDestinatarioChange(Sender: TObject);
+    procedure btnConfirmarClick(Sender: TObject);
+    procedure cbbTipoProdutoChange(Sender: TObject);
+    procedure edtNaturezaOpExit(Sender: TObject);
+    procedure edtNaturezaOpKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+  private
+    { Private declarations }
+    procedure PreencherFiltros();
+    procedure CarregarDadosNatOp();
+    procedure AjustarControleTela();
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmFtrNotaFiscalRecebida: TFrmFtrNotaFiscalRecebida;
+  vStatus, vNumero, vDestinatario, vCliente, vFornecedor, vNatOp, vTipoProd, vChassi: string;
+  vDataInicial, vDataFinal: TDate;
+
+implementation
+
+{$R *.dfm}
+
+{ TFrmFtrNotaRecebida }
+
+procedure TFrmFtrNotaFiscalRecebida.AjustarControleTela;
+begin
+  if (cbbDestinatario.ItemIndex = 0) then
+  begin
+    cbbCliente.Clear;
+    cbbFornecedor.Clear;
+    grpFornecedor.Visible := False;
+    grpCliente.Enabled    := False;
+  end
+  else
+  if (cbbDestinatario.ItemIndex = 1) then
+  begin
+    cbbFornecedor.Clear;
+    grpFornecedor.Visible := False;
+    grpCliente.Visible    := True;
+    grpCliente.Enabled    := True;
+  end
+  else
+  if (cbbDestinatario.ItemIndex = 2) then
+  begin
+    cbbCliente.Clear;
+    grpCliente.Visible     := False;
+    grpFornecedor.Visible  := True;
+  end;
+  lblChassi.Visible := cbbTipoProduto.ItemIndex = 2;
+  edtChassi.Visible := cbbTipoProduto.ItemIndex = 2;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.btnCancelarClick(Sender: TObject);
+begin
+  inherited;
+  UClassCliente.FecharQueryPesquisa;
+  UClassFornecedor.FecharQueryPesquisa;
+  Self.Close;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.btnConfirmarClick(Sender: TObject);
+begin
+  inherited;
+  try
+    PreencherFiltros();
+    if (vDataFinal < vDataInicial) then
+    begin
+      edtEmissaoFinal.SetFocus;
+      raise Exception.Create('Data Emissão Final não pode ser menor que a Data Emissão Inicial - VERIFIQUE!!!');
+    end;
+    UClassNotaFiscalRecebida.FiltrarQueryNotaFiscal(vStatus, vNumero, vNatOp, vDestinatario, vCliente, vFornecedor, vTipoProd, vChassi, vDataInicial, vDataFinal);
+    Close;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.btnPerquisaFornecedorClick(Sender: TObject);
+begin
+  inherited;
+  try
+    FrmPesquisar := TFrmPesquisar.Create(Self, DMFornecedor.fdqryPESQUISA_FORNECEDOR, 800, 600);
+    FrmPesquisar.Caption := FrmPesquisar.Caption + 'Fornecedores';
+    if (FrmPesquisar.ShowModal = mrOk) then
+    begin
+      cbbFornecedor.Text := DMFornecedor.fdqryPESQUISA_FORNECEDORFOR_RSOCIAL_NOME.AsString;
+      cbbFornecedor.SetFocus;
+    end;
+  finally
+    FrmPesquisar.Release;
+  end;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.btnPesquisarClienteClick(Sender: TObject);
+begin
+  inherited;
+  try
+    FrmPesquisar := TFrmPesquisar.Create(Self, DMCliente.fdqryPESQUISA_CLIENTE, 800, 600);
+    FrmPesquisar.Caption := FrmPesquisar.Caption + 'Clientes';
+    if (FrmPesquisar.ShowModal = mrOk) then
+    begin
+      cbbCliente.Text := DMCliente.fdqryPESQUISA_CLIENTECLI_RSOCIAL_NOME.AsString;
+      cbbCliente.SetFocus;
+    end;
+  finally
+    FrmPesquisar.Release;
+  end;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.CarregarDadosNatOp;
+var
+  vNaturezaOperacao : TNaturezaOperacao;
+begin
+  if (edtNaturezaOp.Text = EmptyStr) then
+    Exit;
+  vNaturezaOperacao := UClassNaturezaOperacao.RetornarDadosNatOp(StrToInt(edtNaturezaOp.Text));
+  edtCFOP.Text := vNaturezaOperacao.NopCfop;
+  edtDescricaoNatOp.Text := vNaturezaOperacao.NopDescricaoNF;
+  if (Acao = 'I') then
+  begin
+    if (vNaturezaOperacao.NopId = 0) then
+    begin
+      edtNaturezaOp.Clear;
+      edtNaturezaOp.SetFocus;
+      raise Exception.Create('Natureza de operação informada não Existe');
+    end;
+    if (vNaturezaOperacao.NopEmitirReceber = 'E') then
+    begin
+      edtNaturezaOp.Clear;
+      edtCFOP.Clear;
+      edtDescricaoNatOp.Clear;
+      edtNaturezaOp.SetFocus;
+      raise Exception.Create('Natureza de operação informada deve ser de RECEBIMENTO');
+    end;
+  end;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.cbbDestinatarioChange(Sender: TObject);
+begin
+  inherited;
+  AjustarControleTela;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.cbbTipoProdutoChange(Sender: TObject);
+begin
+  inherited;
+  AjustarControleTela;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.edtEmissaoInicialExit(Sender: TObject);
+begin
+  inherited;
+  if ((edtEmissaoInicial.Date > 0) and (edtEmissaoFinal.Date < edtEmissaoInicial.Date)) then
+    edtEmissaoFinal.Date := edtEmissaoInicial.Date;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.edtNaturezaOpButtonClick(Sender: TObject);
+begin
+  inherited;
+  try
+    FrmPesquisar := TFrmPesquisar.Create(Self, UClassNaturezaOperacao.RetornarQueryPesquisa('R'), 800, 500);
+    try
+      FrmPesquisar.Caption := FrmPesquisar.Caption + 'Natureza Operação';
+      if (FrmPesquisar.ShowModal = mrOk) then
+      begin
+        edtNaturezaOp.Text := UClassNaturezaOperacao.RetornarQueryPesquisa('R').FieldByName('nop_id').AsString;
+        CarregarDadosNatOp;
+      end;
+    finally
+      FrmPesquisar.Release;
+      UClassNaturezaOperacao.FecharQueryPesquisa
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.edtNaturezaOpExit(Sender: TObject);
+begin
+  inherited;
+  try
+    CarregarDadosNatOp;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.edtNaturezaOpKeyDown(Sender: TObject;
+  var Key: Word; Shift: TShiftState);
+begin
+  inherited;
+  if ((Key = VK_RETURN) and (edtNaturezaOp.Text = EmptyStr)) then
+    edtNaturezaOpButtonClick(self);
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.FormShow(Sender: TObject);
+begin
+  inherited;
+  // Criar Objeto para passar dados por parametro
+  vStatus          := EmptyStr;
+  vNumero          := EmptyStr;
+  vDestinatario    := EmptyStr;
+  vCliente         := EmptyStr;
+  vFornecedor      := EmptyStr;
+  vNatOp           := EmptyStr;
+  vTipoProd        := EmptyStr;
+  vChassi          := EmptyStr;
+
+  vDataInicial  := 0;
+  vDataFinal    := 0;
+
+  cbbStatus.SetFocus;
+  // Abrir Query Pesquisa Cliente para Lookup
+  UClassCliente.AbrirQueryPesquisa;
+  // Abrir Query Pesquisa Fornecedor para Lookup
+  UClassFornecedor.AbrirQueryPesquisa;
+
+  AjustarControleTela;
+end;
+
+procedure TFrmFtrNotaFiscalRecebida.PreencherFiltros;
+begin
+  case cbbStatus.ItemIndex of
+    0 : vStatus := EmptyStr;
+    1 : vStatus := 'D';
+    2 : vStatus := 'S';
+  end;
+
+  vNumero      := edtNumero.Text;
+  vNatOp := edtNaturezaOp.Text;
+
+  case cbbDestinatario.ItemIndex of
+    0 : vDestinatario := EmptyStr;
+    1 : vDestinatario := 'C';
+    2 : vDestinatario := 'F';
+  end;
+  if (cbbCliente.Text <> EmptyStr) then
+    vCliente   := cbbCliente.Properties.ListSource.DataSet.FieldByName('cli_id').AsString
+  else
+    vCliente := EmptyStr;
+
+  if (cbbFornecedor.Text <> EmptyStr) then
+    vFornecedor   := cbbFornecedor.Properties.ListSource.DataSet.FieldByName('for_id').AsString
+  else
+    cbbFornecedor.Text := EmptyStr;
+
+  vDataInicial  := edtEmissaoInicial.Date;
+  vDataFinal    := edtEmissaoFinal.Date;
+
+  case cbbTipoProduto.ItemIndex of
+    0 : vTipoProd := EmptyStr;
+    1 : vTipoProd := 'S';
+    2 : vTipoProd := 'V';
+  end;
+
+  vChassi := edtChassi.Text;
+end;
+
+end.

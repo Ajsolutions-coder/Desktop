@@ -1,0 +1,545 @@
+inherited frmManTekSystemConfiguracao: TfrmManTekSystemConfiguracao
+  Caption = 'Manuten'#231#227'o de Configura'#231#227'o'
+  ClientHeight = 481
+  ClientWidth = 340
+  ExplicitWidth = 346
+  ExplicitHeight = 510
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited pnlControles: TPanel
+    Top = 435
+    Width = 340
+    ExplicitTop = 435
+    ExplicitWidth = 340
+    inherited btnFechar: TBitBtn
+      Left = 208
+      ExplicitLeft = 208
+    end
+    inherited btnConfirmar: TBitBtn
+      Left = 207
+      ExplicitLeft = 207
+    end
+    inherited btnCancelar: TBitBtn
+      Left = 83
+      ExplicitLeft = 83
+    end
+  end
+  inherited pnlDados: TPanel
+    Width = 340
+    Height = 435
+    ExplicitWidth = 340
+    ExplicitHeight = 435
+    inherited pgcManutencao: TPageControl
+      Width = 336
+      Height = 431
+      ExplicitWidth = 336
+      ExplicitHeight = 431
+      inherited tsDadosPrincipais: TTabSheet
+        ExplicitLeft = 4
+        ExplicitTop = 24
+        ExplicitWidth = 328
+        ExplicitHeight = 403
+        inherited pnlDadosPrincipais: TPanel
+          Width = 328
+          Height = 403
+          ExplicitWidth = 328
+          ExplicitHeight = 403
+          object lbl1: TLabel
+            Left = 10
+            Top = 13
+            Width = 59
+            Height = 13
+            Caption = 'Conta Caixa'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl2: TLabel
+            Left = 10
+            Top = 55
+            Width = 78
+            Height = 13
+            Caption = 'Juros Recebidos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl3: TLabel
+            Left = 247
+            Top = 56
+            Width = 59
+            Height = 13
+            Caption = 'Hist. Padr'#227'o'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl4: TLabel
+            Left = 10
+            Top = 99
+            Width = 58
+            Height = 13
+            Caption = 'Juros Pagos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl6: TLabel
+            Left = 10
+            Top = 142
+            Width = 102
+            Height = 13
+            Caption = 'Descontos Recebidos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl8: TLabel
+            Left = 10
+            Top = 185
+            Width = 103
+            Height = 13
+            Caption = 'Desconto Concedidos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl5: TLabel
+            Left = 10
+            Top = 228
+            Width = 101
+            Height = 13
+            Caption = 'Duplicatas a Receber'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl9: TLabel
+            Left = 10
+            Top = 272
+            Width = 89
+            Height = 13
+            Caption = 'Duplicatas a Pagar'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl10: TLabel
+            Left = 10
+            Top = 315
+            Width = 65
+            Height = 13
+            Caption = 'Venda '#224' Vista'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl11: TLabel
+            Left = 10
+            Top = 358
+            Width = 77
+            Height = 13
+            Caption = 'Compras '#224' Vista'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl7: TLabel
+            Left = 167
+            Top = 13
+            Width = 132
+            Height = 13
+            Caption = 'Conta Boletos Descontadas'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object dbedtETSC_CONTA_CAIXA: TcxDBTextEdit
+            Left = 10
+            Top = 29
+            DataBinding.DataField = 'ETSC_CONTA_CAIXA'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 0
+            Width = 151
+          end
+          object dbedtETSC_JUROS_REC: TcxDBTextEdit
+            Left = 10
+            Top = 72
+            DataBinding.DataField = 'ETSC_JUROS_REC'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 2
+            Width = 231
+          end
+          object dbedtETSC_JUROS_REC_PADRAO: TJvDBCalcEdit
+            Left = 247
+            Top = 72
+            Width = 71
+            Height = 21
+            Alignment = taCenter
+            CheckOnExit = True
+            DecimalPlaces = 0
+            DisplayFormat = ',0'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowButton = False
+            TabOrder = 3
+            DecimalPlacesAlwaysShown = True
+            DataField = 'ETSC_JUROS_REC_PADRAO'
+            DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+          end
+          object dbedtETSC_JUROS_PGTO: TcxDBTextEdit
+            Left = 10
+            Top = 115
+            DataBinding.DataField = 'ETSC_JUROS_PGTO'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 4
+            Width = 231
+          end
+          object dbedtETSC_JUROS_PGTO_PADRAO: TJvDBCalcEdit
+            Left = 247
+            Top = 115
+            Width = 71
+            Height = 21
+            Alignment = taCenter
+            CheckOnExit = True
+            DecimalPlaces = 0
+            DisplayFormat = ',0'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowButton = False
+            TabOrder = 5
+            DecimalPlacesAlwaysShown = True
+            DataField = 'ETSC_JUROS_PGTO_PADRAO'
+            DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+          end
+          object dbedtETSC_DESC_REC: TcxDBTextEdit
+            Left = 10
+            Top = 158
+            DataBinding.DataField = 'ETSC_DESC_REC'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 6
+            Width = 231
+          end
+          object dbedtETSC_DESC_REC_PADRAO: TJvDBCalcEdit
+            Left = 247
+            Top = 158
+            Width = 71
+            Height = 21
+            Alignment = taCenter
+            CheckOnExit = True
+            DecimalPlaces = 0
+            DisplayFormat = ',0'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowButton = False
+            TabOrder = 7
+            DecimalPlacesAlwaysShown = True
+            DataField = 'ETSC_DESC_REC_PADRAO'
+            DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+          end
+          object dbedtETSC_DESC_CONCEDIDOS: TcxDBTextEdit
+            Left = 10
+            Top = 201
+            DataBinding.DataField = 'ETSC_DESC_CONCEDIDOS'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 8
+            Width = 231
+          end
+          object dbedtETSC_DESC_CONCEDIDOS_PADRAO: TJvDBCalcEdit
+            Left = 247
+            Top = 201
+            Width = 71
+            Height = 21
+            Alignment = taCenter
+            CheckOnExit = True
+            DecimalPlaces = 0
+            DisplayFormat = ',0'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowButton = False
+            TabOrder = 9
+            DecimalPlacesAlwaysShown = True
+            DataField = 'ETSC_DESC_CONCEDIDOS_PADRAO'
+            DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+          end
+          object dbedtETSC_DUPLICATAS_REC_PADRAO: TJvDBCalcEdit
+            Left = 247
+            Top = 245
+            Width = 71
+            Height = 21
+            Alignment = taCenter
+            CheckOnExit = True
+            DecimalPlaces = 0
+            DisplayFormat = ',0'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowButton = False
+            TabOrder = 11
+            DecimalPlacesAlwaysShown = True
+            DataField = 'ETSC_DUPLICATAS_REC_PADRAO'
+            DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+          end
+          object dbedtETSC_DUPLICATAS_REC: TcxDBTextEdit
+            Left = 10
+            Top = 245
+            DataBinding.DataField = 'ETSC_DUPLICATAS_REC'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 10
+            Width = 231
+          end
+          object dbedtETSC_DUPLICATAS_PGTO: TcxDBTextEdit
+            Left = 10
+            Top = 288
+            DataBinding.DataField = 'ETSC_DUPLICATAS_PGTO'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 12
+            Width = 231
+          end
+          object dbedtETSC_DUPLICATAS_PGTO_PADRAO: TJvDBCalcEdit
+            Left = 247
+            Top = 288
+            Width = 71
+            Height = 21
+            Alignment = taCenter
+            CheckOnExit = True
+            DecimalPlaces = 0
+            DisplayFormat = ',0'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowButton = False
+            TabOrder = 13
+            DecimalPlacesAlwaysShown = True
+            DataField = 'ETSC_DUPLICATAS_PGTO_PADRAO'
+            DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+          end
+          object dbedtETSC_VENDA_VISTA_PADRAO: TJvDBCalcEdit
+            Left = 247
+            Top = 331
+            Width = 71
+            Height = 21
+            Alignment = taCenter
+            CheckOnExit = True
+            DecimalPlaces = 0
+            DisplayFormat = ',0'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowButton = False
+            TabOrder = 15
+            DecimalPlacesAlwaysShown = True
+            DataField = 'ETSC_VENDA_VISTA_PADRAO'
+            DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+          end
+          object dbedtETSC_VENDA_VISTA: TcxDBTextEdit
+            Left = 10
+            Top = 331
+            DataBinding.DataField = 'ETSC_VENDA_VISTA'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 14
+            Width = 231
+          end
+          object dbedtETSC_COMPRA_VISTA: TcxDBTextEdit
+            Left = 10
+            Top = 374
+            DataBinding.DataField = 'ETSC_COMPRA_VISTA'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 16
+            Width = 231
+          end
+          object dbedtETSC_COMPRA_VISTA_PADRAO: TJvDBCalcEdit
+            Left = 247
+            Top = 374
+            Width = 71
+            Height = 21
+            Alignment = taCenter
+            CheckOnExit = True
+            DecimalPlaces = 0
+            DisplayFormat = ',0'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowButton = False
+            TabOrder = 17
+            DecimalPlacesAlwaysShown = True
+            DataField = 'ETSC_COMPRA_VISTA_PADRAO'
+            DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+          end
+          object dbedtETSC_CONTA_DESCONTADAS: TcxDBTextEdit
+            Left = 167
+            Top = 29
+            DataBinding.DataField = 'ETSC_CONTA_DESCONTADAS'
+            DataBinding.DataSource = DMFinanceiroTekSystem.dsTB_CONFIGURACAO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 1
+            Width = 151
+          end
+        end
+      end
+    end
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 280
+    Top = 593
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Left = 240
+    Top = 609
+  end
+  inherited cxstylrpstryCores: TcxStyleRepository
+    Left = 184
+    Top = 609
+    PixelsPerInch = 96
+  end
+end

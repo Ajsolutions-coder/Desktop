@@ -1,0 +1,353 @@
+unit UDMBorderoResiduo;
+
+interface
+
+uses
+  System.SysUtils, System.Classes, FireDAC.Stan.Intf, FireDAC.Comp.Client,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  Data.DB, FireDAC.Comp.DataSet, frxClass, frxDBSet;
+
+type
+  TDMBorderoResiduo = class(TDataModule)
+    fdtrnsBorderoResiduo: TFDTransaction;
+    fdqryLISTA_BORDERO_RESIDUO: TFDQuery;
+    fdqryTB_BORDERO_RESIDUO: TFDQuery;
+    fdqryLISTA_BORDERO_RESIDUO_REC: TFDQuery;
+    fdqryLISTA_BORDERO_RESIDUO_PAG: TFDQuery;
+    dsLISTA_BORDERO_RESIDUO: TDataSource;
+    dsTB_BORDERO_RESIDUO: TDataSource;
+    dsLISTA_BORDERO_RESIDUO_REC: TDataSource;
+    dsLISTA_BORDERO_RESIDUO_PAG: TDataSource;
+    fdqryLISTA_BORDERO_RESIDUOBDS_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_ID: TIntegerField;
+    fdmtbLISTA_BORDERO_RESIDUOBDS_TIPO: TStringField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_DT_EMISSAO: TDateField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_QTDE_REC: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_VALOR_REC: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_QTDE_CREDITO_REC: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_VALOR_CREDITO_REC: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_QTDE_PAG: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_VALOR_PAG: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_QTDE_CREDITO_PAG: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_VALOR_CREDITO_PAG: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_STATUS: TStringField;
+    fdqryLISTA_BORDERO_RESIDUOBDS_USUARIO: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOBDS_EMPRESA: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOBDS_ID: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOBDS_TIPO: TStringField;
+    fdqryTB_BORDERO_RESIDUOBDS_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryTB_BORDERO_RESIDUOBDS_DT_EMISSAO: TDateField;
+    fdqryTB_BORDERO_RESIDUOBDS_QTDE_REC: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOBDS_VALOR_REC: TBCDField;
+    fdqryTB_BORDERO_RESIDUOBDS_QTDE_CREDITO_REC: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOBDS_VALOR_CREDITO_REC: TBCDField;
+    fdqryTB_BORDERO_RESIDUOBDS_QTDE_PAG: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOBDS_VALOR_PAG: TBCDField;
+    fdqryTB_BORDERO_RESIDUOBDS_QTDE_CREDITO_PAG: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOBDS_VALOR_CREDITO_PAG: TBCDField;
+    fdqryTB_BORDERO_RESIDUOBDS_STATUS: TStringField;
+    fdqryTB_BORDERO_RESIDUOBDS_USUARIO: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_RECBDSR_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_RECBDSR_BORDERO_RESIDUO: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_RECBDSR_SEQUECIAL: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_RECBDSR_RECEBIMENTO: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_STATUS: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_CLIENTE: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_DT_EMISSAO: TDateField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_TIPO: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_DOCUMENTO: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_RECVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_RECCLI_RSOCIAL_NOME: TStringField;
+    fdqrySEL_RECEBIMENTOS: TFDQuery;
+    fdqrySEL_RECEBIMENTOSREC_SELECIONADO: TStringField;
+    fdqrySEL_RECEBIMENTOSREC_TIPO: TStringField;
+    fdqrySEL_RECEBIMENTOSREC_STATUS: TStringField;
+    fdqrySEL_RECEBIMENTOSREC_ID: TIntegerField;
+    fdqrySEL_RECEBIMENTOSREC_DOCUMENTO: TStringField;
+    fdqrySEL_RECEBIMENTOSREC_DT_EMISSAO: TDateField;
+    fdqrySEL_RECEBIMENTOSREC_DT_VENCIMENTO: TDateField;
+    fdqrySEL_RECEBIMENTOSVALOR_DOCUMENTO: TBCDField;
+    fdqrySEL_RECEBIMENTOSVALOR_ABERTO: TBCDField;
+    dsSEL_RECEBIMENTOS: TDataSource;
+    fdqrySEL_RECEBIMENTOSREC_CLIENTE: TIntegerField;
+    fdqrySEL_RECEBIMENTOSCLI_RSOCIAL_NOME: TStringField;
+    fdqryTB_BORDERO_RESIDUOFC_QTDE_REC: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOFC_VALOR_REC: TCurrencyField;
+    fdqryTB_BORDERO_RESIDUOFC_QTDE_CREDITO_REC: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOFC_VALOR_CREDITO_REC: TCurrencyField;
+    fdqryTB_BORDERO_RESIDUOFC_QTDE_PAG: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOFC_VALOR_PAG: TCurrencyField;
+    fdqryTB_BORDERO_RESIDUOFC_QTDE_CREDITO_PAG: TIntegerField;
+    fdqryTB_BORDERO_RESIDUOFC_VALOR_CREDITO_PAG: TCurrencyField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGBDSP_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGBDSP_BORDERO_RESIDUO: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGBDSP_SEQUENCIAL: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGBDSP_PAGAMENTO: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGBDSP_VALOR: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGPAG_STATUS: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGPAG_FORNECEDOR: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGPAG_DT_EMISSAO: TDateField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGPAG_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGPAG_TIPO: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGPAG_DOCUMENTO: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGFOR_RSOCIAL_NOME: TStringField;
+    fdqrySEL_PAGAMENTOS: TFDQuery;
+    dsSEL_PAGAMENTOS: TDataSource;
+    fdqrySEL_PAGAMENTOSPAG_EMPRESA: TIntegerField;
+    fdqrySEL_PAGAMENTOSPAG_SELECIONADO: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_TIPO: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_STATUS: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_ID: TIntegerField;
+    fdqrySEL_PAGAMENTOSPAG_DOCUMENTO: TStringField;
+    fdqrySEL_PAGAMENTOSPAG_DT_EMISSAO: TDateField;
+    fdqrySEL_PAGAMENTOSPAG_DT_VENCIMENTO: TDateField;
+    fdqrySEL_PAGAMENTOSPAG_FORNECEDOR: TIntegerField;
+    fdqrySEL_PAGAMENTOSFOR_RSOCIAL_NOME: TStringField;
+    fdqrySEL_PAGAMENTOSVALOR_DOCUMENTO: TBCDField;
+    fdqrySEL_PAGAMENTOSVALOR_ABERTO: TBCDField;
+    frxdbdtstREL_RESIDUO_REC: TfrxDBDataset;
+    frxdbdtstREL_RESIDUO_PAG: TfrxDBDataset;
+    frxrprtREL_BORDERO_RESIDUO: TfrxReport;
+    fdqryREL_RESIDUO_REC: TFDQuery;
+    fdqryREL_RESIDUO_PAG: TFDQuery;
+    fdqryREL_RESIDUO_PAGBDSP_EMPRESA: TIntegerField;
+    fdqryREL_RESIDUO_PAGBDSP_BORDERO_RESIDUO: TIntegerField;
+    fdqryREL_RESIDUO_PAGBDSP_SEQUENCIAL: TIntegerField;
+    fdqryREL_RESIDUO_PAGBDSP_PAGAMENTO: TIntegerField;
+    fdqryREL_RESIDUO_PAGBDSP_VALOR: TBCDField;
+    fdqryREL_RESIDUO_PAGPAG_STATUS: TStringField;
+    fdqryREL_RESIDUO_PAGPAG_FORNECEDOR: TIntegerField;
+    fdqryREL_RESIDUO_PAGPAG_DT_EMISSAO: TDateField;
+    fdqryREL_RESIDUO_PAGPAG_DT_VENCIMENTO: TDateField;
+    fdqryREL_RESIDUO_PAGPAG_TIPO: TStringField;
+    fdqryREL_RESIDUO_PAGPAG_DOCUMENTO: TStringField;
+    fdqryREL_RESIDUO_PAGVALOR_DOCUMENTO: TBCDField;
+    fdqryREL_RESIDUO_PAGFOR_RSOCIAL_NOME: TStringField;
+    fdqryREL_RESIDUO: TFDQuery;
+    frxdbdtstREL_RESIDUO: TfrxDBDataset;
+    fdqryREL_RESIDUOBDS_EMPRESA: TIntegerField;
+    fdqryREL_RESIDUOBDS_ID: TIntegerField;
+    fdqryREL_RESIDUOBDS_TIPO: TStringField;
+    sqltmstmpfldREL_RESIDUOBDS_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryREL_RESIDUOBDS_DT_EMISSAO: TDateField;
+    fdqryREL_RESIDUOBDS_QTDE_REC: TIntegerField;
+    fdqryREL_RESIDUOBDS_VALOR_REC: TBCDField;
+    fdqryREL_RESIDUOBDS_QTDE_CREDITO_REC: TIntegerField;
+    fdqryREL_RESIDUOBDS_VALOR_CREDITO_REC: TBCDField;
+    fdqryREL_RESIDUOBDS_QTDE_PAG: TIntegerField;
+    fdqryREL_RESIDUOBDS_VALOR_PAG: TBCDField;
+    fdqryREL_RESIDUOBDS_QTDE_CREDITO_PAG: TIntegerField;
+    fdqryREL_RESIDUOBDS_VALOR_CREDITO_PAG: TBCDField;
+    fdqryREL_RESIDUOBDS_USUARIO: TIntegerField;
+    fdqryREL_RESIDUOBDS_STATUS: TStringField;
+    fdqryREL_RESIDUO_RECBTO: TFDQuery;
+    fdqryREL_RESIDUO_RECBTOBDSR_EMPRESA: TIntegerField;
+    fdqryREL_RESIDUO_RECBTOBDSR_BORDERO_RESIDUO: TIntegerField;
+    fdqryREL_RESIDUO_RECBTOBDSR_SEQUECIAL: TIntegerField;
+    fdqryREL_RESIDUO_RECBTOBDSR_RECEBIMENTO: TIntegerField;
+    fdqryREL_RESIDUO_RECBTOBDSR_VALOR: TBCDField;
+    fdqryREL_RESIDUO_RECBTOREC_STATUS: TStringField;
+    fdqryREL_RESIDUO_RECBTOREC_CLIENTE: TIntegerField;
+    fdqryREL_RESIDUO_RECBTOREC_DT_EMISSAO: TDateField;
+    fdqryREL_RESIDUO_RECBTOREC_DT_VENCIMENTO: TDateField;
+    fdqryREL_RESIDUO_RECBTOREC_TIPO: TStringField;
+    fdqryREL_RESIDUO_RECBTOREC_DOCUMENTO: TStringField;
+    fdqryREL_RESIDUO_RECBTOVALOR_DOCUMENTO: TBCDField;
+    fdqryREL_RESIDUO_RECBTOCLI_RSOCIAL_NOME: TStringField;
+    frxdbdtstREL_RESIDUO_RECBTO: TfrxDBDataset;
+    frxrprtREL_RESIDUO_RCBTO: TfrxReport;
+    fdqrySEL_RECEBIMENTOSREC_EMPRESA: TIntegerField;
+    fdqrySEL_RECEBIMENTOSREC_VALOR_MULTA: TBCDField;
+    fdqrySEL_RECEBIMENTOSREC_PERC_COMISSAO: TBCDField;
+    fdqrySEL_RECEBIMENTOSREC_VALOR_COMISSAO: TBCDField;
+    fdqrySEL_RECEBIMENTOSDIAS_ATRASO: TIntegerField;
+    fdqrySEL_RECEBIMENTOSJUROS_ABERTO: TBCDField;
+    fdqrySEL_RECEBIMENTOSVALOR_TOTAL: TBCDField;
+    fdqrySEL_RECEBIMENTOSREC_COBRAR_JUROS: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_COBRAR_JUROS: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_RECDIAS_ATRASO: TIntegerField;
+    fdqryLISTA_BORDERO_RESIDUO_RECVALOR_TOTAL: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR_JUROS: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR_MULTA: TBCDField;
+    fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS: TCurrencyField;
+    fdqryTB_BORDERO_RESIDUOFC_VALOR_DESCONTO: TCurrencyField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_VALOR_ACRESCIMO: TBCDField;
+    fdqryTB_BORDERO_RESIDUOFC_VALOR_DEBITO: TCurrencyField;
+    fdqryTB_BORDERO_RESIDUOBDS_CONTA: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTA: TFDQuery;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_EMPRESA: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_ID: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_EMISSAO: TDateField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_VALOR: TBCDField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_COMPENSADO: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_COMPENSADO: TDateField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_AGENDADO: TDateField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_USUARIO: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_HISTORICO: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_OBSERVACAO: TBlobField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_STATUS: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAUSU_NOME: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_ORIGEM: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_ID_ORIGEM: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_CONTA_DEBITO: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAMOV_CONTA_CREDITO: TIntegerField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_CODIGO_DB: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_DESCRICAO_DB: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_CODIGO_CR: TStringField;
+    fdqryLISTA_MOVIMENTO_CONTAPLC_DESCRICAO_CR: TStringField;
+    dsLISTA_MOVIMENTO_CONTA: TDataSource;
+    fdqryTB_BORDERO_RESIDUOFC_VALOR_BOLETO: TCurrencyField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_BOLETO: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_RECREC_VALOR_MULTA: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_RECJUROS_ABERTO: TBCDField;
+    fdqrySEL_RECEBIMENTOSREC_BOLETO: TStringField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGPAG_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGPAG_VALOR_ACRESCIMO: TBCDField;
+    fdqryLISTA_BORDERO_RESIDUO_PAGPAG_CONTA_CREDITO: TIntegerField;
+    fdqryREL_RESIDUO_RECBDSR_EMPRESA: TIntegerField;
+    fdqryREL_RESIDUO_RECBDSR_BORDERO_RESIDUO: TIntegerField;
+    fdqryREL_RESIDUO_RECBDSR_SEQUECIAL: TIntegerField;
+    fdqryREL_RESIDUO_RECBDSR_RECEBIMENTO: TIntegerField;
+    fdqryREL_RESIDUO_RECBDSR_VALOR: TFMTBCDField;
+    fdqryREL_RESIDUO_RECREC_STATUS: TStringField;
+    fdqryREL_RESIDUO_RECREC_CLIENTE: TIntegerField;
+    fdqryREL_RESIDUO_RECREC_DT_EMISSAO: TDateField;
+    fdqryREL_RESIDUO_RECREC_DT_VENCIMENTO: TDateField;
+    fdqryREL_RESIDUO_RECREC_TIPO: TStringField;
+    fdqryREL_RESIDUO_RECREC_DOCUMENTO: TStringField;
+    fdqryREL_RESIDUO_RECVALOR_DOCUMENTO: TFMTBCDField;
+    fdqryREL_RESIDUO_RECCLI_RSOCIAL_NOME: TStringField;
+    procedure fdqryTB_BORDERO_RESIDUOCalcFields(DataSet: TDataSet);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMBorderoResiduo: TDMBorderoResiduo;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+uses UDMBase;
+
+{$R *.dfm}
+
+procedure TDMBorderoResiduo.fdqryTB_BORDERO_RESIDUOCalcFields(
+  DataSet: TDataSet);
+var
+  registro: TBookmark;
+begin
+  fdqryTB_BORDERO_RESIDUOFC_QTDE_REC.AsInteger := 0;
+  fdqryTB_BORDERO_RESIDUOFC_VALOR_REC.AsInteger := 0;
+  fdqryTB_BORDERO_RESIDUOFC_QTDE_CREDITO_REC.AsInteger := 0;
+  fdqryTB_BORDERO_RESIDUOFC_VALOR_CREDITO_REC.AsInteger := 0;
+  fdqryTB_BORDERO_RESIDUOFC_VALOR_DESCONTO.AsFloat  := 0;
+  fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS.AsFloat     := 0;
+  fdqryTB_BORDERO_RESIDUOFC_VALOR_DEBITO.AsFloat    := 0;
+  fdqryTB_BORDERO_RESIDUOFC_VALOR_BOLETO.AsFloat    := 0;
+
+  registro := fdqryLISTA_BORDERO_RESIDUO_REC.GetBookmark;
+  fdqryLISTA_BORDERO_RESIDUO_REC.DisableControls;
+  try
+    fdqryLISTA_BORDERO_RESIDUO_REC.First;
+    while not(fdqryLISTA_BORDERO_RESIDUO_REC.Eof) do
+    begin
+      { separar os totais de crédito }
+      if (fdqryLISTA_BORDERO_RESIDUO_RECREC_TIPO.AsString = 'CR') then
+      begin
+        fdqryTB_BORDERO_RESIDUOFC_QTDE_CREDITO_REC.AsInteger := fdqryTB_BORDERO_RESIDUOFC_QTDE_CREDITO_REC.AsInteger + 1;
+        fdqryTB_BORDERO_RESIDUOFC_VALOR_CREDITO_REC.AsFloat := fdqryTB_BORDERO_RESIDUOFC_VALOR_CREDITO_REC.AsFloat + fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR.AsFloat;
+      end
+      else
+      if (fdqryLISTA_BORDERO_RESIDUO_RECREC_TIPO.AsString = 'DP') then
+      begin
+        fdqryTB_BORDERO_RESIDUOFC_QTDE_REC.AsInteger := fdqryTB_BORDERO_RESIDUOFC_QTDE_REC.AsInteger + 1;
+        fdqryTB_BORDERO_RESIDUOFC_VALOR_REC.AsFloat  := fdqryTB_BORDERO_RESIDUOFC_VALOR_REC.AsFloat + fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR.AsFloat;
+  //      if (DMBorderoResiduo.fdqryLISTA_BORDERO_RESIDUO_RECREC_BOLETO.AsString = 'S') then
+  //      begin
+  //        // Valor de boleto não lança no Plano de contas pq entende-se que já pagou o valor q estava na Conta de boletos o que esta bixando é apenas juros que não foi pago
+  //        fdqryTB_BORDERO_RESIDUOFC_VALOR_BOLETO.AsFloat  := fdqryTB_BORDERO_RESIDUOFC_VALOR_BOLETO.AsFloat + fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR.AsFloat;
+  //        // Valor de Desconto e Acrescimo tem que ser lançado pra Debitar ou créditar na Contas a receber,
+  //        // pois qdo conta a receber vira boleto so transfiro pra conta de boleto o valor liquido
+  //        fdqryTB_BORDERO_RESIDUOFC_VALOR_DESCONTO.AsFloat := fdqryTB_BORDERO_RESIDUOFC_VALOR_DESCONTO.AsFloat + fdqryLISTA_BORDERO_RESIDUO_RECREC_VALOR_DESCONTO.AsFloat;
+  //        fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS.AsFloat    := fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS.AsFloat + fdqryLISTA_BORDERO_RESIDUO_RECREC_VALOR_ACRESCIMO.AsFloat;
+  //      end
+  //      else
+  //      begin
+          fdqryTB_BORDERO_RESIDUOFC_VALOR_DESCONTO.AsFloat := fdqryTB_BORDERO_RESIDUOFC_VALOR_DESCONTO.AsFloat + fdqryLISTA_BORDERO_RESIDUO_RECREC_VALOR_DESCONTO.AsFloat;
+          fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS.AsFloat    := fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS.AsFloat
+                                                           + fdqryLISTA_BORDERO_RESIDUO_RECREC_VALOR_ACRESCIMO.AsFloat
+                                                           + fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR_JUROS.AsFloat
+                                                           + fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR_MULTA.AsFloat;
+  //      end;
+      end
+      else
+      if (fdqryLISTA_BORDERO_RESIDUO_RECREC_TIPO.AsString = 'JR') then
+      begin
+        fdqryTB_BORDERO_RESIDUOFC_QTDE_REC.AsInteger := fdqryTB_BORDERO_RESIDUOFC_QTDE_REC.AsInteger + 1;
+        fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS.AsFloat := fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS.AsFloat + fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR.AsFloat;
+
+
+        fdqryTB_BORDERO_RESIDUOFC_VALOR_DESCONTO.AsFloat := fdqryTB_BORDERO_RESIDUOFC_VALOR_DESCONTO.AsFloat + fdqryLISTA_BORDERO_RESIDUO_RECREC_VALOR_DESCONTO.AsFloat;
+  //      fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS.AsFloat := fdqryTB_BORDERO_RESIDUOFC_VALOR_JUROS.AsFloat
+  //                                                     + fdqryLISTA_BORDERO_RESIDUO_RECREC_VALOR_ACRESCIMO.AsFloat
+  //                                                     + fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR_JUROS.AsFloat
+  //                                                     + fdqryLISTA_BORDERO_RESIDUO_RECBDSR_VALOR_MULTA.AsFloat;
+      end;
+      fdqryLISTA_BORDERO_RESIDUO_REC.Next;
+    end;
+  finally
+    if (Registro <> nil) and (fdqryLISTA_BORDERO_RESIDUO_REC.RecordCount > 0) then
+    begin
+      fdqryLISTA_BORDERO_RESIDUO_REC.GotoBookmark(Registro);
+      fdqryLISTA_BORDERO_RESIDUO_REC.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_BORDERO_RESIDUO_REC.EnableControls;
+  end;
+
+  fdqryTB_BORDERO_RESIDUOFC_QTDE_PAG.AsInteger := 0;
+  fdqryTB_BORDERO_RESIDUOFC_VALOR_PAG.AsInteger := 0;
+  fdqryTB_BORDERO_RESIDUOFC_QTDE_CREDITO_PAG.AsInteger := 0;
+  fdqryTB_BORDERO_RESIDUOFC_VALOR_CREDITO_PAG.AsInteger := 0;
+
+  registro := fdqryLISTA_BORDERO_RESIDUO_PAG.GetBookmark;
+  fdqryLISTA_BORDERO_RESIDUO_PAG.DisableControls;
+  try
+    fdqryLISTA_BORDERO_RESIDUO_PAG.First;
+    while not(fdqryLISTA_BORDERO_RESIDUO_PAG.Eof) do
+    begin
+      { separar os totais de crédito }
+      if (fdqryLISTA_BORDERO_RESIDUO_PAGPAG_TIPO.AsString = 'CR') then
+      begin
+        fdqryTB_BORDERO_RESIDUOFC_QTDE_CREDITO_PAG.AsInteger := fdqryTB_BORDERO_RESIDUOFC_QTDE_CREDITO_PAG.AsInteger + 1;
+        fdqryTB_BORDERO_RESIDUOFC_VALOR_CREDITO_PAG.AsFloat := fdqryTB_BORDERO_RESIDUOFC_VALOR_CREDITO_PAG.AsFloat + fdqryLISTA_BORDERO_RESIDUO_PAGBDSP_VALOR.AsFloat;
+      end
+      else
+      if (fdqryLISTA_BORDERO_RESIDUO_PAGPAG_TIPO.AsString = 'DP') then
+      begin
+        fdqryTB_BORDERO_RESIDUOFC_QTDE_PAG.AsInteger := fdqryTB_BORDERO_RESIDUOFC_QTDE_PAG.AsInteger + 1;
+        fdqryTB_BORDERO_RESIDUOFC_VALOR_PAG.AsFloat  := fdqryTB_BORDERO_RESIDUOFC_VALOR_PAG.AsFloat + fdqryLISTA_BORDERO_RESIDUO_PAGBDSP_VALOR.AsFloat;
+      end;
+      fdqryLISTA_BORDERO_RESIDUO_PAG.Next;
+    end;
+  finally
+    if (Registro <> nil) and (fdqryLISTA_BORDERO_RESIDUO_PAG.RecordCount > 0) then
+    begin
+      fdqryLISTA_BORDERO_RESIDUO_PAG.GotoBookmark(Registro);
+      fdqryLISTA_BORDERO_RESIDUO_PAG.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_BORDERO_RESIDUO_PAG.EnableControls;
+  end;
+end;
+
+end.

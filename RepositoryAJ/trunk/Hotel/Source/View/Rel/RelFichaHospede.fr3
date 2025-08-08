@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="43672,6984923148" ScriptLanguage="PascalScript" ScriptText.Text="          &#13;&#10;&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if (FormatDateTime('DD/MM/YYYY', &#60;frxDBDatasetREL_FICHA_HOSP.&#34;CLI_DT_NASCIMENTO&#34;&#62;) = '30/12/1899') then&#13;&#10;    mmDtNasc.Text := ''&#13;&#10;  else&#13;&#10;    mmDtNasc.Text := FormatDateTime('DD/MM/YYYY', &#60;frxDBDatasetREL_FICHA_HOSP.&#34;CLI_DT_NASCIMENTO&#34;&#62;);                   &#13;&#10;   &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelFichaHospede" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="0" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="" OnBeforePrint="RelFichaHospedeOnBeforePrint">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="561,25984252" Left="0" Top="18,89765" Width="755,906" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" RowCount="0">
+      <TfrxMemoView Name="Memo59" Left="1" Top="160,51948" Width="79,37007874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Nome:"/>
+      <TfrxMemoView Name="Memo60" Left="1" Top="179,6147181" Width="79,37007874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Endereço:"/>
+      <TfrxMemoView Name="Memo63" Left="1" Top="197,70995619" Width="79,37007874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Cidade:"/>
+      <TfrxMemoView Name="Memo64" Left="1" Top="141,66233715" Width="79,37007874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="CPF:"/>
+      <TfrxMemoView Name="Memo65" Left="79,85714286" Top="160,51948" Width="455,80050541" Height="18,8976378" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;HHOS_CLIENTE&#34;] - [frxDBDatasetREL_FICHA_HOSP.&#34;CLI_RSOCIAL_NOME&#34;]"/>
+      <TfrxMemoView Name="Memo66" Left="79,85714286" Top="179,6147181" Width="455,80050541" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;CLI_ENDERECO&#34;] [frxDBDatasetREL_FICHA_HOSP.&#34;CLI_NUMERO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo68" Left="79,85714286" Top="197,70995619" Width="455,80050541" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;CID_NOME&#34;] - [frxDBDatasetREL_FICHA_HOSP.&#34;EST_SIGLA&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo69" Left="79,85714286" Top="141,66233715" Width="214,60817398" Height="18,8976378" DataField="CLI_CNPJ_CPF" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;CLI_CNPJ_CPF&#34;]"/>
+      <TfrxMemoView Name="Memo70" Left="535,52380952" Top="160,51948" Width="68,03154" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Telefone:"/>
+      <TfrxMemoView Name="Memo71" Left="535,57142857" Top="179,6147181" Width="68,03154" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Bairro:"/>
+      <TfrxMemoView Name="Memo72" Left="535,52380952" Top="197,70995619" Width="68,03154" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Cep:"/>
+      <TfrxMemoView Name="Memo73" Left="535,57142857" Top="141,66233715" Width="68,03154" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="C.I.:"/>
+      <TfrxMemoView Name="Memo74" Left="604,04761905" Top="160,51948" Width="151,1812" Height="18,8976378" DataField="CLI_TELEFONE" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;CLI_TELEFONE&#34;]"/>
+      <TfrxMemoView Name="Memo75" Left="604,04761905" Top="179,6147181" Width="151,1812" Height="18,8976378" DataField="CLI_BAIRRO" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;CLI_BAIRRO&#34;]"/>
+      <TfrxMemoView Name="Memo78" Left="604,04761905" Top="197,70995619" Width="151,1812" Height="18,8976378" DataField="CLI_CEP" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;CLI_CEP&#34;]"/>
+      <TfrxMemoView Name="Memo79" Left="604,04761905" Top="141,66233715" Width="151,1812" Height="18,8976378" DataField="CLI_IE_RG" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;CLI_IE_RG&#34;]"/>
+      <TfrxMemoView Name="Memo2" Left="1" Top="97,55906" Width="79,37007874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="APART.:"/>
+      <TfrxMemoView Name="Memo3" Left="80,37013" Top="97,55906" Width="79,37007874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;HOS_APARTAMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo4" Left="379,09462" Top="97,55906" Width="98,26772874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="DT. ENTRADA:"/>
+      <TfrxMemoView Name="Memo5" Left="477,20377286" Top="97,55906" Width="86,10415398" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;HHOS_DATA_CHEGADA&#34;]"/>
+      <TfrxMemoView Name="Memo6" Left="576,9295" Top="97,55906" Width="90,70866874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="PREV. SAIDA:"/>
+      <TfrxMemoView Name="Memo7" Left="668,03865286" Top="97,55906" Width="86,10415398" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;HOS_DT_SAIDA&#34;]"/>
+      <TfrxMemoView Name="Memo8" Left="1" Top="216,3859" Width="79,37007874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="DT. NASC:"/>
+      <TfrxMemoView Name="mmDtNasc" Left="79,52380953" Top="216,3859" Width="86,17322835" Height="18,8976378" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo10" Left="229,9765" Top="216,3859" Width="79,37007874" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="EST. CIVIL:"/>
+      <TfrxMemoView Name="Memo11" Left="308,50030953" Top="216,3859" Width="135,30711835" Height="18,8976378" DataField="CLI_ESTADO_CIVIL" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;CLI_ESTADO_CIVIL&#34;]"/>
+      <TfrxMemoView Name="Memo13" Left="535,52380952" Top="216,3859" Width="68,03154" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="PLACA:"/>
+      <TfrxMemoView Name="Memo18" Left="604,04761905" Top="216,3859" Width="151,1812" Height="18,8976378" DataField="HHOS_PLACA" DataSet="DMHospedagem.frxdbREL_FICHA_HOSP" DataSetName="frxDBDatasetREL_FICHA_HOSP" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;HHOS_PLACA&#34;]"/>
+      <TfrxMemoView Name="Memo19" Left="1" Top="298,63791" Width="750,23621803" Height="90,70872" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haBlock" ParentFont="False" Text="          COMPROMETO-ME DEIXAR O APARTAMENTO ATE AS 12:00 HORAS DO DIA MARCADO ACIMA, CASO TENHA SIDO AVISADO QUE ESTE APARTAMENTO ESTA COMPROMETIDO COM OUTRO HOSPEDE.&#13;&#10;          SE, PORVENTURA EU NAO O FIZER ATE O HORARIO LIMITE DA DIARA, AUTORIZO A GERENCIA A RETIRAR MINHA BAGAGEM DO APARTAMENTO, FICANDO ASSIM SOB MINHA RESPONSABILIDADE OS DEBITOS EM REFERENCIA."/>
+      <TfrxMemoView Name="Memo20" Left="294,80334" Top="455,93723" Width="455,80050541" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="4" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetREL_FICHA_HOSP.&#34;CLI_RSOCIAL_NOME&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo1" Left="0" Top="78,43313189" Width="755,906" Height="7,93699811" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="8" ParentFont="False" VAlign="vaBottom" Text=""/>
+      <TfrxMemoView Name="Memo12" Left="1,55906" Top="36,77953" Width="748,34694" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo14" Left="1,55906" Top="67,03154" Width="60,47248" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: "/>
+      <TfrxMemoView Name="Memo15" Left="153,51979" Top="67,03158394" Width="37,7953" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: "/>
+      <TfrxMemoView Name="Memo16" Left="61,5906" Top="67,03158394" Width="86,92919" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Date]"/>
+      <TfrxMemoView Name="Memo17" Left="191,31509" Top="67,03154" Width="94,48825" Height="15,11811024" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Time]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

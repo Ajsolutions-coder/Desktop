@@ -1,0 +1,373 @@
+unit UDMDevolucao;
+
+interface
+
+uses
+  System.SysUtils, System.Classes, FireDAC.Stan.Intf, FireDAC.Comp.Client,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  Data.DB, FireDAC.Comp.DataSet, RDprint;
+
+type
+  TDMDevolucao = class(TDataModule)
+    fdtrnsDevolucao: TFDTransaction;
+    fdqryLISTA_DEVOLUCAO: TFDQuery;
+    fdqryTB_DEVOLUCAO: TFDQuery;
+    dsLISTA_DEVOLUCAO: TDataSource;
+    dsTB_DEVOLUCAO: TDataSource;
+    fdqryLISTA_DEVOLUCAODEV_ID: TIntegerField;
+    fdqryLISTA_DEVOLUCAODEV_DT_EMISSAO: TDateField;
+    fdqryLISTA_DEVOLUCAODEV_TOTAL_DEVOLUCAO: TBCDField;
+    fdqryLISTA_DEVOLUCAODEV_PEDIDO: TIntegerField;
+    fdqryTB_DEVOLUCAODEV_EMPRESA: TIntegerField;
+    fdqryTB_DEVOLUCAODEV_ID: TIntegerField;
+    fdqryTB_DEVOLUCAODEV_DT_EMISSAO: TDateField;
+    fdqryTB_DEVOLUCAODEV_CLIENTE: TIntegerField;
+    fdqryTB_DEVOLUCAODEV_VENDEDOR: TIntegerField;
+    fdqryTB_DEVOLUCAODEV_TOTAL_DEVOLUCAO: TBCDField;
+    fdqryTB_DEVOLUCAODEV_USUARIO: TStringField;
+    fdqryTB_DEVOLUCAODEV_OBSERVACAO: TBlobField;
+    fdqryTB_DEVOLUCAODEV_PEDIDO: TIntegerField;
+    fdqryLISTA_DEVOLUCAOVDR_FANTASIA_APELIDO: TStringField;
+    fdqryLISTA_DEVOLUCAO_ITEM: TFDQuery;
+    fdqryTB_DEVOLUCAO_ITEM: TFDQuery;
+    dsLISTA_DEVOLUCAO_ITEM: TDataSource;
+    dsTB_DEVOLUCAO_ITEM: TDataSource;
+    fdqryLISTA_DEVOLUCAO_ITEMPRD_DESCRICAO: TStringField;
+    fdqryLISTA_DEVOLUCAO_ITEMGRA_DESCRICAO: TStringField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_EMPRESA: TIntegerField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_DEVOLUCAO: TIntegerField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_SEQUENCIA: TIntegerField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_PRODUTO: TIntegerField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_QUANTIDADE: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_VALOR_UNITARIO: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_VALOR_TOTAL: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_GRADE: TIntegerField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_SELECIONADO: TStringField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_EMPRESA: TIntegerField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_DEVOLUCAO: TIntegerField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_SEQUENCIA: TIntegerField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_PRODUTO: TIntegerField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_QUANTIDADE: TBCDField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_VALOR_UNITARIO: TBCDField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_VALOR_TOTAL: TBCDField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_GRADE: TIntegerField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_SELECIONADO: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDA: TFDQuery;
+    dsIMPORTAR_PEDIDO_VENDA: TDataSource;
+    fdqryIMPORTAR_PEDIDO_VENDAPEV_EMPRESA: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDAPEV_ID: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDAPEV_DT_EMISSAO: TDateField;
+    fdqryIMPORTAR_PEDIDO_VENDAPEV_STATUS: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDAPEV_CLIENTE: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDAPEV_USUARIO: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDAPEV_VALOR_TOTAL: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDAPEV_VENDEDOR: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEM: TFDQuery;
+    dsIMPORTAR_PEDIDO_VENDA_ITEM: TDataSource;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPRD_DESCRICAO: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMGRA_DESCRICAO: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_EMPRESA: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_PEDIDO_VENDA: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_SEQUENCIA: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_PRODUTO: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE: TFMTBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_UN_VENDA: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_VALOR_FRETE: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_QTDE_ESTOQUE: TFMTBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_GRADE: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_VALOR_COMISSAO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_DESCRICAO: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_DESCONTO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_DESC_RATEADO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_ACRESC_RATEADO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_COMISSAO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_FRETE: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_FATOR_CONVERSAO: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_QTDE_CONVERSAO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_TIPO_PRODUTO: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO_NF: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL_NF: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_SELECIONADO: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_PESO_BRUTO: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_PESO_LIQUIDO: TBCDField;
+    fdqryTB_DEVOLUCAOFC_TOTAL_DEVOLUCAO: TCurrencyField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_TIPO_PRODUTO: TStringField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_TIPO_PRODUTO: TStringField;
+    fdqryPESQUISA_PEDIDO_VENDA: TFDQuery;
+    fdqryPESQUISA_PEDIDO_VENDAPEV_STATUS: TStringField;
+    fdqryPESQUISA_PEDIDO_VENDAPEV_ID: TIntegerField;
+    fdqryPESQUISA_PEDIDO_VENDAPEV_DT_EMISSAO: TDateField;
+    fdqryPESQUISA_PEDIDO_VENDAPEV_CLIENTE: TStringField;
+    fdqryPESQUISA_PEDIDO_VENDAPEV_VALOR_TOTAL: TBCDField;
+    fdqryPESQUISA_PEDIDO_VENDAPEV_CIDADE: TStringField;
+    fdqryPESQUISA_PEDIDO_VENDAVDR_FANTASIA_APELIDO: TStringField;
+    dsPESQUISA_PEDIDO_VENDA: TDataSource;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEM: TFDQuery;
+    dsPESQUISA_PEDIDO_VENDA_ITEM: TDataSource;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPEVI_SEQUENCIA: TIntegerField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPEVI_PRODUTO: TIntegerField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPRD_DESCRICAO: TStringField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMGRA_DESCRICAO: TStringField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPEVI_UN_VENDA: TStringField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE: TFMTBCDField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO: TBCDField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_UN_VENDA: TStringField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_UN_VENDA: TStringField;
+    fdqryTB_DEVOLUCAODEV_GERAR_CREDITO: TStringField;
+    rdprntDevolucao: TRDprint;
+    fdqryIMPRIMIR_DEVOLUCAO: TFDQuery;
+    fdqryIMPRIMIR_DEVOLUCAODEV_ID: TIntegerField;
+    fdqryIMPRIMIR_DEVOLUCAODEV_DT_EMISSAO: TDateField;
+    fdqryIMPRIMIR_DEVOLUCAODEV_TOTAL_DEVOLUCAO: TBCDField;
+    fdqryIMPRIMIR_DEVOLUCAODEV_CLIENTE: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAODEV_PEDIDO: TIntegerField;
+    fdqryIMPRIMIR_DEVOLUCAODEV_OBSERVACAO: TBlobField;
+    fdqryIMPRIMIR_DEVOLUCAOCLI_CNPJ_CPF: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAOCLI_ENDERECO: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAOCLI_NUMERO: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAOCLI_BAIRRO: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAOCID_NOME: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAOEST_SIGLA: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAOCLI_TELEFONE: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAOCLI_CEP: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAO_ITEM: TFDQuery;
+    fdqryIMPRIMIR_DEVOLUCAO_ITEMDEVI_EMPRESA: TIntegerField;
+    fdqryIMPRIMIR_DEVOLUCAO_ITEMDEVI_DEVOLUCAO: TIntegerField;
+    fdqryIMPRIMIR_DEVOLUCAO_ITEMDEVI_SEQUENCIA: TIntegerField;
+    fdqryIMPRIMIR_DEVOLUCAO_ITEMDEVI_PRODUTO: TIntegerField;
+    fdqryIMPRIMIR_DEVOLUCAO_ITEMDEVI_QUANTIDADE: TBCDField;
+    fdqryIMPRIMIR_DEVOLUCAO_ITEMDEVI_VALOR_UNITARIO: TBCDField;
+    fdqryIMPRIMIR_DEVOLUCAO_ITEMDEVI_VALOR_TOTAL: TBCDField;
+    fdqryIMPRIMIR_DEVOLUCAO_ITEMPRD_DESCRICAO: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAOCLI_RSOCIAL_NOME: TStringField;
+    fdqryRELATORIO_DEVOLUCAO: TFDQuery;
+    fdqryRELATORIO_DEVOLUCAODEV_DT_EMISSAO: TDateField;
+    fdqryRELATORIO_DEVOLUCAODEV_ID: TIntegerField;
+    fdqryRELATORIO_DEVOLUCAODEV_PEDIDO: TIntegerField;
+    fdqryRELATORIO_DEVOLUCAODEV_CLIENTE: TIntegerField;
+    fdqryRELATORIO_DEVOLUCAOCLI_RSOCIAL_NOME: TStringField;
+    fdqryRELATORIO_DEVOLUCAOVDR_FANTASIA_APELIDO: TStringField;
+    fdqryRELATORIO_DEVOLUCAODEV_TOTAL_DEVOLUCAO: TBCDField;
+    fdqryTB_DEVOLUCAODEV_STATUS: TStringField;
+    fdqryLISTA_DEVOLUCAODEV_STATUS: TStringField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPEVI_GRADE: TIntegerField;
+    fdqryTB_DEVOLUCAODEV_ORCAMENTO: TIntegerField;
+    fdqryTB_DEVOLUCAODEV_ORIGEM: TStringField;
+    fdqryLISTA_DEVOLUCAODEV_ORCAMENTO: TIntegerField;
+    fdqryLISTA_DEVOLUCAODEV_ORIGEM: TStringField;
+    fdqryPESQUISA_ORCAMENTO: TFDQuery;
+    dsPESQUISA_ORCAMENTO: TDataSource;
+    fdqryPESQUISA_ORCAMENTO_ITEM: TFDQuery;
+    dsPESQUISA_ORCAMENTO_ITEM: TDataSource;
+    fdqryPESQUISA_ORCAMENTOORC_ID: TIntegerField;
+    fdqryPESQUISA_ORCAMENTOORC_DT_EMISSAO: TDateField;
+    fdqryPESQUISA_ORCAMENTOORC_CLIENTE: TIntegerField;
+    fdqryPESQUISA_ORCAMENTOORC_STATUS: TStringField;
+    fdqryPESQUISA_ORCAMENTOCLI_RSOCIAL_NOME: TStringField;
+    fdqryPESQUISA_ORCAMENTOORC_CIDADE: TStringField;
+    fdqryPESQUISA_ORCAMENTOEST_SIGLA: TStringField;
+    fdqryPESQUISA_ORCAMENTOVDR_RSOCIAL_NOME: TStringField;
+    fdqryPESQUISA_ORCAMENTO_ITEMORCI_SEQUENCIAL: TIntegerField;
+    fdqryPESQUISA_ORCAMENTO_ITEMORCI_PRODUTO: TIntegerField;
+    fdqryPESQUISA_ORCAMENTO_ITEMPRD_DESCRICAO: TStringField;
+    fdqryPESQUISA_ORCAMENTO_ITEMGRA_DESCRICAO: TStringField;
+    fdqryPESQUISA_ORCAMENTO_ITEMORCI_GRADE: TIntegerField;
+    fdqryPESQUISA_ORCAMENTO_ITEMORCI_UNIDADE: TStringField;
+    fdqryPESQUISA_ORCAMENTO_ITEMORCI_QUANTIDADE: TFMTBCDField;
+    fdqryPESQUISA_ORCAMENTO_ITEMORCI_VALOR_UNITARIO: TBCDField;
+    fdqryPESQUISA_ORCAMENTO_ITEMORCI_VALOR_TOTAL: TBCDField;
+    fdqryIMPORTAR_ORCAMENTO: TFDQuery;
+    dsIMPORTAR_ORCAMENTO: TDataSource;
+    fdqryIMPORTAR_ORCAMENTO_ITEM: TFDQuery;
+    dsIMPORTAR_ORCAMENTO_ITEM: TDataSource;
+    fdqryIMPORTAR_ORCAMENTOORC_EMPRESA: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTOORC_ID: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTOORC_DT_EMISSAO: TDateField;
+    fdqryIMPORTAR_ORCAMENTOORC_STATUS: TStringField;
+    fdqryIMPORTAR_ORCAMENTOORC_CLIENTE: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTOORC_USUARIO: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTOORC_VALOR_TOTAL: TBCDField;
+    fdqryIMPORTAR_ORCAMENTOORC_VENDEDOR: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMPRD_DESCRICAO: TStringField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMGRA_DESCRICAO: TStringField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_EMPRESA: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_ORCAMENTO: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_SEQUENCIAL: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_PRODUTO: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMPEVI_QUANTIDADE: TFMTBCDField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_VALOR_UNITARIO: TBCDField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_VALOR_DESCONTO: TBCDField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_VALOR_TOTAL: TBCDField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_VALOR_ACRESCIMO: TBCDField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_QUANTIDADE: TFMTBCDField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_GRADE: TIntegerField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_SUB_TOTAL: TBCDField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_DESCONTO_RATEADO: TBCDField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_ACRESCIMO_RATEADO: TBCDField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_INDICADOR_DESCONTO: TStringField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMORCI_INDICADOR_ACRESCIMO: TStringField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMPRD_UN_VENDA: TStringField;
+    fdqryIMPORTAR_ORCAMENTO_ITEMPRD_TIPO_PRODUTO: TStringField;
+    fdqryLISTA_DEVOLUCAOCLI_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_DEVOLUCAODEV_CLIENTE: TIntegerField;
+    fdqryIMPRIMIR_DEVOLUCAODEV_ORCAMENTO: TIntegerField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_SEQUENCIAL_ORIGEM: TIntegerField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_SEQUENCIAL_ORIGEM: TIntegerField;
+    fdqryLISTA_DEVOLUCAODEV_VENDEDOR: TIntegerField;
+    fdqryLISTA_DEVOLUCAODEV_USUARIO: TStringField;
+    fdqryLISTA_DEVOLUCAOUSU_NOME: TStringField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPEVI_COMISSAO: TBCDField;
+    fdqryPESQUISA_PEDIDO_VENDA_ITEMPEVI_VALOR_COMISSAO: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_COMISSAO: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_VALOR_COMISSAO: TBCDField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_COMISSAO: TBCDField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_VALOR_COMISSAO: TBCDField;
+    fdqryTB_DEVOLUCAOFC_TOTAL_COMISSAO: TCurrencyField;
+    fdqryTB_DEVOLUCAODEV_VALOR_COMISSAO: TBCDField;
+    fdqryTB_DEVOLUCAODEV_MOTIVO: TIntegerField;
+    fdqryLISTA_DEVOLUCAODEV_MOTIVO: TIntegerField;
+    fdqryLISTA_DEVOLUCAODEVM_DESCRICAO: TStringField;
+    fdqryIMPRIMIR_DEVOLUCAODEV_MOTIVO: TIntegerField;
+    fdqryIMPRIMIR_DEVOLUCAODEVM_DESCRICAO: TStringField;
+    fdqryRELATORIO_DEVOLUCAODEV_MOTIVO: TIntegerField;
+    fdqryRELATORIO_DEVOLUCAODEVM_DESCRICAO: TStringField;
+    fdqryTB_DEVOLUCAODEV_PLANO_CONTAS: TIntegerField;
+    fdqryTB_DEVOLUCAODEV_CONTA_CREDITO: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMQUANTIDADE: TFMTBCDField;
+    fdqryTB_DEVOLUCAODEV_CONTA_CUSTO: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDAPEV_NATUREZA_OPERACAO: TIntegerField;
+    fdqryIMPORTAR_PEDIDO_VENDANOP_GERA_FINANCEIRO: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDANOP_MOVIMENTA_ESTOQUE: TStringField;
+    fdqryIMPORTAR_PEDIDO_VENDANOP_CONTA_DEBITO_APRAZO: TIntegerField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_QTDE_ESTOQUE: TBCDField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_QTDE_CONVERSAO: TBCDField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_FATOR_CONVERSAO: TStringField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_QTDE_ESTOQUE: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_QTDE_CONVERSAO: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_FATOR_CONVERSAO: TStringField;
+    fdqryTB_DEVOLUCAODEV_CARGA: TIntegerField;
+    fdqryTB_DEVOLUCAODEV_SALDO_FLEX: TBCDField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_UNITARIO_FLEX: TBCDField;
+    fdqryTB_DEVOLUCAO_ITEMDEVI_SALDO_FLEX: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_UNITARIO_FLEX: TBCDField;
+    fdqryLISTA_DEVOLUCAO_ITEMDEVI_SALDO_FLEX: TBCDField;
+    fdqryLISTA_DEVOLUCAODEV_SALDO_FLEX: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_SALDO_FLEX: TBCDField;
+    fdqryIMPORTAR_PEDIDO_VENDA_ITEMPEVI_UNITARIO_FLEX: TBCDField;
+    fdqryTB_DEVOLUCAOFC_SALDO_FLEX: TCurrencyField;
+    fdqryPESQUISAR_PRE_VENDA: TFDQuery;
+    IntegerField1: TIntegerField;
+    DateField1: TDateField;
+    IntegerField2: TIntegerField;
+    StringField1: TStringField;
+    StringField2: TStringField;
+    StringField3: TStringField;
+    StringField4: TStringField;
+    StringField5: TStringField;
+    fdqryPESQUISA_ORCAMENTO_ITEMORCI_COMISSAO: TBCDField;
+    procedure fdqryTB_DEVOLUCAOCalcFields(DataSet: TDataSet);
+    procedure rdprntDevolucaoNewPage(Sender: TObject; Pagina: Integer);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+    var
+      vLinha: Integer;
+  end;
+
+var
+  DMDevolucao: TDMDevolucao;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+uses UDMBase;
+
+{$R *.dfm}
+
+procedure TDMDevolucao.fdqryTB_DEVOLUCAOCalcFields(DataSet: TDataSet);
+var
+  registro: TBookmark;
+begin
+  fdqryTB_DEVOLUCAOFC_TOTAL_DEVOLUCAO.asFloat := 0;
+  fdqryTB_DEVOLUCAOFC_TOTAL_COMISSAO.asFloat := 0;
+  fdqryTB_DEVOLUCAOFC_SALDO_FLEX.AsFloat := 0;
+
+  registro := fdqryLISTA_DEVOLUCAO_ITEM.GetBookmark;
+  fdqryLISTA_DEVOLUCAO_ITEM.DisableControls;
+  try
+  fdqryLISTA_DEVOLUCAO_ITEM.First;
+  while not(fdqryLISTA_DEVOLUCAO_ITEM.Eof) do
+  begin
+
+    fdqryTB_DEVOLUCAOFC_TOTAL_DEVOLUCAO.AsFloat := fdqryTB_DEVOLUCAOFC_TOTAL_DEVOLUCAO.AsFloat
+                                                   + (fdqryLISTA_DEVOLUCAO_ITEMDEVI_QUANTIDADE.AsFloat
+                                                   * fdqryLISTA_DEVOLUCAO_ITEMDEVI_VALOR_UNITARIO.AsFloat);
+
+    fdqryTB_DEVOLUCAOFC_TOTAL_COMISSAO.AsFloat := (fdqryTB_DEVOLUCAOFC_TOTAL_COMISSAO.AsFloat
+                                                   + fdqryLISTA_DEVOLUCAO_ITEMDEVI_VALOR_COMISSAO.AsFloat);
+
+    fdqryTB_DEVOLUCAOFC_SALDO_FLEX.AsFloat := (fdqryTB_DEVOLUCAOFC_SALDO_FLEX.AsFloat
+                                                   + fdqryLISTA_DEVOLUCAO_ITEMDEVI_SALDO_FLEX.AsFloat);
+
+    fdqryLISTA_DEVOLUCAO_ITEM.Next;
+  end;
+
+  finally
+    if (Registro <> nil) and (fdqryLISTA_DEVOLUCAO_ITEM.RecordCount > 0) then
+    begin
+      fdqryLISTA_DEVOLUCAO_ITEM.GotoBookmark(Registro);
+      fdqryLISTA_DEVOLUCAO_ITEM.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_DEVOLUCAO_ITEM.EnableControls;
+  end;
+end;
+
+procedure TDMDevolucao.rdprntDevolucaoNewPage(Sender: TObject; Pagina: Integer);
+begin
+{
+|---------------------------------------------------------------------------------------------|
+|                                   MINAS RIO AUTO SERVICO                                    |
+|			                         Fone - (32) 35413217                    99/99/9999 99:99 |
+|---------------------------------------------------------------------------------------------|
+|DEVOLUCAO: 9999999           PEDIDO ORIGEM: 9999999           EMISSAO: 99/99/99  HORA: 99:99 |
+|CLIENTE..: 999999 - XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |
+|FANTASIA.: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  CNPJ: 99.999.999/9999-99 |
+|ENDERECO.: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  CEP: 99999-999 |
+|BAIRRO...: XXXXXXXXXXXXXXXXXXXXXXXX  CIDADE: XXXXXXXXXXXXXXXXXXXXXXXX-XX  TEL: (99)9999-9999 |
+|OBS......: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX |
+|---------------------------------------------------------------------------------------------|
+| PRODUTO DESCRICAO MERCADORIA                                        QTDE UNITARIO     TOTAL |
+|---------------------------------------------------------------------------------------------|
+| 9999999 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 999999 9.999,99  99.999,99|
+|                                                                                             |
+|                                                                                             |
+|                                                                                             |
+|                                                                                             |
+|                                                                                             |
+|                                                                                             |
+|                                                                                             |
+|                                                                                             |
+|                                                                                             |
+|                                                                                             |
+|                                                                                             |
+|---------------------------------------------------------------------------------------------|
+|                                                                 TOTAL DEVOLUCAO: 999.999,99 |
+|---------------------------------------------------------------------------------------------|
+}
+  vLinha := 1;
+  // Se não for primeira pagna nao imprime cabeçalho
+  if (Pagina > 1) then
+    Exit;
+end;
+
+end.

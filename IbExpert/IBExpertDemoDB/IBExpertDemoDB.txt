@@ -1,0 +1,34 @@
+IBExpert Demo Databases:
+
+
+In this Installer, you can find a Demo Databases Script called db1.sql.
+
+It is not allowed to publish any content of these scripts anywhere
+without a permission of IBExpert KG. For asking for such a permission,
+please send an email to info@ibexpert.com with a description, where 
+you want to use it.
+
+Usage:
+
+Open IBExpert, use menu tools-Script Executive and press 
+Ctrl+L to load the File. After Loading, Press F9 to execute 
+the script.
+
+db1.sql: 
+
+A database to create a very large Testdatabase with Demo data. 
+Execute the Script in IBExpert and start Procedure INITALL
+with a parameter how much data should be created. We recommend 
+to start with the value 100000. This will create a database
+in about 19 minutes (time on a 1,7 Ghz Dell 9300 Laptop, 100 GB
+Disc, 2 GB RAM). Size was about 217 MB.
+
+If you have other Configurations where you want to test the same 
+database, please send the result with a simple hardware description 
+to hklemt@ibexpert.biz. We will publish the results on
+www.ibexpert.com to give you some help for getting faster 
+hardware from your company :-)
+
+
+This Demodatabase should work on Interbase 2009/XE and Firebird>=2.X
+

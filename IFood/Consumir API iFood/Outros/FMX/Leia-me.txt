@@ -1,0 +1,25 @@
+****************************************************************
+     UTILIZAR COMPONENTE IFOOD EM PROJETOS FIREMONKEY (FMX)
+****************************************************************
+
+Nosso componente é compatível com VCL e FMX porém infelizmente não 
+há como diferenciar a FrameWork utilizada (VCL ou FMX) através de 
+diretivas de compilação nativas do Delphi.
+
+[Observação]
+O procedimento abaixo só é obrigatório caso queira compilar em FMX.
+Caso seu projeto seja VCL. Não precisa fazer nenhuma alteração.
+
+
+
+Para contornar esse problema e tornar o componente iFood VCL ou 
+FireMonkey é necessário fazer um procedimento bem simples:
+
+1. Localizar o arquivo UserTools.proj (que está dentro da pasta /Outros/FMX/)
+
+2. Copiar para pasta: %AppData%\Embarcadero\BDS\[Sua versão do RAD Studio]\
+
+
+
+Pronto, agora você já pode usar todas as unit's do iFood tanto em projetos VCL quanto em projetos FMX.
+

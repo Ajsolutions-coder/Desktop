@@ -1,0 +1,4182 @@
+unit UManImportacaoWGestor;   // teste
+
+interface
+
+uses
+  System.Classes,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UManPadrao,
+  Vcl.StdCtrls, Vcl.Buttons, Vcl.ExtCtrls,
+  StrUtils, System.SysUtils, cxGridLevel,
+  cxGridDBTableView, cxGrid, cxTextEdit,
+  cxDropDownEdit, cxDBLookupComboBox, cxGraphics, cxControls, cxLookAndFeels,
+  cxLookAndFeelPainters, cxContainer, cxEdit, cxStyles, cxCustomData, cxFilter,
+  cxData, cxDataStorage, cxNavigator, Data.DB, cxDBData, cxGridCustomView,
+  cxGridCustomTableView, cxGridTableView, cxMaskEdit, cxLookupEdit,
+  cxDBLookupEdit, cxClasses, Vcl.AppEvnts, ACBrBase, ACBrEnterTab, Vcl.ComCtrls,
+  Vcl.Grids, Vcl.DBGrids, dxSkinsCore, dxSkinBlack, dxSkinBlue, dxSkinBlueprint,
+  dxSkinCaramel, dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide,
+  dxSkinDevExpressDarkStyle, dxSkinDevExpressStyle, dxSkinFoggy,
+  dxSkinGlassOceans, dxSkinHighContrast, dxSkiniMaginary, dxSkinLilian,
+  dxSkinLiquidSky, dxSkinLondonLiquidSky, dxSkinMcSkin, dxSkinMoneyTwins,
+  dxSkinOffice2007Black, dxSkinOffice2007Blue, dxSkinOffice2007Green,
+  dxSkinOffice2007Pink, dxSkinOffice2007Silver, dxSkinOffice2010Black,
+  dxSkinOffice2010Blue, dxSkinOffice2010Silver, dxSkinOffice2013White,
+  dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus,
+  dxSkinSilver, dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008,
+  dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
+  dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinMetropolis, dxSkinMetropolisDark,
+  dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, JvExGrids, JvStringGrid, ComObj,
+  Data.Win.ADODB,
+
+  Windows, Messages, Variants, Graphics,
+  Registry, Printers,
+  Math, ShlObj, ActiveX, DateUtils, ClipBrd, Shellapi, Winsock, Tlhelp32,
+  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Error, FireDAC.UI.Intf,
+  FireDAC.Phys.Intf, FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async,
+  FireDAC.Phys, FireDAC.VCLUI.Wait, FireDAC.Comp.Client;
+
+type
+  TfrmImportacaoWgestor = class(TFrmManPadrao)
+    pnl1: TPanel;
+    dlgOpen1: TOpenDialog;
+    lblCaminhoBanco: TLabel;
+    lblTotalRegistros: TLabel;
+    spbParmasoft: TSpeedButton;
+    lblImportando: TLabel;
+    btnConectar: TBitBtn;
+    edtCaminhoParmasoft: TEdit;
+    dlgOpen2: TOpenDialog;
+    Label1: TLabel;
+    cxLookupComboBox1: TcxLookupComboBox;
+    Label2: TLabel;
+    gridImportacao: TDBGrid;
+    grpImportacaoParmasoft: TGroupBox;
+    chkClienteParmasoft: TCheckBox;
+    chkFornecedorParmasoft: TCheckBox;
+    chkGrupoParmasoft: TCheckBox;
+    chkMarcaParmasoft: TCheckBox;
+    chkProdutoParmasoft: TCheckBox;
+    chkFinanceiroParmasoft: TCheckBox;
+    btnImportacaoParmasoft: TButton;
+    btnProcessamento: TBitBtn;
+    lblStatus: TLabel;
+    Label3: TLabel;
+    btnLimparParmasoft: TBitBtn;
+    dtpDataProcessamento: TDateTimePicker;
+    chkLigacaoParmasoft: TCheckBox;
+    tsExportacaoCadastros: TTabSheet;
+    cbbProcessamento: TcxComboBox;
+    pnl2: TPanel;
+    Label4: TLabel;
+    cxLookupComboBox2: TcxLookupComboBox;
+    Label5: TLabel;
+    cxLookupComboBox3: TcxLookupComboBox;
+    GroupBox1: TGroupBox;
+    CheckBox1: TCheckBox;
+    CheckBox2: TCheckBox;
+    CheckBox3: TCheckBox;
+    CheckBox4: TCheckBox;
+    CheckBox5: TCheckBox;
+    btnExportarCadastros: TButton;
+    gridExportacao: TDBGrid;
+    chkSubGrupo: TCheckBox;
+    chkVendedorParmasoft: TCheckBox;
+    chkComposicaoParmasoft: TCheckBox;
+    tsImportaçãoDigisat: TTabSheet;
+    Panel1: TPanel;
+    Label6: TLabel;
+    Label7: TLabel;
+    spbDigisat: TSpeedButton;
+    Label9: TLabel;
+    Label11: TLabel;
+    btnConectarDigisat: TBitBtn;
+    edtCaminhoDigisat: TEdit;
+    lkpEmpresaParmasoft: TcxLookupComboBox;
+    gpbImportacaoDigisat: TGroupBox;
+    chkClienteDigisat: TCheckBox;
+    chkFornecedorDigisat: TCheckBox;
+    chkGrupoDigisat: TCheckBox;
+    chkMarcaDigisat: TCheckBox;
+    chkProdutoDigisat: TCheckBox;
+    btnImportacaoDigisat: TButton;
+    btnLimparDigisat: TBitBtn;
+    chkVendedorDigisat: TCheckBox;
+    gridImportacaoDigisat: TDBGrid;
+    Label10: TLabel;
+    cbbTipoImportacao: TComboBox;
+    lblImportandoDigisat: TLabel;
+    Label8: TLabel;
+    cbbTipoCliente: TComboBox;
+    tsImportacaoGDOR: TTabSheet;
+    Panel2: TPanel;
+    Label12: TLabel;
+    Label13: TLabel;
+    spbGDOR: TSpeedButton;
+    Label14: TLabel;
+    lblStatusGDOR: TLabel;
+    lblImportandoGDOR: TLabel;
+    Label18: TLabel;
+    btnConectarGDOR: TBitBtn;
+    edtCaminhoChipII: TEdit;
+    lkpEmpresaGDOR: TcxLookupComboBox;
+    gpbImportacaoGDOR: TGroupBox;
+    chkClienteGDOR: TCheckBox;
+    chkFornecedorGDOR: TCheckBox;
+    chkGrupoGDOR: TCheckBox;
+    chkMarcaGDOR: TCheckBox;
+    chkProdutoGDOR: TCheckBox;
+    btnImportarGDOR: TButton;
+    btnLimparDadosGDOR: TBitBtn;
+    chkFinanceiroGDOR: TCheckBox;
+    cbbTipoClienteGDOR: TComboBox;
+    gridGDOR: TDBGrid;
+    tsImportacaoDATAC: TTabSheet;
+    Panel3: TPanel;
+    Label15: TLabel;
+    Label16: TLabel;
+    SpeedButton1: TSpeedButton;
+    Label17: TLabel;
+    lblStatusDATAC: TLabel;
+    lblImportandoDATAC: TLabel;
+    Label21: TLabel;
+    btnConectarDATAC: TBitBtn;
+    edtCaminhoDATAC: TEdit;
+    lkpEmpresaDATAC: TcxLookupComboBox;
+    gpbImportacaoDATAC: TGroupBox;
+    ckbClienteDATAC: TCheckBox;
+    ckbFornecedorDATAC: TCheckBox;
+    ckbGrupoDATAC: TCheckBox;
+    ckbVendedorDATAC: TCheckBox;
+    ckbProdutoDATAC: TCheckBox;
+    btnImportarDATAC: TButton;
+    btnLimparDadosDATAC: TBitBtn;
+    cbbTipoClienteDATAC: TComboBox;
+    dbgrdDATAC: TDBGrid;
+    tsImportacaoMOSAICO: TTabSheet;
+    pnl3: TPanel;
+    lbl1: TLabel;
+    lbl2: TLabel;
+    lbl3: TLabel;
+    lbl4: TLabel;
+    lblImportandoMosaico: TLabel;
+    lbl6: TLabel;
+    btnConectarMosaico: TBitBtn;
+    edtServidorMosaico: TEdit;
+    cbbEmpresaMosaico: TcxLookupComboBox;
+    gpbImportacaoMosaico: TGroupBox;
+    ckbClienteMosaico: TCheckBox;
+    ckbFornecedorMosaico: TCheckBox;
+    ckbGrupoMosaico: TCheckBox;
+    ckbVendedorMosaico: TCheckBox;
+    ckbProdutoMosaico: TCheckBox;
+    btnImportarMosaico: TButton;
+    cbbTipoImportacaoMosaico: TComboBox;
+    dbgrdMosaico: TDBGrid;
+    cbb2: TComboBox;
+    cbb3: TComboBox;
+    cbb4: TComboBox;
+    lbl7: TLabel;
+    lbl8: TLabel;
+    lbl9: TLabel;
+    edtBancoMosaico: TEdit;
+    lbl10: TLabel;
+    ckbMarcaMosaico: TCheckBox;
+    Label19: TLabel;
+    cxComboBox1: TcxComboBox;
+    btnProcessa: TBitBtn;
+    tsImportacaoTecmar: TTabSheet;
+    Panel4: TPanel;
+    Label20: TLabel;
+    SpeedButton2: TSpeedButton;
+    Label23: TLabel;
+    BitBtn1: TBitBtn;
+    edtCaminhoTecmar: TEdit;
+    lkpEmpresaTecmar: TcxLookupComboBox;
+    gpbImportacaoTECMAR: TGroupBox;
+    ckbClienteTECMAR: TCheckBox;
+    ckbFornecedorTECMAR: TCheckBox;
+    ckbChequeRecebidoTECMAR: TCheckBox;
+    ckbContasReceberTECMAR: TCheckBox;
+    Button1: TButton;
+    dbgrdtecmar: TDBGrid;
+    ckbContasPagarTECMAR: TCheckBox;
+    chkChequeEmitidoTECMAR: TCheckBox;
+    cbbEmpresa: TComboBox;
+    tsImportacaoTekSystemMulti: TTabSheet;
+    Panel5: TPanel;
+    Label22: TLabel;
+    SpeedButton3: TSpeedButton;
+    BitBtn2: TBitBtn;
+    edtCaminhoDECOR: TEdit;
+    gpbImportacaoDECOR: TGroupBox;
+    ckbCienteDECOR: TCheckBox;
+    ckbFornecedorDECOR: TCheckBox;
+    Button2: TButton;
+    dbgridMultiCamadas: TDBGrid;
+    chkTransportadorTECMAR: TCheckBox;
+    TabSheet1: TTabSheet;
+    Panel6: TPanel;
+    Label24: TLabel;
+    Label25: TLabel;
+    spbChipII: TSpeedButton;
+    Label26: TLabel;
+    lblStatusChipII: TLabel;
+    lblImportandoChipII: TLabel;
+    Label29: TLabel;
+    btnConectarChipII: TBitBtn;
+    edtCaminhoGDOR: TEdit;
+    lkpEmpresaChipII: TcxLookupComboBox;
+    gpbImportacaoChipII: TGroupBox;
+    chkClienteChipII: TCheckBox;
+    chkFornecedorChipII: TCheckBox;
+    chkGrupoChipII: TCheckBox;
+    chkMarcaChipII: TCheckBox;
+    chkProdutoChipII: TCheckBox;
+    btnImportarChipII: TButton;
+    btnLimparDadosChipII: TBitBtn;
+    chkFinanceiroChipII: TCheckBox;
+    cbbTipoClienteChipII: TComboBox;
+    gridChipII: TDBGrid;
+    ts1: TTabSheet;
+    gpbImportacaoChipII1: TGroupBox;
+    btnImportaClienteFornecedorHotel: TButton;
+    gpbImportacaoChipII2: TGroupBox;
+    dlgOpen3: TOpenDialog;
+    bAbrir: TButton;
+    edtArqExcel: TEdit;
+    Memo1: TMemo;
+    btnImportaProdutoHotel: TButton;
+    ts2: TTabSheet;
+    pnl4: TPanel;
+    Label27: TLabel;
+    Label28: TLabel;
+    SpeedButton4: TSpeedButton;
+    Label30: TLabel;
+    lblStatusPadUbaense: TLabel;
+    lblImportandoPadUbaense: TLabel;
+    Label33: TLabel;
+    btnConectarPadUbaense: TBitBtn;
+    edtCaminhoPadUbaense: TEdit;
+    lkpEmpresaPadUbaense: TcxLookupComboBox;
+    gpbImportacaoPadUbaense: TGroupBox;
+    chkClientePadUbaense: TCheckBox;
+    chkProdutoPadUbaense: TCheckBox;
+    btnImportarPadUbaense: TButton;
+    btnLimparDadosPadUbaense: TBitBtn;
+    cbbTipoClientePadUbaense: TComboBox;
+    dbgrdPadUbaense: TDBGrid;
+    lbl5: TLabel;
+    CompuFor: TTabSheet;
+    pnl5: TPanel;
+    lbl11: TLabel;
+    lbl12: TLabel;
+    SpeedButton5: TSpeedButton;
+    lbl13: TLabel;
+    lblStatusCompuFor: TLabel;
+    lblImportandoCompuFor: TLabel;
+    lbl16: TLabel;
+    btnConectarCompuFor: TBitBtn;
+    edtCaminhoCompuFor: TEdit;
+    lkpEmpresaCompuFor: TcxLookupComboBox;
+    gpbImportacaoCompuFor: TGroupBox;
+    chkClienteCompuFor: TCheckBox;
+    chkProdutoCompuFor: TCheckBox;
+    btnImportarCompuFor: TButton;
+    btnLimparDadosCompuFor: TBitBtn;
+    cbbTipoClienteCompuFor: TComboBox;
+    dbgrdCompuFor: TDBGrid;
+    lbl14: TLabel;
+    lbl15: TLabel;
+    gpb1: TGroupBox;
+    btnImportaClientesAliber: TButton;
+    btnImportaFornecedoresAliber: TButton;
+    btnImportaProdutosAliber: TButton;
+    lbl17: TLabel;
+    chkFornecedorCompuFor: TCheckBox;
+    grp1: TGroupBox;
+    btnImportaClientesRNDistribuidora: TButton;
+    btnImportaFornecedoresRNDistribuidora: TButton;
+    btnImportaProdutosRNDistribuidora: TButton;
+    grp2: TGroupBox;
+    btnImportarClientesPadrao: TButton;
+    btnImportarProdutosPadrao: TButton;
+    btnImportarFornecedoresPadrao: TButton;
+    btnCodigoBarrasPadrao: TButton;
+    btnPuxarPrecoColetor: TButton;
+    btnCodigoBarras: TButton;
+    btnBuscaCnpj: TButton;
+    btnDados: TButton;
+
+    procedure spbParmasoftClick(Sender: TObject);
+    procedure FormShow(Sender: TObject);
+    procedure btnConectarClick(Sender: TObject);
+    procedure btnFecharClick(Sender: TObject);
+    procedure btnCancelarClick(Sender: TObject);
+    procedure btnLimparParmasoftClick(Sender: TObject);
+    procedure btnProcessamentoClick(Sender: TObject);
+    procedure btnImportacaoParmasoftClick(Sender: TObject);
+    procedure btnExportarCadastrosClick(Sender: TObject);
+    procedure spbDigisatClick(Sender: TObject);
+    procedure btnConectarDigisatClick(Sender: TObject);
+    procedure btnImportacaoDigisatClick(Sender: TObject);
+
+    procedure spbGDORClick(Sender: TObject);
+    procedure btnConectarGDORClick(Sender: TObject);
+    procedure btnImportarGDORClick(Sender: TObject);
+    procedure btnConectarDATACClick(Sender: TObject);
+    procedure btnImportarDATACClick(Sender: TObject);
+    procedure SpeedButton1Click(Sender: TObject);
+    procedure btnConectarMosaicoClick(Sender: TObject);
+    procedure cbbEmpresaMosaicoEnter(Sender: TObject);
+    procedure btnImportarMosaicoClick(Sender: TObject);
+    procedure btnProcessaClick(Sender: TObject);
+    procedure BitBtn1Click(Sender: TObject);
+    procedure SpeedButton2Click(Sender: TObject);
+    procedure Button1Click(Sender: TObject);
+    procedure SpeedButton3Click(Sender: TObject);
+    procedure BitBtn2Click(Sender: TObject);
+    procedure Button2Click(Sender: TObject);
+    procedure spbChipIIClick(Sender: TObject);
+    procedure btnConectarChipIIClick(Sender: TObject);
+    procedure btnImportarChipIIClick(Sender: TObject);
+    procedure bAbrirClick(Sender: TObject);
+    procedure btnImportaClienteFornecedorHotelClick(Sender: TObject);
+    procedure btnImportaProdutoHotelClick(Sender: TObject);
+    procedure chk1Click(Sender: TObject);
+    procedure chk3Click(Sender: TObject);
+    procedure SpeedButton4Click(Sender: TObject);
+    procedure btnImportarPadUbaenseClick(Sender: TObject);
+    procedure btnConectarPadUbaenseClick(Sender: TObject);
+    procedure btnImportaClientesAliberClick(Sender: TObject);
+    procedure btnImportaFornecedoresAliberClick(Sender: TObject);
+    procedure btnImportaProdutosAliberClick(Sender: TObject);
+    procedure btnImportaClientesRNDistribuidoraClick(Sender: TObject);
+    procedure btnImportaFornecedoresRNDistribuidoraClick(Sender: TObject);
+    procedure btnImportaProdutosRNDistribuidoraClick(Sender: TObject);
+    procedure btnImportarClientesPadraoClick(Sender: TObject);
+    procedure btnImportarFornecedoresPadraoClick(Sender: TObject);
+    procedure btnImportarProdutosPadraoClick(Sender: TObject);
+    procedure btnCodigoBarrasPadraoClick(Sender: TObject);
+    procedure btnPuxarPrecoColetorClick(Sender: TObject);
+    procedure btnCodigoBarrasClick(Sender: TObject);
+    procedure btnBuscaCnpjClick(Sender: TObject);
+    procedure btnDadosClick(Sender: TObject);
+
+  private
+    { Private declarations }
+    procedure ImportarDadosParmasoft;
+    procedure ImportarDadosDigisat;
+    procedure ImportarDadosGDOR;
+    procedure ImportarDadosChipII;
+    procedure ImportarDadosPadUbaense;
+    procedure ImportarDadosCompuFor;
+    procedure ImportarDadosDATAC;
+    procedure ImportarDadosMOSAICO;
+    //function XlsToStringGrid(AGrid: TStringGrid; AXLSFile: string): Boolean;
+
+
+  public
+    { Public declarations }
+  end;
+
+var
+  frmImportacaoWgestor: TfrmImportacaoWgestor;
+  vBuscarEmpresa : Integer;
+
+  vCodCli     : string;
+  vCodFor     : string;
+  vCodPro     : string;
+  vNome       : string;
+  vStatus     : string;
+  vTipo       : string;
+  vContador   : Integer;
+  vFantasia   : string;
+  vNumero     : string;
+  vComplemento: string;
+  vCidade     : string;
+  vCep        : string;
+  vFax        : string;
+  vTel        : string;
+  vCelular    : string;
+  vCnpj       : string;
+  vInsc       : string;
+  vIdentidade : string;
+  vProfissao  : string;
+  vEstado     : string;
+  vEndereco   : string;
+  vBairro     : string;
+  vEmail      : string;
+  vEstoque    : string;
+  vEstoqueMin : string;
+  vGrupo      : string;
+  vSubGrupo   : string;
+  vCusto      : string;
+  vVenda      : string;
+  vBarras     : string;
+  vCst        : string;
+  vNat        : string;
+  vIcms       : string;
+  vNcm        : string;
+  vUnidade    : string;
+  vNascimento : string;
+  vObs        : string;
+  vLimiteCred : string;
+  vLucro      : string;
+  vCEST       : string;
+  vAntigo     : Integer;
+  vVolume     : string;
+  vReferencia : string;
+  vCadastro   : string;
+
+implementation
+
+{$R *.dfm}
+
+uses UClassImportacaoTECMAR, UClassImportacaoTekSystemMultiCamadas,
+  UClassImportacaoWGestor, UClassImportacaoChipII, UClassImportacaoDATAC,
+  UClassImportacaoDigisat, UClassImportacaoGDOR, UClassImportacaoMosaico,
+  UDMImportacaoWGestor, UDMBase,
+  UDMImportacaoGDOR, UClassGlobal, UDMImportacaoDATAC,  UDMImportacaoMosaico,
+  UDMImportacaoTecmar,
+  UDMImportacaoChipII, UClassCliente, UClassImportacaoDados,
+  UClassImportacaoCliente, UClassCidade, UClassImportacaoProduto, UClassProduto,
+  UClassImportacaoPadUbaense, UDMImportacaoPadUbaense, UClassImportacaoCompuFor,
+  UDMImportacaoCompuFor, UClassFornecedor, UClassImportacaoFornecedor,
+  UDMProduto;
+
+procedure TfrmImportacaoWgestor.btnImportaClienteFornecedorHotelClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objCliente : Tcliente;
+  objCidade  : TCidade;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Cliente (Instanciado da Classe Cliente)}
+  objCliente := TCliente.Create;
+  objCliente.CliCidade  := TCidade.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli       := '';
+           vNome         := '';
+           vTipo         := '';
+           vFantasia     := '';
+           vNumero       := '';
+           vComplemento  := '';
+           vCidade       := '';
+           vCep          := '';
+           vTel          := '';
+           vCelular      := '';
+           vCnpj         := '';
+           vInsc         := '';
+           vIdentidade   := '';
+           vProfissao    := '';
+           vEstado       := '';
+           vEndereco     := '';
+           vBairro       := '';
+           vNascimento   := '';
+           vObs          := '';
+           vEmail        := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 { RangeMatrix[K, r] : Esse objeto te dá acesso ao conteúdo de Linha (k) / Coluna (r). Uma vez de posse dessa informação, sabendo quais são as suas colunas (campos). Você já pode fazer a gravação para o seu banco de dados firebird. - Esse exemplo pega o número de linhas e o número de colunas que a planilha tem preenchido.
+                 - Faça uma cópia da sua planilha Excel antes de iniciar a importação, só por precaução. Em alguns testes, o arquivo ficou bloqueado, mesmo depois de finalizado a execução do programa. Para desbloquear nesse caso, basta salvar o arquivo Excel com outro nome. }
+                 if k >= 2 then
+                    begin
+                       case (r) of
+//                          // para os Hoteis
+                          1  : vCodCli      := VarToStr(RangeMatrix[K, r]);
+                          3  : vTipo        := VarToStr(RangeMatrix[K, r]);
+                          4  : vNome        := VarToStr(RangeMatrix[K, r]);
+                          6  : vComplemento := VarToStr(RangeMatrix[K, r]);
+                          8  : vCep         := VarToStr(RangeMatrix[K, r]);
+                          9  : vTel         := VarToStr(RangeMatrix[K, r]);
+                          10 : vCelular     := VarToStr(RangeMatrix[K, r]);
+                          13 : vIdentidade  := VarToStr(RangeMatrix[K, r]);
+                          16 : vObs         := VarToStr(RangeMatrix[K, r]);
+                          20 : vNascimento  := VarToStr(RangeMatrix[K, r]);
+                          24 : vProfissao   := VarToStr(RangeMatrix[K, r]);
+                          27 : vEndereco    := VarToStr(RangeMatrix[K, r]);
+                          28 : vBairro      := VarToStr(RangeMatrix[K, r]);
+                          37 : vCnpj        := VarToStr(RangeMatrix[K, r]);
+                          51  : vCidade      := VarToStr(RangeMatrix[K, r]);
+                          52 : vEstado      := VarToStr(RangeMatrix[K, r]);
+                          //13 : vInsc        := VarToStr(RangeMatrix[K, r]);
+                          //5  : vNumero      := VarToStr(RangeMatrix[K, r]);
+
+//                          // para cliente do Chip um outro dia.
+//                          1  : vCodCli      := VarToStr(RangeMatrix[K, r]);
+//                          17 : vTipo        := 'J'; // VarToStr(RangeMatrix[K, r]);
+//                          2  : vNome        := VarToStr(RangeMatrix[K, r]);
+//                          3  : vFantasia    := VarToStr(RangeMatrix[K, r]);
+//                          9  : vComplemento := VarToStr(RangeMatrix[K, r]);
+//                          13 : vCep         := VarToStr(RangeMatrix[K, r]);
+//                          16 : vTel         := VarToStr(RangeMatrix[K, r]);
+//                          94 : vCelular     :=  ' '; //VarToStr(RangeMatrix[K, r]);
+//                          18  : vIdentidade := ' ';  //VarToStr(RangeMatrix[K, r]);
+//                          15 : vObs         := VarToStr(RangeMatrix[K, r]);
+//                          20 : vNascimento  := ' ';  //VarToStr(RangeMatrix[K, r]);
+//                          24 : vProfissao   := ' ';  //VarToStr(RangeMatrix[K, r]);
+//                          7  : vEndereco    := VarToStr(RangeMatrix[K, r]);
+//                          10 : vBairro      := VarToStr(RangeMatrix[K, r]);
+//                          5  : vCnpj        := VarToStr(RangeMatrix[K, r]);
+//                          11 : vCidade      := VarToStr(RangeMatrix[K, r]);
+//                          12 : vEstado      := VarToStr(RangeMatrix[K, r]);
+//                          6  : vInsc        := VarToStr(RangeMatrix[K, r]);
+//                          8  : vNumero      := VarToStr(RangeMatrix[K, r]);
+//                          4  : vEmail       := VarToStr(RangeMatrix[K, r]);
+
+                       end;
+                    end;
+                 //if ConteudoLinha.IsEmpty then
+                 //   Separador := ''
+                 //else
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(Copy(ConteudoLinha, 1, 80));   // Vamos mostrar os 80 primeiros caracteres.
+           vContador := vContador + 1;
+
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objCliente do
+                  begin
+
+                     CliId                      := StrToInt(vCodCli);
+                     CliRSocialNome             := Trim(Copy(vNome, 0, 100));
+                     CliFantasiaApelido         := vFantasia;
+
+                     // Para obter o código correto da cidade
+                     if (RetornaMeuCodigoCidadePorNome(vCidade)) < 1 then
+                     begin
+                        CliObservacao := 'CIDADE: ' + Copy(vCidade, 0, 100);
+                     end
+                     else
+                     begin
+                        objCliente.CliCidade.CidId := RetornaMeuCodigoCidadePorNome(vCidade);
+                     end;
+                     CliObservacao :=  vObs;     //   Trim(Copy(qryCliente.FieldByName('observacoes').AsString, 0, 100));
+                     CliTipoPessoa := vTipo;
+                     CliCnpjCpf    := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+
+                     if (vtipo = 'F') then
+                     begin
+                        CliIeRg := vIdentidade;
+                     end
+                     else
+                     begin
+                        CliIeRg := vInsc;
+                     end;
+
+                     CliEndereco        := vEndereco;
+                     CliNumero          := vNumero;
+                     CliComplemento     := vComplemento;
+                     CliCep             := vCep;
+                     CliBairro          := vBairro;
+                     CliProfissao       := vProfissao;
+                     CliTelefone        := Copy(vTel,0, 20);
+                     CliCelular         := vCelular;
+                     CliEmail           := vEmail;
+                     CliObservacao      := vObs;
+                     if (Trim(vNascimento) = EmptyStr) then
+                       begin
+                         CliDtNascimento    := StrToDate('31/12/1899');
+                       end
+                     else
+                       begin
+                         CliDtNascimento    := StrToDate(vNascimento);
+                       end;
+
+                     //CliStatus;
+                     //CliLimiteCredito;
+                     //CliFax;
+                     //CliDtCadastro;
+
+                     //Incluir o Cliente
+                     if (UClassImportacaoCliente.IncluirCliente(objCliente) = True) then
+                     else
+                        begin
+                           ShowMessage('Erro ao incluir Cliente na base de dados.');
+                           Exit;
+                       end;
+
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objCliente.CliId, 'TB_CLIENTE');
+                  end;
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objCliente);
+     ShowMessage(IntToStr(vContador) + ' : CLIENTES PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+// Agora vamos incluir os produtos.
+procedure TfrmImportacaoWgestor.btnImportaProdutoHotelClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objProduto : TProduto;
+  objTributo : TProdutoTributo;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto := TProduto.Create;
+  objTributo := TProdutoTributo.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli := '';
+           vNome := '';
+           vTipo := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+                    begin
+                       case (r) of
+                          1 : vCodCli := VarToStr(RangeMatrix[K, r]);
+                          4 : vNome   := VarToStr(RangeMatrix[K, r]);
+                          //3 : vTipo   := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objProduto do
+                  begin
+
+                     PrdID             := StrToInt(vCodCli);
+                     PrdStatus         := 'A';
+                     PrdDescricao      := Trim(Copy(vNome, 0, 100));
+                     PrdGrupo          := 1;
+                     PrdMarca          := 1;
+
+                     //Incluir o Produto
+                     if (UClassImportacaoProduto.IncluirProduto(objProduto, nil) = True) then
+                     else
+                        begin
+                           ShowMessage('Erro ao incluir Produto na base de dados.');
+                           Exit;
+                       end;
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objCliente.CliId, 'TB_CLIENTE');
+                  end;
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objProduto);
+     ShowMessage(IntToStr(vContador) + ' : PRODUTOS PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+
+
+end;
+
+procedure TfrmImportacaoWgestor.btnImportaProdutosAliberClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  pCusto, pVenda, pEstoque: Currency;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objProduto : TProduto;
+  objProdutoTributo : TProdutoTributo;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto := TProduto.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli := '';
+           vNome := '';
+           vTipo := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+                    begin
+                       case (r) of
+                          // Precisa entrar no arquivo do Excel e deixar somente estas colunas para que o processo possa
+                          // puxar os campos corretamente mediante a numeração colocada aqui. Exemplo: 1 - codigo, 2 - nome, etc.
+                          1  : vCodPro := VarToStr(RangeMatrix[K, r]);
+                          2  : vNome   := VarToStr(RangeMatrix[K, r]);
+                          3  : vUnidade   := VarToStr(RangeMatrix[K, r]);
+                          4  : vEstoque   := VarToStr(RangeMatrix[K, r]);
+                          5  : vGrupo   := VarToStr(RangeMatrix[K, r]);
+                          6  : vCusto   := VarToStr(RangeMatrix[K, r]);
+                          7  : vVenda  := VarToStr(RangeMatrix[K, r]);
+                          8  : vBarras   := VarToStr(RangeMatrix[K, r]);
+                          9  : vCst   := VarToStr(RangeMatrix[K, r]);
+                          10 : vIcms   := VarToStr(RangeMatrix[K, r]);
+                          11 : vNcm   := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objProduto do
+                  begin
+                     PrdID                 := StrToInt(vCodPro);
+                     PrdStatus             := 'A';
+                     PrdDescricao          := Trim(Copy(vNome, 0, 100));
+                     PrdGrupo              := 1;
+                     PrdMarca              := 1;
+                     PrdUNCompra           := vUnidade;
+                     PrdUNVenda            := vUnidade;
+
+                     if (vCusto <> EmptyStr) then
+                       begin
+                         pCusto             := StrToCurr(vCusto);
+                         PrdPrecoCusto         := pCusto;
+                       end
+                     else
+                       begin
+                         vCusto        := '0';
+                         pCusto        := StrToCurr(vCusto);
+                         PrdPrecoCusto := pCusto;
+                       end;
+
+                     if (vVenda <> EmptyStr) then
+                       begin
+                         pVenda             := StrToCurr(vVenda);
+                         PrdPrecoVenda      := pVenda;
+                       end
+                     else
+                       begin
+                         vVenda        := '0';
+                         pVenda        := StrToCurr(vCusto);
+                         PrdPrecoVenda := pVenda;
+                       end;
+
+                     if (vNcm <> EmptyStr) then
+                       begin
+                         PrdNCM := vNcm;
+                       end
+                     else
+                       begin
+                         PrdNCM := '0';
+                       end;
+
+                     PrdCodBarras          := vBarras;
+                     PrdControlaEstoque    := 'S';
+
+                     if (vEstoque <> EmptyStr) then
+                       begin
+                        pEstoque           := StrToCurr(vEstoque);
+                        PrdEstoque            := pEstoque;
+                       end
+                     else
+                       begin
+                        vEstoque    := '0';
+                        pEstoque    := StrToCurr(vEstoque);
+                        PrdEstoque  := pEstoque;
+                       end;
+
+                     PrdTipoProduto        := 'N';
+                     PrdPercentualComissao := 0;
+                     PrdCalculaComissao    := 'N';
+                     PrdAplicaDesconto     := 'N';
+                  end;
+
+                  with objProdutoTributo do
+                  begin
+                     objProdutoTributo.PrdtIcmsCst        := '00';
+                     objProdutoTributo.PrdtTributacaoECF  := 'T';
+                     objProdutoTributo.PrdtIcmsCsosn      := '102';
+                     objProdutoTributo.PrdtProduto        := StrToInt(vCodPro);
+                     objProdutoTributo.PrdtTipoProduto    := '00';
+                     objProdutoTributo.PrdtIcmsOrigem     := '0';
+                     objProdutoTributo.PrdtIpiCst         := '53';
+                     objProdutoTributo.PrdtIpiAliq        := 0;
+                     objProdutoTributo.PrdtIcmsRedBC      := 0;
+                     objProdutoTributo.PrdtIcmsStRedBC    := 0;
+                     objProdutoTributo.PrdtIcmsAliq       := 18;
+                     objProdutoTributo.PrdtPisCstEnt      := '01';
+                     objProdutoTributo.PrdtPisAliqEnt     := 1.65;
+                     objProdutoTributo.PrdtPisCstSai      := '01';
+                     objProdutoTributo.PrdtPisAliqSai     := 1.65;
+                     objProdutoTributo.PrdtConfinsCstEnt  := '01';
+                     objProdutoTributo.PrdtConfinsAliqEnt := 7.6;
+                     objProdutoTributo.PrdtConfinsCstSai  := '01';
+                     objProdutoTributo.PrdtConfinsAliqSai := 7.6;
+
+                  end;
+                  //Incluir o Produto
+                  if (UClassImportacaoProduto.IncluirProduto(objProduto, objProdutoTributo) = True) then
+                  else
+                  begin
+                     ShowMessage('Erro ao incluir Produto na base de dados.');
+                     Exit;
+                  end;
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objCliente.CliId, 'TB_CLIENTE');
+
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objProduto);
+     ShowMessage(IntToStr(vContador) + ' : PRODUTOS PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+
+
+end;
+
+procedure TfrmImportacaoWgestor.btnImportaProdutosRNDistribuidoraClick(
+  Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  pCusto, pVenda, pEstoque: Currency;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objProduto : TProduto;
+  objProdutoTributo : TProdutoTributo;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto := TProduto.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli := '';
+           vNome := '';
+           vTipo := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+                    begin
+                       case (r) of
+                          // Precisa entrar no arquivo do Excel e deixar somente estas colunas para que o processo possa
+                          // puxar os campos corretamente mediante a numeração colocada aqui. Exemplo: 1 - codigo, 2 - nome, etc.
+                          1  : vCst   := VarToStr(RangeMatrix[K, r]);
+                          8 : vNcm   := VarToStr(RangeMatrix[K, r]);
+                          14 : vCodPro := VarToStr(RangeMatrix[K, r]);
+                          17 : vNome   := VarToStr(RangeMatrix[K, r]);
+                          18 : vUnidade   := VarToStr(RangeMatrix[K, r]);
+                          //4  : vEstoque   := VarToStr(RangeMatrix[K, r]);
+                          //5  : vGrupo   := VarToStr(RangeMatrix[K, r]);
+                          20 : vCusto   := VarToStr(RangeMatrix[K, r]);
+                          22 : vVenda  := VarToStr(RangeMatrix[K, r]);
+                          //8  : vBarras   := VarToStr(RangeMatrix[K, r]);
+                          //10 : vIcms   := VarToStr(RangeMatrix[K, r]);
+
+                       end;
+                    end;
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objProduto do
+                  begin
+                     PrdID                 := StrToInt(vCodPro);
+                     PrdStatus             := 'A';
+                     PrdDescricao          := Trim(Copy(vNome, 0, 100));
+                     PrdGrupo              := 1;
+                     PrdMarca              := 1;
+                     PrdUNCompra           := vUnidade;
+                     PrdUNVenda            := vUnidade;
+
+                     if (vCusto <> EmptyStr) then
+                       begin
+                         pCusto             := StrToCurr(vCusto);
+                         PrdPrecoCusto         := pCusto;
+                       end
+                     else
+                       begin
+                         vCusto        := '0';
+                         pCusto        := StrToCurr(vCusto);
+                         PrdPrecoCusto := pCusto;
+                       end;
+
+                     if (vVenda <> EmptyStr) then
+                       begin
+                         pVenda             := StrToCurr(vVenda);
+                         PrdPrecoVenda      := pVenda;
+                       end
+                     else
+                       begin
+                         vVenda        := '0';
+                         pVenda        := StrToCurr(vCusto);
+                         PrdPrecoVenda := pVenda;
+                       end;
+
+                     if (vNcm <> EmptyStr) then
+                       begin
+                         PrdNCM := vNcm;
+                       end
+                     else
+                       begin
+                         PrdNCM := '0';
+                       end;
+
+                     PrdCodBarras          := vBarras;
+                     PrdControlaEstoque    := 'S';
+
+                     if (vEstoque <> EmptyStr) then
+                       begin
+                        pEstoque           := StrToCurr(vEstoque);
+                        PrdEstoque            := pEstoque;
+                       end
+                     else
+                       begin
+                        vEstoque    := '0';
+                        pEstoque    := StrToCurr(vEstoque);
+                        PrdEstoque  := pEstoque;
+                       end;
+
+                     PrdTipoProduto        := 'N';
+                     PrdPercentualComissao := 0;
+                     PrdCalculaComissao    := 'N';
+                     PrdAplicaDesconto     := 'N';
+                  end;
+
+                  with objProdutoTributo do
+                  begin
+                     objProdutoTributo.PrdtIcmsCst        := '00';
+                     objProdutoTributo.PrdtTributacaoECF  := 'T';
+                     objProdutoTributo.PrdtIcmsCsosn      := '102';
+                     objProdutoTributo.PrdtProduto        := StrToInt(vCodPro);
+                     objProdutoTributo.PrdtTipoProduto    := '00';
+                     objProdutoTributo.PrdtIcmsOrigem     := '0';
+                     objProdutoTributo.PrdtIpiCst         := '53';
+                     objProdutoTributo.PrdtIpiAliq        := 0;
+                     objProdutoTributo.PrdtIcmsRedBC      := 0;
+                     objProdutoTributo.PrdtIcmsStRedBC    := 0;
+                     objProdutoTributo.PrdtIcmsAliq       := 18;
+                     objProdutoTributo.PrdtPisCstEnt      := '01';
+                     objProdutoTributo.PrdtPisAliqEnt     := 1.65;
+                     objProdutoTributo.PrdtPisCstSai      := '01';
+                     objProdutoTributo.PrdtPisAliqSai     := 1.65;
+                     objProdutoTributo.PrdtConfinsCstEnt  := '01';
+                     objProdutoTributo.PrdtConfinsAliqEnt := 7.6;
+                     objProdutoTributo.PrdtConfinsCstSai  := '01';
+                     objProdutoTributo.PrdtConfinsAliqSai := 7.6;
+
+                  end;
+                  //Incluir o Produto
+                  if (UClassImportacaoProduto.IncluirProduto(objProduto, objProdutoTributo) = True) then
+                  else
+                  begin
+                     ShowMessage('Erro ao incluir Produto na base de dados.');
+                     Exit;
+                  end;
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objCliente.CliId, 'TB_CLIENTE');
+
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objProduto);
+     ShowMessage(IntToStr(vContador) + ' : PRODUTOS PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportaClientesAliberClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objCliente : Tcliente;
+  objCidade  : TCidade;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Cliente (Instanciado da Classe Cliente)}
+  objCliente := TCliente.Create;
+  objCliente.CliCidade  := TCidade.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli       := '';
+           vNome         := '';
+           vTipo         := '';
+           vFantasia     := '';
+           vNumero       := '';
+           vComplemento  := '';
+           vCidade       := '';
+           vCep          := '';
+           vTel          := '';
+           vCelular      := '';
+           vCnpj         := '';
+           vInsc         := '';
+           vIdentidade   := '';
+           vProfissao    := '';
+           vEstado       := '';
+           vEndereco     := '';
+           vBairro       := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 { RangeMatrix[K, r] : Esse objeto te dá acesso ao conteúdo de Linha (k) / Coluna (r). Uma vez de posse dessa informação, sabendo quais são as suas colunas (campos). Você já pode fazer a gravação para o seu banco de dados firebird. - Esse exemplo pega o número de linhas e o número de colunas que a planilha tem preenchido.
+                 - Faça uma cópia da sua planilha Excel antes de iniciar a importação, só por precaução. Em alguns testes, o arquivo ficou bloqueado, mesmo depois de finalizado a execução do programa. Para desbloquear nesse caso, basta salvar o arquivo Excel com outro nome. }
+                 if k >= 2 then
+                    begin
+                       case (r) of
+                          1  : vCodCli      := VarToStr(RangeMatrix[K, r]);
+                          2  : vTipo        := VarToStr(RangeMatrix[K, r]);
+                          3  : vNome        := VarToStr(RangeMatrix[K, r]);
+                          4  : vFantasia    := VarToStr(RangeMatrix[K, r]);
+                          5 : vEndereco     := VarToStr(RangeMatrix[K, r]);
+                          6 : vBairro       := VarToStr(RangeMatrix[K, r]);
+                          7  : vCidade      := VarToStr(RangeMatrix[K, r]);
+                          8  : vCep         := VarToStr(RangeMatrix[K, r]);
+                          9 : vEstado       := VarToStr(RangeMatrix[K, r]);
+                          //6  : vComplemento := VarToStr(RangeMatrix[K, r]);
+                          //9  : vTel         := VarToStr(RangeMatrix[K, r]);
+                          //10 : vCelular     := VarToStr(RangeMatrix[K, r]);
+                          //11 : vCnpj        := VarToStr(RangeMatrix[K, r]);
+                          //12 : vInsc        := VarToStr(RangeMatrix[K, r]);
+                          //13 : vIdentidade  := VarToStr(RangeMatrix[K, r]);
+                          //14 : vProfissao   := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 //if ConteudoLinha.IsEmpty then
+                 //   Separador := ''
+                 //else
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objCliente do
+                  begin
+
+                     CliId                      := StrToInt(vCodCli);
+                     CliRSocialNome             := Trim(Copy(vNome, 0, 100));
+
+                     objCliente.CliCidade.CidId := 2194;  //StrToInt(vCidade);
+                     //      {Para obter o código correto da cidade}
+//                     if (RetornaMeuCodigoCidadePorNome(vCidade)) < 1 then
+//                     begin
+//                        CliObservacao := 'CIDADE: ' + Copy(vCidade, 0, 100);
+//                     end
+//                     else
+//                     begin
+//                        objCliente.CliCidade.CidId := RetornaMeuCodigoCidadePorNome(vCidade);
+//                        CliObservacao   := ' ';   //Trim(Copy(qryCliente.FieldByName('observacoes').AsString, 0, 100));
+//                     end;
+
+                     CliTipoPessoa              := vTipo;
+                     //CliCnpjCpf  := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+
+                    // CliCnpjCpf                 := vCnpj;
+//                     if (vtipo = 'F') then
+//                     begin
+//                        CliIeRg                 := vIdentidade;
+//                     end
+//                     else
+//                     begin
+//                        CliIeRg                 := vInsc;
+//                     end;
+                     CliFantasiaApelido         := vFantasia;
+                     CliEndereco                := vEndereco;
+                     //CliNumero                  := vNumero;
+                     //CliComplemento             := vComplemento;
+                     CliCep                     := vCep;
+                     CliBairro                  := vBairro;
+                     //CliProfissao               := vProfissao;
+                     //CliTelefone                := vTel;
+                     //CliCelular                 := vCelular;
+//                     CliEmail;
+//                     CliDtCadastro;
+//                     CliDtNascimento;
+//                     CliStatus;
+//                     CliLimiteCredito;
+//                     CliFax;
+//                     CliObservacao;
+
+                     //Incluir o Cliente
+                     if (UClassImportacaoCliente.IncluirCliente(objCliente) = True) then
+                     else
+                        begin
+                           ShowMessage('Erro ao incluir Cliente na base de dados.');
+                           Exit;
+                       end;
+
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objCliente.CliId, 'TB_CLIENTE');
+                  end;
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objCliente);
+     ShowMessage(IntToStr(vContador) + ' : CLIENTES PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportaClientesRNDistribuidoraClick(
+  Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objCliente : Tcliente;
+  objCidade  : TCidade;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Cliente (Instanciado da Classe Cliente)}
+  objCliente := TCliente.Create;
+  objCliente.CliCidade  := TCidade.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli       := '';
+           vNome         := '';
+           vTipo         := '';
+           vFantasia     := '';
+           vNumero       := '';
+           vComplemento  := '';
+           vCidade       := '';
+           vCep          := '';
+           vTel          := '';
+           vCelular      := '';
+           vCnpj         := '';
+           vInsc         := '';
+           vIdentidade   := '';
+           vProfissao    := '';
+           vEstado       := '';
+           vEndereco     := '';
+           vBairro       := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 { RangeMatrix[K, r] : Esse objeto te dá acesso ao conteúdo de Linha (k) / Coluna (r). Uma vez de posse dessa informação, sabendo quais são as suas colunas (campos). Você já pode fazer a gravação para o seu banco de dados firebird. - Esse exemplo pega o número de linhas e o número de colunas que a planilha tem preenchido.
+                 - Faça uma cópia da sua planilha Excel antes de iniciar a importação, só por precaução. Em alguns testes, o arquivo ficou bloqueado, mesmo depois de finalizado a execução do programa. Para desbloquear nesse caso, basta salvar o arquivo Excel com outro nome. }
+                 if k >= 2 then
+                    begin
+                       case (r) of
+                          1  : vCodCli      := VarToStr(RangeMatrix[K, r]);
+                          2  : vFantasia    := VarToStr(RangeMatrix[K, r]);
+                          3  : vNome        := VarToStr(RangeMatrix[K, r]);
+                          4  : vEndereco    := VarToStr(RangeMatrix[K, r]);
+                          6  : vComplemento := VarToStr(RangeMatrix[K, r]);
+                          8  : vBairro      := VarToStr(RangeMatrix[K, r]);
+                          9  : vCep         := VarToStr(RangeMatrix[K, r]);
+                          10 : vCidade      := VarToStr(RangeMatrix[K, r]);
+                          11 : vEstado      := VarToStr(RangeMatrix[K, r]);
+                          12 : vTel         := VarToStr(RangeMatrix[K, r]);
+                          17 : vTipo        := VarToStr(RangeMatrix[K, r]);
+                          18 : vCnpj        := VarToStr(RangeMatrix[K, r]);
+                          19 : vInsc        := VarToStr(RangeMatrix[K, r]);
+                          21 : vEmail       := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 //if ConteudoLinha.IsEmpty then
+                 //   Separador := ''
+                 //else
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objCliente do
+                  begin
+
+                     CliId                      := StrToInt(vCodCli);
+                     CliRSocialNome             := Trim(Copy(vNome, 0, 100));
+
+                     // Para obter o código correto da cidade
+                     if (RetornaMeuCodigoCidadePorNome(vCidade)) < 1 then
+                     begin
+                        CliObservacao := 'CIDADE: ' + Copy(vCidade, 0, 100);
+                     end
+                     else
+                     begin
+                        objCliente.CliCidade.CidId := RetornaMeuCodigoCidadePorNome(vCidade);
+                     end;
+
+                     CliTipoPessoa       := 'J';  //vTipo;
+                     CliCnpjCpf          := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+                     CliIeRg             := Copy(vInsc, 0, 18);
+
+                     CliFantasiaApelido         := vFantasia;
+                     CliEndereco                := vEndereco;
+                     CliNumero                  := vNumero;
+                     //CliComplemento             := vComplemento;
+                     CliCep                     := vCep;
+                     CliBairro                  := vBairro;
+                     //CliProfissao               := vProfissao;
+                     CliTelefone                := vTel;
+                     //CliCelular                 := vCelular;
+                     CliEmail                   := vEmail;
+//                     CliDtCadastro;
+//                     CliDtNascimento;
+//                     CliStatus;
+//                     CliLimiteCredito;
+//                     CliFax;
+//                     CliObservacao;
+
+                     //Incluir o Cliente
+                     if (UClassImportacaoCliente.IncluirCliente(objCliente) = True) then
+                     else
+                        begin
+                           ShowMessage('Erro ao incluir Cliente na base de dados.');
+                           Exit;
+                       end;
+
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objCliente.CliId, 'TB_CLIENTE');
+                  end;
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objCliente);
+     ShowMessage(IntToStr(vContador) + ' : CLIENTES PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportaFornecedoresAliberClick(
+  Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objFornecedor : TFornecedor;
+  objCidade  : TCidade;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Fornecedor (Instanciado da Classe Cliente)}
+  objFornecedor            := TFornecedor.Create;
+  objFornecedor.ForCidade  := TCidade.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli       := '';
+           vFantasia     := '';
+           vEndereco     := '';
+           vBairro       := '';
+           vCidade       := '';
+           vCep          := '';
+           vEstado       := '';
+           vTel          := '';
+           vInsc         := '';
+           vCnpj         := '';
+           vEmail        := '';
+           vNome         := '';
+           vNumero       := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 { RangeMatrix[K, r] : Esse objeto te dá acesso ao conteúdo de Linha (k) / Coluna (r). Uma vez de posse dessa informação, sabendo quais são as suas colunas (campos). Você já pode fazer a gravação para o seu banco de dados firebird. - Esse exemplo pega o número de linhas e o número de colunas que a planilha tem preenchido.
+                 - Faça uma cópia da sua planilha Excel antes de iniciar a importação, só por precaução. Em alguns testes, o arquivo ficou bloqueado, mesmo depois de finalizado a execução do programa. Para desbloquear nesse caso, basta salvar o arquivo Excel com outro nome. }
+                 if k >= 2 then
+                    begin
+                       case (r) of
+                          1  : vCodFor   := VarToStr(RangeMatrix[K, r]);
+                          2  : vFantasia := VarToStr(RangeMatrix[K, r]);
+                          3  : vEndereco := VarToStr(RangeMatrix[K, r]);
+                          4  : vBairro   := VarToStr(RangeMatrix[K, r]);
+                          5  : vCidade   := VarToStr(RangeMatrix[K, r]);
+                          6  : vCep      := VarToStr(RangeMatrix[K, r]);
+                          7  : vEstado   := VarToStr(RangeMatrix[K, r]);
+                          8  : vTel      := VarToStr(RangeMatrix[K, r]);
+                          9  : vInsc     := VarToStr(RangeMatrix[K, r]);
+                          10 : vCnpj     := VarToStr(RangeMatrix[K, r]);
+                          11 : vEmail    := VarToStr(RangeMatrix[K, r]);
+                          12 : vNome     := VarToStr(RangeMatrix[K, r]);
+                          13 : vNumero   := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 //if ConteudoLinha.IsEmpty then
+                 //   Separador := ''
+                 //else
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objFornecedor do
+                  begin
+
+                     ForId                      := StrToInt(vCodFor);
+                     ForRSocialNome             := Trim(Copy(vNome, 0, 100));
+                     objFornecedor.ForCidade.CidId := RetornaMeuCodigoCidadePorNome(vCidade);   {Para obter o código correto da cidade}
+                     ForCnpjCpf  := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+                     ForIeRg     := vInsc;
+                     ForFantasiaApelido         := vFantasia;
+                     ForEndereco                := vEndereco;
+                     ForNumero                  := vNumero;
+                     ForCep                     := vCep;
+                     ForBairro                  := vBairro;
+                     ForTelefone                := vTel;
+                     ForEmail                   := vEmail;
+
+                     //Incluir o Fornecedor
+                     if (UClassImportacaoFornecedor.IncluirFornecedor(objFornecedor) = True) then
+                     else
+                        begin
+                           ShowMessage('Erro ao incluir Fornecedor na base de dados.');
+                           Exit;
+                        end;
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objFornecedor.CliId, 'TB_CLIENTE');
+                  end;
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objFornecedor);
+     ShowMessage(IntToStr(vContador) + ' : FORNECEDORES PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportaFornecedoresRNDistribuidoraClick(
+  Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objFornecedor : TFornecedor;
+  objCidade  : TCidade;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Fornecedor (Instanciado da Classe Cliente)}
+  objFornecedor            := TFornecedor.Create;
+  objFornecedor.ForCidade  := TCidade.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli       := '';
+           vFantasia     := '';
+           vEndereco     := '';
+           vBairro       := '';
+           vCidade       := '';
+           vCep          := '';
+           vEstado       := '';
+           vTel          := '';
+           vInsc         := '';
+           vCnpj         := '';
+           vEmail        := '';
+           vNome         := '';
+           vNumero       := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 { RangeMatrix[K, r] : Esse objeto te dá acesso ao conteúdo de Linha (k) / Coluna (r). Uma vez de posse dessa informação, sabendo quais são as suas colunas (campos). Você já pode fazer a gravação para o seu banco de dados firebird. - Esse exemplo pega o número de linhas e o número de colunas que a planilha tem preenchido.
+                 - Faça uma cópia da sua planilha Excel antes de iniciar a importação, só por precaução. Em alguns testes, o arquivo ficou bloqueado, mesmo depois de finalizado a execução do programa. Para desbloquear nesse caso, basta salvar o arquivo Excel com outro nome. }
+                 if k >= 2 then
+                    begin
+                       case (r) of
+                          1  : vCodFor   := VarToStr(RangeMatrix[K, r]);
+                          2  : vNome     := VarToStr(RangeMatrix[K, r]);
+                          3  : vEndereco := VarToStr(RangeMatrix[K, r]);
+                          4  : vBairro   := VarToStr(RangeMatrix[K, r]);
+                          5  : vCep      := VarToStr(RangeMatrix[K, r]);
+                          8  : vTel      := VarToStr(RangeMatrix[K, r]);
+                          12 : vInsc     := VarToStr(RangeMatrix[K, r]);
+                          13 : vCnpj     := VarToStr(RangeMatrix[K, r]);
+                          //5  : vCidade   := VarToStr(RangeMatrix[K, r]);
+                          //7  : vEstado   := VarToStr(RangeMatrix[K, r]);
+                          //11 : vEmail    := VarToStr(RangeMatrix[K, r]);
+                          //13 : vNumero   := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 //if ConteudoLinha.IsEmpty then
+                 //   Separador := ''
+                 //else
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objFornecedor do
+                  begin
+
+                     ForId                      := StrToInt(vCodFor);
+                     ForRSocialNome             := Trim(Copy(vNome, 0, 100));
+                     ForFantasiaApelido         := Trim(Copy(vNome, 0, 100));
+
+                     // Fixar Ubá, pois, no DBF não tem dados para Cidade.
+                     vCidade := 'UBA';
+                     objFornecedor.ForCidade.CidId := RetornaMeuCodigoCidadePorNome(vCidade);   {Para obter o código correto da cidade}
+
+                     ForCnpjCpf  := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+                     ForIeRg     := vInsc;
+
+                     ForEndereco                := vEndereco;
+                     //ForNumero                  := vNumero;
+                     ForCep                     := vCep;
+                     ForBairro                  := vBairro;
+                     ForTelefone                := vTel;
+                     //ForEmail                   := vEmail;
+
+                     //Incluir o Fornecedor
+                     if (UClassImportacaoFornecedor.IncluirFornecedor(objFornecedor) = True) then
+                     else
+                        begin
+                           ShowMessage('Erro ao incluir Fornecedor na base de dados.');
+                           Exit;
+                        end;
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objFornecedor.CliId, 'TB_CLIENTE');
+                  end;
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objFornecedor);
+     ShowMessage(IntToStr(vContador) + ' : FORNECEDORES PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.bAbrirClick(Sender: TObject);
+begin
+  inherited;
+  if not dlgOpen3.Execute then Exit;
+  edtArqExcel.Text := dlgOpen3.FileName;
+end;
+
+procedure TfrmImportacaoWgestor.BitBtn1Click(Sender: TObject);
+begin
+  inherited;
+  vBuscarEmpresa := 0;
+
+  if (cbbEmpresa.ItemIndex = 0) then
+  begin
+    TGlobal.GetInstance.EmpId := 1; //DMImportacaoTECMAR.fdqryEmpresaEMP_ID.AsInteger;
+    vBuscarEmpresa := 1;
+  end
+  else
+  if (cbbEmpresa.ItemIndex = 1) then
+  begin
+    TGlobal.GetInstance.EmpId := 2;
+    vBuscarEmpresa := 3;
+  end;
+
+  UClassImportacaoTECMAR.AbrirConexaoTecmar(edtCaminhoTecmar.Text, vBuscarEmpresa);
+
+  //DMImportacaoWGestor.qryEmpresa.FieldByName('EMP_ID').AsInteger := 2;
+  gpbImportacaoTECMAR.Enabled := True;
+end;
+
+procedure TfrmImportacaoWgestor.BitBtn2Click(Sender: TObject);
+begin
+  inherited;
+  TGlobal.GetInstance.EmpId := 1;
+  UClassImportacaoTekSystemMultiCamadas.AbrirConexaoDECOR(edtCaminhoDECOR.Text, 1);
+  gpbImportacaoDECOR.Enabled := True;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportarClientesPadraoClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet   : OLEVariant;
+	RangeMatrix    : Variant;
+	k, r, Qtde     : Integer;
+  vCPF, vApelido : string;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  vObs1, vObs2, vObs3, vObs4, vObs5, vObs6, vObs7, vObs8, vObs9, vObs10, vObs11, vObs12, vObs13, vObs14, vObs15, vObs16: string;
+
+  vNasci, vAno, vMes, vDia : string;
+
+  objCliente : Tcliente;
+  objCidade  : TCidade;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Cliente (Instanciado da Classe Cliente)}
+  objCliente := TCliente.Create;
+  objCliente.CliCidade  := TCidade.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli       := '';
+           vNome         := '';
+           vTipo         := '';
+           vFantasia     := '';
+           vNumero       := '';
+           vComplemento  := '';
+           vCidade       := '';
+           vCep          := '';
+           vTel          := '';
+           vCelular      := '';
+           vCnpj         := '';
+           vInsc         := '';
+           vIdentidade   := '';
+           vProfissao    := '';
+           vEstado       := '';
+           vEndereco     := '';
+           vBairro       := '';
+           vNascimento   := '';
+           vObs          := '';
+           vEmail        := '';
+           vCPF          := '';
+           vApelido      := '';
+           vLimiteCred   := '';
+           vObs1         := '';
+           vObs2         := '';
+           vObs3         := '';
+           vObs4         := '';
+           vObs5         := '';
+           vObs6         := '';
+           vObs7         := '';
+           vObs8         := '';
+           vObs9         := '';
+           vObs10        := '';
+           vObs11        := '';
+           vObs12        := '';
+           vObs13        := '';
+           vObs14        := '';
+           vObs15        := '';
+           vObs16        := '';
+           vNasci        := '';
+           vAno          := '';
+           vDia          := '';
+           vMes          := '';
+           vCadastro     := '';
+           vStatus       := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 { RangeMatrix[K, r] : Esse objeto te dá acesso ao conteúdo de Linha (k) / Coluna (r). Uma vez de posse dessa informação, sabendo quais são as suas colunas (campos). Você já pode fazer a gravação para o seu banco de dados firebird. - Esse exemplo pega o número de linhas e o número de colunas que a planilha tem preenchido.
+                 - Faça uma cópia da sua planilha Excel antes de iniciar a importação, só por precaução. Em alguns testes, o arquivo ficou bloqueado, mesmo depois de finalizado a execução do programa. Para desbloquear nesse caso, basta salvar o arquivo Excel com outro nome. }
+                 if k >= 2 then
+                    begin
+                       case (r) of
+
+                          1  : vCodCli      := VarToStr(RangeMatrix[K, r]);
+                          2  : vCnpj        := VarToStr(RangeMatrix[K, r]);
+                          3  : vInsc        := VarToStr(RangeMatrix[K, r]);
+                          4  : vNome        := VarToStr(RangeMatrix[K, r]);
+                          5  : vFantasia    := VarToStr(RangeMatrix[K, r]);
+                          6  : vEndereco    := VarToStr(RangeMatrix[K, r]);
+                          7  : vNumero      := VarToStr(RangeMatrix[K, r]);
+                          8  : vComplemento := VarToStr(RangeMatrix[K, r]);
+                          9  : vBairro      := VarToStr(RangeMatrix[K, r]);
+                          11 : vCep         := VarToStr(RangeMatrix[K, r]);
+                          12 : vCadastro    := VarToStr(RangeMatrix[K, r]);
+                          13 : vObs1        := VarToStr(RangeMatrix[K, r]);
+                          14 : vTel         := VarToStr(RangeMatrix[K, r]);
+                          15 : vEmail       := VarToStr(RangeMatrix[K, r]);
+
+
+                          //2  : vNascimento  := VarToStr(RangeMatrix[K, r]);
+                          //10 : vEstado      := VarToStr(RangeMatrix[K, r]);
+                          //13 : vCelular     := VarToStr(RangeMatrix[K, r]);
+                          //16 : vLimiteCred  := VarToStr(RangeMatrix[K, r]);
+                          //17 : vStatus      := VarToStr(RangeMatrix[K, r]);
+                          //18 : vTipo        := VarToStr(RangeMatrix[K, r]);
+                          //19 : vObs         := VarToStr(RangeMatrix[K, r]);
+                          //16 : vObs1        := VarToStr(RangeMatrix[K, r]);
+                          //18 : vObs2        := VarToStr(RangeMatrix[K, r]);
+                          //19 : vTel         := VarToStr(RangeMatrix[K, r]);
+                          //20 : vObs3        := VarToStr(RangeMatrix[K, r]);
+                          //9  : vCPF         := VarToStr(RangeMatrix[K, r]);
+                          //10 : vIdentidade  := VarToStr(RangeMatrix[K, r]);
+                          //21 : vObs1        := VarToStr(RangeMatrix[K, r]);
+                          //22 : vObs2        := VarToStr(RangeMatrix[K, r]);
+                          //23 : vObs3        := VarToStr(RangeMatrix[K, r]);
+                          //24 : vObs4        := VarToStr(RangeMatrix[K, r]);
+                          //25 : vObs5        := VarToStr(RangeMatrix[K, r]);
+                          //26 : vObs6        := VarToStr(RangeMatrix[K, r]);
+                          //27 : vObs7        := VarToStr(RangeMatrix[K, r]);
+                          //28 : vObs8        := VarToStr(RangeMatrix[K, r]);
+                          //29 : vObs9        := VarToStr(RangeMatrix[K, r]);
+                          //30 : vObs10       := VarToStr(RangeMatrix[K, r]);
+                          //31 : vObs11       := VarToStr(RangeMatrix[K, r]);
+                          //32 : vObs12       := VarToStr(RangeMatrix[K, r]);
+                          //33 : vObs13       := VarToStr(RangeMatrix[K, r]);
+                          //34 : vObs14       := VarToStr(RangeMatrix[K, r]);
+                          //35 : vObs15       := VarToStr(RangeMatrix[K, r]);
+                          //36 : vObs16       := VarToStr(RangeMatrix[K, r]);
+                          //16 : vApelido     := VarToStr(RangeMatrix[K, r]);
+                          //24 : vProfissao   := VarToStr(RangeMatrix[K, r]);
+
+                       end;
+                    end;
+                 //if ConteudoLinha.IsEmpty then
+                 //   Separador := ''
+                 //else
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(Copy(ConteudoLinha, 1, 80));   // Vamos mostrar os 80 primeiros caracteres.
+           vContador := vContador + 1;
+
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objCliente do
+                  begin
+
+                     CliId              := StrToInt(vCodCli);  //vContador;   //
+                     CliRSocialNome     := Trim(Copy(vNome, 0, 100));
+                     CliFantasiaApelido := Trim(Copy(vNome, 0, 100));  // vFantasia;
+                     CliEndereco        := vEndereco;
+                     CliNumero          := vNumero;
+                     CliComplemento     := vComplemento;
+                     CliBairro          := vBairro;
+
+                     //CliObservacao      := vObs; // +
+
+                     //vCidade := StringReplace(vCidade,'MG', '',[rfReplaceAll]);
+
+                     // Para obter o código correto da cidade
+//                     if (RetornaMeuCodigoCidadePorNome(vCidade)) < 1 then
+//                       begin
+//                         //CliObservacao := 'CIDADE: ' + Copy(vCidade, 0, 100) + 'MENSAGEM 01: ' + vObs; //+
+//                       end
+//                     else
+//                     begin
+//                        objCliente.CliCidade.CidId := RetornaMeuCodigoCidadePorNome(vCidade);
+//                     end;
+                     CliCep             := vCep;
+                     CliTelefone        := vObs1 + Copy(vTel,0, 20);
+
+                     //vCPF := StringReplace(vCPF,'.', '',[rfReplaceAll]);
+                     //vCPF := StringReplace(vCPF,'/', '',[rfReplaceAll]);
+                     //vCPF := StringReplace(vCPF,'-', '',[rfReplaceAll]);
+                     //Qtde := Length(vCPF);
+
+
+//                     if (vTipo = 'False') then   // if (Qtde < 12) then
+//                     begin
+//                        if (Qtde <= 11) then
+//                        begin
+//                          if (CliCnpjCpf = EmptyStr) then
+//                          begin
+//                            CliCnpjCpf         := EmptyStr;
+//                            CliIeRg            := EmptyStr;
+//                            CliTipoPessoa      := 'F';
+//                          end
+//                          else
+//                          begin
+//                            CliCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 11);
+//                            CliIeRg            := vInsc;
+//                            CliTipoPessoa      := 'F';
+//                          end;
+//                        end;
+//                     end
+//                     else
+//                     begin
+//                        if (CliCnpjCpf = EmptyStr) then
+//                        begin
+//                          CliCnpjCpf         := EmptyStr;
+//                          CliIeRg            := EmptyStr;
+//                          CliTipoPessoa      := 'J';
+//                        end
+//                        else
+//                        begin
+//                          CliCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+//                          CliIeRg            := vInsc;
+//                          CliTipoPessoa      := 'J';
+//                        end;
+//                     end;
+
+//                     if (vTipo = 'False') then   // if (Qtde < 12) then
+//                       begin
+//                         if (CliCnpjCpf = EmptyStr) then
+//                           begin
+//                             CliCnpjCpf         := EmptyStr;
+//                             CliIeRg            := EmptyStr;
+//                             CliTipoPessoa      := 'F';
+//                           end
+//                         else
+//                           begin
+//                             CliCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 11);
+//                             CliIeRg            := vInsc;
+//                             CliTipoPessoa      := 'F';
+//                           end;
+//                       end;
+
+                     //if (vTipo = 'True') then   // if (Qtde < 12) then
+                     //  begin
+
+                         //if (CliCnpjCpf = EmptyStr) then
+                         //  begin
+                         //    CliCnpjCpf         := EmptyStr;
+                         //    CliIeRg            := EmptyStr;
+                         //    CliTipoPessoa      := 'J';
+                         //  end
+                         //else
+                         //  begin
+                             CliCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+                             CliIeRg            := vInsc;
+                             CliTipoPessoa      := 'J';
+                         //end;
+                     //  end;
+
+                     CliStatus        := 'A';
+
+                     //vNascimento := Copy(vNascimento, 1, 10);
+                     //if (vNascimento = EmptyStr) then
+                     //  begin
+                     //    CliDtNascimento  := StrToDate('01/01/2000');
+                     //  end
+                     //else
+                     //  begin
+                     //    CliDtNascimento  := StrToDate(vNascimento);   // vNasci := Copy(vNascimento, 3, 1);
+                     //end;
+
+                     //CliCelular       := vCelular;
+                     CliEmail         := Copy(vEmail, 1, 50);
+
+                     vCadastro := Copy(vCadastro, 1, 10);
+                     if (vCadastro = EmptyStr) then
+                       begin
+                         CliDtCadastro  := StrToDate('01/01/2000');
+                       end
+                     else
+                       begin
+                         CliDtCadastro  := StrToDate(vCadastro);   // vNasci := Copy(vNascimento, 3, 1);
+                     end;
+
+                     //if (vLimiteCred = EmptyStr) then
+                     //  begin
+                     //    CliLimiteCredito  := 0;
+                     //  end
+                     //else
+                     //  begin
+                     //    CliLimiteCredito  := StrToCurr(vLimiteCred);   // vNasci := Copy(vNascimento, 3, 1);
+                     //end;
+
+                     //CliProfissao       := vProfissao;
+                     //CliFax         := vObs3;
+
+                     //Incluir o Cliente
+                     try
+                       if (UClassImportacaoCliente.IncluirCliente(objCliente) = True) then
+                       else
+                         begin
+                             ShowMessage('Erro ao incluir Cliente na base de dados.');
+                             Exit;
+                         end;
+                     except
+                       Sleep(0);
+                     end;
+                  end;
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objCliente);
+     ShowMessage(IntToStr(vContador) + ' : CLIENTES PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnCodigoBarrasClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet   : OLEVariant;
+	RangeMatrix    : Variant;
+	k, r           : Integer;
+  vEstoque, vCod, vBarras : string;
+
+  VarTXT, VarTXTErro                               : TextFile;
+  Linha, vMensagem, vCodigo, vPreco2, vCaminhoNome : string;
+
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objProduto        : TProduto;
+  objTributo        : TProdutoTributo;
+  objProdutoTributo : TProdutoTributo;
+  objProdutoMov     : TProdutoItem;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto        := TProduto.Create;
+  objTributo        := TProdutoTributo.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+
+  vCaminhoNome := ('E:\Dados Clientes\Casa Biscoito' + '\ProdutosNaoEncontrados.txt');      //Coloque o endereço a ser salvo
+  AssignFile(VarTXTErro, vCaminhoNome);
+  Rewrite(VarTXTErro);
+
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+  vAntigo       := 1;
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vBarras       := '';
+           vCod          := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+                    begin
+                       case (r) of
+                          1  : vCod        := VarToStr(RangeMatrix[K, r]);
+                          2  : vBarras     := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objProduto do
+                  begin
+                     PrdID           := StrToInt(vCod);    // ID do produto.
+                     PrdCodBarras    := vBarras;           // Barras do produto.
+                  end;
+
+                  objProduto := UClassProduto.RetornarDadosProduto(StrToInt(vCod));
+
+                  //// Essa rotina é para incluir Código de Barras quando for necessário. Só para lembrar, tinha o banco do Mercado Mundial só com codigo interno e nao tinha código de barras.
+                  //// Ela lê o codigo interno e lança na tabela os codigos de barras que estão no TXT.
+                  if (objProduto.PrdID > 0) then
+                     begin
+                        if (objProduto.PrdID <> vAntigo) then
+                        begin
+                         UClassImportacaoProduto.IncluirCodigosBarras(UClassGlobal.TGlobal.GetInstance.EmpId, objProduto.PrdID, vBarras, '1', 'S', DMBase.fdtrnsBase);
+                        end
+                        else
+                        begin
+                         UClassImportacaoProduto.IncluirCodigosBarras(UClassGlobal.TGlobal.GetInstance.EmpId, objProduto.PrdID, vBarras, '1', 'N', DMBase.fdtrnsBase);
+                       end;
+                        vAntigo := objProduto.PrdID;
+                     end
+                  else
+                  begin
+                   // vamos montar um arquivo de erros com os itens que não existem no cadastro.
+                   Writeln(VarTXTErro, 'Produto: ' + vCod + ' Codigo de barras: ' + vBarras + ' não encontrado'); // escreve no arquivo e desce uma linha
+                  end;
+
+              end;
+
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objProduto);
+     ShowMessage(IntToStr(vContador) + ' : PRODUTOS PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+
+     Closefile(VarTXTErro);    //fecha o handle de arquivo
+
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnCodigoBarrasPadraoClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet   : OLEVariant;
+	RangeMatrix    : Variant;
+	k, r           : Integer;
+  vEstoque, vCod : string;
+
+  VarTXT, VarTXTErro                               : TextFile;
+  Linha, vMensagem, vCodigo, vPreco2, vCaminhoNome : string;
+
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objProduto        : TProduto;
+  objTributo        : TProdutoTributo;
+  objProdutoTributo : TProdutoTributo;
+  objProdutoMov     : TProdutoItem;
+  vobjProdCodBarras: TProdutoCodBarras;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto        := TProduto.Create;
+  objTributo        := TProdutoTributo.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+
+  vCaminhoNome := ('E:\Dados Clientes\A Banco Vazio' + '\ProdutosNaoEncontrados.txt');      //Coloque o endereço a ser salvo
+  AssignFile(VarTXTErro, vCaminhoNome);
+  Rewrite(VarTXTErro);
+
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+  vAntigo       := 1;
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vEstoque      := '';
+           vCod          := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+                    begin
+                       case (r) of
+                          1  : vCod        := VarToStr(RangeMatrix[K, r]);
+                          2  : vEstoque    := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+
+                // Aqui quando vou buscar no Excel pelo código interno do produto (ID) que é a maioria das vezes. Quando só tiver Barras (exemplo de Pitangui, tem o processo mais abaixo).
+                with objProduto do
+                begin
+                   // quando for incluir codigo de barras
+                   // PrdID           := StrToInt(vCod);    // ID do produto.
+                   // PrdCodBarras    := vBarras;           // Qtde em estoque.
+                   // quando for incluir Estoque Fiscal
+                   PrdID      := StrToInt(vCod);
+                   PrdEstoque := StrToCurr(vEstoque);
+                end;
+                objProduto := UClassProduto.RetornarDadosProduto(StrToInt(vCod));
+                // Incluir Movimentação de inclusão. Alimentar Objeto RecebimentoItem para inclusão do registro de Movimentação
+                if (objProduto.PrdID > 0) then
+                begin
+                  objProdutoMov := TProdutoItem.Create;
+                  try
+                    objProdutoMov.PrdmProduto          := objProduto.PrdID;
+                    objProdutoMov.PrdmTipo             := 'ACE';
+                    objProdutoMov.PrdmDtMovimento      := StrToDate('31/10/2021');
+                    objProdutoMov.PrdmQuantidade       := StrToCurr(vEstoque);
+                    objProdutoMov.PrdmHistorico        := 'IMPORTACAO ESTOQUE SISTEMA ANTIGO';
+                    objProdutoMov.PrdmDtLancamento     := getNow();
+                    objProdutoMov.PrdmOrigemMovimento  := 'IMPORTACAO';
+                    objProdutoMov.PrdmOrigemNumero     := objProduto.PrdID;
+                    objProdutoMov.PrdmUsuario          := 1; // TGlobal.GetInstance.UsuId;
+                    UClassProduto.IncluirMovimentacaoProdutoNF(objProdutoMov, DMProduto.fdtrnsProduto);
+                  finally
+                    FreeAndNil(objProdutoMov);
+                  end;
+                end
+                else
+                begin
+                 // vamos montar um arquivo de erros com os itens que não existem no cadastro.
+                 Writeln(VarTXTErro, 'Produto: ' + vCod + ' Estoque: ' + vEstoque + ' não encontrado'); // escreve no arquivo e desce uma linha
+                end;
+
+                  // Aqui é o processo quando é Barras e não ID do produto. Caso de Pitangui que veio no Excel "BARRAS / ESTOQUE".
+                  //                  with objProduto do
+                  //                  begin
+                  //                     // quando for incluir codigo de barras
+                  //                     // PrdID           := StrToInt(vCod);    // ID do produto.
+                  //                     // PrdCodBarras    := vBarras;           // Qtde em estoque.
+                  //                     // quando for incluir Estoque Fiscal
+                  //                     //PrdID      := StrToInt(vCod);
+                  //                     PrdEstoque := StrToCurr(vEstoque);
+                  //                  end;
+                  //                  //objProduto := UClassProduto.RetornarDadosProduto(StrToInt(vCod));
+                  //                  vobjProdCodBarras := UClassProduto.RetonarProdutoCodBarras(vCod);
+                  //                  // Incluir Movimentação de inclusão. Alimentar Objeto RecebimentoItem para inclusão do registro de Movimentação
+                  //                  if  (vobjProdCodBarras.PrdcProduto > 0) then
+                  //                  begin
+                  //                    objProdutoMov := TProdutoItem.Create;
+                  //                    try
+                  //                      objProdutoMov.PrdmProduto          := vobjProdCodBarras.PrdcProduto;
+                  //                      objProdutoMov.PrdmTipo             := 'ACE';
+                  //                      objProdutoMov.PrdmDtMovimento      := StrToDate('31/10/2021');
+                  //                      objProdutoMov.PrdmQuantidade       := StrToCurr(vEstoque);
+                  //                      objProdutoMov.PrdmHistorico        := 'IMPORTACAO ESTOQUE SISTEMA ANTIGO';
+                  //                      objProdutoMov.PrdmDtLancamento     := getNow();
+                  //                      objProdutoMov.PrdmOrigemMovimento  := 'IMPORTACAO';
+                  //                      objProdutoMov.PrdmOrigemNumero     := vobjProdCodBarras.PrdcProduto;
+                  //                      objProdutoMov.PrdmUsuario          := 1; // TGlobal.GetInstance.UsuId;
+                  //                      UClassProduto.IncluirMovimentacaoProdutoNF(objProdutoMov, DMProduto.fdtrnsProduto);
+                  //                    finally
+                  //                      FreeAndNil(objProdutoMov);
+                  //                    end;
+                  //                  end
+                  //                  else
+                  //                  begin
+                  //                   // vamos montar um arquivo de erros com os itens que não existem no cadastro.
+                  //                   Writeln(VarTXTErro, 'Produto: ' + vCod + ' Estoque: ' + vEstoque + ' não encontrado'); // escreve no arquivo e desce uma linha
+                  //                  end;
+
+                  // Fim do processo de Pitangui.
+
+                  //// Essa rotina é para incluir Código de Barras quando for necessário. Só para lembrar, tinha o banco do Mercado Mundial só com codigo interno e nao tinha código de barras.
+                  //// Ela lê o codigo interno e lança na tabela os codigos de barras que estão no TXT.
+                  ///
+                  //if (objProduto.PrdID > 0) then
+                  //   begin
+                  //      if (objProduto.PrdID <> vAntigo) then
+                  //      begin
+                  //       UClassImportacaoProduto.IncluirCodigosBarras(UClassGlobal.TGlobal.GetInstance.EmpId, objProduto.PrdID, vBarras, '1', 'S', DMBase.fdtrnsBase);
+                  //      end
+                  //      else
+                  //      begin
+                  //       UClassImportacaoProduto.IncluirCodigosBarras(UClassGlobal.TGlobal.GetInstance.EmpId, objProduto.PrdID, vBarras, '1', 'N', DMBase.fdtrnsBase);
+                  //     end;
+                  //      vAntigo := objProduto.PrdID;
+                  //   end;
+
+              end;
+
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objProduto);
+     ShowMessage(IntToStr(vContador) + ' : PRODUTOS PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+
+     Closefile(VarTXTErro);    //fecha o handle de arquivo
+
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnCancelarClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoWGestor.FinalizarTransacoes;
+  Self.Close;
+end;
+
+procedure TfrmImportacaoWgestor.btnConectarChipIIClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoChipII.AbrirConexaoChipII(edtCaminhoChipII.Text);
+  TGlobal.GetInstance.EmpId := DMImportacaochipII.qryEmpresaEMP_ID.AsInteger;
+  gpbImportacaoChipII.Enabled := True;
+end;
+
+procedure TfrmImportacaoWgestor.btnConectarClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoWGestor.AbrirConexaoMDB(edtCaminhoParmasoft.Text);
+  grpImportacaoParmasoft.Enabled := True;
+end;
+
+procedure TfrmImportacaoWgestor.btnConectarDATACClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoDATAC.AbrirConexaoDATAC(edtCaminhoDATAC.Text);
+  TGlobal.GetInstance.EmpId := DMImportacaoDATAC.fdqryEmpresaEMP_ID.AsInteger;
+  gpbImportacaoDATAC.Enabled := True;
+end;
+
+procedure TfrmImportacaoWgestor.btnConectarDigisatClick(Sender: TObject);
+begin
+  inherited;
+  if (cbbTipoImportacao.ItemIndex = 2) then
+    UClassImportacaoDigisat.AbrirConexaoSIA
+  else
+    UClassImportacaoDigisat.AbrirConexaoDIGISAT(edtCaminhoDigisat.Text);
+
+    gpbImportacaoDigisat.Enabled := True;
+end;
+
+procedure TfrmImportacaoWgestor.btnConectarGDORClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoGDOR.AbrirConexaoGDOR(edtCaminhoGDOR.Text);
+  TGlobal.GetInstance.EmpId := DMImportacaoGDOR.qryEmpresaEMP_ID.AsInteger;
+  gpbImportacaoGDOR.Enabled := True;
+end;
+
+procedure TfrmImportacaoWgestor.btnConectarMosaicoClick(Sender: TObject);
+begin
+  inherited;
+  {Conectar MSSQL Server}
+  UClassImportacaoMOSAICO.AbrirConexaoMOSAICO(edtServidorMosaico.Text, edtBancoMosaico.Text);
+  TGlobal.GetInstance.EmpId := DMImportacaoMOSAICO.fdqryEmpresaEMP_ID.AsInteger;
+  gpbImportacaoMosaico.Enabled := True;
+end;
+
+procedure TfrmImportacaoWgestor.btnConectarPadUbaenseClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoCompuFor.AbrirConexaoCompuFor(edtCaminhoCompuFor.Text);
+  TGlobal.GetInstance.EmpId := DMImportacaoCompuFor.fdqryEmpresaEMP_ID.AsInteger;
+  gpbImportacaoCompuFor.Enabled := True;
+end;
+
+procedure TfrmImportacaoWgestor.btnExportarCadastrosClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoWGestor.ExportarGrupo(DMImportacaoWGestor.qryEmpresaEMP_ID.AsInteger, DMImportacaoWGestor.qryEmpresaDestrinoEMP_ID.AsInteger, DMBase.fdtrnsBase);
+  UClassImportacaoWGestor.ExportarSubGrupo(DMImportacaoWGestor.qryEmpresaEMP_ID.AsInteger, DMImportacaoWGestor.qryEmpresaDestrinoEMP_ID.AsInteger, DMBase.fdtrnsBase);
+  UClassImportacaoWGestor.ExportarMarca(DMImportacaoWGestor.qryEmpresaEMP_ID.AsInteger, DMImportacaoWGestor.qryEmpresaDestrinoEMP_ID.AsInteger, DMBase.fdtrnsBase);
+  UClassImportacaoWGestor.ExportarProduto(DMImportacaoWGestor.qryEmpresaEMP_ID.AsInteger, DMImportacaoWGestor.qryEmpresaDestrinoEMP_ID.AsInteger, DMBase.fdtrnsBase);
+end;
+
+procedure TfrmImportacaoWgestor.btnImportacaoParmasoftClick(Sender: TObject);
+begin
+  inherited;
+  if (chkFinanceiroParmasoft.Checked = True) then
+    chkClienteParmasoft.Checked := True;
+
+  if (chkProdutoParmasoft.Checked = True) then
+  begin
+    chkGrupoParmasoft.Checked := True;
+    chkMarcaParmasoft.Checked := True;
+    chkLigacaoParmasoft.Checked := True;
+  end;
+
+  //LimparTabelasImportacao;
+  ImportarDadosParmasoft;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportarChipIIClick(Sender: TObject);
+begin
+  inherited;
+  if (chkProdutoChipII.Checked = True) then
+  begin
+    chkGrupoChipII.Checked := True;
+    chkMarcaChipII.Checked := True;
+  end;
+  //LimparTabelasImportacao;
+  ImportarDadosChipII;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportarDATACClick(Sender: TObject);
+begin
+  inherited;
+//if (ckbProdutoDATAC.Checked = True) then
+//  begin
+//    ckbGrupoDATAC.Checked := True;
+//  end;
+  //LimparTabelasImportacao;
+  ImportarDadosDATAC;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportarFornecedoresPadraoClick(
+  Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r, Qtde   : Integer;
+  vCPF, vCI    : string;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objFornecedor : TFornecedor;
+  objCidade  : TCidade;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Fornecedor (Instanciado da Classe Cliente)}
+  objFornecedor            := TFornecedor.Create;
+  objFornecedor.ForCidade  := TCidade.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli       := '';
+           vTipo         := '';
+           vFantasia     := '';
+           vEndereco     := '';
+           vBairro       := '';
+           vCidade       := '';
+           vCep          := '';
+           vComplemento  := '';
+           vEstado       := '';
+           vTel          := '';
+           vInsc         := '';
+           vCnpj         := '';
+           vEmail        := '';
+           vNome         := '';
+           vNumero       := '';
+           vCPF          := '';
+           vCI           := '';
+           vObs          := '';
+           vFax          := '';
+           vCelular      := '';
+           vCadastro     := '';
+           vNascimento   := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 { RangeMatrix[K, r] : Esse objeto te dá acesso ao conteúdo de Linha (k) / Coluna (r). Uma vez de posse dessa informação, sabendo quais são as suas colunas (campos). Você já pode fazer a gravação para o seu banco de dados firebird. - Esse exemplo pega o número de linhas e o número de colunas que a planilha tem preenchido.
+                 - Faça uma cópia da sua planilha Excel antes de iniciar a importação, só por precaução. Em alguns testes, o arquivo ficou bloqueado, mesmo depois de finalizado a execução do programa. Para desbloquear nesse caso, basta salvar o arquivo Excel com outro nome. }
+                 if k >= 2 then
+                    begin
+                       case (r) of
+                          1  : vCodFor      := VarToStr(RangeMatrix[K, r]);  //vContador;
+                          2  : vTipo        := VarToStr(RangeMatrix[K, r]);
+                          3  : vNome        := VarToStr(RangeMatrix[K, r]);
+                          4  : vFantasia    := VarToStr(RangeMatrix[K, r]);
+                          5 : vCPF         := VarToStr(RangeMatrix[K, r]);
+                          6 : vCI          := VarToStr(RangeMatrix[K, r]);
+                          7  : vEndereco    := VarToStr(RangeMatrix[K, r]);
+                          8  : vComplemento := VarToStr(RangeMatrix[K, r]);
+                          9  : vNumero      := VarToStr(RangeMatrix[K, r]);
+                          10 : vBairro      := VarToStr(RangeMatrix[K, r]);
+                          11 : vCidade      := VarToStr(RangeMatrix[K, r]);
+                          12 : vCep         := VarToStr(RangeMatrix[K, r]);
+                          13 : vTel         := VarToStr(RangeMatrix[K, r]);
+                          14 : vFax         := VarToStr(RangeMatrix[K, r]);
+                          15 : vCelular     := VarToStr(RangeMatrix[K, r]);
+                          16 : vEmail       := VarToStr(RangeMatrix[K, r]);
+                          17 : vObs         := VarToStr(RangeMatrix[K, r]);
+                          18 : vCadastro    := VarToStr(RangeMatrix[K, r]);
+                          19 : vNascimento  := VarToStr(RangeMatrix[K, r]);
+
+                          //7  : vEstado   := VarToStr(RangeMatrix[K, r]);
+                          //14 : vCnpj     := VarToStr(RangeMatrix[K, r]);
+                          //15 : vInsc     := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 //if ConteudoLinha.IsEmpty then
+                 //   Separador := ''
+                 //else
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objFornecedor do
+                  begin
+                     ForId                         := StrToInt(vCodFor);  //vContador;
+                     ForRSocialNome                := Trim(Copy(vNome, 0, 100));
+                     ForFantasiaApelido            := Trim(Copy(vFantasia, 0, 80));
+                     ForStatus                     := 'A';
+
+                     objFornecedor.ForCidade.CidId := RetornaMeuCodigoCidadePorNome(vCidade);   {Para obter o código correto da cidade}
+
+                     if (vtipo = 'F') then
+                     begin
+                        ForCnpjCpf    := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCPF), 0, 14);
+                        ForIeRg       := vCI;
+                        ForTipoPessoa := 'F';
+                     end
+                     else
+                     begin
+                        ForCnpjCpf    := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCPF), 0, 14);
+                        ForIeRg       := vCI;
+                        ForTipoPessoa := 'J';
+                     end;
+
+//                     vCPF := StringReplace(vCPF,'.', '',[rfReplaceAll]);
+//                     vCPF := StringReplace(vCPF,'/', '',[rfReplaceAll]);
+//                     vCPF := StringReplace(vCPF,'-', '',[rfReplaceAll]);
+//
+//                     Qtde := Length(vCPF);
+//
+//                     if (Qtde < 12) then   //  if (vTipo = 'Física') then   //if (vtipo = 'F') then
+//                     begin
+//                        ForCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCPF), 0, 11);
+//                        ForIeRg            := vCI;
+//                        ForTipoPessoa      := 'F';
+//                     end
+//                     else
+//                     begin
+//                        ForCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCPF), 0, 14);
+//                        ForIeRg            := vCI;   //vInsc;
+//                        ForTipoPessoa      := 'J';
+//                     end;
+
+                     ForEndereco                   := vEndereco;
+                     ForNumero                     := vNumero;
+                     ForCep                        := vCep;
+                     ForBairro                     := vBairro;
+                     ForTelefone                   := vTel;
+                     ForObservacao                 := vObs;
+                     ForEmail                      := vEmail;
+                     ForComplemento                := vComplemento;
+                     ForFax                        := vFax;
+                     ForCelular                    := vCelular;
+
+                     if (vCadastro = EmptyStr) then
+                       begin
+                         ForDtCadastro  := StrToDate('01/01/2000');
+                       end
+                     else
+                       begin
+                         ForDtCadastro  := StrToDate(vCadastro);
+                     end;
+
+                     if (vNascimento = EmptyStr) then
+                       begin
+                         ForDtNascimento  := StrToDate('01/01/2000');
+                       end
+                     else
+                       begin
+                         ForDtNascimento  := StrToDate(vNascimento);
+                     end;
+
+                     //Incluir o Fornecedor
+                     if (UClassImportacaoFornecedor.IncluirFornecedor(objFornecedor) = True) then
+                     else
+                        begin
+                           ShowMessage('Erro ao incluir Fornecedor na base de dados.');
+                           Exit;
+                        end;
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objFornecedor.CliId, 'TB_CLIENTE');
+                  end;
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objFornecedor);
+     ShowMessage(IntToStr(vContador) + ' : FORNECEDORES PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportarGDORClick(Sender: TObject);
+begin
+  inherited;
+  if (chkProdutoGDOR.Checked = True) then
+  begin
+    chkGrupoGDOR.Checked := True;
+    chkMarcaGDOR.Checked := True;
+  end;
+  //LimparTabelasImportacao;
+  ImportarDadosGDOR;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportarMosaicoClick(Sender: TObject);
+begin
+  inherited;
+  if (ckbProdutoMosaico.Checked = True) then
+  begin
+//    ckbGrupoMosaico.Checked := True;
+//    ckbMarcaMosaico.Checked := True;
+  end;
+  ImportarDadosMosaico;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportarPadUbaenseClick(Sender: TObject);
+begin
+  inherited;
+  ImportarDadosCompuFor;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportarProdutosPadraoClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+  VarGrupo     : string;
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  vObs1, vObs2, vObs3, vObs4        : string;
+
+  objProduto        : TProduto;
+  objTributo        : TProdutoTributo;
+  objProdutoTributo : TProdutoTributo;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto        := TProduto.Create;
+  objTributo        := TProdutoTributo.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodPro       := '';
+           vBarras       := '';
+           vNome         := '';
+           vLucro        := '';
+           vGrupo        := '';
+           vSubGrupo     := '';
+           vVenda        := '';
+           vCusto        := '';
+           vUnidade      := '';
+           vEstoque      := '';
+           vEstoqueMin   := '';
+           vNcm          := '';
+           vCEST         := '';
+           vCst          := '';
+           vNat          := '';
+           VarGrupo      := '';
+           vVolume       := '';
+           vReferencia   := '';
+           vObs          := '';
+           vObs1         := '';
+           vObs2         := '';
+           vObs3         := '';
+           vObs4         := '';
+           vCadastro     := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+                    begin
+                       case (r) of
+
+                          1  : vCodPro     := VarToStr(RangeMatrix[K, r]);
+                          2  : vNome       := VarToStr(RangeMatrix[K, r]);
+                          3  : vUnidade    := VarToStr(RangeMatrix[K, r]);
+                          4  : vCusto      := VarToStr(RangeMatrix[K, r]);
+                          5  : vVenda      := VarToStr(RangeMatrix[K, r]);
+                          6  : vNcm        := VarToStr(RangeMatrix[K, r]);
+                          7  : vCEST       := VarToStr(RangeMatrix[K, r]);
+                          8  : vCadastro   := VarToStr(RangeMatrix[K, r]);
+
+
+                          //4  : vLucro      := VarToStr(RangeMatrix[K, r]);
+                          //2  : vBarras     := VarToStr(RangeMatrix[K, r]);
+                          //3  : vEstoque    := VarToStr(RangeMatrix[K, r]);
+                          //5  : vObs        := VarToStr(RangeMatrix[K, r]);   // grupo
+                          //7  : vObs1       := VarToStr(RangeMatrix[K, r]);    // fornecedor principal
+                          //8  : vObs2       := VarToStr(RangeMatrix[K, r]);    // marca
+                          //5  : vCusto      := VarToStr(RangeMatrix[K, r]);
+                          //8  : vGrupo      := VarToStr(RangeMatrix[K, r]);
+                          //9  : vIcms       := VarToStr(RangeMatrix[K, r]);
+                          //15 : vVolume     := VarToStr(RangeMatrix[K, r]);
+                          //3  : vSubGrupo   := VarToStr(RangeMatrix[K, r]);
+                          //7  : vNat        := VarToStr(RangeMatrix[K, r]);
+                          //5  : vCst        := VarToStr(RangeMatrix[K, r]);
+                          //8  : vEstoqueMin := VarToStr(RangeMatrix[K, r]);
+                          //11 : vNat        := VarToStr(RangeMatrix[K, r]);
+                          //3  : vTipo       := VarToStr(RangeMatrix[K, r]);
+
+                       end;
+                    end;
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objProduto do
+                  begin
+
+                     PrdID                 := StrToInt(vCodPro);   //vContador;
+                     PrdStatus             := 'A';
+                     PrdDescricao          := Trim(Copy(vNome, 0, 100));
+
+                     PrdGrupo := 1;
+//                     if (vGrupo = EmptyStr) then
+//                     begin
+//                        PrdGrupo := 1;
+//                     end
+//                     else
+//                     begin
+//                        PrdGrupo := StrToInt(vGrupo);
+//                     end;
+
+                     PrdMarca := 1;
+//                     if (vSubGrupo = EmptyStr) then
+//                     begin
+//                        PrdMarca := 1;
+//                     end
+//                     else
+//                     begin
+//                        PrdMarca := StrToInt(vSubGrupo);
+//                     end;
+
+                     //PrdReferencia := vBarras;
+
+                     //if (vLucro = EmptyStr) then
+                     //begin
+
+                        //PrdLucro := StrToCurr('50');
+
+                     //end
+                     //else
+                     //begin
+                     //    PrdLucro := StrToCurr(vLucro);
+                     //end;
+
+                     //PrdCodBarras          := vBarras;
+
+                     //if (vUnidade = EmptyStr) then
+                     //begin
+                     //   PrdUNCompra := 'UN';
+                     //end
+                     //else
+                     //begin
+                     //   if (vUnidade = 'SACHE') then vUnidade := 'UN';
+                        PrdUNCompra := vUnidade;
+                     //end;
+
+                     //if (vUnidade = EmptyStr) then
+                     //begin
+                     //   PrdUNVenda := 'UN';
+                     //end
+                     //else
+                     //begin
+                     //   if (vUnidade = 'SACHE') then vUnidade := 'UN';
+                        PrdUNVenda := vUnidade;
+                     //end;
+
+                     if (vNcm = EmptyStr) then
+                     begin
+                        PrdNCM := '0';
+                     end
+                     else
+                     begin
+                        PrdNCM := vNcm;
+                     end;
+
+
+//                     //vCEST := StringReplace(vCEST,'.','',[rfReplaceAll]);
+                     if (vCEST = EmptyStr) then
+                     begin
+                        PrdCEST := '0';
+                     end
+                     else
+                     begin
+                        PrdCEST := vCEST;
+                     end;
+
+                     if (vVenda = EmptyStr) then
+                     begin
+                        PrdPrecoVenda := 0;
+                     end
+                     else
+                     begin
+                        PrdPrecoVenda := StrToCurr(vVenda);
+                     end;
+
+                     if (vCusto = EmptyStr) then
+                     begin
+                        PrdPrecoCusto := 0;
+                     end
+                     else
+                     begin
+                        PrdPrecoCusto := StrToCurr(vCusto);
+                     end;
+
+                     //PrdObsItem            := 'Grupo: ' + vObs + '  /  ' + 'Marca: ' + vObs2 + '  /  ' + 'Fornecedor: ' + vObs1;
+
+//                     if (vEstoque = EmptyStr) then
+//                     begin
+//                        PrdEstoque := 0;
+//                     end
+//                     else
+//                     begin
+//                        PrdEstoque := StrToCurr(vEstoque);
+//                     end;
+
+                     PrdControlaEstoque    := 'S';
+                     PrdTipoProduto        := 'N';
+                     PrdPercentualComissao := 0;
+                     PrdCalculaComissao    := 'N';
+                     PrdAplicaDesconto     := 'N';
+                  end;
+
+                  {Tributação}
+                  //if (vCst = '18') then  //if (vCst = '000') then
+                  //begin
+                    objProdutoTributo.PrdtIcmsCst       := '00';
+                    objProdutoTributo.PrdtTributacaoECF := 'T';
+                    objProdutoTributo.PrdtIcmsCsosn     := '102';
+                  //end;
+
+//                  if (vCst = '40') then //if (vCst = '040') then
+//                  begin
+//                    objProdutoTributo.PrdtIcmsCst := '40';
+//                    objProdutoTributo.PrdtTributacaoECF := 'I';
+//                    objProdutoTributo.PrdtIcmsCsosn := '103';
+//                  end;
+//
+//                  if (vCst = '41') then //if (vCst = '040') then
+//                  begin
+//                    objProdutoTributo.PrdtIcmsCst := '41';
+//                    objProdutoTributo.PrdtTributacaoECF := 'I';
+//                    objProdutoTributo.PrdtIcmsCsosn := '103';
+//                  end;
+//
+//                  if (vCst = '60') then //if (vCst = '060') then
+//                  begin
+//                    objProdutoTributo.PrdtIcmsCst := '60';
+//                    objProdutoTributo.PrdtTributacaoECF := 'F';
+//                    objProdutoTributo.PrdtIcmsCsosn := '500';
+//                  end;
+
+                  objProdutoTributo.PrdtProduto        := StrToInt(vCodPro);   // vContador.
+                  objProdutoTributo.PrdtTipoProduto    := '00';
+                  objProdutoTributo.PrdtIcmsOrigem     := '0';
+                  objProdutoTributo.PrdtIpiCst         := '53';
+                  objProdutoTributo.PrdtIpiAliq        := 0;
+                  objProdutoTributo.PrdtIcmsRedBC      := 0;
+                  objProdutoTributo.PrdtIcmsStRedBC    := 0;
+                  objProdutoTributo.PrdtCest           := vCEST;
+
+//                  if ((vCst = '41')  or (vCst = '60')) then
+//                  begin
+//                    objProdutoTributo.PrdtPisCstEnt      := vCst; // '0' + vCst;
+//                    objProdutoTributo.PrdtPisAliqEnt     := 0;
+//                    objProdutoTributo.PrdtPisCstSai      := vCst; // '0' + vCst;
+//                    objProdutoTributo.PrdtPisAliqSai     := 0;
+//                    objProdutoTributo.PrdtConfinsCstEnt  := vCst; // '0' + vCst;
+//                    objProdutoTributo.PrdtConfinsAliqEnt := 0;
+//                    objProdutoTributo.PrdtConfinsCstSai  := vCst; // '0' + vCst;
+//                    objProdutoTributo.PrdtConfinsAliqSai := 0;
+//                    objProdutoTributo.PrdtPisNat         := vNat;
+//                    objProdutoTributo.PrdtConfinsNat     := vNat;
+//                  end
+//                  else
+//                  begin
+                    objProdutoTributo.PrdtPisCstEnt      := '01';
+                    objProdutoTributo.PrdtPisAliqEnt     := 1.65;
+                    objProdutoTributo.PrdtPisCstSai      := '01';
+                    objProdutoTributo.PrdtPisAliqSai     := 1.65;
+                    objProdutoTributo.PrdtConfinsCstEnt  := '01';
+                    objProdutoTributo.PrdtConfinsAliqEnt := 7.60;
+                    objProdutoTributo.PrdtConfinsCstSai  := '01';
+                    objProdutoTributo.PrdtConfinsAliqSai := 7.60;
+                    objProdutoTributo.PrdtPisNat         := vNat;
+                    objProdutoTributo.PrdtConfinsNat     := vNat;
+//                  end;
+
+                  //Incluir o Produto
+                  if (UClassImportacaoProduto.IncluirProduto(objProduto, objProdutoTributo) = True) then
+                  else
+                  begin
+                     ShowMessage('Erro ao incluir Produto na base de dados.');
+                     Exit;
+                  end;
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objCliente.CliId, 'TB_CLIENTE');
+
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objProduto);
+     ShowMessage(IntToStr(vContador) + ' : PRODUTOS PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnFecharClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoWGestor.FinalizarTransacoes;
+  Self.Close;
+end;
+
+procedure TfrmImportacaoWgestor.btnLimparParmasoftClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoWGestor.LimparTabelasImportacao;
+  MessageDlg('Processamento executado com sucesso!',  mtInformation, [mbOK], 0);
+end;
+
+procedure TfrmImportacaoWgestor.btnProcessaClick(Sender: TObject);
+begin
+  inherited;
+  if MessageDlg('CERTIFIQUE-SE DE QUE TODAS AS ESTAÇÕES ESTÃO FECHADAS!', mtWarning, mbOKCancel, 0) = mrOk then
+  begin
+    UClassImportacaoWGestor.AtualizaNutricional();
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnProcessamentoClick(Sender: TObject);
+begin
+  inherited;
+  if MessageDlg('CERTIFIQUE-SE DE QUE TODAS AS ESTAÇÕES ESTÃO FECHADAS!', mtWarning, mbOKCancel, 0) = mrOk then
+  begin
+    //Atualização de estoque por linha de movimentação:
+    if cbbProcessamento.ItemIndex = 0 then
+      UClassImportacaoWGestor.CorrigeMovimentacao('R', dtpDataProcessamento.Date) //Real
+    else
+    if cbbProcessamento.ItemIndex = 1 then
+      UClassImportacaoWGestor.CorrigeMovimentacao('F', dtpDataProcessamento.Date) //Fiscal
+    else
+    //Atualização de data de ultimo movimento Armol (relatório Adriano).
+    if cbbProcessamento.ItemIndex = 2 then
+      UClassImportacaoWGestor.AtualizaDataUltimaEntrada
+    else
+    if cbbProcessamento.ItemIndex = 3 then
+      UClassImportacaoWGestor.AtualizaQuantidadeCaixaMaster
+    else
+    if cbbProcessamento.ItemIndex = 4 then
+      UClassImportacaoWGestor.AtualizaProdutoLigacao
+    else
+    if cbbProcessamento.ItemIndex = 5 then
+      UClassImportacaoWGestor.AtualizaFinanceiroComercial('E:\Tek-System\Dados\COMERCIAL.FDB')
+    else
+    if cbbProcessamento.ItemIndex = 6 then
+      UClassImportacaoWGestor.AtualizaPrecoVenda;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnPuxarPrecoColetorClick(Sender: TObject);
+var
+  Query                                            : TFDQuery;
+  VarTXT, VarTXTErro                               : TextFile;
+  Linha, vMensagem, vCodigo, vPreco2, vCaminhoNome : string;
+  vContador                                        : Integer;
+  vPreco                                           : Currency;
+  vProduto                                         : Tproduto;
+  vObjProdCodBarras                                : TProdutoCodBarras;
+begin
+
+  Query := TFDQuery.Create(nil);
+  Query.Connection  := DMBase.fdconBase;;
+  Query.Transaction := DMProduto.fdtrnsProduto;
+
+  AssignFile(VarTXT, edtArqExcel.Text);  // CaminhoArq);
+  Reset(VarTXT);
+
+  vCaminhoNome := ('C:\Dados Clientes\Mundial\Mundial (1)' + '\ProdutosNaoEncontrados.txt');      //Coloque o endereço a ser salvo
+  AssignFile(VarTXTErro, vCaminhoNome);
+  Rewrite(VarTXTErro);
+
+    while (not eof(VarTXT)) do  // vamos ler até ser Fim de Arquivo.
+    begin
+      readln(VarTXT, Linha);
+
+      vCodigo   := '';
+      vPreco    := 0;
+      vMensagem := '';
+
+      vCodigo := Trim(Copy(Linha, 1, Pos ('-', Linha) - 1));                          // vamos pegar tudo antes do '-'.
+      vPreco2  := Copy(Linha , Pos('-', Linha) + 1, Length(Linha));                   // vamos pegar tudo depois do '-'.
+
+      vPreco :=  StrToCurr(vPreco2);
+
+      vobjProdCodBarras := UClassProduto.RetonarProdutoCodBarras(vCodigo);
+      try
+        if (vobjProdCodBarras.PrdcProduto > 0) then
+          begin
+            Query.Close;
+            Query.SQL.Clear;
+            Query.SQL.Add(' update TB_PRODUTO set PRD_PRECO_VENDA = :PRD_PRECO_VENDA  ');
+            Query.SQL.Add(' where (PRD_EMPRESA = 1) and (PRD_ID = :PRD_ID) ');
+            Query.ParamByName('PRD_ID').AsInteger := vobjProdCodBarras.PrdcProduto;
+            Query.ParamByName('PRD_PRECO_VENDA').AsCurrency := vPreco;
+            Query.ExecSQL;
+
+            vMensagem := 'Produto: ' + vCodigo + ' Quantidade: ' + vPreco2 + ' Registro: ';
+            Memo1.Lines.Add(vMensagem);         // vamos mostrar na tela.
+
+            if (DMProduto.fdtrnsProduto.Active) then
+            DMProduto.fdtrnsProduto.CommitRetaining;
+          end
+        else
+          begin
+            // vamos montar um arquivo de erros com os itens que não existem no cadastro.
+            Writeln(VarTXTErro, 'Produto: ' + vCodigo + ' e preço de venda igual a: ' + vPreco2 + ' não encontrado'); // escreve no arquivo e desce uma linha
+          end;
+      finally
+        FreeAndNil(vobjProdCodBarras);
+      end;
+
+    end;
+    FreeAndNil(Query);
+
+    Closefile(VarTXT);        //fecha o handle de arquivo
+    Closefile(VarTXTErro);    //fecha o handle de arquivo
+
+    ShowMessage(IntToStr(vContador) + ' : PRODUTOS PROCESSADOS');
+
+end;
+
+procedure TfrmImportacaoWgestor.Button1Click(Sender: TObject);
+begin
+  inherited;
+  try
+    if (ckbContasReceberTECMAR.Checked = True) then
+    begin
+      UClassImportacaoTECMAR.ImportarContasReceberTECMAR;
+    end;
+
+    if (ckbClienteTECMAR.Checked = True) then
+    begin
+      UClassImportacaoTECMAR.ImportarClienteTECMAR();
+    end;
+
+    if (ckbFornecedorTECMAR.Checked = True) then
+    begin
+      UClassImportacaoTECMAR.ImportarFornecedorTECMAR;
+    end;
+
+    if (ckbContasPagarTECMAR.Checked = True) then
+    begin
+      UClassImportacaoTECMAR.ImportarContasPagarTECMAR;
+    end;
+
+    if (ckbChequeRecebidoTECMAR.Checked = True) then
+    begin
+      UClassImportacaoTECMAR.ImportarChequesRecebidosTECMAR;
+    end;
+
+    if (chkChequeEmitidoTECMAR.Checked = True) then
+    begin
+      UClassImportacaoTECMAR.ImportarChequesEmitidosTECMAR;
+    end;
+
+    if (chkTransportadorTECMAR.Checked = True) then
+    begin
+      UClassImportacaoTECMAR.ImportarTransportadorTECMAR;
+    end;
+
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.Button2Click(Sender: TObject);
+begin
+  inherited;
+  try
+    if (ckbCienteDECOR.Checked = True) then
+    begin
+      UClassImportacaoTekSystemMultiCamadas.ImportarClienteDECOR;
+    end;
+
+    if (ckbFornecedorDECOR.Checked = True) then
+    begin
+      //UClassImportacaoTekSystemMultiCamadas.ImportarForncedorDECOR;;
+    end;
+
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+
+procedure TfrmImportacaoWgestor.btnDadosClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet   : OLEVariant;
+	RangeMatrix    : Variant;
+	k, r           : Integer;
+  vEstoque, vCod, vBarras : string;
+  vBruto, vOuro, vFornec  : string;
+
+  VarTXT, VarTXTErro                               : TextFile;
+  Linha, vMensagem, vCodigo, vPreco2, vCaminhoNome : string;
+
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  vobjProdCodBarras : TProdutoCodBarras;
+  objProduto        : TProduto;
+  objTributo        : TProdutoTributo;
+  objProdutoTributo : TProdutoTributo;
+  objProdutoMov     : TProdutoItem;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto        := TProduto.Create;
+  objTributo        := TProdutoTributo.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  vCaminhoNome := ('E:\Dados Clientes\Samantha Esser' + '\ProdutosNaoEncontrados.txt');      //Coloque o endereço a ser salvo
+  AssignFile(VarTXTErro, vCaminhoNome);
+  Rewrite(VarTXTErro);
+
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+  vAntigo       := 1;
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vBarras       := '';
+           vCod          := '';
+           vBruto        := '';
+           vOuro         := '';
+           vFornec       := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+                    begin
+                       case (r) of
+                          6  : vBarras     := VarToStr(RangeMatrix[K, r]);
+                          7  : vFornec     := VarToStr(RangeMatrix[K, r]);
+                          11 : vBruto      := VarToStr(RangeMatrix[K, r]);
+                          12 : vOuro       := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+
+                  if (Trim(vFornec) = EmptyStr) then
+                    begin
+                      vFornec := '1';
+                    end;
+
+                  vobjProdCodBarras := UClassProduto.RetonarProdutoCodBarras(vBarras);
+
+                  //// Essa rotina é para incluir Código de Barras quando for necessário. Só para lembrar, tinha o banco do Mercado Mundial só com codigo interno e nao tinha código de barras.
+                  //// Ela lê o codigo interno e lança na tabela os codigos de barras que estão no TXT.
+                  if (vobjProdCodBarras.PrdcCodBarras <> EmptyStr) then
+                     begin
+                       UClassImportacaoProduto.IncluirDadosDiversos(UClassGlobal.TGlobal.GetInstance.EmpId,
+                                                                    vBarras,
+                                                                    vFornec,
+                                                                    StrToCurrDef(vBruto, 0),
+                                                                    StrToCurrDef(vOuro, 0),
+                                                                    DMBase.fdtrnsBase);  // '1', 'S', DMBase.fdtrnsBase);
+                     end
+                  else
+                  begin
+                   // vamos montar um arquivo de erros com os itens que não existem no cadastro.
+                   Writeln(VarTXTErro, 'Produto: ' + vCod + ' Codigo de barras: ' + vBarras + ' não encontrado'); // escreve no arquivo e desce uma linha
+                  end;
+
+              end;
+
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(vobjProdCodBarras);
+     ShowMessage(IntToStr(vContador) + ' : PRODUTOS PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+
+     Closefile(VarTXTErro);    //fecha o handle de arquivo
+
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.btnBuscaCnpjClick(Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objCliente : Tcliente;
+  objCidade  : TCidade;
+
+begin
+  inherited;
+
+  {Inicializando Objeto Cliente (Instanciado da Classe Cliente)}
+  objCliente := TCliente.Create;
+  objCliente.CliCidade  := TCidade.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtArqExcel.Text;
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 0;
+
+     for k := 1 to NrLinhas do
+        begin
+           ConteudoLinha := '';
+           vCodCli       := '';
+           vNome         := '';
+           vTipo         := '';
+           vFantasia     := '';
+           vNumero       := '';
+           vComplemento  := '';
+           vCidade       := '';
+           vCep          := '';
+           vTel          := '';
+           vCelular      := '';
+           vCnpj         := '';
+           vInsc         := '';
+           vIdentidade   := '';
+           vProfissao    := '';
+           vEstado       := '';
+           vEndereco     := '';
+           vBairro       := '';
+
+           for r := 1 to NrColunas do
+              begin
+                 { RangeMatrix[K, r] : Esse objeto te dá acesso ao conteúdo de Linha (k) / Coluna (r). Uma vez de posse dessa informação, sabendo quais são as suas colunas (campos). Você já pode fazer a gravação para o seu banco de dados firebird. - Esse exemplo pega o número de linhas e o número de colunas que a planilha tem preenchido.
+                 - Faça uma cópia da sua planilha Excel antes de iniciar a importação, só por precaução. Em alguns testes, o arquivo ficou bloqueado, mesmo depois de finalizado a execução do programa. Para desbloquear nesse caso, basta salvar o arquivo Excel com outro nome. }
+                 if k >= 2 then
+                    begin
+                       case (r) of
+                          3  : vNome        := VarToStr(RangeMatrix[K, r]);
+                          5 : vCnpj        := VarToStr(RangeMatrix[K, r]);
+                          6 : vInsc        := VarToStr(RangeMatrix[K, r]);
+                       end;
+                    end;
+                 //if ConteudoLinha.IsEmpty then
+                 //   Separador := ''
+                 //else
+                 Separador := ' / ';
+                 ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+              end;
+           Memo1.Lines.Add(ConteudoLinha);
+           vContador := vContador + 1;
+
+           //Carregar o objeto
+           if k >= 2 then
+              begin
+                  with objCliente do
+                  begin
+                     CliRSocialNome             := Trim(Copy(vNome, 0, 100));
+
+                     CliCnpjCpf          := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+                     CliIeRg             := Copy(vInsc, 0, 18);
+
+                     //Incluir o Cliente
+                     if (UClassImportacaoCliente.IncluirCNPJCliente(objCliente) = True) then
+                     else
+                        begin
+                           ShowMessage('Erro ao incluir Cliente na base de dados.');
+                           Exit;
+                       end;
+
+                     // Atualizar Sequencial
+                     //UClassImportacaoDados.AtualizaSequencial(DMImportacaoChipII.qryEmpresa.FieldByName('EMP_ID').AsInteger, objCliente.CliId, 'TB_CLIENTE');
+                  end;
+              end;
+           //RangeMatrix := Unassigned;
+        end;
+  finally
+     // Destruir Objetos
+     FreeAndNil(objCliente);
+     ShowMessage(IntToStr(vContador) + ' : CLIENTES PROCESSADOS');
+     {Fecha o Excel}
+     if not VarIsEmpty(Excel) then
+        begin
+           Excel.Quit;
+           Excel := Unassigned;
+           Sheet := Unassigned;
+        end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.cbbEmpresaMosaicoEnter(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoMosaico.CarregarEmpresas;
+end;
+
+procedure TfrmImportacaoWgestor.chk1Click(Sender: TObject);
+begin
+  inherited;
+//  if chk1.checked = true then
+//     begin
+//        b1.Enabled := True;
+//        b2.Enabled := false;
+//        chk3.checked := false;
+//     end;
+end;
+
+procedure TfrmImportacaoWgestor.chk3Click(Sender: TObject);
+begin
+  inherited;
+//  if chk3.checked = true then
+//     begin
+//        b1.Enabled := False;
+//        b2.Enabled := True;
+//        chk1.checked := false;
+//     end;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportacaoDigisatClick(Sender: TObject);
+begin
+  inherited;
+  //if (chkProdutoDigisat.Checked = True) then
+  begin
+    chkGrupoDigisat.Checked := True;
+    chkMarcaDigisat.Checked := True;
+  end;
+  //LimparTabelasImportacao;
+  ImportarDadosDigisat;
+end;
+
+procedure TfrmImportacaoWgestor.FormShow(Sender: TObject);
+begin
+  inherited;
+  pgcManutencao.TabIndex := 0;
+
+  UClassImportacaoWGestor.CarregarEmpresas;
+
+  btnCancelar.Enabled := False;
+  btnCancelar.Visible := False;
+  btnConfirmar.Enabled := False;
+  btnConfirmar.Visible := False;
+  btnFechar.Enabled := True;
+  btnFechar.Visible := True;
+  //Parmasoft
+  grpImportacaoParmasoft.Enabled := False;
+  //Digisat
+  gpbImportacaoDigisat.Enabled := False;
+
+end;
+
+procedure TfrmImportacaoWgestor.ImportarDadosPadUbaense;
+begin
+  try
+    if (chkClientePadUbaense.Checked = True) then
+    begin
+      UClassImportacaoPadUbaense.ImportarClientePadUbaense();
+    end;
+
+    if (chkProdutoPadUbaense.Checked = True) then
+    begin
+      UClassImportacaoPadUbaense.ImportarProdutoPadUbaense();
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.ImportarDadosCompuFor;
+begin
+  try
+    if (chkProdutoCompuFor.Checked = True) then
+    begin
+      UClassImportacaoCompuFor.ImportarProdutoCompuFor();
+    end;
+    if (chkClienteCompuFor.Checked = True) then
+    begin
+      UClassImportacaoCompuFor.ImportarClienteCompuFor();
+    end;
+    if (chkFornecedorCompuFor.Checked = True) then
+    begin
+      UClassImportacaoCompuFor.ImportarFornecedorCompuFor();
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+
+procedure TfrmImportacaoWgestor.ImportarDadosParmasoft;
+begin
+  try
+    if (chkClienteParmasoft.Checked = True) then
+    begin
+      UClassImportacaoWGestor.ImportarClienteMDB;
+    end;
+
+    if (chkFornecedorParmasoft.Checked = True) then
+    begin
+      UClassImportacaoWGestor.ImportarFornecedorMDB;
+    end;
+
+    if (chkGrupoParmasoft.Checked = True) then
+    begin
+      UClassImportacaoWGestor.ImportarGrupoMDB;
+    end;
+
+    if (chkMarcaParmasoft.Checked = True) then
+    begin
+      UClassImportacaoWGestor.ImportarMarcaMDB;
+    end;
+
+    if (chkLigacaoParmasoft.Checked = True) then
+    begin
+      UClassImportacaoWGestor.ImportarLigacaoMDB;
+    end;
+
+    if (chkProdutoParmasoft.Checked = True) then
+    begin
+      UClassImportacaoWGestor.ImportarProdutoMDB;
+    end;
+
+    if (chkFinanceiroParmasoft.Checked = True) then
+    begin
+      UClassImportacaoWGestor.ImportarFinanceiroMDB;
+    end;
+
+    if (chkVendedorParmasoft.Checked = True) then
+    begin
+      UClassImportacaoWGestor.ImportarVendedorMDB;
+    end;
+
+    if (chkComposicaoParmasoft.Checked = True) then
+    begin
+      UClassImportacaoWGestor.ImportarComposicaoMDB;
+    end;
+
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+
+procedure TfrmImportacaoWgestor.ImportarDadosChipII;
+begin
+  try
+    if (chkClienteChipII.Checked = True) then
+    begin
+      UClassImportacaoChipII.ImportarClienteChipII();
+    end;
+
+    if (chkFornecedorChipII.Checked = True) then
+    begin
+      UClassImportacaoChipII.ImportarForncedorChipII();
+    end;
+
+    if (chkProdutoChipII.Checked = True) then
+    begin
+      UClassImportacaoChipII.ImportarProdutoChipII;
+    end;
+
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.ImportarDadosDATAC;
+begin
+  try
+    if (ckbVendedorDATAC.Checked = True) then
+    begin
+      UClassImportacaoDATAC.ImportarVendedorDATAC;
+    end;
+
+    if (ckbClienteDATAC.Checked = True) then
+    begin
+      UClassImportacaoDATAC.ImportarClienteDATAC();
+    end;
+
+    if (ckbFornecedorDATAC.Checked = True) then
+    begin
+      UClassImportacaoDATAC.ImportarFornecedorDATAC;
+    end;
+
+    if (ckbGrupoDATAC.Checked = True) then
+    begin
+      UClassImportacaoDATAC.ImportarGrupoDATAC;
+    end;
+
+    if (ckbProdutoDATAC.Checked = True) then
+    begin
+      //UClassImportacaoDATAC.ImportarProdutoDATAC;
+      UClassImportacaoDATAC.ImportarProdutoMichel;
+    end;
+
+//    if (ckFinanceiroGDOR.Checked = True) then
+//    begin
+//      UClassImportacaoGDOR.ImportarContasReceberGDOR;
+//    end;
+
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.ImportarDadosDigisat;
+var
+  vVersaoDigisat, vTipoCliente : string;
+begin
+  vTipoCliente := EmptyStr;
+  vVersaoDigisat := EmptyStr;
+
+  case (cbbTipoImportacao.ItemIndex) of
+    0 : vVersaoDigisat := 'G4';
+    1 : vVersaoDigisat := 'G5';
+    2 : vVersaoDigisat := 'SIA';
+    3 : vVersaoDigisat := 'DJ';
+  end;
+
+  case (cbbTipoCliente.ItemIndex) of
+    0 : vTipoCliente := 'C';
+    1 : vTipoCliente := 'M';
+    2 : vTipoCliente := 'I';
+    3 : vTipoCliente := 'S';
+    4 : vTipoCliente := 'P';
+    5 : vTipoCliente := 'N';
+  end;
+
+  try
+    if (chkClienteDigisat.Checked = True) then
+    begin
+      UClassImportacaoDigisat.ImportarClienteDigisat(vVersaoDigisat, vTipoCliente);
+    end;
+
+    if (chkFornecedorDigisat.Checked = True) then
+    begin
+      UClassImportacaoDigisat.ImportarFornecedorDigisat(vVersaoDigisat);
+    end;
+
+    if (chkGrupoDigisat.Checked = True) then
+    begin
+      //UClassImportacaoDigisat.ImportarGrupoSIA;
+    end;
+
+    if (chkMarcaDigisat.Checked = True) then
+    begin
+      //UClassImportacaoDigisat.ImportarMarcaDigisat;
+    end;
+
+    if (chkProdutoDigisat.Checked = True) then
+    begin
+      UClassImportacaoDigisat.ImportarProdutoDigisat(vVersaoDigisat);
+    end;
+
+    if (chkVendedorDigisat.Checked = True) then
+    begin
+      //UClassImportacaoWGestor.ImportarVendedorDigisat;
+    end;
+
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.ImportarDadosGDOR;
+begin
+  try
+    if (chkClienteGDOR.Checked = True) then
+    begin
+      UClassImportacaoGDOR.ImportarClienteGDOR();
+    end;
+
+    if (chkFornecedorGDOR.Checked = True) then
+    begin
+      UClassImportacaoGDOR.ImportarForncedorGDOR();
+    end;
+
+    if (chkGrupoGDOR.Checked = True) then
+    begin
+      //UClassImportacaoDigisat.ImportarGrupoDigisat;
+    end;
+
+    if (chkMarcaGDOR.Checked = True) then
+    begin
+      //UClassImportacaoDigisat.ImportarMarcaDigisat;
+    end;
+
+    if (chkProdutoGDOR.Checked = True) then
+    begin
+      UClassImportacaoGDOR.ImportarProdutoGDOR;
+    end;
+
+    if (chkFinanceiroGDOR.Checked = True) then
+    begin
+      UClassImportacaoGDOR.ImportarContasReceberGDOR;
+    end;
+
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.ImportarDadosMOSAICO;
+begin
+  try
+    if (ckbClienteMOSAICO.Checked = True) then
+    begin
+      UClassImportacaoMOSAICO.ImportarClienteMOSAICO();
+    end;
+
+    if (ckbFornecedorMOSAICO.Checked = True) then
+    begin
+      UClassImportacaoMOSAICO.ImportarFornecedorMOSAICO();
+    end;
+
+    if (ckbVendedorMosaico.Checked = True) then
+    begin
+      UClassImportacaoMosaico.ImportarVendedorMOSAICO;
+    end;
+
+    if (ckbGrupoMOSAICO.Checked = True) then
+    begin
+      UClassImportacaoMosaico.ImportarGrupoMOSAICO;
+    end;
+
+    if (ckbMarcaMOSAICO.Checked = True) then
+    begin
+      UClassImportacaoMosaico.ImportarMarcaMOSAICO;
+    end;
+
+    if (ckbProdutoMOSAICO.Checked = True) then
+    begin
+      UClassImportacaoMOSAICO.ImportarProdutoMOSAICO;
+    end;
+
+  except
+    on E : Exception do
+    begin
+      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmImportacaoWgestor.spbChipIIClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoChipII.CarregarEmpresas;
+
+  if dlgOpen2.execute then
+  begin
+    edtCaminhoChipII.Text := dlgOpen2.FileName;
+  end
+  else
+  ShowMessage('Favor selecionar um arquivo de banco de dados válido!');
+end;
+
+procedure TfrmImportacaoWgestor.spbDigisatClick(Sender: TObject);
+begin
+  inherited;
+  if dlgOpen2.execute then
+  begin
+    edtCaminhoDigisat.Text := dlgOpen2.FileName;
+  end
+  else
+  ShowMessage('Favor selecionar um arquivo de banco de dados FDB válido!');
+end;
+
+procedure TfrmImportacaoWgestor.spbGDORClick(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoGDOR.CarregarEmpresas;
+
+  if dlgOpen2.execute then
+  begin
+    edtCaminhoGDOR.Text := dlgOpen2.FileName;
+  end
+  else
+  ShowMessage('Favor selecionar um arquivo de banco de dados válido!');
+end;
+
+procedure TfrmImportacaoWgestor.spbParmasoftClick(Sender: TObject);
+begin
+  inherited;
+  if dlgOpen2.execute then
+  begin
+    edtCaminhoParmasoft.Text := dlgOpen2.FileName;
+  end
+  else
+  ShowMessage('Favor selecionar um arquivo válido!');
+end;
+
+procedure TfrmImportacaoWgestor.SpeedButton1Click(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoDATAC.CarregarEmpresas;
+
+  if dlgOpen2.execute then
+  begin
+    edtCaminhoDATAC.Text := dlgOpen2.FileName;
+  end
+  else
+  ShowMessage('Favor selecionar um arquivo de banco de dados válido!');
+end;
+
+procedure TfrmImportacaoWgestor.SpeedButton2Click(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoTECMAR.CarregarEmpresas;
+
+  if dlgOpen2.execute then
+  begin
+    edtCaminhoTecmar.Text := dlgOpen2.FileName;
+  end
+  else
+  ShowMessage('Favor selecionar um arquivo de banco de dados válido!');
+end;
+
+procedure TfrmImportacaoWgestor.SpeedButton3Click(Sender: TObject);
+begin
+  inherited;
+  if dlgOpen2.execute then
+  begin
+    edtCaminhoDECOR.Text := dlgOpen2.FileName;
+  end
+  else
+  ShowMessage('Favor selecionar um arquivo de banco de dados válido!');
+end;
+
+procedure TfrmImportacaoWgestor.SpeedButton4Click(Sender: TObject);
+begin
+  inherited;
+  UClassImportacaoCompuFor.CarregarEmpresas;
+
+  if dlgOpen3.execute then
+  begin
+    edtCaminhoCompuFor.Text := dlgOpen3.FileName;
+  end
+  else
+  ShowMessage('Favor selecionar um arquivo de banco de dados válido!');
+end;
+
+end.

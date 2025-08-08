@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="44788,6923489352" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end." ShowProgress="False">
+  <Datasets>
+    <item DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vEmpresa"/>
+    <item Name="vDadosEmpresa"/>
+    <item Name="vRazaoSocial"/>
+    <item Name="vCNPJ"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelPromissorias" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Orientation="poLandscape" PaperWidth="210" PaperHeight="148,5" PaperSize="256" LeftMargin="10" RightMargin="10" TopMargin="5" BottomMargin="5" ColumnWidth="0" ColumnPositions.Text="" Duplex="dmSimplex" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="504,56690472" Left="0" Top="18,89765" Width="718,1107" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" RowCount="0">
+      <TfrxMemoView Name="Memo2" Left="1" Top="18,03927" Width="451,65366047" Height="26,45671" DataField="PRO_EMPRESA" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-16" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="[frxDBDatasetPromissorias.&#34;PRO_EMPRESA&#34;]"/>
+      <TfrxMemoView Name="mmDadosEmpresa" Left="1" Top="44,54468241" Width="451,65366047" Height="45,35436" DataField="PRO_EMPRESA_DADOS" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_EMPRESA_DADOS&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetPromissoriasREC_DT_VENCIMENTO" Left="520" Top="18,03927" Width="177,63791" Height="34,01577" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-27" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_DT_VENCIMENTO&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetPromissoriasVALOR_DOCUMENTO" Left="520" Top="55,88329438" Width="177,63791" Height="34,01574803" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-27" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="R$[frxDBDatasetPromissorias.&#34;PRO_VALOR&#34;]"/>
+      <TfrxMemoView Name="Memo1" Left="0" Top="87,11951241" Width="718,1107" Height="3,77953" Font.Charset="0" Font.Color="0" Font.Height="-27" Font.Name="Microsoft Sans Serif" Font.Style="1" Frame.Typ="8" HAlign="haCenter" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBDatasetPromissoriasREC_DOCUMENTO" Left="1" Top="94,10235" Width="75,5906" Height="18,89765" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="Documento:"/>
+      <TfrxMemoView Name="frxDBDatasetPromissoriasREC_DOCUMENTO1" Left="77" Top="94,10235" Width="109,60637" Height="18,89765" DataField="PRO_DOCUMENTO" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_DOCUMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo3" Left="293,1577" Top="93,77953" Width="45,35436" Height="18,89765" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Venda:"/>
+      <TfrxMemoView Name="Memo4" Left="339,48052" Top="93,77953" Width="105,82684" Height="18,89765" DataField="PRO_NUMERO_VENDA" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_NUMERO_VENDA&#34;]"/>
+      <TfrxMemoView Name="Memo5" Left="561" Top="94,10235" Width="60,47248" Height="18,89765" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Emissão:"/>
+      <TfrxMemoView Name="Memo6" Left="621" Top="94,10235" Width="98,26778" Height="18,89765" DataField="PRO_DT_EMISSAO" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_DT_EMISSAO&#34;]"/>
+      <TfrxMemoView Name="Memo7" Left="57" Top="130,10235" Width="45,35436" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="No dia"/>
+      <TfrxMemoView Name="frxDBDatasetPromissoriasPRO_DT_VENCIMENTO" Left="102" Top="130,10235" Width="75,5906" Height="18,89765" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_DT_VENCIMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo8" Left="178" Top="130,10235" Width="468,661720000001" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="pagarei por esta única via de NOTA PRONISSÓRIA emitida por computador a"/>
+      <TfrxMemoView Name="vRazaoSocial" Left="19" Top="151,10235" Width="680,31507535" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_EMPRESA_RAZAO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo9" Left="19" Top="189,10235" Width="680,31507535" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="ou a sua ordem, a quantia de">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo10" Left="19" Top="208,10235" Width="680,31507535" Height="37,79527559" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_EXTENSO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo11" Left="1" Top="245,10235" Width="68,03154" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Sacado:"/>
+      <TfrxMemoView Name="Memo12" Left="1" Top="264,10235" Width="68,03154" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Cnpj/Cpf:"/>
+      <TfrxMemoView Name="Memo13" Left="1" Top="283,10235" Width="68,03154" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Endereço:"/>
+      <TfrxMemoView Name="Memo14" Left="1" Top="321,10235" Width="68,03154" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Cidade:"/>
+      <TfrxMemoView Name="Memo15" Left="1" Top="340,10235" Width="68,03154" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Telefone:"/>
+      <TfrxMemoView Name="Memo16" Left="492,32282" Top="339,83488" Width="68,03154" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Vendedor:"/>
+      <TfrxMemoView Name="Memo17" Left="22" Top="463,10235" Width="166,29932" Height="35,11812" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaBottom" Text="_____/_____/__________&#13;&#10;Data do Aceite"/>
+      <TfrxMemoView Name="Memo18" Left="191" Top="463,10235" Width="506,45702" Height="35,11812" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaBottom" Text="____________________________________________________________________&#13;&#10;Assinatura do Sacado"/>
+      <TfrxMemoView Name="Memo19" Left="69" Top="245,10235" Width="631,18151" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_SACADO&#34;]"/>
+      <TfrxMemoView Name="Memo20" Left="69" Top="264,10235" Width="158,74026" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_CNPJ_CPF_SACADO&#34;]"/>
+      <TfrxMemoView Name="Memo21" Left="69" Top="283,10235" Width="439,92919" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_END_SACADO&#34;]"/>
+      <TfrxMemoView Name="Memo22" Left="515" Top="283,10235" Width="45,35436" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Bairro:"/>
+      <TfrxMemoView Name="Memo23" Left="561,55937" Top="283,10235" Width="139,84261" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_BAI_SACADO&#34;]"/>
+      <TfrxMemoView Name="Memo24" Left="69" Top="321,10235" Width="233,03154" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_CID_SACADO&#34;]"/>
+      <TfrxMemoView Name="Memo25" Left="533,89765" Top="321,10235" Width="26,45671" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="UF:"/>
+      <TfrxMemoView Name="Memo26" Left="561,55937" Top="321,10235" Width="34,01577" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_EST_SACADO&#34;]"/>
+      <TfrxMemoView Name="Memo27" Left="526,33859" Top="302,3624" Width="34,01577" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Cep:"/>
+      <TfrxMemoView Name="Memo28" Left="561,55937" Top="302,3624" Width="105,82684" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_CEP_SACADO&#34;]"/>
+      <TfrxMemoView Name="Memo29" Left="69" Top="340,10235" Width="105,82677165" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TEL_SACADO&#34;]"/>
+      <TfrxMemoView Name="Memo30" Left="561,55937" Top="339,83488" Width="144,44867" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_VENDEDOR&#34;]"/>
+      <TfrxMemoView Name="Memo31" Left="19" Top="170,10235" Width="680,31507535" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="CNPJ: [frxDBDatasetPromissorias.&#34;PRO_EMPRESA_CNPJ&#34;]"/>
+      <TfrxMemoView Name="Memo32" Left="186,34663" Top="339,83488" Width="45,35433071" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Cel:"/>
+      <TfrxMemoView Name="Memo33" Left="232,34663" Top="339,83488" Width="98,26771165" Height="18,89765" DataField="PRO_CEL_SACADO" DataSet="frxdbdtstPromissorias" DataSetName="frxDBDatasetPromissorias" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_CEL_SACADO&#34;]"/>
+      <TfrxMemoView Name="Memo34" Left="3" Top="366,61441" Width="151,1812" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="LOCAL DE TRABALHO:"/>
+      <TfrxMemoView Name="Memo35" Left="3,77953" Top="385,51206" Width="60,47248" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Empresa:"/>
+      <TfrxMemoView Name="Memo36" Left="68,03154" Top="385,51206" Width="325,86611" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TRAB_RAZAO&#34;]"/>
+      <TfrxMemoView Name="Memo37" Left="411,96877" Top="385,51206" Width="86,92919" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Complemento:"/>
+      <TfrxMemoView Name="Memo38" Left="506,22078" Top="385,51206" Width="201,14162" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TRAB_COMPLEMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo39" Left="3,77953" Top="402,40971" Width="60,47248" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Endereço:"/>
+      <TfrxMemoView Name="Memo40" Left="68,03154" Top="402,40971" Width="435,47248" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TRAB_ENDERECO&#34;]"/>
+      <TfrxMemoView Name="Memo41" Left="434,64595" Top="402,40971" Width="60,47248" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Número:"/>
+      <TfrxMemoView Name="Memo42" Left="498,89796" Top="402,40971" Width="170,90538" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TRAB_NUMERO&#34;]"/>
+      <TfrxMemoView Name="Memo43" Left="3,77953" Top="420,08689" Width="60,47248" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Bairro:"/>
+      <TfrxMemoView Name="Memo44" Left="68,03154" Top="420,08689" Width="325,86611" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TRAB_BAIRRO&#34;]"/>
+      <TfrxMemoView Name="Memo45" Left="3,77953" Top="438,42548" Width="60,47248" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Cidade:"/>
+      <TfrxMemoView Name="Memo46" Left="68,03154" Top="438,42548" Width="325,86611" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TRAB_CIDADE&#34;]"/>
+      <TfrxMemoView Name="Memo47" Left="400,63018" Top="438,42548" Width="60,47248" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="UF:"/>
+      <TfrxMemoView Name="Memo48" Left="464,88219" Top="438,42548" Width="31,06277" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TRAB_UF&#34;]"/>
+      <TfrxMemoView Name="Memo49" Left="506,45702" Top="438,42548" Width="60,47248" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="CEP:"/>
+      <TfrxMemoView Name="Memo50" Left="570,70903" Top="438,42548" Width="110,4329" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TRAB_CEP&#34;]"/>
+      <TfrxMemoView Name="Memo51" Left="434,64595" Top="420,08689" Width="60,47248" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Telefone:"/>
+      <TfrxMemoView Name="Memo52" Left="498,89796" Top="420,08689" Width="170,90538" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_TRAB_TELEFONE&#34;]"/>
+      <TfrxMemoView Name="Memo55" Left="0,55906" Top="302,3624" Width="68,03154" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Compl:"/>
+      <TfrxMemoView Name="Memo56" Left="69" Top="302,3624" Width="438,42548" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetPromissorias.&#34;PRO_COM_SACADO&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

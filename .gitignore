@@ -1,0 +1,57 @@
+
+# Ignorar arquivos compilados do Delphi
+*.exe
+*.dll
+*.dcu
+*.bpl
+*.dcp
+*.so
+*.apk
+*.app
+*.o
+*.obj
+*.a
+*.lib
+
+# Ignorar arquivos de banco de dados
+*.fdb
+*.gdb
+*.fbk
+*.FDB
+*.GDB
+*.FBK
+
+# Arquivos compactados
+*.zip
+*.rar
+*.7z
+
+# Pastas de build
+firebird/
+ibexpert/
+bin/
+debug/
+release/
+
+# Arquivos temporários e backups
+*.~*
+*.tmp
+*.bak
+__history/
+__recovery/
+*.local
+
+# Ignorar logs
+*.log
+
+# Configurações específicas de IDE
+*.identcache
+*.local
+*.tvsconfig
+*.DS_Store
+
+# Ignorar arquivo ZIP
+Projeto_TInject/Projeto-TInject-master.zip
+
+# Ignorar banco de dados grande
+Repository_I7/trunk_Hospitalar/DADOS/DADOS3.FDB

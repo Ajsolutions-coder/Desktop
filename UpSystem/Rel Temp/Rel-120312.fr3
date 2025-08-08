@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="2022.1.3" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="45435,6823040509" ScriptLanguage="PascalScript" ScriptText.Text="procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;var&#13;&#10;  promocao, produto: string;&#13;&#10;begin&#13;&#10;&#13;&#10;qryRel.Close;&#13;&#10;&#13;&#10;qryRel.ParamByName('DTINICIAL').value := edtDtInicial.Date;&#13;&#10;qryRel.ParamByName('dtfinal').value   := edtDtFinal.Date;&#13;&#10;&#13;&#10;if not(Trim(edtDocIni.text) = '') and not(Trim(edtDocFim.text) = '') Then&#13;&#10;  qryRel.SQL.Add('P.PEV_DT_FATURAMENTO BETWEEN ' + Trim(edtDocIni.text) + ' AND ' + Trim(edtDocFim.text) + '');&#13;&#10;&#13;&#10;//PARAMETROS DO FILTRO PROMOCAO&#13;&#10;if not(dbcbbPromocao.Text = '') then&#13;&#10;begin&#13;&#10;  promocao := &#60;qryPromocao.&#34;PRO_ID&#34;&#62;;&#13;&#10;  qryRel.SQL.Add(' and I.PEVI_PROMOCAO = ' + promocao);&#13;&#10;end;&#13;&#10;&#13;&#10;//PARAMETROS DO FILTRO PRODUTO&#13;&#10;if not(dbcbbProduto.Text = '') then&#13;&#10;begin&#13;&#10;  produto := &#60;qryProduto.&#34;PRD_ID&#34;&#62;;&#13;&#10;  qryRel.SQL.Add(' and I.PEVI_PRODUTO = ' + produto);&#13;&#10;end;&#13;&#10;&#13;&#10;qryRel.open;&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure DialogPage1OnShow(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  edtDtInicial.date := now;&#13;&#10;  edtDtFinal.date := now;&#13;&#10;&#13;&#10;  qryPromocao.Open;&#13;&#10;  qryProduto.open;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure memoZebraOnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10; if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;  memoZebra.Color := $00EBEBEB&#13;&#10;else&#13;&#10;  memoZebra.Color := clWhite;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure edtDtInicialOnEnter(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="qryRel" DataSetName="qryRel"/>
+    <item DataSet="qryPromocao" DataSetName="qryPromocao"/>
+    <item DataSet="qryProduto" DataSetName="qryProduto"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'AGENCIA BF DIGITAL LTDA'"/>
+    <item Name="NomeFantasia" Value="'AGENCIA BF DIGITAL'"/>
+    <item Name="CNPJ" Value="'49.637.516/0001-30'"/>
+    <item Name="IE" Value="'0045516070015'"/>
+    <item Name="Endereco" Value="'R INDUSTRIAL'"/>
+    <item Name="Numero" Value="'S/N'"/>
+    <item Name="Bairro" Value="'INDUSTRIAL'"/>
+    <item Name="CEP" Value="'36793-000'"/>
+    <item Name="Cidade" Value="'SAO SEBASTIAO DA VARGEM ALEGRE'"/>
+    <item Name="Uf" Value="'MG'"/>
+    <item Name="Telefone" Value="'3298424462'"/>
+    <item Name="Celular" Value="''"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'DOMINIUMSOLUCOESCONTABEIS@GMAIL.COM'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'1'"/>
+    <item Name="NomeUsuarioLogado" Value="'SUPORTE'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'1'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" HGuides.Text="" VGuides.Text="" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="qryRel" UserName="qryRel" CloseDataSource="True" FieldAliases.Text="PEV_DT_HR_FATURAMENTO=PEV_DT_HR_FATURAMENTO&#13;&#10;PEV_ID=PEV_ID&#13;&#10;PEVI_PROMOCAO=PEVI_PROMOCAO&#13;&#10;PEVI_PEDIDO_VENDA=PEVI_PEDIDO_VENDA&#13;&#10;PRO_DESCRICAO=PRO_DESCRICAO&#13;&#10;COD_BARRAS=COD_BARRAS&#13;&#10;PRD_CODIGO=PRD_CODIGO&#13;&#10;PEVI_DESCRICAO=PEVI_DESCRICAO&#13;&#10;PEVI_QUANTIDADE=PEVI_QUANTIDADE&#13;&#10;PEVI_VALOR_UNITARIO=PEVI_VALOR_UNITARIO&#13;&#10;PEVI_SUB_TOTAL=PEVI_SUB_TOTAL&#13;&#10;PEVI_VALOR_DESC_PROMO=PEVI_VALOR_DESC_PROMO&#13;&#10;PEVI_VALOR_TOTAL=PEVI_VALOR_TOTAL" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="SELECT&#13;&#10;    P.PEV_DT_HR_FATURAMENTO,&#13;&#10;    P.PEV_ID,&#13;&#10;    I.PEVI_PROMOCAO,&#13;&#10;    I.PEVI_PEDIDO_VENDA,&#13;&#10;    PRO.PRO_DESCRICAO,&#13;&#10;    IIF((I.PEVI_ORIGEM_CODIGO = 'COD.BARRAS'),&#13;&#10;        I.PEVI_COD_DIGITADO,&#13;&#10;        (SELECT FIRST 1&#13;&#10;         BARRAS.PRDC_COD_BARRAS                   &#13;&#10;       FROM TB_PROD_CODIGO_BARRAS BARRAS          &#13;&#10;       WHERE                                      &#13;&#10;         (I.PEVI_PRODUTO = BARRAS.PRDC_PRODUTO)&#13;&#10;         AND                                      &#13;&#10;          (BARRAS.PRDC_PRINCIPAL = 'S')&#13;&#10;       )&#13;&#10;    ) AS COD_BARRAS,&#13;&#10;    PROD.PRD_CODIGO, &#13;&#10;    I.PEVI_DESCRICAO,&#13;&#10;    I.PEVI_QUANTIDADE,&#13;&#10;    I.PEVI_VALOR_UNITARIO,&#13;&#10;    I.PEVI_SUB_TOTAL,&#13;&#10;    I.PEVI_VALOR_DESC_PROMO,&#13;&#10;    I.PEVI_VALOR_TOTAL&#13;&#10;FROM TB_PEDIDO_VENDA_ITEM I&#13;&#10;   INNER JOIN TB_PEDIDO_VENDA P ON (I.PEVI_EMPRESA = P.PEV_EMPRESA) AND (I.PEVI_PEDIDO_VENDA = P.PEV_ID)&#13;&#10;   INNER JOIN TB_PROMOCAO PRO ON (I.PEVI_PROMOCAO = PRO.PRO_ID)&#13;&#10;   INNER JOIN TB_PRODUTO PROD ON (I.PEVI_PRODUTO = PROD.PRD_ID)&#13;&#10;WHERE&#13;&#10;   I.PEVI_EMPRESA = :EMPRESA&#13;&#10; AND&#13;&#10;   P.PEV_STATUS = 'F'&#13;&#10; AND&#13;&#10;   I.PEVI_VALOR_DESC_PROMO &#62; 0&#13;&#10; AND&#13;&#10;   PRO.PRO_SCANTECH = 'S'&#13;&#10; AND&#13;&#10;   P.PEV_DT_FATURAMENTO BETWEEN :DTINICIAL AND :DTFINAL" SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="397" Top="123">
+      <Parameters>
+        <item Name="EMPRESA" DataType="ftInteger"/>
+        <item Name="DTINICIAL" DataType="ftDate"/>
+        <item Name="DTFINAL" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+    <TfrxFDQuery Name="qryPromocao" UserName="qryPromocao" CloseDataSource="True" FieldAliases.Text="PRO_ID=PRO_ID&#13;&#10;PRO_TITULO=PRO_TITULO" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="SELECT&#13;&#10;  PR.PRO_ID,&#13;&#10;  PR.PRO_TITULO&#13;&#10;FROM TB_PROMOCAO PR&#13;&#10;WHERE&#13;&#10;    (PR.PRO_EMPRESA = :PRO_EMPRESA)&#13;&#10;  AND&#13;&#10;    (PR.PRO_STATUS &#60;&#62; 'I')&#13;&#10;ORDER BY PR.PRO_TITULO  " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="168" Top="222">
+      <Parameters>
+        <item Name="PRO_EMPRESA" DataType="ftInteger" Expression="&#60;CodigoEmpresa&#62;"/>
+      </Parameters>
+    </TfrxFDQuery>
+    <TfrxFDQuery Name="qryProduto" UserName="qryProduto" CloseDataSource="True" FieldAliases.Text="PRD_ID=PRD_ID&#13;&#10;PRD_DESCRICAO=PRD_DESCRICAO" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="SELECT&#13;&#10;  PRD.PRD_ID,&#13;&#10;  TRIM(PRD.PRD_DESCRICAO) as PRD_DESCRICAO         &#13;&#10;FROM TB_PRODUTO PRD&#13;&#10;WHERE&#13;&#10;    (PRD.PRD_STATUS &#60;&#62; 'I')&#13;&#10;ORDER BY TRIM(PRD.PRD_DESCRICAO)  " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="170" Top="304"/>
+  </TfrxDataPage>
+  <TfrxDialogPage Name="DialogPage1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Tahoma" Font.Style="0" HGuides.Text="" VGuides.Text="" Caption="Relatório de Promoções" DoubleBuffered="False" Height="265" ClientHeight="226" Left="920" Top="267" Width="540" Scaled="True" ClientWidth="524" OnShow="DialogPage1OnShow">
+    <TfrxBevelControl Name="Bevel3" Anchors="7" Left="4" Top="2" Width="517" Height="181" ShowHint="True" Shape="bsFrame"/>
+    <TfrxLabelControl Name="Label1" Left="8" Top="8" Width="503" Height="33" Font.Charset="1" Font.Color="0" Font.Height="-24" Font.Name="Tahoma" Font.Style="1" ParentFont="False" ShowHint="True" Alignment="taCenter" AutoSize="False" Caption="Relatório de Promoções" Color="-16777201" OnClick="Label1OnClick"/>
+    <TfrxBevelControl Name="Bevel1" Left="8" Top="52" Width="508" Height="4" ShowHint="True"/>
+    <TfrxLabelControl Name="Label6" Left="11" Top="60" Width="53" Height="13" ShowHint="True" Caption="Data Inicial" Color="-16777201"/>
+    <TfrxDateEditControl Name="edtDtInicial" Left="11" Top="76" Width="121" Height="21" ShowHint="True" Color="-16777211" Date="43199" Time="0,908772835602576" WeekNumbers="False" OnEnter="edtDtInicialOnEnter"/>
+    <TfrxDateEditControl Name="edtDtFinal" Left="137" Top="76" Width="121" Height="21" ShowHint="True" Color="-16777211" Date="43229" Time="0,908772835602576" WeekNumbers="False"/>
+    <TfrxEditControl Name="edtDocIni" Left="263" Top="76" Width="121" Height="21" ShowHint="True" Color="-16777211" MaxLength="0" PasswordChar="0"/>
+    <TfrxLabelControl Name="Label7" Left="17" Top="124" Width="47" Height="13" ShowHint="True" Caption="Promoção" Color="-16777201"/>
+    <TfrxBevelControl Name="Bevel2" Left="8" Top="108" Width="508" Height="4" ShowHint="True"/>
+    <TfrxLabelControl Name="Label8" Left="26" Top="156" Width="38" Height="13" ShowHint="True" Caption="Produto" Color="-16777201"/>
+    <TfrxEditControl Name="edtDocFim" Left="389" Top="76" Width="121" Height="21" ShowHint="True" Color="-16777211" MaxLength="0" PasswordChar="0"/>
+    <TfrxDBLookupComboBox Name="dbcbbPromocao" Left="65" Top="120" Width="445" Height="21" ShowHint="True" DataSet="qryPromocao" DataSetName="qryPromocao" ListField="PRO_TITULO" KeyField="PRO_ID" DropDownWidth="0" DropDownRows="7"/>
+    <TfrxLabelControl Name="Label12" Left="139" Top="60" Width="48" Height="13" ShowHint="True" Caption="Data Final" Color="-16777201"/>
+    <TfrxLabelControl Name="Label14" Left="12" Top="280" Width="3" Height="13" ShowHint="True" Color="-16777202"/>
+    <TfrxDBLookupComboBox Name="dbcbbProduto" Left="66" Top="152" Width="444" Height="21" ShowHint="True" AutoOpenDataSet="True" DataSet="qryProduto" DataSetName="qryProduto" ListField="PRD_DESCRICAO" KeyField="PRD_ID" DropDownWidth="0" DropDownRows="7"/>
+    <TfrxButtonControl Name="Ok" Left="443" Top="193" Width="75" Height="25" ShowHint="True" Caption="Ok" ModalResult="1" OnClick="OkOnClick" OnKeyUp="OkOnKeyUp"/>
+    <TfrxLabelControl Name="Label9" Left="263" Top="60" Width="99" Height="13" ShowHint="True" Caption="Nº Documento Inicial" Color="-16777201"/>
+    <TfrxLabelControl Name="Label10" Left="389" Top="60" Width="94" Height="13" ShowHint="True" Caption="Nº Documento Final" Color="-16777201"/>
+  </TfrxDialogPage>
+  <TfrxReportPage Name="Page1" HGuides.Text="" VGuides.Text="" Orientation="poLandscape" PaperWidth="297" PaperHeight="210" PaperSize="256" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="22,67718" Left="0" Top="192,75603" Width="1084,72511" ColumnWidth="0" ColumnGap="0" DataSet="qryRel" DataSetName="qryRel" RowCount="0">
+      <TfrxMemoView Name="memoZebra" Align="baClient" AllowVectorExport="True" Left="0" Top="0" Width="1084,72511" Height="22,67718" OnBeforePrint="memoZebraOnBeforePrint" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="8" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo11" AllowVectorExport="True" Left="1" Top="1,24397" Width="104,48825" Height="18,89765" DataField="PEV_DT_HR_FATURAMENTO" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;PEV_DT_HR_FATURAMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo13" AllowVectorExport="True" Left="107" Top="1,24397" Width="62,48825" Height="18,89765" DataField="PEV_ID" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;PEV_ID&#34;]"/>
+      <TfrxMemoView Name="Memo14" AllowVectorExport="True" Left="171" Top="1,24397" Width="44,52752" Height="18,89765" DataField="PEVI_PROMOCAO" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;PEVI_PROMOCAO&#34;]"/>
+      <TfrxMemoView Name="Memo15" AllowVectorExport="True" Left="372" Top="1,24397" Width="106,48825" Height="18,89765" DataField="COD_BARRAS" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;COD_BARRAS&#34;]"/>
+      <TfrxMemoView Name="Memo16" AllowVectorExport="True" Left="481" Top="1,24397" Width="67,48825" Height="18,89765" DataField="PRD_CODIGO" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;PRD_CODIGO&#34;]"/>
+      <TfrxMemoView Name="Memo17" AllowVectorExport="True" Left="219" Top="1,24397" Width="150,52752" Height="18,89765" DataField="PRO_DESCRICAO" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;PRO_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo18" AllowVectorExport="True" Left="550" Top="1,24397" Width="242,48825" Height="18,89765" DataField="PRD_CODIGO" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;PRD_CODIGO&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="15" Height="15,11812" Left="0" Top="275,90569" Width="1084,72511">
+      <TfrxSysMemoView Name="SysMemo1" AllowVectorExport="True" Left="614,71707" Top="0" Width="98,26778" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[PAGE#] de [TOTALPAGES#]"/>
+    </TfrxPageFooter>
+    <TfrxReportTitle Name="ReportTitle1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="8" Height="68,03154" Left="0" Top="18,89765" Width="1084,72511">
+      <TfrxMemoView Name="Memo33" AllowVectorExport="True" Left="0" Top="23,89765" Width="1079,81125795" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Relatório de Promoções"/>
+      <TfrxMemoView Name="RazaoSocial" AllowVectorExport="True" Left="1" Top="11,33859" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[RazaoSocial]"/>
+      <TfrxMemoView Name="CNPJ" AllowVectorExport="True" Left="1" Top="0" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[CNPJ]"/>
+      <TfrxMemoView Name="Memo36" AllowVectorExport="True" Left="1" Top="45,91342" Width="796,34650795" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="">
+        <Formats>
+          <item/>
+          <item/>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo4" AllowVectorExport="True" Left="511,58287" Top="3" Width="105,82684" Height="15,11812" DisplayFormat.FormatStr="dd/mm/yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Data: [(&#60;Date&#62;)]"/>
+      <TfrxMemoView Name="Memo34" AllowVectorExport="True" Left="628,40198" Top="3" Width="83,14966" Height="15,11812" DisplayFormat.FormatStr="hh:mm:ss" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Hora: [(&#60;Time&#62;)]"/>
+    </TfrxReportTitle>
+    <TfrxColumnHeader Name="ColumnHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="22,67718" Left="0" Top="109,60637" Width="1084,72511">
+      <TfrxMemoView Name="Memo5" AllowVectorExport="True" Left="2" Top="1,39363" Width="104,48825" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Data"/>
+      <TfrxMemoView Name="Memo7" AllowVectorExport="True" Left="108" Top="1,39363" Width="62,48825" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Nº Doc."/>
+      <TfrxMemoView Name="Memo8" AllowVectorExport="True" Left="172" Top="1,39363" Width="199,48825" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Promoção"/>
+      <TfrxMemoView Name="Memo9" AllowVectorExport="True" Left="373" Top="1,39363" Width="106,48825" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Cód. Barras"/>
+      <TfrxMemoView Name="Memo10" AllowVectorExport="True" Left="482" Top="1,39363" Width="213,48825" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Produto"/>
+    </TfrxColumnHeader>
+  </TfrxReportPage>
+</TfrxReport>

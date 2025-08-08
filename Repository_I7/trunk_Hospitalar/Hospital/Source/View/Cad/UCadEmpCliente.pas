@@ -1,0 +1,380 @@
+unit UCadEmpCliente;
+
+interface
+
+uses
+  Winapi.Windows, System.SysUtils, System.Classes,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao,
+  cxContainer,
+  Data.DB,
+
+  cxGridDBTableView,
+  cxCheckBox, cxTextEdit, cxDropDownEdit, Vcl.StdCtrls,
+  Vcl.Buttons, Vcl.ExtCtrls, cxGraphics, cxControls, cxLookAndFeels,
+  cxLookAndFeelPainters, cxEdit, cxStyles, cxCustomData, cxFilter, cxData,
+  cxDataStorage, cxNavigator, cxDBData, cxImageComboBox, Vcl.ImgList,
+  cxGridCustomTableView, cxGridTableView, dxGDIPlusClasses, Vcl.AppEvnts,
+  ACBrBase, ACBrEnterTab, cxClasses, cxGridLevel, cxGridCustomView, cxGrid,
+  cxMaskEdit, cxGridCustomPopupMenu, cxGridPopupMenu, dxPSGlbl, dxPSUtl,
+  dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
+  dxPSFillPatterns, dxPSEdgePatterns, dxPSPDFExportCore, dxPSPDFExport,
+  cxDrawTextUtils, dxPSPrVwStd, dxPSPrVwAdv, dxPSPrVwRibbon,
+  dxPScxPageControlProducer, dxPScxGridLnk, dxPScxGridLayoutViewLnk,
+  dxPScxEditorProducers, dxPScxExtEditorProducers, dxPSCore, dxPScxCommon,
+  Vcl.Menus, System.ImageList, cxButtons, dxSkinsCore, dxSkinBlack, dxSkinBlue,
+  dxSkinBlueprint, dxSkinCaramel, dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide,
+  dxSkinDevExpressDarkStyle, dxSkinDevExpressStyle, dxSkinFoggy,
+  dxSkinGlassOceans, dxSkinHighContrast, dxSkiniMaginary, dxSkinLilian,
+  dxSkinLiquidSky, dxSkinLondonLiquidSky, dxSkinMcSkin, dxSkinMetropolis,
+  dxSkinMetropolisDark, dxSkinMoneyTwins, dxSkinOffice2007Black,
+  dxSkinOffice2007Blue, dxSkinOffice2007Green, dxSkinOffice2007Pink,
+  dxSkinOffice2007Silver, dxSkinOffice2010Black, dxSkinOffice2010Blue,
+  dxSkinOffice2010Silver, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
+  dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic,
+  dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
+  dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
+  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
+  dxSkinscxPCPainter, dxSkinsdxBarPainter, dxSkinsdxRibbonPainter, System.IniFiles, System.StrUtils, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, System.Actions, Vcl.ActnList,
+  Vcl.PlatformDefaultStyleActnCtrls, dxBarBuiltInMenu, cxProgressBar,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations, cxImageList;
+
+type
+  TFrmCadEmpCliente = class(TFrmCadPadrao)
+    cxgrdCadastroDBTableView1CLI_ID: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_CNPJ_CPF: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_STATUS: TcxGridDBColumn;
+    ilCliente: TImageList;
+    cxgrdCadastroDBTableView1CID_NOME: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_IE_RG: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_ENDERECO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_COMPLEMENTO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_NUMERO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_BAIRRO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_CEP: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_TELEFONE: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_FAX: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_CELULAR: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_EMAIL: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_CONTATO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CLI_DT_CADASTRO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1EST_SIGLA: TcxGridDBColumn;
+    Exportarcadastrocompleto: TMenuItem;
+    ExportarDadosSite1: TMenuItem;
+    btnReceber: TBitBtn;
+    actmgrLegenda: TActionManager;
+    act: TAction;
+    act3: TAction;
+    cxgrdCadastroDBTableView1CLI_FANTASIA_APELIDO: TcxGridDBColumn;
+    pnlInformacao: TPanel;
+    grpColaboradores: TGroupBox;
+    grpDependentes: TGroupBox;
+    cxgrd31: TcxGrid;
+    cxgrdbtblvwcxgrd11: TcxGridDBTableView;
+    cxgrdbclmncxgrdbtblvwcxgrd11DEP_ID: TcxGridDBColumn;
+    cxgrdbclmncxgrdbtblvwcxgrd11DEP_NOME: TcxGridDBColumn;
+    cxgrdbclmncxgrdbtblvwcxgrd11DEP_PARENTESCO: TcxGridDBColumn;
+    cxgrdlvlcxgrd21: TcxGridLevel;
+    cxgrdCadastro1: TcxGrid;
+    cxgrdbtblvw1: TcxGridDBTableView;
+    cxgrdbclmn: TcxGridDBColumn;
+    cxgrdbclmn1: TcxGridDBColumn;
+    cxgrdbclmn2: TcxGridDBColumn;
+    cxgrdbclmn3: TcxGridDBColumn;
+    cxgrdbclmn4: TcxGridDBColumn;
+    cxgrdbclmn5: TcxGridDBColumn;
+    cxgrdbclmn6: TcxGridDBColumn;
+    cxgrdbclmn7: TcxGridDBColumn;
+    cxgrdbclmn8: TcxGridDBColumn;
+    cxgrdbclmn9: TcxGridDBColumn;
+    cxgrdbclmn10: TcxGridDBColumn;
+    cxgrdbclmn11: TcxGridDBColumn;
+    cxgrdbclmn12: TcxGridDBColumn;
+    cxgrdbclmn13: TcxGridDBColumn;
+    cxgrdbclmn14: TcxGridDBColumn;
+    cxgrdbclmn15: TcxGridDBColumn;
+    cxgrdbclmn16: TcxGridDBColumn;
+    cxgrdbclmn17: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1CLI_DT_NASCIMENTO: TcxGridDBColumn;
+    cxgrdlvl1: TcxGridLevel;
+    procedure FormShow(Sender: TObject);
+    procedure edtFiltroPropertiesChange(Sender: TObject);
+    procedure btnVisualizarClick(Sender: TObject);
+    procedure btnIncluirClick(Sender: TObject);
+    procedure btnAlterarClick(Sender: TObject);
+    procedure btnExcluirClick(Sender: TObject);
+    procedure chkTodaPartePropertiesChange(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure btn1Click(Sender: TObject);
+    procedure btnFiltrarClick(Sender: TObject);
+    procedure btnConfiguracaoClick(Sender: TObject);
+    procedure btnReceberClick(Sender: TObject);
+    procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure actExecute(Sender: TObject);
+    procedure act3Execute(Sender: TObject);
+    procedure cxgrdCadastroDBTableView1FocusedRecordChanged(
+      Sender: TcxCustomGridTableView; APrevFocusedRecord,
+      AFocusedRecord: TcxCustomGridRecord;
+      ANewItemRecordFocusingChanged: Boolean);
+    procedure cxgrdbtblvw1FocusedRecordChanged(Sender: TcxCustomGridTableView;
+      APrevFocusedRecord, AFocusedRecord: TcxCustomGridRecord;
+      ANewItemRecordFocusingChanged: Boolean);
+  private
+    { Private declarations }
+    procedure AbrirFormularioManutencao();
+    procedure LerConfigConsulta();
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmCadEmpCliente: TFrmCadEmpCliente;
+
+implementation
+
+{$R *.dfm}
+
+uses UDMCliente, UClassCliente, UManEmpCliente, UClassRegistroUtilizado,
+  UClassGlobal, UFtrEmpCliente,
+  UManClienteConfig, UClassBorderoRecebimento, UDMBorderoRecebimento, UDMBase;
+
+procedure TFrmCadEmpCliente.AbrirFormularioManutencao;
+begin
+  if (DMCliente.fdqryLISTA_EMP_CLIENTE.RecordCount = 0) and (vAcaoManutencao <> 'I') then
+    Exit;
+
+  if (vAcaoManutencao = 'A') or (vAcaoManutencao = 'E') then
+  begin
+    if (UClassRegistroUtilizado.VerificarRegistroUtilizado(vMensagem, 'EMPRESA CLIENTE', DMCliente.fdqryLISTA_EMP_CLIENTECLI_ID.AsString)) then
+    begin
+      MessageDlg(vMensagem, mtWarning, [mbOK], 0);
+      Exit;
+    end
+    else
+      UClassRegistroUtilizado.IncluirRegistroUtilizado('EMPRESA CLIENTE', DMCliente.fdqryLISTA_EMP_CLIENTECLI_ID.AsString, vAcaoManutencao);
+  end;
+
+  try
+    ParametroAbertura.pInteger01 := DMCliente.fdqryLISTA_EMP_CLIENTECLI_ID.AsInteger;
+    ParametroAbertura.pString10 := 'S';
+    FrmManEmpCliente := TFrmManEmpCliente.Create(Self, vAcaoManutencao, ParametroAbertura);
+    FrmManEmpCliente.ShowModal;
+  finally
+    FrmManEmpCliente.Release;
+    UClassRegistroUtilizado.ExcluirRegistroUtilizado('EMPRESA CLIENTE', DMCliente.fdqryLISTA_EMP_CLIENTECLI_ID.AsString);
+  end;
+  DMCliente.fdqryLISTA_EMP_CLIENTE.Refresh;
+end;
+
+procedure TFrmCadEmpCliente.act3Execute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmCadEmpCliente.actExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmCadEmpCliente.btn1Click(Sender: TObject);
+begin
+  inherited;
+  DMCliente.fdqry1.Open();
+  DMCliente.fdqry1.First;
+
+  while not DMCliente.fdqry1.Eof do
+  begin
+    if (DMCliente.fdqry1CLI_NUMERO.IsNull) then
+    begin
+      DMCliente.fdqry1.edit;
+      DMCliente.fdqry1CLI_NUMERO.AsInteger :=  StrToIntDef(DMCliente.fdqry1TRIM.AsString, 0);
+      DMCliente.fdqry1.Post;
+    end;
+
+    DMCliente.fdqry1.Next;
+  end;
+
+  if (DMCliente.fdtrnsCliente.Active) then
+    DMCliente.fdtrnsCliente.Commit;
+end;
+
+procedure TFrmCadEmpCliente.btnAlterarClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadEmpCliente.btnConfiguracaoClick(Sender: TObject);
+begin
+  inherited;
+  Application.CreateForm(TfrmManClienteConfig, frmManClienteConfig);
+  try
+    frmManClienteConfig.ShowModal;
+  finally
+    FreeAndNil(frmManClienteConfig);
+  end;
+  UClassCliente.AbrirQueryConf;
+end;
+
+procedure TFrmCadEmpCliente.btnExcluirClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadEmpCliente.btnReceberClick(Sender: TObject);
+begin
+  inherited;
+  vAcaoManutencao := 'R';
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadEmpCliente.btnFiltrarClick(Sender: TObject);
+begin
+  inherited;
+  FrmFtrEmpCliente.ShowModal;
+end;
+
+procedure TFrmCadEmpCliente.btnIncluirClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadEmpCliente.btnVisualizarClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadEmpCliente.chkTodaPartePropertiesChange(Sender: TObject);
+var
+  ArqINI: string;
+  INI : TIniFile ;
+begin
+  inherited;
+  ArqINI := (ExtractFilePath(Application.ExeName) + '\Conf.ini');
+
+  INI := TIniFile.Create(ArqINI);
+  try
+    INI.WriteBool('CONSULTA', 'EMPRESA CLIENTE', chkTodaParte.Checked);
+  finally
+    INI.Free ;
+  end;
+
+  edtFiltroPropertiesChange(self);
+end;
+
+procedure TFrmCadEmpCliente.cxgrdbtblvw1FocusedRecordChanged(
+  Sender: TcxCustomGridTableView; APrevFocusedRecord,
+  AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
+begin
+  inherited;
+  UClassCliente.AbrirQueryListaDependente(DMCliente.fdqryLISTA_COLABORADORESCLI_ID.AsInteger);
+  DMCliente.fdqryLISTA_DEPENDENTE.Refresh;
+end;
+
+procedure TFrmCadEmpCliente.cxgrdCadastroDBTableView1FocusedRecordChanged(
+  Sender: TcxCustomGridTableView; APrevFocusedRecord,
+  AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
+begin
+  inherited;
+  UClassCliente.AbrirQueryListaColaboradores(DMCliente.fdqryLISTA_EMP_CLIENTECLI_ID.AsInteger);
+  DMCliente.fdqryLISTA_COLABORADORES.Refresh;
+end;
+
+procedure TFrmCadEmpCliente.edtFiltroPropertiesChange(Sender: TObject);
+//var
+//  vCampo, vValor: String;
+//  vTodaParte: Boolean;
+begin
+  inherited;
+//  if (cbbFiltro.ItemIndex = -1) then
+//    Exit;
+//  case cbbFiltro.ItemIndex of
+//    0: vCampo := 'cli_rsocial_nome';
+//    1: vCampo := 'cli_fantasia_apelido';
+//    2: vCampo := 'cli_id';
+//    3: vCampo := 'cli_cnpj_cpf';
+//  end;
+//  vValor := edtPesquisa.Text;
+//  vTodaParte := chkTodaParte.Checked;
+//  UClassCliente.FiltrarQuery(vCampo, vValor, 'S', vTodaParte);
+end;
+
+procedure TFrmCadEmpCliente.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  inherited;
+  cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := False;
+  UClassCliente.FecharQueryListaEmp();
+  UClassCliente.FecharQueryPermissaoUsuario();
+  DMCliente.fdqryLISTA_EMP_CLIENTE.SQL.Text := SqlPadrao;
+//  FrmCadEmpCliente.Release;
+//  FrmCadEmpCliente := nil;
+end;
+
+procedure TFrmCadEmpCliente.FormKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+  inherited;
+  if (Key = VK_F9) and (btnReceber.Enabled = True) then
+  begin
+    btnReceberClick(Sender);
+    Exit;
+  end;
+end;
+
+procedure TFrmCadEmpCliente.FormShow(Sender: TObject);
+begin
+  vAction:='act_Cad_Emp_Cliente';
+  inherited;
+
+  //Leio o Ini
+  LerConfigConsulta;
+
+  // se Empresa herda de outra empresa então não pode Alterar nem Incluir nem Excluir
+  if (TGlobal.GetInstance.EmpcHerda = 'S') and (TGlobal.GetInstance.EmpcHerdaCliente = 'S') then
+  begin
+    btnIncluir.Enabled := False;
+    btnAlterar.Enabled := False;
+    btnExcluir.Enabled := False;
+  end;
+
+  // vamos habilitar ou não o campo de Status do Cliente mediante a configuração do Usuário  // Jorginho
+  //    //Abrir Pemissão de Usuário
+  UClassCliente.AbrirQueryPermissaoUsuario();
+  // Guarda Sql Query
+  SqlPadrao := DMCliente.fdqryLISTA_EMP_CLIENTE.SQL.Text;
+  // Criar tela de filtro
+  Application.CreateForm(TfrmFtrEmpCliente, frmFtrEmpCliente);
+  // Abrir a Query que apresenta os dados no GRID
+  UClassCliente.FecharQueryListaEmp;
+  UClassCliente.AbrirQueryListaEmp('J');
+//  // Configuração bordero de recebimento
+//  UClassBorderoRecebimento.AbrirQueryConf;
+  btnReceber.Enabled := (TGlobal.GetInstance.UsuFiltrarFinanceiro = 'S');
+end;
+
+procedure TFrmCadEmpCliente.LerConfigConsulta;
+var
+  ArquivoINI : TIniFile;
+  caminhoINI: String;
+  vTodaParte: Boolean;
+begin
+  caminhoINI := ExtractFilePath(Application.ExeName) + 'Conf.INI';
+  ArquivoINI := TIniFile.Create(caminhoINI);
+  try
+    chkTodaParte.Checked := ArquivoINI.ReadBool('CONSULTA', 'EMPRESA CLIENTE', vTodaParte);
+  finally
+    ArquivoINI.Free;
+  end;
+end;
+
+end.

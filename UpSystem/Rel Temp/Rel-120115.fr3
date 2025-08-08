@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="2022.1.3" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="167935" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="45315,6401038889" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="qryRel" DataSetName="qryRel"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'GALLOPE BRAZIL LTDA'"/>
+    <item Name="NomeFantasia" Value="'GALLOPE BRAZIL'"/>
+    <item Name="CNPJ" Value="'01.714.109/0001-53'"/>
+    <item Name="IE" Value="'102905932'"/>
+    <item Name="Endereco" Value="'R PERIMETRAL'"/>
+    <item Name="Numero" Value="'24'"/>
+    <item Name="Bairro" Value="'RESIDENCIAL GRANVILLE'"/>
+    <item Name="CEP" Value="'76382-280'"/>
+    <item Name="Cidade" Value="'GOIANESIA'"/>
+    <item Name="Uf" Value="'GO'"/>
+    <item Name="Telefone" Value="'6233533567'"/>
+    <item Name="Celular" Value="'62984792575'"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'BOTASGALLOPEBRAZIL@GMAIL.COM'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'1'"/>
+    <item Name="NomeUsuarioLogado" Value="'ASOFTCON'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'0'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" HGuides.Text="" VGuides.Text="" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="qryRel" UserName="qryRel" CloseDataSource="True" FieldAliases.Text="PEV_ID=PEV_ID&#13;&#10;PEV_DT_LANCAMENTO=PEV_DT_LANCAMENTO&#13;&#10;PEV_STATUS=PEV_STATUS&#13;&#10;PEV_CLIENTE=PEV_CLIENTE&#13;&#10;PES_RSOCIAL_NOME=PES_RSOCIAL_NOME&#13;&#10;PEV_VALOR_TOTAL=PEV_VALOR_TOTAL&#13;&#10;PEV_FATURADO=PEV_FATURADO&#13;&#10;PEV_DT_ENTREGA=PEV_DT_ENTREGA&#13;&#10;PEVI_PRODUTO=PEVI_PRODUTO&#13;&#10;PRD_DESCRICAO=PRD_DESCRICAO&#13;&#10;PEVI_QUANTIDADE=PEVI_QUANTIDADE" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="select&#13;&#10;  pv.pev_id,&#13;&#10;  pv.pev_dt_lancamento,&#13;&#10;  case when pv.pev_status = 'O' then 'ORCAMENTO'&#13;&#10;                                else 'PEDIDO DE VENDA'&#13;&#10;  end as pev_status,&#13;&#10;  pv.pev_cliente, &#13;&#10;  p.pes_rsocial_nome,&#13;&#10;  pv.pev_valor_total,&#13;&#10;  case when pv.pev_dt_faturamento is null then 'NAO FATURADO'&#13;&#10;                                          else 'FATURADO'&#13;&#10;  end as pev_faturado,&#13;&#10;  pv.pev_dt_entrega,&#13;&#10;  pi.pevi_produto,&#13;&#10;  pro.prd_descricao,&#13;&#10;  pi.pevi_quantidade&#13;&#10;from TB_PEDIDO_VENDA_ITEM pi&#13;&#10;  left outer join tb_produto pro on (pi.pevi_empresa = pro.prd_empresa) and (pi.pevi_produto = pro.prd_id)&#13;&#10;  left outer join tb_pedido_venda pv on (pi.pevi_empresa = pv.pev_empresa) and (pi.pevi_pedido_venda = pv.pev_id)&#13;&#10;  left outer join tb_pessoa p on (pv.pev_cliente = p.pes_id)&#13;&#10;where&#13;&#10;    (pi.pevi_empresa = :pevi_empresa)&#13;&#10;  and&#13;&#10;    (pi.pevi_produto = :pevi_produto)      &#13;&#10;  and&#13;&#10;    (pv.pev_status &#60;&#62; 'C')&#13;&#10;group by 1,2,3,4,5,6,7,8,9,10,11&#13;&#10;order by 2      " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="185" Top="66">
+      <Parameters>
+        <item Name="pevi_empresa" DataType="ftInteger" Expression="&#60;CodigoEmpresa&#62;"/>
+        <item Name="pevi_produto" DataType="ftInteger" Expression="&#60;ID&#62;"/>
+      </Parameters>
+    </TfrxFDQuery>
+  </TfrxDataPage>
+  <TfrxReportPage Name="Page1" HGuides.Text="" VGuides.Text="" Orientation="poLandscape" PaperWidth="297" PaperHeight="210" PaperSize="256" LeftMargin="10" RightMargin="10" TopMargin="7" BottomMargin="7" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="15" MirrorMode="0">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="45,57483" Left="0" Top="18,89765" Width="1046,92981" OnBeforePrint="TituloDoRelatorioOnBeforePrint">
+      <TfrxShapeView Name="Shape1" AllowVectorExport="True" Left="0" Top="0" Width="740,78788" Height="44,59841299" Frame.Typ="0"/>
+      <TfrxMemoView Name="mmoTitulo" Align="baClient" AllowVectorExport="True" Left="0" Top="0" Width="1046,92981" Height="45,57483" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Fill.BackColor="-16777201" HAlign="haCenter" ParentFont="False" Text="Movimento de Estoque do Produto"/>
+      <TfrxMemoView Name="mmoFiltros" Align="baCenter" AllowVectorExport="True" Left="311,811225" Top="25,01577" Width="423,30736" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="[qryRel.&#34;PEVI_PRODUTO&#34;] - [qryRel.&#34;PRD_DESCRICAO&#34;]">
+        <Formats>
+          <item/>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo42" AllowVectorExport="True" Left="8,33859" Top="16,89765" Width="139,84261" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="[CNPJ]"/>
+      <TfrxMemoView Name="Memo43" AllowVectorExport="True" Left="5,55906" Top="0" Width="139,84261" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="[RazaoSocial]"/>
+    </TfrxReportTitle>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="18,89765" Left="0" Top="86,92919" Width="1046,92981">
+      <TfrxMemoView Name="Memo18" AllowVectorExport="True" Left="0" Top="0" Width="1046,92913386" Height="18,89765" DataSetName="qryRelF" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="15" ParentFont="False" VAlign="vaCenter" Text=""/>
+      <TfrxMemoView Name="Memo2" AllowVectorExport="True" Left="0" Top="0" Width="64,25201" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Código"/>
+      <TfrxMemoView Name="Memo8" AllowVectorExport="True" Left="71,37013" Top="0" Width="113,3859" Height="18,89765" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Operação"/>
+      <TfrxMemoView Name="Memo7" AllowVectorExport="True" Left="816,78015" Top="0" Width="151,1812" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Situação"/>
+      <TfrxMemoView Name="Memo4" AllowVectorExport="True" Left="652,73284" Top="0" Width="75,5906" Height="18,89765" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Valor Total"/>
+      <TfrxMemoView Name="Memo6" AllowVectorExport="True" Left="188,59864" Top="0" Width="222,99227" Height="18,89765" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Cliente"/>
+      <TfrxMemoView Name="Memo39" AllowVectorExport="True" Left="533,5436" Top="0" Width="117,16543" Height="18,89765" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Data hora da geração"/>
+      <TfrxMemoView Name="Memo9" AllowVectorExport="True" Left="972" Top="0" Width="71,81107" Height="18,89765" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Data Entrega"/>
+      <TfrxMemoView Name="Memo11" AllowVectorExport="True" Left="735" Top="0" Width="75,5906" Height="18,89765" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Qtde Vendida"/>
+    </TfrxPageHeader>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="15,11812" Left="0" Top="249,44898" Width="1046,92981">
+      <TfrxMemoView Name="Date" AllowVectorExport="True" Left="0" Top="0" Width="79,37013" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[Date]"/>
+      <TfrxMemoView Name="Time" AllowVectorExport="True" Left="83,14966" Top="0" Width="79,37013" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[Time]"/>
+      <TfrxSysMemoView Name="SysMemo1" AllowVectorExport="True" Left="944,8825" Top="0" Width="98,26778" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[PAGE#] de [TOTALPAGES#]"/>
+    </TfrxPageFooter>
+    <TfrxMasterData Name="MasterData2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="8" Height="22,67718" Left="0" Top="166,29932" Width="1046,92981" ColumnWidth="0" ColumnGap="0" DataSet="qryRel" DataSetName="qryRel" RowCount="0">
+      <TfrxMemoView Name="FDQuery1PES_ID" Align="baLeft" AllowVectorExport="True" ShiftMode="smWhenOverlapped" Left="0" Top="4,2047" Width="64,25201" Height="15,11812" StretchMode="smMaxHeight" DataField="PEV_ID" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[qryRel.&#34;PEV_ID&#34;]"/>
+      <TfrxMemoView Name="FDQuery1PES_RSOCIAL_NOME" AllowVectorExport="True" ShiftMode="smWhenOverlapped" Left="71,37013" Top="4,2047" Width="113,3859" Height="15,11812" StretchMode="smMaxHeight" DataField="PEV_STATUS" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[qryRel.&#34;PEV_STATUS&#34;]"/>
+      <TfrxMemoView Name="qryRelQUANTIDADE_VENDIDADE_UN_PRODUTO" AllowVectorExport="True" ShiftMode="smWhenOverlapped" Left="188,59864" Top="4,2047" Width="343,74026" Height="15,11812" StretchMode="smActualHeight" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[qryRel.&#34;PEV_CLIENTE&#34;] - [qryRel.&#34;PES_RSOCIAL_NOME&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="qryRelPEVI_PRECO_UNIDADE_PRODUTO" AllowVectorExport="True" ShiftMode="smWhenOverlapped" Left="652,73284" Top="4,2047" Width="75,5906" Height="15,11812" StretchMode="smMaxHeight" DataField="PEV_VALOR_TOTAL" DataSet="qryRel" DataSetName="qryRel" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[qryRel.&#34;PEV_VALOR_TOTAL&#34;]"/>
+      <TfrxMemoView Name="qryRelPEVI_ITEM_TOTAL" AllowVectorExport="True" ShiftMode="smWhenOverlapped" Left="816,78015" Top="4,2047" Width="154,96073" Height="15,11812" StretchMode="smMaxHeight" DataField="PEV_FATURADO" DataSet="qryRel" DataSetName="qryRel" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[qryRel.&#34;PEV_FATURADO&#34;]"/>
+      <TfrxMemoView Name="Memo49" AllowVectorExport="True" ShiftMode="smWhenOverlapped" Left="533,5436" Top="4,2047" Width="117,16543" Height="15,11812" StretchMode="smMaxHeight" DataField="PEV_DT_LANCAMENTO" DataSet="qryRel" DataSetName="qryRel" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[qryRel.&#34;PEV_DT_LANCAMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo10" AllowVectorExport="True" ShiftMode="smWhenOverlapped" Left="972" Top="4,2047" Width="71,81107" Height="15,11812" StretchMode="smMaxHeight" DataField="PEV_DT_ENTREGA" DataSet="qryRel" DataSetName="qryRel" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[qryRel.&#34;PEV_DT_ENTREGA&#34;]"/>
+      <TfrxMemoView Name="Memo12" AllowVectorExport="True" ShiftMode="smWhenOverlapped" Left="735" Top="4,2047" Width="75,5906" Height="15,11812" StretchMode="smMaxHeight" DataField="PEVI_QUANTIDADE" DataSet="qryRel" DataSetName="qryRel" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[qryRel.&#34;PEVI_QUANTIDADE&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

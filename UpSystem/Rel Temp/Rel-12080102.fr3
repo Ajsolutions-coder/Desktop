@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="6.5" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;Nota.Close;&#13;&#10;Nota.ParamByName('datainicial').value := edtDataInicial.date;&#13;&#10;Nota.ParamByName('datafinal').value := edtDataFinal.date;&#13;&#10;Nota.open;  &#13;&#10;end;&#13;&#10;&#13;&#10;procedure DialogPage1OnShow(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  edtDataInicial.date := now;&#13;&#10;  edtDataFinal.date := now;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure memoZebraOnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;   if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;    memoZebra.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;    memoZebra.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="Nota" DataSetName="nota"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'RELATRIOS GO UP SISTEMAS'"/>
+    <item Name="NomeFantasia" Value="'RELATRIOS GO UP SISTEMAS'"/>
+    <item Name="CNPJ" Value="'00.429.046/0001-20'"/>
+    <item Name="IE" Value="'4399184870013'"/>
+    <item Name="Endereco" Value="'AV MARIA DE LOURDES ESTEVES'"/>
+    <item Name="Numero" Value="'1220'"/>
+    <item Name="Bairro" Value="'UNIÃO'"/>
+    <item Name="CEP" Value="'36888-045'"/>
+    <item Name="Cidade" Value="'MURIAE'"/>
+    <item Name="Uf" Value="'MG'"/>
+    <item Name="Telefone" Value="'3237224070'"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'YLAGAM@YLAGAM.COM.BR'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'1'"/>
+    <item Name="NomeUsuarioLogado" Value="'MIQUEIAS'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'0'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="Nota" UserName="nota" CloseDataSource="True" FieldAliases.Text="CODIGO_PRODUTO=CODIGO_PRODUTO&#13;&#10;PRD_UN_VENDA=PRD_UN_VENDA&#13;&#10;PRD_DESCRICAO=PRD_DESCRICAO&#13;&#10;AUD_DT_LANCAMENTO=AUD_DT_LANCAMENTO&#13;&#10;PRECO_ANTIGO=PRECO_ANTIGO&#13;&#10;PRECO_NOVO=PRECO_NOVO" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="with r as&#13;&#10;(&#13;&#10;    SELECT&#13;&#10;        'MANUAL' AS TIPO,&#13;&#10;        A.aud_dt_lancamento,&#13;&#10;        A.aud_dt_acao AS DATA_ALTERACAO,&#13;&#10;        COALESCE(A.AUD_ID_REGISTRO, '') AS CODIGO_PRODUTO,&#13;&#10;        COALESCE(P.PRD_DESCRICAO, '') AS PRD_DESCRICAO,&#13;&#10;        COALESCE(P.PRD_UN_VENDA, '') AS PRD_UN_VENDA,&#13;&#10;         AI.AUDI_VALOR_ANTIGO PRECO_ANTIGO,&#13;&#10;         AI.AUDI_VALOR_NOVO AS PRECO_NOVO&#13;&#10;    FROM TB_AUDITORIA A&#13;&#10;    INNER JOIN TB_AUDITORIA_ITEM AI ON A.AUD_TABELA = AI.AUDI_TABELA&#13;&#10;    AND A.AUD_ID_REGISTRO = AI.AUDI_ID_REGISTRO AND A.AUD_SEQUENCIA = AI.AUDI_AUDITORIA&#13;&#10;    INNER JOIN TB_PRODUTO P ON P.PRD_ID = A.AUD_ID_REGISTRO&#13;&#10;    WHERE A.AUD_ACAO = 'A' AND AI.AUDI_CAMPO = 'PRD_PRECO_VENDA' AND A.aud_tabela = 'TB_PRODUTO'&#13;&#10;    AND A.AUD_DT_ACAO BETWEEN :DATAINICIAL AND :DATAFINAL&#13;&#10;    AND AI.AUDI_VALOR_ANTIGO &#60;&#62; AI.AUDI_VALOR_NOVO&#13;&#10;    &#13;&#10;    union all&#13;&#10;&#13;&#10;    SELECT 'MANUAL' AS TIPO,&#13;&#10;    a.aud_dt_lancamento ,&#13;&#10;    A.AUD_DT_ACAO AS DATA_ALTERACAO,&#13;&#10;    COALESCE(A.AUD_ID_REGISTRO, '') AS CODIGO_PRODUTO,&#13;&#10;    COALESCE(PD.PRD_DESCRICAO, '') AS PRD_DESCRICAO,&#13;&#10;    COALESCE(PU.PRDU_UNIDADE, '') AS PRDU_UNIDADE,&#13;&#10;    AI.AUDI_VALOR_ANTIGO PRECO_ANTIGO,&#13;&#10;    AI.AUDI_VALOR_NOVO AS PRECO_NOVO&#13;&#10;    &#13;&#10;    FROM TB_AUDITORIA A&#13;&#10;    &#13;&#10;    inner JOIN TB_AUDITORIA_ITEM AI ON A.AUD_TABELA = AI.AUDI_TABELA&#13;&#10;    AND A.AUD_ID_REGISTRO = AI.AUDI_ID_REGISTRO AND A.AUD_SEQUENCIA = AI.AUDI_AUDITORIA&#13;&#10;    &#13;&#10;    inner JOIN TB_PRODUTO_UNIDADE PU ON PU.PRDU_PRODUTO = A.AUD_ID_REGISTRO&#13;&#10;    inner JOIN TB_PRODUTO PD ON PD.PRD_ID =PU.PRDU_PRODUTO&#13;&#10;    &#13;&#10;    &#13;&#10;    WHERE A.AUD_ACAO = 'A' AND AI.AUDI_CAMPO = 'PRDU_PRECO_VENDA' AND A.aud_tabela = 'TB_PRODUTO'&#13;&#10;    AND A.AUD_DT_ACAO BETWEEN :DATAINICIAL AND :DATAFINAL&#13;&#10;    AND AI.AUDI_VALOR_ANTIGO &#60;&#62; AI.AUDI_VALOR_NOVO&#13;&#10;&#13;&#10;    UNION ALL&#13;&#10;&#13;&#10;    SELECT 'NF/PEDIDO COMPRA' AS TIPO ,&#13;&#10;    CAST(C.PRDC_dt_MOVIMENTO AS TIMESTAMP) PRDC_DT_LANCAMENTO,&#13;&#10;    C.PRDC_DT_MOVIMENTO,&#13;&#10;    C.PRDC_PRODUTO,&#13;&#10;    P.PRD_DESCRICAO,&#13;&#10;    P.PRD_UN_VENDA,&#13;&#10;    C.PRDC_PRECO_VENDA,&#13;&#10;    C.PRDC_PRECO_VENDA_NOVO&#13;&#10;    &#13;&#10;    FROM TB_PRODUTO_CUSTO C&#13;&#10;    &#13;&#10;    INNER JOIN TB_PRODUTO P ON P.PRD_EMPRESA = C.PRDC_EMPRESA AND P.PRD_ID = C.PRDC_PRODUTO&#13;&#10;    &#13;&#10;    &#13;&#10;    WHERE C.PRDC_DT_MOVIMENTO BETWEEN :DATAINICIAL AND :DATAFINAL&#13;&#10;    AND C.PRDC_PRECO_VENDA &#60;&#62; C.PRDC_PRECO_VENDA_NOVO&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;)&#13;&#10;&#13;&#10;select distinct&#13;&#10;        r.CODIGO_PRODUTO,&#13;&#10;        r.PRD_UN_VENDA,&#13;&#10;        PRD_DESCRICAO,&#13;&#10;        nth_value(r.aud_dt_lancamento, 1) over (PARTITION BY r.CODIGO_PRODUTO, PRD_UN_VENDA order by r.aud_dt_lancamento desc) as aud_dt_lancamento,&#13;&#10;        nth_value(r.PRECO_ANTIGO, 1) over (PARTITION BY r.CODIGO_PRODUTO, PRD_UN_VENDA order by r.aud_dt_lancamento desc) as PRECO_ANTIGO,&#13;&#10;        nth_value(r.PRECO_NOVO, 1) over (PARTITION BY r.CODIGO_PRODUTO, PRD_UN_VENDA order by r.aud_dt_lancamento desc) AS PRECO_NOVO&#13;&#10;&#13;&#10;        from r&#13;&#10;order by r.CODIGO_PRODUTO, r.PRD_UN_VENDA, aud_dt_lancamento desc                                           " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="204" Top="168">
+      <Parameters>
+        <item Name="DATAINICIAL" DataType="ftDate"/>
+        <item Name="DATAFINAL" DataType="ftDate"/>
+        <item Name="DATAINICIAL" DataType="ftDate"/>
+        <item Name="DATAFINAL" DataType="ftDate"/>
+        <item Name="DATAINICIAL" DataType="ftDate"/>
+        <item Name="DATAFINAL" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+  </TfrxDataPage>
+  <TfrxDialogPage Name="DialogPage1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" DoubleBuffered="False" Height="197" ClientHeight="158" Left="577" Top="150" Width="342" Scaled="True" ClientWidth="326" OnShow="DialogPage1OnShow">
+    <TfrxBevelControl Name="Bevel2" Left="0" Top="0" Width="330" Height="158" ShowHint="True"/>
+    <TfrxLabelControl Name="Label1" Left="4" Top="4" Width="307" Height="33" Font.Charset="1" Font.Color="0" Font.Height="-24" Font.Name="Tahoma" Font.Style="1" ParentFont="False" ShowHint="True" Alignment="taCenter" AutoSize="False" Caption="Último Preço Alterado" Color="-16777201" OnClick="Label1OnClick"/>
+    <TfrxBevelControl Name="Bevel1" Left="4" Top="44" Width="376" Height="4" ShowHint="True"/>
+    <TfrxButtonControl Name="Ok" Left="192" Top="124" Width="115" Height="25" ShowHint="True" Caption="Ok" ModalResult="1" OnClick="OkOnClick"/>
+    <TfrxLabelControl Name="Label3" Left="44" Top="52" Width="68" Height="16" ShowHint="True" Caption="Data Inicial:" Color="-16777201" OnClick="Label3OnClick"/>
+    <TfrxLabelControl Name="Label4" Left="44" Top="84" Width="63" Height="16" ShowHint="True" Caption="Data Final:" Color="-16777201" OnClick="Label3OnClick"/>
+    <TfrxDateEditControl Name="edtDataInicial" Left="116" Top="48" Width="129" Height="21" ShowHint="True" Color="-16777211" Date="43501" Time="0,834236180598964" WeekNumbers="False"/>
+    <TfrxDateEditControl Name="edtDataFinal" Left="116" Top="80" Width="129" Height="21" ShowHint="True" Color="-16777211" Date="43501" Time="0,834236180598964" WeekNumbers="False"/>
+  </TfrxDialogPage>
+  <TfrxReportPage Name="Page1" PaperWidth="210" PaperHeight="297" PaperSize="256" LeftMargin="5" RightMargin="5" TopMargin="7" BottomMargin="7" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="8" Height="68,03154" Left="0" Top="18,89765" Width="755,906" Child="Child1">
+      <TfrxMemoView Name="Memo19" AllowVectorExport="True" Left="0" Top="23,89765" Width="1079,81125795" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Relatório Último Preço de Venda Alterado no Período"/>
+      <TfrxMemoView Name="RazaoSocial" AllowVectorExport="True" Left="1" Top="11,33859" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[RazaoSocial]"/>
+      <TfrxMemoView Name="CNPJ" AllowVectorExport="True" Left="1" Top="0" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[CNPJ]"/>
+      <TfrxMemoView Name="Memo36" AllowVectorExport="True" Left="1" Top="45,91342" Width="1079,81125795" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Período: [edtDataInicial.date] e [edtDataFinal.date]">
+        <Formats>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo4" AllowVectorExport="True" Left="511,58287" Top="3" Width="105,82684" Height="15,11812" DisplayFormat.FormatStr="dd/mm/yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Data: [(&#60;Date&#62;)]"/>
+      <TfrxMemoView Name="Memo24" AllowVectorExport="True" Left="628,40198" Top="3" Width="83,14966" Height="15,11812" DisplayFormat.FormatStr="hh:mm:ss" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Hora: [(&#60;Time&#62;)]"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Height="18,11811268" Left="0" ParentFont="False" Top="238,11039" Width="755,906" OnAfterPrint="MasterData1OnAfterPrint" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="Nota" DataSetName="nota" RowCount="0" Stretched="True">
+      <TfrxMemoView Name="memoZebra" Align="baClient" AllowVectorExport="True" Left="0" Top="0" Width="755,906" Height="18,11811268" OnBeforePrint="memoZebraOnBeforePrint" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="3" Frame.Width="0,5" HAlign="haRight" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo54" Align="baClient" AllowVectorExport="True" Left="0" Top="0" Width="755,906" Height="18,11811268" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Frame.Width="0,5" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo131" AllowVectorExport="True" Left="0" Top="0" Width="83,14966" Height="18,89764268" StretchMode="smMaxHeight" DataSet="Nota" DataSetName="nota" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="3" Frame.Width="0,5" HAlign="haCenter" ParentFont="False" Text="[nota.&#34;CODIGO_PRODUTO&#34;]"/>
+      <TfrxMemoView Name="Memo132" AllowVectorExport="True" Left="83,06308" Top="0" Width="313,70080937" Height="18,89764268" OnBeforePrint="Memo132OnBeforePrint" StretchMode="smMaxHeight" DataField="PRD_DESCRICAO" DataSet="Nota" DataSetName="nota" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="3" Frame.Width="0,5" HAlign="haBlock" ParentFont="False" Text="[nota.&#34;PRD_DESCRICAO&#34;]">
+        <Formats>
+          <item/>
+          <item FormatStr="%2.2f" Kind="fkNumeric"/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo136" AllowVectorExport="True" Left="450,14173228" Top="0" Width="150,4252774" Height="18,89764268" StretchMode="smMaxHeight" DataSet="Nota" DataSetName="nota" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="3" Frame.Width="0,5" HAlign="haRight" ParentFont="False" WordWrap="False" Text="[nota.&#34;PRECO_ANTIGO&#34;]"/>
+      <TfrxMemoView Name="Memo138" AllowVectorExport="True" Left="601,21256913" Top="0" Width="154,96065921" Height="18,89764268" StretchMode="smMaxHeight" DataField="PRECO_NOVO" DataSet="Nota" DataSetName="nota" DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="3" Frame.Width="0,5" HAlign="haRight" ParentFont="False" WordWrap="False" Text="[nota.&#34;PRECO_NOVO&#34;]"/>
+      <TfrxMemoView Name="Memo2" AllowVectorExport="True" Left="397,14966" Top="0" Width="52,91342" Height="18,89764268" StretchMode="smMaxHeight" DataSet="Nota" DataSetName="nota" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="3" Frame.Width="0,5" HAlign="haCenter" ParentFont="False" Text="[nota.&#34;PRD_UN_VENDA&#34;]"/>
+    </TfrxMasterData>
+    <TfrxHeader Name="Header2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="15" Height="37,7952878" Left="0" Top="177,63791" Width="755,906" OnBeforePrint="Header2OnBeforePrint">
+      <TfrxMemoView Name="Memo116" AllowVectorExport="True" Left="0" Top="15,11812" Width="83,14966" Height="22,67716291" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Frame.Width="0,5" GapY="2" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="CÓDIGO"/>
+      <TfrxMemoView Name="Memo117" AllowVectorExport="True" Left="83,06308" Top="15,11812" Width="313,70080937" Height="22,67716291" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Frame.Width="0,5" GapY="2" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="DESCRIÇÃO DO PRODUTO"/>
+      <TfrxMemoView Name="Memo121" AllowVectorExport="True" Left="450,14173228" Top="15,11812" Width="150,4252774" Height="22,67716291" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Frame.Width="0,5" GapY="2" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Preço Anterior"/>
+      <TfrxMemoView Name="Memo123" AllowVectorExport="True" Left="601,21256913" Top="15,11812" Width="154,96073" Height="22,67716291" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Frame.Width="0,5" GapY="2" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Preço Novo"/>
+      <TfrxMemoView Name="Memo1" AllowVectorExport="True" Left="397,14966" Top="15,11812" Width="52,91342" Height="22,67716291" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Frame.Width="0,5" GapY="2" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="UND."/>
+    </TfrxHeader>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="20,78740646" Left="0" Top="317,48052" Width="755,906">
+      <TfrxSysMemoView Name="SysMemo1" AllowVectorExport="True" Left="653,85869" Top="1,77953" Width="98,26778" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[PAGE#] de [TOTALPAGES#]"/>
+    </TfrxPageFooter>
+    <TfrxChild Name="Child1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="7,55906" Left="0" Top="109,60637" Width="755,906" ToNRows="0" ToNRowsMode="rmCount"/>
+  </TfrxReportPage>
+</TfrxReport>

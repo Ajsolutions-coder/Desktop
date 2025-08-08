@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Tag="1" Version="2022.1.3" DotMatrixReport="False" IniFile="C:\UpRepository\CodigoUp\UpDistribuidora\Bin\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="MP-2500 TH" PrintOptions.PrintMode="pmSplit" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="45061,6221284259" ScriptLanguage="PascalScript" ScriptText.Text="procedure OkOnKeyUp(Sender: TfrxComponent; var Key: Word; Shift: Integer);&#13;&#10;begin&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end." OnReportPrint="frxReportOnReportPrint">
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'VARGAS COMERCIO DE PECAS LTDA'"/>
+    <item Name="NomeFantasia" Value="'VARGAS COMERCIO'"/>
+    <item Name="CNPJ" Value="'42.442.353/0001-91'"/>
+    <item Name="IE" Value="'00407729900-26'"/>
+    <item Name="Endereco" Value="'R ANTONIO AFONSO DE SOUZA (LOT. MORADA NOVA)'"/>
+    <item Name="Numero" Value="'260'"/>
+    <item Name="Bairro" Value="'SANTO ANTONIO'"/>
+    <item Name="CEP" Value="'36881-151'"/>
+    <item Name="Cidade" Value="'MURIAE'"/>
+    <item Name="Uf" Value="'MG'"/>
+    <item Name="Telefone" Value="'3299848352'"/>
+    <item Name="Celular" Value="''"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'VARGAS.REPRESENTACOES@OUTLOOK.COM'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'1'"/>
+    <item Name="NomeUsuarioLogado" Value="'SUPORTE'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'1'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" HGuides.Text="" VGuides.Text="" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="Page1" HGuides.Text="" VGuides.Text="" PaperWidth="80" PaperHeight="100" PaperSize="256" LeftMargin="1" RightMargin="0" TopMargin="0" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" EndlessHeight="True" MirrorMode="0">
+    <TfrxReportTitle Name="ReportTitle2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="317,48052" Left="0" Top="18,89765" Width="298,58287">
+      <TfrxMemoView Name="Memo2" Align="baWidth" AllowVectorExport="True" Left="0" Top="3,77953" Width="298,58287" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" HAlign="haCenter" ParentFont="False" Text="Via do estabelecimento"/>
+      <TfrxMemoView Name="via1" IndexTag="1" Align="baWidth" AllowVectorExport="True" Left="0" Top="22,67718" Width="298,58287" Height="22,67718" CanShrink="True" StretchMode="smMaxHeight" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[via1]"/>
+    </TfrxReportTitle>
+  </TfrxReportPage>
+  <TfrxReportPage Name="Page2" HGuides.Text="" VGuides.Text="" PaperWidth="80" PaperHeight="100" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="0" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" EndlessHeight="True" MirrorMode="0">
+    <TfrxReportTitle Name="ReportTitle1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="355,27582" Left="0" Top="18,89765" Width="302,3624">
+      <TfrxMemoView Name="Memo1" Align="baWidth" AllowVectorExport="True" Left="302,3624" Top="3,77953" Width="0" Height="41,57483" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text="Via do cliente"/>
+      <TfrxMemoView Name="Memo3" IndexTag="1" Align="baWidth" AllowVectorExport="True" Left="0" Top="22,67718" Width="302,3624" Height="22,67718" CanShrink="True" StretchMode="smMaxHeight" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[via2]"/>
+      <TfrxMemoView Name="Memo4" Align="baWidth" AllowVectorExport="True" Left="0" Top="0" Width="302,3624" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" HAlign="haCenter" ParentFont="False" Text="Via do Cliente"/>
+    </TfrxReportTitle>
+  </TfrxReportPage>
+</TfrxReport>

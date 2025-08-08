@@ -1,0 +1,1215 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{20684FD5-9111-418F-8200-E2521DE8A9E9}</ProjectGuid>
+        <ProjectVersion>18.1</ProjectVersion>
+        <FrameworkType>VCL</FrameworkType>
+        <MainSource>Configura.dpr</MainSource>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <TargetedPlatforms>1</TargetedPlatforms>
+        <AppType>Application</AppType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Base)'=='true') or '$(Base_Win32)'!=''">
+        <Base_Win32>true</Base_Win32>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win64' and '$(Base)'=='true') or '$(Base_Win64)'!=''">
+        <Base_Win64>true</Base_Win64>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Cfg_1)'=='true') or '$(Cfg_1_Win32)'!=''">
+        <Cfg_1_Win32>true</Cfg_1_Win32>
+        <CfgParent>Cfg_1</CfgParent>
+        <Cfg_1>true</Cfg_1>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_2)'!=''">
+        <Cfg_2>true</Cfg_2>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <SanitizedProjectName>Configura</SanitizedProjectName>
+        <Icon_MainIcon>$(BDS)\bin\delphi_PROJECTICON.ico</Icon_MainIcon>
+        <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;$(DCC_Namespace)</DCC_Namespace>
+        <DCC_DcuOutput>.\$(Platform)\$(Config)</DCC_DcuOutput>
+        <DCC_ExeOutput>.\$(Platform)\$(Config)</DCC_ExeOutput>
+        <DCC_E>false</DCC_E>
+        <DCC_N>false</DCC_N>
+        <DCC_S>false</DCC_S>
+        <DCC_F>false</DCC_F>
+        <DCC_K>false</DCC_K>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win32)'!=''">
+        <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
+        <VerInfo_Keys>CompanyName=;FileDescription=;FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductName=;ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+        <VerInfo_Locale>1033</VerInfo_Locale>
+        <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
+        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
+        <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
+        <DCC_UsePackage>cxTreeListRS19;JvGlobus;lmdrtl;JvMM;JvManagedThreads;dxSkinLiquidSkyRS19;cxBarEditItemRS19;frxDBX19;FireDACPgDriver;dxWizardControlRS19;frxBDE19;JvCrypt;dxPScxCommonRS19;dxThemeRS19;frx19;cxGridRS19;fsADO19;dxPScxExtCommonRS19;DBXInterBaseDriver;DataSnapServer;DataSnapCommon;frxADO19;JvNet;cxSchedulerRS19;JvDotNetCtrls;DbxCommonDriver;vclimg;dbxcds;dxFlowChartRS19;DatasnapConnectorsFreePascal;JvXPCtrls;dxSkinSpringTimeRS19;dxdbtrRS19;vcldb;dxSkinsdxDLPainterRS19;dxDockingRS19;dxdborRS19;cxSpreadSheetRS19;dxtrmdRS19;dxSpellCheckerRS19;CustomIPTransport;dxTileControlRS19;dsnap;IndyIPServer;ACBr_MDFe;dxSkinFoggyRS19;IndyCore;dxPSCoreRS19;cxSchedulerGridRS19;dxSkinStardustRS19;CloudService;FmxTeeUI;FireDACIBDriver;dxSkinXmas2008BlueRS19;ACBr_NFe2;JvDB;JvRuntimeDesign;dxSkinValentineRS19;lmdrtrtlx;dxPScxSchedulerLnkRS19;dxSkinDarkSideRS19;JclDeveloperTools;FireDACDb2Driver;dxSkinLondonLiquidSkyRS19;frxe19;fsBDE19;dxBarExtDBItemsRS19;dxTabbedMDIRS19;frxDB19;dxSkinOffice2013WhiteRS19;dxSkinSharpRS19;bindcompfmx;dxSkinBlueprintRS19;ACBr_PAF;dxSkinOffice2007PinkRS19;vcldbx;cxExportRS19;FireDACODBCDriver;dxSkinCoffeeRS19;dbrtl;FireDACCommon;bindcomp;inetdb;JvPluginSystem;dxSkinBlueRS19;dxServerModeRS19;DBXOdbcDriver;JvCmp;vclFireDAC;dxSkinMoneyTwinsRS19;JvTimeFramework;xmlrtl;dxSkiniMaginaryRS19;ibxpress;cxPivotGridChartRS19;dxSkinOffice2007GreenRS19;FireDACCommonDriver;bindengine;vclactnband;soaprtl;FMXTee;ACBrComum;synapse;bindcompvcl;dxRibbonRS19;dxADOServerModeRS19;Jcl;vclie;fsDB19;dxPSdxLCLnkRS19;ACBr_TEFD;dxSkinOffice2010BlackRS19;dxSkinBlackRS19;dxSkinSevenClassicRS19;FireDACMSSQLDriver;DBXInformixDriver;Intraweb;dsnapcon;DBXFirebirdDriver;PCN2;inet;dxSkinsdxNavBarPainterRS19;dxSkinscxSchedulerPainterRS19;dxPSdxFCLnkRS19;JvPascalInterpreter;FireDACMySQLDriver;vclx;dxPSPrVwRibbonRS19;DBXSybaseASADriver;RESTComponents;dxSkinLilianRS19;dxSkinscxPCPainterRS19;DelPrintDXE5;dbexpress;JvBDE;IndyIPClient;dxSkinSharpPlusRS19;dxPScxSSLnkRS19;dxPScxPivotGridLnkRS19;FireDACSqliteDriver;DBXSqliteDriver;ACBrDiversos;ACBrTCP;dxSkinOffice2007BlueRS19;cxDataRS19;cxLibraryRS19;fmx;dxPSdxDBTVLnkRS19;JvDlgs;IndySystem;TeeDB;dxPsPrVwAdvRS19;dxSkinHighContrastRS19;vclib;inetdbbde;DataSnapClient;DataSnapProviderClient;DBXSybaseASEDriver;dxSkinOffice2010SilverRS19;dxmdsRS19;dxSkinsdxBarPainterRS19;frxIBX19;MetropolisUILiveTile;dxPSdxOCLnkRS19;vcldsnap;fmxFireDAC;DBXDb2Driver;dxSkinDevExpressDarkStyleRS19;DBXOracleDriver;dxBarDBNavRS19;JvCore;vclribbon;ACBr_SPED;dxSkinVS2010RS19;dxSkinSilverRS19;fmxase;vcl;dxPSdxDBOCLnkRS19;IndyIPCommon;DBXMSSQLDriver;CodeSiteExpressPkg;dxBarRS19;ACBr_Boleto;cxTreeListdxBarPopupMenuRS19;fsIBX19;FireDACDBXDriver;ACBr_Sintegra;JvAppFrm;dxFireDACServerModeRS19;inetdbxpress;ACBr_NFSe;cxEditorsRS19;dxSkinMcSkinRS19;ACBr_LFD;JvDocking;adortl;dxSkinOffice2007SilverRS19;JvWizards;lmdrtcore;FireDACASADriver;dxSkinSevenRS19;JvHMI;dxDBXServerModeRS19;ACBrOpenSSL;dxLayoutControlRS19;dxSkinWhiteprintRS19;fs19;JvBands;cxPageControlRS19;ACBrCapicom;ACBr_BoletoFC_FR;rtl;ACBrSerial;DbxClientDriver;dcldxSkinsCoreRS19;dxPScxGridLnkRS19;Tee;JclContainers;cxVerticalGridRS19;ACBr_CTe;cxPageControldxBarPopupMenuRS19;JvSystem;svnui;dxSkinsdxRibbonPainterRS19;dxSkinSummer2008RS19;JvControls;dxSkinTheAsphaltWorldRS19;dxComnRS19;IndyProtocols;DBXMySQLDriver;cxPivotGridRS19;dxPSLnksRS19;bindcompdbx;TeeUI;JvJans;JvPrintPreview;JvPageComps;dxSkinDarkRoomRS19;JvStdCtrls;JvCustom;dxSkinPumpkinRS19;dxBarExtItemsRS19;FireDACADSDriver;vcltouch;dxNavBarRS19;ACBrNFSeDanfseFRpkg;fsTee19;VclSmp;FireDAC;VCLRESTComponents;dxGDIPlusRS19;frxTee19;DataSnapConnectors;FireDACDataSnapDriver;dxCoreRS19;dxPScxVGridLnkRS19;ACBrNFeDanfeFRpkg;dxPScxTLLnkRS19;dxSkinsCoreRS19;fmxobj;dxSkinGlassOceansRS19;JclVcl;frxcs19;dxPScxPCProdRS19;svn;dxSkinOffice2010BlueRS19;FireDACOracleDriver;fmxdae;dxorgcRS19;bdertl;ACBrCTeDacteFRpkg;dxSkinOffice2007BlackRS19;FireDACMSAccDriver;dxSkinDevExpressStyleRS19;DataSnapIndy10ServerTransport;dxSkinCaramelRS19;$(DCC_UsePackage)</DCC_UsePackage>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base_Win64)'!=''">
+        <DCC_UsePackage>cxTreeListRS19;lmdrtl;dxSkinLiquidSkyRS19;cxBarEditItemRS19;FireDACPgDriver;dxWizardControlRS19;dxPScxCommonRS19;dxThemeRS19;cxGridRS19;dxPScxExtCommonRS19;DBXInterBaseDriver;DataSnapServer;DataSnapCommon;cxSchedulerRS19;DbxCommonDriver;vclimg;dbxcds;dxFlowChartRS19;DatasnapConnectorsFreePascal;dxSkinSpringTimeRS19;dxdbtrRS19;vcldb;dxSkinsdxDLPainterRS19;dxDockingRS19;dxdborRS19;cxSpreadSheetRS19;dxtrmdRS19;dxSpellCheckerRS19;CustomIPTransport;dxTileControlRS19;dsnap;IndyIPServer;dxSkinFoggyRS19;IndyCore;dxPSCoreRS19;cxSchedulerGridRS19;dxSkinStardustRS19;CloudService;FmxTeeUI;FireDACIBDriver;dxSkinXmas2008BlueRS19;dxSkinValentineRS19;lmdrtrtlx;dxPScxSchedulerLnkRS19;dxSkinDarkSideRS19;FireDACDb2Driver;dxSkinLondonLiquidSkyRS19;dxBarExtDBItemsRS19;dxTabbedMDIRS19;dxSkinOffice2013WhiteRS19;dxSkinSharpRS19;bindcompfmx;dxSkinBlueprintRS19;dxSkinOffice2007PinkRS19;cxExportRS19;FireDACODBCDriver;dxSkinCoffeeRS19;dbrtl;FireDACCommon;bindcomp;inetdb;dxSkinBlueRS19;dxServerModeRS19;DBXOdbcDriver;vclFireDAC;dxSkinMoneyTwinsRS19;xmlrtl;dxSkiniMaginaryRS19;ibxpress;cxPivotGridChartRS19;dxSkinOffice2007GreenRS19;FireDACCommonDriver;bindengine;vclactnband;soaprtl;FMXTee;bindcompvcl;dxRibbonRS19;dxADOServerModeRS19;vclie;dxPSdxLCLnkRS19;dxSkinOffice2010BlackRS19;dxSkinBlackRS19;dxSkinSevenClassicRS19;FireDACMSSQLDriver;DBXInformixDriver;Intraweb;dsnapcon;DBXFirebirdDriver;inet;dxSkinsdxNavBarPainterRS19;dxSkinscxSchedulerPainterRS19;dxPSdxFCLnkRS19;FireDACMySQLDriver;vclx;dxPSPrVwRibbonRS19;DBXSybaseASADriver;RESTComponents;dxSkinLilianRS19;dxSkinscxPCPainterRS19;dbexpress;IndyIPClient;dxSkinSharpPlusRS19;dxPScxSSLnkRS19;dxPScxPivotGridLnkRS19;FireDACSqliteDriver;DBXSqliteDriver;dxSkinOffice2007BlueRS19;cxDataRS19;cxLibraryRS19;fmx;dxPSdxDBTVLnkRS19;IndySystem;TeeDB;dxPsPrVwAdvRS19;dxSkinHighContrastRS19;vclib;DataSnapClient;DataSnapProviderClient;DBXSybaseASEDriver;dxSkinOffice2010SilverRS19;dxmdsRS19;dxSkinsdxBarPainterRS19;MetropolisUILiveTile;dxPSdxOCLnkRS19;vcldsnap;fmxFireDAC;DBXDb2Driver;dxSkinDevExpressDarkStyleRS19;DBXOracleDriver;dxBarDBNavRS19;vclribbon;dxSkinVS2010RS19;dxSkinSilverRS19;fmxase;vcl;dxPSdxDBOCLnkRS19;IndyIPCommon;DBXMSSQLDriver;dxBarRS19;cxTreeListdxBarPopupMenuRS19;FireDACDBXDriver;dxFireDACServerModeRS19;inetdbxpress;cxEditorsRS19;dxSkinMcSkinRS19;adortl;dxSkinOffice2007SilverRS19;lmdrtcore;FireDACASADriver;dxSkinSevenRS19;dxDBXServerModeRS19;dxLayoutControlRS19;dxSkinWhiteprintRS19;cxPageControlRS19;rtl;DbxClientDriver;dcldxSkinsCoreRS19;dxPScxGridLnkRS19;Tee;cxVerticalGridRS19;cxPageControldxBarPopupMenuRS19;dxSkinsdxRibbonPainterRS19;dxSkinSummer2008RS19;dxSkinTheAsphaltWorldRS19;dxComnRS19;IndyProtocols;DBXMySQLDriver;cxPivotGridRS19;dxPSLnksRS19;bindcompdbx;TeeUI;dxSkinDarkRoomRS19;dxSkinPumpkinRS19;dxBarExtItemsRS19;FireDACADSDriver;vcltouch;dxNavBarRS19;VclSmp;FireDAC;VCLRESTComponents;dxGDIPlusRS19;DataSnapConnectors;FireDACDataSnapDriver;dxCoreRS19;dxPScxVGridLnkRS19;dxPScxTLLnkRS19;dxSkinsCoreRS19;fmxobj;dxSkinGlassOceansRS19;dxPScxPCProdRS19;dxSkinOffice2010BlueRS19;FireDACOracleDriver;fmxdae;dxorgcRS19;dxSkinOffice2007BlackRS19;FireDACMSAccDriver;dxSkinDevExpressStyleRS19;DataSnapIndy10ServerTransport;dxSkinCaramelRS19;$(DCC_UsePackage)</DCC_UsePackage>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1)'!=''">
+        <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
+        <DCC_DebugDCUs>true</DCC_DebugDCUs>
+        <DCC_Optimize>false</DCC_Optimize>
+        <DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
+        <DCC_DebugInfoInExe>true</DCC_DebugInfoInExe>
+        <DCC_RemoteDebug>true</DCC_RemoteDebug>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
+        <VerInfo_Build>19</VerInfo_Build>
+        <VerInfo_MinorVer>1</VerInfo_MinorVer>
+        <VerInfo_AutoIncVersion>true</VerInfo_AutoIncVersion>
+        <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
+        <VerInfo_Keys>CompanyName=;FileDescription=;FileVersion=1.1.0.19;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductName=;ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+        <Icon_MainIcon>Configura_Icon.ico</Icon_MainIcon>
+        <DCC_ExeOutput>..\Bin\</DCC_ExeOutput>
+        <VerInfo_Locale>1033</VerInfo_Locale>
+        <DCC_DcuOutput>..\Dcu\</DCC_DcuOutput>
+        <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
+        <DCC_RemoteDebug>false</DCC_RemoteDebug>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2)'!=''">
+        <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+        <DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
+        <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+        <DCC_DebugInformation>0</DCC_DebugInformation>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="..\..\Global\Source\View\UCadPadrao.pas">
+            <Form>FrmCadPadrao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UMovPadrao.pas">
+            <Form>FrmMovPadrao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManPadrao.pas">
+            <Form>FrmManPadrao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\URelPadrao.pas">
+            <Form>FrmRelPadrao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMBase.pas">
+            <Form>DMBase</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="View\UPrincipal.pas">
+            <Form>frmPrincipal</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassCidade.pas"/>
+        <DCCReference Include="..\..\Global\Source\Model\UDMCidade.pas">
+            <Form>DMCidade</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UConfFormulario.pas">
+            <Form>frmConfFormulario</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Model\UDMFormulario.pas">
+            <Form>DMFormulario</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassFormulario.pas"/>
+        <DCCReference Include="View\Cad\UCadECF.pas">
+            <Form>frmCadECF</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Model\UDMECF.pas">
+            <Form>DMECF</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassRegistroUtilizado.pas"/>
+        <DCCReference Include="..\..\Global\Source\Model\UDMRegistroUtilizado.pas">
+            <Form>DMRegistroUtilizado</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="Controller\UClassECF.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassAuditoria.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMAuditoria.pas">
+            <Form>DMAuditoria</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UCadSoftHouse.pas">
+            <Form>frmCadSoftHouse</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Controller\UClassSoftHouse.pas"/>
+        <DCCReference Include="Model\UDMSoftHouse.pas">
+            <Form>DMSoftHouse</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UManSoftHouse.pas">
+            <Form>frmManSoftHouse</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UManGerarEAD.pas">
+            <Form>frmManGerarEAD</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Controller\UClassEAD.pas"/>
+        <DCCReference Include="Controller\UClassECFFormaPgto.pas"/>
+        <DCCReference Include="View\Cad\UManECFFormaPgto.pas">
+            <Form>frmManECFFormaPgto</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UManECF.pas">
+            <Form>frmManECF</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UntPesquisar.pas">
+            <Form>FrmPesquisar</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassCliente.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMCliente.pas">
+            <Form>DMCliente</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassExportarCadastro.pas"/>
+        <DCCReference Include="..\..\Global\Source\View\UManConsultaCNPJ.pas">
+            <Form>FrmManConsultaCNPJ</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManConsultaCPF.pas">
+            <Form>FrmManConsultaCPF</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassFormaPagto.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassVendedor.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassContato.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMVendedor.pas">
+            <Form>DMVendedor</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMContato.pas">
+            <Form>DMContato</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassTabelaPreco.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMTabelaPreco.pas">
+            <Form>DMTabelaPreco</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassClienteGrupo.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMClienteGrupo.pas">
+            <Form>DMClienteGrupo</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManContato.pas">
+            <Form>FrmManContato</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassFornecedor.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMFornecedor.pas">
+            <Form>DMFornecedor</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManFornecedor.pas">
+            <Form>FrmManFornecedor</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManClienteExportar.pas">
+            <Form>FrmManClienteExportar</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManClienteGrupo.pas">
+            <Form>frmManClienteGrupo</Form>
+        </DCCReference>
+        <DCCReference Include="Model\UDMPermissoesECF.pas">
+            <Form>DMPermissoesECF</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManLiberacaoSenha.pas">
+            <Form>FrmManLiberacaoSenha</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\Minas Rio\Source\Controller\UClassSenhaLiberacao.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMSenhaLiberacao.pas">
+            <Form>DMSenhaLiberacao</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassGlobal.pas"/>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassLogin.pas"/>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassUsuario.pas"/>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassUsuPerfil.pas"/>
+        <DCCReference Include="..\..\Global\Source\Model\UDMEmpresa.pas">
+            <Form>DMEmpresa</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Model\UDMUsuario.pas">
+            <Form>DMUsuario</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Model\UDMUsuPerfil.pas">
+            <Form>DMUsuarioPerfil</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassEmpresa.pas"/>
+        <DCCReference Include="..\..\Global\Source\View\ULogin.pas">
+            <Form>FrmLogin</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UCadEmpresa.pas">
+            <Form>FrmCadEmpresa</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UCadUsuario.pas">
+            <Form>FrmCadUsuario</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UCadUsuPerfil.pas">
+            <Form>FrmCadUsuPerfil</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManUsuario.pas">
+            <Form>FrmManUsuario</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManUsuPerfil.pas">
+            <Form>FrmManUsuPerfil</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManUsuPermissoes.pas">
+            <Form>FrmManUsuPermissoes</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManUsuPerfilEscolherForm.pas">
+            <Form>FrmManUsuPerfilEscolherForm</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManUsuEscolherForm.pas">
+            <Form>FrmManUsuEscolherForm</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManCliente.pas">
+            <Form>FrmManCliente</Form>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UCadPermissoesECF.pas">
+            <Form>frmCadPermissoesECF</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UManPermissoesECF.pas">
+            <Form>frmManPermissoesECF</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMFormaPagto.pas">
+            <Form>DMFormaPagto</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassPlanoContas.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMCaixa.pas">
+            <Form>DMCaixa</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMPlanoContas.pas">
+            <Form>DmPlanoContas</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManPlanoContas.pas">
+            <Form>FrmManPlanoContas</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassProdPrecoLicitacao.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMProdPrecoLigacao.pas">
+            <Form>DMProdPrecoLicitacao</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMRegiao.pas">
+            <Form>DMRegiao</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassRegiao.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManRegiao.pas">
+            <Form>frmManRegiao</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassCaixa.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassContaBancaria.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMContaBancaria.pas">
+            <Form>DMContaBancaria</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassAgencia.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMAgencia.pas">
+            <Form>DMAgencia</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassBanco.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMBanco.pas">
+            <Form>DMBanco</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMProduto.pas">
+            <Form>DMProduto</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassTipoServico.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMTipoServico.pas">
+            <Form>DMTipoServico</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassProdGrupo.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMProdGrupo.pas">
+            <Form>DMProdGrupo</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassProdMarca.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassProdCor.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassProdSubGrupo.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMProdMarca.pas">
+            <Form>DMProdMarca</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMProdSubGrupo.pas">
+            <Form>DMProdSubGrupo</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassProdLigacao.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMProdLigacao.pas">
+            <Form>DMProdLigacao</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMProdCor.pas">
+            <Form>DMProdCor</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassUnidadeMedida.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMUnidadeMedida.pas">
+            <Form>DMUnidadeMedida</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMGrade.pas">
+            <Form>DMGrade</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassGrade.pas"/>
+        <DCCReference Include="View\Cad\UFrmPesquisarProduto.pas">
+            <Form>FrmPesquisarProdutos</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdPrecoLicitacao.pas">
+            <Form>FrmManProdPrecoLicitacao</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManPecaCliente.pas">
+            <Form>FrmManPecaCliente</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassPecaCliente.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMPecaCliente.pas">
+            <Form>DMPecaCliente</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProduto.pas">
+            <Form>FrmManProduto</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassNCM.pas"/>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassNCMGrupo.pas"/>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassNCMTributoMsg.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdSubGrupo.pas">
+            <Form>FrmManProdSubGrupo</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdGrupo.pas">
+            <Form>FrmManProdGrupo</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdMarca.pas">
+            <Form>FrmManProdMarca</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Model\UDMNcm.pas">
+            <Form>DMNCM</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\Cad\UCadNCM.pas">
+            <Form>FrmCadNCM</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\Cad\UManNCM.pas">
+            <Form>FrmManNCM</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdLigacao.pas">
+            <Form>FrmManProdLigacao</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdutoChassi.pas">
+            <Form>FrmManProdutoChassi</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdCor.pas">
+            <Form>FrmManProdCor</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdutoUnidade.pas">
+            <Form>FrmManProdutoUnidade</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdutoGrade.pas">
+            <Form>FrmManProdutoGrade</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManGrade.pas">
+            <Form>FrmManGrade</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdutoComposicao.pas">
+            <Form>FrmManProdutoComposicao</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdutoPromocao.pas">
+            <Form>FrmManProdutoPromocao</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassNaturezaOperacao.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMNaturezaOperacao.pas">
+            <Form>DMNaturezaOperacao</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Model\UDMNCMGrupo.pas">
+            <Form>DMNCMGrupo</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassCEST.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMCest.pas">
+            <Form>DMCEST</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Model\UDMNCMTributoMsg.pas">
+            <Form>DMNCMTributoMsg</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\Cad\UManNCMGrupo.pas">
+            <Form>FrmManNCMGrupo</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassCFOP.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMCfop.pas">
+            <Form>DMCFOP</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassCFOPGrupo.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMCfopGrupo.pas">
+            <Form>DMCfopGrupo</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\Cad\UManNCMTributos.pas">
+            <Form>FrmManNCMTributo</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\Cad\UManNCMTributoMsg.pas">
+            <Form>FrmManNCMTributoMsg</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManCEST.pas">
+            <Form>FrmManCest</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdTabelaServ.pas">
+            <Form>FrmManProdTabelaServ</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManTipoServico.pas">
+            <Form>FrmManTipoServico</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassMovimentoConta.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMMovimentoConta.pas">
+            <Form>DMMovimentoConta</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="Model\UDMGondola.pas">
+            <Form>DMGondola</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="Controller\UClassGondola.pas"/>
+        <DCCReference Include="..\..\Global\Source\View\UConfEstacao.pas">
+            <Form>FrmConfEstacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Controller\UClassProduto.pas"/>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassPais.pas"/>
+        <DCCReference Include="..\..\Global\Source\Model\UDMPais.pas">
+            <Form>DMPais</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Mov\UManBorderoRecebimento.pas">
+            <Form>FrmManBorderoRecebimento</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMBorderoRecebimento.pas">
+            <Form>DMBorderoRecebimento</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassBorderoRecebimento.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManMovimentoContaBancaria.pas">
+            <Form>FrmManMovimentoContaBancaria</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Controller\UClassPermissoesECF.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassRecebimento.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Mov\UCadBoletoConf.pas">
+            <Form>FrmCadBoletoConf</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMBoleto.pas">
+            <Form>DMBoleto</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMRecebimento.pas">
+            <Form>DMRecebimento</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassBoleto.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Mov\UManBoletoConf.pas">
+            <Form>FrmManBoletoConf</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassChequeRecebido.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMChequeRecebido.pas">
+            <Form>DMChequeRecebido</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassMovimentoCaixa.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMMovimentoCaixa.pas">
+            <Form>DMMovimentoCaixa</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Mov\UManBorderoRecSelecionarRec.pas">
+            <Form>FrmManBorderoRecSelecionarRec</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Mov\UManChequeRecebido.pas">
+            <Form>FrmManChequeRecebido</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManBanco.pas">
+            <Form>FrmManBanco</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\Cad\UManImportarTabIBPT.pas">
+            <Form>frmManImportarTabIBPT</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\Mov\UManImpressorasSistema.pas">
+            <Form>frmManImpressorasSistema</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Model\UDMLicencas.pas">
+            <Form>DMLicencas</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassLicencas.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassLocalPreparo.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMLocalPreparo.pas">
+            <Form>DMLocalPrepraro</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManLocalPreparo.pas">
+            <Form>FrmManLocalPreparo</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UPesquisarImpressoras.pas">
+            <Form>FrmPesquisarImpressoras</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdutoComplemento.pas">
+            <Form>FrmManProdutoComplemento</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassComplemento.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMComplemento.pas">
+            <Form>DMComplemento</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManComplemento.pas">
+            <Form>FrmManComplemento</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UManECFRelGerencial.pas">
+            <Form>frmManECFRelGerencial</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Controller\UClassECFRelGerencial.pas"/>
+        <DCCReference Include="View\Cad\UManEmpresa.pas">
+            <Form>FrmManEmpresa</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UCadAliquotas.pas">
+            <Form>frmCadAliquotas</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManAlterarPrecoTabelaCliente.pas">
+            <Form>frmManAlterarPrecoTabelaCliente</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdutoSelecionar.pas">
+            <Form>FrmManProdutoSelecionar</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdutoGradeIdentificacao.pas">
+            <Form>frmManProdutoGradeIdentificacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManProdModoPreparo.pas">
+            <Form>frmManProdModoPreparo</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMProdModoPreparo.pas">
+            <Form>DMProdModoPreparo</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassProdModoPreparo.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\Model\UDMModoPreparo.pas">
+            <Form>DMModoPreparo</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\Controller\UClassModoPreparo.pas"/>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Cad\UManModoPreparo.pas">
+            <Form>frmManModoPreparo</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManUsuarioMsgSistema.pas">
+            <Form>frmManUsuarioMsgSistema</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Mov\UMovNCMUsados.pas">
+            <Form>frmMovNCMUsados</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Mov\UManAlteracaoNCM.pas">
+            <Form>frmManAlteracaoNCM</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaComercial\Source\View\Mov\UFrmManInventarioTXT.pas">
+            <Form>FrmManInventarioTXT</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassInventario.pas"/>
+        <DCCReference Include="..\..\Global\Source\Model\UDMInventario.pas">
+            <Form>DMInventario</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManInventario.pas">
+            <Form>frmManInventario</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\View\UManInventarioSelItens.pas">
+            <Form>frmManInventarioSelItens</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\ParmaDistribuidora\Source\View\Mov\UManNCMCalcMVA.pas">
+            <Form>FrmManNCMCalcMVA</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Controller\UClassEstado.pas"/>
+        <DCCReference Include="..\..\Global\Source\Model\UDMEstado.pas">
+            <Form>DMEstado</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <BuildConfiguration Include="Release">
+            <Key>Cfg_2</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Delphi.Personality>
+                <VersionInfo>
+                    <VersionInfo Name="IncludeVerInfo">False</VersionInfo>
+                    <VersionInfo Name="AutoIncBuild">False</VersionInfo>
+                    <VersionInfo Name="MajorVer">1</VersionInfo>
+                    <VersionInfo Name="MinorVer">0</VersionInfo>
+                    <VersionInfo Name="Release">0</VersionInfo>
+                    <VersionInfo Name="Build">0</VersionInfo>
+                    <VersionInfo Name="Debug">False</VersionInfo>
+                    <VersionInfo Name="PreRelease">False</VersionInfo>
+                    <VersionInfo Name="Special">False</VersionInfo>
+                    <VersionInfo Name="Private">False</VersionInfo>
+                    <VersionInfo Name="DLL">False</VersionInfo>
+                    <VersionInfo Name="Locale">1046</VersionInfo>
+                    <VersionInfo Name="CodePage">1252</VersionInfo>
+                </VersionInfo>
+                <VersionInfoKeys>
+                    <VersionInfoKeys Name="CompanyName"/>
+                    <VersionInfoKeys Name="FileDescription"/>
+                    <VersionInfoKeys Name="FileVersion">1.0.0.0</VersionInfoKeys>
+                    <VersionInfoKeys Name="InternalName"/>
+                    <VersionInfoKeys Name="LegalCopyright"/>
+                    <VersionInfoKeys Name="LegalTrademarks"/>
+                    <VersionInfoKeys Name="OriginalFilename"/>
+                    <VersionInfoKeys Name="ProductName"/>
+                    <VersionInfoKeys Name="ProductVersion">1.0.0.0</VersionInfoKeys>
+                    <VersionInfoKeys Name="Comments"/>
+                    <VersionInfoKeys Name="CFBundleName"/>
+                    <VersionInfoKeys Name="CFBundleDisplayName"/>
+                    <VersionInfoKeys Name="UIDeviceFamily"/>
+                    <VersionInfoKeys Name="CFBundleIdentifier"/>
+                    <VersionInfoKeys Name="CFBundleVersion"/>
+                    <VersionInfoKeys Name="CFBundlePackageType"/>
+                    <VersionInfoKeys Name="CFBundleSignature"/>
+                    <VersionInfoKeys Name="CFBundleAllowMixedLocalizations"/>
+                    <VersionInfoKeys Name="UISupportedInterfaceOrientations"/>
+                    <VersionInfoKeys Name="CFBundleExecutable"/>
+                    <VersionInfoKeys Name="CFBundleResourceSpecification"/>
+                    <VersionInfoKeys Name="LSRequiresIPhoneOS"/>
+                    <VersionInfoKeys Name="CFBundleInfoDictionaryVersion"/>
+                    <VersionInfoKeys Name="CFBundleDevelopmentRegion"/>
+                    <VersionInfoKeys Name="package"/>
+                    <VersionInfoKeys Name="label"/>
+                    <VersionInfoKeys Name="versionCode"/>
+                    <VersionInfoKeys Name="versionName"/>
+                    <VersionInfoKeys Name="persistent"/>
+                    <VersionInfoKeys Name="restoreAnyVersion"/>
+                    <VersionInfoKeys Name="installLocation"/>
+                    <VersionInfoKeys Name="largeHeap"/>
+                    <VersionInfoKeys Name="theme"/>
+                </VersionInfoKeys>
+                <Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\17.0\Bpl\GMLib_D_Seattle10_FMX.bpl">GoogleMaps Library v1.5.2 FMX (Copyright © Xavier Martínez - cadetill)</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dclDataSnapNativeServer230.bpl">Embarcadero DBExpress DataSnap Native Server Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dcloffice2k230.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dclofficexp230.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\17.0\Bpl\dclcxPivotGridOLAPRS23.bpl">ExpressPivotGrid OLAP by Developer Express Inc.</Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\17.0\Bpl\dclcxSchedulerTreeBrowserRS23.bpl">ExpressScheduler tree browser by Developer Express Inc.</Excluded_Packages>
+                </Excluded_Packages>
+                <Source>
+                    <Source Name="MainSource">Configura.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+            <Deployment Version="2">
+                <DeployFile LocalName="..\Bin\Configura.exe" Configuration="Debug" Class="ProjectOutput">
+                    <Platform Name="Win32">
+                        <RemoteName>Configura.exe</RemoteName>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployClass Name="DependencyModule">
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                        <Extensions>.dll;.bpl</Extensions>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\MacOS</RemoteDir>
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectOSXResource">
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\Resources</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidClassesDexFile">
+                    <Platform Name="Android">
+                        <RemoteDir>classes</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AdditionalDebugSymbols">
+                    <Platform Name="Win32">
+                        <RemoteDir>Contents\MacOS</RemoteDir>
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\MacOS</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Launch768">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon144">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xxhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidLibnativeMipsFile">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\mips</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Required="true" Name="ProjectOutput">
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\MacOS</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="DependencyFramework">
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\MacOS</RemoteDir>
+                        <Operation>1</Operation>
+                        <Extensions>.framework</Extensions>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Launch640">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Launch1024">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectiOSDeviceDebug">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>..\$(PROJECTNAME).app.dSYM\Contents\Resources\DWARF</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <RemoteDir>..\$(PROJECTNAME).app.dSYM\Contents\Resources\DWARF</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidLibnativeX86File">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\x86</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Launch320">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectiOSInfoPList">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidLibnativeArmeabiFile">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="DebugSymbols">
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\MacOS</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Launch1536">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage470">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-normal</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon96">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xhdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage640">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-large</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPhone_Launch640x1136">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectiOSEntitlements">
+                    <Platform Name="iOSDevice64">
+                        <RemoteDir>../</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <RemoteDir>../</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon72">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-hdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidGDBServer">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectOSXInfoPList">
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectOSXEntitlements">
+                    <Platform Name="OSX32">
+                        <RemoteDir>../</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="iPad_Launch2048">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashStyles">
+                    <Platform Name="Android">
+                        <RemoteDir>res\values</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage426">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-small</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidSplashImageDef">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectiOSResource">
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectAndroidManifest">
+                    <Platform Name="Android">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_DefaultAppIcon">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="File">
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\Resources\StartUp\</RemoteDir>
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="Android">
+                        <Operation>0</Operation>
+                    </Platform>
+                    <Platform Name="iOSSimulator">
+                        <Operation>0</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="AndroidServiceOutput">
+                    <Platform Name="Android">
+                        <RemoteDir>library\lib\armeabi-v7a</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Required="true" Name="DependencyPackage">
+                    <Platform Name="Win32">
+                        <Operation>0</Operation>
+                        <Extensions>.bpl</Extensions>
+                    </Platform>
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="OSX32">
+                        <RemoteDir>Contents\MacOS</RemoteDir>
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                    <Platform Name="iOSSimulator">
+                        <Operation>1</Operation>
+                        <Extensions>.dylib</Extensions>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon48">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-mdpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_SplashImage960">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-xlarge</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="Android_LauncherIcon36">
+                    <Platform Name="Android">
+                        <RemoteDir>res\drawable-ldpi</RemoteDir>
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <DeployClass Name="ProjectiOSDeviceResourceRules">
+                    <Platform Name="iOSDevice64">
+                        <Operation>1</Operation>
+                    </Platform>
+                    <Platform Name="iOSDevice32">
+                        <Operation>1</Operation>
+                    </Platform>
+                </DeployClass>
+                <ProjectRoot Platform="iOSDevice64" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="Win64" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="iOSDevice32" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="Win32" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="OSX32" Name="$(PROJECTNAME).app"/>
+                <ProjectRoot Platform="Android" Name="$(PROJECTNAME)"/>
+                <ProjectRoot Platform="iOSSimulator" Name="$(PROJECTNAME).app"/>
+            </Deployment>
+            <Platforms>
+                <Platform value="Win32">True</Platform>
+                <Platform value="Win64">False</Platform>
+            </Platforms>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+    <Import Project="$(MSBuildProjectName).deployproj" Condition="Exists('$(MSBuildProjectName).deployproj')"/>
+</Project>

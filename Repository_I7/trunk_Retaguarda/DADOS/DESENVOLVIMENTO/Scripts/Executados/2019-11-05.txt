@@ -1,0 +1,231 @@
+
+SET AUTODDL ON;
+
+/******************************************************************************/
+/****                      Altering stored procedures                      ****/
+/******************************************************************************/
+SET TERM ^ ;
+
+ALTER PROCEDURE SP_PLANO_CONTAS_VALOR(
+  PEMPRESA INTEGER,
+  PSTATUS VARCHAR(1),
+  PTIPO_DATA VARCHAR(1),
+  PDATA_INICIAL DATE,
+  PDATA_FINAL DATE,
+  PPLANO_CONTAS VARCHAR(30),
+  PCAIXA INTEGER)
+RETURNS (
+  VALOR NUMERIC(15,2))
+AS
+declare variable SQL varchar(5000);
+declare variable VALOR_MOV_CAIXA numeric(15,2);
+declare variable VALOR_REC numeric(15,2);
+declare variable VALOR_PAG numeric(15,2);
+declare variable VALOR_BANCO numeric(15,2);
+begin
+  valor_mov_caixa = 0;
+  valor_banco = 0;
+  valor_pag = 0;
+  valor_rec = 0;
+  valor = 0;
+  /* Procedure Text */
+  /* Buscar Valor entre mov bancarios */
+ sql =  'select                                        '||
+  '    coalesce(sum(tb_conta_bancaria_mov.cbcm_valor), 0)   '||
+  ' from tb_conta_bancaria_mov                        '||
+  '  left outer join tb_plano_conta on (tb_conta_bancaria_mov.cbcm_empresa = tb_plano_conta.plc_empresa) and (tb_conta_bancaria_mov.cbcm_plano_conta = tb_plano_conta.plc_id) '||
+  ' where                                                                              '||
+  '     (tb_conta_bancaria_mov.cbcm_empresa = ' || cast(:pempresa as varchar(6)) || ')     '||
+  ' and                                                                                '||
+  '     (tb_conta_bancaria_mov.cbcm_origem = ''MANUAL'')' ||
+  ' and                                                                                '||
+  '    (tb_plano_conta.plc_codigo like ''' || cast(:pplano_contas  as varchar(30)) || '%'||''')';
+  if (pstatus = 'A') then
+    sql = sql || 'and  (tb_conta_bancaria_mov.cbcm_status = ''A'')';
+  else
+  if (pstatus = 'R') then
+    sql = sql || 'and  (tb_conta_bancaria_mov.cbcm_status = ''P'')';
+  else
+    sql = sql || 'and  (tb_conta_bancaria_mov.cbcm_status <> ''C'')';
+
+  if (ptipo_data = 'R') then
+    sql = sql || ' and (tb_conta_bancaria_mov.cbcm_dt_compensado between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')   ';
+  else
+  if (ptipo_data = 'E') then
+    sql = sql || ' and (tb_conta_bancaria_mov.cbcm_dt_emissao between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')   ';
+  else
+  if (ptipo_data = 'V') then
+    sql = sql || ' and (tb_conta_bancaria_mov.cbcm_dt_agendado between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')   ';
+
+
+  execute statement sql
+   into
+     :valor_banco;
+
+  /* Buscar valor entre os movimentos de caixa */
+ sql =  'select                                        '||
+  '    coalesce(sum(tb_movimento_caixa.mov_valor), 0)   '||
+  ' from tb_movimento_caixa                         '||
+  '  left outer join tb_plano_conta on (tb_movimento_caixa.mov_empresa = tb_plano_conta.plc_empresa) and (tb_movimento_caixa.mov_plano_conta = tb_plano_conta.plc_id) '||
+  ' where                                                                              '||
+  '     (tb_movimento_caixa.mov_empresa = ' || cast(:pempresa as varchar(6)) || ')     '||
+  ' and                                                                                '||
+  '     (tb_movimento_caixa.mov_origem = ''MANUAL'')' ||
+  ' and                                                                                '||
+  '    (tb_plano_conta.plc_codigo like ''' || cast(:pplano_contas  as varchar(30)) || '%'||''')';
+  if (pstatus = 'A') then
+    sql = sql || 'and  (tb_movimento_caixa.mov_status = ''A'')';
+  else
+  if (pstatus = 'R') then
+    sql = sql || 'and  (tb_movimento_caixa.mov_status = ''P'')';
+  else
+    sql = sql || 'and  (tb_movimento_caixa.mov_status <> ''C'')';
+
+  if (ptipo_data = 'R') then
+    sql = sql || ' and (tb_movimento_caixa.mov_dt_compensado between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')   ';
+  else
+  if (ptipo_data = 'E') then
+    sql = sql || ' and (tb_movimento_caixa.mov_dt_emissao between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')   ';
+  else
+  if (ptipo_data = 'V') then
+    sql = sql || ' and (tb_movimento_caixa.mov_dt_agendado between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')   ';
+
+  if (:pcaixa > 0) then
+   sql = sql || 'and (tb_movimento_caixa.mov_caixa = '|| cast(:pcaixa as varchar(10))||')';
+
+  execute statement sql
+   into
+     :valor_mov_caixa;
+
+  if (pstatus = 'R') then
+  begin
+  sql = ' select                              '||
+        '  coalesce(sum(tb_recebimento_item.rit_valor), 0) '||
+        ' from tb_recebimento_item            '||
+        '  left outer join tb_recebimento on (tb_recebimento_item.rit_recebimento = tb_recebimento.rec_id) and (tb_recebimento_item.rit_empresa = tb_recebimento.rec_empresa) '||
+        '  left outer join tb_plano_conta on (tb_recebimento.rec_empresa = tb_plano_conta.plc_empresa) and (tb_recebimento.rec_plano_contas = tb_plano_conta.plc_id)          '||
+        '  where                                                  '||
+        '        (tb_recebimento_item.rit_empresa =  ' || cast(:pempresa as varchar(6)) || ')    '||
+        '      and                                                '||
+        '         (tb_plano_conta.plc_codigo like ''' || cast(:pplano_contas  as varchar(30)) || '%'||''') '||
+        '      and                                                '||
+        '         (tb_recebimento.rec_status <> ''CN'')           '||
+        '      and                                                '||
+        '         (tb_recebimento_item.rit_acao = ''RC'')         ';
+
+        if (:pcaixa > 0) then
+          sql = sql || 'and (tb_recebimento.rec_caixa = '|| cast(:pcaixa as varchar(10))||')';
+
+        if (ptipo_data = 'E') then
+          sql = sql || '   and (tb_recebimento.rec_dt_emissao between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+        else
+        if (ptipo_data = 'V') then
+          sql = sql || '   and (tb_recebimento.rec_dt_vencimento between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+        else
+        if (ptipo_data = 'R') then
+          sql = sql || '      and  (tb_recebimento_item.rit_dt_acao between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+    end
+    else
+    begin
+        if (pstatus = 'A') then
+          sql = ' select    coalesce(sum((select coalesce(valor_aberto, 0) from sp_recebimento_aberto(tb_recebimento.rec_empresa, tb_recebimento.rec_id, current_date))), 0) ';
+        else
+          sql = ' select   coalesce(sum(tb_recebimento.rec_valor), 0)                      ';
+
+        sql = sql ||
+        'from tb_recebimento                                                 '||
+        '  left outer join tb_plano_conta on (tb_recebimento.rec_empresa = tb_plano_conta.plc_empresa) and (tb_recebimento.rec_plano_contas = tb_plano_conta.plc_id)          '||
+        'where                                                               '||
+        '      (tb_recebimento.rec_empresa = ' || cast(:pempresa as varchar(6)) || ')    '||
+        '   and                                                              '||
+        '         (tb_recebimento.rec_status <> ''CN'')           '||
+        '   and                                                              '||
+        '         (tb_plano_conta.plc_codigo like ''' || cast(:pplano_contas  as varchar(30)) || '%'||''') ';
+
+        if (:pcaixa > 0) then
+          sql = sql || 'and (tb_recebimento.rec_caixa = '|| cast(:pcaixa as varchar(10))||')';
+
+        if (pstatus = 'A') then
+          sql = sql || '   and (tb_recebimento.rec_aberto = ''S'') ';
+
+        if (ptipo_data = 'E') then
+          sql = sql || '   and (tb_recebimento.rec_dt_emissao between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+        else
+        if (ptipo_data = 'V') then
+          sql = sql || '   and (tb_recebimento.rec_dt_vencimento between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+
+    end
+    execute statement sql
+    into
+      :valor_rec;
+
+    if (pstatus = 'R') then
+    begin
+    sql = ' select                              '||
+         '   coalesce(sum(tb_pagamento_item.pit_valor), 0) '||
+         ' from tb_pagamento_item             '||
+         '   left outer join tb_pagamento on (tb_pagamento_item.pit_pagamento = tb_pagamento.pag_id) and (tb_pagamento_item.pit_empresa = tb_pagamento.pag_empresa) '||
+         '   left outer join tb_plano_conta on (tb_pagamento.pag_empresa = tb_plano_conta.plc_empresa) and (tb_pagamento.pag_plano_contas = tb_plano_conta.plc_id)  '||
+         ' where                                                '||
+         '   (tb_pagamento_item.pit_empresa = ' || cast(:pempresa as varchar(6)) || ')        '||
+         ' and                                                '||
+         '   (tb_plano_conta.plc_codigo like ''' || cast(:pplano_contas  as varchar(30)) || '%'||''') '||
+         ' and                                                '||
+         '   (tb_pagamento.pag_status <> ''CN'')           '||
+         ' and                                                '||
+         '   (tb_pagamento_item.pit_acao = ''PG'')              ';
+
+        if (:pcaixa > 0) then
+          sql = sql || 'and (tb_pagamento.pag_caixa = '|| cast(:pcaixa as varchar(10))||')';
+
+        if (ptipo_data = 'E') then
+          sql = sql || '   and (tb_pagamento.pag_dt_emissao between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+        else
+        if (ptipo_data = 'V') then
+          sql = sql || '   and (tb_pagamento.pag_dt_vencimento between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+        else
+        if (ptipo_data = 'R') then
+          sql = sql || '      and  (tb_pagamento_item.pit_dt_acao between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+    end
+    else
+    begin
+        if (pstatus = 'A') then
+          sql = ' select    coalesce(sum((select coalesce(valor_aberto, 0) from sp_pagamento_aberto(tb_pagamento.pag_empresa, tb_pagamento.pag_id, current_date))), 0) ';
+        else
+          sql = ' select   coalesce(sum(tb_pagamento.pag_valor), 0)                      ';
+
+        sql = sql ||
+        'from tb_pagamento                                                 '||
+        '   left outer join tb_plano_conta on (tb_pagamento.pag_empresa = tb_plano_conta.plc_empresa) and (tb_pagamento.pag_plano_contas = tb_plano_conta.plc_id)  '||
+        'where                                                               '||
+        '   (tb_pagamento.pag_empresa = ' || cast(:pempresa as varchar(6)) || ')    '||
+        ' and                                                '||
+        '   (tb_plano_conta.plc_codigo like ''' || cast(:pplano_contas  as varchar(30)) || '%'||''') '||
+        ' and                                                '||
+        '   (tb_pagamento.pag_status <> ''CN'')           ';
+
+        if (:pcaixa > 0) then
+          sql = sql || 'and (tb_pagamento.pag_caixa = '|| cast(:pcaixa as varchar(10))||')';
+
+        if (pstatus = 'A') then
+          sql = sql || '   and (tb_pagamento.pag_aberto = ''S'') ';
+
+        if (ptipo_data = 'E') then
+          sql = sql || '   and (tb_pagamento.pag_dt_emissao between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+        else
+        if (ptipo_data = 'V') then
+          sql = sql || '   and (tb_pagamento.pag_dt_vencimento between ''' || cast(:pdata_inicial as varchar(10)) || ''' and ''' || cast(:pdata_final as varchar(10)) || ''')';
+
+    end
+    execute statement sql
+    into
+      :valor_pag;
+
+    valor = valor_mov_caixa + valor_pag + valor_rec + valor_banco;
+
+  suspend;
+end
+^
+
+
+SET TERM ; ^

@@ -1,0 +1,68 @@
+unit UDMConferePedidoTablet;
+
+interface
+
+uses
+  System.SysUtils, System.Classes, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  FireDAC.Comp.Client, Data.DB, FireDAC.Comp.DataSet;
+
+type
+  TDMConferePedidoTablet = class(TDataModule)
+    fdqryLISTA_RECEPCAO_PEDIDO_ITEM: TFDQuery;
+    fdqryLISTA_RECEPCAO_PEDIDO_ITEMREPI_EMPRESA: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDO_ITEMREPI_VENDEDOR: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDO_ITEMREPI_RECEPCAO_PEDIDO: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDO_ITEMREPI_SEQUENCIA: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDO_ITEMREPI_PRODUTO: TIntegerField;
+    fdmtbLISTA_RECEPCAO_PEDIDO_ITEMPRD_DESCRICAO: TStringField;
+    fdqryLISTA_RECEPCAO_PEDIDO_ITEMREPI_QUANTIDADE: TBCDField;
+    fdqryLISTA_RECEPCAO_PEDIDO_ITEMREPI_VALOR_UNITARIO: TBCDField;
+    fdqryLISTA_RECEPCAO_PEDIDO_ITEMREPI_QTDE_VENDIDA: TBCDField;
+    fdmtbLISTA_RECEPCAO_PEDIDO_ITEMREPI_STATUS: TStringField;
+    dsLISTA_RECEPCAO_PEDIDO_ITEM: TDataSource;
+    fdqryLISTA_RECEPCAO_PEDIDO: TFDQuery;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_EMPRESA: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_ID: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_CLIENTE: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_DESCONTO: TBCDField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_ACRESCIMO: TBCDField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_STATUS: TStringField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_TOTAL_VENDA: TBCDField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_SUB_TOTAL: TBCDField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_VOLUME: TBCDField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_DT_EMISSAO: TDateField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_AJUSTE: TBCDField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_VENDEDOR: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_IMPRESSO: TStringField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_FORMA_PAGTO: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_DESCONTO_PERC: TBCDField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_VENDA_ESPECIAL: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDOVDR_ID: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_OBSERVACAO: TStringField;
+    dtsLISTA_RECEPCAO_PEDIDO: TDataSource;
+    fdtransConferePedidoTablet: TFDTransaction;
+    fdqryLISTA_RECEPCAO_PEDIDOVDR_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_RECEPCAO_PEDIDOCLI_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_RECEPCAO_PEDIDOFPG_DESCRICAO: TStringField;
+    fdqryLISTA_RECEPCAO_PEDIDOFPG_ID: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDOCLI_ID: TIntegerField;
+    fdqryLISTA_RECEPCAO_PEDIDORECP_DT_IMPRESSAO: TSQLTimeStampField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMConferePedidoTablet: TDMConferePedidoTablet;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+{$R *.dfm}
+
+end.

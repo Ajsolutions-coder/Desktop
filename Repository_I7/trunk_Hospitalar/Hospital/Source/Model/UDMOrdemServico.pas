@@ -1,0 +1,666 @@
+unit UDMOrdemServico;
+
+interface
+
+uses
+  System.SysUtils, System.Classes, FireDAC.Comp.Client,
+
+
+  Data.DB, FireDAC.Comp.DataSet, RDprint, FireDAC.Stan.Intf,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  frxClass, frxDBSet;
+
+type
+  TDMOrdemServico = class(TDataModule)
+    fdtrnsOrdemServico: TFDTransaction;
+    fdqryLISTA_ORDEM_SERVICO: TFDQuery;
+    fdqryTB_ORDEM_SERVICO: TFDQuery;
+    fdqryLISTA_ORDEM_SERVICOOS_EMPRESA: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_ID: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_STATUS: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_CLIENTE: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_TECNICO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_DT_EMISSAO: TDateField;
+    fdqryLISTA_ORDEM_SERVICOOS_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_ORDEM_SERVICOOS_DT_PREVISTA: TDateField;
+    fdqryLISTA_ORDEM_SERVICOOS_HR_PREVISTA: TTimeField;
+    fdqryLISTA_ORDEM_SERVICOOS_DT_ENTREGA: TDateField;
+    fdqryLISTA_ORDEM_SERVICOOS_HR_ENTREGA: TTimeField;
+    fdqryLISTA_ORDEM_SERVICOOS_USUARIO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_TOTAL: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_ACRESCIMO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_TEMPO_PREVISTO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_TEMPO_GASTO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOCLI_RSOCIAL_NOME: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_EMPRESA: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_ID: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_STATUS: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_CLIENTE: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_TECNICO: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_DT_EMISSAO: TDateField;
+    fdqryTB_ORDEM_SERVICOOS_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryTB_ORDEM_SERVICOOS_DT_PREVISTA: TDateField;
+    fdqryTB_ORDEM_SERVICOOS_HR_PREVISTA: TTimeField;
+    fdqryTB_ORDEM_SERVICOOS_DT_ENTREGA: TDateField;
+    fdqryTB_ORDEM_SERVICOOS_HR_ENTREGA: TTimeField;
+    fdqryTB_ORDEM_SERVICOOS_USUARIO: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_TOTAL: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_DESCONTO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_ACRESCIMO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_TEMPO_PREVISTO: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_TEMPO_GASTO: TIntegerField;
+    dsLISTA_ORDEM_SERVICO: TDataSource;
+    dsTB_ORDEM_SERVICO: TDataSource;
+    fdqryLISTA_ORDEM_SERVICOTEC_NOME: TStringField;
+    fdqryLISTA_ORDEM_SERVICO_ITEM: TFDQuery;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_EMPRESA: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_ORDEM_SERVICO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_SEQUENCIA: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_PRODUTO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_DESCRICAO: TStringField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_QUANTIDADE: TFMTBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_UNIDADE: TStringField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_UNITARIO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_ACRESCIMO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_TOTAL: TBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_SUB_TOTAL: TBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_TIPO_PRODUTO: TStringField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_COMISSAO_PERC: TBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_COMISSAO_VALOR: TBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMPRD_DESCRICAO: TStringField;
+    dsLISTA_ORDEM_SERVICO_ITEM: TDataSource;
+    dsTB_ORDEM_SERVICO_ITEM: TDataSource;
+    fdqryTB_ORDEM_SERVICO_ITEM: TFDQuery;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_EMPRESA: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_ORDEM_SERVICO: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_SEQUENCIA: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_PRODUTO: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_DESCRICAO: TStringField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_QUANTIDADE: TFMTBCDField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_UNIDADE: TStringField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_VALOR_UNITARIO: TBCDField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_VALOR_DESCONTO: TBCDField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_VALOR_ACRESCIMO: TBCDField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_VALOR_TOTAL: TBCDField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_VALOR_SUB_TOTAL: TBCDField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_TIPO_PRODUTO: TStringField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_OBSERVACAO: TBlobField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_COMISSAO_PERC: TBCDField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_COMISSAO_VALOR: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_PROD_SERV: TBCDField;
+    fdqryTB_ORDEM_SERVICOFC_TOTAL_OS: TFloatField;
+    fdqryTB_ORDEM_SERVICOFC_TOTAL_ACREC: TFloatField;
+    fdqryTB_ORDEM_SERVICOFC_TOTAL_DESC: TFloatField;
+    fdqryTB_ORDEM_SERVICOFC_TOTAL_PROD_SERV: TFloatField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMPRD_LOCAL: TStringField;
+    fdqryTB_ORDEM_SERVICOFC_VALOR_COMISSAO_TEC: TCurrencyField;
+    rdprntOrdemServico: TRDprint;
+    fdqryLISTA_ORDEM_SERVICO_ITEMPRD_COD_BARRAS: TStringField;
+    fdqryLISTA_CHEQUE_RECEBIDO: TFDQuery;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_EMPRESA: TIntegerField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_ID: TIntegerField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_STATUS: TStringField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_SITUACAO: TStringField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_NUMERO_CHEQUE: TStringField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_BANCO: TStringField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_NUMERO_AGENCIA: TStringField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_NUMERO_CONTA: TStringField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_VALOR_CHEQUE: TBCDField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_DT_EMISSAO: TDateField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_VENCIMENTO_ORIGINAL: TDateField;
+    fdqryLISTA_CHEQUE_RECEBIDOCHR_TIPO_CHEQUE: TStringField;
+    fdqryLISTA_CHEQUE_RECEBIDOEMT_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_RECEBIMENTO: TFDQuery;
+    fdqryLISTA_RECEBIMENTOREC_ID: TIntegerField;
+    fdqryLISTA_RECEBIMENTOREC_EMPRESA: TIntegerField;
+    fdqryLISTA_RECEBIMENTOREC_STATUS: TStringField;
+    fdqryLISTA_RECEBIMENTOREC_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_RECEBIMENTOREC_DOCUMENTO: TStringField;
+    fdqryLISTA_RECEBIMENTOVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_RECEBIMENTOVALOR_ABERTO: TBCDField;
+    fdqryLISTA_RECEBIMENTOREC_VALOR: TBCDField;
+    fdqryLISTA_RECEBIMENTOREC_ORIGEM: TStringField;
+    fdqryLISTA_RECEBIMENTOREC_ID_ORIGEM: TIntegerField;
+    dsLISTA_CHEQUE_RECEBIDO: TDataSource;
+    dsLISTA_RECEBIMENTO: TDataSource;
+    fdqryTB_ORDEM_SERVICOOS_FORMA_PAGTO: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_RECEBIDO_DINHEIRO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_RECEBIDO_CARTAO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_TOTAL_RECEBER: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_TOTAL_RECEBIDO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_RECEBIDO_CHEQUE: TBCDField;
+    fdqryTB_ORDEM_SERVICOFC_VALOR_TOTAL_RECEBIDO: TFloatField;
+    fdqryTB_ORDEM_SERVICOFC_VALOR_RECEBIDO_CHEQUE: TFloatField;
+    fdqryTB_ORDEM_SERVICOFC_TOTAL_RECEBER: TCurrencyField;
+    fdqryTB_ORDEM_SERVICOFC_VALOR_RECEBER_APRAZO: TFloatField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_COMISSAO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_COMISSAO: TBCDField;
+    fdqryTB_ORDEM_SERVICOFC_TOTAL_PROD: TCurrencyField;
+    fdqryTB_ORDEM_SERVICOFC_TOTAL_SERV: TCurrencyField;
+    fdqryTB_ORDEM_SERVICOFC_TOTAL_FINANCEIRO: TCurrencyField;
+    fdqryTB_ORDEM_SERVICOOS_OBSERVACAO: TBlobField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_OBSERVACAO: TMemoField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_SERVICO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_PROD: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_PEDIDO_VENDA: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_PRODUTO_PAI: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_CONF: TFDQuery;
+    dsTB_ORDEM_SERVICO_CONF: TDataSource;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_EMPRESA: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_MOV_ESTOQUE: TStringField;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_GERAR_FINANCEIRO: TStringField;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_GERAR_PEDIDO_VENDA: TStringField;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_ESTOQUE_PROD_ACABADO: TStringField;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_ESTOQUE_PROD_COMPOSICAO: TStringField;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_ESTOQUE_PROD_NORMAL: TStringField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_PRODUTO_PAI: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_TECNICO: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_TIPO_SERVICO: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_PECA_CLIENTE: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_TECNICO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_TIPO_SERVICO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_PECA_CLIENTE: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMPCA_DESCRICAO: TStringField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMPCA_NUMERO_SERIE: TStringField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMTPS_DESCRICAO: TStringField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMTEC_NOME: TStringField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_CALCULA_COMISSAO: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_TABELA_PRECO: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_VENDEDOR: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_GERA_FINANCEIRO: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_COMISSAO_TECNICO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_COMISSAO_VENDEDOR: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_TIPO_SERVICO: TIntegerField;
+    fdqryTB_ORDEM_SERVICOOS_LIMITE_CREDITO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_LIMITE_DISPONIVEL: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_LIMITE_UTILIZADO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_RECEBIDO_CREDITO: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_CAIXA: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_PROD_SERV: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_FORMA_PAGTO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_RECEBIDO_DINHEIRO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_RECEBIDO_CARTAO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_RECEBIDO_CHEQUE: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_TOTAL_RECEBIDO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_TOTAL_RECEBER: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_OBSERVACAO: TBlobField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_SERVICO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_PROD: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_TABELA_PRECO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_VENDEDOR: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_GERA_FINANCEIRO: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_COMISSAO_TECNICO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_COMISSAO_VENDEDOR: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_TIPO_SERVICO: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOOS_LIMITE_CREDITO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_LIMITE_DISPONIVEL: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_LIMITE_UTILIZADO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_VALOR_RECEBIDO_CREDITO: TBCDField;
+    fdqryLISTA_ORDEM_SERVICOOS_CAIXA: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOTPS_DESCRICAO: TStringField;
+    fdqryLISTA_ORDEM_SERVICOVDR_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_ORDEM_SERVICOTBP_DESCRICAO: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_PEDIDO_VENDA: TIntegerField;
+    fdqryLISTA_ORDEM_SERVICOFPG_DESCRICAO: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_DT_FATURAMENTO: TDateField;
+    fdqryLISTA_ORDEM_SERVICOOS_DT_FATURAMENTO: TDateField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_VENDEDOR: TIntegerField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_COMISSAO_VEND: TBCDField;
+    fdqryTB_ORDEM_SERVICO_ITEMOSI_COMISSAO_VALOR_VEND: TBCDField;
+    fdqryTB_ORDEM_SERVICOFC_VALOR_COMISSAO_VEND: TCurrencyField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_COMISSAO_VALOR_VEND: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_VALOR_COMISSAO_VEND: TBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_COMISSAO_VEND: TBCDField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMVDR_FANTASIA_APELIDO: TStringField;
+    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VENDEDOR: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEM: TFDQuery;
+    fdqryIMPRIMIR_OS: TFDQuery;
+    frxdbdtstIMPRIMIR_OS_ITEM: TfrxDBDataset;
+    frxdbdtstIMPRIMIR_OS: TfrxDBDataset;
+    fdqryIMPRIMIR_OS_ITEMOSI_EMPRESA: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMOSI_ORDEM_SERVICO: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMOSI_SEQUENCIA: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMOSI_PRODUTO: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMOSI_PRODUTO_PAI: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMOSI_DESCRICAO: TStringField;
+    fdqryIMPRIMIR_OS_ITEMOSI_QUANTIDADE: TFMTBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_UNIDADE: TStringField;
+    fdqryIMPRIMIR_OS_ITEMOSI_VALOR_UNITARIO: TBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_VALOR_DESCONTO: TBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_VALOR_ACRESCIMO: TBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_VALOR_TOTAL: TBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_VALOR_SUB_TOTAL: TBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_TIPO_PRODUTO: TStringField;
+    mfldIMPRIMIR_OS_ITEMOSI_OBSERVACAO: TMemoField;
+    fdqryIMPRIMIR_OS_ITEMOSI_COMISSAO_PERC: TBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_COMISSAO_VALOR: TBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_COMISSAO_VEND: TBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_COMISSAO_VALOR_VEND: TBCDField;
+    fdqryIMPRIMIR_OS_ITEMOSI_TECNICO: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMOSI_VENDEDOR: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMOSI_TIPO_SERVICO: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMOSI_PECA_CLIENTE: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMPRD_DESCRICAO: TStringField;
+    fdqryIMPRIMIR_OS_ITEMPRD_COD_BARRAS: TStringField;
+    fdqryIMPRIMIR_OS_ITEMPRD_LOCAL: TStringField;
+    fdqryIMPRIMIR_OS_ITEMPCA_DESCRICAO: TStringField;
+    fdqryIMPRIMIR_OS_ITEMPCA_NUMERO_SERIE: TStringField;
+    fdqryIMPRIMIR_OS_ITEMTPS_DESCRICAO: TStringField;
+    fdqryIMPRIMIR_OS_ITEMTEC_NOME: TStringField;
+    fdqryIMPRIMIR_OS_ITEMVDR_FANTASIA_APELIDO: TStringField;
+    frxrprtIMPRIMIR_OS: TfrxReport;
+    fdqryIMPRIMIR_OSOS_EMPRESA: TIntegerField;
+    fdqryIMPRIMIR_OSOS_ID: TIntegerField;
+    fdqryIMPRIMIR_OSOS_CLIENTE: TIntegerField;
+    fdqryIMPRIMIR_OSOS_TECNICO: TIntegerField;
+    fdqryIMPRIMIR_OSOS_DT_EMISSAO: TDateField;
+    fdqryIMPRIMIR_OSOS_DT_FATURAMENTO: TDateField;
+    fdqryIMPRIMIR_OSOS_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryIMPRIMIR_OSOS_DT_PREVISTA: TDateField;
+    fdqryIMPRIMIR_OSOS_HR_PREVISTA: TTimeField;
+    fdqryIMPRIMIR_OSOS_DT_ENTREGA: TDateField;
+    fdqryIMPRIMIR_OSOS_HR_ENTREGA: TTimeField;
+    fdqryIMPRIMIR_OSOS_USUARIO: TIntegerField;
+    fdqryIMPRIMIR_OSOS_VALOR_TOTAL: TBCDField;
+    fdqryIMPRIMIR_OSOS_VALOR_DESCONTO: TBCDField;
+    fdqryIMPRIMIR_OSOS_VALOR_ACRESCIMO: TBCDField;
+    fdqryIMPRIMIR_OSOS_VALOR_COMISSAO: TBCDField;
+    fdqryIMPRIMIR_OSOS_TEMPO_PREVISTO: TIntegerField;
+    fdqryIMPRIMIR_OSOS_TEMPO_GASTO: TIntegerField;
+    fdqryIMPRIMIR_OSCLI_RSOCIAL_NOME: TStringField;
+    fdqryIMPRIMIR_OSCLI_ENDERECO: TStringField;
+    fdqryIMPRIMIR_OSCLI_NUMERO: TStringField;
+    fdqryIMPRIMIR_OSCLI_BAIRRO: TStringField;
+    fdqryIMPRIMIR_OSCLI_CEP: TStringField;
+    fdqryIMPRIMIR_OSCID_NOME: TStringField;
+    fdqryIMPRIMIR_OSTEC_NOME: TStringField;
+    fdqryIMPRIMIR_OSOS_VALOR_PROD_SERV: TBCDField;
+    fdqryIMPRIMIR_OSOS_FORMA_PAGTO: TIntegerField;
+    fdqryIMPRIMIR_OSOS_VALOR_RECEBIDO_DINHEIRO: TBCDField;
+    fdqryIMPRIMIR_OSOS_VALOR_RECEBIDO_CARTAO: TBCDField;
+    fdqryIMPRIMIR_OSOS_VALOR_RECEBIDO_CHEQUE: TBCDField;
+    fdqryIMPRIMIR_OSOS_VALOR_TOTAL_RECEBIDO: TBCDField;
+    fdqryIMPRIMIR_OSOS_VALOR_TOTAL_RECEBER: TBCDField;
+    fdqryIMPRIMIR_OSOS_OBSERVACAO: TBlobField;
+    fdqryIMPRIMIR_OSOS_VALOR_SERVICO: TBCDField;
+    fdqryIMPRIMIR_OSOS_VALOR_PROD: TBCDField;
+    fdqryIMPRIMIR_OSOS_PEDIDO_VENDA: TIntegerField;
+    fdqryIMPRIMIR_OSOS_TABELA_PRECO: TIntegerField;
+    fdqryIMPRIMIR_OSOS_VENDEDOR: TIntegerField;
+    fdqryIMPRIMIR_OSOS_GERA_FINANCEIRO: TStringField;
+    fdqryIMPRIMIR_OSOS_COMISSAO_TECNICO: TBCDField;
+    fdqryIMPRIMIR_OSOS_COMISSAO_VENDEDOR: TBCDField;
+    fdqryIMPRIMIR_OSOS_TIPO_SERVICO: TIntegerField;
+    fdqryIMPRIMIR_OSOS_LIMITE_CREDITO: TBCDField;
+    fdqryIMPRIMIR_OSOS_LIMITE_DISPONIVEL: TBCDField;
+    fdqryIMPRIMIR_OSOS_LIMITE_UTILIZADO: TBCDField;
+    fdqryIMPRIMIR_OSOS_VALOR_RECEBIDO_CREDITO: TBCDField;
+    fdqryIMPRIMIR_OSOS_CAIXA: TIntegerField;
+    fdqryIMPRIMIR_OSTPS_DESCRICAO: TStringField;
+    fdqryIMPRIMIR_OSVDR_RSOCIAL_NOME: TStringField;
+    fdqryIMPRIMIR_OSTBP_DESCRICAO: TStringField;
+    fdqryIMPRIMIR_OSFPG_DESCRICAO: TStringField;
+    fdqryIMPRIMIR_OSCLI_TELEFONE: TStringField;
+    fdqryIMPRIMIR_OSCLI_CONTATO: TStringField;
+    fdqryIMPRIMIR_OS_ITEMPCA_DT_PRIMEIRA_OC: TDateField;
+    fdqryIMPRIMIR_OS_ITEMPCA_QTE_OCORRENCIAS: TIntegerField;
+    fdqryIMPRIMIR_OS_ITEMPCA_NUMERO_MAX: TIntegerField;
+    fdqryTB_ORDEM_SERVICOFC_VALOR_ISS: TCurrencyField;
+    fdqryTB_ORDEM_SERVICOOS_ISS_PERC: TBCDField;
+    fdqryTB_ORDEM_SERVICOOS_ISS_VALOR: TBCDField;
+    fdqryIMPRIMIR_OSOS_ISS_VALOR: TBCDField;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_TIPO_IMPRESSAO: TStringField;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_ARQUIVO_IMPRESSAO: TStringField;
+    fdqryIMPRIMIR_OSCLI_PORCENTAGEM_MENSALIDADE: TBCDField;
+    fdqryIMPRIMIR_OSCLI_VALOR_MENSALIDADE: TBCDField;
+    fdqryREL_OS: TFDQuery;
+    fdqryREL_OSOS_EMPRESA: TIntegerField;
+    fdqryREL_OSOS_ID: TIntegerField;
+    fdqryREL_OSOS_CLIENTE: TIntegerField;
+    fdqryREL_OSOS_TECNICO: TIntegerField;
+    fdqryREL_OSOS_DT_EMISSAO: TDateField;
+    fdqryREL_OSOS_DT_FATURAMENTO: TDateField;
+    fdqryREL_OSOS_VALOR_TOTAL: TBCDField;
+    fdqryREL_OSOS_VALOR_COMISSAO: TBCDField;
+    fdqryREL_OSCLI_RSOCIAL_NOME: TStringField;
+    fdqryREL_OSTEC_NOME: TStringField;
+    fdqryREL_OSOS_VENDEDOR: TIntegerField;
+    fdqryREL_OSTPS_DESCRICAO: TStringField;
+    fdqryREL_OSVDR_RSOCIAL_NOME: TStringField;
+    fdqryREL_OSOS_QTDE_PECAS: TIntegerField;
+    frxdbdtstREL_OS: TfrxDBDataset;
+    frxREL_OS: TfrxReport;
+    fdqryIMPRIMIR_OSAUD_USUARIO: TStringField;
+    fdqryIMPRIMIR_OSDT_ULTIMA_ALTERACAO: TDateField;
+    fdqrySEL_OS_FATURAR: TFDQuery;
+    dsSEL_OS_FATURAR: TDataSource;
+    fdqryTB_ORDEM_SERVICO_CONFOSC_FATURAR_INDIVIDUAL: TStringField;
+    fdqrySEL_OS_FATURAROS_EMPRESA: TIntegerField;
+    fdqrySEL_OS_FATURAROS_ID: TIntegerField;
+    fdqrySEL_OS_FATURAROS_STATUS: TStringField;
+    fdqrySEL_OS_FATURAROS_CLIENTE: TIntegerField;
+    fdqrySEL_OS_FATURAROS_DT_EMISSAO: TDateField;
+    fdqrySEL_OS_FATURAROS_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqrySEL_OS_FATURAROS_VALOR_TOTAL: TBCDField;
+    fdqrySEL_OS_FATURAROS_FORMA_PAGTO: TIntegerField;
+    fdqrySEL_OS_FATURAROS_VALOR_RECEBIDO_DINHEIRO: TBCDField;
+    fdqrySEL_OS_FATURAROS_VALOR_RECEBIDO_CARTAO: TBCDField;
+    fdqrySEL_OS_FATURAROS_VALOR_RECEBIDO_CHEQUE: TBCDField;
+    fdqrySEL_OS_FATURAROS_VALOR_TOTAL_RECEBIDO: TBCDField;
+    fdqrySEL_OS_FATURAROS_VALOR_TOTAL_RECEBER: TBCDField;
+    fdqrySEL_OS_FATURAROS_VALOR_COMISSAO: TBCDField;
+    fdqrySEL_OS_FATURAROS_VALOR_SERVICO: TBCDField;
+    fdqrySEL_OS_FATURAROS_VALOR_PROD: TBCDField;
+    fdqrySEL_OS_FATURAROS_DT_FATURAMENTO: TDateField;
+    fdqrySEL_OS_FATURAROS_VALOR_RECEBIDO_CREDITO: TBCDField;
+    fdqrySEL_OS_FATURAROS_GERA_FINANCEIRO: TStringField;
+    fdqrySEL_OS_FATURAROS_COMISSAO_TECNICO: TBCDField;
+    fdqrySEL_OS_FATURAROS_COMISSAO_VENDEDOR: TBCDField;
+    fdqrySEL_OS_FATURAROS_CAIXA: TIntegerField;
+    fdqrySEL_OS_FATURAROS_VALOR_COMISSAO_VEND: TBCDField;
+    fdqrySEL_OS_FATURAROS_DT_ENTREGA: TDateField;
+    fdqrySEL_OS_FATURAROS_SELECIONADO: TStringField;
+    fdqrySEL_OS_FATURAROS_VENDEDOR: TIntegerField;
+    fdqrySEL_OS_FATURAROS_MENSAGEM_FATURAMENTO: TStringField;
+    fdqrySEL_OS_FATURARCLI_RSOCIAL_NOME: TStringField;
+    fdqrySEL_OS_FATURARCLI_FANTASIA_APELIDO: TStringField;
+    fdqrySEL_OS_FATURARFPG_DESCRICAO: TStringField;
+    fdqrySEL_OS_FATURARVDR_RSOCIAL_NOME: TStringField;
+    fdqryREL_OSCLI_VALOR_MENSALIDADE: TBCDField;
+    fdqryVALORES_FATURAR: TFDQuery;
+    fdqryVALORES_FATURAROS_CLIENTE: TIntegerField;
+    fdqryVALORES_FATURARTOTAL_CLIENTE: TBCDField;
+    fdqryVALORES_FATURARCLI_RSOCIAL_NOME: TStringField;
+    dsVALORES_FATURAR: TDataSource;
+    fdqryREL_OSOS_STATUS: TStringField;
+    fdqryVALORES_FATURAROS_VENDEDOR: TIntegerField;
+    fdqryVALORES_FATURARVDR_FANTASIA_APELIDO: TStringField;
+    fdqryVALORES_FATURARTOTAL_COMISSAO: TBCDField;
+    fdqryREL_OSPRELTITQUEBRA: TStringField;
+    fdqryREL_OSPRELQUEBRA: TStringField;
+    fdqryREL_OSPRELLISTAQUEBRA: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_RSOCIAL_NOME: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_FANTASIA_APELIDO: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_ENDERECO: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_NUMERO: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_BAIRRO: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_CIDADE: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_CNPJ_CPF: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_IE_RG: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_TELEFONE: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_UF: TStringField;
+    fdqryTB_ORDEM_SERVICOOS_CEP: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_FANTASIA_APELIDO: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_ENDERECO: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_NUMERO: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_BAIRRO: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_CIDADE: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_CNPJ_CPF: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_IE_RG: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_TELEFONE: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_UF: TStringField;
+    fdqryLISTA_ORDEM_SERVICOOS_CEP: TStringField;
+    fdqryIMPRIMIR_OSCLI_TIPO_PESSOA: TStringField;
+    fdqryIMPRIMIR_OSCLI_FANTASIA_APELIDO: TStringField;
+    fdqryIMPRIMIR_OSCLI_CNPJ_CPF: TStringField;
+    fdqryIMPRIMIR_OSCLI_IE_RG: TStringField;
+    fdqryIMPRIMIR_OSOS_GERAR_FINANCEIRO: TStringField;
+    fdqryIMPRIMIR_OSOS_RSOCIAL_NOME: TStringField;
+    fdqryIMPRIMIR_OSOS_FANTASIA_APELIDO: TStringField;
+    fdqryIMPRIMIR_OSOS_ENDERECO: TStringField;
+    fdqryIMPRIMIR_OSOS_NUMERO: TStringField;
+    fdqryIMPRIMIR_OSOS_BAIRRO: TStringField;
+    fdqryIMPRIMIR_OSOS_CIDADE: TStringField;
+    fdqryIMPRIMIR_OSOS_CNPJ_CPF: TStringField;
+    fdqryIMPRIMIR_OSOS_IE_RG: TStringField;
+    fdqryIMPRIMIR_OSOS_TELEFONE: TStringField;
+    fdqryIMPRIMIR_OSOS_UF: TStringField;
+    fdqryIMPRIMIR_OSOS_CEP: TStringField;
+    fdqryREL_OS_DETALHADO: TFDQuery;
+    fdqryREL_OS_DETALHADOOSI_ORDEM_SERVICO: TIntegerField;
+    fdqryREL_OS_DETALHADOOSI_PRODUTO: TIntegerField;
+    fdqryREL_OS_DETALHADOPRD_DESCRICAO: TStringField;
+    fdqryREL_OS_DETALHADOPRD_TIPO_PRODUTO: TStringField;
+    fdqryREL_OS_DETALHADOOS_CLIENTE: TIntegerField;
+    fdqryREL_OS_DETALHADOCLI_RSOCIAL_NOME: TStringField;
+    fdqryREL_OS_DETALHADOOS_DT_FATURAMENTO: TDateField;
+    fdqryREL_OS_DETALHADOOSI_QUANTIDADE: TFMTBCDField;
+    fdqryREL_OS_DETALHADOOSI_VALOR_TOTAL: TBCDField;
+    frxdbREL_OS_DETALHADO: TfrxDBDataset;
+    frxREL_OS_DETALHADO: TfrxReport;
+    fdqryREL_OS_ITENS: TFDQuery;
+    fdqryREL_OS_ITENSOSI_EMPRESA: TIntegerField;
+    fdqryREL_OS_ITENSOSI_ORDEM_SERVICO: TIntegerField;
+    fdqryREL_OS_ITENSOSI_SEQUENCIA: TIntegerField;
+    fdqryREL_OS_ITENSOSI_PRODUTO: TIntegerField;
+    fdqryREL_OS_ITENSOSI_DESCRICAO: TStringField;
+    fdqryREL_OS_ITENSOSI_QUANTIDADE: TFMTBCDField;
+    fdqryREL_OS_ITENSOSI_UNIDADE: TStringField;
+    fdqryREL_OS_ITENSOSI_VALOR_UNITARIO: TBCDField;
+    fdqryREL_OS_ITENSOSI_VALOR_DESCONTO: TBCDField;
+    fdqryREL_OS_ITENSOSI_VALOR_ACRESCIMO: TBCDField;
+    fdqryREL_OS_ITENSOSI_VALOR_TOTAL: TBCDField;
+    fdqryREL_OS_ITENSOSI_VALOR_SUB_TOTAL: TBCDField;
+    fdqryREL_OS_ITENSOSI_TIPO_PRODUTO: TStringField;
+    fdqryREL_OS_ITENSOSI_OBSERVACAO: TMemoField;
+    fdqryREL_OS_ITENSOSI_TECNICO: TIntegerField;
+    fdqryREL_OS_ITENSOSI_VENDEDOR: TIntegerField;
+    fdqryREL_OS_ITENSOSI_TIPO_SERVICO: TIntegerField;
+    fdqryREL_OS_ITENSOSI_PECA_CLIENTE: TIntegerField;
+    fdqryREL_OS_ITENSPRD_DESCRICAO: TStringField;
+    fdqryREL_OS_ITENSPRD_COD_BARRAS: TStringField;
+    fdqryREL_OS_ITENSPRD_LOCAL: TStringField;
+    fdqryREL_OS_ITENSPCA_DESCRICAO: TStringField;
+    fdqryREL_OS_ITENSPCA_NUMERO_SERIE: TStringField;
+    fdqryREL_OS_ITENSTPS_DESCRICAO: TStringField;
+    fdqryREL_OS_ITENSTEC_NOME: TStringField;
+    fdqryREL_OS_ITENSVDR_FANTASIA_APELIDO: TStringField;
+    frxdbdtstREL_OS_ITENS: TfrxDBDataset;
+    procedure fdqryTB_ORDEM_SERVICOCalcFields(DataSet: TDataSet);
+    procedure rdprntOrdemServicoNewPage(Sender: TObject; Pagina: Integer);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+
+  end;
+
+var
+  DMOrdemServico: TDMOrdemServico;
+
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+uses UClassGlobal, UDMBase;
+
+{$R *.dfm}
+
+procedure TDMOrdemServico.fdqryTB_ORDEM_SERVICOCalcFields(DataSet: TDataSet);
+var
+  registro, RegistroCheque: TBookmark;
+begin
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_PROD_SERV.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_DESC.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_ACREC.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_PROD.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_SERV.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_VALOR_COMISSAO_TEC.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_VALOR_COMISSAO_VEND.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_VALOR_ISS.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_OS.AsFloat := 0;
+
+  registro := fdqryLISTA_ORDEM_SERVICO_ITEM.GetBookmark;
+  fdqryLISTA_ORDEM_SERVICO_ITEM.DisableControls;
+  try
+    fdqryLISTA_ORDEM_SERVICO_ITEM.First;
+    while not(fdqryLISTA_ORDEM_SERVICO_ITEM.Eof) do
+    begin
+      fdqryTB_ORDEM_SERVICOFC_TOTAL_PROD_SERV.AsFloat := fdqryTB_ORDEM_SERVICOFC_TOTAL_PROD_SERV.AsFloat +
+                                                         fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_SUB_TOTAL.AsFloat;
+
+      if (fdqryLISTA_ORDEM_SERVICO_ITEMOSI_TIPO_PRODUTO.AsString = 'N') then
+        fdqryTB_ORDEM_SERVICOFC_TOTAL_PROD.AsFloat := fdqryTB_ORDEM_SERVICOFC_TOTAL_PROD.AsFloat +
+                                                      fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_SUB_TOTAL.AsFloat
+      else
+      if (fdqryLISTA_ORDEM_SERVICO_ITEMOSI_TIPO_PRODUTO.AsString = 'S') then
+        fdqryTB_ORDEM_SERVICOFC_TOTAL_SERV.AsFloat := fdqryTB_ORDEM_SERVICOFC_TOTAL_SERV.AsFloat +
+                                                      fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_SUB_TOTAL.AsFloat;
+
+
+      fdqryTB_ORDEM_SERVICOFC_TOTAL_DESC.AsFloat := fdqryTB_ORDEM_SERVICOFC_TOTAL_DESC.AsFloat +
+                                                    fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_DESCONTO.AsFloat;
+
+      fdqryTB_ORDEM_SERVICOFC_TOTAL_ACREC.AsFloat := fdqryTB_ORDEM_SERVICOFC_TOTAL_ACREC.AsFloat +
+                                                     fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_ACRESCIMO.AsFloat;
+
+      fdqryTB_ORDEM_SERVICOFC_TOTAL_OS.AsFloat := fdqryTB_ORDEM_SERVICOFC_TOTAL_OS.AsFloat +
+                                                  fdqryLISTA_ORDEM_SERVICO_ITEMOSI_VALOR_TOTAL.AsFloat;
+
+      fdqryTB_ORDEM_SERVICOFC_VALOR_COMISSAO_TEC.AsFloat := fdqryTB_ORDEM_SERVICOFC_VALOR_COMISSAO_TEC.AsFloat +
+                                                            fdqryLISTA_ORDEM_SERVICO_ITEMOSI_COMISSAO_VALOR.AsFloat;
+
+      fdqryTB_ORDEM_SERVICOFC_VALOR_ISS.AsFloat := TGlobal.GetInstance.Arredondar((fdqryTB_ORDEM_SERVICOFC_TOTAL_SERV.AsFloat *
+                                                                                   fdqryTB_ORDEM_SERVICOOS_ISS_PERC.AsFloat) / 100, 2);
+
+      fdqryTB_ORDEM_SERVICOFC_VALOR_COMISSAO_VEND.AsFloat := TGlobal.GetInstance.Arredondar(fdqryTB_ORDEM_SERVICOFC_VALOR_COMISSAO_VEND.AsFloat +
+                                                            fdqryLISTA_ORDEM_SERVICO_ITEMOSI_COMISSAO_VALOR_VEND.AsFloat, 2);
+
+      fdqryLISTA_ORDEM_SERVICO_ITEM.Next;
+    end;
+  finally
+    if (Registro <> nil) and (fdqryLISTA_ORDEM_SERVICO_ITEM.RecordCount > 0) then
+    begin
+      fdqryLISTA_ORDEM_SERVICO_ITEM.GotoBookmark(Registro);
+      fdqryLISTA_ORDEM_SERVICO_ITEM.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_ORDEM_SERVICO_ITEM.EnableControls;
+  end;
+
+
+
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_DESC.AsFloat := fdqryTB_ORDEM_SERVICOFC_TOTAL_DESC.AsFloat +
+                                                fdqryTB_ORDEM_SERVICOOS_VALOR_DESCONTO.AsFloat;
+
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_ACREC.AsFloat := fdqryTB_ORDEM_SERVICOFC_TOTAL_ACREC.AsFloat +
+                                                 fdqryTB_ORDEM_SERVICOOS_VALOR_ACRESCIMO.AsFloat;
+
+
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_OS.AsFloat := ((fdqryTB_ORDEM_SERVICOFC_TOTAL_OS.AsFloat +
+                                              fdqryTB_ORDEM_SERVICOOS_ISS_VALOR.AsFloat +
+                                              fdqryTB_ORDEM_SERVICOOS_VALOR_ACRESCIMO.AsFloat) -
+                                              fdqryTB_ORDEM_SERVICOOS_VALOR_DESCONTO.AsFloat);
+
+  // Financeiro
+  fdqryTB_ORDEM_SERVICOFC_VALOR_RECEBIDO_CHEQUE.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_VALOR_TOTAL_RECEBIDO.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_VALOR_RECEBER_APRAZO.AsFloat := 0;
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_RECEBER.AsFloat        := 0;
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_FINANCEIRO.AsFloat     := 0;
+
+  // Cheques Recebidos
+  registro := fdqryLISTA_CHEQUE_RECEBIDO.GetBookmark;
+  fdqryLISTA_CHEQUE_RECEBIDO.DisableControls;
+  try
+    fdqryLISTA_CHEQUE_RECEBIDO.First;
+    while not(fdqryLISTA_CHEQUE_RECEBIDO.Eof) do
+    begin
+      fdqryTB_ORDEM_SERVICOFC_VALOR_RECEBIDO_CHEQUE.AsFloat := (fdqryTB_ORDEM_SERVICOFC_VALOR_RECEBIDO_CHEQUE.AsFloat
+                                                              + fdqryLISTA_CHEQUE_RECEBIDOCHR_VALOR_CHEQUE.AsFloat);
+
+      fdqryLISTA_CHEQUE_RECEBIDO.Next;
+    end;
+
+  finally
+    if (Registro <> nil) and (fdqryLISTA_CHEQUE_RECEBIDO.RecordCount > 0) then
+    begin
+      fdqryLISTA_CHEQUE_RECEBIDO.GotoBookmark(Registro);
+      fdqryLISTA_CHEQUE_RECEBIDO.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_CHEQUE_RECEBIDO.EnableControls;
+  end;
+
+  // Recebimentos
+  registro := fdqryLISTA_RECEBIMENTO.GetBookmark;
+  fdqryLISTA_RECEBIMENTO.DisableControls;
+  try
+    fdqryLISTA_RECEBIMENTO.First;
+    while not(fdqryLISTA_RECEBIMENTO.Eof) do
+    begin
+
+      fdqryTB_ORDEM_SERVICOFC_TOTAL_FINANCEIRO.AsFloat := (fdqryTB_ORDEM_SERVICOFC_TOTAL_FINANCEIRO.AsFloat
+                                                         + fdqryLISTA_RECEBIMENTOREC_VALOR.AsFloat);
+
+      fdqryLISTA_RECEBIMENTO.Next;
+    end;
+  finally
+    if (Registro <> nil) and (fdqryLISTA_RECEBIMENTO.RecordCount > 0) then
+    begin
+      fdqryLISTA_RECEBIMENTO.GotoBookmark(Registro);
+      fdqryLISTA_RECEBIMENTO.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_RECEBIMENTO.EnableControls;
+  end;
+
+  fdqryTB_ORDEM_SERVICOFC_TOTAL_RECEBER.AsFloat := fdqryTB_ORDEM_SERVICOFC_TOTAL_OS.AsFloat;
+  // Total Recebido
+  fdqryTB_ORDEM_SERVICOFC_VALOR_TOTAL_RECEBIDO.AsFloat := (fdqryTB_ORDEM_SERVICOFC_VALOR_RECEBIDO_CHEQUE.AsFloat
+                                                        + fdqryTB_ORDEM_SERVICOOS_VALOR_RECEBIDO_DINHEIRO.AsFloat
+                                                        + fdqryTB_ORDEM_SERVICOOS_VALOR_RECEBIDO_CREDITO.AsFloat
+                                                        + fdqryTB_ORDEM_SERVICOOS_VALOR_RECEBIDO_CARTAO.AsFloat);
+  // Valor a Receber à Prazo
+  fdqryTB_ORDEM_SERVICOFC_VALOR_RECEBER_APRAZO.AsFloat := (fdqryTB_ORDEM_SERVICOFC_TOTAL_RECEBER.AsFloat
+                                                         - fdqryTB_ORDEM_SERVICOFC_VALOR_TOTAL_RECEBIDO.AsFloat);
+
+
+end;
+procedure TDMOrdemServico.rdprntOrdemServicoNewPage(Sender: TObject;
+  Pagina: Integer);
+begin
+//         10        20        30        40        50        60        70        80        90    96
+//123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456
+//
+//                               RAZAO SOCIAL DA EMPRESA
+// ORDEM SERVIÇO
+// Código O.S.: 0000000                                      EMISSAO: 01/01/9999         PAG: 999
+//------------------------------------------------------------------------------------------------
+// TECNICO: 00000 - NOME DO TECNICO
+// DATA PREVISTA: DD/MM/AAAA  HORA PREVISTA: HH:MM  DATA ENTREGA: __/__/__   HORA ENTREGA: __:__
+//------------------------------------------------------------------------------------------------
+// CLIENTE: 00001 - NOME DO CLIENTE                                       CNPJ: 00.000.000/0001-00
+// ENDEREÇO: RUA SEBASTIAO RODRIGUES DE OLIVEIRA FILHO Nr: 50     BAIRRO: BAIRRO GRAMA
+// CIDADE: NOME DA CIDADE XXXXXXXXXXXXXXXXX            UF: MG  CEP: 36512-000  CEL: (32)9939-4155
+//------------------------------------------------------------------------------------------------
+//CODIGO            DESCRICAO DO PRODUTO / SERVIÇO        LOCAL        QTDE     PREÇO    VLR TOTAL
+//------------------------------------------------------------------------------------------------
+//1234567890123456  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 01234567890 0.000,00 0.000,00 000.000,00
+//      OBSERVAÇAO: TESTE DE OBSERVACAO
+//1234567890123456  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 01234567890 0.000,00 0.000,00 000.000,00
+//1234567890123456  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 01234567890 0.000,00 0.000,00 000.000,00
+//1234567890123456  XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 01234567890 0.000,00 0.000,00 000.000,00
+//------------------------------------------------------------------------------------------------
+//  TOTAL GERAL ->        VALOR ACRESCIMO: 0.000,00  VALOR DESCONTO: 0.000,00  VALOR: 0.000.000,00
+//------------------------------------------------------------------------------------------------
+//OBSERVAÇAO: OBSERVACAO
+//
+//__________________________________________           __________________________________________
+//            ASSINATURA CLIENTE                                   ASSINATURA TECNICO
+
+  rdprntOrdemServico.ImpF(02, Round(48 - (Length(TGlobal.GetInstance.EmpFantasia)/2)), TGlobal.GetInstance.EmpFantasia, [negrito]);
+  rdprntOrdemServico.ImpF(03, 02, 'ORDEM DE SERVICO', [negrito]);
+  rdprntOrdemServico.ImpF(04, 02, 'CODIGO O.S.: ' + FormatFloat('0000000', fdqryTB_ORDEM_SERVICOOS_ID.AsInteger), [negrito]);
+
+  rdprntOrdemServico.ImpF(04, 60, 'DATA EMISSÃO: ' + FormatDateTime('dd/mm/yyyy', Date), []);
+  rdprntOrdemServico.ImpF(04, 88, 'PAG: ' + IntToStr(Pagina), []);
+  rdprntOrdemServico.LinhaH(05, 01, 96, 0, false);
+
+
+end;
+
+end.

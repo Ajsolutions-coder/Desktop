@@ -1,0 +1,128 @@
+unit UDMBorderoCompCartao;
+
+interface
+
+uses
+  System.Classes, FireDAC.Comp.Client,
+
+
+  Data.DB, FireDAC.Comp.DataSet, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt;
+
+type
+  TDMBorderoCompCartao = class(TDataModule)
+    fdtrnsBorderoCompCartao: TFDTransaction;
+    fdqryLISTA_BD_COMP_CARTAO: TFDQuery;
+    fdqryTB_BD_COMP_CARTAO: TFDQuery;
+    dsLISTA_BD_COMP_CARTAO: TDataSource;
+    dsTB_BD_COMP_CARTAO: TDataSource;
+    fdqryLISTA_BD_COMP_CARTAO_REC: TFDQuery;
+    dsLISTA_BD_COMP_CARTAO_REC: TDataSource;
+    fdqryLISTA_BD_COMP_CARTAOBDC_EMPRESA: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_ID: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_BANCO: TStringField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_BANCO_AGENCIA: TStringField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_CONTA: TStringField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_DT_EMISSAO: TDateField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_DT_COMPENSADO: TDateField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_TAXA_CARTAO: TBCDField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_QUANTIDADE_RECEBIMENTO: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_VALOR_RECEBIMENTO: TBCDField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_USUARIO: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_STATUS: TStringField;
+    fdqryLISTA_BD_COMP_CARTAOBCO_NOME_BANCO: TStringField;
+    fdqryTB_BD_COMP_CARTAOBDC_EMPRESA: TIntegerField;
+    fdqryTB_BD_COMP_CARTAOBDC_ID: TIntegerField;
+    fdqryTB_BD_COMP_CARTAOBDC_BANCO: TStringField;
+    fdqryTB_BD_COMP_CARTAOBDC_BANCO_AGENCIA: TStringField;
+    fdqryTB_BD_COMP_CARTAOBDC_CONTA: TStringField;
+    fdqryTB_BD_COMP_CARTAOBDC_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryTB_BD_COMP_CARTAOBDC_DT_EMISSAO: TDateField;
+    fdqryTB_BD_COMP_CARTAOBDC_DT_COMPENSADO: TDateField;
+    fdqryTB_BD_COMP_CARTAOBDC_TAXA_CARTAO: TBCDField;
+    fdqryTB_BD_COMP_CARTAOBDC_QUANTIDADE_RECEBIMENTO: TIntegerField;
+    fdqryTB_BD_COMP_CARTAOBDC_VALOR_RECEBIMENTO: TBCDField;
+    fdqryTB_BD_COMP_CARTAOBDC_USUARIO: TIntegerField;
+    fdqryTB_BD_COMP_CARTAOBDC_STATUS: TStringField;
+    fdqryLISTA_BD_COMP_CARTAO_RECBDCR_EMPRESA: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAO_RECBDCR_BORDERO_COMP_CARTAO: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAO_RECBDCR_SEQUENCIAL: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAO_RECBDCR_RECEBIMENTO: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAO_RECBDCR_DT_COMPENSADO: TDateField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_STATUS: TStringField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_TIPO: TStringField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_DT_EMISSAO: TDateField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_DOCUMENTO: TStringField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_VALOR: TBCDField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_VALOR_DESC_CARTAO: TBCDField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_CLIENTE: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAO_RECCLI_RSOCIAL_NOME: TStringField;
+    fdqrySEL_RECEBIMENTOS: TFDQuery;
+    fdqrySEL_RECEBIMENTOSREC_SELECIONADO: TStringField;
+    fdqrySEL_RECEBIMENTOSREC_TIPO: TStringField;
+    fdqrySEL_RECEBIMENTOSREC_STATUS: TStringField;
+    fdqrySEL_RECEBIMENTOSREC_ID: TIntegerField;
+    fdqrySEL_RECEBIMENTOSREC_DOCUMENTO: TStringField;
+    fdqrySEL_RECEBIMENTOSREC_DT_EMISSAO: TDateField;
+    fdqrySEL_RECEBIMENTOSREC_DT_VENCIMENTO: TDateField;
+    fdqrySEL_RECEBIMENTOSVALOR_DOCUMENTO: TBCDField;
+    fdqrySEL_RECEBIMENTOSVALOR_ABERTO: TBCDField;
+    dsSEL_RECEBIMENTOS: TDataSource;
+    fdqryTB_BD_COMP_CARTAOFC_QTDE_RECEBIMENTO: TIntegerField;
+    fdqryTB_BD_COMP_CARTAOFC_VALOR_RECEBIMENTO: TFloatField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_ID: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAO_RECBDCR_VALOR_COMPENSADO: TSingleField;
+    fdqryLISTA_BD_COMP_CARTAO_RECREC_EMPRESA: TIntegerField;
+    fdqryLISTA_BD_COMP_CARTAO_RECVALOR_ABERTO: TBCDField;
+    fdqryTB_BD_COMP_CARTAOFC_VALOR_COMPENSADO: TCurrencyField;
+    fdqryTB_BD_COMP_CARTAOBDC_VALOR_COMPENSADO: TBCDField;
+    fdqryLISTA_BD_COMP_CARTAOBDC_VALOR_COMPENSADO: TBCDField;
+    procedure fdqryTB_BD_COMP_CARTAOCalcFields(DataSet: TDataSet);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMBorderoCompCartao: TDMBorderoCompCartao;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+
+
+{$R *.dfm}
+
+procedure TDMBorderoCompCartao.fdqryTB_BD_COMP_CARTAOCalcFields(
+  DataSet: TDataSet);
+var
+  registro: TBookmark;
+begin
+  fdqryTB_BD_COMP_CARTAOFC_QTDE_RECEBIMENTO.AsFloat := 0;
+  fdqryTB_BD_COMP_CARTAOFC_VALOR_RECEBIMENTO.AsFloat := 0;
+  fdqryTB_BD_COMP_CARTAOFC_VALOR_COMPENSADO.AsFloat := 0;
+
+  registro := fdqryLISTA_BD_COMP_CARTAO_REC.GetBookmark;
+  fdqryLISTA_BD_COMP_CARTAO_REC.DisableControls;
+  fdqryLISTA_BD_COMP_CARTAO_REC.First;
+  while not(fdqryLISTA_BD_COMP_CARTAO_REC.Eof) do
+  begin
+    fdqryTB_BD_COMP_CARTAOFC_QTDE_RECEBIMENTO.AsInteger := fdqryTB_BD_COMP_CARTAOFC_QTDE_RECEBIMENTO.AsInteger + 1;
+    fdqryTB_BD_COMP_CARTAOFC_VALOR_RECEBIMENTO.AsFloat := fdqryTB_BD_COMP_CARTAOFC_VALOR_RECEBIMENTO.AsFloat + fdqryLISTA_BD_COMP_CARTAO_RECREC_VALOR.AsFloat;
+    fdqryTB_BD_COMP_CARTAOFC_VALOR_COMPENSADO.AsFloat := fdqryTB_BD_COMP_CARTAOFC_VALOR_COMPENSADO.AsFloat + fdqryLISTA_BD_COMP_CARTAO_RECBDCR_VALOR_COMPENSADO.AsFloat;
+    fdqryLISTA_BD_COMP_CARTAO_REC.Next;
+  end;
+  fdqryLISTA_BD_COMP_CARTAO_REC.EnableControls;
+  if (Registro <> nil) and (fdqryLISTA_BD_COMP_CARTAO_REC.RecordCount > 0) then
+  begin
+    fdqryLISTA_BD_COMP_CARTAO_REC.GotoBookmark(Registro);
+    fdqryLISTA_BD_COMP_CARTAO_REC.FreeBookmark(Registro);
+  end;
+end;
+
+end.

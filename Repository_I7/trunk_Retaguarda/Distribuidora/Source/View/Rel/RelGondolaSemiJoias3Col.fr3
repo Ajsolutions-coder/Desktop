@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="44803,6147961806" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelGondolaSemiJoias2Col" PaperWidth="120" PaperHeight="13" PaperSize="256" LeftMargin="4" RightMargin="2" TopMargin="2,5" BottomMargin="2" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="41,57480315" Left="0" Top="18,89765" Width="430,86642" OnBeforePrint="MasterData1OnBeforePrint" Columns="3" ColumnWidth="113,385826771654" ColumnGap="6,80314960629921" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" RowCount="0">
+      <TfrxBarCodeView Name="BarCode1" Left="13,77953" Top="2,57483" Width="79" Height="18,8976378" BarType="bcCode128" Expression="&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_COD_BARRAS&#34;&#62;" Rotation="0" ShowText="False" Text="12345678" WideBarRatio="2" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0"/>
+      <TfrxMemoView Name="Memo1" Left="2,77953" Top="19,67718" Width="109,60637" Height="11,33859" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Courier New" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_PRECO_VENDA3&#34;]-[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_PRECO_VENDA2&#34;]-[FormatFloat('000000',&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_PRECO_VENDA&#34;&#62;)]">
+        <Formats>
+          <item/>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo2" Left="4,01577" Top="28,45671" Width="105,82684" Height="11,33859" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Courier New" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_COD_BARRAS&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

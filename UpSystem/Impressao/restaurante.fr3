@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="2022.1.3" DataSet="DataSet" DataSetName="frxDBDataset1" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" PrintOptions.ShowDialog="False" ReportOptions.CreateDate="43335,8209037847" ReportOptions.Description.Text="" ReportOptions.LastChange="45406,7422125231" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="DataSet" DataSetName="frxDBDataset1"/>
+    <item DataSet="Rel" DataSetName="Rel"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variaveis"/>
+    <item Name="PrecoKG"/>
+    <item Name="Peso"/>
+  </Variables>
+  <TfrxDataPage Name="Data" HGuides.Text="" VGuides.Text="" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="Rel" UserName="Rel" CloseDataSource="True" FieldAliases.Text="" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="select * from tb_pedido_venda &#13;&#10;inner join tb_pedido_venda_item on &#13;&#10;tb_pedido_venda.PEV_ID = &#13;&#10;tb_pedido_venda_item.PEVI_PEDIDO_VENDA where PEV_ID = :id         " MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="48" Top="28">
+      <Parameters>
+        <item Name="id" DataType="ftInteger" Expression="&#60;id&#62;"/>
+      </Parameters>
+    </TfrxFDQuery>
+  </TfrxDataPage>
+  <TfrxReportPage Name="Page1" HGuides.Text="" VGuides.Text="" PaperWidth="71" PaperHeight="297" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="0" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0" ShowTitleOnPreviousPage="False">
+    <TfrxShapeView Name="Shape40" AllowVectorExport="True" Left="3,77953" Top="461,10266" Width="260,78757" Height="45,35436" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape1" AllowVectorExport="True" Left="3,77953" Top="3,77953" Width="260,78757" Height="117,16543" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape2" AllowVectorExport="True" Left="3,77953" Top="128,50402" Width="260,78757" Height="117,16543" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape3" AllowVectorExport="True" Left="4" Top="253,22851" Width="260,78757" Height="204,09462" Frame.Typ="0"/>
+    <TfrxMemoView Name="Memo1" AllowVectorExport="True" Left="3,77953" Top="7,11812" Width="253,22851" Height="71,81107" Font.Charset="1" Font.Color="0" Font.Height="-20" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="RESTAURANTE&#13;&#10;DO &#13;&#10;CIRELLI"/>
+    <TfrxSysMemoView Name="SysMemo1" AllowVectorExport="True" Left="7,55906" Top="94,48825" Width="60,47248" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[DATE]"/>
+    <TfrxSysMemoView Name="SysMemo2" AllowVectorExport="True" Left="71,81107" Top="94,48825" Width="60,47248" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[TIME]"/>
+    <TfrxMemoView Name="Memo2" AllowVectorExport="True" Left="164,51979" Top="86,92919" Width="94,48825" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-20" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[frxDBDataset1.&#34;PEV_COD_PED_CLIENTE&#34;]"/>
+    <TfrxMemoView Name="Memo3" AllowVectorExport="True" Left="11,33859" Top="136,06308" Width="79,37013" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Preço KG:"/>
+    <TfrxMemoView Name="Memo4" AllowVectorExport="True" Left="11,33859" Top="163,51979" Width="79,37013" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Peso:"/>
+    <TfrxMemoView Name="Memo5" AllowVectorExport="True" Left="11,33859" Top="192,75603" Width="79,37013" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Total:"/>
+    <TfrxMemoView Name="Memo8" AllowVectorExport="True" Left="98,94496" Top="192,75603" Width="83,14966" Height="26,45671" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="@Arial Unicode MS" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[frxDBDataset1.&#34;PEV_VALOR_TOTAL&#34;]"/>
+    <TfrxMemoView Name="Memo9" AllowVectorExport="True" Left="7,55906" Top="257,00804" Width="109,60637" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Suco Copo"/>
+    <TfrxMemoView Name="Memo10" AllowVectorExport="True" Left="7,55906" Top="287,24428" Width="109,60637" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Suco Jarra"/>
+    <TfrxMemoView Name="Memo11" AllowVectorExport="True" Left="7,55906" Top="321,26005" Width="109,60637" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Ref. Mini 205 ML"/>
+    <TfrxMemoView Name="Memo12" AllowVectorExport="True" Left="7,55906" Top="355,27582" Width="109,60637" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Ref. Lata 350 ML"/>
+    <TfrxMemoView Name="Memo13" AllowVectorExport="True" Left="7,55906" Top="389,29159" Width="109,60637" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Ref. 600 ML"/>
+    <TfrxMemoView Name="Memo14" AllowVectorExport="True" Left="7,55906" Top="423,30736" Width="109,60637" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Agua 500 ML"/>
+    <TfrxShapeView Name="Shape4" AllowVectorExport="True" Left="120,1812" Top="260,78757" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape5" AllowVectorExport="True" Left="143,63791" Top="260,78757" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape6" AllowVectorExport="True" Left="169,09462" Top="260,78757" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape7" AllowVectorExport="True" Left="192,55133" Top="260,78757" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape8" AllowVectorExport="True" Left="216,00804" Top="260,78757" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape9" AllowVectorExport="True" Left="241,12616" Top="260,78757" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape10" AllowVectorExport="True" Left="120,1812" Top="291,02381" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape11" AllowVectorExport="True" Left="143,63791" Top="291,02381" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape12" AllowVectorExport="True" Left="169,09462" Top="291,02381" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape13" AllowVectorExport="True" Left="192,55133" Top="291,02381" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape14" AllowVectorExport="True" Left="216,00804" Top="291,02381" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape15" AllowVectorExport="True" Left="241,12616" Top="291,02381" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape16" AllowVectorExport="True" Left="120,1812" Top="325,03958" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape17" AllowVectorExport="True" Left="143,63791" Top="325,03958" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape18" AllowVectorExport="True" Left="169,09462" Top="325,03958" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape19" AllowVectorExport="True" Left="192,55133" Top="325,03958" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape20" AllowVectorExport="True" Left="216,00804" Top="325,03958" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape21" AllowVectorExport="True" Left="241,12616" Top="325,03958" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape22" AllowVectorExport="True" Left="120,1812" Top="359,05535" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape23" AllowVectorExport="True" Left="143,63791" Top="359,05535" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape24" AllowVectorExport="True" Left="169,09462" Top="359,05535" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape25" AllowVectorExport="True" Left="192,55133" Top="359,05535" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape26" AllowVectorExport="True" Left="216,00804" Top="359,05535" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape27" AllowVectorExport="True" Left="241,12616" Top="359,05535" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape28" AllowVectorExport="True" Left="120,1812" Top="393,07112" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape29" AllowVectorExport="True" Left="143,63791" Top="393,07112" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape30" AllowVectorExport="True" Left="169,09462" Top="393,07112" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape31" AllowVectorExport="True" Left="192,55133" Top="393,07112" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape32" AllowVectorExport="True" Left="216,00804" Top="393,07112" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape33" AllowVectorExport="True" Left="241,12616" Top="393,07112" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape34" AllowVectorExport="True" Left="120,1812" Top="427,08689" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape35" AllowVectorExport="True" Left="143,63791" Top="427,08689" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape36" AllowVectorExport="True" Left="169,09462" Top="427,08689" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape37" AllowVectorExport="True" Left="192,55133" Top="427,08689" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape38" AllowVectorExport="True" Left="216,00804" Top="427,08689" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape39" AllowVectorExport="True" Left="241,12616" Top="427,08689" Width="18,89765" Height="18,89765" Frame.Typ="0"/>
+    <TfrxShapeView Name="Shape41" AllowVectorExport="True" Left="3,77953" Top="509,79561" Width="291,02381" Height="45,35436" Frame.Typ="0"/>
+    <TfrxMemoView Name="Memo15" AllowVectorExport="True" Left="7,55906" Top="464,88219" Width="52,91342" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Nome:"/>
+    <TfrxMemoView Name="Memo16" AllowVectorExport="True" Left="7,55906" Top="483,77984" Width="52,91342" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="@Arial Unicode MS" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Tel.:"/>
+    <TfrxLineView Name="Line1" AllowVectorExport="True" Left="65,81107" Top="480,00031" Width="196,53556" Height="0" Color="0" Frame.Typ="4"/>
+    <TfrxLineView Name="Line2" AllowVectorExport="True" Left="65,99227" Top="501,22078" Width="196,53556" Height="0" Color="0" Frame.Typ="4"/>
+    <TfrxMemoView Name="Memo17" AllowVectorExport="True" Left="7,55906" Top="521,35467" Width="98,26778" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Valor Total:"/>
+    <TfrxMemoView Name="Memo6" AllowVectorExport="True" Left="98,26778" Top="163,51979" Width="83,14966" Height="26,45671" DisplayFormat.DecimalSeparator="," DisplayFormat.FormatStr="%2.3f" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="@Arial Unicode MS" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[frxDBDataset1.&#34;PEVI_QUANTIDADE&#34;] Kg"/>
+    <TfrxMemoView Name="Memo7" AllowVectorExport="True" Left="98,26778" Top="136,06308" Width="83,14966" Height="26,45671" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="@Arial Unicode MS" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[frxDBDataset1.&#34;PEVI_VALOR_UNITARIO&#34;]"/>
+    <TfrxBarCodeView Name="BarCode4" AllowVectorExport="True" Left="188,02381" Top="140,62214" Width="68,98423" Height="79" BarType="bcCode128" Expression="&#60;frxDBDataset1.&#34;PEV_ID&#34;&#62;" Frame.Typ="0" Rotation="90" ShowText="False" TestLine="False" Text="20000" WideBarRatio="2" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" ColorBar="0"/>
+  </TfrxReportPage>
+</TfrxReport>

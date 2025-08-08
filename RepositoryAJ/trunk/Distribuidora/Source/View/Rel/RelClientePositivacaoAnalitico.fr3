@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<inherited ParentReport="Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3" PrintOptions.Printer="Padrão" ReportOptions.CreateDate="42016,7323557639" ReportOptions.LastChange="44519,6952322338" ScriptText.Text="var&#13;&#10;  x: integer;&#13;&#10;  vPorcentagem: Currency;                                             &#13;&#10;&#13;&#10;&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;procedure GroupFooter1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  x := x + &#60;frxDBPOSITIVACAO.&#34;CLIENTES_ATIVOS&#34;&#62;;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure Footer1OnBeforePrint(Sender: TfrxComponent);            &#13;&#10;begin&#13;&#10;  Memo17.Text := 'Clientes Ativos:    ' +  IntToStr(x);&#13;&#10;  vPorcentagem := COUNT(MasterData1) * 100 / x;   &#13;&#10;end;&#13;&#10;&#13;&#10;procedure RelClientePositivacaoOnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;                                       &#13;&#10;end;&#13;&#10;&#13;&#10;procedure PageHeader1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;               &#13;&#10;end;&#13;&#10;&#13;&#10;procedure RelClientePositivacaoOnAfterPrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;                             &#13;&#10;end;&#13;&#10;&#13;&#10;procedure GroupHeader1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin                                                              &#13;&#10;end;&#13;&#10;&#13;&#10;procedure PageFooter1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;     &#13;&#10;end;&#13;&#10;&#13;&#10;procedure MasterData1OnAfterPrint(Sender: TfrxComponent);&#13;&#10;begin                                      &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;  x :=0;&#13;&#10;  vPorcentagem :=0;                                       &#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="DMCliente.frxdbdtstREL_POSITIVACAO" DataSetName="frxDBPOSITIVACAO"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+    <item Name="vSituacao"/>
+    <item Name="vDescPeriodo"/>
+    <item Name="vMostrarClientes"/>
+    <item Name=" Variavéis Internas"/>
+    <item Name="vQtdeClientesAtivo"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data"/>
+  <TfrxReportPage Name="RelClientePositivacao" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="" OnAfterPrint="RelClientePositivacaoOnAfterPrint" OnBeforePrint="RelClientePositivacaoOnBeforePrint">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,8976378" Left="0" Top="238,11039" Width="755,906" OnAfterPrint="MasterData1OnAfterPrint" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="DMCliente.frxdbdtstREL_POSITIVACAO" DataSetName="frxDBPOSITIVACAO" RowCount="0">
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="755,906" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haCenter" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBClienteCLI_ID" Left="0,95238095" Top="2,77953" Width="49,13385094" Height="15,11811024" DataSet="DMCliente.frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBPOSITIVACAO.&#34;CLI_ID&#34;]"/>
+      <TfrxMemoView Name="frxDBClienteCLI_RSOCIAL_NOME" Left="52,60592426" Top="2,77953" Width="419,3552881" Height="15,11811024" DataSet="DMCliente.frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[frxDBPOSITIVACAO.&#34;CLI_RSOCIAL_NOME&#34;]"/>
+      <TfrxMemoView Name="frxDBClienteCLI_FANTASIA_APELIDO" Left="475,02350095" Top="2,77953" Width="63,91465714" Height="15,11811024" DataField="PEV_ULTIMO_FATURAMENTO" DataSet="DMCliente.frxdbdtstREL_POSITIVACAO" DataSetName="frxDBPOSITIVACAO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBPOSITIVACAO.&#34;PEV_ULTIMO_FATURAMENTO&#34;]"/>
+      <TfrxMemoView Name="frxDBClienteCLI_LIMITE_CREDITO" Left="673,09493" Top="2,77953" Width="82,81230714" Height="15,11811024" DataSet="DMCliente.frxdbdtstREL_POSITIVACAO" DataSetName="frxDBPOSITIVACAO" DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBPOSITIVACAO.&#34;PEV_TOTAL_FATURAMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo6" Left="541,23809524" Top="2,77953" Width="82,81230714" Height="15,11811024" DataSet="DMCliente.frxdbdtstREL_POSITIVACAO" DataSetName="frxDBPOSITIVACAO" DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBPOSITIVACAO.&#34;PEV_TOTAL_ULTIMO_FATURAMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo7" Left="626,14285714" Top="2,77953" Width="45,01700714" Height="15,11811024" DataSet="DMCliente.frxdbdtstREL_POSITIVACAO" DataSetName="frxDBPOSITIVACAO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[&#60;Date&#62; - &#60;frxDBPOSITIVACAO.&#34;PEV_ULTIMO_FATURAMENTO&#34;&#62;]"/>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89763291" Left="0" Top="408,18924" Width="755,906" OnBeforePrint="PageFooter1OnBeforePrint">
+      <TfrxMemoView Name="Memo4" Left="0" Top="1,88976378000001" Width="419,52783" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[Date] [Time]"/>
+      <TfrxMemoView Name="Memo5" Align="baRight" Left="680,3154" Top="1,88976378000001" Width="75,5906" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Página [Page#]"/>
+    </TfrxPageFooter>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="192,75603" Width="755,906" OnBeforePrint="GroupHeader1OnBeforePrint" Condition="frxDBPOSITIVACAO.&#34;COD_QUEBRA&#34;">
+      <TfrxMemoView Name="frxDBPOSITIVACAOPEV_QUEBRA" Left="6,66666667" Top="1,31972762" Width="589,60668" Height="18,89765" DataSet="DMCliente.frxdbdtstREL_POSITIVACAO" DataSetName="frxDBPOSITIVACAO" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[frxDBPOSITIVACAO.&#34;PEV_QUEBRA&#34;]: [frxDBPOSITIVACAO.&#34;COD_QUEBRA&#34;] - [frxDBPOSITIVACAO.&#34;DESC_QUEBRA&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="279,68522" Width="755,906" OnBeforePrint="GroupFooter1OnBeforePrint">
+      <TfrxMemoView Name="Memo2" Align="baClient" Left="0" Top="0" Width="755,906" Height="22,67718" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" Frame.Typ="8" HAlign="haCenter" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo10" Left="251,59864" Top="2" Width="275,56833714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" ParentFont="False" Text="Clientes [vSituacao]:     [COUNT(MasterData1)]    ([&#60;COUNT(MasterData1)&#62; * 100 / &#60;frxDBPOSITIVACAO.&#34;CLIENTES_ATIVOS&#34;&#62;]%)">
+        <Formats>
+          <item/>
+          <item/>
+          <item FormatStr="%2.2f" Kind="fkNumeric"/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo16" Left="531,82715" Top="2" Width="109,26901714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Total [frxDBPOSITIVACAO.&#34;PEV_QUEBRA&#34;] :"/>
+      <TfrxMemoView Name="Memo24" Left="650,41775" Top="2" Width="105,48948714" Height="15,11811024" DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" Text=" [SUM(&#60;frxDBPOSITIVACAO.&#34;PEV_TOTAL_FATURAMENTO&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo3" Left="77,77953" Top="2,77952999999997" Width="162,18243714" Height="15,11811024" OnBeforePrint="Memo3OnBeforePrint" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" ParentFont="False" Text="Clientes Ativos:     [frxDBPOSITIVACAO.&#34;CLIENTES_ATIVOS&#34;]"/>
+    </TfrxGroupFooter>
+    <TfrxFooter Name="Footer1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="325,03958" Width="755,906" OnBeforePrint="Footer1OnBeforePrint">
+      <TfrxMemoView Name="Memo17" Left="79,62214" Top="2" Width="162,18243714" Height="15,11811024" OnBeforePrint="Memo17OnBeforePrint" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" ParentFont="False" Text="Clientes Ativos:"/>
+      <TfrxMemoView Name="Memo18" Left="251,59864" Top="2" Width="275,56833714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" ParentFont="False" Text="Clientes [vSituacao]:     [COUNT(MasterData1)] ([vPorcentagem]%)">
+        <Formats>
+          <item/>
+          <item/>
+          <item FormatStr="%2.2f" Kind="fkNumeric"/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo20" Left="5,55906" Top="2" Width="71,47371714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" ParentFont="False" Text="Total Geral:"/>
+      <TfrxMemoView Name="Memo19" Left="531,82715" Top="2" Width="109,26901714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Total Faturado:"/>
+      <TfrxMemoView Name="Memo25" Left="646,63822" Top="2" Width="109,26901714" Height="15,11811024" DisplayFormat.FormatStr="%2.2f" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" Text=" [SUM(&#60;frxDBPOSITIVACAO.&#34;PEV_TOTAL_FATURAMENTO&#34;&#62;,MasterData1)]"/>
+    </TfrxFooter>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="113,385826771654" Left="0" Top="18,89765" Width="755,906" OnBeforePrint="PageHeader1OnBeforePrint">
+      <TfrxMemoView Name="Memo23" Left="0" Top="0" Width="374,17347" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="Listagem Positivação de Clientes"/>
+      <TfrxMemoView Name="Memo27" Left="3,77953" Top="30,23624" Width="374,17347" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordWrap="False" Text="[vDescPeriodo]"/>
+      <TfrxMemoView Name="Memo28" Left="3,77953" Top="73,25201" Width="147,40167" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: [Date]"/>
+      <TfrxMemoView Name="Memo29" Left="155,74026" Top="73,25205394" Width="124,72449" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: [Time]"/>
+      <TfrxMemoView Name="Memo30" Left="1,77953" Top="91,54329488" Width="755,906" Height="18,89765" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" Frame.Typ="12" HAlign="haCenter" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo32" Left="2,73191095" Top="93,25201" Width="49,13385094" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Código"/>
+      <TfrxMemoView Name="Memo33" Left="54,38545426" Top="93,11814929" Width="419,3552881" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" ParentFont="False" Text="Razão Social"/>
+      <TfrxMemoView Name="Memo34" Left="476,80303095" Top="93,25201" Width="63,91465714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Último Fatur."/>
+      <TfrxMemoView Name="Memo35" Left="675,37013095" Top="93,25201" Width="82,81230714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Total Faturado"/>
+      <TfrxMemoView Name="Memo36" Left="543,01762524" Top="93,39703143" Width="82,81230714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Total Últ. Faturam."/>
+      <TfrxMemoView Name="Memo37" Left="627,92238714" Top="93,39703143" Width="45,01700714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Nº Dias"/>
+      <TfrxMemoView Name="Memo38" Left="391,85065" Top="0" Width="359,05535" Height="68,03154" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo8" Left="3,77953" Top="51,13389" Width="374,17347" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordWrap="False" Text="[vDescFiltros]"/>
+    </TfrxPageHeader>
+  </TfrxReportPage>
+</inherited>

@@ -1,0 +1,188 @@
+unit UDMBorderoCobranca;
+
+interface
+
+uses
+  System.SysUtils, System.Classes, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, Data.DB,
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client, ACBrBase, ACBrMail;
+
+type
+  TDMBorderoCobranca = class(TDataModule)
+    fdtrnsBorderoCobranca: TFDTransaction;
+    fdqryLISTA_BORDERO_COB: TFDQuery;
+    dsLISTA_BORDERO_COB: TDataSource;
+    fdqryLISTA_BORDERO_COBBDC_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_COBBDC_ID: TIntegerField;
+    fdqryLISTA_BORDERO_COBBDC_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_BORDERO_COBBDC_DT_EMISSAO: TDateField;
+    fdqryLISTA_BORDERO_COBBDC_STATUS: TStringField;
+    fdqryLISTA_BORDERO_COBBDC_MES: TStringField;
+    fdqryLISTA_BORDERO_COBBDC_ANO: TIntegerField;
+    fdqryLISTA_BORDERO_COBUSU_LOGIN: TStringField;
+    fdqryTB_BORDERO_COB: TFDQuery;
+    dsTB_BORDERO_COB: TDataSource;
+    fdqryTB_BORDERO_COBBDC_EMPRESA: TIntegerField;
+    fdqryTB_BORDERO_COBBDC_ID: TIntegerField;
+    fdqryTB_BORDERO_COBBDC_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryTB_BORDERO_COBBDC_DT_EMISSAO: TDateField;
+    fdqryTB_BORDERO_COBBDC_STATUS: TStringField;
+    fdqryTB_BORDERO_COBBDC_VALOR: TBCDField;
+    fdqryTB_BORDERO_COBBDC_ANO: TIntegerField;
+    fdqryTB_BORDERO_COBBDC_USUARIO: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEM: TFDQuery;
+    dsLISTA_BORDERO_COB_ITEM: TDataSource;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_BORDERO_COBRANCA: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_SEQUENCIAL: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_CLIENTE: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_VALOR: TBCDField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_GERAR: TStringField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_DT_EMISSAO: TDateField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_DT_VCTO: TDateField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_RECEBIMENTO: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEMCLI_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_BORDERO_COB_ITEMCLI_FANTASIA_APELIDO: TStringField;
+    fdqryTB_BORDERO_COBFC_TOTAL_BORDERO: TCurrencyField;
+    fdqryLISTA_CLIENTES: TFDQuery;
+    dsLISTA_CLIENTES: TDataSource;
+    fdqryLISTA_CLIENTESCLI_ID: TIntegerField;
+    fdqryLISTA_CLIENTESCLI_GERAR_BOLETOS: TStringField;
+    fdqryLISTA_CLIENTESCLI_VCTO_BOLETO: TIntegerField;
+    fdqryLISTA_CLIENTESCLI_VALOR_MENSALIDADE: TBCDField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_STATUS: TStringField;
+    fdqryTB_BORDERO_COBBDC_MES: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEMREC_DOCUMENTO: TStringField;
+    fdqryLISTA_BORDERO_COB_ITEMREC_STATUS: TStringField;
+    fdqryLISTA_BORDERO_COB_ITEMCLI_EMAIL: TStringField;
+    fdqryLISTA_BOLETO_CONF: TFDQuery;
+    fdqryLISTA_BOLETO_CONFBOLC_EMPRESA: TIntegerField;
+    fdqryLISTA_BOLETO_CONFBOLC_ID: TIntegerField;
+    fdqryLISTA_BOLETO_CONFBOLC_BANCO: TIntegerField;
+    fdqryLISTA_BOLETO_CONFBOLC_BANCO_NOME: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_NOME: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_CNPJ_CPF: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_COD: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_CONVENIO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_ENDERECO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_NUMERO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_COMPL: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_BAIRRO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_CIDADE: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_UF: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_CEP: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CARTEIRA: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CAMINHO_REMESSA: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CAMINHO_RETORNO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_AGENCIA: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_AGENCIA_DIG: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_CONTA: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CEDENTE_CONTA_DIG: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_CAMINHO_LOGO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_VISUALIZAR: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_ESPECIE_DOC: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_TIPO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_VARIACAO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_MENSAGEM: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_LOCAL_PAG: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_PROTESTO_TIPO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_PROTESTO_DIAS: TIntegerField;
+    fdqryLISTA_BOLETO_CONFBOLC_JUROS_TIPO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_JUROS_VALOR: TBCDField;
+    fdqryLISTA_BOLETO_CONFBOLC_JUROS_DIAS: TIntegerField;
+    fdqryLISTA_BOLETO_CONFBOLC_ABAT_VALOR: TBCDField;
+    fdqryLISTA_BOLETO_CONFBOLC_ABAT_DIAS: TIntegerField;
+    fdqryLISTA_BOLETO_CONFBOLC_DESC_VALOR: TBCDField;
+    fdqryLISTA_BOLETO_CONFBOLC_DESC_DIAS: TIntegerField;
+    fdqryLISTA_BOLETO_CONFBOLC_MULTA_VALOR: TBCDField;
+    fdqryLISTA_BOLETO_CONFBOLC_MULTA_TIPO: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_TIPO_CARTEIRA: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_LAYOUT_CONV: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_PADRAO: TStringField;
+    fdqryLISTA_BOLETO_CONFAGENCIA: TStringField;
+    fdqryLISTA_BOLETO_CONFCONTA: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_HOST: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_PORTA: TIntegerField;
+    fdqryLISTA_BOLETO_CONFBOLC_EMAIL: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_SENHA: TStringField;
+    dsLISTA_BOLETO_CONF: TDataSource;
+    fdqryTB_BORDERO_COB_ITEM: TFDQuery;
+    dsTB_BORDERO_COB_ITEM: TDataSource;
+    fdqryTB_BORDERO_COB_ITEMBCI_EMPRESA: TIntegerField;
+    fdqryTB_BORDERO_COB_ITEMBCI_BORDERO_COBRANCA: TIntegerField;
+    fdqryTB_BORDERO_COB_ITEMBCI_SEQUENCIAL: TIntegerField;
+    fdqryTB_BORDERO_COB_ITEMBCI_CLIENTE: TIntegerField;
+    fdqryTB_BORDERO_COB_ITEMBCI_VALOR: TBCDField;
+    fdqryTB_BORDERO_COB_ITEMBCI_GERAR: TStringField;
+    fdqryTB_BORDERO_COB_ITEMBCI_DT_EMISSAO: TDateField;
+    fdqryTB_BORDERO_COB_ITEMBCI_DT_VCTO: TDateField;
+    fdqryTB_BORDERO_COB_ITEMBCI_RECEBIMENTO: TIntegerField;
+    fdqryTB_BORDERO_COB_ITEMBCI_STATUS: TStringField;
+    fdqryTB_BORDERO_COB_ITEMBCI_VENDEDOR: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_VENDEDOR: TIntegerField;
+    fdqryLISTA_CLIENTESCLI_VENDEDOR: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEMVDR_COMISSAO: TBCDField;
+    fdqryLISTA_BORDERO_COB_ITEMREC_RCBTO: TStringField;
+    fdqryLISTA_CLIENTESCLI_FANTASIA_APELIDO: TStringField;
+    fdqryLISTA_BORDERO_COBBDC_VCTO_PRI_PARCELA: TDateField;
+    fdqryLISTA_BORDERO_COBBDC_VCTO_SEG_PARCELA: TDateField;
+    fdqryLISTA_CLIENTESCLI_DT_INICIO: TDateField;
+    fdqryTB_BORDERO_COBBDC_VCTO_PRI_PARCELA: TDateField;
+    fdqryTB_BORDERO_COBBDC_VCTO_SEG_PARCELA: TDateField;
+    fdqryLISTA_BORDERO_COB_ITEMBCI_PARCELA: TIntegerField;
+    fdqryLISTA_BORDERO_COB_ITEMCID_NOME: TStringField;
+    fdqryLISTA_BORDERO_COB_ITEMCLI_TELEFONE: TStringField;
+    fdqryLISTA_BORDERO_COB_ITEMCLI_CELULAR: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_MSG_EMAIL: TBlobField;
+    AcBrMail: TACBrMail;
+    fdqryLISTA_BORDERO_COB_ITEMBDC_MES: TIntegerField;
+    fdqryLISTA_BOLETO_CONFBOLC_EMAIL_SSL: TStringField;
+    fdqryLISTA_BOLETO_CONFBOLC_EMAIL_TSL: TStringField;
+    fdqryLISTA_BORDERO_COBBDC_VALOR: TBCDField;
+    fdqryTB_BORDERO_COBFC_TOTAL_SELECIONADO: TCurrencyField;
+    procedure fdqryTB_BORDERO_COBCalcFields(DataSet: TDataSet);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMBorderoCobranca: TDMBorderoCobranca;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+uses UDMBase;
+
+{$R *.dfm}
+
+procedure TDMBorderoCobranca.fdqryTB_BORDERO_COBCalcFields(DataSet: TDataSet);
+var
+  registro: TBookmark;
+begin
+  fdqryTB_BORDERO_COBFC_TOTAL_BORDERO.AsCurrency := 0;
+  fdqryTB_BORDERO_COBFC_TOTAL_SELECIONADO.AsCurrency := 0;
+  registro := fdqryLISTA_BORDERO_COB_ITEM.GetBookmark;
+  fdqryLISTA_BORDERO_COB_ITEM.DisableControls;
+  fdqryLISTA_BORDERO_COB_ITEM.First;
+  while not(fdqryLISTA_BORDERO_COB_ITEM.Eof) do
+  begin
+    if (fdqryLISTA_BORDERO_COB_ITEMBCI_GERAR.AsString = 'S') then
+      fdqryTB_BORDERO_COBFC_TOTAL_SELECIONADO.AsCurrency := fdqryTB_BORDERO_COBFC_TOTAL_SELECIONADO.AsCurrency + fdqryLISTA_BORDERO_COB_ITEMBCI_VALOR.AsCurrency;
+
+    fdqryTB_BORDERO_COBFC_TOTAL_BORDERO.AsCurrency := fdqryTB_BORDERO_COBFC_TOTAL_BORDERO.AsCurrency + fdqryLISTA_BORDERO_COB_ITEMBCI_VALOR.AsCurrency;
+
+    fdqryLISTA_BORDERO_COB_ITEM.Next;
+  end;
+  fdqryLISTA_BORDERO_COB_ITEM.EnableControls;
+  if (Registro <> nil) and (fdqryLISTA_BORDERO_COB_ITEM.RecordCount > 0) then
+  begin
+    fdqryLISTA_BORDERO_COB_ITEM.GotoBookmark(Registro);
+    fdqryLISTA_BORDERO_COB_ITEM.FreeBookmark(Registro);
+  end;
+end;
+
+end.

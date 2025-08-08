@@ -1,0 +1,144 @@
+inherited FrmCadBoletoConf: TFrmCadBoletoConf
+  Caption = 'Boletos Banc'#225'rios'
+  ClientWidth = 1020
+  ExplicitWidth = 1036
+  TextHeight = 13
+  inherited pnlDados: TPanel
+    Width = 1020
+    ExplicitWidth = 1020
+    inherited pnlControles: TPanel
+      Width = 1010
+      ExplicitWidth = 1014
+      inherited btnIncluir: TcxButton
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 207
+      end
+      inherited btnAlterar: TcxButton
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 308
+      end
+      inherited btnVisualizar: TcxButton
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 106
+      end
+      inherited btnExcluir: TcxButton
+        Left = 510
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 409
+      end
+      inherited btnCancelar: TcxButton
+        Left = 5
+        Enabled = False
+        LookAndFeel.SkinName = ''
+        Visible = False
+        ExplicitLeft = 5
+      end
+      inherited btnImprimir: TcxButton
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnSair: TcxButton
+        LookAndFeel.SkinName = ''
+      end
+    end
+    inherited pnlFiltro: TPanel
+      Width = 1010
+      Visible = False
+      ExplicitWidth = 1010
+      inherited edtFiltro: TcxTextEdit
+        ExplicitWidth = 770
+        Width = 770
+      end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 915
+        ExplicitLeft = 919
+      end
+      inherited btnConfigura: TcxButton
+        Left = 967
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 927
+        LookAndFeel.SkinName = ''
+        WordWrap = True
+        ExplicitLeft = 106
+      end
+    end
+    inherited cxgrdCadastro: TcxGrid
+      Width = 1010
+      ExplicitWidth = 1014
+      inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
+        DataController.DataSource = DMBoleto.dsLISTA_BOLETO_CONF
+        object cxgrdCadastroDBTableView1BOLC_PADRAO: TcxGridDBColumn
+          DataBinding.FieldName = 'BOLC_PADRAO'
+          PropertiesClassName = 'TcxCheckBoxProperties'
+          Properties.ValueChecked = 'S'
+          Properties.ValueUnchecked = 'N'
+          Width = 51
+        end
+        object cxgrdCadastroDBTableView1BOLC_ID: TcxGridDBColumn
+          DataBinding.FieldName = 'BOLC_ID'
+          Width = 55
+        end
+        object cxgrdCadastroDBTableView1BOLC_CEDENTE_CONVENIO: TcxGridDBColumn
+          DataBinding.FieldName = 'BOLC_CEDENTE_CONVENIO'
+          Width = 85
+        end
+        object cxgrdCadastroDBTableView1BOLC_CARTEIRA: TcxGridDBColumn
+          DataBinding.FieldName = 'BOLC_CARTEIRA'
+          Width = 51
+        end
+        object cxgrdCadastroDBTableView1AGENCIA: TcxGridDBColumn
+          DataBinding.FieldName = 'AGENCIA'
+          Width = 67
+        end
+        object cxgrdCadastroDBTableView1CONTA: TcxGridDBColumn
+          DataBinding.FieldName = 'CONTA'
+          Width = 74
+        end
+        object cxgrdCadastroDBTableView1BOLC_BANCO: TcxGridDBColumn
+          DataBinding.FieldName = 'BOLC_BANCO'
+          Width = 50
+        end
+        object cxgrdCadastroDBTableView1BOLC_BANCO_NOME: TcxGridDBColumn
+          DataBinding.FieldName = 'BOLC_BANCO_NOME'
+          Width = 229
+        end
+        object cxgrdCadastroDBTableView1BOLC_CEDENTE_NOME: TcxGridDBColumn
+          DataBinding.FieldName = 'BOLC_CEDENTE_NOME'
+          Width = 213
+        end
+        object cxgrdCadastroDBTableView1BOLC_CEDENTE_CNPJ_CPF: TcxGridDBColumn
+          DataBinding.FieldName = 'BOLC_CEDENTE_CNPJ_CPF'
+          Width = 107
+        end
+      end
+    end
+    inherited pnlButoon: TPanel
+      Width = 1010
+      ExplicitWidth = 1014
+      inherited acttb1: TActionToolBar
+        Width = 1012
+        ExplicitWidth = 1012
+      end
+    end
+  end
+  inherited pnlTitulo: TPanel
+    Width = 1020
+    Caption = 'Configura'#231#245'es de Boletos Banc'#225'rios'
+    ExplicitWidth = 1024
+  end
+  inherited cxstylrpstryCores: TcxStyleRepository
+    PixelsPerInch = 96
+  end
+  inherited dxComponentPrinter: TdxComponentPrinter
+    PixelsPerInch = 96
+    inherited dxComponentPrinterLink1: TdxGridReportLink
+      ReportDocument.CreationDate = 42642.569564594910000000
+      PixelsPerInch = 96
+      BuiltInReportLink = True
+    end
+  end
+  inherited ilOpcoes: TcxImageList
+    FormatVersion = 1
+  end
+end

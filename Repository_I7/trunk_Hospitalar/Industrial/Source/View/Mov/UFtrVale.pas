@@ -1,0 +1,178 @@
+unit UFtrVale;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UManPadrao, cxGraphics, cxControls,
+  cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit, cxTextEdit,
+  Vcl.StdCtrls, JvExStdCtrls, JvCombobox, cxStyles, cxClasses, Vcl.AppEvnts,
+  ACBrBase, ACBrEnterTab, Vcl.ComCtrls, Vcl.Buttons, Vcl.ExtCtrls, JvToolEdit,
+  Vcl.Mask, JvExMask;
+
+type
+  TfrmFtrVale = class(TFrmManPadrao)
+    pnl1: TPanel;
+    grpStatus: TGroupBox;
+    cbbStatus: TJvComboBox;
+    grpNumero: TGroupBox;
+    edtNumero: TcxTextEdit;
+    grpDataEmissao: TGroupBox;
+    lbl4: TLabel;
+    lbl5: TLabel;
+    edtEmissaoInicial: TJvDateEdit;
+    edtEmissaoFinal: TJvDateEdit;
+    pnl3: TPanel;
+    grpFornecedor: TGroupBox;
+    edtCodigoColaborador: TJvComboEdit;
+    edtNomeColaborador: TcxTextEdit;
+    procedure FormShow(Sender: TObject);
+    procedure btnCancelarClick(Sender: TObject);
+    procedure edtCodigoColaboradorExit(Sender: TObject);
+    procedure edtCodigoColaboradorButtonClick(Sender: TObject);
+    procedure edtEmissaoInicialExit(Sender: TObject);
+    procedure btnConfirmarClick(Sender: TObject);
+  private
+    { Private declarations }
+    procedure PreencherFiltros();
+    procedure CarregarDadosColaborador;
+  public
+    { Public declarations }
+  end;
+
+var
+  frmFtrVale: TfrmFtrVale;
+  vStatus, vNumero,vColaborador: string;
+  vDataInicial, vDataFinal: TDate;
+
+implementation
+
+{$R *.dfm}
+
+uses UClassColaborador, UClassGlobal, UntPesquisar, UClassVales;
+
+procedure TfrmFtrVale.btnCancelarClick(Sender: TObject);
+begin
+  inherited;
+  UClassColaborador.FecharQueryPesquisa;
+  Self.Close;
+end;
+
+procedure TfrmFtrVale.btnConfirmarClick(Sender: TObject);
+begin
+  inherited;
+  try
+    PreencherFiltros();
+    if (vDataFinal < vDataInicial) then
+    begin
+      edtEmissaoFinal.SetFocus;
+      raise Exception.Create('Data Emissão Final não pode ser menor que a Data Emissão Inicial - VERIFIQUE!!!');
+    end;
+    UClassVales.FiltrarQueryVales(vStatus, vNumero, vColaborador, vDataInicial, vDataFinal);
+    Close;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmFtrVale.CarregarDadosColaborador;
+var
+  vColaborador: TColaborador;
+begin
+  if (edtCodigoColaborador.Text = EmptyStr) then
+  begin
+    edtNomeColaborador.Clear;
+    Exit;
+  end;
+  vColaborador := UClassColaborador.RetornarDadosColaborador(StrToInt(edtCodigoColaborador.Text));
+  try
+    edtNomeColaborador.Text := vColaborador.ColNome;
+    if (vColaborador.ColId = 0) then
+    begin
+      edtCodigoColaborador.Clear;
+      edtNomeColaborador.Clear;
+      edtCodigoColaborador.SetFocus;
+      raise Exception.Create('Colaborador informado não existe.');
+    end;
+  finally
+    FreeAndNil(vColaborador);
+  end;
+end;
+
+procedure TfrmFtrVale.edtCodigoColaboradorButtonClick(Sender: TObject);
+begin
+  inherited;
+  try
+    FrmPesquisar := TFrmPesquisar.Create(Self, UClassColaborador.RetornaQueryPesquisa, 750, 500);
+    try
+      FrmPesquisar.Caption := FrmPesquisar.Caption + 'Colaboradores';
+      if (FrmPesquisar.ShowModal = mrOk) then
+      begin
+        edtCodigoColaborador.Text := UClassColaborador.RetornaQueryPesquisa.FieldByName('col_id').AsString;
+        CarregarDadosColaborador;
+      end;
+    finally
+      FrmPesquisar.Release;
+      UClassColaborador.FecharQueryPesquisa;
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmFtrVale.edtCodigoColaboradorExit(Sender: TObject);
+begin
+  inherited;
+  try
+    CarregarDadosColaborador;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmFtrVale.edtEmissaoInicialExit(Sender: TObject);
+begin
+  inherited;
+  if ((edtEmissaoInicial.Date > 0) and (edtEmissaoFinal.Date < edtEmissaoInicial.Date)) then
+    edtEmissaoFinal.Date := edtEmissaoInicial.Date;
+end;
+
+procedure TfrmFtrVale.FormShow(Sender: TObject);
+begin
+  inherited;
+  cbbStatus.SetFocus;
+  // Abrir Query Pesquisa
+  UClassColaborador.AbrirQueryPesquisa;
+end;
+
+procedure TfrmFtrVale.PreencherFiltros;
+begin
+  // Criar Objeto para passar dados por parametro
+  vStatus          := EmptyStr;
+  vNumero          := EmptyStr;
+  vColaborador     := EmptyStr;
+  vDataInicial  := 0;
+  vDataFinal    := 0;
+  case cbbStatus.ItemIndex of
+    0 : vStatus := EmptyStr;
+    1 : vStatus := 'A';
+    2 : vStatus := 'B';
+    3 : vStatus := 'C';
+  end;
+  vNumero      := edtNumero.Text;
+  vDataInicial  := edtEmissaoInicial.Date;
+  vDataFinal    := edtEmissaoFinal.Date;
+  if (edtCodigoColaborador.Text <> EmptyStr) then
+    vColaborador := edtCodigoColaborador.Text
+end;
+
+end.

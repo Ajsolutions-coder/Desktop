@@ -1,0 +1,384 @@
+inherited frmManClienteAvulso: TfrmManClienteAvulso
+  Caption = 'Manuten'#231#227'o de Identifica'#231#227'o do Cliente'
+  ClientHeight = 406
+  ClientWidth = 624
+  OnKeyPress = FormKeyPress
+  ExplicitWidth = 630
+  ExplicitHeight = 435
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited pnlControles: TPanel
+    Top = 360
+    Width = 624
+    Padding.Left = 3
+    Padding.Top = 3
+    Padding.Right = 3
+    Padding.Bottom = 3
+    ExplicitTop = 360
+    ExplicitWidth = 624
+    object lbl2: TLabel [0]
+      Left = 11
+      Top = 15
+      Width = 144
+      Height = 16
+      Caption = '[Ctrl+F12]: Menu Fiscal'
+      Color = clBtnFace
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Arial'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      Transparent = True
+    end
+    object lbl3: TLabel [1]
+      Left = 75
+      Top = 15
+      Width = 4
+      Height = 16
+      Anchors = [akTop, akRight]
+      Color = clBtnFace
+      Enabled = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clBlack
+      Font.Height = -13
+      Font.Name = 'Arial'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+      Transparent = True
+      ExplicitLeft = 81
+    end
+    inherited btnFechar: TBitBtn
+      Left = 375
+      Top = 5
+      Height = 36
+      Align = alRight
+      ExplicitLeft = 375
+      ExplicitTop = 5
+      ExplicitHeight = 36
+    end
+    inherited btnConfirmar: TBitBtn
+      Left = 497
+      Top = 5
+      Height = 36
+      Align = alRight
+      ExplicitLeft = 497
+      ExplicitTop = 5
+      ExplicitHeight = 36
+    end
+    inherited btnCancelar: TBitBtn
+      Left = 253
+      Top = 5
+      Height = 36
+      Align = alRight
+      ExplicitLeft = 253
+      ExplicitTop = 5
+      ExplicitHeight = 36
+    end
+  end
+  inherited pnlDados: TPanel
+    Width = 624
+    Height = 360
+    ExplicitWidth = 624
+    ExplicitHeight = 360
+    inherited pgcManutencao: TPageControl
+      Width = 620
+      Height = 356
+      ExplicitWidth = 620
+      ExplicitHeight = 356
+      inherited tsDadosPrincipais: TTabSheet
+        ExplicitLeft = 4
+        ExplicitTop = 24
+        ExplicitWidth = 612
+        ExplicitHeight = 328
+        inherited pnlDadosPrincipais: TPanel
+          Width = 612
+          Height = 328
+          ExplicitWidth = 612
+          ExplicitHeight = 328
+          object lbl25: TLabel
+            Left = 16
+            Top = 25
+            Width = 239
+            Height = 18
+            Caption = 'Raz'#227'o Social - [F4 - Procurar Cliente]'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl23: TLabel
+            Left = 14
+            Top = 83
+            Width = 74
+            Height = 18
+            Caption = 'CNPJ / CPF'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl24: TLabel
+            Left = 308
+            Top = 81
+            Width = 152
+            Height = 18
+            Caption = 'Inscri'#231#227'o Estadual / RG'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl26: TLabel
+            Left = 16
+            Top = 141
+            Width = 60
+            Height = 18
+            Caption = 'Endere'#231'o'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl28: TLabel
+            Left = 16
+            Top = 199
+            Width = 37
+            Height = 18
+            Caption = 'Bairro'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl29: TLabel
+            Left = 16
+            Top = 257
+            Width = 43
+            Height = 18
+            Caption = 'Cidade'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl30: TLabel
+            Left = 376
+            Top = 257
+            Width = 18
+            Height = 18
+            Caption = 'UF'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl31: TLabel
+            Left = 448
+            Top = 257
+            Width = 25
+            Height = 18
+            Caption = 'CEP'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl1: TLabel
+            Left = 430
+            Top = 201
+            Width = 57
+            Height = 18
+            Caption = 'Telefone'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -15
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object dbedtORC_CLIENTE_NOME: TcxDBTextEdit
+            Left = 16
+            Top = 46
+            DataBinding.DataField = 'ORC_CLIENTE_NOME'
+            DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 0
+            Width = 578
+          end
+          object dbedtORC_CLIENTE_CNPJ_CPF: TcxDBTextEdit
+            Left = 16
+            Top = 104
+            DataBinding.DataField = 'ORC_CLIENTE_CNPJ_CPF'
+            DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 1
+            Width = 286
+          end
+          object dbedtORC_CLIENTE_IE_CI: TcxDBTextEdit
+            Left = 308
+            Top = 104
+            DataBinding.DataField = 'ORC_CLIENTE_IE_CI'
+            DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 2
+            Width = 286
+          end
+          object dbedtORC_CLIENTE_ENDERECO: TcxDBTextEdit
+            Left = 16
+            Top = 162
+            DataBinding.DataField = 'ORC_CLIENTE_ENDERECO'
+            DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 3
+            Width = 578
+          end
+          object dbedtORC_CLIENTE_ESTADO: TcxDBTextEdit
+            Left = 376
+            Top = 278
+            DataBinding.DataField = 'ORC_CLIENTE_ESTADO'
+            DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 7
+            Width = 66
+          end
+          object dbedtORC_CLIENTE_BAIRRO: TcxDBTextEdit
+            Left = 16
+            Top = 220
+            DataBinding.DataField = 'ORC_CLIENTE_BAIRRO'
+            DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 4
+            Width = 408
+          end
+          object dbedtORC_CLIENTE_TEL: TcxDBTextEdit
+            Left = 430
+            Top = 220
+            DataBinding.DataField = 'ORC_CLIENTE_TEL'
+            DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 5
+            Width = 164
+          end
+          object dbedtORC_CLIENTE_CIDADE: TcxDBTextEdit
+            Left = 16
+            Top = 278
+            DataBinding.DataField = 'ORC_CLIENTE_CIDADE'
+            DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 6
+            Width = 354
+          end
+          object dbedtORC_CLIENTE_CEP: TcxDBTextEdit
+            Left = 448
+            Top = 278
+            DataBinding.DataField = 'ORC_CLIENTE_CEP'
+            DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -19
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            TabOrder = 8
+            Width = 146
+          end
+        end
+      end
+    end
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 296
+    Top = 448
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Top = 440
+  end
+  inherited cxstylrpstryCores: TcxStyleRepository
+    Left = 192
+    Top = 440
+    PixelsPerInch = 96
+  end
+  object ACBrEnterTab1: TACBrEnterTab
+    EnterAsTab = True
+    Left = 240
+    Top = 360
+  end
+end

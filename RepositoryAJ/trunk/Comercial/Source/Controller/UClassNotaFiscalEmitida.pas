@@ -1,0 +1,4980 @@
+unit UClassNotaFiscalEmitida;
+
+interface
+
+uses UClassGlobal, UDMNotaFiscalEmitida, UClassCliente, System.SysUtils, FireDAC.Comp.Client, UDMBase, DB, ACBrNFe,
+     ACBrNFeDANFEClass, ACBrNFeConfiguracoes, pcnAuxiliar, ACBrValidador, System.StrUtils,
+     XMLIntf, XMLDoc, pcnNFe, pcnConversao, UClassFornecedor, pcnConversaoNFe,
+     UClassNaturezaOperacao, UClassTransportador, System.Classes, ACBrMail, UClassNCMGrupo,
+     UClassProduto, UClassFormaPagto, ACBrUtil, Vcl.Dialogs, Forms, SHDocVw, UAvisoCertificado, blcksock,
+  ULoadingNFe;
+
+  Type
+  TNotaFiscalEmitida = Class
+  Protected
+    FNfId               : Integer;
+    FNfNatOp            : TNaturezaOperacao;
+    FNfModelo           : string;
+    FNfSerie            : Integer;
+    FNfNumero           : Integer;
+    FNfDtEmissao        : TDate;
+    FNfValorTotal       : Currency;
+    FNfeChaveAcesso     : String;
+  Published
+    property NfId               : Integer  read FNfId            write FNfId           ;
+    property NfNatOp            : TNaturezaOperacao  read FNfNatOp            write FNfNatOp ;
+    property NfModelo           : string   read FNfModelo        write FNfModelo       ;
+    property NfSerie            : Integer  read FNfSerie         write FNfSerie        ;
+    property NfNumero           : Integer  read FNfNumero        write FNfNumero       ;
+    property NfDtEmissao        : TDate    read FNfDtEmissao     write FNfDtEmissao       ;
+    property NfValorTotal       : Currency read FNfValorTotal    write FNfValorTotal   ;
+    property NfeChaveAcesso     : String   read FNfeChaveAcesso  write FNfeChaveAcesso ;
+  End;
+
+  TValorTributos = record
+    vTribNacionais: Currency;
+    vTribEstaduais: Currency;
+    vTribMunicipal: Currency;
+  end;
+
+  procedure AbrirQueryLista;
+  procedure FecharQueryLista();
+  function RetornarQueryPesquisa(pEmitirReceber: String): TFDQuery;
+  procedure FecharQueryPesquisa;
+  procedure FiltrarQueryNotaFiscal(pStatus, pTipoEmissao, pNumero, pNumeroPDV, pNatOp, pDestinatario, pCliente, pFornecedor, pTipoProd, pChassi :string; pDataInicial, pDataFinal: TDate);
+  procedure FinalizarCadastro(Botao, Acao: string);
+  procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
+  procedure AbrirQuery(pAbertura: TParametro);
+  procedure AbrirQueryLookups();
+  procedure FecharQueryLookups();
+  procedure CalcularValorNotaFiscal(Acao: string);
+  function RetornaProximoNumeroNF(pModelo: string; pSerie: Integer): Integer;
+  procedure ExcluirNumeroNotaFiscal(pModelo : string; pAmbiente, pSerie : integer);
+  procedure AtualizarStatusNotaFiscal(pStatus: String);
+  procedure MovimentarEstoque(pAcao : string);
+  function RetornarNotaFiscalSaidaChassi(pChassi: string): TNotaFiscalEmitida;
+  function MontarDadosAdicionaisObrigatorios(pNotaFiscal, pGrupoCFOP: Integer; pValorTotal, pAliqCredIcms, pValorCreditoIcms: Currency; pTipoDest, pUF: string): string;
+  function RetornarDadosNotaFiscal(pNotaId: integer): TNotaFiscalEmitida;
+  function VerificarAcertoEstoque(var msg: string; pNotaFiscal: integer): Boolean;
+  function RetornarStatuNotaFiscal(pNota: integer; pTransacao: TFDTransaction): string;
+  procedure LoadXML(RetWS: String; MyWebBrowser: TWebBrowser);
+
+  // Itens
+  procedure AbrirQueryListaItens(pAberturaItem: TParametro);
+  procedure AtualizarQueryListaItens(pAberturaItem: TParametro);
+  procedure FecharQueryListaItens();
+  procedure FinalizarCadastroItem(Botao, Acao: string);
+  procedure IniciarCadastroItem(Acao: string; pAbertura: TParametro);
+  procedure AbrirQueryItem(pAbertura: TParametro);
+  procedure IncluirNotaFiscalItem();
+  function SequencialNotaFiscalItem(pNotaFiscal: Integer): Integer;
+  procedure ExcluirNotaFiscalItem(pNotaFiscal: integer);
+  procedure ExcluirNotaFiscalCupom(pNotaFiscal: integer);
+  procedure CalcularICMSItem();
+  procedure CalcularSTItem();
+  procedure CalcularPIS;
+  procedure CalcularCOFINS;
+  procedure CalcularPartilhaICMS;
+  procedure CalcularQtdeMovEstoque();
+  procedure CalcularGrupoRetencaoICMS();
+  procedure CalcularValorNotaFiscalItem(Acao: string);
+  procedure TributosComercio(pNatOp: TNaturezaOperacao; pProduto: TProduto; pUFDest, pRegime: String);
+  procedure TributosIndustria(pObjNCMTributacao: TNCMTributo; pProduto: TProduto; pRegime: String);
+  procedure CarregarTributacao(pAcao: string; pProduto: TProduto);
+
+
+  // Item - Veiculo
+  procedure AbrirQueryItemVeic(pAbertura: TParametro);
+  procedure AbrirQueryPesquisaCor(PAcao: string);
+  procedure AbrirQueryPesquisaChassi(pAcao: string);
+  procedure IncluirCadastroItemVeiculo(pAbertura: TParametro);
+
+  // Financeiro
+  procedure AbrirQueryListaRecebimentos(pAberturaItem: TParametro);
+  procedure AbrirQueryListaRecebimentosNFCe();
+  procedure AtualizarQueryListaRecebimentos(pAberturaItem: TParametro);
+  procedure FecharQueryListaRecebimentos();
+  procedure AbrirQueryListaCheques(pAberturaItem: TParametro);
+  procedure AtualizarQueryListaCheques(pAberturaItem: TParametro);
+  procedure FecharQueryListaCheques();
+  procedure GerarFinanceiro();
+  procedure ExcluiFinanceiro();
+
+  // NFe
+  procedure AbrirQueryNFE(pAbertura: TParametro);
+  function ConfigurarComponenteNFE(pTipo: string = 'NFE'): Boolean;
+  function VerificarStatus(): Boolean;
+  function PreencherDadosNFe(): Boolean;
+  function CalcularTributosAprox(pNotaId: Integer): TValorTributos;
+  procedure GerarNotaFiscal();
+  procedure ValidarNotaFiscal();
+  procedure AssinarNotaFiscal();
+  procedure TransmitirNotaFiscal();
+  procedure SalvarArquivosContigencia();
+  procedure ImprimeDanfeNotaFiscal(pTipo: string = 'NFE');
+  procedure ConfigurarEnvioEmail();
+  procedure EnviarEmailNFe(pDestinatario: String);
+  procedure EnviarEmailEvento(pTipoEvento, pXMLEvento: String);
+  procedure CarregarComponenteNFe(pTipo: string = 'NFE');
+  procedure ConsultarSituacaoXMLSefaz();
+  procedure AtualizarDadosNFe();
+  procedure CancelarNFe(pMotivo: String);
+  procedure TransmitirCartaCorrecao(pChave, pCorrecao: String);
+  procedure ImprimiEvento(pXMLEvento: string);
+  procedure TratarNFeDenegada();
+  procedure AbrirQueryIdentificacaoConsumidor(pNumero, pSerie: Integer);
+
+  // Notas Fiscais Inutilizadas
+  procedure AbrirQueryNotasInutilizadas(pModelo: string);
+  procedure FecharQueryNotasInutilizadas();
+  procedure InutilizarNotasFiscais(pSerie, pNrInicial, pNrFinal, pAno, pUsuario: Integer; pModelo, pJustificativa: string);
+  procedure IncluirNotasInutilizadas(pSerie, pNrInicial, pNrFinal, pAno, pUsuario: Integer; pModelo, pJustificativa: string);
+
+  // Relatorios
+  procedure AbrirQueryRelatorioNotaFiscal(pTipoRel, pTipoNF, pEntradaSaida, pStatus, pNumeroNF, pNatOp, pDestRem, pCliente, pFornecedor, pProduto, pGrupo, pNumeroSerie: string; pEmissaoInicial, pEmissaoFinal: TDate);
+  procedure FecharQueryRelatorioNotaFiscal;
+  procedure AbrirQueryRelatorioNotaFiscalItem(pTipoRel, pTipoNF, pEntradaSaida, pStatus, pNumeroNF, pNatOp, pDestRem, pCliente, pFornecedor, pProduto, pGrupo, pNumeroSerie: string; pEmissaoInicial, pEmissaoFinal: TDate);
+  procedure FecharQueryRelatorioNotaFiscalItem;
+
+  // Importação de dados
+  procedure AbrirQueryImportarNF(pNotaId: Integer);
+  procedure AbrirQueryImportarNFItens(pNotaId: Integer);
+  procedure ImportarDadosNotaFiscalEmitida(pNotaId: Integer);
+  procedure ImportarDadosNotaFiscalEmitidaItens(pNotaId: Integer);
+
+  procedure AlterarSelecaoNotasFiscais(pValor: string);
+  procedure DesmarcarTodosNotasFiscais();
+  procedure EnviarEmailNfeSelecionadas(pDestinatario: String);
+  procedure ImprimirNfeSelecionadas();
+
+  var
+  // Querys para Lançar a Auditoria
+    QryAnterior, QryNovo: TFDQuery;
+    QryItemAnterior, QryItemNovo: TFDQuery;
+    vAcaoManutencao: string; // Variavel que vai controlar a Ação do formulario de Manutenção
+                             // Importante para verificar se Manutenção Abriu como Edição grava Auditoria dos Itens
+
+implementation
+
+uses UClassRecebimento, UClassChequeRecebido, ShellApi, UClassAuditoria,
+  UClassCFOP, UClassNCM, UClassCidade;
+
+
+procedure AbrirQueryLista;
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Close;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.ParamByName('nf_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.ParamByName('nf_dt_emissao').AsDate := getDate;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Open();
+end;
+
+procedure FecharQueryLista;
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Close;
+  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Commit;
+end;
+
+function RetornarQueryPesquisa(pEmitirReceber: String): TFDQuery;
+var
+  SqlPadrao: String;
+begin
+  DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL.Close;
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL);
+  DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL.SQL.Clear;
+  DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL.SQL.Add(SqlPadrao);
+  DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL.SQL.Add(' where (tb_nota_fiscal.nf_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ' )');
+  if (pEmitirReceber <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL.SQL.Add(' and  (tb_natureza_operacao.nop_emitir_receber = ' + QuotedStr(pEmitirReceber) + ') ');
+
+  // Se a Query de manutenção estiver ativa não mostrar o registro que está sendo utilizado na tela de pesquisa
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Active) then
+    DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL.SQL.Add(' and  (tb_nota_fiscal.nf_id <> ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsString + ') ');
+
+  DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL.SQL.Add(' order by tb_nota_fiscal.nf_id desc ');
+  Result := DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL;
+end;
+
+procedure FecharQueryPesquisa;
+begin
+  DMNotaFiscalEmitida.fdqryPESQUISA_NOTA_FISCAL.Close;
+end;
+
+procedure FiltrarQueryNotaFiscal(pStatus, pTipoEmissao, pNumero, pNumeroPDV, pNatOp, pDestinatario, pCliente, pFornecedor, pTipoProd, pChassi :string; pDataInicial, pDataFinal: TDate);
+var
+  SqlPadrao: String;
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Close;
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL);
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Clear;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(SqlPadrao);
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' where (tb_nota_fiscal.nf_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ' )');
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and  ((tb_natureza_operacao.nop_emitir_receber <> ''R'') ');
+  // Mostrar tb as notas sem natureza de operação (causadas por eero inesperado fechando sistma antes da escolha da nat op)
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' or  (tb_natureza_operacao.nop_emitir_receber is null))');
+
+  if (pStatus <> EmptyStr) then
+  begin
+    if pStatus = 'T' then
+    begin
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and ((tb_nota_fiscal.nf_status = ''T'')' );
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' or (tb_nota_fiscal.nf_status = ''E''))' );
+    end
+    else
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal.nf_status = ''' + pStatus + ''')' );
+  end;
+
+  if (pTipoEmissao <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal_nfe.nfe_forma_emissao = ' + pTipoEmissao + ')' );
+
+  if (pNumero <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal.nf_numero = ' + pNumero + ')' );
+
+  if (pNumeroPDV <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal.nf_pdv = ' + pNumeroPDV + ')' );
+
+  if (pNatOp <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal.nf_natureza_operacao = ' + pNatOp + ')' );
+
+  if (pDestinatario <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_natureza_operacao.nop_destinatario_remetente = ''' + pDestinatario + ''')' );
+
+  if (pCliente <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal.nf_cliente = ' + pCliente + ')' );
+
+  if (pFornecedor <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal.nf_fornecedor = ' + pFornecedor + ')' );
+
+  if (pTipoProd <> EmptyStr) then
+  begin
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal.nf_id in( select  tb_nota_fiscal_item.nfi_nota_fiscal                              ');
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add('                               from tb_nota_fiscal_item                                                 ');
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add('                                 left outer join tb_nota_fiscal_item_veic on (tb_nota_fiscal_item.nfi_empresa = tb_nota_fiscal_item_veic.nfiv_empresa)                                                   ');
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add('                                 and (tb_nota_fiscal_item.nfi_nota_fiscal = tb_nota_fiscal_item_veic.nfiv_nota_fiscal) and (tb_nota_fiscal_item.nfi_sequencia = tb_nota_fiscal_item_veic.nfiv_sequencia) ');
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add('                               where  (tb_nota_fiscal_item.nfi_empresa = tb_nota_fiscal.nf_empresa)                      ');
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add('                                 and (tb_nota_fiscal_item.nfi_tipo_produto = '+QuotedStr(pTipoProd)+')      ');
+    if (pChassi <> EmptyStr ) then
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add('   and (tb_nota_fiscal_item_veic.nfiv_chassi = '+QuotedStr(pChassi)+')            ');
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' ))');
+  end;
+
+  if ((pDataInicial  > 0) and (pDataFinal >= pDataInicial)) then
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal.nf_dt_emissao between ' + TGlobal.GetInstance.DataSQL(pDataInicial) + ' and ' + TGlobal.GetInstance.DataSQL(pDataFinal) + ')' );
+
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' order by tb_nota_fiscal.nf_id desc');
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Open();
+end;
+
+procedure AbrirQuery(pAbertura: TParametro);
+begin
+  // Abrir todas Querys Lookups Necessárias
+  UClassNotaFiscalEmitida.AbrirQueryLookups();
+  // Abrir Query Lista Itens
+  UClassNotaFiscalEmitida.AbrirQueryListaItens(pAbertura);
+
+  // Abrir Query Lista Cheques Recebidos
+  UClassNotaFiscalEmitida.AbrirQueryListaCheques(pAbertura);
+  // Abrir Query NFe
+  UClassNotaFiscalEmitida.AbrirQueryNFe(pAbertura);
+  // Abrir Query para manutenção da Nota Fiscal
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Close;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.ParamByName('nf_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.ParamByName('nf_id').AsInteger := pAbertura.pInteger01;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Open;
+
+  // Abrir Query Lista Recebimentos
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PEDIDO_VENDA.AsInteger > 0) then
+  begin
+    pAbertura.pString01 := 'VENDA';
+    pAbertura.pInteger01 := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PEDIDO_VENDA.AsInteger;
+  end
+  else
+    pAbertura.pString01 := 'NF.EMIT';
+
+  UClassNotaFiscalEmitida.AbrirQueryListaRecebimentos(pAbertura);
+
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '65') then
+    UClassNotaFiscalEmitida.AbrirQueryListaRecebimentosNFCE();
+end;
+
+procedure AbrirQueryLookups();
+begin
+  // Abrir Query para Lookup com Cliente
+  UClassCliente.AbrirQueryPesquisa;
+  // Abrir Query para Lookup com Fornecedor
+  UClassFornecedor.AbrirQueryPesquisa;
+  // Abrir Query para Lookup com Transportador
+  UClassTransportador.AbrirQueryPesquisa;
+end;
+
+procedure FecharQueryLookups();
+begin
+  UClassCliente.FecharQueryPesquisa;
+  UClassFornecedor.FecharQueryPesquisa;
+  UClassTransportador.FecharQueryPesquisa;
+end;
+
+procedure FinalizarCadastro(Botao, Acao: string);
+var
+  mensagem: string;
+  vNotaID, vNotaNumero: string; // Variavel para armazenar ID e Nome para Auditoria
+begin
+  if (Botao = 'CON') then
+  begin
+    vNotaID   := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsString;
+    vNotaNumero := 'NF: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString;
+    if (Acao = 'I') or (Acao = 'A') then
+    begin
+      // Calcular totais NFe
+      UClassNotaFiscalEmitida.CalcularValorNotaFiscal(Acao);
+
+      // Se natureza operação da Nota permitir Baixar Estoque
+      // Se os produtos não tiveremq acerto de estoque com data maior que a emissao da nota
+      if (UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopMovimentaEstoque = 'S') then
+        UClassNotaFiscalEmitida.MovimentarEstoque(Acao);
+
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '01') then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString := 'T';
+
+      // Gravar Nota Fiscal
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Post;
+
+      // Gravar NFE
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+      // Comitar e fechar Transação
+      if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+        DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+    end
+    else
+    if ((Acao = 'V') or (Acao = 'NFE')) then
+    begin
+      // Gravar Nota Fiscal
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Post;
+
+      // Gravar NFE
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+
+      // Comitar e fechar Transação
+      if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+        DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+    end
+    else
+    if (Acao = 'E') then
+    begin
+       // Excluir Financeiro Gerado
+      UClassNotaFiscalEmitida.ExcluiFinanceiro();
+
+      // Excluir Movimentação de Estoque feita pela Nota Fiscal
+      UClassNotaFiscalEmitida.MovimentarEstoque(Acao);
+
+       // Excluir Nota Fiscal Itens
+      UClassNotaFiscalEmitida.ExcluirNotaFiscalItem(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger);
+
+       // Excluir Nota Fiscal Cupom
+      UClassNotaFiscalEmitida.ExcluirNotaFiscalCupom(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger);
+
+      // Exclui Numero Nota Fiscal
+       UClassNotaFiscalEmitida.ExcluirNumeroNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString,
+                                                       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_AMBIENTE.AsInteger,
+                                                       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsInteger);
+
+      // Excluir NFE
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Delete;
+      // Excluir Nota Fiscal
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Delete;
+
+      // Comitar e fechar Transação
+      if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+        DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+    end;
+    // Auditar se for diferente de Visualizar
+    if (Acao <> 'V') then
+    begin
+      if Acao = 'NFE' then Acao := 'A';
+      QryNovo := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL;
+      UClassAuditoria.AuditarQuery('TB_NOTA_FISCAL', 'NOTA FISCAL EMITIDA', vNotaID, vNotaNumero, Acao, getNow, QryAnterior, QryNovo, DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida, TGlobal.GetInstance.UsuId);
+    end;
+    // Comitar e fechar Transação
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Commit;
+  end;
+  if (Botao = 'CAN') then
+  begin
+    if (Acao = 'I') then
+    begin
+//      if (not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Active)) then
+//        Exit;
+      // Excluir Bordero Recebimento Itens
+      UClassNotaFiscalEmitida.ExcluirNotaFiscalItem(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger);
+      // Excluir Financeiro que já foram gerados
+      UClassNotaFiscalEmitida.ExcluiFinanceiro();
+      // Excluir Numero Nota Fiscal
+      UClassNotaFiscalEmitida.ExcluirNumeroNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString,
+                                                      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_AMBIENTE.AsInteger,
+                                                      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsInteger);
+
+      // Excluir NFE
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Delete;
+      // Excluir Nota Fiscal
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Delete;
+      if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+        DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Commit;
+    end
+    else
+    begin
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Cancel;
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Cancel;
+      if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+        DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Rollback;
+    end;
+  end;
+  // Fechar Query Lista Itens
+  UClassNotaFiscalEmitida.FecharQueryListaItens;
+  // Fechar Query Lista Cheques
+  UClassNotaFiscalEmitida.FecharQueryListaCheques;
+  // Fechar Query Lista Recebimentos
+  UClassNotaFiscalEmitida.FecharQueryListaRecebimentos;
+  // Fechar Query NFE
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Close;
+  // Fechar Query Manutenção Nota Fiscal
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Close;
+  // Fechar Query Lookup
+  UClassNotaFiscalEmitida.FecharQueryLookups;
+  // Fehar Query que mostra auditoria do registro
+  UClassAuditoria.FecharQueryAuditoriaRegistro;
+
+  DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Close;
+
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+
+  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Commit;
+end;
+
+procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
+begin
+  DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.StartTransaction;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Close;
+  vAcaoManutencao := Acao;
+  if (Acao = 'I') then
+  begin
+    // 1 - Abrir o dataset
+    pAbertura.pInteger01 := 0;
+    UClassNotaFiscalEmitida.AbrirQuery(pAbertura);
+
+    // 2 - Incluir o novo registro
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Insert;
+
+    // 3 - Buscar o ultimo sequencial
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_NOTA_FISCAL');
+
+    // 4 - Preecher os campos chave
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString := 'D';
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsInteger := 1;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DT_LANCAMENTO.AsDateTime := getNow;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DT_EMISSAO.AsDateTime := getDate;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DATA_SAIDA.AsDateTime := getDate;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_HORA_SAIDA.AsDateTime := Time;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VOLUME.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PESO_LIQUIDO.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PESO_BRUTO.AsFloat := 0;
+
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_BC_ICMS_FRETE.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS_FRETE.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_PRODUTOS.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_BC_ICMS.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_BC_ST.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ST.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_BC_IPI.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_IPI.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_DESPESAS.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_DESCONTO.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_TIPO_FRETE.AsInteger := 1; // Frete Padrao FOB - Por conta do Destinatário
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FRETE.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_SEGURO.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_USUARIO.AsFloat := TGlobal.GetInstance.UsuId;
+    // Preencher Financeiro
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBER_AVISTA.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBER_APRAZO.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_DINHEIRO.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CARTAO.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CHEQUE.AsFloat := 0;
+
+    // 5 - Aplicar um commit não cíclico
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Post;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+
+    // 6 - Colocar o dataset em modo de edição
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Edit;
+
+    // Query NFE
+    // 1 - Query NFE Abre junto com Query da Nota Fiscal
+
+    // 2 - Incluir o novo registro
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Insert;
+
+    // 3 - Buscar o ultimo sequencial
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_NOTAFISCAL.AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_USUARIO.AsInteger := TGlobal.GetInstance.UsuId;
+
+    if (pAbertura.pString01 <> 'NFCE') then
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_AMBIENTE.AsInteger := TGlobal.GetInstance.EmpnWsAmbiente;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger := TGlobal.GetInstance.EmpnGeralFormaEmissao;
+    end
+    else
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_AMBIENTE.AsInteger := TGlobal.GetInstance.EmpnWsAmbienteNFCe;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger := TGlobal.GetInstance.EmpnGeralFormaEmissaoNFCe;
+    end;
+
+    // 5 - Aplicar um commit não cíclico
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+
+    // 6 - Colocar o Query NFE em modo de edição
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+
+  end;
+  if (Acao = 'A') or (Acao = 'NFE')then
+  begin
+    // 1 - Abrir o dataset
+    UClassNotaFiscalEmitida.AbrirQuery(pAbertura);
+    // 2 - Colocar o dataset em modo de edição
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Edit;
+    // 3 - Colocar o Query NFE em modo de edição
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+
+    // Copiar Query para Auditar
+    QryAnterior := TFDQuery.Create(nil);
+    QryAnterior.Connection := DMBase.fdconBase;
+    QryAnterior.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    QryAnterior.Close;
+    QryAnterior.SQL.Clear;
+    QryAnterior.SQL.Text := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.SQL.Text;
+    QryAnterior.ParamByName('nf_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    QryAnterior.ParamByName('nf_id').AsInteger := pAbertura.pInteger01;
+    QryAnterior.Open;
+  end;
+  if (Acao = 'E') or (Acao = 'V') or (Acao = 'C') then
+  begin
+    // 1 - Abrir o dataset
+    UClassNotaFiscalEmitida.AbrirQuery(pAbertura);
+  end;
+end;
+
+procedure CalcularValorNotaFiscal(Acao: string);
+begin
+  if ((Acao = 'I') or (Acao = 'A')) then
+  begin
+    // Calcular Valor nOTA fISCAL
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.OnCalcFields(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL);
+    // ICMS
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_BC_ICMS.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_BC_ICMS.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_ICMS.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_CRED_ICMS.AsCurrency := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_CRED_ICMS.AsCurrency, 2);
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS_DESON.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_ICMS_DESON.AsCurrency;
+    // FCP
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FCP_ICMS.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_FCP_ICMS.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FCP_ST.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_FCP_ST.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FCP_ST_RET.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_FCP_ST_RET.AsCurrency;
+
+    // ICMS Partilha entre UFs
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FCP.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_FCP.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS_UF_ORIGEM.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_ICMS_UF_ORIGEM.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS_UF_DEST.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_ICMS_UF_DEST.AsCurrency;
+    // ST
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_BC_ST.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_BC_ST.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ST.AsCurrency := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_ST.AsCurrency, 2);
+    // IPI
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_BC_IPI.AsCurrency     := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_TOTAL_PRODUTOS.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_IPI.AsCurrency        := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_IPI.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_IPI_DEVOLV.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_IPI_DEV.AsCurrency;
+    // PIS
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_PIS.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_PIS.AsCurrency;
+    // COFINS
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_COFINS.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_COFINS.AsCurrency;
+    // Total
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_PRODUTOS.AsCurrency := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_TOTAL_PRODUTOS.AsCurrency, 2);
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_DESPESAS.AsCurrency := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_TOTAL_ACREC.AsCurrency, 2);
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FRETE.AsCurrency    := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_FRETE.AsCurrency, 2);
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_SEGURO.AsCurrency   := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_SEGURO.AsCurrency, 2);
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_TOTAL_DESC.AsCurrency, 2);
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsCurrency    := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_TOTAL_NOTA.AsCurrency, 2);
+
+    // Peso
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ALTERAR_DADOS_VOLUME.AsString <> 'S') then
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PESO_BRUTO.AsCurrency    := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_PESO_BRUTO.AsCurrency, 3);
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PESO_LIQUIDO.AsCurrency    := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_PESO_LIQUIDO.AsCurrency, 3);
+    end;
+
+    // Calcular Valor Financeiro Nota Fiscal
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL_RECEBER.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_TOTAL_RECEBER.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CHEQUE.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_RECEBIDO_CHEQUE.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL_RECEBIDO.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_TOTAL_RECEBIDO.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBER_APRAZO.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALFC_VALOR_RECEBER_APRAZO.AsCurrency;
+  end;
+end;
+
+function RetornaProximoNumeroNF(pModelo: string; pSerie: Integer): Integer;
+var
+  Query: TFDQuery;
+  vProximoNumero: Integer;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMBase.fdtrnsBase;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('select coalesce(max(tb_nota_fiscal_numero.nfn_numero), 0) + 1 numero ');
+    Query.SQL.Add('from tb_nota_fiscal_numero                                           ');
+    Query.SQL.Add('where                                                                ');
+    Query.SQL.Add('  (tb_nota_fiscal_numero.nfn_empresa = :nfn_empresa)                 ');
+    Query.SQL.Add('  and (tb_nota_fiscal_numero.nfn_modelo = :nfn_modelo)               ');
+    Query.SQL.Add('  and (tb_nota_fiscal_numero.nfn_serie = :nfn_serie)                 ');
+    Query.SQL.Add('  and (tb_nota_fiscal_numero.nfn_ambiente = :nfn_ambiente)           ');
+    Query.ParamByName('nfn_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfn_modelo').AsString := pModelo;
+    Query.ParamByName('nfn_serie').AsInteger := pSerie;
+
+    if (pModelo <> '65') then
+      Query.ParamByName('nfn_ambiente').AsInteger := TGlobal.GetInstance.EmpnWsAmbiente
+    else
+      Query.ParamByName('nfn_ambiente').AsInteger := TGlobal.GetInstance.EmpnWsAmbienteNFCe; // Ambiente de Transmissão informado na Configuração da Empresa
+                                                                                             // 1 - PRODUÇÃO  2 - HOMOLOGAÇÃO
+    Query.Open;
+
+    vProximoNumero := Query.FieldByName('numero').AsInteger;
+    Query.Close;
+
+   // Atualizar TB_NOTA_FISCAL_NUMERO
+   Query.SQL.Clear;
+   Query.SQL.Add(' insert into tb_nota_fiscal_numero (nfn_empresa,         ');
+   Query.SQL.Add('                                    nfn_nota_fiscal,     ');
+   Query.SQL.Add('                                    nfn_modelo,          ');
+   Query.SQL.Add('                                    nfn_serie,           ');
+   Query.SQL.Add('                                    nfn_numero,          ');
+   Query.SQL.Add('                                    nfn_ambiente)        ');
+   Query.SQL.Add('                            values (:nfn_empresa,        ');
+   Query.SQL.Add('                                    :nfn_nota_fiscal,    ');
+   Query.SQL.Add('                                    :nfn_modelo,         ');
+   Query.SQL.Add('                                    :nfn_serie,          ');
+   Query.SQL.Add('                                    :nfn_numero,         ');
+   Query.SQL.Add('                                    :nfn_ambiente)       ');
+   Query.ParamByName('nfn_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+   Query.ParamByName('nfn_nota_fiscal').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
+   Query.ParamByName('nfn_modelo').AsString := pModelo;
+   Query.ParamByName('nfn_serie').AsInteger := pSerie;
+   Query.ParamByName('nfn_numero').AsInteger := vProximoNumero;
+
+   if (pModelo <> '65') then
+     Query.ParamByName('nfn_ambiente').AsInteger := TGlobal.GetInstance.EmpnWsAmbiente
+   else
+     Query.ParamByName('nfn_ambiente').AsInteger := TGlobal.GetInstance.EmpnWsAmbienteNFCe;
+
+   Query.ExecSQL;
+
+   if (DMBase.fdtrnsBase.Active) then
+     DMBase.fdtrnsBase.Commit;
+  finally
+    FreeAndNil(Query);
+  end;
+  Result := vProximoNumero;
+end;
+
+procedure ExcluirNumeroNotaFiscal(pModelo : string; pAmbiente, pSerie : integer);
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' delete from tb_nota_fiscal_numero               ');
+    Query.SQL.Add(' where (nfn_empresa = :nfn_empresa) and          ');
+    Query.SQL.Add('       (nfn_nota_fiscal = :nfn_nota_fiscal) and  ');
+    Query.SQL.Add('       (nfn_modelo = :nfn_modelo) and            ');
+    Query.SQL.Add('       (nfn_serie = :nfn_serie) and              ');
+    Query.SQL.Add('       (nfn_numero = :nfn_numero) and            ');
+    Query.SQL.Add('       (nfn_ambiente = :nfn_ambiente)            ');
+    Query.ParamByName('nfn_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfn_nota_fiscal').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
+    Query.ParamByName('nfn_modelo').AsString := pModelo;
+    Query.ParamByName('nfn_serie').AsInteger := pSerie;
+    Query.ParamByName('nfn_numero').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsInteger;
+    Query.ParamByName('nfn_ambiente').AsInteger := pAmbiente;
+    Query.ExecSQL;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+     DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure AtualizarStatusNotaFiscal(pStatus: String);
+begin
+  if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Edit;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString := pStatus;
+end;
+
+procedure MovimentarEstoque(pAcao : string);
+var
+  objProdutoMov: TProdutoItem;
+  objProdutoChassi: TProdutoVeicChassi;
+  pAberturaVeiculo: TParametro;
+  vStatus, vSaida: string;
+  vSaidaNumero: Integer;
+  vUltimaNotaSada: TNotaFiscalEmitida;
+  vNatOp: TNaturezaOperacao;
+begin
+  // Se acao for INCLUIR ou ALTERAR ou EXCLUIR exclui toda movimentação existente para essa Nota Fiscal
+  if (pAcao = 'I') or (pAcao = 'A') or (pAcao = 'E')then
+  begin
+    UClassProduto.ExcluirMovimentacaoEstoqueNF('NOTA', DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+
+    // Atualizar Dados Chassi
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.DisableConstraints;
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.First;
+    while not(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Eof) do
+    begin
+      if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V') then
+      begin
+        pAberturaVeiculo.pInteger01 := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_NOTA_FISCAL.AsInteger;
+        pAberturaVeiculo.pInteger02 := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_SEQUENCIA.AsInteger;
+        UClassNotaFiscalEmitida.AbrirQueryItemVeic(pAberturaVeiculo);
+
+        objProdutoChassi := TProdutoVeicChassi.Create;
+        try
+          objProdutoChassi.PvchProduto := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger;
+          objProdutoChassi.PvchChassi  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CHASSI.AsString;
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'S') then
+          begin
+            vStatus        := 'D';
+            vSaida         := EmptyStr;
+            vSaidaNumero   := 0;
+          end
+          else
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'E') then
+          begin
+            // Se estiver cancelando uma ENTRADA e Função que retorna ID da ultima nota que deu saida nesse Chassi for maior que 0
+            // Coloca STATUS do chassi como VENDIDO e atribui ID da Nota encontrada para SAIDANUMERO
+            vUltimaNotaSada    := UClassNotaFiscalEmitida.RetornarNotaFiscalSaidaChassi(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CHASSI.AsString);
+            try
+              if (vUltimaNotaSada.NfNatOp.NopCfop = '5912') or (vUltimaNotaSada.NfNatOp.NopCfop = '6912') then
+                vStatus        := 'M'
+              else
+                vStatus        := 'D';
+              vSaida         := 'NOTA EMIT';
+              vSaidaNumero   := vUltimaNotaSada.NfId;
+            finally
+              FreeAndNil(vUltimaNotaSada);
+            end;
+          end;
+          // Colocar status DISPONIVEL em todos Chassis vinculados a Nota Emitida
+          UClassProduto.AtualizarChassi(vStatus, vSaida, vSaidaNumero, objProdutoChassi, DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+        finally
+          FreeAndNil(objProdutoChassi);
+        end;
+      end;
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Next;
+    end;
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.EnableControls;
+  end;
+
+  // Se for igual a EXCLUI não processa
+  if (pAcao <> 'E') then
+  begin
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.DisableConstraints;
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.First;
+    while not(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Eof) do
+    begin
+      if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V') then
+      begin
+        pAberturaVeiculo.pInteger01 := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_NOTA_FISCAL.AsInteger;
+        pAberturaVeiculo.pInteger02 := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_SEQUENCIA.AsInteger;
+        UClassNotaFiscalEmitida.AbrirQueryItemVeic(pAberturaVeiculo);
+      end;
+      // Alimentar Objeto ProdutoItem para inclusão do registro de Movimentação
+      objProdutoMov := TProdutoItem.Create;
+      try
+        objProdutoMov.PrdmProduto          := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger;
+        objProdutoMov.PrdmOrigemMovimento  := 'NOTA';
+        objProdutoMov.PrdmOrigemNumero     := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_NOTA_FISCAL.AsInteger;
+        objProdutoMov.PrdmUsuario          := TGlobal.GetInstance.UsuId;
+        objProdutoMov.PrdmQuantidade       := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat;
+        objProdutoMov.PrdmDtLancamento     := getNow();
+        if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V') then
+          objProdutoMov.PrdmProdCor          := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_PROD_COR.AsInteger;
+        if (pAcao = 'I') or (pAcao = 'A') then
+        begin
+          objProdutoMov.PrdmDtMovimento      := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DT_EMISSAO.AsDateTime;
+          // Se for Inclusão de Nota de Saída
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'S') then
+          begin
+            objProdutoMov.PrdmTipo             := 'SAI';
+            objProdutoMov.PrdmHistorico        := 'SAÍDA REFERENTE A NOTA FISCAL EMITIDA: '+ DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString +
+                                                   ' SERIE: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsString
+                                                   + TGlobal.GetInstance.iif((DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V'),' CHASSI: '+DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CHASSI.AsString,EmptyStr);
+          end
+          else
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'E') then
+          begin
+            objProdutoMov.PrdmCustoUN          := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsFloat / DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 4);
+            objProdutoMov.PrdmCusto            := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsFloat, 2);
+
+            objProdutoMov.PrdmTipo             := 'ENT';
+            objProdutoMov.PrdmHistorico        := 'ENTRADA REFERENTE A NOTA FISCAL EMITIDA: '+ DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString +
+                                                  ' SERIE: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsString
+                                                  + TGlobal.GetInstance.iif((DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V'),' CHASSI: '+DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CHASSI.AsString,EmptyStr);
+          end;
+        end;
+        // Se for Cancelamento
+        if (pAcao = 'C') then
+        begin
+          objProdutoMov.PrdmDtMovimento      := getDate;
+          // Se for Cancelamento de uma nota de Saída lança movimentação de Entrada
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'S') then
+          begin
+            objProdutoMov.PrdmTipo           := 'ENT';
+            objProdutoMov.PrdmHistorico      := 'ENTRADA REFERENTE AO CANCELAMENTO DA NOTA FISCAL DE SAÍDA: '+ DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString +
+                                                ' SERIE: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsString
+                                                + TGlobal.GetInstance.iif((DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V'),' CHASSI: '+DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CHASSI.AsString,EmptyStr);
+          end
+          else
+          // Se for Cancelamento de uma nota de Entrada lança movimentação de Saída
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'E') then
+          begin
+            objProdutoMov.PrdmTipo           := 'SAI';
+            objProdutoMov.PrdmHistorico      := 'SAÍDA REFERENTE AO CANCELAMENTO DA NOTA FISCAL DE ENTRADA: '+ DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString +
+                                                ' SERIE: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsString
+                                                + TGlobal.GetInstance.iif((DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V'),' CHASSI: '+DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CHASSI.AsString,EmptyStr);
+          end;
+        end;
+        // Incluir Movimentação para o Produto
+        UClassProduto.IncluirMovimentacaoProdutoNF(objProdutoMov, DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+      finally
+        FreeAndNil(objProdutoMov);
+      end;
+      // Atualizar Dados Chassi
+      objProdutoChassi := TProdutoVeicChassi.Create;
+      try
+        objProdutoChassi.PvchProduto := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger;
+        objProdutoChassi.PvchChassi  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CHASSI.AsString;
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'S') then
+        begin
+          if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CFOP.AsString = '5912') or (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CFOP.AsString = '6912') then
+            vStatus                      := TGlobal.GetInstance.iif(pAcao = 'C', 'D', 'M')
+          else
+            vStatus                      := TGlobal.GetInstance.iif(pAcao = 'C', 'D', 'V');
+
+          vSaida                       := TGlobal.GetInstance.iif(pAcao = 'C', EmptyStr, 'NOTA EMIT');
+          vSaidaNumero                 := TGlobal.GetInstance.iif(pAcao = 'C', 0, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger);
+        end
+        else
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'E') then
+        begin
+          if (pAcao = 'C') then
+          begin
+            // Se estiver cancelando uma ENTRADA e Função que retorna ID da ultima nota que deu saida nesse Chassi for maior que 0
+            // Coloca STATUS do chassi como VENDIDO e atribui ID da Nota encontrada para SAIDANUMERO
+            vUltimaNotaSada    := UClassNotaFiscalEmitida.RetornarNotaFiscalSaidaChassi(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CHASSI.AsString);
+            try
+              if (vUltimaNotaSada.NfId > 0) then
+              begin
+                if (vUltimaNotaSada.NfNatOp.NopCfop = '1913') or (vUltimaNotaSada.NfNatOp.NopCfop = '2913') then
+                  vStatus        := 'M'
+                else
+                  vStatus        := 'D';
+                vSaida         := 'NOTA EMIT';
+                vSaidaNumero   := vUltimaNotaSada.NfId;
+              end
+              else
+              begin
+                vStatus        := 'D';
+                vSaida         := EmptyStr;
+                vSaidaNumero   := 0;
+              end;
+            finally
+              FreeAndNil(vUltimaNotaSada);
+            end;
+          end
+          else
+          begin
+            vStatus         := 'D';
+            vSaida          := EmptyStr;
+            vSaidaNumero    := 0;
+          end;
+        end;
+        // Atualizar Chassis da Nota Emitida para STATUS VENDIDO
+        UClassProduto.AtualizarChassi(vStatus, vSaida, vSaidaNumero, objProdutoChassi, DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+      finally
+        FreeAndNil(objProdutoChassi);
+      end;
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Next;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Close;
+    end;
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.EnableControls;
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Active) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Close;
+  end;
+end;
+
+function RetornarNotaFiscalSaidaChassi(pChassi: string): TNotaFiscalEmitida;
+var
+  Query: TFDQuery;
+  vNota: TNotaFiscalEmitida;
+begin
+  vNota := TNotaFiscalEmitida.Create;
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select  first 1                                                                         ');
+    Query.SQL.Add('     tb_nota_fiscal.nf_natureza_operacao,                                                ');
+    Query.SQL.Add('     tb_nota_fiscal.nf_id                                                                ');
+    Query.SQL.Add(' from tb_nota_fiscal                                                                     ');
+    Query.SQL.Add(' where                                                                                   ');
+    Query.SQL.Add('    (                                                                                    ');
+    Query.SQL.Add('       (tb_nota_fiscal.nf_empresa = :nf_empresa)                                         ');
+    Query.SQL.Add('    and                                                                                  ');
+    Query.SQL.Add('       (tb_nota_fiscal.nf_entrada_saida = ''S'')                                         ');
+    Query.SQL.Add('    and                                                                                  ');
+    Query.SQL.Add('       (tb_nota_fiscal.nf_status <> ''C'')                                               ');
+    Query.SQL.Add('    and                                                                                  ');
+    Query.SQL.Add('       (tb_nota_fiscal.nf_id in (select tb_nota_fiscal_item_veic.nfiv_nota_fiscal        ');
+    Query.SQL.Add('                                 from tb_nota_fiscal_item_veic                           ');
+    Query.SQL.Add('                                 where                                                   ');
+    Query.SQL.Add('                                  (tb_nota_fiscal_item_veic.nfiv_empresa = :nf_empresa)  ');
+    Query.SQL.Add('                                 and                                                     ');
+    Query.SQL.Add('                                  (tb_nota_fiscal_item_veic.nfiv_nota_fiscal = nf_id)    ');
+    Query.SQL.Add('                                  and                                                    ');
+    Query.SQL.Add('                                  (tb_nota_fiscal_item_veic.nfiv_chassi = :nfiv_chassi)  ');
+    Query.SQL.Add('                                )                                                        ');
+    Query.SQL.Add('       )                                                                                 ');
+    Query.SQL.Add('    )                                                                                    ');
+    Query.SQL.Add(' order by tb_nota_fiscal.nf_id desc                                                      ');
+
+    Query.ParamByName('nf_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfiv_chassi').AsString := pChassi;
+
+    Query.open;
+    Query.FetchAll;
+    if (Query.RecordCount > 0) then
+    begin
+      vNota.NfNatOp := UClassNaturezaOperacao.RetornarDadosNatOp(Query.FieldByName('nf_natureza_operacao').AsInteger);
+      vNota.NfId := Query.FieldByName('nf_id').AsInteger;
+    end
+    else
+    begin
+      vNota.NfId := 0;
+    end;
+
+  finally
+    FreeAndNil(Query);
+  end;
+  Result := vNota;
+end;
+
+function MontarDadosAdicionaisObrigatorios(pNotaFiscal, pGrupoCFOP: Integer; pValorTotal, pAliqCredIcms, pValorCreditoIcms: Currency; pTipoDest, pUF: string): string;
+var
+  Query: TFDQuery;
+  vValorTributos : TValorTributos;
+  vDadosAdicionais: string;
+  vGrupoTrib, vCFOP, vNCM, vTipoProd: string;
+  vObjNCMTributacao: TNCMTributo;
+begin
+  vDadosAdicionais := EmptyStr;
+  vValorTributos := CalcularTributosAprox(pNotaFiscal);
+  if (TGlobal.GetInstance.EmpCrt = 1) then
+    vDadosAdicionais := 'DOCUMENTO EMITIDO POR EMPRESA OPTANTE PELO SIMPLES NACIONAL.';
+
+  if (TGlobal.GetInstance.EmpCrt = 1) and (pValorCreditoIcms > 0) then
+    vDadosAdicionais := vDadosAdicionais + #13 + 'PERMITE O APROVEITAMENTO DO CRÉDITO DE ICMS NO VALOR DE R$' + FormatCurr(',0.00', pValorCreditoIcms) + ' CORRESPONDENTE À ALÍQUOTA DE ' + FormatCurr(',0.00', pAliqCredIcms) + '%, NOS TERMOS DO ART. 23 DA LEI COMPLEMENTAR 123.';
+
+
+
+
+  vDadosAdicionais := vDadosAdicionais + #13 + 'TOTAL APROXIMADOS DE TRIBUTOS FEDERAIS: ' + FormatCurr(',0.00', vValorTributos.vTribNacionais) +  '('+ FormatCurr(',0.00', ((vValorTributos.vTribNacionais * 100) /pValorTotal))+'%)' +
+                                               ', ESTADUAIS: ' +  FormatCurr(',0.00', vValorTributos.vTribEstaduais) +  '('+ FormatCurr(',0.00', ((vValorTributos.vTribEstaduais * 100) /pValorTotal))+'%)' +
+                                               ' E MUNICIPAIS: ' + FormatCurr(',0.00', vValorTributos.vTribMunicipal) + '('+ FormatCurr(',0.00', ((vValorTributos.vTribMunicipal * 100) /pValorTotal))+'%). Fonte: IBPT. ' ;
+
+  // Mensagens de acordo com Tabela de Tributos
+  DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Open;
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select distinct                            ');
+    Query.SQL.Add('     tb_nota_fiscal_item.nfi_cfop,          ');
+    Query.SQL.Add('     tb_nota_fiscal_item.nfi_ncm,           ');
+    Query.SQL.Add('     tb_produto_tributo.prdt_tipo_produto,  ');
+    Query.SQL.Add('     tb_produto_tributo.prdt_grupo_trib     ');
+    Query.SQL.Add(' from tb_nota_fiscal_item                   ');
+    Query.SQL.Add('    left outer join tb_produto_tributo on (tb_nota_fiscal_item.nfi_empresa = tb_produto_tributo.prdt_empresa) and (tb_nota_fiscal_item.nfi_produto = tb_produto_tributo.prdt_produto) ');
+    Query.SQL.Add(' where                                                             ');
+    Query.SQL.Add('       (tb_nota_fiscal_item.nfi_empresa = :nfi_empresa)            ');
+    Query.SQL.Add('    and                                                            ');
+    Query.SQL.Add('       (tb_nota_fiscal_item.nfi_nota_fiscal = :nfi_nota_fiscal)    ');
+
+    Query.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfi_nota_fiscal').AsInteger := pNotaFiscal;
+    Query.Open;
+    Query.First;
+
+    while not(Query.Eof) do
+    begin
+       // Buscar por tipo de destinatario
+       vObjNCMTributacao := UClassNCMGrupo.RetornarDadosTributo(Query.FieldByName('prdt_grupo_trib').AsInteger,
+                                                                pGrupoCFOP,
+                                                                Query.FieldByName('nfi_ncm').AsString,
+                                                                pUF,
+                                                                pTipoDest,
+                                                                ifthen(Query.FieldByName('prdt_tipo_produto').AsString = '04', 'I', 'C'),
+                                                                Query.FieldByName('nfi_cfop').AsString);
+       // Nao encontrou bustar todos os destinatarios
+       if (vObjNCMTributacao.NcmtNcm = EmptyStr) then
+         vObjNCMTributacao := UClassNCMGrupo.RetornarDadosTributo(Query.FieldByName('prdt_grupo_trib').AsInteger,
+                                                                pGrupoCFOP,
+                                                                Query.FieldByName('nfi_ncm').AsString,
+                                                                pUF,
+                                                                'T',
+                                                                ifthen(Query.FieldByName('prdt_tipo_produto').AsString = '04', 'I', 'C'),
+                                                                Query.FieldByName('nfi_cfop').AsString);
+      try
+        if (vObjNCMTributacao.NcmtNcm <> EmptyStr) and (vObjNCMTributacao.NcmtMsg.NMsgId > 0) and not(DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Locate('MSG_ID', vObjNCMTributacao.NcmtMsg.NMsgId, [])) then
+        begin
+          DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Insert;
+          DMNotaFiscalEmitida.fdmtbMSG_FISCAISMSG_ID.AsInteger      := vObjNCMTributacao.NcmtMsg.NMsgId;
+          DMNotaFiscalEmitida.fdmtbMSG_FISCAISMSG_MENSAGEM.AsString := vObjNCMTributacao.NcmtMsg.NMsgMensagem;
+          DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Post;
+        end;
+      finally
+        FreeAndNil(vObjNCMTributacao);
+      end;
+      Query.Next;
+    end;
+    Query.Close;
+
+    DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.First;
+    while not(DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Eof) do
+    begin
+      vDadosAdicionais := vDadosAdicionais + #13 + DMNotaFiscalEmitida.fdmtbMSG_FISCAISMSG_MENSAGEM.AsString;
+      DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Next;
+    end;
+  finally
+    FreeAndNil(Query);
+    DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Close;
+  end;
+
+  // Valores Agrupados por CFOP
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('select tb_nota_fiscal_item.nfi_cfop,                            ');
+    Query.SQL.Add('       sum (tb_nota_fiscal_item.nfi_valor_total) as Total_Cfop  ');
+    Query.SQL.Add('from tb_nota_fiscal_item                                        ');
+    Query.SQL.Add('where                                                           ');
+    Query.SQL.Add(' ( tb_nota_fiscal_item.nfi_empresa = :nfi_empresa )             ');
+    Query.SQL.Add(' and ( tb_nota_fiscal_item.nfi_nota_fiscal = :nfi_nota_fiscal ) ');
+    Query.SQL.Add('  group by tb_nota_fiscal_item.nfi_cfop                         ');
+    Query.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfi_nota_fiscal').AsInteger := pNotaFiscal;
+    Query.Open;
+    Query.First;
+    while not(Query.Eof) do
+    begin
+      vDadosAdicionais := vDadosAdicionais + #13 + 'TOTAL CFOP ' + Query.FieldByName('nfi_cfop').AsString +': '
+                         +FormatCurr(',0.00', Query.FieldByName('Total_Cfop').AsCurrency) + '.';
+
+      Query.Next;
+    end;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+  Result := vDadosAdicionais;
+end;
+
+function RetornarDadosNotaFiscal(pNotaId: integer): TNotaFiscalEmitida;
+var
+  Query: TFDQuery;
+  vNotaFiscal: TNotaFiscalEmitida;
+begin
+  vNotaFiscal := TNotaFiscalEmitida.Create;
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('select                                                    ');
+    Query.SQL.Add('    tb_nota_fiscal.nf_id,                                 ');
+    Query.SQL.Add('    tb_nota_fiscal.nf_natureza_operacao,                  ');
+    Query.SQL.Add('    tb_nota_fiscal.nf_modelo,                             ');
+    Query.SQL.Add('    tb_nota_fiscal.nf_serie,                              ');
+    Query.SQL.Add('    tb_nota_fiscal.nf_numero,                             ');
+    Query.SQL.Add('    tb_nota_fiscal.nf_dt_emissao,                         ');
+    Query.SQL.Add('    tb_nota_fiscal.nf_valor_total,                        ');
+    Query.SQL.Add('    tb_nota_fiscal_nfe.nfe_chave_acesso                   ');
+    Query.SQL.Add('from tb_nota_fiscal                                       ');
+    Query.SQL.Add('   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_empresa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf_natureza_operacao = tb_natureza_operacao.nop_id)');
+    Query.SQL.Add('   left outer join tb_nota_fiscal_nfe on (tb_nota_fiscal.nf_empresa = tb_nota_fiscal_nfe.nfe_empresa) and (tb_nota_fiscal.nf_id = tb_nota_fiscal_nfe.nfe_notafiscal)  ');
+    Query.SQL.Add('where                                                     ');
+    Query.SQL.Add('      (tb_nota_fiscal.nf_empresa = :nf_empresa)           ');
+    Query.SQL.Add('   and                                                    ');
+    Query.SQL.Add('      (tb_nota_fiscal.nf_id = :nf_id)                     ');
+    Query.ParamByName('nf_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nf_id').AsInteger := pNotaId;
+    Query.Open;
+    if (Query.RecordCount > 0) then
+    begin
+      vNotaFiscal.NfId           := Query.FieldByName('nf_id').AsInteger;
+      vNotaFiscal.NfNatOp        := UClassNaturezaOperacao.RetornarDadosNatOp(Query.FieldByName('nf_natureza_operacao').AsInteger);
+      vNotaFiscal.NfModelo       := Query.FieldByName('nf_modelo').AsString;
+      vNotaFiscal.NfSerie        := Query.FieldByName('nf_serie').AsInteger;
+      vNotaFiscal.NfNumero       := Query.FieldByName('nf_numero').AsInteger;
+      vNotaFiscal.NfDtEmissao    := Query.FieldByName('nf_dt_emissao').AsDateTime;
+      vNotaFiscal.NfValorTotal   := Query.FieldByName('nf_valor_total').AsCurrency;
+      vNotaFiscal.NfeChaveAcesso := Query.FieldByName('nfe_chave_acesso').AsString;
+    end
+    else
+      vNotaFiscal.FNfId := 0;
+
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+  Result := vNotaFiscal;
+end;
+
+function VerificarAcertoEstoque(var msg: string; pNotaFiscal: integer): Boolean;
+// Função que verifica se a Nota Recebida Tem algum produto que teve acerto de estoque com data maior que a data de emissão da nota
+// Função importante para testar se durante edição da Nota Fiscal pode incluir alterar qtde ou excluir itens
+var
+  Query: TFDQuery;
+begin
+  msg := EmptyStr;
+  Result := True;
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                                                                                                        ');
+    Query.SQL.Add('     tb_nota_fiscal_item.nfi_produto,                                                                                          ');
+    Query.SQL.Add('     tb_nota_fiscal_item.nfi_descricao,                                                                                        ');
+    Query.SQL.Add('     tb_nota_fiscal.nf_dt_emissao                                                                                              ');
+    Query.SQL.Add(' from tb_nota_fiscal_item                                                                                                      ');
+    Query.SQL.Add('    left outer join tb_nota_fiscal on (tb_nota_fiscal_item.nfi_empresa = tb_nota_fiscal.nf_empresa) and (tb_nota_fiscal_item.nfi_nota_fiscal = tb_nota_fiscal.nf_id) ');
+    Query.SQL.Add(' where                                                                                                                         ');
+    Query.SQL.Add('    (                                                                                                                          ');
+    Query.SQL.Add('       (tb_nota_fiscal_item.nfi_empresa = :nfi_empresa)                                                                        ');
+    Query.SQL.Add('    and                                                                                                                        ');
+    Query.SQL.Add('       (tb_nota_fiscal_item.nfi_nota_fiscal = :nfi_nota_fiscal)                                                                ');
+    Query.SQL.Add('    and                                                                                                                        ');
+    Query.SQL.Add('       (tb_nota_fiscal_item.nfi_produto in (select first 1                                                                     ');
+    Query.SQL.Add('                                                 tb_produto_movimento_nf.pmnf_produto                                          ');
+    Query.SQL.Add('                                             from tb_produto_movimento_nf                                                      ');
+    Query.SQL.Add('                                             where                                                                             ');
+    Query.SQL.Add('                                                   (tb_produto_movimento_nf.pmnf_empresa = :nfi_empresa)                       ');
+    Query.SQL.Add('                                                and                                                                            ');
+    Query.SQL.Add('                                                   (tb_produto_movimento_nf.pmnf_produto = tb_nota_fiscal_item.nfi_produto)    ');
+    Query.SQL.Add('                                                and                                                                            ');
+    Query.SQL.Add('                                                   (tb_produto_movimento_nf.pmnf_tipo = ''ACE'')                               ');
+    Query.SQL.Add('                                                and                                                                            ');
+    Query.SQL.Add('                                                   (tb_produto_movimento_nf.pmnf_dt_movimento >= tb_nota_fiscal.nf_dt_emissao) ');
+    Query.SQL.Add('                                                  order by tb_produto_movimento_nf.pmnf_sequencia desc                         ');
+    Query.SQL.Add('                                            )                                                                                  ');
+    Query.SQL.Add('        )                                                                                                                      ');
+    Query.SQL.Add('    )                                                                                                                          ');
+    Query.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfi_nota_fiscal').AsInteger := pNotaFiscal;
+    Query.Open;
+    if (Query.RecordCount > 0) then
+      msg := 'Nota Fiscal Emitida não pode movimentar estoque. ' + sLineBreak + 'Os produtos abaixo possuem Acerto de estoque com data superior a Data de Emissão da Nota Fiscal:';
+    while not(Query.Eof) do
+    begin
+      msg := msg + sLineBreak + Query.FieldByName('nfi_produto').AsString + ' - ' + Query.FieldByName('nfi_descricao').AsString;
+      Result := False;
+      Query.Next;
+    end;
+  finally
+    Query.Close;
+    FreeAndNil(Query);
+  end;
+end;
+
+function RetornarStatuNotaFiscal(pNota: integer; pTransacao: TFDTransaction): string;
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := pTransacao;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                                    ');
+    Query.SQL.Add('      tb_nota_fiscal.nf_status                             ');
+    Query.SQL.Add(' from tb_nota_fiscal                                       ');
+    Query.SQL.Add(' where                                                     ');
+    Query.SQL.Add('       (tb_nota_fiscal.nf_empresa = :nf_empresa)           ');
+    Query.SQL.Add('    and                                                    ');
+    Query.SQL.Add('       (tb_nota_fiscal.nf_id = :nf_id) ');
+    Query.ParamByName('nf_empresa').AsInteger := TGlobal.GetInstance.EmpId ;
+    Query.ParamByName('nf_id').AsInteger      := pNota;
+    Query.Open();
+    Result := Query.FieldByName('nf_status').AsString;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure LoadXML(RetWS: String; MyWebBrowser: TWebBrowser);
+begin
+  ACBrUtil.WriteToTXT( PathWithDelim(ExtractFileDir(application.ExeName))+'temp.xml',
+                        ACBrUtil.ConverteXMLtoUTF8( RetWS ), False, False);
+  MyWebBrowser.Navigate(PathWithDelim(ExtractFileDir(application.ExeName))+'temp.xml');
+end;
+
+// Nota Fiscal Itens
+procedure AbrirQueryListaItens(pAberturaItem: TParametro);
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Close;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.ParamByName('nfi_nota_fiscal').AsInteger := pAberturaItem.pInteger01;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Open();
+end;
+
+// Nota Fiscal Itens
+procedure AtualizarQueryListaItens(pAberturaItem: TParametro);
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.ParamByName('nfi_nota_fiscal').AsInteger := pAberturaItem.pInteger01;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Refresh();
+end;
+
+procedure FecharQueryListaItens();
+begin
+   DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Close;
+//  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+//    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+end;
+
+procedure FinalizarCadastroItem(Botao, Acao: string);
+var
+  mensagem: string;
+  vNotaID, vNotaItem: string; // Variavel para armazenar ID e Nome para Auditoria
+begin
+  if (Botao = 'CON') then
+  begin
+    vNotaID   := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsString;
+    vNotaItem := 'Item: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsString + ' - ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DESCRICAO.AsString;
+    if (Acao = 'I') then
+    begin
+      // Calcular totais Bordero
+      UClassNotaFiscalEmitida.CalcularValorNotaFiscalItem(Acao);
+
+      // Gravar Nota Item
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Post;
+
+      // Gravar Nota Item  Veiculo
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Post;
+    end
+    else
+    if (Acao = 'V') or (Acao = 'A') then
+    begin
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Post;
+
+      // Gravar Nota Item  Veiculo
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Post;
+    end
+    else
+    if (Acao = 'E') then
+    begin
+      // Exclui Nota Item  Veiculo
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Active) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Delete;
+      // Excluir Nota Fiscal
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Delete;
+    end;
+    // Auditar se Estiver Alterando OS e Ação do Item for diferente de Visualizar
+    if (vAcaoManutencao = 'A') and (Acao <> 'V') then
+    begin
+      QryItemNovo := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM;
+      UClassAuditoria.AuditarQuery('TB_NOTA_FISCAL', 'NOTA FISCAL EMITIDA ITEM', vNotaID, vNotaItem, Acao, getNow, QryItemAnterior, QryItemNovo, DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida, TGlobal.GetInstance.UsuId);
+    end;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+  end;
+  if (Botao = 'CAN') then
+  begin
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Cancel;
+    // Cancelar alteração ou inclusão na query de Veiculos
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Cancel;
+//    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+//      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.RollbackRetaining;
+  end;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Close;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Close;
+  DMNotaFiscalEmitida.fdqryPESQUISA_COR.Close;
+  UClassProduto.FecharQueryChassi;
+end;
+
+procedure IniciarCadastroItem(Acao: string; pAbertura: TParametro);
+begin
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Close;
+  if (Acao = 'I') then
+  begin
+    // 1 - Abrir o dataset
+    pAbertura.pInteger02 := 0;
+    AbrirQueryItem(pAbertura);
+
+    // 2 - Incluir o novo registro
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Insert;
+
+    // 3 - Buscar o ultimo sequencial
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NOTA_FISCAL.AsInteger := pAbertura.pInteger01;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_SEQUENCIA.AsInteger := UClassNotaFiscalEmitida.SequencialNotaFiscalItem(pAbertura.pInteger01);
+
+    // 4 - Preecher os campos chave
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString := pAbertura.pString01;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsString := '00';
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsInteger := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESCONTO.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_VALOR.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_ALIQ.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_BC.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_ALIQ.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_VALOR.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_BC.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_ALIQ.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_VALOR.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_IMPOSTOS.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CALCULA_IMPOSTO.AsString := 'S';
+
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC_UF_DEST.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_UF_DEST.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_INTER.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_PARTILHA.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_DIFAL.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_UF_ORIGEM.AsFloat := 0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC_UF_DEST.AsFloat := 0;
+
+    // Abrir Memory Table de Observacoes fiscais
+    DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Open;
+  end;
+  if (Acao = 'A') then
+  begin
+    // 1 - Abrir o dataset
+    AbrirQueryItem(pAbertura);
+    // 2 - Colocar o dataset em modo de edição
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Edit;
+
+    // Copiar Query para Auditar
+    QryItemAnterior := TFDQuery.Create(nil);
+    QryItemAnterior.Connection := DMBase.fdconBase;
+    QryItemAnterior.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    QryItemAnterior.Close;
+    QryItemAnterior.SQL.Clear;
+    QryItemAnterior.SQL.Text := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.SQL.Text;
+    QryItemAnterior.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    QryItemAnterior.ParamByName('nfi_nota_fiscal').AsInteger := pAbertura.pInteger01;
+    QryItemAnterior.ParamByName('nfi_sequencia').AsInteger := pAbertura.pInteger02;
+    QryItemAnterior.Open;
+
+    // Abrir Memory Table de Observacoes fiscais
+    DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Open;
+  end;
+  if (Acao = 'E') or (Acao = 'V') or (Acao = 'C')  then
+  begin
+    // 1 - Abrir o dataset
+    AbrirQueryItem(pAbertura);
+  end;
+end;
+
+procedure AbrirQueryItem(pAbertura: TParametro);
+begin
+  // Abrir Query para manutenção do Item Nf
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Close;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.ParamByName('nfi_nota_fiscal').AsInteger := pAbertura.pInteger01;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.ParamByName('nfi_sequencia').AsInteger := pAbertura.pInteger02;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Open;
+
+  // Se Tipo do produto for Igual a VEICULO abrir a Query de Veiculos
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V') then
+  begin
+    UClassNotaFiscalEmitida.AbrirQueryItemVeic(pAbertura);
+    UClassProduto.AbrirQueryListaChassi(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger,
+                                     DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_PROD_COR.AsInteger,
+                                     'D');
+  end;
+end;
+
+procedure IncluirNotaFiscalItem();
+var
+  Query: TFDQuery;
+begin
+//  // Incluir Recebimento no Borderô
+//  Query := TFDQuery.Create(nil);
+//  try
+//    Query.Connection := DmBase.fdconBase;
+//    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+//
+//    DMNotaFiscalEmitida.fdqrySEL_RECEBIMENTOS.First;
+//    while (not(DMBorderoRecebimento.fdqrySEL_RECEBIMENTOS.Eof)) do
+//    begin
+//      if (Trim(DMBorderoRecebimento.fdqrySEL_RECEBIMENTOSREC_SELECIONADO.AsString) = 'S') then
+//      begin
+//        Query.Close;
+//        Query.SQL.Clear;
+//        Query.SQL.Add('insert into tb_bordero_recebimento_item (bri_empresa, bri_bordero_recebimento, bri_sequencial, bri_recebimento, ');
+//        Query.SQL.Add('                                         bri_valor_aberto, bri_valor_recebido)                                  ');
+//        Query.SQL.Add('values (:bri_empresa, :bri_bordero_recebimento, :bri_sequencial, :bri_recebimento, :bri_valor_aberto,           ');
+//        Query.SQL.Add('        :bri_valor_recebido)                                                                                    ');
+//        Query.ParamByName('bri_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+//        Query.ParamByName('bri_bordero_recebimento').AsInteger := DMBorderoRecebimento.fdqryTB_BORDERO_RECNF_ID.AsInteger;
+//        Query.ParamByName('bri_sequencial').AsInteger := SequencialBorderoRecebimentoItem(DMBorderoRecebimento.fdqryTB_BORDERO_RECNF_ID.AsInteger);
+//        Query.ParamByName('bri_recebimento').AsInteger := DMBorderoRecebimento.fdqrySEL_RECEBIMENTOSREC_ID.AsInteger;
+//        Query.ParamByName('bri_valor_aberto').AsFloat := DMBorderoRecebimento.fdqrySEL_RECEBIMENTOSVALOR_ABERTO.AsFloat;
+//        Query.ParamByName('bri_valor_recebido').AsFloat := 0;
+//        Query.ExecSQL;
+//        if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+//          DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+//      end;
+//      DMBorderoRecebimento.fdqrySEL_RECEBIMENTOS.Next
+//    end;
+//    Query.Close;
+//  finally
+//    FreeAndNil(Query);
+//  end;
+end;
+
+function SequencialNotaFiscalItem(pNotaFiscal: Integer): Integer;
+var
+  Query: TFDQuery;
+  sequencial: Integer;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('select coalesce(max(tb_nota_fiscal_item.nfi_sequencia), 0) + 1 sequencial ');
+    Query.SQL.Add('from tb_nota_fiscal_item                                                   ');
+    Query.SQL.Add('where                                                                              ');
+    Query.SQL.Add('  (tb_nota_fiscal_item.nfi_empresa = :nfi_empresa) and                     ');
+    Query.SQL.Add('  (tb_nota_fiscal_item.nfi_nota_fiscal = :nfi_nota_fiscal) ');
+    Query.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfi_nota_fiscal').AsInteger := pNotaFiscal;
+    Query.Open;
+    sequencial := Query.FieldByName('sequencial').AsInteger;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+  Result := sequencial;
+end;
+
+procedure ExcluirNotaFiscalItem(pNotaFiscal: integer);
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+
+    // Exclui todos os Veiculos
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' delete from tb_nota_fiscal_item_veic       ');
+    Query.SQL.Add(' where (nfiv_empresa = :nfiv_empresa) and     ');
+    Query.SQL.Add('      (nfiv_nota_fiscal = :nfiv_nota_fiscal)  ');
+    Query.ParamByName('nfiv_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfiv_nota_fiscal').AsInteger := pNotaFiscal;
+    Query.ExecSQL;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+
+    // Exclui todos os itens
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' delete from tb_nota_fiscal_item            ');
+    Query.SQL.Add(' where (nfi_empresa = :nfi_empresa) and     ');
+    Query.SQL.Add('      (nfi_nota_fiscal = :nfi_nota_fiscal)  ');
+    Query.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfi_nota_fiscal').AsInteger := pNotaFiscal;
+    Query.ExecSQL;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure ExcluirNotaFiscalCupom(pNotaFiscal: integer);
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    // Exclui Cupom
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' delete from tb_nota_fiscal_cupom           ');
+    Query.SQL.Add(' where (nfc_empresa = :nfc_empresa) and     ');
+    Query.SQL.Add('      (nfc_nota_fiscal = :nfc_nota_fiscal)  ');
+    Query.ParamByName('nfc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfc_nota_fiscal').AsInteger := pNotaFiscal;
+    Query.ExecSQL;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure CalcularICMSItem();
+var
+  vBaseICMS: Currency;
+begin
+  vBaseICMS := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+                                                       - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESCONTO.AsCurrency
+                                                       + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency
+                                                       + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SEGURO.AsCurrency
+                                                       + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_FRETE.AsCurrency), 2);
+  // Se não calcula impostos não calcula BC
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CALCULA_IMPOSTO.AsString <> 'N') Then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsCurrency := vBaseICMS;
+  // Calcular Redução da BC se existir
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_RED_BC.AsCurrency > 0) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsCurrency := (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsCurrency - (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsCurrency * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_RED_BC.AsCurrency / 100));
+
+
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsCurrency
+                                                                                                      * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsCurrency / 100)), 2);
+
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsCurrency < 0) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsCurrency := 0;
+
+   // Calcular ICMS Desonerado
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_MOT_DESON.AsInteger > 0) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsCurrency > 0) then
+  begin
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_DESON_VALOR.AsCurrency := (TGlobal.GetInstance.Arredondar((vBaseICMS * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsCurrency / 100)), 2)
+                                                                                   - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsCurrency);
+  end;
+
+
+ // Calcular FCP
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsCurrency = 0) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_BC.AsCurrency := 0
+  else
+  begin
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_BC.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsCurrency;
+  end;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_VALOR.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_BC.AsCurrency
+                                                                                                       * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsCurrency / 100)), 2);
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_VALOR.AsCurrency < 0) then
+   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_VALOR.AsCurrency := 0;
+end;
+
+procedure CalcularSTItem();
+var
+  vBaseICMSST: Currency;
+  vValorICMS, vBaseICMS: Currency;
+begin
+  // Se não for simples nacional valor icms já foi calculado
+  // Se for Simples Nacional calcula valor de ICMS para chegar ao valor de ST
+  if (TGlobal.GetInstance.EmpCrt <>1) then
+    vValorICMS := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsCurrency
+  else
+  begin
+    vBaseICMS := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+                                                       - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESCONTO.AsCurrency
+                                                       + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency
+                                                       + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SEGURO.AsCurrency
+                                                       + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_FRETE.AsCurrency), 2);
+
+    vValorICMS := TGlobal.GetInstance.Arredondar((vBaseICMS * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsCurrency / 100)), 2);
+
+
+  end;
+  vBaseICMSST := 0;
+  // IPI Compõem base de calculo de ST
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsCurrency > 0) then
+    vBaseICMSST := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+                                                 - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESCONTO.AsCurrency
+                                                 + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency
+                                                 + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SEGURO.AsCurrency
+                                                 + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_VALOR.AsCurrency
+                                                 + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_FRETE.AsCurrency), 2);
+
+
+  // Se não calcula impostos não calcula BC
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CALCULA_IMPOSTO.AsString <> 'N') Then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsCurrency := vBaseICMSST + (vBaseICMSST * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_MVA.AsCurrency / 100);
+
+  // Calcular Redução da BC se existir
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_RED_BC.AsCurrency > 0) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsCurrency := (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsCurrency - (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsCurrency * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_RED_BC.AsCurrency / 100));
+
+
+  // Calcular ST ((SubTotal * Aliquota ICMS ST / 100)-
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsFloat := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsFloat
+                                                                        * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsFloat / 100))
+                                                                        - vValorICMS, 2);
+
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsCurrency < 0) then
+   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsCurrency := 0;
+
+  // Calcular FCP ST
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsCurrency = 0) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_BC.AsCurrency := 0
+  else
+  begin
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_BC.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsCurrency;
+  end;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_VALOR.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_BC.AsCurrency
+                                                                                                       * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsCurrency / 100))
+                                                                                                       - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_VALOR.AsCurrency, 2);
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_VALOR.AsCurrency < 0) then
+   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_VALOR.AsCurrency := 0;
+
+  // Alíquota suportada pelo Consumidor Final (Aliquota ST * Aliq FCP ST)
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PERC_ST.AsCurrency :=DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsCurrency
+                                                                          +DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsCurrency;
+
+end;
+
+procedure CalcularPIS;
+begin
+  // Calcular PIS ((SubTotal + Outras Despezas) * (Aliquota PIS / 100))
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_ALIQ.AsCurrency = 0) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_BC.AsCurrency := 0
+  else
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CALCULA_IMPOSTO.AsString <> 'N') Then
+  begin
+//    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_IMPORTACAO.AsString = 'S') then
+//      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_BC.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+//    else
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_BC.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+                                                                                                          - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESCONTO.AsCurrency
+                                                                                                          + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency
+                                                                                                          + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SEGURO.AsCurrency
+                                                                                                          + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_FRETE.AsCurrency), 2);
+  end;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_VALOR.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_BC.AsCurrency
+                                                                                                       * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_ALIQ.AsCurrency / 100)), 2);
+
+end;
+
+procedure CalcularCOFINS;
+begin
+  // Calcular COFINS ((SubTotal + Outras Despezas) * (Aliquota COFINS / 100))
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_ALIQ.AsCurrency = 0) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_BC.AsCurrency := 0
+  else
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CALCULA_IMPOSTO.AsString <> 'N') Then
+  begin
+//    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_IMPORTACAO.AsString = 'S') then
+//      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_BC.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+//    else
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_BC.AsCurrency :=  TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+                                                                                                         - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESCONTO.AsCurrency
+                                                                                                         + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency
+                                                                                                         + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SEGURO.AsCurrency
+                                                                                                         + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_FRETE.AsCurrency), 2);
+  end;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_VALOR.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_BC.AsCurrency
+                                                                                                           * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_ALIQ.AsCurrency / 100)), 2);
+
+end;
+
+procedure CalcularPartilhaICMS;
+begin
+  // Calcular Partilha de ICMS em operações para consumidor Final não contrinbuinte
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_PARTILHA.AsCurrency > 0) then
+  begin
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC_UF_DEST.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+                                                                                - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESCONTO.AsCurrency
+                                                                                + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency
+                                                                                + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SEGURO.AsCurrency
+                                                                                + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_FRETE.AsCurrency), 2);
+
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_BC.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC_UF_DEST.AsCurrency;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_VALOR.AsCurrency :=  TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC_UF_DEST.AsCurrency
+                                                                                                            * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ALIQ.AsCurrency / 100)), 2);
+
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_UF_DEST.AsCurrency > DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsCurrency) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_DIFAL.AsCurrency :=  TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC_UF_DEST.AsCurrency
+                                                                                                            * ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_UF_DEST.AsCurrency - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_INTER.AsCurrency) / 100)), 2)
+    else
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_DIFAL.AsCurrency :=  0;
+
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_DIFAL.AsCurrency > 0) then
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_UF_ORIGEM.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_DIFAL.AsCurrency
+                                                                                                            * ((100 - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_PARTILHA.AsCurrency) / 100)), 2);
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_UF_DEST.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_DIFAL.AsCurrency
+                                                                                                            * ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_PARTILHA.AsCurrency) / 100)), 2)
+    end;
+  end
+  else
+  begin
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_UF_DEST.AsCurrency :=  0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ALIQ.AsCurrency  :=  0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_VALOR.AsCurrency :=  0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_DIFAL.AsCurrency :=  0;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_UF_ORIGEM.AsCurrency :=  0;
+  end;
+end;
+
+procedure CalcularQtdeMovEstoque();
+begin
+  // Se fator de conversão for Multiplicar
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FATOR_CONVERSAO.AsString = 'M') then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat := (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsFloat
+                                                                                * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_CONVERSAO.AsFloat)
+  else // Se for Dividir
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FATOR_CONVERSAO.AsString = 'D') then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat := (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsFloat
+                                                                                / DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_CONVERSAO.AsFloat)
+  else
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat := (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsFloat);
+
+  // Garantir quantidade a baixar no estoque
+  if not (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat > 0) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat := (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsFloat);
+
+end;
+
+procedure CalcularGrupoRetencaoICMS();
+var
+  vProdTributo: TProdutoTributo;
+  vObjCliente: TCliente;
+  vRegime: string;
+begin
+  try
+    vObjCliente := UClassCliente.RetornarDadosCliente(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger,
+                                                      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString);
+    vRegime := vObjCliente.CliRegime;
+  finally
+    FreeAndNil(vObjCliente);
+  end;
+  if (vRegime = 'C') then
+    exit;
+
+  // ST Retido
+  vProdTributo := UClassProduto.RetornarDadosProdutoTributo(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger);
+  try
+    // Se CRT 1 - SIMPLES NACIONAL
+    if (tglobal.GetInstance.EmpCrt = 1) then
+    begin
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsString = '500') then
+      begin
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_SUBSTITUO.AsCurrency    := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtICMSValorRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC_RET.AsCurrency    := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtSTBCRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR_RET.AsCurrency := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtSTValorRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_RET_BC.AsCurrency     := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtFCPSTBCRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_RET_ALIQ.AsCurrency   := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtFCPSTAliqRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_RET_VALOR.AsCurrency  := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtFCPSTValorRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+      end;
+    end
+    else
+    begin
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger = 60) then
+      begin
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_SUBSTITUO.AsCurrency    := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtICMSValorRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC_RET.AsCurrency    := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtSTBCRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR_RET.AsCurrency := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtSTValorRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_RET_BC.AsCurrency     := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtFCPSTBCRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_RET_ALIQ.AsCurrency   := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtFCPSTAliqRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_RET_VALOR.AsCurrency  := TGlobal.GetInstance.Arredondar(vProdTributo.PrdtFCPSTValorRet * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 2);
+      end;
+    end;
+  finally
+    FreeAndNil(vProdTributo);
+  end;
+end;
+
+procedure CalcularValorNotaFiscalItem(Acao: string);
+var
+  vBaseICMS: Currency; // Variavel para armazenar BC ICMS Sem redução para Calculo de ST
+begin
+  if ((Acao = 'I') or (Acao = 'A')) then
+  begin
+    // Calcular Valor Produtos ou SubTotal (Qtde * Unitário)
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsFloat * DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat), 2);
+
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CALCULA_IMPOSTO.AsString <> 'N') Then
+    begin
+      // Calcular Valores de impostos apenas se não for nota de Complemento
+      if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsInteger in [2, 3]) then
+      begin
+//        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_IMPORTACAO.AsString = 'S') then
+//        begin
+//          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_BC_II.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency;
+//          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_II.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_BC_II.AsCurrency
+//                                                                                                               * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ALIQ_II.AsCurrency / 100)), 2);
+//        end;
+
+        // Calcular IPI  (SubTotal * AliquotaIPI / 100)
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_VALOR.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+                                                                                                             * (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_ALIQ.AsCurrency / 100)), 2);
+
+        // Se Empresa Não for Simples Nacional
+        if (TGlobal.GetInstance.EmpCrt <> 1) then
+        begin
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [00, 10, 20, 70, 90]) then
+          begin
+            // Calcular ICMS
+            UClassNotaFiscalEmitida.CalcularICMSItem();
+            // Calcula ST
+            if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [10, 70, 90]) then
+              UClassNotaFiscalEmitida.CalcularSTItem();
+          end
+          else
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger = 30) then
+          begin
+            // Calcula ST
+            UClassNotaFiscalEmitida.CalcularSTItem();
+          end
+          else
+          begin
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_RED_BC.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_RED_BC.AsCurrency := 0;
+          end;
+        end
+        else
+          // Se Empresa for CRT = 1 - Simples Nacional
+        if (TGlobal.GetInstance.EmpCrt = 1) then
+        begin
+          // Se CSOCN 900 calcula ICMS
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsString = '900') then
+          begin
+            // Calcular ICMS
+            UClassNotaFiscalEmitida.CalcularICMSItem();
+            // Calcula ST
+            UClassNotaFiscalEmitida.CalcularSTItem();
+          end
+          else
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsInteger in [201, 202, 203]) then
+            UClassNotaFiscalEmitida.CalcularSTItem()
+          else
+          begin
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_RED_BC.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsCurrency := 0;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_RED_BC.AsCurrency := 0;
+          end;
+        end;
+        // Partilha ICMS
+        UClassNotaFiscalEmitida.CalcularPartilhaICMS;
+        // PIS
+        UClassNotaFiscalEmitida.CalcularPIS;
+        // COFINS
+        UClassNotaFiscalEmitida.CalcularCOFINS;
+      end;
+    end;
+
+    // Soma dos Impostos do Item (ICMS + ST + IPI)
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_IMPOSTOS.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsCurrency
+                                                                                                               + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_VALOR.AsCurrency
+                                                                                                               + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_VALOR.AsCurrency
+                                                                                                               + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DEV_VALOR_IPI.AsCurrency), 2);
+    // Total Item (SubItem + IPI + ST - Desconto + Outras Despezas)
+//    vBaseICMS
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsCurrency
+                                                                                                              + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_VALOR.AsCurrency
+                                                                                                              + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DEV_VALOR_IPI.AsCurrency
+                                                                                                              + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsCurrency
+                                                                                                              + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_VALOR.AsCurrency
+                                                                                                              - DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESCONTO.AsCurrency
+                                                                                                              + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency
+                                                                                                              + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_SEGURO.AsCurrency
+                                                                                                              + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_FRETE.AsCurrency), 2);
+
+     // Se nota for de importação demais impostos compoem a base de calculo do icms
+//    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_IMPORTACAO.AsString = 'S') then
+//      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsCurrency
+//                                                                                + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_VALOR.AsCurrency
+//                                                                                + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_VALOR.AsCurrency;
+
+    // Calcular Valor de Crédito de ICMS SN
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CRED_ALIQ.AsCurrency > 0) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CRED_VALOR.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsCurrency *
+                                                                                    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CRED_ALIQ.AsCurrency / 100;
+
+
+    // Calcular Qtde que irá movimentar o estoque
+    UClassNotaFiscalEmitida.CalcularQtdeMovEstoque;
+
+    // Calcular Devolucao
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DEV_TOTAL.AsCurrency > 0) then
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DEV_PERC.AsCurrency := TGlobal.GetInstance.Arredondar((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsCurrency * 100 /
+                                                                                                             DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DEV_TOTAL.AsCurrency), 2) ;
+
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DEV_PERC.AsCurrency > 100) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DEV_PERC.AsCurrency := 100;
+    end;
+
+    // Calcular Retenção ICMS
+    UClassNotaFiscalEmitida.CalcularGrupoRetencaoICMS();
+  end;
+end;
+
+procedure TributosComercio(pNatOp: TNaturezaOperacao; pProduto: TProduto; pUFDest, pRegime: String);
+var
+  vObjEstado: TEstado;
+begin
+  // Tributação
+  if (tglobal.GetInstance.EmpCrt = 1) then
+  begin
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsString := pProduto.PrdProdTributo.PrdtIcmsCsosn;
+    // Buscar CFOP
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString := UClassCFOP.RetornarCFOP(pNatOp, pProduto, pUFDest);
+
+    //Se for nfc-e converto pra 5405
+    if ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '65') and
+       (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString = '5403'))
+    then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString := '5405';
+
+    if (StrToIntDef(pProduto.PrdProdTributo.PrdtIcmsCsosn, 0) in [201, 202, 203]) then
+    begin
+      vObjEstado := UClassCidade.RetornaDadosEstado(0, pUFDest);
+      try
+        if (vObjEstado.EstICMSAliq > 0) then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat    := vObjEstado.EstICMSAliq
+        else
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat    := pProduto.PrdProdTributo.PrdtIcmsStAliq;
+
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsFloat := pProduto.PrdProdTributo.PrdtIcmsStAliq;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_MVA.AsFloat     := pProduto.PrdProdTributo.PrdtIcmsMVA;
+
+        if (pRegime = 'C') then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsFloat  := pProduto.PrdProdTributo.PrdtFCPSTAliq
+        else
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsFloat  := 0;
+      finally
+        FreeAndNil(vObjEstado);
+      end;
+    end;
+  end
+  else
+  begin
+    // Tributação
+    if (pProduto.PrdNCM <> EmptyStr) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NCM.AsString            := pProduto.PrdNCM;
+
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString := UClassCFOP.RetornarCFOP(pNatOp, pProduto, pUFDest);
+
+    //Se for nfc-e converto pra 5405
+    if ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '65') and
+       (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString = '5403'))
+    then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString := '5405';
+
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsString         := pProduto.PrdProdTributo.PrdtIcmsCst;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_COD_BENEF.AsString   := pProduto.PrdProdTributo.PrdtCodBenef;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_MOT_DESON.AsInteger  := pProduto.PrdProdTributo.PrdtMotDeson;
+
+    // Erro se não houver CST
+    if (pProduto.PrdProdTributo.PrdtIcmsCst = EmptyStr) and (tglobal.GetInstance.EmpCrt <> 1) then
+      raise Exception.Create('Produto: ' + IntToStr(pProduto.PrdID) + ' - ' + pProduto.PrdDescricao + sLineBreak +
+                             'não possui CST cadastrada.');
+
+    // ICMS
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ORIGEM.AsString      := pProduto.PrdProdTributo.PrdtIcmsOrigem;
+
+    // Tributados
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [00, 10, 20, 70, 90]) then
+    begin
+      if (pUFDest <> TGlobal.GetInstance.EstSigla) then
+      begin
+        vObjEstado := UClassCidade.RetornaDadosEstado(0, pUFDest);
+        try
+          // Se calcula FCI
+          if (StrToIntDef(pProduto.PrdProdTributo.PrdtIcmsOrigem, 0) in [1, 2, 3, 8])  then
+          begin
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat    := 4;
+          end
+          else
+          begin
+            if (vObjEstado.EstICMSAliq > 0) then
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat    := vObjEstado.EstICMSAliq
+            else
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat    := pProduto.PrdProdTributo.PrdtIcmsAliq;
+          end;
+          if (pRegime = 'C') and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsFloat > 0) then
+          begin
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsFloat := vObjEstado.EstFCPAliq;
+            // Importante pasa aliquota FCP ST ser a do cadastro de ESTADO
+            pProduto.PrdProdTributo.PrdtFCPSTAliq := vObjEstado.EstFCPAliq;
+          end;
+        finally
+          FreeAndNil(vObjEstado);
+        end;
+      end
+      else
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat    := pProduto.PrdProdTributo.PrdtIcmsAliq;
+
+      // FCP
+      if (pRegime = 'C') then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsFloat := pProduto.PrdProdTributo.PrdtFCPAliq
+      else
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsFloat := 0;
+
+      // Só tem Reducao de BC se for cst 20 ou 70
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [20, 70]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_RED_BC.AsFloat     := pProduto.PrdProdTributo.PrdtIcmsRedBC;
+
+      // Só tem aliquota de ST se for cst 10 ou 70
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [10, 30, 70, 90]) then
+      begin
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsFloat     := pProduto.PrdProdTributo.PrdtIcmsStAliq;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_MVA.AsFloat         := pProduto.PrdProdTributo.PrdtIcmsMVA;
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [70]) then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_RED_BC.AsFloat := pProduto.PrdProdTributo.PrdtIcmsStRedBC;
+        if (pRegime = 'C') then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsFloat  := pProduto.PrdProdTributo.PrdtFCPSTAliq
+        else
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsFloat  := 0;
+      end;
+    end;
+  end;
+end;
+
+
+procedure TributosIndustria(pObjNCMTributacao: TNCMTributo; pProduto: TProduto; pRegime: String);
+begin
+  // Se CRT 1 - SIMPLES NACIONAL
+  if (tglobal.GetInstance.EmpCrt = 1) then
+  begin
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsString  := pObjNCMTributacao.NcmtIcmsCsosn;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString        := pObjNCMTributacao.NcmtCfop;
+
+    if (StrToIntDef(pObjNCMTributacao.NcmtIcmsCsosn, 0) in [201, 202, 203]) or (StrToIntDef(pObjNCMTributacao.NcmtIcmsCsosn, 0) = 900) then
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat    := pObjNCMTributacao.NcmtIcmsStAliq;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsFloat   := pObjNCMTributacao.NcmtIcmsStAliq;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_MVA.AsFloat       := pObjNCMTributacao.NcmtIcmsSTMVA;
+      if (pRegime = 'C') then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsFloat  := pObjNCMTributacao.NcmtFCPStAliq
+      else
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsFloat  := 0;
+    end;
+  end
+  else
+  begin
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsString    := pObjNCMTributacao.NcmtIcmsCst;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString        := pObjNCMTributacao.NcmtCfop;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_COD_BENEF.AsString   := pProduto.PrdProdTributo.PrdtCodBenef;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_MOT_DESON.AsInteger  := pProduto.PrdProdTributo.PrdtMotDeson;
+    // Tributados
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsString <> EmptyStr) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [00, 10, 20, 70, 90]) then
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat    := pObjNCMTributacao.NcmtIcmsAliq;
+
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [20, 70, 90]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_RED_BC.AsFloat     := pObjNCMTributacao.NcmtIcmsRedBc;
+      // dentro do estado Só tem aliquota de ST se for cst 10 ou 70
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [10, 30, 70, 90]) then
+      begin
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsFloat := pObjNCMTributacao.NcmtIcmsStAliq;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_MVA.AsFloat     := pObjNCMTributacao.NcmtIcmsStMva;
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [70, 90]) then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_RED_BC.AsFloat     := pObjNCMTributacao.NcmtIcmsStRedBc;
+
+        if (pRegime = 'C') then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsFloat  := pObjNCMTributacao.NcmtFCPStAliq
+        else
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsFloat := 0;
+
+      end;
+      // Recebe Aliq FCP
+      if (pRegime = 'C') then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsFloat := pObjNCMTributacao.NcmtFCPAliq
+      else
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsFloat := 0;
+    end;
+    if not(DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Active) then
+      DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Open;
+    // Adicionar Mensagens Fiscais
+    if not(DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Locate('MSG_ID', pObjNCMTributacao.NcmtMsg.NMsgId, [])) then
+    begin
+      //o q acontece se existir
+      DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Insert;
+      DMNotaFiscalEmitida.fdmtbMSG_FISCAISMSG_ID.AsInteger      := pObjNCMTributacao.NcmtMsg.NMsgId;
+      DMNotaFiscalEmitida.fdmtbMSG_FISCAISMSG_MENSAGEM.AsString := pObjNCMTributacao.NcmtMsg.NMsgMensagem;
+      DMNotaFiscalEmitida.fdmtbMSG_FISCAIS.Post;
+    end;
+  end;
+end;
+
+procedure CarregarTributacao(pAcao: string; pProduto: TProduto);
+var
+  vObjNCMTributacao: TNCMTributo;
+  vObjCliente: TCliente;
+  vObjFornecedor: TFornecedor;
+  vObjNatOp: TNaturezaOperacao;
+  vUFDestinatario, vTipoProd, vRegime: string;
+  vGrupoTrib, vEstadoID: Integer;
+  vObjEstado: TEstado;
+begin
+  vObjNatOp := UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger);
+  try
+    if (vObjNatOp.NopDestinatarioRemetente = 'C') then
+    begin
+      try
+        vObjCliente := UClassCliente.RetornarDadosCliente(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger,
+                                                          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString);
+        vUFDestinatario := vObjCliente.CliCidade.CidUF;
+        vEstadoID := vObjCliente.CliCidade.CidEstado;
+        vRegime := vObjCliente.CliRegime;
+      finally
+        FreeAndNil(vObjCliente);
+      end;
+    end
+    else
+    if (vObjNatOp.NopDestinatarioRemetente = 'F') then
+    begin
+      try
+        vObjFornecedor := UClassFornecedor.RetornarDadosFornecedor(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger);
+        vUFDestinatario := vObjFornecedor.ForCidade.CidUF;
+        vEstadoID := vObjFornecedor.ForCidade.CidEstado;
+        vRegime := vObjFornecedor.ForRegime;
+      finally
+        FreeAndNil(vObjFornecedor);
+      end;
+    end;
+
+    // Impostos do produto
+    // ICMS
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ORIGEM.AsString := pProduto.PrdProdTributo.PrdtIcmsOrigem;
+
+    if (pProduto.PrdProdTributo.PrdtTipoProduto = '00') then
+      vTipoProd := 'C'
+    else
+    if (pProduto.PrdProdTributo.PrdtTipoProduto = '04') then
+      vTipoProd := 'I'
+    else
+      vTipoProd := 'T';
+
+    vGrupoTrib := pProduto.PrdProdTributo.PrdtGrupoTrib;
+     // Buscar tributação do ncm
+    // Tributação por Regime Dest e tipo Produto Especifico
+    if (vGrupoTrib > 0) then
+    begin
+      vObjNCMTributacao := UClassNCMGrupo.RetornarDadosTributo(vGrupoTrib, vObjNatOp.NopCfopGrupo, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NCM.AsString, vUFDestinatario, vRegime, vTipoProd);
+      // Tributação por Regime Dest especico e todos tipo Produto
+      if (vObjNCMTributacao.NcmtNcm = EmptyStr) then
+        vObjNCMTributacao := UClassNCMGrupo.RetornarDadosTributo(vGrupoTrib, vObjNatOp.NopCfopGrupo, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NCM.AsString, vUFDestinatario, vRegime, 'T');
+      // Tributação por todos Regime Dest e tipo Produto especico
+      if (vObjNCMTributacao.NcmtNcm = EmptyStr) then
+        vObjNCMTributacao := UClassNCMGrupo.RetornarDadosTributo(vGrupoTrib, vObjNatOp.NopCfopGrupo, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NCM.AsString, vUFDestinatario, 'T', vTipoProd);
+      // Tributação por todos Regime Dest e todos Produto especico
+      if (vObjNCMTributacao.NcmtNcm = EmptyStr) then
+        vObjNCMTributacao := UClassNCMGrupo.RetornarDadosTributo(vGrupoTrib, vObjNatOp.NopCfopGrupo, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NCM.AsString, vUFDestinatario);
+    end;
+    try
+      // Tributação de Industria (Busca das Transações Fiscais)
+      if (TGlobal.GetInstance.EmpTipoEmpresa = 'I') then
+      begin
+        // Não existe Tributação cadastrada
+        if not(Assigned(vObjNCMTributacao)) or (vObjNCMTributacao.NcmtNcm = EmptyStr) then
+          raise Exception.Create('Não existe tributação cadastrada para esta Operação ' + sLineBreak +
+                                 'PRODUTO: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsString + ' - ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DESCRICAO.AsString + sLineBreak +
+                                 'NCM: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NCM.AsString + sLineBreak +
+                                 'UF: ' + vUFDestinatario);
+        UClassNotaFiscalEmitida.TributosIndustria(vObjNCMTributacao, pProduto, vRegime);
+      end
+      else
+      begin
+        // Se for Comercio e Não Tiver Tributação cadastrada preenche com dados do cadastro do Produto e converte CFOP
+        if Assigned(vObjNCMTributacao) and (vObjNCMTributacao.NcmtNcm <> EmptyStr) then
+          UClassNotaFiscalEmitida.TributosIndustria(vObjNCMTributacao, pProduto, vRegime)
+        else
+          UClassNotaFiscalEmitida.TributosComercio(vObjNatOp, pProduto, vUFDestinatario, vRegime);
+      end;
+    finally
+      if Assigned(vObjNCMTributacao) then
+        FreeAndNil(vObjNCMTributacao);
+    end;
+
+    // Se CRT 1 - SIMPLES NACIONAL
+    if (tglobal.GetInstance.EmpCrt = 1) then
+    begin
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsInteger in [201, 202, 203])
+        or (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsInteger = 500)
+        or (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsInteger = 900)
+      then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CEST.AsString := pProduto.PrdProdTributo.PrdtCest;
+
+      // Aliquota de Crédito ICMS SN
+      if ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsInteger in [101, 201]) or
+         (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsInteger = 900)) and
+      ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString <> '5902') and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CFOP.AsString <> '6902')) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CRED_ALIQ.AsCurrency := vObjNatOp.NopAliqCreditoIcms
+      else
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CRED_ALIQ.AsCurrency := 0;
+    end
+    else
+    begin
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsInteger in [10, 30, 60, 70, 90]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CEST.AsString := pProduto.PrdProdTributo.PrdtCest;
+    end;
+  finally
+    FreeAndNil(vObjNatOp);
+  end;
+
+    // IPI
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'S') then
+  begin
+    if (Copy(pProduto.PrdProdTributo.PrdtIpiCst, 01, 01) = '0') then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString :=  '5' + Copy(pProduto.PrdProdTributo.PrdtIpiCst, 02, 01)
+    else
+    if (Copy(pProduto.PrdProdTributo.PrdtIpiCst, 01, 01) = '4') then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString :=  '9' + Copy(pProduto.PrdProdTributo.PrdtIpiCst, 02, 01)
+    else
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString :=  pProduto.PrdProdTributo.PrdtIpiCst;
+
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '65') then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString :=  '53';
+
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_ALIQ.AsCurrency := pProduto.PrdProdTributo.PrdtIpiAliq;
+
+    // PIS
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '65') then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_CST.AsString := '99'
+    else
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_CST.AsString := pProduto.PrdProdTributo.PrdtPisCstSai;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_ALIQ.AsCurrency := pProduto.PrdProdTributo.PrdtPisAliqSai;
+    end;
+
+    // CONFINS
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '65') then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_CST.AsString := '99'
+    else
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_CST.AsString := pProduto.PrdProdTributo.PrdtConfinsCstSai;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_ALIQ.AsCurrency := pProduto.PrdProdTributo.PrdtConfinsAliqSai;
+    end;
+  end
+  else
+  begin
+    if (Copy(pProduto.PrdProdTributo.PrdtIpiCst, 01, 01) = '5') then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString :=  '0' + Copy(pProduto.PrdProdTributo.PrdtIpiCst, 02, 01)
+    else
+    if (Copy(pProduto.PrdProdTributo.PrdtIpiCst, 01, 01) = '9') then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString :=  '4' + Copy(pProduto.PrdProdTributo.PrdtIpiCst, 02, 01)
+    else
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString :=  pProduto.PrdProdTributo.PrdtIpiCst;
+
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_ALIQ.AsCurrency := pProduto.PrdProdTributo.PrdtIpiAliq;
+    // PIS
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_CST.AsString := pProduto.PrdProdTributo.PrdtPisCstEnt;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_ALIQ.AsCurrency := pProduto.PrdProdTributo.PrdtPisAliqEnt;
+    // CONFINS
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_CST.AsString := pProduto.PrdProdTributo.PrdtConfinsCstEnt;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_ALIQ.AsCurrency := pProduto.PrdProdTributo.PrdtConfinsAliqEnt;
+  end;
+
+  // Se For operação Inter Estadual
+  if (vUFDestinatario <> TGlobal.GetInstance.EstSigla) and (vRegime = 'C') and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'S')
+    and (((tglobal.GetInstance.EmpCrt = 1) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsString <> '41')) or
+         ((tglobal.GetInstance.EmpCrt <> 1) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsString <> '300')))
+  then
+  begin
+    vObjEstado := UClassCidade.RetornaDadosEstado(vEstadoID);
+    try
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_PARTILHA.AsCurrency      := TGlobal.GetInstance.EmpnICMSPartilhaUfDest;
+      // Se tiver Aliquota de ICMS usa ela na Aliquota InterEstadual, se não pega a do cadastro de Estado
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsCurrency > 0) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_INTER.AsCurrency  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsCurrency
+      else
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_INTER.AsCurrency  := vObjEstado.EstICMSAliq;
+
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_UF_DEST.AsCurrency  := vObjEstado.EstICMSAliqConsFinal;
+
+      // FCP informado no campo da UF destino
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ALIQ.AsCurrency  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsCurrency;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsCurrency := 0;
+
+    finally
+      FreeAndNil(vObjEstado);
+    end;
+  end;
+
+  UClassNotaFiscalEmitida.CalcularValorNotaFiscalItem(pAcao);
+end;
+
+// Item - Veiculo
+
+procedure AbrirQueryItemVeic(pAbertura: TParametro);
+begin
+  // Abrir Query para manutenção do Item Veiculo
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Close;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.ParamByName('nfiv_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.ParamByName('nfiv_nota_fiscal').AsInteger := pAbertura.pInteger01;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.ParamByName('nfiv_sequencia').AsInteger := pAbertura.pInteger02;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Open;
+
+  UClassNotaFiscalEmitida.AbrirQueryPesquisaCor('');
+  UClassNotaFiscalEmitida.AbrirQueryPesquisaChassi('');
+end;
+
+procedure AbrirQueryPesquisaCor(pAcao: string);
+// Abre query lookup para cor do item, se tiver incluindo mostra apenas cores em estoque
+// se nãi tiver abre todas as
+var
+  SqlPadrao: String;
+begin
+  DMNotaFiscalEmitida.fdqryPESQUISA_COR.Close;
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMNotaFiscalEmitida.fdqryPESQUISA_COR);
+  DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Clear;
+  DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add(SqlPadrao);
+  DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add(' where (tb_prod_cor.pcor_empresa = :pcor_empresa) ');
+  if (pAcao = 'I') then
+  begin
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add(' and (tb_prod_cor.pcor_status = :pcor_status) ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add('    and                                                                                          ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add('       (tb_prod_cor.pcor_id in ( select tb_produto_cores.prdc_prod_cor  from tb_produto_cores    ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add('                                 where                                                           ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add('                                   (tb_produto_cores.prdc_empresa = tb_prod_cor.pcor_empresa)    ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add('                                 and                                                             ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add('                                   (tb_produto_cores.prdc_produto = :prdc_produto)               ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add('                             )                                                                   ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.SQL.Add('       )                                                                                         ');
+  end;
+  DMNotaFiscalEmitida.fdqryPESQUISA_COR.ParamByName('pcor_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+
+  if (pAcao = 'I') then
+  begin
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.ParamByName('pcor_status').AsString := 'A';
+    DMNotaFiscalEmitida.fdqryPESQUISA_COR.ParamByName('prdc_produto').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger;
+  end;
+
+  DMNotaFiscalEmitida.fdqryPESQUISA_COR.Open();
+end;
+
+procedure AbrirQueryPesquisaChassi(pAcao: string);
+var
+  SqlPadrao: String;
+begin
+  DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.Close;
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI);
+  DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Clear;
+  DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add(SqlPadrao);
+  DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add(' where                                                                                     ');
+  DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('       (tb_produto_veic_chassi.pvch_empresa = :pvch_empresa)                               ');
+  if (pAcao = 'I') or (pAcao = 'A') then
+  begin
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('    and (tb_produto_veic_chassi.pvch_produto = :pvch_produto)                              ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('    and (tb_produto_veic_chassi.pvch_prod_cor = :pvch_prod_cor)                            ');
+    // Se nota fiscal for de SAÍDA só mostra Chassis com status Disponivel
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'S') then
+      DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('    and (tb_produto_veic_chassi.pvch_status = ''D'')                                ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('    and                                                                                    ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('       not exists                                                                          ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('       ( select '''' from tb_nota_fiscal_item_veic                                           ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('          where                                                                            ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('            (tb_nota_fiscal_item_veic.nfiv_empresa = :pvch_empresa)                        ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('          and (tb_nota_fiscal_item_veic.nfiv_nota_fiscal = :nfiv_nota_fiscal)              ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('          and (tb_nota_fiscal_item_veic.nfiv_sequencia <> :nfiv_sequencia)                 ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('          and (tb_nota_fiscal_item_veic.nfiv_chassi = tb_produto_veic_chassi.pvch_chassi)  ');
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.SQL.Add('       )                                                                                   ');
+  end;
+
+  DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.ParamByName('pvch_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  if (pAcao = 'I') or (pAcao = 'A') then
+  begin
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.ParamByName('pvch_produto').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger;
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.ParamByName('pvch_prod_cor').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_PROD_COR.AsInteger;
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.ParamByName('nfiv_nota_fiscal').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NOTA_FISCAL.AsInteger;
+    DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.ParamByName('nfiv_sequencia').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_SEQUENCIA.AsInteger;
+  end;
+  DMNotaFiscalEmitida.fdqryPESQUISA_CHASSI.Open();
+end;
+
+
+procedure IncluirCadastroItemVeiculo(pAbertura: TParametro);
+begin
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Close;
+
+  // 1 - Abrir o dataset
+  AbrirQueryItemVeic(pAbertura);
+
+  // 2 - Incluir o novo registro
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Insert;
+
+  // 3 - Buscar o ultimo sequencial
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_NOTA_FISCAL.AsInteger := pAbertura.pInteger01;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_SEQUENCIA.AsInteger := pAbertura.pInteger02;
+
+  // 4 - Preecher os campos chave
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_TIPO_OPERACAO.AsString := '0';
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CONDICAO_VEICULO.AsString := '1';
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CONDICAO_CHASSI.AsString := 'N';
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_PESO_LIQUIDO.AsFloat := 0;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_PESO_BRUTO.AsFloat := 0;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CMT.AsInteger := 0;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_POTENCIA.AsInteger := 0;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CILINDRADAS.AsInteger := 0;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_LOTACAO.AsInteger := 0;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_DIST_ENTRE_EIXOS.AsInteger := 0;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_RESTRICAO.AsInteger := 0;
+
+  // Abrir Query Lookup com parametro de INCLUSAO
+  UClassNotaFiscalEmitida.AbrirQueryPesquisaCor('I');
+end;
+
+// Financeiro
+
+// Cheques
+procedure AbrirQueryListaCheques(pAberturaItem: TParametro);
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.Close;
+  DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.ParamByName('chr_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.ParamByName('nota_fiscal').AsInteger := pAberturaItem.pInteger01;
+  DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.Open();
+end;
+
+procedure AtualizarQueryListaCheques(pAberturaItem: TParametro);
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.ParamByName('chr_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.ParamByName('nota_fiscal').AsInteger := pAberturaItem.pInteger01;
+  DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.Refresh();
+end;
+
+procedure FecharQueryListaCheques();
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.Close;
+end;
+
+// Recebimentos
+procedure AbrirQueryListaRecebimentos(pAberturaItem: TParametro);
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.Close();
+  DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.ParamByName('origem').AsString       := pAberturaItem.pString01;
+  DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.ParamByName('id_origem').AsInteger   := pAberturaItem.pInteger01;
+  DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.Open();
+end;
+
+procedure AbrirQueryListaRecebimentosNFCe();
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.Close();
+  DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.ParamByName('pev_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.ParamByName('pev_nota_fiscal').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
+  DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.Open();
+end;
+
+procedure AtualizarQueryListaRecebimentos(pAberturaItem: TParametro);
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.ParamByName('origem').AsString       := pAberturaItem.pString01;
+  DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.ParamByName('id_origem').AsInteger   := pAberturaItem.pInteger01;
+  DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.Refresh();
+end;
+
+procedure FecharQueryListaRecebimentos();
+begin
+   DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.Close;
+   DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.Close;
+end;
+
+procedure GerarFinanceiro();
+var
+  vObjTipoMoedaSistemaS: Array of TEspecieMoeda;
+  i : Integer;
+begin
+  // Separar o o valor a ser baixado em cada especie de pagamento DINHEIRO, CARTAO, CHEQUE  no recebimentos Sistema N
+  i := 0;
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_DINHEIRO.AsCurrency > 0) then
+  begin
+    SetLength(vObjTipoMoedaSistemaS, i + 1);
+    vObjTipoMoedaSistemaS[i].EspMoeda := 'DN';
+    vObjTipoMoedaSistemaS[i].EspValor := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_DINHEIRO.AsCurrency;
+    i := i + 1;
+  end;
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CARTAO.AsCurrency > 0) then
+  begin
+    SetLength(vObjTipoMoedaSistemaS, i + 1);
+    vObjTipoMoedaSistemaS[i].EspMoeda   := 'CC';
+    vObjTipoMoedaSistemaS[i].EspValor := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CARTAO.AsCurrency;
+    i := i + 1;
+  end;
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CHEQUE.AsCurrency > 0) then
+  begin
+    SetLength(vObjTipoMoedaSistemaS, i + 1);
+    vObjTipoMoedaSistemaS[i].EspMoeda   := 'CH';
+    vObjTipoMoedaSistemaS[i].EspValor := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CHEQUE.AsCurrency;
+    i := i + 1;
+  end;
+
+  // Gerar Recebimentos
+  UClassRecebimento.GerarRecebimentos(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FORMA_PAGTO.AsInteger,
+                                      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger,
+                                      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger,
+                                      0,
+                                      'NF.EMIT',
+                                      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString,
+                                      'INCLUSÃO DO RECEBIMENTO PELA NOTA FISCAL NÙMERO:' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString,
+                                      'S',
+                                      vObjTipoMoedaSistemaS,
+                                      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsFloat,
+                                      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL_RECEBIDO.AsFloat,
+                                      0,
+                                      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+end;
+
+procedure ExcluiFinanceiro();
+var
+  registro: TBookmark;
+begin
+  // Excluir Recebimentos
+  try
+    if (DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.RecordCount > 0) then
+      UClassRecebimento.ExcluirRecebimentosGerados('NF.EMIT',
+                                                   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger,
+                                                   DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+
+    // Excluir Cheques
+    if (DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.RecordCount > 0) then
+    begin
+      DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.First;
+      while not(DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.Eof) do
+      begin
+        UClassChequeRecebido.ExcluirChequeRecebidoItem(DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDOCHR_ID.AsInteger, DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+        DMNotaFiscalEmitida.fdqryLISTA_CHEQUE_RECEBIDO.Delete;
+      end;
+    end;
+    // Limpar Valor Recebido Dinheiro e Cartão se Query estiver em Edição ou inserção
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
+    begin
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_DINHEIRO.AsFloat := 0;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CARTAO.AsFloat := 0;
+    end;
+  except
+    on E: Exception do
+    begin
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.RollbackRetaining;
+      raise Exception.Create('Erro ao Excluir Financeiro: ' + E.Message);
+    end;
+  end;
+end;
+
+// NFe
+
+procedure AbrirQueryNFE(pAbertura: TParametro);
+begin
+    // Abrir Query para manutenção da Nota Fiscal
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Close;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.ParamByName('nfe_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.ParamByName('nfe_nota_fiscal').AsInteger := pAbertura.pInteger01;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Open;
+end;
+
+function ConfigurarComponenteNFE(pTipo: string): Boolean;
+var
+  ok: Boolean;
+begin
+   Result := False;
+  try
+    if (pTipo = 'NFE') then
+    begin
+      if not(DirectoryExists(TGlobal.GetInstance.EmpnGeralArquivosResposta)) then
+        raise Exception.Create('Diretório de Arquivos de Resposta não encontrado - VERIFIQUE');
+
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Certificados.VerificarValidade := True;
+
+      // Repassa Dados para componente AcBrNFe
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Certificados.ArquivoPFX    := TGlobal.GetInstance.EmpnCertificadoCaminho;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Certificados.NumeroSerie   := TGlobal.GetInstance.EmpnCertificadoSerial;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Certificados.Senha         := TGlobal.GetInstance.EmpnCertificadoSenha;
+
+      // Geral
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.ModeloDF             := moNFe;
+      // Versão 3.1  //
+       DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.VersaoDF            := ve400;
+      // Versão 2.0
+      // DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.VersaoDF             := ve200;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.FormaEmissao          := StrToTpEmis(ok, IntToStr(TGlobal.GetInstance.EmpnGeralFormaEmissao));
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.Salvar                := (TGlobal.GetInstance.EmpnGeralSalvarResposta = 'S');
+
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.AtualizarXMLCancelado := True;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.ExibirErroSchema      := True;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.CamposFatObrigatorios := (TGlobal.GetInstance.EmpnCamposFatObrig = 'S');
+
+      if (TGlobal.GetInstance.EmpnGerarTagRepasseICMS = 'S') then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.ForcarGerarTagRejeicao938 := fgtSempre
+      else
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.ForcarGerarTagRejeicao938 := fgtNunca;
+
+      // WebServices
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.UF             := TGlobal.GetInstance.EmpnWsUf;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.Ambiente       := StrToTpAmb(ok, IntToStr(TGlobal.GetInstance.EmpnWsAmbiente));
+
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.Visualizar     := False;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.ProxyHost      := TGlobal.GetInstance.EmpnWsProxyHost;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.ProxyPort      := TGlobal.GetInstance.EmpnWsProxyPorta;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.ProxyUser      := TGlobal.GetInstance.EmpnWsProxyUsuario;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.ProxyPass      := TGlobal.GetInstance.EmpnWsProxySenha;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.Salvar         := True;
+
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_all')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_all
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_SSHv2')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSHv2
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_SSLv2')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSLv2
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_SSLv3')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSLv3
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1_1')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1_1
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1_2')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1_2;
+
+      with DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Arquivos do
+      begin
+        SalvarApenasNFeProcessadas := True;
+        Salvar             := True;
+        SepararPorMes      := True;
+        AdicionarLiteral   := True;
+        EmissaoPathNFe     := True;
+        SalvarEvento       := True;
+        SepararPorCNPJ     := False;
+        SepararPorModelo   := False;
+        PathSalvar         := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\LOG';
+        PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema + '\NFE';
+        PathNFe            := TGlobal.GetInstance.EmpnCaminhoNFe;
+        PathInu            := TGlobal.GetInstance.EmpnCaminhoInu;
+        PathEvento         := TGlobal.GetInstance.EmpnCaminhoEVENTO;
+      end;
+
+      // tempo de retorno
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.AjustaAguardaConsultaRet := True;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := 4000;
+
+      // Danfe
+      if (DMNotaFiscalEmitida.ACBrNFeNota.DANFE <> nil) then
+      begin
+        // Danfe Retrato
+        DMNotaFiscalEmitida.ACBrNFeNota.DANFE.TipoDANFE := StrToTpImp(ok, '1');
+        // Mostrar Preview ao transmitir a NFe
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.MostraPreview := (TGlobal.GetInstance.EmpnNFePreview <> 'N');
+        //DMNotaFiscalEmitida.ACBrNFeDANFEFast.ShowDialog     := True;
+        if (TGlobal.GetInstance.EmpnNFeNrVias > 0) then
+          DMNotaFiscalEmitida.ACBrNFeDANFEFast.NumCopias := TGlobal.GetInstance.EmpnNFeNrVias
+        else
+          DMNotaFiscalEmitida.ACBrNFeDANFEFast.NumCopias := 1;
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.ExibeResumoCanhoto := True;
+        // Logo
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.Logo    := TGlobal.GetInstance.EmpnGeralLogo;
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.ExpandeLogoMarca := True;
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.PathPDF := TGlobal.GetInstance.EmpnCaminhoPDF;
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.FastFile := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\DANFeRetratoNovo.fr3';
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\EVENTOS.fr3';
+
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.MargemInferior := 0;
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.MargemSuperior := 0;
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.MargemEsquerda := 0;
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.MargemDireita := 0;
+        if (not (DirectoryExists(TGlobal.GetInstance.EmpnCaminhoPDF))) then
+          CreateDir(TGlobal.GetInstance.EmpnCaminhoPDF);
+      end;
+    end
+    else
+    begin
+      if not(DirectoryExists(TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe)) then
+        raise Exception.Create('Diretório de Arquivos de Resposta não encontrado - VERIFIQUE');
+
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Certificados.VerificarValidade := True;
+      // Repassa Dados para componente AcBrNFe
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Certificados.ArquivoPFX     := TGlobal.GetInstance.EmpnCertificadoCaminho;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Certificados.NumeroSerie    := TGlobal.GetInstance.EmpnCertificadoSerial;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Certificados.Senha          := TGlobal.GetInstance.EmpnCertificadoSenha;
+      //CSC
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.CSC                   := TGlobal.GetInstance.EmpnCSCNFCe;
+      //ID CSC
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.IdCSC                 := TGlobal.GetInstance.EmpnIdCSCNFCe;
+      // Geral
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.ModeloDF              := moNFCe;
+      // Versão 3.1  //
+       DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.VersaoDF             := ve400;
+      // Versão 2.0
+       DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.VersaoQRCode         := veqr200;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.FormaEmissao          := StrToTpEmis(ok, IntToStr(TGlobal.GetInstance.EmpnGeralFormaEmissaoNFCe));
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.Salvar                := (TGlobal.GetInstance.EmpnGeralSalvarRespostaNFCe = 'S');
+
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.AtualizarXMLCancelado := True;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.ExibirErroSchema      := True;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.CamposFatObrigatorios := (TGlobal.GetInstance.EmpnCamposFatObrigNFCe = 'S');
+
+      // WebServices
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.UF             := TGlobal.GetInstance.EmpnWsUfNFCe;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.Ambiente       := StrToTpAmb(ok, IntToStr(TGlobal.GetInstance.EmpnWsAmbienteNFCe));
+
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.Visualizar     := False;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.ProxyHost      := TGlobal.GetInstance.EmpnWsProxyHost;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.ProxyPort      := TGlobal.GetInstance.EmpnWsProxyPorta;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.ProxyUser      := TGlobal.GetInstance.EmpnWsProxyUsuario;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.ProxyPass      := TGlobal.GetInstance.EmpnWsProxySenha;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.Salvar         := True;
+
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLTypeNFCe) = UpperCase('LT_all')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_all
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLTypeNFCe) = UpperCase('LT_SSHv2')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSHv2
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLTypeNFCe) = UpperCase('LT_SSLv2')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSLv2
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLTypeNFCe) = UpperCase('LT_SSLv3')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSLv3
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLTypeNFCe) = UpperCase('LT_TLSv1')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLTypeNFCe) = UpperCase('LT_TLSv1_1')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1_1
+      else
+      if (UpperCase(TGlobal.GetInstance.EmpnWsSSLTypeNFCe) = UpperCase('LT_TLSv1_2')) then
+        DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1_2;
+
+      with DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Arquivos do
+      begin
+        SalvarApenasNFeProcessadas := True;
+        Salvar             := True;
+        SepararPorMes      := True;
+        AdicionarLiteral   := True;
+        EmissaoPathNFe     := True;
+        SalvarEvento       := True;
+        SepararPorCNPJ     := False;
+        SepararPorModelo   := False;
+        PathSalvar         := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\XML\LOG';
+        PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema + '\NFCE';
+        PathNFe            := TGlobal.GetInstance.EmpnCaminhoNFCe;
+        PathInu            := TGlobal.GetInstance.EmpnCaminhoInu;
+        PathEvento         := TGlobal.GetInstance.EmpnCaminhoEVENTONFCe;
+      end;
+
+      // tempo de retorno
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.AjustaAguardaConsultaRet := True;
+      DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := 4000;
+
+      // Danfe
+      if (DMNotaFiscalEmitida.ACBrNFeNota.DANFE <> nil) then
+      begin
+        // Danfe Retrato
+        DMNotaFiscalEmitida.ACBrNFeNota.DANFE.TipoDANFE := StrToTpImp(ok, '4');
+        // Mostrar Preview ao transmitir a NFe
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.MostraPreview := (TGlobal.GetInstance.EmpnNFCePreview <> 'N');
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.MostraSetup   := (TGlobal.GetInstance.EmpnNFCeSetup <> 'N');
+
+        if (TGlobal.GetInstance.EmpnNFeNrVias > 0) then
+          DMNotaFiscalEmitida.ACBrNFeDANFEFast.NumCopias := TGlobal.GetInstance.EmpnNFeNrVias
+        else
+          DMNotaFiscalEmitida.ACBrNFeDANFEFast.NumCopias := 1;
+
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.ExibeResumoCanhoto := True;
+        // Logo
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.Logo    := TGlobal.GetInstance.EmpnGeralLogo;
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.PathPDF := TGlobal.GetInstance.EmpnCaminhoPDFNFCe;
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.FastFile := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\DANFeNFCe.fr3';
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\EventosNFCe.fr3';
+        if (not (DirectoryExists(TGlobal.GetInstance.EmpnCaminhoPDFNFCe))) then
+          CreateDir(TGlobal.GetInstance.EmpnCaminhoPDFNFCe);
+      end;
+    end;
+
+    Result := True;
+  except
+    on E: Exception do
+    begin
+      raise Exception.Create(E.Message);
+    end;
+  end;
+end;
+
+function VerificarStatus(): Boolean;
+var
+  vDestinatario: TStringList;
+  vMensagem: String;
+begin
+  if ((TDate(DMNotaFiscalEmitida.ACBrNFeNota.SSL.CertDataVenc) - getDate) < 45) then
+  begin
+    Application.CreateForm(TFrmAvisoCertificado, FrmAvisoCertificado);
+    try
+      FrmAvisoCertificado.ShowModal;
+      // Enviar E-mail
+      vMensagem := 'Certificado Vencendo dia: ' + FormatDateTime('dd/mm/yyyy', DMNotaFiscalEmitida.ACBrNFeNota.SSL.CertDataVenc) + #13 +
+                   'Razão Social: ' + Tglobal.GetInstance.EmpRazao_social + #13 +
+                   'Fantasia: ' + TGlobal.GetInstance.EmpFantasia + #13 +
+                   'Telefone: ' + TGlobal.GetInstance.EmpTelefone + ' Email: ' + TGlobal.GetInstance.EmpEmail;
+      vDestinatario := TStringList.Create;
+      try
+        vDestinatario.Add('parmasoft@parmasoft.com.br');
+
+        TGlobal.GetInstance.EnviarEmail('smtp.gmail.com', 'controlenfeparmasoft@gmail.com', 'PARMA123', 'VENCIMENTO CERTIFICADO DE CLIENTE',
+                                        vMensagem, 465, 10000, nil, vDestinatario);
+
+      finally
+        FreeAndNil(vDestinatario);
+      end;
+
+    finally
+      FreeAndNil(FrmAvisoCertificado);
+    end;
+  end;
+  Result := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.StatusServico.Executar;
+end;
+
+function PreencherDadosNFe(): Boolean;
+var
+  ok, vOpInterEstadual, vOpInterna: Boolean;
+  ObjCliente: TCliente;
+  ObjConsumidor: TCliente;
+  ObjFornecedor: TFornecedor;
+  ObjTransportador: TTransportador;
+  ObjNaturezaOperacao: TNaturezaOperacao;
+  ObjFormaPagto: TFormaPagto;
+  vSeqItens: Integer;
+  vQtdeItens, vSeqParcela: Integer;
+  vAberturaVeiculo: TParametro;
+  vDadosAdicionais, vCodigoEAN: string;
+  vDesconto: Currency;
+  vTipoDest, vUFDest, vGrupoCFOP: string;
+begin
+  vDesconto := 0;
+  vSeqParcela := 0;
+  Result := False;
+  try
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+    with DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Add.NFe do
+    begin
+
+      // Cabeçalho da Nota Fiscal
+      // -----------------------------------------------------------------------------------------------------------------------------
+      // Ambiente
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+        Ide.tpAmb := StrToTpAmb(ok, IntToStr(TGlobal.GetInstance.EmpnWsAmbiente))
+      else
+        Ide.tpAmb := StrToTpAmb(ok, IntToStr(TGlobal.GetInstance.EmpnWsAmbienteNFCe));
+
+      Ide.finNFe := StrToFinNFe(ok, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsString);
+
+      // Se a finalidade for de Devolução ou Complementar informar NFe referenciada
+      if (StrToFinNFe(ok, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsString) = fnDevolucao) or (StrToFinNFe(ok, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsString) = fnComplementar) then
+      begin
+        if Trim(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NFE_REFERENCIADA.AsString) <> EmptyStr then
+        begin
+          with Ide.NFref.Add do
+          begin
+            refNFe := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NFE_REFERENCIADA.AsString;
+          end;
+        end;
+      end;
+
+      // Verificar se nota fiscal possui cupons importados
+      DMNotaFiscalEmitida.fdqryLISTA_CUPONS.Close;
+      DMNotaFiscalEmitida.fdqryLISTA_CUPONS.ParamByName('nfc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+      DMNotaFiscalEmitida.fdqryLISTA_CUPONS.ParamByName('nfc_nota_fiscal').AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
+      DMNotaFiscalEmitida.fdqryLISTA_CUPONS.Open();
+
+      if (DMNotaFiscalEmitida.fdqryLISTA_CUPONS.RecordCount > 0) then
+      begin
+        DMNotaFiscalEmitida.fdqryLISTA_CUPONS.First;
+        while not(DMNotaFiscalEmitida.fdqryLISTA_CUPONS.Eof) do
+        begin
+          with Ide.NFref.Add do
+          begin
+            RefECF.nECF := DMNotaFiscalEmitida.fdqryLISTA_CUPONSECF_NUMERO_CX.AsString;
+            RefECF.nCOO := DMNotaFiscalEmitida.fdqryLISTA_CUPONSNFC_COO.AsString;
+            RefECF.modelo := ECFModRef2D;
+          end;
+          DMNotaFiscalEmitida.fdqryLISTA_CUPONS.Next;
+        end;
+      end;
+
+      // Tipo emissão
+      // 1 - teNormal,
+      // 2 - teContingencia,
+      // 3 - teSCAN,
+      // 4 - teDPEC,
+      // 5 - teFSDA
+      // 6 - teSVCAN,
+      // 7 - teSVCRS,
+      // 8 - teSVCSP,
+      // 9 - teOffLine
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+      begin
+        Ide.tpEmis := StrToTpEmis(ok, InttoStr(TGlobal.GetInstance.EmpnGeralFormaEmissao));
+        // Garantir que a Nota vai receber a Forma de emissão configurada na empresa
+        // Gravar o caminho do XML
+        if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger := TGlobal.GetInstance.EmpnGeralFormaEmissao;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+      end
+      else
+      begin
+        Ide.tpEmis := StrToTpEmis(ok, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsString)
+      end;
+
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+      begin
+        // Se for Contigencia
+        if (TGlobal.GetInstance.EmpnGeralFormaEmissao > 1) then
+        begin
+          Ide.dhCont := TGlobal.GetInstance.EmpnDtHrCont;
+          Ide.xJust := TGlobal.GetInstance.EmpnMotivoCont;
+        end;
+      end
+      else
+      begin
+        // Se for Contigencia
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger > 1) then
+        begin
+          Ide.dhCont := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DT_EMISSAO.AsDateTime +
+                        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_HORA_SAIDA.AsDateTime;
+
+          Ide.xJust := TGlobal.GetInstance.EmpnMotivoContNFCe;
+
+          if not(Length(Trim(TGlobal.GetInstance.EmpnMotivoContNFCe)) > 15) then
+            raise Exception.Create('Para emissão de NF-e em contigência é necessário uma justificativa com mais de 15 caracteres.');
+        end;
+      end;
+
+      // UF Ambiente WS
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+        Ide.cUF := UFparaCodigo(TGlobal.GetInstance.EmpnWsUf)
+      else
+        Ide.cUF := UFparaCodigo(TGlobal.GetInstance.EmpnWsUfNFCe);
+
+      // Código Municipio
+      if ((TGlobal.GetInstance.CidCodigoMunicipio = EmptyStr) or (Length(TGlobal.GetInstance.CidCodigoMunicipio) <> 7)) then
+        raise Exception.Create('Código Município do Emitente inválido. VERIFIQUE!');
+
+      Ide.cMunFG := StrToInt(TGlobal.GetInstance.CidCodigoMunicipio);
+
+      // Número NFe
+      Ide.cNF := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CNF.AsInteger;
+
+      // Versão do aplicativo
+      Ide.verProc := '1.0';
+
+      // Tipo NFe
+      Ide.tpNF := TGlobal.GetInstance.iif(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString = 'S',tnSaida, tnEntrada);
+
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+      begin
+        // Data Emissão
+        Ide.dEmi := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DT_EMISSAO.AsDateTime;
+
+        // Data Saída/Entada
+        Ide.dSaiEnt := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DATA_SAIDA.AsDateTime;
+
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_HORA_SAIDA.AsDateTime > 0) then
+          Ide.hSaiEnt := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_HORA_SAIDA.AsDateTime;
+      end
+      else
+      begin
+        // Data Emissão
+        Ide.dEmi := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DT_EMISSAO.AsDateTime +
+                    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_HORA_SAIDA.AsDateTime ;
+        // Data Saída/Entada
+        Ide.dSaiEnt := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DATA_SAIDA.AsDateTime +
+                       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_HORA_SAIDA.AsDateTime ;
+      end;
+
+      // Modelo (NF-e = 55) (Formulário = 1)
+      Ide.modelo := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsInteger;
+
+      // Serie
+      Ide.serie := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsInteger;
+
+      // Número NFe
+      Ide.nNF := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsInteger;
+
+      // Natureza Operação
+      ObjNaturezaOperacao := UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger);
+      try
+        Ide.natOp := ObjNaturezaOperacao.NopDescricaoNF;
+        if (ObjNaturezaOperacao.NopGeraFinanceiro = 'S') and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsInteger = 1) then
+        begin
+          ObjFormaPagto := UClassFormaPagto.RetornarDadosFormaPagto(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FORMA_PAGTO.AsInteger);
+          try
+            if (ObjFormaPagto.FpgNotaFiscal = 'V') then
+              Ide.indPag := ipVista
+            else
+            if (ObjFormaPagto.FpgNotaFiscal = 'P') then
+              Ide.indPag := ipPrazo
+            else
+              Ide.indPag := ipOutras;
+          finally
+            FreeAndNil(ObjFormaPagto);
+          end;
+        end
+        else
+          Ide.indPag := ipOutras;
+
+        // Dados do Emitente
+        // -----------------------------------------------------------------------------------------------------------------
+        Emit.CRT               := StrToCRT(ok, IntToStr(TGlobal.GetInstance.EmpCrt));                   // Colocar opção no Cadastro de Empresa
+        Emit.CNPJCPF           := TGlobal.GetInstance.EmpCnpj;
+        Emit.IE                := TGlobal.GetInstance.EmpIe;
+        Emit.IEST              := '';                                   // Colocar opção no Cadastro de Empresa ????
+        Emit.xNome             := TGlobal.GetInstance.EmpRazao_social;
+        Emit.xFant             := TGlobal.GetInstance.EmpFantasia;
+        Emit.IM                := '';                                   // ???
+        Emit.CNAE              := '';                                   // ???
+        Emit.EnderEmit.xLgr    := TGlobal.GetInstance.EmpEndereco;
+        Emit.EnderEmit.nro     := TGlobal.GetInstance.EmpNumero;
+        Emit.EnderEmit.xCpl    := TGlobal.GetInstance.EmpComplemento;
+        Emit.EnderEmit.xBairro := TGlobal.GetInstance.EmpBairro;
+        Emit.EnderEmit.cMun    := StrToInt(TGlobal.GetInstance.CidCodigoMunicipio);
+        Emit.EnderEmit.xMun    := TGlobal.GetInstance.CidNome;
+        Emit.EnderEmit.UF      := TGlobal.GetInstance.EstSigla;
+        Emit.EnderEmit.CEP     := StrToInt(TGlobal.GetInstance.EmpCep);
+        Emit.EnderEmit.fone    := TGlobal.GetInstance.EmpTelefone;
+        Emit.EnderEmit.cPais   := 1058;
+        Emit.EnderEmit.xPais   := 'BRASIL';
+
+       // 3 - Dados do Destinatario
+        // ---------------------------------------------------------------------------
+
+        if (ObjNaturezaOperacao.NopDestinatarioRemetente = 'F') then  // se Destinatário for Fornecedor
+        begin
+          ObjFornecedor := UClassFornecedor.RetornarDadosFornecedor(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger);
+          try
+            Dest.CNPJCPF           := ObjFornecedor.ForCNPJCPF;
+            // Se for pessoa fisica não é contribuinte
+            if (ObjFornecedor.ForTipoPessoa = 'F') then
+              Dest.indIEDest :=  inNaoContribuinte
+            else
+            begin
+              // Se for pessoa juridica pode ser ISENTo ou Contribuinte
+              if (Trim(ObjFornecedor.ForIERG) = 'ISENTO') then
+                Dest.indIEDest := inNaoContribuinte
+              else
+              begin
+                Dest.indIEDest := inContribuinte;
+                Dest.IE        :=  ObjFornecedor.ForIeRg;
+              end;
+            end;
+
+            Dest.ISUF              := '';
+            Dest.xNome             := ObjFornecedor.ForRSocialNome;//TGlobal.GetInstance.iif(TGlobal.GetInstance.EmpnWsAmbiente = 1, ObjFornecedor.ForRSocialNome, 'NF-E EMITIDA EM AMBIENTE DE HOMOLOGACAO - SEM VALORFISCAL');
+            Dest.EnderDest.xLgr    := ObjFornecedor.ForEndereco;
+            Dest.EnderDest.nro     := ObjFornecedor.ForNumero;
+            Dest.EnderDest.xCpl    := ObjFornecedor.ForComplemento;
+            Dest.EnderDest.xBairro := ObjFornecedor.ForBairro;
+            // Código Municipio
+            if not(StrToIntDef(ObjFornecedor.ForCidade.CidCodMunicipio, 0) > 0) then
+              raise Exception.Create('Código Município do Fornecedor inválido. VERIFIQUE!');
+            Dest.EnderDest.cMun    := StrToInt(ObjFornecedor.ForCidade.CidCodMunicipio);
+            Dest.EnderDest.xMun    := ObjFornecedor.ForCidade.CidNome;
+            Dest.EnderDest.UF      := ObjFornecedor.ForCidade.CidUF;
+            Dest.EnderDest.CEP     := StrToInt(ObjFornecedor.ForCEP);
+            Dest.EnderDest.cPais   := 1058;
+            Dest.EnderDest.xPais   := 'BRASIL';
+            Dest.EnderDest.fone    := ObjFornecedor.ForTelefone;
+            vUFDest   := ObjFornecedor.ForCidade.CidUF;
+            vTipoDest := 'T';
+          finally
+            FreeAndNil(ObjFornecedor);
+          end;
+        end
+        else    //Se for Saída o Destinatario é o Cliente
+        if (ObjNaturezaOperacao.NopDestinatarioRemetente = 'C') then // Se Destinatário for Cliente
+        begin
+          ObjCliente := UClassCliente.RetornarDadosCliente(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger,
+                                                           DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString);
+          try
+            if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+            begin
+              Dest.CNPJCPF           := objCliente.CliCNPJCPF;
+              // Se for pessoa fisica não é contribuinte
+              if (ObjCliente.CliTipoPessoa = 'F') then
+                Dest.indIEDest := inNaoContribuinte
+              else
+              begin
+                // Se for pessoa juridica pode ser ISENTo ou Contribuinte
+                if (Trim(ObjCliente.CliIeRg) = 'ISENTO') then
+                begin
+                  Dest.indIEDest := inNaoContribuinte;
+                end
+                else
+                begin
+                  Dest.indIEDest := inContribuinte;
+                  Dest.IE        :=  ObjCliente.CliIeRg;
+                end;
+              end;
+
+              if (ObjCliente.CliRegime = 'C') then
+                Ide.indFinal := cfConsumidorFinal
+              else
+                Ide.indFinal := cfNao;
+
+              Dest.ISUF              := '';
+              Dest.xNome             := TGlobal.GetInstance.iif(TGlobal.GetInstance.EmpnWsAmbiente = 1, ObjCliente.CliRSocialNome, 'NF-E EMITIDA EM AMBIENTE DE HOMOLOGACAO - SEM VALORFISCAL');
+              Dest.EnderDest.xLgr    := ObjCliente.CliEndereco;
+              Dest.EnderDest.nro     := ObjCliente.CliNumero;
+              Dest.EnderDest.xCpl    := ObjCliente.CliComplemento;
+              Dest.EnderDest.xBairro := ObjCliente.CliBairro;
+              if not(StrToIntDef(ObjCliente.CliCidade.CidCodMunicipio, 0) > 0) then
+                raise Exception.Create('Código Município do Cliente inválido. VERIFIQUE!');
+              Dest.EnderDest.cMun    := StrToInt(ObjCliente.CliCidade.CidCodMunicipio);
+              Dest.EnderDest.xMun    := ObjCliente.CliCidade.CidNome;
+              Dest.EnderDest.UF      := ObjCliente.CliCidade.CidUF;
+              Dest.EnderDest.CEP     := StrToInt(ObjCliente.CliCEP);
+              Dest.EnderDest.cPais   := 1058;
+              Dest.EnderDest.xPais   := 'BRASIL';
+              Dest.EnderDest.fone    := ObjCliente.CliTelefone;
+              vUFDest   := ObjCliente.CliCidade.CidUF;
+              vTipoDest := ObjCliente.CliRegime;
+            end
+            else
+            begin
+              UClassNotaFiscalEmitida.AbrirQueryIdentificacaoConsumidor(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger,
+                                                                        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsInteger);
+
+              Dest.CNPJCPF           := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCLI_CNPJ_CPF.AsString;
+              Dest.indIEDest         := inNaoContribuinte;
+              Dest.xNome             := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCLI_RSOCIAL_NOME.AsString;
+
+              Dest.ISUF              := '';
+              Dest.EnderDest.xLgr    := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCLI_ENDERECO.AsString;
+              Dest.EnderDest.nro     := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCLI_NUMERO.AsString;
+              Dest.EnderDest.xCpl    := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCLI_COMPLEMENTO.AsString;
+              Dest.EnderDest.xBairro := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCLI_BAIRRO.AsString;
+
+              if not(DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCID_CODIGO_MUNICIPIO.AsInteger > 0) then
+                raise Exception.Create('Código Município do Cliente inválido. VERIFIQUE!');
+
+              Dest.EnderDest.cMun    := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCID_CODIGO_MUNICIPIO.AsInteger;
+              Dest.EnderDest.xMun    := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCID_NOME.AsString;
+              Dest.EnderDest.UF      := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDOREST_SIGLA.AsString;
+              Dest.EnderDest.CEP     := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCLI_CEP.AsInteger;
+              Dest.EnderDest.cPais   := 1058;
+              Dest.EnderDest.xPais   := 'BRASIL';
+              Dest.EnderDest.fone    := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDORCLI_TELEFONE.AsString;;
+              vUFDest                := DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDOREST_SIGLA.AsString;
+              vTipoDest              := ObjCliente.CliRegime;
+            end;
+          finally
+            FreeAndNil(ObjCliente);
+          end;
+        end;
+
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+        begin
+          if (Emit.EnderEmit.UF = Dest.EnderDest.UF) then
+          begin
+            vOpInterEstadual := False;
+            vOpInterna := True;
+            Ide.idDest := doInterna;
+          end
+          else
+          begin
+            vOpInterEstadual := True;
+            vOpInterna := False;
+            Ide.idDest := doInterestadual;
+          end;
+        end
+        else
+        begin
+          vOpInterEstadual := False;
+          vOpInterna := True;
+          Ide.idDest := doInterna;
+        end;
+
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '65') then
+        begin
+          Ide.idDest := doInterna;
+          Ide.indPres := pcPresencial;
+          Ide.indFinal := cfConsumidorFinal;
+          vOpInterna := True;
+        end;
+
+        // 4 - Ítens da NFe
+        // ---------------------------------------------------------------------------
+        vSeqItens := 0;
+        DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.FetchAll;
+        vQtdeItens := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.RecordCount;
+
+        DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.First;
+        while not(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Eof) do
+        begin
+          Inc(vSeqItens);
+
+          with Det.Add do
+          begin
+            Prod.nItem    := vSeqItens;
+            // Validar e informar cod barras
+            if (ValidarGTIN(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMPRD_COD_BARRAS.AsString) = EmptyStr) then
+            begin
+              Prod.cEAN := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMPRD_COD_BARRAS.AsString;
+              Prod.cEANTrib := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMPRD_COD_BARRAS.AsString;
+            end
+            else
+            begin
+              if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMPRD_COD_BARRAS.AsString <> EmptyStr) then
+              begin
+                vCodigoEAN := TGlobal.GetInstance.PreencherEspacoEsquerda(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMPRD_COD_BARRAS.AsString, '0', 13);
+                vCodigoEAN := vCodigoEAN + EAN13_DV(vCodigoEAN);
+                if (ValidarGTIN(vCodigoEAN) = EmptyStr) then
+                begin
+                  Prod.cEAN := vCodigoEAN;
+                  Prod.cEANTrib := vCodigoEAN;
+                end
+                else
+                  Prod.cEAN     := 'SEM GTIN';
+              end
+              else
+              begin
+                Prod.cEAN     := 'SEM GTIN';
+                Prod.cEANTrib := 'SEM GTIN';
+              end;
+            end;
+            Prod.cEANTrib := Prod.cEAN;
+
+            Prod.cProd    := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PRODUTO.AsString;
+            Prod.xProd    := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_DESCRICAO.AsString;
+
+            if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_NCM.AsString <> EmptyStr) then
+              Prod.NCM      := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_NCM.AsString;
+
+            Prod.CFOP     := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CFOP.AsString;
+            Prod.uCom     := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_UNIDADE.AsString;
+            Prod.qCom     := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsFloat;
+            Prod.vUnCom   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat;
+            Prod.vProd    := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsFloat;
+            Prod.uTrib    := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_UNIDADE.AsString;
+            Prod.qTrib    := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsFloat;
+            Prod.vUnTrib  := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat;
+            Prod.vDesc    := TGlobal.GetInstance.Arredondar(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_DESCONTO.AsFloat, 2);
+            // Outras Despezas Item +  o Valor de outras despezas / Qtde Itens
+            Prod.vOutro   := (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsFloat);
+            // Dividindo o Valor de frete entre os itens
+            Prod.vFrete   := (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_FRETE.AsFloat);
+            // Dividindo o Valor de seguro entre os itens
+            Prod.vSeg     := (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_SEGURO.AsFloat);
+            // Cest
+            if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CEST.AsString <> EmptyStr) then
+              Prod.CEST := (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CEST.AsString);
+
+            // Número pedido
+            if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PEDIDO.AsString <> EmptyStr) then
+            begin
+              Prod.xPed := (Trim(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PEDIDO.AsString));
+              Prod.nItemPed := (Trim(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PEDIDO_ITEM.AsString));
+            end;
+
+            Prod.cBenef   := Trim(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_COD_BENEF.AsString);
+
+            vDesconto := vDesconto + Prod.vDesc;
+
+            // Se o Produto for do Tipo Veiculo informa dados do Veículo
+            if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V') then
+            begin
+              // Abrir Query Nota Item Veiculo
+              vAberturaVeiculo.pInteger01 := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_NOTA_FISCAL.AsInteger;
+              vAberturaVeiculo.pInteger02 := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_SEQUENCIA.AsInteger;
+              UClassNotaFiscalEmitida.AbrirQueryItemVeic(vAberturaVeiculo);
+              with Prod.veicProd do
+              begin
+                tpOP    := StrTotpOP(ok, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_TIPO_OPERACAO.AsString);
+                chassi  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CHASSI.AsString;
+                cCor    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_COR_MONTADORA.AsString;
+                xCor    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_COR_DESCRICAO.AsString;
+                pot     := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_POTENCIA.AsString;
+                Cilin   := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CILINDRADAS.AsString;
+                pesoL   := FormatFloat(',0.0000',DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_PESO_LIQUIDO.AsFloat);
+                pesoB   := FormatFloat(',0.0000',DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_PESO_BRUTO.AsFloat);
+                nSerie  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_SERIE.AsString;
+                tpComb  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_TIPO_COMBUSTIVEL.AsString;
+                nMotor  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_NUMERO_MOTOR.AsString;
+                CMT     := FormatFloat(',0.0000',DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CMT.AsFloat);
+                dist    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_DIST_ENTRE_EIXOS.AsString;
+                anoMod  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_ANO_MODELO.AsInteger;
+                anoFab  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_ANO_FABRICACAO.AsInteger;
+                tpPint  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_TIPO_PINTURA.AsString;
+                tpVeic  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_TIPO_VEICULO.AsInteger;
+                espVeic := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_ESPECIE_VEICULO.AsInteger;
+                VIN     := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CONDICAO_CHASSI.AsString;
+                condVeic := StrTocondVeic(ok, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_CONDICAO_VEICULO.AsString);
+                cMod    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_MARCA_MODELO.AsString;
+                cCorDENATRAN := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_COR_DENATRAN.AsString;
+                lota    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_LOTACAO.AsInteger;
+                tpRest  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEICNFIV_RESTRICAO.AsInteger;
+              end;
+              // Fechar Query Nota Item Veiculo
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Close;
+            end;
+
+            with Imposto do
+            begin
+
+              // ICMS
+              ICMS.orig        := StrToOrig(ok, DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ORIGEM.AsString);
+              // Se CRT = 1 - SIMPLES NACIONAL
+              if (TGlobal.GetInstance.EmpCrt = 1) then
+              begin
+                ICMS.CSOSN       := StrToCSOSNIcms(ok, DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsString);
+                ICMS.pCredSN     := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_CRED_ALIQ.AsFloat;
+                ICMS.vCredICMSSN := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_CRED_VALOR.AsFloat;
+              end
+              // Se CRT  2 - SIMPLES NACIONAL EXCESSO DO SUBLIMITE DA RECEITA BRUTA  ou 3 - TRIBUTAÇÃO NORMAL
+              else
+              begin
+                ICMS.CST         := StrToCSTICMS(ok, DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsString);
+                ICMS.pCredSN       := 0;
+                ICMS.vCredICMSSN   := 0;
+              end;
+
+              ICMS.modBC       := dbiValorOperacao;
+              ICMS.vBC         := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_BC.AsFloat;
+              ICMS.pICMS       := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ.AsFloat;
+              ICMS.vICMS       := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_VALOR.AsFloat;
+              ICMS.pRedBC      := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_RED_BC.AsFloat;
+
+              // ICMS ST
+              ICMS.modBCST       := dbisMargemValorAgregado;
+              ICMS.vBCST         := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC.AsFloat;
+              ICMS.pICMSST       := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsFloat;
+              ICMS.vICMSST       := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsFloat;
+              ICMS.pMVAST        := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_MVA.AsFloat;
+              ICMS.pRedBCST      := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ST_RED_BC.AsFloat;
+
+              // ST REtido
+              ICMS.vBCSTRet         := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC_RET.AsFloat;
+              ICMS.vICMSSTRet       := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR_RET.AsFloat;
+              ICMS.vICMSSubstituto  := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_SUBSTITUO.AsFloat;
+
+              // FCP
+              ICMS.vBCFCP := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ICMS_BC.AsFloat;
+              ICMS.pFCP   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ICMS_ALIQ.AsFloat;
+              ICMS.vFCP   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ICMS_VALOR.AsFloat;
+
+              ICMS.vBCFCPST := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ST_BC.AsFloat;
+              ICMS.pFCPST   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsFloat;
+              ICMS.vFCPST   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ST_VALOR.AsFloat;
+
+              ICMS.vBCFCPSTRet := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ST_RET_BC.AsFloat;
+              ICMS.pFCPSTRet   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ST_RET_ALIQ.AsFloat;
+              ICMS.vFCPSTRet   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ST_RET_VALOR.AsFloat;
+
+              ICMS.pST := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PERC_ST.AsFloat;
+
+              // Icms Desonerado
+              if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_DESON_VALOR.AsCurrency > 0) then
+              begin
+                ICMS.vICMSDeson := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_DESON_VALOR.AsCurrency;
+                ICMS.motDesICMS := StrTomotDesICMS(ok, DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_MOT_DESON.AsString);
+              end;
+
+              // Partilha ICMS
+              if (vUFDest <> TGlobal.GetInstance.EstSigla) and (vTipoDest = 'C') then
+              begin
+                ICMSUFDest.vBCUFDest      := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_BC_UF_DEST.AsFloat;
+                ICMSUFDest.pICMSUFDest    := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_UF_DEST.AsFloat;
+                ICMSUFDest.pICMSInter     := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ALIQ_INTER.AsFloat;
+                ICMSUFDest.vICMSUFDest    := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_UF_DEST.AsFloat;
+                ICMSUFDest.vICMSUFRemet   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_VALOR_UF_ORIGEM.AsFloat;
+                ICMSUFDest.pICMSInterPart := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_PARTILHA.AsFloat;
+                ICMSUFDest.pFCPUFDest     := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_ALIQ.AsFloat;
+                ICMSUFDest.vFCPUFDest     := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_FCP_VALOR.AsFloat;
+              end;
+
+              // IPI
+              if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString <> EmptyStr) then
+              begin
+                IPI.CST          := StrToCSTIPI(ok, DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString);
+                IPI.vBC          := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_SUB_TOTAL.AsFloat;
+                IPI.pIPI         := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_IPI_ALIQ.AsFloat;
+                IPI.vIPI         := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_IPI_VALOR.AsFloat;
+              end;
+              // PIS CONFINS
+              if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PIS_CST.AsString <> EmptyStr) then
+              begin
+                PIS.CST          := StrToCSTPIS(ok, DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PIS_CST.AsString);
+                PIS.vBC          := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PIS_BC.AsFloat;
+                PIS.pPIS         := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PIS_ALIQ.AsFloat;
+                PIS.vPIS         := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_PIS_VALOR.AsFloat;
+              end;
+              if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CONFINS_CST.AsString <> EmptyStr) then
+              begin
+                COFINS.CST       := StrToCSTCOFINS(ok, DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CONFINS_CST.AsString);
+                COFINS.vBC       := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CONFINS_BC.AsFloat;
+                COFINS.pCOFINS   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CONFINS_ALIQ.AsFloat;
+                COFINS.vCOFINS   := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_CONFINS_VALOR.AsFloat;
+              end;
+            end;
+
+            // Devolucao
+            if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsInteger = 4) then
+            begin
+              if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_DEV_PERC.AsCurrency > 0) then
+                pDevol := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_DEV_PERC.AsCurrency;
+              if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_DEV_VALOR_IPI.AsCurrency > 0) then
+                vIPIDevol := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_DEV_VALOR_IPI.AsCurrency;
+            end;
+          end;
+
+          DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Next;
+        end;
+
+        if (ObjNaturezaOperacao.NopGeraFinanceiro = 'S') then
+        begin
+          // Informações de fatura e duplicata se não for NFC-e
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+          begin
+            DMNotaFiscalEmitida.ACBrNFeDANFEFast.ExibeCampoFatura := True;
+            //5 - Financeiro
+            if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PEDIDO_VENDA.AsInteger > 0) then
+              Cobr.Fat.nFat  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PEDIDO_VENDA.AsString
+            else
+              Cobr.Fat.nFat  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsString;
+
+            Cobr.Fat.vOrig := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsFloat;
+            Cobr.Fat.vDesc := 0;
+            Cobr.Fat.vLiq  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsFloat;
+            ObjFormaPagto := UClassFormaPagto.RetornarDadosFormaPagto(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FORMA_PAGTO.AsInteger);
+            if (ObjFormaPagto.FpgNotaFiscal = 'P') then
+            begin
+              while not(DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.Eof) do
+              begin
+                with Cobr.Dup.Add do
+                begin
+                  vSeqParcela := vSeqParcela + 1;
+                  nDup  := FormatFloat('000', vSeqParcela);
+                  dVenc := DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTOREC_DT_VENCIMENTO.AsDateTime;
+                  vDup  := DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTOREC_VALOR.AsFloat;
+                end;
+                DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.Next;
+              end;
+            end;
+
+            //  NFE 4.0 - Informações de Pagamento
+            //  Obrigatório o preenchimento do Grupo Informações de Pagamento para NF-e e NFC-e. Para as notas com finalidade de Ajuste ou Devolução o
+            //  campo Forma de Pagamento deve ser preenchido com 90=Sem Pagamento.
+            // Abrir Query Lista Recebimentos
+            if (DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.VersaoDF = ve400) then
+            begin
+              DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.FetchAll;
+              DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.First;
+              while not(DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.Eof) do
+              begin
+                with pag.Add do
+                begin
+                  tPag  := StrToFormaPagamento(ok, FormatFloat('00', DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTOFPG_FORMA_PAGTO_NFE.AsInteger));
+                  vPag  := DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTOREC_VALOR.AsFloat;
+                end;
+                DMNotaFiscalEmitida.fdqryLISTA_RECEBIMENTO.Next;
+              end;
+              pag.vTroco := 0;
+            end;
+          end
+          else
+          begin
+            //  NFE 4.0 - Informações de Pagamento
+            //  Obrigatório o preenchimento do Grupo Informações de Pagamento para NF-e e NFC-e. Para as notas com finalidade de Ajuste ou Devolução o
+            //  campo Forma de Pagamento deve ser preenchido com 90=Sem Pagamento.
+            // Abrir Query Lista Recebimentos
+            if (DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.VersaoDF = ve400) then
+            begin
+              if (DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.RecordCount > 0) then
+              begin
+                DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.FetchAll;
+                DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.First;
+                pag.vTroco := DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORC_VALOR_TROCO.AsFloat;
+                while not(DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.Eof) do
+                begin
+                  with pag.Add do
+                  begin
+                    if ((DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORCP_FORMA_PAGTO_NFE.AsString = '03') or
+                       ( DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORCP_FORMA_PAGTO_NFE.AsString = '04'))
+                    then
+                       tpIntegra := StrTotpIntegra(ok, '2');
+                    tPag  := StrToFormaPagamento(ok, DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORCP_FORMA_PAGTO_NFE.AsString);
+                    vPag  := DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORCP_VALOR.AsFloat;
+                  end;
+                  DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.Next;
+                end;
+              end
+              else
+              begin
+                // Se não gerou financeiro informa 90 - Sem Pagto
+                with pag.Add do
+                begin
+                  tPag  := fpDinheiro;
+                  vPag  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsFloat;
+                end;
+              end;
+            end;
+          end;
+        end
+        else
+        begin
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '65') then
+          begin
+            if (DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.RecordCount > 0) then
+            begin
+              DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.FetchAll;
+              DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.First;
+              pag.vTroco := DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORC_VALOR_TROCO.AsFloat;
+              while not(DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.Eof) do
+              begin
+                with pag.Add do
+                begin
+                  if ((DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORCP_FORMA_PAGTO_NFE.AsString = '03') or
+                     ( DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORCP_FORMA_PAGTO_NFE.AsString = '04'))
+                  then
+                     tpIntegra := StrTotpIntegra(ok, '2');
+                  tPag  := StrToFormaPagamento(ok, DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORCP_FORMA_PAGTO_NFE.AsString);
+                  vPag  := DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTOORCP_VALOR.AsFloat;
+                end;
+                DMNotaFiscalEmitida.fdqryLISTA_NFCE_PGTO.Next;
+              end;
+            end
+          end
+          else
+          begin
+            // Se não gerou financeiro informa 90 - Sem Pagto
+            with pag.Add do
+            begin
+              tPag  := fpSemPagamento;
+            end;
+          end;
+        end;
+
+        // 6 - Transporte
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+        begin
+          Transp.modFrete := StrTomodFrete(ok, DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_TIPO_FRETE.AsString);
+          // Transportadora - Volume
+          with Transp.Vol.Add do
+          begin
+            qVol  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VOLUME.AsInteger;
+            esp   := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ESPECIE.AsString;
+            marca := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MARCA.AsString;
+            nVol  := '';
+            pesoL := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PESO_LIQUIDO.AsFloat;
+            pesoB := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PESO_BRUTO.AsFloat;
+          end;
+
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PLACA.AsString <> EmptyStr)  then
+          begin
+            Transp.veicTransp.placa := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PLACA.AsString;
+            Transp.veicTransp.UF := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_UF_PLACA.AsString;
+            Transp.veicTransp.RNTC := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_RNTRC.AsString;
+          end;
+
+          // Transportadora - Dados Transportador
+          if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_TRANSPORTADOR.AsInteger > 0) then
+          begin
+            Transp.Transporta.CNPJCPF := '';
+            Transp.Transporta.xNome   := '';
+            Transp.Transporta.IE      := '';
+            Transp.Transporta.xEnder  := '';
+            Transp.Transporta.xMun    := '';
+            Transp.Transporta.UF      := '';
+          end
+          else
+          begin
+            try
+              ObjTransportador := UClassTransportador.RetornarDadosTransportador(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_TRANSPORTADOR.AsInteger);
+              if (ObjTransportador.TranspId > 0) then
+              begin
+                Transp.Transporta.CNPJCPF := ObjTransportador.TranspCnpjCpf;
+                Transp.Transporta.xNome   := ObjTransportador.TranspRSocialNome;
+                if (ObjTransportador.TranspTipoPessoa = 'J') then
+                  Transp.Transporta.IE      := ObjTransportador.TranspIeRg;
+                Transp.Transporta.xEnder  := ObjTransportador.TranspEndereco +' '+ObjTransportador.TranspNumero;
+                Transp.Transporta.xMun    := ObjTransportador.TranspCidade.CidNome;
+                Transp.Transporta.UF      := ObjTransportador.TranspCidade.CidUF;
+              end;
+            finally
+              FreeAndNil(ObjTransportador);
+            end;
+          end;
+        end
+        else
+          Transp.modFrete := StrTomodFrete(ok, '9');
+
+        if (Trim(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PLACA.AsString) <> EmptyStr) and (vOpInterna = True) then
+        begin
+          Transp.veicTransp.placa   := Trim(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_PLACA.AsString);
+          Transp.veicTransp.UF      := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_UF_PLACA.AsString;
+          Transp.veicTransp.RNTC    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_RNTRC.AsString;
+        end;
+
+        // 7 - Informações finais da NFe
+        // ---------------------------------------------------------------------------
+        // ICMS
+        Total.ICMSTot.vBC     := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_BC_ICMS.AsFloat;
+        Total.ICMSTot.vICMS   := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS.AsFloat;
+        Total.ICMSTot.vICMSDeson := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS_DESON.AsFloat;
+        // FCP
+        Total.ICMSTot.vFCP      := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FCP_ICMS.AsFloat;
+        Total.ICMSTot.vFCPST    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FCP_ST.AsFloat;
+        Total.ICMSTot.vFCPSTRet := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FCP_ST_RET.AsFloat;
+        // Partilha ICMS e FCP
+        Total.ICMSTot.vFCPUFDest   := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FCP.AsFloat;
+        Total.ICMSTot.vICMSUFRemet := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS_UF_ORIGEM.AsFloat;
+        Total.ICMSTot.vICMSUFDest  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ICMS_UF_DEST.AsFloat;
+        // ST
+        Total.ICMSTot.vBCST   := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_BC_ST.AsFloat;
+        Total.ICMSTot.vST     := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_ST.AsFloat;
+        // Produtos
+        Total.ICMSTot.vProd   := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_PRODUTOS.AsFloat;
+        Total.ICMSTot.vFrete  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_FRETE.AsFloat;
+        Total.ICMSTot.vSeg    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_SEGURO.AsFloat;
+        Total.ICMSTot.vDesc   := vDesconto;
+        Total.ICMSTot.vOutro  := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_DESPESAS.AsFloat;
+        // IPI PIS COFINS
+        Total.ICMSTot.vIPI    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_IPI.AsFloat;
+        Total.ICMSTot.vPIS    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_PIS.AsFloat;
+        Total.ICMSTot.vCOFINS := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_COFINS.AsFloat;
+
+        Total.ICMSTot.vIPIDevol := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_IPI_DEVOLV.AsFloat;
+        // TOTAL
+        Total.ICMSTot.vNF     := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsFloat;
+
+        // Observações adicionais contábeis
+        // Montar Dados Adicionais com informações de tributos obrigátoria Se finalidade da NF for 1 - NORMAL
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsInteger = 1) then
+          vDadosAdicionais := UClassNotaFiscalEmitida.MontarDadosAdicionaisObrigatorios(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger,
+                                                                                        ObjNaturezaOperacao.NopCfopGrupo,
+                                                                                        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsCurrency,
+                                                                                        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ALIQ_CRED_ICMS.AsCurrency,
+                                                                                        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_VALOR_CRED_ICMS.AsCurrency,
+                                                                                        vTipoDest,
+                                                                                        vUFDest);
+
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Edit;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DADOS_FISCAIS.AsString := vDadosAdicionais;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Post;
+
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DADOS_ADICIONAIS.AsString <> EmptyStr) then
+          vDadosAdicionais := vDadosAdicionais + #13 + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DADOS_ADICIONAIS.AsString;
+
+        InfAdic.infCpl := vDadosAdicionais;
+      finally
+        FreeAndNil(ObjNaturezaOperacao);
+      end;
+    end;
+    Result := True;
+  except
+    on E: Exception do
+    begin
+      raise Exception.Create('Erro ao Preencher Dados Nota Fiscal: '+E.Message);
+    end;
+  end;
+end;
+
+function CalcularTributosAprox(pNotaId: Integer): TValorTributos;
+var
+  vValorTributos: TValorTributos;
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('select                                                                                    ');
+    Query.SQL.Add('    SUM(tb_nota_fiscal_item.nfi_valor_total * tb_ncm.ncm_aliq_nac / 100) as TributosNac,  ');
+    Query.SQL.Add('    SUM(tb_nota_fiscal_item.nfi_valor_total * tb_ncm.ncm_aliq_est / 100) as TributosEst,  ');
+    Query.SQL.Add('    SUM(tb_nota_fiscal_item.nfi_valor_total * tb_ncm.ncm_aliq_Mun / 100) as TributosMun   ');
+    Query.SQL.Add('from tb_nota_fiscal_item                                                                  ');
+    Query.SQL.Add('   left outer join tb_ncm on (tb_nota_fiscal_item.nfi_ncm = tb_ncm.ncm_codigo)            ');
+    Query.SQL.Add('where                                                                                     ');
+    Query.SQL.Add('   (tb_nota_fiscal_item.nfi_empresa = :nfi_empresa)                                       ');
+    Query.SQL.Add('   and                                                                                    ');
+    Query.SQL.Add('   (tb_nota_fiscal_item.nfi_nota_fiscal = :nfi_nota_fiscal)                               ');
+    Query.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nfi_nota_fiscal').AsInteger := pNotaId;
+    Query.Open;
+    if (Query.RecordCount > 0) then
+    begin
+      vValorTributos.vTribNacionais := Query.FieldByName('TributosNac').AsCurrency;
+      vValorTributos.vTribEstaduais := Query.FieldByName('TributosEst').AsCurrency;
+      vValorTributos.vTribMunicipal := Query.FieldByName('TributosMun').AsCurrency;
+    end;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+  Result := vValorTributos;
+end;
+
+procedure GerarNotaFiscal();
+var
+  pArq: string;
+begin
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.GerarNFe;
+  // Salvar o XML no caminho especificado
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].GravarXML('', TGlobal.GetInstance.EmpnCaminhoLOG);
+  // Gravar o caminho do XML
+  if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+  // Salvar apenas Arquivo sem caminho
+  pArq := DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].NomeArq;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString := DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].XML;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML.AsString := TGlobal.GetInstance.RemovePalavra(pArq, TGlobal.GetInstance.EmpnCaminhoLOG);
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString := TGlobal.GetInstance.RemovePalavra(UpperCase(DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].NFe.infNFe.ID), 'NFE');
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_USUARIO.AsInteger := TGlobal.GetInstance.UsuId;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+  // Atualizar Status NF
+  UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal('G');
+  // Comitar para subir alteração para o bd
+  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+end;
+
+procedure ValidarNotaFiscal();
+begin
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Validar;
+  // Atualizar Status NF
+  UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal('V');
+  // Comitar para subir alteração para o bd
+  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+end;
+
+procedure AssinarNotaFiscal();
+begin
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Assinar;
+  // Atualizar Status NF
+  UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal('A');
+  // Comitar para subir alteração para o bd
+  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+end;
+
+procedure TransmitirNotaFiscal();
+var
+  vChaveNfe, vRecibo, vProcolo, vCaminhoXML, vMsgRetorno : String;
+  vCodigoRetorno: Integer;
+  vDataHora: TDateTime;
+begin
+  if (not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML.IsNull)) then
+  begin
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+      CarregarComponenteNFe
+    else
+      CarregarComponenteNFe('NFCE');
+
+    try
+      try
+        DMNotaFiscalEmitida.ACBrNFeNota.Enviar(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_NOTAFISCAL.AsString, False, False);
+        // Grava Chave NFe
+        vCodigoRetorno := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].cStat;
+        vMsgRetorno := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].xMotivo;
+        vChaveNfe := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].chDFe;
+        vProcolo  := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].nProt;
+        vRecibo   := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Retorno.NFeRetorno.nRec;
+        vCaminhoXML := DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].NomeArq;
+        vDataHora  := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].dhRecbto;
+
+        if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_COD_RETORNO.AsInteger := vCodigoRetorno;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_MSG_RETORNO.AsString := vMsgRetorno;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString := vChaveNfe;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_PROTOCOLO_AUT.AsString := vProcolo;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_RECIBO.AsString := vRecibo;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML_AUT.AsString := (FormatDateTime('yyyymm',getNow) + '\NFe\' + ExtractFileName(vCaminhoXML));
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_DATA_HORA_TRANS.AsDateTime := vDataHora;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString := DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].XML;
+        // Salvar XML
+        if not(DirectoryExists(TGlobal.GetInstance.EmpnCaminhoNFe + FormatDateTime('yyyymm',getNow) + '\NFe\')) then
+          CreateDir(TGlobal.GetInstance.EmpnCaminhoNFe + FormatDateTime('yyyymm',getNow) + '\NFe\');
+        DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].GravarXML('', TGlobal.GetInstance.EmpnCaminhoLOG);
+        // Atualizar Status NF
+        UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal('T');
+
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_PDF.AsString := vChaveNfe + '.PDF';
+         // Salvar PDF
+        DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.ImprimirPDF;
+
+      except
+        on E: Exception do
+        begin
+          // Gravar Codigo erro
+          if (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Retorno.NFeRetorno.ProtDFe.Count > 0) then
+          begin
+            if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_COD_RETORNO.AsInteger := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].cStat;
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_MSG_RETORNO.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Retorno.NFeRetorno.ProtDFe.Items[0].xMotivo;
+          end;
+          raise Exception.Create(E.Message);
+        end;
+      end;
+    finally // em caso de erro garante que grave no banco os dados que já foram obtidos
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Post;
+      if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+        DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+      DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+    end;
+  end;
+end;
+
+procedure SalvarArquivosContigencia();
+var
+  vEmpnGeralFormaEmissao: Integer;
+begin
+  try
+    if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+      vEmpnGeralFormaEmissao := TGlobal.GetInstance.EmpnGeralFormaEmissao
+    else
+       vEmpnGeralFormaEmissao := TGlobal.GetInstance.EmpnGeralFormaEmissaoNFCe;
+
+    // Se for DPEC Envia Resumo da NOTA FISCAL
+    if (vEmpnGeralFormaEmissao = 4) then
+    begin
+      with DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Add do
+      begin
+        infEvento.dhEvento := getNow;
+        infEvento.tpEvento := teEPECNFe;
+        infEvento.chNFe    := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString;
+      end;
+      try
+        try
+          if (DMNotaFiscalEmitida.ACBrNFeNota.EnviarEvento(1)) then
+          begin
+           // Atualizar Status NF
+            UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal('P');
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_PDF.AsString := Copy(DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].NFe.infNFe.ID, 4, 44) + '.PDF';
+            // Salvar PDF
+            DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.ImprimirPDF;
+          end;
+        except
+          on E: Exception do
+          begin
+            raise Exception.Create(E.Message);
+          end;
+        end;
+      finally
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Post;
+        if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+          DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+        DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+      end;
+    end;
+
+
+  finally // em caso de erro garante que grave no banco os dados que já foram obtidos
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+  end;
+end;
+
+procedure ImprimeDanfeNotaFiscal(pTipo: string);
+var
+  vArquivoXml: string;
+  ObjNaturezaOperacao: TNaturezaOperacao;
+begin
+  ObjNaturezaOperacao := UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger);
+  try
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Active) then
+      DMNotaFiscalEmitida.ACBrNFeDANFEFast.Cancelada := (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString = 'C');
+
+    DMNotaFiscalEmitida.ACBrNFeDANFEFast.ExibeCampoFatura := ((ObjNaturezaOperacao.NopGeraFinanceiro = 'S') and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsInteger = 1));
+
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+    CarregarComponenteNFe(pTipo);
+    if DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].NFe.Ide.tpEmis = teDPEC then
+    begin
+  //    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsultaDPEC.NFeChave := DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].NFe.infNFe.ID;
+  //    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsultaDPEC.Executar;
+  //    DMNotaFiscalEmitida.ACBrNFeNota.DANFE.ProtocoloNFe := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsultaDPEC.nRegDPEC +' '+ DateTimeToStr(DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsultaDPEC.dhRegDPEC);
+    end;
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Imprimir;
+  finally
+    FreeAndNil(ObjNaturezaOperacao);
+  end;
+end;
+
+procedure ConfigurarEnvioEmail();
+begin
+  if (TGlobal.GetInstance.EmpnEmailUsuario <> EmptyStr) then
+  begin
+    DMNotaFiscalEmitida.ACBrMail.Host     := TGlobal.GetInstance.EmpnEmailHost;                         //'smtp.gmail.com';
+    DMNotaFiscalEmitida.ACBrMail.Port     := TGlobal.GetInstance.EmpnEmailPorta;                        //'465';
+    DMNotaFiscalEmitida.ACBrMail.Username := TGlobal.GetInstance.EmpnEmailUsuario;                      //'controlenfeparmasoft@gmail.com';
+    DMNotaFiscalEmitida.ACBrMail.Password := TGlobal.GetInstance.EmpnEmailSenha;                        //'PARMA123';
+    DMNotaFiscalEmitida.ACBrMail.From     := TGlobal.GetInstance.EmpnEmailUsuario;                      //'controlenfeparmasoft@gmail.com';
+    DMNotaFiscalEmitida.ACBrMail.SetSSL   := (TGlobal.GetInstance.EmpnEmailSSL = 'S');                  //True; // SSL - ConexÃ£o Segura
+    DMNotaFiscalEmitida.ACBrMail.SetTLS   := (TGlobal.GetInstance.EmpnEmailTSL = 'S');                  //True; // Auto TLS
+    DMNotaFiscalEmitida.ACBrMail.ReadingConfirmation := (TGlobal.GetInstance.EmpnEmailConfirma = 'S');  //False; //Pede confirmaÃ§Ã£o de leitura do email
+    DMNotaFiscalEmitida.ACBrMail.UseThread := (TGlobal.GetInstance.EmpnEmailThread = 'S');              //False;           //Aguarda Envio do Email(nÃ£o usa thread)
+    DMNotaFiscalEmitida.ACBrMail.FromName := TGlobal.GetInstance.EmpFantasia;
+    DMNotaFiscalEmitida.ACBrMail.Subject  := TGlobal.GetInstance.EmpnEmailAssunto;                     //'Nota Fiscal Eletrônica emitida pela empresa ' + TGlobal.GetInstance.EmpRazao_social;
+  end
+  else
+  begin
+    DMNotaFiscalEmitida.ACBrMail.Host := 'smtp.gmail.com';
+    DMNotaFiscalEmitida.ACBrMail.Port := '465';
+    DMNotaFiscalEmitida.ACBrMail.Username := 'controlenfeparmasoft@gmail.com';
+    DMNotaFiscalEmitida.ACBrMail.Password := 'PARMA123';
+    DMNotaFiscalEmitida.ACBrMail.From := 'controlenfeparmasoft@gmail.com';
+    DMNotaFiscalEmitida.ACBrMail.SetSSL := True; // SSL - ConexÃ£o Segura
+    DMNotaFiscalEmitida.ACBrMail.SetTLS := False; // Auto TLS
+    DMNotaFiscalEmitida.ACBrMail.ReadingConfirmation := False; //Pede confirmaÃ§Ã£o de leitura do email
+    DMNotaFiscalEmitida.ACBrMail.UseThread := False;           //Aguarda Envio do Email(nÃ£o usa thread)
+    DMNotaFiscalEmitida.ACBrMail.FromName := TGlobal.GetInstance.EmpFantasia;
+    DMNotaFiscalEmitida.ACBrMail.Subject  := 'Nota Fiscal Eletrônica emitida pela empresa ' + TGlobal.GetInstance.EmpRazao_social;
+  end;
+end;
+
+procedure EnviarEmailNFe(pDestinatario: String);
+var
+ CC: TStringList;
+ vAnexos: TStringList;
+ vMensagem: TStringList;
+ vAssunto: string;
+
+ ACBrMail1: TACBrMail;
+begin
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+  CarregarComponenteNFe();
+  CC := TstringList.Create;
+  vAnexos := TstringList.Create;
+  vMensagem := TstringList.Create;
+  try
+    try
+
+     // CC.Add(vDestinatario);    //especifique um email válido
+     // vAnexos.Add(TGlobal.GetInstance.EmpnCaminhoPDF + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_PDF.AsString);
+      vMensagem.Add('Segue em anexo XML e PDF da Nota Fiscal Eletrônica emitida pela empresa: ' + TGlobal.GetInstance.EmpRazao_social);
+      vMensagem.Add('Série: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsString);
+      vMensagem.Add('Número: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString);
+
+      ConfigurarEnvioEmail();
+
+      DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].EnviarEmail(pDestinatario
+                                               , 'Nota Fiscal Eletrônica emitida pela empresa ' + TGlobal.GetInstance.EmpRazao_social
+                                               , vMensagem
+                                               , True //Enviar PDF junto
+                                               , CC //Lista com emails que serão enviado cópias - TStrings
+                                               , nil ); // Auto TLS
+      // Atualizar Status NF
+      UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal('E');
+    except
+      on E: Exception do
+      begin
+        raise Exception.Create(E.Message);
+      end;
+    end;
+  finally
+    CC.Free;
+    vMensagem.Free;
+    vAnexos.Free;
+  end;
+end;
+
+procedure EnviarEmailEvento(pTipoEvento, pXMLEvento: String);
+var
+ CC: TStringList;
+ vAnexos: TStringList;
+ vMensagem: TStringList;
+ vAssunto: string;
+
+ ACBrMail1: TACBrMail;
+var
+  vDestinatario: string;
+  objCliente: TCliente;
+  objFornecedor: TFornecedor;
+begin
+  // Se NatOp da NFe for destinada à cliente
+  if (UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopDestinatarioRemetente = 'C') then
+  begin
+    objCliente := UClassCliente.RetornarDadosCliente(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger,
+                                                     DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString);
+    try
+      vDestinatario := objCliente.CliEmail;
+    finally
+      FreeAndNil(objCliente);
+    end;
+  end
+  else
+  if (UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopDestinatarioRemetente = 'F') then
+  begin
+    objFornecedor := UClassFornecedor.RetornarDadosFornecedor(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger);
+    try
+      vDestinatario := objFornecedor.ForEmail;
+    finally
+      FreeAndNil(objFornecedor);
+    end;
+  end;
+
+  if (vDestinatario = EmptyStr) then
+    exit;
+
+
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+  CarregarComponenteNFe();
+  DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Clear;
+  DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.LerXMLFromString(pXMLEvento);
+  CC := TstringList.Create;
+  vAnexos := TstringList.Create;
+  vMensagem := TstringList.Create;
+  // Preencher NF-e
+  FrmLoadingNFe := TFrmLoadingNFe.Create(nil, 'ENVIANDO ' + pTipoEvento + ' POR EMAIL', 'E');
+  try
+    try
+
+     // CC.Add(vDestinatario);    //especifique um email válido
+     // vAnexos.Add(TGlobal.GetInstance.EmpnCaminhoPDF + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_PDF.AsString);
+      vMensagem.Add('Segue em anexo ' + pTipoEvento + ' da Nota Fiscal Eletrônica emitida pela empresa: ' + TGlobal.GetInstance.EmpRazao_social);
+      vMensagem.Add('Série: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsString);
+      vMensagem.Add('Número: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString);
+
+      ConfigurarEnvioEmail;
+
+      DMNotaFiscalEmitida.ACBrNFeNota.EnviarEmailEvento(vDestinatario
+                                               , pTipoEvento + ' de Nota Fiscal Eletrônica emitida pela empresa ' + TGlobal.GetInstance.EmpRazao_social
+                                               , vMensagem
+                                               , CC //Lista com emails que serão enviado cópias - TStrings
+                                               , nil ); // Auto TLS
+    except
+      on E: Exception do
+      begin
+        raise Exception.Create(E.Message);
+      end;
+    end;
+  finally
+    FreeAndNil(FrmLoadingNFe);
+    CC.Free;
+    vMensagem.Free;
+    vAnexos.Free;
+  end;
+end;
+
+procedure CarregarComponenteNFe(pTipo: string);
+var
+  vArqXML: string;
+begin
+  if (pTipo = 'NFE') then
+    vArqXML := TGlobal.GetInstance.EmpnCaminhoNFe + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML_AUT.AsString
+  else
+    vArqXML := TGlobal.GetInstance.EmpnCaminhoNFCe + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML_AUT.AsString;
+
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString = EmptyStr) and FilesExists(vArqXML) then
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.LoadFromFile(vArqXML);
+
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString = EmptyStr)  then
+    raise Exception.Create('XML está vazio');
+
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.LoadFromString(Trim(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString));
+end;
+
+procedure ConsultarSituacaoXMLSefaz();
+begin
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+    CarregarComponenteNFe()
+  else
+    CarregarComponenteNFe('NFCE');
+
+  DMNotaFiscalEmitida.ACBrNFeNota.Consultar;
+end;
+
+procedure AtualizarDadosNFe();
+var
+  vNotoStatus: string;
+begin
+  // Consultar Situação na SEFAZ NF-e
+  UClassNotaFiscalEmitida.ConsultarSituacaoXMLSefaz();
+  try
+    // Gravar Dados Consulta
+    if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_COD_RETORNO.AsInteger := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.cStat;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_MSG_RETORNO.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.XMotivo;
+
+    // Atualizar Status NF
+    if (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.cStat = 100) then
+    begin
+      vNotoStatus := 'T';
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_PROTOCOLO_AUT.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.Protocolo;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_DATA_HORA_TRANS.AsDateTime := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.DhRecbto;
+      // Salvar PDF
+      CarregarComponenteNFe();
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_PDF.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave + '.PDF';
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML_AUT.AsString := FormatDateTime('yyyymm', DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.DhRecbto)+'\'+ DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave + '.XML';
+
+    end
+    else
+    if (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.cStat = 101) then
+    begin
+      vNotoStatus := 'C';
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_PROTOCOLO_CANC.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.Protocolo;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_DATA_HORA_CANC.AsDateTime := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.DhRecbto;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML_CANC.AsString := FormatDateTime('yyyymm', DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.DhRecbto)+'\'
+                                                                              + DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave + '1101111-procEventoNFe.XML';
+      // Se natureza operação da Nota permitir Movimentar Estoque
+      if (UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopMovimentaEstoque = 'S') then
+        UClassNotaFiscalEmitida.MovimentarEstoque('C');
+    end;
+    UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal(vNotoStatus);
+    // Salvar PDF
+    CarregarComponenteNFe();
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_PDF.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave + '.PDF';
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML_AUT.AsString := FormatDateTime('yyyymm', DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.DhRecbto)+'\'+ DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave + '.XML';
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString := DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].XML;
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.ImprimirPDF;
+
+  finally
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Post;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+  end;
+
+end;
+
+procedure CancelarNFe(pMotivo: String);
+begin
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+  CarregarComponenteNFe();
+  DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Clear;
+  DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.idLote := 1;
+  with DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Add do
+  begin
+    infEvento.dhEvento := getNow;
+    infEvento.tpEvento := teCancelamento;
+    infEvento.detEvento.xJust := pMotivo;
+  end;
+  try
+    try
+      if (DMNotaFiscalEmitida.ACBrNFeNota.EnviarEvento(1)) then
+      begin
+        // Consulta situação e grava os dados de retorno
+        UClassNotaFiscalEmitida.ConsultarSituacaoXMLSefaz();
+        if (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.cStat <> 101) then
+          raise Exception.Create('Nota Fiscal não foi Cancelada: ' + LineBreak + DMNotaFiscalEmitida.ACBrNFeNota.WebServices.EnvEvento.EventoRetorno.retEvento.Items[0].RetInfEvento.XMotivo);
+
+        // Gravar Dados Cancelamento
+        if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_USUARIO_CANCEL.AsInteger := TGlobal.GetInstance.UsuId;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_DATA_HORA_CANC.AsDateTime  := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.EnvEvento.EventoRetorno.retEvento.Items[0].RetInfEvento.dhRegEvento;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_PROTOCOLO_CANC.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.EnvEvento.EventoRetorno.retEvento.Items[0].RetInfEvento.nProt;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML_CANC.AsString := FormatDateTime('yyyymm',getNow)+ '\Evento\Cancelamento\' + '110111'
+                                                                                    +DMNotaFiscalEmitida.ACBrNFeNota.WebServices.EnvEvento.EventoRetorno.retEvento.Items[0].RetInfEvento.chNFe+'01-procEventoNFe.XML';
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML_CANC.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.EnvEvento.EventoRetorno.retEvento.Items[0].RetInfEvento.XML;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_MOTIVO_CANCELAMENTO.AsString := pMotivo;
+
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_COD_RETORNO.AsInteger := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.cStat;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_MSG_RETORNO.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.XMotivo;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString := DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].XML;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+
+        // Atualiza Status
+        UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal('C');
+
+        // Se natureza operação da Nota permitir Movimentar Estoque
+        if (UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopMovimentaEstoque = 'S') then
+          UClassNotaFiscalEmitida.MovimentarEstoque('C');
+
+        // Salvar PDF
+          DMNotaFiscalEmitida.ACBrNFeNota.ImprimirEventoPDF;
+      end;
+    except
+      on E: Exception do
+      begin
+        raise Exception.Create(E.Message);
+      end;
+    end;
+  finally
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL.Post;
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+  end;
+end;
+
+procedure TransmitirCartaCorrecao(pChave, pCorrecao: String);
+begin
+  DMNotaFiscalEmitida.ACBrNFeDANFEFast.MostraPreview := True;
+  DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Clear;
+//  DMNotaFiscalEmitida.ACBrNFeNota.EnvEvento.EnvEventoNFe.idLote := StrToInt(idLote) ;
+  // Carregar XML Nota
+  CarregarComponenteNFe();
+  with DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Add do
+   begin
+     infEvento.chNFe := pChave;
+     infEvento.CNPJ   := TGlobal.GetInstance.EmpCnpj;
+     infEvento.dhEvento := getNow;
+     infEvento.tpEvento := teCCe;
+     infEvento.nSeqEvento := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_SEQUENCIA_CCE.AsInteger + 1;
+     infEvento.detEvento.xCorrecao := pCorrecao;
+   end;
+  if (DMNotaFiscalEmitida.ACBrNFeNota.EnviarEvento(1)) then
+  begin
+    with DMNotaFiscalEmitida.ACBrNFeNota.WebServices.EnvEvento do
+    begin
+      if not(EventoRetorno.retEvento.Items[0].RetInfEvento.cStat in [135, 136]) then
+      begin
+        raise EDatabaseError.CreateFmt(
+          'Ocorreu o seguinte erro ao enviar a carta de correção:'  + sLineBreak +
+          'Código:%d' + sLineBreak +
+          'Motivo: %s', [
+            EventoRetorno.retEvento.Items[0].RetInfEvento.cStat,
+            EventoRetorno.retEvento.Items[0].RetInfEvento.xMotivo
+        ]);
+      end;
+      if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Edit;
+      // Salvar Retornos
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML_CCE.AsString := FormatDateTime('yyyymm',getNow) + '\Evento\CCe\' + '110110'
+                                                                              + EventoRetorno.retEvento.Items[0].RetInfEvento.chNFe + '0' + IntToStr(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_SEQUENCIA_CCE.AsInteger + 1) + '-procEventoNFe.XML';
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML_CCE.AsString := EventoRetorno.retEvento.Items[0].RetInfEvento.XML;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_DATA_HORA_CCE.AsDateTime := EventoRetorno.retEvento.Items[0].RetInfEvento.dhRegEvento;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_PROTOCOLO_CCE.AsString := EventoRetorno.retEvento.Items[0].RetInfEvento.nProt;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_SEQUENCIA_CCE.AsInteger := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_SEQUENCIA_CCE.AsInteger + 1;
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString := DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].XML;
+      // Gravar retornos
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+      if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+        DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+      // Salvar PDF
+      DMNotaFiscalEmitida.ACBrNFeNota.ImprimirEventoPDF;
+    end;
+  end;
+end;
+
+procedure ImprimiEvento(pXMLEvento: string);
+begin
+  DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+  CarregarComponenteNFe();
+
+  DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Clear;
+  DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.LerXMLFromString(pXMLEvento);
+
+  DMNotaFiscalEmitida.ACBrNFeNota.ImprimirEvento;
+end;
+
+// Notas Fiscais Inutilizadas
+procedure AbrirQueryNotasInutilizadas(pModelo: string);
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_NFE_INUT.Close;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_NFE_INUT.ParamByName('nfein_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_NFE_INUT.ParamByName('nfein_modelo').AsString := pModelo;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_NFE_INUT.Open;
+end;
+
+procedure FecharQueryNotasInutilizadas();
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_NFE_INUT.Close;
+  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Commit;
+end;
+
+procedure IncluirNotasInutilizadas(pSerie, pNrInicial, pNrFinal, pAno, pUsuario: Integer; pModelo, pJustificativa: string);
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('insert into TB_NOTA_FISCAL_NFE_INUT (NFEIN_EMPRESA,         ');
+    Query.SQL.Add('                                     NFEIN_MODELO,          ');
+    Query.SQL.Add('                                     NFEIN_SERIE,           ');
+    Query.SQL.Add('                                     NFEIN_NR_INICIAL,      ');
+    Query.SQL.Add('                                     NFEIN_NR_FINAL,        ');
+    Query.SQL.Add('                                     NFEIN_DT_INUTILIZACAO, ');
+    Query.SQL.Add('                                     NFEIN_DT_LANCAMENTO,   ');
+    Query.SQL.Add('                                     NFEIN_JUSTIFICATIVA,   ');
+    Query.SQL.Add('                                     NFEIN_USUARIO,         ');
+    Query.SQL.Add('                                     NFEIN_ANO)             ');
+    Query.SQL.Add('                            values (:NFEIN_EMPRESA,         ');
+    Query.SQL.Add('                                    :NFEIN_MODELO,          ');
+    Query.SQL.Add('                                    :NFEIN_SERIE,           ');
+    Query.SQL.Add('                                    :NFEIN_NR_INICIAL,      ');
+    Query.SQL.Add('                                    :NFEIN_NR_FINAL,        ');
+    Query.SQL.Add('                                    :NFEIN_DT_INUTILIZACAO, ');
+    Query.SQL.Add('                                    :NFEIN_DT_LANCAMENTO,   ');
+    Query.SQL.Add('                                    :NFEIN_JUSTIFICATIVA,   ');
+    Query.SQL.Add('                                    :NFEIN_USUARIO,         ');
+    Query.SQL.Add('                                    :NFEIN_ANO)             ');
+    Query.ParamByName('NFEIN_EMPRESA').AsInteger          := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('NFEIN_MODELO').AsString            := pModelo;
+    Query.ParamByName('NFEIN_SERIE').AsInteger            := pSerie;
+    Query.ParamByName('NFEIN_NR_INICIAL').AsInteger       := pNrInicial;
+    Query.ParamByName('NFEIN_NR_FINAL').AsInteger         := pNrFinal;
+    Query.ParamByName('NFEIN_DT_INUTILIZACAO').AsDate     := getDate;
+    Query.ParamByName('NFEIN_DT_LANCAMENTO').AsDateTime   := getNow;
+    Query.ParamByName('NFEIN_JUSTIFICATIVA').AsString     := pJustificativa;
+    Query.ParamByName('NFEIN_USUARIO').AsInteger          := pUsuario;
+    Query.ParamByName('NFEIN_ANO').AsInteger              := pAno;
+    Query.ExecSQL;
+
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure InutilizarNotasFiscais(pSerie, pNrInicial, pNrFinal, pAno, pUsuario: Integer; pModelo, pJustificativa: string);
+begin
+  // inutiliza na Sefaz
+  DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Inutiliza(TGlobal.GetInstance.EmpCnpj,
+                                                        pJustificativa,
+                                                        pAno,
+                                                        StrToInt(pModelo),
+                                                        pSerie,
+                                                        pNrInicial,
+                                                        pNrFinal);
+  // Grava notas inutilizadas no bd
+  UClassNotaFiscalEmitida.IncluirNotasInutilizadas(pSerie,
+                                                   pNrInicial,
+                                                   pNrFinal,
+                                                   pAno,
+                                                   TGlobal.GetInstance.UsuId,
+                                                   pModelo,
+                                                   pJustificativa);
+end;
+
+// Relatorios
+procedure AbrirQueryRelatorioNotaFiscal(pTipoRel, pTipoNF, pEntradaSaida, pStatus, pNumeroNF, pNatOp, pDestRem, pCliente, pFornecedor, pProduto, pGrupo, pNumeroSerie: string; pEmissaoInicial, pEmissaoFinal: TDate);
+var
+  SqlPadrao: String;
+begin
+
+  DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.Close;
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal);
+  DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Clear;
+  DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(SqlPadrao);
+  DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' where (tb_nota_fiscal.nf_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ' )');
+
+  if (pTipoNF <> 'N') then
+  begin
+    if (pTipoNF <> EmptyStr) then
+      DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and  (tb_natureza_operacao.nop_emitir_receber = ' + QuotedStr(pTipoNF) + ') ');
+  end
+  else
+  begin
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and ((tb_nota_fiscal.nf_status = ''T'') or (tb_nota_fiscal.nf_status = ''C'') or (tb_nota_fiscal.nf_status = ''E'')' );
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and  (tb_nota_fiscal.nf_modelo = ''65'')) ');
+  end;
+
+  if (pEntradaSaida <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_nota_fiscal.nf_entrada_saida = ' + QuotedStr(pEntradaSaida) + ')' );
+
+  if (pStatus <> EmptyStr) then
+  begin
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_nota_fiscal.nf_status = ' + QuotedStr(pStatus) + ')' );
+    // Se status igual a PENDENTE DE RETORNO,  Selecionar tb as NF com Status VALIDADA E ASSINADA
+    if (pStatus = 'P') then
+    begin
+      DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' or (tb_nota_fiscal.nf_status = ''A'') or (tb_nota_fiscal.nf_status = ''V'') ' );
+    end;
+  end;
+
+  if (pNumeroNF <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_nota_fiscal.nf_numero = ' + pNumeroNF + ')' );
+
+  if (pNatOp <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_nota_fiscal.nf_natureza_operacao = ' + pNatOp + ')' );
+
+  if (pDestRem <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_natureza_operacao.nop_destinatario_remetente = ' + QuotedStr(pDestRem) + ')' );
+
+  if (pCliente <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_nota_fiscal.nf_cliente = ' + pCliente + ')' );
+
+  if (pFornecedor <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_nota_fiscal.nf_fornecedor = ' + pFornecedor + ')' );
+
+  if (pNumeroSerie <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_nota_fiscal.nf_serie = ' + pNumeroSerie + ')' );
+
+  //Produto
+  if (pProduto <> EmptyStr) or (pGrupo <> EmptyStr) then
+  begin
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_nota_fiscal.nf_id in (select tb_nota_fiscal_item.nfi_nota_fiscal                                               ');
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add('                                   from tb_nota_fiscal_item                                                             ');
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add('                                   left outer join tb_produto on (tb_nota_fiscal_item.nfi_empresa = tb_produto.prd_empresa) and (tb_nota_fiscal_item.nfi_produto = tb_produto.prd_id) ');
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add('                                   where                                                                                ');
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add('                                     (tb_nota_fiscal_item.nfi_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ')    ');
+    if (pProduto <> EmptyStr) then
+      DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add('                                     and (tb_nota_fiscal_item.nfi_produto = ' + pProduto + ')                         ');
+    if (pGrupo <> EmptyStr) then
+      DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add('                                     and (tb_produto.prd_grupo = ' + pGrupo + ')                                      ');
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add('                                )                                                                                       ');
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add('     )                                                                                                                  ');
+  end;
+
+  if ((pEmissaoInicial  > 0) and (pEmissaoFinal >= pEmissaoInicial)) then
+    DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' and (tb_nota_fiscal.nf_dt_emissao between ' + TGlobal.GetInstance.DataSQL(pEmissaoInicial) + ' and ' + TGlobal.GetInstance.DataSQL(pEmissaoFinal) + ')' );
+
+  DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.SQL.Add(' order by tb_nota_fiscal.nf_entrada_saida, tb_nota_fiscal.nf_dt_lancamento, tb_nota_fiscal.nf_data_saida');
+  DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.Open();
+
+end;
+
+procedure FecharQueryRelatorioNotaFiscal;
+begin
+  DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal.Close;
+  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Commit;
+end;
+
+procedure AbrirQueryRelatorioNotaFiscalItem(pTipoRel, pTipoNF, pEntradaSaida, pStatus, pNumeroNF, pNatOp, pDestRem, pCliente, pFornecedor, pProduto, pGrupo, pNumeroSerie: string; pEmissaoInicial, pEmissaoFinal: TDate);
+var
+  SqlPadrao: String;
+begin
+
+  DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.Close;
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM);
+  DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Clear;
+  DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(SqlPadrao);
+  DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' where (tb_nota_fiscal.nf_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ' )');
+
+  if (pTipoNF <> 'N') then
+  begin
+  if (pTipoNF <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and  (tb_natureza_operacao.nop_emitir_receber = ' + QuotedStr(pTipoNF) + ') ');
+  end
+  else
+  begin
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and ((tb_nota_fiscal.nf_status = ''T'') or (tb_nota_fiscal.nf_status = ''C'') or (tb_nota_fiscal.nf_status = ''E'')' );
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and  (tb_nota_fiscal.nf_modelo = ''65'')) ');
+  end;
+
+  if (pEntradaSaida <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_nota_fiscal.nf_entrada_saida = ' + QuotedStr(pEntradaSaida) + ')' );
+
+  if (pStatus <> EmptyStr) then
+  begin
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_nota_fiscal.nf_status = ' + QuotedStr(pStatus) + ')' );
+    // Se status igual a PENDENTE DE RETORNO,  Selecionar tb as NF com Status VALIDADA E ASSINADA
+    if (pStatus = 'P') then
+    begin
+      DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' or (tb_nota_fiscal.nf_status = ''A'') or (tb_nota_fiscal.nf_status = ''V'') ' );
+    end;
+  end;
+
+  if (pNumeroNF <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_nota_fiscal.nf_numero = ' + pNumeroNF + ')' );
+
+  if (pNatOp <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_nota_fiscal.nf_natureza_operacao = ' + pNatOp + ')' );
+
+  if (pDestRem <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_natureza_operacao.nop_destinatario_remetente = ' + QuotedStr(pDestRem) + ')' );
+
+  if (pCliente <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_nota_fiscal.nf_cliente = ' + pCliente + ')' );
+
+  if (pFornecedor <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_nota_fiscal.nf_fornecedor = ' + pFornecedor + ')' );
+
+  if (pNumeroSerie <> EmptyStr) then
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_nota_fiscal.nf_serie = ' + pNumeroSerie + ')' );
+
+  //Produto
+  if (pProduto <> EmptyStr) or (pGrupo <> EmptyStr) then
+  begin
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_nota_fiscal.nf_id in (select tb_nota_fiscal_item.nfi_nota_fiscal                                               ');
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add('                                   from tb_nota_fiscal_item                                                             ');
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add('                                   left outer join tb_produto on (tb_nota_fiscal_item.nfi_empresa = tb_produto.prd_empresa) and (tb_nota_fiscal_item.nfi_produto = tb_produto.prd_id) ');
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add('                                   where                                                                                ');
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add('                                     (tb_nota_fiscal_item.nfi_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ')    ');
+    if (pProduto <> EmptyStr) then
+      DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add('                                     and (tb_nota_fiscal_item.nfi_produto = ' + pProduto + ')                         ');
+    if (pGrupo <> EmptyStr) then
+      DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add('                                     and (tb_produto.prd_grupo = ' + pGrupo + ')                                      ');
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add('                                )                                                                                       ');
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add('     )                                                                                                                  ');
+  end;
+
+  if ((pEmissaoInicial  > 0) and (pEmissaoFinal >= pEmissaoInicial)) then
+    DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' and (tb_nota_fiscal.nf_dt_emissao between ' + TGlobal.GetInstance.DataSQL(pEmissaoInicial) + ' and ' + TGlobal.GetInstance.DataSQL(pEmissaoFinal) + ')' );
+
+  DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.SQL.Add(' order by tb_nota_fiscal.nf_entrada_saida, tb_nota_fiscal.nf_dt_lancamento, tb_nota_fiscal.nf_data_saida, tb_nota_fiscal.nf_numero, tb_nota_fiscal_item.nfi_sequencia');
+  DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.Open();
+end;
+
+procedure FecharQueryRelatorioNotaFiscalItem;
+begin
+  DMNotaFiscalEmitida.fdqryRel_Nota_Fiscal_Item.Close;
+  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Commit;
+end;
+
+
+// Importação de dados
+procedure AbrirQueryImportarNF(pNotaId: Integer);
+begin
+  // Abrir Query para Importação da Nota Fiscal
+  DMNotaFiscalEmitida.fdqryIMPORTAR_NF.Close;
+  DMNotaFiscalEmitida.fdqryIMPORTAR_NF.ParamByName('nf_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryIMPORTAR_NF.ParamByName('nf_id').AsInteger := pNotaId;
+  DMNotaFiscalEmitida.fdqryIMPORTAR_NF.Open;
+end;
+
+procedure AbrirQueryImportarNFItens(pNotaId: Integer);
+begin
+  DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.Close;
+  DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.ParamByName('nfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.ParamByName('nfi_nota_fiscal').AsInteger := pNotaId;
+  DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.Open();
+end;
+
+procedure ImportarDadosNotaFiscalEmitida(pNotaId: Integer);
+begin
+
+  UClassNotaFiscalEmitida.AbrirQueryImportarNF(pNotaId);
+  // TB_NOTA_FISCAL recebe Dados da Query importada
+  // Se Nat Op for de Emissão para Fornecedor ou Cliente
+  if (UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopDestinatarioRemetente = 'F') then
+  begin
+    if (DMNotaFiscalEmitida.fdqryIMPORTAR_NFNF_FORNECEDOR.AsInteger > 0) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger    := DMNotaFiscalEmitida.fdqryIMPORTAR_NFNF_FORNECEDOR.AsInteger;
+  end
+  else
+  begin
+    if (DMNotaFiscalEmitida.fdqryIMPORTAR_NFNF_CLIENTE.AsInteger > 0) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger       := DMNotaFiscalEmitida.fdqryIMPORTAR_NFNF_CLIENTE.AsInteger;
+  end;
+
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_TRANSPORTADOR.AsInteger := DMNotaFiscalEmitida.fdqryIMPORTAR_NFNF_TRANSPORTADOR.AsInteger;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_TIPO_FRETE.AsInteger    := DMNotaFiscalEmitida.fdqryIMPORTAR_NFNF_TIPO_FRETE.AsInteger;
+
+  // Importar Itens
+  UClassNotaFiscalEmitida.ImportarDadosNotaFiscalEmitidaItens(pNotaId);
+end;
+
+procedure ImportarDadosNotaFiscalEmitidaItens(pNotaId: Integer);
+var
+  i, j: Integer;
+  vAberturaVeiculo, vAbertuaQueryItens: TParametro;
+  objProduto: TProduto;
+begin
+  vAbertuaQueryItens.pInteger01 := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
+
+  // Limpar itens já lançados na not atual
+  UClassNotaFiscalEmitida.ExcluirNotaFiscalItem(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger);
+
+  // Abrir itens da nota a ser importada
+  UClassNotaFiscalEmitida.AbrirQueryImportarNFItens(pNotaId);
+  // Abrir Query de itens da nota fiscal atual
+  UClassNotaFiscalEmitida.AbrirQueryItem(vAbertuaQueryItens);
+
+  DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.First;
+  while not(DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.Eof) do
+  begin
+    // Incluir novo registro na query de itens
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Insert;
+    // Varrer fields query importada
+    for I := 0 to Pred(DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldCount) do
+    begin
+      // Varrer fields query Nota Fiscal Itens
+      for j := 0 to Pred(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.FieldCount) do
+      begin
+        // Encontrar Fields de mesmo nomes nas duas querys
+        if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.FieldList.Fields[j].FieldName) then
+        begin
+          // Se for o campo que faz referencia ao cabeçalho da Nota Fiscal informa o ID Atual
+          if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_NOTA_FISCAL') then
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.FieldList.Fields[j].Value := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.Value
+          else // Atribuir valor do field da query importada para field da query Nota fiscal item
+            DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.FieldList.Fields[j].Value := DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].Value;
+
+          // Se a Finalidade da Nota for de Devolução
+          // Não informar msm CFOP da Nota importada, colocar CFOP da NAT OP informada no cabeçalho da NF
+          if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FINALIDADE.AsInteger = 4) then
+          begin
+            if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_CFOP') then
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.FieldList.Fields[j].Value := UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopCfop;
+
+            if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_VALOR_TOTAL') then
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DEV_TOTAL.AsCurrency := DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].Value;
+
+            if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_IPI_VALOR') then
+            begin
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_VALOR.AsCurrency := 0;
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DEV_VALOR_IPI.AsCurrency := DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].Value;
+            end;
+
+            if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_IPI_ALIQ') then
+            begin
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_ALIQ.AsCurrency := 0;
+            end;
+
+            if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_ICMS_ST_VALOR') or (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_FCP_ST_VALOR') then
+            begin
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_VALOR.AsCurrency := 0;
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_VALOR.AsCurrency := 0;
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency +
+                                                                                           DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].Value;
+            end;
+
+            if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_ICMS_ST_ALIQ') or (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_FCP_ST_ALIQ') then
+            begin
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ST_ALIQ.AsCurrency := 0;
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_FCP_ST_ALIQ.AsCurrency := 0;
+            end;
+
+            if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_VALOR_DESPESAS') then
+            begin
+              DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_DESPESAS.AsCurrency +
+                                                                                           DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].Value;
+            end;
+          end;
+          // Se tipo do produto for igual V = VEICULO
+          if (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].FieldName = 'NFI_TIPO_PRODUTO')
+           and (DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldList.Fields[i].Value = 'V') then
+          begin
+            vAberturaVeiculo.pInteger01 := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
+            vAberturaVeiculo.pInteger02 := DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.FieldByName('NFI_SEQUENCIA').AsInteger;
+            UClassNotaFiscalEmitida.IncluirCadastroItemVeiculo(vAberturaVeiculo);
+          end;
+          Break;
+        end;
+      end;
+    end;
+    // Carregar Tributação do produto
+    objProduto := UClassProduto.RetornarDadosProduto(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger);
+    try
+      UClassNotaFiscalEmitida.CarregarTributacao('I', objProduto);
+    finally
+      FreeAndNil(objProduto);
+    end;
+    DMNotaFiscalEmitida.fdqryIMPORTAR_NF_ITENS.Next;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM.Post;
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEM_VEIC.Post;
+  end;
+end;
+
+procedure TratarNFeDenegada();
+begin
+  if ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_COD_RETORNO.AsInteger = 302) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString <> 'N')) then
+  begin
+    MessageDlg('NF-e DENEGADA. Cancelando movimentação dos produtos.', mtWarning, [mbOK], 0);
+    // Atualiza Status
+    UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal('N');
+    // Gravar NFE
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFE.Post;
+    // Comitar e fechar Transação
+    if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+      DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.CommitRetaining;
+    // Se natureza operação da Nota permitir Movimentar Estoque
+    if (UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopMovimentaEstoque = 'S') then
+      UClassNotaFiscalEmitida.MovimentarEstoque('C');
+  end;
+end;
+
+procedure AbrirQueryIdentificacaoConsumidor(pNumero, pSerie: Integer);
+begin
+  DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDOR.Close;
+  DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDOR.ParamByName('orc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDOR.ParamByName('orc_nota').AsInteger := pNumero;
+  DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDOR.ParamByName('orc_serie').AsInteger := pSerie;
+  DMNotaFiscalEmitida.fdqryLISTA_DADOS_CONSUMIDOR.Open;
+end;
+
+procedure AlterarSelecaoNotasFiscais(pValor: string);
+var
+  registro: TBookmark;
+  ParametroAbertura: TParametro;
+begin
+  if not(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Active) then
+    Exit;
+  registro := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.GetBookmark;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.DisableControls;
+  try
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.First;
+    while not(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Eof) do
+    begin
+      if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_SELECIONADO.AsString <> pValor) then
+      begin
+        DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Edit;
+        DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_SELECIONADO.AsString := pValor;
+      end;
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Next;
+    end;
+  finally
+    if (registro <> nil) and (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.RecordCount > 0) then
+    begin
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.GotoBookmark(registro);
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.FreeBookmark(registro);
+    end;
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.EnableControls;
+  end;
+end;
+
+procedure DesmarcarTodosNotasFiscais();
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' update TB_NOTA_FISCAL                  ');
+    Query.SQL.Add(' set NF_SELECIONADO = ''N''               ');
+    Query.SQL.Add(' where (NF_EMPRESA = :NF_EMPRESA) and   ');
+    Query.SQL.Add('       ((NF_SELECIONADO = ''S'') or (NF_SELECIONADO IS NULL)) ');
+
+    Query.ParamByName('NF_EMPRESA').AsInteger  := TGlobal.GetInstance.EmpId;
+    Query.ExecSQL;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure EnviarEmailNfeSelecionadas(pDestinatario: String);
+var
+  AberturaNF: TParametro;
+  vMensagemErro: string;
+  vQtdeNotasEnviadas: Integer;
+  vRegistro: Integer;
+  vDestinatario: string;
+begin
+  vQtdeNotasEnviadas := 0;
+  vRegistro := 0;
+
+  // Verificar se Conponente esta Configurado
+  UClassNotaFiscalEmitida.ConfigurarComponenteNFE;
+  vMensagemErro := EmptyStr;
+  vRegistro := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_ID.AsInteger;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.DisableControls;
+  // Preencher NF-e
+  try
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.First;
+    while not(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Eof) do
+    begin
+      // Se Destinatario veio por parametro manda pra ele, se não mando pro do cadastro do Cliente/Fornecedor
+      if (pDestinatario <> EmptyStr) then
+        vDestinatario := pDestinatario
+      else
+        vDestinatario := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_EMAIL_DEST.AsString;
+
+      // se  não estiver selecionada ou não foi transmitida ou não possui destinatário não ENVIA EMAIL
+      if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_SELECIONADO.AsString <> 'S')
+       or (vDestinatario = EmptyStr)
+       or (
+           (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_STATUS.AsString <> 'T') and
+           (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_STATUS.AsString <> 'E') and
+           (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_STATUS.AsString <> 'C')
+          )
+      then
+      begin
+        DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Next;
+        Continue;
+      end;
+      // Abrir Query TB_NOTA_FISCAL
+      AberturaNF.pInteger01 := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_ID.AsInteger;
+      UClassNotaFiscalEmitida.IniciarCadastro('NFE', AberturaNF);
+      try
+        // Enviar Email
+        UClassNotaFiscalEmitida.EnviarEmailNFe(vDestinatario);
+        vQtdeNotasEnviadas := vQtdeNotasEnviadas + 1;
+      except
+        on E : Exception do
+        begin
+          if (vMensagemErro = EmptyStr) then
+            vMensagemErro := 'Notas Fiscais não enviadas: ' + sLineBreak;
+          vMensagemErro := vMensagemErro + 'Nota: ' + DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_NUMERO.AsString + ' - ' + E.Message + sLineBreak;
+        end;
+      end;
+      // Fechar Query TB_NOTA_FISCAL
+      UClassNotaFiscalEmitida.FinalizarCadastro('CON', 'NFE');
+
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Next;
+    end;
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Refresh;
+    if (vMensagemErro <> EmptyStr) then
+      MessageDlg(vMensagemErro, mtWarning, [mbOk], 0);
+
+    MessageDlg('Notas Enviadas: ' + ifthen((vQtdeNotasEnviadas > 0), IntToStr(vQtdeNotasEnviadas), 'Nenhuma'), mtInformation, [mbOk], 0);
+  finally
+    if (vRegistro > 0) then
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Locate('NF_ID', vRegistro);
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.EnableControls;
+  end;
+end;
+
+procedure ImprimirNfeSelecionadas();
+var
+  AberturaNF: TParametro;
+  vMensagemErro: string;
+  vRegistro, vQtdeSel: Integer;
+  vDestinatario: string;
+begin
+  vRegistro := 0;
+  vQtdeSel := 0;
+
+  // Verificar se Conponente esta Configurado
+  UClassNotaFiscalEmitida.ConfigurarComponenteNFE;
+  vMensagemErro := EmptyStr;
+  vRegistro := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_ID.AsInteger;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.DisableControls;
+  // Preencher NF-e
+  try
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.First;
+    while not(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Eof) do
+    begin
+
+      if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_SELECIONADO.AsString = 'S') then
+      begin
+        vQtdeSel := vQtdeSel + 1;
+        if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNFE_CAMINHO_XML.AsString = EmptyStr) then
+          vMensagemErro := 'NF-e: ' + DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_NUMERO.AsString + ' não possui XML para Impressão';
+
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.Cancelada := (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_STATUS.AsString = 'C');
+
+
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.ExibeCampoFatura := ((DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNOP_GERA_FINANCEIRO.AsString = 'S')
+                                                                 and (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_FINALIDADE.AsInteger = 1));
+
+        try
+           DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.LoadFromFile(Trim(TGlobal.GetInstance.EmpnCaminhoLOG + DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNFE_CAMINHO_XML.AsString));
+        except
+          on E: Exception do
+          begin
+            vMensagemErro := 'NF-e: ' + DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_NUMERO.AsString + ' erro: ' + E.Message;
+          end;
+        end;
+      end;
+
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Next;
+    end;
+
+    if (vQtdeSel = 0) then
+      vMensagemErro := 'Nenhuma Nota Fiscal foi selecionado para imprimir - VERIFIQUE!';
+
+
+    if (vMensagemErro <> EmptyStr) then
+      MessageDlg(vMensagemErro, mtWarning, [mbOk], 0);
+
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Imprimir;
+  finally
+    if (vRegistro > 0) then
+      DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Locate('NF_ID', vRegistro);
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.EnableControls;
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear;
+  end;
+
+end;
+
+
+end.
+
+

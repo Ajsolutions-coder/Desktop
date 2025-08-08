@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.4.6" DotMatrixReport="False" IniFile="E:\UpRepository\CodigoUp\UpDistribuidora\Bin\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="procedure OkOnKeyUp(Sender: TfrxComponent; var Key: Word; Shift: Integer);&#13;&#10;begin&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;  &#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+  </Datasets>
+  <Variables>
+    <item Name="RazaoSocial"/>
+    <item Name="NomeFantasia"/>
+    <item Name="CNPJ"/>
+    <item Name="IE"/>
+    <item Name="Endereco"/>
+    <item Name="Numero"/>
+    <item Name="Bairro"/>
+    <item Name="CEP"/>
+    <item Name="Cidade"/>
+    <item Name="Uf"/>
+    <item Name="Telefone"/>
+    <item Name="Fax"/>
+    <item Name="EMail"/>
+    <item Name="CodigoEmpresa"/>
+    <item Name="ID"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="select &#13;&#10;    tb_movimento_conta.*,&#13;&#10;    tb_usuario.usu_nome,&#13;&#10;    tb_conta.cnt_descricao,&#13;&#10;    tb_conta.cnt_tipo,&#13;&#10;    tb_plano_conta.plc_codigo,&#13;&#10;    tb_plano_conta.plc_descricao&#13;&#10;from tb_movimento_conta&#13;&#10;   left outer join tb_plano_conta on (tb_movimento_conta.mov_plano_contas = tb_plano_conta.plc_id)&#13;&#10;   left outer join tb_usuario on (tb_movimento_conta.mov_usuario = tb_usuario.usu_id)&#13;&#10;   left outer join tb_conta tb_conta on (tb_movimento_conta.mov_conta = tb_conta.cnt_id)&#13;&#10;where&#13;&#10;   (&#13;&#10;      (tb_movimento_conta.mov_empresa = :mov_empresa)&#13;&#10;      and&#13;&#10;      (tb_movimento_conta.mov_id = :id)&#13;&#10;   )                                           " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" PropData="05704C65667402640470546F70025C0A506172616D65746572730101064D204E616D653D226D6F765F656D7072657361222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B436F6469676F456D7072657361262336323B2200010639204E616D653D226964222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B4944262336323B220000"/>
+  </TfrxDataPage>
+  <TfrxReportPage Name="Page1" PaperWidth="80" PaperHeight="297" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="0" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="26,67718" Left="0" Top="18,89765" Width="302,3624">
+      <TfrxMemoView Name="Memo6" Left="1" Top="1" Width="301,22807795" Height="26,45671" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="8421504" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[FDQuery1.&#34;MOV_ORIGEM&#34;]"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="120,94496" Left="0" Top="102,04731" Width="302,3624" ColumnWidth="0" ColumnGap="0" DataSet="FDQuery1" DataSetName="FDQuery1" RowCount="0">
+      <TfrxMemoView Name="FDQuery1PES_ID" Left="4,77953" Top="97,25201" Width="41,57483" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Valor:"/>
+      <TfrxMemoView Name="FDQuery1PES_RSOCIAL_NOME" Left="72,81107" Top="72,45671" Width="173,85838" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;MOV_DT_LANCAMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo1" Left="3,77953" Top="73,01577" Width="41,57483" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Data:"/>
+      <TfrxMemoView Name="Memo2" Left="71,81107" Top="97,47248" Width="173,85838" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-16" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;MOV_VALOR&#34;]"/>
+      <TfrxMemoView Name="Memo3" Left="72,81107" Top="49" Width="173,85838" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;USU_NOME&#34;]"/>
+      <TfrxMemoView Name="Memo4" Left="3,77953" Top="48,77953" Width="56,69295" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Usuário:"/>
+      <TfrxMemoView Name="Memo5" Left="72,81107" Top="24" Width="173,85838" Height="18,89765" DataField="MOV_CONTA" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;MOV_CONTA&#34;]"/>
+      <TfrxMemoView Name="Memo7" Left="3,77953" Top="23,77953" Width="56,69295" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Conta:"/>
+      <TfrxMemoView Name="Memo8" Left="72,81107" Top="1,44094" Width="173,85838" Height="18,89765" DataField="MOV_ID" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[FDQuery1.&#34;MOV_ID&#34;]"/>
+      <TfrxMemoView Name="Memo9" Left="3,77953" Top="1,22047" Width="56,69295" Height="18,89765" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Mov.:"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

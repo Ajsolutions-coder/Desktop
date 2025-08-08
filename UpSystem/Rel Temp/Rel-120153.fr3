@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="2022.1.3" DotMatrixReport="False" IniFile="C:\Asoftcon1\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="procedure OkOnKeyUp(Sender: TfrxComponent; var Key: Word; Shift: Integer);&#13;&#10;begin&#13;&#10;                                                   &#13;&#10;end;&#13;&#10;&#13;&#10;procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;FDQuery1.Close;&#13;&#10;FDQuery1.ParamByName('I').value := DateEdit1.Date;&#13;&#10;FDQuery1.ParamByName('F').value := DateEdit2.Date;&#13;&#10;//Memo24.Text := DateToStr(DateEdit1.Date);&#13;&#10;//Memo26.Text := DateToStr(DateEdit2.Date);    &#13;&#10;FDQuery1.open;&#13;&#10;&#13;&#10;FDQuery2.Close;&#13;&#10;FDQuery2.ParamByName('I').value := DateEdit1.Date;&#13;&#10;FDQuery2.ParamByName('F').value := DateEdit2.Date;&#13;&#10;FDQuery2.open;&#13;&#10;&#13;&#10;FDQuery3.Close;&#13;&#10;FDQuery3.ParamByName('I').value := DateEdit1.Date;&#13;&#10;FDQuery3.ParamByName('F').value := DateEdit2.Date;&#13;&#10;FDQuery3.open;    &#13;&#10;  &#13;&#10;end;&#13;&#10;&#13;&#10;procedure DialogPage1OnShow(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10; DateEdit1.Date := now;&#13;&#10; DateEdit2.Date := now;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;  &#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+    <item DataSet="FDQuery2" DataSetName="FDQuery2"/>
+    <item DataSet="FDQuery3" DataSetName="FDQuery3"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'DISTRIBUIDORA DE BEBIDAS MONTEIRO LTDA'"/>
+    <item Name="NomeFantasia" Value="'DISTRIBUIDORA DE BEBIDAS MONTEIRO'"/>
+    <item Name="CNPJ" Value="'26.469.686/0001-58'"/>
+    <item Name="IE" Value="'106755986'"/>
+    <item Name="Endereco" Value="'R 20'"/>
+    <item Name="Numero" Value="'231'"/>
+    <item Name="Bairro" Value="'MUNIZ FALCAO'"/>
+    <item Name="CEP" Value="'76380-481'"/>
+    <item Name="Cidade" Value="'GOIANESIA'"/>
+    <item Name="Uf" Value="'GO'"/>
+    <item Name="Telefone" Value="'6233534986'"/>
+    <item Name="Celular" Value="'62981396199'"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'MIRANDO@MIRANDO.COM.BR'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'1'"/>
+    <item Name="NomeUsuarioLogado" Value="'ASOFTCON'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'0'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" HGuides.Text="" VGuides.Text="" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="RIT_ESPECIE_MOEDA=RIT_ESPECIE_MOEDA&#13;&#10;ESP_DESCRICAO=ESP_DESCRICAO&#13;&#10;RIT_VALOR=RIT_VALOR" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="SELECT&#13;&#10;&#13;&#10;    COALESCE(RI.RIT_ESPECIE_MOEDA, 0) AS RIT_ESPECIE_MOEDA,&#13;&#10;    IIF(RI.rit_origem_movimento = 'BOLETO', 'BOLETO',  EM.ESP_DESCRICAO) AS ESP_DESCRICAO,&#13;&#10;    RI.RIT_VALOR&#13;&#10;FROM &#13;&#10;  TB_RECEBIMENTO_ITEM RI&#13;&#10;LEFT OUTER JOIN &#13;&#10;  TB_RECEBIMENTO RE ON re.rec_empresa = ri.rit_empresa and RE.REC_ID = RI.RIT_RECEBIMENTO&#13;&#10;LEFT OUTER JOIN &#13;&#10;  TB_ESPECIE_MOEDA EM ON EM.ESP_ID = RI.RIT_ESPECIE_MOEDA&#13;&#10;LEFT OUTER JOIN &#13;&#10;  TB_PESSOA P ON P.PES_ID = RE.REC_PESSOA&#13;&#10;LEFT OUTER JOIN &#13;&#10;  TB_PLANO_CONTA PC ON pc.plc_empresa = re.rec_empresa and PC.PLC_ID = RE.REC_PLANO_CONTAS&#13;&#10;WHERE&#13;&#10;  ri.rit_empresa = :empresa and&#13;&#10;  RI.RIT_DT_ACAO BETWEEN :I AND :F&#13;&#10;AND RI.RIT_ACAO = 'RC'&#13;&#10;AND re.rec_status &#60;&#62; 'CN'    &#13;&#10;&#13;&#10;order by 1                               &#13;&#10;&#13;&#10;                                           " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="100" Top="92">
+      <Parameters>
+        <item Name="empresa" DataType="ftInteger" Expression="&#60;CodigoEmpresa&#62;"/>
+        <item Name="I" DataType="ftDate"/>
+        <item Name="F" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+    <TfrxFDQuery Name="FDQuery2" UserName="FDQuery2" CloseDataSource="True" FieldAliases.Text="PIT_ESPECIE_MOEDA=PIT_ESPECIE_MOEDA&#13;&#10;ESP_DESCRICAO=ESP_DESCRICAO&#13;&#10;PIT_VALOR=PIT_VALOR" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="SELECT&#13;&#10;&#13;&#10;    PI.PIT_ESPECIE_MOEDA,&#13;&#10;    EM.ESP_DESCRICAO,&#13;&#10;    PI.PIT_VALOR&#13;&#10;FROM&#13;&#10;    TB_PAGAMENTO_ITEM PI&#13;&#10;INNER JOIN&#13;&#10;    TB_PAGAMENTO PG ON pg.pag_empresa = pi.pit_empresa and PG.PAG_ID = PI.PIT_PAGAMENTO&#13;&#10;LEFT OUTER JOIN&#13;&#10;    TB_ESPECIE_MOEDA EM ON EM.ESP_ID = PI.PIT_ESPECIE_MOEDA&#13;&#10;INNER JOIN&#13;&#10;    TB_PESSOA P ON P.PES_ID = PG.PAG_PESSOA&#13;&#10;LEFT OUTER JOIN&#13;&#10;    TB_PLANO_CONTA PC ON pc.plc_empresa = pg.pag_empresa and PC.PLC_ID = PG.PAG_PLANO_CONTAS&#13;&#10;WHERE&#13;&#10;    pi.pit_empresa = :empresa and&#13;&#10;    PG.PAG_STATUS = 'BX' AND PI.PIT_DT_ACAO BETWEEN :I AND :F&#13;&#10;    AND PI.PIT_ACAO = 'PG'&#13;&#10;&#13;&#10;ORDER BY 1           &#13;&#10;&#13;&#10;  " MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="204" Top="100">
+      <Parameters>
+        <item Name="empresa" DataType="ftInteger" Expression="&#60;CodigoEmpresa&#62;"/>
+        <item Name="I" DataType="ftDate"/>
+        <item Name="F" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+    <TfrxFDQuery Name="FDQuery3" UserName="FDQuery3" CloseDataSource="True" FieldAliases.Text="DIFERENCA=DIFERENCA" BCDToCurrency="False" DataSetOptions="0" IgnoreDupParams="False" SQL.Text="SELECT&#13;&#10;SUM(A.RECEBIMENTO) as DIFERENCA&#13;&#10;FROM&#13;&#10;(SELECT&#13;&#10;&#13;&#10;   SUM(RI.RIT_VALOR) as RECEBIMENTO&#13;&#10;&#13;&#10;&#13;&#10;FROM &#13;&#10;  TB_RECEBIMENTO_ITEM RI&#13;&#10;LEFT OUTER JOIN &#13;&#10;  TB_RECEBIMENTO RE ON re.rec_empresa = ri.rit_empresa and RE.REC_ID = RI.RIT_RECEBIMENTO&#13;&#10;LEFT OUTER JOIN &#13;&#10;  TB_ESPECIE_MOEDA EM ON EM.ESP_ID = RI.RIT_ESPECIE_MOEDA&#13;&#10;LEFT OUTER JOIN &#13;&#10;  TB_PESSOA P ON P.PES_ID = RE.REC_PESSOA&#13;&#10;LEFT OUTER JOIN &#13;&#10;  TB_PLANO_CONTA PC ON pc.plc_empresa = re.rec_empresa and PC.PLC_ID = RE.REC_PLANO_CONTAS&#13;&#10;WHERE&#13;&#10;  ri.rit_empresa = :empresa and&#13;&#10;  RI.RIT_DT_ACAO BETWEEN :I AND :F&#13;&#10;AND RI.RIT_ACAO = 'RC'&#13;&#10;&#13;&#10;UNION ALL&#13;&#10;&#13;&#10;SELECT&#13;&#10;     SUM(PI.PIT_VALOR) *-1 AS PAGAMENTO&#13;&#10;FROM&#13;&#10;    TB_PAGAMENTO_ITEM PI&#13;&#10;INNER JOIN&#13;&#10;    TB_PAGAMENTO PG ON pg.pag_empresa = pi.pit_empresa and PG.PAG_ID = PI.PIT_PAGAMENTO&#13;&#10;LEFT OUTER JOIN&#13;&#10;    TB_ESPECIE_MOEDA EM ON EM.ESP_ID = PI.PIT_ESPECIE_MOEDA&#13;&#10;INNER JOIN&#13;&#10;    TB_PESSOA P ON P.PES_ID = PG.PAG_PESSOA&#13;&#10;LEFT OUTER JOIN&#13;&#10;    TB_PLANO_CONTA PC ON pc.plc_empresa = pg.pag_empresa and PC.PLC_ID = PG.PAG_PLANO_CONTAS&#13;&#10;WHERE&#13;&#10;    pi.pit_empresa = :empresa and&#13;&#10;    PG.PAG_STATUS = 'BX' AND PI.PIT_DT_ACAO BETWEEN :I AND :F&#13;&#10;    AND PI.PIT_ACAO = 'PG'&#13;&#10;) A&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;  " MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="344" Top="88">
+      <Parameters>
+        <item Name="empresa" DataType="ftInteger" Expression="&#60;CodigoEmpresa&#62;"/>
+        <item Name="I" DataType="ftDate"/>
+        <item Name="F" DataType="ftDate"/>
+        <item Name="empresa" DataType="ftInteger" Expression="&#60;CodigoEmpresa&#62;"/>
+        <item Name="I" DataType="ftDate"/>
+        <item Name="F" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+  </TfrxDataPage>
+  <TfrxDialogPage Name="DialogPage1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Tahoma" Font.Style="0" HGuides.Text="" VGuides.Text="" DoubleBuffered="False" Height="242" ClientHeight="203" Left="488" Top="258" Width="395" Scaled="True" ClientWidth="379" OnShow="DialogPage1OnShow">
+    <TfrxImageControl Name="Image1" Left="0" Top="0" Width="416" Height="244" ShowHint="True"/>
+    <TfrxLabelControl Name="Label1" Left="0" Top="4" Width="341" Height="33" Font.Charset="1" Font.Color="0" Font.Height="-27" Font.Name="Tahoma" Font.Style="3" ParentFont="False" ShowHint="True" Alignment="taCenter" Caption="Extrato de Recebimentos" Color="-16777201" OnClick="Label1OnClick"/>
+    <TfrxBevelControl Name="Bevel1" Left="4" Top="64" Width="376" Height="4" ShowHint="True"/>
+    <TfrxLabelControl Name="Label5" Left="8" Top="76" Width="63" Height="13" ShowHint="True" Caption="Cliente Inicial" Color="-16777201"/>
+    <TfrxLabelControl Name="Label6" Left="12" Top="104" Width="58" Height="13" ShowHint="True" Caption="Cliente Final" Color="-16777201"/>
+    <TfrxButtonControl Name="Ok" Left="264" Top="136" Width="75" Height="25" ShowHint="True" Caption="Ok" ModalResult="1" OnClick="OkOnClick" OnKeyUp="OkOnKeyUp"/>
+    <TfrxDateEditControl Name="DateEdit1" Left="76" Top="72" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="44347" Time="0,423498761570954" WeekNumbers="False"/>
+    <TfrxDateEditControl Name="DateEdit2" Left="76" Top="104" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="44347" Time="0,42355172453972" WeekNumbers="False"/>
+  </TfrxDialogPage>
+  <TfrxReportPage Name="Page1" HGuides.Text="" VGuides.Text="" PaperWidth="210" PaperHeight="297" PaperSize="256" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0">
+    <TfrxHeader Name="Header1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="64,25201" Left="0" Top="280" Width="718,1107">
+      <TfrxMemoView Name="Memo47" AllowVectorExport="True" Left="0" Top="0" Width="718,11002386" Height="26,45671" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Fill.BackColor="8421504" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="EXTRATO PAGAMENTOS POR TIPO DE DOCUMENTO"/>
+      <TfrxMemoView Name="Memo24" AllowVectorExport="True" Left="0" Top="26,45671" Width="718,1107" Height="30,23624" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo26" AllowVectorExport="True" Left="0" Top="30,23624" Width="325,03958" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="TIPO DOCUMENTO"/>
+      <TfrxMemoView Name="Memo29" AllowVectorExport="True" Left="555,59091" Top="30,23624" Width="158,74026" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="VALOR PAGO"/>
+    </TfrxHeader>
+    <TfrxGroupFooter Name="GroupFooter3" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="34,01577" Left="0" Top="404" Width="718,1107">
+      <TfrxMemoView Name="Memo30" AllowVectorExport="True" Left="0" Top="3,77953" Width="718,1107" Height="30,23624" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo42" AllowVectorExport="True" Left="541,33853752" Top="7,55906" Width="173,85838" Height="22,67718" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;FDQuery2.&#34;PIT_VALOR&#34;&#62;,MasterData2)]"/>
+      <TfrxMemoView Name="Memo43" AllowVectorExport="True" Left="1,55869752" Top="7,55906" Width="291,02381" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery2.&#34;ESP_DESCRICAO&#34;]"/>
+    </TfrxGroupFooter>
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="79,37013" Left="0" Top="16" Width="718,1107">
+      <TfrxShapeView Name="Shape1" AllowVectorExport="True" Left="0" Top="0" Width="718,11002386" Height="74,83465299" Frame.Typ="0"/>
+      <TfrxMemoView Name="Memo6" AllowVectorExport="True" Left="0" Top="1" Width="718,11002386" Height="30,23624" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="15" Fill.BackColor="8421504" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="EXTRATO RECEBIMENTOS POR TIPO DE DOCUMENTO"/>
+      <TfrxMemoView Name="Memo15" AllowVectorExport="True" Left="0" Top="54,13389" Width="325,03958" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="TIPO DOCUMENTO"/>
+      <TfrxMemoView Name="Memo16" AllowVectorExport="True" Left="551,81138" Top="55,35436" Width="166,29932" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="VALOR RECEBIDO"/>
+      <TfrxMemoView Name="Memo23" AllowVectorExport="True" Left="174,06308" Top="37,01577" Width="192,75603" Height="18,89765" DisplayFormat.FormatStr="dd mmm yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[DateEdit1.date] "/>
+      <TfrxMemoView Name="Memo25" AllowVectorExport="True" Left="2,2047" Top="34,7953" Width="181,41744" Height="18,89765" DisplayFormat.FormatStr="dd mmm yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Período: [DateEdit2.date]   a "/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="7,55906" Left="0" Top="140" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="FDQuery1" DataSetName="FDQuery1" RowCount="0" Stretched="True"/>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="3,77953" Left="0" Top="116" Width="718,1107" AllowSplit="True" Condition="FDQuery1.&#34;RIT_ESPECIE_MOEDA&#34;"/>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="34,01577" Left="0" Top="168" Width="718,1107">
+      <TfrxMemoView Name="Memo18" AllowVectorExport="True" Left="0" Top="0" Width="718,1107" Height="34,01577" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo13" AllowVectorExport="True" Left="541,3389" Top="3,77953" Width="173,85838" Height="26,45671" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;FDQuery1.&#34;RIT_VALOR&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo14" AllowVectorExport="True" Left="1,55906" Top="3,77953" Width="275,90569" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[FDQuery1.&#34;ESP_DESCRICAO&#34;]"/>
+    </TfrxGroupFooter>
+    <TfrxFooter Name="Footer1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="37,7953" Left="0" Top="224" Width="718,1107">
+      <TfrxMemoView Name="Memo21" AllowVectorExport="True" Left="297,02381" Top="7,55906" Width="419,52783" Height="22,67718" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-19" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;FDQuery1.&#34;RIT_VALOR&#34;&#62;,MasterData1,2)]"/>
+      <TfrxMemoView Name="Memo22" AllowVectorExport="True" Left="0" Top="11,33859" Width="253,22851" Height="22,67718" Font.Charset="1" Font.Color="-16777208" Font.Height="-19" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Total Geral Recebimentos:"/>
+    </TfrxFooter>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="22,67718" Left="0" Top="608" Width="718,1107">
+      <TfrxMemoView Name="Memo27" AllowVectorExport="True" Left="944,10297" Top="1,77953" Width="94,48825" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[Page#]"/>
+    </TfrxPageFooter>
+    <TfrxMasterData Name="MasterData2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="0" Left="0" Top="384" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="FDQuery2" DataSetName="FDQuery2" RowCount="0"/>
+    <TfrxFooter Name="Footer2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="26,45671" Left="0" Top="460" Width="718,1107">
+      <TfrxMemoView Name="Memo45" AllowVectorExport="True" Left="297,02381" Top="0" Width="419,52783" Height="22,67718" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-19" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;FDQuery2.&#34;PIT_VALOR&#34;&#62;,MasterData2,2)]"/>
+      <TfrxMemoView Name="Memo46" AllowVectorExport="True" Left="0" Top="0" Width="291,02381" Height="22,67718" Font.Charset="1" Font.Color="-16777208" Font.Height="-19" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="Total Geral PAGAMENTOS:"/>
+    </TfrxFooter>
+    <TfrxGroupHeader Name="GroupHeader2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="0" Left="0" Top="364" Width="718,1107" Condition="FDQuery2.&#34;PIT_ESPECIE_MOEDA&#34;"/>
+    <TfrxHeader Name="Header2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="0" Left="0" Top="508" Width="718,1107"/>
+    <TfrxMasterData Name="MasterData3" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="3,77953" Left="0" Top="528" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="FDQuery3" DataSetName="FDQuery3" RowCount="0"/>
+    <TfrxFooter Name="Footer3" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="37,7953" Left="0" Top="552" Width="718,1107">
+      <TfrxMemoView Name="Memo28" AllowVectorExport="True" Left="0" Top="7,55906" Width="718,1107" Height="30,23624" Font.Charset="1" Font.Color="255" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="15" Fill.BackColor="-16777201" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo48" AllowVectorExport="True" Left="449,76407" Top="11,33859" Width="264,5671" Height="26,45671" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="255" Font.Height="-19" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[FDQuery3.&#34;DIFERENCA&#34;]"/>
+      <TfrxMemoView Name="Memo49" AllowVectorExport="True" Left="0" Top="11,33859" Width="438,42548" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="TOTAL RECEBIMENTOS - PAGAMENTOS:"/>
+    </TfrxFooter>
+  </TfrxReportPage>
+</TfrxReport>

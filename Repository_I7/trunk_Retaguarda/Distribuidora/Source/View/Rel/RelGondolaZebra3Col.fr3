@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="43957,3754053472" ScriptLanguage="PascalScript" ScriptText.Text="procedure BarCode1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if (&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO&#34;&#62; = '') then&#13;&#10;    BarCode1.Visible := False&#13;&#10;  else&#13;&#10;    BarCode1.Visible := True;                               &#13;&#10;end;&#13;&#10;&#13;&#10;procedure BarCode2OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if (&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO2&#34;&#62; = '') then&#13;&#10;    BarCode2.Visible := False&#13;&#10;  else&#13;&#10;    BarCode2.Visible := True;                               &#13;&#10;end;&#13;&#10;&#13;&#10;procedure BarCode3OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if (&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO3&#34;&#62; = '') then&#13;&#10;    BarCode3.Visible := False&#13;&#10;  else&#13;&#10;    BarCode3.Visible := True;                               &#13;&#10;end;&#13;&#10;&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelGondolaZebra3Col" PaperWidth="120" PaperHeight="21" PaperSize="256" LeftMargin="3" RightMargin="2" TopMargin="0" BottomMargin="2" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="79,37007874" Left="0" Top="18,89765" Width="434,64595" OnBeforePrint="MasterData1OnBeforePrint" Columns="3" ColumnWidth="132,283464566929" ColumnGap="13,2283464566929" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" RowCount="0">
+      <TfrxBarCodeView Name="BarCode1" Left="27,33859" Top="27,91342" Width="103" Height="41,57480559" OnBeforePrint="BarCode1OnBeforePrint" BarType="bcCodeEAN13" DataField="PRD_COD_BARRAS" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Expression="&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_COD_BARRAS&#34;&#62;" Rotation="0" Text="7891035210006" WideBarRatio="1" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0"/>
+      <TfrxMemoView Name="frxDBdtsGONDOLA_ZEBRAPRD_CODIGO" Left="21,33859" Top="2,33859" Width="117,16535433" Height="22,67718" DataField="PRD_DESCRICAO" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxBarCodeView Name="BarCode2" Left="161" Top="27,91342" Width="103" Height="41,57480559" OnBeforePrint="BarCode2OnBeforePrint" BarType="bcCodeEAN13" DataField="PRD_COD_BARRAS2" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Expression="&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_COD_BARRAS2&#34;&#62;" Rotation="0" Text="7891035210006" WideBarRatio="1" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0"/>
+      <TfrxMemoView Name="Memo1" Left="155" Top="2,33859" Width="120,94488433" Height="22,67718" DataField="PRD_DESCRICAO2" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO2&#34;]"/>
+      <TfrxBarCodeView Name="BarCode3" Left="294" Top="27,91342" Width="103" Height="41,57480559" OnBeforePrint="BarCode3OnBeforePrint" BarType="bcCodeEAN13" DataField="PRD_COD_BARRAS3" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Expression="&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_COD_BARRAS3&#34;&#62;" Rotation="0" Text="7891035210006" WideBarRatio="1" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0"/>
+      <TfrxMemoView Name="Memo2" Left="288" Top="2,33859" Width="120,94488433" Height="22,67718" DataField="PRD_DESCRICAO3" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO3&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

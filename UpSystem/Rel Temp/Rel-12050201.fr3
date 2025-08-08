@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="6.5" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="43228,9600066204" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure Button1OnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  qryRel.Close;              &#13;&#10;  qryRel.ParamByName('datainicial').value := edtDtInicial.date;&#13;&#10;  qryRel.ParamByName('datafinal').value := edtDtFinal.date;&#13;&#10;  qryRel.Open;&#13;&#10;&#13;&#10;  qryItem.Close;              &#13;&#10;  qryItem.ParamByName('datainicial').value := edtDtInicial.date;&#13;&#10;  qryItem.ParamByName('datafinal').value := edtDtFinal.date;&#13;&#10;  qryItem.Open;      &#13;&#10;end;&#13;&#10;&#13;&#10;procedure DialogPage2OnShow(Sender: TfrxComponent);&#13;&#10;var ano, mes, dia:word;                                                       &#13;&#10;begin&#13;&#10;DecodeDate(date, ano, mes, dia);&#13;&#10;&#13;&#10;if mes &#62; 1 then                                  &#13;&#10;begin          &#13;&#10;edtDtInicial.date := EncodeDate(ano, mes-1, 1) ;  &#13;&#10;edtDtFinal.date := EncodeDate(ano, mes-1, DaysInMonth(ano, mes-1));    &#13;&#10;end        &#13;&#10;else&#13;&#10;begin                  &#13;&#10;edtDtInicial.date := EncodeDate(ano - 1, 12, 1);  &#13;&#10;edtDtFinal.date := EncodeDate(ano - 1, 12, 31);&#13;&#10;end;                          &#13;&#10;end;&#13;&#10;&#13;&#10;procedure memoZebraOnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;  memoZebra.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;  memoZebra.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;procedure memoZebra1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;  memoZebra1.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;  memoZebra1.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="qryRel" DataSetName="qryRel"/>
+    <item DataSet="qryItem" DataSetName="qryItem"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Dados Empresa"/>
+    <item Name="RazaoSocial" Value="'RELATRIOS GO UP SISTEMAS'"/>
+    <item Name="NomeFantasia" Value="'RELATRIOS GO UP SISTEMAS'"/>
+    <item Name="CNPJ" Value="'00.429.046/0001-20'"/>
+    <item Name="IE" Value="'4399184870013'"/>
+    <item Name="Endereco" Value="'AV MARIA DE LOURDES ESTEVES'"/>
+    <item Name="Numero" Value="'1220'"/>
+    <item Name="Bairro" Value="'UNIÃO'"/>
+    <item Name="CEP" Value="'36888-045'"/>
+    <item Name="Cidade" Value="'MURIAE'"/>
+    <item Name="Uf" Value="'MG'"/>
+    <item Name="Telefone" Value="'3237224070'"/>
+    <item Name="Fax" Value="''"/>
+    <item Name="Email" Value="'YLAGAM@YLAGAM.COM.BR'"/>
+    <item Name="CodigoEmpresa" Value="'1'"/>
+    <item Name=" Dados Registro"/>
+    <item Name="ID" Value="0"/>
+    <item Name="ID2" Value="0"/>
+    <item Name="VARIOSID" Value="0"/>
+    <item Name=" Dados Usuario"/>
+    <item Name="IdUsuarioLogado" Value="'1'"/>
+    <item Name="NomeUsuarioLogado" Value="'MIQUEIAS'"/>
+    <item Name="IdVendedorUsuarioLogado" Value="'0'"/>
+    <item Name="TelaOrigem" Value="GeradorRelatorios"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="qryRel" UserName="qryRel" CloseDataSource="True" FieldAliases.Text="NFI_PRODUTO=NFI_PRODUTO&#13;&#10;PRD_DESCRICAO=PRD_DESCRICAO&#13;&#10;NFI_QUANTIDADE=NFI_QUANTIDADE&#13;&#10;QTD_CAIXAS=QTD_CAIXAS&#13;&#10;PRD_PESO_BRUTO=PRD_PESO_BRUTO&#13;&#10;NFI_VALOR_TOTAL=NFI_VALOR_TOTAL&#13;&#10;NF_DEST_NOME=NF_DEST_NOME&#13;&#10;NF_PESSOA=NF_PESSOA&#13;&#10;NF_NUMERO=NF_NUMERO&#13;&#10;PES_FANTASIA_APELIDO=PES_FANTASIA_APELIDO&#13;&#10;NF_NUMERO_1=NF_NUMERO_1&#13;&#10;NF_DT_EMISSAO=NF_DT_EMISSAO&#13;&#10;PRD_CODIGO=PRD_CODIGO&#13;&#10;NFI_VALOR_UNITARIO=NFI_VALOR_UNITARIO" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="select&#13;&#10;    ni.nfi_produto,&#13;&#10;    p.prd_descricao,&#13;&#10;    sum(ni.nfi_quantidade) as nfi_quantidade,&#13;&#10;    case when p.prd_volume &#62; 0 then sum(ni.nfi_quantidade) / cast(coalesce(p.prd_volume, 0)as integer)&#13;&#10;    else&#13;&#10;    1&#13;&#10;    end as qtd_caixas,&#13;&#10;    sum(p.prd_peso_bruto) as prd_peso_bruto,&#13;&#10;    sum(ni.nfi_valor_total) as nfi_valor_total,&#13;&#10;    n.nf_dest_nome,&#13;&#10;    n.nf_pessoa,&#13;&#10;    n.nf_numero,&#13;&#10;    cli.pes_fantasia_apelido,&#13;&#10;    n.nf_numero,&#13;&#10;    n.nf_dt_emissao,&#13;&#10;    p.prd_codigo,&#13;&#10;    ni.nfi_valor_unitario&#13;&#10;from&#13;&#10;    tb_nota_fiscal n&#13;&#10;inner join&#13;&#10;    tb_nota_fiscal_item ni on (ni.nfi_nota_fiscal = n.nf_id)&#13;&#10;inner join&#13;&#10;    tb_produto p on (p.prd_id = ni.nfi_produto)&#13;&#10;inner join&#13;&#10;    tb_pessoa cli on cli.pes_id = n.nf_pessoa&#13;&#10;inner join&#13;&#10;    tb_natureza_operacao nop on (nop.nop_id = n.nf_natureza_operacao)&#13;&#10;where&#13;&#10;    n.nf_entrada_saida = 'E' and&#13;&#10;    n.nf_status in('T', 'N') and&#13;&#10;    n.nf_finalidade = 4 and&#13;&#10;    n.nf_dt_emissao between :datainicial and :datafinal&#13;&#10;&#13;&#10;group by&#13;&#10;    1,2,7,8,9,p.prd_volume, cli.pes_fantasia_apelido, n.nf_numero, n.nf_dt_emissao, p.prd_codigo, ni.nfi_valor_unitario&#13;&#10;order by&#13;&#10;    9,12,8,2" SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="273" Top="152">
+      <Parameters>
+        <item Name="datainicial" DataType="ftDate"/>
+        <item Name="datafinal" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+    <TfrxFDQuery Name="qryItem" UserName="qryItem" CloseDataSource="True" FieldAliases.Text="NFI_PRODUTO=NFI_PRODUTO&#13;&#10;PRD_DESCRICAO=PRD_DESCRICAO&#13;&#10;NFI_QUANTIDADE=NFI_QUANTIDADE&#13;&#10;NFI_VALOR_TOTAL=NFI_VALOR_TOTAL&#13;&#10;PRD_CODIGO=PRD_CODIGO" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="select&#13;&#10;    ni.nfi_produto,&#13;&#10;    p.prd_descricao,&#13;&#10;    sum(ni.nfi_quantidade) as nfi_quantidade,&#13;&#10;    sum(ni.nfi_valor_total) as nfi_valor_total,&#13;&#10;    p.prd_codigo&#13;&#10;from&#13;&#10;    tb_nota_fiscal n&#13;&#10;inner join&#13;&#10;    tb_nota_fiscal_item ni on (ni.nfi_nota_fiscal = n.nf_id)&#13;&#10;inner join&#13;&#10;    tb_produto p on (p.prd_id = ni.nfi_produto)&#13;&#10;inner join&#13;&#10;    tb_pessoa cli on cli.pes_id = n.nf_pessoa&#13;&#10;inner join&#13;&#10;    tb_natureza_operacao nop on (nop.nop_id = n.nf_natureza_operacao)&#13;&#10;where&#13;&#10;    n.nf_entrada_saida = 'E' and&#13;&#10;    n.nf_status in('T', 'N') and&#13;&#10;    n.nf_finalidade = 4 and&#13;&#10;    n.nf_dt_emissao between :datainicial and :datafinal&#13;&#10;&#13;&#10;group by&#13;&#10;    1,2,5&#13;&#10;order by&#13;&#10;    2,5,1                                " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" MacroCreate="True" MacroExpand="True" ReadOnly="False" Left="104" Top="148">
+      <Parameters>
+        <item Name="datainicial" DataType="ftDate"/>
+        <item Name="datafinal" DataType="ftDate"/>
+      </Parameters>
+    </TfrxFDQuery>
+  </TfrxDataPage>
+  <TfrxDialogPage Name="DialogPage2" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" DoubleBuffered="False" Height="224" ClientHeight="185" Left="522" Top="322" Width="347" Scaled="True" ClientWidth="331" OnShow="DialogPage2OnShow">
+    <TfrxBevelControl Name="Bevel1" Left="0" Top="0" Width="338" Height="186" ShowHint="True"/>
+    <TfrxLabelControl Name="Label6" Left="28" Top="80" Width="61" Height="15" Font.Charset="1" Font.Color="-16777208" Font.Height="-12" Font.Name="Arial" Font.Style="0" ParentFont="False" ShowHint="True" Caption="Data Inicial" Color="-16777201"/>
+    <TfrxDateEditControl Name="edtDtInicial" Left="96" Top="76" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="44433" Time="0,908772835646232" WeekNumbers="False"/>
+    <TfrxLabelControl Name="Label3" Left="32" Top="106" Width="56" Height="15" Font.Charset="1" Font.Color="-16777208" Font.Height="-12" Font.Name="Arial" Font.Style="0" ParentFont="False" ShowHint="True" Caption="Data Final" Color="-16777201"/>
+    <TfrxDateEditControl Name="edtDtFinal" Left="96" Top="102" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="44433" Time="0,908772835646232" WeekNumbers="False" OnClick="edtDtFinalOnClick"/>
+    <TfrxButtonControl Name="Button1" Left="252" Top="156" Width="75" Height="25" ShowHint="True" Caption="Filtrar" ModalResult="1" OnClick="Button1OnClick"/>
+    <TfrxLabelControl Name="Label5" Left="4" Top="4" Width="294" Height="29" Font.Charset="1" Font.Color="-16777208" Font.Height="-24" Font.Name="Tahoma" Font.Style="1" ParentFont="False" ShowHint="True" Alignment="taCenter" Caption="Devolução Itens Período" Color="-16777201"/>
+    <TfrxBevelControl Name="Bevel2" Left="4" Top="36" Width="326" Height="6" ShowHint="True"/>
+  </TfrxDialogPage>
+  <TfrxReportPage Name="Page1" PaperWidth="200" PaperHeight="295" PaperSize="256" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="0" MirrorMode="0" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="18,89765" Left="0" Top="272,12616" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="qryRel" DataSetName="qryRel" RowCount="0">
+      <TfrxMemoView Name="memoZebra" Align="baClient" AllowVectorExport="True" Left="0" Top="0" Width="718,1107" Height="18,89765" OnBeforePrint="memoZebraOnBeforePrint" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo16" AllowVectorExport="True" Left="0" Top="0,37795276" Width="83,14962339" Height="15,11812" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;PRD_CODIGO&#34;]"/>
+      <TfrxMemoView Name="Memo11" AllowVectorExport="True" Left="87,47248" Top="0,37795276" Width="362,83484339" Height="15,11812" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo12" AllowVectorExport="True" Left="454,953" Top="0,37795276" Width="75,59056339" Height="15,11812" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[qryRel.&#34;NFI_VALOR_UNITARIO&#34;]"/>
+      <TfrxMemoView Name="Memo13" AllowVectorExport="True" Left="544,32313" Top="0,37795276" Width="75,59056339" Height="15,11812" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[qryRel.&#34;NFI_QUANTIDADE&#34;]"/>
+      <TfrxMemoView Name="Memo22" AllowVectorExport="True" Left="627,40198" Top="-0,10225724" Width="79,37009339" Height="15,11812" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[qryRel.&#34;NFI_VALOR_TOTAL&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="11,33859" Left="0" Top="400,63018" Width="718,1107"/>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="15" Height="41,57483" Left="0" Top="177,63791" Width="718,1107" Child="Child3" Condition="qryRel.&#34;NF_NUMERO&#34;">
+      <TfrxMemoView Name="Memo34" AllowVectorExport="True" Left="2,77953" Top="1,77953" Width="56,69295" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="CLIENTE:"/>
+      <TfrxMemoView Name="Memo35" AllowVectorExport="True" Left="62,47248" Top="1,77953" Width="355,27578339" Height="15,11812" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;nf_dest_nome&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo26" AllowVectorExport="True" Left="532,55937" Top="2,44094" Width="37,7953" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="DATA:"/>
+      <TfrxMemoView Name="Memo27" AllowVectorExport="True" Left="576,59091" Top="2,44094" Width="136,06304339" Height="15,11812" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryRel.&#34;nf_dt_emissao&#34;]"/>
+      <TfrxMemoView Name="Memo23" AllowVectorExport="True" Left="3,77953" Top="21,89765" Width="79,37013" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="PROD."/>
+      <TfrxMemoView Name="Memo3" AllowVectorExport="True" Left="87,26778" Top="22,15739" Width="362,83488" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="DESCRICAO"/>
+      <TfrxMemoView Name="Memo7" AllowVectorExport="True" Left="454,96877" Top="22,15739" Width="79,37013" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="VALOR UNIT."/>
+      <TfrxMemoView Name="Memo8" AllowVectorExport="True" Left="546,45702" Top="22,15739" Width="75,5906" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="QTD"/>
+      <TfrxMemoView Name="Memo14" AllowVectorExport="True" Left="421,08689" Top="2" Width="109,60633339" Height="15,11812" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" Text="NF: [qryRel.&#34;nf_numero&#34;]"/>
+      <TfrxMemoView Name="Memo24" AllowVectorExport="True" Left="627,41775" Top="22,67718" Width="83,14966" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="VALOR TOTAL"/>
+      <TfrxLineView Name="Line1" Align="baWidth" AllowVectorExport="True" Left="0" Top="18,89765" Width="718,1107" Height="0" Color="0" Frame.Typ="4"/>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Frame.Width="2" Height="26,45671" Left="0" Top="313,70099" Width="718,1107">
+      <TfrxMemoView Name="Memo15" AllowVectorExport="True" Left="400,63018" Top="3" Width="105,82684" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="Total Produtos:"/>
+      <TfrxMemoView Name="Memo17" AllowVectorExport="True" Left="570,70903" Top="2,77953" Width="139,84257339" Height="18,89765" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;qryRel.&#34;NFI_VALOR_TOTAL&#34;&#62;,MasterData1)]"/>
+    </TfrxGroupFooter>
+    <TfrxReportTitle Name="ReportTitle1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="8" Height="68,03154" Left="0" Top="18,89765" Width="718,1107" Child="Child2">
+      <TfrxMemoView Name="Memo6" AllowVectorExport="True" Left="0" Top="23,89765" Width="1079,81125795" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Devolução de Vendas Itens das Notas Fiscais no Período"/>
+      <TfrxMemoView Name="RazaoSocial" AllowVectorExport="True" Left="1" Top="11,33859" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[RazaoSocial]"/>
+      <TfrxMemoView Name="CNPJ" AllowVectorExport="True" Left="1" Top="0" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[CNPJ]"/>
+      <TfrxMemoView Name="Memo45" AllowVectorExport="True" Left="1" Top="45,91342" Width="796,34650795" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Período: [edtDtInicial.date] e [edtDtFinal.date]">
+        <Formats>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo4" AllowVectorExport="True" Left="511,58287" Top="3" Width="105,82684" Height="15,11812" DisplayFormat.FormatStr="dd/mm/yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Data: [(&#60;Date&#62;)]"/>
+      <TfrxMemoView Name="Memo2" AllowVectorExport="True" Left="628,40198" Top="3" Width="83,14966" Height="15,11812" DisplayFormat.FormatStr="hh:mm:ss" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Hora: [(&#60;Time&#62;)]"/>
+    </TfrxReportTitle>
+    <TfrxChild Name="Child2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="7,55906" Left="0" Top="109,60637" Width="718,1107" ToNRows="0" ToNRowsMode="rmCount"/>
+    <TfrxChild Name="Child3" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="7,55906" Left="0" Top="241,88992" Width="718,1107" ToNRows="0" ToNRowsMode="rmCount"/>
+  </TfrxReportPage>
+  <TfrxReportPage Name="Page2" PaperWidth="200" PaperHeight="295" PaperSize="256" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Frame.Typ="8" MirrorMode="0" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="18,89765" Left="0" Top="253,22851" Width="718,1107" ColumnWidth="0" ColumnGap="0" DataSet="qryItem" DataSetName="qryItem" RowCount="0">
+      <TfrxMemoView Name="memoZebra1" Align="baClient" AllowVectorExport="True" Left="0" Top="0" Width="718,1107" Height="18,89765" OnBeforePrint="memoZebra1OnBeforePrint" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo32" AllowVectorExport="True" Left="3,77953" Top="1,25974" Width="83,14962339" Height="15,11812" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryItem.&#34;PRD_CODIGO&#34;]"/>
+      <TfrxMemoView Name="Memo33" AllowVectorExport="True" Left="91,25201" Top="1,25974" Width="453,54356339" Height="15,11812" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[qryItem.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo37" AllowVectorExport="True" Left="548,10266" Top="1,25974" Width="75,59056339" Height="15,11812" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[qryItem.&#34;NFI_QUANTIDADE&#34;]"/>
+      <TfrxMemoView Name="Memo38" AllowVectorExport="True" Left="631,18151" Top="0,77953" Width="79,37009339" Height="15,11812" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[qryItem.&#34;NFI_VALOR_TOTAL&#34;]"/>
+    </TfrxMasterData>
+    <TfrxHeader Name="Header1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="15" Height="22,67718" Left="0" Top="177,63791" Width="718,1107" Child="Child5">
+      <TfrxMemoView Name="Memo25" AllowVectorExport="True" Left="3,77953" Top="2" Width="79,37013" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="PROD."/>
+      <TfrxMemoView Name="Memo28" AllowVectorExport="True" Left="87,26778" Top="2,25974" Width="453,5436" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="DESCRICAO"/>
+      <TfrxMemoView Name="Memo30" AllowVectorExport="True" Left="546,45702" Top="2,25974" Width="75,5906" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="QTD"/>
+      <TfrxMemoView Name="Memo31" AllowVectorExport="True" Left="627,41775" Top="2,77953" Width="83,14966" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" Text="VALOR TOTAL"/>
+    </TfrxHeader>
+    <TfrxFooter Name="Footer1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="22,67718" Left="0" Top="294,80334" Width="718,1107">
+      <TfrxMemoView Name="Memo43" AllowVectorExport="True" Left="532,91373" Top="3,77953" Width="75,5906" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Total:"/>
+      <TfrxMemoView Name="Memo44" AllowVectorExport="True" Left="612,28386" Top="3,77953" Width="98,26774339" Height="15,11812" DataSetName="FDQuery1" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;qryItem.&#34;NFI_VALOR_TOTAL&#34;&#62;,MasterData2)]"/>
+    </TfrxFooter>
+    <TfrxReportTitle Name="ReportTitle2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="8" Height="68,03154" Left="0" Top="18,89765" Width="718,1107" Child="Child4">
+      <TfrxMemoView Name="Memo36" AllowVectorExport="True" Left="0" Top="23,89765" Width="1079,81125795" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Totalização de Itens das Notas Fiscais de Devolução de Vendas"/>
+      <TfrxMemoView Name="Memo39" AllowVectorExport="True" Left="1" Top="11,33859" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[RazaoSocial]"/>
+      <TfrxMemoView Name="Memo40" AllowVectorExport="True" Left="1" Top="0" Width="291,02381" Height="11,33859" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="[CNPJ]"/>
+      <TfrxMemoView Name="Memo41" AllowVectorExport="True" Left="1" Top="45,91342" Width="796,34650795" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="0" ParentFont="False" VAlign="vaCenter" Text="Período: [edtDtInicial.date] e [edtDtFinal.date]">
+        <Formats>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+          <item FormatStr="dd/mm/yyyy" Kind="fkDateTime"/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo42" AllowVectorExport="True" Left="511,58287" Top="3" Width="105,82684" Height="15,11812" DisplayFormat.FormatStr="dd/mm/yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Data: [(&#60;Date&#62;)]"/>
+      <TfrxMemoView Name="Memo46" AllowVectorExport="True" Left="628,40198" Top="3" Width="83,14966" Height="15,11812" DisplayFormat.FormatStr="hh:mm:ss" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="128" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="0" ParentFont="False" Text="Hora: [(&#60;Time&#62;)]"/>
+    </TfrxReportTitle>
+    <TfrxChild Name="Child4" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="7,55906" Left="0" Top="109,60637" Width="718,1107" Child="Child2" ToNRows="0" ToNRowsMode="rmCount"/>
+    <TfrxChild Name="Child5" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Frame.Typ="0" Height="7,55906" Left="0" Top="222,99227" Width="718,1107" ToNRows="0" ToNRowsMode="rmCount"/>
+  </TfrxReportPage>
+</TfrxReport>

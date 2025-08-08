@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintMode="pmSplit" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="42425,7264290046" ReportOptions.Description.Text="" ReportOptions.LastChange="42521,4170975463" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure ReportTitle1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  //Se for consumidor final não imprime a parte de clientes                                                                                                                                                &#13;&#10;  if &#60;frxDBDtsCupom.&#34;CLI_TIPO_PESSOA&#34;&#62; = 'C' then&#13;&#10;    PageHeader1.Visible := False                                                    &#13;&#10;end;&#13;&#10;    &#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstPgto" DataSetName="frxDBDatasetPgto"/>
+    <item DataSet="frxDBDtsCupom" DataSetName="frxDBDtsCupom"/>
+    <item DataSet="frxDBDtsItens" DataSetName="frxDBDtsItens"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variaveis Externas"/>
+    <item Name="vEmpresa"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelTicketOrcamentoEpson" PaperWidth="79" PaperHeight="1000" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="5" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" EndlessHeight="True" ResetPageNumbers="True" HGuides.Text="" VGuides.Text="">
+    <TfrxMemoView Name="Memo6" Align="baClient" Left="0" Top="0" Width="298,58287" Height="3722,83705" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Times New Roman" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+    <TfrxHeader Name="Header1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="35,30875894" Left="0" Top="211,65368" Width="298,58287">
+      <TfrxMemoView Name="Memo24" Align="baClient" Left="0" Top="0" Width="298,58287" Height="35,30875894" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo25" Left="30,92125984" Top="2,00069947" Width="26,73855105" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="SEQ."/>
+      <TfrxMemoView Name="Memo26" Left="30,92125984" Top="17,73754158" Width="72,09291105" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="CÓDIGO"/>
+      <TfrxMemoView Name="Memo27" Left="61,15748032" Top="2,00069947" Width="224,88188976" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="DESCRIÇÃO DO PRODUTO"/>
+      <TfrxMemoView Name="Memo28" Left="104,92125984" Top="17,73754158" Width="39,68503937" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="QTDE"/>
+      <TfrxMemoView Name="Memo29" Left="146,85204895" Top="17,73754158" Width="26,45671" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="UN."/>
+      <TfrxMemoView Name="Memo30" Left="175,30584579" Top="17,73754158" Width="44,22045535" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="UNIT.(R$)"/>
+      <TfrxMemoView Name="Memo31" Left="221,78736008" Top="17,73754158" Width="64,25201" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="VL. ITEM(R$)"/>
+    </TfrxHeader>
+    <TfrxReportTitle Name="ReportTitle1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="45,35433559" Left="0" Top="18,89765" Width="298,58287" OnBeforePrint="ReportTitle1OnBeforePrint">
+      <TfrxMemoView Name="Memo2" Left="30,92125984" Top="0" Width="255,11810291" Height="26,45671" Font.Charset="0" Font.Color="0" Font.Height="-16" Font.Name="Microsoft Sans Serif" Font.Style="1" Frame.Typ="8" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="TICKET ORCAMENTO"/>
+      <TfrxMemoView Name="Memo3" Left="157,95810433" Top="27,96850394" Width="128,08125842" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="NUMERO: [frxDBDtsCupom.&#34;ORC_NUMERO&#34;]"/>
+      <TfrxMemoView Name="Memo4" Left="30,92125984" Top="27,96850394" Width="119,66020579" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="DATA: [frxDBDtsCupom.&#34;ORC_DT_EMISSAO&#34;]"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="32,12598425" Left="0" Top="268,34663" Width="298,58287" ColumnWidth="0" ColumnGap="0" DataSet="frxDBDtsItens" DataSetName="frxDBDtsItens" RowCount="0">
+      <TfrxMemoView Name="Memo15" Left="30,92125984" Top="0,934006839999995" Width="26,73855105" Height="13,60629921" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[frxDBDtsItens.&#34;ORCI_SEQUENCIAL&#34;]"/>
+      <TfrxMemoView Name="Memo16" Left="30,92125984" Top="15,67084895" Width="72,09291105" Height="13,60629921" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[frxDBDtsItens.&#34;ORCI_PRODUTO_DIGITADO&#34;]"/>
+      <TfrxMemoView Name="Memo17" Left="61,15748032" Top="0,934006839999995" Width="224,88188976" Height="13,60629921" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[frxDBDtsItens.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo18" Left="104,92125984" Top="15,67084895" Width="39,68503937" Height="13,60629921" DisplayFormat.FormatStr="%2.3n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsItens.&#34;ORCI_QUANTIDADE&#34;]"/>
+      <TfrxMemoView Name="Memo19" Left="146,85204895" Top="15,67084895" Width="26,45671" Height="13,60629921" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[frxDBDtsItens.&#34;ORCI_UNIDADE&#34;] X"/>
+      <TfrxMemoView Name="Memo20" Left="175,30584579" Top="15,67084895" Width="44,22045535" Height="13,60629921" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsItens.&#34;ORCI_VALOR_UNITARIO&#34;]"/>
+      <TfrxMemoView Name="Memo21" Left="221,78736008" Top="15,67084895" Width="64,25201" Height="13,60629921" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsItens.&#34;ORCI_VALOR_TOTAL&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="63,4479705300001" Left="0" Top="86,92919" Width="298,58287">
+      <TfrxMemoView Name="frxDBDtsCupomCLI_RSOCIAL_NOME" Left="30,92125984" Top="0,31559379" Width="255,11811024" Height="15,11812" DataSet="frxDBDtsCupom" DataSetName="frxDBDtsCupom" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="CLIENTE: [frxDBDtsCupom.&#34;CLI_RSOCIAL_NOME&#34;]"/>
+      <TfrxMemoView Name="Memo8" Left="30,92125984" Top="16,47197526" Width="255,11811024" Height="15,11812" DataSet="frxDBDtsCupom" DataSetName="frxDBDtsCupom" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[frxDBDtsCupom.&#34;CLI_ENDERECO&#34;] [frxDBDtsCupom.&#34;CLI_NUMERO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo10" Left="30,92125984" Top="31,26144895" Width="255,11811024" Height="15,11812" DataSet="frxDBDtsCupom" DataSetName="frxDBDtsCupom" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[frxDBDtsCupom.&#34;CLI_BAIRRO&#34;] - [frxDBDtsCupom.&#34;CID_NOME&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo11" Left="30,92125984" Top="46,10355421" Width="255,11811024" Height="15,11812" DataSet="frxDBDtsCupom" DataSetName="frxDBDtsCupom" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[frxDBDtsCupom.&#34;EST_SIGLA&#34;] - [frxDBDtsCupom.&#34;CLI_CEP&#34;] - TEL: [frxDBDtsCupom.&#34;CLI_TELEFONE&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxPageHeader>
+    <TfrxFooter Name="Footer1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="62,36220472" Left="0" Top="325,03958" Width="298,58287">
+      <TfrxMemoView Name="Memo23" Align="baClient" Left="0" Top="0" Width="298,58287" Height="62,36220472" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo5" Left="185,88189221" Top="2,16100262999998" Width="100,15747787" Height="15,11812" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsCupom.&#34;ORC_SUB_TOTAL&#34;]"/>
+      <TfrxMemoView Name="Memo7" Left="30,92125984" Top="2,16100262999998" Width="153,07086614" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haBlock" ParentFont="False" Text="SUB-TOTAL (+) :"/>
+      <TfrxMemoView Name="Memo9" Left="185,88189221" Top="16,84249474" Width="100,15747787" Height="15,11812" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsCupom.&#34;ORC_DESCONTO_VALOR&#34;]"/>
+      <TfrxMemoView Name="Memo12" Left="30,92125984" Top="16,84249474" Width="153,07086614" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haBlock" ParentFont="False" Text="DESCONTO (-) :"/>
+      <TfrxMemoView Name="Memo13" Left="185,88189221" Top="31,52670526" Width="100,15747787" Height="15,11812" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsCupom.&#34;ORC_ACRESCIMO_VALOR&#34;]"/>
+      <TfrxMemoView Name="Memo14" Left="30,92125984" Top="31,52670526" Width="153,07086614" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haBlock" ParentFont="False" Text="ACRÉSCIMO  (+) :"/>
+      <TfrxMemoView Name="Memo32" Left="185,88189221" Top="46,47407368" Width="100,15747787" Height="15,11812" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[frxDBDtsCupom.&#34;ORC_VALOR_TOTAL&#34;]"/>
+      <TfrxMemoView Name="Memo33" Left="30,92125984" Top="46,47407368" Width="153,07086614" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haBlock" ParentFont="False" Text="VALOR TOTAL :"/>
+    </TfrxFooter>
+    <TfrxMasterData Name="MasterData2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="15,8740157480315" Left="0" Top="411,96877" Width="298,58287" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstPgto" DataSetName="frxDBDatasetPgto" RowCount="0">
+      <TfrxMemoView Name="Memo37" Left="185,88189221" Top="0" Width="100,15747787" Height="15,11812" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetPgto.&#34;ORCP_VALOR&#34;]"/>
+      <TfrxMemoView Name="Memo38" Left="30,92125984" Top="0" Width="153,07086614" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haBlock" ParentFont="False" Text="[frxDBDatasetPgto.&#34;ORCP_FORMA_PAGTO&#34;] :"/>
+    </TfrxMasterData>
+    <TfrxFooter Name="Footer2" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="130,57438872" Left="0" Top="449,76407" Width="298,58287">
+      <TfrxMemoView Name="Memo51" Left="185,88189221" Top="0" Width="100,15747787" Height="15,11812" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsCupom.&#34;ORC_VALOR_TROCO&#34;]"/>
+      <TfrxMemoView Name="Memo52" Left="30,92125984" Top="0" Width="151,1812" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="TROCO :"/>
+      <TfrxMemoView Name="Memo53" Left="30,92125984" Top="16,9329876" Width="255,11811024" Height="106,16663421" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="&#13;&#10;OBRIGADO PELA PREFERENCIA&#13;&#10;VOLTE SEMPRE!&#13;&#10;*** SEM VALOR FISCAL ***&#13;&#10;&#13;&#10;."/>
+    </TfrxFooter>
+  </TfrxReportPage>
+</TfrxReport>

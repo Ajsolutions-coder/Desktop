@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<inherited ParentReport="Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3" PrintOptions.Printer="Padrão" ReportOptions.CreateDate="42016,7323557639" ReportOptions.LastChange="43110,4310412732" ScriptText.Text="&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;procedure frxDBClienteCLI_IDOnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;&#13;&#10;  mmCodigo.Font.Color := clBlack;&#13;&#10;  mmNome.Font.Color := clBlack;&#13;&#10;  mmCidade.Font.Color := clBlack;&#13;&#10;  mmEstado.Font.Color := clBlack;&#13;&#10;  mmLimiteCredito.Font.Color := clBlack;&#13;&#10;  mmLimiteUtilizado.Font.Color := clBlack;&#13;&#10;  mmVendedor.Font.Color := clBlack;&#13;&#10;  mmTempo.Font.Color := clBlack;                                                                                        &#13;&#10;  mmUltimaCompra.Font.Color := clBlack;&#13;&#10;  mmUltimoPedido.Font.Color := clBlack;&#13;&#10;  mmUltimoValor.Font.Color := clBlack;&#13;&#10;  mmEndereco.Font.Color := clBlack;      &#13;&#10;&#13;&#10;  if ((Date - &#60;frxDBCliente.&#34;CLI_DATA_ULTIMA_COMPRA&#34;&#62;) &#62;= 30)  then&#13;&#10;  begin&#13;&#10;    mmCodigo.Font.Color := clRed;&#13;&#10;    mmNome.Font.Color := clRed;&#13;&#10;    mmCidade.Font.Color := clRed;&#13;&#10;    mmEstado.Font.Color := clRed;&#13;&#10;    mmLimiteCredito.Font.Color := clRed;&#13;&#10;    mmLimiteUtilizado.Font.Color := clRed;&#13;&#10;    mmVendedor.Font.Color := clRed;&#13;&#10;    mmTempo.Font.Color := clRed;          &#13;&#10;    mmUltimaCompra.Font.Color := clRed;&#13;&#10;    mmUltimoPedido.Font.Color := clRed;&#13;&#10;    mmUltimoValor.Font.Color := clRed;&#13;&#10;    mmEndereco.Font.Color := clRed;        &#13;&#10;  end            &#13;&#10;end;&#13;&#10;&#13;&#10;procedure PageHeader1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;    if &#60;vImpEndereco&#62; = 'N' then&#13;&#10;    begin&#13;&#10;      mmEndereco.Visible := False;&#13;&#10;      MasterData1.Height := 18;&#13;&#10;    end              &#13;&#10;end;&#13;&#10;                            &#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstCliente" DataSetName="frxDBCliente"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+    <item Name="vTempoCompra"/>
+    <item Name="vImpEndereco"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data"/>
+  <TfrxReportPage Name="RelClienteTempoSemComprar" Orientation="poLandscape" PaperWidth="297" PaperHeight="210" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="5" BottomMargin="5" ColumnWidth="0" ColumnPositions.Text="" TitleBeforeHeader="False" HGuides.Text="" VGuides.Text="">
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="104,31496063" Left="0" Top="18,89765" Width="1046,92981" OnBeforePrint="PageHeader1OnBeforePrint">
+      <TfrxMemoView Name="Memo2" Align="baClient" Left="0" Top="0" Width="1046,92981" Height="104,31496063" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo1" Left="1,77953" Top="88,44094488" Width="34,01573094" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Código"/>
+      <TfrxMemoView Name="Memo11" Left="39,81107" Top="88,44094488" Width="254,740108659999" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" ParentFont="False" Text="Razão Social / Nome"/>
+      <TfrxMemoView Name="Memo13" Left="569,41775" Top="88,44094488" Width="64,25201" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Limite Crédito"/>
+      <TfrxMemoView Name="Memo6" Left="684,85019354" Top="35,69292559" Width="359,05535" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vEndEmpresa1]"/>
+      <TfrxMemoView Name="Memo7" Left="684,85019354" Top="64,92914606" Width="359,05535" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vEndEmpresa2]"/>
+      <TfrxMemoView Name="Memo8" Left="3,77953" Top="4,45671" Width="672,75634" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vTituloRelatorio]"/>
+      <TfrxMemoView Name="vDescFiltro" Left="3,77953" Top="38,69295" Width="672,75634" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordWrap="False" Text="[vDescFiltros]"/>
+      <TfrxMemoView Name="Memo9" Left="3,77953" Top="67,70872" Width="60,47248" Height="18,89765" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="Emissão: "/>
+      <TfrxMemoView Name="Memo26" Left="155,74026" Top="67,70876394" Width="37,7953" Height="18,89765" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="Hora: "/>
+      <TfrxMemoView Name="Date" Left="68,81107" Top="67,70876394" Width="79,37013" Height="18,89765" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[Date]"/>
+      <TfrxMemoView Name="Time" Left="198,09462" Top="67,70872" Width="64,25201" Height="18,89765" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[Time]"/>
+      <TfrxMemoView Name="vNomeEmpresa" Left="685,29159" Top="8,7953" Width="359,05535" Height="18,89765" Text="[vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo14" Left="0" Top="84,66141732" Width="1046,92981" Height="2,7953" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo17" Left="707,2919" Top="87,92919" Width="98,26778" Height="15,11812" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" ParentFont="False" Text="Vendedor"/>
+      <TfrxMemoView Name="Memo3" Left="268,34663" Top="67,03154" Width="94,48825" Height="18,89764024" Text="Pág.: [&#60;Page&#62;]"/>
+      <TfrxMemoView Name="Memo12" Left="636,21305" Top="88,44094488" Width="68,0314985" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Limite Utilizado"/>
+      <TfrxMemoView Name="Memo18" Left="399,63018" Top="88,44094488" Width="137,95274614" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" ParentFont="False" Text="Cidade"/>
+      <TfrxMemoView Name="Memo19" Left="540,38621" Top="88,44094488" Width="26,45671" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="UF"/>
+      <TfrxMemoView Name="Memo20" Left="850,34694" Top="87,92919" Width="71,81102362" Height="15,11812" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Última Compra"/>
+      <TfrxMemoView Name="Memo21" Left="923,59895" Top="87,92919" Width="52,91338827" Height="15,11812" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Últ. Pedido"/>
+      <TfrxMemoView Name="Memo22" Left="978,85096" Top="87,92919" Width="64,2519685" Height="15,11812" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Vlr Pedido"/>
+      <TfrxMemoView Name="Memo4" Left="807,81942" Top="87,92919" Width="39,68503937" Height="15,11812" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Tempo"/>
+      <TfrxMemoView Name="Memo15" Left="297,58287" Top="87,92919" Width="100,15744614" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-9" Font.Name="Times New Roman" Font.Style="1" ParentFont="False" Text="Contato"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="34,0157578" Left="0" Top="185,19697" Width="1046,92981" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" RowCount="0">
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="1046,92981" Height="34,0157578" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="microsoft Sans Serif" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="mmCodigo" Left="1,77953" Top="2,55905999999999" Width="34,01573094" Height="15,11811024" OnBeforePrint="frxDBClienteCLI_IDOnBeforePrint" DataField="CLI_ID" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBCliente.&#34;CLI_ID&#34;]"/>
+      <TfrxMemoView Name="mmNome" Left="39,81107" Top="2,55905999999999" Width="254,740108659999" Height="15,11811024" DataField="CLI_RSOCIAL_NOME" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" ParentFont="False" Text="[frxDBCliente.&#34;CLI_RSOCIAL_NOME&#34;]"/>
+      <TfrxMemoView Name="mmLimiteCredito" Left="569,41780614" Top="2,55905999999999" Width="64,25195386" Height="15,11811024" DataField="CLI_LIMITE_CREDITO" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBCliente.&#34;CLI_LIMITE_CREDITO&#34;]"/>
+      <TfrxMemoView Name="mmVendedor" Left="707,2919" Top="2,55905999999999" Width="98,26766528" Height="15,11811024" DataField="VDR_FANTASIA_APELIDO" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" ParentFont="False" Text="[frxDBCliente.&#34;VDR_FANTASIA_APELIDO&#34;]"/>
+      <TfrxMemoView Name="mmCidade" Left="399,63018" Top="2,55905999999999" Width="137,95274614" Height="15,11811024" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" ParentFont="False" Text="[&#60;frxDBCliente.&#34;CID_NOME&#34;&#62;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="mmLimiteUtilizado" Left="636,21305244" Top="2,55905999999999" Width="68,03149606" Height="15,11811024" DataField="LIMITE_UTILIZADO" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBCliente.&#34;LIMITE_UTILIZADO&#34;]"/>
+      <TfrxMemoView Name="mmEstado" Left="540,38621" Top="2,55905999999999" Width="26,45671" Height="15,11811024" DataField="EST_SIGLA" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBCliente.&#34;EST_SIGLA&#34;]"/>
+      <TfrxMemoView Name="mmUltimaCompra" Left="850,34694" Top="2,55905999999999" Width="71,81107" Height="15,11811024" DataField="CLI_DATA_ULTIMA_COMPRA" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBCliente.&#34;CLI_DATA_ULTIMA_COMPRA&#34;]"/>
+      <TfrxMemoView Name="mmUltimoPedido" Left="923,59891827" Top="2,55905999999999" Width="52,91342" Height="15,11812" DataField="CLI_ID_ULTIMA_COMPRA" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBCliente.&#34;CLI_ID_ULTIMA_COMPRA&#34;]"/>
+      <TfrxMemoView Name="mmUltimoValor" Left="977,85096" Top="2,55905999999999" Width="64,25201" Height="15,11812" DataField="CLI_VALOR_ULTIMA_COMPRA" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBCliente.&#34;CLI_VALOR_ULTIMA_COMPRA&#34;]"/>
+      <TfrxMemoView Name="mmTempo" Left="807,81942" Top="2,55905999999999" Width="39,68503937" Height="15,11812" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBCliente.&#34;CLI_TEMPO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="mmEndereco" Left="40,81107" Top="17,51731571" Width="997,65754914" Height="15,11811024" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" ParentFont="False" Text="[&#60;frxDBCliente.&#34;CLI_ENDERECO&#34;&#62;], [&#60;frxDBCliente.&#34;CLI_NUMERO&#34;&#62;] // [&#60;frxDBCliente.&#34;CLI_BAIRRO&#34;&#62;] ">
+        <Formats>
+          <item/>
+          <item/>
+          <item/>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo16" Left="297,58287" Top="3" Width="100,15744614" Height="15,11811024" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Times New Roman" Font.Style="0" ParentFont="False" Text="[frxDBCliente.&#34;CLI_CONTATO&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89763291" Left="0" Top="279,68522" Width="1046,92981">
+      <TfrxMemoView Name="Memo5" Align="baRight" Left="971,33921" Top="1" Width="75,5906" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Página [Page#]"/>
+      <TfrxMemoView Name="COUNT" Left="63,55906" Top="1,35432827" Width="79,37013" Height="15,11812" DataSet="frxdbdtstCliente" DataSetName="frxDBCliente" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[COUNT(MasterData1,2)]"/>
+      <TfrxMemoView Name="Memo10" Left="1,77953" Top="1,13385827000002" Width="60,47248" Height="15,11812" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Total Reg.:"/>
+    </TfrxPageFooter>
+  </TfrxReportPage>
+</inherited>

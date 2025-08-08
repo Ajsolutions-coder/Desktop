@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Daruma DR800" PrintOptions.PrintMode="pmSplit" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="42425,7264290046" ReportOptions.Description.Text="" ReportOptions.LastChange="42915,6178963773" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxDBDtsCupom" DataSetName="frxDBDtsCupom"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variaveis Externas"/>
+    <item Name="vTitulo"/>
+    <item Name="vCaixa"/>
+    <item Name="vUsuario"/>
+    <item Name="vEspecie"/>
+    <item Name="vValor"/>
+    <item Name="vDestino"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="ImpressaoTicketSangriaSuprimentoEpson" PaperWidth="79" PaperHeight="1000" PaperSize="256" LeftMargin="1" RightMargin="2" TopMargin="5" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Bin="257" BinOtherPages="257" EndlessHeight="True" ResetPageNumbers="True" HGuides.Text="" VGuides.Text="">
+    <TfrxMemoView Name="Memo6" Left="31" Top="75,42857143" Width="255,11811024" Height="5,29583802" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Times New Roman" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+    <TfrxMemoView Name="Memo2" Left="31" Top="4" Width="255,11811024" Height="26,45671" Font.Charset="0" Font.Color="0" Font.Height="-16" Font.Name="Microsoft Sans Serif" Font.Style="1" Frame.Typ="8" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[vTitulo]"/>
+    <TfrxMemoView Name="Memo3" Left="31" Top="47,01612299" Width="255,11811024" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="CAIXA: [vCaixa]"/>
+    <TfrxMemoView Name="Memo4" Left="31" Top="31,96850394" Width="255,11811024" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="DATA: [Date] [Time]"/>
+    <TfrxMemoView Name="mmVendedor" Left="31" Top="63,1975881" Width="255,11811024" Height="15,11812" DataSet="frxDBDtsCupom" DataSetName="frxDBDtsCupom" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="USUARIO: [vUsuario]"/>
+    <TfrxMemoView Name="Memo15" Left="32,92913386" Top="102,91187381" Width="158,2271101" Height="13,60629921" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vEspecie]"/>
+    <TfrxMemoView Name="Memo17" Left="187,53726878" Top="102,91187381" Width="92,28949555" Height="13,60629921" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[vValor]"/>
+    <TfrxMemoView Name="Memo1" Left="31" Top="114,81663571" Width="255,11811024" Height="5,29583802" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+    <TfrxMemoView Name="Memo5" Left="31" Top="120,86425476" Width="255,11811024" Height="52,91342" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vDestino]"/>
+    <TfrxMemoView Name="Memo53" Left="31" Top="173,86425476" Width="255,11811024" Height="77,23283857" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="&#13;&#10;&#13;&#10;Ass.: ____________________________________&#13;&#10;&#13;&#10;&#13;&#10;."/>
+    <TfrxMemoView Name="Memo7" Left="32,92913386" Top="83,1975881" Width="158,2271101" Height="13,60629921" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="TIPO MOEDA"/>
+    <TfrxMemoView Name="Memo8" Left="187,53726878" Top="83,1975881" Width="92,28949555" Height="13,60629921" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="VALOR (R$)"/>
+    <TfrxMemoView Name="Memo9" Left="31" Top="93,62615952" Width="255,11811024" Height="5,29583802" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Times New Roman" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+  </TfrxReportPage>
+</TfrxReport>

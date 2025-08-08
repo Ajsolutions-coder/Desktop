@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.4.6" DotMatrixReport="False" IniFile="C:\UpSystem\config.ini" OldStyleProgress="True" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="39069,9383864931" ReportOptions.Description.Text="" ReportOptions.LastChange="39540,9604991782" ScriptLanguage="PascalScript" ScriptText.Text="procedure OkOnClick(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;&#13;&#10;FDQuery1.Close;&#13;&#10;FDQuery1.open;&#13;&#10;  &#13;&#10;end;&#13;&#10;&#13;&#10;&#13;&#10;procedure DialogPage1OnShow(Sender: TfrxComponent);&#13;&#10;var ano, mes, dia:word;                                                    &#13;&#10;begin&#13;&#10;DecodeDate(date, ano, mes, dia);&#13;&#10;&#13;&#10;if mes &#62; 1 then                                  &#13;&#10;begin          &#13;&#10;DateEdit1.date := EncodeDate(ano, mes-1, 1);  &#13;&#10;DateEdit2.date := EncodeDate(ano, mes-1, DaysInMonth(ano, mes-1));    &#13;&#10;end        &#13;&#10;else&#13;&#10;begin                  &#13;&#10;DateEdit1.date := EncodeDate(ano - 1, 12, 1);  &#13;&#10;DateEdit2.date := EncodeDate(ano - 1, 12, 31);  &#13;&#10;end;&#13;&#10;&#13;&#10;end;&#13;&#10;  &#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="FDQuery1" DataSetName="FDQuery1"/>
+  </Datasets>
+  <Variables>
+    <item Name="RazaoSocial"/>
+    <item Name="NomeFantasia"/>
+    <item Name="CNPJ"/>
+    <item Name="IE"/>
+    <item Name="Endereco"/>
+    <item Name="Numero"/>
+    <item Name="Bairro"/>
+    <item Name="CEP"/>
+    <item Name="Cidade"/>
+    <item Name="Uf"/>
+    <item Name="Telefone"/>
+    <item Name="Fax"/>
+    <item Name="EMail"/>
+    <item Name="CodigoEmpresa"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000">
+    <TfrxFDQuery Name="FDQuery1" UserName="FDQuery1" CloseDataSource="True" FieldAliases.Text="" BCDToCurrency="False" IgnoreDupParams="False" SQL.Text="select&#13;&#10;       cb.prdc_cod_barras, p.prd_id, p.prd_descricao, p.prd_preco_venda,p.prd_observacao, pn.*                                                                                                    &#13;&#10;&#13;&#10;from&#13;&#10;       tb_produto p&#13;&#10;&#13;&#10;left join&#13;&#10;       tb_produto_nutricional pn on pn.prdn_produto = p.prd_id&#13;&#10;&#13;&#10;left join &#13;&#10;       &#13;&#10;       tb_prod_codigo_barras cb on cb.prdc_produto = p.prd_id                                                                                &#13;&#10;&#13;&#10;WHERE&#13;&#10;&#13;&#10;       p.prd_id = :produto                                           &#13;&#10;  &#13;&#10;         &#13;&#10;&#13;&#10;&#13;&#10;           " SQLSchema="eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ==" PropData="05704C65667402640470546F70025C0A506172616D65746572730101063E204E616D653D2270726F6475746F222044617461547970653D226674496E7465676572222045787072657373696F6E3D22262336303B4944262336323B220000"/>
+  </TfrxDataPage>
+  <TfrxDialogPage Name="DialogPage1" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Tahoma" Font.Style="0" Height="215" ClientHeight="176" Left="767" Top="412" Width="385" ClientWidth="369" OnShow="DialogPage1OnShow">
+    <TfrxLabelControl Name="Label1" Left="0" Top="8" Width="371" Height="33" Font.Charset="1" Font.Color="0" Font.Height="-27" Font.Name="Tahoma" Font.Style="3" ParentFont="False" ShowHint="True" Alignment="taCenter" AutoSize="False" Caption="Etiqueta Nutricional" Color="-16777201" OnClick="Label1OnClick"/>
+    <TfrxBevelControl Name="Bevel1" Left="4" Top="48" Width="376" Height="4" ShowHint="True"/>
+    <TfrxButtonControl Name="Ok" Left="284" Top="140" Width="75" Height="25" ShowHint="True" Caption="Ok" ModalResult="1" OnClick="OkOnClick"/>
+    <TfrxLabelControl Name="Label3" Left="44" Top="76" Width="31" Height="13" ShowHint="True" Caption="DATA:" Color="-16777201" OnClick="Label3OnClick"/>
+    <TfrxLabelControl Name="Label4" Left="44" Top="112" Width="49" Height="13" ShowHint="True" Caption="VALIDADE" Color="-16777201" OnClick="Label3OnClick"/>
+    <TfrxDateEditControl Name="DateEdit1" Left="108" Top="72" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="43647,8342361806" Time="43647,8342361806" WeekNumbers="False" OnClick="DateEdit1OnClick"/>
+    <TfrxDateEditControl Name="DateEdit2" Left="108" Top="108" Width="145" Height="21" ShowHint="True" Color="-16777211" Date="43677,8342361806" Time="43677,8342361806" WeekNumbers="False" OnClick="DateEdit2OnClick"/>
+  </TfrxDialogPage>
+  <TfrxReportPage Name="Page1" PaperWidth="40" PaperHeight="40" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="0" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="TituloDoRelatorio" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="212,65368" Left="0" Top="16" Width="151,1812">
+      <TfrxBarCodeView Name="BarCode1" Left="24,77953" Top="80,94496" Width="103" Height="37,7953" BarType="bcCodeEAN13" CalcCheckSum="True" Expression="&#60;FDQuery1.&#34;PRDC_COD_BARRAS&#34;&#62;" Frame.Width="0,5" Rotation="0" Text="12345678" WideBarRatio="2" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0"/>
+      <TfrxMemoView Name="Memo1" Left="29,33859" Top="38,11812" Width="49,13389" Height="10,20472441" Font.Charset="1" Font.Color="-16777208" Font.Height="-8" Font.Name="Arial" Font.Style="1" Fill.BackColor="-16777211" ParentFont="False" Text="DATA         :"/>
+      <TfrxMemoView Name="Memo2" Left="28,33859" Top="49,67718" Width="49,13389" Height="10,20472441" Font.Charset="1" Font.Color="-16777208" Font.Height="-8" Font.Name="Arial" Font.Style="1" Fill.BackColor="-16777211" ParentFont="False" Text="VALIDADE :"/>
+      <TfrxMemoView Name="Memo40" Left="78,35436" Top="37,11812" Width="45,35436" Height="10,20472441" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.FormatStr="dd/mm/yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="-16777208" Font.Height="-8" Font.Name="Arial" Font.Style="0" Fill.BackColor="-16777211" ParentFont="False" Text="[DateEdit1.date]"/>
+      <TfrxMemoView Name="Memo5" Left="78,91342" Top="49,45671" Width="45,35436" Height="10,20472441" DataSet="FDQuery1" DataSetName="FDQuery1" DisplayFormat.FormatStr="dd/mm/yyyy" DisplayFormat.Kind="fkDateTime" Font.Charset="1" Font.Color="-16777208" Font.Height="-8" Font.Name="Arial" Font.Style="0" Fill.BackColor="-16777211" ParentFont="False" Text="[DateEdit2.date]"/>
+    </TfrxReportTitle>
+    <TfrxMemoView Name="FDQuery1PRD_DESCRICAO" Left="7,77953" Top="11,89765" Width="139,84261" Height="30,23624" DataField="PRD_DESCRICAO" DataSet="FDQuery1" DataSetName="FDQuery1" Font.Charset="1" Font.Color="-16777208" Font.Height="-9" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text=""/>
+  </TfrxReportPage>
+</TfrxReport>
