@@ -3283,6 +3283,24 @@ object DMOrcamento: TDMOrcamento
       Origin = 'ECF_BUSCAR_VEND_CADASTRO'
       Size = 1
     end
+    object fdqryTB_ECFECF_ITEM_KG: TIntegerField
+      FieldName = 'ECF_ITEM_KG'
+      Origin = 'ECF_ITEM_KG'
+    end
+    object fdqryTB_ECFECF_COPIAS_COZINHA: TIntegerField
+      FieldName = 'ECF_COPIAS_COZINHA'
+      Origin = 'ECF_COPIAS_COZINHA'
+    end
+    object fdqryTB_ECFECF_ARQUIVO_PAINEL_SENHA: TStringField
+      FieldName = 'ECF_ARQUIVO_PAINEL_SENHA'
+      Origin = 'ECF_ARQUIVO_PAINEL_SENHA'
+      Size = 255
+    end
+    object fdqryTB_ECFECF_MOSTRAR_ABAIXO_MINIMO: TStringField
+      FieldName = 'ECF_MOSTRAR_ABAIXO_MINIMO'
+      Origin = 'ECF_MOSTRAR_ABAIXO_MINIMO'
+      Size = 1
+    end
   end
   object fdqryLISTA_ORCAMENTO_PARCELA: TFDQuery
     Connection = DMBase.fdconBase

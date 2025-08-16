@@ -30,7 +30,7 @@ uses
   dxSkinsdxBarPainter, dxSkinsdxRibbonPainter, cxButtons, dxSkinBasic,
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
-  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark, Graphics,
   dxSkinVisualStudio2013Light;
 
 type
@@ -195,5 +195,6 @@ begin
   if  Acao = 'C' then
     Self.Caption := Self.Caption + ' - CANCELAR';
 end;
+
 
 end.

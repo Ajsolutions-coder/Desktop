@@ -25,6 +25,11 @@ type
     fdqryTB_MARCAPMAR_ID: TIntegerField;
     fdqryTB_MARCAPMAR_DESCRICAO: TStringField;
     fdqryTB_MARCAPMAR_APLICA_AJUSTE: TStringField;
+    fdqryPESQUISAR_MARCA: TFDQuery;
+    fdqryPESQUISAR_MARCAPMAR_ID: TIntegerField;
+    fdqryPESQUISAR_MARCAPMAR_DESCRICAO: TStringField;
+    fdqryPESQUISAR_MARCAPMAR_EMPRESA: TIntegerField;
+    dsPESQUISAR_MARCA: TDataSource;
   private
     { Private declarations }
   public

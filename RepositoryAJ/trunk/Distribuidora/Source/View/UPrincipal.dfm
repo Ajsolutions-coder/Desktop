@@ -2306,7 +2306,6 @@ object FrmPrincipal: TFrmPrincipal
     Top = 0
     Width = 1272
     Height = 25
-    UseSystemFont = False
     ActionManager = Acoes
     Caption = 'ActionMainMenuBar'
     Color = clMenuBar
@@ -2315,7 +2314,7 @@ object FrmPrincipal: TFrmPrincipal
     ColorMap.BtnSelectedFont = clBlack
     ColorMap.UnusedColor = clWhite
     Font.Charset = DEFAULT_CHARSET
-    Font.Color = clBlack
+    Font.Color = clWindowText
     Font.Height = -12
     Font.Name = 'Segoe UI'
     Font.Style = []
@@ -2476,6 +2475,7 @@ object FrmPrincipal: TFrmPrincipal
                   item
                     Action = act_Cad_Contato
                     Caption = 'C&ontatos'
+                    ImageIndex = 125
                   end
                   item
                     Action = act_Cad_Cidade
@@ -2493,6 +2493,7 @@ object FrmPrincipal: TFrmPrincipal
                   item
                     Action = act_Cad_Devolucao_Motivo
                     Caption = '&Motivo de Devolu'#231#227'o'
+                    ImageIndex = 135
                   end
                   item
                     Action = act_Cad_Regiao
@@ -2530,6 +2531,7 @@ object FrmPrincipal: TFrmPrincipal
                   item
                     Action = act_Cad_Prod_Ligacao
                     Caption = '&Liga'#231#245'es de Produtos'
+                    ImageIndex = 127
                   end
                   item
                     Action = act_Cad_Unidade_Medida
@@ -2698,6 +2700,7 @@ object FrmPrincipal: TFrmPrincipal
               item
                 Action = act_Mov_Devolucao
                 Caption = 'De&volu'#231#227'o de Vendas'
+                ImageIndex = 126
               end
               item
                 Action = act_Mov_Consignado
@@ -2717,23 +2720,27 @@ object FrmPrincipal: TFrmPrincipal
               item
                 Action = act_Mov_Ficha_Producao
                 Caption = '&Ficha de Produ'#231#227'o'
+                ImageIndex = 39
               end
               item
                 Action = act_Mov_Orcamento
                 Caption = 'Pr'#233'-Ven&da'
-                ImageIndex = 67
+                ImageIndex = 22
               end
               item
                 Action = act_Mov_Ordem_Producao
                 Caption = 'Orde&ns de Produ'#231#227'o'
+                ImageIndex = 128
               end
               item
                 Action = act_Mov_Movimentacao_Produtos
                 Caption = 'O&utras Movimenta'#231#245'es de Produtos'
+                ImageIndex = 42
               end
               item
                 Action = act_Mov_Transf_Estoque
                 Caption = '&Transfer'#234'ncia de Estoque entre Empresas'
+                ImageIndex = 98
               end>
             Caption = '&Movimenta'#231#245'es'
           end
@@ -2772,6 +2779,7 @@ object FrmPrincipal: TFrmPrincipal
               item
                 Action = act_Mov_Bordero_Cobranca
                 Caption = 'Border'#244' de Cobr&an'#231'a'
+                ImageIndex = 37
               end
               item
                 Action = act_Mov_Bordero_comissao
@@ -2804,47 +2812,12 @@ object FrmPrincipal: TFrmPrincipal
               item
                 Action = act_Mov_Bordero_Residuo
                 Caption = 'Border'#244' de Re&s'#237'duos'
+                ImageIndex = 46
               end
               item
                 Action = act_Mov_Movimento_Caixa
                 Caption = '&Movimento de Conta Caixa'
                 ImageIndex = 17
-              end
-              item
-                Items = <
-                  item
-                    Action = act_Mov_Plano_Contas
-                    Caption = '&Saldo Plano de Contas'
-                  end
-                  item
-                    Action = act_Mov_Conta_Extrato
-                    Caption = '&Extrato de Conta'
-                  end
-                  item
-                    Action = act_Mov_Movimento_Conta
-                    Caption = '&Movimentos de Contas'
-                  end
-                  item
-                    Action = act_Mov_DRE
-                    Caption = '&DRE - Demonstrativo Resultado Exercicio'
-                  end>
-                Caption = 'Plano de Contas'
-              end
-              item
-                Items = <
-                  item
-                    Action = act_Mov_Folha_Pagamento
-                    Caption = '&Folhas de Pagamentos'
-                  end
-                  item
-                    Action = act_Mov_Colaborador_Ocorrencia
-                    Caption = 'Ocorr'#234'nc&ias de Colaborador'
-                  end
-                  item
-                    Action = act_Mov_Bordero_Folha_Pagto
-                    Caption = '&Border'#244' de Folha de Pagamento'
-                  end>
-                Caption = 'Departamento Pessoal'
               end>
             Caption = '&Financeiro'
           end
@@ -2866,10 +2839,6 @@ object FrmPrincipal: TFrmPrincipal
                 ImageIndex = 61
               end
               item
-                Action = act_Corrigir_Dados
-                Caption = 'Co&rrigir Rateio Desconto/Acr'#233'scimo'
-              end
-              item
                 Action = act_Mov_Sintegra
                 Caption = '&Gerar Sintegra'
                 ImageIndex = 55
@@ -2883,10 +2852,6 @@ object FrmPrincipal: TFrmPrincipal
                 Action = act_Mov_Sped_Pis_Cofins
                 Caption = 'S&ped PIS COFINS'
                 ImageIndex = 57
-              end
-              item
-                Action = act_Mov_Cupom_Fiscal
-                Caption = '&Cupons Fiscais'
               end
               item
                 Action = act_Mov_NFCe
@@ -2912,18 +2877,6 @@ object FrmPrincipal: TFrmPrincipal
                 Action = act_Mov_FCI
                 Caption = '&FCI - Ficha de Conte'#250'do de Importa'#231#227'o'
                 ImageIndex = 69
-              end
-              item
-                Items = <
-                  item
-                    Action = act_Gerar_Inventario_Tek_System
-                    Caption = 'G&erar Arquivo Invent'#225'rio'
-                  end
-                  item
-                    Action = act_Gerar_Arquivo_Tek_System
-                    Caption = '&Gerar Arquivo Notas Fiscais'
-                  end>
-                Caption = 'E&xporta'#231#227'o Cont'#225'bil'
               end>
             Caption = '&Documentos Fiscais'
           end
@@ -3224,6 +3177,11 @@ object FrmPrincipal: TFrmPrincipal
             Action = act_Mov_Boleto
             Caption = '&Boletos Banc'#225'rios'
             ImageIndex = 66
+          end
+          item
+            Action = act_Mov_Orcamento
+            Caption = 'P&r'#233'-Venda'
+            ImageIndex = 22
           end>
         ActionBar = BarraPadrao
       end>
@@ -3469,6 +3427,7 @@ object FrmPrincipal: TFrmPrincipal
       Category = 'Cadastro'
       Caption = 'Liga'#231#245'es de Produtos'
       Hint = 'Liga'#231#245'es de Produtos'
+      ImageIndex = 127
       OnExecute = act_Cad_Prod_LigacaoExecute
     end
     object act_Mov_Nota_Fiscal_Recebida: TAction
@@ -3646,7 +3605,7 @@ object FrmPrincipal: TFrmPrincipal
       Category = 'Movimenta'#231#245'es'
       AutoCheck = True
       Caption = 'Recep'#231#227'o de Pedidos'
-      ImageIndex = 126
+      ImageIndex = 132
       OnExecute = act_Mov_Recepcao_PedidoExecute
     end
     object act_Mov_Pedido_Compra: TAction
@@ -3698,6 +3657,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Devolucao: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Devolu'#231#227'o de Vendas'
+      ImageIndex = 126
       OnExecute = act_Mov_DevolucaoExecute
     end
     object act_Rel_Comissao_Nayna: TAction
@@ -3708,6 +3668,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Cad_Ecf: TAction
       Category = 'Cadastro'
       Caption = 'ECF'
+      ImageIndex = 124
     end
     object act_Rel_Comissao_Vendedor: TAction
       Category = 'Relat'#243'rios'
@@ -3717,11 +3678,13 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Ficha_Producao: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Ficha de Produ'#231#227'o'
+      ImageIndex = 39
       OnExecute = act_Mov_Ficha_ProducaoExecute
     end
     object act_Cad_Contato: TAction
       Category = 'Cadastro'
       Caption = 'Contatos'
+      ImageIndex = 125
       OnExecute = act_Cad_ContatoExecute
     end
     object act_Cad_Cliente_Grupo: TAction
@@ -3750,6 +3713,7 @@ object FrmPrincipal: TFrmPrincipal
       Category = 'Financeiro'
       Caption = 'Border'#244' de Res'#237'duos'
       Hint = 'Border'#244' de Res'#237'duos'
+      ImageIndex = 46
       OnExecute = act_Mov_Bordero_ResiduoExecute
     end
     object act_Rel_Boleto_Importados: TAction
@@ -3911,6 +3875,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Fechamento_Cx_Fin: TAction
       Category = 'Financeiro'
       Caption = 'Fechamento de Conta Caixa'
+      ImageIndex = 34
       OnExecute = act_Mov_Fechamento_Cx_FinExecute
     end
     object act_Rel_Comissionado: TAction
@@ -3925,6 +3890,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Ordem_Producao: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Ordens de Produ'#231#227'o'
+      ImageIndex = 128
       OnExecute = act_Mov_Ordem_ProducaoExecute
     end
     object act_Mov_Bordero_Negociacao: TAction
@@ -3936,11 +3902,13 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Bordero_Cobranca: TAction
       Category = 'Financeiro'
       Caption = 'Border'#244' de Cobran'#231'a'
+      ImageIndex = 37
       OnExecute = act_Mov_Bordero_CobrancaExecute
     end
     object act_Cad_CEST: TAction
       Category = 'Cadastro'
       Caption = 'CEST'
+      ImageIndex = 168
       OnExecute = act_Cad_CESTExecute
     end
     object act_Comissao_Recebimento: TAction
@@ -3972,6 +3940,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Transf_Estoque: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Transfer'#234'ncia de Estoque entre Empresas'
+      ImageIndex = 98
       OnExecute = act_Mov_Transf_EstoqueExecute
     end
     object act_Cad_Feriado: TAction
@@ -3988,6 +3957,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Movimentacao_Produtos: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Outras Movimenta'#231#245'es de Produtos'
+      ImageIndex = 42
       OnExecute = act_Mov_Movimentacao_ProdutosExecute
     end
     object act_Cad_Senha_Liberacao: TAction
@@ -4030,6 +4000,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Movimento_Conta: TAction
       Category = 'Financeiro'
       Caption = 'Movimentos de Contas'
+      ImageIndex = 17
       OnExecute = act_Mov_Movimento_ContaExecute
     end
     object act_Rel_Resumo_Sintegra: TAction
@@ -4072,6 +4043,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Cad_Devolucao_Motivo: TAction
       Category = 'Cadastro'
       Caption = 'Motivo de Devolu'#231#227'o'
+      ImageIndex = 135
       OnExecute = act_Cad_Devolucao_MotivoExecute
     end
     object act_Sis_Auditoria_Tablet: TAction
@@ -4088,6 +4060,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Plano_Contas: TAction
       Category = 'Financeiro'
       Caption = 'Saldo Plano de Contas'
+      ImageIndex = 130
       OnExecute = act_Mov_Plano_ContasExecute
     end
     object act_Rel_Produtos_Comprados: TAction
@@ -4211,7 +4184,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Orcamento: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Pr'#233'-Venda'
-      ImageIndex = 67
+      ImageIndex = 22
       OnExecute = act_Mov_OrcamentoExecute
     end
     object act_Balcao_Touch: TAction
@@ -4437,6 +4410,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Cad_Setor_Mov: TAction
       Category = 'Cadastro'
       Caption = 'Setor Movimenta'#231#227'o'
+      ImageIndex = 160
       OnExecute = act_Cad_Setor_MovExecute
     end
     object act_Cad_Delivery: TAction
@@ -4501,6 +4475,12 @@ object FrmPrincipal: TFrmPrincipal
       Caption = 'Gerador de Relat'#243'rios'
       ImageIndex = 81
       OnExecute = act_Rel_GeradorExecute
+    end
+    object act_Mov_Cotacao: TAction
+      Category = 'Movimenta'#231#245'es'
+      Caption = 'Cota'#231#227'o de Compras'
+      ImageIndex = 71
+      OnExecute = act_Mov_CotacaoExecute
     end
   end
   object CustomizeDlg: TCustomizeDlg
@@ -8630,7 +8610,7 @@ object FrmPrincipal: TFrmPrincipal
   object dxskncntrlr1: TdxSkinController
     Kind = lfOffice11
     NativeStyle = False
-    SkinName = 'Basic'
+    SkinName = 'UserSkin'
     UseSkins = False
     Left = 448
     Top = 136
@@ -52252,6 +52232,35 @@ object FrmPrincipal: TFrmPrincipal
           B7BEC1B8A512656BF5472643389D9EAE6F6DCD5794CB17C2D1E8BBC698EBFF3E
           EA9E68169004E24004700001016081129393792A2B6F1B632CC0DF1BCEC110AA
           55598A0000000049454E44AE426082}
+      end
+      item
+        ImageClass = 'TdxPNGImage'
+        Image.Data = {
+          89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+          61000000017352474200AECE1CE9000002C949444154384F7593DD6B5C5514C5
+          7FE7DC73E7EBDE8EC334635213CD8B509A87D662AC568B58112DA22F151FFCC2
+          87D24A29282241FC0F0A3EF95811A46F8A445B1A8C35AD2D084AD03142498C25
+          51D16A02359166663273EFF9927B5382B1BADFF666AFB5D7DEE72C0178FE1561
+          1892A6E9CDAA01D4668710624B77966D12787F0B57DEECBD4588E03F497282FF
+          039E1DD98D2220310987AFCE6D9D7C538990527A6BEDD6258C6762CFBD48C0A4
+          1AA9026EA49A17166737FB9ACD26A3A3A3887F8E1F1FD9C3BA93BC343F43F395
+          57599D9E46EB042915CE399E9CFDEE161539C187237BA916238CEB2164C85333
+          5F3371CF7D282F905E30B47B845DEF9E42540A5B089224D950F0FECE5D342A55
+          2A2A64B5DDA25689F3CBF64C42591530FDFD1CFAF4934DF0E5070FF2C85797F2
+          5C38E7FCF9B74E623F3F4B5104447105A71D7F1C7A8CC1854566171690BD362F
+          7E7689C9471FA6AC8A183C73770E31766E7C83606DA5CD95375EC72EFCC4818B
+          1798DAF700072F7FC1E9E79FE3E8471F73EED9C394575731BD347B326C765D6D
+          797A6E0661ADF5BD56C2E4D123547FF90DE93CED768B46A381D69A6EB79B1F30
+          5001484F292C9374BB782178E2FB694492687FF1FE03A83024B0166D2D520628
+          15E4E0288A30C6E2ADC9A74BA518DA79378BA598C74FBD83E8ACA57EEAA1FD0C
+          EF18E4CBE5257ED48667E218AD531267089128A5088200E71D7D27DFA66F6007
+          7DC38314A210D1BAD1F6675E3E4E6FBDCDBEB1B15CC15FA7DFA3F56D937AAD46
+          54ADF2C3F525864B315D67D8FBC138B7F56F479503325F8834355E2729649FD1
+          91EF9D2EFECC37C78EB0AD56C31D3BC1D52BF3DC3575866231A4508E189D9C20
+          B346A150D820080281F0320767D1B9BE865E5AC6C611D679FE5C5E66FECDD708
+          3B5D1AF53EF65F384F50DA582B3753AD763B71B49DCC13597160E00EAE5DFB15
+          E72DC542894E679D5ED2469B1EDBE23AF57A9D9595155AADDFF91BA3504ED87B
+          36CEFF0000000049454E44AE426082}
       end>
   end
   object ImagensGrandes: TcxImageList
@@ -70266,6 +70275,85 @@ object FrmPrincipal: TFrmPrincipal
           316F4651F4723A9DBEB8BCFEFD9FCB696349C935943701692045920424894F2A
           651AE16BCC6DB80F7C1DB01CEB1AF5D22B030BD4B7E6F883BA3E723BFE79F281
           65860FAFEDBFACFC0F81F98348D62FD76B0000000049454E44AE426082}
+      end
+      item
+        ImageClass = 'TdxPNGImage'
+        Image.Data = {
+          89504E470D0A1A0A0000000D4948445200000020000000200806000000737A7A
+          F4000000017352474200AECE1CE90000090349444154584795970B8C15D519C7
+          7F73E67167EE631F3C560B884B635B139F11F051143450418B40B4D6485A6DAA
+          D42AB569ABB65612136BC5AAB568B44DA3B1B5B69506D982A2202CDAAA51590B
+          824F5044515C16977DDCDD7BF7CEFB4C73CE052C2A8F4EB2C9ECDC33DFF73FFF
+          F3FFFEDF370690F17F5C0F3EF820575E79E521DF88D304C7B20FB9CE381C001D
+          1D1D4C9C3811C350CB3FBDB22CC530CC8326B16D9B24490EB8E6A000D48BA679
+          F00487DC2210C7318EE37CE1D2CF0150BB94521E4E5CBD26CB32B62D5ECC869B
+          6F61D67B5BF0D89FA5BD81B66FDFCEB871E33E17773F002AD8C12F054CE82569
+          9AF2D8F1136834D5BDFA8BA84521976E7FEF80215CD7250CC3FD7EDF0740EDFA
+          B367FC8591E288C74E188F9D661846863A63290D8C0C229930F90FF7337CDA94
+          039FF96774A401CC9B378F071E78E090B43F7FFD2DF4AEFC2722915896A55950
+          2090064A90FAE484C19CAD6F1E34D6FF6E54033834F5F578EDF3AFA7F3A93686
+          E54B24B1C4CBE5B4C20D4301514C280492F35F7D19335F3C2088E6E666CAE5B2
+          FEDD1042646A275F74ADBEF03BF46E7E9DB99B5FDF23385871E95CB24D6F619B
+          7BC52690528150E2054B987457CA5CBEE3FDC362C1B8E8A28BB2A54B97EE5BAC
+          76F1C8B1C733B67904D5C1410CDB66FACAC771C68CD26B5EB8F157949F584614
+          45E4F37964966048953CC3322D62592FDDF3DF587F58FE60C4719CA9F34C9298
+          A5279E46836B13D4022CDBC61126A980C16A954BB7BEA503F6AE7D89CE7BEE66
+          FBB6F711C2D0C98410846144CBB82FF1FCCE4FB878C1CD8CBB78F62135A55833
+          A49499BA693B693C8E6192A51225E9423E4FEC473A4944461C8518473463F656
+          C87B1EB11F921819425783C1905FA3F3D4B3B8E6E1FB74651CCEA5C01B7B15F8
+          F4F4D908258C34D1E6E20701859C8B94294992E238B67E1E671945D7A3164624
+          3282586A97F3439F399B5F3B605EFF9DAD585FF932B6F8D4597515A5699A290A
+          575F7713E5F6551484854C33F28E439CA62C29E6F9E3B227F9F7CC0B102D4D6C
+          9319E33201BB3E0112FC9C4B3E8890A4BCEA16B8E9E567F70321838095132621
+          85AA5093733776E0884FDD5203501476FDE74D762C7994EEF667B02D4B975458
+          F098F5D41AD69E3389D3D7B673DF053399B7F831365EF733DC2C63CA5FFECA86
+          6B7F44EBADB711D7021A1B1AA80EF9341FD580254D564D9D81AC0E6223485349
+          6248CA518DCBB66CDE07526B40D963B57F885716FE96DEF6D5343B75611D75E7
+          AF1973E2443ABE3993D0AF605DF22DA6CDFF09814C5977EE7446DE762B274F9B
+          CA404F3FCF7D633A733A5EE189334F8328A1582C12FA3EB95C8E20525A12C452
+          6ADF98F3F626F61AA20610C729A614ECFC7837EF2CBA9DA1175F24272C2C4F70
+          F6AA7F21E390727F85DEB7373062C269DCF5FD794CAB9499BAA29DB533CE61CA
+          CA76D6CD98CEA9EDAB7961EA59584E5E83409804818FE3E4C832894146924A76
+          063E57BC5B77CB7D228C8294D8F759B1E87E8696FC9D16C7D5E81DC320B23364
+          2C31E394C8311931E124820D6FD2532C72DEA38B59FD83791CD1DDA7013C77F6
+          24FC586265CAA0524CCBC2735D060606747528E50F29C1BEB5A90E4069405BB1
+          32932843FA216BE65E825B1940AA928C63F51368FFB7912243483073F541C336
+          2C924C422A89E348F7084D7712620A1BD3507D2243B7096192A421419232E991
+          871879CA297506E230D122597BF55524AFBE4643A1A4CBD042395CAA5FD46CE4
+          730CF695F55AE582BEEF6359269E97270C033CCF63777F1FAE6D522A3652AD56
+          8954938A42F25EBD3728712B40C3C79FC0C43F3D5407F0E88F6FE088F5EBF50E
+          6C3B4714F8A8DE5DABD53085C0354D923DEDDA3004918C350B8A5255CB8A5645
+          A2BE379435A46451825DCA9386B16644254D64CACEA8CAD8638E65DAF236D4EC
+          62C4719A2D3F6332B9382167AB8586A6358E030CDBA1E8BA7AA4F2FD9A361C55
+          B2AA6A5452B5E3A1DA90EE01FDD5411AF3C5FA4CA1D42EA54E5C6A1A4624127A
+          6D8F8FFAFAA8B41CC90D8BFF466681E7E530FCA1207B64EEE58CFAF0036C5390
+          F70A0CD56AFAAC7698161FC98CA34D8B5632ACAC6E207E1231BCA149F7089924
+          FA88BC521EBF32846D3B9A0905B671D448DE4DE1AC6BAFA3DFB119D63282C661
+          CDD8A502C21698B6A803F0FB877876E60CDC58BD582F9997FC0A2D332E0461D1
+          B1EA09268601AD5E4E07563B53DDB05028EEB1EA44EB404DF88A116108521973
+          DC1D8B18B01C9A8F6CC1B0048562034E5301DB3635536AA0369228CDFCAACF33
+          D7DF486DDDF3584D05E4B0D1B47EEF6A4C24DDDDDD6432E583C50F73745F1FA5
+          520369146358CAD3337D3C2A9802DED0DCC4AE1D3B344B76DEE2B83F2FD149DC
+          6209CBB3C9791EA8A43AB960ECD8317500CA88FA777EC28ADFDCC1609430EB87
+          578129C8B979D22446C6319DEBD713B6FD835C352088431DA4E079D4E298772A
+          836CCB4C1A1CC1E49CA7C5AC559A0A26AC5A43433E872838BA024CDBD2639C7A
+          5F3169044194A9B12E4D33E25AA877A4EABBC12BE87B6C93B052A5A7B38BCD77
+          2DA4F47127B669124501AE57E08D9147D272C664767575B171CD2AA6E46DC6B9
+          2E4110802111F91C939F5C8BE1991A809D531A89B588753B0E8220334DD5BF25
+          3231F48FEA6B4708482335EB19A4B588724F0F1D0B17E26CDA40AEA1886F1834
+          FDF4E7B839E50121E160850FDEFF10E7B92739CAAF1B524D79896DE22709E7BD
+          B20E61A92AABFB40676727ADADAD18B367CFCEDADA96E987756FAE9F91BAA224
+          D6335EA53C8832AB45D75CC5C93BBB699EF4758EFEF677B11D430BB152A93054
+          A952EEEE61E3EDB7F235E596C2C4754CC224C6CEB99CBEFA69ECBC5B9FA28151
+          A346697DE9A15405504EB737B1D2849A8C1CD7210ED3BAE36582DE5DBB687B7C
+          19F3E7CF67F59AB50CF4F5316BD62CCA7D6556AD789C3BEFFD1D97B905263497
+          686E6CA2BFBB87E12387F1F1999399FD8B5F82ADBD87288EB9F7BE7B58B06081
+          FE3F8B82584FB45D5D9D2C6F5BCE1D772FC23072FA8C940E14385576A55289F2
+          40AF362BF54C6945B9A51A348499E9A3C8C755AE18D34A8B0DDDC2E4F7BB7A74
+          8F29140AFBDED1F347D7D63AE37BBF8E8FF9EA78FCEA104A0FFB3E32901A44B2
+          E743A47E9F90246A222E52AD0EEE19C725A3478F66F7EEDDDA1DBB76EDD4CF75
+          FF702C2CB3CEAE3A6655D2C552035BB66C2023E5BF1322A8588C5D9F0C000000
+          0049454E44AE426082}
       end>
   end
 end

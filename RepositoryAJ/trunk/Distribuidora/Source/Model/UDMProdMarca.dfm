@@ -1,7 +1,6 @@
 object DMProdMarca: TDMProdMarca
-  OldCreateOrder = False
   Height = 287
-  Width = 357
+  Width = 490
   object fdtrnsProdMarca: TFDTransaction
     Connection = DMBase.fdconBase
     Left = 48
@@ -113,6 +112,44 @@ object DMProdMarca: TDMProdMarca
   object dsTB_MARCA: TDataSource
     DataSet = fdqryTB_MARCA
     Left = 224
+    Top = 168
+  end
+  object fdqryPESQUISAR_MARCA: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsProdMarca
+    SQL.Strings = (
+      'select '
+      '    tb_prod_marca.pmar_empresa,'
+      '    tb_prod_marca.pmar_id,'
+      '    tb_prod_marca.pmar_descricao'
+      'from tb_prod_marca'
+      ' order by tb_prod_marca.pmar_descricao')
+    Left = 350
+    Top = 104
+    object fdqryPESQUISAR_MARCAPMAR_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'PMAR_ID'
+      Origin = 'PMAR_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryPESQUISAR_MARCAPMAR_DESCRICAO: TStringField
+      DisplayLabel = 'Descri'#231#227'o'
+      FieldName = 'PMAR_DESCRICAO'
+      Origin = 'PMAR_DESCRICAO'
+      Size = 100
+    end
+    object fdqryPESQUISAR_MARCAPMAR_EMPRESA: TIntegerField
+      FieldName = 'PMAR_EMPRESA'
+      Origin = 'PMAR_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+      Visible = False
+    end
+  end
+  object dsPESQUISAR_MARCA: TDataSource
+    DataSet = fdqryPESQUISAR_MARCA
+    Left = 350
     Top = 168
   end
 end

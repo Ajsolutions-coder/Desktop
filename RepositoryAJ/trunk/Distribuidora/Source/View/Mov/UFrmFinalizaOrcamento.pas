@@ -128,6 +128,7 @@ type
     procedure pgcParcelasChange(Sender: TObject);
     procedure edtValorFPGExit(Sender: TObject);
     procedure cxgrdbtblvw1CellDblClick(Sender: TcxCustomGridTableView; ACellViewInfo: TcxGridTableDataCellViewInfo; AButton: TMouseButton; AShift: TShiftState; var AHandled: Boolean);
+    procedure FormResize(Sender: TObject);
   private
     { Private declarations }
     procedure EfetuarPagamento();
@@ -760,13 +761,19 @@ begin
   end;
 end;
 
+procedure TFrmFinalizarOrcamento.FormResize(Sender: TObject);
+begin
+  pnlFinalizarCupom.Left := (ClientWidth - pnlFinalizarCupom.Width) div 2;
+  pnlFinalizarCupom.Top  := (ClientHeight - pnlFinalizarCupom.Height) div 2;
+end;
+
 procedure TFrmFinalizarOrcamento.FormShow(Sender: TObject);
 begin
   vPodeFechar := False;
   pgcParcelas.ActivePage := tsParcelas;
 
-  Self.Height := 753;
-  Self.Width := 1030;
+//  Self.Height := 753;
+//  Self.Width := 1030;
 
   if (DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString <> 'F') and (DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString <> 'I') then
   begin

@@ -2,51 +2,51 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
   Caption = 'Manuten'#231#227'o de Item de Nota Fiscal Emitida'
   ClientHeight = 479
   ClientWidth = 673
-  ExplicitWidth = 679
-  ExplicitHeight = 508
-  PixelsPerInch = 96
+  ExplicitWidth = 685
+  ExplicitHeight = 517
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 433
+    Top = 419
     Width = 673
-    ExplicitTop = 433
-    ExplicitWidth = 673
-    inherited btnFechar: TBitBtn
-      Left = 541
-      ExplicitLeft = 541
+    ExplicitTop = 418
+    ExplicitWidth = 669
+    inherited btnCancelar: TcxButton
+      Left = 368
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 364
     end
-    inherited btnCancelar: TBitBtn
-      Left = 412
-      ExplicitLeft = 412
+    inherited btnConfirmar: TcxButton
+      Left = 469
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 465
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 540
-      ExplicitLeft = 540
+    inherited btnFechar: TcxButton
+      Left = 570
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 566
     end
   end
   inherited pnlDados: TPanel
     Width = 673
-    Height = 433
+    Height = 419
     ParentFont = False
-    ExplicitWidth = 673
-    ExplicitHeight = 433
+    ExplicitWidth = 669
+    ExplicitHeight = 418
     inherited pgcManutencao: TPageControl
       Width = 669
-      Height = 429
+      Height = 415
       ParentFont = False
-      ExplicitWidth = 669
-      ExplicitHeight = 429
+      ExplicitWidth = 665
+      ExplicitHeight = 414
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 661
-        ExplicitHeight = 401
+        ExplicitHeight = 387
         inherited pnlDadosPrincipais: TPanel
           Width = 661
-          Height = 401
+          Height = 387
           ParentFont = False
-          ExplicitWidth = 661
-          ExplicitHeight = 401
+          ExplicitWidth = 657
+          ExplicitHeight = 386
           object grpItem: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -64,6 +64,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 647
             object Label1: TLabel
               Left = 10
               Top = 19
@@ -812,13 +813,12 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 10
-              Width = 111
             end
           end
           object grpTotais: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 330
+            Top = 316
             Width = 651
             Height = 66
             Margins.Top = 0
@@ -831,6 +831,8 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitTop = 315
+            ExplicitWidth = 647
             object lbl1: TLabel
               Left = 505
               Top = 18
@@ -1028,7 +1030,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
             Left = 2
             Top = 152
             Width = 657
-            Height = 178
+            Height = 164
             ActivePage = tsIPI
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
@@ -1038,6 +1040,8 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 653
+            ExplicitHeight = 163
             object tsICMS: TTabSheet
               Caption = 'ICMS'
               Font.Charset = DEFAULT_CHARSET
@@ -1050,7 +1054,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 ActivePage = tsSimplesNacional
                 Align = alClient
                 Font.Charset = DEFAULT_CHARSET
@@ -1069,7 +1073,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                     Left = 0
                     Top = 0
                     Width = 641
-                    Height = 140
+                    Height = 126
                     Align = alClient
                     BevelInner = bvRaised
                     BevelOuter = bvLowered
@@ -1518,7 +1522,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                     Left = 0
                     Top = 0
                     Width = 641
-                    Height = 140
+                    Height = 126
                     Align = alClient
                     BevelInner = bvRaised
                     BevelOuter = bvLowered
@@ -2100,7 +2104,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2381,7 +2385,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2732,7 +2736,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2746,6 +2750,8 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
+                ExplicitWidth = 645
+                ExplicitHeight = 135
                 object Label17: TLabel
                   Left = 135
                   Top = 60
@@ -2986,7 +2992,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -3266,7 +3272,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -3546,7 +3552,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -3866,7 +3872,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -4045,7 +4051,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -4125,7 +4131,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -4238,7 +4244,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
                 Left = 0
                 Top = 0
                 Width = 649
-                Height = 150
+                Height = 136
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -4308,7 +4314,7 @@ inherited FrmManNotaFiscalEmitidaItem: TFrmManNotaFiscalEmitidaItem
           Left = 0
           Top = 0
           Width = 661
-          Height = 401
+          Height = 387
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered

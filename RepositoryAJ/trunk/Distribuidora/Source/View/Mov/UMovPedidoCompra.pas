@@ -25,7 +25,12 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008,
   dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
   dxSkinscxPCPainter, dxSkinsdxBarPainter, dxSkinsdxRibbonPainter,
-  UManPedidoCompraSelProdutos;
+  UManPedidoCompraSelProdutos, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
+  dxBarBuiltInMenu, cxImageList;
 
 type
   TFrmMovPedidoCompra = class(TFrmMovPadrao)
@@ -61,6 +66,7 @@ type
     cxgrdCadastroDBTableView1PDC_VALOR_IPI: TcxGridDBColumn;
     N1: TMenuItem;
     Anlisedecompras1: TMenuItem;
+    cxgrdbclmnCadastroDBTableView1PDC_COTACAO: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);

@@ -56,11 +56,17 @@ type
     fdqryConexoesMONSTAT_ID: TIntegerField;
     actVersao1: TAction;
     actVersao2: TAction;
+    actVersao3: TAction;
+    actVersao4: TAction;
+    actVersao5: TAction;
     procedure fdscrptATUALIZARSpoolPut(AEngine: TFDScript;
       const AMessage: string; AKind: TFDScriptOutputKind);
     procedure FDGUIxScriptDialog1Hide(Sender: TObject);
     procedure actVersao2Execute(Sender: TObject);
     procedure actVersao1Execute(Sender: TObject);
+    procedure actVersao3Execute(Sender: TObject);
+    procedure actVersao4Execute(Sender: TObject);
+    procedure actVersao5Execute(Sender: TObject);
   private
     { Private declarations }
   public
@@ -282,6 +288,218 @@ begin
     vSql.Add(' ALTER TABLE RELATORIOPASTA ADD PRIMARY KEY (CDPASTA);                              ');
 
     UClassControleVersao.InserirScript(actVersao2.Caption, '1.0.0.2', vSql);
+  finally
+    FreeAndNil(vSql);
+  end;
+end;
+
+procedure TDMControleVersao.actVersao3Execute(Sender: TObject);
+var
+  vSql: TStringList;
+  vArqScript: string;
+begin
+  vSql := TStringList.Create;
+  try
+    vSql.Clear;
+    vSql.Add(' /******************************************************************************/   ');
+    vSql.Add(' /****                           Altering tables                            ****/   ');
+    vSql.Add(' /******************************************************************************/   ');
+    vSql.Add(' ALTER TABLE TB_COTACAO                                                             ');
+    vSql.Add('     ADD COT_DT_EMISSAO      DATE,                                                  ');
+    vSql.Add('     ADD COT_VALOR_CUSTO     NUMERIC(15,2),                                         ');
+    vSql.Add('     ADD COT_DT_LIMITE       DATE,                                                  ');
+    vSql.Add('     ADD COT_VALOR_PEDIDO    NUMERIC(15,2),                                         ');
+    vSql.Add('     ADD COT_QTDE_PRODUTOS   INTEGER,                                               ');
+    vSql.Add('     ADD COT_QTDE_PROPOSTAS  INTEGER;                                               ');
+    UClassControleVersao.InserirScript(actVersao3.Caption, '1.0.0.3', vSql);
+  finally
+    FreeAndNil(vSql);
+  end;
+end;
+
+procedure TDMControleVersao.actVersao4Execute(Sender: TObject);
+var
+  vSql: TStringList;
+  vArqScript: string;
+begin
+  vSql := TStringList.Create;
+  try
+    vSql.Clear;
+    vSql.Add(' /******************************************************************************/     ');
+    vSql.Add(' /****              Creating tables (without computed fields)               ****/     ');
+    vSql.Add(' /******************************************************************************/     ');
+    vSql.Add(' CREATE TABLE TB_IMPRESSAO (                                                          ');
+    vSql.Add('    IMP_ID INTEGER NOT NULL,                                                          ');
+    vSql.Add('    IMP_ARQUIVO VARCHAR(20) /* COLLATE NONE - default */,                             ');
+    vSql.Add('    IMP_PRINCIPAL VARCHAR(1) /* COLLATE NONE - default */,                            ');
+    vSql.Add('    IMP_TELA VARCHAR(100) /* COLLATE NONE - default */,                               ');
+    vSql.Add('    IMP_DESCRICAO_TELA VARCHAR(100) /* COLLATE NONE - default */,                     ');
+    vSql.Add('    IMP_USUARIO_ADM INTEGER,                                                          ');
+    vSql.Add('    IMP_USUARIO INTEGER,                                                              ');
+    vSql.Add('    IMP_TODOS VARCHAR(1) /* COLLATE NONE - default */,                                ');
+    vSql.Add('    IMP_DT_LANCAMENTO TIMESTAMP,                                                      ');
+    vSql.Add('    IMP_SQL VARCHAR(20) /* COLLATE NONE - default */,                                 ');
+    vSql.Add('    IMP_SQL_DESCRICAO VARCHAR(100) /* COLLATE NONE - default */),                     ');
+    vSql.Add('    IMP_IMPRESSORA      INTEGER,                                                      ');
+    vSql.Add('    IMP_DIALOG          VARCHAR(1),                                                   ');
+    vSql.Add('    IMP_PREVIEW         VARCHAR(1);                                                   ');
+    vSql.Add(' /******************************************************************************/     ');
+    vSql.Add(' /****              Creating tables (without computed fields)               ****/     ');
+    vSql.Add(' /******************************************************************************/     ');
+    vSql.Add(' CREATE TABLE SQLARQUIVO (                                                            ');
+    vSql.Add('    CDARQUIVO VARCHAR(20) NOT NULL /* COLLATE NONE - default */,                      ');
+    vSql.Add('    CDPASTAMAE VARCHAR(20) /* COLLATE NONE - default */,                              ');
+    vSql.Add('    NOME VARCHAR(60) /* COLLATE NONE - default */,                                    ');
+    vSql.Add('    DESCRICAO VARCHAR(150) /* COLLATE NONE - default */,                              ');
+    vSql.Add('    ARQUIVO BLOB,                                                                     ');
+    vSql.Add('    TIMER INTEGER,                                                                    ');
+    vSql.Add('    GRID BLOB SUB_TYPE 1 SEGMENT SIZE 16384 /* COLLATE NONE - default */,             ');
+    vSql.Add('    GRAFICO BLOB SUB_TYPE 1 SEGMENT SIZE 16384 /* COLLATE NONE - default */,          ');
+    vSql.Add('    ALERTA VARCHAR(1) /* COLLATE NONE - default */,                                   ');
+    vSql.Add('    EXPORTAR VARCHAR(1) /* COLLATE NONE - default */,                                 ');
+    vSql.Add('    ULTIMA_ALTERACAO TIMESTAMP,                                                       ');
+    vSql.Add('    CUBO BLOB SUB_TYPE 1 SEGMENT SIZE 16384 /* COLLATE NONE - default */);            ');
+    vSql.Add(' /******************************************************************************/     ');
+    vSql.Add(' /****                   Creating primary key constraints                   ****/     ');
+    vSql.Add(' /******************************************************************************/     ');
+    vSql.Add(' RECONNECT;                                                                           ');
+    vSql.Add(' ALTER TABLE SQLARQUIVO ADD CONSTRAINT PK_SQLARQUIVO_1 PRIMARY KEY (CDARQUIVO);       ');
+    vSql.Add(' ALTER TABLE TB_IMPRESSAO ADD CONSTRAINT PK_TB_IMPRESSAO_1 PRIMARY KEY (IMP_ID);      ');
+    UClassControleVersao.InserirScript(actVersao4.Caption, '1.0.0.4', vSql);
+  finally
+    FreeAndNil(vSql);
+  end;
+end;
+
+procedure TDMControleVersao.actVersao5Execute(Sender: TObject);
+var
+  vSql: TStringList;
+  vArqScript: string;
+begin
+  vSql := TStringList.Create;
+  try
+    vSql.Clear;
+    vSql.Add('   /**************************************************/                                                                                     ');
+    vSql.Add('   CREATE TABLE TB_COTACAO (                                                                                                                ');
+    vSql.Add('       COT_ID INTEGER NOT NULL,                                                                                                             ');
+    vSql.Add('       COT_EMPRESA INTEGER,                                                                                                                 ');
+    vSql.Add('       COT_DT_EMISSAO DATE,                                                                                                                 ');
+    vSql.Add('       COT_DT_LANCAMENTO TIMESTAMP,                                                                                                         ');
+    vSql.Add('       COT_USUARIO INTEGER,                                                                                                                 ');
+    vSql.Add('       COT_STATUS VARCHAR(1),                                                                                                               ');
+    vSql.Add('       COT_VALOR_CUSTO NUMERIC(15,2),                                                                                                       ');
+    vSql.Add('       COT_DT_LIMITE DATE,                                                                                                                  ');
+    vSql.Add('       COT_DT_FECHAMENTO DATE,                                                                                                              ');
+    vSql.Add('       COT_VALOR_PEDIDO NUMERIC(15,2),                                                                                                      ');
+    vSql.Add('       COT_QTDE_PRODUTOS INTEGER,                                                                                                           ');
+    vSql.Add('       COT_QTDE_PROPOSTAS INTEGER);                                                                                                         ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   CREATE TABLE TB_COTACAO_CONF (                                                                                                           ');
+    vSql.Add('       COTC_ID INTEGER NOT NULL,                                                                                                            ');
+    vSql.Add('       COTC_EMPRESA INTEGER,                                                                                                                ');
+    vSql.Add('       COTC_DIAS_LIMITE INTEGER,                                                                                                            ');
+    vSql.Add('       COTC_DIRETORIO_PLANILHAS VARCHAR(255),                                                                                               ');
+    vSql.Add('       COTC_DIRETORIO_PROPOSTAS VARCHAR(255),                                                                                               ');
+    vSql.Add('       COTC_OPCAO_PADRAO INTEGER,                                                                                                           ');
+    vSql.Add('       COTC_ASSUNTO VARCHAR(100),                                                                                                           ');
+    vSql.Add('       COTC_MESNAGEM BLOB);                                                                                                                 ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   CREATE TABLE TB_COTACAO_FORNECEDOR (                                                                                                     ');
+    vSql.Add('       COTF_ID INTEGER NOT NULL,                                                                                                            ');
+    vSql.Add('       COTF_EMPRESA INTEGER,                                                                                                                ');
+    vSql.Add('       COTF_COTACAO INTEGER,                                                                                                                ');
+    vSql.Add('       COTF_FORNECEDOR INTEGER,                                                                                                             ');
+    vSql.Add('       COTF_EMAIL VARCHAR(1000),                                                                                                            ');
+    vSql.Add('       COTF_CAMINHO_PLANILHA VARCHAR(255),                                                                                                  ');
+    vSql.Add('       COTF_CAMINHO_PROPOSTA VARCHAR(255),                                                                                                  ');
+    vSql.Add('       COTF_RESPONSAVEL VARCHAR(100),                                                                                                       ');
+    vSql.Add('       COTF_PRAZO_PAGTO INTEGER,                                                                                                            ');
+    vSql.Add('       COTF_DIAS_ENTREGA INTEGER,                                                                                                           ');
+    vSql.Add('       COTF_TELEFONE VARCHAR(20),                                                                                                           ');
+    vSql.Add('       COTF_EMAIL_ENVIADO VARCHAR(1),                                                                                                       ');
+    vSql.Add('       COTF_WHATS_APP VARCHAR(1));                                                                                                          ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   CREATE TABLE TB_COTACAO_ITEM (                                                                                                           ');
+    vSql.Add('       COTI_ID INTEGER NOT NULL,                                                                                                            ');
+    vSql.Add('       COTI_EMPRESA INTEGER,                                                                                                                ');
+    vSql.Add('       COTI_COTACAO INTEGER,                                                                                                                ');
+    vSql.Add('       COTI_PRODUTO INTEGER,                                                                                                                ');
+    vSql.Add('       COTI_DESCRICAO VARCHAR(100),                                                                                                         ');
+    vSql.Add('       COTI_UN VARCHAR(6),                                                                                                                  ');
+    vSql.Add('       COTI_QUANTIDADE NUMERIC(15,6),                                                                                                       ');
+    vSql.Add('       COTI_VALOR_UNITARIO_ATUAL NUMERIC(15,10),                                                                                            ');
+    vSql.Add('       COTI_VALOR_TOTAL_ATUAL NUMERIC(15,4),                                                                                                ');
+    vSql.Add('       COTI_STATUS VARCHAR(1),                                                                                                              ');
+    vSql.Add('       COTI_DT_LIMITE DATE,                                                                                                                 ');
+    vSql.Add('       COTI_UNITARIO_MAX NUMERIC(15,10),                                                                                                    ');
+    vSql.Add('       COTI_FORNECEDOR INTEGER,                                                                                                             ');
+    vSql.Add('       COTI_UNITARIO_VENCEDOR NUMERIC(15,10),                                                                                               ');
+    vSql.Add('       COTI_QUANTIDADE_VENC NUMERIC(15,6),                                                                                                  ');
+    vSql.Add('       COTI_TOTAL_VENC NUMERIC(15,4),                                                                                                       ');
+    vSql.Add('       COTI_DT_ENTREGA DATE,                                                                                                                ');
+    vSql.Add('       COTI_OBSERVACAO VARCHAR(2000),                                                                                                       ');
+    vSql.Add('       COTI_ESTOQUE NUMERIC(15,6));                                                                                                         ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   CREATE TABLE TB_COTACAO_PROPOSTA (                                                                                                       ');
+    vSql.Add('       COTP_ID INTEGER NOT NULL,                                                                                                            ');
+    vSql.Add('       COTP_COTACAO INTEGER,                                                                                                                ');
+    vSql.Add('       COTP_ITEM INTEGER,                                                                                                                   ');
+    vSql.Add('       COTP_PRODUTO INTEGER,                                                                                                                ');
+    vSql.Add('       COTP_FORNECEDOR INTEGER,                                                                                                             ');
+    vSql.Add('       COTP_VALOR_UNIT_CONVERTIDO NUMERIC(15,10),                                                                                           ');
+    vSql.Add('       COTP_VALOR_UNITARIO NUMERIC(15,10),                                                                                                  ');
+    vSql.Add('       COTP_VALOR_TOTAL NUMERIC(15,2),                                                                                                      ');
+    vSql.Add('       COTP_QUANTIDADE NUMERIC(15,6),                                                                                                       ');
+    vSql.Add('       COTP_UN VARCHAR(6),                                                                                                                  ');
+    vSql.Add('       COTP_FATOR_CONVERSAO VARCHAR(1),                                                                                                     ');
+    vSql.Add('       COTP_QTDE_CONVERSAO NUMERIC(15,4),                                                                                                   ');
+    vSql.Add('       COTP_OBSERVACAO VARCHAR(2000),                                                                                                       ');
+    vSql.Add('       COTP_QTDE_CONVERTIDO NUMERIC(15,6),                                                                                                  ');
+    vSql.Add('       COTP_VENCEDOR VARCHAR(1),                                                                                                            ');
+    vSql.Add('       COTP_PRAZO_PAGTO INTEGER,                                                                                                            ');
+    vSql.Add('       COTP_TOTAL_PONTOS NUMERIC(15,4),                                                                                                     ');
+    vSql.Add('       COTP_DIAS_ENTREGAR INTEGER);                                                                                                         ');
+    vSql.Add('   ALTER TABLE TB_PEDIDO_COMPRA                                                                                                             ');
+    vSql.Add('       ADD PDC_VALOR_PEDIDO NUMERIC(15,2),                                                                                                  ');
+    vSql.Add('       ADD PDC_VENDEDOR INTEGER,                                                                                                            ');
+    vSql.Add('       ADD PDC_ID_ORIGEM INTEGER,                                                                                                           ');
+    vSql.Add('       ADD PDC_PESO_BRUTO NUMERIC(15,2),                                                                                                    ');
+    vSql.Add('       ADD PDC_PESO_LIQUIDO NUMERIC(15,2),                                                                                                  ');
+    vSql.Add('       ADD PDC_METRAGEM_CUBICA NUMERIC(15,2),                                                                                               ');
+    vSql.Add('       ADD PDC_COTACAO INTEGER,                                                                                                             ');
+    vSql.Add('       ADD PDC_VOLUME INTEGER;                                                                                                              ');
+    vSql.Add('   ALTER TABLE TB_PEDIDO_COMPRA_ITEM                                                                                                        ');
+    vSql.Add('       ADD PDCI_VALOR_PEDIDO NUMERIC(15,4),                                                                                                 ');
+    vSql.Add('       ADD PDCI_VALOR_RECEBIDO NUMERIC(15,4),                                                                                               ');
+    vSql.Add('       ADD PDCI_VALOR_UN_RECEBIDO NUMERIC(15,10),                                                                                           ');
+    vSql.Add('       ADD PDCI_VOLUME_ITEM INTEGER,                                                                                                        ');
+    vSql.Add('       ADD PDCI_FATOR_VOLUME VARCHAR(1),                                                                                                    ');
+    vSql.Add('       ADD PDCI_VOLUME VARCHAR(1);                                                                                                          ');
+    vSql.Add('   /******************************************************************************/                                                         ');
+    vSql.Add('   /****                   Creating primary key constraints                   ****/                                                         ');
+    vSql.Add('   /******************************************************************************/                                                         ');
+    vSql.Add('   ALTER TABLE TB_COTACAO ADD CONSTRAINT PK_TB_COTACAO PRIMARY KEY (COT_ID);                                                                ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   ALTER TABLE TB_COTACAO_CONF ADD CONSTRAINT PK_TB_COTACAO_CONF PRIMARY KEY (COTC_ID);                                                     ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   ALTER TABLE TB_COTACAO_FORNECEDOR ADD CONSTRAINT PK_TB_COTACAO_FORNECEDOR PRIMARY KEY (COTF_ID);                                         ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   ALTER TABLE TB_COTACAO_ITEM ADD CONSTRAINT PK_TB_COTACAO_ITEM PRIMARY KEY (COTI_ID);                                                     ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   ALTER TABLE TB_COTACAO_PROPOSTA ADD CONSTRAINT PK_TB_COTACAO_PROPOSTA PRIMARY KEY (COTP_ID);                                             ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   /******************************************************************************/                                                         ');
+    vSql.Add('   /****                   Creating foreign key constraints                   ****/                                                         ');
+    vSql.Add('   /******************************************************************************/                                                         ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   ALTER TABLE TB_COTACAO_FORNECEDOR ADD CONSTRAINT FK_TB_COTACAO_FORNECEDOR_COT FOREIGN KEY (COTF_COTACAO) REFERENCES TB_COTACAO (COT_ID); ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   ALTER TABLE TB_COTACAO_ITEM ADD CONSTRAINT FK_TB_COTACAO_ITEM_COT FOREIGN KEY (COTI_COTACAO) REFERENCES TB_COTACAO (COT_ID);             ');
+    vSql.Add('                                                                                                                                            ');
+    vSql.Add('   ALTER TABLE TB_COTACAO_PROPOSTA ADD CONSTRAINT FK_TB_COTACAO_PROPOSTA_COT FOREIGN KEY (COTP_COTACAO) REFERENCES TB_COTACAO (COT_ID);     ');
+
+    UClassControleVersao.InserirScript(actVersao5.Caption, '1.0.0.5', vSql);
   finally
     FreeAndNil(vSql);
   end;

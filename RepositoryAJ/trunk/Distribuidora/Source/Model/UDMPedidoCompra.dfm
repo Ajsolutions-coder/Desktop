@@ -31,7 +31,8 @@ object DMPedidoCompra: TDMPedidoCompra
       '    tb_pedido_compra.pdc_numero_nota,'
       '    tb_pedido_compra.pdc_custo_adicional,'
       '    tb_pedido_compra.pdc_total_custo,'
-      '    tb_pedido_compra.pdc_total_custo_recebido'
+      '    tb_pedido_compra.pdc_total_custo_recebido,'
+      '    tb_pedido_compra.pdc_cotacao'
       'from tb_pedido_compra'
       
         '   left outer join tb_fornecedor on (tb_pedido_compra.pdc_empres' +
@@ -197,6 +198,11 @@ object DMPedidoCompra: TDMPedidoCompra
       Origin = 'PDC_TOTAL_CUSTO_RECEBIDO'
       Precision = 18
       Size = 2
+    end
+    object fdqryLISTA_PEDIDO_COMPRAPDC_COTACAO: TIntegerField
+      DisplayLabel = 'Cota'#231#227'o'
+      FieldName = 'PDC_COTACAO'
+      Origin = 'PDC_COTACAO'
     end
   end
   object fdqryLISTA_PEDIDO_COMPRA_ITEM: TFDQuery
@@ -624,31 +630,7 @@ object DMPedidoCompra: TDMPedidoCompra
     Connection = DMBase.fdconBase
     Transaction = fdtrnsPedidoCompra
     SQL.Strings = (
-      'select '
-      '    tb_pedido_compra.pdc_empresa,'
-      '    tb_pedido_compra.pdc_id,'
-      '    tb_pedido_compra.pdc_dt_emissao,'
-      '    tb_pedido_compra.pdc_dt_lancamento,'
-      '    tb_pedido_compra.pdc_status,'
-      '    tb_pedido_compra.pdc_destino,'
-      '    tb_pedido_compra.pdc_fornecedor,'
-      '    tb_pedido_compra.pdc_usuario,'
-      '    tb_pedido_compra.pdc_valor_total,'
-      '    tb_pedido_compra.pdc_valor_recebido,'
-      '    tb_pedido_compra.pdc_dt_envio,'
-      '    tb_pedido_compra.pdc_dt_recebimento,'
-      '    tb_pedido_compra.pdc_enviado_email,'
-      '    tb_pedido_compra.pdc_valor_desconto,'
-      '    tb_pedido_compra.pdc_valor_frete,'
-      '    tb_pedido_compra.pdc_valor_despesas,'
-      '    tb_pedido_compra.pdc_valor_ipi,'
-      '    tb_pedido_compra.pdc_pedido_forn,'
-      '    tb_pedido_compra.pdc_custo_adicional,'
-      '    tb_pedido_compra.pdc_total_custo,'
-      '    tb_pedido_compra.pdc_total_custo_recebido,'
-      '    tb_pedido_compra.pdc_forma_pgto,'
-      '    tb_pedido_compra.pdc_setor_mov,'
-      '    tb_pedido_compra.pdc_observacao'
+      'select *    '
       'from tb_pedido_compra'
       'where '
       '   ('
@@ -670,111 +652,6 @@ object DMPedidoCompra: TDMPedidoCompra
         DataType = ftInteger
         ParamType = ptInput
       end>
-    object fdqryTB_PEDIDO_COMPRAPDC_EMPRESA: TIntegerField
-      FieldName = 'PDC_EMPRESA'
-      Origin = 'PDC_EMPRESA'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_ID: TIntegerField
-      DisplayLabel = 'C'#243'digo'
-      FieldName = 'PDC_ID'
-      Origin = 'PDC_ID'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_DT_EMISSAO: TDateField
-      DisplayLabel = 'Dt. Emiss'#227'o'
-      FieldName = 'PDC_DT_EMISSAO'
-      Origin = 'PDC_DT_EMISSAO'
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_DT_LANCAMENTO: TSQLTimeStampField
-      DisplayLabel = 'Data e Hora Lan'#231'amento'
-      FieldName = 'PDC_DT_LANCAMENTO'
-      Origin = 'PDC_DT_LANCAMENTO'
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_STATUS: TStringField
-      DisplayLabel = 'Status'
-      FieldName = 'PDC_STATUS'
-      Origin = 'PDC_STATUS'
-      Size = 1
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_DESTINO: TStringField
-      DisplayLabel = 'Destino'
-      FieldName = 'PDC_DESTINO'
-      Origin = 'PDC_DESTINO'
-      Size = 3
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_FORNECEDOR: TIntegerField
-      DisplayLabel = 'Fornecedor'
-      FieldName = 'PDC_FORNECEDOR'
-      Origin = 'PDC_FORNECEDOR'
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_USUARIO: TIntegerField
-      DisplayLabel = 'Usu'#225'rio'
-      FieldName = 'PDC_USUARIO'
-      Origin = 'PDC_USUARIO'
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_TOTAL: TBCDField
-      DisplayLabel = 'Valor Total'
-      FieldName = 'PDC_VALOR_TOTAL'
-      Origin = 'PDC_VALOR_TOTAL'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_DT_ENVIO: TDateField
-      DisplayLabel = 'Dt. Envio'
-      FieldName = 'PDC_DT_ENVIO'
-      Origin = 'PDC_DT_ENVIO'
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_DT_RECEBIMENTO: TDateField
-      DisplayLabel = 'Dt. Recebimento'
-      FieldName = 'PDC_DT_RECEBIMENTO'
-      Origin = 'PDC_DT_RECEBIMENTO'
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_ENVIADO_EMAIL: TStringField
-      DisplayLabel = 'E-mail Enviado'
-      FieldName = 'PDC_ENVIADO_EMAIL'
-      Origin = 'PDC_ENVIADO_EMAIL'
-      Size = 1
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_DESCONTO: TBCDField
-      FieldName = 'PDC_VALOR_DESCONTO'
-      Origin = 'PDC_VALOR_DESCONTO'
-      DisplayFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_FRETE: TBCDField
-      FieldName = 'PDC_VALOR_FRETE'
-      Origin = 'PDC_VALOR_FRETE'
-      DisplayFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_DESPESAS: TBCDField
-      FieldName = 'PDC_VALOR_DESPESAS'
-      Origin = 'PDC_VALOR_DESPESAS'
-      DisplayFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_IPI: TBCDField
-      FieldName = 'PDC_VALOR_IPI'
-      Origin = 'PDC_VALOR_IPI'
-      DisplayFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_CUSTO_ADICIONAL: TBCDField
-      DisplayLabel = 'Custo Adicional Unit.'
-      FieldName = 'PDC_CUSTO_ADICIONAL'
-      Origin = 'PDC_CUSTO_ADICIONAL'
-      Precision = 18
-      Size = 2
-    end
     object fdqryTB_PEDIDO_COMPRAFC_VALOR_VENDA: TCurrencyField
       DisplayLabel = 'Valor de Venda'
       FieldKind = fkCalculated
@@ -795,11 +672,6 @@ object DMPedidoCompra: TDMPedidoCompra
       EditFormat = ',0.00'
       Calculated = True
     end
-    object fdqryTB_PEDIDO_COMPRAPDC_PEDIDO_FORN: TStringField
-      DisplayLabel = 'Pedido Forn.'
-      FieldName = 'PDC_PEDIDO_FORN'
-      Origin = 'PDC_PEDIDO_FORN'
-    end
     object fdqryTB_PEDIDO_COMPRAFC_TOTAL_PAGAR: TCurrencyField
       DisplayLabel = 'Total '#224' Pagar'
       FieldKind = fkInternalCalc
@@ -818,24 +690,11 @@ object DMPedidoCompra: TDMPedidoCompra
       FieldKind = fkInternalCalc
       FieldName = 'FC_CUSTO_ADICIONAL'
     end
-    object fdqryTB_PEDIDO_COMPRAPDC_TOTAL_CUSTO: TBCDField
-      FieldName = 'PDC_TOTAL_CUSTO'
-      Origin = 'PDC_TOTAL_CUSTO'
-      Precision = 18
-      Size = 2
-    end
     object fdqryTB_PEDIDO_COMPRAFC_TOTAL_CUSTO: TCurrencyField
       AutoGenerateValue = arDefault
       FieldKind = fkInternalCalc
       FieldName = 'FC_TOTAL_CUSTO'
       ProviderFlags = []
-    end
-    object fdqryTB_PEDIDO_COMPRAPDC_TOTAL_CUSTO_RECEBIDO: TBCDField
-      DisplayLabel = 'Total Custo Recebido'
-      FieldName = 'PDC_TOTAL_CUSTO_RECEBIDO'
-      Origin = 'PDC_TOTAL_CUSTO_RECEBIDO'
-      Precision = 18
-      Size = 2
     end
     object fdqryTB_PEDIDO_COMPRAFC_TOTAL_CUSTO_RECEBIDO: TCurrencyField
       FieldKind = fkCalculated
@@ -852,12 +711,140 @@ object DMPedidoCompra: TDMPedidoCompra
       FieldName = 'FC_TOTAL_RECEBIDO'
       Calculated = True
     end
+    object fdqryTB_PEDIDO_COMPRAPDC_EMPRESA: TIntegerField
+      FieldName = 'PDC_EMPRESA'
+      Origin = 'PDC_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_ID: TIntegerField
+      FieldName = 'PDC_ID'
+      Origin = 'PDC_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_DT_EMISSAO: TDateField
+      FieldName = 'PDC_DT_EMISSAO'
+      Origin = 'PDC_DT_EMISSAO'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_DT_LANCAMENTO: TSQLTimeStampField
+      FieldName = 'PDC_DT_LANCAMENTO'
+      Origin = 'PDC_DT_LANCAMENTO'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_STATUS: TStringField
+      FieldName = 'PDC_STATUS'
+      Origin = 'PDC_STATUS'
+      Size = 1
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_DESTINO: TStringField
+      FieldName = 'PDC_DESTINO'
+      Origin = 'PDC_DESTINO'
+      Size = 3
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_FORNECEDOR: TIntegerField
+      FieldName = 'PDC_FORNECEDOR'
+      Origin = 'PDC_FORNECEDOR'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_USUARIO: TIntegerField
+      FieldName = 'PDC_USUARIO'
+      Origin = 'PDC_USUARIO'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_TOTAL: TBCDField
+      FieldName = 'PDC_VALOR_TOTAL'
+      Origin = 'PDC_VALOR_TOTAL'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_DT_ENVIO: TDateField
+      FieldName = 'PDC_DT_ENVIO'
+      Origin = 'PDC_DT_ENVIO'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_DT_RECEBIMENTO: TDateField
+      FieldName = 'PDC_DT_RECEBIMENTO'
+      Origin = 'PDC_DT_RECEBIMENTO'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_ENVIADO_EMAIL: TStringField
+      FieldName = 'PDC_ENVIADO_EMAIL'
+      Origin = 'PDC_ENVIADO_EMAIL'
+      Size = 1
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_TIPO_FRETE: TStringField
+      FieldName = 'PDC_TIPO_FRETE'
+      Origin = 'PDC_TIPO_FRETE'
+      Size = 3
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_RESPONSAVEL_PEDIDO: TStringField
+      FieldName = 'PDC_RESPONSAVEL_PEDIDO'
+      Origin = 'PDC_RESPONSAVEL_PEDIDO'
+      Size = 50
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_OBSERVACAO: TStringField
+      FieldName = 'PDC_OBSERVACAO'
+      Origin = 'PDC_OBSERVACAO'
+      Size = 2000
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_DT_ENTREGA: TDateField
+      FieldName = 'PDC_DT_ENTREGA'
+      Origin = 'PDC_DT_ENTREGA'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_DESCONTO: TBCDField
+      FieldName = 'PDC_VALOR_DESCONTO'
+      Origin = 'PDC_VALOR_DESCONTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_FRETE: TBCDField
+      FieldName = 'PDC_VALOR_FRETE'
+      Origin = 'PDC_VALOR_FRETE'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_DESPESAS: TBCDField
+      FieldName = 'PDC_VALOR_DESPESAS'
+      Origin = 'PDC_VALOR_DESPESAS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_IPI: TBCDField
+      FieldName = 'PDC_VALOR_IPI'
+      Origin = 'PDC_VALOR_IPI'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_NUMERO_NOTA: TIntegerField
+      FieldName = 'PDC_NUMERO_NOTA'
+      Origin = 'PDC_NUMERO_NOTA'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_PEDIDO_FORN: TStringField
+      FieldName = 'PDC_PEDIDO_FORN'
+      Origin = 'PDC_PEDIDO_FORN'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_ENDERECO_ENTREGA: TStringField
+      FieldName = 'PDC_ENDERECO_ENTREGA'
+      Origin = 'PDC_ENDERECO_ENTREGA'
+      Size = 200
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_CUSTO_ADICIONAL: TBCDField
+      FieldName = 'PDC_CUSTO_ADICIONAL'
+      Origin = 'PDC_CUSTO_ADICIONAL'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_TOTAL_CUSTO: TBCDField
+      FieldName = 'PDC_TOTAL_CUSTO'
+      Origin = 'PDC_TOTAL_CUSTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_TOTAL_CUSTO_RECEBIDO: TBCDField
+      FieldName = 'PDC_TOTAL_CUSTO_RECEBIDO'
+      Origin = 'PDC_TOTAL_CUSTO_RECEBIDO'
+      Precision = 18
+      Size = 2
+    end
     object fdqryTB_PEDIDO_COMPRAPDC_VALOR_RECEBIDO: TBCDField
-      DisplayLabel = 'Valot Recebido'
       FieldName = 'PDC_VALOR_RECEBIDO'
       Origin = 'PDC_VALOR_RECEBIDO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -870,40 +857,60 @@ object DMPedidoCompra: TDMPedidoCompra
       FieldName = 'PDC_SETOR_MOV'
       Origin = 'PDC_SETOR_MOV'
     end
-    object fdqryTB_PEDIDO_COMPRAPDC_OBSERVACAO: TStringField
-      FieldName = 'PDC_OBSERVACAO'
-      Origin = 'PDC_OBSERVACAO'
-      Size = 2000
+    object fdqryTB_PEDIDO_COMPRAPDC_REFERENCIA: TStringField
+      FieldName = 'PDC_REFERENCIA'
+      Origin = 'PDC_REFERENCIA'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_COD_FORMA_PGTO: TIntegerField
+      FieldName = 'PDC_COD_FORMA_PGTO'
+      Origin = 'PDC_COD_FORMA_PGTO'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_COTACAO: TIntegerField
+      FieldName = 'PDC_COTACAO'
+      Origin = 'PDC_COTACAO'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_VALOR_PEDIDO: TBCDField
+      FieldName = 'PDC_VALOR_PEDIDO'
+      Origin = 'PDC_VALOR_PEDIDO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_VENDEDOR: TIntegerField
+      FieldName = 'PDC_VENDEDOR'
+      Origin = 'PDC_VENDEDOR'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_ID_ORIGEM: TIntegerField
+      FieldName = 'PDC_ID_ORIGEM'
+      Origin = 'PDC_ID_ORIGEM'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_PESO_BRUTO: TBCDField
+      FieldName = 'PDC_PESO_BRUTO'
+      Origin = 'PDC_PESO_BRUTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_PESO_LIQUIDO: TBCDField
+      FieldName = 'PDC_PESO_LIQUIDO'
+      Origin = 'PDC_PESO_LIQUIDO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_METRAGEM_CUBICA: TBCDField
+      FieldName = 'PDC_METRAGEM_CUBICA'
+      Origin = 'PDC_METRAGEM_CUBICA'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_VOLUME: TIntegerField
+      FieldName = 'PDC_VOLUME'
+      Origin = 'PDC_VOLUME'
     end
   end
   object fdqryTB_PEDIDO_COMPRA_ITEM: TFDQuery
     Connection = DMBase.fdconBase
     Transaction = fdtrnsPedidoCompra
     SQL.Strings = (
-      'select '
-      '    tb_pedido_compra_item.pdci_empresa,'
-      '    tb_pedido_compra_item.pdci_pedido_compra,'
-      '    tb_pedido_compra_item.pdci_status,'
-      '    tb_pedido_compra_item.pdci_sequencia,'
-      '    tb_pedido_compra_item.pdci_produto,'
-      '    tb_pedido_compra_item.pdci_grade,'
-      '    tb_pedido_compra_item.pdci_referencia,'
-      '    tb_pedido_compra_item.pdci_descricao,'
-      '    tb_pedido_compra_item.pdci_quantidade,'
-      '    tb_pedido_compra_item.pdci_qtde_recebida,'
-      '    tb_pedido_compra_item.pdci_fator_conversao,'
-      '    tb_pedido_compra_item.pdci_qtde_conversao,'
-      '    tb_pedido_compra_item.pdci_qtde_estoque,'
-      '    tb_pedido_compra_item.pdci_caixa_master,'
-      '    tb_pedido_compra_item.pdci_valor_unitario,'
-      '    tb_pedido_compra_item.pdci_valor_unit_recebido,'
-      '    tb_pedido_compra_item.pdci_valor_total,'
-      '    tb_pedido_compra_item.pdci_valor_total_recebido,'
-      '    tb_pedido_compra_item.pdci_unidade,'
-      '    tb_pedido_compra_item.pdci_tipo_produto,'
-      '    tb_pedido_compra_item.pdci_catalogo,'
-      '    tb_pedido_compra_item.pdci_valor_ipi,'
-      '    tb_pedido_compra_item.pdci_setor_mov'
+      'select *'
       'from tb_pedido_compra_item'
       'where '
       '   ('
@@ -941,137 +948,93 @@ object DMPedidoCompra: TDMPedidoCompra
       Required = True
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_PEDIDO_COMPRA: TIntegerField
-      DisplayLabel = 'Pedido Compra'
       FieldName = 'PDCI_PEDIDO_COMPRA'
       Origin = 'PDCI_PEDIDO_COMPRA'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
       Required = True
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_SEQUENCIA: TIntegerField
-      DisplayLabel = 'Seq.'
       FieldName = 'PDCI_SEQUENCIA'
       Origin = 'PDCI_SEQUENCIA'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
       Required = True
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_PRODUTO: TIntegerField
-      DisplayLabel = 'Produto'
       FieldName = 'PDCI_PRODUTO'
       Origin = 'PDCI_PRODUTO'
       Required = True
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_DESCRICAO: TStringField
-      DisplayLabel = 'Descri'#231#227'o do Item'
       FieldName = 'PDCI_DESCRICAO'
       Origin = 'PDCI_DESCRICAO'
       Size = 100
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE: TFMTBCDField
-      DisplayLabel = 'Quantidade'
       FieldName = 'PDCI_QUANTIDADE'
       Origin = 'PDCI_QUANTIDADE'
-      DisplayFormat = ',0.0000'
-      EditFormat = ',0.0000'
       Precision = 18
       Size = 6
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO: TFMTBCDField
-      DisplayLabel = 'Valor Unit'#225'rio'
       FieldName = 'PDCI_VALOR_UNITARIO'
       Origin = 'PDCI_VALOR_UNITARIO'
-      DisplayFormat = ',0.0000'
-      EditFormat = ',0.0000'
-      Precision = 18
-      Size = 10
-    end
-    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNIT_RECEBIDO: TFMTBCDField
-      DisplayLabel = 'Unit'#225'rio Recebido'
-      FieldName = 'PDCI_VALOR_UNIT_RECEBIDO'
-      Origin = 'PDCI_VALOR_UNIT_RECEBIDO'
       Precision = 18
       Size = 10
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL: TBCDField
-      DisplayLabel = 'Valor Total'
       FieldName = 'PDCI_VALOR_TOTAL'
       Origin = 'PDCI_VALOR_TOTAL'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL_RECEBIDO: TBCDField
-      DisplayLabel = 'Valor Total Recebido'
-      FieldName = 'PDCI_VALOR_TOTAL_RECEBIDO'
-      Origin = 'PDCI_VALOR_TOTAL_RECEBIDO'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_UNIDADE: TStringField
-      DisplayLabel = 'Unidade'
       FieldName = 'PDCI_UNIDADE'
       Origin = 'PDCI_UNIDADE'
-      Size = 3
+      Size = 4
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_CATALOGO: TIntegerField
-      DisplayLabel = 'Cat'#225'logo'
       FieldName = 'PDCI_CATALOGO'
       Origin = 'PDCI_CATALOGO'
     end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA: TFMTBCDField
+      FieldName = 'PDCI_QTDE_RECEBIDA'
+      Origin = 'PDCI_QTDE_RECEBIDA'
+      Precision = 18
+      Size = 6
+    end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_STATUS: TStringField
-      DisplayLabel = 'Status'
       FieldName = 'PDCI_STATUS'
       Origin = 'PDCI_STATUS'
       Size = 1
     end
-    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA: TFMTBCDField
-      DisplayLabel = 'Qtde Recebida'
-      FieldName = 'PDCI_QTDE_RECEBIDA'
-      Origin = 'PDCI_QTDE_RECEBIDA'
-      DisplayFormat = ',0.000'
-      EditFormat = ',0.000'
-      Precision = 18
-      Size = 6
-    end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_GRADE: TIntegerField
-      DisplayLabel = 'Grade'
       FieldName = 'PDCI_GRADE'
       Origin = 'PDCI_GRADE'
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_REFERENCIA: TStringField
-      DisplayLabel = 'Refer'#234'ncia'
       FieldName = 'PDCI_REFERENCIA'
       Origin = 'PDCI_REFERENCIA'
     end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE: TFMTBCDField
+      FieldName = 'PDCI_QTDE_ESTOQUE'
+      Origin = 'PDCI_QTDE_ESTOQUE'
+      Precision = 18
+      Size = 6
+    end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_TIPO_PRODUTO: TStringField
-      DisplayLabel = 'Tipo Produto'
       FieldName = 'PDCI_TIPO_PRODUTO'
       Origin = 'PDCI_TIPO_PRODUTO'
       Size = 1
     end
-    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE: TFMTBCDField
-      DisplayLabel = 'Qtde Estoque'
-      FieldName = 'PDCI_QTDE_ESTOQUE'
-      Origin = 'PDCI_QTDE_ESTOQUE'
-      DisplayFormat = ',0.000'
-      EditFormat = ',0.000'
-      Precision = 18
-      Size = 6
-    end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_CAIXA_MASTER: TBCDField
-      DisplayLabel = 'Caixa Master'
       FieldName = 'PDCI_CAIXA_MASTER'
       Origin = 'PDCI_CAIXA_MASTER'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_IPI: TBCDField
-      DisplayLabel = 'Valor IPI'
       FieldName = 'PDCI_VALOR_IPI'
       Origin = 'PDCI_VALOR_IPI'
-      DisplayFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -1083,13 +1046,57 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QTDE_CONVERSAO: TBCDField
       FieldName = 'PDCI_QTDE_CONVERSAO'
       Origin = 'PDCI_QTDE_CONVERSAO'
-      DisplayFormat = ',0.000'
-      EditFormat = ',0.000'
       Precision = 18
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNIT_RECEBIDO: TFMTBCDField
+      FieldName = 'PDCI_VALOR_UNIT_RECEBIDO'
+      Origin = 'PDCI_VALOR_UNIT_RECEBIDO'
+      Precision = 18
+      Size = 10
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL_RECEBIDO: TBCDField
+      FieldName = 'PDCI_VALOR_TOTAL_RECEBIDO'
+      Origin = 'PDCI_VALOR_TOTAL_RECEBIDO'
+      Precision = 18
+      Size = 2
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_SETOR_MOV: TIntegerField
       FieldName = 'PDCI_SETOR_MOV'
       Origin = 'PDCI_SETOR_MOV'
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_OBSERVACAO: TStringField
+      FieldName = 'PDCI_OBSERVACAO'
+      Origin = 'PDCI_OBSERVACAO'
+      Size = 2000
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_PEDIDO: TBCDField
+      FieldName = 'PDCI_VALOR_PEDIDO'
+      Origin = 'PDCI_VALOR_PEDIDO'
+      Precision = 18
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_RECEBIDO: TBCDField
+      FieldName = 'PDCI_VALOR_RECEBIDO'
+      Origin = 'PDCI_VALOR_RECEBIDO'
+      Precision = 18
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UN_RECEBIDO: TFMTBCDField
+      FieldName = 'PDCI_VALOR_UN_RECEBIDO'
+      Origin = 'PDCI_VALOR_UN_RECEBIDO'
+      Precision = 18
+      Size = 10
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VOLUME_ITEM: TIntegerField
+      FieldName = 'PDCI_VOLUME_ITEM'
+      Origin = 'PDCI_VOLUME_ITEM'
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_FATOR_VOLUME: TStringField
+      FieldName = 'PDCI_FATOR_VOLUME'
+      Origin = 'PDCI_FATOR_VOLUME'
+      Size = 1
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VOLUME: TIntegerField
+      FieldName = 'PDCI_VOLUME'
+      Origin = 'PDCI_VOLUME'
     end
   end
   object dsLISTA_PEDIDO_COMPRA: TDataSource

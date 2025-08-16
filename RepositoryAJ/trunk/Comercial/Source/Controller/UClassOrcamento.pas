@@ -2054,22 +2054,39 @@ begin
     DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or (tb_produto.prd_id like ' + QuotedStr('%' + pValor + '%') + ')                                                                                            ' );
   end
   else
+  if (pTipoConsulta = 1) then
   begin
     DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add(' and ((tb_produto.prd_descricao like ' + QuotedStr(pValor + '%') + ')                                                                                    ');
     DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or (tb_produto.prd_id like ' + QuotedStr(pValor + '%') + ')                                                                                            ' );
-  end;
+  end
+  else
+  if (pTipoConsulta = 2) then
+  begin
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('   AND EXISTS (                                                                                                                  ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      SELECT 1                                                                                                                   ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      FROM tb_prod_codigo_barras pc                                                                                              ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      WHERE pc.prdc_empresa = :prd_empresa                                                                                       ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('        AND pc.prdc_produto = tb_produto.prd_id                                                                                  ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('        AND pc.prdc_cod_barras  = ' + QuotedStr(pValor) + ')                                                                     ');
+  end
+  else
+  if (pTipoConsulta = 3) then
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  and (tb_produto.prd_id = ' + QuotedStr(pValor) + ')                                                                                            ' );
 
-  if (TGlobal.GetInstance.EmpTipoEmpresa <> 'B') then
+  if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
     DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or (tb_produto.prd_referencia like ' + QuotedStr('%' + pValor + '%') + ')                                                                                  ' );
 
-  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or ((select first 1 tb_prod_codigo_barras.prdc_cod_barras                                                                                                    ');
-  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      from tb_prod_codigo_barras                                                                                                                               ');
-  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      where                                                                                                                                                    ');
-  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                                                                                                       ');
-  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      and                                                                                                                                                       ');
-  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)                                                                                                  ');
-  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      and                                                                                                                                                       ');
-  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_principal =  ''S'')) like ' + QuotedStr('%' + pValor + '%') + '))                                                              ');
+  if not(pTipoConsulta = 2) then
+  begin
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or ((select first 1 tb_prod_codigo_barras.prdc_cod_barras                                                                                                    ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      from tb_prod_codigo_barras                                                                                                                               ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      where                                                                                                                                                    ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                                                                                                       ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      and                                                                                                                                                       ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)                                                                                                  ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      and                                                                                                                                                       ');
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_principal =  ''S'')) like ' + QuotedStr('%' + pValor + '%') + '))                                                              ');
+  end;
 
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add(' order by tb_produto.prd_descricao');
 
@@ -2102,7 +2119,7 @@ begin
     end;
   end;
 
-//  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
 
   DMOrcamento.fdqryPESQUISA_PRODUTO.Open();
 end;

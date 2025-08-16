@@ -25,6 +25,9 @@ Type
   procedure ExportarGrupoEmpresasHeranca();
   procedure ExcluirGrupoEmpresaHeranca();
 
+  procedure AbrirQueryPesquisa;
+  procedure FecharQueryPesquisa;
+
   var
     // Querys para Lançar a Auditoria
     QryAnterior, QryNovo: TFDQuery;
@@ -266,6 +269,17 @@ begin
   finally
     FreeAndNil(Query);
   end;
+end;
+
+procedure AbrirQueryPesquisa;
+begin
+  DMProdGrupo.fdqryPESQUISA_GRUPO.Close();
+  DMProdGrupo.fdqryPESQUISA_GRUPO.Open();
+end;
+
+procedure FecharQueryPesquisa;
+begin
+  DMProdGrupo.fdqryPESQUISA_GRUPO.Close;
 end;
 
 end.

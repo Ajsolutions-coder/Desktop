@@ -292,7 +292,11 @@ object DMImpressoes: TDMImpressoes
       '    relatoriopasta.nome as nome_pasta ,'
       
         '     iif(tb_impressao.imp_arquivo <> '#39#39',  '#39'R'#39', '#39'T'#39') as TIPO_IMPR' +
-        'ESSAO'
+        'ESSAO,'
+      '    TB_IMPRESSAO.IMP_IMPRESSORA,'
+      '    coalesce(TB_IMPRESSAO.IMP_DIALOG, '#39'N'#39')  IMP_DIALOG,'
+      '   coalesce( TB_IMPRESSAO.IMP_PREVIEW, '#39'S'#39') IMP_PREVIEW'
+      ''
       'from tb_impressao'
       
         '   left outer join relatorioarquivo on (tb_impressao.imp_arquivo' +
@@ -413,6 +417,20 @@ object DMImpressoes: TDMImpressoes
       ProviderFlags = []
       ReadOnly = True
       FixedChar = True
+      Size = 1
+    end
+    object fdqryPESQUISA_IMPRESSAOIMP_IMPRESSORA: TIntegerField
+      FieldName = 'IMP_IMPRESSORA'
+      Origin = 'IMP_IMPRESSORA'
+    end
+    object fdqryPESQUISA_IMPRESSAOIMP_DIALOG: TStringField
+      FieldName = 'IMP_DIALOG'
+      Origin = 'IMP_DIALOG'
+      Size = 1
+    end
+    object fdqryPESQUISA_IMPRESSAOIMP_PREVIEW: TStringField
+      FieldName = 'IMP_PREVIEW'
+      Origin = 'IMP_PREVIEW'
       Size = 1
     end
   end

@@ -15,17 +15,18 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
   Font.Style = []
   KeyPreview = True
   Position = poMainFormCenter
+  WindowState = wsMaximized
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnKeyDown = FormKeyDown
+  OnResize = FormResize
   OnShow = FormShow
   TextHeight = 13
   object pnlFinalizarCupom: TPanel
     Left = 0
     Top = 0
-    Width = 1024
-    Height = 724
-    Align = alClient
+    Width = 1020
+    Height = 723
     BevelInner = bvRaised
     BevelOuter = bvLowered
     Caption = 'pnlFinalizarCupom'
@@ -37,12 +38,10 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 1020
-    ExplicitHeight = 723
     object pnlPgtoDigitacao: TPanel
       Left = 2
       Top = 2
-      Width = 1020
+      Width = 1016
       Height = 338
       Align = alTop
       Padding.Left = 3
@@ -50,7 +49,6 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
       Padding.Right = 3
       Padding.Bottom = 3
       TabOrder = 0
-      ExplicitWidth = 1016
       object pnlResumo: TPanel
         AlignWithMargins = True
         Left = 7
@@ -320,7 +318,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         AlignWithMargins = True
         Left = 527
         Top = 7
-        Width = 486
+        Width = 482
         Height = 324
         Align = alClient
         BevelInner = bvRaised
@@ -337,7 +335,6 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         Padding.Bottom = 3
         ParentFont = False
         TabOrder = 1
-        ExplicitWidth = 482
         object lbl1: TLabel
           Left = 15
           Top = 6
@@ -450,8 +447,8 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
     end
     object pnlBotoes: TPanel
       Left = 2
-      Top = 676
-      Width = 1020
+      Top = 675
+      Width = 1016
       Height = 46
       Align = alBottom
       Padding.Left = 3
@@ -459,12 +456,10 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
       Padding.Right = 3
       Padding.Bottom = 3
       TabOrder = 1
-      ExplicitTop = 675
-      ExplicitWidth = 1016
       object pnlMenuAjuda: TPanel
         Left = 4
         Top = 4
-        Width = 1012
+        Width = 1008
         Height = 38
         Align = alClient
         BevelOuter = bvNone
@@ -477,7 +472,6 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         ParentFont = False
         ShowCaption = False
         TabOrder = 0
-        ExplicitWidth = 1008
         object lbl9: TLabel
           Left = 27
           Top = 3
@@ -570,7 +564,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
           ParentFont = False
         end
         object lblVendedor: TLabel
-          Left = 864
+          Left = 860
           Top = 0
           Width = 148
           Height = 38
@@ -588,6 +582,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
           Transparent = False
           Layout = tlCenter
           WordWrap = True
+          ExplicitLeft = 864
         end
         object lblLimparPgto1: TLabel
           Left = 526
@@ -603,7 +598,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
           ParentFont = False
         end
         object lblCredito: TLabel
-          Left = 716
+          Left = 712
           Top = 0
           Width = 148
           Height = 38
@@ -631,22 +626,20 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
     object pnlPgtoMostra: TPanel
       Left = 2
       Top = 340
-      Width = 1020
-      Height = 336
+      Width = 1016
+      Height = 335
       Align = alClient
       Padding.Left = 3
       Padding.Top = 3
       Padding.Right = 3
       Padding.Bottom = 3
       TabOrder = 2
-      ExplicitWidth = 1016
-      ExplicitHeight = 335
       object Panel2: TPanel
         AlignWithMargins = True
         Left = 7
         Top = 7
         Width = 514
-        Height = 322
+        Height = 321
         Align = alLeft
         BevelInner = bvRaised
         BevelOuter = bvLowered
@@ -659,7 +652,6 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         ParentFont = False
         ShowCaption = False
         TabOrder = 0
-        ExplicitHeight = 321
         object lbl5: TLabel
           Left = 15
           Top = 114
@@ -773,8 +765,8 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
       object pgcParcelas: TPageControl
         Left = 524
         Top = 4
-        Width = 492
-        Height = 328
+        Width = 488
+        Height = 327
         ActivePage = tsParcelas
         Align = alClient
         Font.Charset = ANSI_CHARSET
@@ -785,15 +777,13 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         ParentFont = False
         TabOrder = 1
         OnChange = pgcParcelasChange
-        ExplicitWidth = 488
-        ExplicitHeight = 327
         object tsParcelas: TTabSheet
           Caption = 'Parcelas'
           object Panel1: TPanel
             Left = 0
             Top = 0
-            Width = 484
-            Height = 284
+            Width = 480
+            Height = 283
             Align = alClient
             BevelInner = bvRaised
             BevelOuter = bvLowered
@@ -811,13 +801,11 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             ParentFont = False
             ShowCaption = False
             TabOrder = 0
-            ExplicitWidth = 480
-            ExplicitHeight = 283
             object cxgrdParcelas: TcxGrid
               Left = 5
               Top = 5
-              Width = 474
-              Height = 274
+              Width = 470
+              Height = 273
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -826,8 +814,6 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               Font.Style = []
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 470
-              ExplicitHeight = 273
               object cxgrdParcelasDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever

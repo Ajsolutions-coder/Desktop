@@ -2,13 +2,14 @@ unit UClassRegistroUtilizado;
 
 interface
 
-uses UDMRegistroUtilizado, UDMBase, FireDAC.Comp.Client, System.SysUtils, db, UClassGlobal;
+uses UDMRegistroUtilizado, UDMBase, FireDAC.Comp.Client, System.SysUtils, db, UClassGlobal, Dialogs;
 
 procedure IncluirRegistroUtilizado(pTabela, pRegistro, pAcao: string);
 procedure ExcluirRegistroUtilizado(pTabela, pRegistro: string);
 function VerificarRegistroUtilizado(var mensagem: string; pTabela, pRegistro: string): Boolean;
 procedure AbrirQueryRegistroUtilizado();
 procedure FecharRegistroUtilizado();
+function VerificarRegistro(pTabela, pRegistro, pAcao: string): Boolean;
 
 implementation
 
@@ -149,5 +150,24 @@ begin
   if (DMRegistroUtilizado.fdtrnsRegistroUtilizado.Active) then
     DMRegistroUtilizado.fdtrnsRegistroUtilizado.Commit;
 end;
+
+function VerificarRegistro(pTabela, pRegistro, pAcao: string): Boolean;
+var
+  vMensagem: String;
+begin
+  Result := True;
+  if (pAcao <> 'I') and (pAcao <> 'V') then
+  begin
+    if (pAcao <> 'I') and (pAcao <> 'A') and (pAcao <> 'E') and (pAcao <> 'C') then
+      pAcao := 'A';
+
+    if (UClassRegistroUtilizado.VerificarRegistroUtilizado(vMensagem, pTabela, pRegistro)) then
+    begin
+      MessageDlg(vMensagem, mtWarning, [mbOK], 0);
+      Result := False;
+    end;
+  end;
+end;
+
 
 end.

@@ -2,7 +2,7 @@ unit UClassAuditoria;
 
 interface
 
-uses FireDAC.Comp.Client, System.SysUtils, db, UClassGlobal, Vcl.Forms;
+uses FireDAC.Comp.Client, System.SysUtils, db, UClassGlobal, UDMAuditoria, UDMBase, Classes, Forms, Controls;
 
 Type
   TAuditoria = Class
@@ -55,10 +55,11 @@ Type
 
   procedure AbrirQueryRelHistoricoPreco(pProduto: string; pDataInicial, pDataFinal: TDate);
   procedure AbrirQueryRelCancelPreVenda(pUsuario: string; pDataInicial, pDataFinal: TDate);
+  function AbrirAuditoria(AOwner: TComponent; pAbertura: TParametro): integer;
 
 implementation
 
-uses UDMAuditoria, UDMBase;
+uses UManAuditoria;
 
 
 procedure AbrirQueryLista;
@@ -463,4 +464,22 @@ begin
 
 end;
 
+function AbrirAuditoria(AOwner: TComponent; pAbertura: TParametro): integer;
+var
+  Permissao: TPermissao;
+begin
+  result := 0;
+  Permissao := TGlobal.GetInstance.HabilitarFuncoesForm('act_Mov_Auditoria');
+  try
+
+    FrmManAuditoria := TFrmManAuditoria.Create(AOwner, '', pAbertura);
+    FrmManAuditoria.Show;
+//    if (FrmManClassificacao.ShowModal = mrOk) then
+//      result := FrmManClassificacao.ParametroAbertura.pInteger01
+//    else
+//      result := 0;
+  finally
+//    FreeAndNil(FrmManClassificacao);
+  end;
+end;
 end.

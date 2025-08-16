@@ -3042,10 +3042,6 @@
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\Class\UGeradorRelatorio.pas"/>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\ClientClassesUnit1.pas"/>
-        <DCCReference Include="..\..\..\..\geradorRELATORIOS\WhatsAppNode\Wpp.Manager.pas"/>
-        <DCCReference Include="..\..\..\..\geradorRELATORIOS\WhatsAppNode\Wpp.Utils.pas"/>
-        <DCCReference Include="..\..\..\..\geradorRELATORIOS\WhatsAppNode\Wpp.Types.pas"/>
-        <DCCReference Include="..\..\..\..\geradorRELATORIOS\WhatsAppNode\Wpp.THttpWrapper.pas"/>
         <DCCReference Include="..\..\Global\Source\Controller\UClassAssuntoEmail.pas"/>
         <DCCReference Include="..\..\Global\Source\Model\UDMAssuntoEmail.pas">
             <Form>DMAssuntoEmail</Form>
@@ -3088,6 +3084,62 @@
             <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\Class\UClassGlobal.pas"/>
+        <DCCReference Include="View\Mov\UMovCotacao.pas">
+            <Form>FrmMovCotacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Model\UDMCotacao.pas">
+            <Form>DMCotacao</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManCotacaoConf.pas">
+            <Form>FrmManCotacaoConf</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Controller\UClassCotacaoFornecedor.pas"/>
+        <DCCReference Include="Controller\UClassCotacaoItem.pas"/>
+        <DCCReference Include="Controller\UClassCotacao.pas"/>
+        <DCCReference Include="Controller\UClassCotacaoProposta.pas"/>
+        <DCCReference Include="Controller\UClassCotacaoConf.pas"/>
+        <DCCReference Include="View\Mov\UManCotacao.pas">
+            <Form>FrmManCotacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManCotacaoItem.pas">
+            <Form>FrmManCotacaoItem</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManCotacaoProposta.pas">
+            <Form>FrmManCotacaoProposta</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManCotacaoImportarProdutos.pas">
+            <Form>FrmManCotacaoImportarProduto</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManProdutoAnalisarComprar.pas">
+            <Form>FrmManProdutoAnalisarComprar</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManCotacaoEscolherVencedor.pas">
+            <Form>FrmManCotacaoEscolherVencedor</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\geradorRELATORIOS\Class\UClassImpressoes.pas"/>
+        <DCCReference Include="..\..\..\..\geradorRELATORIOS\Model\UDMImpressoes.pas">
+            <Form>DMImpressoes</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\geradorRELATORIOS\UManImpressoesTela.pas">
+            <Form>FrmManImpressoesTela</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.Manager.pas"/>
+        <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.THttpWrapper.pas"/>
+        <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.Types.pas"/>
+        <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.Utils.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

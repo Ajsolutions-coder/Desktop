@@ -1458,6 +1458,10 @@ type
     fdqryTB_ORCAMENTOORC_PLACA: TStringField;
     fdqryPESQUISA_CLIENTEVEI_PLACA: TStringField;
     fdqryTB_ECFECF_BUSCAR_VEND_CADASTRO: TStringField;
+    fdqryTB_ECFECF_ITEM_KG: TIntegerField;
+    fdqryTB_ECFECF_COPIAS_COZINHA: TIntegerField;
+    fdqryTB_ECFECF_ARQUIVO_PAINEL_SENHA: TStringField;
+    fdqryTB_ECFECF_MOSTRAR_ABAIXO_MINIMO: TStringField;
     procedure fdqryTB_ORCAMENTOCalcFields(DataSet: TDataSet);
     procedure rdprtTICKETNewPage(Sender: TObject; Pagina: Integer);
     procedure rdprtA4NewPage(Sender: TObject; Pagina: Integer);

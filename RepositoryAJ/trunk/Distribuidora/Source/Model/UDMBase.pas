@@ -44,8 +44,6 @@ type
     ACBrCEP: TACBrCEP;
     dlgPntEscolher: TPrintDialog;
     fdlnkBase: TFDPhysFBDriverLink;
-    ilCirculosStatus: TImageList;
-    ilOpcoes: TcxImageList;
     cxmglstBancos: TcxImageList;
     cxmglstBancos24: TcxImageList;
     ilControles32: TcxImageList;
@@ -60,6 +58,8 @@ type
     IdSSLIOHandlerSocketOpenSSL1: TIdSSLIOHandlerSocketOpenSSL;
     IdHTTP1: TIdHTTP;
     dxskncntrlr1: TdxSkinController;
+    ilCirculosStatus: TcxImageList;
+    ilOpcoes: TcxImageList;
     procedure DataModuleCreate(Sender: TObject);
     procedure fdconBaseError(ASender: TObject; const AInitiator: IFDStanObject;
       var AException: Exception);

@@ -1,54 +1,55 @@
 inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
   Caption = 'Manuten'#231#227'o  de Item de Pedido de Compra'
-  ClientHeight = 276
+  ClientHeight = 292
   ClientWidth = 853
   OnClose = FormClose
-  ExplicitWidth = 859
-  ExplicitHeight = 305
-  PixelsPerInch = 96
+  ExplicitWidth = 865
+  ExplicitHeight = 330
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 230
+    Top = 232
     Width = 853
-    ExplicitTop = 230
-    ExplicitWidth = 853
-    inherited btnFechar: TBitBtn
-      Left = 721
-      ExplicitLeft = 721
+    ExplicitTop = 215
+    ExplicitWidth = 849
+    inherited btnCancelar: TcxButton
+      Left = 548
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 544
     end
-    inherited btnCancelar: TBitBtn
-      Left = 596
-      ExplicitLeft = 596
+    inherited btnConfirmar: TcxButton
+      Left = 649
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 645
+      ExplicitTop = 2
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 721
-      ExplicitLeft = 721
+    inherited btnFechar: TcxButton
+      Left = 750
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 746
     end
   end
   inherited pnlDados: TPanel
     Width = 853
-    Height = 230
-    ExplicitWidth = 853
-    ExplicitHeight = 230
+    Height = 232
+    ExplicitWidth = 849
+    ExplicitHeight = 215
     inherited pgcManutencao: TPageControl
       Width = 849
-      Height = 226
-      ExplicitWidth = 849
-      ExplicitHeight = 226
+      Height = 228
+      ExplicitWidth = 845
+      ExplicitHeight = 211
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 841
-        ExplicitHeight = 198
+        ExplicitHeight = 200
         inherited pnlDadosPrincipais: TPanel
           Width = 841
-          Height = 198
+          Height = 200
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
           ParentFont = False
-          ExplicitWidth = 841
-          ExplicitHeight = 198
+          ExplicitWidth = 837
+          ExplicitHeight = 183
           object btnIncluirProduto: TSpeedButton
             Left = 215
             Top = 26
@@ -790,7 +791,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
           end
           object dbedtPDCI_VALOR_TOTAL: TJvDBCalcEdit
             Left = 607
-            Top = 167
+            Top = 170
             Width = 108
             Height = 21
             Flat = False

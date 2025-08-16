@@ -501,7 +501,7 @@ Type
   //  function RetornarDadosProduto(pProdutoId: Integer; pCodBarras: string): TProduto;
   function RetornarPromocaoQtde(pProdutoId: Integer; pQtde: Currency): Currency;
   function RetornarDadosProduto(pProdutoId: Integer; pCodigoCardapio: Integer = 0; pReferencia: string = ''; pRetornaEstoque: Boolean = True; pCodIMendes: Integer = 0): TProduto;
-  function RetornarDadosProdutoFrenteFiscal(pProdutoId: Integer; pReferencia: string = ''): TProduto;
+  function RetornarDadosProdutoFrenteFiscal(pProdutoId: Integer; pReferencia: string = ''; pRetornaEstoque: boolean = True): TProduto;
   function RetornarDadosProdutoUnidade(pProdutoId: Integer; pUN: string): TProdutoUnidade;
   function RetonarProdutoCodBarras(pCodBarras: string; pInativo: Boolean = False): TProdutoCodBarras;
   function RetonarProdutoCodBalanca(pCodBalanca: string): Integer;
@@ -723,6 +723,11 @@ Type
   function AbrirManutencaoProduto(AOwner: TComponent; pAcao: String; pAbertura: TParametro): integer;
 
   procedure AbrirQueryPesquisaProdutoIMendes();
+
+  function AbrirPesquisaProduto(pTipoEstoque, pedtPesquisa: String; pNatOp: Integer; pTipoProduto: String = ''; pPrdCodigo:String = ''; pCarga: Integer = 0;  pCliente: Integer = 0): Integer;
+  procedure AbrirProdutoAnalise(pProduto: TProduto; pQualEstoque, pOpcoes: string; pDias: integer; pDtInicial, pDtFinal: TDate; pFornecedor: integer = 0);
+  procedure FecharProdutoAnalise();
+  procedure DesmarcarTodosProdutos(pTransacao: TFDTransaction);
 
   var
     // Querys para Lançar a Auditoria
@@ -5942,7 +5947,7 @@ begin
   end;
 end;
 
-function RetornarDadosProdutoFrenteFiscal(pProdutoId: Integer; pReferencia: string = ''): TProduto;
+function RetornarDadosProdutoFrenteFiscal(pProdutoId: Integer; pReferencia: string = ''; pRetornaEstoque: boolean = True): TProduto;
 var
   Query: TFDQuery;
   vProduto: TProduto;
@@ -5979,7 +5984,12 @@ begin
     Query.SQL.Add('    coalesce(tb_produto.prd_balanca_validade, 0) as prd_balanca_validade,              ');
     Query.SQL.Add('    tb_produto.prd_controla_estoque,                                                   ');
     Query.SQL.Add('    coalesce(tb_produto.prd_utilizar_grade, ''N'') as prd_utilizar_grade,              ');
-    Query.SQL.Add('    (select coalesce (produto_estoque, 0) from sp_produto_estoque_nf (tb_produto.prd_empresa, tb_produto.prd_id, current_date)) as Estoque_produto, ');
+
+    if pRetornaEstoque then
+      Query.SQL.Add('    (select coalesce (produto_estoque, 0) from sp_produto_estoque_nf (tb_produto.prd_empresa, tb_produto.prd_id, current_date)) as Estoque_produto, ')
+    else
+      Query.SQL.Add('    (tb_produto.prd_estoque) as Estoque_produto, ');
+
     Query.SQL.Add('    coalesce(tb_ncm.ncm_status, ''A'') as ncm_status,                                  ');
     Query.SQL.Add('    coalesce(tb_produto.prd_preco_venda_varejo, 0) as prd_preco_venda_varejo,          ');
     Query.SQL.Add('    coalesce(tb_produto.prd_preco_venda_atacado, 0) as prd_preco_venda_atacado,        ');
@@ -8202,5 +8212,111 @@ begin
   DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.Open();
 end;
 
+function AbrirPesquisaProduto(pTipoEstoque, pedtPesquisa: String; pNatOp: Integer; pTipoProduto: String = ''; pPrdCodigo:String = ''; pCarga: Integer = 0;  pCliente: Integer = 0): Integer;
+var Filtra: String;
+begin
+  try
+    Filtra := 'N';
+
+    if not(Assigned(FrmPesquisarProdutos))  then
+    begin
+      FrmPesquisarProdutos := TFrmPesquisarProdutos.Create(nil);
+    end;
+
+    if (pTipoEstoque <> FrmPesquisarProdutos.vTipoEstoque) or
+       (pedtPesquisa <> '') or (pCarga > 0)
+    then
+      Filtra := 'S';
+
+    if (FrmPesquisarProdutos.cxgrdbtblvwGridDBPesquisa.DataController.DataSource = nil) then
+      FrmPesquisarProdutos.cxgrdbtblvwGridDBPesquisa.DataController.DataSource := DMProduto.dsPESQUISA_PRODUTO_ESTOQUE;
+
+    FrmPesquisarProdutos.vTipoEstoque     := pTipoEstoque;
+
+    if (FrmPesquisarProdutos.ShowModal = mrOk) then
+      result := frmPesquisarProdutos.vIDProduto
+    else
+      result := 0;
+  finally
+
+  end;
+end;
+
+// Analise Produtos
+procedure AbrirProdutoAnalise(pProduto: TProduto; pQualEstoque, pOpcoes: string; pDias: integer; pDtInicial, pDtFinal: TDate;  pFornecedor: integer = 0);
+var
+  SqlPadraoAnalise, vFiltro: String;
+begin
+  SqlPadraoAnalise := TGlobal.GetInstance.RetornarCorpoSql(DMProduto.fdqryLISTA_PRODUTO_ANALISE);
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.SQL.Clear;
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.SQL.Add(SqlPadraoAnalise);
+
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.SQL.Add(' where  ');
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.SQL.Add('  (tb_produto.prd_status <> ''I'')  ');
+
+  if (pProduto.PrdTipoProduto <> EmptyStr) then
+    DMProduto.fdqryLISTA_PRODUTO_ANALISE.SQL.Add('    and (tb_produto.prd_tipo_produto = ' + QuotedStr(pProduto.PrdTipoProduto) + ')   ');
+
+  if (pProduto.PrdGrupo > 0) then
+    DMProduto.fdqryLISTA_PRODUTO_ANALISE.SQL.Add('    and (tb_produto.prd_grupo = ' + IntToStr(pProduto.PrdGrupo) + ') ');
+
+  if (pProduto.PrdMarca > 0) then
+    DMProduto.fdqryLISTA_PRODUTO_ANALISE.SQL.Add('    and (tb_produto.prd_marca = ' + IntToStr(pProduto.PrdMarca) + ') ');
+
+  if (pFornecedor > 0) then
+    DMProduto.fdqryLISTA_PRODUTO_ANALISE.SQL.Add('    and (tb_produto_custo.prdc_fornecedor = ' + IntToStr(pFornecedor) + ') ');
+
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.ParamByName('QualEstoque').AsString := pQualEstoque;
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.ParamByName('data').AsDate := getDate;
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.ParamByName('dias').AsInteger := pDias;
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.ParamByName('dt_inicial').AsDate := pDtInicial;
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.ParamByName('dt_final').AsDate := pDtFinal;
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.Open();
+
+  if (pOpcoes = 'N') then
+  begin
+    vFiltro := DMProduto.fdqryLISTA_PRODUTO_ANALISE.Filter;
+    DMProduto.fdqryLISTA_PRODUTO_ANALISE.Filtered := False;
+    if (Trim(vFiltro) <> EmptyStr) then
+      vFiltro := vFiltro + ' and (FC_QTDE_COMPRAR > 0)'
+    else
+      vFiltro := vFiltro + ' (FC_QTDE_COMPRAR > 0)';
+    if (Trim(vFiltro) <> EmptyStr) then
+    begin
+      DMProduto.fdqryLISTA_PRODUTO_ANALISE.Filter := vFiltro;
+      DMProduto.fdqryLISTA_PRODUTO_ANALISE.Filtered := True;
+    end;
+  end
+  else
+    DMProduto.fdqryLISTA_PRODUTO_ANALISE.Filtered := False;
+end;
+
+procedure FecharProdutoAnalise();
+begin
+  DMProduto.fdqryLISTA_PRODUTO_ANALISE.Close;
+end;
+
+procedure DesmarcarTodosProdutos(pTransacao: TFDTransaction);
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := pTransacao;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('update tb_produto                           ');
+    Query.SQL.Add('set tb_produto.prd_selecionado = ''N''    ');
+    Query.SQL.Add('where                                            ');
+
+    Query.SQL.Add('  (tb_produto.prd_selecionado <> ''N'')    ');
+    Query.ExecSQL;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
 end.
 

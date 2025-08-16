@@ -32,7 +32,12 @@ uses
   dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus,
   dxSkinSilver, dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008,
   dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
-  dxSkinWhiteprint, dxSkinXmas2008Blue, JvBaseEdits, ACBrCEP, Vcl.Menus, cxButtons;
+  dxSkinWhiteprint, dxSkinXmas2008Blue, JvBaseEdits, ACBrCEP, Vcl.Menus, cxButtons,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations;
 
 type
   TFrmManFornecedor = class(TFrmManPadrao)
@@ -76,9 +81,6 @@ type
     Label15: TLabel;
     Label16: TLabel;
     Label20: TLabel;
-    dbedtFOR_TELEFONE: TcxDBTextEdit;
-    dbedtFOR_FAX: TcxDBTextEdit;
-    dbedtFOR_CELULAR: TcxDBTextEdit;
     dbedtFOR_EMAIL: TcxDBTextEdit;
     dbedtFOR_CONTATO: TcxDBTextEdit;
     tsAuditoria: TTabSheet;
@@ -247,6 +249,10 @@ type
     dbmskFOR_CEP: TcxDBMaskEdit;
     dbedtFOR_MULTIPLICADOR: TJvDBCalcEdit;
     lblMarkup: TLabel;
+    btnTestarWhats: TSpeedButton;
+    cxdbmskdtFOR_TELEFONE: TcxDBMaskEdit;
+    cxdbmskdtFOR_FAX: TcxDBMaskEdit;
+    cxdbmskdtFOR_CELULAR: TcxDBMaskEdit;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure dbcbbFOR_CIDADEExit(Sender: TObject);
@@ -279,6 +285,7 @@ type
     procedure dbcbbFOR_TIPO_PESSOAExit(Sender: TObject);
     procedure dbmskFOR_CNPJ_CPFExit(Sender: TObject);
     procedure dbmskFOR_CEPExit(Sender: TObject);
+    procedure btnTestarWhatsClick(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -507,6 +514,26 @@ begin
   DMFornecedor.fdqryLISTA_CONTATO.Refresh;
   UClassContato.AbrirQueryLookup;
   UClassCidade.AbrirQueryLista;
+end;
+
+procedure TFrmManFornecedor.btnTestarWhatsClick(Sender: TObject);
+begin
+  inherited;
+  ActiveControl := nil;
+  try
+    if DMFornecedor.fdqryTB_FORNECEDORFOR_CELULAR.AsString = EmptyStr then
+    begin
+      cxdbmskdtFOR_CELULAR.SetFocus;
+      raise Exception.Create('Para enviar mensagem pelo Whatsapp informe o celular.');
+    end;
+    TGlobal.GetInstance.EnviarMensagemWhats(DMFornecedor.fdqryTB_FORNECEDORFOR_CELULAR.AsString, 'Olá, Seja bem vindo!');
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMFornecedor.fdqryTB_FORNECEDOR), mtWarning, [mbOK], 0);
+    end;
+  end;
+
 end;
 
 procedure TFrmManFornecedor.btnVisualizarContatoClick(Sender: TObject);

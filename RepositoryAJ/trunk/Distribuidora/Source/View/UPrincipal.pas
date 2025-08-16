@@ -34,7 +34,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxCore, cxImageList;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxCore, cxImageList,
+  dxRibbonSkins, dxRibbonCustomizationForm, dxRibbon, dxBar;
 
 type
   TFrmPrincipal = class(TForm)
@@ -275,6 +276,7 @@ type
     ilImagens: TcxImageList;
     ImagensGrandes: TcxImageList;
     act_Rel_Gerador: TAction;
+    act_Mov_Cotacao: TAction;
 
     procedure Personalizar1Click(Sender: TObject);
     procedure act_Cad_ClienteExecute(Sender: TObject);
@@ -505,6 +507,7 @@ type
     procedure act_Rel_Notas_FreteExecute(Sender: TObject);
     procedure FormResize(Sender: TObject);
     procedure act_Rel_GeradorExecute(Sender: TObject);
+    procedure act_Mov_CotacaoExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirloginSistema();
@@ -572,7 +575,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadMesa, UCadComplemento, UCadLocalPreparo, UCadComanda, UMovFechamentoCxHotel, UMovCaixaEmail, UManSkins, UCadAdmCartao,
   UMovNotaSerieD, UManAtualizarDadosProduto, URelOS, URelOSDetalhada, UManHerancaEmpresa, UMovGerenciadorPreVenda, URelResumoVendas, UCadTabelaPrecoApto, UCadGondolaNut, UCadSetorMov,
   UCadDelivery, URelComissaoParmasoft, UFrmAbertura, URelListagemFrigobarVendidosHotel, URelContasReceberME, URelMovimentacaoVendasPowerBi, URelContasPagarME,
-  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, URelEtiquetaRoupas, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio;
+  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, URelEtiquetaRoupas, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -2284,6 +2287,16 @@ begin
 //    FrmManContaExtrato := TFrmManContaExtrato.Create(Self);
 //  FrmManContaExtrato.Show;
 //  FrmManContaExtrato.WindowState := wsNormal;
+end;
+
+procedure TFrmPrincipal.act_Mov_CotacaoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Cotacao.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  FTDI.MostrarFormulario(TFrmMovCotacao, False, act_Mov_Cotacao.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Cupom_FiscalExecute(Sender: TObject);

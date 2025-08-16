@@ -12,6 +12,7 @@ object FrmCadPadrao: TFrmCadPadrao
   KeyPreview = True
   Position = poScreenCenter
   OnActivate = FormActivate
+  OnCreate = FormCreate
   OnKeyDown = FormKeyDown
   OnShow = FormShow
   TextHeight = 13
@@ -733,7 +734,7 @@ object FrmCadPadrao: TFrmCadPadrao
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 45835.663640254630000000
+      ReportDocument.CreationDate = 45883.725593437500000000
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2
       OptionsCards.InterCardsSpaceVert = 2

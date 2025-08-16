@@ -1,5 +1,4 @@
 object DMProdGrupo: TDMProdGrupo
-  OldCreateOrder = False
   Height = 272
   Width = 557
   object fdtrnsProdGrupo: TFDTransaction
@@ -149,5 +148,48 @@ object DMProdGrupo: TDMProdGrupo
     DataSet = fdqryTB_GRUPO
     Left = 224
     Top = 176
+  end
+  object fdqryPESQUISA_GRUPO: TFDQuery
+    FieldOptions.UpdatePersistent = True
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsProdGrupo
+    FormatOptions.AssignedValues = [fvMaxBcdPrecision]
+    FormatOptions.MaxBcdPrecision = 20
+    SQL.Strings = (
+      'select '
+      '    tb_prod_grupo.pgru_empresa,'
+      '    tb_prod_grupo.pgru_id,'
+      '    tb_prod_grupo.pgru_descricao'
+      'from tb_prod_grupo'
+      'order by tb_prod_grupo.pgru_descricao')
+    Left = 360
+    Top = 112
+    object fdqryPESQUISA_GRUPOPGRU_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'PGRU_ID'
+      Origin = 'PGRU_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryPESQUISA_GRUPOPGRU_DESCRICAO: TStringField
+      DisplayLabel = 'Descri'#231#227'o'
+      DisplayWidth = 60
+      FieldName = 'PGRU_DESCRICAO'
+      Origin = 'PGRU_DESCRICAO'
+      Size = 100
+    end
+    object fdqryPESQUISA_GRUPOPGRU_EMPRESA: TIntegerField
+      FieldName = 'PGRU_EMPRESA'
+      Origin = 'PGRU_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+      Visible = False
+    end
+  end
+  object dsPESQUISA_GRUPO: TDataSource
+    AutoEdit = False
+    DataSet = fdqryPESQUISA_GRUPO
+    Left = 360
+    Top = 180
   end
 end

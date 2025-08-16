@@ -23,9 +23,9 @@ object FrmHome: TFrmHome
     723)
   TextHeight = 13
   object imgRevenda: TImage
-    Left = 401
+    Left = 22
     Top = 0
-    Width = 973
+    Width = 1352
     Height = 702
     Align = alClient
     AutoSize = True
@@ -3179,7 +3179,7 @@ object FrmHome: TFrmHome
     ExplicitHeight = 1080
   end
   object btnAbrirDashBoard: TcxButton
-    Left = 5
+    Left = 1
     Top = 243
     Width = 35
     Height = 34
@@ -3201,7 +3201,7 @@ object FrmHome: TFrmHome
     Font.Style = [fsBold]
     ParentFont = False
     OnClick = btnAbrirDashBoardClick
-    ExplicitLeft = 3
+    ExplicitLeft = -3
   end
   object pnlDados: TPanel
     Left = 1289
@@ -6864,13 +6864,13 @@ object FrmHome: TFrmHome
           'pge).'
         Width = 450
       end>
-    ExplicitTop = 698
-    ExplicitWidth = 1372
+    ExplicitTop = 701
+    ExplicitWidth = 1370
   end
   object pnlArvoreRelatorio: TJvRollOut
     Left = 0
     Top = 0
-    Width = 401
+    Width = 22
     Height = 702
     Align = alLeft
     ButtonFont.Charset = DEFAULT_CHARSET
@@ -6880,6 +6880,7 @@ object FrmHome: TFrmHome
     ButtonFont.Style = []
     Caption = 'Relat'#243'rios'
     Placement = plLeft
+    Collapsed = True
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -11
@@ -6897,7 +6898,7 @@ object FrmHome: TFrmHome
     object tlb1: TToolBar
       Left = 21
       Top = 1
-      Width = 379
+      Width = 0
       Height = 26
       ButtonHeight = 26
       ButtonWidth = 31
@@ -6920,40 +6921,44 @@ object FrmHome: TFrmHome
       ShowHint = True
       TabOrder = 0
       Transparent = False
-      ExplicitWidth = 475
+      ExplicitWidth = 379
       object btnRecolher: TToolButton
         Left = 0
         Top = 0
         Hint = 'Fechar todos os n'#243's'
         AutoSize = True
         ImageIndex = 2
+        Wrap = True
         OnClick = btnRecolherClick
       end
       object btnExpandir: TToolButton
-        Left = 31
-        Top = 0
+        Left = 0
+        Top = 26
         Hint = 'Abrir todos os n'#243's'
         AutoSize = True
         ImageIndex = 1
+        Wrap = True
         OnClick = btnExpandirClick
       end
       object btnBuscar: TToolButton
-        Left = 62
-        Top = 0
+        Left = 0
+        Top = 52
         Caption = 'btnBuscar'
         ImageIndex = 4
+        Wrap = True
         OnClick = btnBuscarClick
       end
       object btnLimpar: TToolButton
-        Left = 93
-        Top = 0
+        Left = 0
+        Top = 78
         Caption = 'btnLimpar'
         ImageIndex = 5
+        Wrap = True
         OnClick = btnLimparClick
       end
       object btnRefresh: TToolButton
-        Left = 124
-        Top = 0
+        Left = 0
+        Top = 104
         Caption = 'btnRefresh'
         ImageIndex = 7
         OnClick = btnRefreshClick
@@ -6962,17 +6967,18 @@ object FrmHome: TFrmHome
     object pnl_treerelpasta: TPanel
       Left = 21
       Top = 27
-      Width = 379
+      Width = 0
       Height = 674
       Align = alClient
       BevelOuter = bvNone
       TabOrder = 1
-      ExplicitWidth = 475
+      ExplicitWidth = 379
+      ExplicitHeight = 673
       object lbRelatorios: TLabel
         AlignWithMargins = True
         Left = 3
         Top = 649
-        Width = 373
+        Width = -6
         Height = 22
         Align = alBottom
         Caption = 'Relat'#243'rios'

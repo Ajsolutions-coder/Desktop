@@ -146,23 +146,26 @@ inherited FrmManEmpresa: TFrmManEmpresa
       Width = 728
       Height = 508
       ActivePage = tsWhatsApp
+      Images = DMBase.ilOpcoes
       MultiLine = True
       ParentFont = False
+      StyleName = 'Cyan Dusk'
       OnChange = pgcManutencaoChange
       ExplicitWidth = 728
       ExplicitHeight = 508
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitTop = 42
+        ImageIndex = 58
+        ExplicitTop = 44
         ExplicitWidth = 720
-        ExplicitHeight = 462
+        ExplicitHeight = 460
         inherited pnlDadosPrincipais: TPanel
           Width = 720
-          Height = 462
+          Height = 460
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
           ExplicitWidth = 720
-          ExplicitHeight = 462
+          ExplicitHeight = 460
           object grpEmpresa: TGroupBox
             Left = 5
             Top = 2
@@ -972,7 +975,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Left = 5
             Top = 345
             Width = 710
-            Height = 112
+            Height = 110
             Align = alClient
             Caption = '| Contato |'
             Font.Charset = DEFAULT_CHARSET
@@ -1143,12 +1146,12 @@ inherited FrmManEmpresa: TFrmManEmpresa
       end
       object tsConfNFe: TTabSheet
         Caption = 'Documentos Fiscais'
-        ImageIndex = 1
+        ImageIndex = 64
         object pnlConfNFe: TPanel
           Left = 0
           Top = 0
           Width = 720
-          Height = 462
+          Height = 460
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1303,7 +1306,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Left = 5
             Top = 345
             Width = 710
-            Height = 112
+            Height = 110
             Align = alClient
             Caption = '| Web Service |'
             Font.Charset = DEFAULT_CHARSET
@@ -1505,14 +1508,13 @@ inherited FrmManEmpresa: TFrmManEmpresa
               Left = 208
               Top = 15
               Width = 497
-              Height = 92
+              Height = 90
               Align = alRight
               TabOrder = 3
               Properties.ActivePage = ts1
               Properties.CustomButtons.Buttons = <>
-              ClientRectBottom = 88
-              ClientRectLeft = 4
-              ClientRectRight = 493
+              ClientRectBottom = 90
+              ClientRectRight = 497
               ClientRectTop = 24
               object ts1: TcxTabSheet
                 Caption = 'Configura'#231#227'o'
@@ -1520,8 +1522,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
                 object pnl3: TPanel
                   Left = 0
                   Top = 0
-                  Width = 489
-                  Height = 64
+                  Width = 497
+                  Height = 66
                   Align = alClient
                   ParentBackground = False
                   TabOrder = 0
@@ -1725,8 +1727,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
                 object pnl2: TPanel
                   Left = 0
                   Top = 0
-                  Width = 489
-                  Height = 64
+                  Width = 497
+                  Height = 66
                   Align = alClient
                   ParentBackground = False
                   TabOrder = 0
@@ -1839,9 +1841,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
             TabOrder = 0
             Properties.ActivePage = tsNFe
             Properties.CustomButtons.Buttons = <>
-            ClientRectBottom = 155
-            ClientRectLeft = 4
-            ClientRectRight = 706
+            ClientRectBottom = 159
+            ClientRectRight = 710
             ClientRectTop = 24
             object tsNFe: TcxTabSheet
               Caption = 'NF-e'
@@ -1849,8 +1850,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
               object pnlTotalizadorMDFe: TPanel
                 Left = 0
                 Top = 0
-                Width = 702
-                Height = 131
+                Width = 710
+                Height = 135
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -1867,8 +1868,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
                   AlignWithMargins = True
                   Left = 5
                   Top = 5
-                  Width = 528
-                  Height = 121
+                  Width = 536
+                  Height = 125
                   Align = alClient
                   Caption = '| Geral |'
                   Font.Charset = DEFAULT_CHARSET
@@ -2101,10 +2102,10 @@ inherited FrmManEmpresa: TFrmManEmpresa
                 end
                 object grpOpcoesNFE: TGroupBox
                   AlignWithMargins = True
-                  Left = 536
+                  Left = 544
                   Top = 5
                   Width = 161
-                  Height = 121
+                  Height = 125
                   Margins.Left = 0
                   Align = alRight
                   Caption = '| Op'#231#245'es |'
@@ -2246,8 +2247,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
               object pnl1: TPanel
                 Left = 0
                 Top = 0
-                Width = 702
-                Height = 131
+                Width = 710
+                Height = 135
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2264,8 +2265,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
                   AlignWithMargins = True
                   Left = 5
                   Top = 5
-                  Width = 692
-                  Height = 121
+                  Width = 700
+                  Height = 125
                   Align = alClient
                   Caption = '| Geral |'
                   Font.Charset = DEFAULT_CHARSET
@@ -2639,8 +2640,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
               object Panel2: TPanel
                 Left = 0
                 Top = 0
-                Width = 702
-                Height = 131
+                Width = 710
+                Height = 135
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2660,8 +2661,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
                 object GroupBox7: TGroupBox
                   Left = 5
                   Top = 5
-                  Width = 692
-                  Height = 121
+                  Width = 700
+                  Height = 125
                   Align = alClient
                   Caption = '| Geral |'
                   Font.Charset = DEFAULT_CHARSET
@@ -2888,8 +2889,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
               object Panel4: TPanel
                 Left = 0
                 Top = 0
-                Width = 702
-                Height = 131
+                Width = 710
+                Height = 135
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2906,8 +2907,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
                   AlignWithMargins = True
                   Left = 5
                   Top = 5
-                  Width = 692
-                  Height = 121
+                  Width = 700
+                  Height = 125
                   Align = alClient
                   Caption = '| Geral |'
                   Font.Charset = DEFAULT_CHARSET
@@ -2918,8 +2919,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
                   ParentFont = False
                   TabOrder = 0
                   DesignSize = (
-                    692
-                    121)
+                    700
+                    125)
                   object Label126: TLabel
                     Left = 10
                     Top = 15
@@ -3604,7 +3605,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
                   object dbcbbEMPN_NFCE_PIS_COFINS_PADRAO: TJvDBComboBox
                     Left = 539
                     Top = 98
-                    Width = 46
+                    Width = 54
                     Height = 21
                     Style = csOwnerDrawVariable
                     DataField = 'EMPN_NFCE_PIS_COFINS_PADRAO'
@@ -3676,8 +3677,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
               object Panel3: TPanel
                 Left = 0
                 Top = 0
-                Width = 702
-                Height = 131
+                Width = 710
+                Height = 135
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -3808,10 +3809,10 @@ inherited FrmManEmpresa: TFrmManEmpresa
                 end
                 object grpOpcoesEnvio: TGroupBox
                   AlignWithMargins = True
-                  Left = 519
+                  Left = 527
                   Top = 5
                   Width = 175
-                  Height = 118
+                  Height = 122
                   Margins.Top = 0
                   Align = alRight
                   Caption = '| Op'#231#245'es de Envio |'
@@ -4210,12 +4211,12 @@ inherited FrmManEmpresa: TFrmManEmpresa
       end
       object tsDadosContador: TTabSheet
         Caption = 'Contabilidade'
-        ImageIndex = 2
+        ImageIndex = 54
         object pnlDadosContabilidade: TPanel
           Left = 0
           Top = 0
           Width = 720
-          Height = 462
+          Height = 460
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -4818,12 +4819,12 @@ inherited FrmManEmpresa: TFrmManEmpresa
       end
       object tsConfiguracoesCadastros: TTabSheet
         Caption = 'Configura'#231#245'es Cadastros'
-        ImageIndex = 3
+        ImageIndex = 28
         object pnlConfCadastros: TPanel
           Left = 0
           Top = 0
           Width = 720
-          Height = 462
+          Height = 460
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -6135,12 +6136,12 @@ inherited FrmManEmpresa: TFrmManEmpresa
       end
       object tsConfFinanceiro: TTabSheet
         Caption = 'Configura'#231#245'es Financeiro'
-        ImageIndex = 4
+        ImageIndex = 73
         object pnlConfFinanceiro: TPanel
           Left = 0
           Top = 0
           Width = 720
-          Height = 462
+          Height = 460
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -7010,12 +7011,12 @@ inherited FrmManEmpresa: TFrmManEmpresa
       end
       object tsTablet: TTabSheet
         Caption = 'Configura'#231#245'es Tablet'
-        ImageIndex = 5
+        ImageIndex = 89
         object pnlTablet: TPanel
           Left = 0
           Top = 0
           Width = 720
-          Height = 462
+          Height = 460
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -7218,12 +7219,12 @@ inherited FrmManEmpresa: TFrmManEmpresa
       end
       object tsPlanoContas: TTabSheet
         Caption = 'Plano Contas'
-        ImageIndex = 6
+        ImageIndex = 105
         object Panel1: TPanel
           Left = 0
           Top = 0
           Width = 720
-          Height = 462
+          Height = 460
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -7659,7 +7660,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Left = 8
             Top = 134
             Width = 704
-            Height = 320
+            Height = 318
             Align = alClient
             Caption = '| Financeiro |'
             DoubleBuffered = False
@@ -8924,12 +8925,12 @@ inherited FrmManEmpresa: TFrmManEmpresa
       end
       object tsHerdar: TTabSheet
         Caption = 'Replicar Dados'
-        ImageIndex = 7
+        ImageIndex = 52
         object pnlReplicar: TPanel
           Left = 0
           Top = 0
           Width = 720
-          Height = 462
+          Height = 460
           Align = alClient
           ParentBackground = False
           TabOrder = 0
@@ -9168,683 +9169,27 @@ inherited FrmManEmpresa: TFrmManEmpresa
               TabOrder = 8
             end
           end
-          object grp3: TGroupBox
-            AlignWithMargins = True
-            Left = 4
-            Top = 126
-            Width = 712
-            Height = 114
-            Align = alTop
-            Caption = '| Servidor Remoto |'
-            DoubleBuffered = False
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            ParentDoubleBuffered = False
-            ParentFont = False
-            TabOrder = 1
-            object lbl16: TLabel
-              Left = 10
-              Top = 63
-              Width = 145
-              Height = 13
-              Caption = 'Sincronizar dados de produtos'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl19: TLabel
-              Left = 10
-              Top = 20
-              Width = 223
-              Height = 13
-              Caption = 'Endere'#231'o de conex'#227'o (nome de dom'#237'nio ou IP)'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl17: TLabel
-              Left = 524
-              Top = 20
-              Width = 85
-              Height = 13
-              Caption = 'Porta de conex'#227'o'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object JvDBComboBox1: TJvDBComboBox
-              Left = 10
-              Top = 79
-              Width = 145
-              Height = 22
-              Style = csOwnerDrawVariable
-              DataField = 'EMSR_SINC_DADOS_PRODUTO'
-              DataSource = DMEmpresa.dsTB_EMP_SERVIDOR_REMOTO
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              Items.Strings = (
-                'N'#195'O'
-                'SIM')
-              ParentFont = False
-              TabOrder = 0
-              Values.Strings = (
-                'N'
-                'S')
-              ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-              ListSettings.OutfilteredValueFont.Color = clRed
-              ListSettings.OutfilteredValueFont.Height = -11
-              ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-              ListSettings.OutfilteredValueFont.Style = []
-              OnChange = dbcbbEMP_TIPOChange
-            end
-            object cxDBCheckBox2: TcxDBCheckBox
-              Left = 162
-              Top = 79
-              Caption = 'Pre'#231'o de Custo'
-              DataBinding.DataField = 'EMSR_SINC_PRECO_CUSTO'
-              DataBinding.DataSource = DMEmpresa.dsTB_EMP_SERVIDOR_REMOTO
-              ParentFont = False
-              Properties.NullStyle = nssUnchecked
-              Properties.ValueChecked = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clBtnText
-              TabOrder = 1
-            end
-            object cxDBCheckBox3: TcxDBCheckBox
-              Left = 265
-              Top = 79
-              Caption = 'Pre'#231'o de Venda'
-              DataBinding.DataField = 'EMSR_SINC_PRECO_VENDA'
-              DataBinding.DataSource = DMEmpresa.dsTB_EMP_SERVIDOR_REMOTO
-              ParentFont = False
-              Properties.NullStyle = nssUnchecked
-              Properties.ValueChecked = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clBtnText
-              TabOrder = 2
-            end
-            object EMSR_ENDERECO_ACESSO: TcxDBTextEdit
-              Left = 10
-              Top = 36
-              DataBinding.DataField = 'EMSR_ENDERECO_ACESSO'
-              DataBinding.DataSource = DMEmpresa.dsTB_EMP_SERVIDOR_REMOTO
-              ParentFont = False
-              Properties.CharCase = ecUpperCase
-              TabOrder = 3
-              Width = 508
-            end
-            object EMSR_PORTA_ACESSO: TcxDBTextEdit
-              Left = 524
-              Top = 36
-              DataBinding.DataField = 'EMSR_PORTA_ACESSO'
-              DataBinding.DataSource = DMEmpresa.dsTB_EMP_SERVIDOR_REMOTO
-              ParentFont = False
-              Properties.CharCase = ecUpperCase
-              TabOrder = 4
-              Width = 178
-            end
-          end
-          object grp5: TGroupBox
-            AlignWithMargins = True
-            Left = 4
-            Top = 246
-            Width = 712
-            Height = 212
-            Align = alClient
-            Caption = '| Replica'#231#227'o Minas Rio |'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            ParentFont = False
-            TabOrder = 2
-            object pnlCliente: TPanel
-              Left = 2
-              Top = 15
-              Width = 708
-              Height = 65
-              Align = alTop
-              BevelInner = bvRaised
-              BevelOuter = bvNone
-              Caption = 'pnlCliente'
-              Padding.Left = 3
-              Padding.Right = 3
-              Padding.Bottom = 3
-              ParentBackground = False
-              ShowCaption = False
-              TabOrder = 0
-              object grpCodigoCliente: TGroupBox
-                AlignWithMargins = True
-                Left = 147
-                Top = 4
-                Width = 134
-                Height = 54
-                Align = alLeft
-                Caption = '| C'#243'digo Cliente |'
-                Color = clBtnFace
-                DoubleBuffered = False
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentBackground = False
-                ParentColor = False
-                ParentDoubleBuffered = False
-                ParentFont = False
-                TabOrder = 1
-                object dbedtEMPC_EXP_CLIENTE: TJvDBCalcEdit
-                  Left = 10
-                  Top = 22
-                  Width = 114
-                  Height = 21
-                  Color = clCream
-                  DecimalPlaces = 0
-                  DisplayFormat = '0'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = [fsBold]
-                  ParentFont = False
-                  ShowButton = False
-                  TabOrder = 0
-                  DecimalPlacesAlwaysShown = True
-                  DataField = 'EMPC_EXP_CLIENTE'
-                  DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-                end
-              end
-              object grpCodigoNatOPer: TGroupBox
-                AlignWithMargins = True
-                Left = 287
-                Top = 4
-                Width = 134
-                Height = 54
-                Align = alLeft
-                Caption = '| C'#243'digo Nat Oper |'
-                Color = clBtnFace
-                DoubleBuffered = False
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentBackground = False
-                ParentColor = False
-                ParentDoubleBuffered = False
-                ParentFont = False
-                TabOrder = 2
-                object dbedtEMPC_EXP_NAT_OPER: TJvDBCalcEdit
-                  Left = 10
-                  Top = 22
-                  Width = 114
-                  Height = 21
-                  Color = clCream
-                  DecimalPlaces = 0
-                  DisplayFormat = '0'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = [fsBold]
-                  ParentFont = False
-                  ShowButton = False
-                  TabOrder = 0
-                  DecimalPlacesAlwaysShown = True
-                  DataField = 'EMPC_EXP_NAT_OPER'
-                  DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-                end
-              end
-              object grpCodigoVendedor: TGroupBox
-                AlignWithMargins = True
-                Left = 427
-                Top = 4
-                Width = 134
-                Height = 54
-                Align = alLeft
-                Caption = '| C'#243'digo Vendedor |'
-                Color = clBtnFace
-                DoubleBuffered = False
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentBackground = False
-                ParentColor = False
-                ParentDoubleBuffered = False
-                ParentFont = False
-                TabOrder = 3
-                object dbedtEMPC_EXP_VENDEDOR: TJvDBCalcEdit
-                  Left = 10
-                  Top = 22
-                  Width = 114
-                  Height = 21
-                  Color = clCream
-                  DecimalPlaces = 0
-                  DisplayFormat = '0'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = [fsBold]
-                  ParentFont = False
-                  ShowButton = False
-                  TabOrder = 0
-                  DecimalPlacesAlwaysShown = True
-                  DataField = 'EMPC_EXP_VENDEDOR'
-                  DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-                end
-              end
-              object grpCodigoEmpresa: TGroupBox
-                AlignWithMargins = True
-                Left = 7
-                Top = 4
-                Width = 134
-                Height = 54
-                Align = alLeft
-                Caption = '| C'#243'digo Empresa |'
-                Color = clBtnFace
-                DoubleBuffered = False
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentBackground = False
-                ParentColor = False
-                ParentDoubleBuffered = False
-                ParentFont = False
-                TabOrder = 0
-                object dbedtEMPC_EXP_EMPRESA: TJvDBCalcEdit
-                  Left = 10
-                  Top = 22
-                  Width = 114
-                  Height = 21
-                  Color = clCream
-                  DecimalPlaces = 0
-                  DisplayFormat = '0'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = [fsBold]
-                  ParentFont = False
-                  ShowButton = False
-                  TabOrder = 0
-                  DecimalPlacesAlwaysShown = True
-                  DataField = 'EMPC_EXP_EMPRESA'
-                  DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-                end
-              end
-              object grpCodigoConferente: TGroupBox
-                AlignWithMargins = True
-                Left = 567
-                Top = 4
-                Width = 134
-                Height = 54
-                Align = alLeft
-                Caption = '| C'#243'digo Conferente |'
-                Color = clBtnFace
-                DoubleBuffered = False
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentBackground = False
-                ParentColor = False
-                ParentDoubleBuffered = False
-                ParentFont = False
-                TabOrder = 4
-                object dbedtEMPC_EXP_CONFERENTE: TJvDBCalcEdit
-                  Left = 10
-                  Top = 22
-                  Width = 114
-                  Height = 21
-                  Color = clCream
-                  DecimalPlaces = 0
-                  DisplayFormat = '0'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = [fsBold]
-                  ParentFont = False
-                  ShowButton = False
-                  TabOrder = 0
-                  DecimalPlacesAlwaysShown = True
-                  DataField = 'EMPC_EXP_CONFERENTE'
-                  DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-                end
-              end
-            end
-            object pnlDiretorio: TPanel
-              Left = 2
-              Top = 145
-              Width = 708
-              Height = 65
-              Align = alTop
-              Padding.Left = 3
-              Padding.Right = 3
-              Padding.Bottom = 3
-              TabOrder = 1
-              object grp11: TGroupBox
-                AlignWithMargins = True
-                Left = 7
-                Top = 4
-                Width = 694
-                Height = 54
-                Align = alClient
-                Caption = '| Diret'#243'rio banco de dados empresa ANTIGA |'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-                TabOrder = 0
-                object dbedtPDCC_CAMINHO_BANCO: TJvDBComboEdit
-                  Left = 10
-                  Top = 25
-                  Width = 674
-                  Height = 21
-                  DataField = 'EMPC_EXP_CAMINHO_EMP_ANTIGA'
-                  DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = []
-                  ImageKind = ikEllipsis
-                  ParentFont = False
-                  TabOrder = 0
-                end
-              end
-            end
-            object Panel5: TPanel
-              Left = 2
-              Top = 80
-              Width = 708
-              Height = 65
-              Align = alTop
-              Padding.Left = 3
-              Padding.Right = 3
-              Padding.Bottom = 3
-              TabOrder = 2
-              object GroupBox9: TGroupBox
-                AlignWithMargins = True
-                Left = 7
-                Top = 4
-                Width = 694
-                Height = 54
-                Align = alClient
-                Caption = '| Diret'#243'rio banco de dados empresa NOVA |'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-                TabOrder = 0
-                object dbedtEMPC_EXP_CAMINHO_EMP_NOVA: TJvDBComboEdit
-                  Left = 10
-                  Top = 25
-                  Width = 674
-                  Height = 21
-                  DataField = 'EMPC_EXP_CAMINHO_EMP_NOVA'
-                  DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = []
-                  ImageKind = ikEllipsis
-                  ParentFont = False
-                  TabOrder = 0
-                end
-              end
-            end
-          end
-        end
-      end
-      object tsRet: TTabSheet
-        Caption = 'Configura'#231#227'o (RET) '
-        ImageIndex = 9
-        object pnlRet: TPanel
-          Left = 0
-          Top = 0
-          Width = 720
-          Height = 462
-          Align = alClient
-          BevelInner = bvRaised
-          BevelOuter = bvLowered
-          Caption = 'pnlDadosContabilidade'
-          Padding.Left = 3
-          Padding.Right = 3
-          Padding.Bottom = 3
-          ParentBackground = False
-          ShowCaption = False
-          TabOrder = 0
-          object GroupBox10: TGroupBox
-            AlignWithMargins = True
-            Left = 8
-            Top = 5
-            Width = 704
-            Height = 71
-            Align = alTop
-            Caption = '| Configura'#231#227'o |'
-            DoubleBuffered = False
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            ParentDoubleBuffered = False
-            ParentFont = False
-            TabOrder = 0
-            object Label158: TLabel
-              Left = 69
-              Top = 19
-              Width = 47
-              Height = 13
-              Caption = 'In'#237'cio RET'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object Label159: TLabel
-              Left = 271
-              Top = 19
-              Width = 85
-              Height = 13
-              Caption = 'Base Custo M'#233'dio'
-              Color = clBtnFace
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentColor = False
-              ParentFont = False
-            end
-            object lbl25: TLabel
-              Left = 10
-              Top = 19
-              Width = 40
-              Height = 13
-              Caption = 'Usa RET'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object Label160: TLabel
-              Left = 174
-              Top = 19
-              Width = 78
-              Height = 13
-              Caption = 'Usar qual Pre'#231'o '
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object dbedtEMPC_INICIO_RET: TJvDBDateEdit
-              Left = 69
-              Top = 35
-              Width = 99
-              Height = 21
-              DataField = 'EMPC_INICIO_RET'
-              DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              ShowNullDate = False
-              TabOrder = 1
-            end
-            object dbedtEMPC_BASE_CUSTO_MEDIO_RET: TJvDBCalcEdit
-              Left = 271
-              Top = 35
-              Width = 85
-              Height = 21
-              Color = 13434828
-              DecimalPlaces = 0
-              DisplayFormat = '0'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              ParentFont = False
-              ShowButton = False
-              TabOrder = 3
-              DecimalPlacesAlwaysShown = True
-              DataField = 'EMPC_BASE_CUSTO_MEDIO_RET'
-              DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-            end
-            object dbcbbEMPC_USA_RET: TJvDBComboBox
-              Left = 10
-              Top = 35
-              Width = 53
-              Height = 22
-              Style = csOwnerDrawFixed
-              DataField = 'EMPC_USA_RET'
-              DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              Items.Strings = (
-                'N'#195'O'
-                'SIM')
-              ParentFont = False
-              TabOrder = 0
-              UpdateFieldImmediatelly = True
-              Values.Strings = (
-                'N'
-                'S')
-              ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-              ListSettings.OutfilteredValueFont.Color = clRed
-              ListSettings.OutfilteredValueFont.Height = -11
-              ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-              ListSettings.OutfilteredValueFont.Style = []
-            end
-            object dbcbbEMPC_QUAL_PRECO_RET: TJvDBComboBox
-              Left = 174
-              Top = 35
-              Width = 91
-              Height = 22
-              Style = csOwnerDrawFixed
-              DataField = 'EMPC_QUAL_PRECO_RET'
-              DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              Items.Strings = (
-                'MEDIO'
-                'VENDA')
-              ParentFont = False
-              TabOrder = 2
-              UpdateFieldImmediatelly = True
-              Values.Strings = (
-                'M'
-                'V')
-              ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-              ListSettings.OutfilteredValueFont.Color = clRed
-              ListSettings.OutfilteredValueFont.Height = -11
-              ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-              ListSettings.OutfilteredValueFont.Style = []
-            end
-          end
         end
       end
       object tsIMendes: TTabSheet
         Caption = 'Configura'#231#227'o iMendes'
-        ImageIndex = 9
+        ImageIndex = 107
         object Panel11: TPanel
           Left = 0
-          Top = 0
-          Width = 720
-          Height = 462
-          Align = alClient
+          Top = 16
+          Width = 697
+          Height = 446
           ParentBackground = False
           TabOrder = 0
-          ExplicitWidth = 716
-          ExplicitHeight = 461
           object grpConfiguracoesIMendes: TGroupBox
             AlignWithMargins = True
             Left = 4
             Top = 4
-            Width = 712
+            Width = 689
             Height = 71
             Align = alTop
             Caption = '| Configura'#231#245'es iMendes |'
             TabOrder = 0
-            ExplicitWidth = 708
             object Label155: TLabel
               Left = 10
               Top = 20
@@ -9888,14 +9233,13 @@ inherited FrmManEmpresa: TFrmManEmpresa
               OnChange = dbcbbEMPI_ATIVARChange
             end
             object pnlIMendes: TPanel
-              Left = 73
+              Left = 50
               Top = 15
               Width = 637
               Height = 54
               Align = alRight
               BevelOuter = bvNone
               TabOrder = 1
-              ExplicitLeft = 69
               object Label156: TLabel
                 Left = 5
                 Top = 5
@@ -9958,7 +9302,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                 Align = alRight
                 Caption = 'Consultar iMendes'
                 OptionsImage.ImageIndex = 51
-                OptionsImage.Images = DMBase.ilOpcoes
                 TabOrder = 0
                 OnClick = btnConsultarServicoClick
               end
@@ -10036,12 +9379,11 @@ inherited FrmManEmpresa: TFrmManEmpresa
             AlignWithMargins = True
             Left = 4
             Top = 81
-            Width = 712
+            Width = 689
             Height = 114
             Align = alTop
             Caption = '| Outras Configura'#231#245'es iMendes |'
             TabOrder = 1
-            ExplicitWidth = 708
             object Label163: TLabel
               Left = 10
               Top = 20
@@ -10183,27 +9525,25 @@ inherited FrmManEmpresa: TFrmManEmpresa
           object Memo1: TMemo
             Left = 1
             Top = 198
-            Width = 718
-            Height = 263
+            Width = 695
+            Height = 247
             Cursor = crHandPoint
             Align = alClient
             Lines.Strings = (
               '')
             ScrollBars = ssVertical
             TabOrder = 2
-            ExplicitWidth = 714
-            ExplicitHeight = 262
           end
         end
       end
       object tsWhatsApp: TTabSheet
-        Caption = 'tsWhatsApp'
-        ImageIndex = 10
+        Caption = 'WhatsApp'
+        ImageIndex = 78
         object Panel8: TPanel
           Left = 0
           Top = 0
           Width = 720
-          Height = 462
+          Height = 460
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -10214,14 +9554,12 @@ inherited FrmManEmpresa: TFrmManEmpresa
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitWidth = 729
-          ExplicitHeight = 497
           DesignSize = (
             720
-            462)
+            460)
           object Label165: TLabel
             Left = 10
-            Top = 55
+            Top = 12
             Width = 53
             Height = 13
             Caption = 'IP Servidor'
@@ -10234,7 +9572,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
           end
           object Label166: TLabel
             Left = 259
-            Top = 55
+            Top = 12
             Width = 26
             Height = 13
             Caption = 'Porta'
@@ -10247,7 +9585,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
           end
           object Label167: TLabel
             Left = 10
-            Top = 100
+            Top = 57
             Width = 238
             Height = 13
             Caption = 'Caminho dos arquivos de Relat'#243'rio Compartilhada'
@@ -10259,8 +9597,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
             ParentFont = False
           end
           object Label184: TLabel
-            Left = 10
-            Top = 12
+            Left = 326
+            Top = 13
             Width = 125
             Height = 13
             Caption = 'Tipo de Servidor WhatsUP'
@@ -10273,7 +9611,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
           end
           object dbedtEMPC_WHATSUP_IP: TcxDBTextEdit
             Left = 10
-            Top = 71
+            Top = 28
             DataBinding.DataField = 'EMPC_WHATSUP_IP'
             DataBinding.DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
             ParentFont = False
@@ -10283,7 +9621,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
           end
           object dbedtEMPC_WHATSUP_PORTA: TcxDBTextEdit
             Left = 259
-            Top = 71
+            Top = 28
             DataBinding.DataField = 'EMPC_WHATSUP_PORTA'
             DataBinding.DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
             ParentFont = False
@@ -10291,10 +9629,10 @@ inherited FrmManEmpresa: TFrmManEmpresa
             OnKeyPress = dbedtEMP_COMPLEMENTOKeyPress
             Width = 61
           end
-          object JvDBComboEdit5: TJvDBComboEdit
+          object dbedtEMPC_WHATSUP_PASTA: TJvDBComboEdit
             Left = 10
-            Top = 116
-            Width = 306
+            Top = 73
+            Width = 703
             Height = 21
             CharCase = ecUpperCase
             DataField = 'EMPC_WHATSUP_PASTA'
@@ -10308,15 +9646,17 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Anchors = [akLeft, akTop, akRight]
             ParentFont = False
             TabOrder = 2
+            OnButtonClick = dbedtEMPC_WHATSUP_PASTAButtonClick
           end
-          object JvDBComboBox2: TJvDBComboBox
-            Left = 10
-            Top = 28
-            Width = 310
+          object dbcbbEMPC_WHATSUP_TIPO: TJvDBComboBox
+            Left = 326
+            Top = 29
+            Width = 387
             Height = 21
             Style = csOwnerDrawVariable
             DataField = 'EMPC_WHATSUP_TIPO'
             DataSource = DMEmpresa.dsTB_EMP_CONF_CADASTROS
+            Enabled = False
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
@@ -10325,7 +9665,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
             ItemHeight = 15
             Items.Strings = (
               'ANTIGO - TINJECT'
-              'NOVO - NODEJS')
+              'TINJECT')
             ParentFont = False
             TabOrder = 3
             Values.Strings = (

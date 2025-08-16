@@ -1,47 +1,47 @@
 inherited FrmManNCMTributo: TFrmManNCMTributo
   Caption = 'Manuten'#231#227'o de NCM - Tributos'
-  ClientHeight = 538
-  ClientWidth = 672
-  ExplicitWidth = 678
-  ExplicitHeight = 567
-  PixelsPerInch = 96
+  ClientHeight = 537
+  ClientWidth = 668
+  ExplicitWidth = 684
+  ExplicitHeight = 576
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 492
-    Width = 672
+    Top = 477
+    Width = 668
     ExplicitTop = 492
     ExplicitWidth = 672
-    inherited btnFechar: TBitBtn
-      Left = 540
-      ExplicitLeft = 540
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 411
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 411
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 539
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 539
+    end
+    inherited btnFechar: TcxButton
+      Left = 540
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 540
     end
   end
   inherited pnlDados: TPanel
-    Width = 672
-    Height = 492
+    Width = 668
+    Height = 477
     ExplicitWidth = 672
     ExplicitHeight = 492
     inherited pgcManutencao: TPageControl
       Width = 668
-      Height = 488
+      Height = 474
       ExplicitWidth = 668
       ExplicitHeight = 488
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 660
-        ExplicitHeight = 460
+        ExplicitHeight = 446
         inherited pnlDadosPrincipais: TPanel
           Width = 660
-          Height = 460
+          Height = 446
           ParentFont = False
           ExplicitWidth = 660
           ExplicitHeight = 460
@@ -150,7 +150,7 @@ inherited FrmManNCMTributo: TFrmManNCMTributo
           end
           object pnl1: TPanel
             Left = 2
-            Top = 154
+            Top = 140
             Width = 656
             Height = 188
             Align = alBottom
@@ -158,6 +158,7 @@ inherited FrmManNCMTributo: TFrmManNCMTributo
             Caption = 'pnl1'
             ShowCaption = False
             TabOrder = 7
+            ExplicitTop = 154
             object grpICMS: TGroupBox
               AlignWithMargins = True
               Left = 3
@@ -450,7 +451,7 @@ inherited FrmManNCMTributo: TFrmManNCMTributo
               AlignWithMargins = True
               Left = 3
               Top = 117
-              Width = 650
+              Width = 646
               Height = 68
               Align = alBottom
               Caption = '| ICMS ST |'
@@ -464,6 +465,7 @@ inherited FrmManNCMTributo: TFrmManNCMTributo
               ParentColor = False
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 650
               object lbl6: TLabel
                 Left = 13
                 Top = 20
@@ -821,8 +823,8 @@ inherited FrmManNCMTributo: TFrmManNCMTributo
           object GroupBox1: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 345
-            Width = 650
+            Top = 330
+            Width = 646
             Height = 110
             Align = alBottom
             Caption = '| Mensagem Fiscal |'
@@ -833,6 +835,8 @@ inherited FrmManNCMTributo: TFrmManNCMTributo
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 8
+            ExplicitTop = 345
+            ExplicitWidth = 650
             object btnAlterarNCM: TSpeedButton
               Left = 125
               Top = 19
@@ -1054,7 +1058,7 @@ inherited FrmManNCMTributo: TFrmManNCMTributo
               StyleDisabled.TextColor = clBlack
               TabOrder = 1
               Height = 60
-              Width = 640
+              Width = 636
             end
           end
           object dbcbbPRDT_ICMS_ORIGEM: TJvDBComboBox
@@ -1135,8 +1139,8 @@ inherited FrmManNCMTributo: TFrmManNCMTributo
           end
           object pgcICMS: TPageControl
             Left = 2
-            Top = 95
-            Width = 656
+            Top = 80
+            Width = 652
             Height = 59
             ActivePage = tsRegimeNormal
             Align = alBottom
@@ -1148,6 +1152,8 @@ inherited FrmManNCMTributo: TFrmManNCMTributo
             MultiLine = True
             ParentFont = False
             TabOrder = 6
+            ExplicitTop = 95
+            ExplicitWidth = 656
             object tsSimplesNacional: TTabSheet
               Caption = 'tsSimplesNacional'
               ImageIndex = 1

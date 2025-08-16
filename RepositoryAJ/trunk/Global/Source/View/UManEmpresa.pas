@@ -478,15 +478,6 @@ type
     Label139: TLabel;
     dbcbbEMPN_NFCE_PIS_COFINS_PADRAO: TJvDBComboBox;
     Label140: TLabel;
-    grp3: TGroupBox;
-    lbl16: TLabel;
-    lbl19: TLabel;
-    lbl17: TLabel;
-    JvDBComboBox1: TJvDBComboBox;
-    cxDBCheckBox2: TcxDBCheckBox;
-    cxDBCheckBox3: TcxDBCheckBox;
-    EMSR_ENDERECO_ACESSO: TcxDBTextEdit;
-    EMSR_PORTA_ACESSO: TcxDBTextEdit;
     chckEMPN_VENDER_ESTOQUE_NEGATIVO: TcxDBCheckBox;
     pgc1: TcxPageControl;
     tsProxy: TcxTabSheet;
@@ -517,24 +508,6 @@ type
     Label151: TLabel;
     dbedtEMPC_PERC_VAREJO_SEMIJOIAS: TJvDBCalcEdit;
     Label152: TLabel;
-    grp5: TGroupBox;
-    pnlCliente: TPanel;
-    grpCodigoCliente: TGroupBox;
-    dbedtEMPC_EXP_CLIENTE: TJvDBCalcEdit;
-    grpCodigoNatOPer: TGroupBox;
-    dbedtEMPC_EXP_NAT_OPER: TJvDBCalcEdit;
-    grpCodigoVendedor: TGroupBox;
-    dbedtEMPC_EXP_VENDEDOR: TJvDBCalcEdit;
-    grpCodigoEmpresa: TGroupBox;
-    dbedtEMPC_EXP_EMPRESA: TJvDBCalcEdit;
-    grpCodigoConferente: TGroupBox;
-    dbedtEMPC_EXP_CONFERENTE: TJvDBCalcEdit;
-    pnlDiretorio: TPanel;
-    grp11: TGroupBox;
-    dbedtPDCC_CAMINHO_BANCO: TJvDBComboEdit;
-    Panel5: TPanel;
-    GroupBox9: TGroupBox;
-    dbedtEMPC_EXP_CAMINHO_EMP_NOVA: TJvDBComboEdit;
     chckEMP_VALIDAR_LICENCA: TcxDBCheckBox;
     chckEMPC_DESC_ICMS_CUSTO_MEDIO: TcxDBCheckBox;
     dbedtEMPC_PERC_SHOP_SEMIJOIAS: TJvDBCalcEdit;
@@ -549,19 +522,8 @@ type
     edtEMP_HORA_INTERVALO: TJvDBSpinEdit;
     dbcbbEMP_STATUS: TJvDBComboBox;
     Label137: TLabel;
-    tsRet: TTabSheet;
-    pnlRet: TPanel;
-    GroupBox10: TGroupBox;
-    dbedtEMPC_INICIO_RET: TJvDBDateEdit;
-    Label158: TLabel;
-    dbedtEMPC_BASE_CUSTO_MEDIO_RET: TJvDBCalcEdit;
-    Label159: TLabel;
-    dbcbbEMPC_USA_RET: TJvDBComboBox;
-    lbl25: TLabel;
     dbcbbEMPC_BUSCA_CEP: TJvDBComboBox;
     lbl20: TLabel;
-    Label160: TLabel;
-    dbcbbEMPC_QUAL_PRECO_RET: TJvDBComboBox;
     tsIMendes: TTabSheet;
     Panel11: TPanel;
     grpConfiguracoesIMendes: TGroupBox;
@@ -594,8 +556,8 @@ type
     Label184: TLabel;
     dbedtEMPC_WHATSUP_IP: TcxDBTextEdit;
     dbedtEMPC_WHATSUP_PORTA: TcxDBTextEdit;
-    JvDBComboEdit5: TJvDBComboEdit;
-    JvDBComboBox2: TJvDBComboBox;
+    dbedtEMPC_WHATSUP_PASTA: TJvDBComboEdit;
+    dbcbbEMPC_WHATSUP_TIPO: TJvDBComboBox;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -693,6 +655,7 @@ type
     procedure dbcbbEMPI_ATIVARChange(Sender: TObject);
     procedure btnConsultarServicoClick(Sender: TObject);
     procedure pgcManutencaoChange(Sender: TObject);
+    procedure dbedtEMPC_WHATSUP_PASTAButtonClick(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -3101,11 +3064,37 @@ begin
   end;
 end;
 
+procedure TFrmManEmpresa.dbedtEMPC_WHATSUP_PASTAButtonClick(Sender: TObject);
+begin
+  inherited;
+  JvSelectDirectory1.InitialDir := ExtractFileDir(Application.ExeName);
+  if (JvSelectDirectory1.Execute) then
+    DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_PASTA.AsString :=
+      JvSelectDirectory1.Directory;
+end;
+
 procedure TFrmManEmpresa.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
   if (pgcManutencao.ActivePage = tsIMendes) then
-    dbcbbEMPI_ATIVARChange(Self);
+    dbcbbEMPI_ATIVARChange(Self)
+  else
+  if (pgcManutencao.ActivePage = tsWhatsApp) then
+  begin
+    if ((Acao = 'I') or (Acao = 'A')) then
+    Begin
+      dbcbbEMPC_WHATSUP_TIPO.ItemIndex := 1;
+
+      if (DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_IP.AsString = EmptyStr) then
+        DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_IP.AsString := 'LOCALHOST';
+
+      if (DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_PORTA.AsString = EmptyStr) then
+        DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_PORTA.AsString := '7079';
+
+      if (DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_PASTA.AsString = EmptyStr) then
+        DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_PASTA.AsString := (ExtractFilePath(Application.ExeName) + '\WhatsApp');
+    End;
+  end;
 end;
 
 procedure TFrmManEmpresa.VerificarContigencia;

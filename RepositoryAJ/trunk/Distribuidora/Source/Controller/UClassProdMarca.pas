@@ -25,6 +25,10 @@ Type
 
   procedure ExportarMarcaEmpresasHeranca();
   procedure ExcluirMarcaEmpresaHeranca();
+
+  procedure AbrirQueryPesquisa;
+  procedure FecharQueryPesquisa;
+
   var
     QryAnterior, QryNovo: TFDQuery;
 
@@ -261,5 +265,18 @@ begin
     FreeAndNil(Query);
   end;
 end;
+
+procedure AbrirQueryPesquisa;
+begin
+  DMProdMarca.fdqryPESQUISAR_MARCA.Close;
+  DMProdMarca.fdqryPESQUISAR_MARCA.Open();
+end;
+
+procedure FecharQueryPesquisa;
+begin
+  DMProdMarca.fdqryPESQUISAR_MARCA.Close;
+end;
+
+
 
 end.

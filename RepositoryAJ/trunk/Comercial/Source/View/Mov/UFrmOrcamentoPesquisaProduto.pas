@@ -22,12 +22,8 @@ uses
   cxGridDBTableView, cxGrid, Vcl.StdCtrls, System.IniFiles,
   Vcl.ExtCtrls, dxSkinsForm, Vcl.ImgList, cxImageComboBox, dxGDIPlusClasses,
   Vcl.Buttons, System.ImageList, dxSkinMetropolis, dxSkinMetropolisDark,
-  dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, cxCalc, cxCurrencyEdit, cxContainer, cxTextEdit, cxMaskEdit, cxDropDownEdit,
-  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
-  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
-  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxCore;
+  dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, cxCalc, cxCurrencyEdit,
+  cxContainer, cxTextEdit, cxMaskEdit, cxDropDownEdit, System.StrUtils;
 
 type
   TFrmOrcamentoPesquisaProduto = class(TForm)
@@ -63,6 +59,8 @@ type
     gridItensDBTableView1PRD_PRECO_VENDA: TcxGridDBColumn;
     lbl2: TLabel;
     lblTipoConsulta: TLabel;
+    cxgrdbclmnGrid1DBTableView1PRD_ESTOQUE_MINIMO: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1PRD_ESTOQUE_MINIMO_NF: TcxGridDBColumn;
     procedure edtFiltroChange(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure cxgrdbtblvwGrid1DBTableView1KeyDown(Sender: TObject;
@@ -79,13 +77,17 @@ type
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure btnVenderClick(Sender: TObject);
     procedure cxgrdCadastroDBTableView1KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure cxgrdbtblvwGrid1DBTableView1CustomDrawCell(
+      Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+      AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
   private
     { Private declarations }
     procedure GravarIni();
     procedure CarregarConfiguracaoIni();
   public
     { Public declarations }
-    vTipoConsulta: integer;
+    var
+      vTipoConsulta: Integer;
   end;
 
 var
@@ -165,6 +167,30 @@ begin
   end;
 end;
 
+procedure TFrmOrcamentoPesquisaProduto.cxgrdbtblvwGrid1DBTableView1CustomDrawCell(
+  Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+begin
+  if (ifthen(DMOrcamento.fdqryTB_ECFECF_VENDER_ESTOQUE_NEGATIVO.AsString = 'S', 'S', 'N') = 'S') then
+  begin
+    if (DMOrcamento.fdqryTB_ECFECF_MOSTRAR_QUAL_ESTOQUE.AsString = 'D') then
+    begin
+      if (AViewInfo.GridRecord.Values[cxgrdbtblvwGrid1DBTableView1ESTOQUE_PRODUTO.Index] <=
+         AViewInfo.GridRecord.Values[cxgrdbclmnGrid1DBTableView1PRD_ESTOQUE_MINIMO.Index])
+      then
+        ACanvas.Canvas.Font.Color := $00004AE6;
+    end
+    else
+    if (DMOrcamento.fdqryTB_ECFECF_MOSTRAR_QUAL_ESTOQUE.AsString = 'L') then
+    begin
+      if (AViewInfo.GridRecord.Values[gridItensDBTableView1ESTOQUE_PRODUTO_NF.Index] <=
+         AViewInfo.GridRecord.Values[cxgrdbclmnGrid1DBTableView1PRD_ESTOQUE_MINIMO_NF.Index])
+      then
+        ACanvas.Canvas.Font.Color := $00004AE6;
+    end;
+  end;
+end;
+
 procedure TFrmOrcamentoPesquisaProduto.cxgrdbtblvwGrid1DBTableView1KeyDown(
   Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
@@ -206,19 +232,25 @@ end;
 
 procedure TFrmOrcamentoPesquisaProduto.edtFiltroChange(Sender: TObject);
 begin
-  tmrPesquisa.Enabled := True;
-  vTempo := 0;
+   if not(vTipoConsulta = 2) then
+  begin
+    tmrPesquisa.Enabled := True;
+    vTempo := 0;
+  end;
 end;
 
 procedure TFrmOrcamentoPesquisaProduto.edtFiltroExit(Sender: TObject);
 begin
-  try
-    UClassOrcamento.PesquisarProduto(Trim(edtFiltro.Text),
-                                     vTipoConsulta); //0 - CONTÉM NA PALAVRA //1 - COMEÇA NA PALAVRA
-  except
-    on E : Exception do
-    begin
-      MessageDlg(E.Message, mtWarning, [mbOK], 0);
+  if not(vTipoConsulta = 2) then
+  begin
+    try
+      UClassOrcamento.PesquisarProduto(Trim(edtFiltro.Text),
+                                       vTipoConsulta); //0 - CONTÉM NA PALAVRA //1 - COMEÇA NA PALAVRA
+    except
+      on E : Exception do
+      begin
+        MessageDlg(E.Message, mtWarning, [mbOK], 0);
+      end;
     end;
   end;
 end;
@@ -302,6 +334,13 @@ begin
   cxgrdbtblvwGrid1DBTableView1.DataController.DataModeController.GridMode := False;
 
   CarregarConfiguracaoIni;
+
+  if (vTipoConsulta = 2) then
+  begin
+    edtFiltro.Text := 'ESCOLHA O ITEM DESEJADO';
+    cxgrdProdutos.SetFocus;
+  end;
+  Self.BringToFront;
 end;
 
 procedure TFrmOrcamentoPesquisaProduto.GravarIni;
@@ -312,7 +351,7 @@ begin
   if not DirectoryExists(ExtractFilePath(Application.ExeName) + 'ECF\' + TGlobal.GetInstance.EmpCnpj) then
     MkDir(ExtractFilePath(Application.ExeName) + 'ECF\' + TGlobal.GetInstance.EmpCnpj);
 
-  ArqINI := ExtractFilePath(Application.ExeName) + 'ECF\' + TGlobal.GetInstance.EmpCnpj + '\ConfiguraNFCe.Ini';
+  ArqINI := ExtractFilePath(Application.ExeName) + 'ECF\' + TGlobal.GetInstance.EmpCnpj + '\ConfiguraORC.Ini';
 
   if (vTipoConsulta = 0) then
     vTipoConsulta := 1

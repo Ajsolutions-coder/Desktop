@@ -4,26 +4,24 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
   BorderIcons = []
   BorderStyle = bsSingle
   Caption = 'Parcelamento Pagamento a Prazo'
-  ClientHeight = 539
-  ClientWidth = 1152
+  ClientHeight = 538
+  ClientWidth = 1148
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   Position = poMainFormCenter
   OnCloseQuery = FormCloseQuery
   OnKeyDown = FormKeyDown
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object pnlFinalizarCupom: TPanel
     Left = 0
     Top = 0
-    Width = 1152
-    Height = 539
+    Width = 1148
+    Height = 538
     Align = alClient
     BevelInner = bvRaised
     BevelOuter = bvLowered
@@ -36,6 +34,8 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
+    ExplicitWidth = 1156
+    ExplicitHeight = 539
     object pnlBotoes: TPanel
       Left = 2
       Top = 489
@@ -55,7 +55,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
       ParentFont = False
       TabOrder = 0
       DesignSize = (
-        1148
+        1144
         48)
       object lblAltera: TLabel
         Left = 10
@@ -74,7 +74,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         Transparent = True
       end
       object btnConfirmar: TBitBtn
-        Left = 1003
+        Left = 999
         Top = 5
         Width = 138
         Height = 40
@@ -106,9 +106,10 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         ParentFont = False
         TabOrder = 0
         OnClick = btnConfirmarClick
+        ExplicitLeft = 1003
       end
       object btnCancelar: TBitBtn
-        Left = 861
+        Left = 857
         Top = 5
         Width = 138
         Height = 40
@@ -140,19 +141,22 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         ParentFont = False
         TabOrder = 1
         OnClick = btnCancelarClick
+        ExplicitLeft = 861
       end
     end
     object pnlPgtoMostra: TPanel
       Left = 2
       Top = 2
-      Width = 1148
-      Height = 487
+      Width = 1144
+      Height = 486
       Align = alClient
       Padding.Left = 3
       Padding.Top = 3
       Padding.Right = 3
       Padding.Bottom = 3
       TabOrder = 1
+      ExplicitWidth = 1152
+      ExplicitHeight = 487
       object Panel2: TPanel
         AlignWithMargins = True
         Left = 7
@@ -171,11 +175,12 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         ParentFont = False
         ShowCaption = False
         TabOrder = 0
+        ExplicitWidth = 1138
         DesignSize = (
-          1134
+          1130
           74)
         object Label2: TLabel
-          Left = 721
+          Left = 717
           Top = 6
           Width = 87
           Height = 24
@@ -188,9 +193,10 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           Font.Style = [fsBold]
           ParentFont = False
           Transparent = True
+          ExplicitLeft = 721
         end
         object Label3: TLabel
-          Left = 915
+          Left = 911
           Top = 6
           Width = 88
           Height = 24
@@ -203,6 +209,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           Font.Style = [fsBold]
           ParentFont = False
           Transparent = True
+          ExplicitLeft = 915
         end
         object Label4: TLabel
           Left = 10
@@ -329,7 +336,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           OnClick = btnAlterarClienteClick
         end
         object lbl1: TLabel
-          Left = 818
+          Left = 814
           Top = 6
           Width = 79
           Height = 24
@@ -342,9 +349,10 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           Font.Style = [fsBold]
           ParentFont = False
           Transparent = True
+          ExplicitLeft = 818
         end
         object edtParcelas: TJvCalcEdit
-          Left = 721
+          Left = 717
           Top = 29
           Width = 91
           Height = 37
@@ -423,9 +431,10 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           TabOrder = 2
           ZeroEmpty = False
           DecimalPlacesAlwaysShown = False
+          ExplicitLeft = 725
         end
         object edtIntervalo: TJvCalcEdit
-          Left = 915
+          Left = 907
           Top = 29
           Width = 91
           Height = 37
@@ -504,6 +513,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           TabOrder = 4
           ZeroEmpty = False
           DecimalPlacesAlwaysShown = False
+          ExplicitLeft = 915
         end
         object dbedtNF_CLIENTE: TJvDBComboEdit
           Left = 10
@@ -654,10 +664,11 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           StyleDisabled.Color = clWindow
           StyleDisabled.TextColor = clBackground
           TabOrder = 1
-          Width = 525
+          ExplicitWidth = 525
+          Width = 517
         end
         object btnGerarRecebimento: TBitBtn
-          Left = 1011
+          Left = 1003
           Top = 29
           Width = 113
           Height = 37
@@ -671,9 +682,10 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           ParentFont = False
           TabOrder = 5
           OnClick = btnGerarRecebimentoClick
+          ExplicitLeft = 1011
         end
         object edtEntrada: TJvCalcEdit
-          Left = 818
+          Left = 810
           Top = 29
           Width = 91
           Height = 37
@@ -752,14 +764,15 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           TabOrder = 3
           ZeroEmpty = False
           DecimalPlacesAlwaysShown = False
+          ExplicitLeft = 818
         end
       end
       object pnlCupom: TPanel
         AlignWithMargins = True
         Left = 7
         Top = 87
-        Width = 1134
-        Height = 393
+        Width = 1130
+        Height = 392
         Align = alClient
         BevelInner = bvRaised
         BevelOuter = bvLowered
@@ -776,10 +789,12 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         ParentFont = False
         ShowCaption = False
         TabOrder = 1
+        ExplicitWidth = 1134
+        ExplicitHeight = 393
         object Label1: TLabel
           Left = 5
           Top = 5
-          Width = 1124
+          Width = 133
           Height = 37
           Align = alTop
           Caption = 'Parcelas'
@@ -790,7 +805,6 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           Font.Style = [fsBold]
           ParentFont = False
           Transparent = True
-          ExplicitWidth = 133
         end
         object cxgrdRecebimentos: TcxGrid
           Left = 5
@@ -807,6 +821,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           TabOrder = 0
           object cxgrdbtblvwRecebimentosDBTableView1: TcxGridDBTableView
             Navigator.Buttons.CustomButtons = <>
+            ScrollbarAnnotations.CustomAnnotations = <>
             OnEditValueChanged = cxgrdbtblvwRecebimentosDBTableView1EditValueChanged
             DataController.DataSource = DMNotaFiscalEmitida.dsLISTA_RECEBIMENTO
             DataController.Summary.DefaultGroupSummaryItems = <>
@@ -833,10 +848,10 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
             OptionsView.Indicator = True
             Styles.Content = cxStyle3
             Styles.ContentEven = cxStyle4
-            Styles.Selection = cxStyle2
             Styles.Footer = cxStyle5
             Styles.Header = cxStyle5
             Styles.Preview = cxStyle2
+            Styles.Selection = cxStyle2
             object cxgrdbtblvwRecebimentosDBTableView1REC_STATUS: TcxGridDBColumn
               DataBinding.FieldName = 'REC_STATUS'
               PropertiesClassName = 'TcxImageComboBoxProperties'

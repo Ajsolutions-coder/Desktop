@@ -32,6 +32,11 @@ type
     fdqryLISTA_GRUPOPGRU_ORDEM: TIntegerField;
     fdqryTB_GRUPOPGRU_EXPORTAR: TStringField;
     fdqryTB_GRUPOPGRU_EXPORTAR_PEDIDO: TStringField;
+    fdqryPESQUISA_GRUPO: TFDQuery;
+    fdqryPESQUISA_GRUPOPGRU_ID: TIntegerField;
+    fdqryPESQUISA_GRUPOPGRU_DESCRICAO: TStringField;
+    fdqryPESQUISA_GRUPOPGRU_EMPRESA: TIntegerField;
+    dsPESQUISA_GRUPO: TDataSource;
   private
     { Private declarations }
   public

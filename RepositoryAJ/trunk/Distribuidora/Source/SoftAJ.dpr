@@ -1019,10 +1019,6 @@ uses
   UnitfrmAlteraPasta in '..\..\..\..\geradorRELATORIOS\UnitfrmAlteraPasta.pas' {frmAlteraPasta},
   UGeradorRelatorio in '..\..\..\..\geradorRELATORIOS\Class\UGeradorRelatorio.pas',
   ClientClassesUnit1 in '..\..\..\..\geradorRELATORIOS\ClientClassesUnit1.pas',
-  Wpp.Manager in '..\..\..\..\geradorRELATORIOS\WhatsAppNode\Wpp.Manager.pas',
-  Wpp.Utils in '..\..\..\..\geradorRELATORIOS\WhatsAppNode\Wpp.Utils.pas',
-  Wpp.Types in '..\..\..\..\geradorRELATORIOS\WhatsAppNode\Wpp.Types.pas',
-  Wpp.THttpWrapper in '..\..\..\..\geradorRELATORIOS\WhatsAppNode\Wpp.THttpWrapper.pas',
   UClassAssuntoEmail in '..\..\Global\Source\Controller\UClassAssuntoEmail.pas',
   UDMAssuntoEmail in '..\..\Global\Source\Model\UDMAssuntoEmail.pas' {DMAssuntoEmail: TDataModule},
   UManEnviarEmail in '..\..\Global\Source\View\UManEnviarEmail.pas' {FrmManEnviaEmail},
@@ -1035,7 +1031,28 @@ uses
   UMsgAlerta in '..\..\Global\Source\View\UMsgAlerta.pas' {FrmMsgAlerta},
   UnitfrmGeradorSQL in '..\..\..\..\GeradorGRIDS\UnitfrmGeradorSQL.pas',
   UFrmHome in '..\..\..\..\geradorRELATORIOS\UFrmHome.pas' {FrmHome},
-  UClassGlobal in '..\..\..\..\geradorRELATORIOS\Class\UClassGlobal.pas';
+  UClassGlobal in '..\..\..\..\geradorRELATORIOS\Class\UClassGlobal.pas',
+  UMovCotacao in 'View\Mov\UMovCotacao.pas' {FrmMovCotacao},
+  UDMCotacao in 'Model\UDMCotacao.pas' {DMCotacao: TDataModule},
+  UManCotacaoConf in 'View\Mov\UManCotacaoConf.pas' {FrmManCotacaoConf},
+  UClassCotacaoFornecedor in 'Controller\UClassCotacaoFornecedor.pas',
+  UClassCotacaoItem in 'Controller\UClassCotacaoItem.pas',
+  UClassCotacao in 'Controller\UClassCotacao.pas',
+  UClassCotacaoProposta in 'Controller\UClassCotacaoProposta.pas',
+  UClassCotacaoConf in 'Controller\UClassCotacaoConf.pas',
+  UManCotacao in 'View\Mov\UManCotacao.pas' {FrmManCotacao},
+  UManCotacaoItem in 'View\Mov\UManCotacaoItem.pas' {FrmManCotacaoItem},
+  UManCotacaoProposta in 'View\Mov\UManCotacaoProposta.pas' {FrmManCotacaoProposta},
+  UManCotacaoImportarProdutos in 'View\Mov\UManCotacaoImportarProdutos.pas' {FrmManCotacaoImportarProduto},
+  UManProdutoAnalisarComprar in 'View\Mov\UManProdutoAnalisarComprar.pas' {FrmManProdutoAnalisarComprar},
+  UManCotacaoEscolherVencedor in 'View\Mov\UManCotacaoEscolherVencedor.pas' {FrmManCotacaoEscolherVencedor},
+  UClassImpressoes in '..\..\..\..\geradorRELATORIOS\Class\UClassImpressoes.pas',
+  UDMImpressoes in '..\..\..\..\geradorRELATORIOS\Model\UDMImpressoes.pas' {DMImpressoes: TDataModule},
+  UManImpressoesTela in '..\..\..\..\geradorRELATORIOS\UManImpressoesTela.pas' {FrmManImpressoesTela},
+  Wpp.Manager in '..\..\..\..\WhatsAppNode\Wpp.Manager.pas',
+  Wpp.THttpWrapper in '..\..\..\..\WhatsAppNode\Wpp.THttpWrapper.pas',
+  Wpp.Types in '..\..\..\..\WhatsAppNode\Wpp.Types.pas',
+  Wpp.Utils in '..\..\..\..\WhatsAppNode\Wpp.Utils.pas';
 
 {$R *.res}
 
@@ -1228,7 +1245,6 @@ begin
   Application.CreateForm(TDMSetorMov, DMSetorMov);
   Application.CreateForm(TDMLocalEmbarqueExterior, DMLocalEmbarqueExterior);
   Application.CreateForm(TDMIntermediador, DMIntermediador);
-  Application.CreateForm(TDMPedidoCompra, DMPedidoCompra);
   Application.CreateForm(TDMClienteRede, DMClienteRede);
   Application.CreateForm(TDMModoPreparo, DMModoPreparo);
   Application.CreateForm(TDMCupomFiscal, DMCupomFiscal);
@@ -1237,8 +1253,9 @@ begin
   Application.CreateForm(TDMGeradorRelatorios, DMGeradorRelatorios);
   Application.CreateForm(TDMGeradorSQL, DMGeradorSQL);
   Application.CreateForm(TDMAssuntoEmail, DMAssuntoEmail);
+  Application.CreateForm(TDMCotacao, DMCotacao);
+  Application.CreateForm(TDMImpressoes, DMImpressoes);
   Application.CreateForm(TDMNotaFiscalEmitida115, DMNotaFiscalEmitida115);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
-  Application.CreateForm(TFrmHome, FrmHome);
   Application.Run;
 end.

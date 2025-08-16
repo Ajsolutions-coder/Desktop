@@ -87,7 +87,8 @@ type
     { Private declarations }
   public
     { Public declarations }
-    vTipoEstoque: string;
+    vTipoEstoque, vTipoProduto: string;
+    vIDProduto: Integer;
   end;
 
   TcxGridTableControllerAccess = class (TcxGridTableController);
@@ -110,6 +111,8 @@ end;
 
 procedure TFrmPesquisarProdutos.btnConfirmarClick(Sender: TObject);
 begin
+  vIDProduto := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+  vTipoProduto := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_TIPO_PRODUTO.AsString;
   Self.ModalResult := mrok;
 end;
 

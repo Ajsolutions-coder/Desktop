@@ -3,49 +3,51 @@ inherited FrmManFornecedor: TFrmManFornecedor
   ClientHeight = 563
   ClientWidth = 734
   OnClose = FormClose
-  ExplicitWidth = 740
-  ExplicitHeight = 592
-  PixelsPerInch = 96
+  ExplicitWidth = 746
+  ExplicitHeight = 601
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 503
     Width = 734
-    ExplicitTop = 492
-    ExplicitWidth = 734
+    ExplicitTop = 502
+    ExplicitWidth = 730
     inherited btnCancelar: TcxButton
+      Left = 429
       LookAndFeel.SkinName = ''
+      ExplicitLeft = 425
     end
     inherited btnConfirmar: TcxButton
       Left = 530
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 530
+      ExplicitLeft = 526
+      ExplicitTop = 2
     end
     inherited btnFechar: TcxButton
       Left = 631
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 631
+      ExplicitLeft = 627
     end
   end
   inherited pnlDados: TPanel
     Width = 734
     Height = 503
-    ExplicitWidth = 734
-    ExplicitHeight = 492
+    ExplicitWidth = 730
+    ExplicitHeight = 502
     inherited pgcManutencao: TPageControl
       Width = 730
       Height = 499
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 730
-      ExplicitHeight = 488
+      ExplicitWidth = 726
+      ExplicitHeight = 498
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 722
-        ExplicitHeight = 460
+        ExplicitHeight = 471
         inherited pnlDadosPrincipais: TPanel
           Width = 722
           Height = 471
-          ExplicitWidth = 722
-          ExplicitHeight = 460
+          ExplicitWidth = 718
+          ExplicitHeight = 470
           object grpFornecedor: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -65,6 +67,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 708
             object Label1: TLabel
               Left = 15
               Top = 18
@@ -539,6 +542,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 708
             object Label7: TLabel
               Left = 118
               Top = 20
@@ -785,13 +789,13 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 708
             object Label13: TLabel
-              Left = 330
-              Top = 62
+              Left = 361
+              Top = 63
               Width = 42
               Height = 13
               Caption = 'Telefone'
-              FocusControl = dbedtFOR_TELEFONE
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clNavy
               Font.Height = -11
@@ -800,12 +804,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
               ParentFont = False
             end
             object Label14: TLabel
-              Left = 455
-              Top = 62
+              Left = 469
+              Top = 63
               Width = 18
               Height = 13
               Caption = 'Fax'
-              FocusControl = dbedtFOR_FAX
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clNavy
               Font.Height = -11
@@ -814,12 +817,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
               ParentFont = False
             end
             object Label15: TLabel
-              Left = 579
-              Top = 62
+              Left = 575
+              Top = 63
               Width = 33
               Height = 13
               Caption = 'Celular'
-              FocusControl = dbedtFOR_CELULAR
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clNavy
               Font.Height = -11
@@ -855,38 +857,64 @@ inherited FrmManFornecedor: TFrmManFornecedor
               Font.Style = []
               ParentFont = False
             end
-            object dbedtFOR_TELEFONE: TcxDBTextEdit
-              Left = 330
-              Top = 78
-              DataBinding.DataField = 'FOR_TELEFONE'
-              DataBinding.DataSource = DMFornecedor.dsTB_FORNECEDOR
+            object btnTestarWhats: TSpeedButton
+              Left = 674
+              Top = 76
+              Width = 25
+              Height = 21
+              Hint = 'Testar envio Whatsapp'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              Glyph.Data = {
+                36050000424D3605000000000000360400002800000010000000100000000100
+                08000000000000010000C2140000C2140000000100000000000020AA0700DDF5
+                DB0082D4760057C34500BAE5B2004BB93600FFFFFF00A6DF9C0040B62A00F8F6
+                F8007CCE6E00F4F4F400CBEEC60034B41E005FC64E004FC33E0094D98900E8F7
+                E6005ECE52002DAF150056CA4800D4EFCF0043B92F00B0E5A90047C2360037B9
+                2300F0FBEF00C6E9BF005DCC4F008DD88200FDFCFD0059C84A00E4F7E10053C4
+                420048C036003CC02B0047BD3400F9FDF90089D97E0040BB2D0062D156004BC5
+                3C0026B00F00EDF9EB00DBF2D700F6FCF6005BCB4D0062C2500048BF360056C7
+                4600BEE7B70032B11A0099DA8E00AADFA000FBFAFB005FCA510053BF400047C7
+                3800FFFFFF0059CE4D0053C9440067CF5A004CBC390038B321004DC13B0041BC
+                2E00FBFDFB00F7F7F700CEEEC900B3E2AA00E7F8E50044B93000D4F1D00058C0
+                450095DD8B004AC3390087DC7E00BFEAB90060CF5400FDFDFB00E9F9E800EFF9
+                ED0060C850008CDD830041B72C00F2FBF100A9E09F0039B7240061CD530050C3
+                3F00DFF7DB00B1E7AB004AC139004DC53E0065C35300ABE1A300FBFBFB00FFFF
+                FF005AC94B00FFFFFF0056CD4800F7F7F90060D15400FBFFFB0054C5430048BD
+                350040BD2C0021AB080056C54400F9F9F90042BB2E00C7EBBF00E5F7E300F9FF
+                F90040BF2E0044BB3000D5F3D100EBF8E800EFFBED0040B92C00F3FBF1000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                0000000000000000000000000000000000000000000000000000000000000000
+                00000000000000000000000000000000000000000000000000000B4336060660
+                430909433606060606061E1E060636060642420606360606060606061B1B5145
+                5E05052F35061E1E06060606046B54333F5454130049751E4306061E1A544747
+                470D3E0A0A0D38256006600656576916165F060606322A3406606D060E696969
+                2C0610151E07270342361E1A40404144255219035227593011061E2B0F221D06
+                027268595959595C70061E42371848060C4B31313131311F2D1E42064A234D06
+                1729626262625D26061E06065114585B3D2E1C1C1C1C3C460606060606486439
+                124E4E4E64640C060606060606065053283B3B284C2006060606060606060606
+                5501011A06060606060606060606060606060606060606060606}
               ParentFont = False
-              Properties.CharCase = ecUpperCase
-              TabOrder = 2
-              OnKeyPress = dbedtFOR_TELEFONEKeyPress
-              Width = 119
-            end
-            object dbedtFOR_FAX: TcxDBTextEdit
-              Left = 455
-              Top = 78
-              DataBinding.DataField = 'FOR_FAX'
-              DataBinding.DataSource = DMFornecedor.dsTB_FORNECEDOR
-              ParentFont = False
-              Properties.CharCase = ecUpperCase
-              TabOrder = 3
-              OnKeyPress = dbedtFOR_FAXKeyPress
-              Width = 119
-            end
-            object dbedtFOR_CELULAR: TcxDBTextEdit
-              Left = 580
-              Top = 78
-              DataBinding.DataField = 'FOR_CELULAR'
-              DataBinding.DataSource = DMFornecedor.dsTB_FORNECEDOR
-              ParentFont = False
-              Properties.CharCase = ecUpperCase
-              TabOrder = 4
-              OnKeyPress = dbedtFOR_CELULARKeyPress
-              Width = 119
+              ParentShowHint = False
+              ShowHint = True
+              OnClick = btnTestarWhatsClick
             end
             object dbedtFOR_EMAIL: TcxDBTextEdit
               Left = 15
@@ -895,7 +923,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
               DataBinding.DataSource = DMFornecedor.dsTB_FORNECEDOR
               ParentFont = False
               TabOrder = 1
-              Width = 310
+              Width = 340
             end
             object dbedtFOR_CONTATO: TcxDBTextEdit
               Left = 15
@@ -907,6 +935,60 @@ inherited FrmManFornecedor: TFrmManFornecedor
               TabOrder = 0
               OnKeyPress = dbedtFOR_CONTATOKeyPress
               Width = 684
+            end
+            object cxdbmskdtFOR_TELEFONE: TcxDBMaskEdit
+              Left = 361
+              Top = 78
+              DataBinding.DataField = 'FOR_TELEFONE'
+              DataBinding.DataSource = DMFornecedor.dsTB_FORNECEDOR
+              ParentFont = False
+              Properties.AlwaysShowBlanksAndLiterals = True
+              Properties.IgnoreMaskBlank = True
+              Properties.EditMask = '!\(99\)#0000-0000;0;_'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.IsFontAssigned = True
+              TabOrder = 2
+              Width = 102
+            end
+            object cxdbmskdtFOR_FAX: TcxDBMaskEdit
+              Left = 469
+              Top = 78
+              DataBinding.DataField = 'FOR_FAX'
+              DataBinding.DataSource = DMFornecedor.dsTB_FORNECEDOR
+              ParentFont = False
+              Properties.AlwaysShowBlanksAndLiterals = True
+              Properties.IgnoreMaskBlank = True
+              Properties.EditMask = '!\(99\)#0000-0000;0;_'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.IsFontAssigned = True
+              TabOrder = 3
+              Width = 100
+            end
+            object cxdbmskdtFOR_CELULAR: TcxDBMaskEdit
+              Left = 575
+              Top = 78
+              DataBinding.DataField = 'FOR_CELULAR'
+              DataBinding.DataSource = DMFornecedor.dsTB_FORNECEDOR
+              ParentFont = False
+              Properties.AlwaysShowBlanksAndLiterals = True
+              Properties.IgnoreMaskBlank = True
+              Properties.EditMask = '!\(99\)90000-0000;0;_'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.IsFontAssigned = True
+              TabOrder = 4
+              Width = 102
             end
           end
           object GroupBox5: TGroupBox
@@ -928,7 +1010,8 @@ inherited FrmManFornecedor: TFrmManFornecedor
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 3
-            ExplicitHeight = 55
+            ExplicitWidth = 708
+            ExplicitHeight = 65
             object Label75: TLabel
               Left = 10
               Top = 20
@@ -1176,15 +1259,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
       object tsFinanceiro: TTabSheet
         Caption = 'Financeiro'
         ImageIndex = 2
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlFinanceiro: TPanel
           Left = 0
           Top = 0
           Width = 722
-          Height = 460
+          Height = 471
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1198,12 +1277,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 474
           object pgcFinanceiro: TPageControl
             Left = 2
             Top = 2
             Width = 718
-            Height = 456
+            Height = 467
             ActivePage = tsChequesEmitidos
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
@@ -1214,7 +1292,6 @@ inherited FrmManFornecedor: TFrmManFornecedor
             ParentFont = False
             TabOrder = 0
             OnChange = pgcFinanceiroChange
-            ExplicitHeight = 470
             object tsPagamentosAbertos: TTabSheet
               Caption = 'Pagamentos Abertos'
               Font.Charset = DEFAULT_CHARSET
@@ -1224,15 +1301,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
               Font.Style = []
               ImageIndex = 3
               ParentFont = False
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlPagamentosAbertos: TPanel
                 Left = 0
                 Top = 0
                 Width = 710
-                Height = 442
+                Height = 439
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -1242,7 +1315,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 TabOrder = 0
                 object pnlLegendaRec: TPanel
                   Left = 2
-                  Top = 384
+                  Top = 381
                   Width = 706
                   Height = 56
                   Align = alBottom
@@ -1870,7 +1943,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                   Left = 2
                   Top = 63
                   Width = 706
-                  Height = 321
+                  Height = 318
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -1882,6 +1955,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                   object cxgrdbtblvw1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMFornecedor.dsLISTA_PAG_ABERTO
                     DataController.Filter.Options = [fcoCaseInsensitive]
                     DataController.Summary.DefaultGroupSummaryItems = <>
@@ -2007,15 +2081,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
             object tsPagamentosBaixados: TTabSheet
               Caption = 'Pagamentos Baixados'
               ImageIndex = 1
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlPagamentosBaixados: TPanel
                 Left = 0
                 Top = 0
                 Width = 710
-                Height = 442
+                Height = 439
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2025,7 +2095,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 TabOrder = 0
                 object pnl2: TPanel
                   Left = 2
-                  Top = 384
+                  Top = 381
                   Width = 706
                   Height = 56
                   Align = alBottom
@@ -2593,7 +2663,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                   Left = 2
                   Top = 63
                   Width = 706
-                  Height = 321
+                  Height = 318
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -2605,6 +2675,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                   object cxgrdbtblvw2: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMFornecedor.dsLISTA_PAG_BAIXADO
                     DataController.Filter.Options = [fcoCaseInsensitive]
                     DataController.Summary.DefaultGroupSummaryItems = <>
@@ -2729,15 +2800,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
             object tsChequesEmitidos: TTabSheet
               Caption = 'Cheques Emitidos'
               ImageIndex = 2
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlChequesEmitidos: TPanel
                 Left = 0
                 Top = 0
                 Width = 710
-                Height = 442
+                Height = 439
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2747,7 +2814,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 TabOrder = 0
                 object pnl4: TPanel
                   Left = 2
-                  Top = 384
+                  Top = 381
                   Width = 706
                   Height = 56
                   Align = alBottom
@@ -3122,7 +3189,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                   Left = 2
                   Top = 63
                   Width = 706
-                  Height = 321
+                  Height = 318
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -3134,6 +3201,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                   object cxgrdbtblvw3: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMFornecedor.dsLISTA_CHEQUE_EMITIDO
                     DataController.Filter.Options = [fcoCaseInsensitive]
                     DataController.Summary.DefaultGroupSummaryItems = <>
@@ -3376,15 +3444,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
       object tsContatos: TTabSheet
         Caption = 'Contatos'
         ImageIndex = 3
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlContato: TPanel
           Left = 0
           Top = 0
           Width = 722
-          Height = 474
+          Height = 471
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -3403,7 +3467,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
           TabOrder = 0
           object pnlControlesItens: TPanel
             Left = 5
-            Top = 430
+            Top = 427
             Width = 712
             Height = 39
             Align = alBottom
@@ -3949,10 +4013,10 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 425
             object cxGridDBTableView5: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMFornecedor.dsLISTA_CONTATO
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Summary.DefaultGroupSummaryItems = <>
@@ -4021,15 +4085,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
       object tsObservacao: TTabSheet
         Caption = 'Observa'#231#227'o'
         ImageIndex = 4
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlObservacao: TPanel
           Left = 0
           Top = 0
           Width = 722
-          Height = 460
+          Height = 471
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -4037,13 +4097,12 @@ inherited FrmManFornecedor: TFrmManFornecedor
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 474
           object grp3: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
             Width = 712
-            Height = 450
+            Height = 461
             Align = alClient
             Caption = '| Observa'#231#227'o (M'#225'ximo 2000 Caract'#233'res)|'
             Font.Charset = DEFAULT_CHARSET
@@ -4057,7 +4116,6 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 464
             object dbmmoFOR_OBSERVACAO: TcxDBMemo
               Left = 5
               Top = 18
@@ -4073,7 +4131,6 @@ inherited FrmManFornecedor: TFrmManFornecedor
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              ExplicitHeight = 441
               Height = 438
               Width = 702
             end
@@ -4089,15 +4146,11 @@ inherited FrmManFornecedor: TFrmManFornecedor
         Font.Style = []
         ImageIndex = 1
         ParentFont = False
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
           Width = 722
-          Height = 474
+          Height = 471
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -4116,7 +4169,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
           TabOrder = 0
           object pnlLegenda: TPanel
             Left = 5
-            Top = 413
+            Top = 410
             Width = 712
             Height = 56
             Align = alBottom
@@ -4390,7 +4443,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Left = 5
             Top = 5
             Width = 712
-            Height = 408
+            Height = 405
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -4401,6 +4454,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             TabOrder = 1
             object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -4466,6 +4520,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'
@@ -4523,7 +4578,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
     Left = 352
     Top = 528
     Bitmap = {
-      494C010108001800100110001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010108001800040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000003000000001002000000000000030
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

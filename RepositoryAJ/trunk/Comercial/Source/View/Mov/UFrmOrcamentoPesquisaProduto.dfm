@@ -4,26 +4,27 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
   BorderIcons = []
   BorderStyle = bsSingle
   Caption = 'Tela de Pesquisa de Produto'
-  ClientHeight = 718
-  ClientWidth = 1110
+  ClientHeight = 719
+  ClientWidth = 1114
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
+  OldCreateOrder = False
   Position = poScreenCenter
-  WindowState = wsMinimized
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnKeyDown = FormKeyDown
   OnShow = FormShow
+  PixelsPerInch = 96
   TextHeight = 13
   object pnlPesquisa: TPanel
     Left = 0
     Top = 0
-    Width = 1110
-    Height = 718
+    Width = 1114
+    Height = 719
     Align = alClient
     BevelInner = bvRaised
     BevelOuter = bvLowered
@@ -36,13 +37,11 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 1106
-    ExplicitHeight = 717
     object cxgrdProdutos: TcxGrid
       Left = 2
       Top = 55
-      Width = 1106
-      Height = 627
+      Width = 1110
+      Height = 628
       Align = alClient
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -51,13 +50,11 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitWidth = 1102
-      ExplicitHeight = 626
       object cxgrdbtblvwGrid1DBTableView1: TcxGridDBTableView
         OnKeyDown = cxgrdbtblvwGrid1DBTableView1KeyDown
         Navigator.Buttons.CustomButtons = <>
         FilterBox.Visible = fvNever
-        ScrollbarAnnotations.CustomAnnotations = <>
+        OnCustomDrawCell = cxgrdbtblvwGrid1DBTableView1CustomDrawCell
         DataController.DataModeController.SmartRefresh = True
         DataController.DataSource = DMOrcamento.dsPESQUISA_PRODUTO
         DataController.Filter.Options = [fcoCaseInsensitive]
@@ -82,8 +79,8 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
         Styles.Content = cxStyle3
         Styles.ContentEven = cxStyle4
         Styles.Inactive = cxStyle1
-        Styles.Preview = cxStyle2
         Styles.Selection = cxStyle2
+        Styles.Preview = cxStyle2
         object cxgrdbclmnGrid1DBTableView1PRD_STATUS: TcxGridDBColumn
           DataBinding.FieldName = 'PRD_STATUS'
           PropertiesClassName = 'TcxImageComboBoxProperties'
@@ -145,6 +142,16 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
           DataBinding.FieldName = 'ESTOQUE_PRODUTO_NF'
           Width = 81
         end
+        object cxgrdbclmnGrid1DBTableView1PRD_ESTOQUE_MINIMO: TcxGridDBColumn
+          Caption = 'Min'#237'mo Deposito'
+          DataBinding.FieldName = 'PRD_ESTOQUE_MINIMO'
+          Visible = False
+        end
+        object cxgrdbclmnGrid1DBTableView1PRD_ESTOQUE_MINIMO_NF: TcxGridDBColumn
+          Caption = 'Min'#237'mo Loja'
+          DataBinding.FieldName = 'PRD_ESTOQUE_MINIMO_NF'
+          Visible = False
+        end
       end
       object cxgrdlvlGrid1Level1: TcxGridLevel
         GridView = cxgrdbtblvwGrid1DBTableView1
@@ -153,7 +160,7 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
     object edtFiltro: TEdit
       Left = 2
       Top = 2
-      Width = 1106
+      Width = 1110
       Height = 53
       Align = alTop
       Alignment = taCenter
@@ -169,12 +176,12 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
       OnExit = edtFiltroExit
       OnKeyDown = edtFiltroKeyDown
       OnKeyPress = edtFiltroKeyPress
-      ExplicitWidth = 1102
+      ExplicitTop = -4
     end
     object pnlControles: TPanel
       Left = 2
-      Top = 682
-      Width = 1106
+      Top = 683
+      Width = 1110
       Height = 34
       Align = alBottom
       BevelInner = bvRaised
@@ -187,8 +194,6 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
       ParentFont = False
       ShowCaption = False
       TabOrder = 2
-      ExplicitTop = 681
-      ExplicitWidth = 1102
       object lbl1: TLabel
         Left = 36
         Top = 10
@@ -423,7 +428,7 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
         Layout = tlCenter
       end
       object btnSair: TBitBtn
-        Left = 978
+        Left = 982
         Top = 2
         Width = 126
         Height = 30
@@ -550,10 +555,9 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
         Spacing = 2
         TabOrder = 0
         OnClick = btnSairClick
-        ExplicitLeft = 974
       end
       object btnConversoes: TBitBtn
-        Left = 852
+        Left = 856
         Top = 2
         Width = 126
         Height = 30
@@ -643,10 +647,9 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
         Spacing = 2
         TabOrder = 1
         OnClick = btnConversoesClick
-        ExplicitLeft = 848
       end
       object btnVender: TBitBtn
-        Left = 726
+        Left = 730
         Top = 2
         Width = 126
         Height = 30
@@ -773,7 +776,6 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
         Spacing = 2
         TabOrder = 2
         OnClick = btnVenderClick
-        ExplicitLeft = 722
       end
     end
   end
@@ -841,7 +843,7 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
     Left = 288
     Top = 312
     Bitmap = {
-      494C010105000001040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010105000001640110001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000002000000001002000000000000020
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

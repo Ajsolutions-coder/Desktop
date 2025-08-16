@@ -8,7 +8,7 @@ uses db, SysUtils, FireDAC.Comp.Client, ACBrValidador, ActnMan, ActnList, Vcl.Co
     FireDAC.Stan.Option, FireDAC.Stan.Error, FireDAC.UI.Intf, IdICMPClient,
     FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.VCLUI.Wait, Dialogs, Printers, WinSpool,
     Messages, Winapi.WinInet, System.IniFiles, ACBRMail, IdFTP, System.JSON, REST.Response.Adapter,
-    Vcl.Imaging.jpeg;
+    Vcl.Imaging.jpeg, ClientClassesUnit1;
 
 type
   TParametro = record
@@ -743,6 +743,7 @@ type
     function EnviarEmail(Host, Email, Senha, Assunto, Corpo: String; Porta, Timeout: Integer; Anexos, ListaDestinatarios: TStringList): Boolean;
     function EnviarEmail2(Host, Email, Senha, Assunto, Corpo: String; Porta, Timeout: Integer; Anexos, ListaDestinatarios: TStringList): Boolean;
     function EnviarEmailRelatorio(Assunto, Corpo: String; Anexos, ListaDestinatarios: TStringList; pUsuario: Integer = 0; pEmpresa:Integer = 0): Boolean;
+    function EnviarEmailAJ(Assunto, Corpo: String; Anexos, ListaDestinatarios: TStringList; pUsuario: Integer = 0; pEmpresa: Integer=0): Boolean;
 
     function ExecutarSQL(Sql: string) : string;
     function RetornarLogoEmpresa: TJPEGImage;
@@ -791,6 +792,7 @@ type
 
     procedure DuplicarQueryNova(pQuery: TFDQuery; pCampoID: String; pID: Integer; pTransacao: TFDTransaction; pCampoEmpresa: String = ''; pEmp: Integer = 0);
 
+    procedure EnviarMensagemWhats(pTelefone, pMsg: String);
 
   private
     PermissoesUsuario: Array [0..500] of TPermissao;
@@ -807,12 +809,14 @@ type
   procedure DestruirSplash();
   procedure ConstruiSplash(pMsg, pAcao: String; pProgressBar: Boolean = False);
 
+  procedure InitParametro(var vPar: TParametro);
+
 
 implementation
 
 { TGlobal }
 
-uses UDMBase, UClassUsuario, USplash, UClassImpressoras, UClassEmpresa;
+uses UDMBase, UClassUsuario, USplash, UClassImpressoras, UClassEmpresa, Wpp.Manager, Wpp.Types;
 
 
 function TGlobal.StringToHex(S: String): string;
@@ -2893,6 +2897,101 @@ begin
   end;
 end;
 
+function TGlobal.EnviarEmailAJ(Assunto, Corpo: String; Anexos,
+  ListaDestinatarios: TStringList; pUsuario, pEmpresa: Integer): Boolean;
+var
+  I: Integer;
+  vUsuario : TUsuario;
+  vEmpresa: TEmpresa;
+  vNome: String;
+begin
+  if pEmpresa = 0 then
+     vEmpresa := UClassEmpresa.RetornarDadosEmpresa(TGlobal.GetInstance.EmpId)
+  else
+     vEmpresa := UClassEmpresa.RetornarDadosEmpresa(pEmpresa);
+
+  Result := False;
+  DMBase.ACBrMail.Clear;
+  vUsuario := UClassUsuario.RetornarDadosUsuario(pUsuario);
+
+  if (trim(vUsuario.UsuEmailHost) <> EmptyStr) then
+  begin
+    DMBase.ACBrMail.Host := vUsuario.UsuEmailHost;
+    DMBase.ACBrMail.Port := vUsuario.UsuEmailPorta;
+    DMBase.ACBrMail.Username := vUsuario.UsuEmailUsuario;
+    DMBase.ACBrMail.Password := vUsuario.UsuEmailSenha;
+    DMBase.ACBrMail.From := vUsuario.UsuEmailUsuario;
+    DMBase.ACBrMail.SetSSL := (vUsuario.UsuEmailSSL = 'S');
+    DMBase.ACBrMail.SetTLS := (vUsuario.UsuEmailTSL = 'S');
+    DMBase.ACBrMail.ReadingConfirmation := (vUsuario.UsuEmailConfirma = 'S');
+    DMBase.ACBrMail.UseThread := (vUsuario.UsuEmailThread = 'S');
+    DMBase.ACBrMail.FromName := vUsuario.UsuEmailNome;
+  end
+  else
+  if (trim(TGlobal.GetInstance.UsuEmailHost) <> EmptyStr) then
+  begin
+    DMBase.ACBrMail.Host := TGlobal.GetInstance.UsuEmailHost;
+    DMBase.ACBrMail.Port := TGlobal.GetInstance.UsuEmailPorta;
+    DMBase.ACBrMail.Username := TGlobal.GetInstance.UsuEmailUsuario;
+    DMBase.ACBrMail.Password := TGlobal.GetInstance.UsuEmailSenha;
+    DMBase.ACBrMail.From := TGlobal.GetInstance.UsuEmailUsuario;
+    DMBase.ACBrMail.SetSSL := (TGlobal.GetInstance.UsuEmailSSL = 'S');
+    DMBase.ACBrMail.SetTLS := (TGlobal.GetInstance.UsuEmailTSL = 'S');
+    DMBase.ACBrMail.ReadingConfirmation := (TGlobal.GetInstance.UsuEmailConfirma = 'S');
+    DMBase.ACBrMail.UseThread := (TGlobal.GetInstance.UsuEmailThread = 'S');
+    DMBase.ACBrMail.FromName := TGlobal.GetInstance.UsuEmailNome;
+  end
+  else
+  begin
+    DMBase.ACBrMail.Host := vEmpresa.EmpnEmailHost;
+    DMBase.ACBrMail.Port := vEmpresa.EmpnEmailPorta;
+    DMBase.ACBrMail.Username := vEmpresa.EmpnEmailUsuario;
+    DMBase.ACBrMail.Password := vEmpresa.EmpnEmailSenha;
+    DMBase.ACBrMail.From := vEmpresa.EmpnEmailUsuario;
+    DMBase.ACBrMail.SetSSL := (vEmpresa.EmpnEmailSSL = 'S');
+    DMBase.ACBrMail.SetTLS := (vEmpresa.EmpnEmailTSL = 'S');
+    DMBase.ACBrMail.ReadingConfirmation := (vEmpresa.EmpnEmailConfirma = 'S');
+    DMBase.ACBrMail.UseThread := (vEmpresa.EmpnEmailThread = 'S');
+    DMBase.ACBrMail.FromName := vEmpresa.EmpFantasia;
+  end;
+
+  DMBase.ACBrMail.Subject := Assunto;
+  DMBase.ACBrMail.AltBody.Text := Corpo;
+  DMBase.ACBrMail.Body.Text := Corpo;
+
+  if (TGlobal.GetInstance.UsuEmailReplay <> EmptyStr) then
+    DMBase.ACBrMail.AddReplyTo(TGlobal.GetInstance.UsuEmailReplay, TGlobal.GetInstance.UsuEmailReplayNome)
+  else if (TGlobal.GetInstance.EmpnEmailReplay <> EmptyStr) then
+    DMBase.ACBrMail.AddReplyTo(TGlobal.GetInstance.EmpnEmailReplay, TGlobal.GetInstance.EmpnEmailReplayNome);
+
+  DMBase.ACBrMail.MIMEMess.Clear;
+  for I := 0 to ListaDestinatarios.Count - 1 do
+  begin
+    vNome := Trim(ListaDestinatarios[I]);
+    if (vNome <> EmptyStr) then
+      DMBase.ACBrMail.AddAddress(vNome);
+  end;
+  // Anexos
+  DMBase.ACBrMail.ClearAttachments;
+  if Assigned(Anexos) then
+  begin
+    for I := 0 to Anexos.Count - 1 do
+    begin
+      DMBase.ACBrMail.AddAttachment(Anexos[I]);
+    end;
+  end;
+
+  try
+    DMBase.ACBrMail.Send(DMBase.ACBrMail.UseThread);
+  except
+    on E: Exception do
+    begin
+      raise Exception.Create(E.Message);
+    end;
+  end;
+  Result := True;
+end;
+
 function TGlobal.EnviarEmailRelatorio(Assunto, Corpo: String; Anexos,
   ListaDestinatarios: TStringList; pUsuario, pEmpresa: Integer): Boolean;
 var
@@ -2987,6 +3086,50 @@ begin
     end;
   end;
   Result := True;
+end;
+
+procedure TGlobal.EnviarMensagemWhats(pTelefone, pMsg: String);
+var
+  Funcoes: TFuncoesClient;
+  vRetorno: String;
+  vHint: THintWindow;
+begin
+  // tratar o tipo de WhatsApp Node ou Antigo
+  if (TGlobal.GetInstance.EmpcWhatsUpTipo = 'N') then
+    TWppManager.Request(hmPost, wrMensagem, wpAceito, pTelefone, pMsg, '')
+  else
+  begin
+    DMBase.conWhatsUp.Host := TGlobal.GetInstance.EmpcWhatsUpIp;
+    DMBase.conWhatsUp.Port := StrToIntDef(TGlobal.GetInstance.EmpcWhatsUpPorta, 0);
+
+    Funcoes := TFuncoesClient.Create(DMBase.conWhatsUp, false);
+    try
+      try
+        vRetorno := Funcoes.waMensagem(pMsg, pTelefone, TGlobal.GetInstance.EmpId);
+        if (vRetorno <> '0') then
+        begin
+          MessageDlg(vRetorno , mtWarning, [mbOK], 0);
+        end
+        else
+        begin
+          vHint := TGlobal.GetInstance.MensagemAviso('Whatspp enviado com sucesso!', 1000);
+          try
+          finally
+            FreeAndNil(vHint);
+          end;
+        end;
+      except
+        on E : Exception do
+        begin
+          MessageDlg('Erro ao enviar mensagem Whatsapp. ' + sLineBreak +
+                     'Verifique se WhatsUP foi iniciado.' + sLineBreak +
+                     'Verifique se o celular ' + Tglobal.GetInstance.FormataTelefone(pTelefone) + ' está correto,' , mtWarning, [mbOK], 0);
+        end;
+      end
+    finally
+      FreeAndNil(Funcoes);
+    end;
+  end;
 end;
 
 function TGlobal.ExecutarSQL(Sql: string): string;
@@ -3340,6 +3483,51 @@ begin
     Result := RetornaTrue
   else
     Result := RetornaFalse;
+end;
+
+procedure InitParametro(var vPar: TParametro);
+begin
+  vPar.pInteger01 := 0;
+  vPar.pInteger02 := 0;
+  vPar.pInteger03 := 0;
+  vPar.pInteger04 := 0;
+  vPar.pInteger05 := 0;
+  vPar.pInteger06 := 0;
+  vPar.pInteger07 := 0;
+  vPar.pInteger08 := 0;
+  vPar.pInteger09 := 0;
+  vPar.pInteger10 := 0;
+
+  vPar.pString01 := EmptyStr;
+  vPar.pString02 := EmptyStr;
+  vPar.pString03 := EmptyStr;
+  vPar.pString04 := EmptyStr;
+  vPar.pString05 := EmptyStr;
+  vPar.pString06 := EmptyStr;
+  vPar.pString07 := EmptyStr;
+  vPar.pString08 := EmptyStr;
+  vPar.pString09 := EmptyStr;
+  vPar.pString10 := EmptyStr;
+
+  vPar.pCurrency01 := 0;
+  vPar.pCurrency02 := 0;
+  vPar.pCurrency03 := 0;
+  vPar.pCurrency04 := 0;
+  vPar.pCurrency05 := 0;
+
+  vPar.pData01 := 0;
+  vPar.pData02 := 0;
+  vPar.pData03 := 0;
+  vPar.pData04 := 0;
+  vPar.pData05 := 0;
+
+  vPar.pBoolean01 := False;
+  vPar.pBoolean02 := False;
+  vPar.pBoolean03 := False;
+  vPar.pBoolean04 := False;
+  vPar.pBoolean05 := False;
+
+  vPar.pTransacao := nil;
 end;
 
 

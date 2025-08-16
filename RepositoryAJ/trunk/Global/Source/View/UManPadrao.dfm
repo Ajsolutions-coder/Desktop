@@ -1,7 +1,7 @@
 object FrmManPadrao: TFrmManPadrao
   Left = 0
   Top = 0
-  BorderIcons = []
+  BorderIcons = [biMaximize]
   BorderStyle = bsSingle
   Caption = 'Manuten'#231#227'o'
   ClientHeight = 438
@@ -13,7 +13,7 @@ object FrmManPadrao: TFrmManPadrao
   Font.Name = 'Tahoma'
   Font.Style = []
   KeyPreview = True
-  Position = poScreenCenter
+  Position = poMainFormCenter
   OnCloseQuery = FormCloseQuery
   OnKeyDown = FormKeyDown
   OnShow = FormShow
@@ -78,8 +78,7 @@ object FrmManPadrao: TFrmManPadrao
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnConfirmarClick
-      ExplicitLeft = 314
-      ExplicitTop = 0
+      ExplicitLeft = 316
     end
     object btnFechar: TcxButton
       Left = 522

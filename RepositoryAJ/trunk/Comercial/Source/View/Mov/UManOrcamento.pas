@@ -28,11 +28,13 @@ uses
   dxSkinOffice2013LightGray, JvToolEdit, Vcl.Mask, JvExMask, JvDBControls,
   JvExStdCtrls, JvCombobox, JvDBCombobox, IdBaseComponent, IdComponent,
   IdUDPBase, IdUDPServer, IdGlobal, IdSocketHandle, Winapi.ShellAPI,
-  System.IniFiles, dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
-  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
-  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
-  dxDateRanges, dxScrollbarAnnotations, dxBarBuiltInMenu, cxButtons, UManAgendamentoHorario;
+  System.IniFiles, cxMaskEdit, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, dxBarBuiltInMenu, dxDateRanges,
+  dxScrollbarAnnotations, cxButtons, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
+  System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
 
 type
   TFrmManOrcamento = class(TFrmManPadrao)
@@ -40,114 +42,103 @@ type
     btnLimparFiltro: TBitBtn;
     btnExcluiCodBarras: TBitBtn;
     btnFiltraItem: TBitBtn;
-    pnlCupom: TPanel;
-    gridItens: TcxGrid;
-    gridItensDBTableView1: TcxGridDBTableView;
-    gridItensDBTableView1ORCI_SEQUENCIAL: TcxGridDBColumn;
-    gridItensDBTableView1ORCI_PRODUTO_DIGITADO: TcxGridDBColumn;
-    gridItensDBTableView1ORCI_PRODUTO: TcxGridDBColumn;
-    gridItensDBTableView1PRD_DESCRICAO: TcxGridDBColumn;
-    gridItensDBTableView1ORCI_QUANTIDADE: TcxGridDBColumn;
-    gridItensDBTableView1ORCI_VALOR_UNITARIO: TcxGridDBColumn;
-    gridItensLevel1: TcxGridLevel;
-    pnlFundo: TPanel;
-    pnlInformacaoProduto: TPanel;
-    lblDescricaoProduto: TLabel;
-    pnlVendaItem: TPanel;
-    lbl1: TLabel;
     cxStyle1: TcxStyle;
-    gridItensDBTableView1ORCI_VALOR_TOTAL: TcxGridDBColumn;
-    gridItensDBTableView1ORCI_VALOR_DESCONTO: TcxGridDBColumn;
-    gridItensDBTableView1ORCI_VALOR_ACRESCIMO: TcxGridDBColumn;
     cxStyle2: TcxStyle;
     cxStyle3: TcxStyle;
     btnParcelas: TBitBtn;
-    pnlMenuAjuda: TPanel;
-    pnlAcrescimoItem: TPanel;
-    imgAcrescimoItem: TImage;
-    lblAcrescimoItem: TLabel;
-    pnlCancelaItem: TPanel;
-    imgCancelarItem: TImage;
-    lblCancelarItem: TLabel;
-    pnlDescontoItem: TPanel;
-    imgDescontoItem: TImage;
-    lblDescontoItem: TLabel;
-    Panel1: TPanel;
-    Label2: TLabel;
-    Panel2: TPanel;
-    Label3: TLabel;
-    Panel4: TPanel;
-    Image5: TImage;
-    Label5: TLabel;
-    Panel5: TPanel;
-    Image6: TImage;
-    Label8: TLabel;
-    gridItensDBTableView1ORCI_STATUS: TcxGridDBColumn;
     btnSair: TBitBtn;
-    pnlAlteraPreco: TPanel;
-    Image1: TImage;
-    Label1: TLabel;
-    Image2: TImage;
-    img1: TImage;
-    pgcFotoObservacao: TPageControl;
-    tsFoto: TTabSheet;
-    tsObservacao: TTabSheet;
-    pnlFotoProduto: TPanel;
-    imgProduto: TImage;
-    dbmmoObservacao: TcxDBMemo;
-    gridItensDBTableView1ORCI_OBS_ITEM: TcxGridDBColumn;
     cxGridPopupMenu1: TcxGridPopupMenu;
-    pnl1: TPanel;
-    img2: TImage;
-    lbl4: TLabel;
+    btnDevolucao: TBitBtn;
+    btnFinalizar: TBitBtn;
+    btnComanda: TBitBtn;
+    btnPesoRapido: TBitBtn;
+    pnlCentral: TPanel;
+    pnlInformacaoProduto: TPanel;
+    lblProduto: TLabel;
+    lblDescricaoProduto: TLabel;
+    lblTabelaPreco: TLabel;
+    pnlVendaItem: TPanel;
+    lbl1: TLabel;
+    edtProdutoID: TcxTextEdit;
+    edtQtd: TcxTextEdit;
+    pnlCupom: TPanel;
+    gridItens: TcxGrid;
+    gridItensDBTableView1: TcxGridDBTableView;
+    gridItensDBTableView1ORCI_STATUS: TcxGridDBColumn;
+    gridItensDBTableView1ORCI_SEQUENCIAL: TcxGridDBColumn;
+    gridItensDBTableView1ORCI_PRODUTO_DIGITADO: TcxGridDBColumn;
+    gridItensDBTableView1ORCI_PRODUTO: TcxGridDBColumn;
+    cxgrdbclmnPRD_COD_BARRAS: TcxGridDBColumn;
+    gridItensDBTableView1PRD_DESCRICAO: TcxGridDBColumn;
+    gridItensDBTableView1ORCI_QUANTIDADE: TcxGridDBColumn;
+    gridItensDBTableView1ORCI_VALOR_UNITARIO: TcxGridDBColumn;
+    gridItensDBTableView1ORCI_VALOR_TOTAL: TcxGridDBColumn;
+    gridItensDBTableView1ORCI_VALOR_DESCONTO: TcxGridDBColumn;
+    gridItensDBTableView1ORCI_VALOR_ACRESCIMO: TcxGridDBColumn;
+    gridItensDBTableView1ORCI_OBS_ITEM: TcxGridDBColumn;
     cxgrdbclmnItensDBTableView1ORCI_UNIDADE: TcxGridDBColumn;
     cxgrdbclmnItensDBTableView1ORCI_SUB_TOTAL: TcxGridDBColumn;
     cxgrdbclmnItensDBTableView1ORCI_TRIBUTACAO: TcxGridDBColumn;
     cxgrdbclmnItensDBTableView1ORCI_ALIQUOTA: TcxGridDBColumn;
     cxgrdbclmnItensDBTableView1PRD_APLICA_DESCONTO: TcxGridDBColumn;
-    grp1: TGroupBox;
-    img5: TImage;
-    lbl5: TLabel;
-    img6: TImage;
-    lbl6: TLabel;
-    img3: TImage;
-    lbl7: TLabel;
-    img4: TImage;
-    lbl8: TLabel;
     gridItensDBTableView1ORCI_DESCONTO_RATEADO: TcxGridDBColumn;
     gridItensDBTableView1ORCI_ACRESCIMO_RATEADO: TcxGridDBColumn;
     gridItensDBTableView1ORCI_COMISSAO: TcxGridDBColumn;
     gridItensDBTableView1PRD_COMISSAO_PERC: TcxGridDBColumn;
     gridItensDBTableView1PRD_CALCULA_COMISSAO: TcxGridDBColumn;
-    edtQtd: TcxTextEdit;
-    Image3: TImage;
-    Label4: TLabel;
-    pnl2: TPanel;
-    img7: TImage;
-    lbl9: TLabel;
-    lblProduto: TLabel;
     gridItensDBTableView1ORCI_VENDEDOR: TcxGridDBColumn;
+    gridItensDBTableView1PRDT_ICMS_CSOSN: TcxGridDBColumn;
+    cxgrdbclmnNCM_STATUS: TcxGridDBColumn;
+    cxgrdbclmnItensDBTableView1PRD_REFERENCIA: TcxGridDBColumn;
+    cxgrdbclmnItensDBTableView1ESTOQUE_PRODUTO: TcxGridDBColumn;
+    cxgrdbclmnItensDBTableView1PRD_ESTOQUE_MINIMO: TcxGridDBColumn;
+    cxgrdbclmnItensDBTableView1ESTOQUE_PRODUTO_NF: TcxGridDBColumn;
+    cxgrdbclmnItensDBTableView1PRD_ESTOQUE_MINIMO_NF: TcxGridDBColumn;
+    gridItensLevel1: TcxGridLevel;
+    pnlFundo: TPanel;
+    pgcFotoObservacao: TPageControl;
+    tsFoto: TTabSheet;
+    pnlFotoProduto: TPanel;
+    imgProduto: TImage;
+    tsObservacao: TTabSheet;
+    dbmmoObservacao: TcxDBMemo;
     pnlTotais: TPanel;
+    pnl3: TPanel;
     lbl3: TLabel;
     lbl2: TLabel;
     dbedtORC_VALOR_TOTAL: TcxDBCurrencyEdit;
     dbedtORC_NR_ITENS: TcxDBCurrencyEdit;
-    pnlCliente: TPanel;
-    img8: TImage;
-    Label6: TLabel;
-    edtRazaoSocial: TcxTextEdit;
-    dbedtORC_CLIENTE: TcxDBTextEdit;
+    pnl4: TPanel;
     Label9: TLabel;
     lblMensagem: TLabel;
-    gridItensDBTableView1PRDT_ICMS_CSOSN: TcxGridDBColumn;
-    Image4: TImage;
-    Label10: TLabel;
-    Panel3: TPanel;
-    Image7: TImage;
-    btnDevolucao: TBitBtn;
-    cxgrdbclmnNCM_STATUS: TcxGridDBColumn;
-    cxgrdbclmnPRD_COD_BARRAS: TcxGridDBColumn;
-    edtProdutoID: TcxTextEdit;
+    Label11: TLabel;
+    edtRazaoSocial: TcxTextEdit;
+    dbedtORC_CLIENTE: TcxDBTextEdit;
+    cxdbmskdtORC_CLIENTE_CNPJ_CPF: TcxDBMaskEdit;
+    actmgrLegenda: TActionManager;
+    actAcrescimoItem: TAction;
+    actCancelarItem: TAction;
+    actDescontoItem: TAction;
+    actPesoBalanca: TAction;
+    actProcurarProduto: TAction;
+    actFinalizar: TAction;
+    actInformarCliente: TAction;
+    actSuprimento: TAction;
+    actSangria: TAction;
+    actTabelaPreco: TAction;
+    actAlteraPreco: TAction;
+    actItemRapido: TAction;
+    actComanda: TAction;
+    actDevolucao: TAction;
+    actGravar: TAction;
+    actFechar: TAction;
+    actExcluirItem: TAction;
+    actExcluirBarras: TAction;
+    actFinanceiro: TAction;
+    actCancelar: TAction;
+    jvgrdnt1: TJvGradient;
+    pnlBarraTarefas: TPanel;
+    actntlbrAtalhos: TActionToolBar;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure edtProdutoIDKeyDown(Sender: TObject; var Key: Word;
@@ -177,6 +168,30 @@ type
       var AHeight: Integer);
     procedure FormResize(Sender: TObject);
     procedure btnFinalizarClick(Sender: TObject);
+    procedure btnPesoRapidoClick(Sender: TObject);
+    procedure btnComandaClick(Sender: TObject);
+    procedure cxdbmskdtORC_CLIENTE_CNPJ_CPFKeyDown(Sender: TObject;
+      var Key: Word; Shift: TShiftState);
+    procedure actAcrescimoItemExecute(Sender: TObject);
+    procedure actCancelarItemExecute(Sender: TObject);
+    procedure actDescontoItemExecute(Sender: TObject);
+    procedure actPesoBalancaExecute(Sender: TObject);
+    procedure actProcurarProdutoExecute(Sender: TObject);
+    procedure actFinalizarExecute(Sender: TObject);
+    procedure actInformarClienteExecute(Sender: TObject);
+    procedure actSuprimentoExecute(Sender: TObject);
+    procedure actSangriaExecute(Sender: TObject);
+    procedure actTabelaPrecoExecute(Sender: TObject);
+    procedure actAlteraPrecoExecute(Sender: TObject);
+    procedure actItemRapidoExecute(Sender: TObject);
+    procedure actComandaExecute(Sender: TObject);
+    procedure actDevolucaoExecute(Sender: TObject);
+    procedure actGravarExecute(Sender: TObject);
+    procedure actFecharExecute(Sender: TObject);
+    procedure actExcluirItemExecute(Sender: TObject);
+    procedure actExcluirBarrasExecute(Sender: TObject);
+    procedure actFinanceiroExecute(Sender: TObject);
+    procedure actCancelarExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AjustarControlesTela(pSituacao: string);
@@ -203,6 +218,7 @@ type
     { Public declarations }
     vAbrirVenda, vDevolvendo : Boolean;
     vDescontoExcedente: Currency;
+    vNumComanda: string;
   end;
 
 var
@@ -227,8 +243,8 @@ uses UDMOrcamento, UClassOrcamento, UClassGlobal, UFrmOrcamentoPesquisaProduto,
   UManOrcamentoTipoMovimento, UClassVendedor, UManOrcamentoInformarVendedor,
   UDMVendedor, UManNotaSerieD, UClassNotaSerieD, UDMTabelaPreco, UntPesquisar,
   UMovOrcamento, UClassCliente, UDMCliente, UDMColaborador, UClassColaborador, UManClienteDelivery, UManColaborador,
-  UDMTaxaEntrega, UManTaxaEntrega, UClassTaxaEntrega, UFrmManMapaMesaTouch, UPrincipal, UManVendaPrecoLicitacao,
-  UFrmManVendaOrcamento, UManVendaOrcamentoTouch;
+  UDMTaxaEntrega, UManTaxaEntrega, UClassTaxaEntrega, UFrmManMapaMesaTouch, UManAgendamentoHorario, UPrincipal, UManVendaPrecoLicitacao,
+  UFrmManVendaOrcamento, UManVendaOrcamentoTouch, UFrmManTecladoComandaTouch;
 
 procedure TFrmManOrcamento.AbrirTelaAcrescimoDesconto(pAcao: string);
 begin
@@ -415,12 +431,133 @@ begin
   end;
 end;
 
+procedure TFrmManOrcamento.actComandaExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actDevolucaoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actGravarExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actFecharExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actExcluirItemExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actExcluirBarrasExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actFinanceiroExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actCancelarExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actPesoBalancaExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actProcurarProdutoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actFinalizarExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actInformarClienteExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actSuprimentoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actSangriaExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actTabelaPrecoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actAlteraPrecoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actItemRapidoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actAcrescimoItemExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actCancelarItemExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManOrcamento.actDescontoItemExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
 procedure TFrmManOrcamento.AjustarControlesTela(pSituacao: string);
 begin
   tsDadosPrincipais.TabVisible := False;
   tsDadosPrincipais.Visible := True;
   pnlDados.Enabled := True;
   vAbrirVenda := True;
+  actntlbrAtalhos.Visible := (Acao = 'I') or (Acao = 'A');
   if (pSituacao = 'SHOW') then
   begin
     btnCancelar.Visible := False;
@@ -445,11 +582,13 @@ begin
     btnExcluirItemSel.Enabled := (TGlobal.GetInstance.UsuPreVendaCancItem = 'S');
     btnExcluiCodBarras.Enabled := (TGlobal.GetInstance.UsuPreVendaCancItem = 'S');
 
-//    if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
-//    begin
-//      lblTabelaPreco.Visible := True;
-//      lblTabelaPreco.Caption := 'Usando a Tabela de Preço: ' + IfThen(DMOrcamento.fdqryTB_ECFECF_VAREJO_SHOPPING.AsInteger = 1, 'VAREJO', 'LOJA');
-//    end;
+    btnPesoRapido.Visible := (TGlobal.GetInstance.EmpTipoEmpresa = 'R') and (DMOrcamento.fdqryTB_ECFECF_ITEM_KG.AsInteger > 0);
+    btnComanda.Visible := (TGlobal.GetInstance.EmpTipoEmpresa = 'R');
+
+    actItemRapido.Visible := (TGlobal.GetInstance.EmpTipoEmpresa = 'R') and (DMOrcamento.fdqryTB_ECFECF_ITEM_KG.AsInteger > 0);
+    actComanda.Visible := (TGlobal.GetInstance.EmpTipoEmpresa = 'R');
+    actDevolucao.Visible := ((TGlobal.GetInstance.EmpTipoEmpresa = 'B') and ((Acao = 'I') or (Acao = 'A')));
+    actFinanceiro.Visible :=  (Acao = 'V');
 
     if (Acao = 'I') or (Acao = 'A') then
     begin
@@ -554,23 +693,39 @@ begin
   edtProdutoID.Text := EmptyStr;
 end;
 
+procedure TFrmManOrcamento.btnComandaClick(Sender: TObject);
+begin
+  inherited;
+  Application.CreateForm(TfrmManTecladoComandaTouch, frmManTecladoComandaTouch);
+  try
+    frmManTecladoComandaTouch.pTipoVenda := 'ORCAMENTO';
+    frmManTecladoComandaTouch.ShowModal;
+  finally
+    if not(vNumComanda = EmptyStr) then
+      DMOrcamento.fdqryTB_ORCAMENTOORC_COMANDA.AsString := vNumComanda;
+    FreeAndNil(frmManTecladoComandaTouch);
+  end;
+end;
+
 procedure TFrmManOrcamento.btnConfirmarClick(Sender: TObject);
 begin
   inherited;
   // Tecla F12 - se for venda continua não faz nada
-  if (DMOrcamento.fdqryTB_ECFECF_ORCAMENTO_VENDA_CONTINUA.AsString = 'C') then
-  begin
-    UClassOrcamento.FinalizarCadastro('CON', Acao);
-    vNotaSerieD := 0;
-    vDataSerieD := 0;
-    Self.Close;
-    Exit;
-  end;
+//  if (DMOrcamento.fdqryTB_ECFECF_ORCAMENTO_VENDA_CONTINUA.AsString = 'C') then
+//  begin
+//    UClassOrcamento.FinalizarCadastro('CON', Acao);
+//    vNotaSerieD := 0;
+//    vDataSerieD := 0;
+//    Self.Close;
+//    Exit;
+//  end;
 
   try
     if (DMOrcamento.fdqryTB_ECFECF_HABILITAR_CANCELAR_FAT.AsString = 'S') then
     begin
-      if (DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString = 'F') then
+      if ((DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString = 'F') and
+         not(DMOrcamento.fdqryTB_ECFECF_ORCAMENTO_VENDA_CONTINUA.AsString = 'C'))
+      then
       begin
         if (Acao = 'C')and not(UClassOrcamento.VerificarPermissao('Cancelar Faturamento')) then
           exit;
@@ -701,6 +856,35 @@ begin
   AbrirTelaFinalizarOrcamento;
 end;
 
+procedure TFrmManOrcamento.btnPesoRapidoClick(Sender: TObject);
+var
+  vProduto: TProduto;
+begin
+  inherited;
+  if (DMOrcamento.fdqryTB_ECFECF_ITEM_KG.AsInteger > 0) then
+  begin
+    edtProdutoID.Text := DMOrcamento.fdqryTB_ECFECF_ITEM_KG.AsString;
+    try
+      vProduto := UClassProduto.RetornarDadosProduto(DMOrcamento.fdqryTB_ECFECF_ITEM_KG.AsInteger);
+
+      if (vProduto.PrdID > 0) then
+      begin
+        if (vProduto.PrdTipoProduto = 'B') then
+        begin
+          if not(LerPesoBalanca) then
+          Exit;
+        end;
+
+        VenderProduto('ID', DMOrcamento.fdqryTB_ECFECF_ITEM_KG.AsString, False);
+
+        AjustarControlesTela('SHOW');
+      end;
+    finally
+      FreeAndNil(vProduto);
+    end;
+  end;
+end;
+
 procedure TFrmManOrcamento.btnSairClick(Sender: TObject);
 begin
   inherited;
@@ -779,15 +963,6 @@ end;
 
 procedure TFrmManOrcamento.CarregarDadosSerieD;
 begin
-  // Carrego os dados da Série D
-  if (DMOrcamento.fdqryTB_ORCAMENTOORC_NR_NF.AsInteger > 0) then
-  begin
-    //Carrega dados da Nota Fiscal de venda (Série D)
-    lblNotaSerieD.Visible := True;
-    lblNotaSerieD.Caption := '    Emitindo Nota Fiscal de Venda a Consumidor: ' + FormatFloat('000,000', DMOrcamento.fdqryTB_ORCAMENTOORC_NR_NF.AsInteger);
-    vAbertura.pInteger01 := DMOrcamento.fdqryTB_NOTA_SERIE_DNFC_ID.AsInteger;
-    vAbertura.pData01    := DMOrcamento.fdqryTB_NOTA_SERIE_DNFC_DT_VENDA.AsDateTime;
-  end;
 end;
 
 procedure TFrmManOrcamento.CarregarDadosTabelaPreco;
@@ -821,7 +996,6 @@ begin
   end;
 end;
 
-
 procedure TFrmManOrcamento.CarregarImagemProduto;
 var
   vCaminhoLogo: string;
@@ -837,6 +1011,17 @@ begin
       imgProduto.Picture.LoadFromFile(vCaminhoLogo);
     end;
   end;
+end;
+
+procedure TFrmManOrcamento.cxdbmskdtORC_CLIENTE_CNPJ_CPFKeyDown(Sender: TObject;
+  var Key: Word; Shift: TShiftState);
+begin
+  inherited;
+  if (Key = VK_END) then // Se pressionar Enter vende Produto ou cancela item cupom
+    edtProdutoIDKeyDown(edtProdutoID, Key, [])
+  else
+  if (Key = VK_RETURN) or (Key = VK_TAB) then // Se pressionar Enter vende Produto ou cancela item cupom
+    edtProdutoID.SetFocus;
 end;
 
 procedure TFrmManOrcamento.dbedtORC_TAXA_ENTREGAKeyDown(Sender: TObject;
@@ -916,7 +1101,10 @@ begin
       if (StrToCurr(edtQtd.Text) > 0) and (edtProdutoID.Text <> EmptyStr) then
       begin
         try
-          UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 2); //0 - CONTÉM NA PALAVRA //1 - COMEÇA NA PALAVRA //2 - PESQUISA SÓ NUMERO
+          UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 2); //2 - PESQUISA PELA BARRAS
+
+          if (DMOrcamento.fdqryPESQUISA_PRODUTO.RecordCount = 0) then
+            UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 3); //3 - PESQUISA SÓ NUMERO
 
           if (DMOrcamento.fdqryPESQUISA_PRODUTO.RecordCount > 1) then
           begin
@@ -998,6 +1186,15 @@ begin
       AbrirVendaComCliente;
     CarregarDadosCliente;
     exit;
+  end
+  else
+  if (Key = VK_F5) and ((Acao = 'I') or (Acao = 'A')) and btnPesoRapido.Visible then
+  begin
+    if (TGlobal.GetInstance.EmpTipoEmpresa = 'R') then
+    begin
+      btnPesoRapido.Click;
+      Exit;
+    end;
   end;
 end;
 
@@ -1095,6 +1292,9 @@ begin
     end;
   end
   else
+  if ((Shift = [ssCtrl]) and (Key = VK_F9)) then
+     cxdbmskdtORC_CLIENTE_CNPJ_CPF.SetFocus
+  else
   if ((Key = VK_F9) and (TGlobal.GetInstance.EmpTipoEmpresa = 'B')) then
   begin
     btnDevolucao.Click;
@@ -1189,6 +1389,12 @@ begin
     except
       raise Exception.Create('Erro ao importar a Mesa/Comanda.');
     end;
+  end
+  else
+  if (Shift = [ssAlt]) and (UpperCase(char(Key)) = 'C') then
+  begin
+    btnComanda.Click;
+    Exit;
   end;
 
   // Tecla F1 - Menu de Ajuda
@@ -1298,7 +1504,10 @@ end;
 procedure TFrmManOrcamento.FormResize(Sender: TObject);
 begin
   inherited;
-  pnlFundo.Width := Round((Self.Width * 35) / 100);
+  //pnlFundo.Width := Round((Self.Width * 35) / 100);
+  pnlCentral.Left := (ClientWidth - pnlCentral.Width) div 2;
+  pnlCentral.Top  := (ClientHeight - pnlCentral.Height) div 2;
+
 end;
 
 procedure TFrmManOrcamento.FormShortCut(var Msg: TWMKey; var Handled: Boolean);
@@ -1333,9 +1542,9 @@ var
 begin
   inherited;
   try
-
-    Self.Height := TGlobal.GetInstance.EmpPrincipalAltura;
-    Self.Width := TGlobal.GetInstance.EmpPrincipalLargura;
+    //Self.Height := 734;
+    //Self.Width := 1030;
+    Self.WindowState := wsMaximized;
 
     // Carregar Configuração do grid
     if FileExists(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini') then
@@ -1400,21 +1609,45 @@ begin
 
   if (AViewInfo.GridRecord.Values[cxgrdbclmnNCM_STATUS.Index] = 'I') then
     ACanvas.Canvas.Font.Color := $000000B9;
+
+  if (AViewInfo.GridRecord.Values[cxgrdbclmnNCM_STATUS.Index] = 'I') then
+    ACanvas.Canvas.Font.Color := $000000B9;
+
+  if (ifthen(DMOrcamento.fdqryTB_ECFECF_VENDER_ESTOQUE_NEGATIVO.AsString = 'S', 'S', 'N') = 'S') and
+     (ifthen(DMOrcamento.fdqryTB_ECFECF_MOSTRAR_ABAIXO_MINIMO.AsString = 'S', 'S', 'N') = 'S')
+  then
+  begin
+    if (DMOrcamento.fdqryTB_ECFECF_MOSTRAR_QUAL_ESTOQUE.AsString = 'D') then
+    begin
+      if (AViewInfo.GridRecord.Values[cxgrdbclmnItensDBTableView1ESTOQUE_PRODUTO.Index] <=
+         AViewInfo.GridRecord.Values[cxgrdbclmnItensDBTableView1PRD_ESTOQUE_MINIMO.Index])
+      then
+        ACanvas.Canvas.Font.Color := $00004AE6;
+    end
+    else
+    if (DMOrcamento.fdqryTB_ECFECF_MOSTRAR_QUAL_ESTOQUE.AsString = 'L') then
+    begin
+      if (AViewInfo.GridRecord.Values[cxgrdbclmnItensDBTableView1ESTOQUE_PRODUTO_NF.Index] <=
+         AViewInfo.GridRecord.Values[cxgrdbclmnItensDBTableView1PRD_ESTOQUE_MINIMO_NF.Index])
+      then
+        ACanvas.Canvas.Font.Color := $00004AE6;
+    end;
+  end;
 end;
 
 procedure TFrmManOrcamento.gridItensDBTableView1FocusedRecordChanged(
   Sender: TcxCustomGridTableView; APrevFocusedRecord,
   AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
-var
-  vObjProduto : TProduto;
+//var
+//  vObjProduto : TProduto;
 begin
   inherited;
-  vObjProduto := UClassProduto.RetornarDadosProduto(DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_PRODUTO.AsInteger);
-  try
-    MostrarDadosProduto(vObjProduto);
-  finally
-    FreeAndNil(vObjProduto);
-  end;
+//  vObjProduto := UClassProduto.RetornarDadosProduto(DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_PRODUTO.AsInteger);
+//  try
+//    MostrarDadosProduto(vObjProduto);
+//  finally
+//    FreeAndNil(vObjProduto);
+//  end;
 end;
 
 procedure TFrmManOrcamento.gridItensDBTableView1GetCellHeight(Sender: TcxCustomGridTableView; ARecord: TcxCustomGridRecord; AItem: TcxCustomGridTableItem; ACellViewInfo: TcxGridTableDataCellViewInfo;
@@ -1538,70 +1771,10 @@ end;
 
 procedure TFrmManOrcamento.NotaFiscalVendaConsumidor(pAcao: string);
 begin
-  try
-    if (pAcao = 'I') then
-    begin
-      frmManNotaSerieD := TfrmManNotaSerieD.Create(Self, '', ParametroAbertura);
-      if (frmManNotaSerieD.ShowModal = mrOk) then
-      begin
-        vNotaSerieD := Trunc(frmManNotaSerieD.edtNumero.Value);
-        vDataSerieD := frmManNotaSerieD.edtDataVenda.Date;
-        if (vNotaSerieD > 0) then
-        begin
-          lblNotaSerieD.Visible := True;
-          lblNotaSerieD.Caption := '    Emitindo Nota Fiscal de Venda a Consumidor: ' + FormatFloat('000,000', vNotaSerieD);
-          vAbertura.pInteger01 := vNotaSerieD;
-          vAbertura.pData01    := vDataSerieD;
-          UClassNotaSerieD.IniciarCadastro(pAcao, vAbertura);
-          DMOrcamento.fdqryTB_ORCAMENTOORC_NR_NF.AsInteger := vNotaSerieD;
-          DMOrcamento.fdqryTB_ORCAMENTOORC_NF_DATA.AsDateTime := vDataSerieD;
-        end;
-      end;
-    end;
-    if (pAcao = 'A') then
-    begin
-        if (DMOrcamento.fdqryTB_ORCAMENTOORC_NR_NF.AsInteger = 0) then
-        begin
-          frmManNotaSerieD := TfrmManNotaSerieD.Create(Self, '', ParametroAbertura);
-          if (frmManNotaSerieD.ShowModal = mrOk) then
-          begin
-            vNotaSerieD := Trunc(frmManNotaSerieD.edtNumero.Value);
-            vDataSerieD := frmManNotaSerieD.edtDataVenda.Date;
-            if (vNotaSerieD > 0) then
-            begin
-              lblNotaSerieD.Visible := True;
-              lblNotaSerieD.Caption := '    Emitindo Nota Fiscal de Venda a Consumidor: ' + FormatFloat('000,000', vNotaSerieD);
-              vAbertura.pInteger01 := vNotaSerieD;
-              vAbertura.pData01    := vDataSerieD;
-              UClassNotaSerieD.IniciarCadastro('I', vAbertura);
-              DMOrcamento.fdqryTB_ORCAMENTOORC_NR_NF.AsInteger := vNotaSerieD;
-              DMOrcamento.fdqryTB_ORCAMENTOORC_NF_DATA.AsDateTime := vDataSerieD;
-            end;
-          end;
-        end
-        else
-        begin
-          vNotaSerieD := Trunc(DMOrcamento.fdqryTB_ORCAMENTOORC_NR_NF.AsInteger);
-          vDataSerieD := DMOrcamento.fdqryTB_ORCAMENTOORC_NF_DATA.AsDateTime;
-          lblNotaSerieD.Visible := True;
-          lblNotaSerieD.Caption := '    Emitindo Nota Fiscal de Venda a Consumidor: ' + FormatFloat('000,000', vNotaSerieD);
-          vAbertura.pInteger01 := vNotaSerieD;
-          vAbertura.pData01    := vDataSerieD;
-          UClassNotaSerieD.IniciarCadastro(pAcao, vAbertura);
-        end;
-    end;
-  finally
-    FreeAndNil(frmManNotaSerieD);
-  end;
 end;
 
 procedure TFrmManOrcamento.PrepararAjuda;
 begin
-  pnlMenuAjuda.Visible := not pnlMenuAjuda.Visible;
-  pnlMenuAjuda.Top    := 120;
-  pnlMenuAjuda.Height := 580;
-  pnlMenuAjuda.Width  := 350;
-  pnlMenuAjuda.Left   := pnlCupom.Left;
 end;
 
 procedure TFrmManOrcamento.VenderProduto(pAcao, pCodigo: string; pApenasCodBarras: Boolean);  // ID, EAN, BALANCA
@@ -1667,7 +1840,9 @@ begin
     end;
 
     //Retorna os dados do produto
-    vObjProduto := UClassProduto.RetornarDadosProdutoFrenteFiscal(vProdutoId, vProdutoDigitado);
+    vObjProduto := UClassProduto.RetornarDadosProdutoFrenteFiscal(vProdutoId,
+                                                                  vProdutoDigitado,
+                                                                 (DMOrcamento.fdqryTB_ECFECF_VENDER_ESTOQUE_NEGATIVO.AsString = 'N'));
     try
       //Vejo qual preço é o padrão
       if (DMOrcamento.fdqryTB_ECFECF_PRECO_PADRAO.AsString = 'C') then
@@ -1888,9 +2063,6 @@ begin
       then
         vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoShopping;
 
-      // Exibe descrição do Produto no cabeçalho da tela
-      MostrarDadosProduto(vObjProduto);
-
       if (edtProdutoID.Text = EmptyStr) then
         edtProdutoID.Text := pCodigo;
 
@@ -1921,6 +2093,17 @@ begin
       //se for vender no preço de custo
       if (vClientePreco = 'C') Then
         vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoCusto;
+
+      vObjProduto.PrdDescricao := vObjProduto.PrdDescricao +
+                                  sLineBreak +
+                                  FormatFloat('###0.0000', vQtde) +
+                                  ' X ' +
+                                  FormatFloat('###0.00', vObjProduto.PrdPrecoVenda) +
+                                  ' = ' +
+                                  FormatFloat('###0.00', vObjProduto.PrdPrecoVenda * vQtde);
+
+      // Exibe descrição do Produto no cabeçalho da tela
+      MostrarDadosProduto(vObjProduto);
 
       if (TGlobal.GetInstance.EmpTipoEmpresa = 'P') then
       begin
@@ -2001,5 +2184,6 @@ begin
 end;
 
 end.
+
 
 

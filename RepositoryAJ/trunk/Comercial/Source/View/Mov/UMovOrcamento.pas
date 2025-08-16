@@ -40,7 +40,7 @@ uses
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
   dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar, cxLabel,
-  cxDBLabel;
+  cxDBLabel, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
 
 type
   TFrmMovOrcamento = class(TFrmCadPadrao)

@@ -38,6 +38,8 @@ type
     fdqryLISTA_IMPRESSAOIMP_DT_LANCAMENTO: TSQLTimeStampField;
     fdqryTB_IMPRESSAOIMP_TODOS: TStringField;
     fdqryLISTA_IMPRESSAOIMP_TODOS: TStringField;
+    fdqryTB_IMPRESSAOIMP_SQL: TStringField;
+    fdqryTB_IMPRESSAOIMP_SQL_DESCRICAO: TStringField;
     fdqryPESQUISA_IMPRESSAO: TFDQuery;
     fdqryPESQUISA_IMPRESSAOIMP_ID: TIntegerField;
     fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO: TStringField;
@@ -51,10 +53,11 @@ type
     fdqryPESQUISA_IMPRESSAOREL_NOME: TStringField;
     fdqryPESQUISA_IMPRESSAOREL_DESCRICAO: TStringField;
     fdqryPESQUISA_IMPRESSAONOME_PASTA: TStringField;
-    dsPESQUISA_IMPRESSAO: TDataSource;
-    fdqryTB_IMPRESSAOIMP_SQL: TStringField;
-    fdqryTB_IMPRESSAOIMP_SQL_DESCRICAO: TStringField;
     fdqryPESQUISA_IMPRESSAOTIPO_IMPRESSAO: TStringField;
+    fdqryPESQUISA_IMPRESSAOIMP_IMPRESSORA: TIntegerField;
+    fdqryPESQUISA_IMPRESSAOIMP_DIALOG: TStringField;
+    fdqryPESQUISA_IMPRESSAOIMP_PREVIEW: TStringField;
+    dsPESQUISA_IMPRESSAO: TDataSource;
   private
     { Private declarations }
   public

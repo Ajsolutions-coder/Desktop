@@ -38,11 +38,15 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter, System.ImageList;
+  dxSkinscxPCPainter, System.ImageList, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
+  cxButtons;
 
 type
   TFrmManRegistroUtilizado = class(TFrmManPadrao)
-    btnDesbloquear: TBitBtn;
     cxgrdRegUtilizado: TcxGrid;
     cxgrdbtblvw1: TcxGridDBTableView;
     cxgrdlvl1: TcxGridLevel;
@@ -61,9 +65,10 @@ type
     lbl3: TLabel;
     lbl4: TLabel;
     ilRegUtilizado: TImageList;
-    btnAtualizar: TBitBtn;
     img2: TImage;
     lbl1: TLabel;
+    btnAtualizar: TcxButton;
+    btnDesbloquear: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFecharClick(Sender: TObject);

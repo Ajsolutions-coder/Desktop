@@ -40,7 +40,7 @@ uses
   dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, cxImageList;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, cxImageList, UClassImpressoes;
 
 type
   TFrmCadPadrao = class(TForm)
@@ -132,10 +132,9 @@ type
     procedure btnCancelarClick(Sender: TObject);
     procedure edtFiltroKeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
+    procedure FormCreate(Sender: TObject);
   private
     { Private declarations }
-    procedure EnviarEmailImpressao(pRegistro: integer; pEmail: string = ''; pNome: string = ''; pListaEmails: TStringList = nil);
-    procedure EnviarWhastsAppImpressao(pRegistro: integer; pTelefone: string = ''; pNome: string = '';pVariosIds: String = '');
   public
     { Public declarations }
     vAcaoManutencao: String;
@@ -145,6 +144,13 @@ type
     vMensagem: string;
     vHint: THintWindow;
     vTempo: Integer;
+    vNomeTabela, vDescricaoTabela: String;
+
+    procedure EnviarEmailImpressao(pRegistro: integer; pEmail: string = ''; pNome: string = ''; pListaEmails: TStringList = nil);
+    procedure EnviarWhastsAppImpressao(pRegistro: integer; pTelefone: string = ''; pNome: string = '';pVariosIds: String = '');
+    procedure AbrirImpressao(pRegistro: integer; pVariosIDs: String = ''; ID2: Integer = 0; Impressora: String = '');
+    procedure AbrirAuditoriaRegistro(pRegistro: Integer);
+
   end;
 
   TcxGridTableControllerAccess = class (TcxGridTableController);
@@ -156,7 +162,89 @@ implementation
 
 {$R *.dfm}
 
-uses UManEnviarEmail, UGeradorRelatorio;
+uses UManEnviarEmail, UGeradorRelatorio, UClassImpressoras, UGeradorSQL,
+  UDMImpressoes, UManImpressoesTela, UClassAuditoria;
+
+procedure TFrmCadPadrao.AbrirAuditoriaRegistro(pRegistro: Integer);
+var
+ vAbertura: TParametro;
+begin
+  try
+    if (Trim(vNomeTabela) = EmptyStr) then
+      raise Exception.Create('Função não implementada para essa tela, solicite ao desenvolvimento.');
+
+    if not(pRegistro > 0) then
+      exit;
+    vAbertura.pString01 := vNomeTabela;
+    vAbertura.pString02 := vDescricaoTabela;
+    vAbertura.pInteger01 := pRegistro;
+    UClassAuditoria.AbrirAuditoria(Self, vAbertura);
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmCadPadrao.AbrirImpressao(pRegistro: integer; pVariosIDs: String;
+  ID2: Integer; Impressora: String);
+var
+  vImpressora: TImpressora;
+  vPreView, vDialog: Boolean;
+begin
+  try
+    UClassImpressoes.AbrirQueryPesquisa(Self.Name);
+    try
+      if not(DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 0) then
+        raise Exception.Create('Não existe impressão configurada para esse usuário.');
+
+      if (DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 1) then
+      begin
+        Application.CreateForm(TFrmManImpressoesTela, FrmManImpressoesTela);
+        try
+          if not(FrmManImpressoesTela.ShowModal = mrOk) then
+            Exit;
+        finally
+          FreeAndNil(FrmManImpressoesTela);
+        end;
+      end;
+       // 07/11 Lucas - Criei um parametro pra jogar o nome da tela para o relatorio (coisa do doente do claonilton
+       // criei o parametro impressora para quando a gente alimentar ele.. osistema jogar direto para a impressora sem abrir tela nem nada
+       if DMImpressoes.fdqryPESQUISA_IMPRESSAOTIPO_IMPRESSAO.AsString <> 'T' then
+       begin
+         if (DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_IMPRESSORA.asInteger > 0) then
+         begin
+           try
+              vImpressora := UClassImpressoras.RetornaDadosImpressora(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_IMPRESSORA.asInteger);
+              if (vImpressora.ImpId > 0) and (vImpressora.ImpStatus = 'A') then
+                Impressora := vImpressora.ImpCaminho;
+           finally
+              FreeAndNil(vImpressora);
+           end;
+         end;
+         vPreview :=  (DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_PREVIEW.asstring = 'S');
+         vDialog :=  (DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_DIALOG.asstring = 'S');
+
+         if Impressora <> '' then
+           UGeradorRelatorio.PrepararRelatorio(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger, pRegistro, ID2, pVariosIDs, true, vPreview, vDialog, true, Impressora, 1, Self.Name)
+         else
+           UGeradorRelatorio.PrepararRelatorio(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger, pRegistro, ID2, pVariosIDs, true, vPreview, vDialog, true, '', 1, Self.Name);
+       end
+       else
+       begin
+         UGeradorSql.AbreSQL(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsString, pRegistro, pVariosIDs);
+       end;
+    finally
+      UClassImpressoes.FecharQueryPesquisa;
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMImpressoes.fdqryTB_IMPRESSAO), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
 
 procedure TFrmCadPadrao.btnAlterarClick(Sender: TObject);
 begin
@@ -265,6 +353,12 @@ end;
 procedure TFrmCadPadrao.FormActivate(Sender: TObject);
 begin
   Self.WindowState := wsNormal;
+end;
+
+procedure TFrmCadPadrao.FormCreate(Sender: TObject);
+begin
+  Self.WindowState := wsNormal;
+  InitParametro(ParametroAbertura);
 end;
 
 procedure TFrmCadPadrao.FormKeyDown(Sender: TObject; var Key: Word;

@@ -4,7 +4,6 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
   ClientWidth = 1454
   OnClose = FormClose
   OnResize = FormResize
-  ExplicitTop = -65
   ExplicitWidth = 1466
   ExplicitHeight = 709
   TextHeight = 13
@@ -264,8 +263,6 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Font.Style = [fsBold]
         ParentFont = False
         OnClick = btnNFeClick
-        ExplicitLeft = 443
-        ExplicitTop = 5
       end
       object GroupBox2: TGroupBox
         AlignWithMargins = True
@@ -316,12 +313,12 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ExplicitLeft = 29
       end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 513
-        Width = 517
+        ExplicitWidth = 509
+        Width = 513
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 662
-        Width = 666
+        ExplicitWidth = 658
+        Width = 662
       end
       inherited btnFiltrar: TcxButton
         Left = 1280
@@ -604,8 +601,9 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     inherited cxgrdCadastro: TcxGrid
       Width = 1444
       Height = 429
-      ExplicitWidth = 1440
-      ExplicitHeight = 428
+      ExplicitTop = 55
+      ExplicitWidth = 1444
+      ExplicitHeight = 429
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMOrcamento.dsLISTA_ORCAMENTO

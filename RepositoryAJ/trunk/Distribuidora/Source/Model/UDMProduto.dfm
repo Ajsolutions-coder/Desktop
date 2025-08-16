@@ -6060,7 +6060,7 @@ object DMProduto: TDMProduto
       Origin = 'PRD_DESCRICAO'
       Size = 100
     end
-    object fdqry4: TStringField
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_TIPO_PRODUTO: TStringField
       AutoGenerateValue = arDefault
       DisplayLabel = 'Tipo Produto'
       DisplayWidth = 15
@@ -6748,7 +6748,7 @@ object DMProduto: TDMProduto
       ''
       '  ')
     Left = 808
-    Top = 509
+    Top = 517
     Datasets = <
       item
         DataSet = frxdbdtstRel_Tabela_Preco
@@ -12001,7 +12001,7 @@ object DMProduto: TDMProduto
     BCDToCurrency = False
     DataSetOptions = []
     Left = 808
-    Top = 461
+    Top = 464
   end
   object fdqryTB_PROD_COMPLEMENTO: TFDQuery
     Connection = DMBase.fdconBase
@@ -14012,5 +14012,329 @@ object DMProduto: TDMProduto
     DataSet = fdqryLISTA_CONSULTA_IMENDES
     Left = 624
     Top = 568
+  end
+  object fdqryLISTA_PRODUTO_ANALISE: TFDQuery
+    FieldOptions.UpdatePersistent = True
+    FilterOptions = [foCaseInsensitive]
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsProduto
+    FetchOptions.AssignedValues = [evMode]
+    FormatOptions.AssignedValues = [fvMaxBcdPrecision]
+    FormatOptions.MaxBcdPrecision = 20
+    SQL.Strings = (
+      'select DISTINCT'
+      '    tb_produto.prd_empresa,'
+      '    tb_produto.prd_id,'
+      '    tb_produto.prd_referencia,'
+      '    tb_produto.prd_codigo,'
+      '    tb_produto.prd_status,'
+      '    tb_produto.prd_tipo_produto,'
+      
+        '    (select first 1 tb_prod_codigo_barras.prdc_cod_barras from t' +
+        'b_prod_codigo_barras   '
+      
+        '        where (tb_prod_codigo_barras.prdc_produto = tb_produto.p' +
+        'rd_id)'
+      '           and (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')'
+      '     ) as prd_cod_barras,'
+      '    tb_produto.prd_descricao,'
+      '    tb_produto.prd_un_venda,'
+      '    tb_produto.prd_un_compra,'
+      '    tb_produto.prd_preco_custo,'
+      '    tb_produto.prd_preco_custo_liq,'
+      '    tb_produto.prd_preco_venda,'
+      '    tb_produto.prd_selecionado,'
+      '    tb_produto.prd_fracionado,'
+      '    cast(:dias as Integer) as dias_comprar,'
+      
+        '    (cast(:dt_final as Date) - cast(:dt_inicial as Date)) as dia' +
+        's_diferenca, '
+      
+        '    case :QualEstoque when '#39'C'#39' then (select coalesce (custo_medi' +
+        'o, 0) from sp_produto_custo_medio_nf (:prd_empresa, tb_produto.p' +
+        'rd_id, :data))'
+      
+        '                      when '#39'I'#39' then (select coalesce (custo_medi' +
+        'o, 0) from sp_produto_custo_medio (:prd_empresa, tb_produto.prd_' +
+        'id, :data))'
+      
+        '    end as prd_custo_medio,                                     ' +
+        '                                                                ' +
+        '                    '
+      
+        '    case :QualEstoque when '#39'C'#39' then (select coalesce (produto_es' +
+        'toque, 0) from sp_produto_estoque_nf (:prd_empresa, tb_produto.p' +
+        'rd_id, :data))'
+      
+        '                      when '#39'I'#39' then (select coalesce (produto_es' +
+        'toque, 0) from sp_produto_estoque (:prd_empresa, tb_produto.prd_' +
+        'id, :data))'
+      '    end as prd_estoque,'
+      '    (select'
+      
+        '        coalesce(sum(coalesce(tb_pedido_venda_item.pevi_qtde_est' +
+        'oque, 0)), 0) as qtde_vendida'
+      '    from tb_pedido_venda_item'
+      
+        '       left outer join tb_pedido_venda on (tb_pedido_venda_item.' +
+        'pevi_empresa = tb_pedido_venda.pev_empresa) and (tb_pedido_venda' +
+        '_item.pevi_pedido_venda = tb_pedido_venda.pev_id)'
+      '    where'
+      
+        '          (tb_pedido_venda_item.pevi_empresa = tb_produto.prd_em' +
+        'presa)'
+      '       and '
+      
+        '          (tb_pedido_venda_item.pevi_produto = tb_produto.prd_id' +
+        ')'
+      '        and '
+      '          (tb_pedido_venda.pev_status = '#39'F'#39')'
+      '       and '
+      
+        '          (tb_pedido_venda.pev_dt_faturamento between :dt_inicia' +
+        'l and :dt_final)'
+      '     ) as qtde_vendida '
+      'from tb_produto'
+      
+        'inner join tb_produto_custo on tb_produto_custo.prdc_produto = t' +
+        'b_produto.prd_id'
+      'where'
+      '   ('
+      ''
+      '      (tb_produto.prd_status <> '#39'I'#39')'
+      '    )'
+      '      and'
+      
+        '                 (                                              ' +
+        '          '
+      
+        '                   ((coalesce(:pFornecedor, 0) > 0) and (tb_prod' +
+        'uto_custo.prdc_fornecedor = :pFornecedor))'
+      '                   or'
+      
+        '                   ((coalesce(:pFornecedor, 0) = 0) and (coalesc' +
+        'e(tb_produto_custo.prdc_fornecedor, 0) >= 0))'
+      '                 )'
+      ''
+      'order by tb_produto.prd_descricao ')
+    Left = 995
+    Top = 464
+    ParamData = <
+      item
+        Name = 'DIAS'
+        DataType = ftDate
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DT_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DT_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'QUALESTOQUE'
+        DataType = ftFixedChar
+        ParamType = ptInput
+        Size = 1
+      end
+      item
+        Name = 'PRD_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATA'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'PFORNECEDOR'
+        DataType = ftLargeint
+        ParamType = ptInput
+      end>
+    object fdqryLISTA_PRODUTO_ANALISEPRD_EMPRESA: TIntegerField
+      FieldName = 'PRD_EMPRESA'
+      Origin = 'PRD_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_ID: TIntegerField
+      DisplayLabel = 'ID'
+      FieldName = 'PRD_ID'
+      Origin = 'PRD_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_CODIGO: TStringField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'PRD_CODIGO'
+      Origin = 'PRD_CODIGO'
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_STATUS: TStringField
+      DisplayLabel = 'Status'
+      FieldName = 'PRD_STATUS'
+      Origin = 'PRD_STATUS'
+      Size = 1
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_TIPO_PRODUTO: TStringField
+      DisplayLabel = 'Tipo Produto'
+      FieldName = 'PRD_TIPO_PRODUTO'
+      Origin = 'PRD_TIPO_PRODUTO'
+      Size = 1
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_COD_BARRAS: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'C'#243'digo Barras'
+      FieldName = 'PRD_COD_BARRAS'
+      Origin = 'PRD_COD_BARRAS'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_DESCRICAO: TStringField
+      DisplayLabel = 'Descri'#231#227'o do Produto'
+      FieldName = 'PRD_DESCRICAO'
+      Origin = 'PRD_DESCRICAO'
+      Size = 100
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_SELECIONADO: TStringField
+      DisplayLabel = 'Sel.'
+      FieldName = 'PRD_SELECIONADO'
+      Origin = 'PRD_SELECIONADO'
+      Size = 1
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_ESTOQUE: TBCDField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Estoque'
+      FieldName = 'PRD_ESTOQUE'
+      Origin = 'PRD_ESTOQUE'
+      ProviderFlags = []
+      ReadOnly = True
+      DisplayFormat = ',0.000'
+      EditFormat = ',0.000'
+      Precision = 18
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_FRACIONADO: TStringField
+      FieldName = 'PRD_FRACIONADO'
+      Origin = 'PRD_FRACIONADO'
+      Size = 1
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_CUSTO_MEDIO: TBCDField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Custo M'#233'dio'
+      FieldName = 'PRD_CUSTO_MEDIO'
+      Origin = 'PRD_CUSTO_MEDIO'
+      ProviderFlags = []
+      ReadOnly = True
+      DisplayFormat = ',0.00####'
+      EditFormat = ',0.00####'
+      Precision = 18
+    end
+    object fdqryLISTA_PRODUTO_ANALISEQTDE_VENDIDA: TFMTBCDField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Qtde Vendida'
+      FieldName = 'QTDE_VENDIDA'
+      Origin = 'QTDE_VENDIDA'
+      ProviderFlags = []
+      ReadOnly = True
+      DisplayFormat = ',0.00####'
+      EditFormat = ',0.00####'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryLISTA_PRODUTO_ANALISEDIAS_DIFERENCA: TIntegerField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Dias Analisados'
+      FieldName = 'DIAS_DIFERENCA'
+      Origin = 'DIAS_DIFERENCA'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_PRODUTO_ANALISEFC_MEDIA_DIARIA: TCurrencyField
+      DisplayLabel = 'M'#233'dia Di'#225'ria'
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_MEDIA_DIARIA'
+      DisplayFormat = ',0.000'
+      EditFormat = ',0.000'
+    end
+    object fdqryLISTA_PRODUTO_ANALISEDIAS_COMPRAR: TIntegerField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Dias Comprar'
+      FieldName = 'DIAS_COMPRAR'
+      Origin = 'DIAS_COMPRAR'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_PRODUTO_ANALISEFC_QTDE_COMPRAR: TCurrencyField
+      DisplayLabel = 'Qtde Comprar'
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_QTDE_COMPRAR'
+      DisplayFormat = ',0.000'
+      EditFormat = ',0.000'
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_PRECO_VENDA: TFMTBCDField
+      DisplayLabel = 'Pre'#231'o Venda'
+      FieldName = 'PRD_PRECO_VENDA'
+      Origin = 'PRD_PRECO_VENDA'
+      DisplayFormat = ',0.00####'
+      EditFormat = ',0.00####'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_UN_VENDA: TStringField
+      DisplayLabel = 'Unid.'
+      FieldName = 'PRD_UN_VENDA'
+      Origin = 'PRD_UN_VENDA'
+      Size = 3
+    end
+    object fdqryLISTA_PRODUTO_ANALISEFC_QTDE_DIAS: TCurrencyField
+      DisplayLabel = 'Qtde Previsto'
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_QTDE_DIAS'
+      DisplayFormat = ',0.000'
+      EditFormat = ',0.000'
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_PRECO_CUSTO: TFMTBCDField
+      DisplayLabel = 'Pre'#231'o Custo'
+      FieldName = 'PRD_PRECO_CUSTO'
+      Origin = 'PRD_PRECO_CUSTO'
+      DisplayFormat = ',0.00####'
+      EditFormat = ',0.00####'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_REFERENCIA: TStringField
+      FieldName = 'PRD_REFERENCIA'
+      Origin = 'PRD_REFERENCIA'
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_UN_COMPRA: TStringField
+      FieldName = 'PRD_UN_COMPRA'
+      Origin = 'PRD_UN_COMPRA'
+      Size = 6
+    end
+    object fdqryLISTA_PRODUTO_ANALISEPRD_PRECO_CUSTO_LIQ: TFMTBCDField
+      DisplayLabel = 'Pre'#231'o de Compra'
+      FieldName = 'PRD_PRECO_CUSTO_LIQ'
+      Origin = 'PRD_PRECO_CUSTO_LIQ'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryLISTA_PRODUTO_ANALISEFC_QTDE_DIGITADA: TFloatField
+      DisplayLabel = 'Qtde Digitada'
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_QTDE_DIGITADA'
+    end
+  end
+  object dsLISTA_PRODUTO_ANALISE: TDataSource
+    DataSet = fdqryLISTA_PRODUTO_ANALISE
+    Left = 995
+    Top = 517
   end
 end

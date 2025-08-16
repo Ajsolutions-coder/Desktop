@@ -1,48 +1,48 @@
 inherited FrmManAuditoria: TFrmManAuditoria
   Caption = 'Manuten'#231#227'o de Auditoria'
-  ClientHeight = 361
-  ClientWidth = 532
-  ExplicitWidth = 538
-  ExplicitHeight = 390
-  PixelsPerInch = 96
+  ClientHeight = 360
+  ClientWidth = 528
+  ExplicitWidth = 544
+  ExplicitHeight = 399
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 315
-    Width = 532
+    Top = 300
+    Width = 528
     ExplicitTop = 315
     ExplicitWidth = 532
-    inherited btnFechar: TBitBtn
-      Left = 400
-      ExplicitLeft = 400
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 271
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 271
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 399
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 399
+    end
+    inherited btnFechar: TcxButton
+      Left = 400
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 400
     end
   end
   inherited pnlDados: TPanel
-    Width = 532
-    Height = 315
+    Width = 528
+    Height = 300
     ExplicitWidth = 532
     ExplicitHeight = 315
     inherited pgcManutencao: TPageControl
       Width = 528
-      Height = 311
+      Height = 297
       ParentFont = False
       ExplicitWidth = 528
       ExplicitHeight = 311
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 520
-        ExplicitHeight = 283
+        ExplicitHeight = 269
         inherited pnlDadosPrincipais: TPanel
           Width = 520
-          Height = 283
+          Height = 269
           ParentFont = False
           ExplicitWidth = 520
           ExplicitHeight = 283
