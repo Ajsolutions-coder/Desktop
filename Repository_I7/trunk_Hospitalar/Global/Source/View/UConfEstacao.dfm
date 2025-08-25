@@ -12,10 +12,8 @@ object FrmConfEstacao: TFrmConfEstacao
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   Position = poMainFormCenter
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object pnlPrincipal: TPanel
     Left = 0
@@ -28,6 +26,8 @@ object FrmConfEstacao: TFrmConfEstacao
     Caption = 'pnlPrincipal'
     ShowCaption = False
     TabOrder = 0
+    ExplicitWidth = 417
+    ExplicitHeight = 202
     object grp1: TGroupBox
       AlignWithMargins = True
       Left = 5
@@ -43,8 +43,10 @@ object FrmConfEstacao: TFrmConfEstacao
       Font.Style = [fsBold]
       ParentFont = False
       TabOrder = 0
+      ExplicitWidth = 407
+      ExplicitHeight = 148
       object Label28: TLabel
-        Left = 10
+        Left = 8
         Top = 20
         Width = 40
         Height = 13
@@ -82,12 +84,26 @@ object FrmConfEstacao: TFrmConfEstacao
         Font.Style = []
         ParentFont = False
       end
+      object Label3: TLabel
+        Left = 181
+        Top = 20
+        Width = 26
+        Height = 13
+        Caption = 'Porta'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clNavy
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+      end
       object edtServidor: TcxTextEdit
-        Left = 10
+        Left = 8
         Top = 36
         ParentFont = False
         Properties.OnChange = edtServidorPropertiesChange
         TabOrder = 0
+        Text = 'LOCALHOST'
         Width = 167
       end
       object edtBancoDados: TJvComboEdit
@@ -144,7 +160,7 @@ object FrmConfEstacao: TFrmConfEstacao
           523331020000000000000B77766D5F5C5C5C2F08000000000000001476726C5C
           5A58100000000000000000000F0F0B0F0F0F0000000000000000}
         ParentFont = False
-        TabOrder = 1
+        TabOrder = 2
         Text = ''
         OnButtonClick = edtBancoDadosButtonClick
         OnChange = edtBancoDadosChange
@@ -203,10 +219,19 @@ object FrmConfEstacao: TFrmConfEstacao
           4F533E342E0000000000003061605B57575555412E0000000000000031605D5A
           5553512F00000000000000000030303030303000000000000000}
         ParentFont = False
-        TabOrder = 2
+        TabOrder = 3
         Text = ''
         OnButtonClick = edtDllButtonClick
         OnChange = edtBancoDadosChange
+      end
+      object edtPorta: TcxTextEdit
+        Left = 181
+        Top = 36
+        ParentFont = False
+        Properties.OnChange = edtServidorPropertiesChange
+        TabOrder = 1
+        Text = '3050'
+        Width = 76
       end
     end
     object pnlControles: TPanel
@@ -225,6 +250,8 @@ object FrmConfEstacao: TFrmConfEstacao
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
+      ExplicitTop = 156
+      ExplicitWidth = 413
       DesignSize = (
         417
         44)
@@ -355,6 +382,7 @@ object FrmConfEstacao: TFrmConfEstacao
         ParentFont = False
         TabOrder = 2
         OnClick = btnFecharClick
+        ExplicitLeft = 32
       end
       object btnConfirmar: TBitBtn
         Left = 289
@@ -389,6 +417,7 @@ object FrmConfEstacao: TFrmConfEstacao
         ParentFont = False
         TabOrder = 0
         OnClick = btnConfirmarClick
+        ExplicitLeft = 285
       end
       object btnTestar: TBitBtn
         Left = 163
@@ -458,12 +487,13 @@ object FrmConfEstacao: TFrmConfEstacao
         ParentFont = False
         TabOrder = 1
         OnClick = btnTestarClick
+        ExplicitLeft = 159
       end
     end
   end
   object dlgOpen: TOpenDialog
     DefaultExt = 'ret'
-    Left = 376
-    Top = 17
+    Left = 216
+    Top = 129
   end
 end

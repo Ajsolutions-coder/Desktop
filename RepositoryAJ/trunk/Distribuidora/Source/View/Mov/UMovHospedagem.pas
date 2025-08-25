@@ -650,6 +650,7 @@ begin
   vMostrarTudo := 'N';
 
   VerificaInicioDia(False);
+  pnlTitulo.Enabled := True;
 end;
 
 procedure TFrmMovHospedagem.ImprimirFichaHspede1Click(Sender: TObject);

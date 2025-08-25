@@ -1,15 +1,12 @@
 inherited FrmMovCotacao: TFrmMovCotacao
   Caption = 'Cota'#231#245'es'
-  ClientHeight = 599
   ClientWidth = 1136
   ExplicitWidth = 1148
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1136
-    Height = 558
     ExplicitWidth = 1132
     inherited pnlControles: TPanel
-      Top = 493
       Width = 1126
       ExplicitWidth = 1122
       inherited btnIncluir: TcxButton
@@ -71,7 +68,6 @@ inherited FrmMovCotacao: TFrmMovCotacao
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1126
-      Height = 385
       ExplicitWidth = 1122
       ExplicitHeight = 384
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -138,7 +134,6 @@ inherited FrmMovCotacao: TFrmMovCotacao
       end
     end
     inherited pnlButoon: TPanel
-      Top = 466
       Width = 1126
       ExplicitWidth = 1122
       inherited acttb1: TActionToolBar
@@ -148,10 +143,8 @@ inherited FrmMovCotacao: TFrmMovCotacao
       end
     end
     inherited pgbStatus: TcxProgressBar
-      Top = 442
       ExplicitTop = 441
       ExplicitWidth = 1122
-      ExplicitHeight = 24
       Width = 1126
     end
   end

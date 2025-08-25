@@ -21,7 +21,11 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue, Vcl.Menus, cxButtons,
-  cxMaskEdit, cxDropDownEdit, cxLookupEdit, cxDBLookupEdit, cxDBLookupComboBox;
+  cxMaskEdit, cxDropDownEdit, cxLookupEdit, cxDBLookupEdit, cxDBLookupComboBox,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light;
 
 type
   TFrmManBoletoBaixa = class(TFrmManPadrao)
@@ -67,6 +71,7 @@ type
   private
     { Private declarations }
     procedure LancarMovimentacaoCaixa();
+    function ExtrairNumero(const ATexto: string): integer;
   public
     { Public declarations }
   end;
@@ -78,7 +83,8 @@ implementation
 
 {$R *.dfm}
 
-uses UDMBoleto, UClassGlobal, UClassBoleto, UDMFormaPagto, UClassFormaPagto, UClassMovimentoCaixa;
+uses UDMBoleto, UClassGlobal, UClassBoleto, UDMFormaPagto, UClassFormaPagto, UClassMovimentoCaixa,
+  UClassRecebimento, UDMRecebimento;
 
 procedure TFrmManBoletoBaixa.btnCancelarClick(Sender: TObject);
 begin
@@ -90,23 +96,13 @@ procedure TFrmManBoletoBaixa.btnConfirmarClick(Sender: TObject);
 begin
   inherited;
   try
-    if (DMBoleto.fdqryLISTA_BOLETOBOL_VALOR_DOCUMENTO.AsCurrency > edtVALOR_RECEBIDO.Value) then
+    if (DMBoleto.fdqryLISTA_BOLETOVALOR_ABERTO.AsCurrency > edtVALOR_RECEBIDO.Value) then
     begin
-      //Fixei pq na SR Farinha a Katrine precisa de dar baixa manual nos boletos com valor menor
-      //nos outros continua igual
-      if TGlobal.GetInstance.EmpCnpj = '04289768000188' then
-      begin
-        if not(MessageDlg('Valor digitado menor que valor do Boleto. ' + sLineBreak + 'Confirma recebimento no valor informado?', mtConfirmation, mbYesNo, 0) = mrYes) then
-          Exit;
-      end
-      else
-      begin
-        edtVALOR_RECEBIDO.SetFocus;
-        raise Exception.Create('Valor recebido não pode ser menor que valor do Boleto - VERIFIQUE!');
-      end;
+      edtVALOR_RECEBIDO.SetFocus;
+      raise Exception.Create('Valor recebido não pode ser menor que valor do Boleto - VERIFIQUE!');
     end;
 
-    if (DMBoleto.fdqryLISTA_BOLETOBOL_VALOR_DOCUMENTO.AsCurrency < edtVALOR_RECEBIDO.Value) then
+    if (DMBoleto.fdqryLISTA_BOLETOVALOR_ABERTO.AsCurrency < edtVALOR_RECEBIDO.Value) then
     begin
       if not(MessageDlg('Valor recebido maior que valor do Boleto. ' + sLineBreak + 'Confirma recebimento no valor informado?', mtConfirmation, mbYesNo, 0) = mrYes) then
         Exit;
@@ -120,6 +116,12 @@ begin
                                       edtDataBaixa.Date,
                                       edtVALOR_RECEBIDO.Value);
       LancarMovimentacaoCaixa;
+
+
+      UClassRecebimento.ImprimirRecibo('',
+                                      'MENSALIDADE',
+                                      DMBoleto.fdqryLISTA_BOLETOBOL_DOCUMENTO.AsString,
+                                      edtVALOR_RECEBIDO.Value);
     except
 
     end;
@@ -132,6 +134,24 @@ begin
     on E : Exception do
     begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+function TFrmManBoletoBaixa.ExtrairNumero(const ATexto: string): integer;
+var
+  P1, P2: Integer;
+  S: string;
+begin
+  Result := 0; // valor padrão
+  P1 := Pos('C', ATexto);
+  if P1 > 0 then
+  begin
+    P2 := Pos('-', ATexto);
+    if P2 > P1 then
+    begin
+      S := Copy(ATexto, P1 + 1, P2 - P1 - 1);
+      Result := StrToIntDef(S, 0); // converte ou retorna 0 se falhar
     end;
   end;
 end;

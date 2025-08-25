@@ -136,11 +136,6 @@ type
     grp1: TGroupBox;
     chckUSU_PRIVILEGIO_ADMINISTRADOR: TcxDBCheckBox;
     cxDBCheckBox7: TcxDBCheckBox;
-    grpCensuraPedidoVenda: TGroupBox;
-    chckUSU_PEDIDO_FORMA_PGTO: TcxDBCheckBox;
-    chckUSU_PEDIDO_ALTERAR_VEND: TcxDBCheckBox;
-    cxDBCheckBox5: TcxDBCheckBox;
-    cxDBCheckBox4: TcxDBCheckBox;
     grpCensuraCliente: TGroupBox;
     chckUSU_CLIENTE_STATUS: TcxDBCheckBox;
     chckUSU_CLIENTE_F6: TcxDBCheckBox;
@@ -151,7 +146,6 @@ type
     lbl21: TLabel;
     chckUSU_VER_CUSTO_PRE_VENDA: TcxDBCheckBox;
     lbl3: TLabel;
-    chckUSU_PEDIDO_COMISSAO: TcxDBCheckBox;
     dbedtUSU_SETOR_MOV: TJvDBComboEdit;
     Label6: TLabel;
     edtNomeSetor: TcxTextEdit;
@@ -161,9 +155,6 @@ type
     cxDBCheckBox9: TcxDBCheckBox;
     Label137: TLabel;
     dbcbbUSU_STATUS: TJvDBComboBox;
-    Label9: TLabel;
-    dbedtUSU_IMPRESSORA: TJvDBComboEdit;
-    dbcbbUSU_IMPRESSORA: TcxDBLookupComboBox;
     tsEmail: TTabSheet;
     pnlEMail: TPanel;
     grpConfEmail: TGroupBox;
@@ -221,7 +212,7 @@ implementation
 
 {$R *.dfm}
 
-uses UDMUsuario, UManUsuPermissoes, UDMBase, UntPesquisar, UClassVendedor, UDMVendedor, UDMSetorMov, UManSetorMov, UClassSetorMov, UDMImpressora;
+uses UDMUsuario, UManUsuPermissoes, UDMBase, UntPesquisar, UClassVendedor, UDMVendedor, UDMSetorMov, UManSetorMov, UClassSetorMov, UDMImpressora, UDMUsuPerfil;
 
 procedure TFrmManUsuario.AbrirFormularioPermissoes;
 begin

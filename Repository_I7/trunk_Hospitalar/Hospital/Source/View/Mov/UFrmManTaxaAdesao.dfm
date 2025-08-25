@@ -1,53 +1,51 @@
 inherited frmManTaxaAdesao: TfrmManTaxaAdesao
   Caption = 'Manuten'#231#227'o Taxa de Ades'#227'o'
   ClientHeight = 260
-  ExplicitWidth = 635
-  ExplicitHeight = 289
-  PixelsPerInch = 96
+  ClientWidth = 625
+  ExplicitHeight = 298
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 200
-    ExplicitTop = 200
-    ExplicitWidth = 629
+    Width = 625
+    ExplicitTop = 199
+    ExplicitWidth = 621
     inherited btnCancelar: TcxButton
-      Left = 425
+      Left = 421
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 425
+      ExplicitLeft = 417
     end
     inherited btnConfirmar: TcxButton
-      Left = 526
+      Left = 522
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 526
+      ExplicitLeft = 518
     end
     inherited btnFechar: TcxButton
-      Left = 324
+      Left = 320
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 324
+      ExplicitLeft = 316
     end
   end
   inherited pnlDados: TPanel
+    Width = 625
     Height = 200
-    ExplicitWidth = 629
-    ExplicitHeight = 200
+    ExplicitWidth = 621
+    ExplicitHeight = 199
     inherited pgcManutencao: TPageControl
       Height = 196
-      ExplicitWidth = 625
-      ExplicitHeight = 196
+      ExplicitWidth = 617
+      ExplicitHeight = 195
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 617
         ExplicitHeight = 168
         inherited pnlDadosPrincipais: TPanel
-          Width = 617
+          Width = 613
           Height = 168
-          ExplicitWidth = 617
-          ExplicitHeight = 168
+          ExplicitWidth = 609
+          ExplicitHeight = 167
           object grpDadosBaixa: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 607
+            Width = 603
             Height = 158
             Align = alClient
             Caption = '| Dados do Recebimento |'
@@ -58,6 +56,8 @@ inherited frmManTaxaAdesao: TfrmManTaxaAdesao
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 599
+            ExplicitHeight = 157
             object lbl1: TLabel
               Left = 500
               Top = 68

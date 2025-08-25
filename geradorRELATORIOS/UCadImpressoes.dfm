@@ -1,14 +1,17 @@
 inherited FrmCadImpressoes: TFrmCadImpressoes
   Caption = 'Impress'#245'es'
-  ClientHeight = 465
+  ClientHeight = 464
+  ClientWidth = 1151
   ExplicitHeight = 503
   TextHeight = 13
   inherited pnlDados: TPanel
-    Height = 424
+    Width = 1151
+    Height = 423
     ExplicitHeight = 423
     inherited pnlControles: TPanel
-      Top = 359
-      ExplicitTop = 358
+      Top = 337
+      Width = 1141
+      ExplicitTop = 337
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -47,15 +50,25 @@ inherited FrmCadImpressoes: TFrmCadImpressoes
       end
     end
     inherited pnlFiltro: TPanel
-      inherited btnConfigura: TcxButton
-        LookAndFeel.SkinName = ''
+      Width = 1141
+      inherited cbbFiltro: TcxComboBox
+        Width = 220
+      end
+      inherited edtPesquisaRapida: TcxTextEdit
+        Width = 369
       end
       inherited btnFiltrar: TcxButton
+        Left = 977
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnConfigura: TcxButton
+        Left = 1059
         LookAndFeel.SkinName = ''
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Height = 281
+      Width = 1141
+      Height = 253
       ExplicitHeight = 280
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMImpressoes.dsLISTA_IMPRESSAO
@@ -118,9 +131,19 @@ inherited FrmCadImpressoes: TFrmCadImpressoes
       end
     end
     inherited pnlButoon: TPanel
-      Top = 332
+      Top = 310
+      Width = 1141
       ExplicitTop = 331
     end
+    inherited pgbStatus: TcxProgressBar
+      Top = 397
+      ExplicitWidth = 1145
+      ExplicitHeight = 21
+      Width = 1141
+    end
+  end
+  inherited pnlTitulo: TPanel
+    Width = 1151
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

@@ -3,20 +3,19 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
   ClientHeight = 615
   ClientWidth = 1244
   OnClose = FormClose
-  ExplicitWidth = 1260
-  ExplicitHeight = 654
-  PixelsPerInch = 96
+  ExplicitWidth = 1256
+  ExplicitHeight = 653
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1244
     Height = 574
-    ExplicitWidth = 1244
-    ExplicitHeight = 574
+    ExplicitWidth = 1240
+    ExplicitHeight = 573
     inherited pnlControles: TPanel
       Top = 509
       Width = 1234
-      ExplicitTop = 509
-      ExplicitWidth = 1234
+      ExplicitTop = 508
+      ExplicitWidth = 1230
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -206,43 +205,41 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     end
     inherited pnlFiltro: TPanel
       Width = 1234
-      ExplicitWidth = 1234
+      ExplicitWidth = 1230
       inherited lb1: TLabel
         Left = 19
         ExplicitLeft = 19
       end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 317
+        ExplicitWidth = 313
         Width = 317
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1139
-        Style.IsFontAssigned = True
-        ExplicitLeft = 1139
-        ExplicitHeight = 21
+        ExplicitLeft = 1135
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 466
+        ExplicitWidth = 462
         Width = 466
       end
       inherited btnFiltrar: TcxButton
         Left = 1152
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1152
+        ExplicitLeft = 1148
       end
       inherited btnConfigura: TcxButton
         Left = 1070
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1070
+        ExplicitLeft = 1066
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1234
       Height = 401
-      ExplicitWidth = 1234
-      ExplicitHeight = 404
+      ExplicitWidth = 1230
+      ExplicitHeight = 400
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMPedidoVenda.dsLISTA_PEDIDO_VENDA
@@ -370,19 +367,18 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     inherited pnlButoon: TPanel
       Top = 482
       Width = 1234
-      ExplicitTop = 482
-      ExplicitWidth = 1234
+      ExplicitTop = 481
+      ExplicitWidth = 1230
       inherited acttb1: TActionToolBar
         Width = 1232
         ActionManager = actmgrLegenda
-        ExplicitWidth = 1232
+        ExplicitWidth = 1228
       end
     end
     inherited pgbStatus: TcxProgressBar
       Top = 458
-      Style.IsFontAssigned = True
-      ExplicitTop = 461
-      ExplicitWidth = 1234
+      ExplicitTop = 457
+      ExplicitWidth = 1230
       ExplicitHeight = 24
       Width = 1234
     end
@@ -390,7 +386,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
   inherited pnlTitulo: TPanel
     Width = 1244
     Caption = 'Cadastro de Guias'
-    ExplicitWidth = 1244
+    ExplicitWidth = 1240
     object btnConfiguracao: TBitBtn
       AlignWithMargins = True
       Left = 1206
@@ -480,6 +476,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
+      ExplicitLeft = 1202
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository
@@ -489,9 +486,10 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     Images = DMBase.ilOpcoes
   end
   inherited dxComponentPrinter: TdxComponentPrinter
+    PixelsPerInch = 96
     inherited dxComponentPrinterLink1: TdxGridReportLink
       ReportDocument.CreationDate = 42786.364107557870000000
-      AssignedFormatValues = []
+      PixelsPerInch = 96
       BuiltInReportLink = True
     end
   end

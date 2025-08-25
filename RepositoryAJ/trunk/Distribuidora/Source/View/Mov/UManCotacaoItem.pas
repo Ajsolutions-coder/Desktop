@@ -73,6 +73,8 @@ type
     procedure dbedtCOTI_QUANTIDADEExit(Sender: TObject);
     procedure btnAlterarProdutoClick(Sender: TObject);
     procedure btnIncluirProdutoClick(Sender: TObject);
+    procedure edtCodProdutoKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -298,9 +300,8 @@ procedure TFrmManCotacaoItem.edtCodProdutoButtonClick(Sender: TObject);
 begin
   inherited;
   try
-//    UClassProduto.AbrirQueryPesquisa(DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_NATUREZA_OPERACAO.AsInteger);
     try
-      if uClassProduto.AbrirPesquisaProduto('R', '', 0) > 0  then
+      if uClassProduto.AbrirPesquisaProduto(EmptyStr, EmptyStr, 0) > 0  then
       begin
         DMCotacao.fdqryTB_COTACAO_ITEMCOTI_PRODUTO.AsInteger := FrmPesquisarProdutos.vIDProduto;
         CarregarDadosProduto;
@@ -329,6 +330,14 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMCotacao.fdqryTB_COTACAO_ITEM), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmManCotacaoItem.edtCodProdutoKeyDown(Sender: TObject;
+  var Key: Word; Shift: TShiftState);
+begin
+  inherited;
+  if (Key = VK_RETURN) and (edtCodProduto.text = EmptyStr) then
+    edtCodProdutoButtonClick(self);
 end;
 
 procedure TFrmManCotacaoItem.FormShow(Sender: TObject);

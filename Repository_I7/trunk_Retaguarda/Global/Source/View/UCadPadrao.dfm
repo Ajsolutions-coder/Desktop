@@ -35,6 +35,8 @@ object FrmCadPadrao: TFrmCadPadrao
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
+    ExplicitWidth = 1151
+    ExplicitHeight = 550
     object pnlControles: TPanel
       Left = 5
       Top = 489
@@ -54,7 +56,7 @@ object FrmCadPadrao: TFrmCadPadrao
       ParentFont = False
       ShowCaption = False
       TabOrder = 2
-      ExplicitTop = 492
+      ExplicitTop = 485
       ExplicitWidth = 1141
       object btnIncluir: TcxButton
         Left = 106
@@ -327,6 +329,7 @@ object FrmCadPadrao: TFrmCadPadrao
       ParentBackground = False
       ParentFont = False
       TabOrder = 0
+      ExplicitWidth = 1141
       DesignSize = (
         1143
         46)
@@ -384,6 +387,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Properties.DropDownListStyle = lsEditFixedList
         TabOrder = 1
         Visible = False
+        ExplicitWidth = 218
         Height = 21
         Width = 220
       end
@@ -432,6 +436,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Properties.OnChange = edtPesquisaRapidaPropertiesChange
         TabOrder = 0
         Visible = False
+        ExplicitWidth = 367
         Height = 21
         Width = 369
       end
@@ -550,7 +555,7 @@ object FrmCadPadrao: TFrmCadPadrao
       ParentFont = False
       TabOrder = 1
       ExplicitWidth = 1141
-      ExplicitHeight = 414
+      ExplicitHeight = 407
       object cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnMouseUp = cxgrdCadastroDBTableView1MouseUp
         Navigator.Buttons.CustomButtons = <>
@@ -590,12 +595,12 @@ object FrmCadPadrao: TFrmCadPadrao
       Height = 27
       Align = alBottom
       TabOrder = 3
-      ExplicitTop = 465
+      ExplicitTop = 458
       ExplicitWidth = 1141
       object acttb1: TActionToolBar
         Left = 1
         Top = 1
-        Width = 1143
+        Width = 1141
         Height = 25
         Align = alClient
         Caption = 'acttb1'
@@ -861,7 +866,7 @@ object FrmCadPadrao: TFrmCadPadrao
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 45845.415168969910000000
+      ReportDocument.CreationDate = 45894.677620312500000000
       TimeFormat = 0
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2

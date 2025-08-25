@@ -1,11 +1,9 @@
 inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
   Caption = 'Configura'#231#227'o de Pedido de Venda'
-  ClientHeight = 603
+  ClientHeight = 684
   ClientWidth = 534
-  ExplicitTop = -73
-  ExplicitWidth = 540
-  ExplicitHeight = 632
-  PixelsPerInch = 96
+  ExplicitWidth = 546
+  ExplicitHeight = 722
   TextHeight = 13
   object lbl7: TLabel [0]
     Left = 264
@@ -28,15 +26,15 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
     ParentFont = False
   end
   inherited pnlControles: TPanel
-    Top = 557
+    Top = 624
     Width = 534
-    ExplicitTop = 557
-    ExplicitWidth = 534
+    ExplicitTop = 560
+    ExplicitWidth = 530
     object lbl8: TLabel [0]
       Left = 2
       Top = 2
       Width = 255
-      Height = 42
+      Height = 56
       Align = alLeft
       Alignment = taCenter
       AutoSize = False
@@ -45,46 +43,48 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
         'configure no cadastro de usu'#225'rio.'
       Layout = tlCenter
       WordWrap = True
+      ExplicitHeight = 42
     end
-    inherited btnFechar: TBitBtn
-      Left = 402
-      ExplicitLeft = 402
+    inherited btnCancelar: TcxButton
+      Left = 229
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 225
     end
-    inherited btnCancelar: TBitBtn
-      Left = 273
-      ExplicitLeft = 273
+    inherited btnConfirmar: TcxButton
+      Left = 330
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 326
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 401
-      ExplicitLeft = 401
+    inherited btnFechar: TcxButton
+      Left = 431
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 427
     end
   end
   inherited pnlDados: TPanel
     Width = 534
-    Height = 557
-    ExplicitWidth = 534
-    ExplicitHeight = 557
+    Height = 624
+    ExplicitWidth = 530
+    ExplicitHeight = 560
     inherited pgcManutencao: TPageControl
       Width = 530
-      Height = 553
-      ExplicitWidth = 530
-      ExplicitHeight = 553
+      Height = 620
+      ExplicitWidth = 526
+      ExplicitHeight = 556
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 522
-        ExplicitHeight = 525
+        ExplicitHeight = 592
         inherited pnlDadosPrincipais: TPanel
           Width = 522
-          Height = 525
-          ExplicitWidth = 522
-          ExplicitHeight = 525
+          Height = 592
+          ExplicitWidth = 518
+          ExplicitHeight = 528
           object grpConfiguracoes: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 152
             Width = 512
-            Height = 300
+            Height = 366
             Align = alTop
             Caption = ' | Configura'#231#245'es Gerais | '
             Font.Charset = DEFAULT_CHARSET
@@ -374,7 +374,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 14
-              Width = 260
             end
             object chckPVC_GERAR_OP: TcxDBCheckBox
               Left = 10
@@ -395,7 +394,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 15
-              Width = 260
             end
             object chckPVC_IMPORTAR_ITENS: TcxDBCheckBox
               Left = 10
@@ -416,7 +414,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 8
-              Width = 260
             end
             object chckPVC_ENTREGAR_PARCIAL: TcxDBCheckBox
               Left = 10
@@ -437,7 +434,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 9
-              Width = 260
             end
             object chckPVC_BLOQUEAR_FINANCEIRO: TcxDBCheckBox
               Left = 10
@@ -458,7 +454,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 10
-              Width = 260
             end
             object chckPVC_BLOQUEAR_ESTOQUE: TcxDBCheckBox
               Left = 10
@@ -479,7 +474,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 16
-              Width = 235
             end
             object chkTodosPedidos: TcxCheckBox
               Left = 10
@@ -496,11 +490,10 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.IsFontAssigned = True
               TabOrder = 11
               OnClick = chkTodosPedidosClick
-              Width = 260
             end
             object chkFiltrarUsuario: TcxCheckBox
-              Left = 277
-              Top = 101
+              Left = 10
+              Top = 299
               Caption = 'Filtrar Pedidos pelo usu'#225'rio logado'
               ParentFont = False
               Properties.DisplayChecked = 'S'
@@ -512,7 +505,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 17
-              Width = 235
             end
             object dbedtPVC_PERCENTUAL_AJUSTE: TJvDBCalcEdit
               Left = 9
@@ -549,11 +541,10 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 12
-              Width = 260
             end
             object chckPVC_ALTERAR_TABELA_NO_ITEM: TcxDBCheckBox
-              Left = 277
-              Top = 123
+              Left = 278
+              Top = 189
               Caption = 'Alterar Tabela de Pre'#231'o no Item'
               DataBinding.DataField = 'PVC_ALTERAR_TABELA_NO_ITEM'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
@@ -569,8 +560,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 18
-              Width = 235
+              TabOrder = 24
             end
             object chckPVC_VENDA_MENOR_CUSTO: TcxDBCheckBox
               Left = 10
@@ -591,11 +581,10 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 13
-              Width = 260
             end
             object chckPVC_VALIDAR_FINANCA_GRAVAR: TcxDBCheckBox
-              Left = 276
-              Top = 147
+              Left = 10
+              Top = 321
               Caption = 'Validar Financeiro ao Gravar'
               DataBinding.DataField = 'PVC_VALIDAR_FINANCA_GRAVAR'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
@@ -611,12 +600,11 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 19
-              Width = 235
+              TabOrder = 18
             end
             object cxDBCheckBox1: TcxDBCheckBox
-              Left = 277
-              Top = 145
+              Left = 10
+              Top = 343
               Caption = 'Visualiza Bot'#227'o Impress'#227'o OS'
               DataBinding.DataField = 'PVC_BOTAO_IMPRESSAO_OS'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
@@ -632,8 +620,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 20
-              Width = 235
+              TabOrder = 19
             end
             object dbcbbPVC_VERSAO_TABLET: TJvDBComboBox
               Left = 424
@@ -664,8 +651,8 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               ListSettings.OutfilteredValueFont.Style = []
             end
             object chckPVC_ALTERA_DESCRICAO_ITEM: TcxDBCheckBox
-              Left = 277
-              Top = 167
+              Left = 278
+              Top = 211
               Caption = 'Alterar descri'#231#227'o do item'
               DataBinding.DataField = 'PVC_ALTERA_DESCRICAO_ITEM'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
@@ -681,12 +668,11 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 21
-              Width = 235
+              TabOrder = 25
             end
             object chckPVC_DESCONTO_PROMOCAO: TcxDBCheckBox
-              Left = 276
-              Top = 189
+              Left = 278
+              Top = 101
               Caption = 'Liberar Desconto Item de Promo'#231#227'o'
               DataBinding.DataField = 'PVC_DESCONTO_PROMOCAO'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
@@ -702,12 +688,11 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 22
-              Width = 235
+              TabOrder = 20
             end
             object chckPVC_DESCONTO_CAPA_ITEM: TcxDBCheckBox
-              Left = 276
-              Top = 211
+              Left = 278
+              Top = 123
               Caption = 'Liberar aplicar desconto na Capa e no Item'
               DataBinding.DataField = 'PVC_DESCONTO_CAPA_ITEM'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
@@ -723,8 +708,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 23
-              Width = 235
+              TabOrder = 21
             end
             object dbcbbPVC_OPCAO_DESCONTO_ITEM: TJvDBComboBox
               Left = 244
@@ -755,8 +739,8 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               ListSettings.OutfilteredValueFont.Style = []
             end
             object chckPVC_GERAR_NOTA_DEPOIS: TcxDBCheckBox
-              Left = 276
-              Top = 233
+              Left = 278
+              Top = 167
               Caption = 'Gerar NF-e separado do faturamento'
               DataBinding.DataField = 'PVC_GERAR_NOTA_DEPOIS'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
@@ -772,12 +756,11 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 24
-              Width = 260
+              TabOrder = 23
             end
             object chckPVC_REPETIR_PRODUTO: TcxDBCheckBox
-              Left = 276
-              Top = 233
+              Left = 278
+              Top = 145
               Caption = 'Liberar repetir produto. '
               DataBinding.DataField = 'PVC_REPETIR_PRODUTO'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
@@ -793,8 +776,116 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 25
-              Width = 260
+              TabOrder = 22
+            end
+            object cxDBCheckBox4: TcxDBCheckBox
+              Left = 278
+              Top = 233
+              Caption = 'Alterar Quantidade do Item'
+              DataBinding.DataField = 'USU_PEDIDO_QUANTIDADE'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = True
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clBtnText
+              TabOrder = 26
+              Transparent = True
+            end
+            object cxDBCheckBox5: TcxDBCheckBox
+              Left = 278
+              Top = 255
+              Caption = 'Alterar Valor Unit'#225'rio do Item'
+              DataBinding.DataField = 'USU_PEDIDO_VALOR_UNITARIO'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = True
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clNavy
+              TabOrder = 27
+              Transparent = True
+            end
+            object chckUSU_PEDIDO_ALTERAR_VEND: TcxDBCheckBox
+              Left = 278
+              Top = 277
+              Caption = 'Alterar Vendedor '
+              DataBinding.DataField = 'USU_PEDIDO_ALTERAR_VEND'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = True
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clNavy
+              TabOrder = 28
+              Transparent = True
+            end
+            object chckUSU_PEDIDO_COMISSAO: TcxDBCheckBox
+              Left = 278
+              Top = 299
+              Caption = 'Alterar Comiss'#227'o Vendedor'
+              DataBinding.DataField = 'USU_PEDIDO_COMISSAO'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = True
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clNavy
+              TabOrder = 29
+              Transparent = True
+            end
+            object chckUSU_PEDIDO_FORMA_PGTO: TcxDBCheckBox
+              Left = 278
+              Top = 321
+              Caption = 'Alterar Forma de Pagamento'
+              DataBinding.DataField = 'USU_PEDIDO_FORMA_PGTO'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = True
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clNavy
+              TabOrder = 30
+              Transparent = True
             end
           end
           object grpImpressao: TGroupBox
@@ -812,6 +903,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 508
             object lbl5: TLabel
               Left = 9
               Top = 21
@@ -1023,7 +1115,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 8
-              Width = 174
             end
             object chckPVC_MOSTRAR_IMPRESSAO: TcxDBCheckBox
               Left = 9
@@ -1125,9 +1216,9 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
           object grpVolume: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 455
+            Top = 521
             Width = 376
-            Height = 65
+            Height = 66
             Margins.Top = 0
             Align = alLeft
             Caption = '| Dados do Volume  |'
@@ -1140,6 +1231,8 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 2
+            ExplicitTop = 455
+            ExplicitHeight = 68
             object lbl1: TLabel
               Left = 9
               Top = 20
@@ -1234,9 +1327,9 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
           object grpTemporizador: TGroupBox
             AlignWithMargins = True
             Left = 387
-            Top = 458
+            Top = 524
             Width = 130
-            Height = 62
+            Height = 63
             Align = alRight
             Caption = '| Atualizar a cada |'
             Font.Charset = DEFAULT_CHARSET
@@ -1246,6 +1339,9 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
+            ExplicitLeft = 383
+            ExplicitTop = 458
+            ExplicitHeight = 65
             object lbl11: TLabel
               Left = 10
               Top = 20
@@ -1315,6 +1411,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
             TabOrder = 0
             object cxgrdbtblvw4: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMPedidoVenda.dsLISTA_PGTO_LIB
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -1623,7 +1720,8 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
     Top = 65528
   end
   inherited ApplicationEvents: TApplicationEvents
-    Top = 496
+    Left = 32
+    Top = 696
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 216

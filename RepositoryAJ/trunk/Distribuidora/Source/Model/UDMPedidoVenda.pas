@@ -1261,6 +1261,8 @@ type
     fdqryLISTA_PEDIDO_VENDATRANSP_RSOCIAL_NOME: TStringField;
     fdqryTB_PEDIDO_VENDAPEV_SEPARADOR_DEPOSITO: TIntegerField;
     fdqryLISTA_PEDIDO_VENDACOL_APELIDO2: TStringField;
+    fdqryLISTA_PEDIDO_VENDACLI_EMAIL: TStringField;
+    fdqryLISTA_PEDIDO_VENDACLI_CELULAR: TStringField;
     procedure fdqryTB_PEDIDO_VENDACalcFields(DataSet: TDataSet);
     procedure fdqryLISTA_PEDIDO_VENDA_ITEMCalcFields(DataSet: TDataSet);
 

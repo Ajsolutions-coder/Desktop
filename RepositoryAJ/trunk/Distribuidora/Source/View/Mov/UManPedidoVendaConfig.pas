@@ -23,7 +23,12 @@ uses
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
   cxCheckBox, System.IniFiles, System.StrUtils, dxSkinscxPCPainter, cxCustomData, cxFilter, cxData, cxDataStorage, cxNavigator, Data.DB, cxDBData, cxImageComboBox, cxGridLevel, cxGridCustomTableView,
-  cxGridTableView, cxGridDBTableView, cxGridCustomView, cxGrid;
+  cxGridTableView, cxGridDBTableView, cxGridCustomView, cxGrid, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
+  cxButtons;
 
 type
   TFrmManPedidoVendaConfig = class(TFrmManPadrao)
@@ -106,6 +111,11 @@ type
     dbedtPVC_TEMPO_ATUALIZACAO: TJvDBCalcEdit;
     chckPVC_GERAR_NOTA_DEPOIS: TcxDBCheckBox;
     chckPVC_REPETIR_PRODUTO: TcxDBCheckBox;
+    cxDBCheckBox4: TcxDBCheckBox;
+    cxDBCheckBox5: TcxDBCheckBox;
+    chckUSU_PEDIDO_ALTERAR_VEND: TcxDBCheckBox;
+    chckUSU_PEDIDO_COMISSAO: TcxDBCheckBox;
+    chckUSU_PEDIDO_FORMA_PGTO: TcxDBCheckBox;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -157,6 +167,7 @@ end;
 procedure TFrmManPedidoVendaConfig.btnConfirmarClick(Sender: TObject);
 Var ArqINI : String ;
     INI : TIniFile;
+    vHintNFe: THintWindow;
 begin
   inherited;
   try
@@ -172,6 +183,15 @@ begin
       INI.WriteString('PEDIDO VENDA','FiltrarPorUsuario', IfThen(chkFiltrarUsuario.Checked = True, 'S', 'N'));
     finally
       INI.Free ;
+    end;
+
+    // CARREGAR PARÂMETROS DO SISTEMA
+    vHintNFe := TGlobal.GetInstance.MensagemAviso('ATUALIZANDO PARAMETROS DO SISTEMA...', 1000);
+    try
+      TGlobal.GetInstance.CarregarParametrosSistema(TGlobal.GetInstance.EmpId, TGlobal.GetInstance.UsuId);
+      //FrmPrincipal.CarregarParametrosSistema();
+    finally
+      FreeAndNil(vHintNFe);
     end;
 
     Self.Close;

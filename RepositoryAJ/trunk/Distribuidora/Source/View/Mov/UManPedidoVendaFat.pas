@@ -29,7 +29,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter;
+  dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
+  cxButtons;
 
 type
   TFrmManPedidoVendaFat = class(TFrmManPadrao)
@@ -84,8 +89,6 @@ type
     cxgrdlvlRecebimentosLevel1: TcxGridLevel;
     edtFormaPagto: TcxTextEdit;
     pnlControleRecebimentos: TPanel;
-    btnFaturar: TBitBtn;
-    btnLimparFinanceiro: TBitBtn;
     pnlTotaisFinanceiro: TPanel;
     lbl43: TLabel;
     lbl44: TLabel;
@@ -95,7 +98,6 @@ type
     dbedtFC_VALOR_RECEBER_APRAZO: TcxDBCurrencyEdit;
     dbedtPEV_VALOR_TOTAL_RECEBIDO: TcxDBCurrencyEdit;
     dbedtPEV_VALOR_RECEBER_AVISTA: TcxDBCurrencyEdit;
-    btnCredito: TBitBtn;
     pnlTotais: TPanel;
     grpTotalizadores: TGroupBox;
     lbl15: TLabel;
@@ -116,7 +118,6 @@ type
     cxgrdbclmnItensPEVI_SELECIONADO: TcxGridDBColumn;
     lblAlertaEstoque: TLabel;
     dbedtPEV_ID: TcxDBTextEdit;
-    btnFinanceiro: TBitBtn;
     cxgrdbclmnRecebimentosDBTableView1REC_ID: TcxGridDBColumn;
     cxgrdbclmncxgrdbtblvw2REC_ID: TcxGridDBColumn;
     dbedtPEV_FORMA_PAGAMENTO: TJvDBComboEdit;
@@ -136,7 +137,6 @@ type
     lbl19: TLabel;
     dbedtPEV_VOLUME: TJvDBCalcEdit;
     cxgrdbclmnItensESTOQUE_NF: TcxGridDBColumn;
-    btn1: TSpeedButton;
     btnIncluirFormaPagto: TSpeedButton;
     lbl41: TLabel;
     lbl48: TLabel;
@@ -160,7 +160,6 @@ type
     dbedtPEV_VALOR_IMPOSTO: TcxDBCurrencyEdit;
     cxgrdbclmnItensPEVI_DESC_RATEADO: TcxGridDBColumn;
     cxgrdbclmnItensPEVI_ACRESC_RATEADO: TcxGridDBColumn;
-    btnBoleto: TBitBtn;
     lbl9: TLabel;
     dbedtPEV_VALOR_RECEBIDO_CREDITO: TJvDBCalcEdit;
     lbl55: TLabel;
@@ -172,6 +171,10 @@ type
     Label1: TLabel;
     dbedtPEV_SEPARADOR: TJvDBComboEdit;
     Label2: TLabel;
+    btnFinanceiro: TcxButton;
+    btnLimparFinanceiro: TcxButton;
+    btnFaturar: TcxButton;
+    btnBoleto: TcxButton;
     procedure edtPedidoVendaExit(Sender: TObject);
     procedure btnCalcularNFClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -297,7 +300,7 @@ begin
     dbedtPEV_VALOR_RECEBIDO_CARTAO.Enabled := False;
     btnLimparFinanceiro.Enabled := False;
     btnFaturar.Enabled := False;
-    btnCredito.Enabled := False;
+    //btnCredito.Enabled := False;
     if (Acao = 'F') then
     begin
       if (dbedtPEV_AJUSTE.Enabled) then
@@ -321,7 +324,7 @@ begin
     dbedtPEV_VALOR_RECEBIDO_CARTAO.Enabled   := (Acao = 'F') ;
     btnFaturar.Enabled := (Acao = 'F') and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO.RecordCount = 0) and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO_2.RecordCount = 0);
     btnLimparFinanceiro.Enabled := (Acao = 'F');
-    btnCredito.Enabled := (btnFaturar.Enabled);
+    //btnCredito.Enabled := (btnFaturar.Enabled);
     btnBoleto.Enabled := not(btnFaturar.Enabled);
     if (Acao = 'F') then
     begin
@@ -340,7 +343,7 @@ begin
     CarregarDadosFormaPagto;
     btnFaturar.Enabled := (Acao = 'F') and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO.RecordCount = 0) and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO_2.RecordCount = 0);
     dbedtPEV_FORMA_PAGAMENTO.Enabled := btnFaturar.Enabled;
-    btnCredito.Enabled := (btnFaturar.Enabled);
+    //btnCredito.Enabled := (btnFaturar.Enabled);
     btnBoleto.Enabled := not(btnFaturar.Enabled);
     btnConfirmar.Enabled := not(btnFaturar.Enabled) and
                                ((DMPedidoVenda.fdqryLISTA_RECEBIMENTO.RecordCount +
@@ -1412,9 +1415,9 @@ begin
     if (Key = VK_F8) and (btnFaturar.Enabled)then
       btnFaturar.Click
     else
-    if (Key = VK_F5) and (btnCredito.Enabled) and (btnCredito.Visible) then
-      btnCredito.Click
-    else
+//    if (Key = VK_F5) and (btnCredito.Enabled) and (btnCredito.Visible) then
+//      btnCredito.Click
+//    else
     if (Key = VK_F3) and (btnBoleto.Enabled) and (btnBoleto.Visible)then
       btnBoleto.Click;
   end;

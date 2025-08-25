@@ -161,8 +161,8 @@ end;
 procedure TFrmPesquisarProdutos.edtFiltroPropertiesChange(Sender: TObject);
 begin
   cxgrdbtblvwGridDBPesquisa.DataController.FindCriteria.text := (edtFiltro.Text);
-  //tmrPesquisa.Enabled := True;
-  //vTempo := 0;
+  tmrPesquisa.Enabled := True;
+  vTempo := 0;
 end;
 
 procedure TFrmPesquisarProdutos.FormKeyDown(Sender: TObject; var Key: Word;

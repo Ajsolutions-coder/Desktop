@@ -3006,10 +3006,6 @@
             <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UCadImpressora.pas">
-            <Form>FrmCadImpressora</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
         <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UManImpressora.pas">
             <Form>FrmManImpressora</Form>
             <FormType>dfm</FormType>
@@ -3140,6 +3136,18 @@
         <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.THttpWrapper.pas"/>
         <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.Types.pas"/>
         <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.Utils.pas"/>
+        <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\UFrmSplashAbertura.pas">
+            <Form>FrmSplashAbertura</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UCadImpressora.pas">
+            <Form>FrmCadImpressora</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\geradorRELATORIOS\UCadImpressoes.pas">
+            <Form>FrmCadImpressoes</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

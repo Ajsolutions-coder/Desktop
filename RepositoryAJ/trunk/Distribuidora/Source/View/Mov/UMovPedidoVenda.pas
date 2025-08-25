@@ -125,9 +125,11 @@ type
     mniAlterarpedidoparaConsignado1: TMenuItem;
     cxgrdbclmnCadastroDBTableView1TRANSP_RSOCIAL_NOME: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1COL_APELIDO2: TcxGridDBColumn;
-    btnLimparFiltro: TcxButton;
-    btnFaturar: TcxButton;
     btnNFe: TcxButton;
+    btnFaturar: TcxButton;
+    mntmControledeImpresso1: TMenuItem;
+    mntmImpressoporEmail1: TMenuItem;
+    mntmEnviarImpressoporWhatsApp1: TMenuItem;
     procedure btnIncluirClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -144,7 +146,6 @@ type
     procedure btnImprimirClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure btnImprimirGridClick(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
     procedure btnDuplicarPedidoClick(Sender: TObject);
     procedure DuplicarPedido1Click(Sender: TObject);
     procedure ImprimirEtiquetas1Click(Sender: TObject);
@@ -153,6 +154,9 @@ type
     procedure cxgrdCadastroDBTableView1CustomDrawCell(Sender: TcxCustomGridTableView; ACanvas: TcxCanvas; AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
     procedure btnNFeClick(Sender: TObject);
     procedure mniAlterarpedidoparaConsignado1Click(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
+    procedure mntmImpressoporEmail1Click(Sender: TObject);
+    procedure mntmEnviarImpressoporWhatsApp1Click(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -166,7 +170,7 @@ type
 var
   FrmMovPedidoVenda: TFrmMovPedidoVenda;
   vTimePreparacao: TDateTime;
-  Permissao: TPermissao;
+  vPermissao: TPermissao;
 
 implementation
 
@@ -176,7 +180,7 @@ implementation
 uses UDMPedidoVenda, UManPedidoVenda, UFtrPedidoVenda, UClassPedidoVenda,
   UManPedidoVendaFat, UManPedidoVendaImprimir,
   UClassNotaFiscalEmitida, UClassBoleto, UClassRegistroUtilizado, UDMBase,
-  UManPedidoVendaConfig, URelPedidoVendaEtiquetas, UManImpressaoEtiquetaPedidoVenda, UManLiberacaoSenha, UManPedidoVendaImprimirOS, UManNotaFiscalEmitida;
+  UManPedidoVendaConfig, URelPedidoVendaEtiquetas, UManImpressaoEtiquetaPedidoVenda, UManLiberacaoSenha, UManPedidoVendaImprimirOS, UManNotaFiscalEmitida, UClassCliente;
 
 { TFrmMovPedidoVenda }
 
@@ -332,9 +336,8 @@ begin
     AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovPedidoVenda.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovPedidoVenda.btnConfiguraClick(Sender: TObject);
 begin
-  inherited;
   if (Assigned(FrmManLiberacaoSenha)) then
     Exit;
 
@@ -358,7 +361,7 @@ begin
   //Abrur a Query de Configuração
   UclassPedidoVenda.AbrirQueryConf;
 
-  btnImprimir.Visible := False;
+  //btnImprimir.Visible := False;
 
   if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_TEMPO_ATUALIZACAO.AsInteger > 0) then
   begin
@@ -369,6 +372,10 @@ begin
 
  if not(DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_GERAR_NOTA_DEPOIS.AsString = 'S') then
    btnNFe.Visible := False;
+
+  UClassPedidoVenda.FecharQueryLista;
+  UClassPedidoVenda.AbrirQueryLista('N');
+  cxgrdcadastro.SetFocus;
 end;
 
 procedure TFrmMovPedidoVenda.btnDuplicarPedidoClick(Sender: TObject);
@@ -422,12 +429,7 @@ end;
 procedure TFrmMovPedidoVenda.btnFiltrarClick(Sender: TObject);
 begin
   inherited;
-  btnFiltrar.Enabled := False;
-  btnLimparFiltro.Enabled := True;
-
-  if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_TEMPO_ATUALIZACAO.AsInteger > 0) then
-    tmrAtualizar.Enabled := False;
-
+  tmrAtualizar.Enabled := False;
   FrmFtrPedidoVenda.ShowModal;
 end;
 
@@ -473,15 +475,13 @@ procedure TFrmMovPedidoVenda.btnLimparFiltroClick(Sender: TObject);
 begin
   inherited;
   // Abrir a Query que apresenta os dados no GRID
-  if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_TEMPO_ATUALIZACAO.AsInteger > 0) then
-    tmrAtualizar.Enabled := True;
+//  if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_TEMPO_ATUALIZACAO.AsInteger > 0) then
+//    tmrAtualizar.Enabled := True;
 
   UClassPedidoVenda.FecharQueryLista;
   UClassPedidoVenda.AbrirQueryLista('N');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh;
   cxgrdcadastro.SetFocus;
-  btnFiltrar.Enabled := True;
-  btnLimparFiltro.Enabled := False;
 end;
 
 procedure TFrmMovPedidoVenda.btnNFeClick(Sender: TObject);
@@ -552,19 +552,21 @@ procedure TFrmMovPedidoVenda.cxgrdCadastroDBTableView1FocusedRecordChanged(
   AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
 begin
   inherited;
-  btnFaturar.Enabled :=  (Permissao.pAlterar = 'S') and ((DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'A') or
+  vPermissao := TGlobal.GetInstance.HabilitarFuncoesForm(vAction);
+
+  btnFaturar.Enabled :=  (vPermissao.pAlterar = 'S') and ((DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'A') or
                                                          (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'G'));
 //  btnAlterar.Enabled :=  (Permissao.pAlterar = 'S') and ((DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'O') or (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'A') or (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'F') or (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'B'));
 
-  btnAlterar.Enabled :=  (Permissao.pAlterar = 'S') and ((DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'O') or
+  btnAlterar.Enabled :=  (vPermissao.pAlterar = 'S') and ((DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'O') or
                                                          (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'A') or
                                                          (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'B') or
                                                          (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_DT_FATURAMENTO.AsDateTime = 0));
 
-  btnCancelar.Enabled := (Permissao.pCancelar = 'S') and ((DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString <> 'C') and
+  btnCancelar.Enabled := (vPermissao.pCancelar = 'S') and ((DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString <> 'C') and
                                                           (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString <> 'G'));
 
-  btnNFe.Enabled := ((Permissao.pAlterar = 'S') and (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'F'));
+  btnNFe.Enabled := ((vPermissao.pAlterar = 'S') and (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'F'));
 
   if (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_STATUS.AsString = 'F') then
     btnCancelar.Caption := 'Cancelar Fatura'
@@ -633,12 +635,6 @@ begin
     Key := 0;       // limpa o que vem acumulado.
   end;
 
-  if (Key = VK_F7) and (btnLimparFiltro.Enabled) then
-  begin
-    btnLimparFiltro.Click;
-    Key := 0;       // limpa o que vem acumulado.
-  end;
-
   if (Key = VK_F9) and (btnFaturar.Enabled) then
   begin
     btnNFe.Click;
@@ -656,14 +652,15 @@ begin
   SqlPadrao := DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Text;
   // Criar tela de filtro
   Application.CreateForm(TFrmFtrPedidoVenda, FrmFtrPedidoVenda);
-  // Carregar Configuação do ini
-  UClassPedidoVenda.CarregarConfiguracaoIni;
   // Abrir a Query que apresenta os dados no GRID
   UClassPedidoVenda.FecharQueryLista;
   UClassPedidoVenda.AbrirQueryLista('N');
   cxgrdcadastro.SetFocus;
 
-  Permissao := TGlobal.GetInstance.HabilitarFuncoesForm(vAction);
+  // Carregar Configuação do ini
+  UClassPedidoVenda.CarregarConfiguracaoIni;
+
+  vPermissao := TGlobal.GetInstance.HabilitarFuncoesForm(vAction);
 
   //Abrur a Query de Configuração
   UclassPedidoVenda.AbrirQueryConf;
@@ -671,14 +668,6 @@ begin
   tmrAtualizar.Enabled := False;
 
   btnFiltrar.Enabled := True;
-  btnLimparFiltro.Enabled := False;
-
-  if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_TEMPO_ATUALIZACAO.AsInteger > 0) then
-  begin
-    tmrAtualizar.Enabled := True;
-    statPrincipal.Visible := True;
-    ZerarTempo;
-  end;
 
   if not(DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_GERAR_NOTA_DEPOIS.AsString = 'S') then
     btnNFe.Visible := False;
@@ -717,6 +706,35 @@ begin
   finally
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh;
   end;
+end;
+
+procedure TFrmMovPedidoVenda.mntmEnviarImpressoporWhatsApp1Click(
+  Sender: TObject);
+var
+  vCliente: TCliente;
+begin
+  inherited;
+  try
+    vCliente := UClassCliente.RetornarDadosCliente(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_CLIENTE.AsInteger);
+    if vCliente.CliCelular <> '' then
+       EnviarWhastsAppImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, vCliente.CliCelular)
+     else
+       ShowMessage('Cliente sem celular cadastrado.');
+  finally
+    FreeAndNil(vCliente);
+  end;
+end;
+
+procedure TFrmMovPedidoVenda.mntmImpressoporEmail1Click(Sender: TObject);
+var
+  Email: String;
+  vTipo: integer;
+begin
+  inherited;
+  if not(trim(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDACLI_EMAIL.asstring) = EmptyStr) then
+     email := DMPedidoVenda.fdqryLISTA_PEDIDO_VENDACLI_EMAIL.asstring;
+
+  EnviarEmailImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, email);
 end;
 
 procedure TFrmMovPedidoVenda.tmrAtualizarTimer(Sender: TObject);

@@ -1,51 +1,49 @@
 inherited frmManPedidoVendaDesAcre: TfrmManPedidoVendaDesAcre
   Caption = 'Pedido de Venda - Desconto'
-  ClientHeight = 190
+  ClientHeight = 203
   ClientWidth = 351
-  ExplicitWidth = 357
-  ExplicitHeight = 219
-  PixelsPerInch = 96
+  ExplicitWidth = 363
+  ExplicitHeight = 241
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 144
+    Top = 143
     Width = 351
-    ExplicitTop = 144
-    ExplicitWidth = 351
-    inherited btnFechar: TBitBtn
-      Left = 219
-      ExplicitLeft = 219
+    ExplicitTop = 129
+    ExplicitWidth = 347
+    inherited btnCancelar: TcxButton
+      Left = 46
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 42
     end
-    inherited btnCancelar: TBitBtn
-      Left = 94
-      ExplicitLeft = 94
+    inherited btnConfirmar: TcxButton
+      Left = 248
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 244
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 222
-      Top = 6
-      ExplicitLeft = 222
-      ExplicitTop = 6
+    inherited btnFechar: TcxButton
+      Left = 147
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 143
     end
   end
   inherited pnlDados: TPanel
     Width = 351
-    Height = 144
-    ExplicitWidth = 351
-    ExplicitHeight = 144
+    Height = 143
+    ExplicitWidth = 347
+    ExplicitHeight = 129
     inherited pgcManutencao: TPageControl
       Width = 347
-      Height = 140
-      ExplicitWidth = 347
-      ExplicitHeight = 140
+      Height = 139
+      ExplicitWidth = 343
+      ExplicitHeight = 125
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 339
-        ExplicitHeight = 112
+        ExplicitHeight = 111
         inherited pnlDadosPrincipais: TPanel
           Width = 339
-          Height = 112
-          ExplicitWidth = 339
-          ExplicitHeight = 112
+          Height = 111
+          ExplicitWidth = 335
+          ExplicitHeight = 97
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -57,6 +55,7 @@ inherited frmManPedidoVendaDesAcre: TfrmManPedidoVendaDesAcre
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
+            ExplicitWidth = 331
             object grpEstoque: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -123,6 +122,7 @@ inherited frmManPedidoVendaDesAcre: TfrmManPedidoVendaDesAcre
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
+              ExplicitLeft = 155
               object edtValor: TJvCalcEdit
                 Left = 10
                 Top = 42

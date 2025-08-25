@@ -40,7 +40,7 @@ uses
   dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, cxImageList, UClassImpressoes;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, cxImageList, UClassImpressoes, UCadImpressoes;
 
 type
   TFrmCadPadrao = class(TForm)
@@ -105,6 +105,8 @@ type
     btnFiltrar: TcxButton;
     btnConfigura: TcxButton;
     pgbStatus: TcxProgressBar;
+    ControledeImpresso1: TMenuItem;
+    ImpressoporEmail1: TMenuItem;
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
@@ -133,6 +135,7 @@ type
     procedure edtFiltroKeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
     procedure FormCreate(Sender: TObject);
+    procedure ControledeImpresso1Click(Sender: TObject);
   private
     { Private declarations }
   public
@@ -282,6 +285,20 @@ end;
 procedure TFrmCadPadrao.btnVisualizarClick(Sender: TObject);
 begin
   vAcaoManutencao := 'V';
+end;
+
+procedure TFrmCadPadrao.ControledeImpresso1Click(Sender: TObject);
+var
+  pAberturaLayout: TParametro;
+begin
+  FrmCadImpressoes := TFrmCadImpressoes.Create(Self);
+  FrmCadImpressoes.vTela := Self.name;
+  FrmCadImpressoes.vDescricaoTela := Self.Caption;
+  try
+    FrmCadImpressoes.ShowModal;
+  finally
+    FreeAndNil(FrmCadImpressoes);
+  end;
 end;
 
 procedure TFrmCadPadrao.cxgrdCadastroDBTableView1CellDblClick(

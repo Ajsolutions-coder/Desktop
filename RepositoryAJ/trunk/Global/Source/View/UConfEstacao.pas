@@ -19,7 +19,11 @@ uses
   dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic,
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
-  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue;
+  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light;
 
 type
   TFrmConfEstacao = class(TForm)
@@ -36,6 +40,8 @@ type
     edtBancoDados: TJvComboEdit;
     edtDll: TJvComboEdit;
     btnTestar: TBitBtn;
+    edtPorta: TcxTextEdit;
+    Label3: TLabel;
     procedure edtBancoDadosButtonClick(Sender: TObject);
     procedure edtDllButtonClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -58,7 +64,7 @@ implementation
 
 {$R *.dfm}
 
-uses UClassGlobal, UDMBase;
+uses UClassGlobal, UDMBase, UFrmSplashAbertura;
 
 procedure TFrmConfEstacao.btnConfirmarClick(Sender: TObject);
 var
@@ -75,6 +81,7 @@ begin
       ArquivoINI.WriteString('BASE', 'SRV', edtServidor.Text);
       ArquivoINI.WriteString('BASE', 'BNC', edtBancoDados.Text);
       ArquivoINI.WriteString('BASE', 'LIB', edtDll.Text);
+      ArquivoINI.WriteString('BASE', 'PORTA', edtPorta.Text);
     finally
       ArquivoINI.Free;
     end;
@@ -95,8 +102,9 @@ end;
 procedure TFrmConfEstacao.btnTestarClick(Sender: TObject);
 begin
   try
-    DmBase.fdconBase.Params.Values['Database'] := Trim(edtBancoDados.Text);//Trim(banco);
-    DmBase.fdconBase.Params.Values['Server'] := Trim(edtServidor.Text);
+    DmBase.fdconBase.Params.Values['Database'] := Trim(edtBancoDados.Text);
+    //DmBase.fdconBase.Params.Values['Server'] := Trim(edtServidor.Text);
+    DmBase.fdconBase.Params.Values['Server'] := Trim(edtServidor.Text) + '/' + Trim(edtPorta.Text);
     DmBase.fdlnkBase.VendorLib := Trim(edtDll.Text);
     try
       DmBase.fdconBase.Connected := false;
@@ -170,6 +178,17 @@ var
   ArquivoINI: TIniFile;
   caminhoINI: String;
 begin
+  try
+    if (FrmSplashAbertura.active) then
+    begin
+      FrmSplashAbertura.Hide;
+      FrmSplashAbertura.Close;
+      FrmSplashAbertura.Release;
+    end;
+  except
+
+  end;
+
   btnConfirmar.Enabled := False;
   caminhoINI  := ExtractFilePath(Application.ExeName) + 'Conf.INI';
   if FileExists(caminhoINI) then
@@ -179,6 +198,7 @@ begin
       edtServidor.Text := ArquivoINI.ReadString('BASE', 'SRV', '');
       edtBancoDados.Text := ArquivoINI.ReadString('BASE', 'BNC', '');
       edtDll.Text := ArquivoINI.ReadString('BASE', 'LIB', '');
+      edtPorta.Text := ArquivoINI.ReadString('BASE', 'PORTA', '');
     finally
       ArquivoINI.Free;
     end;
@@ -202,6 +222,12 @@ begin
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'DLL', edtDll.Text)) then
   begin
     edtDll.SetFocus;
+    Result := False;
+    Exit;
+  end;
+  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'PORTA', edtPorta.Text)) then
+  begin
+    edtPorta.SetFocus;
     Result := False;
     Exit;
   end;

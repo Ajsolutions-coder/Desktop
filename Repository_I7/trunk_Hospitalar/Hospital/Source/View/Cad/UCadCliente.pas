@@ -310,7 +310,8 @@ begin
                                                        DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger) = 1)
   then
   begin
-    MessageDlg('Taxa de adesão já foi recebida.', mtInformation, [mbOK], 0);
+    //MessageDlg('Taxa de adesão já foi recebida.', mtInformation, [mbOK], 0);
+    UClassRecebimento.ImprimirRecibo(DMCliente.fdqryLISTA_CLIENTECLI_ID.AsString, 'TAXA', '');
     exit;
   end;
 

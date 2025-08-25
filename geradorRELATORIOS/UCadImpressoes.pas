@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics, cxLookAndFeels,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, cxGraphics, cxLookAndFeels,
   cxLookAndFeelPainters, Vcl.Menus, dxSkinsCore, dxSkinBlack, dxSkinBlue,
   dxSkinBlueprint, dxSkinCaramel, dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide,
   dxSkinDevExpressDarkStyle, dxSkinDevExpressStyle, dxSkinFoggy,
@@ -38,7 +38,8 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxScrollbarAnnotations, System.ImageList,
-  Vcl.ImgList, cxImageList, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, Vcl.Buttons;
+  Vcl.ImgList, cxImageList, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, Vcl.Buttons,
+  cxProgressBar, UCadPadrao;
 
 type
   TFrmCadImpressoes = class(TFrmCadPadrao)

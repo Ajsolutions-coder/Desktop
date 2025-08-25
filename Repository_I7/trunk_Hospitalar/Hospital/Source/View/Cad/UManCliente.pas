@@ -797,64 +797,12 @@ begin
       DMBoleto.fdqryLISTA_BOLETO.Refresh;
     finally
       FreeAndNil(FrmManBoletoBaixa);
+      UClassCliente.AbrirQueryRecebimentosAbertos(DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);
       DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
+      CalcularTotalRecebimentosAbertos;
+      TotalizarSelecao;
     end;
-  end
-  else
-  begin
-
   end;
-
-//  TotalizarSelecao;
-
-//  if (edtTotalSelecionado.Value = 0) then
-//  begin
-//    MessageDlg('Nenhum recebimento selecionado.', mtWarning, [mbOK], 0);
-//    Exit;
-//  end;
-//
-//  try
-//    //Incluo o bordero
-//    UClassCliente.IncluirBorderoRecebimento;
-//
-//    //Mostro o resultado na tela
-//    ParametroAbertura.pInteger01 := UClassCliente.vBorderoRecebimento;
-//    FrmManBorderoRecebimento := TFrmManBorderoRecebimento.Create(Self, 'A', ParametroAbertura);
-//    FrmManBorderoRecebimento.ShowModal;
-//  finally
-//    if (UClassCliente.vBorderoRecebimento > 0) then
-//    begin
-//      try
-//        try
-//          //Abrir Query Filtrando
-//          UClassBorderoRecebimento.AbrirQueryReciboPagamento(UClassCliente.vBorderoRecebimento,
-//                                                             DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);
-//          //Gerar Relatório
-//          if (DMBorderoRecebimento.fdqryReciboPagamento.RecordCount > 0) then
-//          begin
-//            if (DMBorderoRecebimento.fdqryBORDERO_RECEBIMENTO_CONFIGBRC_TIPO_IMPRESSAO.AsString = 'R') then
-//              UClassBorderoRecebimento.ImprimirReciboPagamento
-//            else
-//              UClassBorderoRecebimento.ImprimirReciboPagamentoFast;
-//          end;
-//        finally
-//          UClassBorderoRecebimento.FecharQueryReciboPagamento;
-//          DMBorderoRecebimento.fdqryTB_ECF.Close;
-//        end;
-//      except
-//        on E : Exception do
-//        begin
-//          MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-//        end;
-//      end;
-//    end;
-//
-//    UClassCliente.vBorderoRecebimento := 0;
-//    FrmManBorderoRecebimento.Release;
-//
-//    //UClassCliente.AbrirQueryRecebimentosAbertos(DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);
-//    DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
-//  end;
 end;
 
 procedure TFrmManCliente.btnCancelarClick(Sender: TObject);

@@ -35,7 +35,6 @@ type
     lbl1: TLabel;
     lbl2: TLabel;
     lbl3: TLabel;
-    lbl4: TLabel;
     lbl7: TLabel;
     lbl10: TLabel;
     btnAlterarProduto: TSpeedButton;
@@ -46,16 +45,6 @@ type
     dbedtPEVI_DESCRICAO: TcxDBTextEdit;
     dbedtPEVI_UN_VENDA: TJvDBComboEdit;
     pnlDescAcresc: TPanel;
-    grpDesconto: TGroupBox;
-    lbl17: TLabel;
-    dbcbbPEVI_TIPO_DESCONTO: TJvDBComboBox;
-    lbl18: TLabel;
-    dbedtPEVI_DESCONTO: TJvDBCalcEdit;
-    grpAcrescimo: TGroupBox;
-    lbl9: TLabel;
-    lbl11: TLabel;
-    dbcbbPEVI_TIPO_ACRESCIMO: TJvDBComboBox;
-    dbedtPEVI_ACRESCIMO: TJvDBCalcEdit;
     dbedtPEVI_TABELA_PRECO: TJvDBComboEdit;
     btnIncluirTabelaPreco: TSpeedButton;
     btnAlterarTabelaPreco: TSpeedButton;
@@ -64,7 +53,6 @@ type
     lbl49: TLabel;
     dbcbbPEVI_APLICA_DESCONTO: TJvDBComboBox;
     lbl21: TLabel;
-    grpValores: TGroupBox;
     pnlObs: TPanel;
     grpObservacao: TGroupBox;
     dbmmoPEV_OBSERVACAO: TcxDBMemo;
@@ -135,6 +123,22 @@ type
     Label10: TLabel;
     dbedtPEVI_VALOR_ST: TJvDBCalcEdit;
     Label11: TLabel;
+    lbl4: TLabel;
+    pnlDescAcre: TPanel;
+    grpDesconto: TGroupBox;
+    lbl17: TLabel;
+    lbl18: TLabel;
+    dbcbbPEVI_TIPO_DESCONTO: TJvDBComboBox;
+    dbedtPEVI_DESCONTO: TJvDBCalcEdit;
+    grpAcrescimo: TGroupBox;
+    lbl9: TLabel;
+    lbl11: TLabel;
+    dbcbbPEVI_TIPO_ACRESCIMO: TJvDBComboBox;
+    dbedtPEVI_ACRESCIMO: TJvDBCalcEdit;
+    dbedtPEVI_VALOR_ACRESCIMO: TcxDBCurrencyEdit;
+    Label12: TLabel;
+    dbedtPEVI_VALOR_DESCONTO: TcxDBCurrencyEdit;
+    Label13: TLabel;
     procedure FormShow(Sender: TObject);
     procedure dbedtPEVI_PRODUTOButtonClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -387,6 +391,7 @@ begin
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString := 'V';
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsCurrency    := DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency / DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsCurrency;
     end;
+
     // Se for alterar e for Pedido de Tablet e tipo Desconto igual total, muda pra unitario
     if (Acao = 'A') and (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString = 'T') and (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency > 0)
         and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_PEDIDO_TABLET.AsInteger > 0)
@@ -395,14 +400,13 @@ begin
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString := 'V';
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency    := DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency / DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsCurrency;
     end;
-    if not(DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_DESCONTO_PROMOCAO.AsString = 'N') then
-    begin
-      grpDesconto.Enabled := ((Acao = 'I') or (Acao = 'A')) and
-                             not(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_DESCONTO.AsCurrency > 0);
-    end;
 
-    grpAcrescimo.Enabled := ((Acao = 'I') or (Acao = 'A')) and
-                            not(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ACRESCIMO.AsCurrency > 0);
+//    if not(DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_DESCONTO_PROMOCAO.AsString = 'N') then
+//    begin
+//      grpDesconto.Enabled := ((Acao = 'I') or (Acao = 'A')) and not(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_DESCONTO.AsCurrency > 0);
+//    end;
+//
+//    grpAcrescimo.Enabled := ((Acao = 'I') or (Acao = 'A')) and not(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ACRESCIMO.AsCurrency > 0);
 
     if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_DESCONTO_CAPA_ITEM.AsString <> 'S') then
     begin

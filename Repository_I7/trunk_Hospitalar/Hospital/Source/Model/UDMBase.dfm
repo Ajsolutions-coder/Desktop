@@ -58,7 +58,7 @@ object DMBase: TDMBase
   end
   object fdlnkBase: TFDPhysFBDriverLink
     DriverID = 'FB'
-    VendorLib = 'C:\Program Files (x86)\Firebird\Firebird_4_0\fbclient.dll'
+    VendorLib = 'C:\Program Files (x86)\Firebird\Firebird_2_5\bin\fbclient.dll'
     Left = 72
     Top = 96
   end
@@ -14748,7 +14748,6 @@ object DMBase: TDMBase
       'IBAdvanced=lock_timeout=10'
       'Server=localhost'
       'Protocol=TCPIP'
-      'Port=3040'
       'DriverID=FB')
     FormatOptions.AssignedValues = [fvMapRules, fvMaxBcdPrecision]
     FormatOptions.OwnMapRules = True

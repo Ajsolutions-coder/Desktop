@@ -1,21 +1,21 @@
 inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
   Caption = 'Pedido de Venda'
-  ClientHeight = 639
+  ClientHeight = 582
   ClientWidth = 1234
   OnClose = FormClose
   ExplicitWidth = 1246
-  ExplicitHeight = 677
+  ExplicitHeight = 620
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1234
-    Height = 577
+    Height = 520
     ExplicitWidth = 1230
-    ExplicitHeight = 576
+    ExplicitHeight = 519
     inherited pnlControles: TPanel
-      Top = 512
+      Top = 455
       Width = 1224
-      ExplicitTop = 511
-      ExplicitWidth = 1224
+      ExplicitTop = 454
+      ExplicitWidth = 1220
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -26,34 +26,34 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         LookAndFeel.SkinName = ''
       end
       inherited btnExcluir: TcxButton
-        Left = 1014
+        Left = 913
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 1017
+        ExplicitLeft = 913
       end
       inherited btnCancelar: TcxButton
-        Left = 611
+        Left = 510
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 607
-        ExplicitTop = 5
+        ExplicitLeft = 510
       end
       inherited btnImprimir: TcxButton
-        Left = 712
+        Left = 611
         LookAndFeel.SkinName = ''
         TabOrder = 6
-        ExplicitLeft = 715
+        OnClick = btnImprimirClick
+        ExplicitLeft = 611
       end
       inherited btnOpcoes: TcxButton
-        Left = 813
+        Left = 712
         TabOrder = 7
-        ExplicitLeft = 816
+        ExplicitLeft = 712
       end
       inherited btnSair: TcxButton
-        Left = 913
+        Left = 812
         LookAndFeel.SkinName = ''
         TabOrder = 8
-        ExplicitLeft = 916
+        ExplicitLeft = 812
       end
       inherited btn1: TBitBtn
         Left = 1162
@@ -62,54 +62,8 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         ExplicitLeft = 1162
         ExplicitTop = 34
       end
-      object btnLimparFiltro: TcxButton
-        Left = 308
-        Top = 2
-        Width = 101
-        Height = 53
-        Align = alLeft
-        Caption = 'Limp. Filtro [F7]'
-        LookAndFeel.NativeStyle = True
-        LookAndFeel.SkinName = ''
-        OptionsImage.ImageIndex = 66
-        OptionsImage.Images = DMBase.ilControles
-        OptionsImage.Layout = blGlyphTop
-        TabOrder = 9
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = [fsBold]
-        ParentFont = False
-        OnClick = btnCancelarClick
-        ExplicitLeft = 404
-        ExplicitTop = 5
-      end
-      object btnFaturar: TcxButton
-        Left = 409
-        Top = 2
-        Width = 101
-        Height = 53
-        Align = alLeft
-        Caption = 'Faturar [F9]'
-        LookAndFeel.NativeStyle = True
-        LookAndFeel.SkinName = ''
-        OptionsImage.ImageIndex = 11
-        OptionsImage.Images = DMBase.ilControles
-        OptionsImage.Layout = blGlyphTop
-        TabOrder = 10
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = [fsBold]
-        ParentFont = False
-        OnClick = btnCancelarClick
-        ExplicitLeft = 607
-        ExplicitTop = 5
-      end
       object btnNFe: TcxButton
-        Left = 510
+        Left = 409
         Top = 2
         Width = 101
         Height = 53
@@ -294,7 +248,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         OptionsImage.Images = DMBase.ilControles
         OptionsImage.Layout = blGlyphTop
         OptionsImage.NumGlyphs = 2
-        TabOrder = 11
+        TabOrder = 9
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -11
@@ -302,8 +256,27 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         Font.Style = [fsBold]
         ParentFont = False
         OnClick = btnCancelarClick
-        ExplicitLeft = 607
-        ExplicitTop = 5
+      end
+      object btnFaturar: TcxButton
+        Left = 308
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Faturar [F9]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 59
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 10
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnFaturarClick
       end
     end
     inherited pnlFiltro: TPanel
@@ -311,6 +284,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       ExplicitWidth = 1220
       inherited lb1: TLabel
         Left = 19
+        ExplicitLeft = 19
       end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 299
@@ -324,19 +298,20 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         Left = 1060
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 0
+        ExplicitLeft = 1056
       end
       inherited btnConfigura: TcxButton
         Left = 1142
         LookAndFeel.SkinName = ''
+        OnClick = btnConfiguraClick
         ExplicitLeft = 1138
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1224
-      Height = 404
+      Height = 347
       ExplicitWidth = 1220
-      ExplicitHeight = 403
+      ExplicitHeight = 346
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
@@ -737,9 +712,9 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       end
     end
     inherited pnlButoon: TPanel
-      Top = 485
+      Top = 428
       Width = 1224
-      ExplicitTop = 484
+      ExplicitTop = 427
       ExplicitWidth = 1220
       inherited acttb1: TActionToolBar
         Width = 1222
@@ -747,15 +722,15 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       end
     end
     inherited pgbStatus: TcxProgressBar
-      Top = 461
-      ExplicitTop = 460
+      Top = 404
+      ExplicitTop = 403
       ExplicitWidth = 1220
       Width = 1224
     end
   end
   object statPrincipal: TStatusBar [1]
     Left = 0
-    Top = 618
+    Top = 561
     Width = 1234
     Height = 21
     Panels = <
@@ -763,8 +738,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         Width = 450
       end>
     Visible = False
-    ExplicitTop = 617
-    ExplicitWidth = 1230
   end
   inherited pnlTitulo: TPanel
     Width = 1234
@@ -859,7 +832,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      OnClick = btnConfiguracaoClick
       ExplicitLeft = 1192
     end
   end
@@ -867,6 +839,21 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     PixelsPerInch = 96
   end
   inherited pmOpcoes: TPopupMenu
+    Images = DMBase.ilOpcoes
+    object mntmControledeImpresso1: TMenuItem
+      Caption = 'Controle de Impress'#227'o'
+      ImageIndex = 47
+    end
+    object mntmImpressoporEmail1: TMenuItem
+      Caption = 'Impress'#227'o por E-mail'
+      ImageIndex = 9
+      OnClick = mntmImpressoporEmail1Click
+    end
+    object mntmEnviarImpressoporWhatsApp1: TMenuItem
+      Caption = 'Enviar Impress'#227'o por WhatsApp'
+      ImageIndex = 78
+      OnClick = mntmEnviarImpressoporWhatsApp1Click
+    end
     object N1: TMenuItem
       Caption = '-'
     end

@@ -2,49 +2,49 @@ inherited FrmManUsuPerfil: TFrmManUsuPerfil
   Caption = 'Manuten'#231#227'o de Perfil de Usu'#225'rios'
   ClientHeight = 448
   ClientWidth = 655
-  ExplicitWidth = 661
-  ExplicitHeight = 477
-  PixelsPerInch = 96
+  ExplicitWidth = 667
+  ExplicitHeight = 486
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 402
+    Top = 388
     Width = 655
-    ExplicitTop = 402
-    ExplicitWidth = 655
-    inherited btnFechar: TBitBtn
-      Left = 523
-      ExplicitLeft = 523
+    ExplicitTop = 387
+    ExplicitWidth = 651
+    inherited btnCancelar: TcxButton
+      Left = 350
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 346
     end
-    inherited btnCancelar: TBitBtn
-      Left = 399
-      ExplicitLeft = 399
+    inherited btnConfirmar: TcxButton
+      Left = 451
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 447
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 522
-      ExplicitLeft = 522
+    inherited btnFechar: TcxButton
+      Left = 552
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 548
     end
   end
   inherited pnlDados: TPanel
     Width = 655
-    Height = 402
-    ExplicitWidth = 655
-    ExplicitHeight = 402
+    Height = 388
+    ExplicitWidth = 651
+    ExplicitHeight = 387
     inherited pgcManutencao: TPageControl
       Width = 651
-      Height = 398
-      ExplicitWidth = 651
-      ExplicitHeight = 398
+      Height = 384
+      ExplicitWidth = 647
+      ExplicitHeight = 383
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Perfil Usu'#225'rio'
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 643
-        ExplicitHeight = 370
+        ExplicitHeight = 356
         inherited pnlDadosPrincipais: TPanel
           Width = 643
-          Height = 370
-          ExplicitWidth = 643
-          ExplicitHeight = 370
+          Height = 356
+          ExplicitWidth = 639
+          ExplicitHeight = 355
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
@@ -56,6 +56,7 @@ inherited FrmManUsuPerfil: TFrmManUsuPerfil
             Caption = 'pnlCabecalho'
             ShowCaption = False
             TabOrder = 0
+            ExplicitWidth = 635
             object Label1: TLabel
               Left = 14
               Top = 7
@@ -117,6 +118,7 @@ inherited FrmManUsuPerfil: TFrmManUsuPerfil
             ParentBackground = False
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 635
             DesignSize = (
               639
               37)
@@ -343,6 +345,7 @@ inherited FrmManUsuPerfil: TFrmManUsuPerfil
               NumGlyphs = 2
               TabOrder = 3
               OnClick = btnDesmarcarClick
+              ExplicitLeft = 596
             end
             object btnMarcar: TBitBtn
               Left = 569
@@ -371,13 +374,14 @@ inherited FrmManUsuPerfil: TFrmManUsuPerfil
               NumGlyphs = 2
               TabOrder = 2
               OnClick = btnMarcarClick
+              ExplicitLeft = 565
             end
           end
           object cxgrdPermissoes: TcxGrid
             Left = 2
             Top = 101
             Width = 639
-            Height = 267
+            Height = 253
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -386,8 +390,11 @@ inherited FrmManUsuPerfil: TFrmManUsuPerfil
             Font.Style = []
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 635
+            ExplicitHeight = 252
             object cxgrdPermissoesDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMUsuarioPerfil.dsTB_USU_PERFIL_FORM
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Summary.DefaultGroupSummaryItems = <>

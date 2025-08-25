@@ -422,6 +422,7 @@ inherited FrmManCotacaoItem: TFrmManCotacaoItem
               Text = ''
               OnButtonClick = edtCodProdutoButtonClick
               OnExit = edtCodProdutoExit
+              OnKeyDown = edtCodProdutoKeyDown
             end
             object dbedtCOTI_VALOR_UNITARIO_ATUAL: TcxDBTextEdit
               Left = 334

@@ -346,19 +346,28 @@ implementation
 
 uses UDMBoleto, UClassNCM, UClassCFOP, UDMEmpresa, UManNotaFiscalEmitida,
   UClassNCMGrupo, UClassCaixa, UClassMovimentoCaixa, UClassOrdemProducao,
-  UDMOrdemProducao, UClassMovimentoConta, UClassFormaPagto, UClassVendedor, UClassTabelaPreco, UClassRegistroUtilizado;
+  UDMOrdemProducao, UClassMovimentoConta, UClassFormaPagto, UClassVendedor,
+  UClassTabelaPreco, UClassRegistroUtilizado, UDMUsuario, UClassUsuPerfil, UClassUsuario;
 
 
 procedure AbrirQueryConf();
+var
+  pParametroUsuario: TParametro;
 begin
   DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.Close;
   DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.ParamByName('pvc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.Open;
+
+  pParametroUsuario.pInteger01 := TGlobal.GetInstance.UsuId;
+  UClassUsuario.AbrirQuery(pParametroUsuario);
 end;
 
 procedure FecharQueryConf();
 begin
   DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.Close;
+  UClassUsuario.FecharQueryListaPermissoes();
+  UClassUsuPerfil.FecharQueryPesquisa;
+  DMUsuario.fdqryTB_USUARIO.Close;
 end;
 
 procedure AbrirQueryPermissaoUsuario();
@@ -441,6 +450,8 @@ var
   SqlPadrao: String;
   vVendedor: TVendedor;
 begin
+  UClassPedidoVenda.CarregarConfiguracaoIni;
+
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Close;
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Clear;
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add(' select                                                                                 ');
@@ -534,6 +545,8 @@ begin
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_vendedor.vdr_rsocial_nome,                                                       ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    supervisor.vdr_fantasia_apelido as sup_rsocial_nome,                                ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_rsocial_nome,                                                        ');
+  DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_email,                                                               ');
+  DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_celular,                                                             ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_natureza_operacao.nop_descricao,                                                 ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_nota_fiscal.nf_numero,                                                           ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_regiao.reg_id,                                                                   ');
@@ -578,7 +591,7 @@ begin
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('   left outer join tb_tecnico on (tb_pedido_venda.pev_empresa = tb_tecnico.tec_empresa) and (tb_pedido_venda.pev_cod_tecnico = tb_tecnico.tec_id)                   ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('   left outer join tb_transportador on (tb_pedido_venda.pev_empresa = tb_transportador.transp_empresa) and (tb_pedido_venda.pev_transportador = tb_transportador.transp_id) ');
 
-  if (vPedidoConf.ConfTodosPedidos = 'N') then
+  if (vPedidoConf.ConfTodosPedidos = 'S') then
   begin
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('where                                                                ');
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('   (                                                                 ');
@@ -602,7 +615,6 @@ begin
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add(' where (tb_pedido_venda.pev_empresa = :pev_empresa )                                    ');
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add(' and (coalesce(tb_pedido_venda.pev_origem, ''NFE'') <> ''NFCE'')                        ');
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add(' and (tb_pedido_venda.pev_dt_emissao = current_date)                                    ');
-    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add(' and (tb_pedido_venda.pev_status <> ''C'')                                              ');
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add(' and (tb_pedido_venda.pev_status <> ''C'')                                              ');
 
     if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
@@ -794,6 +806,8 @@ begin
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_vendedor.vdr_rsocial_nome,                                                       ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    supervisor.vdr_fantasia_apelido as sup_rsocial_nome,                                ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_rsocial_nome,                                                        ');
+  DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_rsocial_nome,                                                        ');
+  DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_email,                                                               ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_natureza_operacao.nop_descricao,                                                 ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_nota_fiscal.nf_numero,                                                           ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_regiao.reg_id,                                                                   ');

@@ -1,15 +1,15 @@
 inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
   Caption = 'Manuten'#231#227'o de Item de Pedido Venda '
-  ClientHeight = 458
+  ClientHeight = 454
   ClientWidth = 982
-  ExplicitWidth = 994
-  ExplicitHeight = 496
+  ExplicitWidth = 996
+  ExplicitHeight = 489
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 398
+    Top = 394
     Width = 982
-    ExplicitTop = 397
-    ExplicitWidth = 978
+    ExplicitTop = 394
+    ExplicitWidth = 980
     object lblExcedente: TLabel [0]
       Left = 5
       Top = 3
@@ -24,7 +24,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
       Font.Style = [fsBold]
       ParentColor = False
       ParentFont = False
-      Transparent = False
+      Transparent = True
       Layout = tlCenter
     end
     object lblDesconto: TLabel [1]
@@ -41,7 +41,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
       Font.Style = [fsBold]
       ParentColor = False
       ParentFont = False
-      Transparent = False
+      Transparent = True
       Layout = tlCenter
     end
     object lblPromocao: TLabel [2]
@@ -60,7 +60,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
       Font.Style = [fsBold]
       ParentColor = False
       ParentFont = False
-      Transparent = False
+      Transparent = True
       Layout = tlCenter
       Visible = False
       WordWrap = True
@@ -68,43 +68,45 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
     inherited btnCancelar: TcxButton
       Left = 677
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 673
+      ExplicitLeft = 675
     end
     inherited btnConfirmar: TcxButton
       Left = 778
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 774
+      ExplicitLeft = 776
     end
     inherited btnFechar: TcxButton
       Left = 879
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 875
+      ExplicitLeft = 877
     end
   end
   inherited pnlDados: TPanel
     Width = 982
-    Height = 398
-    ExplicitWidth = 978
-    ExplicitHeight = 397
+    Height = 394
+    ExplicitWidth = 980
+    ExplicitHeight = 394
     inherited pgcManutencao: TPageControl
       Width = 978
-      Height = 394
-      ExplicitWidth = 974
-      ExplicitHeight = 393
+      Height = 390
+      ExplicitWidth = 976
+      ExplicitHeight = 390
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 970
-        ExplicitHeight = 366
+        ExplicitHeight = 362
         inherited pnlDadosPrincipais: TPanel
           Width = 970
-          Height = 366
-          ExplicitWidth = 966
-          ExplicitHeight = 365
+          Height = 362
+          ExplicitLeft = 16
+          ExplicitTop = -40
+          ExplicitWidth = 968
+          ExplicitHeight = 362
           object grpItem: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
             Width = 960
-            Height = 145
+            Height = 144
             Align = alTop
             Caption = '| Dados Item Pedido de Venda |'
             Font.Charset = DEFAULT_CHARSET
@@ -114,7 +116,6 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 956
             object lbl1: TLabel
               Left = 10
               Top = 15
@@ -153,21 +154,6 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
-            end
-            object lbl4: TLabel
-              Left = 10
-              Top = 135
-              Width = 121
-              Height = 13
-              Caption = 'Descri'#231#227'o do Item Pedido'
-              Enabled = False
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              Visible = False
             end
             object lbl7: TLabel
               Left = 10
@@ -609,6 +595,21 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
+            end
+            object lbl4: TLabel
+              Left = 18
+              Top = 142
+              Width = 121
+              Height = 13
+              Caption = 'Descri'#231#227'o do Item Pedido'
+              Enabled = False
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              Visible = False
             end
             object dbedtPEVI_REFERENCIA: TJvDBComboEdit
               Left = 10
@@ -1172,234 +1173,9 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
             Height = 60
             BevelOuter = bvNone
             TabOrder = 1
-            object grpDesconto: TGroupBox
-              AlignWithMargins = True
-              Left = 416
-              Top = 0
-              Width = 189
-              Height = 60
-              Margins.Top = 0
-              Margins.Bottom = 0
-              Align = alLeft
-              Caption = '| Desconto |'
-              Enabled = False
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              Padding.Left = 3
-              Padding.Top = 3
-              Padding.Right = 3
-              Padding.Bottom = 3
-              ParentFont = False
-              TabOrder = 2
-              Visible = False
-              object lbl17: TLabel
-                Left = 10
-                Top = 15
-                Width = 20
-                Height = 13
-                Caption = 'Tipo'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-              end
-              object lbl18: TLabel
-                Left = 85
-                Top = 15
-                Width = 24
-                Height = 13
-                Caption = 'Valor'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-              end
-              object dbcbbPEVI_TIPO_DESCONTO: TJvDBComboBox
-                Left = 10
-                Top = 31
-                Width = 69
-                Height = 21
-                Style = csOwnerDrawFixed
-                DataField = 'PEVI_TIPO_DESCONTO'
-                DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ItemHeight = 15
-                Items.Strings = (
-                  'R$'
-                  '%'
-                  'TOTAL')
-                ParentFont = False
-                TabOrder = 0
-                UpdateFieldImmediatelly = True
-                Values.Strings = (
-                  'V'
-                  'P'
-                  'T')
-                ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-                ListSettings.OutfilteredValueFont.Color = clRed
-                ListSettings.OutfilteredValueFont.Height = -11
-                ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-                ListSettings.OutfilteredValueFont.Style = []
-                OnExit = dbcbbPEVI_TIPO_DESCONTOExit
-              end
-              object dbedtPEVI_DESCONTO: TJvDBCalcEdit
-                Left = 85
-                Top = 31
-                Width = 95
-                Height = 21
-                DecimalPlaceRound = True
-                DecimalPlaces = 4
-                DisplayFormat = ',0.0000'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-                TabOrder = 1
-                DecimalPlacesAlwaysShown = True
-                OnExit = dbedtPEVI_DESCONTOExit
-                DataField = 'PEVI_DESCONTO'
-                DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
-              end
-            end
-            object grpAcrescimo: TGroupBox
-              AlignWithMargins = True
-              Left = 603
-              Top = 0
-              Width = 191
-              Height = 60
-              Margins.Top = 0
-              Margins.Bottom = 0
-              Align = alRight
-              Caption = '| Acr'#233'scimo |'
-              Enabled = False
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              Padding.Left = 3
-              Padding.Top = 3
-              Padding.Right = 3
-              Padding.Bottom = 3
-              ParentFont = False
-              TabOrder = 3
-              Visible = False
-              object lbl9: TLabel
-                Left = 10
-                Top = 15
-                Width = 20
-                Height = 13
-                Caption = 'Tipo'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-              end
-              object lbl11: TLabel
-                Left = 85
-                Top = 15
-                Width = 24
-                Height = 13
-                Caption = 'Valor'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-              end
-              object dbcbbPEVI_TIPO_ACRESCIMO: TJvDBComboBox
-                Left = 10
-                Top = 31
-                Width = 69
-                Height = 21
-                Style = csOwnerDrawFixed
-                DataField = 'PEVI_TIPO_ACRESCIMO'
-                DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ItemHeight = 15
-                Items.Strings = (
-                  'R$'
-                  '%'
-                  'TOTAL')
-                ParentFont = False
-                TabOrder = 0
-                UpdateFieldImmediatelly = True
-                Values.Strings = (
-                  'V'
-                  'P'
-                  'T')
-                ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-                ListSettings.OutfilteredValueFont.Color = clRed
-                ListSettings.OutfilteredValueFont.Height = -11
-                ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-                ListSettings.OutfilteredValueFont.Style = []
-              end
-              object dbedtPEVI_ACRESCIMO: TJvDBCalcEdit
-                Left = 85
-                Top = 31
-                Width = 95
-                Height = 21
-                DecimalPlaceRound = True
-                DecimalPlaces = 4
-                DisplayFormat = ',0.0000'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-                TabOrder = 1
-                DecimalPlacesAlwaysShown = True
-                OnExit = dbedtPEVI_ACRESCIMOExit
-                DataField = 'PEVI_ACRESCIMO'
-                DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
-              end
-            end
-            object grpValores: TGroupBox
-              AlignWithMargins = True
-              Left = 3
-              Top = 0
-              Width = 216
-              Height = 60
-              Margins.Top = 0
-              Margins.Bottom = 0
-              Align = alLeft
-              Caption = '| Valores |'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              Padding.Left = 3
-              Padding.Top = 3
-              Padding.Right = 3
-              Padding.Bottom = 3
-              ParentFont = False
-              TabOrder = 0
-            end
             object grpComissao: TGroupBox
               AlignWithMargins = True
-              Left = 225
+              Left = 3
               Top = 0
               Width = 185
               Height = 60
@@ -1414,8 +1190,10 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              TabOrder = 1
+              TabOrder = 0
               Visible = False
+              ExplicitLeft = 225
+              ExplicitTop = -48
               object lbl19: TLabel
                 Left = 11
                 Top = 15
@@ -1526,7 +1304,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Padding.Right = 3
               Padding.Bottom = 3
               ParentFont = False
-              TabOrder = 4
+              TabOrder = 1
               Visible = False
               object Label6: TLabel
                 Left = 10
@@ -1604,22 +1382,22 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
           end
           object pnlObs: TPanel
             Left = 360
-            Top = 153
+            Top = 152
             Width = 608
-            Height = 143
+            Height = 130
             Align = alClient
             BevelOuter = bvNone
             Caption = 'pnlObs'
             ShowCaption = False
             TabOrder = 3
-            ExplicitWidth = 604
-            ExplicitHeight = 142
+            ExplicitTop = 236
+            ExplicitHeight = 222
             object grpObservacao: TGroupBox
               AlignWithMargins = True
-              Left = 3
-              Top = 60
-              Width = 602
-              Height = 83
+              Left = 200
+              Top = 0
+              Width = 405
+              Height = 130
               Margins.Top = 0
               Margins.Bottom = 0
               Align = alClient
@@ -1634,9 +1412,11 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Padding.Right = 3
               Padding.Bottom = 3
               ParentFont = False
-              TabOrder = 0
-              ExplicitWidth = 598
-              ExplicitHeight = 82
+              TabOrder = 1
+              ExplicitLeft = 13
+              ExplicitTop = 88
+              ExplicitWidth = 600
+              ExplicitHeight = 79
               object dbmmoPEV_OBSERVACAO: TcxDBMemo
                 Left = 5
                 Top = 18
@@ -1652,21 +1432,20 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
                 Style.Font.Style = []
                 Style.IsFontAssigned = True
                 TabOrder = 0
-                ExplicitWidth = 588
-                ExplicitHeight = 59
-                Height = 60
-                Width = 592
+                ExplicitWidth = 590
+                ExplicitHeight = 56
+                Height = 107
+                Width = 395
               end
             end
             object grpCalcularDollarNet: TGroupBox
               AlignWithMargins = True
               Left = 3
-              Top = 0
-              Width = 602
+              Top = 169
+              Width = 600
               Height = 60
               Margins.Top = 0
               Margins.Bottom = 0
-              Align = alTop
               Caption = '| C'#225'lculo D'#243'lar Net |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -1678,8 +1457,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Padding.Right = 3
               Padding.Bottom = 3
               ParentFont = False
-              TabOrder = 1
-              ExplicitWidth = 598
+              TabOrder = 2
               object Label3: TLabel
                 Left = 195
                 Top = 15
@@ -1823,13 +1601,225 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
                 DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
               end
             end
+            object pnlDescAcre: TPanel
+              Left = 0
+              Top = 0
+              Width = 197
+              Height = 130
+              Align = alLeft
+              BevelOuter = bvNone
+              TabOrder = 0
+              ExplicitLeft = 2
+              ExplicitTop = 31
+              ExplicitHeight = 180
+              object grpDesconto: TGroupBox
+                AlignWithMargins = True
+                Left = 3
+                Top = 0
+                Width = 191
+                Height = 65
+                Margins.Top = 0
+                Margins.Bottom = 0
+                Align = alTop
+                Caption = '| Desconto |'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = [fsBold]
+                Padding.Left = 3
+                Padding.Top = 3
+                Padding.Right = 3
+                Padding.Bottom = 3
+                ParentFont = False
+                TabOrder = 0
+                ExplicitWidth = 179
+                object lbl17: TLabel
+                  Left = 10
+                  Top = 15
+                  Width = 20
+                  Height = 13
+                  Caption = 'Tipo'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
+                object lbl18: TLabel
+                  Left = 85
+                  Top = 15
+                  Width = 24
+                  Height = 13
+                  Caption = 'Valor'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
+                object dbcbbPEVI_TIPO_DESCONTO: TJvDBComboBox
+                  Left = 10
+                  Top = 31
+                  Width = 69
+                  Height = 21
+                  Style = csOwnerDrawFixed
+                  DataField = 'PEVI_TIPO_DESCONTO'
+                  DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clWindowText
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ItemHeight = 15
+                  Items.Strings = (
+                    'R$'
+                    '%'
+                    'TOTAL')
+                  ParentFont = False
+                  TabOrder = 0
+                  UpdateFieldImmediatelly = True
+                  Values.Strings = (
+                    'V'
+                    'P'
+                    'T')
+                  ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+                  ListSettings.OutfilteredValueFont.Color = clRed
+                  ListSettings.OutfilteredValueFont.Height = -11
+                  ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+                  ListSettings.OutfilteredValueFont.Style = []
+                  OnExit = dbcbbPEVI_TIPO_DESCONTOExit
+                end
+                object dbedtPEVI_DESCONTO: TJvDBCalcEdit
+                  Left = 85
+                  Top = 31
+                  Width = 95
+                  Height = 21
+                  DecimalPlaceRound = True
+                  DecimalPlaces = 4
+                  DisplayFormat = ',0.0000'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clWindowText
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                  TabOrder = 1
+                  DecimalPlacesAlwaysShown = True
+                  OnExit = dbedtPEVI_DESCONTOExit
+                  DataField = 'PEVI_DESCONTO'
+                  DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
+                end
+              end
+              object grpAcrescimo: TGroupBox
+                AlignWithMargins = True
+                Left = 3
+                Top = 65
+                Width = 191
+                Height = 65
+                Margins.Top = 0
+                Margins.Bottom = 0
+                Align = alTop
+                Caption = '| Acr'#233'scimo |'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = [fsBold]
+                Padding.Left = 3
+                Padding.Top = 3
+                Padding.Right = 3
+                Padding.Bottom = 3
+                ParentFont = False
+                TabOrder = 1
+                object lbl9: TLabel
+                  Left = 10
+                  Top = 15
+                  Width = 20
+                  Height = 13
+                  Caption = 'Tipo'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
+                object lbl11: TLabel
+                  Left = 85
+                  Top = 15
+                  Width = 24
+                  Height = 13
+                  Caption = 'Valor'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
+                object dbcbbPEVI_TIPO_ACRESCIMO: TJvDBComboBox
+                  Left = 10
+                  Top = 31
+                  Width = 69
+                  Height = 21
+                  Style = csOwnerDrawFixed
+                  DataField = 'PEVI_TIPO_ACRESCIMO'
+                  DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clWindowText
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ItemHeight = 15
+                  Items.Strings = (
+                    'R$'
+                    '%'
+                    'TOTAL')
+                  ParentFont = False
+                  TabOrder = 0
+                  UpdateFieldImmediatelly = True
+                  Values.Strings = (
+                    'V'
+                    'P'
+                    'T')
+                  ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+                  ListSettings.OutfilteredValueFont.Color = clRed
+                  ListSettings.OutfilteredValueFont.Height = -11
+                  ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+                  ListSettings.OutfilteredValueFont.Style = []
+                end
+                object dbedtPEVI_ACRESCIMO: TJvDBCalcEdit
+                  Left = 85
+                  Top = 31
+                  Width = 95
+                  Height = 21
+                  DecimalPlaceRound = True
+                  DecimalPlaces = 4
+                  DisplayFormat = ',0.0000'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clWindowText
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                  TabOrder = 1
+                  DecimalPlacesAlwaysShown = True
+                  OnExit = dbedtPEVI_ACRESCIMOExit
+                  DataField = 'PEVI_ACRESCIMO'
+                  DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
+                end
+              end
+            end
           end
           object grpGrade: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 153
+            Top = 152
             Width = 352
-            Height = 143
+            Height = 130
             Margins.Top = 0
             Margins.Bottom = 0
             Align = alLeft
@@ -1841,13 +1831,15 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitHeight = 142
+            ExplicitLeft = 33
+            ExplicitTop = 257
+            ExplicitHeight = 139
             object cxgrdGrade: TcxGrid
               AlignWithMargins = True
               Left = 5
               Top = 15
               Width = 342
-              Height = 89
+              Height = 76
               Margins.Top = 0
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
@@ -1857,7 +1849,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Font.Style = []
               ParentFont = False
               TabOrder = 0
-              ExplicitHeight = 88
+              ExplicitHeight = 85
               object cxgrdbtblvwGrade: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 ScrollbarAnnotations.CustomAnnotations = <>
@@ -1908,7 +1900,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
             end
             object pnlControleGrade: TPanel
               Left = 2
-              Top = 107
+              Top = 94
               Width = 348
               Height = 34
               Align = alBottom
@@ -1923,7 +1915,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               ParentFont = False
               ShowCaption = False
               TabOrder = 1
-              ExplicitTop = 106
+              ExplicitTop = 103
               object btnIncluirGrade: TBitBtn
                 Left = 2
                 Top = 2
@@ -2187,9 +2179,9 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
           object grpTotais: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 296
+            Top = 282
             Width = 960
-            Height = 65
+            Height = 75
             Margins.Top = 0
             Align = alBottom
             Caption = '| Totais |'
@@ -2201,8 +2193,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 4
-            ExplicitTop = 295
-            ExplicitWidth = 956
+            ExplicitTop = 608
             object lbl13: TLabel
               Left = 656
               Top = 61
@@ -2219,7 +2210,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Visible = False
             end
             object lbl8: TLabel
-              Left = 248
+              Left = 132
               Top = 15
               Width = 53
               Height = 13
@@ -2232,7 +2223,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               ParentFont = False
             end
             object lbl12: TLabel
-              Left = 364
+              Left = 248
               Top = 15
               Width = 49
               Height = 13
@@ -2245,7 +2236,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               ParentFont = False
             end
             object lbl16: TLabel
-              Left = 480
+              Left = 364
               Top = 15
               Width = 46
               Height = 13
@@ -2273,7 +2264,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Visible = False
             end
             object Label1: TLabel
-              Left = 596
+              Left = 712
               Top = 15
               Width = 77
               Height = 13
@@ -2300,8 +2291,34 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               ParentFont = False
               Visible = False
             end
-            object dbedtPEVI_VALOR_TOTAL: TcxDBCurrencyEdit
+            object Label12: TLabel
+              Left = 480
+              Top = 15
+              Width = 59
+              Height = 13
+              Caption = 'Acr'#233'scimo'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+            end
+            object Label13: TLabel
               Left = 596
+              Top = 15
+              Width = 53
+              Height = 13
+              Caption = 'Desconto'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+            end
+            object dbedtPEVI_VALOR_TOTAL: TcxDBCurrencyEdit
+              Left = 712
               Top = 31
               TabStop = False
               DataBinding.DataField = 'PEVI_VALOR_TOTAL'
@@ -2325,7 +2342,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Width = 116
             end
             object dbedtPEVI_SUB_TOTAL: TcxDBCurrencyEdit
-              Left = 248
+              Left = 132
               Top = 31
               TabStop = False
               DataBinding.DataField = 'PEVI_SUB_TOTAL'
@@ -2349,7 +2366,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Width = 110
             end
             object edtdbPEVI_VALOR_IPI: TcxDBCurrencyEdit
-              Left = 364
+              Left = 248
               Top = 31
               TabStop = False
               DataBinding.DataField = 'PEVI_VALOR_IPI'
@@ -2373,7 +2390,7 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Width = 110
             end
             object edtdbPEVI_VALOR_ST: TcxDBCurrencyEdit
-              Left = 480
+              Left = 364
               Top = 31
               TabStop = False
               DataBinding.DataField = 'PEVI_VALOR_ST'
@@ -2475,22 +2492,70 @@ inherited FrmManPedidoVendaItem: TFrmManPedidoVendaItem
               Visible = False
               Width = 110
             end
+            object dbedtPEVI_VALOR_ACRESCIMO: TcxDBCurrencyEdit
+              Left = 480
+              Top = 31
+              TabStop = False
+              DataBinding.DataField = 'PEVI_VALOR_ACRESCIMO'
+              DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.DisplayFormat = ',0.00'
+              Properties.ReadOnly = True
+              Style.BorderColor = clWindowFrame
+              Style.BorderStyle = ebsFlat
+              Style.Color = clCream
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clBlue
+              Style.Font.Height = -16
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.HotTrack = True
+              Style.Shadow = False
+              Style.IsFontAssigned = True
+              TabOrder = 7
+              Width = 110
+            end
+            object dbedtPEVI_VALOR_DESCONTO: TcxDBCurrencyEdit
+              Left = 596
+              Top = 31
+              TabStop = False
+              DataBinding.DataField = 'PEVI_VALOR_DESCONTO'
+              DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA_ITEM
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.DisplayFormat = ',0.00'
+              Properties.ReadOnly = True
+              Style.BorderColor = clWindowFrame
+              Style.BorderStyle = ebsFlat
+              Style.Color = clCream
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clBlue
+              Style.Font.Height = -16
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.HotTrack = True
+              Style.Shadow = False
+              Style.IsFontAssigned = True
+              TabOrder = 8
+              Width = 110
+            end
           end
         end
       end
     end
   end
   inherited ACBrEnterTab: TACBrEnterTab
-    Left = 560
-    Top = 368
+    Left = 696
+    Top = 504
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 824
     Top = 504
   end
   inherited cxstylrpstryCores: TcxStyleRepository
-    Left = 696
-    Top = 368
+    Left = 728
+    Top = 456
     PixelsPerInch = 96
   end
 end

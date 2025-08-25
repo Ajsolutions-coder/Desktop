@@ -99,7 +99,6 @@ type
     cxgrdbclmnItensPEVI_DESCRICAO: TcxGridDBColumn;
     cxgrdbclmnItensPEVI_VALOR_ACRESCIMO: TcxGridDBColumn;
     cxgrdbtblvwItensPEVI_VALOR_TOTAL: TcxGridDBColumn;
-    btnLancarItens: TBitBtn;
     tsAuditoria: TTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
@@ -123,7 +122,6 @@ type
     btnIncluirTabelaPreco: TSpeedButton;
     btnAlterarTabelaPreco: TSpeedButton;
     edtDescricaoTabelaPreco: TcxTextEdit;
-    btnAplicarDesconto: TBitBtn;
     cxgrdbclmnItensPEVI_DESC_RATEADO: TcxGridDBColumn;
     cxgrdbclmnItensPEVI_ACRESC_RATEADO: TcxGridDBColumn;
     cxgrdbclmnItensPEVI_COMISSAO: TcxGridDBColumn;
@@ -178,8 +176,6 @@ type
     lbl60: TLabel;
     btnIncluirNatOp: TSpeedButton;
     btnAlterarNatOp: TSpeedButton;
-    btnDesbloquear: TBitBtn;
-    btnAplicaAcrescimo: TBitBtn;
     cxgrdbtblvwItensPEVI_SALDO_FLEX: TcxGridDBColumn;
     cxgrdbtblvwItensPEVI_DESP_ACESSORIA: TcxGridDBColumn;
     gpbDadosLocalizacao: TGroupBox;
@@ -284,6 +280,14 @@ type
     dbedtPEV_COMISSAO: TcxDBCalcEdit;
     dbcbbPEV_TIPO_FRETE: TJvDBComboBox;
     Label7: TLabel;
+    btnLancarItens: TcxButton;
+    btnDesbloquear: TcxButton;
+    btnAplicarDesconto: TcxButton;
+    btnAplicaAcrescimo: TcxButton;
+    edtdbPEV_VALOR_DESCONTO: TcxDBCurrencyEdit;
+    lbl10: TLabel;
+    edtdbPEV_VALOR_ACRESCIMO: TcxDBCurrencyEdit;
+    lbl14: TLabel;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);

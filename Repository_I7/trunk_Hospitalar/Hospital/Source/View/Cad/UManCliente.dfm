@@ -4890,8 +4890,8 @@ inherited FrmManCliente: TFrmManCliente
             ParentFont = False
             TabOrder = 0
             OnChange = pgcFinanceiroChange
-            ExplicitWidth = 836
-            ExplicitHeight = 543
+            ExplicitLeft = 0
+            ExplicitTop = 4
             object tsRecebimentosAbertos: TTabSheet
               Caption = 'Recebimentos Abertos'
               Font.Charset = DEFAULT_CHARSET

@@ -2592,7 +2592,7 @@ begin
   vEmpresa := 0;
   vUsuario := 0;
 
-  if ((Login = 'CONFIG') and (Senha = 'CONFIG123')) then
+  if ((Login = 'CONFIG') and (Senha = 'AJ123')) then
   begin
     TGlobal.GetInstance.UsuarioSistema := True;
     logou := True;

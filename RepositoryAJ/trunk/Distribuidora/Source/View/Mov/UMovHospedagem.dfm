@@ -5,8 +5,8 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
   Position = poDefaultPosOnly
   WindowState = wsMaximized
   OnClose = FormClose
-  ExplicitWidth = 1441
-  ExplicitHeight = 659
+  ExplicitWidth = 1437
+  ExplicitHeight = 658
   TextHeight = 13
   inherited pnlDados: TPanel
     Left = 22
@@ -14,14 +14,15 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
     Width = 1403
     Height = 583
     ExplicitLeft = 22
-    ExplicitWidth = 1403
-    ExplicitHeight = 583
+    ExplicitTop = 37
+    ExplicitWidth = 1399
+    ExplicitHeight = 582
     inherited pnlControles: TPanel
       Top = 524
       Width = 1393
       Height = 54
-      ExplicitTop = 524
-      ExplicitWidth = 1393
+      ExplicitTop = 523
+      ExplicitWidth = 1389
       ExplicitHeight = 54
       inherited btnFiltrar: TBitBtn
         Left = 204
@@ -453,8 +454,8 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
     inherited cxgrdCadastro: TcxGrid
       Width = 1034
       Height = 282
-      ExplicitWidth = 1034
-      ExplicitHeight = 282
+      ExplicitWidth = 1030
+      ExplicitHeight = 281
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMHospedagem.dsLISTA_HOSPEDAGEM
@@ -670,8 +671,8 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
       Top = 287
       Width = 1393
       Height = 237
-      ExplicitTop = 287
-      ExplicitWidth = 1393
+      ExplicitTop = 286
+      ExplicitWidth = 1389
       ExplicitHeight = 237
       inherited grpLegenda: TGroupBox
         AlignWithMargins = True
@@ -1531,6 +1532,7 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
         MultiLine = True
         TabOrder = 2
         TabPosition = tpBottom
+        ExplicitWidth = 1194
         object tsReservas: TTabSheet
           Caption = 'Reservas'
           ImageIndex = 3
@@ -1546,6 +1548,7 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
             ParentBackground = False
             ShowCaption = False
             TabOrder = 0
+            ExplicitWidth = 1186
             object cxGrid1: TcxGrid
               Left = 2
               Top = 2
@@ -1559,6 +1562,7 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
               Font.Style = []
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 1182
               object cxGridDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 ScrollbarAnnotations.CustomAnnotations = <>
@@ -2005,6 +2009,8 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
       ParentFont = False
       TabOrder = 4
       Visible = False
+      ExplicitLeft = 1236
+      ExplicitHeight = 281
       object cxGrid2: TcxGrid
         Left = 2
         Top = 15
@@ -2018,6 +2024,7 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
         Font.Style = []
         ParentFont = False
         TabOrder = 0
+        ExplicitHeight = 264
         object cxGridDBTableView2: TcxGridDBTableView
           Navigator.Buttons.CustomButtons = <>
           FilterBox.Visible = fvNever
@@ -2100,6 +2107,8 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
       Font.Style = []
       ParentFont = False
       TabOrder = 3
+      ExplicitLeft = 1035
+      ExplicitHeight = 281
       object cxgrdbtblvwValoresCapa: TcxGridDBTableView
         Navigator.Buttons.CustomButtons = <>
         ScrollbarAnnotations.CustomAnnotations = <>
@@ -2190,6 +2199,7 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
     ParentFont = False
     TabOrder = 2
     ToggleAnywhere = False
+    ExplicitHeight = 582
     FAWidth = 209
     FAHeight = 606
     FCWidth = 22
@@ -2209,13 +2219,17 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
       Styles.Content = cxstylcalendar
       TabOrder = 0
       OnClick = cxdtnvgtrCalendarioClick
+      ExplicitHeight = 580
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1425
     Height = 37
     Caption = ''
-    ExplicitWidth = 1425
+    Visible = True
+    ExplicitLeft = 0
+    ExplicitTop = 0
+    ExplicitWidth = 1421
     ExplicitHeight = 37
     object lbl1: TLabel
       Left = 17
@@ -2368,6 +2382,7 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
       ShowHint = True
       TabOrder = 3
       OnClick = btnConfiguracaoClick
+      ExplicitLeft = 1383
     end
     object btnFiltrarHospedagem: TBitBtn
       Left = 344

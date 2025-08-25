@@ -4,7 +4,7 @@ object FrmPrincipal: TFrmPrincipal
   Width = 1092
   Height = 540
   AutoScroll = True
-  Caption = 'Sistema Gerenciador Hospitalar'
+  Caption = 'b a'
   Color = clWindow
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -95,6 +95,8 @@ object FrmPrincipal: TFrmPrincipal
       item
         Width = 60
       end>
+    ExplicitTop = 482
+    ExplicitWidth = 1076
   end
   object pgcControle: TPageControl
     Left = 0

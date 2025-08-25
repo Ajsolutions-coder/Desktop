@@ -1,60 +1,60 @@
 inherited frmManPermissoesECF: TfrmManPermissoesECF
   Caption = 'Manunte'#231#227'o de Permiss'#245'es'
-  ClientHeight = 290
+  ClientHeight = 303
   ClientWidth = 559
   OnClose = FormClose
-  ExplicitWidth = 565
-  ExplicitHeight = 319
-  PixelsPerInch = 96
+  ExplicitWidth = 571
+  ExplicitHeight = 341
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 244
+    Top = 243
     Width = 559
-    ExplicitTop = 214
-    ExplicitWidth = 559
-    inherited btnFechar: TBitBtn
-      Left = 427
-      ExplicitLeft = 427
+    ExplicitTop = 229
+    ExplicitWidth = 555
+    inherited btnCancelar: TcxButton
+      Left = 254
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 250
     end
-    inherited btnCancelar: TBitBtn
-      Left = 302
-      ExplicitLeft = 302
+    inherited btnConfirmar: TcxButton
+      Left = 355
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 351
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 426
-      ExplicitLeft = 426
+    inherited btnFechar: TcxButton
+      Left = 456
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 452
     end
   end
   inherited pnlDados: TPanel
     Width = 559
-    Height = 244
-    ExplicitWidth = 559
-    ExplicitHeight = 214
+    Height = 243
+    ExplicitWidth = 555
+    ExplicitHeight = 229
     inherited pgcManutencao: TPageControl
       Width = 555
-      Height = 240
-      ExplicitWidth = 555
-      ExplicitHeight = 210
+      Height = 239
+      ExplicitWidth = 551
+      ExplicitHeight = 225
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 547
-        ExplicitHeight = 182
+        ExplicitHeight = 211
         inherited pnlDadosPrincipais: TPanel
           Width = 547
-          Height = 212
+          Height = 211
           Padding.Left = 3
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ExplicitWidth = 547
-          ExplicitHeight = 182
+          ExplicitWidth = 543
+          ExplicitHeight = 197
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 8
             Top = 8
             Width = 531
-            Height = 196
+            Height = 195
             Align = alClient
             Caption = '| Dados |'
             DoubleBuffered = False
@@ -66,7 +66,8 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 166
+            ExplicitWidth = 527
+            ExplicitHeight = 181
             object Label3: TLabel
               Left = 199
               Top = 20
@@ -217,7 +218,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 0
-                Width = 123
               end
               object cxdbchckbxPER_CANCELAR_CUPOM: TcxDBCheckBox
                 Left = 10
@@ -238,7 +238,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 1
-                Width = 123
               end
               object cxdbchckbxPER_CANCELAR_ITEM: TcxDBCheckBox
                 Left = 10
@@ -259,7 +258,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 2
-                Width = 123
               end
               object cxdbchckbxPER_DESCONTO_CUPOM: TcxDBCheckBox
                 Left = 10
@@ -280,7 +278,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 3
-                Width = 123
               end
               object cxdbchckbxPER_DESCONTO_ITEM: TcxDBCheckBox
                 Left = 141
@@ -301,7 +298,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 4
-                Width = 123
               end
               object cxdbchckbxPER_FECHAMENTO_CAIXA: TcxDBCheckBox
                 Left = 141
@@ -322,7 +318,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 5
-                Width = 123
               end
               object cxdbchckbxPER_LEITURA_X: TcxDBCheckBox
                 Left = 141
@@ -343,7 +338,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 6
-                Width = 123
               end
               object cxdbchckbxPER_LIBERAR_VENDA: TcxDBCheckBox
                 Left = 141
@@ -364,7 +358,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 7
-                Width = 123
               end
               object cxdbchckbxPER_SAIR_SISTEMA: TcxDBCheckBox
                 Left = 278
@@ -385,7 +378,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 9
-                Width = 85
               end
               object cxdbchckbxPER_SANGRIA: TcxDBCheckBox
                 Left = 278
@@ -406,7 +398,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 10
-                Width = 85
               end
               object cxdbchckbxPER_SUPRIMENTO: TcxDBCheckBox
                 Left = 278
@@ -427,7 +418,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 11
-                Width = 85
               end
               object cxdbchckbxPER_REDUCAO_Z: TcxDBCheckBox
                 Left = 407
@@ -448,7 +438,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 12
-                Width = 85
               end
               object chckPER_LIBERAR_LIMITE: TcxDBCheckBox
                 Left = 278
@@ -469,7 +458,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 8
-                Width = 123
               end
             end
             object dbedtPER_SENHA: TcxDBTextEdit
@@ -491,7 +479,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
       object tsAuditoria: TTabSheet
         Caption = 'Auditoria'
         ImageIndex = 1
-        ExplicitHeight = 244
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
@@ -530,6 +517,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
             ExplicitHeight = 234
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -595,6 +583,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'

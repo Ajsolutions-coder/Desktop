@@ -118,7 +118,7 @@ end;
 procedure TDMBase.ConectarBancoDados;
 var
   ArquivoINI: TIniFile;
-  servidor, banco, vendorLib, CharSet: String;
+  servidor, banco, vendorLib, CharSet, vPorta: String;
 begin
   with fdconBase.FormatOptions
   do begin
@@ -159,6 +159,7 @@ begin
     servidor := ArquivoINI.ReadString('BASE', 'SRV', servidor);
     banco := ArquivoINI.ReadString('BASE', 'BNC', banco);
     vendorLib := ArquivoINI.ReadString('BASE', 'LIB', vendorLib);
+    vPorta := ArquivoINI.ReadString('BASE', 'PORTA', vPorta);
 
     WhatsUpIp    := ArquivoINI.ReadString('WHATSAPP', 'IP', '');
     WhatsUpPorta := ArquivoINI.ReadString('WHATSAPP', 'PORTA', '');
@@ -168,7 +169,7 @@ begin
     ArquivoINI.Free;
   end;
   fdconBase.Params.Values['Database'] := Trim(banco);//Trim(banco);
-  fdconBase.Params.Values['Server'] := Trim(servidor);
+  fdconBase.Params.Values['Server'] := Trim(servidor) + '/' + vPorta;
   fdlnkBase.VendorLib := Trim(vendorLib);
   try
     fdconBase.Connected := false;

@@ -40,6 +40,8 @@ type
     edtBancoDados: TJvComboEdit;
     edtDll: TJvComboEdit;
     btnTestar: TBitBtn;
+    edtPorta: TcxTextEdit;
+    Label3: TLabel;
     procedure edtBancoDadosButtonClick(Sender: TObject);
     procedure edtDllButtonClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -79,6 +81,7 @@ begin
       ArquivoINI.WriteString('BASE', 'SRV', edtServidor.Text);
       ArquivoINI.WriteString('BASE', 'BNC', edtBancoDados.Text);
       ArquivoINI.WriteString('BASE', 'LIB', edtDll.Text);
+      ArquivoINI.WriteString('BASE', 'PORTA', edtPorta.Text);
     finally
       ArquivoINI.Free;
     end;
@@ -99,8 +102,8 @@ end;
 procedure TFrmConfEstacao.btnTestarClick(Sender: TObject);
 begin
   try
-    DmBase.fdconBase.Params.Values['Database'] := Trim(edtBancoDados.Text);//Trim(banco);
-    DmBase.fdconBase.Params.Values['Server'] := Trim(edtServidor.Text);
+    DmBase.fdconBase.Params.Values['Database'] := Trim(edtBancoDados.Text);
+    DmBase.fdconBase.Params.Values['Server'] := Trim(edtServidor.Text) + '/' + Trim(edtPorta.Text);
     DmBase.fdlnkBase.VendorLib := Trim(edtDll.Text);
     try
       DmBase.fdconBase.Connected := false;
@@ -174,11 +177,15 @@ var
   ArquivoINI: TIniFile;
   caminhoINI: String;
 begin
-  if (FrmSplashAbertura.active) then
-  begin
-    FrmSplashAbertura.Hide;
-    FrmSplashAbertura.Close;
-    FrmSplashAbertura.Release;
+  try
+    if (FrmSplashAbertura.active) then
+    begin
+      FrmSplashAbertura.Hide;
+      FrmSplashAbertura.Close;
+      FrmSplashAbertura.Release;
+    end;
+  except
+
   end;
 
   btnConfirmar.Enabled := False;
@@ -190,6 +197,7 @@ begin
       edtServidor.Text := ArquivoINI.ReadString('BASE', 'SRV', '');
       edtBancoDados.Text := ArquivoINI.ReadString('BASE', 'BNC', '');
       edtDll.Text := ArquivoINI.ReadString('BASE', 'LIB', '');
+      edtPorta.Text := ArquivoINI.ReadString('BASE', 'PORTA', '');
     finally
       ArquivoINI.Free;
     end;
@@ -213,6 +221,12 @@ begin
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'DLL', edtDll.Text)) then
   begin
     edtDll.SetFocus;
+    Result := False;
+    Exit;
+  end;
+  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'PORTA', edtPorta.Text)) then
+  begin
+    edtPorta.SetFocus;
     Result := False;
     Exit;
   end;

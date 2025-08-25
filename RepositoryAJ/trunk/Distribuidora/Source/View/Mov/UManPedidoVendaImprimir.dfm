@@ -1,44 +1,44 @@
 inherited FrmManPedidoVendaImprimir: TFrmManPedidoVendaImprimir
   Caption = 'Impress'#227'o Pedidos Venda'
-  ClientHeight = 157
+  ClientHeight = 171
   ClientWidth = 294
   OnClose = FormClose
-  ExplicitWidth = 300
-  ExplicitHeight = 186
-  PixelsPerInch = 96
+  ExplicitWidth = 306
+  ExplicitHeight = 209
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 111
     Width = 294
-    ExplicitTop = 111
-    ExplicitWidth = 294
-    inherited btnFechar: TBitBtn
-      Left = 148
-      ExplicitLeft = 148
+    ExplicitTop = 97
+    ExplicitWidth = 290
+    inherited btnConfirmar: TcxButton [0]
+      Left = 90
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 86
     end
-    inherited btnConfirmar: TBitBtn [1]
-      Left = 148
-      ExplicitLeft = 148
+    inherited btnFechar: TcxButton [1]
+      Left = 191
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 187
     end
-    inherited btnCancelar: TBitBtn [2]
-      Left = 23
-      ExplicitLeft = 23
+    inherited btnCancelar: TcxButton [2]
+      Left = -11
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = -15
     end
   end
   inherited pnlDados: TPanel
     Width = 294
     Height = 111
-    ExplicitWidth = 294
-    ExplicitHeight = 111
+    ExplicitWidth = 290
+    ExplicitHeight = 97
     inherited pgcManutencao: TPageControl
       Width = 290
       Height = 107
-      ActivePage = nil
-      ExplicitWidth = 290
-      ExplicitHeight = 107
+      ExplicitWidth = 286
+      ExplicitHeight = 93
       inherited tsDadosPrincipais: TTabSheet
         TabVisible = False
-        ExplicitLeft = 4
         ExplicitTop = 6
         ExplicitWidth = 282
         ExplicitHeight = 97
@@ -46,7 +46,7 @@ inherited FrmManPedidoVendaImprimir: TFrmManPedidoVendaImprimir
           Width = 282
           Height = 97
           ExplicitWidth = 282
-          ExplicitHeight = 97
+          ExplicitHeight = 93
           object grpCodigoPedido: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -62,9 +62,7 @@ inherited FrmManPedidoVendaImprimir: TFrmManPedidoVendaImprimir
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            DesignSize = (
-              272
-              87)
+            ExplicitHeight = 83
             object lbl1: TLabel
               Left = 35
               Top = 19
@@ -122,10 +120,10 @@ inherited FrmManPedidoVendaImprimir: TFrmManPedidoVendaImprimir
               Width = 97
             end
             object chkReduzida: TcxCheckBox
-              Left = 35
-              Top = 62
+              Left = 2
+              Top = 64
               TabStop = False
-              Anchors = [akTop, akRight]
+              Align = alBottom
               Caption = 'Impress'#227'o Reduzida'
               ParentFont = False
               Properties.Alignment = taLeftJustify
@@ -145,7 +143,7 @@ inherited FrmManPedidoVendaImprimir: TFrmManPedidoVendaImprimir
               StyleFocused.TextStyle = []
               StyleHot.TextStyle = []
               TabOrder = 2
-              Width = 124
+              ExplicitTop = 60
             end
           end
         end

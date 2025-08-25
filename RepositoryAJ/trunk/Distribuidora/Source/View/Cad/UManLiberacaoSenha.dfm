@@ -1,21 +1,20 @@
 inherited FrmManLiberacaoSenha: TFrmManLiberacaoSenha
   Caption = 'Libera'#231#227'o Senha'
-  ClientHeight = 203
+  ClientHeight = 214
   ClientWidth = 525
-  ExplicitWidth = 531
-  ExplicitHeight = 232
-  PixelsPerInch = 96
+  ExplicitWidth = 537
+  ExplicitHeight = 252
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 157
+    Top = 154
     Width = 525
-    ExplicitTop = 157
-    ExplicitWidth = 525
+    ExplicitTop = 142
+    ExplicitWidth = 521
     object lblMsg: TLabel [0]
       Left = 2
       Top = 2
       Width = 256
-      Height = 42
+      Height = 56
       Align = alLeft
       Alignment = taCenter
       AutoSize = False
@@ -27,45 +26,47 @@ inherited FrmManLiberacaoSenha: TFrmManLiberacaoSenha
       ParentFont = False
       Layout = tlCenter
       WordWrap = True
+      ExplicitHeight = 42
     end
-    inherited btnFechar: TBitBtn
-      Left = 393
-      ExplicitLeft = 393
+    inherited btnCancelar: TcxButton
+      Left = 220
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 216
     end
-    inherited btnCancelar: TBitBtn
-      Left = 264
-      ExplicitLeft = 264
+    inherited btnConfirmar: TcxButton
+      Left = 321
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 317
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 393
-      ExplicitLeft = 393
+    inherited btnFechar: TcxButton
+      Left = 422
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 418
     end
   end
   inherited pnlDados: TPanel
     Width = 525
-    Height = 157
-    ExplicitWidth = 525
-    ExplicitHeight = 157
+    Height = 154
+    ExplicitWidth = 521
+    ExplicitHeight = 142
     inherited pgcManutencao: TPageControl
       Width = 521
-      Height = 153
-      ExplicitWidth = 521
-      ExplicitHeight = 153
+      Height = 150
+      ExplicitWidth = 517
+      ExplicitHeight = 138
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 513
-        ExplicitHeight = 125
+        ExplicitHeight = 122
         inherited pnlDadosPrincipais: TPanel
           Width = 513
-          Height = 125
-          ExplicitWidth = 513
-          ExplicitHeight = 125
+          Height = 122
+          ExplicitWidth = 509
+          ExplicitHeight = 110
           object pnl1: TPanel
             Left = 2
             Top = 2
             Width = 509
-            Height = 121
+            Height = 118
             Align = alClient
             BevelInner = bvRaised
             BevelOuter = bvLowered
@@ -82,6 +83,8 @@ inherited FrmManLiberacaoSenha: TFrmManLiberacaoSenha
             ParentFont = False
             ShowCaption = False
             TabOrder = 0
+            ExplicitWidth = 505
+            ExplicitHeight = 106
             object lblMensagem: TLabel
               AlignWithMargins = True
               Left = 10
@@ -118,6 +121,7 @@ inherited FrmManLiberacaoSenha: TFrmManLiberacaoSenha
               ParentFont = False
               PasswordChar = '*'
               TabOrder = 0
+              ExplicitWidth = 485
             end
           end
         end

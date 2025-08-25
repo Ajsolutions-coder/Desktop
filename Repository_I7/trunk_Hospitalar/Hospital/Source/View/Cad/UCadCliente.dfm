@@ -3,7 +3,6 @@ inherited FrmCadCliente: TFrmCadCliente
   ClientWidth = 1286
   OnClose = FormClose
   ExplicitWidth = 1298
-  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1286
@@ -179,7 +178,7 @@ inherited FrmCadCliente: TFrmCadCliente
       Width = 1276
       Height = 181
       ExplicitWidth = 1272
-      ExplicitHeight = 180
+      ExplicitHeight = 181
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
@@ -290,8 +289,8 @@ inherited FrmCadCliente: TFrmCadCliente
     end
     inherited pnlButoon: TPanel
       Width = 1276
-      ExplicitTop = 464
-      ExplicitWidth = 1272
+      ExplicitTop = 466
+      ExplicitWidth = 1276
       inherited acttb1: TActionToolBar
         Width = 1274
         ActionManager = actmgrLegenda
@@ -312,7 +311,6 @@ inherited FrmCadCliente: TFrmCadCliente
       Height = 203
       Align = alBottom
       TabOrder = 5
-      ExplicitTop = 237
       ExplicitWidth = 1272
       object grpColaboradores: TGroupBox
         Left = 1

@@ -255,6 +255,7 @@ Type
   procedure AbrirQueryImpressaoRecibo(pPedido: integer = 0; pDocumento: string = '');
 
   procedure EmitirBoletoIndividual(pId: integer);
+  procedure ImprimirRecibo(pCliente, pTipo, pDocumento: string; pValorRecebido: Currency = 0);
 
   var
     // Querys para Lançar a Auditoria
@@ -3612,6 +3613,43 @@ begin
     on E : Exception do
     begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMRecebimento.fdqryTB_RECEBIMENTO), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure ImprimirRecibo(pCliente, pTipo, pDocumento: string; pValorRecebido: Currency = 0);
+begin
+  if (pTipo = 'TAXA') then
+    UClassRecebimento.AbrirQueryImpressaoRecibo(0, 'A' + pCliente)
+  else
+  if (pTipo = 'RECIBO') then
+    UClassRecebimento.AbrirQueryImpressaoRecibo(0, pDocumento)
+  else
+  if (pTipo = 'MENSALIDADE') then
+    UClassRecebimento.AbrirQueryImpressaoRecibo(0, pDocumento);
+
+  try
+    try
+      if (pTipo = 'MENSALIDADE') then
+      begin
+        DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.variables['pValorRecebido'] := QuotedStr(FormatCurr('#,##0.00', pValorRecebido));
+        DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.variables['vVlrExtenso'] := QuotedStr(TGlobal.GetInstance.valorPorExtenso(pValorRecebido));
+      end
+      else
+      begin
+        DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.variables['pValorRecebido'] := QuotedStr(FormatCurr('#,##0.00', pValorRecebido));
+        DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.variables['vVlrExtenso'] := QuotedStr(TGlobal.GetInstance.valorPorExtenso(DMRecebimento.fdqryIMPRIMIR_RECEBIMENTOREC_VALOR.AsCurrency));
+      end;
+
+      DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.variables['vTipo'] := pTipo;
+      DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.ShowReport();
+    finally
+      DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.Close;
+    end;
+  except
+    on E: Exception do
+    begin
+      raise Exception.Create('Erro ao Montar Impressao: ' + E.Message);
     end;
   end;
 end;

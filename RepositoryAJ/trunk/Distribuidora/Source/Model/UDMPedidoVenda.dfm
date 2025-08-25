@@ -101,6 +101,8 @@ object DMPedidoVenda: TDMPedidoVenda
       '    tb_vendedor.vdr_rsocial_nome,'
       '    supervisor.vdr_fantasia_apelido as sup_rsocial_nome,'
       '    tb_cliente.cli_rsocial_nome,'
+      '    tb_cliente.cli_email,'
+      '    tb_cliente.cli_celular,'
       '    tb_natureza_operacao.nop_descricao,'
       '    tb_nota_fiscal.nf_numero,'
       '    tb_regiao.reg_id, '
@@ -891,6 +893,21 @@ object DMPedidoVenda: TDMPedidoVenda
       ProviderFlags = []
       ReadOnly = True
       Size = 80
+    end
+    object fdqryLISTA_PEDIDO_VENDACLI_EMAIL: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_EMAIL'
+      Origin = 'CLI_EMAIL'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 50
+    end
+    object fdqryLISTA_PEDIDO_VENDACLI_CELULAR: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_CELULAR'
+      Origin = 'CLI_CELULAR'
+      ProviderFlags = []
+      ReadOnly = True
     end
   end
   object fdqryTB_PEDIDO_VENDA: TFDQuery

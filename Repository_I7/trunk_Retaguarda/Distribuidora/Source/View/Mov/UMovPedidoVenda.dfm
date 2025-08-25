@@ -8,13 +8,13 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
   inherited pnlDados: TPanel
     Width = 1234
     Height = 577
-    ExplicitWidth = 1234
-    ExplicitHeight = 577
+    ExplicitWidth = 1232
+    ExplicitHeight = 573
     inherited pnlControles: TPanel
       Top = 512
       Width = 1224
-      ExplicitTop = 512
-      ExplicitWidth = 1224
+      ExplicitTop = 508
+      ExplicitWidth = 1222
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -121,7 +121,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       inherited chkTodaParte: TcxCheckBox
         Left = 1123
         ExplicitLeft = 1121
-        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 448
@@ -512,8 +511,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         Width = 450
       end>
     Visible = False
-    ExplicitTop = 614
-    ExplicitWidth = 1232
   end
   inherited pnlTitulo: TPanel
     Width = 1234

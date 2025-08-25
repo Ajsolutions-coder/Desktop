@@ -1,5 +1,4 @@
 object DMBoleto: TDMBoleto
-  OldCreateOrder = False
   Height = 472
   Width = 942
   object fdtrnsBoleto: TFDTransaction
@@ -78,9 +77,13 @@ object DMBoleto: TDMBoleto
       '    tb_boleto.bol_origem,'
       '    tb_boleto.bol_id_origem,'
       
-        '   (select coalesce(valor_aberto, 0) from sp_recebimento_aberto(' +
-        'tb_boleto.bol_empresa, tb_boleto.bol_recebimento, current_date))' +
-        ' as VALOR_ABERTO'
+        '    case when tb_recebimento.rec_cobrar_juros = '#39'S'#39' then (select' +
+        ' coalesce(valor_aberto, 0) from sp_recebimento_aberto(tb_boleto.' +
+        'bol_empresa, tb_boleto.bol_recebimento, current_date))'
+      
+        '                                                    else tb_bole' +
+        'to.bol_valor_documento'
+      '    end as VALOR_ABERTO'
       'from tb_boleto'
       
         '   left outer join tb_boleto_conf on (tb_boleto.bol_empresa = tb' +
@@ -1218,11 +1221,12 @@ object DMBoleto: TDMBoleto
       'BOL_STATUS=BOL_STATUS')
     DataSet = fdqryRELATORIO_BOLETO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 258
     Top = 70
   end
   object frxrprtRELATORIO_BOLETO: TfrxReport
-    Version = '5.3.16'
+    Version = '2022.1.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -1356,6 +1360,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -1365,6 +1370,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -1374,6 +1380,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -1383,6 +1390,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -1391,6 +1399,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -1399,6 +1408,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -1414,8 +1424,15 @@ object DMBoleto: TDMBoleto
       RightMargin = 10.000000000000000000
       TopMargin = 5.000000000000000000
       BottomMargin = 5.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401574803100000
         Top = 238.110390000000000000
         Width = 1046.929810000000000000
@@ -1425,6 +1442,7 @@ object DMBoleto: TDMBoleto
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 20.787401574803100000
           Font.Charset = DEFAULT_CHARSET
@@ -1436,6 +1454,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object memoStatus: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 2.779530000000000000
           Width = 56.692950000000000000
@@ -1448,12 +1467,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRELATORIO_BOLETOS."BOL_STATUS_DESCRICAO"]')
           ParentFont = False
         end
         object memoCodBoleto: TfrxMemoView
+          AllowVectorExport = True
           Left = 142.472480000000000000
           Top = 2.779530000000000000
           Width = 79.370130000000000000
@@ -1466,12 +1487,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRELATORIO_BOLETOS."BOL_ID"]')
           ParentFont = False
         end
         object memoDctoBoleto: TfrxMemoView
+          AllowVectorExport = True
           Left = 223.622140000000000000
           Top = 2.779530000000000000
           Width = 79.370130000000000000
@@ -1484,12 +1507,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRELATORIO_BOLETOS."BOL_DOCUMENTO"]')
           ParentFont = False
         end
         object memoNossoNumero: TfrxMemoView
+          AllowVectorExport = True
           Left = 305.110390000000000000
           Top = 2.779530000000000000
           Width = 102.047310000000000000
@@ -1502,12 +1527,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRELATORIO_BOLETOS."BOL_NOSSO_NUMERO"]')
           ParentFont = False
         end
         object memoCodRcbto: TfrxMemoView
+          AllowVectorExport = True
           Left = 409.393940000000000000
           Top = 2.779530000000000000
           Width = 68.031540000000000000
@@ -1520,12 +1547,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRELATORIO_BOLETOS."BOL_RECEBIMENTO"]')
           ParentFont = False
         end
         object memoCodVenda: TfrxMemoView
+          AllowVectorExport = True
           Left = 478.543600000000000000
           Top = 2.779530000000000000
           Width = 68.031540000000000000
@@ -1538,12 +1567,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRELATORIO_BOLETOS."BOL_ID_ORIGEM"]')
           ParentFont = False
         end
         object memoSacado: TfrxMemoView
+          AllowVectorExport = True
           Left = 549.354670000000000000
           Top = 2.779530000000000000
           Width = 302.362400000000000000
@@ -1556,11 +1587,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRELATORIO_BOLETOS."BOL_SACADO_NOME"]')
           ParentFont = False
         end
         object vQualData: TfrxMemoView
+          AllowVectorExport = True
           Left = 60.252010000000000000
           Top = 2.779530000000000000
           Width = 79.370130000000000000
@@ -1571,12 +1604,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'MostraData')
           ParentFont = False
         end
         object memoValor: TfrxMemoView
+          AllowVectorExport = True
           Left = 963.441560000000000000
           Top = 2.779530000000000000
           Width = 79.370130000000000000
@@ -1591,12 +1626,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRELATORIO_BOLETOS."BOL_VALOR_DOCUMENTO"]')
           ParentFont = False
         end
         object memoVendedor: TfrxMemoView
+          AllowVectorExport = True
           Left = 854.551181100000000000
           Top = 2.779530000000000000
           Width = 105.826840000000000000
@@ -1609,6 +1646,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRELATORIO_BOLETOS."VDR_FANTASIA_APELIDO"]')
           ParentFont = False
@@ -1616,28 +1654,38 @@ object DMBoleto: TDMBoleto
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 23.677180000000000000
         Top = 411.968770000000000000
         Width = 1046.929810000000000000
         object Memo3: TfrxMemoView
           Align = baWidth
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Frame.Typ = [ftTop]
           Frame.Width = 2.000000000000000000
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.000000000000000000
           Height = 22.677180000000000000
           AutoWidth = True
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 971.339210000000000000
           Top = 2.000000000000000000
           Width = 75.590600000000000000
           Height = 18.897650000000000000
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -1645,11 +1693,17 @@ object DMBoleto: TDMBoleto
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 105.826771650000000000
         Top = 18.897650000000000000
         Width = 1046.929810000000000000
         object Memo6: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 105.826771650000000000
           Font.Charset = DEFAULT_CHARSET
@@ -1657,9 +1711,11 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Top = 84.826840000000000000
           Width = 1046.929810000000000000
           Height = 20.787401570000000000
@@ -1672,6 +1728,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 685.653533540000000000
           Top = 35.015745590000000000
           Width = 359.055350000000000000
@@ -1681,11 +1738,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa1]')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 685.653533540000000000
           Top = 64.251966060000000000
           Width = 359.055350000000000000
@@ -1695,11 +1754,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa2]')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 3.779530000000000000
           Width = 676.535870000000000000
@@ -1709,11 +1770,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 38.015770000000000000
           Width = 676.535870000000000000
@@ -1723,12 +1786,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 68.031540000000000000
           Width = 60.472480000000000000
@@ -1739,12 +1804,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 153.519790000000000000
           Top = 68.031583940000000000
           Width = 37.795300000000000000
@@ -1755,12 +1822,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 66.590600000000000000
           Top = 68.031583940000000000
           Width = 79.370130000000000000
@@ -1771,20 +1840,24 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 685.653977800000000000
           Top = 7.779530000000000000
           Width = 359.055118110000000000
           Height = 18.897637800000000000
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vNomeEmpresa]')
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 68.031540000000000000
           Width = 94.488250000000000000
@@ -1795,12 +1868,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 87.708720000000000000
           Width = 56.692950000000000000
@@ -1812,12 +1887,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Status')
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 142.472480000000000000
           Top = 87.708720000000000000
           Width = 79.370130000000000000
@@ -1829,12 +1906,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Boleto')
           ParentFont = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 223.622140000000000000
           Top = 87.708720000000000000
           Width = 79.370130000000000000
@@ -1846,12 +1925,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Dcto Boleto')
           ParentFont = False
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Left = 305.110390000000000000
           Top = 87.708720000000000000
           Width = 102.047310000000000000
@@ -1863,12 +1944,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Nosso N'#250'mero')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 409.393940000000000000
           Top = 87.708720000000000000
           Width = 68.031540000000000000
@@ -1880,12 +1963,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Rcbto')
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 478.543600000000000000
           Top = 87.708720000000000000
           Width = 68.031540000000000000
@@ -1897,12 +1982,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Venda')
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 549.354670000000000000
           Top = 87.708720000000000000
           Width = 302.362400000000000000
@@ -1914,11 +2001,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Sacado')
           ParentFont = False
         end
         object vQualTitulo: TfrxMemoView
+          AllowVectorExport = True
           Left = 60.252010000000000000
           Top = 87.708720000000000000
           Width = 79.370130000000000000
@@ -1929,12 +2018,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'TituloData')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Left = 963.441560000000000000
           Top = 87.708720000000000000
           Width = 79.370130000000000000
@@ -1946,12 +2037,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Boleto')
           ParentFont = False
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 854.551181100000000000
           Top = 87.708720000000000000
           Width = 105.826840000000000000
@@ -1961,6 +2054,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Vendedor')
           ParentFont = False
@@ -1968,11 +2062,17 @@ object DMBoleto: TDMBoleto
       end
       object GroupHeader1: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 30.236240000000000000
         Top = 185.196970000000000000
         Width = 1046.929810000000000000
         Condition = 'frxDBDatasetRELATORIO_BOLETOS."BOL_DATA_QUEBRA"'
         object vQualTituloQuebra: TfrxMemoView
+          AllowVectorExport = True
           Top = 7.559060000000000000
           Width = 404.409710000000000000
           Height = 18.897650000000000000
@@ -1984,6 +2084,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'TituloQuebra')
           ParentFont = False
@@ -1991,11 +2092,17 @@ object DMBoleto: TDMBoleto
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 283.464750000000000000
         Width = 1046.929810000000000000
         object Memo27: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2007,6 +2114,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 847.921770000000000000
           Top = 4.000000000000000000
           Width = 94.488250000000000000
@@ -2016,12 +2124,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total do dia:')
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Left = 944.543973460000000000
           Top = 4.000000000000000000
           Width = 98.267716540000000000
@@ -2033,6 +2143,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -2043,11 +2154,17 @@ object DMBoleto: TDMBoleto
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 366.614410000000000000
         Width = 1046.929810000000000000
         object Memo28: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2059,6 +2176,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Left = 847.921770000000000000
           Top = 3.779530000000000000
           Width = 94.488250000000000000
@@ -2068,12 +2186,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
           ParentFont = False
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 944.543973460000000000
           Top = 3.779530000000000000
           Width = 98.267716540000000000
@@ -2085,6 +2205,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -2096,7 +2217,7 @@ object DMBoleto: TDMBoleto
     end
   end
   object frxrprt1: TfrxReport
-    Version = '5.3.16'
+    Version = '2022.1.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -2173,9 +2294,16 @@ object DMBoleto: TDMBoleto
       RightMargin = 10.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       OnAfterPrint = 'Page1OnAfterPrint'
       object MD: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clBlack
         Font.Height = -11
@@ -2189,6 +2317,7 @@ object DMBoleto: TDMBoleto
         DataSetName = 'Titulo'
         RowCount = 0
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 180.417440000000000000
           Width = 94.488250000000000000
           Height = 37.039370080000000000
@@ -2207,6 +2336,7 @@ object DMBoleto: TDMBoleto
         end
         object Logo_1: TfrxPictureView
           Align = baLeft
+          AllowVectorExport = True
           Top = 0.102350000000001300
           Width = 180.060606060000000000
           Height = 37.000000000000000000
@@ -2216,6 +2346,7 @@ object DMBoleto: TDMBoleto
           TransparentColor = clWhite
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 274.994434550000000000
           Width = 442.895795450000000000
           Height = 37.039370080000000000
@@ -2231,6 +2362,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo3: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 483.779840000000000000
           Top = 17.140074240000000000
           Width = 234.330860000000000000
@@ -2241,12 +2373,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Comprovante de Entrega  ')
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 37.795275590000000000
           Width = 274.771653540000000000
           Height = 11.338590000000000000
@@ -2261,6 +2395,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object CedenteNome: TfrxMemoView
+          AllowVectorExport = True
           Top = 49.398268480000000000
           Width = 274.771653540000000000
           Height = 18.897650000000000000
@@ -2277,6 +2412,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo5: TfrxMemoView
+          AllowVectorExport = True
           Left = 275.147936050000000000
           Top = 37.795275590000000000
           Width = 169.702457650000000000
@@ -2292,6 +2428,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Top = 68.223562130000000000
           Width = 275.223097120000000000
           Height = 11.338590000000000000
@@ -2306,6 +2443,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object TituloSacado_NomeSacado: TfrxMemoView
+          AllowVectorExport = True
           Top = 79.587198490000000000
           Width = 274.872604240000000000
           Height = 18.897650000000000000
@@ -2323,6 +2461,7 @@ object DMBoleto: TDMBoleto
           VAlign = vaCenter
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 444.454545450000000000
           Top = 37.795275590000000000
           Width = 273.109153030000000000
@@ -2332,12 +2471,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Motivo de n'#227'o entrega. (Para uso da empresa entregadora)')
           ParentFont = False
         end
         object CedenteAgencia: TfrxMemoView
+          AllowVectorExport = True
           Left = 275.000000000000000000
           Top = 49.041743940000010000
           Width = 170.078740160000000000
@@ -2358,6 +2499,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object TituloNossoNum: TfrxMemoView
+          AllowVectorExport = True
           Left = 275.147936050000000000
           Top = 79.587198490000000000
           Width = 169.702457650000000000
@@ -2376,6 +2518,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 275.147936050000000000
           Top = 68.028155570000000000
           Width = 169.702457650000000000
@@ -2391,6 +2534,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 451.515151520000000000
           Top = 56.102349989999990000
           Width = 71.217609160000000000
@@ -2400,11 +2544,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '(  ) Mudou-se')
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 451.757575760000000000
           Top = 86.209973760000000000
           Width = 71.217609160000000000
@@ -2414,11 +2560,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '(  ) Recusado')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 451.515151520000000000
           Top = 115.193259090000000000
           Width = 71.217609160000000000
@@ -2428,11 +2576,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '(  ) Desconhecido')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Top = 98.526592420000000000
           Width = 70.677642570000000000
           Height = 11.338590000000000000
@@ -2447,6 +2597,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object TituloVencimento: TfrxMemoView
+          AllowVectorExport = True
           Top = 109.647804540000000000
           Width = 70.677165350000000000
           Height = 18.897650000000000000
@@ -2466,6 +2617,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 70.696969700000000000
           Top = 98.526592420000000000
           Width = 144.162491050000000000
@@ -2481,6 +2633,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 215.151515150000000000
           Top = 98.526592420000000000
           Width = 60.071581970000000000
@@ -2496,6 +2649,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object TituloNumeroDocumento: TfrxMemoView
+          AllowVectorExport = True
           Left = 70.696969690000000000
           Top = 109.606299210000000000
           Width = 144.757575760000000000
@@ -2514,6 +2668,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object TituloEspecieDoc: TfrxMemoView
+          AllowVectorExport = True
           Left = 215.151515150000000000
           Top = 109.606299210000000000
           Width = 60.094488190000000000
@@ -2531,6 +2686,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 275.000000000000000000
           Top = 98.526592420000000000
           Width = 170.078740160000000000
@@ -2546,6 +2702,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object TituloValorDocumento: TfrxMemoView
+          AllowVectorExport = True
           Left = 275.000000000000000000
           Top = 109.606299210000000000
           Width = 169.870130310000000000
@@ -2565,6 +2722,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Top = 128.829622730000000000
           Width = 156.283703170000000000
           Height = 11.338590000000000000
@@ -2579,6 +2737,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 156.060606060000000000
           Top = 128.829622730000000000
           Width = 78.253400150000000000
@@ -2594,6 +2753,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 234.090909090000000000
           Top = 128.072046970000000000
           Width = 210.897637800000000000
@@ -2609,6 +2769,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 530.303030300000000000
           Top = 56.102350000000000000
           Width = 71.217609160000000000
@@ -2618,11 +2779,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '(  ) Ausente')
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 530.545454540000000000
           Top = 86.209973770000000000
           Width = 71.217609160000000000
@@ -2632,11 +2795,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '(  ) N'#227'o procurado')
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 530.303030300000000000
           Top = 115.193259100000000000
           Width = 71.217609160000000000
@@ -2646,11 +2811,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '(  ) Falecido')
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.090909090000000000
           Top = 56.102350000000000000
           Width = 71.217609160000000000
@@ -2660,11 +2827,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '(  ) N'#227'o existe No indicado')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.333333330000000000
           Top = 86.209973770000000000
           Width = 93.187306130000000000
@@ -2674,11 +2843,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '(  ) Endere'#231'o insuficiente')
           ParentFont = False
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.090909090000000000
           Top = 115.193259100000000000
           Width = 103.035790980000000000
@@ -2688,11 +2859,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '(  ) Outros (anotar no verso)')
           ParentFont = False
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 444.472440940000000000
           Top = 128.503937010000000000
           Width = 78.253400150000000000
@@ -2708,6 +2881,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Left = 522.727272730000000000
           Top = 128.503937010000000000
           Width = 195.711037710000000000
@@ -2723,6 +2897,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Top = 140.193259090000000000
           Width = 156.472440940000000000
           Height = 18.897650000000000000
@@ -2739,6 +2914,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 156.818181820000000000
           Top = 140.193259090000000000
           Width = 77.713049100000000000
@@ -2755,6 +2931,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo30: TfrxMemoView
+          AllowVectorExport = True
           Left = 234.090909090000000000
           Top = 140.193259090000000000
           Width = 210.897637800000000000
@@ -2771,6 +2948,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo31: TfrxMemoView
+          AllowVectorExport = True
           Left = 444.472440940000000000
           Top = 140.193259090000000000
           Width = 78.236220470000000000
@@ -2787,6 +2965,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 522.727272730000000000
           Top = 140.193259090000000000
           Width = 195.170686680000000000
@@ -2803,6 +2982,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Top = 159.132653030000000000
           Width = 600.980672870000000000
           Height = 11.338590000000000000
@@ -2817,6 +2997,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Left = 600.757575760000000000
           Top = 159.132653030000000000
           Width = 117.647339540000000000
@@ -2832,6 +3013,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo34: TfrxMemoView
+          AllowVectorExport = True
           Top = 170.496289390000000000
           Width = 601.169410640000000000
           Height = 18.897650000000000000
@@ -2848,6 +3030,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object TituloDataProcessamento: TfrxMemoView
+          AllowVectorExport = True
           Left = 601.757575760000000000
           Top = 170.496289390000000000
           Width = 117.165430000000000000
@@ -2869,6 +3052,7 @@ object DMBoleto: TDMBoleto
         end
         object Line1: TfrxLineView
           Align = baWidth
+          AllowVectorExport = True
           Top = 200.548546670000000000
           Width = 718.110700000000000000
           Color = clBlack
@@ -2876,6 +3060,7 @@ object DMBoleto: TDMBoleto
           Frame.Typ = [ftTop]
         end
         object Memo50: TfrxMemoView
+          AllowVectorExport = True
           Left = 547.800000000000000000
           Top = 359.223562120000000000
           Width = 194.953461950000000000
@@ -2891,6 +3076,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo51: TfrxMemoView
+          AllowVectorExport = True
           Left = 547.800000000000000000
           Top = 370.587198480000000000
           Width = 167.923005760000000000
@@ -2909,6 +3095,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo52: TfrxMemoView
+          AllowVectorExport = True
           Left = 547.800000000000000000
           Top = 389.526592420000000000
           Width = 195.711037710000000000
@@ -2924,6 +3111,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo53: TfrxMemoView
+          AllowVectorExport = True
           Left = 547.800000000000000000
           Top = 400.890228780000000000
           Width = 167.923005760000000000
@@ -2942,6 +3130,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo54: TfrxMemoView
+          AllowVectorExport = True
           Left = 547.800000000000000000
           Top = 419.829622730000000000
           Width = 195.711037710000000000
@@ -2957,6 +3146,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo55: TfrxMemoView
+          AllowVectorExport = True
           Left = 547.800000000000000000
           Top = 431.193259090000000000
           Width = 167.923005760000000000
@@ -2976,12 +3166,14 @@ object DMBoleto: TDMBoleto
         end
         object Line2: TfrxLineView
           Align = baWidth
+          AllowVectorExport = True
           Top = 450.573593030000000000
           Width = 718.110700000000000000
           Color = clBlack
           Frame.Typ = [ftTop]
         end
         object Memo56: TfrxMemoView
+          AllowVectorExport = True
           Left = 275.000000000000000000
           Top = 602.875683550000000000
           Width = 442.895795450000000000
@@ -2999,6 +3191,7 @@ object DMBoleto: TDMBoleto
         end
         object Line3: TfrxLineView
           Align = baWidth
+          AllowVectorExport = True
           Top = 593.284168180000000000
           Width = 718.110700000000000000
           Color = clBlack
@@ -3006,6 +3199,7 @@ object DMBoleto: TDMBoleto
           Frame.Typ = [ftTop]
         end
         object Memo57: TfrxMemoView
+          AllowVectorExport = True
           Left = 180.417440000000000000
           Top = 602.875683540000000000
           Width = 94.488250000000000000
@@ -3025,6 +3219,7 @@ object DMBoleto: TDMBoleto
         end
         object Logo_3: TfrxPictureView
           Align = baLeft
+          AllowVectorExport = True
           Top = 602.728200300000000000
           Width = 180.060606060000000000
           Height = 37.000000000000000000
@@ -3034,6 +3229,7 @@ object DMBoleto: TDMBoleto
           TransparentColor = clWhite
         end
         object Memo59: TfrxMemoView
+          AllowVectorExport = True
           Top = 639.747062420000000000
           Width = 535.829157720000000000
           Height = 11.338590000000000000
@@ -3048,6 +3244,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo60: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.606060610000000000
           Top = 639.747062420000000000
           Width = 195.711037710000000000
@@ -3057,11 +3254,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             ' Vencimento')
           ParentFont = False
         end
         object Memo61: TfrxMemoView
+          AllowVectorExport = True
           Top = 651.110698780000000000
           Width = 535.937007870000000000
           Height = 18.897650000000000000
@@ -3078,6 +3277,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo62: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.606060610000000000
           Top = 651.110698780000000000
           Width = 167.923005760000000000
@@ -3097,6 +3297,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo65: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.606060610000000000
           Top = 670.050092720000000000
           Width = 195.711037710000000000
@@ -3106,11 +3307,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             ' Ag'#234'ncia / C'#243'digo Benefici'#225'rio')
           ParentFont = False
         end
         object CedenteAgencia3: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.606060610000000000
           Top = 681.413729080000000000
           Width = 167.923005760000000000
@@ -3138,6 +3341,7 @@ object DMBoleto: TDMBoleto
             end>
         end
         object Memo96: TfrxMemoView
+          AllowVectorExport = True
           Top = 360.981137880000000000
           Width = 534.556191840000000000
           Height = 11.338590000000000000
@@ -3146,6 +3350,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -7
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               'Instru'#231#245'es de responsabilidade do BENEFICI'#193'RIO. Qualquer d'#250'vida ' +
@@ -3153,6 +3358,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object TituloInstrucao1: TfrxMemoView
+          AllowVectorExport = True
           Top = 372.344774250000000000
           Width = 533.963513330000000000
           Height = 75.848484840000000000
@@ -3162,11 +3368,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Titulo."Mensagem"]')
           ParentFont = False
         end
         object Memo97: TfrxMemoView
+          AllowVectorExport = True
           Top = 450.890228790000000000
           Width = 94.488250000000000000
           Height = 18.897650000000000000
@@ -3175,11 +3383,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Pagador:')
           ParentFont = False
         end
         object TituloSacado_NomeSacado1: TfrxMemoView
+          AllowVectorExport = True
           Left = 95.454545450000000000
           Top = 450.890228790000000000
           Width = 400.630180000000000000
@@ -3191,11 +3401,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Titulo."Sacado_NomeSacado"]')
           ParentFont = False
         end
         object TituloSacado_Logradouro: TfrxMemoView
+          AllowVectorExport = True
           Left = 95.454545450000000000
           Top = 469.829622720000000000
           Width = 400.630180000000000000
@@ -3206,6 +3418,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[Titulo."Sacado_Logradouro"], [Titulo."Sacado_Numero"] - [Titulo' +
@@ -3214,6 +3427,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object TituloSacado_Bairro: TfrxMemoView
+          AllowVectorExport = True
           Left = 95.454545460000000000
           Top = 488.769016670000000000
           Width = 400.630180000000000000
@@ -3225,18 +3439,21 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Titulo."Sacado_Bairro"]')
           ParentFont = False
         end
         object Line6: TfrxLineView
           Align = baWidth
+          AllowVectorExport = True
           Top = 538.496289390000000000
           Width = 718.110700000000000000
           Color = clBlack
           Frame.Typ = [ftTop]
         end
         object Memo100: TfrxMemoView
+          AllowVectorExport = True
           Top = 526.617501510000000000
           Width = 132.283464570000000000
           Height = 11.338590000000000000
@@ -3245,11 +3462,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             ' Sacador/Avalista:')
           ParentFont = False
         end
         object Memo101: TfrxMemoView
+          AllowVectorExport = True
           Top = 539.526592420000100000
           Width = 146.677403960000000000
           Height = 11.338590000000000000
@@ -3258,11 +3477,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             ' Recebemos atrav'#233's do cheque n'#250'mero')
           ParentFont = False
         end
         object Memo102: TfrxMemoView
+          AllowVectorExport = True
           Left = 222.727272730000000000
           Top = 539.526592420000100000
           Width = 272.434979720000000000
@@ -3272,11 +3493,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'do banco')
           ParentFont = False
         end
         object Memo103: TfrxMemoView
+          AllowVectorExport = True
           Left = 495.454545450000000000
           Top = 539.526592420000100000
           Width = 204.403439720000000000
@@ -3286,11 +3509,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Autentica'#231#227'o Mec'#226'nica')
           ParentFont = False
         end
         object Memo104: TfrxMemoView
+          AllowVectorExport = True
           Top = 551.647804540000100000
           Width = 495.162252440000000000
           Height = 11.338590000000000000
@@ -3299,11 +3524,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             ' Esta quita'#231#227'o s'#243' ter'#225' validade ap'#243's o pagamento do cheque pelo')
           ParentFont = False
         end
         object Memo105: TfrxMemoView
+          AllowVectorExport = True
           Top = 563.769016660000100000
           Width = 495.162252440000000000
           Height = 11.338590000000000000
@@ -3312,11 +3539,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             ' banco sacado.')
           ParentFont = False
         end
         object Memo67: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.606060610000000000
           Top = 700.041743940000000000
           Width = 195.711037710000000000
@@ -3332,6 +3561,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo68: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.606060610000000000
           Top = 710.647804540000000000
           Width = 167.923005760000000000
@@ -3342,6 +3572,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[Titulo."NossoNum"]')
@@ -3349,6 +3580,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo69: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.606060610000000000
           Top = 730.344774240000000000
           Width = 195.711037710000000000
@@ -3364,6 +3596,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo70: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.606060610000000000
           Top = 740.950834840000000000
           Width = 167.923005760000000000
@@ -3376,6 +3609,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[Titulo."ValorDocumento"]')
@@ -3383,6 +3617,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo71: TfrxMemoView
+          AllowVectorExport = True
           Left = 536.363636370000000000
           Top = 759.890228780000000000
           Width = 194.953461950000000000
@@ -3398,6 +3633,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo72: TfrxMemoView
+          AllowVectorExport = True
           Left = 536.363636370000000000
           Top = 771.253865140000000000
           Width = 167.923005760000000000
@@ -3416,6 +3652,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo73: TfrxMemoView
+          AllowVectorExport = True
           Left = 536.363636370000000000
           Top = 790.193259080000000000
           Width = 195.711037710000000000
@@ -3431,6 +3668,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo74: TfrxMemoView
+          AllowVectorExport = True
           Left = 536.363636370000000000
           Top = 801.556895440000000000
           Width = 167.923005760000000000
@@ -3449,6 +3687,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo75: TfrxMemoView
+          AllowVectorExport = True
           Left = 536.363636370000000000
           Top = 820.496289390000000000
           Width = 195.711037710000000000
@@ -3464,6 +3703,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo76: TfrxMemoView
+          AllowVectorExport = True
           Left = 536.363636370000000000
           Top = 831.859925750000000000
           Width = 167.923005760000000000
@@ -3483,12 +3723,14 @@ object DMBoleto: TDMBoleto
         end
         object Line4: TfrxLineView
           Align = baWidth
+          AllowVectorExport = True
           Top = 850.799319690000000000
           Width = 718.110700000000000000
           Color = clBlack
           Frame.Typ = [ftTop]
         end
         object Memo106: TfrxMemoView
+          AllowVectorExport = True
           Top = 700.041743930000000000
           Width = 132.283464570000000000
           Height = 11.338590000000000000
@@ -3503,6 +3745,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo107: TfrxMemoView
+          AllowVectorExport = True
           Top = 711.162956050000000000
           Width = 132.283464570000000000
           Height = 18.897650000000000000
@@ -3522,6 +3765,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo108: TfrxMemoView
+          AllowVectorExport = True
           Left = 132.909090910000000000
           Top = 700.041743930000000000
           Width = 132.283464570000000000
@@ -3537,6 +3781,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo109: TfrxMemoView
+          AllowVectorExport = True
           Left = 132.909090910000000000
           Top = 711.162956050000000000
           Width = 132.283464570000000000
@@ -3555,6 +3800,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo110: TfrxMemoView
+          AllowVectorExport = True
           Left = 265.121212120000000000
           Top = 700.041743930000000000
           Width = 66.141732280000000000
@@ -3570,6 +3816,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo111: TfrxMemoView
+          AllowVectorExport = True
           Left = 265.121212120000000000
           Top = 711.121450720000000000
           Width = 66.141732280000000000
@@ -3588,6 +3835,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo112: TfrxMemoView
+          AllowVectorExport = True
           Left = 331.030303030000000000
           Top = 700.041743930000000000
           Width = 66.141732280000000000
@@ -3603,6 +3851,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo113: TfrxMemoView
+          AllowVectorExport = True
           Left = 331.030303030000000000
           Top = 711.121450720000000000
           Width = 66.141732280000000000
@@ -3621,6 +3870,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo114: TfrxMemoView
+          AllowVectorExport = True
           Left = 396.969696960000000000
           Top = 700.041743930000000000
           Width = 138.859460760000000000
@@ -3636,6 +3886,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo115: TfrxMemoView
+          AllowVectorExport = True
           Left = 396.969696960000000000
           Top = 711.162956050000000000
           Width = 138.858983540000000000
@@ -3656,6 +3907,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo116: TfrxMemoView
+          AllowVectorExport = True
           Top = 730.344774240000000000
           Width = 132.283464570000000000
           Height = 11.338590000000000000
@@ -3670,6 +3922,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo117: TfrxMemoView
+          AllowVectorExport = True
           Top = 741.465986360000000000
           Width = 132.283464570000000000
           Height = 18.897650000000000000
@@ -3685,6 +3938,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo118: TfrxMemoView
+          AllowVectorExport = True
           Left = 132.575757580000000000
           Top = 730.344774240000000000
           Width = 66.141732280000000000
@@ -3700,6 +3954,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo119: TfrxMemoView
+          AllowVectorExport = True
           Left = 132.575757580000000000
           Top = 741.424481030000000000
           Width = 66.141732280000000000
@@ -3720,6 +3975,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo120: TfrxMemoView
+          AllowVectorExport = True
           Left = 198.636363640000000000
           Top = 730.344774240000000000
           Width = 66.141732280000000000
@@ -3735,6 +3991,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo121: TfrxMemoView
+          AllowVectorExport = True
           Left = 197.878787880000000000
           Top = 741.424481030000000000
           Width = 66.141732280000000000
@@ -3753,6 +4010,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo122: TfrxMemoView
+          AllowVectorExport = True
           Left = 265.151515150000000000
           Top = 730.344774240000000000
           Width = 132.283464570000000000
@@ -3768,6 +4026,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo123: TfrxMemoView
+          AllowVectorExport = True
           Left = 265.151515150000000000
           Top = 741.465986360000000000
           Width = 132.283464570000000000
@@ -3784,6 +4043,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo124: TfrxMemoView
+          AllowVectorExport = True
           Left = 396.969696970000000000
           Top = 730.344774240000000000
           Width = 138.859460760000000000
@@ -3799,6 +4059,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo125: TfrxMemoView
+          AllowVectorExport = True
           Left = 396.969696970000000000
           Top = 741.465986360000000000
           Width = 138.858983540000000000
@@ -3817,6 +4078,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo126: TfrxMemoView
+          AllowVectorExport = True
           Top = 760.647804540000000000
           Width = 534.556191840000000000
           Height = 11.338590000000000000
@@ -3825,6 +4087,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -7
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               'Instru'#231#245'es de responsabilidade do BENEFICI'#193'RIO. Qualquer d'#250'vida ' +
@@ -3832,6 +4095,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo127: TfrxMemoView
+          AllowVectorExport = True
           Top = 772.011440910000000000
           Width = 534.721089090000000000
           Height = 74.870439090000000000
@@ -3841,11 +4105,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Titulo."Mensagem"]')
           ParentFont = False
         end
         object Memo128: TfrxMemoView
+          AllowVectorExport = True
           Top = 851.556895450000000000
           Width = 46.488250000000000000
           Height = 18.897650000000000000
@@ -3854,11 +4120,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Pagador:')
           ParentFont = False
         end
         object Memo129: TfrxMemoView
+          AllowVectorExport = True
           Left = 47.454545450000000000
           Top = 851.556895450000000000
           Width = 400.630180000000000000
@@ -3870,11 +4138,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Titulo."Sacado_NomeSacado"]')
           ParentFont = False
         end
         object Memo132: TfrxMemoView
+          AllowVectorExport = True
           Left = 47.454545450000000000
           Top = 870.496289380000000000
           Width = 400.630180000000000000
@@ -3885,6 +4155,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[Titulo."Sacado_Logradouro"], [Titulo."Sacado_Numero"] - [Titulo' +
@@ -3893,6 +4164,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo134: TfrxMemoView
+          AllowVectorExport = True
           Left = 47.454545460000000000
           Top = 889.435683330000000000
           Width = 400.630180000000000000
@@ -3904,11 +4176,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Titulo."Sacado_Bairro"]')
           ParentFont = False
         end
         object Memo135: TfrxMemoView
+          AllowVectorExport = True
           Left = 47.454545450000000000
           Top = 908.375077260000000000
           Width = 456.630180000000000000
@@ -3919,6 +4193,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[Titulo."Sacado_CEP"] - [Titulo."Sacado_Cidade"] / [Titulo."Saca' +
@@ -3927,6 +4202,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo137: TfrxMemoView
+          AllowVectorExport = True
           Top = 927.284168170000000000
           Width = 132.283464570000000000
           Height = 11.338590000000000000
@@ -3935,26 +4211,31 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             ' Sacador/Avalista:')
           ParentFont = False
         end
         object Line5: TfrxLineView
           Align = baWidth
+          AllowVectorExport = True
           Top = 939.435683330000000000
           Width = 718.110700000000000000
           Color = clBlack
           Frame.Typ = [ftTop]
         end
         object BarCode1: TfrxBarCodeView
+          AllowVectorExport = True
           Left = 5.303030310000000000
           Top = 941.708410610000000000
           Width = 409.200000000000000000
           Height = 48.000000000000000000
           BarType = bcCode_2_5_interleaved
           Expression = '<Titulo."CodBarras">'
+          Frame.Typ = []
           Rotation = 0
           ShowText = False
+          TestLine = False
           Text = '75691028460042664431623456720012150740000010000'
           WideBarRatio = 1.000000000000000000
           Zoom = 1.240000000000000000
@@ -3963,9 +4244,11 @@ object DMBoleto: TDMBoleto
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          ColorBar = clBlack
         end
         object Line7: TfrxLineView
           Align = baWidth
+          AllowVectorExport = True
           Top = 996.283464566928900000
           Width = 718.110700000000000000
           Color = clBlack
@@ -3973,6 +4256,7 @@ object DMBoleto: TDMBoleto
           Frame.Typ = [ftTop]
         end
         object Memo45: TfrxMemoView
+          AllowVectorExport = True
           Left = 536.121212120000000000
           Top = 925.375077260000000000
           Width = 72.283464570000000000
@@ -3982,12 +4266,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'C'#243'digo de Baixa')
           ParentFont = False
         end
         object Memo138: TfrxMemoView
+          AllowVectorExport = True
           Left = 463.454545450000000000
           Top = 939.193259090000000000
           Width = 92.403439720000000000
@@ -3997,11 +4283,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Autentica'#231#227'o Mec'#226'nica /')
           ParentFont = False
         end
         object Memo66: TfrxMemoView
+          AllowVectorExport = True
           Left = 556.000000000000000000
           Top = 939.000000000000000000
           Width = 112.403439720000000000
@@ -4011,11 +4299,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'FICHA DE COMPENSA'#199#195'O')
           ParentFont = False
         end
         object Memo140: TfrxMemoView
+          AllowVectorExport = True
           Top = 871.000000000000000000
           Width = 46.488250000000000000
           Height = 11.338590000000000000
@@ -4024,11 +4314,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Endere'#231'o:')
           ParentFont = False
         end
         object Memo141: TfrxMemoView
+          AllowVectorExport = True
           Left = 341.000000000000000000
           Top = 926.000000000000000000
           Width = 54.488250000000000000
@@ -4038,11 +4330,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'CPF / CNPJ:')
           ParentFont = False
         end
         object Memo130: TfrxMemoView
+          AllowVectorExport = True
           Left = 464.000000000000000000
           Top = 852.060606070000000000
           Width = 54.488250000000000000
@@ -4052,11 +4346,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'CPF / CNPJ:')
           ParentFont = False
         end
         object Memo131: TfrxMemoView
+          AllowVectorExport = True
           Left = 520.000000000000000000
           Top = 852.000000000000000000
           Width = 154.416203030000000000
@@ -4068,12 +4364,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Titulo."Sacado_CNPJCPF"]')
           ParentFont = False
           WordWrap = False
         end
         object Memo98: TfrxMemoView
+          AllowVectorExport = True
           Left = 536.121212120000000000
           Top = 524.375077260000000000
           Width = 72.283464570000000000
@@ -4083,12 +4381,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'C'#243'digo de Baixa')
           ParentFont = False
         end
         object Memo99: TfrxMemoView
+          AllowVectorExport = True
           Top = 470.000000000000000000
           Width = 46.488250000000000000
           Height = 11.338590000000000000
@@ -4097,11 +4397,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Endere'#231'o:')
           ParentFont = False
         end
         object Memo136: TfrxMemoView
+          AllowVectorExport = True
           Left = 341.000000000000000000
           Top = 525.000000000000000000
           Width = 54.488250000000000000
@@ -4111,11 +4413,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'CPF / CNPJ:')
           ParentFont = False
         end
         object Memo142: TfrxMemoView
+          AllowVectorExport = True
           Left = 464.000000000000000000
           Top = 451.060606070000000000
           Width = 54.488250000000000000
@@ -4125,11 +4429,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -8
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'CPF / CNPJ:')
           ParentFont = False
         end
         object Memo143: TfrxMemoView
+          AllowVectorExport = True
           Left = 520.000000000000000000
           Top = 451.000000000000000000
           Width = 154.416203030000000000
@@ -4141,12 +4447,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Titulo."Sacado_CNPJCPF"]')
           ParentFont = False
           WordWrap = False
         end
         object Memo144: TfrxMemoView
+          AllowVectorExport = True
           Left = 95.450000000000000000
           Top = 507.000000000000000000
           Width = 456.630180000000000000
@@ -4157,6 +4465,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[Titulo."Sacado_CEP"] - [Titulo."Sacado_Cidade"] / [Titulo."Saca' +
@@ -4165,6 +4474,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo63: TfrxMemoView
+          AllowVectorExport = True
           Top = 670.000000000000000000
           Width = 418.000000000000000000
           Height = 30.000000000000000000
@@ -4179,6 +4489,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo64: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 681.098268480000000000
           Width = 410.000000000000000000
@@ -4190,11 +4501,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Cedente."Nome"]')
           ParentFont = False
         end
         object Memo133: TfrxMemoView
+          AllowVectorExport = True
           Left = 418.000000000000000000
           Top = 670.000000000000000000
           Width = 118.000000000000000000
@@ -4210,6 +4523,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo139: TfrxMemoView
+          AllowVectorExport = True
           Left = 420.000000000000000000
           Top = 681.100000000000000000
           Width = 110.000000000000000000
@@ -4220,11 +4534,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Cedente."CNPJCPF"]')
           ParentFont = False
         end
         object Memo35: TfrxMemoView
+          AllowVectorExport = True
           Left = 414.969696960000000000
           Top = 331.530000000000000000
           Width = 133.000000000000000000
@@ -4240,6 +4556,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo36: TfrxMemoView
+          AllowVectorExport = True
           Left = 548.000000000000000000
           Top = 247.300000000000000000
           Width = 169.700000000000000000
@@ -4255,6 +4572,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object TituloVencimento2: TfrxMemoView
+          AllowVectorExport = True
           Left = 550.000000000000000000
           Top = 258.400000000000000000
           Width = 165.700000000000000000
@@ -4267,6 +4585,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[Titulo."Vencimento"]')
@@ -4275,6 +4594,7 @@ object DMBoleto: TDMBoleto
           VAlign = vaCenter
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 180.417440000000000000
           Top = 210.000000000000000000
           Width = 94.488250000000000000
@@ -4294,15 +4614,18 @@ object DMBoleto: TDMBoleto
         end
         object Logo_2: TfrxPictureView
           Align = baLeft
+          AllowVectorExport = True
           Top = 210.102350000000000000
           Width = 180.060606060000000000
           Height = 37.000000000000000000
+          Frame.Typ = []
           HightQuality = False
           Transparent = False
           TransparentColor = clWhite
         end
         object Memo39: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 483.779840000000000000
           Top = 227.140074240000000000
           Width = 234.330860000000000000
@@ -4313,12 +4636,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Recibo do Pagador')
           ParentFont = False
         end
         object Memo40: TfrxMemoView
+          AllowVectorExport = True
           Top = 247.300000000000000000
           Width = 290.000000000000000000
           Height = 28.000000000000000000
@@ -4333,6 +4658,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object CedenteNome2: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 258.398268480000000000
           Width = 286.000000000000000000
@@ -4344,11 +4670,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Cedente."Nome"]')
           ParentFont = False
         end
         object Memo42: TfrxMemoView
+          AllowVectorExport = True
           Left = 548.000000000000000000
           Top = 303.530000000000000000
           Width = 169.700000000000000000
@@ -4364,6 +4692,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo43: TfrxMemoView
+          AllowVectorExport = True
           Top = 275.500000000000000000
           Width = 717.500000000000000000
           Height = 28.000000000000000000
@@ -4378,6 +4707,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo44: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 286.587198490000000000
           Width = 714.000000000000000000
@@ -4388,6 +4718,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[Cedente."Logradouro"], [Cedente."NumeroRes"] [Cedente."Compleme' +
@@ -4398,6 +4729,7 @@ object DMBoleto: TDMBoleto
           VAlign = vaCenter
         end
         object CedenteAgencia2: TfrxMemoView
+          AllowVectorExport = True
           Left = 550.000000000000000000
           Top = 314.790000000000000000
           Width = 166.000000000000000000
@@ -4408,6 +4740,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '')
@@ -4422,6 +4755,7 @@ object DMBoleto: TDMBoleto
             end>
         end
         object Memo47: TfrxMemoView
+          AllowVectorExport = True
           Left = 290.000000000000000000
           Top = 303.526592420000000000
           Width = 125.000000000000000000
@@ -4437,6 +4771,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo48: TfrxMemoView
+          AllowVectorExport = True
           Left = 230.000000000000000000
           Top = 303.526592420000000000
           Width = 60.071581970000000000
@@ -4452,6 +4787,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo49: TfrxMemoView
+          AllowVectorExport = True
           Left = 232.000000000000000000
           Top = 314.790000000000000000
           Width = 56.094488190000000000
@@ -4462,6 +4798,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[Titulo."EspecieMod"]')
@@ -4469,6 +4806,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo58: TfrxMemoView
+          AllowVectorExport = True
           Left = 548.000000000000000000
           Top = 331.530000000000000000
           Width = 169.700000000000000000
@@ -4484,6 +4822,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo77: TfrxMemoView
+          AllowVectorExport = True
           Left = 550.000000000000000000
           Top = 342.000000000000000000
           Width = 165.870130310000000000
@@ -4497,12 +4836,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[Titulo."ValorDocumento"]')
           ParentFont = False
         end
         object Memo78: TfrxMemoView
+          AllowVectorExport = True
           Top = 303.500000000000000000
           Width = 169.870000000000000000
           Height = 28.000000000000000000
@@ -4517,6 +4858,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo79: TfrxMemoView
+          AllowVectorExport = True
           Left = 415.000000010000000000
           Top = 303.530000000000000000
           Width = 133.000000000000000000
@@ -4532,6 +4874,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo80: TfrxMemoView
+          AllowVectorExport = True
           Left = 290.000000000000000000
           Top = 247.300000000000000000
           Width = 110.000000000000000000
@@ -4547,6 +4890,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object CNPJ: TfrxMemoView
+          AllowVectorExport = True
           Left = 293.000000000000000000
           Top = 258.400000000000000000
           Width = 102.000000000000000000
@@ -4557,11 +4901,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Cedente."CNPJCPF"]')
           ParentFont = False
         end
         object Memo82: TfrxMemoView
+          AllowVectorExport = True
           Left = 400.000000000000000000
           Top = 247.300000000000000000
           Width = 148.000000000000000000
@@ -4577,6 +4923,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo83: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.147936050000000000
           Top = 314.791922900000000000
           Width = 165.702457650000000000
@@ -4587,12 +4934,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[Titulo."NossoNum"]')
           ParentFont = False
         end
         object Memo84: TfrxMemoView
+          AllowVectorExport = True
           Left = 170.000000000000000000
           Top = 303.500000000000000000
           Width = 60.071581970000000000
@@ -4608,6 +4957,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo85: TfrxMemoView
+          AllowVectorExport = True
           Left = 172.000000000000000000
           Top = 314.790000000000000000
           Width = 56.094488190000000000
@@ -4618,6 +4968,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             
@@ -4627,6 +4978,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo86: TfrxMemoView
+          AllowVectorExport = True
           Top = 331.530000000000000000
           Width = 132.283464570000000000
           Height = 28.000000000000000000
@@ -4641,6 +4993,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo87: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 342.000000000000000000
           Width = 124.283464570000000000
@@ -4653,6 +5006,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[Titulo."DataDocumento"]')
@@ -4660,6 +5014,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo88: TfrxMemoView
+          AllowVectorExport = True
           Left = 132.500000000000000000
           Top = 331.530000000000000000
           Width = 157.500000000000000000
@@ -4675,6 +5030,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo89: TfrxMemoView
+          AllowVectorExport = True
           Left = 134.909090910000000000
           Top = 342.000000000000000000
           Width = 140.283464570000000000
@@ -4686,6 +5042,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[Titulo."NumeroDocumento"]')
@@ -4693,6 +5050,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo90: TfrxMemoView
+          AllowVectorExport = True
           Left = 290.000000000000000000
           Top = 331.530000000000000000
           Width = 78.141732280000000000
@@ -4708,6 +5066,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo91: TfrxMemoView
+          AllowVectorExport = True
           Left = 294.121212120000000000
           Top = 342.000000000000000000
           Width = 70.141732280000000000
@@ -4718,6 +5077,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[Titulo."EspecieDoc"]')
@@ -4725,6 +5085,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo92: TfrxMemoView
+          AllowVectorExport = True
           Left = 368.030303030000000000
           Top = 331.530000000000000000
           Width = 46.900000000000000000
@@ -4740,6 +5101,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo93: TfrxMemoView
+          AllowVectorExport = True
           Left = 372.030303030000000000
           Top = 342.000000000000000000
           Width = 38.141732280000000000
@@ -4750,6 +5112,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[IIF(<Titulo."Aceite"> = 0, '#39'Sim'#39', '#39'N'#227'o'#39')]')
@@ -4757,6 +5120,7 @@ object DMBoleto: TDMBoleto
           WordWrap = False
         end
         object Memo94: TfrxMemoView
+          AllowVectorExport = True
           Left = 416.969696960000000000
           Top = 342.000000000000000000
           Width = 118.858983540000000000
@@ -4769,6 +5133,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[Titulo."DataProcessamento"]')
@@ -5290,11 +5655,12 @@ object DMBoleto: TDMBoleto
       'RET_DT_BAIXA=RET_DT_BAIXA')
     DataSet = fdmtbRETORNO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 442
     Top = 22
   end
   object frxrprtRETORNO_BOLETO: TfrxReport
-    Version = '5.3.16'
+    Version = '2022.1.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -5357,6 +5723,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -5366,6 +5733,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -5375,6 +5743,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -5384,6 +5753,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -5392,6 +5762,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -5400,6 +5771,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -5419,25 +5791,36 @@ object DMBoleto: TDMBoleto
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 17.007874015748030000
         Top = 302.362400000000000000
         Width = 755.906000000000000000
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.000000000000000000
           Width = 653.858690000000000000
           Height = 15.118110240000000000
           AutoWidth = True
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 1.000000000000000000
           Width = 75.590600000000000000
           Height = 15.118110240000000000
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -5445,6 +5828,11 @@ object DMBoleto: TDMBoleto
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897650000000000000
         Top = 181.417440000000000000
         Width = 755.906000000000000000
@@ -5454,6 +5842,7 @@ object DMBoleto: TDMBoleto
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897650000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5465,6 +5854,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object frxDBDatasetRETORNO_BOLETORET_STATUS: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 2.000000000000000000
           Width = 37.795300000000000000
@@ -5477,12 +5867,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."RET_STATUS"]')
           ParentFont = False
         end
         object frxDBDatasetRETORNO_BOLETORET_ID: TfrxMemoView
+          AllowVectorExport = True
           Left = 40.795300000000000000
           Top = 2.000000000000000000
           Width = 71.811070000000000000
@@ -5495,12 +5887,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."RET_ID"]')
           ParentFont = False
         end
         object frxDBDatasetRETORNO_BOLETORET_DT_PROCESSAMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 114.944960000000000000
           Top = 2.000000000000000000
           Width = 79.370130000000000000
@@ -5513,12 +5907,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."RET_DT_PROCESSAMENTO"]')
           ParentFont = False
         end
         object frxDBDatasetRETORNO_BOLETORET_VALOR_DOCUMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 195.874150000000000000
           Top = 2.000000000000000000
           Width = 75.590600000000000000
@@ -5533,12 +5929,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."RET_VALOR_DOCUMENTO"]')
           ParentFont = False
         end
         object frxDBDatasetRETORNO_BOLETORET_VALOR_RECEBIDO: TfrxMemoView
+          AllowVectorExport = True
           Left = 272.614410000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -5553,12 +5951,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."RET_VALOR_RECEBIDO"]')
           ParentFont = False
         end
         object frxDBDatasetRETORNO_BOLETORET_SITUACAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 349.764070000000000000
           Top = 2.000000000000000000
           Width = 404.409710000000000000
@@ -5566,16 +5966,23 @@ object DMBoleto: TDMBoleto
           DataField = 'RET_SITUACAO'
           DataSet = frxdbdtstRETORNO_BOLETO
           DataSetName = 'frxDBDatasetRETORNO_BOLETO'
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."RET_SITUACAO"]')
         end
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 102.803149606299200000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.826840000000000000
           Width = 755.906000000000000000
           Height = 18.897650000000000000
@@ -5588,6 +5995,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 394.629723540000000000
           Top = 37.015745590000000000
           Width = 359.055350000000000000
@@ -5597,11 +6005,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa1]')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 394.629723540000000000
           Top = 65.031540000000010000
           Width = 359.055350000000000000
@@ -5611,11 +6021,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa2]')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 3.779530000000001000
           Width = 389.291590000000000000
@@ -5625,11 +6037,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 38.015770000000010000
           Width = 389.291590000000000000
@@ -5639,12 +6053,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 65.031540000000010000
           Width = 60.472480000000000000
@@ -5655,12 +6071,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 153.519790000000000000
           Top = 65.031540000000010000
           Width = 37.795300000000000000
@@ -5671,12 +6089,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 66.590600000000000000
           Top = 65.031540000000010000
           Width = 79.370130000000000000
@@ -5687,12 +6107,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 394.630167800000000000
           Top = 7.779530000000001000
           Width = 359.055118110000000000
@@ -5702,11 +6124,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vNomeEmpresa]')
           ParentFont = False
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 65.031540000000010000
           Width = 94.488250000000000000
@@ -5717,12 +6141,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 85.929190000000000000
           Width = 37.795300000000000000
@@ -5734,12 +6160,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Status')
           ParentFont = False
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Left = 40.795300000000000000
           Top = 85.929190000000000000
           Width = 71.811070000000000000
@@ -5751,12 +6179,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Id. Rcbto')
           ParentFont = False
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 114.944960000000000000
           Top = 85.929190000000000000
           Width = 79.370130000000000000
@@ -5768,12 +6198,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Dt. Arquivo')
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 195.874150000000000000
           Top = 85.929190000000000000
           Width = 75.590600000000000000
@@ -5785,12 +6217,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Dcto')
           ParentFont = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 272.614410000000000000
           Top = 85.929190000000000000
           Width = 75.590551180000000000
@@ -5802,12 +6236,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Rcbto')
           ParentFont = False
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Left = 349.764070000000000000
           Top = 85.929190000000000000
           Width = 404.409710000000000000
@@ -5819,6 +6255,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Situa'#231#227'o')
           ParentFont = False
@@ -5826,11 +6263,17 @@ object DMBoleto: TDMBoleto
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897650000000000000
         Top = 260.787570000000000000
         Width = 755.906000000000000000
         object Memo22: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897650000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5842,6 +6285,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 59.559060000000000000
           Top = 1.779530000000022000
           Width = 37.795300000000000000
@@ -5853,12 +6297,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[COUNT(MasterData1)]')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 195.874150000000000000
           Top = 1.779530000000022000
           Width = 75.590600000000000000
@@ -5872,6 +6318,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -5880,6 +6327,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 272.614410000000000000
           Top = 1.779530000000022000
           Width = 75.590551180000000000
@@ -5893,6 +6341,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -5901,6 +6350,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.559060000000000000
           Top = 1.779530000000022000
           Width = 56.692950000000000000
@@ -5912,12 +6362,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Qtde Reg.:')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Left = 138.063080000000000000
           Top = 2.000000000000000000
           Width = 56.692950000000000000
@@ -5929,6 +6381,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Totais:')
@@ -6308,11 +6761,12 @@ object DMBoleto: TDMBoleto
       'BOLR_NOME_ARQ_RET_REDUZIDO=BOLR_NOME_ARQ_RET_REDUZIDO')
     DataSet = fdqryRETORNO_BOLETOS_LIDOS
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 442
     Top = 167
   end
   object frxrprtRETORNO_BOLETOS_LIDOS: TfrxReport
-    Version = '5.3.16'
+    Version = '2022.1.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -6444,6 +6898,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -6453,6 +6908,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -6462,6 +6918,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -6471,6 +6928,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -6479,6 +6937,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -6487,6 +6946,7 @@ object DMBoleto: TDMBoleto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -6507,25 +6967,36 @@ object DMBoleto: TDMBoleto
       RightMargin = 10.000000000000000000
       TopMargin = 5.000000000000000000
       BottomMargin = 5.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 17.007874020000000000
         Top = 491.338900000000000000
         Width = 1046.929810000000000000
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.000000000000000000
           Width = 970.858690000000000000
           Height = 15.118110240000000000
           AutoWidth = True
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 971.339210000000000000
           Top = 1.000000000000000000
           Width = 75.590600000000000000
           Height = 15.118110240000000000
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -6533,6 +7004,11 @@ object DMBoleto: TDMBoleto
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.031496062992100000
         Top = 275.905690000000000000
         Width = 1046.929810000000000000
@@ -6541,6 +7017,7 @@ object DMBoleto: TDMBoleto
         DataSetName = 'frxDBDatasetRETORNO_BOLETO'
         RowCount = 0
         object mmoLinha: TfrxMemoView
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 20.031496060000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6548,9 +7025,11 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object mmStatus: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 2.000000000000000000
           Width = 30.236240000000000000
@@ -6563,6 +7042,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_STATUS_BOLETO"]')
@@ -6570,6 +7050,7 @@ object DMBoleto: TDMBoleto
         end
         object mmIdRcbto: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 31.795300000000000000
           Top = 2.000000000000000000
           Width = 60.472480000000000000
@@ -6581,6 +7062,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_ID_RECEBIMENTO"]')
@@ -6588,6 +7070,7 @@ object DMBoleto: TDMBoleto
         end
         object mmDtArquivo: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 162.189032520000000000
           Top = 2.000000000000000000
           Width = 64.252010000000000000
@@ -6599,6 +7082,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_DT_PROCESSAMENTO"]')
@@ -6606,6 +7090,7 @@ object DMBoleto: TDMBoleto
         end
         object mmVlrDcto: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 354.945062520000000000
           Top = 2.000000000000000000
           Width = 75.590600000000000000
@@ -6619,6 +7104,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_VALOR_DOCUMENTO"]')
@@ -6626,6 +7112,7 @@ object DMBoleto: TDMBoleto
         end
         object mmVlrRcbto: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 430.535662520000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -6639,6 +7126,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_VALOR_RECEBIDO"]')
@@ -6646,6 +7134,7 @@ object DMBoleto: TDMBoleto
         end
         object mmSituacao: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 882.189188740000000000
           Top = 2.000000000000000000
           Width = 164.228510000000000000
@@ -6657,12 +7146,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -7
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_SITUACAO"]')
           ParentFont = False
         end
         object frxDBDatasetRETORNO_BOLETOBOL_SACADO_NOME: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 672.425436060000000000
           Top = 2.000000000000000000
           Width = 209.763752680000000000
@@ -6670,11 +7161,13 @@ object DMBoleto: TDMBoleto
           DataField = 'BOL_SACADO_NOME'
           DataSet = frxdbdtstRETORNO_BOLETOS_LIDOS
           DataSetName = 'frxDBDatasetRETORNO_BOLETO'
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOL_SACADO_NOME"]')
         end
         object frxDBDatasetRETORNO_BOLETOREC_DOCUMENTO: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 92.267780000000000000
           Top = 2.000000000000000000
           Width = 69.921252520000000000
@@ -6686,6 +7179,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Highlight.ApplyFont = False
           Highlight.Font.Charset = DEFAULT_CHARSET
@@ -6696,12 +7190,14 @@ object DMBoleto: TDMBoleto
           Highlight.Condition = '<frxDBDatasetRETORNO_BOLETO."BOLR_NOME_ARQ_RET_REDUZIDO"> = '#39'DS'#39
           Highlight.FillType = ftBrush
           Highlight.Fill.BackColor = clYellow
+          Highlight.Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."REC_DOCUMENTO"]')
           ParentFont = False
         end
         object Memo27: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 630.850606060000000000
           Top = 2.000000000000000000
           Width = 41.574830000000000000
@@ -6713,6 +7209,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."REC_CLIENTE"]')
@@ -6720,6 +7217,7 @@ object DMBoleto: TDMBoleto
         end
         object mmoMoraJuros: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 506.126213700000000000
           Top = 2.000000000000000000
           Width = 60.472431180000000000
@@ -6733,6 +7231,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_VALOR_MORA_JUROS"]')
@@ -6740,6 +7239,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo31: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 566.598644880000000000
           Top = 2.000000000000000000
           Width = 64.251961180000000000
@@ -6753,6 +7253,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_VALOR_DESCONTO"]')
@@ -6760,6 +7261,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo44: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 290.693052520000000000
           Top = 2.000000000000000000
           Width = 64.252010000000000000
@@ -6771,6 +7273,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_DT_BAIXA"]')
@@ -6778,6 +7281,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo54: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 226.441042520000000000
           Top = 2.000000000000000000
           Width = 64.252010000000000000
@@ -6789,6 +7293,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRETORNO_BOLETO."BOLR_DT_VENCIMENTO"]')
@@ -6797,10 +7302,16 @@ object DMBoleto: TDMBoleto
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 104.314960630000000000
         Top = 18.897650000000000000
         Width = 1046.929810000000000000
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 83.826840000000000000
           Width = 1046.685530000000000000
@@ -6814,6 +7325,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 685.629723540000000000
           Top = 37.015745590000000000
           Width = 359.055350000000000000
@@ -6823,11 +7335,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa1]')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 685.629723540000000000
           Top = 65.031540000000010000
           Width = 359.055350000000000000
@@ -6837,11 +7351,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa2]')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 3.779530000000001000
           Width = 680.291590000000000000
@@ -6851,11 +7367,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 38.015770000000010000
           Width = 680.291590000000000000
@@ -6865,12 +7383,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 65.031540000000010000
           Width = 60.472480000000000000
@@ -6881,12 +7401,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 153.519790000000000000
           Top = 65.031540000000010000
           Width = 37.795300000000000000
@@ -6897,12 +7419,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 66.590600000000000000
           Top = 65.031540000000010000
           Width = 79.370130000000000000
@@ -6913,12 +7437,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 685.630167800000000000
           Top = 7.779530000000001000
           Width = 359.055118110000000000
@@ -6928,11 +7454,13 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vNomeEmpresa]')
           ParentFont = False
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 65.031540000000010000
           Width = 94.488250000000000000
@@ -6943,12 +7471,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 85.929190000000000000
           Width = 30.236240000000000000
@@ -6960,6 +7490,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Status')
@@ -6967,6 +7498,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo6: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 31.795300000000000000
           Top = 85.929190000000000000
           Width = 60.472480000000000000
@@ -6978,6 +7510,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Id. Rcbto')
@@ -6985,6 +7518,7 @@ object DMBoleto: TDMBoleto
         end
         object mmTituloArquivo: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 162.189032520000000000
           Top = 85.929190000000000000
           Width = 64.252010000000000000
@@ -6996,6 +7530,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Dt. Arquivo')
@@ -7003,6 +7538,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo8: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 354.945062520000000000
           Top = 85.929190000000000000
           Width = 75.590600000000000000
@@ -7014,6 +7550,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Docto')
@@ -7021,6 +7558,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo9: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 430.535662520000000000
           Top = 85.929190000000000000
           Width = 75.590551180000000000
@@ -7032,6 +7570,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Rcbto')
@@ -7039,6 +7578,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo19: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 884.078923230000000000
           Top = 85.929190000000000000
           Width = 164.228510000000000000
@@ -7050,12 +7590,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Situa'#231#227'o')
           ParentFont = False
         end
         object mmRecebimento: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 92.267780000000000000
           Top = 86.102350000000000000
           Width = 69.921252520000000000
@@ -7067,6 +7609,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'N'#186' Documento')
@@ -7074,6 +7617,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo26: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 630.850606060000000000
           Top = 85.929190000000000000
           Width = 253.228317170000000000
@@ -7085,12 +7629,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             ' C'#243'digo / Nome do Sacado')
           ParentFont = False
         end
         object Memo28: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 506.126213700000000000
           Top = 86.149660000000000000
           Width = 60.472431180000000000
@@ -7102,6 +7648,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Mora/Juros')
@@ -7109,6 +7656,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo29: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 566.598644880000000000
           Top = 86.031540000000010000
           Width = 64.251961180000000000
@@ -7120,6 +7668,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Desc')
@@ -7127,6 +7676,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo7: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 290.693052520000000000
           Top = 85.929190000000000000
           Width = 64.252010000000000000
@@ -7138,6 +7688,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Dt. Baixa')
@@ -7145,6 +7696,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo53: TfrxMemoView
           Align = baLeft
+          AllowVectorExport = True
           Left = 226.441042520000000000
           Top = 85.929190000000000000
           Width = 64.252010000000000000
@@ -7156,6 +7708,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Vencimento')
@@ -7164,11 +7717,17 @@ object DMBoleto: TDMBoleto
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 21.716450000000000000
         Top = 445.984540000000000000
         Width = 1046.929810000000000000
         object Memo43: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 21.716450000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7181,6 +7740,7 @@ object DMBoleto: TDMBoleto
         end
         object Memo22: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 21.716450000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7192,6 +7752,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 59.559060000000000000
           Top = 2.913385826771673000
           Width = 37.795300000000000000
@@ -7203,12 +7764,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[COUNT(MasterData1)]')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 354.945062520000000000
           Top = 2.913385829999981000
           Width = 75.590600000000000000
@@ -7222,6 +7785,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7230,6 +7794,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 430.535662520000000000
           Top = 2.913385829999981000
           Width = 75.590551180000000000
@@ -7243,6 +7808,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7251,6 +7817,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.559060000000000000
           Top = 2.913385829999981000
           Width = 56.692950000000000000
@@ -7262,12 +7829,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Reg.:')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Left = 278.063080000000000000
           Top = 2.913385829999981000
           Width = 75.590600000000000000
@@ -7279,12 +7848,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
           ParentFont = False
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 506.126213700000000000
           Top = 2.913385829999981000
           Width = 60.472431180000000000
@@ -7298,6 +7869,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7306,6 +7878,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Left = 566.598644880000000000
           Top = 2.913385829999981000
           Width = 64.251961180000000000
@@ -7319,6 +7892,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7329,12 +7903,18 @@ object DMBoleto: TDMBoleto
       end
       object GroupHeader1: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 21.921259840000000000
         Top = 185.196970000000000000
         Width = 1046.929810000000000000
         Condition = 'frxDBDatasetRETORNO_BOLETO."BOLC_BANCO_NOME"'
         object Memo41: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 21.921259840000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7342,9 +7922,11 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object frxDBDatasetRETORNO_BOLETOBOLC_BANCO: TfrxMemoView
+          AllowVectorExport = True
           Width = 1046.551181100000000000
           Height = 20.787401570000000000
           DataSet = frxdbdtstRETORNO_BOLETOS_LIDOS
@@ -7380,11 +7962,17 @@ object DMBoleto: TDMBoleto
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677165350000000000
         Top = 362.834880000000000000
         Width = 1046.929810000000000000
         object Memo42: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 22.677165350000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7396,6 +7984,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo34: TfrxMemoView
+          AllowVectorExport = True
           Left = 59.000000000000000000
           Top = 3.401574803149629000
           Width = 37.795300000000000000
@@ -7407,12 +7996,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[COUNT(MasterData1)]')
           ParentFont = False
         end
         object Memo35: TfrxMemoView
+          AllowVectorExport = True
           Left = 354.945062520000000000
           Top = 3.401574799999992000
           Width = 75.590600000000000000
@@ -7426,6 +8017,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7434,6 +8026,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo36: TfrxMemoView
+          AllowVectorExport = True
           Left = 430.535662520000000000
           Top = 3.401574799999992000
           Width = 75.590551180000000000
@@ -7447,6 +8040,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7455,6 +8049,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 3.401574799999992000
           Width = 56.692950000000000000
@@ -7466,12 +8061,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Qtde Reg.:')
           ParentFont = False
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 296.960730000000000000
           Top = 3.401574799999992000
           Width = 56.692950000000000000
@@ -7483,12 +8080,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total:')
           ParentFont = False
         end
         object Memo39: TfrxMemoView
+          AllowVectorExport = True
           Left = 506.126213700000000000
           Top = 3.401574799999992000
           Width = 60.472431180000000000
@@ -7502,6 +8101,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7510,6 +8110,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo40: TfrxMemoView
+          AllowVectorExport = True
           Left = 566.598644880000000000
           Top = 3.401574799999992000
           Width = 64.251961180000000000
@@ -7523,6 +8124,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7533,12 +8135,18 @@ object DMBoleto: TDMBoleto
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 21.921259840000000000
         Top = 230.551330000000000000
         Width = 1046.929810000000000000
         Condition = 'frxDBDatasetRETORNO_BOLETO."BOLR_QUEBRA"'
         object mmoQuebra: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 21.921259840000000000
           OnBeforePrint = 'mmoQuebraOnBeforePrint'
@@ -7557,11 +8165,17 @@ object DMBoleto: TDMBoleto
       end
       object GroupFooter2: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 317.480520000000000000
         Width = 1046.929810000000000000
         object Memo52: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7574,6 +8188,7 @@ object DMBoleto: TDMBoleto
           VAlign = vaCenter
         end
         object Memo45: TfrxMemoView
+          AllowVectorExport = True
           Left = 59.000000000000000000
           Top = 3.508082860000002000
           Width = 37.795300000000000000
@@ -7585,12 +8200,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[COUNT(MasterData1)]')
           ParentFont = False
         end
         object Memo46: TfrxMemoView
+          AllowVectorExport = True
           Left = 354.945062520000000000
           Top = 3.508082860000002000
           Width = 75.590600000000000000
@@ -7604,6 +8221,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7612,6 +8230,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo47: TfrxMemoView
+          AllowVectorExport = True
           Left = 430.535662520000000000
           Top = 3.508082860000002000
           Width = 75.590551180000000000
@@ -7625,6 +8244,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7633,6 +8253,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo48: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 3.508082860000002000
           Width = 56.692950000000000000
@@ -7644,12 +8265,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Qtde Reg.:')
           ParentFont = False
         end
         object Memo49: TfrxMemoView
+          AllowVectorExport = True
           Left = 296.960730000000000000
           Top = 3.508082860000002000
           Width = 56.692950000000000000
@@ -7661,12 +8284,14 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total:')
           ParentFont = False
         end
         object Memo50: TfrxMemoView
+          AllowVectorExport = True
           Left = 506.126213700000000000
           Top = 3.508082860000002000
           Width = 60.472431180000000000
@@ -7680,6 +8305,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -7688,6 +8314,7 @@ object DMBoleto: TDMBoleto
           ParentFont = False
         end
         object Memo51: TfrxMemoView
+          AllowVectorExport = True
           Left = 566.598644880000000000
           Top = 3.508082860000002000
           Width = 64.251961180000000000
@@ -7701,6 +8328,7 @@ object DMBoleto: TDMBoleto
           Font.Height = -11
           Font.Name = 'Times New Roman'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             

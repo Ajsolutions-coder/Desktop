@@ -40,7 +40,12 @@ uses
   dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, dxSkinsdxBarPainter,
   dxSkinsdxRibbonPainter, cxButtons, UClassEndereco, UDMEndereco, UManEndereco,
   cxCalendar, cxMaskEdit, cxDropDownEdit, cxLookupEdit, cxDBLookupEdit,
-  cxDBLookupComboBox, UClassGlobal;
+  cxDBLookupComboBox, UClassGlobal, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
+  dxBarBuiltInMenu;
 
 type
   TFrmManPedidoVenda = class(TFrmManPadrao)
@@ -100,7 +105,6 @@ type
     cxgrdbclmnItensPEVI_DESCRICAO: TcxGridDBColumn;
     cxgrdbclmnItensPEVI_VALOR_ACRESCIMO: TcxGridDBColumn;
     cxgrdbtblvwItensPEVI_VALOR_TOTAL: TcxGridDBColumn;
-    btnLancarItens: TBitBtn;
     tsAuditoria: TTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
@@ -160,7 +164,6 @@ type
     btnIncluirTabelaPreco: TSpeedButton;
     btnAlterarTabelaPreco: TSpeedButton;
     edtDescricaoTabelaPreco: TcxTextEdit;
-    btnAplicarDesconto: TBitBtn;
     cxgrdbclmnItensPEVI_DESC_RATEADO: TcxGridDBColumn;
     cxgrdbclmnItensPEVI_ACRESC_RATEADO: TcxGridDBColumn;
     cxgrdbclmnItensPEVI_COMISSAO: TcxGridDBColumn;
@@ -260,11 +263,9 @@ type
     lbl60: TLabel;
     btnIncluirNatOp: TSpeedButton;
     btnAlterarNatOp: TSpeedButton;
-    btnDesbloquear: TBitBtn;
     cxgrdbtblvwOPOP_NR_CONTROLE: TcxGridDBColumn;
     edtPEV_DESP_ACESSORIA: TJvDBCalcEdit;
     lbl61: TLabel;
-    btnAplicaAcrescimo: TBitBtn;
     tsMovPlanoContas: TTabSheet;
     Panel4: TPanel;
     cxgrdCadastro: TcxGrid;
@@ -530,6 +531,10 @@ type
     GroupBox2: TGroupBox;
     Label29: TLabel;
     dbcbbPEV_SEPARADOR_DEPOSITO: TcxDBLookupComboBox;
+    btnLancarItens: TcxButton;
+    btnDesbloquear: TcxButton;
+    btnAplicarDesconto: TcxButton;
+    btnAplicaAcrescimo: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -1024,19 +1029,7 @@ begin
     btnConfirmar.Enabled := True;
   end;
 
-  if (Acao = 'I') or (Acao = 'A') then
-  begin
-    if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_BOTAO_IMPRESSAO_OS.AsString <> 'S') then
-    begin
-      lbl6.Caption := 'Vendedor';
-    end
-    else
-    begin
-     lbl6.Caption                    := 'Técnico';
-     dbedtPEV_NATUREZA_OPERACAO.Text := '8';        // aqui vou fixar o "Orçamento", pois, na Inovaseg sempre que usam o F2 é orçamento.
-     dbedtPEV_CLIENTE.SetFocus;
-    end;
-  end;
+
 end;
 
 procedure TFrmManPedidoVenda.AjustarControlesTelaConsumidor;
@@ -2365,20 +2358,16 @@ begin
       dbedtPEV_NATUREZA_OPERACAO.SetFocus;
       raise Exception.Create('Natureza de operação INATIVA não pode ser informada no Pedido.');
     end;
-
     if (vNaturezaOperacao.NopPedirLiberacao = 'S')  and
        not(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_SENHA_LIBERACAO.AsInteger > 0)
        and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString = 'A')
     then
       PedirLiberacao;
-
     cxgrdbtblvwItensPEVI_VALOR_DOLLAR_UN.Visible := (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_CALCULO_DOLLAR_NET.AsString = 'S');
     cxgrdbtblvwItensPEVI_VALOR_DOLLAR.Visible    := (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_CALCULO_DOLLAR_NET.AsString = 'S');
     cxgrdbtblvwItensPEVI_TX_IMP.Visible          := (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_CALCULO_DOLLAR_NET.AsString = 'S');
-
     if (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_OBS_NOTA.AsString = EmptyStr) then
       DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_OBS_NOTA.AsString := vNaturezaOperacao.NopMensagem;
-
     //dbedtPEV_FORMA_PAGAMENTO.Enabled := (vNaturezaOperacao.NopGeraFinanceiro = 'S');   // Jorginho
     if (Acao <> 'I') then
     begin
@@ -2390,7 +2379,6 @@ begin
     end
     else
       dbedtPEV_FORMA_PAGAMENTO.Enabled := (vNaturezaOperacao.NopGeraFinanceiro = 'S');
-
     btnDesbloquear.Visible := (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString = 'B');
     grpDadosLiberacao.Top := 200;
   end;

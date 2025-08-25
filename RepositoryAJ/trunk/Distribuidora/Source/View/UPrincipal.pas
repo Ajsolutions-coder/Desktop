@@ -1156,10 +1156,7 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  if (not Assigned(frmCadPermissoesECF)) then
-    frmCadPermissoesECF := TfrmCadPermissoesECF.Create(Self);
-  frmCadPermissoesECF.Show;
-  frmCadPermissoesECF.WindowState := wsNormal;
+  FTDI.MostrarFormulario(TfrmCadPermissoesECF, False, act_Cad_Permissao_Usuario.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Cad_Plano_ContasExecute(Sender: TObject);
@@ -2740,11 +2737,7 @@ begin
     Exit;
   end;
 
-  if (not Assigned(FrmMovPedidoVenda)) then
-    FrmMovPedidoVenda := TFrmMovPedidoVenda.Create(Self);
-  FrmMovPedidoVenda.Show;
-  FrmMovPedidoVenda.WindowState := wsNormal;
-
+  FTDI.MostrarFormulario(TFrmMovPedidoVenda, False, act_Mov_Pedido_Venda.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Plano_ContasExecute(Sender: TObject);

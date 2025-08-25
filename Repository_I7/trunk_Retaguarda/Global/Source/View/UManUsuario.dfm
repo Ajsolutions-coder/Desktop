@@ -2,42 +2,41 @@ inherited FrmManUsuario: TFrmManUsuario
   Caption = 'Manuten'#231#227'o de Usu'#225'rio'
   ClientHeight = 564
   ClientWidth = 806
-  ExplicitWidth = 818
-  ExplicitHeight = 602
+  ExplicitWidth = 820
+  ExplicitHeight = 599
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 504
     Width = 806
-    ExplicitTop = 503
-    ExplicitWidth = 802
+    ExplicitTop = 500
+    ExplicitWidth = 804
     inherited btnCancelar: TcxButton
       Left = 501
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 497
+      ExplicitLeft = 499
     end
     inherited btnConfirmar: TcxButton
       Left = 602
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 598
+      ExplicitLeft = 600
     end
     inherited btnFechar: TcxButton
       Left = 703
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 699
+      ExplicitLeft = 701
     end
   end
   inherited pnlDados: TPanel
     Width = 806
     Height = 504
-    ExplicitWidth = 802
-    ExplicitHeight = 503
+    ExplicitWidth = 804
+    ExplicitHeight = 500
     inherited pgcManutencao: TPageControl
       Width = 802
       Height = 500
-      ActivePage = tsPedidoVenda
       ParentFont = False
-      ExplicitWidth = 798
-      ExplicitHeight = 499
+      ExplicitWidth = 800
+      ExplicitHeight = 496
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 794
         ExplicitHeight = 472

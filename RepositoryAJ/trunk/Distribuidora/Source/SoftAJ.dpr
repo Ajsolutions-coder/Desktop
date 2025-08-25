@@ -1007,7 +1007,6 @@ uses
   UnitfrmGeradorRelatorioDesigner in '..\..\..\..\geradorRELATORIOS\UnitfrmGeradorRelatorioDesigner.pas' {frmGeradorRelatorioDesigner},
   UClassImpressoras in '..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\Controller\UClassImpressoras.pas',
   UDMImpressora in '..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\Model\UDMImpressora.pas' {DMImpressora: TDataModule},
-  UCadImpressora in '..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UCadImpressora.pas' {FrmCadImpressora},
   UManImpressora in '..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UManImpressora.pas' {FrmManImpressora},
   UManPesquisaImpressora in '..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UManPesquisaImpressora.pas' {FrmManPesquisaImpressora},
   UnitfrmNovaPastaRel in '..\..\..\..\geradorRELATORIOS\UnitfrmNovaPastaRel.pas' {frmNovaPastaRel},
@@ -1052,7 +1051,10 @@ uses
   Wpp.Manager in '..\..\..\..\WhatsAppNode\Wpp.Manager.pas',
   Wpp.THttpWrapper in '..\..\..\..\WhatsAppNode\Wpp.THttpWrapper.pas',
   Wpp.Types in '..\..\..\..\WhatsAppNode\Wpp.Types.pas',
-  Wpp.Utils in '..\..\..\..\WhatsAppNode\Wpp.Utils.pas';
+  Wpp.Utils in '..\..\..\..\WhatsAppNode\Wpp.Utils.pas',
+  UFrmSplashAbertura in '..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\UFrmSplashAbertura.pas' {FrmSplashAbertura},
+  UCadImpressora in '..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UCadImpressora.pas' {FrmCadImpressora},
+  UCadImpressoes in '..\..\..\..\geradorRELATORIOS\UCadImpressoes.pas' {FrmCadImpressoes};
 
 {$R *.res}
 

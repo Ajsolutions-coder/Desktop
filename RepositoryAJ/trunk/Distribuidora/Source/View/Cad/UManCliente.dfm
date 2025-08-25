@@ -2135,7 +2135,6 @@ inherited FrmManCliente: TFrmManCliente
       Left = 645
       LookAndFeel.SkinName = ''
       ExplicitLeft = 641
-      ExplicitTop = 2
     end
     inherited btnFechar: TcxButton
       Left = 746
@@ -2152,6 +2151,7 @@ inherited FrmManCliente: TFrmManCliente
       Height = 56
       Align = alRight
       Caption = 'Exportar [F9]'
+      Enabled = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -11
@@ -2272,6 +2272,7 @@ inherited FrmManCliente: TFrmManCliente
       NumGlyphs = 2
       ParentFont = False
       TabOrder = 3
+      Visible = False
       OnClick = btnExportarClick
       ExplicitLeft = 418
     end
@@ -2296,8 +2297,8 @@ inherited FrmManCliente: TFrmManCliente
         inherited pnlDadosPrincipais: TPanel
           Width = 837
           Height = 476
-          ExplicitWidth = 833
-          ExplicitHeight = 475
+          ExplicitWidth = 837
+          ExplicitHeight = 476
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -2315,7 +2316,6 @@ inherited FrmManCliente: TFrmManCliente
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 823
             object Label1: TLabel
               Left = 15
               Top = 18
@@ -2769,8 +2769,6 @@ inherited FrmManCliente: TFrmManCliente
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 823
-            ExplicitHeight = 100
             object Label13: TLabel
               Left = 15
               Top = 62
@@ -2900,7 +2898,6 @@ inherited FrmManCliente: TFrmManCliente
             ActivePage = tsEndereco
             Align = alTop
             TabOrder = 1
-            ExplicitWidth = 829
             object tsEndereco: TTabSheet
               Caption = 'Endere'#231'o'
               object pnlEndereco: TPanel
@@ -2915,7 +2912,6 @@ inherited FrmManCliente: TFrmManCliente
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitWidth = 821
                 object Label7: TLabel
                   Left = 117
                   Top = 5
@@ -4573,6 +4569,8 @@ inherited FrmManCliente: TFrmManCliente
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitWidth = 833
+          ExplicitHeight = 475
           object pgcDadosComerciais: TPageControl
             Left = 2
             Top = 2
@@ -4588,6 +4586,8 @@ inherited FrmManCliente: TFrmManCliente
             ParentFont = False
             TabOrder = 0
             OnChange = pgcDadosComerciaisChange
+            ExplicitWidth = 829
+            ExplicitHeight = 471
             object tsDadosGerais: TTabSheet
               Caption = 'Dados Gerais'
               object pnlDadosComeciais: TPanel
@@ -4608,6 +4608,8 @@ inherited FrmManCliente: TFrmManCliente
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
+                ExplicitWidth = 821
+                ExplicitHeight = 443
                 object grpDiversos: TGroupBox
                   AlignWithMargins = True
                   Left = 5
@@ -4625,6 +4627,8 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = [fsBold]
                   ParentFont = False
                   TabOrder = 3
+                  ExplicitWidth = 811
+                  ExplicitHeight = 224
                   object lbl40: TLabel
                     Left = 10
                     Top = 62
@@ -5687,6 +5691,8 @@ inherited FrmManCliente: TFrmManCliente
                   ParentDoubleBuffered = False
                   ParentFont = False
                   TabOrder = 0
+                  ExplicitTop = 373
+                  ExplicitWidth = 811
                   object Label75: TLabel
                     Left = 10
                     Top = 20
@@ -5794,6 +5800,7 @@ inherited FrmManCliente: TFrmManCliente
                   Caption = 'pnlTopo'
                   ShowCaption = False
                   TabOrder = 1
+                  ExplicitWidth = 817
                   object grpRegiao: TGroupBox
                     AlignWithMargins = True
                     Left = 3
@@ -6071,6 +6078,7 @@ inherited FrmManCliente: TFrmManCliente
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 1
+                    ExplicitWidth = 458
                     DesignSize = (
                       462
                       71)
@@ -6315,6 +6323,7 @@ inherited FrmManCliente: TFrmManCliente
                       StyleDisabled.Color = clWindow
                       StyleDisabled.TextColor = clBackground
                       TabOrder = 1
+                      ExplicitWidth = 310
                       Width = 314
                     end
                   end
@@ -6327,6 +6336,8 @@ inherited FrmManCliente: TFrmManCliente
                   Align = alBottom
                   BevelOuter = bvNone
                   TabOrder = 2
+                  ExplicitTop = 297
+                  ExplicitWidth = 817
                   object grpGrupoCliente: TGroupBox
                     AlignWithMargins = True
                     Left = 489
@@ -6344,6 +6355,7 @@ inherited FrmManCliente: TFrmManCliente
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 1
+                    ExplicitLeft = 485
                     object Label25: TLabel
                       Left = 10
                       Top = 20
@@ -6457,6 +6469,7 @@ inherited FrmManCliente: TFrmManCliente
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 2
+                    ExplicitWidth = 369
                     object lbl45: TLabel
                       Left = 252
                       Top = 20

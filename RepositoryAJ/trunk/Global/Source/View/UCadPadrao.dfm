@@ -557,7 +557,7 @@ object FrmCadPadrao: TFrmCadPadrao
     Top = 272
   end
   object pmOpcoes: TPopupMenu
-    Images = ilOpcoes
+    Images = DMBase.ilOpcoes
     Left = 56
     Top = 216
     object ImprimirDados: TMenuItem
@@ -709,6 +709,15 @@ object FrmCadPadrao: TFrmCadPadrao
       ImageIndex = 10
       OnClick = RestaurarGradeDefault1Click
     end
+    object ControledeImpresso1: TMenuItem
+      Caption = 'Controle de Impress'#227'o'
+      ImageIndex = 47
+      OnClick = ControledeImpresso1Click
+    end
+    object ImpressoporEmail1: TMenuItem
+      Caption = 'Impress'#227'o por E-mail'
+      ImageIndex = 9
+    end
   end
   object dxComponentPrinter: TdxComponentPrinter
     CurrentLink = dxComponentPrinterLink1
@@ -734,7 +743,7 @@ object FrmCadPadrao: TFrmCadPadrao
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 45883.725593437500000000
+      ReportDocument.CreationDate = 45894.443556724540000000
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2
       OptionsCards.InterCardsSpaceVert = 2

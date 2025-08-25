@@ -8,7 +8,7 @@ inherited FrmManUsuario: TFrmManUsuario
   inherited pnlControles: TPanel
     Top = 547
     Width = 806
-    ExplicitTop = 503
+    ExplicitTop = 546
     ExplicitWidth = 802
     inherited btnCancelar: TcxButton
       Left = 501
@@ -19,7 +19,6 @@ inherited FrmManUsuario: TFrmManUsuario
       Left = 602
       LookAndFeel.SkinName = ''
       ExplicitLeft = 598
-      ExplicitTop = 2
     end
     inherited btnFechar: TcxButton
       Left = 703
@@ -31,14 +30,14 @@ inherited FrmManUsuario: TFrmManUsuario
     Width = 806
     Height = 547
     ExplicitWidth = 802
-    ExplicitHeight = 503
+    ExplicitHeight = 546
     inherited pgcManutencao: TPageControl
       Width = 802
       Height = 543
-      ActivePage = tsEmail
+      ActivePage = tsPedidoVenda
       ParentFont = False
-      ExplicitWidth = 802
-      ExplicitHeight = 543
+      ExplicitWidth = 798
+      ExplicitHeight = 542
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 794
         ExplicitHeight = 515
@@ -46,7 +45,7 @@ inherited FrmManUsuario: TFrmManUsuario
           Width = 794
           Height = 515
           ExplicitWidth = 794
-          ExplicitHeight = 472
+          ExplicitHeight = 515
           object Label1: TLabel
             Left = 17
             Top = 18
@@ -186,19 +185,6 @@ inherited FrmManUsuario: TFrmManUsuario
             Font.Style = []
             ParentFont = False
           end
-          object Label9: TLabel
-            Left = 17
-            Top = 229
-            Width = 54
-            Height = 13
-            Caption = 'Impressora'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
           object dbedtUSU_NOME: TcxDBTextEdit
             Left = 17
             Top = 76
@@ -269,6 +255,7 @@ inherited FrmManUsuario: TFrmManUsuario
                 FieldName = 'UPL_DESCRICAO'
               end>
             Properties.ListOptions.ShowHeader = False
+            Properties.ListSource = DMUsuarioPerfil.dsTB_USU_PERFIL_PESQUISA
             TabOrder = 11
             Width = 513
           end
@@ -285,7 +272,7 @@ inherited FrmManUsuario: TFrmManUsuario
             Font.Name = 'Tahoma'
             Font.Style = [fsBold]
             ParentFont = False
-            TabOrder = 14
+            TabOrder = 12
             object chckUSU_FINALIZAR_ORCAMENTO: TcxDBCheckBox
               Left = 3
               Top = 25
@@ -423,7 +410,7 @@ inherited FrmManUsuario: TFrmManUsuario
             Font.Name = 'Tahoma'
             Font.Style = [fsBold]
             ParentFont = False
-            TabOrder = 15
+            TabOrder = 13
             object dbchkUSU_PROD_ACABADO: TcxDBCheckBox
               Left = 2
               Top = 25
@@ -731,66 +718,6 @@ inherited FrmManUsuario: TFrmManUsuario
             ListSettings.OutfilteredValueFont.Name = 'Tahoma'
             ListSettings.OutfilteredValueFont.Style = []
           end
-          object dbedtUSU_IMPRESSORA: TJvDBComboEdit
-            Left = 17
-            Top = 245
-            Width = 82
-            Height = 21
-            DataField = 'USU_IMPRESSORA'
-            DataSource = DMUsuario.dsTB_USUARIO
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            Glyph.Data = {
-              36030000424D3603000000000000360000002800000010000000100000000100
-              18000000000000030000120B0000120B00000000000000000000FF00FF4A667C
-              BE9596FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-              FFFF00FFFF00FFFF00FF6B9CC31E89E84B7AA3C89693FF00FFFF00FFFF00FFFF
-              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF4BB4FE51B5FF
-              2089E94B7AA2C69592FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-              FFFF00FFFF00FFFF00FFFF00FF51B7FE51B3FF1D87E64E7AA0CA9792FF00FFFF
-              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-              51B7FE4EB2FF1F89E64E7BA2B99497FF00FFFF00FFFF00FFFF00FFFF00FFFF00
-              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF52B8FE4BB1FF2787D95F6A76FF
-              00FFB0857FC09F94C09F96BC988EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-              FF00FFFF00FF55BDFFB5D6EDBF9D92BB9B8CE7DAC2FFFFE3FFFFE5FDFADAD8C3
-              B3B58D85FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFCEA795FD
-              EEBEFFFFD8FFFFDAFFFFDBFFFFE6FFFFFBEADDDCAE837FFF00FFFF00FFFF00FF
-              FF00FFFF00FFFF00FFFF00FFC1A091FBDCA8FEF7D0FFFFDBFFFFE3FFFFF8FFFF
-              FDFFFFFDC6A99CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1A091FEE3ACF1
-              C491FCF2CAFFFFDDFFFFE4FFFFF7FFFFF7FFFFE9EEE5CBB9948CFF00FFFF00FF
-              FF00FFFF00FFFF00FFC2A191FFE6AEEEB581F7DCAEFEFDD8FFFFDFFFFFE3FFFF
-              E4FFFFE0F3ECD2BB968EFF00FFFF00FFFF00FFFF00FFFF00FFBC978CFBE7B7F4
-              C791F2C994F8E5B9FEFCD8FFFFDDFFFFDCFFFFE0E2D2BAB68E86FF00FFFF00FF
-              FF00FFFF00FFFF00FFFF00FFD9C3A9FFFEE5F7DCB8F2C994F5D4A5FAE8BDFDF4
-              C9FDFBD6B69089FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB58D85E8
-              DEDDFFFEF2F9D8A3F4C48CF9D49FFDEAB8D0B49FB89086FF00FFFF00FFFF00FF
-              FF00FFFF00FFFF00FFFF00FFFF00FFAD827FC9AA9EEFE0B7EFDFB2E7CEACB890
-              86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-              00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
-            ParentFont = False
-            TabOrder = 12
-          end
-          object dbcbbUSU_IMPRESSORA: TcxDBLookupComboBox
-            Left = 105
-            Top = 244
-            DataBinding.DataField = 'USU_IMPRESSORA'
-            DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-            ParentFont = False
-            Properties.CharCase = ecUpperCase
-            Properties.DropDownSizeable = True
-            Properties.GridMode = True
-            Properties.ImmediatePost = True
-            Properties.KeyFieldNames = 'IMP_ID'
-            Properties.ListColumns = <
-              item
-                FieldName = 'IMP_DESCRICAO'
-              end>
-            TabOrder = 13
-            Width = 425
-          end
         end
       end
       object tsPermissoes: TTabSheet
@@ -814,7 +741,6 @@ inherited FrmManUsuario: TFrmManUsuario
           ParentFont = False
           ShowCaption = False
           TabOrder = 1
-          ExplicitTop = 435
           object btnIncluir: TBitBtn
             Left = 15
             Top = 3
@@ -1209,7 +1135,6 @@ inherited FrmManUsuario: TFrmManUsuario
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 435
           object cxgrdPermissoes: TcxGrid
             Left = 2
             Top = 2
@@ -1223,7 +1148,6 @@ inherited FrmManUsuario: TFrmManUsuario
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 431
             object GridAcessoDBTableView: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -1400,7 +1324,6 @@ inherited FrmManUsuario: TFrmManUsuario
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 472
           object cxgrdLogins: TcxGrid
             Left = 2
             Top = 2
@@ -1414,7 +1337,6 @@ inherited FrmManUsuario: TFrmManUsuario
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 412
             object cxGridDBTableView1: TcxGridDBTableView
               PopupMenu = pmCancelar
               Navigator.Buttons.CustomButtons = <>
@@ -1601,7 +1523,6 @@ inherited FrmManUsuario: TFrmManUsuario
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
-            ExplicitTop = 414
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
@@ -1984,124 +1905,13 @@ inherited FrmManUsuario: TFrmManUsuario
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            object grpCensuraPedidoVenda: TGroupBox
-              Left = 12
-              Top = 8
-              Width = 184
-              Height = 144
-              Caption = '| Pedido de Venda |'
-              TabOrder = 0
-              object chckUSU_PEDIDO_FORMA_PGTO: TcxDBCheckBox
-                Left = 10
-                Top = 112
-                Caption = 'Alterar Forma de Pagamento'
-                DataBinding.DataField = 'USU_PEDIDO_FORMA_PGTO'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ReadOnly = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueGrayed = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clNavy
-                TabOrder = 0
-              end
-              object chckUSU_PEDIDO_ALTERAR_VEND: TcxDBCheckBox
-                Left = 10
-                Top = 68
-                Caption = 'Alterar Vendedor '
-                DataBinding.DataField = 'USU_PEDIDO_ALTERAR_VEND'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ReadOnly = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueGrayed = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clNavy
-                TabOrder = 2
-              end
-              object cxDBCheckBox5: TcxDBCheckBox
-                Left = 10
-                Top = 46
-                Caption = 'Alterar Valor Unit'#225'rio do Item'
-                DataBinding.DataField = 'USU_PEDIDO_VALOR_UNITARIO'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ReadOnly = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueGrayed = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clNavy
-                TabOrder = 3
-              end
-              object cxDBCheckBox4: TcxDBCheckBox
-                Left = 10
-                Top = 24
-                Caption = 'Alterar Quantidade do Item'
-                DataBinding.DataField = 'USU_PEDIDO_QUANTIDADE'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clBtnText
-                TabOrder = 4
-              end
-              object chckUSU_PEDIDO_COMISSAO: TcxDBCheckBox
-                Left = 10
-                Top = 90
-                Caption = 'Alterar Comiss'#227'o Vendedor'
-                DataBinding.DataField = 'USU_PEDIDO_COMISSAO'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ReadOnly = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueGrayed = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clNavy
-                TabOrder = 1
-              end
-            end
             object grpCensuraCliente: TGroupBox
-              Left = 202
-              Top = 8
+              Left = 10
+              Top = 3
               Width = 184
               Height = 144
               Caption = '| Cadastro Clientes |'
-              TabOrder = 1
+              TabOrder = 0
               object chckUSU_CLIENTE_STATUS: TcxDBCheckBox
                 Left = 10
                 Top = 24
@@ -2144,12 +1954,12 @@ inherited FrmManUsuario: TFrmManUsuario
               end
             end
             object GroupBox2: TGroupBox
-              Left = 392
-              Top = 8
+              Left = 200
+              Top = 3
               Width = 184
               Height = 144
               Caption = '| Pr'#233'-Venda |'
-              TabOrder = 2
+              TabOrder = 1
               object cxDBCheckBox6: TcxDBCheckBox
                 Left = 18
                 Top = 24
@@ -2226,10 +2036,6 @@ inherited FrmManUsuario: TFrmManUsuario
           Align = alClient
           ParentBackground = False
           TabOrder = 0
-          ExplicitLeft = 304
-          ExplicitTop = 240
-          ExplicitWidth = 185
-          ExplicitHeight = 41
           object grpConfEmail: TGroupBox
             AlignWithMargins = True
             Left = 4
@@ -2398,8 +2204,6 @@ inherited FrmManUsuario: TFrmManUsuario
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 7
-              ExplicitTop = 141
-              ExplicitWidth = 385
               object pnlTopoEmail: TPanel
                 Left = 2
                 Top = 15
@@ -2474,7 +2278,6 @@ inherited FrmManUsuario: TFrmManUsuario
                 Caption = 'pnlTopoEmail'
                 ShowCaption = False
                 TabOrder = 1
-                ExplicitWidth = 200
                 object dbchkUSU_EMAIL_THREAD: TcxDBCheckBox
                   AlignWithMargins = True
                   Left = 3
@@ -2501,7 +2304,6 @@ inherited FrmManUsuario: TFrmManUsuario
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
                   TabOrder = 0
-                  ExplicitWidth = 194
                 end
                 object dbchkUSU_EMAIL_CONFIRMA: TcxDBCheckBox
                   AlignWithMargins = True
@@ -2529,7 +2331,6 @@ inherited FrmManUsuario: TFrmManUsuario
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clNavy
                   TabOrder = 1
-                  ExplicitWidth = 194
                 end
               end
             end
