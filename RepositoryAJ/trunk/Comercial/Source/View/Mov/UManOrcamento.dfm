@@ -1087,9 +1087,6 @@ inherited FrmManOrcamento: TFrmManOrcamento
               ParentFont = False
               ShowCaption = False
               TabOrder = 1
-              ExplicitLeft = 4
-              ExplicitTop = 159
-              ExplicitWidth = 1644
               object lbl1: TLabel
                 Left = 392
                 Top = 2
@@ -1164,10 +1161,6 @@ inherited FrmManOrcamento: TFrmManOrcamento
               ParentFont = False
               ShowCaption = False
               TabOrder = 2
-              ExplicitLeft = -486
-              ExplicitTop = -63
-              ExplicitWidth = 1644
-              ExplicitHeight = 344
               object gridItens: TcxGrid
                 Left = 0
                 Top = 0
@@ -1181,10 +1174,6 @@ inherited FrmManOrcamento: TFrmManOrcamento
                 Font.Style = []
                 ParentFont = False
                 TabOrder = 0
-                ExplicitLeft = -136
-                ExplicitTop = 2
-                ExplicitWidth = 100
-                ExplicitHeight = 485
                 object gridItensDBTableView1: TcxGridDBTableView
                   OnKeyDown = gridItensDBTableView1KeyDown
                   Navigator.Buttons.CustomButtons = <>
@@ -1483,8 +1472,6 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     ParentFont = False
                     ShowCaption = False
                     TabOrder = 0
-                    ExplicitWidth = 390
-                    ExplicitHeight = 312
                     object imgProduto: TImage
                       Left = 2
                       Top = 2
@@ -7647,7 +7634,6 @@ inherited FrmManOrcamento: TFrmManOrcamento
                   Style.IsFontAssigned = True
                   TabOrder = 2
                   OnKeyDown = cxdbmskdtORC_CLIENTE_CNPJ_CPFKeyDown
-                  ExplicitLeft = 996
                   Width = 238
                 end
               end

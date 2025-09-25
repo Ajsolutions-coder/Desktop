@@ -1226,40 +1226,7 @@ object DMBorderoRecebimento: TDMBorderoRecebimento
     Connection = DMBase.fdconBase
     Transaction = fdtrnsBorderoRecebimento
     SQL.Strings = (
-      'select '
-      '    tb_bordero_recebimento.bdr_empresa,'
-      '    tb_bordero_recebimento.bdr_id,'
-      '    tb_bordero_recebimento.bdr_cliente,'
-      '    tb_bordero_recebimento.bdr_dt_lancamento,'
-      '    tb_bordero_recebimento.bdr_dt_emissao,'
-      '    tb_bordero_recebimento.bdr_quantidade_cheque,'
-      '    tb_bordero_recebimento.bdr_valor_cheque,'
-      '    tb_bordero_recebimento.bdr_quantidade_recebimento,'
-      '    tb_bordero_recebimento.bdr_valor_recebimento,'
-      '    tb_bordero_recebimento.bdr_quantidade_credito,'
-      '    tb_bordero_recebimento.bdr_valor_credito,'
-      '    tb_bordero_recebimento.bdr_quantidade_juros,'
-      '    tb_bordero_recebimento.bdr_valor_juros,'
-      '    tb_bordero_recebimento.bdr_valor_recebido_dinheiro,'
-      '    tb_bordero_recebimento.bdr_valor_recebido_cartao,'
-      '    tb_bordero_recebimento.bdr_valor_recebido_cartao_deb,'
-      '    tb_bordero_recebimento.bdr_valor_mov_bancaria,'
-      '    tb_bordero_recebimento.bdr_valor_recebido_total,'
-      '    tb_bordero_recebimento.bdr_valor_total_receber,'
-      '    tb_bordero_recebimento.bdr_usuario,'
-      '    tb_bordero_recebimento.bdr_gera_credito,'
-      '    tb_bordero_recebimento.bdr_status,'
-      '    tb_bordero_recebimento.bdr_caixa,'
-      '    tb_bordero_recebimento.bdr_caixa_troco,'
-      '    tb_bordero_recebimento.bdr_conta,'
-      '    tb_bordero_recebimento.bdr_origem,'
-      '    tb_bordero_recebimento.bdr_id_origem,'
-      '    tb_bordero_recebimento.bdr_ecf,'
-      '    tb_bordero_recebimento.bdr_rec_plano_contas_dinheiro,'
-      '    tb_bordero_recebimento.bdr_rec_plano_contas_cheque,'
-      '    tb_bordero_recebimento.bdr_rec_plano_contas_transf,'
-      '    tb_bordero_recebimento.bdr_rec_plano_contas_cartao,'
-      '    tb_bordero_recebimento.bdr_rec_plano_contas_cartao_deb'
+      'select *'
       'from tb_bordero_recebimento'
       'where '
       '   ('
@@ -1588,6 +1555,19 @@ object DMBorderoRecebimento: TDMBorderoRecebimento
     object fdqryTB_BORDERO_RECBDR_REC_PLANO_CONTAS_CARTAO_DEB: TIntegerField
       FieldName = 'BDR_REC_PLANO_CONTAS_CARTAO_DEB'
       Origin = 'BDR_REC_PLANO_CONTAS_CARTAO_DEB'
+    end
+    object fdqryTB_BORDERO_RECBDR_FECHAMENTO: TIntegerField
+      FieldName = 'BDR_FECHAMENTO'
+      Origin = 'BDR_FECHAMENTO'
+    end
+    object fdqryTB_BORDERO_RECBDR_ECF_FECHAMENTO: TIntegerField
+      FieldName = 'BDR_ECF_FECHAMENTO'
+      Origin = 'BDR_ECF_FECHAMENTO'
+    end
+    object fdqryTB_BORDERO_RECBDR_OBSERVACAO: TStringField
+      FieldName = 'BDR_OBSERVACAO'
+      Origin = 'BDR_OBSERVACAO'
+      Size = 2000
     end
   end
   object fdqryLISTA_CHEQUE_RECEBIDO: TFDQuery

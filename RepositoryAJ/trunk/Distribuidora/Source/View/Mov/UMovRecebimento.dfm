@@ -3,15 +3,17 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
   ClientWidth = 1234
   OnClose = FormClose
   ExplicitWidth = 1246
+  ExplicitHeight = 628
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1234
     ExplicitWidth = 1230
+    ExplicitHeight = 548
     inherited pnlControles: TPanel
-      Top = 442
       Width = 1224
-      ExplicitTop = 441
-      ExplicitWidth = 1220
+      ExplicitLeft = 0
+      ExplicitTop = 529
+      ExplicitWidth = 1224
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -212,25 +214,30 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
         ExplicitWidth = 299
         Width = 303
       end
+      inherited chkTodaParte: TcxCheckBox
+        ExplicitLeft = 1030
+        ExplicitWidth = 77
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 448
         Width = 452
       end
+      inherited btnConfigura: TcxButton
+        Left = 1181
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 1177
+      end
       inherited btnFiltrar: TcxButton
-        Left = 1060
+        Left = 1141
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1056
-      end
-      inherited btnConfigura: TcxButton
-        Left = 1142
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 1138
+        ExplicitLeft = 1137
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1224
-      ExplicitWidth = 1224
+      ExplicitWidth = 1220
+      ExplicitHeight = 405
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
@@ -521,20 +528,13 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
       end
     end
     inherited pnlButoon: TPanel
-      Top = 526
       Width = 1224
-      ExplicitTop = 525
+      ExplicitTop = 516
       ExplicitWidth = 1220
       inherited acttb1: TActionToolBar
         Width = 1222
         ExplicitWidth = 1218
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 502
-      ExplicitTop = 501
-      ExplicitWidth = 1220
-      Width = 1224
     end
   end
   inherited pnlTitulo: TPanel
@@ -638,10 +638,6 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
     Left = 496
     Top = 328
     PixelsPerInch = 96
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    Left = 168
-    Top = 336
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 264
@@ -1263,6 +1259,10 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
           000088888892C1C1C1CFC1C1C1CFC1C1C1CFC1C1C1CFC1C1C1CFC1C1C1CFC1C1
           C1CFC0C0C0CF2626266A00000000000000000000000000000000}
       end>
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 168
+    Top = 336
   end
   object ilRecebimento: TImageList
     ColorDepth = cd32Bit

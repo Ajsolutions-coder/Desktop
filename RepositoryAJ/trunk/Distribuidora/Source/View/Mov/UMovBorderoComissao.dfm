@@ -3,7 +3,6 @@ inherited FrmMovBorderoComissao: TFrmMovBorderoComissao
   ClientWidth = 1128
   OnClose = FormClose
   ExplicitWidth = 1140
-  ExplicitHeight = 543
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1128

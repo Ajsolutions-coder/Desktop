@@ -2,7 +2,7 @@ inherited FrmCadProdGrupo: TFrmCadProdGrupo
   ClientWidth = 714
   OnActivate = nil
   OnClose = FormClose
-  ExplicitWidth = 730
+  ExplicitWidth = 726
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 714
@@ -41,7 +41,7 @@ inherited FrmCadProdGrupo: TFrmCadProdGrupo
     end
     inherited pnlFiltro: TPanel
       Width = 704
-      ExplicitWidth = 704
+      ExplicitWidth = 700
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
@@ -52,21 +52,22 @@ inherited FrmCadProdGrupo: TFrmCadProdGrupo
         ExplicitWidth = 462
         Width = 462
       end
+      inherited btnConfigura: TcxButton
+        Left = 661
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 622
+      end
       inherited btnFiltrar: TcxButton
-        Left = 540
+        Left = 621
         LookAndFeel.SkinName = ''
         ExplicitLeft = 655
         ExplicitTop = 6
       end
-      inherited btnConfigura: TcxButton
-        Left = 622
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 704
-      Height = 388
       ExplicitWidth = 704
+      ExplicitHeight = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMProdGrupo.dsLISTA_GRUPO
         DataController.Summary.FooterSummaryItems = <
@@ -87,11 +88,6 @@ inherited FrmCadProdGrupo: TFrmCadProdGrupo
     inherited pnlButoon: TPanel
       Width = 704
       ExplicitWidth = 704
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitHeight = 21
-      Width = 704
     end
   end
   inherited pnlTitulo: TPanel

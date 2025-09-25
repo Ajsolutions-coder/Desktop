@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, System.SysUtils, System.Classes,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, Data.DB,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, Data.DB,
   Vcl.StdCtrls, cxGridDBTableView, Vcl.Buttons, Vcl.ExtCtrls, cxGraphics,
   cxControls, cxLookAndFeels, cxLookAndFeelPainters, cxStyles, cxCustomData, cxFilter, cxData,
   cxDataStorage, cxEdit, cxNavigator, cxDBData, cxImageComboBox, Vcl.ImgList,
@@ -30,20 +30,14 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, UMovPadrao, cxContainer, FireDAC.Stan.Intf,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan,
+  Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovPedidoCompra = class(TFrmMovPadrao)
-    lbl1: TLabel;
-    lblAberto: TLabel;
-    lbl2: TLabel;
-    lbl3: TLabel;
-    img4: TImage;
-    img5: TImage;
-    img6: TImage;
-    img7: TImage;
-    lbl5: TLabel;
-    img2: TImage;
+  TFrmMovPedidoCompra = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1PDC_ID: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PDC_DT_EMISSAO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PDC_STATUS: TcxGridDBColumn;

@@ -56,11 +56,13 @@ type
     fdqryConexoesMONSTAT_ID: TIntegerField;
     actVersao1: TAction;
     actVersao2: TAction;
+    actVersao3: TAction;
     procedure fdscrptATUALIZARSpoolPut(AEngine: TFDScript;
       const AMessage: string; AKind: TFDScriptOutputKind);
     procedure FDGUIxScriptDialog1Hide(Sender: TObject);
     procedure actVersao2Execute(Sender: TObject);
     procedure actVersao1Execute(Sender: TObject);
+    procedure actVersao3Execute(Sender: TObject);
   private
     { Private declarations }
   public
@@ -151,7 +153,39 @@ begin
     UClassControleVersao.InserirScript(actVersao2.Caption, '1.0.0.2', vSql);
   finally
     FreeAndNil(vSql);
-  end;end;
+  end;
+end;
+
+procedure TDMControleVersao.actVersao3Execute(Sender: TObject);
+var
+  vSql: TStringList;
+  vArqScript: string;
+begin
+  vSql := TStringList.Create;
+  try
+    vSql.Clear;
+    vSql.Add(' /******************************************************************************/    ');
+    vSql.Add(' /****                           Altering tables                            ****/    ');
+    vSql.Add(' /******************************************************************************/    ');
+    vSql.Add('  ALTER TABLE TB_IMPRESSAO                                   ');
+    vSql.Add('    ADD IMP_IMPRESSORA INTEGER;                              ');
+    vSql.Add('                                                             ');
+    vSql.Add('  ALTER TABLE TB_IMPRESSAO                                   ');
+    vSql.Add('    ADD IMP_DIALOG VARCHAR(1);                               ');
+    vSql.Add('                                                             ');
+    vSql.Add('  ALTER TABLE TB_IMPRESSAO                                   ');
+    vSql.Add('    ADD IMP_PREVIEW VARCHAR(1);                              ');
+    vSql.Add('                                                             ');
+    vSql.Add('  ALTER TABLE TB_BORDERO_RECEBIMENTO_ITEM                    ');
+    vSql.Add('    ADD BRI_VALOR_RECEBIMENTO NUMERIC(15,2);                 ');
+    vSql.Add('                                                             ');
+    vSql.Add('  ALTER TABLE TB_BORDERO_RECEBIMENTO                         ');
+    vSql.Add('    ADD BDR_OBSERVACAO VARCHAR(2000)                         ');
+    UClassControleVersao.InserirScript(actVersao3.Caption, '1.0.0.3', vSql);
+  finally
+    FreeAndNil(vSql);
+  end;
+end;
 
 procedure TDMControleVersao.FDGUIxScriptDialog1Hide(Sender: TObject);
 begin

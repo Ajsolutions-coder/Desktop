@@ -1,21 +1,22 @@
 inherited FrmCadNaturezaOperacao: TFrmCadNaturezaOperacao
   Caption = 'Natureza de Opera'#231#227'o'
-  ClientHeight = 477
-  ClientWidth = 990
+  ClientHeight = 476
+  ClientWidth = 986
   OnClose = FormClose
-  ExplicitWidth = 1006
-  ExplicitHeight = 516
+  ExplicitWidth = 998
+  ExplicitHeight = 514
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 990
-    Height = 436
-    ExplicitWidth = 990
-    ExplicitHeight = 436
+    Width = 986
+    Height = 435
+    ExplicitWidth = 982
+    ExplicitHeight = 434
     inherited pnlControles: TPanel
-      Top = 323
-      Width = 980
-      ExplicitTop = 345
-      ExplicitWidth = 984
+      Top = 370
+      Width = 976
+      ExplicitLeft = 6
+      ExplicitTop = 415
+      ExplicitWidth = 976
       object bvl1: TBevel [0]
         Left = 150
         Top = 1
@@ -283,52 +284,44 @@ inherited FrmCadNaturezaOperacao: TFrmCadNaturezaOperacao
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 980
-      ExplicitWidth = 980
-      inherited lb2: TLabel
-        Left = 134
-        ExplicitLeft = 134
-      end
+      Width = 976
+      ExplicitWidth = 972
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
           'DESCRI'#199#195'O NFE'
           'C'#211'DIGO')
         Text = 'DESCRI'#199#195'O'
-        ExplicitWidth = 109
-        Width = 109
+        ExplicitWidth = 101
+        Width = 105
       end
       inherited edtFiltro: TcxTextEdit
-        Left = 134
-        ExplicitLeft = 134
         ExplicitWidth = 762
         Width = 762
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+        ExplicitLeft = 1026
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-        Width = 365
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 816
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 901
-        ExplicitTop = 3
       end
       inherited btnConfigura: TcxButton
-        Left = 898
+        Left = 933
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 941
-        ExplicitTop = 3
-        ExplicitHeight = 40
+        ExplicitLeft = 929
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 893
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 889
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 980
-      Height = 266
-      ExplicitTop = 51
-      ExplicitWidth = 984
-      ExplicitHeight = 294
+      Width = 976
+      Height = 292
+      ExplicitWidth = 972
+      ExplicitHeight = 291
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMNaturezaOperacao.dsLISTA_NAT_OP
         DataController.Summary.FooterSummaryItems = <
@@ -398,25 +391,22 @@ inherited FrmCadNaturezaOperacao: TFrmCadNaturezaOperacao
       end
     end
     inherited pnlButoon: TPanel
-      Top = 383
-      Width = 980
-      ExplicitTop = 405
-      ExplicitWidth = 984
+      Top = 343
+      Width = 976
+      ExplicitTop = 402
+      ExplicitWidth = 972
       inherited acttb1: TActionToolBar
-        Width = 982
-        ExplicitWidth = 982
+        Width = 974
+        ExplicitLeft = -5
+        ExplicitTop = -16
+        ExplicitWidth = 974
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 410
-      ExplicitWidth = 1141
-      Width = 980
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 990
+    Width = 986
     Caption = 'Cadastro de Natureza de Opera'#231#227'o'
-    ExplicitWidth = 994
+    ExplicitWidth = 982
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96
@@ -428,6 +418,9 @@ inherited FrmCadNaturezaOperacao: TFrmCadNaturezaOperacao
       PixelsPerInch = 96
       BuiltInReportLink = True
     end
+  end
+  inherited ilOpcoes: TcxImageList
+    FormatVersion = 1
   end
   object ilNatOp: TImageList [8]
     ColorDepth = cd32Bit
@@ -572,9 +565,6 @@ inherited FrmCadNaturezaOperacao: TFrmCadNaturezaOperacao
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       000000000000}
-  end
-  inherited ilOpcoes: TcxImageList
-    FormatVersion = 1
   end
   inherited tmrPesquisa: TTimer
     OnTimer = nil

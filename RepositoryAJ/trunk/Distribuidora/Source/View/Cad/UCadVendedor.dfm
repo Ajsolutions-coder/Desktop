@@ -3,16 +3,14 @@ inherited FrmCadVendedor: TFrmCadVendedor
   ClientWidth = 823
   OnClose = FormClose
   ExplicitWidth = 835
-  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 823
-    ExplicitWidth = 819
-    ExplicitHeight = 556
+    ExplicitWidth = 823
     inherited pnlControles: TPanel
       Width = 813
-      ExplicitTop = 491
-      ExplicitWidth = 809
+      ExplicitTop = 485
+      ExplicitWidth = 813
       object bvl1: TBevel [0]
         Left = 101
         Top = 1
@@ -70,26 +68,22 @@ inherited FrmCadVendedor: TFrmCadVendedor
         ExplicitWidth = 541
         Width = 541
       end
-      inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 365
+      inherited btnConfigura: TcxButton
+        Left = 770
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 766
       end
       inherited btnFiltrar: TcxButton
-        Left = 649
+        Left = 730
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 645
-      end
-      inherited btnConfigura: TcxButton
-        Left = 731
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 727
+        ExplicitLeft = 726
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 813
-      Height = 384
-      ExplicitWidth = 809
-      ExplicitHeight = 386
+      ExplicitWidth = 813
+      ExplicitHeight = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMVendedor.dsLISTA_VENDEDOR
         DataController.Summary.FooterSummaryItems = <
@@ -137,20 +131,13 @@ inherited FrmCadVendedor: TFrmCadVendedor
     end
     inherited pnlButoon: TPanel
       Width = 813
-      ExplicitTop = 464
-      ExplicitWidth = 809
+      ExplicitTop = 458
+      ExplicitWidth = 813
       inherited acttb1: TActionToolBar
         Width = 811
         ActionManager = actmgrLegenda
         ExplicitWidth = 807
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 441
-      ExplicitTop = 443
-      ExplicitWidth = 809
-      ExplicitHeight = 24
-      Width = 813
     end
   end
   inherited pnlTitulo: TPanel

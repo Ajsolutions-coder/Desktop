@@ -1,45 +1,61 @@
 inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
   Caption = 'Manuten'#231#227'o de Nota Fiscal Recebida'
-  ClientHeight = 570
+  ClientHeight = 571
   ClientWidth = 1131
   OnClose = FormClose
   ExplicitWidth = 1143
-  ExplicitHeight = 608
+  ExplicitHeight = 609
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 510
+    Top = 511
     Width = 1131
-    ExplicitTop = 509
-    ExplicitWidth = 1127
+    ExplicitTop = 511
+    ExplicitWidth = 1131
     inherited btnCancelar: TcxButton
-      Left = 703
+      AlignWithMargins = True
+      Left = 688
+      Top = 5
       Width = 142
+      Height = 50
       LookAndFeel.SkinName = ''
       TabOrder = 6
-      ExplicitLeft = 699
+      ExplicitLeft = 684
+      ExplicitTop = 5
       ExplicitWidth = 142
+      ExplicitHeight = 30
     end
     inherited btnConfirmar: TcxButton
-      Left = 845
+      AlignWithMargins = True
+      Left = 836
+      Top = 5
       Width = 142
+      Height = 50
       LookAndFeel.SkinName = ''
       TabOrder = 2
-      ExplicitLeft = 841
+      ExplicitLeft = 832
+      ExplicitTop = 5
       ExplicitWidth = 142
+      ExplicitHeight = 30
     end
     inherited btnFechar: TcxButton
-      Left = 987
+      AlignWithMargins = True
+      Left = 984
+      Top = 5
       Width = 142
+      Height = 50
       LookAndFeel.SkinName = ''
       TabOrder = 4
-      ExplicitLeft = 983
+      ExplicitLeft = 980
+      ExplicitTop = 5
       ExplicitWidth = 142
+      ExplicitHeight = 30
     end
     object btnImportarXml: TBitBtn
-      Left = 561
-      Top = 2
+      AlignWithMargins = True
+      Left = 540
+      Top = 5
       Width = 142
-      Height = 56
+      Height = 50
       Align = alRight
       Caption = 'Importar XML [F1]'
       Font.Charset = DEFAULT_CHARSET
@@ -100,17 +116,18 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
         2A272E181E393A9C1C1C1C1C1C1C1C1C1C1C9C0101EE030DF5070F25359C9C1C
         1C1C1C1C1C1C1C1C1C1C1C9C9C01010104291B9C9C1C1C1C1C1C1C1C1C1C1C1C
         1C1C1C1C1CA09C9C9C9C9C1C1C1C1C1C1C1C1C1C1C1C1C1C1C1C}
-      Layout = blGlyphTop
       ParentFont = False
       TabOrder = 1
       OnClick = btnImportarXmlClick
-      ExplicitLeft = 557
+      ExplicitLeft = 536
+      ExplicitHeight = 30
     end
     object btnLancarItens: TBitBtn
-      Left = 419
-      Top = 2
+      AlignWithMargins = True
+      Left = 392
+      Top = 5
       Width = 142
-      Height = 56
+      Height = 50
       Align = alRight
       BiDiMode = bdLeftToRight
       Caption = 'Lan'#231'ar Itens [F9]'
@@ -230,19 +247,20 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
         FF00FFFF00FF1322BD050DA5FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FF878787727272FF00FFFF00FF}
-      Layout = blGlyphTop
       NumGlyphs = 2
       ParentBiDiMode = False
       ParentFont = False
       TabOrder = 0
       OnClick = btnLancarItensClick
-      ExplicitLeft = 415
+      ExplicitLeft = 388
+      ExplicitHeight = 30
     end
     object btnAtualizaDados: TBitBtn
-      Left = 269
-      Top = 2
+      AlignWithMargins = True
+      Left = 236
+      Top = 5
       Width = 150
-      Height = 56
+      Height = 50
       Align = alRight
       Caption = 'Atualizar Cest/NCM'
       Font.Charset = DEFAULT_CHARSET
@@ -303,42 +321,43 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
         0101010101013735807E08D6D2EBF2F0EEF851CD010101010101010101013335
         7F060404D8F6F4F1EFFC50505050505050505050505050350604040404FBF5F3
         F9040404040404040404040404040404040404040404FAFD0404}
-      Layout = blGlyphTop
       ParentFont = False
       TabOrder = 5
       OnClick = btnAtualizaDadosClick
-      ExplicitLeft = 265
+      ExplicitLeft = 232
+      ExplicitHeight = 30
     end
   end
   inherited pnlDados: TPanel
     Width = 1131
-    Height = 510
+    Height = 511
     Padding.Left = 3
     Padding.Right = 3
     Padding.Bottom = 3
     ExplicitWidth = 1127
-    ExplicitHeight = 509
+    ExplicitHeight = 505
     inherited pgcManutencao: TPageControl
       Left = 5
       Width = 1121
-      Height = 434
+      Height = 435
+      ActivePage = tsItens
       ParentFont = False
       OnChange = pgcManutencaoChange
       ExplicitLeft = 5
       ExplicitWidth = 1117
-      ExplicitHeight = 433
+      ExplicitHeight = 429
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 1113
-        ExplicitHeight = 406
+        ExplicitHeight = 407
         inherited pnlDadosPrincipais: TPanel
           Width = 1113
-          Height = 406
+          Height = 407
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
           ParentFont = False
           ExplicitWidth = 1109
-          ExplicitHeight = 405
+          ExplicitHeight = 401
           object lblVlrConferencia: TLabel
             Left = 933
             Top = 352
@@ -1575,7 +1594,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             Top = 112
             Width = 1103
             Height = 126
-            ActivePage = tsFornecedor
+            ActivePage = tsCliente
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
@@ -1933,8 +1952,8 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
                   OnClick = btnAlterarClienteClick
                 end
                 object dbcbbNF_CLIENTE: TcxDBLookupComboBox
-                  Left = 10
-                  Top = 26
+                  Left = 5
+                  Top = 25
                   DataBinding.DataField = 'NF_CLIENTE'
                   DataBinding.DataSource = DMNotaFiscalRecebida.dsTB_NOTA_FISCAL
                   ParentFont = False
@@ -1949,6 +1968,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
                       FieldName = 'cli_id'
                     end>
                   Properties.ListOptions.ShowHeader = False
+                  Properties.ListSource = DMCliente.dsPESQUISA_CLIENTE
                   Properties.OnChange = dbcbbNF_CLIENTEPropertiesChange
                   TabOrder = 0
                   OnExit = dbcbbNF_CLIENTEExit
@@ -4115,7 +4135,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           Left = 0
           Top = 0
           Width = 1113
-          Height = 406
+          Height = 407
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -4128,11 +4148,12 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitHeight = 427
           object cxgrdItensNotaFiscal: TcxGrid
             Left = 2
             Top = 35
             Width = 1109
-            Height = 323
+            Height = 324
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -4141,6 +4162,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             Font.Style = []
             ParentFont = False
             TabOrder = 0
+            ExplicitHeight = 344
             object cxGridDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -4290,7 +4312,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           object pnlControlesItens: TPanel
             AlignWithMargins = True
             Left = 5
-            Top = 361
+            Top = 362
             Width = 1103
             Height = 40
             Align = alBottom
@@ -4309,6 +4331,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             ParentFont = False
             ShowCaption = False
             TabOrder = 1
+            ExplicitTop = 382
             object btnLancarCustos: TBitBtn
               Left = 646
               Top = 5
@@ -5162,7 +5185,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           Left = 0
           Top = 0
           Width = 1113
-          Height = 406
+          Height = 407
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -5176,6 +5199,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitHeight = 427
           object pnlNFeCabecalho: TPanel
             Tag = 50
             Left = 2
@@ -5198,7 +5222,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             Left = 2
             Top = 34
             Width = 1109
-            Height = 326
+            Height = 327
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -5207,6 +5231,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitHeight = 347
             object cxgrdbtblvwPagamentosDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -5316,7 +5341,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           end
           object pnlControleRecebimentos: TPanel
             Left = 2
-            Top = 360
+            Top = 361
             Width = 1109
             Height = 44
             Align = alBottom
@@ -5331,6 +5356,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             ParentFont = False
             ShowCaption = False
             TabOrder = 2
+            ExplicitTop = 381
             DesignSize = (
               1109
               44)
@@ -6020,7 +6046,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           Left = 0
           Top = 0
           Width = 1113
-          Height = 406
+          Height = 407
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -6034,11 +6060,12 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitHeight = 427
           object cxgrdCustoProdutos: TcxGrid
             Left = 2
             Top = 49
             Width = 1109
-            Height = 311
+            Height = 312
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -6047,6 +6074,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             Font.Style = []
             ParentFont = False
             TabOrder = 0
+            ExplicitHeight = 332
             object cxgrdbtblvw2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -6193,7 +6221,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           end
           object pnl3: TPanel
             Left = 2
-            Top = 360
+            Top = 361
             Width = 1109
             Height = 44
             Align = alBottom
@@ -6208,6 +6236,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             ParentFont = False
             ShowCaption = False
             TabOrder = 1
+            ExplicitTop = 381
             DesignSize = (
               1109
               44)
@@ -7210,7 +7239,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           Left = 0
           Top = 0
           Width = 1113
-          Height = 406
+          Height = 407
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -7227,10 +7256,10 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 382
+          ExplicitHeight = 427
           object pnlLegenda: TPanel
             Left = 5
-            Top = 345
+            Top = 346
             Width = 1103
             Height = 56
             Align = alBottom
@@ -7247,7 +7276,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             ParentBackground = False
             ParentFont = False
             TabOrder = 0
-            ExplicitTop = 321
+            ExplicitTop = 366
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
@@ -7505,7 +7534,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             Left = 5
             Top = 5
             Width = 1103
-            Height = 340
+            Height = 341
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -7514,7 +7543,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 316
+            ExplicitHeight = 361
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -7637,16 +7666,16 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
           Left = 0
           Top = 0
           Width = 1113
-          Height = 406
+          Height = 407
           Margins.Left = 0
           Margins.Top = 0
           Margins.Right = 0
           Margins.Bottom = 0
           Align = alClient
           TabOrder = 0
-          ExplicitHeight = 382
+          ExplicitHeight = 402
           ControlData = {
-            4C00000008730000F62900000000000000000000000000000000000000000000
+            4C00000008730000112A00000000000000000000000000000000000000000000
             000000004C000000000000000000000001000000E0D057007335CF11AE690800
             2B2E126208000000000000004C0000000114020000000000C000000000000046
             8000000000000000000000000000000000000000000000000000000000000000
@@ -7656,7 +7685,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
     end
     object pnlTotais: TPanel
       Left = 5
-      Top = 436
+      Top = 437
       Width = 1121
       Height = 69
       Align = alBottom
@@ -7674,7 +7703,7 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
-      ExplicitTop = 435
+      ExplicitTop = 431
       ExplicitWidth = 1117
       object grpTotalizadores: TGroupBox
         Left = 5
@@ -7971,16 +8000,16 @@ inherited FrmManNotaFiscalRecebida: TFrmManNotaFiscalRecebida
     end
   end
   inherited ACBrEnterTab: TACBrEnterTab
-    Left = 120
-    Top = 529
+    Left = 32
+    Top = 537
   end
   inherited ApplicationEvents: TApplicationEvents
-    Left = 112
-    Top = 529
+    Left = 8
+    Top = 513
   end
   inherited cxstylrpstryCores: TcxStyleRepository
-    Left = 200
-    Top = 529
+    Left = 32
+    Top = 521
     PixelsPerInch = 96
     object cxStyle1: TcxStyle
       AssignedValues = [svFont]

@@ -38,7 +38,12 @@ uses
   FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
   Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit,
   cxDropDownEdit, System.Actions, Vcl.ActnList,
-  Vcl.PlatformDefaultStyleActnCtrls, cxProgressBar;
+  Vcl.PlatformDefaultStyleActnCtrls, cxProgressBar, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
+  dxBarBuiltInMenu, cxImageList;
 
 type
   TFrmMovRecebimento = class(TFrmCadPadrao)

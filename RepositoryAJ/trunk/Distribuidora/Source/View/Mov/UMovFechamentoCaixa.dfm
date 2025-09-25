@@ -2,7 +2,7 @@ inherited FrmMovFechamentoCaixa: TFrmMovFechamentoCaixa
   Caption = 'Sistema de Gest'#227'o - Comercial'
   ClientWidth = 1149
   OnClose = FormClose
-  ExplicitWidth = 1165
+  ExplicitWidth = 1161
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1149

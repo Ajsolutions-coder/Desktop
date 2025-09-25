@@ -233,6 +233,8 @@ End;
   function RetornarConfiguracaoPadrao(): Integer;
   procedure ImprimirBoletosCarne(pTipoBoleto: string = '');
 
+  procedure AtualizarVctBoleto(pDtVencimento: TDateTime);
+
   var
   // Querys para Lançar a Auditoria
     QryAnterior, QryNovo, QryAnteriorConf, QryNovoConf: TFDQuery;
@@ -325,6 +327,7 @@ begin
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     (tb_boleto_conf.bolc_cedente_agencia||''-''||tb_boleto_conf.bolc_cedente_agencia_dig) as Agencia,     ');
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     (tb_boleto_conf.bolc_cedente_conta||''-''||tb_boleto_conf.bolc_cedente_conta_dig) as Conta,           ');
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_recebimento.rec_cliente,                             ');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_recebimento.rec_status,                              ');
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_nome,                            ');
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_cnpj_cpf,                        ');
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_endereco,                        ');
@@ -3345,6 +3348,18 @@ begin
     DMBoleto.fdqryLISTA_BOLETO.GotoBookmark(Registro);
     DMBoleto.fdqryLISTA_BOLETO.FreeBookmark(Registro);
   end;
+end;
+
+procedure AtualizarVctBoleto(pDtVencimento: TDateTime);
+begin
+  DMBoleto.fdqryLISTA_BOLETO.Edit;
+  DMBoleto.fdqryLISTA_BOLETOBOL_DT_VENCIMENTO.AsDateTime := pDtVencimento;
+  if (DMBoleto.fdqryLISTA_BOLETO.State in [dsEdit, dsInsert]) then
+    DMBoleto.fdqryLISTA_BOLETO.Post;
+
+  if (DMBoleto.fdtrnsBoleto.Active) then
+    DMBoleto.fdtrnsBoleto.CommitRetaining;
+
 end;
 
 end.

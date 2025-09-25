@@ -1,47 +1,51 @@
 inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
   Caption = 'Relat'#243'rio de Notas Fiscais'
-  ClientHeight = 416
-  ClientWidth = 718
+  ClientHeight = 595
+  ClientWidth = 722
   OnClose = FormClose
   ExplicitWidth = 734
-  ExplicitHeight = 455
+  ExplicitHeight = 633
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 356
-    Width = 718
-    ExplicitTop = 371
-    ExplicitWidth = 722
+    Top = 535
+    Width = 722
+    ExplicitTop = 518
+    ExplicitWidth = 718
     inherited btnCancelar: TBitBtn
-      Left = 465
-      ExplicitLeft = 465
+      Left = 476
+      ExplicitLeft = 472
+      ExplicitTop = 2
+      ExplicitHeight = 56
     end
     inherited btnConfirmar: TBitBtn
-      Left = 589
+      Left = 598
       OnClick = btnConfirmarClick
-      ExplicitLeft = 589
+      ExplicitLeft = 594
+      ExplicitTop = 2
+      ExplicitHeight = 56
     end
   end
   inherited pnlDados: TPanel
-    Width = 718
-    Height = 356
-    ExplicitWidth = 722
-    ExplicitHeight = 371
+    Width = 722
+    Height = 535
+    ExplicitWidth = 718
+    ExplicitHeight = 518
     inherited pgcManutencao: TPageControl
       Width = 718
-      Height = 353
+      Height = 531
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 718
-      ExplicitHeight = 367
+      ExplicitWidth = 714
+      ExplicitHeight = 514
       inherited tsFiltros: TTabSheet
         ExplicitWidth = 710
-        ExplicitHeight = 325
+        ExplicitHeight = 503
         inherited pnlFiltros: TPanel
           Width = 710
-          Height = 325
+          Height = 503
           ParentFont = False
-          ExplicitWidth = 710
-          ExplicitHeight = 339
-          object pnl1: TPanel
+          ExplicitWidth = 706
+          ExplicitHeight = 486
+          object pnlDiversos: TPanel
             Left = 2
             Top = 2
             Width = 706
@@ -52,11 +56,12 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
+            ExplicitWidth = 702
             object grpTipoRel: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 101
+              Width = 133
               Height = 69
               Align = alLeft
               Caption = '| Relat'#243'rio |'
@@ -70,7 +75,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               object cbbTipoRelatorio: TJvComboBox
                 Left = 10
                 Top = 32
-                Width = 80
+                Width = 113
                 Height = 19
                 Style = csOwnerDrawVariable
                 CharCase = ecUpperCase
@@ -82,16 +87,20 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
                 ItemHeight = 13
                 ParentFont = False
                 TabOrder = 0
-                Text = 'SINT'#201'TICO'
+                Text = 'SINT'#201'TICO M1'
+                OnChange = cbbTipoRelatorioChange
                 Items.Strings = (
-                  'SINT'#201'TICO'
-                  'ANAL'#205'TICO')
+                  'SINT'#201'TICO M1'
+                  'SINT'#201'TICO M2'
+                  'ANAL'#205'TICO'
+                  'ITENS VENDIDOS'
+                  'POR NCM')
                 ItemIndex = 0
               end
             end
             object grpTipoNfe: TGroupBox
               AlignWithMargins = True
-              Left = 114
+              Left = 146
               Top = 7
               Width = 110
               Height = 69
@@ -131,7 +140,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
             end
             object grpTipo: TGroupBox
               AlignWithMargins = True
-              Left = 230
+              Left = 262
               Top = 7
               Width = 93
               Height = 69
@@ -169,9 +178,9 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
             end
             object grpStaus: TGroupBox
               AlignWithMargins = True
-              Left = 329
+              Left = 361
               Top = 7
-              Width = 151
+              Width = 129
               Height = 69
               Align = alLeft
               Caption = '| Staus |'
@@ -185,7 +194,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               object cbbStatus: TJvComboBox
                 Left = 10
                 Top = 32
-                Width = 131
+                Width = 109
                 Height = 19
                 Style = csOwnerDrawVariable
                 CharCase = ecUpperCase
@@ -202,7 +211,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
                   'TODOS'
                   'DIGITADA'
                   'GERADA'
-                  'PENDENTE RETORNO'
+                  'PEND. RETORNO'
                   'TRANSMITIDA'
                   'ENVIADA EMAIL'
                   'CANCELADA')
@@ -213,7 +222,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               AlignWithMargins = True
               Left = 603
               Top = 7
-              Width = 92
+              Width = 96
               Height = 69
               Align = alClient
               Caption = '| S'#233'rie NFC-e|'
@@ -224,7 +233,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 5
-              ExplicitWidth = 96
+              ExplicitWidth = 92
               object edtNumeroSerie: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -296,9 +305,9 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
             end
             object grpCodigoNfe: TGroupBox
               AlignWithMargins = True
-              Left = 486
+              Left = 496
               Top = 7
-              Width = 111
+              Width = 101
               Height = 69
               Align = alLeft
               Caption = '| N'#186' NF-e |'
@@ -315,14 +324,14 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
                 Properties.Alignment.Horz = taCenter
                 Properties.CharCase = ecUpperCase
                 TabOrder = 0
-                Width = 91
+                Width = 81
               end
             end
           end
-          object pnl3: TPanel
+          object pnlCliente: TPanel
             Left = 2
             Top = 85
-            Width = 702
+            Width = 706
             Height = 83
             Align = alTop
             Caption = 'r'
@@ -331,7 +340,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 706
+            ExplicitWidth = 702
             object grpFornecedor: TGroupBox
               AlignWithMargins = True
               Left = 135
@@ -347,8 +356,9 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
+              ExplicitWidth = 560
               DesignSize = (
-                560
+                564
                 69)
               object edtCodigoFornecedor: TJvComboEdit
                 Left = 10
@@ -411,8 +421,8 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
-                ExplicitWidth = 463
-                Width = 455
+                ExplicitWidth = 455
+                Width = 459
               end
             end
             object grpEscolha: TGroupBox
@@ -458,7 +468,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               AlignWithMargins = True
               Left = 135
               Top = 7
-              Width = 560
+              Width = 564
               Height = 69
               Align = alClient
               Caption = '| Cliente |'
@@ -469,9 +479,9 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitWidth = 564
+              ExplicitWidth = 560
               DesignSize = (
-                560
+                564
                 69)
               object edtCodigoCliente: TJvComboEdit
                 Left = 10
@@ -534,23 +544,23 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
-                ExplicitWidth = 462
-                Width = 454
+                ExplicitWidth = 454
+                Width = 458
               end
             end
           end
-          object pnl5: TPanel
+          object pnlPeriodo: TPanel
             Left = 2
-            Top = 251
-            Width = 702
+            Top = 417
+            Width = 706
             Height = 83
             Align = alTop
             Padding.Left = 3
             Padding.Top = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            TabOrder = 3
-            ExplicitWidth = 706
+            TabOrder = 5
+            ExplicitWidth = 702
             object grpDataEmissao: TGroupBox
               AlignWithMargins = True
               Left = 466
@@ -566,6 +576,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 229
               object lbl4: TLabel
                 Left = 10
                 Top = 23
@@ -777,7 +788,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
           object pnlProduto: TPanel
             Left = 2
             Top = 168
-            Width = 702
+            Width = 706
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -785,14 +796,14 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 706
+            ExplicitWidth = 702
             object grpProduto: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 316
+              Width = 692
               Height = 69
-              Align = alLeft
+              Align = alClient
               Caption = '| Produto |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -801,8 +812,9 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 688
               DesignSize = (
-                316
+                692
                 69)
               object edtCodigoProduto: TJvComboEdit
                 Left = 10
@@ -865,16 +877,30 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
-                Width = 206
+                ExplicitWidth = 578
+                Width = 582
               end
             end
+          end
+          object pnlImposto: TPanel
+            Left = 2
+            Top = 334
+            Width = 706
+            Height = 83
+            Align = alTop
+            Padding.Left = 3
+            Padding.Top = 3
+            Padding.Right = 3
+            Padding.Bottom = 3
+            TabOrder = 4
+            ExplicitWidth = 702
             object grpGrupo: TGroupBox
               AlignWithMargins = True
-              Left = 329
+              Left = 7
               Top = 7
-              Width = 366
+              Width = 533
               Height = 69
-              Align = alClient
+              Align = alLeft
               Caption = '| Grupo |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -882,10 +908,9 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              TabOrder = 1
-              ExplicitWidth = 370
+              TabOrder = 0
               DesignSize = (
-                366
+                533
                 69)
               object edtCodigoGrupo: TJvComboEdit
                 Left = 10
@@ -967,8 +992,189 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
-                ExplicitWidth = 286
-                Width = 282
+                Width = 449
+              end
+            end
+            object grpGrupo1: TGroupBox
+              AlignWithMargins = True
+              Left = 546
+              Top = 7
+              Width = 153
+              Height = 69
+              Align = alClient
+              Caption = '| Imposto Aproximado |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 1
+              ExplicitWidth = 149
+              object edtImposto: TJvCalcEdit
+                Left = 10
+                Top = 32
+                Width = 133
+                Height = 21
+                DisplayFormat = ',0.00'
+                TabOrder = 0
+                DecimalPlacesAlwaysShown = False
+              end
+            end
+          end
+          object pnlMarca: TPanel
+            Left = 2
+            Top = 251
+            Width = 706
+            Height = 83
+            Align = alTop
+            Padding.Left = 3
+            Padding.Top = 3
+            Padding.Right = 3
+            Padding.Bottom = 3
+            TabOrder = 3
+            ExplicitWidth = 702
+            object grpMarca: TGroupBox
+              AlignWithMargins = True
+              Left = 7
+              Top = 7
+              Width = 576
+              Height = 69
+              Align = alClient
+              Caption = '| Marca |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 0
+              ExplicitWidth = 572
+              DesignSize = (
+                576
+                69)
+              object edtCodigoMarca: TJvComboEdit
+                Left = 10
+                Top = 32
+                Width = 59
+                Height = 21
+                Alignment = taCenter
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                Glyph.Data = {
+                  36060000424D3606000000000000360000002800000020000000100000000100
+                  18000000000000060000120B0000120B00000000000000000000FF00FF314B62
+                  AC7D7EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FFFF00FFFF00FFFF00FFFF00FF777777BDBDBDFF00FFFF00FFFF00FFFF00FFFF
+                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF5084B20F6FE1
+                  325F8CB87E7AFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FFFF00FFFF00FFFF00FFABABAB9797978B8B8BC1C1C1FF00FFFF00FFFF00FFFF
+                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF32A0FE37A1FF
+                  106FE2325F8BB67D79FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FFFF00FFFF00FFFF00FFB8B8B8BCBCBC9898988A8A8AC0C0C0FF00FFFF00FFFF
+                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF37A4FE
+                  379FFF0E6DDE355F89BB7F79FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FFFF00FFFF00FFFF00FFFF00FFBBBBBBBCBCBC9595958B8B8BC2C2C2FF00FFFF
+                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+                  37A4FE359EFF0F6FDE35608BA67B7FFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FFFF00FFFF00FFFF00FFFF00FFFF00FFBBBBBBBABABA9696968C8C8CBABABAFF
+                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+                  FF00FF38A5FE329DFF156DCE444F5BFF00FF9C6B65AF887BAF887EAA8075FF00
+                  FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFBCBCBCB9B9B99494947E7E7EFF
+                  00FF979797AAAAAAABABABA5A5A5FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+                  FF00FFFF00FF3BABFFA1CAE7AD8679A98373E0CFB1FFFFDAFFFFDDFCF8CFCCB2
+                  9FA1746BFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFBEBEBED1D1D1A8A8A8A3
+                  A3A3D4D4D4F1F1F1F2F2F2EBEBEBC5C5C59D9D9DFF00FFFF00FFFF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFC0917DFCE9ACFFFFCCFFFFCFFFFFD0FFFFDEFFFF
+                  FAE3D3D1996965FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB1B1B1DD
+                  DDDDEBEBEBECECECEDEDEDF2F2F2FDFDFDE3E3E3969696FF00FFFF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFB08978FAD192FEF4C2FFFFD0FFFFDAFFFFF6FFFF
+                  FCFFFFFCB69384FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA9A9A9D1
+                  D1D1E7E7E7EDEDEDF1F1F1FBFBFBFEFEFEFEFEFEB1B1B1FF00FFFF00FFFF00FF
+                  FF00FFFF00FFFF00FFB08978FEDA97EDB478FBEEBBFFFFD3FFFFDCFFFFF4FFFF
+                  F4FFFFE2E9DDBCA67B73FF00FFFF00FFFF00FFFF00FFFF00FFA9A9A9D5D5D5C1
+                  C1C1E3E3E3EEEEEEF1F1F1FBFBFBFBFBFBF4F4F4DCDCDCA2A2A2FF00FFFF00FF
+                  FF00FFFF00FFFF00FFB18A78FFDE99E9A167F4D199FEFCCCFFFFD5FFFFDAFFFF
+                  DCFFFFD7EFE6C5A97E75FF00FFFF00FFFF00FFFF00FFFF00FFA9A9A9D6D6D6B7
+                  B7B7D2D2D2EBEBEBEFEFEFF1F1F1F1F1F1EFEFEFE2E2E2A4A4A4FF00FFFF00FF
+                  FF00FFFF00FFFF00FFAA7F73FAE0A4F0B778EEBA7BF6DDA6FEFBCCFFFFD3FFFF
+                  D1FFFFD7D9C5A7A3756CFF00FFFF00FFFF00FFFF00FFFF00FFA4A4A4D9D9D9C2
+                  C2C2C3C3C3D8D8D8EBEBEBEEEEEEEDEDEDEFEFEFCECECE9E9E9EFF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFCEB293FFFEDDF4D1A5EEBA7BF2C78FF8E1ABFCF0
+                  BAFCFACAA3776FFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1C1C1F2
+                  F2F2D7D7D7C3C3C3CDCDCDDBDBDBE3E3E3E9E9E99F9F9FFF00FFFF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFA1746BE1D4D3FFFEEEF7CC8CF0B473F7C788FCE3
+                  A5C2A088A5776CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9D9D9DE2
+                  E2E2F8F8F8CECECEC0C0C0CCCCCCDADADAB7B7B79F9F9FFF00FFFF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFFF00FF986865BA9587EAD7A4EAD59EE0C097A577
+                  6CA5776CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF96
+                  9696B3B3B3D3D3D3D0D0D0C9C9C99F9F9F9F9F9FFF00FFFF00FFFF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA77E70A98073A4786EFF00
+                  FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+                  00FFFF00FFA2A2A2A3A3A39F9F9FFF00FFFF00FFFF00FFFF00FF}
+                NumGlyphs = 2
+                ParentFont = False
+                TabOrder = 0
+                Text = ''
+                OnButtonClick = edtCodigoMarcaButtonClick
+                OnExit = edtCodigoMarcaExit
+              end
+              object edtDescricaoMarca: TcxTextEdit
+                Left = 73
+                Top = 32
+                Anchors = [akLeft, akTop, akRight]
+                Enabled = False
+                ParentFont = False
+                Properties.AutoSelect = False
+                Properties.HideSelection = False
+                StyleDisabled.Color = clWindow
+                StyleDisabled.TextColor = clBackground
+                TabOrder = 1
+                ExplicitWidth = 484
+                Width = 488
+              end
+            end
+            object grpQuebra: TGroupBox
+              AlignWithMargins = True
+              Left = 589
+              Top = 7
+              Width = 110
+              Height = 69
+              Align = alRight
+              Caption = '| Quebrar por |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 1
+              ExplicitLeft = 585
+              object cbbQuebra: TJvComboBox
+                Left = 10
+                Top = 32
+                Width = 89
+                Height = 19
+                Style = csOwnerDrawVariable
+                CharCase = ecUpperCase
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ItemHeight = 13
+                ParentFont = False
+                TabOrder = 0
+                Text = 'GRUPO'
+                OnChange = cbbTipoNotaChange
+                Items.Strings = (
+                  'GRUPO'
+                  'MARCA'
+                  'NCM')
+                ItemIndex = 0
               end
             end
           end
@@ -981,7 +1187,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
           Left = 0
           Top = 0
           Width = 710
-          Height = 339
+          Height = 501
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -999,7 +1205,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
             Left = 5
             Top = 5
             Width = 700
-            Height = 329
+            Height = 491
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1259,7 +1465,7 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
               Left = 5
               Top = 47
               Width = 690
-              Height = 277
+              Height = 439
               Align = alBottom
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -1417,28 +1623,139 @@ inherited FrmRelNotaFiscal: TFrmRelNotaFiscal
         end
       end
       inherited tsConfRDPrint: TTabSheet
-        ExplicitWidth = 706
-        ExplicitHeight = 324
+        ExplicitWidth = 710
+        ExplicitHeight = 503
         inherited pnlConfRDPrint: TPanel
           Width = 710
-          Height = 339
+          Height = 501
           ExplicitWidth = 710
-          ExplicitHeight = 339
+          ExplicitHeight = 501
+        end
+      end
+      object tsLegendas: TTabSheet
+        Caption = 'Legendas'
+        ImageIndex = 3
+        object Panel1: TPanel
+          Left = 0
+          Top = 0
+          Width = 710
+          Height = 501
+          Align = alClient
+          BevelInner = bvRaised
+          BevelOuter = bvLowered
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentBackground = False
+          ParentFont = False
+          ShowCaption = False
+          TabOrder = 0
+          object lbl1: TLabel
+            AlignWithMargins = True
+            Left = 5
+            Top = 5
+            Width = 700
+            Height = 31
+            Align = alTop
+            AutoSize = False
+            Caption = 
+              '1 - Os calc'#250'los do imposto aproximado, s'#243' ser'#227'o realizados nas N' +
+              'F-e Emitidas, exclu'#237'ndo canceladas, devolu'#231#227'o e bonifica'#231#227'o.'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            WordWrap = True
+            ExplicitLeft = 13
+            ExplicitTop = 10
+            ExplicitWidth = 676
+          end
+          object lbl2: TLabel
+            AlignWithMargins = True
+            Left = 5
+            Top = 42
+            Width = 700
+            Height = 31
+            Align = alTop
+            AutoSize = False
+            Caption = 
+              '2 - Ao escolher o tipo do relat'#243'rio como SINT'#201'TICO, o sistema n'#227 +
+              'o ir'#225' calcular as notas canceladas.'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            WordWrap = True
+            ExplicitLeft = 13
+            ExplicitTop = 34
+            ExplicitWidth = 676
+          end
+          object lbl3: TLabel
+            AlignWithMargins = True
+            Left = 5
+            Top = 79
+            Width = 700
+            Height = 31
+            Align = alTop
+            AutoSize = False
+            Caption = 
+              '3 - Ao escolher o tipo do relat'#243'rio como ANAL'#205'TICO, o sistema n'#227 +
+              'o ir'#225' descartar nenhum valor.'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            WordWrap = True
+            ExplicitWidth = 676
+          end
+          object lbl6: TLabel
+            AlignWithMargins = True
+            Left = 5
+            Top = 116
+            Width = 700
+            Height = 31
+            Align = alTop
+            AutoSize = False
+            Caption = 
+              '4 - Ao escolher o tipo do relat'#243'rio como ITENS VENDIDOS, o siste' +
+              'ma ir'#225' trazer somente os itens vendidos com a finalidade 1 = NOR' +
+              'MAL, descartando 2 = COMPLEMENTAR, 3 = AJUSTE e 4 = DEVOLU'#199#195'O/RE' +
+              'TORNO.'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            WordWrap = True
+          end
         end
       end
     end
   end
   inherited ACBrEnterTab: TACBrEnterTab
     Left = 248
-    Top = 569
+    Top = 591
   end
   inherited ApplicationEvents: TApplicationEvents
-    Left = 48
-    Top = 569
+    Left = 64
+    Top = 591
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 144
-    Top = 569
+    Top = 591
     PixelsPerInch = 96
   end
   object dsSelecao: TDataSource

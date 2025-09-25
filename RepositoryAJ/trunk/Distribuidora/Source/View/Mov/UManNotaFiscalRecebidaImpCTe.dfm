@@ -64,9 +64,7 @@ inherited FrmManNotaFiscalRecebidaImpCTe: TFrmManNotaFiscalRecebidaImpCTe
       StyleFocused.LookAndFeel.NativeStyle = True
       StyleHot.LookAndFeel.NativeStyle = True
       TabOrder = 3
-      ExplicitLeft = 6
-      ExplicitTop = 13
-      ExplicitHeight = 21
+      Visible = False
       Width = 611
     end
   end
@@ -927,6 +925,7 @@ inherited FrmManNotaFiscalRecebidaImpCTe: TFrmManNotaFiscalRecebidaImpCTe
                 DataController.DataModeController.SmartRefresh = True
                 DataController.DataSource = DMNotaFiscalRecebida.dsSEL_CONHECIMENTO_TRANSPORTE
                 DataController.Filter.Options = [fcoCaseInsensitive]
+                DataController.Filter.AutoDataSetFilter = True
                 DataController.Summary.DefaultGroupSummaryItems = <>
                 DataController.Summary.FooterSummaryItems = <
                   item

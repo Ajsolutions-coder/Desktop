@@ -13,13 +13,11 @@ object frmManGrafico: TfrmManGrafico
   Font.Name = 'Tahoma'
   Font.Style = []
   KeyPreview = True
-  OldCreateOrder = False
   Position = poScreenCenter
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnKeyDown = FormKeyDown
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object dbchtGrafico: TDBChart
     Left = 0
@@ -63,6 +61,7 @@ object frmManGrafico: TfrmManGrafico
     Legend.CheckBoxesStyle = cbsRadio
     Legend.HorizMargin = 69
     Legend.LegendStyle = lsValues
+    Legend.Symbol.Gradient.EndColor = 3513587
     Legend.Symbol.Pen.Color = clDefault
     Legend.TextStyle = ltsPlain
     Legend.TopPos = 50
@@ -80,6 +79,8 @@ object frmManGrafico: TfrmManGrafico
     Align = alClient
     BevelOuter = bvNone
     TabOrder = 0
+    ExplicitWidth = 1199
+    ExplicitHeight = 571
     DefaultCanvas = 'TTeeCanvas3D'
     PrintMargins = (
       15
@@ -101,6 +102,7 @@ object frmManGrafico: TfrmManGrafico
       9300723
       11842740)
     object graColuna: TBarSeries
+      HoverElement = []
       BarBrush.Gradient.EndColor = 1330417
       BarBrush.Gradient.Visible = True
       BarPen.Color = clDefault
@@ -131,16 +133,14 @@ object frmManGrafico: TfrmManGrafico
       YValues.Name = 'Bar'
       YValues.Order = loDescending
       YValues.ValueSource = 'GRA_BAR'
-      Data = {
-        04030000000000000000003440FF0900000031202D2054657374650000000000
-        003940FF08000000322D2054657374650000000000003840FF0900000033202D
-        205465737465}
     end
     object graPizza: TPieSeries
+      HoverElement = []
       Cursor = crHelp
       Marks.Frame.Visible = False
       Marks.Style = smsValue
       Marks.Callout.Length = 20
+      Marks.Tail.Margin = 2
       DataSource = DMGrafico.fdmGrafico
       Title = 'Pizza'
       XLabelsSource = 'GRA_LABELS'
@@ -174,12 +174,9 @@ object frmManGrafico: TfrmManGrafico
       OtherSlice.Style = poBelowPercent
       PieMarks.Rotated = True
       PiePen.Color = clDefault
-      Data = {
-        04030000000000000000002440FF0900000031202D2054657374650000000000
-        003240FF08000000322D2054657374650000000000003340FF0900000033202D
-        205465737465}
     end
     object graHorizontal: THorizBarSeries
+      HoverElement = []
       Active = False
       BarBrush.Gradient.Direction = gdLeftRight
       BarBrush.Gradient.EndColor = 1330417
@@ -202,10 +199,6 @@ object frmManGrafico: TfrmManGrafico
       XValues.ValueSource = 'GRA_BAR'
       YValues.Name = 'Y'
       YValues.Order = loNone
-      Data = {
-        050300000000000000000000400000000000001440FF00000000000000000000
-        F03F0000000000002440FF0000000000000000000000000000000000002E40FF
-        0900000033202D205465737465}
     end
   end
   object pnlConfig: TPanel
@@ -219,6 +212,7 @@ object frmManGrafico: TfrmManGrafico
     Padding.Right = 3
     Padding.Bottom = 3
     TabOrder = 1
+    ExplicitWidth = 1199
     object rgTipo: TcxRadioGroup
       AlignWithMargins = True
       Left = 7

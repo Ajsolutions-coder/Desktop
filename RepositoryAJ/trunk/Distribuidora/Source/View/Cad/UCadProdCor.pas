@@ -41,11 +41,6 @@ type
     cxgrdCadastroDBTableView1PCOR_STATUS: TcxGridDBColumn;
     ilProduto: TImageList;
     bvl1: TBevel;
-    grp1: TGroupBox;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);

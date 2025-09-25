@@ -1,14 +1,11 @@
 inherited FrmCadCEST: TFrmCadCEST
   Caption = 'CEST'
-  ClientWidth = 1147
   OnClose = FormClose
-  ExplicitWidth = 1163
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1147
-    ExplicitWidth = 1147
+    ExplicitWidth = 1151
     inherited pnlControles: TPanel
-      Width = 1137
+      ExplicitWidth = 1141
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
         TabOrder = 1
@@ -76,16 +73,12 @@ inherited FrmCadCEST: TFrmCadCEST
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1137
-      ExplicitWidth = 1137
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
           'CEST'
           'NCM'
           '')
-        ExplicitWidth = 216
-        Width = 216
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 519
@@ -93,22 +86,19 @@ inherited FrmCadCEST: TFrmCadCEST
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-        Width = 365
+      end
+      inherited btnConfigura: TcxButton
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 1055
       end
       inherited btnFiltrar: TcxButton
-        Left = 973
         LookAndFeel.SkinName = ''
         ExplicitLeft = 750
         ExplicitTop = 6
       end
-      inherited btnConfigura: TcxButton
-        Left = 1055
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1137
+      ExplicitWidth = 1141
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMCEST.dsLISTA_CEST
         object cxgrdbclmnCadastroDBTableView1CEST_CODIGO: TcxGridDBColumn
@@ -126,15 +116,16 @@ inherited FrmCadCEST: TFrmCadCEST
       end
     end
     inherited pnlButoon: TPanel
-      Width = 1137
-    end
-    inherited pgbStatus: TcxProgressBar
       ExplicitWidth = 1141
+    end
+    object pgbStatus: TcxProgressBar
+      Left = 0
+      Top = 0
+      TabOrder = 4
       Width = 1137
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1147
     Caption = 'Cadastro de CEST - C'#243'digo de Especifica'#231#227'o de ST'
   end
   inherited cxstylrpstryCores: TcxStyleRepository

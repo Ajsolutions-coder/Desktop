@@ -1,13 +1,20 @@
 inherited frmCadTransportador: TfrmCadTransportador
   Caption = 'Transportadores'
-  ClientHeight = 599
+  ClientHeight = 598
+  ClientWidth = 1143
   OnClose = FormClose
-  ExplicitWidth = 1163
+  ExplicitWidth = 1159
+  ExplicitHeight = 637
   TextHeight = 13
   inherited pnlDados: TPanel
-    Height = 558
+    Width = 1143
+    Height = 557
+    ExplicitWidth = 1143
+    ExplicitHeight = 557
     inherited pnlControles: TPanel
-      Top = 493
+      Top = 492
+      Width = 1133
+      ExplicitTop = 493
       object bvl1: TBevel [0]
         Left = 150
         Top = 1
@@ -51,6 +58,8 @@ inherited frmCadTransportador: TfrmCadTransportador
       end
     end
     inherited pnlFiltro: TPanel
+      Width = 1133
+      ExplicitWidth = 1133
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'RAZ'#195'O SOCIAL'
@@ -58,17 +67,29 @@ inherited frmCadTransportador: TfrmCadTransportador
           'C'#211'DIGO'
           'CNPJ / CPF')
         Text = 'RAZ'#195'O SOCIAL'
+        ExplicitWidth = 208
+        Width = 208
+      end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
+      inherited edtPesquisaRapida: TcxTextEdit
+        ExplicitWidth = 357
+        Width = 357
+      end
+      inherited btnConfigura: TcxButton
+        Left = 1090
+        LookAndFeel.SkinName = ''
       end
       inherited btnFiltrar: TcxButton
+        Left = 1050
         LookAndFeel.SkinName = ''
         ExplicitLeft = 1066
       end
-      inherited btnConfigura: TcxButton
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Height = 388
+      Width = 1133
+      Height = 414
       ExplicitHeight = 387
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMTransportador.dtsLISTA_TRANSPORTADOR
@@ -125,21 +146,19 @@ inherited frmCadTransportador: TfrmCadTransportador
       end
     end
     inherited pnlButoon: TPanel
-      Top = 466
+      Top = 465
+      Width = 1133
       ExplicitTop = 465
-      ExplicitWidth = 1141
+      ExplicitWidth = 1133
       inherited acttb1: TActionToolBar
-        Width = 1139
+        Width = 1131
         ActionManager = actmgrLegenda
-        ExplicitWidth = 1135
+        ExplicitWidth = 1131
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitWidth = 1141
     end
   end
   inherited pnlTitulo: TPanel
+    Width = 1143
     Caption = 'Cadastro de Transportadores'
   end
   inherited cxstylrpstryCores: TcxStyleRepository

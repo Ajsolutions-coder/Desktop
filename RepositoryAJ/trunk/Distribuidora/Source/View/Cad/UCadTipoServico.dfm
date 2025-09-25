@@ -1,15 +1,12 @@
 inherited FrmCadTipoServico: TFrmCadTipoServico
   Caption = 'Tipo de Servi'#231'o'
   OnClose = FormClose
-  ExplicitWidth = 1163
-  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlDados: TPanel
-    ExplicitWidth = 1147
-    ExplicitHeight = 556
+    ExplicitWidth = 1151
     inherited pnlControles: TPanel
-      ExplicitTop = 491
-      ExplicitWidth = 1137
+      ExplicitTop = 485
+      ExplicitWidth = 1141
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -41,30 +38,24 @@ inherited FrmCadTipoServico: TFrmCadTipoServico
       end
     end
     inherited pnlFiltro: TPanel
-      ExplicitWidth = 1137
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
           'C'#211'DIGO')
         Text = 'DESCRI'#199#195'O'
-        ExplicitWidth = 216
-      end
-      inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 365
-      end
-      inherited btnFiltrar: TcxButton
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 973
       end
       inherited btnConfigura: TcxButton
         LookAndFeel.SkinName = ''
         ExplicitLeft = 1055
       end
+      inherited btnFiltrar: TcxButton
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 973
+      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Height = 384
-      ExplicitWidth = 1137
-      ExplicitHeight = 386
+      ExplicitWidth = 1141
+      ExplicitHeight = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMTipoServico.dsLISTA_TIPO_SERVICO
         object cxgrdCadastroDBTableView1TPS_ID: TcxGridDBColumn
@@ -78,23 +69,12 @@ inherited FrmCadTipoServico: TFrmCadTipoServico
       end
     end
     inherited pnlButoon: TPanel
-      ExplicitTop = 464
-      ExplicitWidth = 1137
-      inherited acttb1: TActionToolBar
-        Width = 1139
-        ExplicitWidth = 1135
-      end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 441
-      ExplicitTop = 443
-      ExplicitWidth = 1137
-      ExplicitHeight = 24
+      ExplicitTop = 458
+      ExplicitWidth = 1141
     end
   end
   inherited pnlTitulo: TPanel
     Caption = 'Cadastro de Tipos de Servi'#231'os'
-    ExplicitWidth = 1147
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

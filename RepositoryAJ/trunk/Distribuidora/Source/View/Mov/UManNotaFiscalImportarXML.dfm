@@ -29,24 +29,40 @@ inherited FrmManNotaFiscalImportarXML: TFrmManNotaFiscalImportarXML
       Font.Style = []
       ParentFont = False
       Layout = tlCenter
+      Visible = False
       WordWrap = True
       ExplicitHeight = 42
     end
     inherited btnCancelar: TcxButton
-      Left = 1051
+      AlignWithMargins = True
+      Left = 1036
+      Top = 5
+      Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1047
+      ExplicitLeft = 1032
+      ExplicitTop = 5
+      ExplicitHeight = 50
     end
     inherited btnConfirmar: TcxButton
-      Left = 1152
+      AlignWithMargins = True
+      Left = 1143
+      Top = 5
+      Height = 50
       Caption = 'Importar [F12]'
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1148
+      ExplicitLeft = 1139
+      ExplicitTop = 5
+      ExplicitHeight = 50
     end
     inherited btnFechar: TcxButton
-      Left = 1253
+      AlignWithMargins = True
+      Left = 1250
+      Top = 5
+      Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1249
+      ExplicitLeft = 1246
+      ExplicitTop = 5
+      ExplicitHeight = 50
     end
   end
   inherited pnlDados: TPanel
@@ -75,7 +91,7 @@ inherited FrmManNotaFiscalImportarXML: TFrmManNotaFiscalImportarXML
             Align = alTop
             BevelInner = bvRaised
             BevelOuter = bvLowered
-            Caption = 'Movimenta'#231#227'o de Notas Fiscais Emitidas'
+            Caption = 'c'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
@@ -225,6 +241,7 @@ inherited FrmManNotaFiscalImportarXML: TFrmManNotaFiscalImportarXML
             object cxgrdbtblvwXML: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
+              OnCustomDrawCell = cxgrdbtblvwXMLCustomDrawCell
               DataController.DataSource = DMNotaFiscalImportarXML.dsLISTAR_XMLS
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <

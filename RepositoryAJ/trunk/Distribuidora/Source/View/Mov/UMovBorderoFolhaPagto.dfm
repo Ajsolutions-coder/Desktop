@@ -3,7 +3,6 @@ inherited FrmMovBorderoFolhaPgto: TFrmMovBorderoFolhaPgto
   ClientWidth = 1034
   OnClose = FormClose
   ExplicitWidth = 1046
-  ExplicitHeight = 543
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1034

@@ -1,24 +1,24 @@
 inherited FrmMovOrcamento: TFrmMovOrcamento
   Caption = 'Pr'#233'-Venda'
-  ClientHeight = 671
-  ClientWidth = 1454
+  ClientHeight = 669
+  ClientWidth = 1446
   OnClose = FormClose
   OnResize = FormResize
-  ExplicitWidth = 1466
-  ExplicitHeight = 709
+  ExplicitWidth = 1462
+  ExplicitHeight = 708
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1454
-    Height = 609
-    ExplicitWidth = 1450
-    ExplicitHeight = 608
+    Width = 1446
+    Height = 607
+    ExplicitWidth = 1446
+    ExplicitHeight = 607
     inherited pnlControles: TPanel
-      Top = 537
-      Width = 1444
+      Top = 535
+      Width = 1436
       Height = 67
-      TabOrder = 5
+      TabOrder = 4
       ExplicitTop = 536
-      ExplicitWidth = 1440
+      ExplicitWidth = 1444
       ExplicitHeight = 67
       inherited btnIncluir: TcxButton
         Left = 149
@@ -98,7 +98,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         TabOrder = 7
       end
       object grpTroco: TGroupBox
-        Left = 1228
+        Left = 1224
         Top = 2
         Width = 211
         Height = 60
@@ -111,7 +111,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 9
-        ExplicitLeft = 1224
+        ExplicitLeft = 1228
         object dblblORC_VALOR_TROCO: TcxDBLabel
           Left = 2
           Top = 15
@@ -303,39 +303,53 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1444
-      ExplicitWidth = 1440
+      Width = 1436
+      Height = 58
+      ExplicitWidth = 1436
+      ExplicitHeight = 58
       DesignSize = (
-        1444
-        52)
+        1436
+        58)
       inherited lb1: TLabel
         Left = 29
         ExplicitLeft = 29
       end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 509
-        Width = 513
+        ExplicitWidth = 493
+        Width = 493
+      end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1014
+        ExplicitLeft = 1018
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 658
-        Width = 662
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 1280
-        LookAndFeel.SkinName = ''
-        OnClick = btnFiltrarClick
-        ExplicitLeft = 1276
+        Top = 62
+        ExplicitTop = 62
+        ExplicitWidth = 642
+        Width = 642
       end
       inherited btnConfigura: TcxButton
-        Left = 1362
+        Left = 1393
+        Height = 52
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1358
+        ExplicitLeft = 1393
+        ExplicitHeight = 52
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 1353
+        Height = 52
+        LookAndFeel.SkinName = ''
+        TabOrder = 8
+        OnClick = btnFiltrarClick
+        ExplicitLeft = 1353
+        ExplicitHeight = 52
       end
       object grpNumPreVenda: TGroupBox
         AlignWithMargins = True
-        Left = 731
-        Top = 3
+        Left = 804
+        Top = 6
         Width = 134
         Height = 46
         Align = alRight
@@ -348,7 +362,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ParentFont = False
         TabOrder = 5
         Visible = False
-        ExplicitLeft = 727
+        ExplicitHeight = 34
         object edtNumeroVenda: TJvCalcEdit
           Left = 10
           Top = 17
@@ -361,8 +375,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
       object grpTipoEmissao: TGroupBox
         AlignWithMargins = True
-        Left = 871
-        Top = 3
+        Left = 944
+        Top = 6
         Width = 156
         Height = 46
         Align = alRight
@@ -375,7 +389,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ParentFont = False
         TabOrder = 6
         Visible = False
-        ExplicitLeft = 867
+        ExplicitHeight = 34
         object btnAlterarEmissao: TSpeedButton
           Left = 120
           Top = 16
@@ -464,8 +478,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
       object grpStatusSefaz: TGroupBox
         AlignWithMargins = True
-        Left = 1033
-        Top = 3
+        Left = 1106
+        Top = 6
         Width = 244
         Height = 46
         Align = alRight
@@ -478,7 +492,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ParentFont = False
         TabOrder = 7
         Visible = False
-        ExplicitLeft = 1029
+        ExplicitHeight = 34
         object lblStatus: TLabel
           Left = 36
           Top = 22
@@ -599,11 +613,12 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1444
-      Height = 429
-      ExplicitTop = 55
-      ExplicitWidth = 1444
-      ExplicitHeight = 429
+      Top = 63
+      Width = 1436
+      Height = 445
+      ExplicitTop = 63
+      ExplicitWidth = 1436
+      ExplicitHeight = 457
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMOrcamento.dsLISTA_ORCAMENTO
@@ -992,21 +1007,14 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
     end
     inherited pnlButoon: TPanel
-      Top = 510
-      Width = 1444
-      ExplicitTop = 509
-      ExplicitWidth = 1440
+      Top = 508
+      Width = 1436
+      ExplicitTop = 508
+      ExplicitWidth = 1436
       inherited acttb1: TActionToolBar
-        Width = 1442
-        ExplicitWidth = 1438
+        Width = 1438
+        ExplicitWidth = 1434
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 486
-      ExplicitTop = 485
-      ExplicitWidth = 1440
-      ExplicitHeight = 24
-      Width = 1444
     end
     object pnlPendencia: TPanel
       Left = 41
@@ -1045,31 +1053,24 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
   end
   object statPrincipal: TStatusBar [1]
     Left = 0
-    Top = 650
-    Width = 1454
+    Top = 648
+    Width = 1446
     Height = 21
     Panels = <
       item
         Width = 450
       end>
     Visible = False
-    ExplicitTop = 649
-    ExplicitWidth = 1450
   end
   inherited pnlTitulo: TPanel
-    Width = 1454
+    Width = 1446
     Caption = 'Movimenta'#231#227'o de Pr'#233'-Venda'
-    ExplicitWidth = 1450
+    ExplicitWidth = 1446
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 56
     Top = 272
     PixelsPerInch = 96
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    EnterAsTab = False
-    Left = 160
-    Top = 272
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 264
@@ -2183,6 +2184,11 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           0006000000060000000600000007000000070000000700000007000000070000
           0007000000070000000800000008000000070000000500000001}
       end>
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    EnterAsTab = False
+    Left = 160
+    Top = 272
   end
   object tmrContinuo: TTimer
     Enabled = False

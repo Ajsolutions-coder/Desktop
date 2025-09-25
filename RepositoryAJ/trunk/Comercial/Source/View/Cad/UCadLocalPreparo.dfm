@@ -1,19 +1,19 @@
 inherited FrmCadLocalPreparo: TFrmCadLocalPreparo
   Caption = 'Sistema de Gest'#227'o Comerical'
-  ClientHeight = 473
-  ClientWidth = 734
+  ClientHeight = 472
+  ClientWidth = 730
   OnClose = FormClose
-  ExplicitWidth = 750
-  ExplicitHeight = 512
+  ExplicitWidth = 746
+  ExplicitHeight = 511
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 734
-    Height = 432
-    ExplicitWidth = 734
-    ExplicitHeight = 432
+    Width = 730
+    Height = 431
+    ExplicitWidth = 730
+    ExplicitHeight = 431
     inherited pnlControles: TPanel
-      Top = 319
-      Width = 724
+      Top = 339
+      Width = 720
       ExplicitTop = 340
       ExplicitWidth = 724
       object bvl1: TBevel [0]
@@ -282,34 +282,43 @@ inherited FrmCadLocalPreparo: TFrmCadLocalPreparo
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 724
-      ExplicitWidth = 724
+      Width = 720
+      ExplicitWidth = 720
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
           'IMPRESSORA')
         Text = 'DESCRI'#199#195'O'
+        ExplicitWidth = 208
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 480
         Width = 480
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 560
-        LookAndFeel.SkinName = ''
-        ExplicitTop = 6
+        ExplicitWidth = 357
+        Width = 357
       end
       inherited btnConfigura: TcxButton
-        Left = 642
+        Left = 677
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 642
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 637
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 560
+        ExplicitTop = 6
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 724
-      Height = 262
+      Width = 720
+      Height = 288
       ExplicitWidth = 724
       ExplicitHeight = 284
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -346,19 +355,14 @@ inherited FrmCadLocalPreparo: TFrmCadLocalPreparo
       end
     end
     inherited pnlButoon: TPanel
-      Top = 379
-      Width = 724
+      Top = 399
+      Width = 720
       ExplicitTop = 400
       ExplicitWidth = 724
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 406
-      ExplicitHeight = 21
-      Width = 724
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 734
+    Width = 730
     Caption = 'Cadastro se Locais de Preparo '
     ExplicitWidth = 734
   end

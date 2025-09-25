@@ -1158,10 +1158,13 @@
             <Form>frmRelImprimirBoletoCarne</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\..\trunk_Retaguarda\Global\Source\Controller\TDI.pas"/>
-        <DCCReference Include="..\..\..\trunk_Retaguarda\Global\Source\Controller\VisualizaImagensDasGuiasAbertas.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\VisualizaImagensDasGuiasAbertas.pas"/>
         <DCCReference Include="View\Rel\RelCarteirinhaPreferencial.pas">
             <Form>frmRelCarteirinhaPreferencial</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\TDI.pas"/>
+        <DCCReference Include="View\Mov\UFrmManGraficoMovCarne.pas">
+            <Form>frmManGraficoMovCarne</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">

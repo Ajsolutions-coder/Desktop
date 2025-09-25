@@ -97,6 +97,9 @@ type
     procedure edtPastaXMLClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure chkSelecionarXmlPropertiesEditValueChanged(Sender: TObject);
+    procedure cxgrdbtblvwXMLCustomDrawCell(Sender: TcxCustomGridTableView;
+      ACanvas: TcxCanvas; AViewInfo: TcxGridTableDataCellViewInfo;
+      var ADone: Boolean);
   private
     { Private declarations }
     procedure AlterarSelecao(pSel: string);
@@ -112,7 +115,7 @@ implementation
 {$R *.dfm}
 
 uses UDMNotaFiscalImportarXML, UClassGlobal, UClassNotaFiscalImportarXML,
-  ULoadingNFe, UClassOrcamento;
+  ULoadingNFe, UClassOrcamento, UDMNotaFiscalEmitida;
 
 procedure TFrmManNotaFiscalImportarXML.AlterarSelecao(pSel: string);
 var
@@ -123,18 +126,15 @@ begin
     Exit;
   registro := DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.GetBookmark;
   DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.DisableControls;
-
-  if (DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.RecordCount > 0) then
-    DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.First;
-
   try
-    while not(DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.Eof) do
+    with cxgrdbtblvwXML.ViewData do
     begin
-        //DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.Locate('XML_MODELO;XML_SERIE;XML_NUMERO', VarArrayOf([Rows[I].Values[cxgrdbtblvwXMLXML_MODELO.Index], Rows[I].Values[cxgrdbtblvwXMLXML_SERIE.Index], Rows[I].Values[cxgrdbtblvwXMLXML_NUMERO.Index]]), [loCaseInsensitive]);
-      DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.Edit;
+      for I := 0 to RowCount - 1 do
+      begin
+        DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.Locate('XML_MODELO;XML_SERIE;XML_NUMERO', VarArrayOf([Rows[I].Values[cxgrdbtblvwXMLXML_MODELO.Index], Rows[I].Values[cxgrdbtblvwXMLXML_SERIE.Index], Rows[I].Values[cxgrdbtblvwXMLXML_NUMERO.Index]]), [loCaseInsensitive]);
+        DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.Edit;
         DMNotaFiscalImportarXML.fdmtbLISTAR_XMLSXML_SELECIONADO.AsString := pSel;
-      DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.Post;
-      DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.Next
+      end;
     end;
   finally
     if (registro <> nil) and (DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.RecordCount > 0) then
@@ -149,6 +149,8 @@ end;
 procedure TFrmManNotaFiscalImportarXML.btnConfirmarClick(Sender: TObject);
 begin
   try
+
+    UClassNotaFiscalImportarXML.AbrirQueryConf;
     UClassNotaFiscalImportarXML.VerificarSelecao;
 
     //Tela de Aguarde
@@ -158,11 +160,12 @@ begin
       FrmLoadingNFe.mmoResposta.Lines.Add('Importando notas fiscais');
 
     try
-      UClassNotaFiscalImportarXML.ImportarXMLNotasFiscais;
+      UClassNotaFiscalImportarXML.ImportarXMLNotasFiscais(True);
       DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.EmptyDataSet;
       UClassNotaFiscalImportarXML.ListarXmlsImportacao(edtPastaXML.Text);
     finally
       FreeAndNil(FrmLoadingNFe);
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_CONFIG.Close;
     end;
   except
     on E : Exception do
@@ -193,6 +196,15 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmManNotaFiscalImportarXML.cxgrdbtblvwXMLCustomDrawCell(
+  Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+begin
+  inherited;
+  if (AViewInfo.GridRecord.Values[cxgrdbtblvwXMLEMI_CNPJ_CPF.Index] <> TGlobal.GetInstance.EmpCnpj) then
+    ACanvas.Canvas.Font.Color := $000000B9;
 end;
 
 procedure TFrmManNotaFiscalImportarXML.edtPastaXMLClick(Sender: TObject);

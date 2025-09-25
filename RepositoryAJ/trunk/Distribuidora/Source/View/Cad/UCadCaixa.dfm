@@ -1,19 +1,19 @@
 inherited frmCadCaixa: TfrmCadCaixa
   Caption = 'Sistema de Gest'#227'o - Comercial'
-  ClientHeight = 478
-  ClientWidth = 894
+  ClientHeight = 477
+  ClientWidth = 890
   OnClose = FormClose
-  ExplicitWidth = 910
-  ExplicitHeight = 517
+  ExplicitWidth = 906
+  ExplicitHeight = 516
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 894
-    Height = 437
-    ExplicitWidth = 894
-    ExplicitHeight = 437
+    Width = 890
+    Height = 436
+    ExplicitWidth = 890
+    ExplicitHeight = 436
     inherited pnlControles: TPanel
-      Top = 324
-      Width = 884
+      Top = 344
+      Width = 880
       ExplicitTop = 345
       ExplicitWidth = 884
       object bvl1: TBevel [0]
@@ -63,34 +63,42 @@ inherited frmCadCaixa: TfrmCadCaixa
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 884
-      ExplicitWidth = 884
+      Width = 880
+      ExplicitWidth = 880
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'C'#211'DIGO'
           'DESCRI'#199#195'O')
         Text = 'DESCRI'#199#195'O'
+        ExplicitWidth = 208
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 640
         Width = 640
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
+        ExplicitWidth = 357
+        Width = 357
+      end
+      inherited btnConfigura: TcxButton
+        Left = 837
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 802
       end
       inherited btnFiltrar: TcxButton
-        Left = 720
+        Left = 797
         LookAndFeel.SkinName = ''
         ExplicitLeft = 5
       end
-      inherited btnConfigura: TcxButton
-        Left = 802
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 884
-      Height = 267
+      Width = 880
+      Height = 293
       ExplicitTop = 56
       ExplicitWidth = 884
       ExplicitHeight = 289
@@ -146,8 +154,8 @@ inherited frmCadCaixa: TfrmCadCaixa
       end
     end
     inherited pnlButoon: TPanel
-      Top = 384
-      Width = 884
+      Top = 404
+      Width = 880
       ExplicitTop = 405
       ExplicitWidth = 884
       inherited acttb1: TActionToolBar
@@ -155,14 +163,15 @@ inherited frmCadCaixa: TfrmCadCaixa
         ExplicitWidth = 882
       end
     end
-    inherited pgbStatus: TcxProgressBar
+    object pgbStatus: TcxProgressBar
+      Left = 0
       Top = 411
-      ExplicitHeight = 21
+      TabOrder = 4
       Width = 884
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 894
+    Width = 890
     Caption = 'Cadastro de Conta Caixa'
     ExplicitWidth = 894
   end

@@ -2,41 +2,41 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
   Caption = 'Manuten'#231#227'o de Border'#244's de Recebimentos'
   ClientHeight = 589
   ClientWidth = 1194
-  ExplicitWidth = 1206
-  ExplicitHeight = 627
+  ExplicitWidth = 1208
+  ExplicitHeight = 624
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 529
     Width = 1194
-    ExplicitTop = 528
-    ExplicitWidth = 1190
+    ExplicitTop = 525
+    ExplicitWidth = 1192
     inherited btnCancelar: TcxButton
       Left = 889
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 885
+      ExplicitLeft = 887
     end
     inherited btnConfirmar: TcxButton
       Left = 990
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 986
+      ExplicitLeft = 988
     end
     inherited btnFechar: TcxButton
       Left = 1091
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1087
+      ExplicitLeft = 1089
     end
   end
   inherited pnlDados: TPanel
     Width = 1194
     Height = 529
-    ExplicitWidth = 1190
-    ExplicitHeight = 528
+    ExplicitWidth = 1192
+    ExplicitHeight = 525
     inherited pgcManutencao: TPageControl
       Width = 1190
       Height = 525
       ParentFont = False
-      ExplicitWidth = 1186
-      ExplicitHeight = 524
+      ExplicitWidth = 1188
+      ExplicitHeight = 521
       inherited tsDadosPrincipais: TTabSheet
         ParentFont = False
         ExplicitWidth = 1182
@@ -45,8 +45,8 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
           Width = 1182
           Height = 497
           ParentFont = False
-          ExplicitWidth = 1178
-          ExplicitHeight = 496
+          ExplicitWidth = 1180
+          ExplicitHeight = 493
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
@@ -58,7 +58,7 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
             Caption = 'pnlCabecalho'
             ShowCaption = False
             TabOrder = 0
-            ExplicitWidth = 1174
+            ExplicitWidth = 1176
             DesignSize = (
               1178
               51)
@@ -337,7 +337,7 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
               StyleDisabled.TextColor = clBackground
               TabOrder = 6
               ExplicitWidth = 300
-              Width = 304
+              Width = 302
             end
           end
           object pnlTotais: TPanel
@@ -361,16 +361,16 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
             ParentFont = False
             ShowCaption = False
             TabOrder = 2
-            ExplicitTop = 410
-            ExplicitWidth = 1174
+            ExplicitTop = 407
+            ExplicitWidth = 1176
             object grpReceber: TGroupBox
               AlignWithMargins = True
               Left = 8
               Top = 8
-              Width = 223
+              Width = 174
               Height = 68
               Align = alLeft
-              Caption = '| Receber em |'
+              Caption = '| Recebido |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -11
@@ -381,9 +381,9 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
               object Label7: TLabel
                 Left = 9
                 Top = 22
-                Width = 47
+                Width = 29
                 Height = 13
-                Caption = 'Dinheiro'
+                Caption = 'Valor'
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clNavy
                 Font.Height = -11
@@ -393,21 +393,23 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
               end
               object Label8: TLabel
                 Left = 115
-                Top = 22
+                Top = 68
                 Width = 38
                 Height = 13
                 Caption = 'Cart'#227'o'
+                Enabled = False
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clNavy
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = [fsBold]
                 ParentFont = False
+                Visible = False
               end
               object dbedtBDR_VALOR_RECEBIDO_DINHEIRO: TJvDBCalcEdit
                 Left = 9
                 Top = 38
-                Width = 100
+                Width = 154
                 Height = 21
                 CheckOnExit = True
                 DecimalPlaceRound = True
@@ -426,12 +428,13 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
               end
               object dbedtBDR_VALOR_RECEBIDO_CARTAO: TJvDBCalcEdit
                 Left = 115
-                Top = 38
+                Top = 84
                 Width = 99
                 Height = 21
                 CheckOnExit = True
                 DecimalPlaceRound = True
                 DisplayFormat = ',0.00'
+                Enabled = False
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
                 Font.Height = -11
@@ -439,6 +442,7 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 Font.Style = []
                 ParentFont = False
                 TabOrder = 1
+                Visible = False
                 DecimalPlacesAlwaysShown = True
                 OnExit = dbedtBDR_VALOR_RECEBIDO_CARTAOExit
                 DataField = 'BDR_VALOR_RECEBIDO_CARTAO'
@@ -447,9 +451,9 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
             end
             object grpTotalizadores: TGroupBox
               AlignWithMargins = True
-              Left = 237
+              Left = 460
               Top = 8
-              Width = 933
+              Width = 710
               Height = 68
               Align = alClient
               Caption = '| Totalizadores |'
@@ -460,10 +464,11 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              TabOrder = 1
-              ExplicitWidth = 929
+              TabOrder = 2
+              ExplicitLeft = 288
+              ExplicitWidth = 882
               object Label2: TLabel
-                Left = 241
+                Left = 11
                 Top = 22
                 Width = 73
                 Height = 13
@@ -477,7 +482,7 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 ParentFont = False
               end
               object Label4: TLabel
-                Left = 356
+                Left = 126
                 Top = 22
                 Width = 91
                 Height = 13
@@ -490,22 +495,8 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 Font.Style = [fsBold]
                 ParentFont = False
               end
-              object Label5: TLabel
-                Left = 11
-                Top = 22
-                Width = 80
-                Height = 13
-                Caption = 'Valor Cheques'
-                FocusControl = dbedtFC_VALOR_CHEQUE
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-              end
               object Label9: TLabel
-                Left = 586
+                Left = 356
                 Top = 22
                 Width = 89
                 Height = 13
@@ -519,7 +510,7 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 ParentFont = False
               end
               object Label10: TLabel
-                Left = 701
+                Left = 471
                 Top = 22
                 Width = 84
                 Height = 13
@@ -533,7 +524,7 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 ParentFont = False
               end
               object Label11: TLabel
-                Left = 816
+                Left = 586
                 Top = 22
                 Width = 54
                 Height = 13
@@ -546,22 +537,8 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 Font.Style = [fsBold]
                 ParentFont = False
               end
-              object lbl1: TLabel
-                Left = 126
-                Top = 22
-                Width = 79
-                Height = 13
-                Caption = 'Mov. Banc'#225'ria'
-                FocusControl = dbedtFC_VALOR_MOV_BANCARIA
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-              end
               object Label16: TLabel
-                Left = 471
+                Left = 241
                 Top = 22
                 Width = 85
                 Height = 13
@@ -575,7 +552,7 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 ParentFont = False
               end
               object dbedtFC_VALOR_CREDITO: TcxDBCurrencyEdit
-                Left = 241
+                Left = 11
                 Top = 38
                 DataBinding.DataField = 'FC_VALOR_CREDITO'
                 DataBinding.DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
@@ -587,11 +564,11 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 Style.Font.Name = 'Tahoma'
                 Style.Font.Style = [fsBold]
                 Style.IsFontAssigned = True
-                TabOrder = 3
+                TabOrder = 2
                 Width = 109
               end
               object dbedtFC_VALOR_MORA_JUROS: TcxDBCurrencyEdit
-                Left = 356
+                Left = 126
                 Top = 38
                 DataBinding.DataField = 'FC_VALOR_MORA_JUROS'
                 DataBinding.DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
@@ -603,27 +580,11 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 Style.Font.Name = 'Tahoma'
                 Style.Font.Style = [fsBold]
                 Style.IsFontAssigned = True
-                TabOrder = 1
-                Width = 109
-              end
-              object dbedtFC_VALOR_CHEQUE: TcxDBCurrencyEdit
-                Left = 11
-                Top = 38
-                DataBinding.DataField = 'FC_VALOR_CHEQUE'
-                DataBinding.DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
-                ParentFont = False
-                Properties.ReadOnly = True
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = [fsBold]
-                Style.IsFontAssigned = True
                 TabOrder = 0
                 Width = 109
               end
               object dbedtFC_TOTAL_RECEBER: TcxDBCurrencyEdit
-                Left = 586
+                Left = 356
                 Top = 38
                 DataBinding.DataField = 'FC_TOTAL_RECEBER'
                 DataBinding.DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
@@ -636,11 +597,11 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 Style.Font.Name = 'Tahoma'
                 Style.Font.Style = [fsBold]
                 Style.IsFontAssigned = True
-                TabOrder = 2
+                TabOrder = 1
                 Width = 109
               end
               object dbedtFC_TOTAL_DIFERENCA: TcxDBCurrencyEdit
-                Left = 816
+                Left = 586
                 Top = 38
                 DataBinding.DataField = 'FC_TOTAL_DIFERENCA'
                 DataBinding.DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
@@ -652,11 +613,11 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 Style.Font.Name = 'Tahoma'
                 Style.Font.Style = [fsBold]
                 Style.IsFontAssigned = True
-                TabOrder = 5
+                TabOrder = 4
                 Width = 109
               end
               object dbedtFC_TOTAL_RECEBIDO: TcxDBCurrencyEdit
-                Left = 701
+                Left = 471
                 Top = 38
                 DataBinding.DataField = 'FC_TOTAL_RECEBIDO'
                 DataBinding.DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
@@ -668,28 +629,11 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 Style.Font.Name = 'Tahoma'
                 Style.Font.Style = [fsBold]
                 Style.IsFontAssigned = True
-                TabOrder = 4
-                Width = 109
-              end
-              object dbedtFC_VALOR_MOV_BANCARIA: TcxDBCurrencyEdit
-                Left = 126
-                Top = 38
-                DataBinding.DataField = 'FC_VALOR_MOV_BANCARIA'
-                DataBinding.DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
-                ParentFont = False
-                Properties.ReadOnly = True
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = [fsBold]
-                Style.TextColor = clBlack
-                Style.IsFontAssigned = True
-                TabOrder = 6
+                TabOrder = 3
                 Width = 109
               end
               object dbedtFC_TOTAL_DESCONTO: TcxDBCurrencyEdit
-                Left = 471
+                Left = 241
                 Top = 38
                 DataBinding.DataField = 'FC_TOTAL_DESCONTO'
                 DataBinding.DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
@@ -701,8 +645,84 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 Style.Font.Name = 'Tahoma'
                 Style.Font.Style = [fsBold]
                 Style.IsFontAssigned = True
-                TabOrder = 7
+                TabOrder = 5
                 Width = 109
+              end
+            end
+            object grpObsercacao: TGroupBox
+              AlignWithMargins = True
+              Left = 188
+              Top = 8
+              Width = 266
+              Height = 68
+              Align = alLeft
+              Caption = '| Observa'#231#227'o |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 1
+              ExplicitTop = 6
+              object Label20: TLabel
+                Left = 115
+                Top = 68
+                Width = 38
+                Height = 13
+                Caption = 'Cart'#227'o'
+                Enabled = False
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = [fsBold]
+                ParentFont = False
+                Visible = False
+              end
+              object JvDBCalcEdit2: TJvDBCalcEdit
+                Left = 115
+                Top = 84
+                Width = 99
+                Height = 21
+                CheckOnExit = True
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Enabled = False
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 0
+                Visible = False
+                DecimalPlacesAlwaysShown = True
+                OnExit = dbedtBDR_VALOR_RECEBIDO_CARTAOExit
+                DataField = 'BDR_VALOR_RECEBIDO_CARTAO'
+                DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
+              end
+              object cxdbmBDR_OBSERVACAO: TcxDBMemo
+                AlignWithMargins = True
+                Left = 5
+                Top = 18
+                Align = alClient
+                DataBinding.DataField = 'BDR_OBSERVACAO'
+                DataBinding.DataSource = DMBorderoRecebimento.dsTB_BORDERO_REC
+                ParentFont = False
+                Properties.CharCase = ecUpperCase
+                Properties.ScrollBars = ssVertical
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clWindowText
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.IsFontAssigned = True
+                TabOrder = 1
+                ExplicitWidth = 262
+                ExplicitHeight = 51
+                Height = 45
+                Width = 256
               end
             end
           end
@@ -720,8 +740,8 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 1174
-            ExplicitHeight = 357
+            ExplicitWidth = 1176
+            ExplicitHeight = 354
             object tsRecebimentos: TTabSheet
               Caption = 'Recebimentos'
               Font.Charset = DEFAULT_CHARSET
@@ -747,8 +767,8 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitWidth = 1166
-                ExplicitHeight = 329
+                ExplicitWidth = 1168
+                ExplicitHeight = 326
                 object pnlControleRecebimentos: TPanel
                   Left = 2
                   Top = 284
@@ -766,8 +786,8 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                   ParentFont = False
                   ShowCaption = False
                   TabOrder = 0
-                  ExplicitTop = 283
-                  ExplicitWidth = 1162
+                  ExplicitTop = 280
+                  ExplicitWidth = 1164
                   DesignSize = (
                     1166
                     44)
@@ -1148,8 +1168,8 @@ inherited FrmManBorderoRecebimento: TFrmManBorderoRecebimento
                   Font.Style = []
                   ParentFont = False
                   TabOrder = 1
-                  ExplicitWidth = 1162
-                  ExplicitHeight = 281
+                  ExplicitWidth = 1164
+                  ExplicitHeight = 278
                   object cxgrdRecebimentosDBTableView1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     ScrollbarAnnotations.CustomAnnotations = <>

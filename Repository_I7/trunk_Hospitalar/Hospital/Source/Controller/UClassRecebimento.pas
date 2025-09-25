@@ -257,6 +257,8 @@ Type
   procedure EmitirBoletoIndividual(pId: integer);
   procedure ImprimirRecibo(pCliente, pTipo, pDocumento: string; pValorRecebido: Currency = 0);
 
+  function AbrirQueryGraficoMovCarne(pDataInicial, pDataFinal: TDate): integer;
+
   var
     // Querys para Lançar a Auditoria
     QryAnterior, QryNovo: TFDQuery;
@@ -418,12 +420,14 @@ var
   vRecID, vRecDoc: string; // Variavel para armazenar ID e Nome para Auditoria
   vFormaPagto: TFormaPagto;
   vIdForma: integer;
+  vDtVencimento: TDate;
 begin
   if (Botao = 'CON') then
   begin
     vRecID   := DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsString;
     vRecDoc := 'DOC: ' + DMRecebimento.fdqryTB_RECEBIMENTOREC_DOCUMENTO.AsString;
-    if (Acao = 'I') or (Acao = 'A') or (Acao = 'V') then
+    vDtVencimento := DMRecebimento.fdqryTB_RECEBIMENTOREC_DT_VENCIMENTO.AsDateTime;
+    if (Acao = 'I') or (Acao = 'A') or (Acao = 'V') or (Acao = 'B') then
     begin
       if (Acao <> 'V') and (DMRecebimento.fdqryTB_RECEBIMENTOREC_TIPO.AsString <> 'DP') then
       begin
@@ -451,6 +455,9 @@ begin
 
       if (DMRecebimento.fdtrnsRecebimento.Active) then
         DMRecebimento.fdtrnsRecebimento.CommitRetaining;
+
+      if (Acao = 'B') Then
+        UClassBoleto.AtualizarVctBoleto(vDtVencimento);
 
       if (Acao = 'I') then
       begin
@@ -529,6 +536,8 @@ begin
     // Auditar se for diferente de Visualizar
     if (Acao <> 'V') then
     begin
+      if (Acao = 'B') then
+        Acao := 'A';
       QryNovo := DMRecebimento.fdqryTB_RECEBIMENTO;
       UClassAuditoria.AuditarQuery('TB_RECEBIMENTO', 'RECEBIMENTOS', vRecID, vRecDoc, Acao, getNow, QryAnterior, QryNovo, DMRecebimento.fdtrnsRecebimento, TGlobal.GetInstance.UsuId);
     end;
@@ -606,7 +615,7 @@ begin
       DMRecebimento.fdqryTB_RECEBIMENTOREC_CONTA_DEBITO.AsInteger := TGlobal.GetInstance.EmpcRecPlanoContas;
     end;
   end;
-  if (Acao = 'A') then
+  if (Acao = 'A') or (Acao = 'B') then
   begin
     // 1 - Abrir o dataset
     AbrirQuery(pAbertura);
@@ -3652,6 +3661,49 @@ begin
       raise Exception.Create('Erro ao Montar Impressao: ' + E.Message);
     end;
   end;
+end;
+
+function AbrirQueryGraficoMovCarne(pDataInicial, pDataFinal: TDate): integer;
+var
+  Query: TFDQuery;
+begin
+  Result := 0;
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMRecebimento.fdtrnsRecebimento;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('SELECT                                                         ');
+    Query.SQL.Add('    COUNT(DISTINCT c.cli_id) AS total_pessoas                  ');
+    Query.SQL.Add('FROM tb_cliente c                                              ');
+    Query.SQL.Add('INNER JOIN tb_recebimento r                                    ');
+    Query.SQL.Add('    ON r.rec_empresa = c.cli_empresa                           ');
+    Query.SQL.Add('    AND r.rec_cliente = c.cli_id                               ');
+    Query.SQL.Add('INNER JOIN tb_recebimento_item ri                              ');
+    Query.SQL.Add('    ON r.rec_empresa = ri.rit_empresa                          ');
+    Query.SQL.Add('    AND r.rec_id = ri.rit_recebimento                          ');
+    Query.SQL.Add('    AND ri.rit_acao = ''RC''                                   ');
+    Query.SQL.Add('WHERE c.cli_empresa = :cli_empresa                             ');
+    Query.SQL.Add('  AND r.rec_status IN (''BX'', ''PB'') -- pago                 ');
+    Query.SQL.Add('  AND ri.rit_dt_acao BETWEEN :data_inicial AND :data_final     ');
+    Query.SQL.Add('  AND ((c.cli_grupo = 23888) OR (c.cli_grupo IS NULL))         ');
+    Query.SQL.Add('  AND (c.cli_status <> ''I'')                                  ');
+    Query.SQL.Add('  AND (c.cli_tipo_pessoa <> ''J'')                             ');
+    Query.ParamByName('cli_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('data_inicial').AsDate   := pDataInicial;
+    Query.ParamByName('data_final').AsDate     := pDataFinal;
+    Query.Open;
+    Result := Query.FieldByName('total_pessoas').AsInteger;    
+  finally
+    FreeAndNil(Query);
+  end;
+
+  DMRecebimento.fdqryGRAFICO_CARNE.Close;
+    DMRecebimento.fdqryGRAFICO_CARNE.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    DMRecebimento.fdqryGRAFICO_CARNE.ParamByName('data_inicial').AsDate := pDataInicial;
+    DMRecebimento.fdqryGRAFICO_CARNE.ParamByName('data_final').AsDate := pDataFinal;
+  DMRecebimento.fdqryGRAFICO_CARNE.Open;
 end;
 
 end.

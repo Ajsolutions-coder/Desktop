@@ -2,14 +2,16 @@ inherited FrmMovTelemarketing: TFrmMovTelemarketing
   Caption = 'Manuten'#231#227'o de Telemarketing'
   ClientWidth = 1149
   OnClose = FormClose
-  ExplicitWidth = 1165
-  ExplicitHeight = 545
-  PixelsPerInch = 96
+  ExplicitWidth = 1161
+  ExplicitHeight = 542
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1149
+    ExplicitWidth = 1145
     inherited pnlControles: TPanel
+      Top = 398
       Width = 1139
+      ExplicitWidth = 1139
       inherited btnFiltrar: TBitBtn
         Left = 103
         OnClick = btnFiltrarClick
@@ -50,6 +52,8 @@ inherited FrmMovTelemarketing: TFrmMovTelemarketing
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1139
+      Height = 337
+      ExplicitWidth = 1139
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMTelemarketing.dsLISTA_TELEMARKETING
         object cxgrdbclmnCadastroDBTableView1TMK_ID: TcxGridDBColumn
@@ -86,23 +90,28 @@ inherited FrmMovTelemarketing: TFrmMovTelemarketing
         end
       end
     end
-    inherited pnlTitulo: TPanel
-      Width = 1139
-    end
     inherited pnlLegenda: TPanel
+      Top = 342
       Width = 1139
+      ExplicitWidth = 1139
       inherited grpLegenda: TGroupBox
         Width = 1129
+        ExplicitWidth = 1125
       end
     end
+  end
+  inherited pnlTitulo: TPanel
+    Width = 1149
+    ExplicitWidth = 1145
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96
   end
   inherited dxComponentPrinter: TdxComponentPrinter
+    PixelsPerInch = 96
     inherited dxComponentPrinterLink1: TdxGridReportLink
       ReportDocument.CreationDate = 43620.430244201390000000
-      AssignedFormatValues = [fvDate, fvTime, fvPageNumber]
+      PixelsPerInch = 96
       BuiltInReportLink = True
     end
   end

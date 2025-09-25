@@ -1,15 +1,22 @@
 inherited frmCadFeriado: TfrmCadFeriado
   Caption = 'Sistema de Gest'#227'o - Cadastros'
-  ClientHeight = 495
+  ClientHeight = 494
+  ClientWidth = 1143
   OnClose = FormClose
-  ExplicitHeight = 534
+  ExplicitWidth = 1155
+  ExplicitHeight = 532
   TextHeight = 13
   inherited pnlDados: TPanel
-    Height = 454
-    ExplicitHeight = 454
+    Width = 1143
+    Height = 453
+    ExplicitWidth = 1139
+    ExplicitHeight = 452
     inherited pnlControles: TPanel
-      Top = 341
-      ExplicitTop = 362
+      Top = 388
+      Width = 1133
+      ExplicitLeft = 10
+      ExplicitTop = 401
+      ExplicitWidth = 1133
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -41,25 +48,41 @@ inherited frmCadFeriado: TfrmCadFeriado
       end
     end
     inherited pnlFiltro: TPanel
+      Width = 1133
+      ExplicitWidth = 1129
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'C'#211'DIGO'
           'DESCRI'#199#195'O')
         Text = 'DESCRI'#199#195'O'
+        ExplicitWidth = 204
+        Width = 208
+      end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+        ExplicitLeft = 1026
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-      end
-      inherited btnFiltrar: TcxButton
-        LookAndFeel.SkinName = ''
+        ExplicitWidth = 353
+        Width = 357
       end
       inherited btnConfigura: TcxButton
+        Left = 1090
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 1086
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 1050
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 1046
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Height = 284
-      ExplicitHeight = 306
+      Width = 1133
+      Height = 310
+      ExplicitWidth = 1129
+      ExplicitHeight = 309
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMFeriado.dsLISTA_FERIADOS
         object cxgrdCadastroDBTableView1FER_ID: TcxGridDBColumn
@@ -124,16 +147,20 @@ inherited frmCadFeriado: TfrmCadFeriado
       end
     end
     inherited pnlButoon: TPanel
-      Top = 401
-      ExplicitTop = 422
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 428
-      ExplicitHeight = 21
+      Top = 361
+      Width = 1133
+      ExplicitTop = 420
+      ExplicitWidth = 1129
+      inherited acttb1: TActionToolBar
+        Width = 1131
+        ExplicitWidth = 1127
+      end
     end
   end
   inherited pnlTitulo: TPanel
+    Width = 1143
     Caption = 'Cadastro de Feriados'
+    ExplicitWidth = 1139
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

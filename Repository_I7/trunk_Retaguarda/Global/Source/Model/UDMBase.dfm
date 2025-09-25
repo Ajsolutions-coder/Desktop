@@ -2997,7 +2997,7 @@ object DMBase: TDMBase
     Height = 24
     Width = 24
     FormatVersion = 1
-    DesignInfo = 5505544
+    DesignInfo = 6029816
     ImageInfo = <
       item
         Image.Data = {
@@ -3082,7 +3082,7 @@ object DMBase: TDMBase
     Height = 32
     Width = 32
     FormatVersion = 1
-    DesignInfo = 8913416
+    DesignInfo = 9961968
     ImageInfo = <
       item
         Image.Data = {

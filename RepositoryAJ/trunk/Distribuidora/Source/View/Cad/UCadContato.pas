@@ -51,11 +51,6 @@ type
     cxgrdbclmnCadastroDBTableView1CON_NOME: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CON_EMAIL: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CON_CARGO: TcxGridDBColumn;
-    grp1: TGroupBox;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
     ilContatos: TImageList;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);

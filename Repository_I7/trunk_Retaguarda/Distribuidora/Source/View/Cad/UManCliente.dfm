@@ -2118,28 +2118,28 @@ inherited FrmManCliente: TFrmManCliente
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
   OnClose = FormClose
-  ExplicitWidth = 865
-  ExplicitHeight = 616
+  ExplicitWidth = 867
+  ExplicitHeight = 613
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 518
     Width = 853
-    ExplicitTop = 517
-    ExplicitWidth = 849
+    ExplicitTop = 514
+    ExplicitWidth = 851
     inherited btnCancelar: TcxButton
       Left = 548
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 544
+      ExplicitLeft = 546
     end
     inherited btnConfirmar: TcxButton
       Left = 649
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 645
+      ExplicitLeft = 647
     end
     inherited btnFechar: TcxButton
       Left = 750
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 746
+      ExplicitLeft = 748
     end
     inherited btn1: TBitBtn
       TabOrder = 4
@@ -2273,30 +2273,31 @@ inherited FrmManCliente: TFrmManCliente
       TabOrder = 3
       Visible = False
       OnClick = btnExportarClick
-      ExplicitLeft = 422
+      ExplicitLeft = 424
     end
   end
   inherited pnlDados: TPanel
     Width = 853
     Height = 518
-    ExplicitWidth = 849
-    ExplicitHeight = 517
+    ExplicitWidth = 851
+    ExplicitHeight = 514
     inherited pgcManutencao: TPageControl
       Width = 849
       Height = 514
+      ActivePage = tsObservacao
       MultiLine = True
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 845
-      ExplicitHeight = 513
+      ExplicitWidth = 847
+      ExplicitHeight = 510
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 841
         ExplicitHeight = 486
         inherited pnlDadosPrincipais: TPanel
           Width = 841
           Height = 486
-          ExplicitWidth = 841
-          ExplicitHeight = 486
+          ExplicitWidth = 839
+          ExplicitHeight = 482
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -2314,6 +2315,7 @@ inherited FrmManCliente: TFrmManCliente
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 829
             object Label1: TLabel
               Left = 15
               Top = 18
@@ -2767,6 +2769,8 @@ inherited FrmManCliente: TFrmManCliente
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 829
+            ExplicitHeight = 107
             object Label13: TLabel
               Left = 15
               Top = 62
@@ -2896,6 +2900,7 @@ inherited FrmManCliente: TFrmManCliente
             ActivePage = tsLocalEntrega
             Align = alTop
             TabOrder = 1
+            ExplicitWidth = 835
             object tsEndereco: TTabSheet
               Caption = 'Endere'#231'o'
               object pnlEndereco: TPanel
@@ -3146,6 +3151,7 @@ inherited FrmManCliente: TFrmManCliente
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
+                ExplicitWidth = 827
                 object Label33: TLabel
                   Left = 14
                   Top = 47
@@ -4049,8 +4055,6 @@ inherited FrmManCliente: TFrmManCliente
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitWidth = 837
-          ExplicitHeight = 485
           object pgcDadosComerciais: TPageControl
             Left = 2
             Top = 2
@@ -4066,8 +4070,6 @@ inherited FrmManCliente: TFrmManCliente
             ParentFont = False
             TabOrder = 0
             OnChange = pgcDadosComerciaisChange
-            ExplicitWidth = 833
-            ExplicitHeight = 481
             object tsDadosGerais: TTabSheet
               Caption = 'Dados Gerais'
               object pnlDadosComeciais: TPanel
@@ -4088,8 +4090,6 @@ inherited FrmManCliente: TFrmManCliente
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitWidth = 825
-                ExplicitHeight = 453
                 object grpDiversos: TGroupBox
                   AlignWithMargins = True
                   Left = 5
@@ -4107,7 +4107,6 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = [fsBold]
                   ParentFont = False
                   TabOrder = 3
-                  ExplicitWidth = 815
                   object lbl40: TLabel
                     Left = 10
                     Top = 62
@@ -5170,7 +5169,6 @@ inherited FrmManCliente: TFrmManCliente
                   ParentDoubleBuffered = False
                   ParentFont = False
                   TabOrder = 0
-                  ExplicitWidth = 815
                   object Label75: TLabel
                     Left = 10
                     Top = 20
@@ -5278,7 +5276,6 @@ inherited FrmManCliente: TFrmManCliente
                   Caption = 'pnlTopo'
                   ShowCaption = False
                   TabOrder = 1
-                  ExplicitWidth = 821
                   object grpRegiao: TGroupBox
                     AlignWithMargins = True
                     Left = 3
@@ -5556,7 +5553,6 @@ inherited FrmManCliente: TFrmManCliente
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 1
-                    ExplicitWidth = 462
                     DesignSize = (
                       466
                       71)
@@ -5801,7 +5797,6 @@ inherited FrmManCliente: TFrmManCliente
                       StyleDisabled.Color = clWindow
                       StyleDisabled.TextColor = clBackground
                       TabOrder = 1
-                      ExplicitWidth = 318
                       Width = 322
                     end
                   end
@@ -5814,7 +5809,6 @@ inherited FrmManCliente: TFrmManCliente
                   Align = alTop
                   BevelOuter = bvNone
                   TabOrder = 2
-                  ExplicitWidth = 821
                   object grpGrupoCliente: TGroupBox
                     AlignWithMargins = True
                     Left = 493
@@ -5832,7 +5826,6 @@ inherited FrmManCliente: TFrmManCliente
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 1
-                    ExplicitLeft = 489
                     object Label25: TLabel
                       Left = 10
                       Top = 20
@@ -5946,7 +5939,6 @@ inherited FrmManCliente: TFrmManCliente
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 2
-                    ExplicitWidth = 373
                     object lbl45: TLabel
                       Left = 252
                       Top = 20
@@ -6927,7 +6919,6 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = []
                   ParentFont = False
                   TabOrder = 1
-                  ExplicitHeight = 413
                   object cxGridDBTableViewCores: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     ScrollbarAnnotations.CustomAnnotations = <>
@@ -7611,7 +7602,6 @@ inherited FrmManCliente: TFrmManCliente
                     Spacing = 0
                     TabOrder = 0
                     OnClick = btnBorderoRecClick
-                    ExplicitLeft = 546
                   end
                   object btnImprimirRec: TBitBtn
                     Left = 640
@@ -7743,7 +7733,6 @@ inherited FrmManCliente: TFrmManCliente
                     Spacing = 0
                     TabOrder = 1
                     OnClick = btnImprimirRecClick
-                    ExplicitLeft = 636
                   end
                   object btnImprimirItens: TBitBtn
                     Left = 730
@@ -7875,7 +7864,6 @@ inherited FrmManCliente: TFrmManCliente
                     Spacing = 0
                     TabOrder = 2
                     OnClick = btnImprimirItensClick
-                    ExplicitLeft = 726
                   end
                   object grp2: TGroupBox
                     AlignWithMargins = True
@@ -8305,7 +8293,6 @@ inherited FrmManCliente: TFrmManCliente
                   Caption = 'pnl1'
                   ShowCaption = False
                   TabOrder = 1
-                  ExplicitWidth = 821
                   object lbl10: TLabel
                     Left = 392
                     Top = 10
@@ -8569,8 +8556,6 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = []
                   ParentFont = False
                   TabOrder = 2
-                  ExplicitWidth = 821
-                  ExplicitHeight = 323
                   object cxGridDBTableView3: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
@@ -8804,7 +8789,6 @@ inherited FrmManCliente: TFrmManCliente
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 456
                 object pnl2: TPanel
                   Left = 2
                   Top = 396
@@ -8823,7 +8807,6 @@ inherited FrmManCliente: TFrmManCliente
                   Padding.Bottom = 3
                   ParentFont = False
                   TabOrder = 0
-                  ExplicitTop = 398
                   object grp1: TGroupBox
                     Left = 5
                     Top = 2
@@ -9384,7 +9367,6 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = []
                   ParentFont = False
                   TabOrder = 2
-                  ExplicitHeight = 335
                   object cxgrdbtblvwRecBx: TcxGridDBTableView
                     PopupMenu = pmOpcoes
                     Navigator.Buttons.CustomButtons = <>
@@ -9677,7 +9659,6 @@ inherited FrmManCliente: TFrmManCliente
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 456
                 object pnl4: TPanel
                   Left = 2
                   Top = 396
@@ -9696,7 +9677,6 @@ inherited FrmManCliente: TFrmManCliente
                   Padding.Bottom = 3
                   ParentFont = False
                   TabOrder = 0
-                  ExplicitTop = 398
                   object grp4: TGroupBox
                     Left = 5
                     Top = 2
@@ -10080,7 +10060,6 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = []
                   ParentFont = False
                   TabOrder = 1
-                  ExplicitHeight = 335
                   object cxGridDBTableView1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
@@ -10386,7 +10365,6 @@ inherited FrmManCliente: TFrmManCliente
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 456
                 object pnl5: TPanel
                   Left = 2
                   Top = 396
@@ -10405,7 +10383,6 @@ inherited FrmManCliente: TFrmManCliente
                   Padding.Bottom = 3
                   ParentFont = False
                   TabOrder = 0
-                  ExplicitTop = 398
                   object grp5: TGroupBox
                     Left = 5
                     Top = 2
@@ -10874,7 +10851,6 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = []
                   ParentFont = False
                   TabOrder = 2
-                  ExplicitHeight = 335
                   object cxGridDBTableView2: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
@@ -11594,7 +11570,6 @@ inherited FrmManCliente: TFrmManCliente
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 434
             object cxGridDBTableView5: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
@@ -11788,7 +11763,6 @@ inherited FrmManCliente: TFrmManCliente
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 488
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
@@ -11802,7 +11776,6 @@ inherited FrmManCliente: TFrmManCliente
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 422
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -11927,7 +11900,6 @@ inherited FrmManCliente: TFrmManCliente
             ParentBackground = False
             ParentFont = False
             TabOrder = 1
-            ExplicitTop = 427
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
@@ -12198,7 +12170,6 @@ inherited FrmManCliente: TFrmManCliente
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 488
           object Panel7: TPanel
             Left = 2
             Top = 2
@@ -12227,7 +12198,6 @@ inherited FrmManCliente: TFrmManCliente
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 423
             object cxGridDBTableView4: TcxGridDBTableView
               PopupMenu = pmOpcoes
               Navigator.Buttons.CustomButtons = <>
@@ -12910,7 +12880,6 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = []
                   ParentFont = False
                   TabOrder = 1
-                  ExplicitHeight = 402
                   object cxgrd1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever

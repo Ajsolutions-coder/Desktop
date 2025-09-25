@@ -98,7 +98,22 @@ type
   procedure AbrirQueryLista(pConsignado : string = 'N');
   procedure FecharQueryLista();
   procedure AbrirQuery(pAbertura: TParametro);
-  procedure FiltrarQueryPedidoVenda(pStatus, pTipoData, pPedidoCliente, pPedidoVendedor, pCodigoPedido, pCliente, pVendedor, pNatOp, pFormaPagto, pTipoFrete, pTransportador, pProduto: string; pDataInicial, pDataFinal: TDate; pConsignado: string = 'N');
+  procedure FiltrarQueryPedidoVenda(pStatus,
+                                    pTipoData,
+                                    pPedidoCliente,
+                                    pPedidoVendedor,
+                                    pCodigoPedido,
+                                    pCliente,
+                                    pVendedor,
+                                    pNatOp,
+                                    pFormaPagto,
+                                    pTipoFrete,
+                                    pTransportador,
+                                    pProduto,
+                                    pRepresentada: string;
+                                    pDataInicial,
+                                    pDataFinal: TDate;
+                                    pConsignado: string = 'N');
   procedure FiltrarQueryNFCe(pStatus, pCodigoPedido, pNFCe, pCliente, pVendedor, pProduto: string; pDataInicial, pDataFinal: TDate);
   procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
   procedure FinalizarCadastro(Botao, Acao: string);
@@ -709,7 +724,22 @@ begin
   DMPedidoVenda.fdqryLISTA_PED_VENDA_ITEM_ENTREGUE.Close;
 end;
 
-procedure FiltrarQueryPedidoVenda(pStatus, pTipoData, pPedidoCliente, pPedidoVendedor, pCodigoPedido, pCliente, pVendedor, pNatOp, pFormaPagto, pTipoFrete, pTransportador, pProduto: string; pDataInicial, pDataFinal: TDate; pConsignado: string = 'N');
+procedure FiltrarQueryPedidoVenda(pStatus,
+                                  pTipoData,
+                                  pPedidoCliente,
+                                  pPedidoVendedor,
+                                  pCodigoPedido,
+                                  pCliente,
+                                  pVendedor,
+                                  pNatOp,
+                                  pFormaPagto,
+                                  pTipoFrete,
+                                  pTransportador,
+                                  pProduto,
+                                  pRepresentada: string;
+                                  pDataInicial,
+                                  pDataFinal: TDate;
+                                  pConsignado: string = 'N');
 var
   SqlPadrao: String;
 begin
@@ -874,6 +904,11 @@ begin
   //Código pedido do cliente
   if (pPedidoCliente <> EmptyStr) then
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add(' and (tb_pedido_venda.pev_cod_ped_cliente = ' + QuotedStr(pPedidoCliente) + ')' );
+
+  //Código pedido do representda
+  if (pRepresentada <> EmptyStr) then
+    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add(' and (tb_pedido_venda.pev_representada = ' + QuotedStr(pRepresentada) + ')' );
+
 
   //Código pedido do vendedor
   if (pPedidoVendedor <> EmptyStr) then

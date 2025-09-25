@@ -40,11 +40,6 @@ uses
 
 type
   TFrmCadPecasCliente = class(TFrmCadPadrao)
-    grp1: TGroupBox;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
     bvl1: TBevel;
     cxgrdCadastroDBTableView1PCA_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PCA_SEQUENCIA: TcxGridDBColumn;

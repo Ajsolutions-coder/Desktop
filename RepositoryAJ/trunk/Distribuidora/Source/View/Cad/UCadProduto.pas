@@ -190,7 +190,8 @@ implementation
 
 uses UDMProduto, UClassProduto, UManProduto, UFtrProduto,
   UClassRegistroUtilizado, UClassGlobal, UDMBase, UClassGondola,
-  UManProdutoAlterarVarios, UManExportaProdutoTXT, UDMTabelaPreco, UntPesquisar, UClassTabelaPreco, UDMEmpresa, UClassEmpresa, UClassIMendesApi;
+  UManProdutoAlterarVarios, UManExportaProdutoTXT, UDMTabelaPreco,
+  UntPesquisar, UClassTabelaPreco, UDMEmpresa, UClassEmpresa, UClassIMendesApi;
 
 procedure TFrmCadProduto.AbrirFormularioManutencao;
 var

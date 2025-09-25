@@ -1,6 +1,14 @@
 inherited FrmMovExportaProdutoTXT: TFrmMovExportaProdutoTXT
   Caption = 'Manuten'#231#227'o Exporta'#231#227'o Produtos TXT'
+  ClientWidth = 946
+  ExplicitWidth = 958
   TextHeight = 13
+  inherited pnlDados: TPanel
+    Width = 946
+  end
+  inherited pnlTitulo: TPanel
+    Width = 946
+  end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96
   end

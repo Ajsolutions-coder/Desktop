@@ -11082,4 +11082,108 @@ object DMRecebimento: TDMRecebimento
       end
     end
   end
+  object fdqryGRAFICO_CARNE: TFDQuery
+    OnCalcFields = fdqryLISTA_RECEBIMENTOCalcFields
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsRecebimento
+    SQL.Strings = (
+      'SELECT'
+      '    sub.ano,'
+      '    sub.mes,'
+      '    CASE sub.mes'
+      '        WHEN 1  THEN '#39'JAN'#39
+      '        WHEN 2  THEN '#39'FEV'#39
+      '        WHEN 3  THEN '#39'MAR'#39
+      '        WHEN 4  THEN '#39'ABR'#39
+      '        WHEN 5  THEN '#39'MAI'#39
+      '        WHEN 6  THEN '#39'JUN'#39
+      '        WHEN 7  THEN '#39'JUL'#39
+      '        WHEN 8  THEN '#39'AGO'#39
+      '        WHEN 9  THEN '#39'SET'#39
+      '        WHEN 10 THEN '#39'OUT'#39
+      '        WHEN 11 THEN '#39'NOV'#39
+      '        WHEN 12 THEN '#39'DEZ'#39
+      '    END AS mes_extenso,'
+      '    sub.clientes_pagaram'
+      'FROM ('
+      '    SELECT'
+      '        EXTRACT(YEAR FROM ri.rit_dt_acao) AS ano,'
+      '        EXTRACT(MONTH FROM ri.rit_dt_acao) AS mes,'
+      '        COUNT(DISTINCT c.cli_id) AS clientes_pagaram'
+      '    FROM tb_recebimento_item ri'
+      '    INNER JOIN tb_recebimento r '
+      '        ON r.rec_empresa = ri.rit_empresa'
+      '        AND r.rec_id = ri.rit_recebimento'
+      '    INNER JOIN tb_cliente c '
+      '        ON r.rec_empresa = c.cli_empresa'
+      '        AND r.rec_cliente = c.cli_id'
+      '    WHERE ri.rit_empresa = :rec_empresa'
+      '      AND r.rec_status IN ('#39'BX'#39', '#39'PB'#39')'
+      '      AND ri.rit_dt_acao BETWEEN :data_inicial AND :data_final'
+      '      AND ri.rit_acao = '#39'RC'#39
+      '      AND ((c.cli_grupo = 23888) OR (c.cli_grupo IS NULL))'
+      '      AND (c.cli_status <> '#39'I'#39')'
+      '      AND (c.cli_tipo_pessoa <> '#39'J'#39')'
+      '    GROUP BY'
+      '        EXTRACT(YEAR FROM ri.rit_dt_acao),'
+      '        EXTRACT(MONTH FROM ri.rit_dt_acao)'
+      ') sub'
+      'ORDER BY'
+      '    sub.ano,'
+      '    sub.mes;')
+    Left = 712
+    Top = 298
+    ParamData = <
+      item
+        Name = 'REC_EMPRESA'
+        DataType = ftLargeint
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryGRAFICO_CARNEANO: TSmallintField
+      AutoGenerateValue = arDefault
+      FieldName = 'ANO'
+      Origin = 'ANO'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryGRAFICO_CARNEMES: TSmallintField
+      AutoGenerateValue = arDefault
+      FieldName = 'MES'
+      Origin = 'MES'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryGRAFICO_CARNECLIENTES_PAGARAM: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLIENTES_PAGARAM'
+      Origin = 'CLIENTES_PAGARAM'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryGRAFICO_CARNEMES_EXTENSO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'MES_EXTENSO'
+      Origin = 'MES_EXTENSO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 28
+    end
+  end
+  object dsGRAFICO_CARNE: TDataSource
+    AutoEdit = False
+    DataSet = fdqryGRAFICO_CARNE
+    Left = 712
+    Top = 349
+  end
 end

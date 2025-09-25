@@ -1,19 +1,19 @@
 inherited FrmCadClienteRede: TFrmCadClienteRede
   Caption = 'Cliente Rede'
-  ClientHeight = 440
-  ClientWidth = 710
+  ClientHeight = 439
+  ClientWidth = 706
   OnClose = FormClose
-  ExplicitWidth = 726
-  ExplicitHeight = 479
+  ExplicitWidth = 722
+  ExplicitHeight = 478
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 710
-    Height = 399
-    ExplicitWidth = 710
-    ExplicitHeight = 399
+    Width = 706
+    Height = 398
+    ExplicitWidth = 706
+    ExplicitHeight = 398
     inherited pnlControles: TPanel
-      Top = 313
-      Width = 700
+      Top = 333
+      Width = 696
       ExplicitLeft = 4
       ExplicitTop = 348
       ExplicitWidth = 704
@@ -43,36 +43,37 @@ inherited FrmCadClienteRede: TFrmCadClienteRede
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 700
-      ExplicitWidth = 700
+      Width = 696
+      ExplicitWidth = 696
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'CODIGO'
           'DESCRICAO')
-        ExplicitWidth = 216
-        Width = 216
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 684
         Width = 684
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-        Width = 365
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 536
-        LookAndFeel.SkinName = ''
       end
       inherited btnConfigura: TcxButton
-        Left = 618
+        Left = 653
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 618
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 613
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 536
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 700
-      Height = 229
+      Width = 696
+      Height = 255
       ExplicitWidth = 704
       ExplicitHeight = 252
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -89,8 +90,8 @@ inherited FrmCadClienteRede: TFrmCadClienteRede
       end
     end
     inherited pnlButoon: TPanel
-      Top = 286
-      Width = 700
+      Top = 306
+      Width = 696
       ExplicitTop = 368
       ExplicitWidth = 704
       inherited acttb1: TActionToolBar
@@ -100,14 +101,9 @@ inherited FrmCadClienteRede: TFrmCadClienteRede
         ExplicitWidth = 702
       end
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 373
-      ExplicitWidth = 1141
-      Width = 700
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 710
+    Width = 706
     Caption = 'Cadastro Cliente Rede'
     ExplicitWidth = 714
   end

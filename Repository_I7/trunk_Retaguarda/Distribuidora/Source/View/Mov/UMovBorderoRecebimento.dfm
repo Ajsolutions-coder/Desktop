@@ -3,19 +3,19 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
   ClientHeight = 610
   ClientWidth = 1177
   OnClose = FormClose
-  ExplicitWidth = 1189
-  ExplicitHeight = 648
+  ExplicitWidth = 1191
+  ExplicitHeight = 645
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1177
     Height = 569
-    ExplicitWidth = 1173
-    ExplicitHeight = 568
+    ExplicitWidth = 1175
+    ExplicitHeight = 565
     inherited pnlControles: TPanel
       Top = 504
       Width = 1167
-      ExplicitTop = 503
-      ExplicitWidth = 1163
+      ExplicitTop = 500
+      ExplicitWidth = 1165
       inherited btnAlterar: TcxButton [0]
         Left = 610
         Width = 88
@@ -272,42 +272,42 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
     end
     inherited pnlFiltro: TPanel
       Width = 1167
-      ExplicitWidth = 1163
+      ExplicitWidth = 1165
       inherited lb1: TLabel
         Left = 16
         ExplicitLeft = 16
       end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 240
+        ExplicitWidth = 242
         Width = 244
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1066
-        ExplicitLeft = 1062
-        ExplicitWidth = 75
+        ExplicitLeft = 1064
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 389
+        ExplicitWidth = 391
         Width = 393
       end
       inherited btnFiltrar: TcxButton [7]
         Left = 1084
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1080
+        ExplicitLeft = 1082
       end
       inherited btnConfigura: TcxButton [8]
         Left = 1124
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1120
+        ExplicitLeft = 1122
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1167
       Height = 426
-      ExplicitWidth = 1163
-      ExplicitHeight = 425
+      ExplicitWidth = 1165
+      ExplicitHeight = 422
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMBorderoRecebimento.dsLISTA_BORDERO_REC
@@ -316,7 +316,6 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
             Format = ',0.00'
             Kind = skSum
             FieldName = 'BDR_VALOR_CHEQUE'
-            Column = cxgrdCadastroDBTableView1BDR_VALOR_CHEQUE
           end
           item
             Format = ',0.00'
@@ -334,7 +333,6 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
             Format = ',0.00'
             Kind = skSum
             FieldName = 'BDR_VALOR_RECEBIDO_CARTAO'
-            Column = cxgrdCadastroDBTableView1BDR_VALOR_RECEBIDO_CARTAO
           end
           item
             Format = ',0.00'
@@ -408,7 +406,7 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
         end
         object cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_RSOCIAL_NOME'
-          Width = 292
+          Width = 471
         end
         object cxgrdCadastroDBTableView1BDR_VALOR_RECEBIMENTO: TcxGridDBColumn
           DataBinding.FieldName = 'BDR_VALOR_RECEBIMENTO'
@@ -425,31 +423,10 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
           Visible = False
           Width = 75
         end
-        object cxgrdCadastroDBTableView1BDR_VALOR_CHEQUE: TcxGridDBColumn
-          DataBinding.FieldName = 'BDR_VALOR_CHEQUE'
-          Width = 79
-        end
         object cxgrdCadastroDBTableView1BDR_VALOR_RECEBIDO_DINHEIRO: TcxGridDBColumn
+          Caption = 'Valor Recebido'
           DataBinding.FieldName = 'BDR_VALOR_RECEBIDO_DINHEIRO'
           Width = 78
-        end
-        object cxgrdCadastroDBTableView1BDR_VALOR_RECEBIDO_CARTAO: TcxGridDBColumn
-          DataBinding.FieldName = 'BDR_VALOR_RECEBIDO_CARTAO'
-          Width = 75
-        end
-        object cxgrdbclmnCadastroDBTableView1BDR_VALOR_MOV_BANCARIA: TcxGridDBColumn
-          DataBinding.FieldName = 'BDR_VALOR_MOV_BANCARIA'
-          Visible = False
-          Styles.Content = cxstylCor3
-          Width = 86
-        end
-        object cxgrdbclmnBDR_VALOR_PIX: TcxGridDBColumn
-          DataBinding.FieldName = 'BDR_VALOR_PIX'
-          Width = 86
-        end
-        object cxgrdbclmnBDR_VALOR_TED: TcxGridDBColumn
-          DataBinding.FieldName = 'BDR_VALOR_TED'
-          Width = 86
         end
         object cxgrdbclmnCadastroDBTableView1BDR_DT_LANCAMENTO: TcxGridDBColumn
           DataBinding.FieldName = 'BDR_DT_LANCAMENTO'
@@ -484,18 +461,18 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
     inherited pnlButoon: TPanel
       Top = 477
       Width = 1167
-      ExplicitTop = 476
-      ExplicitWidth = 1163
+      ExplicitTop = 473
+      ExplicitWidth = 1165
       inherited acttb1: TActionToolBar
         Width = 1165
-        ExplicitWidth = 1161
+        ExplicitWidth = 1163
       end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1177
     Caption = 'Movimenta'#231#227'o de Border'#244' de Recebimentos'
-    ExplicitWidth = 1173
+    ExplicitWidth = 1175
     object btnConfiguracao: TBitBtn
       AlignWithMargins = True
       Left = 1139
@@ -585,7 +562,7 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      ExplicitLeft = 1135
+      ExplicitLeft = 1137
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository

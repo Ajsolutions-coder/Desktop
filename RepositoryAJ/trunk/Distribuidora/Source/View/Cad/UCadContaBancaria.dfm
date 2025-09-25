@@ -1,17 +1,20 @@
 inherited FrmCadContaBancaria: TFrmCadContaBancaria
   Caption = 'Conta Banc'#225'ria'
-  ClientHeight = 599
-  ClientWidth = 1054
+  ClientHeight = 598
+  ClientWidth = 1050
   OnClose = FormClose
   ExplicitWidth = 1066
+  ExplicitHeight = 637
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1054
-    Height = 558
+    Width = 1050
+    Height = 557
     ExplicitWidth = 1050
+    ExplicitHeight = 557
     inherited pnlControles: TPanel
-      Top = 493
-      Width = 1044
+      Top = 492
+      Width = 1040
+      ExplicitTop = 493
       ExplicitWidth = 1040
       object bvl1: TBevel [0]
         Left = 149
@@ -55,7 +58,7 @@ inherited FrmCadContaBancaria: TFrmCadContaBancaria
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1044
+      Width = 1040
       ExplicitWidth = 1040
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
@@ -64,31 +67,37 @@ inherited FrmCadContaBancaria: TFrmCadContaBancaria
           'NOME BANCO'
           'TITULAR')
         Text = 'N'#218'MERO CONTA'
-        ExplicitWidth = 216
+        ExplicitWidth = 208
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 522
         Width = 522
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 880
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 876
+        ExplicitWidth = 357
+        Width = 357
       end
       inherited btnConfigura: TcxButton
-        Left = 962
+        Left = 997
         LookAndFeel.SkinName = ''
         ExplicitLeft = 958
       end
+      inherited btnFiltrar: TcxButton
+        Left = 957
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 876
+      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1044
-      Height = 385
+      Width = 1040
+      Height = 414
       ExplicitWidth = 1040
+      ExplicitHeight = 385
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMContaBancaria.dsLISTA_CONTA_BANCARIA
         DataController.Summary.FooterSummaryItems = <
@@ -148,32 +157,25 @@ inherited FrmCadContaBancaria: TFrmCadContaBancaria
       end
     end
     inherited pnlButoon: TPanel
-      Top = 466
-      Width = 1044
+      Top = 465
+      Width = 1040
+      ExplicitTop = 465
       ExplicitWidth = 1040
       inherited acttb1: TActionToolBar
-        Width = 1042
+        Width = 1038
         ActionManager = actmgrLegenda
         ExplicitWidth = 1038
       end
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 442
-      ExplicitWidth = 1040
-      Width = 1044
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 1054
+    Width = 1050
     Caption = 'Cadastro de Conta Banc'#225'ria'
     ExplicitWidth = 1050
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Top = 432
     PixelsPerInch = 96
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    Top = 432
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 216
@@ -192,6 +194,9 @@ inherited FrmCadContaBancaria: TFrmCadContaBancaria
   end
   inherited tmrPesquisa: TTimer
     OnTimer = nil
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Top = 432
   end
   object actmgrLegenda: TActionManager
     ActionBars = <

@@ -1,7 +1,7 @@
 inherited FrmCadTecnico: TFrmCadTecnico
   ClientWidth = 808
   OnClose = FormClose
-  ExplicitWidth = 824
+  ExplicitWidth = 820
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 808
@@ -277,7 +277,7 @@ inherited FrmCadTecnico: TFrmCadTecnico
     end
     inherited pnlFiltro: TPanel
       Width = 798
-      ExplicitWidth = 798
+      ExplicitWidth = 794
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'NOME'
@@ -290,19 +290,21 @@ inherited FrmCadTecnico: TFrmCadTecnico
         ExplicitWidth = 554
         Width = 554
       end
-      inherited btnFiltrar: TcxButton
-        Left = 634
-        LookAndFeel.SkinName = ''
-      end
       inherited btnConfigura: TcxButton
-        Left = 716
+        Left = 755
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 716
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 715
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 634
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 798
-      Height = 388
       ExplicitWidth = 798
+      ExplicitHeight = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMTecnico.dsLISTA_TECNICO
         DataController.Summary.FooterSummaryItems = <
@@ -351,11 +353,6 @@ inherited FrmCadTecnico: TFrmCadTecnico
       Width = 798
       ExplicitWidth = 798
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitHeight = 21
-      Width = 798
-    end
   end
   inherited pnlTitulo: TPanel
     Width = 808
@@ -366,10 +363,6 @@ inherited FrmCadTecnico: TFrmCadTecnico
     Left = 40
     Top = 536
     PixelsPerInch = 96
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    Left = 768
-    Top = 432
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 760
@@ -385,6 +378,10 @@ inherited FrmCadTecnico: TFrmCadTecnico
   end
   inherited ilOpcoes: TcxImageList
     FormatVersion = 1
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 768
+    Top = 432
   end
   object ilTecnico: TImageList
     ColorDepth = cd32Bit

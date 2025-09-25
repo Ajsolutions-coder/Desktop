@@ -60,7 +60,9 @@ procedure PrepararRelatorio(rel: integer; id: Integer = 0; id2: Integer = 0; pVa
                             Tela: String = ''; pVia1: String = ''; pVia2: String = '';pMesa:String=''; pComanda: String = ''; pProduto:String = ''; pQuantidade: string = ''; pSetor: String = '');
 var
   Arquivo, CaminhoImg, vDiretorio: String;
+  vEmpresa: Integer;
 begin
+  vEmpresa := TGlobal.GetInstance.EmpId;
   if (DMBase.fdtrnsBase.Active) then
     DMBase.fdtrnsBase.Commit;
   if not(Rel > 0) then
@@ -100,7 +102,7 @@ begin
     DMGeradorRelatorios.frxPreview.Variables['Celular'] := QuotedStr(TGlobal.GetInstance.EmpCelular);
     DMGeradorRelatorios.frxPreview.Variables['Fax'] := QuotedStr(TGlobal.GetInstance.EmpFax);
     DMGeradorRelatorios.frxPreview.Variables['Email'] := QuotedStr(TGlobal.GetInstance.EmpEmail);
-    DMGeradorRelatorios.frxPreview.Variables['CodigoEmpresa']  := QuotedStr(IntToStr(TGlobal.GetInstance.EmpId));
+    DMGeradorRelatorios.frxPreview.Variables['CodigoEmpresa']  := QuotedStr(IntToStr(vEmpresa));
     DMGeradorRelatorios.frxPreview.Variables['ID'] := QuotedStr(IntToStr(Id));
     DMGeradorRelatorios.frxPreview.Variables['ID2'] := QuotedStr(IntToStr(Id2));
     DMGeradorRelatorios.frxPreview.Variables['VARIOSID'] := iif(pVariosID = '', QuotedStr(IntToStr(Id)), QuotedStr(pVariosID));
@@ -291,13 +293,17 @@ begin
   DMGeradorRelatorios.frxPDFExport1.ShowDialog := False;
   DMGeradorRelatorios.frxPDFExport1.ShowProgress := False;
   DMGeradorRelatorios.frxPDFExport1.OverwritePrompt := False;
+
+  if not(DirectoryExists(TGlobal.GetInstance.EmpcWhatsUpPasta)) then
+    CreateDir(TGlobal.GetInstance.EmpcWhatsUpPasta);
+
   if FileExists(TGlobal.GetInstance.EmpcWhatsUpPasta + '\' + Arquivo) then
        DeleteFile(pChar(TGlobal.GetInstance.EmpcWhatsUpPasta + '\' + Arquivo));
 
   if Tipo = 'PDF' then
     DMGeradorRelatorios.frxPreview.Export(DMGeradorRelatorios.frxPDFExport1)
-    else
-    begin
+  else
+  begin
     DMGeradorRelatorios.frxJPEGExport1.FileName := Arquivo;
     DMGeradorRelatorios.frxJPEGExport1.DefaultPath := TGlobal.GetInstance.EmpcWhatsUpPasta;
     DMGeradorRelatorios.frxJPEGExport1.ShowDialog := False;
@@ -306,7 +312,7 @@ begin
     DMGeradorRelatorios.frxJPEGExport1.OverwritePrompt := False;
     DMGeradorRelatorios.frxJPEGExport1.SeparateFiles := false;
     DMGeradorRelatorios.frxPreview.Export(DMGeradorRelatorios.frxJPEGExport1);
-    end;
+  end;
 
   vAnexos := TStringList.Create;
   vAnexos.Clear;

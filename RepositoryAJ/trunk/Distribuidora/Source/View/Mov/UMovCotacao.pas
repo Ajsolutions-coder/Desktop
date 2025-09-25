@@ -41,7 +41,7 @@ uses
   dxSkinWhiteprint, dxSkinXmas2008Blue, dxScrollbarAnnotations,
   cxSchedulerStorage, cxSchedulerCustomControls, cxSchedulerDateNavigator,
   cxDateNavigator, JvExExtCtrls, JvExtComponent, JvRollOut, System.ImageList,
-  Vcl.ImgList, cxImageList, cxProgressBar, Vcl.Buttons;
+  Vcl.ImgList, cxImageList, cxProgressBar, Vcl.Buttons, cxCheckBox;
 
 type
   TFrmMovCotacao = class(TFrmCadPadrao)
@@ -61,7 +61,6 @@ type
     actDigitado: TAction;
     mntmN1: TMenuItem;
     mntmControledeImpresses1: TMenuItem;
-    mntmImpressoporEmail1: TMenuItem;
     cxgrdbclmnCadastroDBTableView1COT_DT_LANCAMENTO: TcxGridDBColumn;
     procedure actDigitadoExecute(Sender: TObject);
     procedure actEnviadoExecute(Sender: TObject);
@@ -331,7 +330,7 @@ end;
 procedure TFrmMovCotacao.mniAuditoria1Click(Sender: TObject);
 begin
   inherited;
-  AbrirAuditoriaRegistro(DMCotacao.fdqryLISTA_COTACAOCOT_ID.AsInteger);
+  //AbrirAuditoriaRegistro(DMCotacao.fdqryLISTA_COTACAOCOT_ID.AsInteger);
 end;
 
 end.

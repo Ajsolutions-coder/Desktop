@@ -1,21 +1,26 @@
 inherited frmCadDevolucaoMotivo: TfrmCadDevolucaoMotivo
   Caption = 'Sistema de Gest'#227'o - Cadastro'
-  ClientHeight = 471
+  ClientHeight = 470
+  ClientWidth = 1143
   OnClose = FormClose
-  ExplicitHeight = 510
+  ExplicitWidth = 1155
+  ExplicitHeight = 508
   TextHeight = 13
   inherited pnlDados: TPanel
-    Height = 430
-    ExplicitHeight = 430
+    Width = 1143
+    Height = 429
+    ExplicitWidth = 1139
+    ExplicitHeight = 428
     inherited pnlControles: TPanel
-      Top = 317
-      ExplicitTop = 338
+      Top = 364
+      Width = 1133
+      ExplicitTop = 336
+      ExplicitWidth = 1129
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
       inherited btnAlterar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 308
       end
       inherited btnVisualizar: TcxButton
         LookAndFeel.SkinName = ''
@@ -44,27 +49,41 @@ inherited frmCadDevolucaoMotivo: TfrmCadDevolucaoMotivo
       end
     end
     inherited pnlFiltro: TPanel
+      Width = 1133
+      ExplicitWidth = 1129
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'C'#211'DIGO'
           'DESCRI'#199#195'O')
         Text = 'DESCRI'#199#195'O'
+        ExplicitWidth = 204
+        Width = 208
+      end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+        ExplicitLeft = 1026
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-      end
-      inherited btnFiltrar: TcxButton
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 494
-        ExplicitTop = 70
+        ExplicitWidth = 353
+        Width = 357
       end
       inherited btnConfigura: TcxButton
+        Left = 1090
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 1086
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 1050
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 1046
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Height = 260
-      ExplicitHeight = 282
+      Width = 1133
+      Height = 286
+      ExplicitWidth = 1129
+      ExplicitHeight = 285
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMDevolucaoMotivo.dsLISTA_DEVOLUCAO_MOTIVO
         object cxgrdCadastroDBTableView1DEVM_ID: TcxGridDBColumn
@@ -81,16 +100,22 @@ inherited frmCadDevolucaoMotivo: TfrmCadDevolucaoMotivo
       end
     end
     inherited pnlButoon: TPanel
-      Top = 377
-      ExplicitTop = 398
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 404
-      ExplicitHeight = 21
+      Top = 337
+      Width = 1133
+      ExplicitTop = 343
+      ExplicitWidth = 1133
+      inherited acttb1: TActionToolBar
+        Width = 1131
+        ExplicitLeft = 15
+        ExplicitTop = -5
+        ExplicitWidth = 1131
+      end
     end
   end
   inherited pnlTitulo: TPanel
+    Width = 1143
     Caption = 'Cadastro de Motivo de Devolu'#231#227'o'
+    ExplicitWidth = 1139
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

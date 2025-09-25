@@ -1,18 +1,18 @@
 inherited frmCadSeguradora: TfrmCadSeguradora
   Caption = 'Seguradora'
-  ClientHeight = 471
-  ClientWidth = 952
-  ExplicitWidth = 968
-  ExplicitHeight = 510
+  ClientHeight = 470
+  ClientWidth = 948
+  ExplicitWidth = 964
+  ExplicitHeight = 509
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 952
-    Height = 430
-    ExplicitWidth = 952
-    ExplicitHeight = 430
+    Width = 948
+    Height = 429
+    ExplicitWidth = 948
+    ExplicitHeight = 429
     inherited pnlControles: TPanel
-      Top = 317
-      Width = 942
+      Top = 337
+      Width = 938
       ExplicitTop = 338
       ExplicitWidth = 942
       inherited btnIncluir: TcxButton
@@ -54,34 +54,42 @@ inherited frmCadSeguradora: TfrmCadSeguradora
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 942
-      ExplicitWidth = 942
+      Width = 938
+      ExplicitWidth = 938
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'NOME'
           'C'#211'DIGO')
+        ExplicitWidth = 208
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 922
         Width = 922
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
+        ExplicitWidth = 357
+        Width = 357
+      end
+      inherited btnConfigura: TcxButton
+        Left = 895
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 860
       end
       inherited btnFiltrar: TcxButton
-        Left = 778
+        Left = 855
         LookAndFeel.SkinName = ''
         ExplicitLeft = 595
         ExplicitTop = 100
       end
-      inherited btnConfigura: TcxButton
-        Left = 860
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 942
-      Height = 260
+      Width = 938
+      Height = 286
       ExplicitWidth = 942
       ExplicitHeight = 282
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -133,19 +141,14 @@ inherited frmCadSeguradora: TfrmCadSeguradora
       end
     end
     inherited pnlButoon: TPanel
-      Top = 377
-      Width = 942
+      Top = 397
+      Width = 938
       ExplicitTop = 398
       ExplicitWidth = 942
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 404
-      ExplicitHeight = 21
-      Width = 942
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 952
+    Width = 948
     Caption = 'Cadastro de Seguradora'
     ExplicitWidth = 952
   end

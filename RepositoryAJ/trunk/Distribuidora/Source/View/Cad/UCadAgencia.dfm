@@ -1,21 +1,21 @@
 inherited FrmCadAgencia: TFrmCadAgencia
   Caption = 'Ag'#234'ncia Banc'#225'rias'
-  ClientHeight = 470
-  ClientWidth = 1147
+  ClientHeight = 469
+  ClientWidth = 1143
   OnClose = FormClose
   ExplicitWidth = 1159
   ExplicitHeight = 508
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1147
-    Height = 429
+    Width = 1143
+    Height = 428
     ExplicitWidth = 1143
     ExplicitHeight = 428
     inherited pnlControles: TPanel
-      Top = 340
-      Width = 1137
-      ExplicitTop = 339
-      ExplicitWidth = 1133
+      Top = 363
+      Width = 1133
+      ExplicitTop = 363
+      ExplicitWidth = 1137
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -51,10 +51,11 @@ inherited FrmCadAgencia: TFrmCadAgencia
       inherited btnSair: TcxButton
         Left = 610
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 610
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1137
+      Width = 1133
       ExplicitWidth = 1133
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
@@ -63,27 +64,24 @@ inherited FrmCadAgencia: TFrmCadAgencia
           'Nome Banco'
           'C'#243'digo Banco')
         Text = 'Nome Ag'#234'ncia'
-        ExplicitWidth = 212
-        Width = 216
       end
-      inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 361
-        Width = 365
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 973
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 969
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
       end
       inherited btnConfigura: TcxButton
-        Left = 1055
+        Left = 1090
         LookAndFeel.SkinName = ''
         ExplicitLeft = 1051
       end
+      inherited btnFiltrar: TcxButton
+        Left = 1050
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 969
+      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1137
-      Height = 256
+      Width = 1133
+      Height = 285
       ExplicitWidth = 1133
       ExplicitHeight = 255
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -113,23 +111,18 @@ inherited FrmCadAgencia: TFrmCadAgencia
       end
     end
     inherited pnlButoon: TPanel
-      Top = 313
-      Width = 1137
+      Top = 336
+      Width = 1133
       ExplicitTop = 312
       ExplicitWidth = 1133
       inherited acttb1: TActionToolBar
         Width = 1135
+        ExplicitWidth = 1135
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 400
-      ExplicitTop = 399
-      ExplicitWidth = 1133
-      Width = 1137
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1147
+    Width = 1143
     Caption = 'Cadastro de Ag'#234'ncias Banc'#225'rias'
     ExplicitWidth = 1143
   end

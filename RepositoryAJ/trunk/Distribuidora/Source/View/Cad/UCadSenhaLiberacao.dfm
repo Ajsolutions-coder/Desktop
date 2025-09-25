@@ -1,19 +1,19 @@
 inherited frmCadSenhaLiberacao: TfrmCadSenhaLiberacao
   Caption = 'Cadastro de Senhas de Libera'#231#227'o'
-  ClientHeight = 417
-  ClientWidth = 815
+  ClientHeight = 416
+  ClientWidth = 811
   OnClose = FormClose
-  ExplicitWidth = 831
-  ExplicitHeight = 456
+  ExplicitWidth = 827
+  ExplicitHeight = 455
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 815
-    Height = 376
-    ExplicitWidth = 815
-    ExplicitHeight = 376
+    Width = 811
+    Height = 375
+    ExplicitWidth = 811
+    ExplicitHeight = 375
     inherited pnlControles: TPanel
-      Top = 263
-      Width = 805
+      Top = 283
+      Width = 801
       ExplicitTop = 284
       ExplicitWidth = 805
       inherited btnIncluir: TcxButton
@@ -130,35 +130,43 @@ inherited frmCadSenhaLiberacao: TfrmCadSenhaLiberacao
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 805
-      ExplicitWidth = 805
+      Width = 801
+      ExplicitWidth = 801
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'C'#211'DIGO'
           'NOME')
         Text = 'C'#211'DIGO'
+        ExplicitWidth = 208
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 561
         Width = 561
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
+        ExplicitWidth = 357
+        Width = 357
+      end
+      inherited btnConfigura: TcxButton
+        Left = 758
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 723
       end
       inherited btnFiltrar: TcxButton
-        Left = 641
+        Left = 718
         LookAndFeel.SkinName = ''
         ExplicitLeft = 725
         ExplicitTop = 6
       end
-      inherited btnConfigura: TcxButton
-        Left = 723
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 805
-      Height = 206
+      Width = 801
+      Height = 232
       ExplicitWidth = 805
       ExplicitHeight = 228
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -199,19 +207,14 @@ inherited frmCadSenhaLiberacao: TfrmCadSenhaLiberacao
       end
     end
     inherited pnlButoon: TPanel
-      Top = 323
-      Width = 805
+      Top = 343
+      Width = 801
       ExplicitTop = 344
       ExplicitWidth = 805
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 350
-      ExplicitHeight = 21
-      Width = 805
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 815
+    Width = 811
     Caption = 'Cadastro de Libera'#231#227'o de Senhas.'
     ExplicitWidth = 815
   end
@@ -225,6 +228,9 @@ inherited frmCadSenhaLiberacao: TfrmCadSenhaLiberacao
       PixelsPerInch = 96
       BuiltInReportLink = True
     end
+  end
+  inherited ilOpcoes: TcxImageList
+    FormatVersion = 1
   end
   object ilSenha: TImageList [8]
     ColorDepth = cd32Bit
@@ -369,9 +375,6 @@ inherited frmCadSenhaLiberacao: TfrmCadSenhaLiberacao
       000000000000000000008000000000000000C001000000000000C00300000000
       0000E007000000000000F80F0000000000000000000000000000000000000000
       000000000000}
-  end
-  inherited ilOpcoes: TcxImageList
-    FormatVersion = 1
   end
   inherited tmrPesquisa: TTimer
     OnTimer = nil

@@ -808,6 +808,7 @@ begin
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_rsocial_nome,                                                        ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_rsocial_nome,                                                        ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_email,                                                               ');
+  DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_cliente.cli_celular,                                                             ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_natureza_operacao.nop_descricao,                                                 ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_nota_fiscal.nf_numero,                                                           ');
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    tb_regiao.reg_id,                                                                   ');

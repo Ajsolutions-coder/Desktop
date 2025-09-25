@@ -1,19 +1,19 @@
 inherited FrmCadComplemento: TFrmCadComplemento
   Caption = 'Complementos'
-  ClientHeight = 410
-  ClientWidth = 830
+  ClientHeight = 409
+  ClientWidth = 826
   OnClose = FormClose
-  ExplicitWidth = 846
-  ExplicitHeight = 449
+  ExplicitWidth = 842
+  ExplicitHeight = 448
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 830
-    Height = 369
-    ExplicitWidth = 830
-    ExplicitHeight = 369
+    Width = 826
+    Height = 368
+    ExplicitWidth = 826
+    ExplicitHeight = 368
     inherited pnlControles: TPanel
-      Top = 283
-      Width = 820
+      Top = 303
+      Width = 816
       ExplicitLeft = 0
       ExplicitTop = 310
       ExplicitWidth = 824
@@ -66,38 +66,38 @@ inherited FrmCadComplemento: TFrmCadComplemento
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 820
-      ExplicitWidth = 820
+      Width = 816
+      ExplicitWidth = 816
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O')
         Text = 'DESCRI'#199#195'O'
-        ExplicitWidth = 216
-        Width = 216
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 804
         Width = 804
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-        Width = 365
+      end
+      inherited btnConfigura: TcxButton
+        Left = 773
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 738
       end
       inherited btnFiltrar: TcxButton
-        Left = 656
+        Left = 733
         LookAndFeel.SkinName = ''
         ExplicitLeft = 922
         ExplicitTop = 21
       end
-      inherited btnConfigura: TcxButton
-        Left = 738
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 820
-      Height = 199
+      Width = 816
+      Height = 225
       ExplicitWidth = 824
       ExplicitHeight = 222
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -141,24 +141,19 @@ inherited FrmCadComplemento: TFrmCadComplemento
       end
     end
     inherited pnlButoon: TPanel
-      Top = 256
-      Width = 820
-      ExplicitTop = 256
-      ExplicitWidth = 820
+      Top = 276
+      Width = 816
+      ExplicitTop = 276
+      ExplicitWidth = 816
       inherited acttb1: TActionToolBar
-        Width = 818
+        Width = 814
         ActionManager = actmgrLegenda
-        ExplicitWidth = 818
+        ExplicitWidth = 814
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 343
-      ExplicitWidth = 1141
-      Width = 820
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 830
+    Width = 826
     Caption = 'Cadastro de Complementos de Produtos'
     ExplicitWidth = 834
   end

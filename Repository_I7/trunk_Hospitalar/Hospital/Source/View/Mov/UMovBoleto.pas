@@ -34,7 +34,11 @@ uses
   dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, UMovPadrao, cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit,
   cxDropDownEdit, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls,
-  cxProgressBar;
+  cxProgressBar, dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
 
 type
   TFrmMovBoleto = class(TFrmCadPadrao)
@@ -84,9 +88,11 @@ type
     procedure btnBaixarBoletaClick(Sender: TObject);
     procedure btnVoltarDescontoClick(Sender: TObject);
     procedure btnConfiguraClick(Sender: TObject);
+    procedure btnAlterarClick(Sender: TObject);
   private
     { Private declarations }
 
+    procedure AbrirFormularioManutencao();
   public
     { Public declarations }
   end;
@@ -100,7 +106,7 @@ implementation
 
 uses UDMBoleto, UManBoletoConf, UFtrBoleto, UClassBoleto, UClassGlobal,
   UManBoletoRetorno, UManBoletoRemessa, UManBoletoBaixa, UCadBoletoConf,
-  UDMBase, UManBoletoVoltarDesconto;
+  UDMBase, UManBoletoVoltarDesconto, UManRecebimento;
 
 procedure TFrmMovBoleto.btnRemessaClick(Sender: TObject);
 begin
@@ -126,6 +132,35 @@ begin
   finally
     FreeAndNil(FrmManBoletoRemessa);
   end;
+end;
+
+procedure TFrmMovBoleto.AbrirFormularioManutencao;
+begin
+  if (DMBoleto.fdqryLISTA_BOLETO.RecordCount = 0) and (vAcaoManutencao <> 'I') then
+    Exit;
+
+  try
+    ParametroAbertura.pInteger01 := DMBoleto.fdqryLISTA_BOLETOBOL_RECEBIMENTO.AsInteger;
+    FrmManRecebimento := TFrmManRecebimento.Create(Self, vAcaoManutencao, ParametroAbertura);
+    FrmManRecebimento.ShowModal;
+  finally
+    FrmManRecebimento.Release;
+  end;
+  DMBoleto.fdqryLISTA_BOLETO.Refresh;
+  cxgrdCadastro.SetFocus;
+end;
+
+procedure TFrmMovBoleto.btnAlterarClick(Sender: TObject);
+begin
+  inherited;
+  if (DMBoleto.fdqryLISTA_BOLETOREC_STATUS.AsString = 'BX') then
+  begin
+    MessageDlg('Não é possível alterar recebimento BAIXADO.', mtInformation, [mbYes], 0);
+    Exit;
+  end;
+
+  vAcaoManutencao := 'B';
+  AbrirFormularioManutencao;
 end;
 
 procedure TFrmMovBoleto.btnBaixarBoletaClick(Sender: TObject);

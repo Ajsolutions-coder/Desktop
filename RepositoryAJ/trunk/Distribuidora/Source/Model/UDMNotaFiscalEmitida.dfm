@@ -1,5 +1,5 @@
 object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
-  Height = 657
+  Height = 670
   Width = 1300
   object fdqryLISTA_NOTA_FISCAL: TFDQuery
     Connection = DMBase.fdconBase
@@ -574,6 +574,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '    tb_nota_fiscal_item.nfi_icms_aliq,'
       '    tb_nota_fiscal_item.nfi_icms_cred_aliq,'
       '    tb_nota_fiscal_item.nfi_icms_cred_valor,'
+      '    tb_nota_fiscal_item.nfi_icms_st_mod_bc,'
       '    tb_nota_fiscal_item.nfi_icms_st_bc,'
       '    tb_nota_fiscal_item.nfi_icms_st_red_bc,'
       '    tb_nota_fiscal_item.nfi_icms_st_valor,'
@@ -639,7 +640,6 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '    tb_nota_fiscal_item.nfi_valor_irrf,'
       '    tb_nota_fiscal_item.nfi_dev_perc,'
       '    tb_nota_fiscal_item.nfi_dev_valor_ipi,'
-      '    tb_produto.prd_descricao,    '
       
         '    (select first 1 tb_prod_codigo_barras.prdc_cod_barras from t' +
         'b_prod_codigo_barras   '
@@ -670,7 +670,14 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '    tb_produto.prd_kg_unid_glp,'
       '    tb_produto.prd_desc_prod_anp,'
       '    tb_nota_fiscal_item.nfi_pedido,'
-      '    tb_nota_fiscal_item.nfi_pedido_item'
+      '    tb_nota_fiscal_item.nfi_pedido_item,'
+      '    tb_prod_grupo.pgru_descricao,'
+      '    tb_prod_marca.pmar_descricao,'
+      '    tb_produto.prd_id,                                 '
+      '    tb_produto.prd_un_venda,                           '
+      '    tb_produto.prd_preco_venda,                        '
+      '    tb_nota_fiscal_item.nfi_descricao as prd_descricao,'
+      '    tb_nota_fiscal.nf_pedido_venda'
       'from tb_nota_fiscal_item'
       
         '   left outer join tb_nota_fiscal on (tb_nota_fiscal_item.nfi_em' +
@@ -684,6 +691,14 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         '   left outer join tb_produto on (tb_nota_fiscal_item.nfi_empres' +
         'a = tb_produto.prd_empresa) and (tb_nota_fiscal_item.nfi_produto' +
         ' = tb_produto.prd_id)'
+      
+        '   left outer join tb_prod_marca on (tb_produto.prd_empresa = tb' +
+        '_prod_marca.pmar_empresa) and (tb_produto.prd_marca = tb_prod_ma' +
+        'rca.pmar_id)'
+      
+        '   left outer join tb_prod_grupo on (tb_produto.prd_empresa = tb' +
+        '_prod_grupo.pgru_empresa) and (tb_produto.prd_grupo = tb_prod_gr' +
+        'upo.pgru_id)'
       
         '   left outer join tb_ncm on (tb_nota_fiscal_item.nfi_ncm = tb_n' +
         'cm.ncm_codigo)'
@@ -1586,6 +1601,62 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Origin = 'NFI_DEV_VALOR_IPI'
       Precision = 18
       Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMPGRU_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Grupo'
+      FieldName = 'PGRU_DESCRICAO'
+      Origin = 'PGRU_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMPMAR_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Marca'
+      FieldName = 'PMAR_DESCRICAO'
+      Origin = 'PMAR_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ST_MOD_BC: TIntegerField
+      FieldName = 'NFI_ICMS_ST_MOD_BC'
+      Origin = 'NFI_ICMS_ST_MOD_BC'
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMPRD_PRECO_VENDA: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRD_PRECO_VENDA'
+      Origin = 'PRD_PRECO_VENDA'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMPRD_UN_VENDA: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRD_UN_VENDA'
+      Origin = 'PRD_UN_VENDA'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 4
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_QTDE_GONDOLA: TCurrencyField
+      FieldKind = fkInternalCalc
+      FieldName = 'NFI_QTDE_GONDOLA'
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMPRD_ID: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRD_ID'
+      Origin = 'PRD_ID'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNF_PEDIDO_VENDA: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'NF_PEDIDO_VENDA'
+      Origin = 'NF_PEDIDO_VENDA'
+      ProviderFlags = []
+      ReadOnly = True
     end
   end
   object fdqryTB_NOTA_FISCAL_ITEM: TFDQuery
@@ -2492,6 +2563,34 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Precision = 18
       Size = 2
     end
+    object fdqryTB_NOTA_FISCAL_ITEMNFI_RET: TStringField
+      FieldName = 'NFI_RET'
+      Origin = 'NFI_RET'
+      Size = 1
+    end
+    object fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_TRIB: TFMTBCDField
+      FieldName = 'NFI_QTDE_TRIB'
+      Origin = 'NFI_QTDE_TRIB'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_NOTA_FISCAL_ITEMNFI_QTDE_TRIB_UN: TFMTBCDField
+      FieldName = 'NFI_QTDE_TRIB_UN'
+      Origin = 'NFI_QTDE_TRIB_UN'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_UNIT_TRIB: TFMTBCDField
+      FieldName = 'NFI_VALOR_UNIT_TRIB'
+      Origin = 'NFI_VALOR_UNIT_TRIB'
+      Precision = 18
+      Size = 10
+    end
+    object fdqryTB_NOTA_FISCAL_ITEMNFI_UNIDADE_TRIB: TStringField
+      FieldName = 'NFI_UNIDADE_TRIB'
+      Origin = 'NFI_UNIDADE_TRIB'
+      Size = 6
+    end
   end
   object dsLISTA_NOTA_FISCAL: TDataSource
     DataSet = fdqryLISTA_NOTA_FISCAL
@@ -3161,24 +3260,54 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '    tb_cliente.cli_rsocial_nome,'
       '    tb_nota_fiscal.nf_fornecedor,'
       '    tb_fornecedor.for_rsocial_nome,'
-      '    tb_nota_fiscal.nf_valor_produtos,'
-      '    tb_nota_fiscal.nf_valor_desconto,'
-      '    tb_nota_fiscal.nf_valor_despesas,'
-      '    tb_nota_fiscal.nf_valor_total,'
-      '    tb_nota_fiscal.nf_valor_bc_icms,'
-      '    tb_nota_fiscal.nf_valor_icms,'
-      '    tb_nota_fiscal.nf_valor_bc_st,'
-      '    tb_nota_fiscal.nf_valor_st,'
-      '    tb_nota_fiscal.nf_valor_ipi,'
+      '    tb_nota_fiscal.nf_finalidade,'
+      
+        '    case when tb_nota_fiscal.nf_cliente > 0 then est_cli.est_sig' +
+        'la'
+      
+        '         when tb_nota_fiscal.nf_fornecedor > 0 then est_for.est_' +
+        'sigla'
+      '    end as nf_uf,'
       
         '    coalesce('#39#39'||tb_nota_fiscal.nf_cliente||'#39' - '#39'||tb_cliente.cl' +
         'i_rsocial_nome, '#39#39'||tb_nota_fiscal.nf_fornecedor||'#39' - '#39'||tb_forn' +
-        'ecedor.for_rsocial_nome) as nf_destinatario'
-      'from tb_nota_fiscal'
+        'ecedor.for_rsocial_nome) as nf_destinatario,'
       
-        '   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_em' +
-        'presa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf' +
-        '_natureza_operacao = tb_natureza_operacao.nop_id)'
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_valor_sub_total,0)) as ' +
+        'nf_valor_produtos,'
+      
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_valor_desconto, 0)  + c' +
+        'oalesce(tb_nota_fiscal_item.nfi_valor_desconto_rateado, 0)) as n' +
+        'f_valor_desconto,'
+      
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_valor_despesas, 0)) as ' +
+        'nf_valor_despesas,'
+      
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_valor_total ,0)) as nf_' +
+        'valor_total,'
+      
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_icms_bc ,0)) as nf_valo' +
+        'r_bc_icms,'
+      
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_icms_valor ,0)) as nf_v' +
+        'alor_icms,'
+      
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_icms_st_bc ,0)) as nf_v' +
+        'alor_bc_st,'
+      
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_icms_st_valor ,0)) as n' +
+        'f_valor_st,'
+      
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_ipi_valor ,0)) as nf_va' +
+        'lor_ipi,'
+      
+        '    sum(coalesce(tb_nota_fiscal_item.nfi_valor_frete ,0)) as nfi' +
+        '_valor_frete'
+      'from tb_nota_fiscal_item'
+      
+        '   left outer join tb_nota_fiscal on (tb_nota_fiscal.nf_empresa ' +
+        '= tb_nota_fiscal_item.nfi_empresa) and (tb_nota_fiscal.nf_id = t' +
+        'b_nota_fiscal_item.nfi_nota_fiscal)'
       
         '   left outer join tb_cliente on (tb_nota_fiscal.nf_empresa = tb' +
         '_cliente.cli_empresa) and (tb_nota_fiscal.nf_cliente = tb_client' +
@@ -3186,14 +3315,37 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       
         '   left outer join tb_fornecedor on (tb_nota_fiscal.nf_empresa =' +
         ' tb_fornecedor.for_empresa) and (tb_nota_fiscal.nf_fornecedor = ' +
-        'tb_fornecedor.for_id)'
+        'tb_fornecedor.for_id)   '
+      
+        '   /*left outer join tb_natureza_operacao on (tb_nota_fiscal_ite' +
+        'm.nfi_empresa = tb_natureza_operacao.nop_empresa) and (tb_nota_f' +
+        'iscal_item.nfi_cfop = tb_natureza_operacao.nop_cfop)*/'
+      
+        '   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_em' +
+        'presa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf' +
+        '_natureza_operacao = tb_natureza_operacao.nop_id)'
+      
+        '   left outer join tb_cidade cid_cli on (tb_cliente.cli_cidade =' +
+        ' cid_cli.cid_id)'
+      
+        '   left outer join tb_estado est_cli on (cid_cli.cid_estado = es' +
+        't_cli.est_id)'
+      
+        '   left outer join tb_cidade cid_for on (tb_fornecedor.for_cidad' +
+        'e = cid_for.cid_id)'
+      
+        '   left outer join tb_estado est_for on (cid_for.cid_estado = es' +
+        't_for.est_id)'
+      ''
       'where '
       '   ('
-      '      (tb_nota_fiscal.nf_empresa = :nf_empresa)      '
+      '      (tb_nota_fiscal_item.nfi_empresa = :nf_empresa)      '
       '   )'
+      ''
+      ' group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17'
       
-        'order by tb_nota_fiscal.nf_entrada_saida desc, tb_nota_fiscal.nf' +
-        '_id')
+        ' order by nf_tipo_nota, tb_nota_fiscal.nf_dt_lancamento, tb_nota' +
+        '_fiscal.nf_data_saida')
     Left = 960
     Top = 70
     ParamData = <
@@ -3204,28 +3356,20 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         Value = Null
       end>
     object fdqryRel_Nota_FiscalNF_DESCRICAO_STATUS: TStringField
-      AutoGenerateValue = arDefault
       FieldName = 'NF_DESCRICAO_STATUS'
       Origin = 'NF_DESCRICAO_STATUS'
-      ProviderFlags = []
-      ReadOnly = True
       FixedChar = True
       Size = 15
     end
     object fdqryRel_Nota_FiscalNF_TIPO_NOTA: TStringField
-      AutoGenerateValue = arDefault
       FieldName = 'NF_TIPO_NOTA'
       Origin = 'NF_TIPO_NOTA'
-      ProviderFlags = []
-      ReadOnly = True
       FixedChar = True
       Size = 8
     end
     object fdqryRel_Nota_FiscalNF_ID: TIntegerField
       FieldName = 'NF_ID'
       Origin = 'NF_ID'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
     end
     object fdqryRel_Nota_FiscalNF_DT_EMISSAO: TDateField
       FieldName = 'NF_DT_EMISSAO'
@@ -3244,27 +3388,18 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Origin = 'NF_NUMERO'
     end
     object fdqryRel_Nota_FiscalNOP_DESTINATARIO_REMETENTE: TStringField
-      AutoGenerateValue = arDefault
       FieldName = 'NOP_DESTINATARIO_REMETENTE'
       Origin = 'NOP_DESTINATARIO_REMETENTE'
-      ProviderFlags = []
-      ReadOnly = True
       Size = 1
     end
     object fdqryRel_Nota_FiscalNOP_EMITIR_RECEBER: TStringField
-      AutoGenerateValue = arDefault
       FieldName = 'NOP_EMITIR_RECEBER'
       Origin = 'NOP_EMITIR_RECEBER'
-      ProviderFlags = []
-      ReadOnly = True
       Size = 1
     end
     object fdqryRel_Nota_FiscalNOP_DESCRICAO_NF: TStringField
-      AutoGenerateValue = arDefault
       FieldName = 'NOP_DESCRICAO_NF'
       Origin = 'NOP_DESCRICAO_NF'
-      ProviderFlags = []
-      ReadOnly = True
       Size = 100
     end
     object fdqryRel_Nota_FiscalNF_CLIENTE: TIntegerField
@@ -3272,11 +3407,8 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Origin = 'NF_CLIENTE'
     end
     object fdqryRel_Nota_FiscalCLI_RSOCIAL_NOME: TStringField
-      AutoGenerateValue = arDefault
       FieldName = 'CLI_RSOCIAL_NOME'
       Origin = 'CLI_RSOCIAL_NOME'
-      ProviderFlags = []
-      ReadOnly = True
       Size = 100
     end
     object fdqryRel_Nota_FiscalNF_FORNECEDOR: TIntegerField
@@ -3284,36 +3416,38 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Origin = 'NF_FORNECEDOR'
     end
     object fdqryRel_Nota_FiscalFOR_RSOCIAL_NOME: TStringField
-      AutoGenerateValue = arDefault
       FieldName = 'FOR_RSOCIAL_NOME'
       Origin = 'FOR_RSOCIAL_NOME'
-      ProviderFlags = []
-      ReadOnly = True
       Size = 100
+    end
+    object fdqryRel_Nota_FiscalNF_FINALIDADE: TIntegerField
+      FieldName = 'NF_FINALIDADE'
+      Origin = 'NF_FINALIDADE'
+    end
+    object fdqryRel_Nota_FiscalNF_DESTINATARIO: TStringField
+      FieldName = 'NF_DESTINATARIO'
+      Origin = 'NF_DESTINATARIO'
+      Size = 114
     end
     object fdqryRel_Nota_FiscalNF_VALOR_PRODUTOS: TBCDField
       FieldName = 'NF_VALOR_PRODUTOS'
       Origin = 'NF_VALOR_PRODUTOS'
       Precision = 18
-      Size = 2
     end
     object fdqryRel_Nota_FiscalNF_VALOR_DESCONTO: TBCDField
       FieldName = 'NF_VALOR_DESCONTO'
       Origin = 'NF_VALOR_DESCONTO'
       Precision = 18
-      Size = 2
     end
     object fdqryRel_Nota_FiscalNF_VALOR_DESPESAS: TBCDField
       FieldName = 'NF_VALOR_DESPESAS'
       Origin = 'NF_VALOR_DESPESAS'
       Precision = 18
-      Size = 2
     end
     object fdqryRel_Nota_FiscalNF_VALOR_TOTAL: TBCDField
       FieldName = 'NF_VALOR_TOTAL'
       Origin = 'NF_VALOR_TOTAL'
       Precision = 18
-      Size = 2
     end
     object fdqryRel_Nota_FiscalNF_VALOR_BC_ICMS: TBCDField
       FieldName = 'NF_VALOR_BC_ICMS'
@@ -3345,13 +3479,16 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Precision = 18
       Size = 2
     end
-    object fdqryRel_Nota_FiscalNF_DESTINATARIO: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'NF_DESTINATARIO'
-      Origin = 'NF_DESTINATARIO'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 114
+    object fdqryRel_Nota_FiscalNF_UF: TStringField
+      FieldName = 'NF_UF'
+      Origin = 'NF_UF'
+      Size = 2
+    end
+    object fdqryRel_Nota_FiscalNFI_VALOR_FRETE: TBCDField
+      FieldName = 'NFI_VALOR_FRETE'
+      Origin = 'NFI_VALOR_FRETE'
+      Precision = 18
+      Size = 2
     end
   end
   object fdqryRel_Nota_Fiscal_Item: TFDQuery
@@ -3409,12 +3546,21 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '    tb_nota_fiscal_item.nfi_valor_total,'
       '    tb_nota_fiscal_item.nfi_quantidade,'
       '    tb_nota_fiscal_item.nfi_ipi_bc,'
-      '    tb_nota_fiscal_item.nfi_ipi_valor'
-      'from tb_nota_fiscal'
+      '    tb_nota_fiscal_item.nfi_ipi_valor,'
+      '    tb_prod_marca.pmar_descricao'
+      'from tb_nota_fiscal_item'
       
-        '   left outer join tb_nota_fiscal_item on (tb_nota_fiscal.nf_emp' +
-        'resa = tb_nota_fiscal_item.nfi_empresa) and (tb_nota_fiscal.nf_i' +
-        'd = tb_nota_fiscal_item.nfi_nota_fiscal)'
+        '   left outer join tb_nota_fiscal on (tb_nota_fiscal.nf_empresa ' +
+        '= tb_nota_fiscal_item.nfi_empresa) and (tb_nota_fiscal.nf_id = t' +
+        'b_nota_fiscal_item.nfi_nota_fiscal)'
+      
+        '   left outer join tb_produto on (tb_nota_fiscal_item.nfi_empres' +
+        'a = tb_produto.prd_empresa) and (tb_nota_fiscal_item.nfi_produto' +
+        ' = tb_produto.prd_id)'
+      
+        '   left outer join tb_prod_marca on (tb_produto.prd_empresa = tb' +
+        '_prod_marca.pmar_empresa) and (tb_produto.prd_marca = tb_prod_ma' +
+        'rca.pmar_id)'
       
         '   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_em' +
         'presa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf' +
@@ -3426,7 +3572,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       
         '   left outer join tb_fornecedor on (tb_nota_fiscal.nf_empresa =' +
         ' tb_fornecedor.for_empresa) and (tb_nota_fiscal.nf_fornecedor = ' +
-        'tb_fornecedor.for_id)'
+        'tb_fornecedor.for_id)where'
       'where'
       '   ('
       '      (tb_nota_fiscal.nf_empresa = :nf_empresa)'
@@ -3646,6 +3792,14 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       ReadOnly = True
       Precision = 18
       Size = 2
+    end
+    object fdqryRel_Nota_Fiscal_ItemPMAR_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'PMAR_DESCRICAO'
+      Origin = 'PMAR_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
     end
   end
   object fdqryIMPORTAR_NF_ITENS: TFDQuery
@@ -4522,7 +4676,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     PrintOptions.Printer = 'Padr'#227'o'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 41976.595750300900000000
-    ReportOptions.LastChange = 45272.457348275460000000
+    ReportOptions.LastChange = 45534.560632199070000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       
@@ -4540,6 +4694,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '  dAuxGeralICMS     : Double;    '
       '  dAuxGeralST       : Double;'
       '  dAuxGeralIPI      : Double;'
+      '  dAuxTotImposto    : Double;      '
       ''
       
         '  pTipoNota: string;                                            ' +
@@ -4590,6 +4745,17 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         'CAL."NF_VALOR_IPI">;'
       ''
       
+        '    if ((<frxDBDatasetREL_NOTA_FISCAL."NF_TIPO_NOTA"> = '#39'Sa'#237'das'#39 +
+        ') and'
+      
+        '       (<frxDBDatasetREL_NOTA_FISCAL."NF_FINALIDADE"> = 1))     ' +
+        '                             '
+      '    then'
+      
+        '      dAuxTotImposto := dAuxTotImposto + <frxDBDatasetREL_NOTA_F' +
+        'ISCAL."NF_VALOR_TOTAL">;             '
+      ''
+      
         '    mmValorTotal.Text := FormatFloat('#39'###,##0.00'#39',dAuxTotalVenda' +
         '); '
       
@@ -4621,7 +4787,16 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         'ST);  '
       
         '    mmGeralValorIPI.Text   := FormatFloat('#39'###,##0.00'#39',dAuxGeral' +
-        'IPI);       '
+        'IPI);'
+      ''
+      
+        '    if (<vImposto> > 0) then                                    ' +
+        '                                                                ' +
+        '                                '
+      
+        '      mmImposto.Text := '#39'IMPOSTO APROXIMADO: R$'#39' + FormatFloat('#39 +
+        '###,##0.00'#39',(dAuxTotImposto * <vImposto>) / 100);        '
+      '      '
       '  end            '
       'end;'
       ''
@@ -4793,6 +4968,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '  dAuxGeralICMS  := 0;      '
       '  dAuxGeralST    := 0;  '
       '  dAuxGeralIPI   := 0;'
+      '  dAuxTotImposto := 0;                    '
       ''
       '  pTipoNota := '#39#39';                      '
       'end.')
@@ -4867,6 +5043,10 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       item
         Name = 'vTipoNota'
         Value = Null
+      end
+      item
+        Name = 'vImposto'
+        Value = ''
       end>
     Style = <
       item
@@ -4943,6 +5123,128 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Frame.Typ = []
       MirrorMode = []
       OnBeforePrint = 'Page1OnBeforePrint'
+      object ReportSummary1: TfrxReportSummary
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.677180000000000000
+        Top = 351.496290000000000000
+        Visible = False
+        Width = 1084.725110000000000000
+        object Memo1: TfrxMemoView
+          AllowVectorExport = True
+          Left = 645.000000000000000000
+          Top = 2.503710000000012000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor Total:')
+          ParentFont = False
+        end
+        object mmGeralValor: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1009.134558820000000000
+          Top = 2.503710000000012000
+          Width = 71.811021180000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmGeralBaseICMS: TfrxMemoView
+          AllowVectorExport = True
+          Left = 740.803030000000000000
+          Top = 2.503710000000000000
+          Width = 64.251968500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmGeralValorICMS: TfrxMemoView
+          AllowVectorExport = True
+          Left = 808.393630000000000000
+          Top = 2.503710000000012000
+          Width = 64.251968500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmGeralValorST: TfrxMemoView
+          AllowVectorExport = True
+          Left = 875.763760000000000000
+          Top = 2.503710000000012000
+          Width = 64.251968500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmGeralValorIPI: TfrxMemoView
+          AllowVectorExport = True
+          Left = 943.118120000000000000
+          Top = 2.503710000000012000
+          Width = 64.251968500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+      end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
         FillGap.Top = 0
@@ -5791,123 +6093,16 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           HAlign = haRight
           ParentFont = False
         end
-      end
-      object ReportSummary1: TfrxReportSummary
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Height = 22.677180000000000000
-        Top = 351.496290000000000000
-        Visible = False
-        Width = 1084.725110000000000000
-        object Memo1: TfrxMemoView
+        object mmImposto: TfrxMemoView
           AllowVectorExport = True
-          Left = 645.000000000000000000
-          Top = 2.503710000000012000
-          Width = 94.488250000000000000
+          Left = 147.401670000000000000
+          Top = 1.779530000000022000
+          Width = 298.582870000000000000
           Height = 15.118110240000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
           Font.Height = -11
           Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Valor Total:')
-          ParentFont = False
-        end
-        object mmGeralValor: TfrxMemoView
-          AllowVectorExport = True
-          Left = 1009.134558820000000000
-          Top = 2.503710000000012000
-          Width = 71.811021180000000000
-          Height = 15.118110240000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          ParentFont = False
-        end
-        object mmGeralBaseICMS: TfrxMemoView
-          AllowVectorExport = True
-          Left = 740.803030000000000000
-          Top = 2.503710000000012000
-          Width = 64.251968500000000000
-          Height = 15.118110240000000000
-          DataSet = frxdbdtstREL_NOTA_FISCAL
-          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          ParentFont = False
-        end
-        object mmGeralValorICMS: TfrxMemoView
-          AllowVectorExport = True
-          Left = 808.393630000000000000
-          Top = 2.503710000000012000
-          Width = 64.251968500000000000
-          Height = 15.118110240000000000
-          DataSet = frxdbdtstREL_NOTA_FISCAL
-          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          ParentFont = False
-        end
-        object mmGeralValorST: TfrxMemoView
-          AllowVectorExport = True
-          Left = 875.763760000000000000
-          Top = 2.503710000000012000
-          Width = 64.251968500000000000
-          Height = 15.118110240000000000
-          DataSet = frxdbdtstREL_NOTA_FISCAL
-          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          ParentFont = False
-        end
-        object mmGeralValorIPI: TfrxMemoView
-          AllowVectorExport = True
-          Left = 943.118120000000000000
-          Top = 2.503710000000012000
-          Width = 64.251968500000000000
-          Height = 15.118110240000000000
-          DataSet = frxdbdtstREL_NOTA_FISCAL
-          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
           Font.Style = [fsBold]
           Frame.Typ = []
           HAlign = haRight
@@ -5951,7 +6146,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo28: TfrxMemoView
           AllowVectorExport = True
           Left = 1.559060000000000000
-          Top = 3.779530000000001000
+          Top = 3.779530000000000000
           Width = 298.582870000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5967,7 +6162,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo30: TfrxMemoView
           AllowVectorExport = True
           Left = 1.559060000000000000
-          Top = 59.031540000000010000
+          Top = 59.031540000000000000
           Width = 60.472480000000000000
           Height = 15.118120000000000000
           AutoWidth = True
@@ -6039,7 +6234,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo34: TfrxMemoView
           AllowVectorExport = True
           Left = 194.315090000000000000
-          Top = 59.031540000000010000
+          Top = 59.031540000000000000
           Width = 94.488250000000000000
           Height = 15.118110240000000000
           AutoWidth = True
@@ -6086,7 +6281,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo29: TfrxMemoView
           AllowVectorExport = True
           Left = 67.779530000000000000
-          Top = 3.779529999999994000
+          Top = 3.779529999999990000
           Width = 64.251966060000000000
           Height = 15.118110240000000000
           DataField = 'CST_CSOSN'
@@ -6106,7 +6301,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo35: TfrxMemoView
           AllowVectorExport = True
           Left = 197.944960000000000000
-          Top = 3.779529999999994000
+          Top = 3.779529999999990000
           Width = 105.826796060000000000
           Height = 15.118110240000000000
           DataField = 'NFI_VALOR_TOTAL'
@@ -6128,7 +6323,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo50: TfrxMemoView
           AllowVectorExport = True
           Left = 0.779530000000000000
-          Top = 3.779529999999994000
+          Top = 3.779529999999990000
           Width = 64.251966060000000000
           Height = 15.118110240000000000
           DataField = 'NFI_CFOP'
@@ -6148,7 +6343,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo53: TfrxMemoView
           AllowVectorExport = True
           Left = 133.779530000000000000
-          Top = 3.779529999999994000
+          Top = 3.779529999999990000
           Width = 64.251966060000000000
           Height = 15.118110240000000000
           DataField = 'NFI_ICMS_ALIQ'
@@ -6170,7 +6365,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo55: TfrxMemoView
           AllowVectorExport = True
           Left = 306.921460000000000000
-          Top = 3.779529999999994000
+          Top = 3.779529999999990000
           Width = 105.826796060000000000
           Height = 15.118110240000000000
           DataField = 'NFI_ICMS_VALOR'
@@ -6220,7 +6415,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         end
         object Memo38: TfrxMemoView
           AllowVectorExport = True
-          Top = 3.779530000000022000
+          Top = 3.779530000000020000
           Width = 147.401626060000000000
           Height = 15.118110240000000000
           DataField = 'PDESCRICAO_PGTO'
@@ -6239,7 +6434,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo48: TfrxMemoView
           AllowVectorExport = True
           Left = 148.811070000000000000
-          Top = 3.779530000000022000
+          Top = 3.779530000000020000
           Width = 151.181156060000000000
           Height = 15.118110240000000000
           DataField = 'NFCE_VALOR_RECEBIDO'
@@ -6273,7 +6468,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo26: TfrxMemoView
           AllowVectorExport = True
           Left = 133.779530000000000000
-          Top = 28.779529999999990000
+          Top = 28.779530000000000000
           Width = 64.251966060000000000
           Height = 15.118110240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -6292,7 +6487,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo27: TfrxMemoView
           AllowVectorExport = True
           Left = 197.944960000000000000
-          Top = 28.779529999999990000
+          Top = 28.779530000000000000
           Width = 105.826796060000000000
           Height = 15.118110240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -6311,7 +6506,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo46: TfrxMemoView
           Align = baWidth
           AllowVectorExport = True
-          Top = 0.779529999999994100
+          Top = 0.779529999999994000
           Width = 718.110700000000000000
           Height = 26.456700240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -6332,7 +6527,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo51: TfrxMemoView
           AllowVectorExport = True
           Left = 0.779530000000000000
-          Top = 28.779529999999990000
+          Top = 28.779530000000000000
           Width = 64.251966060000000000
           Height = 15.118110240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -6351,7 +6546,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo52: TfrxMemoView
           AllowVectorExport = True
           Left = 67.779530000000000000
-          Top = 28.779529999999990000
+          Top = 28.779530000000000000
           Width = 64.251966060000000000
           Height = 15.118110240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -6370,7 +6565,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo54: TfrxMemoView
           AllowVectorExport = True
           Left = 306.921460000000000000
-          Top = 28.779529999999990000
+          Top = 28.779530000000000000
           Width = 105.826796060000000000
           Height = 15.118110240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -6438,7 +6633,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo47: TfrxMemoView
           Align = baWidth
           AllowVectorExport = True
-          Top = 0.755905509999990900
+          Top = 0.755905509999991000
           Width = 718.110700000000000000
           Height = 26.456700240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -6484,7 +6679,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo40: TfrxMemoView
           AllowVectorExport = True
           Left = 197.944960000000000000
-          Top = 3.779530000000022000
+          Top = 3.779530000000020000
           Width = 105.826796060000000000
           Height = 15.118110240000000000
           DataSet = frxdbREL_NF_RESUMO_CFOP
@@ -6507,7 +6702,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo41: TfrxMemoView
           AllowVectorExport = True
           Left = 50.779530000000000000
-          Top = 3.779530000000022000
+          Top = 3.779530000000020000
           Width = 147.401626060000000000
           Height = 15.118110240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -6526,7 +6721,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo56: TfrxMemoView
           AllowVectorExport = True
           Left = 306.921460000000000000
-          Top = 3.779530000000022000
+          Top = 3.779530000000020000
           Width = 105.826796060000000000
           Height = 15.118110240000000000
           DataSet = frxdbREL_NF_RESUMO_CFOP
@@ -6574,7 +6769,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo42: TfrxMemoView
           AllowVectorExport = True
           Left = 149.590600000000000000
-          Top = 3.779530000000022000
+          Top = 3.779530000000020000
           Width = 151.181156060000000000
           Height = 15.118110240000000000
           DataSet = frxdbREL_NF_RESUMO_CFOP
@@ -6597,7 +6792,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo43: TfrxMemoView
           AllowVectorExport = True
           Left = 0.779530000000000000
-          Top = 3.779530000000022000
+          Top = 3.779530000000020000
           Width = 147.401626060000000000
           Height = 15.118110240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -6634,6 +6829,8 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
       'NF_FORNECEDOR=NF_FORNECEDOR'
       'FOR_RSOCIAL_NOME=FOR_RSOCIAL_NOME'
+      'NF_FINALIDADE=NF_FINALIDADE'
+      'NF_DESTINATARIO=NF_DESTINATARIO'
       'NF_VALOR_PRODUTOS=NF_VALOR_PRODUTOS'
       'NF_VALOR_DESCONTO=NF_VALOR_DESCONTO'
       'NF_VALOR_DESPESAS=NF_VALOR_DESPESAS'
@@ -6643,7 +6840,8 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       'NF_VALOR_BC_ST=NF_VALOR_BC_ST'
       'NF_VALOR_ST=NF_VALOR_ST'
       'NF_VALOR_IPI=NF_VALOR_IPI'
-      'NF_DESTINATARIO=NF_DESTINATARIO')
+      'NF_UF=NF_UF'
+      'NFI_VALOR_FRETE=NFI_VALOR_FRETE')
     DataSet = fdqryRel_Nota_Fiscal
     BCDToCurrency = False
     DataSetOptions = []
@@ -6682,7 +6880,8 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       'NFI_VALOR_TOTAL=NFI_VALOR_TOTAL'
       'NFI_QUANTIDADE=NFI_QUANTIDADE'
       'NFI_IPI_BC=NFI_IPI_BC'
-      'NFI_IPI_VALOR=NFI_IPI_VALOR')
+      'NFI_IPI_VALOR=NFI_IPI_VALOR'
+      'PMAR_DESCRICAO=PMAR_DESCRICAO')
     DataSet = fdqryRel_Nota_Fiscal_Item
     BCDToCurrency = False
     DataSetOptions = []
@@ -6698,7 +6897,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     PrintOptions.Printer = 'Padr'#227'o'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 41976.595750300900000000
-    ReportOptions.LastChange = 45272.456777418980000000
+    ReportOptions.LastChange = 45538.418542997700000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       'var '
@@ -7345,7 +7544,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         object Memo5: TfrxMemoView
           Align = baRight
           AllowVectorExport = True
-          Left = 971.339210000000100000
+          Left = 971.339210000000000000
           Top = 1.000000000000000000
           Width = 75.590600000000000000
           Height = 18.897650000000000000
@@ -9071,7 +9270,6 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     Configuracoes.WebServices.Salvar = True
     Configuracoes.WebServices.QuebradeLinha = '|'
     Configuracoes.RespTec.IdCSRT = 0
-    DANFE = ACBrNFeDANFEFast
     Left = 258
     Top = 456
   end
@@ -12906,6 +13104,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Size = 44
     end
     object fdqryLISTA_XML_CONTADORNF_XML_VALIDADO: TStringField
+      Alignment = taCenter
       FieldKind = fkInternalCalc
       FieldName = 'NF_XML_VALIDADO'
       Size = 1
@@ -12924,27 +13123,28 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '    tb_nota_fiscal_item.nfi_cfop,'
       '    tb_nota_fiscal_item.nfi_icms_aliq,'
       
-        '    coalesce(tb_nota_fiscal_item.nfi_icms_csosn, tb_nota_fiscal_' +
-        'item.nfi_icms_origem || tb_nota_fiscal_item.nfi_icms_cst) as cst' +
+        '    COALESCE(tb_nota_fiscal_item.nfi_icms_csosn, tb_nota_fiscal_' +
+        'item.nfi_icms_origem || tb_nota_fiscal_item.nfi_icms_cst) AS cst' +
         '_csosn,'
       
-        '    sum(coalesce(tb_nota_fiscal_item.nfi_icms_valor, 0)) as nfi_' +
+        '    SUM(COALESCE(tb_nota_fiscal_item.nfi_icms_valor, 0)) AS nfi_' +
         'icms_valor,'
       
-        '    sum(coalesce(tb_nota_fiscal_item.nfi_valor_total, 0)) as nfi' +
+        '    SUM(COALESCE(tb_nota_fiscal_item.nfi_valor_total, 0)) AS nfi' +
         '_valor_total'
-      'from tb_nota_fiscal'
+      'from tb_nota_fiscal_item'
       
-        '   left outer join tb_nota_fiscal_item on (tb_nota_fiscal.nf_emp' +
-        'resa = tb_nota_fiscal_item.nfi_empresa) and (tb_nota_fiscal.nf_i' +
-        'd = tb_nota_fiscal_item.nfi_nota_fiscal)'
+        '   left outer join tb_nota_fiscal on (tb_nota_fiscal.nf_empresa ' +
+        '= tb_nota_fiscal_item.nfi_empresa) and (tb_nota_fiscal.nf_id = t' +
+        'b_nota_fiscal_item.nfi_nota_fiscal)'
       
         '   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_em' +
         'presa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf' +
         '_natureza_operacao = tb_natureza_operacao.nop_id)'
       'where'
+      ''
       '   ('
-      '      (tb_nota_fiscal.nf_empresa = :nf_empresa)'
+      '      (tb_nota_fiscal_item.nfi_empresa = :nf_empresa)'
       '    and'
       '      (tb_nota_fiscal.nf_dt_emissao between :data1 and  :data2)'
       '    and'
@@ -12962,6 +13162,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         Name = 'NF_EMPRESA'
         DataType = ftInteger
         ParamType = ptInput
+        Value = Null
       end
       item
         Name = 'DATA1'
@@ -13032,50 +13233,73 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     ParamData = <
       item
         Name = 'PEMPRESA'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
+        Value = Null
       end
       item
         Name = 'PENTRADASAIDA'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
       end
       item
         Name = 'PNUMERONF'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
       end
       item
         Name = 'PNATOP'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
       end
       item
         Name = 'PDESTREM'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
       end
       item
         Name = 'PCLIENTE'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
       end
       item
         Name = 'PFORNECEDOR'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
       end
       item
         Name = 'PPRODUTO'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
       end
       item
         Name = 'PGRUPO'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
       end
       item
         Name = 'PNUMEROSERIE'
+        DataType = ftString
         ParamType = ptInput
+        Size = 10
       end
       item
         Name = 'PEMISSAOINICIAL'
+        DataType = ftDate
         ParamType = ptInput
       end
       item
         Name = 'PEMISSAOFINAL'
+        DataType = ftDate
         ParamType = ptInput
       end>
     object fdqryREL_NF_RESUMO_PGTOPDESCRICAO_PGTO: TStringField
@@ -14102,7 +14326,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     CasasDecimais.MaskvUnCom = ',0.0000'
     CasasDecimais.Aliquota = 2
     CasasDecimais.MaskAliquota = ',0.00'
-    ACBrNFe = ACBrNFeNota
+    ACBrNFe = ACBrNFeXml
     ExibeTotalTributosItem = True
     ExpandirDadosAdicionaisAuto = True
     ExibeCampoDePagamento = eipQuadro
@@ -19910,7 +20134,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '    tb_local_embarque.lem_localembarque'
       'from tb_local_embarque'
       'order by tb_local_embarque.lem_localembarque')
-    Left = 609
+    Left = 777
     Top = 552
     object fdqryLISTA_LOCAL_EMBARQUELEM_ID: TIntegerField
       FieldName = 'LEM_ID'
@@ -19932,8 +20156,8 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
   object dsLISTA_LOCAL_EMBARQUE: TDataSource
     AutoEdit = False
     DataSet = fdqryLISTA_LOCAL_EMBARQUE
-    Left = 769
-    Top = 552
+    Left = 777
+    Top = 600
   end
   object fdqryLISTA_NOTA_FISCAL_REF: TFDQuery
     Connection = DMBase.fdconBase
@@ -20031,129 +20255,135 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     Transaction = fdtrnsNotaFiscalEmitida
     SQL.Strings = (
       
-        ' select                                                         ' +
-        '                                       '
+        '  select                                                        ' +
+        '                                 '
       
-        '     tb_nota_fiscal.nf_id,                                      ' +
-        '                                       '
+        '      tb_nota_fiscal.nf_id,                                     ' +
+        '                                 '
       
-        '     tb_nota_fiscal.nf_dt_emissao,                              ' +
-        '                                       '
+        '      tb_nota_fiscal.nf_dt_emissao,                             ' +
+        '                                 '
       
-        '     tb_nota_fiscal.nf_numero,                                  ' +
-        '                                       '
+        '      tb_nota_fiscal.nf_numero,                                 ' +
+        '                                 '
       
-        '     tb_nota_fiscal.nf_cliente,                                 ' +
-        '                                       '
+        '      tb_nota_fiscal.nf_cliente,                                ' +
+        '                                 '
       
-        '     tb_cliente.cli_rsocial_nome,                               ' +
-        '                                       '
+        '      tb_cliente.cli_rsocial_nome,                              ' +
+        '                                 '
       
-        '     tb_cliente.cli_fantasia_apelido,                           ' +
-        '                                       '
+        '      tb_cliente.cli_fantasia_apelido,                          ' +
+        '                                 '
       
-        '     tb_cliente.cli_cnpj_cpf,                                   ' +
-        '                                       '
+        '      tb_cliente.cli_cnpj_cpf,                                  ' +
+        '                                 '
       
-        '     tb_cliente.cli_endereco,                                   ' +
-        '                                       '
+        '      tb_cliente.cli_endereco,                                  ' +
+        '                                 '
       
-        '     tb_cliente.cli_numero,                                     ' +
-        '                                       '
+        '      tb_cliente.cli_numero,                                    ' +
+        '                                 '
       
-        '     tb_cidade.cid_nome,                                        ' +
-        '                                       '
+        '      tb_cidade.cid_nome,                                       ' +
+        '                                 '
       
-        '     tb_cliente.cli_telefone,                                   ' +
-        '                                       '
+        '      tb_cliente.cli_telefone,                                  ' +
+        '                                 '
       
-        '     tb_cliente.cli_cep,                                        ' +
-        '                                       '
+        '      tb_cliente.cli_cep,                                       ' +
+        '                                 '
       
-        '     tb_estado.est_sigla,                                       ' +
-        '                                       '
+        '      tb_estado.est_sigla,                                      ' +
+        '                                 '
       
-        '     tb_nota_fiscal_item.nfi_produto,                           ' +
-        '                                       '
+        '      tb_nota_fiscal_item.nfi_produto,                          ' +
+        '                                 '
       
-        '     tb_nota_fiscal_item.nfi_descricao,                         ' +
-        '                                       '
+        '      tb_nota_fiscal_item.nfi_descricao,                        ' +
+        '                                 '
       
-        '     (select first 1 tb_prod_codigo_barras.prdc_cod_barras from ' +
-        'tb_prod_codigo_barras                  '
-      '      where (tb_prod_codigo_barras.prdc_empresa = :nf_empresa)'
+        '      (select first 1 tb_prod_codigo_barras.prdc_cod_barras from' +
+        ' tb_prod_codigo_barras           '
+      '       where (tb_prod_codigo_barras.prdc_empresa = 6 ) '
       
-        '        and (tb_prod_codigo_barras.prdc_produto = tb_nota_fiscal' +
-        '_item.nfi_produto)                     '
+        '         and (tb_prod_codigo_barras.prdc_produto = tb_nota_fisca' +
+        'l_item.nfi_produto)              '
       
-        '        and (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')       ' +
-        '                                     '
+        '         and (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')      ' +
+        '                               '
       
-        '     ) as prd_cod_barras,                                       ' +
-        '                                       '
+        '      ) as prd_cod_barras,                                      ' +
+        '                                 '
       
-        '     tb_prod_grupo.pgru_descricao,                              ' +
-        '                                       '
+        '      tb_prod_grupo.pgru_descricao,                             ' +
+        '                                 '
       
-        '     tb_prod_marca.pmar_descricao,                              ' +
-        '                                       '
+        '      tb_prod_marca.pmar_descricao,                             ' +
+        '                                 '
       
-        '     tb_vendedor.vdr_fantasia_apelido,                          ' +
-        '                                       '
+        '      tb_vendedor.vdr_fantasia_apelido,                         ' +
+        '                                 '
+      '      tb_cliente_grupo.clig_descricao,'
       
-        '     avg(tb_nota_fiscal_item.nfi_valor_unitario) as nfi_valor_un' +
-        'itario,                                '
+        '      avg(tb_nota_fiscal_item.nfi_valor_unitario) as nfi_valor_u' +
+        'nitario,                         '
       
-        '     sum(tb_nota_fiscal_item.nfi_valor_total) as nfi_valor_total' +
-        ',                                      '
+        '      sum(tb_nota_fiscal_item.nfi_valor_total) as nfi_valor_tota' +
+        'l,                               '
       
-        '     sum(tb_nota_fiscal_item.nfi_quantidade) as nfi_quantidade  ' +
-        '                                       '
+        '      sum(tb_nota_fiscal_item.nfi_quantidade) as nfi_quantidade ' +
+        '                                 '
       
-        ' from tb_nota_fiscal_item                                       ' +
-        '                                       '
+        '  from tb_nota_fiscal_item                                      ' +
+        '                                 '
       
-        '    left outer join tb_nota_fiscal on (tb_nota_fiscal_item.nfi_e' +
-        'mpresa = tb_nota_fiscal.nf_empresa) and (tb_nota_fiscal_item.nfi' +
-        '_nota_fiscal = tb_nota_fiscal.nf_id)     '
+        '     left outer join tb_nota_fiscal on (tb_nota_fiscal_item.nfi_' +
+        'empresa = tb_nota_fiscal.nf_empresa) and (tb_nota_fiscal_item.nf' +
+        'i_nota_fiscal = tb_nota_fiscal.nf_id)'
       
-        '    left outer join tb_vendedor on (tb_nota_fiscal.nf_empresa = ' +
-        'tb_vendedor.vdr_empresa) and (tb_nota_fiscal.nf_vendedor = tb_ve' +
-        'ndedor.vdr_id)'
+        '     left outer join tb_vendedor on (tb_nota_fiscal.nf_empresa =' +
+        ' tb_vendedor.vdr_empresa) and (tb_nota_fiscal.nf_vendedor = tb_v' +
+        'endedor.vdr_id)'
       
-        '    left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_e' +
-        'mpresa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.n' +
-        'f_natureza_operacao = tb_natureza_operacao.nop_id) '
+        '     left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_' +
+        'empresa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.' +
+        'nf_natureza_operacao = tb_natureza_operacao.nop_id) '
       
-        '    left outer join tb_cliente on (tb_nota_fiscal.nf_empresa = t' +
-        'b_cliente.cli_empresa) and (tb_nota_fiscal.nf_cliente = tb_clien' +
-        'te.cli_id)                                '
+        '     left outer join tb_cliente on (tb_nota_fiscal.nf_empresa = ' +
+        'tb_cliente.cli_empresa) and (tb_nota_fiscal.nf_cliente = tb_clie' +
+        'nte.cli_id)                           '
       
-        '    left outer join tb_produto on (tb_nota_fiscal_item.nfi_empre' +
-        'sa = tb_produto.prd_empresa ) and (tb_nota_fiscal_item.nfi_produ' +
-        'to = tb_produto.prd_id)                   '
+        '     left outer join tb_cliente_grupo on (tb_cliente.cli_empresa' +
+        ' = tb_cliente_grupo.clig_empresa) and (tb_cliente.cli_grupo = tb' +
+        '_cliente_grupo.clig_id)'
       
-        '    left outer join tb_prod_grupo on (tb_produto.prd_empresa = t' +
-        'b_prod_grupo.pgru_empresa) and (tb_produto.prd_grupo = tb_prod_g' +
-        'rupo.pgru_id)                             '
+        '     left outer join tb_produto on (tb_nota_fiscal_item.nfi_empr' +
+        'esa = tb_produto.prd_empresa ) and (tb_nota_fiscal_item.nfi_prod' +
+        'uto = tb_produto.prd_id)              '
       
-        '    left outer join tb_prod_marca on (tb_produto.prd_empresa = t' +
-        'b_prod_marca.pmar_empresa) and (tb_produto.prd_marca = tb_prod_m' +
-        'arca.pmar_id)                             '
+        '     left outer join tb_prod_grupo on (tb_produto.prd_empresa = ' +
+        'tb_prod_grupo.pgru_empresa) and (tb_produto.prd_grupo = tb_prod_' +
+        'grupo.pgru_id)                        '
       
-        '    left outer join tb_cidade on (tb_cidade.cid_id = tb_cliente.' +
-        'cli_cidade)                                                     ' +
-        '                                          '
+        '     left outer join tb_prod_marca on (tb_produto.prd_empresa = ' +
+        'tb_prod_marca.pmar_empresa) and (tb_produto.prd_marca = tb_prod_' +
+        'marca.pmar_id)                        '
       
-        '    left outer join tb_estado on (tb_cidade.cid_estado = tb_esta' +
-        'do.est_id)                                                      ' +
-        '                                          '
+        '     left outer join tb_cidade on (tb_cidade.cid_id = tb_cliente' +
+        '.cli_cidade)                                                    ' +
+        '                                      '
+      
+        '     left outer join tb_estado on (tb_cidade.cid_estado = tb_est' +
+        'ado.est_id)                                                     ' +
+        '                                                                ' +
+        '                                                                ' +
+        '    '
       ' where '
       '     (tb_nota_fiscal_item.nfi_empresa = :nf_empresa)'
-      ''
       
         'group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, ' +
-        '17, 18, 19 '
+        '17, 18, 19 , 20'
       ' order by tb_nota_fiscal_item.nfi_produto    ')
     Left = 435
     Top = 552
@@ -20270,6 +20500,11 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Precision = 18
       Size = 6
     end
+    object fdqryRelPowerBiCLIG_DESCRICAO: TStringField
+      FieldName = 'CLIG_DESCRICAO'
+      Origin = 'CLIG_DESCRICAO'
+      Size = 100
+    end
   end
   object fdqryRel_NF_Frete: TFDQuery
     Connection = DMBase.fdconBase
@@ -20295,18 +20530,29 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         '                                           '
       
         '          (tb_ref.nf_nfe_referenciada = tb_nota_fiscal.nf_nfe_re' +
-        'ferenciada)'
+        'ferenciada)                                '
       
         '        and                                                     ' +
         '                                           '
       
-        '          (tb_ref.nf_dt_emissao between '#39'06/01/2024'#39' and '#39'06/30/' +
-        '2024'#39')'
-      '     ) as qtde_ref,'
+        '          (tb_ref.nf_modelo = '#39'57'#39')                             ' +
+        '                                         '
+      
+        '        and                                                     ' +
+        '                                           '
+      
+        '          (tb_ref.nf_data_saida between '#39'01/27/2025'#39' and '#39'01/27/' +
+        '2025'#39')'
+      
+        '     ) as qtde_ref,                                             ' +
+        '                                           '
       
         '     substring(tb_nota_fiscal.nf_nfe_referenciada from 26 for 9)' +
-        ' as num_ref,'
-      '     tb_ref.nf_valor_total as nf_ref_valor_total,'
+        ' as num_ref,                               '
+      
+        '     tb_ref.nf_valor_total as nf_ref_valor_total,               ' +
+        '                                           '
+      '     tb_ref.nf_valor_frete as nf_ref_valor_frete,'
       
         '     tb_nota_fiscal.nf_id,                                      ' +
         '                                           '
@@ -20334,7 +20580,12 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       
         '     tb_nota_fiscal.nf_dt_emissao,                              ' +
         '                                           '
-      '     tb_nota_fiscal.nf_dt_lancamento,'
+      
+        '     tb_nota_fiscal.nf_dt_lancamento,                           ' +
+        '                                           '
+      
+        '     tb_nota_fiscal.nf_natureza_operacao,                       ' +
+        '                                           '
       
         '     tb_nota_fiscal.nf_pedido_venda,                            ' +
         '                                           '
@@ -20356,20 +20607,19 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       
         '     tb_nota_fiscal.nf_transportador,                           ' +
         '                                           '
-      
-        '     tb_nota_fiscal.nf_tipo_frete,                              ' +
-        '                                           '
+      '     tb_nota_fiscal.nf_tipo_frete,'
       
         '     tb_nota_fiscal.nf_forma_pagto,                             ' +
         '                                           '
       
         '     tb_nota_fiscal.nf_valor_total,                             ' +
         '                                           '
-      '     tb_nota_fiscal_nfe.nfe_caminho_pdf,'
+      
+        '     tb_nota_fiscal_nfe.nfe_caminho_pdf,                        ' +
+        '                                           '
       
         '     tb_nota_fiscal.nf_status,                                  ' +
         '                                           '
-      '     tb_ref.nf_natureza_operacao,'
       
         '     tb_natureza_operacao.nop_descricao_nf,                     ' +
         '                                           '
@@ -20386,7 +20636,10 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         '                                                else '#39'NORMAL'#39'   ' +
         '                                         '
       
-        '     end as nf_finalidade                                       ' +
+        '     end as nf_finalidade,                                      ' +
+        '                                           '
+      
+        '     est_cli.est_sigla                                          ' +
         '                                           '
       
         ' from tb_nota_fiscal                                            ' +
@@ -20411,18 +20664,25 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         '    left outer join tb_natureza_operacao on (tb_ref.nf_empresa =' +
         ' tb_natureza_operacao.nop_empresa) and (tb_ref.nf_natureza_opera' +
         'cao = tb_natureza_operacao.nop_id)                     '
+      
+        '    left outer join tb_cidade cid_cli on (tb_cliente.cli_cidade ' +
+        '= cid_cli.cid_id)                                               ' +
+        '                                                       '
+      
+        '    left outer join tb_estado est_cli on (cid_cli.cid_estado = e' +
+        'st_cli.est_id)                                                  ' +
+        '                                                       '
       ' where (tb_nota_fiscal.nf_empresa = 1 )'
       
         '        and (tb_nota_fiscal.nf_modelo = '#39'57'#39')                   ' +
         '               '
-      '        and (tb_ref.nf_transportador = 1)'
       
-        '  order by coalesce(tb_transportador.transp_rsocial_nome, '#39'NAO I' +
-        'NFORMADO'#39'),   '
+        '  order by est_cli.est_sigla, coalesce(tb_transportador.transp_r' +
+        'social_nome, '#39'NAO INFORMADO'#39'),   '
       
         '           substring(tb_nota_fiscal.nf_nfe_referenciada from 26 ' +
         'for 9)          ')
-    Left = 1104
+    Left = 1131
     Top = 70
     object fdqryRel_NF_FreteQTDE_REF: TIntegerField
       AutoGenerateValue = arDefault
@@ -20581,6 +20841,20 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Precision = 18
       Size = 2
     end
+    object fdqryRel_NF_FreteEST_SIGLA: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'EST_SIGLA'
+      Origin = 'EST_SIGLA'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 2
+    end
+    object fdqryRel_NF_FreteNF_REF_VALOR_FRETE: TBCDField
+      FieldName = 'NF_REF_VALOR_FRETE'
+      Origin = 'NF_VALOR_FRETE'
+      Precision = 18
+      Size = 2
+    end
   end
   object frxdbREL_NF_FRETE: TfrxDBDataset
     UserName = 'frxDBDatasetREL_NF_FRETE'
@@ -20614,11 +20888,13 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       'NF_FINALIDADE=NF_FINALIDADE'
       'NOP_DESCRICAO_NF=NOP_DESCRICAO_NF'
       'NOP_CFOP=NOP_CFOP'
-      'NF_REF_VALOR_TOTAL=NF_REF_VALOR_TOTAL')
+      'NF_REF_VALOR_TOTAL=NF_REF_VALOR_TOTAL'
+      'EST_SIGLA=EST_SIGLA'
+      'NF_REF_VALOR_FRETE=NF_REF_VALOR_FRETE')
     DataSet = fdqryRel_NF_Frete
     BCDToCurrency = False
     DataSetOptions = []
-    Left = 1104
+    Left = 1131
     Top = 118
   end
   object frxrREL_NF_FRETE: TfrxReport
@@ -20630,7 +20906,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     PrintOptions.Printer = 'Padr'#227'o'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 41976.595750300900000000
-    ReportOptions.LastChange = 45489.715327268520000000
+    ReportOptions.LastChange = 45685.671390266200000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       
@@ -20672,7 +20948,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       'begin            '
       ''
       'end.')
-    Left = 1104
+    Left = 1131
     Top = 167
     Datasets = <
       item
@@ -20794,7 +21070,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         FillGap.Right = 0
         Frame.Typ = []
         Height = 21.543309530000000000
-        Top = 351.496290000000000000
+        Top = 449.764070000000000000
         Width = 1084.725110000000000000
         object Memo4: TfrxMemoView
           AllowVectorExport = True
@@ -20839,7 +21115,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
-        Top = 230.551330000000000000
+        Top = 287.244280000000000000
         Width = 1084.725110000000000000
         OnBeforePrint = 'MasterData1OnBeforePrint'
         DataSet = frxdbREL_NF_FRETE
@@ -20857,13 +21133,14 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Font.Style = []
           Frame.Typ = [ftTop, ftBottom]
           ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
         end
         object mmEmissao: TfrxMemoView
           AllowVectorExport = True
           Left = 1.559060000000000000
-          Top = 2.000000000000000000
           Width = 68.031496060000000000
-          Height = 15.118110240000000000
+          Height = 18.897650000000000000
           OnBeforePrint = 'mmEmissaoOnBeforePrint'
           DataField = 'NF_DT_EMISSAO'
           DataSet = frxdbREL_NF_FRETE
@@ -20878,13 +21155,14 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Memo.UTF8W = (
             '[frxDBDatasetREL_NF_FRETE."NF_DT_EMISSAO"]')
           ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
         end
         object mmNumero: TfrxMemoView
           AllowVectorExport = True
           Left = 71.299320000000000000
-          Top = 2.000000000000000000
           Width = 75.590600000000000000
-          Height = 15.118110240000000000
+          Height = 18.897650000000000000
           DataField = 'NUM_REF'
           DataSet = frxdbREL_NF_FRETE
           DataSetName = 'frxDBDatasetREL_NF_FRETE'
@@ -20898,13 +21176,14 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Memo.UTF8W = (
             '[frxDBDatasetREL_NF_FRETE."NUM_REF"]')
           ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
         end
         object mmDestinatario: TfrxMemoView
           AllowVectorExport = True
-          Left = 393.669450000000000000
-          Top = 2.000000000000000000
-          Width = 394.960629920000000000
-          Height = 15.118110240000000000
+          Left = 472.669450000000000000
+          Width = 315.590499920000000000
+          Height = 18.897650000000000000
           DataField = 'CLI_RSOCIAL_NOME'
           DataSet = frxdbREL_NF_FRETE
           DataSetName = 'frxDBDatasetREL_NF_FRETE'
@@ -20917,13 +21196,14 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Memo.UTF8W = (
             '[frxDBDatasetREL_NF_FRETE."CLI_RSOCIAL_NOME"]')
           ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
         end
         object mmValor: TfrxMemoView
           AllowVectorExport = True
-          Left = 314.669450000000000000
-          Top = 2.000000000000000000
+          Left = 394.669450000000000000
           Width = 75.590600000000000000
-          Height = 15.118110240000000000
+          Height = 18.897650000000000000
           DataField = 'NF_VALOR_TOTAL'
           DataSet = frxdbREL_NF_FRETE
           DataSetName = 'frxDBDatasetREL_NF_FRETE'
@@ -20939,13 +21219,14 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Memo.UTF8W = (
             '[frxDBDatasetREL_NF_FRETE."NF_VALOR_TOTAL"]')
           ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
         end
         object mmNatureza: TfrxMemoView
           AllowVectorExport = True
           Left = 790.189550000000000000
-          Top = 2.000000000000000000
           Width = 294.047341730000000000
-          Height = 15.118110240000000000
+          Height = 18.897650000000000000
           DataField = 'NOP_DESCRICAO_NF'
           DataSet = frxdbREL_NF_FRETE
           DataSetName = 'frxDBDatasetREL_NF_FRETE'
@@ -20958,13 +21239,13 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Memo.UTF8W = (
             '[frxDBDatasetREL_NF_FRETE."NOP_DESCRICAO_NF"]')
           ParentFont = False
+          VAlign = vaCenter
         end
         object mmCTe: TfrxMemoView
           AllowVectorExport = True
-          Left = 235.960730000000000000
-          Top = 2.204700000000000000
+          Left = 315.960730000000000000
           Width = 75.590600000000000000
-          Height = 15.118110240000000000
+          Height = 18.897650000000000000
           DataField = 'NF_NUMERO'
           DataSet = frxdbREL_NF_FRETE
           DataSetName = 'frxDBDatasetREL_NF_FRETE'
@@ -20978,13 +21259,14 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Memo.UTF8W = (
             '[frxDBDatasetREL_NF_FRETE."NF_NUMERO"]')
           ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
         end
         object mmVlrRef: TfrxMemoView
           AllowVectorExport = True
           Left = 150.181200000000000000
-          Top = 2.000000000000000000
           Width = 83.149660000000000000
-          Height = 15.118110240000000000
+          Height = 18.897650000000000000
           DataField = 'NF_REF_VALOR_TOTAL'
           DataSet = frxdbREL_NF_FRETE
           DataSetName = 'frxDBDatasetREL_NF_FRETE'
@@ -21000,6 +21282,31 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Memo.UTF8W = (
             '[frxDBDatasetREL_NF_FRETE."NF_REF_VALOR_TOTAL"]')
           ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo21: TfrxMemoView
+          AllowVectorExport = True
+          Left = 236.362400000000000000
+          Width = 75.590600000000000000
+          Height = 18.897650000000000000
+          DataField = 'NF_REF_VALOR_FRETE'
+          DataSet = frxdbREL_NF_FRETE
+          DataSetName = 'frxDBDatasetREL_NF_FRETE'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_FRETE."NF_REF_VALOR_FRETE"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
         end
       end
       object PageHeader1: TfrxPageHeader
@@ -21156,7 +21463,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         FillGap.Right = 0
         Frame.Typ = []
         Height = 52.913420000000000000
-        Top = 154.960730000000000000
+        Top = 211.653680000000000000
         Width = 1084.725110000000000000
         OnBeforePrint = 'GroupHeader1OnBeforePrint'
         Condition = '<frxDBDatasetREL_NF_FRETE."TRANSP_RSOCIAL_NOME">'
@@ -21200,9 +21507,9 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         end
         object Memo8: TfrxMemoView
           AllowVectorExport = True
-          Left = 393.669450000000000000
+          Left = 472.669450000000000000
           Top = 36.795300000000000000
-          Width = 394.960629920000000000
+          Width = 315.590499920000000000
           Height = 15.118110240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
           DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
@@ -21218,7 +21525,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         end
         object Memo9: TfrxMemoView
           AllowVectorExport = True
-          Left = 314.669450000000000000
+          Left = 394.669450000000000000
           Top = 36.795300000000000000
           Width = 75.590600000000000000
           Height = 15.118110240000000000
@@ -21232,7 +21539,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            'Valor NF-e')
+            'Vlr NF-e')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
@@ -21255,8 +21562,8 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         end
         object Memo10: TfrxMemoView
           AllowVectorExport = True
-          Left = 235.960730000000000000
-          Top = 37.000000000000000000
+          Left = 315.960730000000000000
+          Top = 36.795300000000000000
           Width = 75.590600000000000000
           Height = 15.118110240000000000
           DataSet = frxdbdtstREL_NOTA_FISCAL
@@ -21307,7 +21614,26 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            'Valor NF-e Ref')
+            'Vlr NF-e Ref')
+          ParentFont = False
+        end
+        object Memo19: TfrxMemoView
+          AllowVectorExport = True
+          Left = 236.362400000000000000
+          Top = 36.795300000000000000
+          Width = 75.590600000000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Frete Ref')
           ParentFont = False
         end
       end
@@ -21319,7 +21645,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
         FillGap.Right = 0
         Frame.Typ = []
         Height = 18.897650000000000000
-        Top = 272.126160000000000000
+        Top = 370.393940000000000000
         Width = 1084.725110000000000000
         OnBeforePrint = 'GroupFooter1OnBeforePrint'
         object mmQtdeReg: TfrxMemoView
@@ -21339,6 +21665,4070 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
           ParentFont = False
         end
       end
+      object GroupHeader2: TfrxGroupHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 34.015748030000000000
+        Top = 154.960730000000000000
+        Width = 1084.725110000000000000
+        Condition = 'frxDBDatasetREL_NF_FRETE."EST_SIGLA"'
+        object Memo1: TfrxMemoView
+          AllowVectorExport = True
+          Width = 1084.725110000000000000
+          Height = 34.015770000000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -19
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Estado: [frxDBDatasetREL_NF_FRETE."EST_SIGLA"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+      object GroupFooter2: TfrxGroupFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 18.897650000000000000
+        Top = 328.819110000000000000
+        Width = 1084.725110000000000000
+        OnBeforePrint = 'GroupFooter1OnBeforePrint'
+        object Memo11: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 1.779530000000020000
+          Width = 136.063080000000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Total Reg.: [<Line>]')
+          ParentFont = False
+        end
+      end
+    end
+  end
+  object ACBrNFeXml: TACBrNFe
+    MAIL = ACBrMail
+    Configuracoes.Geral.SSLLib = libCustom
+    Configuracoes.Geral.SSLCryptLib = cryWinCrypt
+    Configuracoes.Geral.SSLHttpLib = httpWinHttp
+    Configuracoes.Geral.SSLXmlSignLib = xsNone
+    Configuracoes.Geral.FormatoAlerta = 'TAG:%TAGNIVEL% ID:%ID%/%TAG%(%DESCRICAO%) - %MSG%.'
+    Configuracoes.Geral.ValidarDigest = False
+    Configuracoes.Geral.AtualizarXMLCancelado = True
+    Configuracoes.Geral.ForcarGerarTagRejeicao938 = fgtSempre
+    Configuracoes.Arquivos.SepararPorModelo = True
+    Configuracoes.Arquivos.OrdenacaoPath = <>
+    Configuracoes.WebServices.UF = 'MG'
+    Configuracoes.WebServices.AguardarConsultaRet = 0
+    Configuracoes.WebServices.AjustaAguardaConsultaRet = True
+    Configuracoes.WebServices.Salvar = True
+    Configuracoes.WebServices.QuebradeLinha = '|'
+    Configuracoes.RespTec.IdCSRT = 0
+    DANFE = ACBrNFeDANFEFast
+    Left = 1131
+    Top = 215
+  end
+  object frxrprtREL_NF_VENDIDOS: TfrxReport
+    Version = '2022.1.3'
+    DotMatrixReport = False
+    IniFile = '\Software\Fast Reports'
+    PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
+    PreviewOptions.Zoom = 1.000000000000000000
+    PrintOptions.Printer = 'Padr'#227'o'
+    PrintOptions.PrintOnSheet = 0
+    ReportOptions.CreateDate = 41976.595750300900000000
+    ReportOptions.LastChange = 45755.550937962980000000
+    ScriptLanguage = 'PascalScript'
+    ScriptText.Strings = (
+      'var '
+      '  dAuxGeralVenda    : Double;'
+      '  dAuxGeralBase     : Double;'
+      '  dAuxGeralICMS     : Double;    '
+      '  dAuxGeralST       : Double;'
+      '  dAuxGeralIPI      : Double;'
+      
+        '  vQtdeFooter       : integer;                                  ' +
+        '                                                                ' +
+        ' '
+      '    '
+      'procedure MasterData1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '   mmoLinha.Color := $00EBEBEB'
+      '  else'
+      '   mmoLinha.Color := clWhite;  '
+      'end;'
+      ''
+      'procedure mmTituloOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      'end;'
+      ''
+      'procedure mmDataOnBeforePrint(Sender: TfrxComponent);'
+      
+        'begin                                                           ' +
+        '     '
+      'end;'
+      '  '
+      'procedure mmEmissaoOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      'end;'
+      ''
+      'procedure mmSequenciaOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      'end;'
+      ''
+      'procedure GroupFooter2OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if (<vNCM> = '#39'N'#39') then'
+      '  begin              '
+      '    vQtdeFooter := vQtdeFooter + 1;'
+      ''
+      '    if Frac(vQtdeFooter / 2) = 0.5 then'
+      '      mmLinha2.Color := $00EBEBEB'
+      '    else'
+      '      mmLinha2.Color := clWhite;  '
+      '  end;              '
+      'end; '
+      '            '
+      'procedure PageHeader1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  mmQtdeReg.Visible := not (<vNCM> = '#39'N'#39');'
+      '  mmSequencia.Visible := not (<vNCM> = '#39'N'#39');  '
+      '  mmProduto.Visible := not (<vNCM> = '#39'N'#39');  '
+      '  mmQuantidade.Visible := not (<vNCM> = '#39'N'#39');  '
+      '  mmValor.Visible := not (<vNCM> = '#39'N'#39');        '
+      '  mmQuebraFooter.Visible := (<vNCM> = '#39'N'#39');'
+      '  mmQtde.Visible := not (<vNCM> = '#39'N'#39');        '
+      ''
+      '  if (<vNCM> = '#39'N'#39') then'
+      '  begin'
+      '    MasterDataItens.Height := 0;'
+      '    GroupAgrupado.Height := 0;'
+      
+        '    mmQuebraFooter.Font.Style := mmQuebraFooter.Font.Style and n' +
+        'ot 1;'
+      '    mmQtdeTotal.Font.Style := mmQtdeTotal.Font.Style and not 1;'
+      
+        '    mmValorTotal.Font.Style := mmValorTotal.Font.Style and not 1' +
+        ';'
+      '  end;              '
+      'end;'
+      ''
+      'begin            '
+      
+        '  // inicializar a vari'#225'vel, tem que ser dentro deste begin/end ' +
+        'que aparece por default no script'
+      '  dAuxGeralVenda := 0;  '
+      '  dAuxGeralBase  := 0;  '
+      '  dAuxGeralICMS  := 0;      '
+      '  dAuxGeralST    := 0;  '
+      '  dAuxGeralIPI   := 0;'
+      '  vQtdeFooter    := 0;                          '
+      'end.')
+    Left = 1131
+    Top = 354
+    Datasets = <
+      item
+        DataSet = frxdbdtstREL_NF_VENDIDOS
+        DataSetName = 'frxDBDatasetREL_NF_VENDIDOS'
+      end>
+    Variables = <
+      item
+        Name = ' Variav'#233'is Externas'
+        Value = Null
+      end
+      item
+        Name = 'vNomeEmpresa'
+        Value = Null
+      end
+      item
+        Name = 'vTituloRelatorio'
+        Value = Null
+      end
+      item
+        Name = 'vDescFiltros'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa1'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa2'
+        Value = Null
+      end
+      item
+        Name = 'vQualData'
+        Value = Null
+      end
+      item
+        Name = 'vQualTitulo'
+        Value = Null
+      end
+      item
+        Name = 'vMostraSoma'
+        Value = Null
+      end
+      item
+        Name = 'vNCM'
+        Value = Null
+      end>
+    Style = <
+      item
+        Name = 'Title'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+      end
+      item
+        Name = 'Header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+      end
+      item
+        Name = 'Group header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+      end
+      item
+        Name = 'Data'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Typ = []
+      end
+      item
+        Name = 'Group footer'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+      end
+      item
+        Name = 'Header line'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Typ = []
+        Frame.Width = 2.000000000000000000
+      end>
+    object Data: TfrxDataPage
+      Height = 1000.000000000000000000
+      Width = 1000.000000000000000000
+    end
+    object RelNotaEmitidaItens: TfrxReportPage
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 297.000000000000000000
+      PaperSize = 9
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      Frame.Typ = [ftBottom]
+      MirrorMode = []
+      object MasterDataItens: TfrxMasterData
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 18.897650000000000000
+        Top = 287.244280000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'MasterData1OnBeforePrint'
+        DataSet = frxdbdtstREL_NF_VENDIDOS
+        DataSetName = 'frxDBDatasetREL_NF_VENDIDOS'
+        RowCount = 0
+        object mmoLinha: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmSequencia: TfrxMemoView
+          AllowVectorExport = True
+          Top = 0.779530000000000000
+          Width = 79.370086060000000000
+          Height = 15.118110240000000000
+          OnBeforePrint = 'mmSequenciaOnBeforePrint'
+          DataField = 'NFI_PRODUTO'
+          DataSet = frxdbdtstREL_NF_VENDIDOS
+          DataSetName = 'frxDBDatasetREL_NF_VENDIDOS'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_VENDIDOS."NFI_PRODUTO"]')
+          ParentFont = False
+        end
+        object mmProduto: TfrxMemoView
+          AllowVectorExport = True
+          Left = 82.149660000000000000
+          Top = 0.779530000000000000
+          Width = 451.653452990000000000
+          Height = 15.118110240000000000
+          DataField = 'NFI_DESCRICAO'
+          DataSet = frxdbdtstREL_NF_VENDIDOS
+          DataSetName = 'frxDBDatasetREL_NF_VENDIDOS'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_VENDIDOS."NFI_DESCRICAO"]')
+          ParentFont = False
+          Formats = <
+            item
+            end
+            item
+            end>
+        end
+        object mmQuantidade: TfrxMemoView
+          AllowVectorExport = True
+          Left = 538.338943940000000000
+          Top = 0.779530000000000000
+          Width = 86.929146060000000000
+          Height = 15.118110240000000000
+          DataField = 'NFI_QUANTIDADE'
+          DataSet = frxdbdtstREL_NF_VENDIDOS
+          DataSetName = 'frxDBDatasetREL_NF_VENDIDOS'
+          DisplayFormat.FormatStr = '%2.4n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_VENDIDOS."NFI_QUANTIDADE"]')
+          ParentFont = False
+        end
+        object mmValor: TfrxMemoView
+          AllowVectorExport = True
+          Left = 628.780203700000000000
+          Top = 0.779530000000023000
+          Width = 124.724436300000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL_ITEM
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL_ITEM'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_VENDIDOS."NFI_VALOR_TOTAL"]')
+          ParentFont = False
+        end
+      end
+      object PageFooter1: TfrxPageFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.677180000000000000
+        Top = 502.677490000000000000
+        Width = 755.906000000000000000
+        object Memo1: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 22.677180000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop]
+          ParentFont = False
+        end
+        object Memo4: TfrxMemoView
+          AllowVectorExport = True
+          Top = 1.000000000000000000
+          Height = 22.677180000000000000
+          AutoWidth = True
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[Date] [Time]')
+        end
+        object Memo5: TfrxMemoView
+          Align = baRight
+          AllowVectorExport = True
+          Left = 680.315400000000000000
+          Top = 1.000000000000000000
+          Width = 75.590600000000000000
+          Height = 18.897650000000000000
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'P'#225'gina [Page#]')
+        end
+      end
+      object PageHeader1: TfrxPageHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 85.795260940000000000
+        Top = 18.897650000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'PageHeader1OnBeforePrint'
+        object Memo30: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 85.795260940000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftBottom]
+          ParentFont = False
+        end
+        object Memo12: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 3.779530000000000000
+          Width = 566.929500000000000000
+          Height = 30.236240000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -21
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[vTituloRelatorio]')
+          ParentFont = False
+        end
+        object Memo13: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 38.015770000000000000
+          Width = 566.929500000000000000
+          Height = 26.456710000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[vDescFiltros]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo14: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 68.031540000000000000
+          Width = 60.472480000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Emiss'#227'o: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo15: TfrxMemoView
+          AllowVectorExport = True
+          Left = 153.519790000000000000
+          Top = 68.031583940000000000
+          Width = 37.795300000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Hora: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo16: TfrxMemoView
+          AllowVectorExport = True
+          Left = 66.590600000000000000
+          Top = 68.031583940000000000
+          Width = 79.370130000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[Date]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo18: TfrxMemoView
+          AllowVectorExport = True
+          Left = 570.653977800000000000
+          Top = 3.779530000000000000
+          Width = 181.417208110000000000
+          Height = 60.472467800000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[vNomeEmpresa]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo17: TfrxMemoView
+          AllowVectorExport = True
+          Left = 194.315090000000000000
+          Top = 68.031540000000000000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[Time]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+      end
+      object GroupFooterMarca: TfrxGroupFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.031540000000000000
+        Top = 328.819110000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'GroupFooter2OnBeforePrint'
+        object mmLinha2: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 22.031540000000000000
+          Frame.Typ = []
+        end
+        object mmTitulo: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 22.031540000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftBottom]
+          ParentFont = False
+        end
+        object mmQuebraFooter: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 22.031540000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_VENDIDOS."AGRUPAR"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmQtdeReg: TfrxMemoView
+          AllowVectorExport = True
+          Left = 5.338590000000000000
+          Top = 2.149660000000000000
+          Width = 207.874150000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Total Reg.: [COUNT(MasterDataItens)]')
+          ParentFont = False
+        end
+        object mmValorTotal: TfrxMemoView
+          AllowVectorExport = True
+          Left = 628.780203700000000000
+          Top = 2.149660000000000000
+          Width = 124.724436300000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetREL_NF_VENDIDOS."NFI_VALOR_TOTAL">,MasterDataI' +
+              'tens)]')
+          ParentFont = False
+        end
+        object mmQtdeTotal: TfrxMemoView
+          AllowVectorExport = True
+          Left = 538.338943940000000000
+          Top = 2.149660000000000000
+          Width = 86.929146060000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetREL_NF_VENDIDOS."NFI_QUANTIDADE">,MasterDataIt' +
+              'ens)]')
+          ParentFont = False
+        end
+        object mmQtde: TfrxMemoView
+          AllowVectorExport = True
+          Left = 439.314862990000000000
+          Top = 2.149660000000000000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total:')
+          ParentFont = False
+        end
+      end
+      object GroupModelo: TfrxGroupHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 56.692950000000000000
+        Top = 166.299320000000000000
+        Width = 755.906000000000000000
+        Condition = 'frxDBDatasetREL_NF_VENDIDOS."NF_MODELO"'
+        object Memo2: TfrxMemoView
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 34.015770000000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -24
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          Fill.BackColor = 16515039
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'MODELO: [frxDBDatasetREL_NF_VENDIDOS."NF_MODELO"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo3: TfrxMemoView
+          AllowVectorExport = True
+          Top = 37.795300000000000000
+          Width = 79.370086060000000000
+          Height = 15.118110240000000000
+          OnBeforePrint = 'mmSequenciaOnBeforePrint'
+          DataSet = frxdbdtstREL_NOTA_FISCAL_ITEM
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL_ITEM'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'C'#243'digo')
+          ParentFont = False
+        end
+        object Memo6: TfrxMemoView
+          AllowVectorExport = True
+          Left = 82.149660000000000000
+          Top = 37.795300000000000000
+          Width = 451.653452990000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL_ITEM
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL_ITEM'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Descri'#231#227'o Produto')
+          ParentFont = False
+          Formats = <
+            item
+            end
+            item
+            end>
+        end
+        object Memo7: TfrxMemoView
+          AllowVectorExport = True
+          Left = 538.338943940000000000
+          Top = 37.795300000000000000
+          Width = 86.929146060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL_ITEM
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL_ITEM'
+          DisplayFormat.FormatStr = '%2.4n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Quantidade')
+          ParentFont = False
+        end
+        object Memo8: TfrxMemoView
+          AllowVectorExport = True
+          Left = 628.780203700000000000
+          Top = 37.795300000000000000
+          Width = 124.724436300000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL_ITEM
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL_ITEM'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor Total')
+          ParentFont = False
+        end
+      end
+      object GroupFooterModelo: TfrxGroupFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.031540000000000000
+        Top = 374.173470000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'GroupFooter2OnBeforePrint'
+        object Memo9: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 22.031540000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftBottom]
+          ParentFont = False
+        end
+        object Memo10: TfrxMemoView
+          AllowVectorExport = True
+          Left = 5.338590000000000000
+          Top = 2.149659999999980000
+          Width = 207.874150000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Total Reg.: [COUNT(MasterDataItens)]')
+          ParentFont = False
+        end
+        object Memo11: TfrxMemoView
+          AllowVectorExport = True
+          Left = 628.780203700000000000
+          Top = 2.149659999999980000
+          Width = 124.724436300000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetREL_NF_VENDIDOS."NFI_VALOR_TOTAL">,MasterDataI' +
+              'tens)]')
+          ParentFont = False
+        end
+        object Memo19: TfrxMemoView
+          AllowVectorExport = True
+          Left = 538.338943940000000000
+          Top = 2.149659999999980000
+          Width = 86.929146060000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetREL_NF_VENDIDOS."NFI_QUANTIDADE">,MasterDataIt' +
+              'ens)]')
+          ParentFont = False
+        end
+        object Memo21: TfrxMemoView
+          AllowVectorExport = True
+          Left = 439.314862990000000000
+          Top = 2.149659999999980000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total:')
+          ParentFont = False
+        end
+      end
+      object ReportSummary1: TfrxReportSummary
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.677180000000000000
+        Top = 457.323130000000000000
+        Width = 755.906000000000000000
+        object Memo23: TfrxMemoView
+          AllowVectorExport = True
+          Left = 5.338590000000000000
+          Top = 0.370130000000017000
+          Width = 207.874150000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Total Reg.: [COUNT(MasterDataItens)]')
+          ParentFont = False
+        end
+        object Memo24: TfrxMemoView
+          AllowVectorExport = True
+          Left = 628.780203700000000000
+          Top = 0.370130000000017000
+          Width = 124.724436300000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetREL_NF_VENDIDOS."NFI_VALOR_TOTAL">,MasterDataI' +
+              'tens)]')
+          ParentFont = False
+        end
+        object Memo25: TfrxMemoView
+          AllowVectorExport = True
+          Left = 538.338943940000000000
+          Top = 0.370130000000017000
+          Width = 86.929146060000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetREL_NF_VENDIDOS."NFI_QUANTIDADE">,MasterDataIt' +
+              'ens)]')
+          ParentFont = False
+        end
+        object Memo26: TfrxMemoView
+          AllowVectorExport = True
+          Left = 439.314862990000000000
+          Top = 0.370130000000017000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total:')
+          ParentFont = False
+        end
+      end
+      object GroupAgrupado: TfrxGroupHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Height = 19.275575910000000000
+        ParentFont = False
+        Top = 245.669450000000000000
+        Width = 755.906000000000000000
+        Condition = 'frxDBDatasetREL_NF_VENDIDOS."AGRUPAR"'
+        object Memo20: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 19.275575910000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          Fill.BackColor = 15138790
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_VENDIDOS."AGRUPAR"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+    end
+  end
+  object fdqryRel_NF_Vendidos: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsNotaFiscalEmitida
+    SQL.Strings = (
+      'select '
+      
+        '    case :pTipo When '#39'G'#39' Then '#39'GRUPO: '#39' || coalesce(tb_prod_grup' +
+        'o.pgru_descricao, '#39'SEM GRUPO'#39')'
+      
+        '                when '#39'M'#39' Then '#39'MARCA: '#39' || coalesce(tb_prod_marc' +
+        'a.pmar_descricao, '#39'SEM MARCA'#39')'
+      
+        '                when '#39'N'#39' Then '#39'NCM: '#39' || coalesce(tb_produto.prd' +
+        '_ncm, '#39'SEM NCM'#39')'
+      
+        '                when '#39'C'#39' Then '#39'NCM: '#39' || coalesce(tb_produto.prd' +
+        '_ncm, '#39'SEM NCM'#39')'
+      '    end as agrupar,'
+      '    tb_nota_fiscal.nf_modelo,'
+      '    tb_nota_fiscal_item.nfi_produto,'
+      '    tb_nota_fiscal_item.nfi_descricao,'
+      '    sum(tb_nota_fiscal_item.nfi_valor_total) as nfi_valor_total,'
+      '    sum(tb_nota_fiscal_item.nfi_quantidade) as nfi_quantidade'
+      'from tb_nota_fiscal_item'
+      
+        '   left outer join tb_nota_fiscal on (tb_nota_fiscal.nf_empresa ' +
+        '= tb_nota_fiscal_item.nfi_empresa) and (tb_nota_fiscal.nf_id = t' +
+        'b_nota_fiscal_item.nfi_nota_fiscal)'
+      
+        '   left outer join tb_produto on (tb_nota_fiscal_item.nfi_empres' +
+        'a = tb_produto.prd_empresa) and (tb_nota_fiscal_item.nfi_produto' +
+        ' = tb_produto.prd_id)'
+      
+        '   left outer join tb_prod_marca on (tb_produto.prd_empresa = tb' +
+        '_prod_marca.pmar_empresa) and (tb_produto.prd_marca = tb_prod_ma' +
+        'rca.pmar_id)'
+      
+        '   left outer join tb_prod_grupo on (tb_produto.prd_empresa = tb' +
+        '_prod_grupo.pgru_empresa) and (tb_produto.prd_grupo = tb_prod_gr' +
+        'upo.pgru_id)'
+      
+        '   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_em' +
+        'presa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf' +
+        '_natureza_operacao = tb_natureza_operacao.nop_id)'
+      ' '
+      ' where (tb_nota_fiscal_item.nfi_empresa = 1 )'
+      
+        ' group by agrupar,                                              ' +
+        '                '
+      
+        '          tb_nota_fiscal.nf_modelo,                             ' +
+        '                '
+      
+        '          tb_nota_fiscal_item.nfi_produto,                      ' +
+        '                '
+      
+        '          tb_nota_fiscal_item.nfi_descricao                     ' +
+        '                '
+      
+        ' order by agrupar, tb_nota_fiscal_item.nfi_descricao, tb_nota_fi' +
+        'scal.nf_modelo  ')
+    Left = 1131
+    Top = 262
+    ParamData = <
+      item
+        Name = 'PTIPO'
+        DataType = ftFixedChar
+        ParamType = ptInput
+        Size = 1
+      end>
+    object fdqryRel_NF_VendidosAGRUPAR: TStringField
+      FieldName = 'AGRUPAR'
+      Origin = 'AGRUPAR'
+      Size = 107
+    end
+    object fdqryRel_NF_VendidosNF_MODELO: TStringField
+      FieldName = 'NF_MODELO'
+      Origin = 'NF_MODELO'
+      Size = 2
+    end
+    object fdqryRel_NF_VendidosNFI_PRODUTO: TIntegerField
+      FieldName = 'NFI_PRODUTO'
+      Origin = 'NFI_PRODUTO'
+      Required = True
+    end
+    object fdqryRel_NF_VendidosNFI_DESCRICAO: TStringField
+      FieldName = 'NFI_DESCRICAO'
+      Origin = 'NFI_DESCRICAO'
+      Size = 120
+    end
+    object fdqryRel_NF_VendidosNFI_VALOR_TOTAL: TBCDField
+      FieldName = 'NFI_VALOR_TOTAL'
+      Origin = 'NFI_VALOR_TOTAL'
+      Precision = 18
+    end
+    object fmtbcdfldRel_NF_VendidosNFI_QUANTIDADE: TFMTBCDField
+      FieldName = 'NFI_QUANTIDADE'
+      Origin = 'NFI_QUANTIDADE'
+      Precision = 18
+      Size = 6
+    end
+  end
+  object frxdbdtstREL_NF_VENDIDOS: TfrxDBDataset
+    UserName = 'frxDBDatasetREL_NF_VENDIDOS'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'AGRUPAR=AGRUPAR'
+      'NF_MODELO=NF_MODELO'
+      'NFI_PRODUTO=NFI_PRODUTO'
+      'NFI_DESCRICAO=NFI_DESCRICAO'
+      'NFI_VALOR_TOTAL=NFI_VALOR_TOTAL'
+      'NFI_QUANTIDADE=NFI_QUANTIDADE')
+    DataSet = fdqryRel_NF_Vendidos
+    BCDToCurrency = False
+    DataSetOptions = []
+    Left = 1131
+    Top = 309
+  end
+  object frxREL_NOTA_FISCAL2: TfrxReport
+    Version = '2022.1.3'
+    DotMatrixReport = False
+    IniFile = '\Software\Fast Reports'
+    PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
+    PreviewOptions.Zoom = 1.000000000000000000
+    PrintOptions.Printer = 'Padr'#227'o'
+    PrintOptions.PrintOnSheet = 0
+    ReportOptions.CreateDate = 41976.595750300900000000
+    ReportOptions.LastChange = 45583.422867708300000000
+    ScriptLanguage = 'PascalScript'
+    ScriptText.Strings = (
+      
+        '//Declara'#231#227'o das vari'#225'veis, tem que ser assim, bem no come'#231'o do ' +
+        'script  '
+      'var '
+      '  dAuxTotalVenda    : Double;'
+      '  dAuxTotalBase     : Double;'
+      '  dAuxTotalICMS     : Double;    '
+      '  dAuxTotalST       : Double;'
+      '  dAuxTotalIPI      : Double;'
+      '  dAuxTotalProd     : Double;'
+      '  dAuxTotalFrete    : Double;'
+      '  dAuxTotalDesc     : Double;'
+      ''
+      '  dGrpTotalVenda    : Double;'
+      '  dGrpTotalProd     : Double;'
+      '  dGrpTotalFrete    : Double;'
+      '  dGrpTotalDesc     : Double;      '
+      ''
+      '  dAuxGeralVenda    : Double;'
+      '  dAuxGeralBase     : Double;'
+      '  dAuxGeralICMS     : Double;    '
+      '  dAuxGeralST       : Double;'
+      '  dAuxGeralIPI      : Double;'
+      '  dAuxTotImposto    : Double;'
+      '    '
+      '  dAuxGeralProd     : Double;'
+      '  dAuxGeralFrete    : Double;'
+      '  dAuxGeralDesc     : Double;      '
+      ''
+      '  pTipoNota: string;'
+      '  pEstado: string;      '
+      '        '
+      'procedure MasterData1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '    mmoLinha.Color := $00EBEBEB'
+      '  else'
+      '    mmoLinha.Color := clWhite;'
+      ''
+      '  // teste pra ver se '#233' item da mesma venda'
+      
+        '  if <frxDBDatasetREL_NOTA_FISCAL."NF_DESCRICAO_STATUS"> <> '#39'CAN' +
+        'CELADA'#39' then'
+      '  begin              '
+      
+        '    dAuxTotalVenda := dAuxTotalVenda + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_TOTAL">;'
+      
+        '    dAuxTotalBase  := dAuxTotalBase  + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_BC_ICMS">;'
+      
+        '    dAuxTotalICMS  := dAuxTotalICMS  + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_ICMS">;'
+      
+        '    dAuxTotalST    := dAuxTotalST    + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_ST">;'
+      
+        '    dAuxTotalIPI   := dAuxTotalIPI   + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_IPI">;'
+      ''
+      
+        '    dAuxTotalProd  := dAuxTotalProd   + <frxDBDatasetREL_NOTA_FI' +
+        'SCAL."NF_VALOR_PRODUTOS">;'
+      
+        '    dAuxTotalFrete := dAuxTotalFrete  + <frxDBDatasetREL_NOTA_FI' +
+        'SCAL."NFI_VALOR_FRETE">;'
+      
+        '    dAuxTotalDesc  := dAuxTotalDesc  + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_DESCONTO">;'
+      ''
+      
+        '    dGrpTotalVenda := dGrpTotalVenda + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_TOTAL">;                    '
+      
+        '    dGrpTotalProd  := dGrpTotalProd   + <frxDBDatasetREL_NOTA_FI' +
+        'SCAL."NF_VALOR_PRODUTOS">;'
+      
+        '    dGrpTotalFrete := dGrpTotalFrete  + <frxDBDatasetREL_NOTA_FI' +
+        'SCAL."NFI_VALOR_FRETE">;'
+      
+        '    dGrpTotalDesc  := dGrpTotalDesc  + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_DESCONTO">;        '
+      ''
+      
+        '    dAuxGeralVenda := dAuxGeralVenda + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_TOTAL">;'
+      
+        '    dAuxGeralProd   := dAuxGeralProd   + <frxDBDatasetREL_NOTA_F' +
+        'ISCAL."NF_VALOR_PRODUTOS">;'
+      
+        '    dAuxGeralFrete   := dAuxGeralFrete + <frxDBDatasetREL_NOTA_F' +
+        'ISCAL."NFI_VALOR_FRETE">;'
+      
+        '    dAuxGeralDesc   := dAuxGeralDesc + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_DESCONTO">;        '
+      ''
+      
+        '    if ((<frxDBDatasetREL_NOTA_FISCAL."NF_TIPO_NOTA"> = '#39'Sa'#237'das'#39 +
+        ') and'
+      
+        '       (<frxDBDatasetREL_NOTA_FISCAL."NF_FINALIDADE"> = 1))     ' +
+        '                             '
+      '    then                '
+      
+        '    dAuxTotImposto := dAuxTotImposto + <frxDBDatasetREL_NOTA_FIS' +
+        'CAL."NF_VALOR_TOTAL">;             '
+      ''
+      
+        '    mmValorTotal.Text := FormatFloat('#39'###,##0.00'#39',dAuxTotalVenda' +
+        '); '
+      
+        '    mmTotalProd.Text  := FormatFloat('#39'###,##0.00'#39',dAuxTotalProd)' +
+        ';'
+      
+        '    mmTotalFrete.Text  := FormatFloat('#39'###,##0.00'#39',dAuxTotalFret' +
+        'e);        '
+      
+        '    mmTotalDesc.Text  := FormatFloat('#39'###,##0.00'#39',dAuxTotalDesc)' +
+        ';  '
+      '                                                               '
+      
+        '    mmGeralValor.Text      := FormatFloat('#39'###,##0.00'#39',dAuxGeral' +
+        'Venda);'
+      
+        '    mmGeralProd.Text      := FormatFloat('#39'###,##0.00'#39',dAuxGeralP' +
+        'rod);'
+      
+        '    mmGeralFrete.Text      := FormatFloat('#39'###,##0.00'#39',dAuxGeral' +
+        'Frete);'
+      
+        '    mmGeralDesc.Text      := FormatFloat('#39'###,##0.00'#39',dAuxGeralD' +
+        'esc);        '
+      ''
+      
+        '    if (<vImposto> > 0) then                                    ' +
+        '                                                                ' +
+        '                                '
+      
+        '      mmImposto.Text := '#39'IMPOSTO APROXIMADO: R$'#39' + FormatFloat('#39 +
+        '###,##0.00'#39',(dAuxTotImposto * <vImposto>) / 100);        '
+      '      '
+      '  end            '
+      'end;'
+      ''
+      'procedure mmTituloOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      
+        '  if <frxDBDatasetREL_NOTA_FISCAL."NF_TIPO_NOTA"> = '#39'Entradas'#39' t' +
+        'hen'
+      '    mmTitulo.Text := '#39'Dt. Entrada'#39
+      '  else'
+      '    mmTitulo.Text := '#39'Dt. Sa'#237'da'#39';'
+      'end;'
+      ''
+      'procedure mmDataOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      
+        '  if <frxDBDatasetREL_NOTA_FISCAL."NF_TIPO_NOTA"> = '#39'Entradas'#39' t' +
+        'hen'
+      '  begin              '
+      
+        '    mmData.Text := <frxDBDatasetREL_NOTA_FISCAL."NF_DT_EMISSAO">' +
+        ';  '
+      
+        '    mmEmissao.Text := <frxDBDatasetREL_NOTA_FISCAL."NF_DATA_SAID' +
+        'A">; //<frxDBDatasetREL_NOTA_FISCAL."NF_DT_LANCAMENTO">;        ' +
+        '  '
+      '  end            '
+      '  else'
+      '  begin              '
+      
+        '    mmData.Text := <frxDBDatasetREL_NOTA_FISCAL."NF_DATA_SAIDA">' +
+        ';'
+      
+        '    mmEmissao.Text := <frxDBDatasetREL_NOTA_FISCAL."NF_DT_EMISSA' +
+        'O">;        '
+      '  end            '
+      'end;'
+      '  '
+      'procedure mmEmissaoOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      
+        '  if <frxDBDatasetREL_NOTA_FISCAL."NF_DESCRICAO_STATUS"> = '#39'CANC' +
+        'ELADA'#39' then'
+      '  begin'
+      '    mmEmissao.Font.Color      := clRed;'
+      '    mmData.Font.Color         := clRed;'
+      '    mmNumero.Font.Color       := clRed;'
+      '    mmDestinatario.Font.Color := clRed;'
+      '    mmValor.Font.Color        := clRed;'
+      '    mmStatus.Font.Color       := clRed;'
+      '    mmUF.Font.Color           := clRed;'
+      '    mmTotProduto.Font.Color   := clRed;'
+      '    mmTotFrete.Font.Color     := clRed;'
+      '    mmTotDesc.Font.Color      := clRed;        '
+      '    mmNatureza.Font.Color     := clRed;        '
+      '  end'
+      '  else'
+      '  begin'
+      '    mmEmissao.Font.Color      := clBlack;'
+      '    mmData.Font.Color         := clBlack;'
+      '    mmNumero.Font.Color       := clBlack;'
+      '    mmDestinatario.Font.Color := clBlack;'
+      '    mmValor.Font.Color        := clBlack;'
+      '    mmStatus.Font.Color       := clBlack;'
+      '    mmUF.Font.Color           := clBlack;'
+      '    mmTotProduto.Font.Color   := clBlack;'
+      '    mmTotFrete.Font.Color     := clBlack;'
+      '    mmTotDesc.Font.Color      := clBlack;        '
+      '    mmNatureza.Font.Color     := clBlack;        '
+      '  end          '
+      'end;'
+      ''
+      'procedure GroupFooter1OnBeforePrint(Sender: TfrxComponent);'
+      'begin    '
+      '  mmValorTotal.Text := FormatFloat('#39'###,##0.00'#39',dAuxTotalVenda);'
+      '  mmTotalProd.Text := FormatFloat('#39'###,##0.00'#39',dAuxTotalProd);'
+      '  mmTotalFrete.Text := FormatFloat('#39'###,##0.00'#39',dAuxTotalFrete);'
+      
+        '  mmTotalDesc.Text := FormatFloat('#39'###,##0.00'#39',dAuxTotalDesc);  ' +
+        '    '
+      'end;'
+      ''
+      'procedure GroupHeader1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      
+        '  if (<frxDBDatasetREL_NOTA_FISCAL."NF_TIPO_NOTA"> <> pTipoNota)' +
+        ' then'
+      '  begin              '
+      '    dAuxTotalVenda := 0;'
+      '    dAuxTotalBase  := 0;'
+      '    dAuxTotalICMS  := 0;    '
+      '    dAuxTotalST    := 0;'
+      '    dAuxTotalIPI   := 0;'
+      '    dAuxTotalProd  := 0;'
+      '    dAuxTotalFrete := 0;'
+      '    dAuxTotalDesc  := 0;        '
+      
+        '    pTipoNota := <frxDBDatasetREL_NOTA_FISCAL."NF_TIPO_NOTA">;  ' +
+        '   '
+      '  end;                  '
+      'end;'
+      ''
+      'procedure PageFooter1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      
+        '  mmGeralValor.Text      := FormatFloat('#39'###,##0.00'#39',dAuxGeralVe' +
+        'nda);'
+      
+        '  mmGeralProd.Text      := FormatFloat('#39'###,##0.00'#39',dAuxGeralPro' +
+        'd);'
+      
+        '  mmGeralFrete.Text      := FormatFloat('#39'###,##0.00'#39',dAuxGeralFr' +
+        'ete);'
+      
+        '  mmGeralDesc.Text      := FormatFloat('#39'###,##0.00'#39',dAuxGeralDes' +
+        'c);      '
+      'end;'
+      '       '
+      'procedure GroupFooter4OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  mmEstadoNF.Text := FormatFloat('#39'###,##0.00'#39',dGrpTotalVenda);'
+      '  mmEstadoProd.Text := FormatFloat('#39'###,##0.00'#39',dGrpTotalProd);'
+      
+        '  mmEstadoFrete.Text := FormatFloat('#39'###,##0.00'#39',dGrpTotalFrete)' +
+        ';'
+      
+        '  mmEstadoDesc.Text := FormatFloat('#39'###,##0.00'#39',dGrpTotalDesc); ' +
+        '     '
+      'end;'
+      ''
+      'procedure GroupHeader4OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if (<frxDBDatasetREL_NOTA_FISCAL."NF_UF"> <> pEstado) then'
+      '  begin              '
+      '    dGrpTotalVenda := 0;'
+      '    dGrpTotalProd  := 0;'
+      '    dGrpTotalFrete := 0;'
+      '    dGrpTotalDesc  := 0;'
+      '    pEstado := <frxDBDatasetREL_NOTA_FISCAL."NF_UF">;     '
+      '  end;                  '
+      'end;'
+      ''
+      'begin    '
+      
+        '  // inicializar a vari'#225'vel, tem que ser dentro deste begin/end ' +
+        'que aparece por default no script'
+      '  dAuxTotalVenda := 0;'
+      '  dAuxTotalBase  := 0;'
+      '  dAuxTotalICMS  := 0;    '
+      '  dAuxTotalST    := 0;'
+      '  dAuxTotalIPI   := 0;'
+      '  dAuxTotalProd  := 0;'
+      '  dAuxTotalFrete := 0;'
+      '  dAuxTotalDesc  := 0;      '
+      ''
+      '  dAuxGeralVenda := 0;  '
+      '  dAuxGeralBase  := 0;  '
+      '  dAuxGeralICMS  := 0;      '
+      '  dAuxGeralST    := 0;  '
+      '  dAuxGeralIPI   := 0;'
+      '  dAuxGeralProd  := 0;'
+      '  dAuxGeralFrete := 0;      '
+      '  dAuxTotImposto := 0;'
+      '  dAuxGeralDesc  := 0;'
+      ''
+      '  dGrpTotalVenda := 0;'
+      '  dGrpTotalProd  := 0;'
+      '  dGrpTotalFrete := 0;'
+      '  dGrpTotalDesc  := 0;'
+      '    '
+      '  pTipoNota := '#39#39';'
+      '  pEstado := '#39#39';      '
+      'end.')
+    Left = 1128
+    Top = 403
+    Datasets = <
+      item
+        DataSet = frxdbREL_NF_RESUMO_CFOP
+        DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+      end
+      item
+        DataSet = frxdbREL_NF_RESUMO_PGTO
+        DataSetName = 'frxDBDatasetREL_NF_RESUMO_PGTO'
+      end
+      item
+        DataSet = frxdbdtstREL_NOTA_FISCAL
+        DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+      end>
+    Variables = <
+      item
+        Name = ' Variav'#233'is Externas'
+        Value = Null
+      end
+      item
+        Name = 'vNomeEmpresa'
+        Value = Null
+      end
+      item
+        Name = 'vTituloRelatorio'
+        Value = Null
+      end
+      item
+        Name = 'vDescFiltros'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa1'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa2'
+        Value = Null
+      end
+      item
+        Name = 'vQualData'
+        Value = Null
+      end
+      item
+        Name = 'vQualTitulo'
+        Value = Null
+      end
+      item
+        Name = 'vGBaseIcms'
+        Value = Null
+      end
+      item
+        Name = 'vGVlrIcms'
+        Value = Null
+      end
+      item
+        Name = 'vGVlrST'
+        Value = Null
+      end
+      item
+        Name = 'vGVlrIPI'
+        Value = Null
+      end
+      item
+        Name = 'vGTotNF'
+        Value = Null
+      end
+      item
+        Name = 'vTipoNota'
+        Value = Null
+      end
+      item
+        Name = 'vImposto'
+        Value = Null
+      end>
+    Style = <
+      item
+        Name = 'Title'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Group header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+        Fill.BackColor = 52479
+      end
+      item
+        Name = 'Data'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Typ = []
+      end
+      item
+        Name = 'Group footer'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+      end
+      item
+        Name = 'Header line'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Typ = []
+        Frame.Width = 2.000000000000000000
+      end>
+    object Data: TfrxDataPage
+      Height = 1000.000000000000000000
+      Width = 1000.000000000000000000
+    end
+    object RelNotaFiscalEmitidaSintetico2: TfrxReportPage
+      Orientation = poLandscape
+      PaperWidth = 297.000000000000000000
+      PaperHeight = 210.000000000000000000
+      PaperSize = 9
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 5.000000000000000000
+      BottomMargin = 5.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
+      OnBeforePrint = 'Page1OnBeforePrint'
+      object ReportSummary1: TfrxReportSummary
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.677180000000000000
+        Top = 453.543600000000000000
+        Visible = False
+        Width = 1084.725110000000000000
+        object Memo1: TfrxMemoView
+          AllowVectorExport = True
+          Left = 691.984850000000000000
+          Top = 3.503710000000000000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor Total:')
+          ParentFont = False
+        end
+        object mmGeralValor: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1009.134510000000000000
+          Top = 3.503710000000000000
+          Width = 75.590551180000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmGeralProd: TfrxMemoView
+          AllowVectorExport = True
+          Left = 787.685530000000000000
+          Top = 3.503710000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmGeralFrete: TfrxMemoView
+          AllowVectorExport = True
+          Left = 861.276130000000000000
+          Top = 3.503710000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmGeralDesc: TfrxMemoView
+          AllowVectorExport = True
+          Left = 935.323440000000000000
+          Top = 3.503710000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          ParentFont = False
+        end
+      end
+      object PageFooter1: TfrxPageFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 20.220489530000000000
+        Top = 498.897960000000000000
+        Width = 1084.725110000000000000
+        OnBeforePrint = 'PageFooter1OnBeforePrint'
+        object Memo4: TfrxMemoView
+          Align = baBottom
+          AllowVectorExport = True
+          Top = 1.102379290000000000
+          Width = 1009.134510000000000000
+          Height = 19.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[Date] [Time]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo5: TfrxMemoView
+          Align = baBottom
+          AllowVectorExport = True
+          Left = 1009.134510000000000000
+          Top = 1.102379290000000000
+          Width = 75.590600000000000000
+          Height = 19.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'P'#225'gina [Page#]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+      object MasterData1: TfrxMasterData
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 18.897650000000000000
+        Top = 291.023810000000000000
+        Width = 1084.725110000000000000
+        OnBeforePrint = 'MasterData1OnBeforePrint'
+        DataSet = frxdbdtstREL_NOTA_FISCAL
+        DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+        RowCount = 0
+        object mmoLinha: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 1084.725110000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object mmEmissao: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 2.000000000000000000
+          Width = 68.031496060000000000
+          Height = 15.118110240000000000
+          OnBeforePrint = 'mmEmissaoOnBeforePrint'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NF_DT_EMISSAO"]')
+          ParentFont = False
+        end
+        object mmNumero: TfrxMemoView
+          AllowVectorExport = True
+          Left = 144.299320000000000000
+          Top = 2.000000000000000000
+          Width = 60.472480000000000000
+          Height = 15.118110240000000000
+          DataField = 'NF_NUMERO'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NF_NUMERO"]')
+          ParentFont = False
+        end
+        object mmDestinatario: TfrxMemoView
+          AllowVectorExport = True
+          Left = 207.669450000000000000
+          Top = 2.000000000000000000
+          Width = 301.606308980000000000
+          Height = 15.118110240000000000
+          DataField = 'NF_DESTINATARIO'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NF_DESTINATARIO"]')
+          ParentFont = False
+        end
+        object mmValor: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1009.134510000000000000
+          Top = 2.000000000000000000
+          Width = 75.590600000000000000
+          Height = 15.118110240000000000
+          DataField = 'NF_VALOR_TOTAL'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NF_VALOR_TOTAL"]')
+          ParentFont = False
+        end
+        object mmStatus: TfrxMemoView
+          AllowVectorExport = True
+          Left = 544.685530000000000000
+          Top = 2.000000000000000000
+          Width = 98.267780000000000000
+          Height = 15.118110240000000000
+          DataField = 'NF_DESCRICAO_STATUS'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NF_DESCRICAO_STATUS"]')
+          ParentFont = False
+        end
+        object mmNatureza: TfrxMemoView
+          AllowVectorExport = True
+          Left = 645.189550000000000000
+          Top = 2.000000000000000000
+          Width = 142.866141730000000000
+          Height = 15.118110240000000000
+          DataField = 'NOP_DESCRICAO_NF'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NOP_DESCRICAO_NF"]')
+          ParentFont = False
+        end
+        object mmData: TfrxMemoView
+          AllowVectorExport = True
+          Left = 72.811070000000000000
+          Top = 2.000000000000000000
+          Width = 68.031496060000000000
+          Height = 15.118110240000000000
+          OnBeforePrint = 'mmDataOnBeforePrint'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          ParentFont = False
+        end
+        object mmTotProduto: TfrxMemoView
+          AllowVectorExport = True
+          Left = 786.685530000000000000
+          Top = 2.000000000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataField = 'NF_VALOR_PRODUTOS'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NF_VALOR_PRODUTOS"]')
+          ParentFont = False
+        end
+        object mmTotFrete: TfrxMemoView
+          AllowVectorExport = True
+          Left = 861.276130000000000000
+          Top = 2.000000000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataField = 'NFI_VALOR_FRETE'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NFI_VALOR_FRETE"]')
+          ParentFont = False
+        end
+        object mmUF: TfrxMemoView
+          AllowVectorExport = True
+          Left = 510.795610000000000000
+          Top = 2.000000000000000000
+          Width = 30.236240000000000000
+          Height = 15.118110240000000000
+          DataField = 'NF_UF'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NF_UF"]')
+          ParentFont = False
+        end
+        object mmTotDesc: TfrxMemoView
+          AllowVectorExport = True
+          Left = 935.323440000000000000
+          Top = 2.000000000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataField = 'NF_VALOR_DESCONTO'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NF_VALOR_DESCONTO"]')
+          ParentFont = False
+        end
+      end
+      object PageHeader1: TfrxPageHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 75.590551180000000000
+        Top = 18.897650000000000000
+        Width = 1084.725110000000000000
+        OnBeforePrint = 'PageHeader1OnBeforePrint'
+        object Memo3: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 1084.725110000000000000
+          Height = 75.590551180000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftBottom]
+          ParentFont = False
+        end
+        object Memo10: TfrxMemoView
+          AllowVectorExport = True
+          Left = 723.653533540000000000
+          Top = 33.015745590000000000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[vEndEmpresa1]')
+          ParentFont = False
+        end
+        object Memo11: TfrxMemoView
+          AllowVectorExport = True
+          Left = 723.653533540000000000
+          Top = 55.251966060000000000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[vEndEmpresa2]')
+          ParentFont = False
+        end
+        object Memo12: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 3.779530000000000000
+          Width = 680.315400000000000000
+          Height = 30.236240000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -21
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[vTituloRelatorio]')
+          ParentFont = False
+        end
+        object Memo13: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 36.015770000000000000
+          Width = 680.315400000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[vDescFiltros]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo14: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 59.031540000000000000
+          Width = 60.472480000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Emiss'#227'o: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo15: TfrxMemoView
+          AllowVectorExport = True
+          Left = 153.519790000000000000
+          Top = 59.031583940000000000
+          Width = 37.795300000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Hora: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo16: TfrxMemoView
+          AllowVectorExport = True
+          Left = 66.590600000000000000
+          Top = 59.031583940000000000
+          Width = 79.370130000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[Date]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo18: TfrxMemoView
+          AllowVectorExport = True
+          Left = 723.653977800000000000
+          Top = 7.779530000000000000
+          Width = 359.055118110000000000
+          Height = 18.897637800000000000
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[vNomeEmpresa]')
+        end
+        object Memo17: TfrxMemoView
+          AllowVectorExport = True
+          Left = 194.315090000000000000
+          Top = 59.031540000000000000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[Time]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+      end
+      object GroupHeader1: TfrxGroupHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 52.913420000000000000
+        Top = 154.960730000000000000
+        Width = 1084.725110000000000000
+        OnBeforePrint = 'GroupHeader1OnBeforePrint'
+        Condition = 'frxDBDatasetREL_NOTA_FISCAL."NF_TIPO_NOTA"'
+        ReprintOnNewPage = True
+        object frxDBDatasetREL_NOTA_FISCALNF_TIPO_NOTA: TfrxMemoView
+          AllowVectorExport = True
+          Width = 1084.725110000000000000
+          Height = 34.015770000000000000
+          DataField = 'NF_TIPO_NOTA'
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -19
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NOTA_FISCAL."NF_TIPO_NOTA"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo2: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 36.795300000000000000
+          Width = 68.031496060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Dt. Emiss'#227'o')
+          ParentFont = False
+        end
+        object Memo7: TfrxMemoView
+          AllowVectorExport = True
+          Left = 144.299320000000000000
+          Top = 36.795300000000000000
+          Width = 60.472480000000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'N'#186' NF-e')
+          ParentFont = False
+        end
+        object Memo8: TfrxMemoView
+          AllowVectorExport = True
+          Left = 207.669450000000000000
+          Top = 36.795300000000000000
+          Width = 301.606308980000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Destinat'#225'rio / Remetente')
+          ParentFont = False
+        end
+        object Memo9: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1009.134510000000000000
+          Top = 36.795300000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor NF-e')
+          ParentFont = False
+        end
+        object Memo19: TfrxMemoView
+          AllowVectorExport = True
+          Left = 544.685530000000000000
+          Top = 36.795300000000000000
+          Width = 98.267780000000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Status NF-e')
+          ParentFont = False
+        end
+        object Memo20: TfrxMemoView
+          AllowVectorExport = True
+          Left = 645.189550000000000000
+          Top = 36.795300000000000000
+          Width = 142.866141730000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Natureza de Opera'#231#227'o')
+          ParentFont = False
+        end
+        object mmTitulo: TfrxMemoView
+          AllowVectorExport = True
+          Left = 72.811070000000000000
+          Top = 36.795300000000000000
+          Width = 68.031496060000000000
+          Height = 15.118110240000000000
+          OnBeforePrint = 'mmTituloOnBeforePrint'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Dt. Entrada')
+          ParentFont = False
+        end
+        object Memo21: TfrxMemoView
+          AllowVectorExport = True
+          Left = 787.685530000000000000
+          Top = 36.795300000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Tot. Produto')
+          ParentFont = False
+        end
+        object Memo22: TfrxMemoView
+          AllowVectorExport = True
+          Left = 861.276130000000000000
+          Top = 36.795300000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Frete')
+          ParentFont = False
+        end
+        object Memo24: TfrxMemoView
+          AllowVectorExport = True
+          Left = 510.795610000000000000
+          Top = 36.795300000000000000
+          Width = 30.236240000000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'UF')
+          ParentFont = False
+        end
+        object Memo59: TfrxMemoView
+          AllowVectorExport = True
+          Left = 935.323440000000000000
+          Top = 36.795300000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Desconto')
+          ParentFont = False
+        end
+      end
+      object GroupFooter1: TfrxGroupFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 18.897650000000000000
+        Top = 374.173470000000000000
+        Width = 1084.725110000000000000
+        OnAfterPrint = 'GroupFooter1OnAfterPrint'
+        object Memo6: TfrxMemoView
+          AllowVectorExport = True
+          Left = 691.984850000000000000
+          Top = 1.779530000000000000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor Total:')
+          ParentFont = False
+        end
+        object mmQtdeReg: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 1.779530000000000000
+          Width = 136.063080000000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Total Reg.: [<Line>]')
+          ParentFont = False
+        end
+        object mmValorTotal: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1009.134510000000000000
+          Top = 1.779530000000000000
+          Width = 75.590551180000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmTotalProd: TfrxMemoView
+          AllowVectorExport = True
+          Left = 787.685530000000000000
+          Top = 1.779530000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmTotalFrete: TfrxMemoView
+          AllowVectorExport = True
+          Left = 861.276130000000000000
+          Top = 1.779530000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmImposto: TfrxMemoView
+          AllowVectorExport = True
+          Left = 147.401670000000000000
+          Top = 1.779530000000020000
+          Width = 298.582870000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmTotalDesc: TfrxMemoView
+          AllowVectorExport = True
+          Left = 935.323440000000000000
+          Top = 1.779530000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          ParentFont = False
+        end
+      end
+      object GroupHeader4: TfrxGroupHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 37.795265830000000000
+        Top = 230.551330000000000000
+        Width = 1084.725110000000000000
+        OnBeforePrint = 'GroupHeader4OnBeforePrint'
+        Condition = 'frxDBDatasetREL_NOTA_FISCAL."NF_UF"'
+        object Memo23: TfrxMemoView
+          AllowVectorExport = True
+          Width = 1084.725110000000000000
+          Height = 34.015770000000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -19
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Estado: [frxDBDatasetREL_NOTA_FISCAL."NF_UF"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+      object GroupFooter4: TfrxGroupFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 18.897650000000000000
+        Top = 332.598640000000000000
+        Width = 1084.725110000000000000
+        OnBeforePrint = 'GroupFooter4OnBeforePrint'
+        object Memo57: TfrxMemoView
+          AllowVectorExport = True
+          Left = 691.984850000000000000
+          Top = 1.779530000000000000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor Estado:')
+          ParentFont = False
+        end
+        object Memo58: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 1.779530000000000000
+          Width = 136.063080000000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Total Reg.: [<Line>]')
+          ParentFont = False
+        end
+        object mmEstadoNF: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1009.134510000000000000
+          Top = 1.779530000000000000
+          Width = 75.590551180000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmEstadoProd: TfrxMemoView
+          AllowVectorExport = True
+          Left = 787.685530000000000000
+          Top = 1.779530000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmEstadoFrete: TfrxMemoView
+          AllowVectorExport = True
+          Left = 861.276130000000000000
+          Top = 1.779530000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object Memo62: TfrxMemoView
+          AllowVectorExport = True
+          Left = 147.401670000000000000
+          Top = 1.779530000000020000
+          Width = 298.582870000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+        object mmEstadoDesc: TfrxMemoView
+          AllowVectorExport = True
+          Left = 935.323440000000000000
+          Top = 1.779530000000000000
+          Width = 71.811028500000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Times New Roman'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          ParentFont = False
+        end
+      end
+    end
+    object RelNotaFiscalEmitidaSinteticoComTotalizadores: TfrxReportPage
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 297.000000000000000000
+      PaperSize = 9
+      LeftMargin = 10.000000000000000000
+      RightMargin = 10.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
+      object PageHeader2: TfrxPageHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 75.590551180000000000
+        Top = 18.897650000000000000
+        Width = 718.110700000000000000
+        object Memo25: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 718.110700000000000000
+          Height = 75.590551180000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftBottom]
+          ParentFont = False
+        end
+        object Memo28: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 3.779530000000000000
+          Width = 298.582870000000000000
+          Height = 30.236240000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -21
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Resumo Totalizadores NFC-e')
+          ParentFont = False
+        end
+        object Memo30: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.559060000000000000
+          Top = 59.031540000000000000
+          Width = 60.472480000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Emiss'#227'o: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo31: TfrxMemoView
+          AllowVectorExport = True
+          Left = 153.519790000000000000
+          Top = 59.031583940000000000
+          Width = 37.795300000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Hora: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo32: TfrxMemoView
+          AllowVectorExport = True
+          Left = 66.590600000000000000
+          Top = 59.031583940000000000
+          Width = 79.370130000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[Date]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo33: TfrxMemoView
+          AllowVectorExport = True
+          Left = 391.055337800000000000
+          Top = 4.000000000000000000
+          Width = 325.039348110000000000
+          Height = 68.031527800000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[vNomeEmpresa]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo34: TfrxMemoView
+          AllowVectorExport = True
+          Left = 194.315090000000000000
+          Top = 59.031540000000000000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[Time]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+      end
+      object MasterData2: TfrxMasterData
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.677180000000000000
+        Top = 226.771800000000000000
+        Width = 718.110700000000000000
+        DataSet = frxdbREL_NF_RESUMO_CFOP
+        DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+        RowCount = 0
+        object Memo49: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 718.110700000000000000
+          Height = 22.677180000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -16
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          HAlign = haCenter
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo29: TfrxMemoView
+          AllowVectorExport = True
+          Left = 67.779530000000000000
+          Top = 3.779529999999990000
+          Width = 64.251966060000000000
+          Height = 15.118110240000000000
+          DataField = 'CST_CSOSN'
+          DataSet = frxdbREL_NF_RESUMO_CFOP
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_RESUMO_CFOP."CST_CSOSN"]')
+          ParentFont = False
+        end
+        object Memo35: TfrxMemoView
+          AllowVectorExport = True
+          Left = 197.944960000000000000
+          Top = 3.779529999999990000
+          Width = 105.826796060000000000
+          Height = 15.118110240000000000
+          DataField = 'NFI_VALOR_TOTAL'
+          DataSet = frxdbREL_NF_RESUMO_CFOP
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_RESUMO_CFOP."NFI_VALOR_TOTAL"]')
+          ParentFont = False
+        end
+        object Memo50: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.779530000000000000
+          Top = 3.779529999999990000
+          Width = 64.251966060000000000
+          Height = 15.118110240000000000
+          DataField = 'NFI_CFOP'
+          DataSet = frxdbREL_NF_RESUMO_CFOP
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_RESUMO_CFOP."NFI_CFOP"]')
+          ParentFont = False
+        end
+        object Memo53: TfrxMemoView
+          AllowVectorExport = True
+          Left = 133.779530000000000000
+          Top = 3.779529999999990000
+          Width = 64.251966060000000000
+          Height = 15.118110240000000000
+          DataField = 'NFI_ICMS_ALIQ'
+          DataSet = frxdbREL_NF_RESUMO_CFOP
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_RESUMO_CFOP."NFI_ICMS_ALIQ"]')
+          ParentFont = False
+        end
+        object Memo55: TfrxMemoView
+          AllowVectorExport = True
+          Left = 306.921460000000000000
+          Top = 3.779529999999990000
+          Width = 105.826796060000000000
+          Height = 15.118110240000000000
+          DataField = 'NFI_ICMS_VALOR'
+          DataSet = frxdbREL_NF_RESUMO_CFOP
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_RESUMO_CFOP."NFI_ICMS_VALOR"]')
+          ParentFont = False
+        end
+      end
+      object MasterData3: TfrxMasterData
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.677165350000000000
+        Top = 389.291590000000000000
+        Width = 718.110700000000000000
+        DataSet = frxdbREL_NF_RESUMO_PGTO
+        DataSetName = 'frxDBDatasetREL_NF_RESUMO_PGTO'
+        RowCount = 0
+        object Memo39: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 718.110700000000000000
+          Height = 22.677165350000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -16
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          HAlign = haCenter
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo38: TfrxMemoView
+          AllowVectorExport = True
+          Top = 3.779530000000020000
+          Width = 147.401626060000000000
+          Height = 15.118110240000000000
+          DataField = 'PDESCRICAO_PGTO'
+          DataSet = frxdbREL_NF_RESUMO_PGTO
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_PGTO'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_RESUMO_PGTO."PDESCRICAO_PGTO"]')
+          ParentFont = False
+        end
+        object Memo48: TfrxMemoView
+          AllowVectorExport = True
+          Left = 148.811070000000000000
+          Top = 3.779530000000020000
+          Width = 151.181156060000000000
+          Height = 15.118110240000000000
+          DataField = 'NFCE_VALOR_RECEBIDO'
+          DataSet = frxdbREL_NF_RESUMO_PGTO
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_PGTO'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_NF_RESUMO_PGTO."NFCE_VALOR_RECEBIDO"]')
+          ParentFont = False
+        end
+      end
+      object GroupHeader2: TfrxGroupHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 47.244094490000000000
+        Top = 154.960730000000000000
+        Width = 718.110700000000000000
+        Condition = '1'
+        object Memo26: TfrxMemoView
+          AllowVectorExport = True
+          Left = 133.779530000000000000
+          Top = 28.779530000000000000
+          Width = 64.251966060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Al'#237'quota')
+          ParentFont = False
+        end
+        object Memo27: TfrxMemoView
+          AllowVectorExport = True
+          Left = 197.944960000000000000
+          Top = 28.779530000000000000
+          Width = 105.826796060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor Total')
+          ParentFont = False
+        end
+        object Memo46: TfrxMemoView
+          Align = baWidth
+          AllowVectorExport = True
+          Top = 0.779529999999994000
+          Width = 718.110700000000000000
+          Height = 26.456700240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -16
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          Fill.BackColor = 15461355
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Resumo CFOP')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo51: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.779530000000000000
+          Top = 28.779530000000000000
+          Width = 64.251966060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'CFOP')
+          ParentFont = False
+        end
+        object Memo52: TfrxMemoView
+          AllowVectorExport = True
+          Left = 67.779530000000000000
+          Top = 28.779530000000000000
+          Width = 64.251966060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Cst/Csosn')
+          ParentFont = False
+        end
+        object Memo54: TfrxMemoView
+          AllowVectorExport = True
+          Left = 306.921460000000000000
+          Top = 28.779530000000000000
+          Width = 105.826796060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor ICMS')
+          ParentFont = False
+        end
+      end
+      object GroupHeader3: TfrxGroupHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 47.244094490000000000
+        Top = 317.480520000000000000
+        Width = 718.110700000000000000
+        Condition = '2'
+        object Memo36: TfrxMemoView
+          AllowVectorExport = True
+          Left = 3.779530000000000000
+          Top = 28.724409450000000000
+          Width = 147.401626060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Forma de Pgto')
+          ParentFont = False
+        end
+        object Memo37: TfrxMemoView
+          AllowVectorExport = True
+          Left = 152.590600000000000000
+          Top = 28.724409450000000000
+          Width = 151.181156060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Valor Total')
+          ParentFont = False
+        end
+        object Memo47: TfrxMemoView
+          Align = baWidth
+          AllowVectorExport = True
+          Top = 0.755905509999991000
+          Width = 718.110700000000000000
+          Height = 26.456700240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -16
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          Fill.BackColor = 15461355
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Resumo Forma de Pagamento')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+      object GroupFooter2: TfrxGroupFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.677180000000000000
+        Top = 272.126160000000000000
+        Width = 718.110700000000000000
+        object Memo44: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 718.110700000000000000
+          Height = 22.677180000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haRight
+          ParentFont = False
+        end
+        object Memo40: TfrxMemoView
+          AllowVectorExport = True
+          Left = 197.944960000000000000
+          Top = 3.779530000000020000
+          Width = 105.826796060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbREL_NF_RESUMO_CFOP
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetREL_NF_RESUMO_CFOP."NFI_VALOR_TOTAL">,MasterDa' +
+              'ta2)]')
+          ParentFont = False
+        end
+        object Memo41: TfrxMemoView
+          AllowVectorExport = True
+          Left = 50.779530000000000000
+          Top = 3.779530000000020000
+          Width = 147.401626060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total:')
+          ParentFont = False
+        end
+        object Memo56: TfrxMemoView
+          AllowVectorExport = True
+          Left = 306.921460000000000000
+          Top = 3.779530000000020000
+          Width = 105.826796060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbREL_NF_RESUMO_CFOP
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetREL_NF_RESUMO_CFOP."NFI_ICMS_VALOR">,MasterDat' +
+              'a2)]')
+          ParentFont = False
+        end
+      end
+      object GroupFooter3: TfrxGroupFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.677180000000000000
+        Top = 434.645950000000000000
+        Width = 718.110700000000000000
+        object Memo45: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 718.110700000000000000
+          Height = 22.677180000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haRight
+          ParentFont = False
+        end
+        object Memo42: TfrxMemoView
+          AllowVectorExport = True
+          Left = 149.590600000000000000
+          Top = 3.779530000000020000
+          Width = 151.181156060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbREL_NF_RESUMO_CFOP
+          DataSetName = 'frxDBDatasetREL_NF_RESUMO_CFOP'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetREL_NF_RESUMO_PGTO."NFCE_VALOR_RECEBIDO">,Mast' +
+              'erData3)]')
+          ParentFont = False
+        end
+        object Memo43: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.779530000000000000
+          Top = 3.779530000000020000
+          Width = 147.401626060000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstREL_NOTA_FISCAL
+          DataSetName = 'frxDBDatasetREL_NOTA_FISCAL'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total:')
+          ParentFont = False
+        end
+      end
+    end
+  end
+  object dsLISTA_NF_IMPORTAR: TDataSource
+    DataSet = fdqryLISTA_NF_IMPORTAR
+    Left = 1128
+    Top = 504
+  end
+  object fdqryLISTA_NF_IMPORTAR: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsNotaFiscalEmitida
+    SQL.Strings = (
+      'select '
+      '    tb_nota_fiscal.nf_selecionado, '
+      '    tb_nota_fiscal.nf_empresa,'
+      '    tb_nota_fiscal.nf_id,'
+      '    tb_nota_fiscal.nf_finalidade,'
+      '    tb_nota_fiscal.nf_entrada_saida,'
+      '    tb_nota_fiscal.nf_modelo,'
+      '    tb_nota_fiscal.nf_serie,'
+      '    tb_nota_fiscal.nf_subserie,'
+      '    tb_nota_fiscal.nf_numero,'
+      '    tb_nota_fiscal.nf_dt_emissao,'
+      '    tb_nota_fiscal.nf_dt_lancamento,'
+      '    tb_nota_fiscal.nf_natureza_operacao,'
+      '    tb_nota_fiscal.nf_pedido_venda,'
+      '    tb_nota_fiscal.nf_pre_venda,'
+      '    tb_nota_fiscal.nf_data_saida,'
+      '    tb_nota_fiscal.nf_hora_saida,'
+      '    tb_nota_fiscal.nf_cliente,'
+      '    tb_nota_fiscal.nf_fornecedor,'
+      '    tb_nota_fiscal.nf_volume,'
+      '    tb_nota_fiscal.nf_especie,'
+      '    tb_nota_fiscal.nf_marca,'
+      '    tb_nota_fiscal.nf_numeracao,'
+      '    tb_nota_fiscal.nf_peso_liquido,'
+      '    tb_nota_fiscal.nf_peso_bruto,'
+      '    tb_nota_fiscal.nf_transportador,'
+      '    tb_nota_fiscal.nf_placa,'
+      '    tb_nota_fiscal.nf_tipo_frete,'
+      '    tb_nota_fiscal.nf_forma_pagto,'
+      '    tb_nota_fiscal.nf_dados_adicionais,'
+      '    tb_nota_fiscal.nf_valor_bc_icms_frete,'
+      '    tb_nota_fiscal.nf_valor_icms_frete,'
+      '    tb_nota_fiscal.nf_valor_produtos,'
+      '    tb_nota_fiscal.nf_valor_bc_icms,'
+      '    tb_nota_fiscal.nf_valor_icms,'
+      '    tb_nota_fiscal.nf_valor_bc_st,'
+      '    tb_nota_fiscal.nf_valor_st,'
+      '    tb_nota_fiscal.nf_valor_bc_ipi,'
+      '    tb_nota_fiscal.nf_valor_ipi,'
+      '    tb_nota_fiscal.nf_valor_despesas,'
+      '    tb_nota_fiscal.nf_valor_desconto,'
+      '    tb_nota_fiscal.nf_valor_frete,'
+      '    tb_nota_fiscal.nf_valor_seguro,'
+      '    tb_nota_fiscal.nf_valor_total,'
+      '    tb_nota_fiscal.nf_aliq_cred_icms,'
+      '    tb_nota_fiscal.nf_valor_cred_icms,'
+      '    tb_nota_fiscal_nfe.nfe_chave_acesso,'
+      '    tb_nota_fiscal_nfe.nfe_cod_retorno,'
+      '    tb_nota_fiscal_nfe.nfe_caminho_pdf,'
+      '    tb_nota_fiscal_nfe.nfe_caminho_xml,'
+      '    tb_nota_fiscal_nfe.nfe_xml,'
+      '    tb_nota_fiscal_nfe.nfe_msg_retorno,'
+      
+        '    coalesce(tb_cliente.cli_id, tb_fornecedor.for_id) as nf_cod_' +
+        'dest,'
+      
+        '    case when coalesce(tb_nota_fiscal.nf_cliente_avulso, '#39'N'#39') <>' +
+        ' '#39'S'#39' then coalesce('#39'CLI: '#39'||tb_cliente.cli_rsocial_nome, '#39'FOR: '#39 +
+        '||tb_fornecedor.for_rsocial_nome)'
+      
+        '                                                                ' +
+        '     else '#39'CLI: '#39' || tb_nota_fiscal.nf_avulso_razao'
+      '    end as nf_destinatario,'
+      
+        '    case tb_natureza_operacao.nop_destinatario_remetente when '#39'C' +
+        #39' then tb_estado_cli.est_sigla'
+      
+        '                                                         when '#39'F' +
+        #39' then tb_estado_for.est_sigla'
+      
+        '                                                         end as ' +
+        'nf_uf_estado_destinatario,'
+      '    tb_fornecedor.for_rsocial_nome,'
+      '    tb_cliente.cli_rsocial_nome,'
+      
+        '    case tb_natureza_operacao.nop_destinatario_remetente when '#39'C' +
+        #39' then tb_cliente.cli_email'
+      
+        '                                                         when '#39'F' +
+        #39' then tb_fornecedor.for_email'
+      
+        '                                                         end as ' +
+        'nf_email_dest,'
+      '    tb_nota_fiscal.nf_status,'
+      '    tb_natureza_operacao.nop_descricao_nf,'
+      '    tb_natureza_operacao.nop_cfop,'
+      '    tb_nota_fiscal.nf_carga,'
+      '    tb_natureza_operacao.nop_gera_financeiro'
+      'from tb_nota_fiscal'
+      
+        '   left outer join tb_cliente on (tb_nota_fiscal.nf_empresa = tb' +
+        '_cliente.cli_empresa) and (tb_nota_fiscal.nf_cliente = tb_client' +
+        'e.cli_id)'
+      
+        '   left outer join tb_fornecedor on (tb_nota_fiscal.nf_empresa =' +
+        ' tb_fornecedor.for_empresa) and (tb_nota_fiscal.nf_fornecedor = ' +
+        'tb_fornecedor.for_id)'
+      
+        '   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_em' +
+        'presa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf' +
+        '_natureza_operacao = tb_natureza_operacao.nop_id)'
+      
+        '   left outer join tb_nota_fiscal_nfe on (tb_nota_fiscal.nf_empr' +
+        'esa = tb_nota_fiscal_nfe.nfe_empresa) and (tb_nota_fiscal.nf_id ' +
+        '= tb_nota_fiscal_nfe.nfe_notafiscal)   '
+      
+        '   left outer join tb_cidade tb_cidade_for on (tb_cliente.cli_ci' +
+        'dade = tb_cidade_for.cid_id)'
+      
+        '   left outer join tb_estado tb_estado_for on (tb_cidade_for.cid' +
+        '_estado = tb_estado_for.est_id)'
+      
+        '   left outer join tb_cidade tb_cidade_cli on (tb_cliente.cli_ci' +
+        'dade = tb_cidade_cli.cid_id)'
+      
+        '   left outer join tb_estado tb_estado_cli on (tb_cidade_cli.cid' +
+        '_estado = tb_estado_cli.est_id)'
+      'where '
+      '   ('
+      '      (tb_nota_fiscal.nf_empresa = :nf_empresa)'
+      '   '
+      '   and'
+      '      ('
+      '        (tb_natureza_operacao.nop_emitir_receber <> '#39'R'#39')'
+      '        or'
+      '        (tb_natureza_operacao.nop_emitir_receber is null)'
+      '      )'
+      '   and '
+      '      (tb_nota_fiscal.nf_dt_emissao = :nf_dt_emissao)'
+      '   )'
+      'order by tb_nota_fiscal.nf_id desc')
+    Left = 1128
+    Top = 452
+    ParamData = <
+      item
+        Name = 'NF_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'NF_DT_EMISSAO'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryLISTA_NF_IMPORTARNF_EMPRESA: TIntegerField
+      FieldName = 'NF_EMPRESA'
+      Origin = 'NF_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryLISTA_NF_IMPORTARNF_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo '
+      FieldName = 'NF_ID'
+      Origin = 'NF_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryLISTA_NF_IMPORTARNF_ENTRADA_SAIDA: TStringField
+      DisplayLabel = 'Tipo'
+      FieldName = 'NF_ENTRADA_SAIDA'
+      Origin = 'NF_ENTRADA_SAIDA'
+      Size = 1
+    end
+    object fdqryLISTA_NF_IMPORTARNF_MODELO: TStringField
+      DisplayLabel = 'Modelo'
+      FieldName = 'NF_MODELO'
+      Origin = 'NF_MODELO'
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_SUBSERIE: TStringField
+      DisplayLabel = 'Sub S'#233'rie'
+      FieldName = 'NF_SUBSERIE'
+      Origin = 'NF_SUBSERIE'
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_NUMERO: TIntegerField
+      DisplayLabel = 'N'#250'mero'
+      FieldName = 'NF_NUMERO'
+      Origin = 'NF_NUMERO'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_DT_EMISSAO: TDateField
+      DisplayLabel = 'Emiss'#227'o'
+      FieldName = 'NF_DT_EMISSAO'
+      Origin = 'NF_DT_EMISSAO'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_DT_LANCAMENTO: TSQLTimeStampField
+      FieldName = 'NF_DT_LANCAMENTO'
+      Origin = 'NF_DT_LANCAMENTO'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_NATUREZA_OPERACAO: TIntegerField
+      DisplayLabel = 'C'#243'd.Nat.Op'
+      FieldName = 'NF_NATUREZA_OPERACAO'
+      Origin = 'NF_NATUREZA_OPERACAO'
+    end
+    object fdqryLISTA_NF_IMPORTARNOP_DESCRICAO_NF: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Natureza Opera'#231#227'o'
+      FieldName = 'NOP_DESCRICAO_NF'
+      Origin = 'NOP_DESCRICAO_NF'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryLISTA_NF_IMPORTARNOP_CFOP: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'CFOP'
+      FieldName = 'NOP_CFOP'
+      Origin = 'NOP_CFOP'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 4
+    end
+    object fdqryLISTA_NF_IMPORTARNF_PEDIDO_VENDA: TIntegerField
+      DisplayLabel = 'Pedido Venda'
+      FieldName = 'NF_PEDIDO_VENDA'
+      Origin = 'NF_PEDIDO_VENDA'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_DATA_SAIDA: TDateField
+      FieldName = 'NF_DATA_SAIDA'
+      Origin = 'NF_DATA_SAIDA'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_HORA_SAIDA: TTimeField
+      FieldName = 'NF_HORA_SAIDA'
+      Origin = 'NF_HORA_SAIDA'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_CLIENTE: TIntegerField
+      FieldName = 'NF_CLIENTE'
+      Origin = 'NF_CLIENTE'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_FORNECEDOR: TIntegerField
+      FieldName = 'NF_FORNECEDOR'
+      Origin = 'NF_FORNECEDOR'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VOLUME: TIntegerField
+      FieldName = 'NF_VOLUME'
+      Origin = 'NF_VOLUME'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_ESPECIE: TStringField
+      FieldName = 'NF_ESPECIE'
+      Origin = 'NF_ESPECIE'
+      Size = 60
+    end
+    object fdqryLISTA_NF_IMPORTARNF_MARCA: TStringField
+      FieldName = 'NF_MARCA'
+      Origin = 'NF_MARCA'
+      Size = 60
+    end
+    object fdqryLISTA_NF_IMPORTARNF_NUMERACAO: TStringField
+      FieldName = 'NF_NUMERACAO'
+      Origin = 'NF_NUMERACAO'
+      Size = 60
+    end
+    object fdqryLISTA_NF_IMPORTARNF_PESO_LIQUIDO: TBCDField
+      FieldName = 'NF_PESO_LIQUIDO'
+      Origin = 'NF_PESO_LIQUIDO'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryLISTA_NF_IMPORTARNF_PESO_BRUTO: TBCDField
+      FieldName = 'NF_PESO_BRUTO'
+      Origin = 'NF_PESO_BRUTO'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryLISTA_NF_IMPORTARNF_TRANSPORTADOR: TIntegerField
+      FieldName = 'NF_TRANSPORTADOR'
+      Origin = 'NF_TRANSPORTADOR'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_PLACA: TStringField
+      FieldName = 'NF_PLACA'
+      Origin = 'NF_PLACA'
+      Size = 8
+    end
+    object fdqryLISTA_NF_IMPORTARNF_TIPO_FRETE: TIntegerField
+      FieldName = 'NF_TIPO_FRETE'
+      Origin = 'NF_TIPO_FRETE'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_FORMA_PAGTO: TIntegerField
+      FieldName = 'NF_FORMA_PAGTO'
+      Origin = 'NF_FORMA_PAGTO'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_DADOS_ADICIONAIS: TBlobField
+      FieldName = 'NF_DADOS_ADICIONAIS'
+      Origin = 'NF_DADOS_ADICIONAIS'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_BC_ICMS_FRETE: TBCDField
+      FieldName = 'NF_VALOR_BC_ICMS_FRETE'
+      Origin = 'NF_VALOR_BC_ICMS_FRETE'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_ICMS_FRETE: TBCDField
+      FieldName = 'NF_VALOR_ICMS_FRETE'
+      Origin = 'NF_VALOR_ICMS_FRETE'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_PRODUTOS: TBCDField
+      DisplayLabel = 'Valor Mercadorias'
+      FieldName = 'NF_VALOR_PRODUTOS'
+      Origin = 'NF_VALOR_PRODUTOS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_BC_ICMS: TBCDField
+      FieldName = 'NF_VALOR_BC_ICMS'
+      Origin = 'NF_VALOR_BC_ICMS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_ICMS: TBCDField
+      FieldName = 'NF_VALOR_ICMS'
+      Origin = 'NF_VALOR_ICMS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_BC_ST: TBCDField
+      FieldName = 'NF_VALOR_BC_ST'
+      Origin = 'NF_VALOR_BC_ST'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_ST: TBCDField
+      FieldName = 'NF_VALOR_ST'
+      Origin = 'NF_VALOR_ST'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_BC_IPI: TBCDField
+      FieldName = 'NF_VALOR_BC_IPI'
+      Origin = 'NF_VALOR_BC_IPI'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_IPI: TBCDField
+      FieldName = 'NF_VALOR_IPI'
+      Origin = 'NF_VALOR_IPI'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_DESPESAS: TBCDField
+      FieldName = 'NF_VALOR_DESPESAS'
+      Origin = 'NF_VALOR_DESPESAS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_DESCONTO: TBCDField
+      FieldName = 'NF_VALOR_DESCONTO'
+      Origin = 'NF_VALOR_DESCONTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_FRETE: TBCDField
+      FieldName = 'NF_VALOR_FRETE'
+      Origin = 'NF_VALOR_FRETE'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_SEGURO: TBCDField
+      FieldName = 'NF_VALOR_SEGURO'
+      Origin = 'NF_VALOR_SEGURO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_TOTAL: TBCDField
+      DisplayLabel = 'Valor Total'
+      FieldName = 'NF_VALOR_TOTAL'
+      Origin = 'NF_VALOR_TOTAL'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_DESTINATARIO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Destinat'#225'rio'
+      FieldName = 'NF_DESTINATARIO'
+      Origin = 'NF_DESTINATARIO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryLISTA_NF_IMPORTARNF_COD_DEST: TIntegerField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'C'#243'd. Destinat'#225'rio'
+      FieldName = 'NF_COD_DEST'
+      Origin = 'NF_COD_DEST'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_NF_IMPORTARFOR_RSOCIAL_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'FOR_RSOCIAL_NOME'
+      Origin = 'FOR_RSOCIAL_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryLISTA_NF_IMPORTARCLI_RSOCIAL_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryLISTA_NF_IMPORTARNF_UF_ESTADO_DESTINATARIO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'UF'
+      FieldName = 'NF_UF_ESTADO_DESTINATARIO'
+      Origin = 'NF_UF_ESTADO_DESTINATARIO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_SERIE: TIntegerField
+      DisplayLabel = 'S'#233'rie'
+      FieldName = 'NF_SERIE'
+      Origin = 'NF_SERIE'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_STATUS: TStringField
+      DisplayLabel = 'Status'
+      FieldName = 'NF_STATUS'
+      Origin = 'NF_STATUS'
+      Size = 1
+    end
+    object fdqryLISTA_NF_IMPORTARNFE_CAMINHO_PDF: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NFE_CAMINHO_PDF'
+      Origin = 'NFE_CAMINHO_PDF'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 200
+    end
+    object fdqryLISTA_NF_IMPORTARNFE_CAMINHO_XML: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Caminho XML'
+      FieldName = 'NFE_CAMINHO_XML'
+      Origin = 'NFE_CAMINHO_XML'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 200
+    end
+    object fdqryLISTA_NF_IMPORTARNF_SELECIONADO: TStringField
+      DisplayLabel = 'Sel.'
+      FieldName = 'NF_SELECIONADO'
+      Origin = 'NF_SELECIONADO'
+      Size = 1
+    end
+    object fdqryLISTA_NF_IMPORTARNF_EMAIL_DEST: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'e-Mail Destinat'#225'rio'
+      FieldName = 'NF_EMAIL_DEST'
+      Origin = 'NF_EMAIL_DEST'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 50
+    end
+    object fdqryLISTA_NF_IMPORTARNOP_GERA_FINANCEIRO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NOP_GERA_FINANCEIRO'
+      Origin = 'NOP_GERA_FINANCEIRO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 1
+    end
+    object fdqryLISTA_NF_IMPORTARNF_FINALIDADE: TIntegerField
+      FieldName = 'NF_FINALIDADE'
+      Origin = 'NF_FINALIDADE'
+    end
+    object fdqryLISTA_NF_IMPORTARNF_CARGA: TIntegerField
+      DisplayLabel = 'Carga'
+      FieldName = 'NF_CARGA'
+      Origin = 'NF_CARGA'
+    end
+    object fdqryLISTA_NF_IMPORTARNFE_XML: TBlobField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'XML'
+      FieldName = 'NFE_XML'
+      Origin = 'NFE_XML'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_NF_IMPORTARNF_ALIQ_CRED_ICMS: TBCDField
+      DisplayLabel = 'Aliq. Cr'#233'd. ICMS'
+      FieldName = 'NF_ALIQ_CRED_ICMS'
+      Origin = 'NF_ALIQ_CRED_ICMS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNF_VALOR_CRED_ICMS: TBCDField
+      DisplayLabel = 'Valor Cr'#233'd. ICMS'
+      FieldName = 'NF_VALOR_CRED_ICMS'
+      Origin = 'NF_VALOR_CRED_ICMS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NF_IMPORTARNFE_COD_RETORNO: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'NFE_COD_RETORNO'
+      Origin = 'NFE_COD_RETORNO'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_NF_IMPORTARNF_PRE_VENDA: TIntegerField
+      DisplayLabel = 'Pr'#233'-Venda'
+      FieldName = 'NF_PRE_VENDA'
+      Origin = 'NF_PRE_VENDA'
+    end
+    object fdqryLISTA_NF_IMPORTARNFE_MSG_RETORNO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Retorno'
+      FieldName = 'NFE_MSG_RETORNO'
+      Origin = 'NFE_MSG_RETORNO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 200
+    end
+    object fdqryLISTA_NF_IMPORTARNFE_CHAVE_ACESSO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'NFE_CHAVE_ACESSO'
+      Origin = 'NFE_CHAVE_ACESSO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 44
+    end
+  end
+  object fdqryTB_NOTA_FISCAL_CONFIG: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsNotaFiscalEmitida
+    SQL.Strings = (
+      'select *'
+      'from tb_nota_fiscal_config'
+      'where (tb_nota_fiscal_config.nfc_empresa = :nfc_empresa)')
+    Left = 1128
+    Top = 568
+    ParamData = <
+      item
+        Name = 'NFC_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object fdqryTB_NOTA_FISCAL_CONFIGNFC_EMPRESA: TIntegerField
+      FieldName = 'NFC_EMPRESA'
+      Origin = 'NFC_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_NOTA_FISCAL_CONFIGNFC_OBRIGAR_CUSTOS: TStringField
+      DisplayLabel = 'Obrigar Custos'
+      FieldName = 'NFC_OBRIGAR_CUSTOS'
+      Origin = 'NFC_OBRIGAR_CUSTOS'
+      Size = 1
+    end
+    object fdqryTB_NOTA_FISCAL_CONFIGNFC_CONVERSAO_UNIDADE: TStringField
+      FieldName = 'NFC_CONVERSAO_UNIDADE'
+      Origin = 'NFC_CONVERSAO_UNIDADE'
+      Size = 1
+    end
+    object fdqryTB_NOTA_FISCAL_CONFIGNFC_CNPJ_DIFERENTE: TStringField
+      FieldName = 'NFC_CNPJ_DIFERENTE'
+      Origin = 'NFC_CNPJ_DIFERENTE'
+      Size = 1
+    end
+    object fdqryTB_NOTA_FISCAL_CONFIGNFC_ALTERAR_LIGACAO: TStringField
+      FieldName = 'NFC_ALTERAR_LIGACAO'
+      Origin = 'NFC_ALTERAR_LIGACAO'
+      Size = 1
+    end
+    object fdqryTB_NOTA_FISCAL_CONFIGNFC_PRODUTO_COM_IMPOSTO: TStringField
+      FieldName = 'NFC_PRODUTO_COM_IMPOSTO'
+      Origin = 'NFC_PRODUTO_COM_IMPOSTO'
+      Size = 1
+    end
+    object fdqryTB_NOTA_FISCAL_CONFIGNFC_PRODUTO_JOGAR_REFERENCIA: TStringField
+      FieldName = 'NFC_PRODUTO_JOGAR_REFERENCIA'
+      Origin = 'NFC_PRODUTO_JOGAR_REFERENCIA'
+      Size = 1
     end
   end
 end

@@ -36,7 +36,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
-  dxDateRanges, dxScrollbarAnnotations, cxButtons;
+  dxDateRanges, dxScrollbarAnnotations, cxButtons, cxMemo;
 
 type
   TFrmManBorderoRecebimento = class(TFrmManPadrao)
@@ -56,13 +56,11 @@ type
     grpTotalizadores: TGroupBox;
     Label2: TLabel;
     Label4: TLabel;
-    Label5: TLabel;
     Label9: TLabel;
     Label10: TLabel;
     Label11: TLabel;
     dbedtFC_VALOR_CREDITO: TcxDBCurrencyEdit;
     dbedtFC_VALOR_MORA_JUROS: TcxDBCurrencyEdit;
-    dbedtFC_VALOR_CHEQUE: TcxDBCurrencyEdit;
     dbedtFC_TOTAL_RECEBER: TcxDBCurrencyEdit;
     dbedtFC_TOTAL_DIFERENCA: TcxDBCurrencyEdit;
     dbedtFC_TOTAL_RECEBIDO: TcxDBCurrencyEdit;
@@ -123,8 +121,6 @@ type
     cxgrdMovBancariaLevel1: TcxGridLevel;
     cxgrdbclmnCadastroDBTableView1CBCM_VALOR: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CBCM_STATUS: TcxGridDBColumn;
-    lbl1: TLabel;
-    dbedtFC_VALOR_MOV_BANCARIA: TcxDBCurrencyEdit;
     lbl12: TLabel;
     lbl17: TLabel;
     dbedtBDR_CAIXA: TJvDBComboEdit;
@@ -205,6 +201,10 @@ type
     cxgrdbclmnREC_ID_ORIGEM: TcxGridDBColumn;
     cxgrdbclmnRecebimentosDBTableView1REC_VENDEDOR: TcxGridDBColumn;
     cxgrdbclmnRecebimentosDBTableView1VDR_FANTASIA_APELIDO: TcxGridDBColumn;
+    grpObsercacao: TGroupBox;
+    Label20: TLabel;
+    JvDBCalcEdit2: TJvDBCalcEdit;
+    cxdbmBDR_OBSERVACAO: TcxDBMemo;
     procedure FormShow(Sender: TObject);
     procedure btnSelecionarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -350,7 +350,9 @@ begin
   CarregarDadosContaTransferencia;
   CarregarDadosContaCartao;
 
-  tsPlanoContas.TabVisible := (DMBorderoRecebimento.fdqryBORDERO_RECEBIMENTO_CONFIGBRC_LOCAL_PLANO_CONTAS.AsString = 'B');
+  tsPlanoContas.TabVisible := False; //(DMBorderoRecebimento.fdqryBORDERO_RECEBIMENTO_CONFIGBRC_LOCAL_PLANO_CONTAS.AsString = 'B');
+  tsChequeRecebido.TabVisible := False;
+  tsTransfBancaria.TabVisible := False;
 
   if (pSituacao = 'SHOW') then
   begin

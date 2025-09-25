@@ -24,7 +24,11 @@ uses
   dxSkinOffice2010Blue, dxSkinOffice2010Silver, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
   dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine,
-  dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue;
+  dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
 
 type
   TFrmManNotaFiscalRecebidaItem = class(TFrmManPadrao)
@@ -573,7 +577,7 @@ begin
          // ICMS
       DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ORIGEM.AsString := vProduto.PrdProdTributo.PrdtIcmsOrigem;
       // Se CRT 1 - SIMPLES NACIONAL
-      if (TGlobal.GetInstance.EmpCrt = 1) then
+      if ((TGlobal.GetInstance.EmpCrt = 1) or (TGlobal.GetInstance.EmpCrt = 4)) then
       begin
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsString := vProduto.PrdProdTributo.PrdtIcmsCsosn;
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CRED_ALIQ.AsCurrency := vProduto.PrdProdTributo.PrdtIcmsAliqCred;
@@ -989,30 +993,35 @@ begin
     Result := False;
     Exit;
   end;
-  if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsFloat <= 0) then
+
+  if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '57') then
   begin
-    mensagem := 'QUANTIDADE não pode ser menor ou igual a zero - VERIFIQUE';
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    dbedtNFI_QUANTIDADE.SetFocus;
-    Result := False;
-    Exit;
+    if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_QUANTIDADE.AsFloat <= 0) then
+    begin
+      mensagem := 'QUANTIDADE não pode ser menor ou igual a zero - VERIFIQUE';
+      pgcManutencao.ActivePage := tsDadosPrincipais;
+      dbedtNFI_QUANTIDADE.SetFocus;
+      Result := False;
+      Exit;
+    end;
+    if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat <= 0) then
+    begin
+      mensagem := 'VALOR UNITÁRIO não pode pode ser menor ou igual a zero - VERIFIQUE';
+      pgcManutencao.ActivePage := tsDadosPrincipais;
+      dbedtNFI_VALOR_UNITARIO.SetFocus;
+      Result := False;
+      Exit;
+    end;
+
+    if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsFloat <= 0) then
+    begin
+      mensagem := 'VALOR TOTAL não pode ser menor ou igual a zero - VERIFIQUE';
+      pgcManutencao.ActivePage := tsDadosPrincipais;
+      Result := False;
+      Exit;
+    end;
   end;
-  if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat <= 0) then
-  begin
-    mensagem := 'VALOR UNITÁRIO não pode pode ser menor ou igual a zero - VERIFIQUE';
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    dbedtNFI_VALOR_UNITARIO.SetFocus;
-    Result := False;
-    Exit;
-  end;
-  if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsFloat <= 0) then
-  begin
-    mensagem := 'VALOR TOTAL não pode ser menor ou igual a zero - VERIFIQUE';
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    Result := False;
-    Exit;
-  end;
- 
+
   Result := True;
 end;
 

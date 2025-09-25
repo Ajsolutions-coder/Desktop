@@ -500,6 +500,9 @@ type
     fdqrySEL_RECEBIMENTOSREC_REPRESENTADA: TIntegerField;
     fdqrySEL_RECEBIMENTOSREC_VENDEDOR_1: TIntegerField;
     fdqrySEL_RECEBIMENTOSREP_RSOCIAL_NOME: TStringField;
+    fdqryTB_BORDERO_RECBDR_FECHAMENTO: TIntegerField;
+    fdqryTB_BORDERO_RECBDR_ECF_FECHAMENTO: TIntegerField;
+    fdqryTB_BORDERO_RECBDR_OBSERVACAO: TStringField;
     procedure fdqryTB_BORDERO_RECCalcFields(DataSet: TDataSet);
     procedure fdqryLISTA_BORDERO_REC_ITEMCalcFields(DataSet: TDataSet);
     procedure printNewPage(Sender: TObject; Pagina: Integer);

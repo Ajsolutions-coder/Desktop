@@ -1,17 +1,19 @@
 inherited FrmCadBoletoConf: TFrmCadBoletoConf
   Caption = 'Boletos Banc'#225'rios'
-  ClientHeight = 599
-  ClientWidth = 1024
+  ClientHeight = 598
+  ClientWidth = 1020
   ExplicitWidth = 1036
+  ExplicitHeight = 637
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1024
-    Height = 558
-    ExplicitWidth = 1024
-    ExplicitHeight = 558
+    Width = 1020
+    Height = 557
+    ExplicitWidth = 1020
+    ExplicitHeight = 557
     inherited pnlControles: TPanel
-      Top = 493
-      Width = 1014
+      Top = 492
+      Width = 1010
+      ExplicitTop = 493
       ExplicitWidth = 1014
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -45,28 +47,41 @@ inherited FrmCadBoletoConf: TFrmCadBoletoConf
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1014
+      Width = 1010
       Visible = False
-      ExplicitWidth = 1014
+      ExplicitWidth = 1010
+      inherited cbbFiltro: TcxComboBox
+        ExplicitWidth = 208
+        Width = 208
+      end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 770
         Width = 770
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
+      inherited edtPesquisaRapida: TcxTextEdit
+        ExplicitWidth = 357
+        Width = 357
+      end
+      inherited btnConfigura: TcxButton
+        Left = 967
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 932
+      end
       inherited btnFiltrar: TcxButton
-        Left = 850
+        Left = 927
         LookAndFeel.SkinName = ''
         WordWrap = True
         ExplicitLeft = 106
       end
-      inherited btnConfigura: TcxButton
-        Left = 932
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1014
-      Height = 388
+      Width = 1010
+      Height = 414
       ExplicitWidth = 1014
+      ExplicitHeight = 388
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMBoleto.dsLISTA_BOLETO_CONF
         object cxgrdCadastroDBTableView1BOLC_PADRAO: TcxGridDBColumn
@@ -115,22 +130,24 @@ inherited FrmCadBoletoConf: TFrmCadBoletoConf
       end
     end
     inherited pnlButoon: TPanel
-      Top = 466
-      Width = 1014
+      Top = 465
+      Width = 1010
+      ExplicitTop = 466
       ExplicitWidth = 1014
       inherited acttb1: TActionToolBar
         Width = 1012
         ExplicitWidth = 1012
       end
     end
-    inherited pgbStatus: TcxProgressBar
+    object pgbStatus: TcxProgressBar
+      Left = 0
       Top = 445
-      ExplicitWidth = 1141
+      TabOrder = 4
       Width = 1014
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1024
+    Width = 1020
     Caption = 'Configura'#231#245'es de Boletos Banc'#225'rios'
     ExplicitWidth = 1024
   end

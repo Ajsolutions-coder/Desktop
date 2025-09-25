@@ -1,19 +1,19 @@
 inherited FrmCadProduto: TFrmCadProduto
   Caption = 'Produtos'
-  ClientHeight = 560
-  ClientWidth = 1080
+  ClientHeight = 559
+  ClientWidth = 1076
   OnDestroy = FormDestroy
   ExplicitWidth = 1092
   ExplicitHeight = 598
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1080
-    Height = 519
+    Width = 1076
+    Height = 518
     ExplicitWidth = 1076
     ExplicitHeight = 518
     inherited pnlControles: TPanel
-      Top = 454
-      Width = 1070
+      Top = 453
+      Width = 1066
       ExplicitTop = 453
       ExplicitWidth = 1066
       inherited btnIncluir: TcxButton
@@ -72,11 +72,11 @@ inherited FrmCadProduto: TFrmCadProduto
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1070
+      Width = 1066
       ExplicitWidth = 1066
       DesignSize = (
-        1070
-        52)
+        1066
+        46)
       inherited cbbFiltro: TcxComboBox
         Top = 69
         Properties.Items.Strings = (
@@ -87,18 +87,13 @@ inherited FrmCadProduto: TFrmCadProduto
         Text = 'DESCRI'#199#195'O'
         ExplicitTop = 69
         ExplicitWidth = 123
-        Width = 127
+        Width = 123
       end
       inherited edtFiltro: TcxTextEdit
         Top = 22
         ExplicitTop = 22
         ExplicitWidth = 591
         Width = 591
-      end
-      inherited edtPesquisaRapida: TcxTextEdit
-        Properties.OnChange = nil
-        TabOrder = 6
-        Width = 373
       end
       object chkMostrarInativos: TcxCheckBox [6]
         Left = 607
@@ -141,28 +136,34 @@ inherited FrmCadProduto: TFrmCadProduto
         StyleFocused.Color = clBtnFace
         StyleFocused.TextStyle = []
         StyleHot.TextStyle = []
-        TabOrder = 5
+        TabOrder = 7
         Visible = False
       end
-      inherited btnFiltrar: TcxButton
-        Left = 906
-        LookAndFeel.SkinName = ''
-        OnClick = btnFiltrarClick
-        ExplicitLeft = 902
+      inherited edtPesquisaRapida: TcxTextEdit
+        Properties.OnChange = nil
+        TabOrder = 6
+        ExplicitWidth = 369
+        Width = 369
       end
       inherited btnConfigura: TcxButton
-        Left = 988
+        Left = 1023
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 984
+        ExplicitLeft = 1023
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 983
+        LookAndFeel.SkinName = ''
+        OnClick = btnFiltrarClick
+        ExplicitLeft = 983
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Top = 108
-      Width = 1070
-      Height = 295
-      ExplicitTop = 108
+      Top = 102
+      Width = 1066
+      Height = 324
+      ExplicitTop = 102
       ExplicitWidth = 1066
-      ExplicitHeight = 294
+      ExplicitHeight = 324
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         FindPanel.DisplayMode = fpdmManual
         FindPanel.ShowClearButton = False
@@ -655,15 +656,14 @@ inherited FrmCadProduto: TFrmCadProduto
     end
     object pnlTabela: TPanel [3]
       Left = 5
-      Top = 57
-      Width = 1070
+      Top = 51
+      Width = 1066
       Height = 51
       Align = alTop
       BevelInner = bvRaised
       BevelOuter = bvLowered
       TabOrder = 3
       Visible = False
-      ExplicitWidth = 1066
       object lblTabela: TLabel
         Left = 15
         Top = 6
@@ -815,27 +815,20 @@ inherited FrmCadProduto: TFrmCadProduto
       end
     end
     inherited pnlButoon: TPanel
-      Top = 403
-      Width = 1070
-      TabOrder = 5
-      ExplicitTop = 402
+      Top = 426
+      Width = 1066
+      TabOrder = 4
+      ExplicitTop = 426
       ExplicitWidth = 1066
       inherited acttb1: TActionToolBar
-        Width = 1068
+        Width = 1064
         ActionManager = actmgrLegenda
         ExplicitWidth = 1064
       end
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 430
-      ExplicitTop = 429
-      ExplicitWidth = 1066
-      ExplicitHeight = 24
-      Width = 1070
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 1080
+    Width = 1076
     Caption = 'Cadastro de Produtos'
     ExplicitWidth = 1076
   end
@@ -851,10 +844,6 @@ inherited FrmCadProduto: TFrmCadProduto
       Font.Name = 'Tahoma'
       Font.Style = []
     end
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    Left = 896
-    Top = 240
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 752
@@ -914,6 +903,10 @@ inherited FrmCadProduto: TFrmCadProduto
   end
   inherited fdqryTB_FILTROS: TFDQuery
     Left = 624
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 896
+    Top = 240
   end
   object actmgrLegenda: TActionManager
     ActionBars = <

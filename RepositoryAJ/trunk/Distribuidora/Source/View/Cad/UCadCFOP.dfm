@@ -3,14 +3,13 @@ inherited FrmCadCFOP: TFrmCadCFOP
   ClientWidth = 994
   OnClose = FormClose
   ExplicitWidth = 1006
-  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 994
-    ExplicitWidth = 990
+    ExplicitWidth = 994
     inherited pnlControles: TPanel
       Width = 984
-      ExplicitWidth = 980
+      ExplicitWidth = 984
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -55,7 +54,6 @@ inherited FrmCadCFOP: TFrmCadCFOP
           'DESCRI'#199#195'O'
           'C'#211'DIGO')
         Text = 'DESCRI'#199#195'O'
-        ExplicitWidth = 216
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 964
@@ -63,23 +61,22 @@ inherited FrmCadCFOP: TFrmCadCFOP
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 820
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 816
       end
       inherited btnConfigura: TcxButton
-        Left = 902
+        Left = 941
         LookAndFeel.SkinName = ''
         ExplicitLeft = 898
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 901
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 816
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 984
-      Height = 384
       ExplicitWidth = 984
+      ExplicitHeight = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMCFOP.dsLISTA_CFOP
         DataController.Summary.FooterSummaryItems = <
@@ -125,15 +122,16 @@ inherited FrmCadCFOP: TFrmCadCFOP
     end
     inherited pnlButoon: TPanel
       Width = 984
-      ExplicitWidth = 980
+      ExplicitWidth = 984
       inherited acttb1: TActionToolBar
         Width = 982
         ExplicitWidth = 978
       end
     end
-    inherited pgbStatus: TcxProgressBar
+    object pgbStatus: TcxProgressBar
+      Left = 0
       Top = 441
-      ExplicitWidth = 984
+      TabOrder = 4
       Width = 984
     end
   end

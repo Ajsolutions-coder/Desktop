@@ -82,8 +82,8 @@
         <DCC_RemoteDebug>true</DCC_RemoteDebug>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
-        <VerInfo_Keys>CompanyName=;FileVersion=1.0.0.1;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.0;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
-        <VerInfo_Build>1</VerInfo_Build>
+        <VerInfo_Keys>CompanyName=;FileVersion=1.0.0.6;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.0;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
+        <VerInfo_Build>6</VerInfo_Build>
         <Icon_MainIcon>SoftAJ_Icon.ico</Icon_MainIcon>
         <DCC_Description>Parma Gestor</DCC_Description>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
@@ -108,232 +108,232 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="..\..\Global\Source\Model\UDMCidade.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMCidade.pas">
             <Form>DMCidade</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMEmpresa.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMEmpresa.pas">
             <Form>DMEmpresa</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMFormulario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMFormulario.pas">
             <Form>DMFormulario</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMGondola.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMGondola.pas">
             <Form>DMGondola</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMGrafico.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMGrafico.pas">
             <Form>DMGrafico</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMInventario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMInventario.pas">
             <Form>DMInventario</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMLicencas.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMLicencas.pas">
             <Form>DMLicencas</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMNcm.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMNcm.pas">
             <Form>DMNCM</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMNCMGrupo.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMNCMGrupo.pas">
             <Form>DMNCMGrupo</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMNCMTributoMsg.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMNCMTributoMsg.pas">
             <Form>DMNCMTributoMsg</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMPais.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMPais.pas">
             <Form>DMPais</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMRegistroUtilizado.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMRegistroUtilizado.pas">
             <Form>DMRegistroUtilizado</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMSintegra.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMSintegra.pas">
             <Form>DMSintegra</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMSpedPisCofins.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMSpedPisCofins.pas">
             <Form>DMSpedPisCofins</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMUsuario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMUsuario.pas">
             <Form>DMUsuario</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMUsuPerfil.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMUsuPerfil.pas">
             <Form>DMUsuarioPerfil</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Controller\GifImage.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassAtivacao.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassCidade.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassEmpresa.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassFormulario.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassGondola.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassGrafico.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassInventario.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassLicencas.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassLogin.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassNCM.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassNCMGrupo.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassNCMTributoMsg.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassPais.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassRegistroUtilizado.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassSintegra.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassSpedFiscal.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassSpedPisCofins.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassUsuario.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassUsuPerfil.pas"/>
-        <DCCReference Include="..\..\Global\Source\View\UCadPadrao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\GifImage.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassAtivacao.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassCidade.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassEmpresa.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassFormulario.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassGondola.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassGrafico.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassInventario.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassLicencas.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassLogin.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassNCM.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassNCMGrupo.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassNCMTributoMsg.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassPais.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassRegistroUtilizado.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassSintegra.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassSpedFiscal.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassSpedPisCofins.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassUsuario.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassUsuPerfil.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\View\UCadPadrao.pas">
             <Form>FrmCadPadrao</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\URelPadrao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\URelPadrao.pas">
             <Form>FrmRelPadrao</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UAvisoCertificado.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UAvisoCertificado.pas">
             <Form>FrmAvisoCertificado</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UCadCidade.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UCadCidade.pas">
             <Form>FrmCadCidade</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UCadEmpresa.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UCadEmpresa.pas">
             <Form>FrmCadEmpresa</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UCadLicencas.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UCadLicencas.pas">
             <Form>FrmCadLicencas</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UCadUsuario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UCadUsuario.pas">
             <Form>FrmCadUsuario</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UCadUsuPerfil.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UCadUsuPerfil.pas">
             <Form>FrmCadUsuPerfil</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UConfEstacao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UConfEstacao.pas">
             <Form>FrmConfEstacao</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\ULogin.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\ULogin.pas">
             <Form>FrmLogin</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManCidade.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManCidade.pas">
             <Form>FrmManCidade</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManConsultaCNPJ.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManConsultaCNPJ.pas">
             <Form>FrmManConsultaCNPJ</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManConsultaCPF.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManConsultaCPF.pas">
             <Form>FrmManConsultaCPF</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManEmpresa.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManEmpresa.pas">
             <Form>FrmManEmpresa</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManGrafico.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManGrafico.pas">
             <Form>frmManGrafico</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManInventario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManInventario.pas">
             <Form>frmManInventario</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManInventarioSelItens.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManInventarioSelItens.pas">
             <Form>frmManInventarioSelItens</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManLicenca.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManLicenca.pas">
             <Form>FrmManLicenca</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManLicencaAlterar.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManLicencaAlterar.pas">
             <Form>FrmManLicencaAlterar</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManRegistroUtilizado.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManRegistroUtilizado.pas">
             <Form>FrmManRegistroUtilizado</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManSolicitaLicenca.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManSolicitaLicenca.pas">
             <Form>FrmManSolicitaLicenca</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManUsuario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManUsuario.pas">
             <Form>FrmManUsuario</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManUsuEscolherForm.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManUsuEscolherForm.pas">
             <Form>FrmManUsuEscolherForm</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManUsuPerfil.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManUsuPerfil.pas">
             <Form>FrmManUsuPerfil</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManUsuPerfilEscolherForm.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManUsuPerfilEscolherForm.pas">
             <Form>FrmManUsuPerfilEscolherForm</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManUsuPermissoes.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManUsuPermissoes.pas">
             <Form>FrmManUsuPermissoes</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UMovInventario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UMovInventario.pas">
             <Form>frmMovInventario</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UntPesquisar.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UntPesquisar.pas">
             <Form>FrmPesquisar</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UPesquisarImpressoras.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UPesquisarImpressoras.pas">
             <Form>FrmPesquisarImpressoras</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\URelInventarioModeloP7.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\URelInventarioModeloP7.pas">
             <Form>frmRelInventarioModeloP7</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Rel\URelMovimentoContaBancaria.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Rel\URelMovimentoContaBancaria.pas">
             <Form>frmRelMovimentoContaBancaria</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Rel\URelSintegraResumo.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Rel\URelSintegraResumo.pas">
             <Form>frmRelSintegraResumo</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Rel\URelVendasProdutos.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Rel\URelVendasProdutos.pas">
             <Form>frmRelVendasProdutosGerente</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UCadGondola.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UCadGondola.pas">
             <Form>FrmCadGondola</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UCadNCM.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UCadNCM.pas">
             <Form>FrmCadNCM</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UCadNCMGrupoTrib.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UCadNCMGrupoTrib.pas">
             <Form>FrmCadNCMGrupoTrib</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManCorrigirSped.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManCorrigirSped.pas">
             <Form>frmManCorrigirSped</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManGondola.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManGondola.pas">
             <Form>FrmManGondola</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManGondolaImprimir.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManGondolaImprimir.pas">
             <Form>FrmManGondolaImprimir</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManImportarTabIBPT.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManImportarTabIBPT.pas">
             <Form>frmManImportarTabIBPT</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManNCM.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManNCM.pas">
             <Form>FrmManNCM</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManNCMGrupo.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManNCMGrupo.pas">
             <Form>FrmManNCMGrupo</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManNCMTributoMsg.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManNCMTributoMsg.pas">
             <Form>FrmManNCMTributoMsg</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManNCMTributos.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManNCMTributos.pas">
             <Form>FrmManNCMTributo</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManConfiguraSpedFiscal.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManConfiguraSpedFiscal.pas">
             <Form>frmManConfiguraSpedFiscal</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManSintegra.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManSintegra.pas">
             <Form>FrmManSintegra</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManSpedFiscal.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManSpedFiscal.pas">
             <Form>FrmManSpedFiscal</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManSpedPISCOFINS.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManSpedPISCOFINS.pas">
             <Form>FrmManSpedPisCofins</Form>
         </DCCReference>
         <DCCReference Include="Model\UDMAcertoEstoque.pas">
@@ -1797,9 +1797,6 @@
         <DCCReference Include="View\Rel\URelItensComprasCliente.pas">
             <Form>FrmRelItensComprasCliente</Form>
         </DCCReference>
-        <DCCReference Include="View\Rel\URelNotaFiscal.pas">
-            <Form>FrmRelNotaFiscal</Form>
-        </DCCReference>
         <DCCReference Include="View\Rel\URelOrdemProducaoSintetico.pas">
             <Form>frmRelOrdemProducaoSintetico</Form>
         </DCCReference>
@@ -1902,13 +1899,13 @@
         <DCCReference Include="View\Mov\UMovRecepcaoPedidoCompra.pas">
             <Form>FrmMovRecepcaoPedidoCompra</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UMovSintegra.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UMovSintegra.pas">
             <Form>FrmMovSintegra</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UMovSpedFiscal.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UMovSpedFiscal.pas">
             <Form>FrmMovSpedFiscal</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UMovSpedPisCofins.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UMovSpedPisCofins.pas">
             <Form>FrmMovSpedPisCofins</Form>
         </DCCReference>
         <DCCReference Include="View\Mov\UMovOrdemProducao.pas">
@@ -1981,32 +1978,32 @@
         <DCCReference Include="View\Rel\URelOS.pas">
             <Form>frmRelOS</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMManifestacaoDestinario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMManifestacaoDestinario.pas">
             <Form>DMManifestacaoDestinatario</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassManifestacaoDestinatario.pas"/>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManManifestacaoDestinatario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassManifestacaoDestinatario.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManManifestacaoDestinatario.pas">
             <Form>FrmManManifestacaoDestinatario</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManManifestacaoDestinatarioConfirmacao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManManifestacaoDestinatarioConfirmacao.pas">
             <Form>FrmManManifestacaoDestinatarioConfirmacao</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManManifestacaoDestinatarioConsNFe.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManManifestacaoDestinatarioConsNFe.pas">
             <Form>FrmManManifestacaoDestinatarioConsNFe</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassSpedPisCofinsPlanoContas.pas"/>
-        <DCCReference Include="..\..\Global\Source\Model\UDMSpedPisCofinsPlanoContas.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassSpedPisCofinsPlanoContas.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMSpedPisCofinsPlanoContas.pas">
             <Form>DMSpedPisCofinsPlanoContas</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UCadSpedPisCofinsPlanoContas.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UCadSpedPisCofinsPlanoContas.pas">
             <Form>frmCadSpedPisCofinsPlanoContas</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManSpedPISCOFINSPlanoContas.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManSpedPISCOFINSPlanoContas.pas">
             <Form>frmManSpedPisCofinsPlanoContas</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManConfiguraSpedPisCofins.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManConfiguraSpedPisCofins.pas">
             <Form>frmManConfiguraSpedPisCofins</Form>
         </DCCReference>
         <DCCReference Include="Model\UDMEndereco.pas">
@@ -2235,19 +2232,19 @@
         <DCCReference Include="View\Mov\UMovExportaClienteTXT.pas">
             <Form>FrmMovExportaClienteTXT</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManUsuarioMsgSistema.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManUsuarioMsgSistema.pas">
             <Form>frmManUsuarioMsgSistema</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UCadRevenda.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UCadRevenda.pas">
             <Form>frmCadRevenda</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManRevenda.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManRevenda.pas">
             <Form>frmManRevenda</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UCadMsgSistema.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UCadMsgSistema.pas">
             <Form>frmCadMsgSistema</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManMsgSistema.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManMsgSistema.pas">
             <Form>frmManMsgSistema</Form>
         </DCCReference>
         <DCCReference Include="Controller\UClassExportaProdutoTXT.pas"/>
@@ -2261,7 +2258,7 @@
         <DCCReference Include="View\Mov\UMovExportaProdutoTXT.pas">
             <Form>FrmMovExportaProdutoTXT</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UConfFormulario.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UConfFormulario.pas">
             <Form>frmConfFormulario</Form>
         </DCCReference>
         <DCCReference Include="..\..\Comercial\Source\View\Mov\UManVendaOrcamentoTouch.pas">
@@ -2331,7 +2328,7 @@
         <DCCReference Include="..\..\Comercial\Source\View\Cad\UManProdutoChassi.pas">
             <Form>FrmManProdutoChassi</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManNFCe.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManNFCe.pas">
             <Form>frmManNFCe</Form>
         </DCCReference>
         <DCCReference Include="View\Mov\UMovConferePedidoTablet.pas">
@@ -2385,12 +2382,8 @@
         <DCCReference Include="View\Mov\UFrmFinalizaOrcamento.pas">
             <Form>FrmFinalizarOrcamento</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassControleVersao.pas"/>
-        <DCCReference Include="..\..\Global\Source\Model\UDmControleVersao.pas">
-            <Form>DMControleVersao</Form>
-            <DesignClass>TDataModule</DesignClass>
-        </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UControleVersao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassControleVersao.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UControleVersao.pas">
             <Form>FrmControleVersao</Form>
         </DCCReference>
         <DCCReference Include="View\Mov\UManEnviarXMLContador.pas">
@@ -2474,7 +2467,7 @@
         <DCCReference Include="View\Rel\URelListagemContasReceberHotel.pas">
             <Form>frmRelListagemContasReceberHotel</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManImpressorasSistema.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManImpressorasSistema.pas">
             <Form>frmManImpressorasSistema</Form>
         </DCCReference>
         <DCCReference Include="View\Mov\UFrmFinalizaNFCe.pas">
@@ -2486,7 +2479,7 @@
         <DCCReference Include="View\Mov\UManNFCeInformarVendedor.pas">
             <Form>FrmManNFCeInformarVendedor</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMNFCe.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMNFCe.pas">
             <Form>DMNFCe</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
@@ -2599,20 +2592,20 @@
         <DCCReference Include="View\Mov\UManCaixaEmailConf.pas">
             <Form>FrmManCaixaEmailConf</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UCadAdmCartao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UCadAdmCartao.pas">
             <Form>frmCadAdmCartao</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManAdmCartao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManAdmCartao.pas">
             <Form>frmManAdmCartao</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMAdmCartao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMAdmCartao.pas">
             <Form>DMAdmCartao</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManSkins.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManSkins.pas">
             <Form>frmManSkins</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassAdmCartao.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassAdmCartao.pas"/>
         <DCCReference Include="View\Mov\UManInutilizacaoAutomarica.pas">
             <Form>frmManInutilizacaoAutomatica</Form>
         </DCCReference>
@@ -2635,10 +2628,10 @@
         <DCCReference Include="View\Rel\URelItensSerieDVendidos.pas">
             <Form>frmRelItensSerieDVendidos</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManAtualizarDadosProduto.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManAtualizarDadosProduto.pas">
             <Form>frmManAtualizarDadosProduto</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDmAtualizarDadosProdutos.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDmAtualizarDadosProdutos.pas">
             <Form>DMAtualizarDadosProdutos</Form>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
@@ -2648,7 +2641,7 @@
         <DCCReference Include="View\Mov\UManFechamentoCaixaNFCe.pas">
             <Form>FrmManFechamentoCaixaNFCe</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManCompactarArquivos.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManCompactarArquivos.pas">
             <Form>frmManCompactarArquivos</Form>
         </DCCReference>
         <DCCReference Include="View\Mov\UManGerarBoletosAvulso.pas">
@@ -2657,15 +2650,15 @@
         <DCCReference Include="View\Mov\UFrmNFCePesquisaConvUnidade.pas">
             <Form>FrmNFCePesquisaConvUnidade</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManHerancaEmpresa.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManHerancaEmpresa.pas">
             <Form>frmManHerancaEmpresa</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UMovGerenciadorPreVenda.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UMovGerenciadorPreVenda.pas">
             <Form>frmMovGerenciadorPreVenda</Form>
         </DCCReference>
         <DCCReference Include="Controller\UClassOrdemServico.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassHerancaEmpresa.pas"/>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManConfigBoletoPadrao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassHerancaEmpresa.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\View\Mov\UManConfigBoletoPadrao.pas">
             <Form>frmManConfigBoletoPadrao</Form>
         </DCCReference>
         <DCCReference Include="View\Mov\UManNFCeAjustaPrecoVendaItem.pas">
@@ -2681,31 +2674,24 @@
         </DCCReference>
         <DCCReference Include="View\Rel\URelResumoVendas.pas">
             <Form>frmRelResumoVendas</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Cad\UCadTabelaPrecoApto.pas">
             <Form>frmCadTabelaPrecoApto</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\ULoadingNFCe.pas">
             <Form>FrmLoadingNFCe</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManPedidoVendaImprimirOS.pas">
             <Form>FrmManPedidoVendaImprimirOS</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManBorderoNegociacaoAlterar.pas">
             <Form>frmManBorderoNegociacaoAlterar</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManBorderoPagamentoConf.pas">
             <Form>frmManBorderoPagamentoConf</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManRecebimentoConf.pas">
             <Form>frmManRecebimentoConf</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\Comercial\Source\View\Cad\UManProdutoSelecionar.pas">
             <Form>FrmManProdutoSelecionar</Form>
@@ -2728,370 +2714,277 @@
         </DCCReference>
         <DCCReference Include="View\Cad\UCadGondolaNut.pas">
             <Form>FrmCadGondolaNut</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Cad\UManGondolaNutImprimir.pas">
             <Form>FrmManGondolaNutImprimir</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Model\UDMPedidoCompra.pas">
             <Form>DMPedidoCompra</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="Model\UDMSetorMov.pas">
             <Form>DMSetorMov</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="Controller\UClassSetorMov.pas"/>
         <DCCReference Include="View\Mov\UCadSetorMov.pas">
             <Form>frmCadSetorMov</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManSetorMov.pas">
             <Form>frmManSetorMov</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManIntermediador.pas">
             <Form>frmManIntermediador</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Model\UDMIntermediador.pas">
             <Form>DMIntermediador</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="Controller\UClassIntermediador.pas"/>
-        <DCCReference Include="..\..\Global\Source\View\ufrmStatus.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\ufrmStatus.pas">
             <Form>frmStatus</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Controller\UClassLocalEmbarqueExterior.pas"/>
         <DCCReference Include="Model\UDMLocalEmbarqueExterior.pas">
             <Form>DMLocalEmbarqueExterior</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="View\Mov\UManProdXMLImportacao.pas">
             <Form>frmManProdXMLImportacao</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\URelEscolhaOS.pas">
             <Form>frmRelEscolhaOS</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\URelProdutoSemVenda.pas">
             <Form>frmRelProdutoSemVenda</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\URelConcilicacaoBancaria.pas">
             <Form>frmRelConcilicacaoBancaria</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManOrcamentoAlterarParcela.pas">
             <Form>frmManOrcamentoAlterarParcela</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\Comercial\Source\View\Mov\UFrmManBalcaoTouch15.pas">
             <Form>frmManBalcaoTouch15</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManConfiguraTelaTouch.pas">
             <Form>frmManConfiguraTelaTouch</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManVendaPrecoLicitacao.pas">
             <Form>frmManVendaPrecoLicitacao</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManDevolucaoProduto.pas">
             <Form>frmManDevolucaoProduto</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManOrcamentoDadosFiscais.pas">
             <Form>frmManOrcamentoDadosFiscais</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManInicioDia.pas">
             <Form>frmManInicioDia</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManLocalEmbarqueExterior.pas">
             <Form>frmManLocalEmbarqueExterior</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManOrcamentoSel.pas">
             <Form>frmManOrcamentoSel</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Controller\UClassNotaFiscalEmitidaXML.pas"/>
         <DCCReference Include="View\Mov\UManRecepcaoPedidoConfig.pas">
             <Form>frmManRecepcaoPedidoConfig</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManDevolucaoSelecionarPedido.pas">
             <Form>FrmManDevolucaoSelecionarPedido</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UFrmManOrdemProducaoConf.pas">
             <Form>frmManOrdemProducaoConf</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UMovPadrao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UMovPadrao.pas">
             <Form>FrmMovPadrao</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManSpedFiscal1601.pas">
             <Form>frmManSpedFiscal1601</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMSpedFiscal.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMSpedFiscal.pas">
             <Form>DMSpedFiscal</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="View\Rel\URelEtiquetaRoupas.pas">
             <Form>frmRelEtiquetaRoupas</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManPadrao.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManPadrao.pas">
             <Form>FrmManPadrao</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Cad\UManCadProdutoRapido.pas">
             <Form>frmManCadProdutoRapido</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UFrmConexoes.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UFrmConexoes.pas">
             <Form>FrmConexoes</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManRecebimentoHotel.pas">
             <Form>frmManRecebimentoHotel</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UCadDelivery.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UCadDelivery.pas">
             <Form>frmCadDelivery</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\URelComissaoParmasoft.pas">
             <Form>frmRelComissaoParmasoft</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UFrmAbertura.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UFrmAbertura.pas">
             <Form>frmAberturaSistema</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\URelListagemFrigobarVendidosHotel.pas">
             <Form>frmRelListagemFrigobarVendidosHotel</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\URelContasReceberME.pas">
             <Form>FrmRelContasReceberME</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\URelMovimentacaoVendasPowerBi.pas">
             <Form>frmRelMovimentacaoVendaPowerBi</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\URelContasPagarME.pas">
             <Form>frmRelContasPagarME</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\URelCancelPreVenda.pas">
             <Form>frmRelCancelPreVenda</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManNotaFiscalImportarXMLFornecedor.pas">
             <Form>FrmManNotaFiscalImportarXMLFornecedor</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UMovConsignado.pas">
             <Form>FrmMovConsignado</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Rel\RelListagemCTe.pas">
             <Form>frmRelListagemCTe</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Model\UDMDelivery.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMDelivery.pas">
             <Form>DMDelivery</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassDelivery.pas"/>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManDelivery.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassDelivery.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManDelivery.pas">
             <Form>frmManDelivery</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\Cad\UManPlataformaItem.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManPlataformaItem.pas">
             <Form>frmManPlataformaItem</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UFtrConsignado.pas">
             <Form>FrmFtrConsignado</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Controller\TDI.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\VisualizaImagensDasGuiasAbertas.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\TDI.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\VisualizaImagensDasGuiasAbertas.pas"/>
         <DCCReference Include="Model\UDMNotaFiscalEmitida115.pas">
             <Form>DMNotaFiscalEmitida115</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="View\Mov\UManEMailXmlContador.pas">
             <Form>FrmManEMailXmlContador</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Controller\UClassNotaFiscalEmitida115.pas"/>
         <DCCReference Include="..\..\Frente Fiscal\Source\Controller\UClassConfiguracao.pas"/>
         <DCCReference Include="..\..\Frente Fiscal\Source\View\Cad\UFrmMenuFiscal.pas">
             <Form>frmMenuFiscal</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Controller\UClassCupomFiscal.pas"/>
         <DCCReference Include="Model\UDMCupomFiscal.pas">
             <Form>DMCupomFiscal</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="Model\UDMBorderoDeposito.pas"/>
-        <DCCReference Include="..\..\Global\Source\View\Mov\UManPainelIMendes.pas">
-            <Form>FrmManPainelIMendes</Form>
-            <FormType>dfm</FormType>
-        </DCCReference>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassIMendesApi.pas"/>
-        <DCCReference Include="..\..\Global\Source\View\USplash.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassIMendesApi.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\View\USplash.pas">
             <Form>FrmSplash</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="C:\Componentes_Alexandria\Integracao_IMendes\DTImendes.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassTraducao.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassTraducao.pas"/>
         <DCCReference Include="View\Mov\UFrmOrcamentoPesquisaCliente.pas">
             <Form>FrmOrcamentoPesquisaCliente</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManAgendamentoHorario.pas">
             <Form>frmManAgendamentoHorario</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Model\UDMAgendamento.pas">
             <Form>DMAgendamento</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="Controller\UClassAgendamento.pas"/>
-        <DCCReference Include="..\..\Global\Source\Model\UDMImendes.pas">
-            <Form>DMImendes</Form>
-            <FormType>dfm</FormType>
-            <DesignClass>TDataModule</DesignClass>
-        </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\Model\UDMGeradorRelatorios.pas">
             <Form>DMGeradorRelatorios</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\UnitfrmGeradorRelatorio.pas">
             <Form>frmGeradorRelatorio</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\UnitfrmGeradorRelatorioDesigner.pas">
             <Form>frmGeradorRelatorioDesigner</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\Controller\UClassImpressoras.pas"/>
-        <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\Model\UDMImpressora.pas">
-            <Form>DMImpressora</Form>
-            <FormType>dfm</FormType>
-            <DesignClass>TDataModule</DesignClass>
-        </DCCReference>
-        <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UManImpressora.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassImpressoras.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManImpressora.pas">
             <Form>FrmManImpressora</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UManPesquisaImpressora.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManPesquisaImpressora.pas">
             <Form>FrmManPesquisaImpressora</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\UnitfrmNovaPastaRel.pas">
             <Form>frmNovaPastaRel</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\UnitfrmNovoRelatorio.pas">
             <Form>frmNovoRelatorio</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\TDBXtreerelatorio.pas"/>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\UnitfrmReconcileError.pas">
             <Form>frmReconcileError</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\GeradorGRIDS\UnitfrmAlteraPastaSQL.pas">
             <Form>frmAlteraPastaSQL</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\GeradorGRIDS\TDBXtreeSQL.pas"/>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\UnitfrmAlteraPasta.pas">
             <Form>frmAlteraPasta</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\Class\UGeradorRelatorio.pas"/>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\ClientClassesUnit1.pas"/>
-        <DCCReference Include="..\..\Global\Source\Controller\UClassAssuntoEmail.pas"/>
-        <DCCReference Include="..\..\Global\Source\Model\UDMAssuntoEmail.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassAssuntoEmail.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMAssuntoEmail.pas">
             <Form>DMAssuntoEmail</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManEnviarEmail.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManEnviarEmail.pas">
             <Form>FrmManEnviaEmail</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\Global\Source\View\UManAssuntoEmail.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManAssuntoEmail.pas">
             <Form>FrmManAssuntoEmail</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\GeradorGRIDS\Model\UDMGeradorSQL.pas">
             <Form>DMGeradorSQL</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="..\..\..\..\GeradorGRIDS\UnitfrmNovaPastaRelSQL.pas">
             <Form>frmNovaPastaSQL</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\GeradorGRIDS\UnitfrmNovoSQL.pas">
             <Form>frmNovoSQL</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\GeradorGRIDS\UFrmConsultaSQL.pas">
             <Form>FrmConsultaSQL</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\GeradorGRIDS\Class\UGeradorSQL.pas"/>
-        <DCCReference Include="..\..\Global\Source\View\UMsgAlerta.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UMsgAlerta.pas">
             <Form>FrmMsgAlerta</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\GeradorGRIDS\UnitfrmGeradorSQL.pas"/>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\UFrmHome.pas">
             <Form>FrmHome</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\..\..\geradorRELATORIOS\Class\UClassGlobal.pas"/>
+        <DCCReference Include="..\..\..\..\Global\Source\Controller\UClassGlobal.pas"/>
         <DCCReference Include="View\Mov\UMovCotacao.pas">
             <Form>FrmMovCotacao</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Model\UDMCotacao.pas">
             <Form>DMCotacao</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="View\Mov\UManCotacaoConf.pas">
             <Form>FrmManCotacaoConf</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="Controller\UClassCotacaoFornecedor.pas"/>
         <DCCReference Include="Controller\UClassCotacaoItem.pas"/>
@@ -3100,52 +2993,85 @@
         <DCCReference Include="Controller\UClassCotacaoConf.pas"/>
         <DCCReference Include="View\Mov\UManCotacao.pas">
             <Form>FrmManCotacao</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManCotacaoItem.pas">
             <Form>FrmManCotacaoItem</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManCotacaoProposta.pas">
             <Form>FrmManCotacaoProposta</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManCotacaoImportarProdutos.pas">
             <Form>FrmManCotacaoImportarProduto</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManProdutoAnalisarComprar.pas">
             <Form>FrmManProdutoAnalisarComprar</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="View\Mov\UManCotacaoEscolherVencedor.pas">
             <Form>FrmManCotacaoEscolherVencedor</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\Class\UClassImpressoes.pas"/>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\Model\UDMImpressoes.pas">
             <Form>DMImpressoes</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\UManImpressoesTela.pas">
             <Form>FrmManImpressoesTela</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.Manager.pas"/>
         <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.THttpWrapper.pas"/>
         <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.Types.pas"/>
         <DCCReference Include="..\..\..\..\WhatsAppNode\Wpp.Utils.pas"/>
-        <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\UFrmSplashAbertura.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\UFrmSplashAbertura.pas">
             <Form>FrmSplashAbertura</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="..\..\..\..\Repository_I7\trunk_Retaguarda\Global\Source\View\Cad\UCadImpressora.pas">
+        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UCadImpressora.pas">
             <Form>FrmCadImpressora</Form>
-            <FormType>dfm</FormType>
         </DCCReference>
         <DCCReference Include="..\..\..\..\geradorRELATORIOS\UCadImpressoes.pas">
             <Form>FrmCadImpressoes</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\geradorRELATORIOS\UManImpressoes.pas">
+            <Form>FrmManImpressoes</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\geradorRELATORIOS\UManPesquisaRelatorio.pas">
+            <Form>FrmManPesquisaRelatorio</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMImpressora.pas">
+            <Form>DMImpressora</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\Global\Source\Model\UDMImendes.pas">
+            <Form>DMImendes</Form>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="..\..\..\..\Global\Source\View\UManPainelIMendes.pas">
+            <Form>FrmManPainelIMendes</Form>
+        </DCCReference>
+        <DCCReference Include="..\..\Global\Source\Model\UDmControleVersao.pas">
+            <Form>DMControleVersao</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManEnviarNFeGondola.pas">
+            <Form>frmManEnviarNFeGondola</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Model\UDMNFe.pas">
+            <Form>DMNFe</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="Controller\UClassNFePreencher.pas"/>
+        <DCCReference Include="Controller\UClassNFe.pas"/>
+        <DCCReference Include="Controller\UClassNFeDadosAdicionais.pas"/>
+        <DCCReference Include="Controller\UclassNotaFiscalEmitidaItemVeiculo.pas"/>
+        <DCCReference Include="Model\UDMCartaoCredito.pas">
+            <Form>DMCartaoCredito</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
+        <DCCReference Include="View\Rel\URelNotaFiscal.pas">
+            <Form>FrmRelNotaFiscal</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">

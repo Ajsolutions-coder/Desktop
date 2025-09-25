@@ -248,7 +248,6 @@ type
     act_Mov_Nota_Fiscal_Serie_D: TAction;
     act_Atualizar_Dados_Fiscais: TAction;
     act_Rel_OS_Detalhada: TAction;
-    act_Exportar_Heranca: TAction;
     act_Mov_Gerenciador_Pre_Venda: TAction;
     act_Rel_Resumo_Vendas: TAction;
     act_Cad_Tabela_Preco_Apto: TAction;
@@ -277,6 +276,7 @@ type
     ImagensGrandes: TcxImageList;
     act_Rel_Gerador: TAction;
     act_Mov_Cotacao: TAction;
+    act_Sis_Impressoes: TAction;
 
     procedure Personalizar1Click(Sender: TObject);
     procedure act_Cad_ClienteExecute(Sender: TObject);
@@ -329,7 +329,6 @@ type
     procedure act_Rel_Comissao_TecnicoExecute(Sender: TObject);
     procedure act_Rel_Contas_ReceberExecute(Sender: TObject);
     procedure act_Mov_AuditoriaExecute(Sender: TObject);
-    procedure act_Rel_Nota_FiscalExecute(Sender: TObject);
     procedure Windows1Click(Sender: TObject);
     procedure CyanDusk1Click(Sender: TObject);
     procedure IcebergClassico1Click(Sender: TObject);
@@ -508,6 +507,7 @@ type
     procedure FormResize(Sender: TObject);
     procedure act_Rel_GeradorExecute(Sender: TObject);
     procedure act_Mov_CotacaoExecute(Sender: TObject);
+    procedure act_Rel_Nota_FiscalExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirloginSistema();
@@ -538,7 +538,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UManNotaFiscalInutilizada, UMovBorderoCompensarCartao, URelContrato,
   UMovSintegra, UCadVendedor, UManSpedFiscal, UMovSpedFiscal, UMovSpedPisCofins,
   URelProdutoEstoque, UCadTecnico, URelComissaoTecnico,
-  URelContasReceber, UMovAuditoria, URelNotaFiscal, URelFaturamentoCFOPCST, UMovCupomFiscal, UCadUnidadeMedida,
+  URelContasReceber, UMovAuditoria, URelFaturamentoCFOPCST, UMovCupomFiscal, UCadUnidadeMedida,
   UManManifestacaoDestinatario, URelChequeRecebido, UCadColaborador,
   UMovAcertoEstoque, UDMBase, UMovPedidoVenda, UCadGrade, UManRegistroUtilizado,
   UMovRecepcaoPedido, UMovPedidoCompra, UMovBoleto,
@@ -575,7 +575,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadMesa, UCadComplemento, UCadLocalPreparo, UCadComanda, UMovFechamentoCxHotel, UMovCaixaEmail, UManSkins, UCadAdmCartao,
   UMovNotaSerieD, UManAtualizarDadosProduto, URelOS, URelOSDetalhada, UManHerancaEmpresa, UMovGerenciadorPreVenda, URelResumoVendas, UCadTabelaPrecoApto, UCadGondolaNut, UCadSetorMov,
   UCadDelivery, URelComissaoParmasoft, UFrmAbertura, URelListagemFrigobarVendidosHotel, URelContasReceberME, URelMovimentacaoVendasPowerBi, URelContasPagarME,
-  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, URelEtiquetaRoupas, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao;
+  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, URelEtiquetaRoupas, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -1710,16 +1710,7 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-//  Application.CreateForm(TFrmCadGondola, FrmCadGondola);
-//  try
-//    FrmCadGondola.ShowModal
-//  finally
-//    FreeAndNil(FrmCadGondola);
-//  end;
-  if (not Assigned(FrmCadGondola)) then
-    FrmCadGondola := TFrmCadGondola.Create(Self);
-  FrmCadGondola.Show;
-  FrmCadGondola.WindowState := wsNormal;
+  FTDI.MostrarFormulario(TFrmCadGondola, False, act_Cad_Gondola.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Cad_Gondola_NutExecute(Sender: TObject);
@@ -1946,21 +1937,12 @@ end;
 
 procedure TFrmPrincipal.act_Mov_BoletoExecute(Sender: TObject);
 begin
-  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Bordero_Comp_Cartao.Name))) then
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Boleto.Name))) then
   begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  Application.CreateForm(TFrmMovBoleto, FrmMovBoleto);
-  try
-    FrmMovBoleto.ShowModal
-  finally
-    FreeAndNil(FrmMovBoleto);
-  end;
-//  if (not Assigned(FrmMovBoleto)) then
-//    FrmMovBoleto := TFrmMovBoleto.Create(Self);
-//  FrmMovBoleto.Show;
-//  FrmMovBoleto.WindowState := wsNormal;
+  FTDI.MostrarFormulario(TFrmMovBoleto, False, act_Mov_Boleto.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Bordero_ResiduoExecute(Sender: TObject);
@@ -3403,9 +3385,14 @@ end;
 
 procedure TFrmPrincipal.act_Rel_Nota_FiscalExecute(Sender: TObject);
 begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Rel_Nota_Fiscal.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
   Application.CreateForm(TFrmRelNotaFiscal, FrmRelNotaFiscal);
   try
-    FrmRelNotaFiscal.ShowModal;
+    FrmRelNotaFiscal.ShowModal
   finally
     FreeAndNil(FrmRelNotaFiscal);
   end;

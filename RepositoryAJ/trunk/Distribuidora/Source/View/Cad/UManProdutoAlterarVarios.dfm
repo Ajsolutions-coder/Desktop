@@ -3,9 +3,8 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
   ClientHeight = 558
   ClientWidth = 1185
   OnClose = FormClose
-  ExplicitWidth = 1191
-  ExplicitHeight = 587
-  PixelsPerInch = 96
+  ExplicitWidth = 1197
+  ExplicitHeight = 596
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 498
@@ -14,8 +13,8 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
     Padding.Top = 3
     Padding.Right = 3
     Padding.Bottom = 3
-    ExplicitTop = 498
-    ExplicitWidth = 1185
+    ExplicitTop = 497
+    ExplicitWidth = 1181
     object btnAlterar: TcxButton [0]
       Left = 877
       Top = 5
@@ -36,19 +35,23 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAlterarClick
+      ExplicitLeft = 873
     end
     inherited btnCancelar: TcxButton
       Left = 776
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
+      ExplicitLeft = 772
+      ExplicitTop = 5
+      ExplicitHeight = 50
     end
     inherited btnConfirmar: TcxButton
       Left = 978
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 978
+      ExplicitLeft = 974
       ExplicitTop = 5
       ExplicitHeight = 50
     end
@@ -57,8 +60,8 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      TabOrder = 3
-      ExplicitLeft = 1079
+      TabOrder = 4
+      ExplicitLeft = 1075
       ExplicitTop = 5
       ExplicitHeight = 50
     end
@@ -66,21 +69,21 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
   inherited pnlDados: TPanel
     Width = 1185
     Height = 498
-    ExplicitWidth = 1185
-    ExplicitHeight = 498
+    ExplicitWidth = 1181
+    ExplicitHeight = 497
     inherited pgcManutencao: TPageControl
       Width = 1181
       Height = 494
-      ExplicitWidth = 1181
-      ExplicitHeight = 494
+      ExplicitWidth = 1177
+      ExplicitHeight = 493
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 1173
         ExplicitHeight = 466
         inherited pnlDadosPrincipais: TPanel
           Width = 1173
           Height = 466
-          ExplicitWidth = 1173
-          ExplicitHeight = 466
+          ExplicitWidth = 1169
+          ExplicitHeight = 465
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -93,6 +96,7 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
+            ExplicitWidth = 1165
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 92
@@ -598,6 +602,7 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
               ParentFont = False
               TabOrder = 7
               OnClick = btnFiltrarClick
+              ExplicitLeft = 1071
             end
             object grpMarcar: TGroupBox
               AlignWithMargins = True
@@ -802,9 +807,12 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
             ParentFont = False
             PopupMenu = pmOpcoes
             TabOrder = 1
+            ExplicitWidth = 1165
+            ExplicitHeight = 401
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.GridModeBufferCount = 50
               DataController.DataSource = DMProduto.dsLISTA_PRODUTO_ALTERAR
               DataController.Filter.Options = [fcoCaseInsensitive]
@@ -1168,6 +1176,7 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
     Version = 0
     Left = 72
     Top = 216
+    PixelsPerInch = 96
     object dxComponentPrinterLink1: TdxGridReportLink
       Active = True
       Component = cxgrdCadastro
@@ -1185,12 +1194,13 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 45506.617123414360000000
+      ReportDocument.CreationDate = 45911.742878969900000000
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2
       OptionsCards.InterCardsSpaceVert = 2
       OptionsCards.KeepSameHeight = False
       OptionsSelection.ProcessExactSelection = True
+      PixelsPerInch = 96
       BuiltInReportLink = True
     end
   end
@@ -1199,7 +1209,7 @@ inherited FrmManPodutoAlterarVarios: TFrmManPodutoAlterarVarios
     Left = 216
     Top = 336
     Bitmap = {
-      494C010108002000940010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010108002000040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000003000000001002000000000000030
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

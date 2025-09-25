@@ -5408,7 +5408,7 @@ object DMOrcamento: TDMOrcamento
     PrintOptions.PrintMode = pmSplit
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 42425.726429004600000000
-    ReportOptions.LastChange = 45400.420980671300000000
+    ReportOptions.LastChange = 45170.680914097200000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       ''
@@ -5490,10 +5490,26 @@ object DMOrcamento: TDMOrcamento
       '    Footer2.Height := 14;        '
       '  end;  '
       ''
+      '  if <Page#> = 1 then'
+      '  begin'
+      '    PageFooter1.Visible := True;                 '
+      '    ReportSummary1.Visible := False;'
+      '  end'
+      '  else'
+      '  begin'
+      '    PageFooter1.Visible := False;                 '
+      '    ReportSummary1.Visible := True;'
+      '  end;            '
       'end;      '
       ''
       ''
       'begin'
+      '  if (not(<frxDBDtsCupom."ORC_CLIENTE_AVULSO"> = '#39'S'#39') and'
+      
+        '     not(<frxDBDtsCupom."CLI_TIPO_PESSOA"> = '#39'C'#39'))              ' +
+        '                       '
+      '  then'
+      '   ImpressaoTicketOrcamento.PageCount := 2;         '
       '          '
       'end.')
     ShowProgress = False
@@ -5504,10 +5520,6 @@ object DMOrcamento: TDMOrcamento
       item
         DataSet = frxdbdtstPgto
         DataSetName = 'frxDBDatasetPgto'
-      end
-      item
-        DataSet = frxdbDBDtsComplemento
-        DataSetName = 'frxDBDtsComplemento'
       end
       item
         DataSet = frxDBDtsCupom
@@ -5547,7 +5559,7 @@ object DMOrcamento: TDMOrcamento
       Height = 1000.000000000000000000
       Width = 1000.000000000000000000
     end
-    object ImpressaoTicketDeliveryComplemento: TfrxReportPage
+    object ImpressaoTicketOrcamento: TfrxReportPage
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clBlack
       Font.Height = -8
@@ -5565,6 +5577,145 @@ object DMOrcamento: TDMOrcamento
       EndlessHeight = True
       MirrorMode = []
       ResetPageNumbers = True
+      object Header1: TfrxHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 31.529228940000000000
+        Top = 328.819110000000000000
+        Width = 260.787570000000000000
+        object Memo24: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 260.787570000000000000
+          Height = 31.529228940000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -8
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo25: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.921259840000000000
+          Top = 2.000699470000000000
+          Width = 26.738551050000000000
+          Height = 11.338582680000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -8
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'SEQ.')
+          ParentFont = False
+        end
+        object Memo26: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.921259840000000000
+          Top = 17.737541580000000000
+          Width = 72.092911050000000000
+          Height = 11.338582680000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -8
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'C'#211'DIGO')
+          ParentFont = False
+        end
+        object Memo27: TfrxMemoView
+          AllowVectorExport = True
+          Left = 29.364705900000000000
+          Top = 2.000699470000000000
+          Width = 227.527590790000000000
+          Height = 11.338582680000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -8
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'DESCRI'#199#195'O DO PRODUTO')
+          ParentFont = False
+        end
+        object Memo28: TfrxMemoView
+          AllowVectorExport = True
+          Left = 73.921259840000000000
+          Top = 17.737541580000000000
+          Width = 39.685039370000000000
+          Height = 11.338582680000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -8
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'QTDE')
+          ParentFont = False
+        end
+        object Memo29: TfrxMemoView
+          AllowVectorExport = True
+          Left = 114.631578950000000000
+          Top = 17.737541580000000000
+          Width = 22.677180000000000000
+          Height = 11.338582680000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -8
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'UN.')
+          ParentFont = False
+        end
+        object Memo30: TfrxMemoView
+          AllowVectorExport = True
+          Left = 139.526315790000000000
+          Top = 17.737541580000000000
+          Width = 55.559045350000000000
+          Height = 11.338582680000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -8
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'UNIT.(R$)')
+          ParentFont = False
+        end
+        object Memo31: TfrxMemoView
+          AllowVectorExport = True
+          Left = 196.388276690000000000
+          Top = 17.737541580000000000
+          Width = 60.472480000000000000
+          Height = 11.338582680000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -8
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'VL. ITEM(R$)')
+          ParentFont = False
+        end
+      end
       object ReportTitle1: TfrxReportTitle
         FillType = ftBrush
         FillGap.Top = 0
@@ -5572,14 +5723,8 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
         Height = 73.700784960000000000
-        ParentFont = False
-        Top = 16.000000000000000000
+        Top = 18.897650000000000000
         Width = 260.787570000000000000
         OnBeforePrint = 'ReportTitle1OnBeforePrint'
         object Memo2: TfrxMemoView
@@ -5609,7 +5754,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
@@ -5624,42 +5769,23 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
         Height = 31.370078740000000000
-        ParentFont = False
-        Top = 344.000000000000000000
+        Top = 381.732530000000000000
         Width = 260.787570000000000000
         DataSet = frxDBDtsItens
         DataSetName = 'frxDBDtsItens'
         RowCount = 0
-        object Memo8: TfrxMemoView
-          Align = baClient
-          AllowVectorExport = True
-          Width = 260.787570000000000000
-          Height = 31.370078740000000000
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = [ftBottom]
-          ParentFont = False
-        end
         object Memo15: TfrxMemoView
           AllowVectorExport = True
           Left = 0.921259840000000000
-          Top = 0.934006839999995000
+          Top = 0.934006840000000000
           Width = 26.738551050000000000
           Height = 11.338582680000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDtsItens."ORCI_SEQUENCIAL"]')
@@ -5675,7 +5801,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDtsItens."ORCI_PRODUTO_DIGITADO"]')
@@ -5684,14 +5810,14 @@ object DMOrcamento: TDMOrcamento
         object Memo17: TfrxMemoView
           AllowVectorExport = True
           Left = 29.364705900000000000
-          Top = 0.934006839999995000
+          Top = 0.934006840000000000
           Width = 227.527590790000000000
           Height = 11.338582680000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDtsItens."PRD_DESCRICAO"]')
@@ -5709,7 +5835,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
@@ -5726,7 +5852,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDtsItens."ORCI_UNIDADE"] X')
@@ -5744,7 +5870,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
@@ -5763,7 +5889,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
@@ -5779,14 +5905,8 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
         Height = 49.133858270000000000
-        ParentFont = False
-        Top = 108.000000000000000000
+        Top = 117.165430000000000000
         Width = 260.787570000000000000
         object Memo6: TfrxMemoView
           Align = baClient
@@ -5797,7 +5917,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Arial'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = [ftTop, ftBottom]
           ParentFont = False
         end
@@ -5811,7 +5931,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Arial'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             'NUMERO: [frxDBDtsCupom."ORC_NUMERO"]')
@@ -5827,7 +5947,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Arial'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             'DATA: [frxDBDtsCupom."ORC_DT_LANCAMENTO"]')
@@ -5845,7 +5965,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Arial'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             
@@ -5859,6 +5979,178 @@ object DMOrcamento: TDMOrcamento
             end>
         end
       end
+      object Footer1: TfrxFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 62.362204720000000000
+        Top = 434.645950000000000000
+        Width = 260.787570000000000000
+        object Memo23: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 260.787570000000000000
+          Height = 62.362204720000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo5: TfrxMemoView
+          AllowVectorExport = True
+          Left = 181.270156690000000000
+          Top = 2.161002630000000000
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDtsCupom."ORC_SUB_TOTAL"]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo7: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.921259840000000000
+          Top = 2.161002629999980000
+          Width = 166.299320000000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haBlock
+          Memo.UTF8W = (
+            'SUB-TOTAL (+):')
+          ParentFont = False
+        end
+        object Memo9: TfrxMemoView
+          AllowVectorExport = True
+          Left = 181.270156690000000000
+          Top = 16.842494740000000000
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDtsCupom."ORC_DESCONTO_VALOR"]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo12: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.921259840000000000
+          Top = 16.842494740000000000
+          Width = 166.299320000000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haBlock
+          Memo.UTF8W = (
+            'DESCONTO (-):')
+          ParentFont = False
+        end
+        object Memo13: TfrxMemoView
+          AllowVectorExport = True
+          Left = 181.270156690000000000
+          Top = 31.526705260000000000
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDtsCupom."ORC_ACRESCIMO_VALOR"]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo14: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.921259840000000000
+          Top = 31.526705260000000000
+          Width = 166.299320000000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haBlock
+          Memo.UTF8W = (
+            'ACR'#201'SCIMO (+):')
+          ParentFont = False
+        end
+        object Memo32: TfrxMemoView
+          AllowVectorExport = True
+          Left = 181.270156690000000000
+          Top = 46.474073680000000000
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDtsCupom."ORC_VALOR_TOTAL"]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo33: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.921259840000000000
+          Top = 46.474073680000000000
+          Width = 166.299320000000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haBlock
+          Memo.UTF8W = (
+            'VALOR TOTAL:')
+          ParentFont = False
+        end
+      end
       object Pagamentos: TfrxMasterData
         FillType = ftBrush
         FillGap.Top = 0
@@ -5866,14 +6158,8 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
         Height = 15.874015750000000000
-        ParentFont = False
-        Top = 552.000000000000000000
+        Top = 521.575140000000000000
         Width = 260.787570000000000000
         OnBeforePrint = 'PagamentosOnBeforePrint'
         DataSet = frxdbdtstPgto
@@ -5925,14 +6211,8 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        Height = 31.748031500000000000
-        ParentFont = False
-        Top = 588.000000000000000000
+        Height = 31.748031496063000000
+        Top = 559.370440000000000000
         Width = 260.787570000000000000
         object Memo51: TfrxMemoView
           AllowVectorExport = True
@@ -5945,7 +6225,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
@@ -5963,7 +6243,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             'TROCO:')
@@ -5973,7 +6253,7 @@ object DMOrcamento: TDMOrcamento
         object mmTituloRestante: TfrxMemoView
           AllowVectorExport = True
           Left = 0.755905510000000000
-          Top = 15.094928099999900000
+          Top = 15.094928100000000000
           Width = 166.299320000000000000
           Height = 15.118120000000000000
           DataSet = frxDBDtsCupom
@@ -5982,7 +6262,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             'D'#201'BITO DO CLIENTE:')
@@ -5992,14 +6272,14 @@ object DMOrcamento: TDMOrcamento
         object mmValorRestante: TfrxMemoView
           AllowVectorExport = True
           Left = 181.270156690000000000
-          Top = 15.094928099999900000
+          Top = 15.094928100000000000
           Width = 75.590600000000000000
           Height = 15.118120000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
@@ -6016,26 +6296,20 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
         Height = 111.248608570000000000
-        ParentFont = False
-        Top = 772.000000000000000000
+        Top = 782.362710000000000000
         Width = 260.787570000000000000
         object Memo53: TfrxMemoView
           AllowVectorExport = True
           Left = 0.755905510000000000
-          Top = 0.755905510000048000
+          Top = 0.755905510000000000
           Width = 266.456690470000000000
           Height = 106.166634210000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
@@ -6055,19 +6329,13 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
         Height = 77.781777270000000000
-        ParentFont = False
-        Top = 176.000000000000000000
+        Top = 188.976500000000000000
         Width = 260.787570000000000000
         object mmCliente: TfrxMemoView
           AllowVectorExport = True
           Left = 0.921259840000000000
-          Top = 0.619665709999992100
+          Top = 0.619665710000000000
           Width = 270.236220470000000000
           Height = 15.118120000000000000
           DataSet = frxDBDtsCupom
@@ -6076,7 +6344,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             
@@ -6096,7 +6364,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDtsCupom."CLI_ENDERECO"]')
@@ -6114,7 +6382,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDtsCupom."CLI_BAIRRO"] - [frxDBDtsCupom."CID_NOME"]')
@@ -6141,8 +6409,8 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = [ftTop]
+          Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDtsCupom."EST_SIGLA"] - [frxDBDtsCupom."CLI_CEP"] - TEL: [' +
@@ -6170,7 +6438,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             
@@ -6193,7 +6461,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
@@ -6209,14 +6477,8 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
         Height = 111.118110240000000000
-        ParentFont = False
-        Top = 640.000000000000000000
+        Top = 650.079160000000000000
         Visible = False
         Width = 260.787570000000000000
         object Memo1: TfrxMemoView
@@ -6227,7 +6489,7 @@ object DMOrcamento: TDMOrcamento
           Font.Color = clBlack
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
+          Font.Style = []
           Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
@@ -6238,430 +6500,6 @@ object DMOrcamento: TDMOrcamento
             '[Page#]'
             '.')
           ParentFont = False
-        end
-      end
-      object GroupHeader1: TfrxGroupHeader
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        Height = 31.370078740000000000
-        ParentFont = False
-        Top = 272.000000000000000000
-        Width = 260.787570000000000000
-        Condition = 'frxDBDtsItens."ORCI_EMPRESA"'
-        object Memo24: TfrxMemoView
-          Align = baClient
-          AllowVectorExport = True
-          Width = 260.787570000000000000
-          Height = 31.370078740000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = [ftTop, ftBottom]
-          ParentFont = False
-        end
-        object Memo25: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.921259840000000000
-          Top = 1.914119470000000000
-          Width = 26.738551050000000000
-          Height = 11.338582680000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'SEQ.')
-          ParentFont = False
-        end
-        object Memo26: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.921259840000000000
-          Top = 17.650961580000000000
-          Width = 72.092911050000000000
-          Height = 11.338582680000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'C'#211'DIGO')
-          ParentFont = False
-        end
-        object Memo27: TfrxMemoView
-          AllowVectorExport = True
-          Left = 29.364705900000000000
-          Top = 1.914119470000000000
-          Width = 227.527590790000000000
-          Height = 11.338582680000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'DESCRI'#199#195'O DO PRODUTO')
-          ParentFont = False
-        end
-        object Memo28: TfrxMemoView
-          AllowVectorExport = True
-          Left = 73.921259840000000000
-          Top = 17.650961580000000000
-          Width = 39.685039370000000000
-          Height = 11.338582680000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'QTDE')
-          ParentFont = False
-        end
-        object Memo29: TfrxMemoView
-          AllowVectorExport = True
-          Left = 114.631578950000000000
-          Top = 17.650961580000000000
-          Width = 22.677180000000000000
-          Height = 11.338582680000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'UN.')
-          ParentFont = False
-        end
-        object Memo30: TfrxMemoView
-          AllowVectorExport = True
-          Left = 139.526315790000000000
-          Top = 17.650961580000000000
-          Width = 55.559045350000000000
-          Height = 11.338582680000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'UNIT.(R$)')
-          ParentFont = False
-        end
-        object Memo31: TfrxMemoView
-          AllowVectorExport = True
-          Left = 196.388276690000000000
-          Top = 17.650961580000000000
-          Width = 60.472480000000000000
-          Height = 11.338582680000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'VL. ITEM(R$)')
-          ParentFont = False
-        end
-      end
-      object GroupFooter1: TfrxGroupFooter
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        Height = 62.362204720000000000
-        ParentFont = False
-        Top = 468.000000000000000000
-        Width = 260.787570000000000000
-        object Memo23: TfrxMemoView
-          Align = baClient
-          AllowVectorExport = True
-          Width = 260.787570000000000000
-          Height = 62.362204720000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = [ftTop, ftBottom]
-          ParentFont = False
-        end
-        object Memo5: TfrxMemoView
-          AllowVectorExport = True
-          Left = 181.270156690000000000
-          Top = 2.231812630000040000
-          Width = 75.590600000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDtsCupom."ORC_SUB_TOTAL"]')
-          ParentFont = False
-          WordWrap = False
-        end
-        object Memo7: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.921259840000000000
-          Top = 2.231812630000040000
-          Width = 166.299320000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haBlock
-          Memo.UTF8W = (
-            'SUB-TOTAL (+):')
-          ParentFont = False
-        end
-        object Memo9: TfrxMemoView
-          AllowVectorExport = True
-          Left = 181.270156690000000000
-          Top = 16.913304739999900000
-          Width = 75.590600000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDtsCupom."ORC_DESCONTO_VALOR"]')
-          ParentFont = False
-          WordWrap = False
-        end
-        object Memo12: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.921259840000000000
-          Top = 16.913304739999900000
-          Width = 166.299320000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haBlock
-          Memo.UTF8W = (
-            'DESCONTO (-):')
-          ParentFont = False
-        end
-        object Memo13: TfrxMemoView
-          AllowVectorExport = True
-          Left = 181.270156690000000000
-          Top = 31.597515260000000000
-          Width = 75.590600000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDtsCupom."ORC_ACRESCIMO_VALOR"]')
-          ParentFont = False
-          WordWrap = False
-        end
-        object Memo14: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.921259840000000000
-          Top = 31.597515260000000000
-          Width = 166.299320000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haBlock
-          Memo.UTF8W = (
-            'ACR'#201'SCIMO (+):')
-          ParentFont = False
-        end
-        object Memo32: TfrxMemoView
-          AllowVectorExport = True
-          Left = 181.270156690000000000
-          Top = 46.544883680000000000
-          Width = 75.590600000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDtsCupom."ORC_VALOR_TOTAL"]')
-          ParentFont = False
-          WordWrap = False
-        end
-        object Memo33: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.921259840000000000
-          Top = 46.544883680000000000
-          Width = 166.299320000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haBlock
-          Memo.UTF8W = (
-            'VALOR TOTAL:')
-          ParentFont = False
-        end
-      end
-      object DetailData1: TfrxDetailData
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        Height = 15.118110240000000000
-        ParentFont = False
-        Top = 396.000000000000000000
-        Width = 260.787570000000000000
-        DataSet = frxdbDBDtsComplemento
-        DataSetName = 'frxDBDtsComplemento'
-        Filter = 
-          '<frxDBDtsItens."ORCI_SEQUENCIAL">=<frxDBDtsComplemento."OCOM_SEQ' +
-          'UENCIAL">'
-        RowCount = 0
-        object frxDBDtsComplementoOCOM_DESCRICAO: TfrxMemoView
-          AllowVectorExport = True
-          Left = 45.354360000000000000
-          Top = 1.779530000000020000
-          Width = 207.874150000000000000
-          Height = 11.338582680000000000
-          DataField = 'OCOM_DESCRICAO'
-          DataSet = frxdbDBDtsComplemento
-          DataSetName = 'frxDBDtsComplemento'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDtsComplemento."OCOM_DESCRICAO"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-      end
-      object GroupHeader2: TfrxGroupHeader
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        ParentFont = False
-        Top = 324.000000000000000000
-        Width = 260.787570000000000000
-        Condition = 'frxDBDtsItens."ORCI_SEQUENCIAL"'
-      end
-      object GroupFooter2: TfrxGroupFooter
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -8
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        Height = 15.118120000000000000
-        ParentFont = False
-        Top = 432.000000000000000000
-        Width = 260.787570000000000000
-        AllowSplit = True
-        Stretched = True
-        object frxDBDtsItensORCI_LOCAL_VENDA: TfrxMemoView
-          Align = baClient
-          AllowVectorExport = True
-          Width = 260.787570000000000000
-          Height = 15.118120000000000000
-          StretchMode = smActualHeight
-          DataSet = frxDBDtsItens
-          DataSetName = 'frxDBDtsItens'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -8
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = [ftBottom]
-          Memo.UTF8W = (
-            '[frxDBDtsItens."ORCI_LOCAL_VENDA"]'
-            '[frxDBDtsItens."ORCI_OBS_ITEM"]')
-          ParentFont = False
-          WordWrap = False
-          VAlign = vaCenter
         end
       end
     end

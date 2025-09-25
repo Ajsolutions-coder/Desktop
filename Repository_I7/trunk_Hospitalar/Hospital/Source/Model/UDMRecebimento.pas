@@ -366,6 +366,12 @@ type
     fdqryTB_RECEBIMENTOREC_QTDE_PARCELA: TIntegerField;
     fdqryLISTA_RECEBIMENTOBOL_ID: TIntegerField;
     fdqryIMPRIMIR_RECEBIMENTOREC_PAGAMENTO: TStringField;
+    fdqryGRAFICO_CARNE: TFDQuery;
+    dsGRAFICO_CARNE: TDataSource;
+    fdqryGRAFICO_CARNEANO: TSmallintField;
+    fdqryGRAFICO_CARNEMES: TSmallintField;
+    fdqryGRAFICO_CARNECLIENTES_PAGARAM: TIntegerField;
+    fdqryGRAFICO_CARNEMES_EXTENSO: TStringField;
     procedure fdqryTB_RECEBIMENTOCalcFields(DataSet: TDataSet);
     procedure fdqryLISTA_RECEBIMENTOCalcFields(DataSet: TDataSet);
   private

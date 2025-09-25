@@ -848,6 +848,12 @@ type
     fdqryTB_NOTA_FISCALNF_VALOR_IRRF: TBCDField;
     fdmtbXML_CABECALHOXML_CHAVE_REF: TStringField;
     fdqryTB_NOTA_FISCALNF_NFCE_NAO_EXPORTAR: TStringField;
+    fdmtbXML_CABECALHOXML_INTERMEDIADOR: TIntegerField;
+    fdmtbITENS_MANUAL: TFDMemTable;
+    dsITENS_MANUAL: TDataSource;
+    fdqryITENS_MANUALITEM_SEQ: TIntegerField;
+    fdqryITENS_MANUALITEM_COD_PROD: TStringField;
+    fdqryTB_NOTA_FISCAL_CONFIGNFC_PRODUTO_JOGAR_REFERENCIA: TStringField;
     procedure fdqryTB_NOTA_FISCALCalcFields(DataSet: TDataSet);
   private
     { Private declarations }

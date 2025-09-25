@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxControls,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics, cxControls,
   cxLookAndFeels, cxLookAndFeelPainters, cxStyles, cxCustomData, cxFilter,
   cxData, cxDataStorage, cxEdit, cxNavigator, Data.DB, cxDBData, dxPSGlbl,
   dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
@@ -21,10 +21,19 @@ uses
   dxSkinOffice2007Black, dxSkinOffice2007Blue, dxSkinOffice2007Green, dxSkinOffice2007Pink, dxSkinOffice2007Silver, dxSkinOffice2010Black, dxSkinOffice2010Blue, dxSkinOffice2010Silver,
   dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime,
   dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter, dxSkinsdxBarPainter,
-  dxSkinsdxRibbonPainter;
+  dxSkinsdxRibbonPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
+  dxBarBuiltInMenu, cxImageList, UMovPadrao, cxContainer, FireDAC.Stan.Intf,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan,
+  Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovTransfEstoque = class(TFrmMovPadrao)
+  TFrmMovTransfEstoque = class(TFrmCadPadrao)
     cxgrdCadastroDBTableView1TRE_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1TRE_DT_EMISSAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1TRE_USUARIO: TcxGridDBColumn;
@@ -32,10 +41,6 @@ type
     cxgrdCadastroDBTableView1TRE_EMPRESA_DESTINADA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1EMP_FANTASIA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1TRE_DT_LANCAMENTO: TcxGridDBColumn;
-    Label1: TLabel;
-    Label3: TLabel;
-    Image2: TImage;
-    Image4: TImage;
     cxgrdCadastroDBTableView1USU_NOME: TcxGridDBColumn;
     cxgrdbclmnTIPM_DESCRICAO_ENT: TcxGridDBColumn;
     cxgrdbclmnTIPM_DESCRICAO_SAI: TcxGridDBColumn;
@@ -168,7 +173,6 @@ procedure TFrmMovTransfEstoque.cxgrdCadastroDBTableView1FocusedRecordChanged(
 begin
   inherited;
   btnCancelar.Enabled := (Permissao.pCancelar = 'S') and (DMTransfEstoque.fdqryLISTA_TRANSF_ESTOQUETRE_STATUS.AsString <> 'C');
-
 end;
 
 procedure TFrmMovTransfEstoque.FormClose(Sender: TObject;

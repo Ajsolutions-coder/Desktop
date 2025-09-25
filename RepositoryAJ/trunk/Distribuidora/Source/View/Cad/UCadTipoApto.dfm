@@ -1,19 +1,19 @@
 inherited frmCadTipoApto: TfrmCadTipoApto
   Caption = 'Tipo Apartamento'
-  ClientHeight = 461
-  ClientWidth = 634
+  ClientHeight = 460
+  ClientWidth = 630
   OnClose = FormClose
   ExplicitWidth = 646
   ExplicitHeight = 499
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 634
-    Height = 420
+    Width = 630
+    Height = 419
     ExplicitWidth = 630
     ExplicitHeight = 419
     inherited pnlControles: TPanel
-      Top = 304
-      Width = 624
+      Top = 327
+      Width = 620
       ExplicitTop = 306
       ExplicitWidth = 620
       inherited btnIncluir: TcxButton
@@ -43,10 +43,11 @@ inherited frmCadTipoApto: TfrmCadTipoApto
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 624
+      Width = 620
       ExplicitWidth = 620
       inherited lb1: TLabel
-        Left = 14
+        Left = 13
+        ExplicitLeft = 14
       end
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
@@ -54,29 +55,34 @@ inherited frmCadTipoApto: TfrmCadTipoApto
           'DESCRICAO'
           'ABREVIATURA')
         Text = 'DESCRICAO'
-        ExplicitWidth = 216
+        ExplicitWidth = 208
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 380
         Width = 380
       end
-      inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 365
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
       end
-      inherited btnFiltrar: TcxButton
-        Left = 460
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 456
+      inherited edtPesquisaRapida: TcxTextEdit
+        ExplicitWidth = 357
+        Width = 357
       end
       inherited btnConfigura: TcxButton
-        Left = 542
+        Left = 577
         LookAndFeel.SkinName = ''
         ExplicitLeft = 538
       end
+      inherited btnFiltrar: TcxButton
+        Left = 537
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 456
+      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 624
-      Height = 247
+      Width = 620
+      Height = 276
       ExplicitWidth = 620
       ExplicitHeight = 249
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -94,8 +100,8 @@ inherited frmCadTipoApto: TfrmCadTipoApto
       end
     end
     inherited pnlButoon: TPanel
-      Top = 364
-      Width = 624
+      Top = 387
+      Width = 620
       ExplicitTop = 366
       ExplicitWidth = 620
       inherited acttb1: TActionToolBar
@@ -103,16 +109,9 @@ inherited frmCadTipoApto: TfrmCadTipoApto
         ExplicitWidth = 618
       end
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 391
-      ExplicitTop = 393
-      ExplicitWidth = 620
-      ExplicitHeight = 24
-      Width = 624
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 634
+    Width = 630
     Caption = 'Cadastro Tipo de Apartamento'
     ExplicitWidth = 630
   end

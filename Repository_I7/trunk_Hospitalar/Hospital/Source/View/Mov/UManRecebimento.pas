@@ -32,7 +32,12 @@ uses
   dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
   dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter, dxSkinMetropolis,
   dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
-  UClassFormaPagto, UDMFormaPagto, UManFormaPagto, Vcl.Menus, cxButtons;
+  UClassFormaPagto, UDMFormaPagto, UManFormaPagto, Vcl.Menus, cxButtons,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations;
 
 type
   TFrmManRecebimento = class(TFrmManPadrao)
@@ -258,8 +263,8 @@ procedure TFrmManRecebimento.AjustarControlesTela;
 begin
   pnlDados.Enabled := True;
   pgcManutencao.ActivePage     := tsDadosPrincipais;
-  pnlDadosPrincipais.Enabled   := ((Acao = 'I') or (Acao = 'A'));
-  pnlPlanoContas.Enabled       := ((Acao = 'I') or (Acao = 'A'));
+  pnlDadosPrincipais.Enabled   := ((Acao = 'I') or (Acao = 'A') or (Acao = 'B'));
+  pnlPlanoContas.Enabled       := ((Acao = 'I') or (Acao = 'A') or (Acao = 'B'));
   dbchkREC_PAGO_CARTAO.Enabled := (DMRecebimento.fdqryTB_RECEBIMENTOREC_STATUS.AsString = 'AB') or (DMRecebimento.fdqryTB_RECEBIMENTOREC_STATUS.AsString = 'PC');
   CarregarDadosCliente;
   CarregarDadosVendedor;
@@ -284,6 +289,9 @@ begin
 
   if ((Acao = 'I') or (Acao = 'A')) and (dbcbbREC_TIPO.Enabled) then
     dbcbbREC_TIPO.SetFocus;
+
+  if (Acao = 'B') then
+    dbedtREC_DT_VENCIMENTO.SetFocus;
 
   //dbchkREC_SISTEMA.Enabled := (DMRecebimento.fdqryTB_RECEBIMENTOREC_ORIGEM.AsString = 'MANUAL');
 

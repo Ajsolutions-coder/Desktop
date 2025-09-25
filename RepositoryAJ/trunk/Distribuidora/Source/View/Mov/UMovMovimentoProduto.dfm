@@ -2,7 +2,7 @@ inherited FrmMovMovimentoProduto: TFrmMovMovimentoProduto
   Caption = 'Sistema de Gest'#227'o - Estoque'
   ClientWidth = 1114
   OnClose = FormClose
-  ExplicitWidth = 1130
+  ExplicitWidth = 1126
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1114

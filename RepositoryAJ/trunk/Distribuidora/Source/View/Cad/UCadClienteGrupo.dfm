@@ -1,22 +1,21 @@
 inherited frmCadClienteGrupo: TfrmCadClienteGrupo
   Caption = 'Grupo de Clientes'
-  ClientHeight = 440
-  ClientWidth = 710
+  ClientHeight = 439
+  ClientWidth = 706
   OnClose = FormClose
-  ExplicitWidth = 726
-  ExplicitHeight = 479
+  ExplicitWidth = 718
+  ExplicitHeight = 477
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 710
-    Height = 399
-    ExplicitWidth = 710
-    ExplicitHeight = 399
+    Width = 706
+    Height = 398
+    ExplicitWidth = 702
+    ExplicitHeight = 397
     inherited pnlControles: TPanel
-      Top = 313
-      Width = 700
-      ExplicitLeft = 18
-      ExplicitTop = 348
-      ExplicitWidth = 704
+      Top = 333
+      Width = 696
+      ExplicitTop = 332
+      ExplicitWidth = 692
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -35,21 +34,25 @@ inherited frmCadClienteGrupo: TfrmCadClienteGrupo
         Visible = False
       end
       inherited btnImprimir: TcxButton
-        Left = 711
+        Left = 610
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 711
+        ExplicitLeft = 610
+      end
+      inherited btnOpcoes: TcxButton
+        Left = 510
+        ExplicitLeft = 510
       end
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 700
-      ExplicitWidth = 700
+      Width = 696
+      ExplicitWidth = 692
       inherited lb1: TLabel
-        Left = 12
+        Left = 10
         ExplicitLeft = 13
       end
       inherited cbbFiltro: TcxComboBox
@@ -59,32 +62,34 @@ inherited frmCadClienteGrupo: TfrmCadClienteGrupo
           'DESCRICAO')
         Text = 'DESCRICAO'
         ExplicitLeft = 13
-        ExplicitWidth = 216
-        Width = 216
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 684
         Width = 684
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+        ExplicitLeft = 1026
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-        Width = 365
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 536
-        LookAndFeel.SkinName = ''
       end
       inherited btnConfigura: TcxButton
-        Left = 618
+        Left = 653
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 649
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 613
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 609
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 700
-      Height = 229
-      ExplicitWidth = 704
-      ExplicitHeight = 252
+      Width = 696
+      Height = 255
+      ExplicitWidth = 692
+      ExplicitHeight = 254
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMClienteGrupo.dsLISTA_CLIENTE_GRUPO
         object cxgrdbclmnCadastroDBTableView1CLIG_ID: TcxGridDBColumn
@@ -96,26 +101,20 @@ inherited frmCadClienteGrupo: TfrmCadClienteGrupo
       end
     end
     inherited pnlButoon: TPanel
-      Top = 286
-      Width = 700
-      ExplicitTop = 368
-      ExplicitWidth = 704
+      Top = 306
+      Width = 696
+      ExplicitTop = 305
+      ExplicitWidth = 692
       inherited acttb1: TActionToolBar
-        Width = 702
-        ExplicitLeft = 3
-        ExplicitWidth = 702
+        Width = 694
+        ExplicitWidth = 690
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 373
-      ExplicitWidth = 1141
-      Width = 700
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 710
+    Width = 706
     Caption = 'Cadastro de Grupo de Clientes'
-    ExplicitWidth = 714
+    ExplicitWidth = 702
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

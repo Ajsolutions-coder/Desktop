@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxControls,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, cxGraphics, cxControls,
   cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit, cxStyles,
   cxCustomData, cxFilter, cxData, cxDataStorage, cxNavigator, Data.DB, cxDBData,
   Vcl.AppEvnts, ACBrBase, ACBrEnterTab, cxClasses, cxGridLevel,
@@ -31,19 +31,19 @@ uses
   dxPScxEditorProducers, dxPScxExtEditorProducers, dxSkinsdxBarPainter,
   dxSkinsdxRibbonPainter, System.ImageList, dxPSCore, dxPScxCommon, Vcl.Menus,
   cxGridCustomPopupMenu, cxGridPopupMenu, cxButtons, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
-  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, UCadPadrao;
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, UCadPadrao,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, UMovPadrao;
 
 type
-  TfrmCadOrcamentoConfig = class(TFrmMovPadrao)
+  TfrmCadOrcamentoConfig = class(TFrmCadPadrao)
     cxgrdCadastroDBTableView1ECFS_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1ECFS_STATUS: TcxGridDBColumn;
     gridItensDBTableViewInventarioDBTableView1CadastroDBTableView1ECFS_DATA_CADASTRO: TcxGridDBColumn;
     ilECF: TImageList;
-    grp1: TGroupBox;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
     cxgrdCadastroDBTableView1ECF_DESCRICAO: TcxGridDBColumn;
     gridItensDBTableViewInventarioDBTableView1CadastroDBTableView1Column1: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
@@ -131,7 +131,6 @@ begin
   inherited;
   UClassOrcamentoConfig.FecharQueryLista();
   DMOrcamentoConfig.fdqryLISTA_ECF.SQL.Text := SqlPadrao;
-
 end;
 
 procedure TfrmCadOrcamentoConfig.FormShow(Sender: TObject);

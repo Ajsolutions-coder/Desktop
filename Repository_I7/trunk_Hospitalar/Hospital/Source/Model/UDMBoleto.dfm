@@ -64,6 +64,7 @@ object DMBoleto: TDMBoleto
         '_cedente_conta_dig) as Conta,'
       '    tb_recebimento.rec_cliente,'
       '    tb_recebimento.rec_cobrar_juros,'
+      '    tb_recebimento.rec_status,'
       '    tb_boleto.bol_avalista_nome,'
       '    tb_boleto.bol_avalista_cnpj_cpf,'
       '    tb_boleto.bol_avalista_endereco,'
@@ -480,6 +481,14 @@ object DMBoleto: TDMBoleto
       ProviderFlags = []
       ReadOnly = True
       Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_BOLETOREC_STATUS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'REC_STATUS'
+      Origin = 'REC_STATUS'
+      ProviderFlags = []
+      ReadOnly = True
       Size = 2
     end
   end
@@ -9363,5 +9372,296 @@ object DMBoleto: TDMBoleto
     DataSet = fdqryPESQUISA_BOL_CONF
     Left = 760
     Top = 167
+  end
+  object fdqryTB_BOLETO: TFDQuery
+    Connection = DMBase.fdconBase
+    SQL.Strings = (
+      'select'
+      '    tb_boleto.*'
+      'from tb_boleto'
+      'where '
+      '   ('
+      '      (tb_boleto.bol_empresa = :bol_empresa)'
+      '   and '
+      '      (tb_boleto.bol_recebimento = :bol_recebimento)'
+      '   )')
+    Left = 792
+    Top = 246
+    ParamData = <
+      item
+        Name = 'BOL_EMPRESA'
+        DataType = ftLargeint
+        ParamType = ptInput
+      end
+      item
+        Name = 'BOL_RECEBIMENTO'
+        DataType = ftLargeint
+        ParamType = ptInput
+      end>
+    object fdqryTB_BOLETOBOL_EMPRESA: TIntegerField
+      FieldName = 'BOL_EMPRESA'
+      Origin = 'BOL_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_BOLETOBOL_ID: TIntegerField
+      FieldName = 'BOL_ID'
+      Origin = 'BOL_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_BOLETOBOL_REMESSA: TIntegerField
+      FieldName = 'BOL_REMESSA'
+      Origin = 'BOL_REMESSA'
+    end
+    object fdqryTB_BOLETOBOL_SELECIONADO: TStringField
+      FieldName = 'BOL_SELECIONADO'
+      Origin = 'BOL_SELECIONADO'
+      Size = 1
+    end
+    object fdqryTB_BOLETOBOL_DOCUMENTO: TStringField
+      FieldName = 'BOL_DOCUMENTO'
+      Origin = 'BOL_DOCUMENTO'
+    end
+    object fdqryTB_BOLETOBOL_DT_DOCUMENTO: TDateField
+      FieldName = 'BOL_DT_DOCUMENTO'
+      Origin = 'BOL_DT_DOCUMENTO'
+    end
+    object fdqryTB_BOLETOBOL_DT_VENCIMENTO: TDateField
+      FieldName = 'BOL_DT_VENCIMENTO'
+      Origin = 'BOL_DT_VENCIMENTO'
+    end
+    object fdqryTB_BOLETOBOL_ESPECIE_DOC: TStringField
+      FieldName = 'BOL_ESPECIE_DOC'
+      Origin = 'BOL_ESPECIE_DOC'
+      Size = 4
+    end
+    object fdqryTB_BOLETOBOL_DT_LANCAMENTO: TSQLTimeStampField
+      FieldName = 'BOL_DT_LANCAMENTO'
+      Origin = 'BOL_DT_LANCAMENTO'
+    end
+    object fdqryTB_BOLETOBOL_NOSSO_NUMERO: TStringField
+      FieldName = 'BOL_NOSSO_NUMERO'
+      Origin = 'BOL_NOSSO_NUMERO'
+      Size = 100
+    end
+    object fdqryTB_BOLETOBOL_VALOR_DOCUMENTO: TBCDField
+      FieldName = 'BOL_VALOR_DOCUMENTO'
+      Origin = 'BOL_VALOR_DOCUMENTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_BOLETOBOL_SACADO_NOME: TStringField
+      FieldName = 'BOL_SACADO_NOME'
+      Origin = 'BOL_SACADO_NOME'
+      Size = 100
+    end
+    object fdqryTB_BOLETOBOL_SACADO_CNPJ_CPF: TStringField
+      FieldName = 'BOL_SACADO_CNPJ_CPF'
+      Origin = 'BOL_SACADO_CNPJ_CPF'
+      Size = 14
+    end
+    object fdqryTB_BOLETOBOL_SACADO_ENDERECO: TStringField
+      FieldName = 'BOL_SACADO_ENDERECO'
+      Origin = 'BOL_SACADO_ENDERECO'
+      Size = 100
+    end
+    object fdqryTB_BOLETOBOL_SACADO_NUMERO: TStringField
+      FieldName = 'BOL_SACADO_NUMERO'
+      Origin = 'BOL_SACADO_NUMERO'
+      Size = 10
+    end
+    object fdqryTB_BOLETOBOL_SACADO_COMPL: TStringField
+      FieldName = 'BOL_SACADO_COMPL'
+      Origin = 'BOL_SACADO_COMPL'
+    end
+    object fdqryTB_BOLETOBOL_SACADO_BAIRRO: TStringField
+      FieldName = 'BOL_SACADO_BAIRRO'
+      Origin = 'BOL_SACADO_BAIRRO'
+      Size = 50
+    end
+    object fdqryTB_BOLETOBOL_SACADO_CIDADE: TStringField
+      FieldName = 'BOL_SACADO_CIDADE'
+      Origin = 'BOL_SACADO_CIDADE'
+      Size = 80
+    end
+    object fdqryTB_BOLETOBOL_SACADO_UF: TStringField
+      FieldName = 'BOL_SACADO_UF'
+      Origin = 'BOL_SACADO_UF'
+      Size = 2
+    end
+    object fdqryTB_BOLETOBOL_SACADO_CEP: TStringField
+      FieldName = 'BOL_SACADO_CEP'
+      Origin = 'BOL_SACADO_CEP'
+      Size = 10
+    end
+    object fdqryTB_BOLETOBOL_LOCAL_PAG: TStringField
+      FieldName = 'BOL_LOCAL_PAG'
+      Origin = 'BOL_LOCAL_PAG'
+      Size = 100
+    end
+    object fdqryTB_BOLETOBOL_VALOR_ABATIMENTO: TBCDField
+      FieldName = 'BOL_VALOR_ABATIMENTO'
+      Origin = 'BOL_VALOR_ABATIMENTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_BOLETOBOL_VALOR_MORA_JUROS: TBCDField
+      FieldName = 'BOL_VALOR_MORA_JUROS'
+      Origin = 'BOL_VALOR_MORA_JUROS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_BOLETOBOL_VALOR_DESCONTO: TBCDField
+      FieldName = 'BOL_VALOR_DESCONTO'
+      Origin = 'BOL_VALOR_DESCONTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_BOLETOBOL_PERCENTUAL_MULTA: TBCDField
+      FieldName = 'BOL_PERCENTUAL_MULTA'
+      Origin = 'BOL_PERCENTUAL_MULTA'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_BOLETOBOL_DT_MORA_JUROS: TDateField
+      FieldName = 'BOL_DT_MORA_JUROS'
+      Origin = 'BOL_DT_MORA_JUROS'
+    end
+    object fdqryTB_BOLETOBOL_DT_DESCONTO: TDateField
+      FieldName = 'BOL_DT_DESCONTO'
+      Origin = 'BOL_DT_DESCONTO'
+    end
+    object fdqryTB_BOLETOBOL_DT_ABATIMENTO: TDateField
+      FieldName = 'BOL_DT_ABATIMENTO'
+      Origin = 'BOL_DT_ABATIMENTO'
+    end
+    object fdqryTB_BOLETOBOL_DT_PROTESTO: TDateField
+      FieldName = 'BOL_DT_PROTESTO'
+      Origin = 'BOL_DT_PROTESTO'
+    end
+    object fdqryTB_BOLETOBOL_MENSAGEM: TStringField
+      FieldName = 'BOL_MENSAGEM'
+      Origin = 'BOL_MENSAGEM'
+      Size = 2000
+    end
+    object fdqryTB_BOLETOBOL_RECEBIMENTO: TIntegerField
+      FieldName = 'BOL_RECEBIMENTO'
+      Origin = 'BOL_RECEBIMENTO'
+    end
+    object fdqryTB_BOLETOBOL_ORIGEM: TStringField
+      FieldName = 'BOL_ORIGEM'
+      Origin = 'BOL_ORIGEM'
+      Size = 30
+    end
+    object fdqryTB_BOLETOBOL_ID_ORIGEM: TIntegerField
+      FieldName = 'BOL_ID_ORIGEM'
+      Origin = 'BOL_ID_ORIGEM'
+    end
+    object fdqryTB_BOLETOBOL_STATUS: TStringField
+      FieldName = 'BOL_STATUS'
+      Origin = 'BOL_STATUS'
+      Size = 1
+    end
+    object fdqryTB_BOLETOBOL_PARCELA: TIntegerField
+      FieldName = 'BOL_PARCELA'
+      Origin = 'BOL_PARCELA'
+    end
+    object fdqryTB_BOLETOBOL_DT_BAIXA: TDateField
+      FieldName = 'BOL_DT_BAIXA'
+      Origin = 'BOL_DT_BAIXA'
+    end
+    object fdqryTB_BOLETOBOL_CARTEIRA: TStringField
+      FieldName = 'BOL_CARTEIRA'
+      Origin = 'BOL_CARTEIRA'
+      Size = 10
+    end
+    object fdqryTB_BOLETOBOL_REMESSA_CANC: TIntegerField
+      FieldName = 'BOL_REMESSA_CANC'
+      Origin = 'BOL_REMESSA_CANC'
+    end
+    object fdqryTB_BOLETOBOL_CODIGO_MORA: TStringField
+      FieldName = 'BOL_CODIGO_MORA'
+      Origin = 'BOL_CODIGO_MORA'
+      Size = 1
+    end
+    object fdqryTB_BOLETOBOL_TIPO_PROTESTO: TStringField
+      FieldName = 'BOL_TIPO_PROTESTO'
+      Origin = 'BOL_TIPO_PROTESTO'
+      Size = 1
+    end
+    object fdqryTB_BOLETOBOL_BOLETO_CONF: TIntegerField
+      FieldName = 'BOL_BOLETO_CONF'
+      Origin = 'BOL_BOLETO_CONF'
+    end
+    object fdqryTB_BOLETOBOL_DT_ANTECIPACAO: TDateField
+      FieldName = 'BOL_DT_ANTECIPACAO'
+      Origin = 'BOL_DT_ANTECIPACAO'
+    end
+    object fdqryTB_BOLETOBOL_DT_RET_DESC: TDateField
+      FieldName = 'BOL_DT_RET_DESC'
+      Origin = 'BOL_DT_RET_DESC'
+    end
+    object fdqryTB_BOLETOBOL_DT_MULTA: TDateField
+      FieldName = 'BOL_DT_MULTA'
+      Origin = 'BOL_DT_MULTA'
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_NOME: TStringField
+      FieldName = 'BOL_AVALISTA_NOME'
+      Origin = 'BOL_AVALISTA_NOME'
+      Size = 100
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_CNPJ_CPF: TStringField
+      FieldName = 'BOL_AVALISTA_CNPJ_CPF'
+      Origin = 'BOL_AVALISTA_CNPJ_CPF'
+      Size = 14
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_ENDERECO: TStringField
+      FieldName = 'BOL_AVALISTA_ENDERECO'
+      Origin = 'BOL_AVALISTA_ENDERECO'
+      Size = 100
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_NUMERO: TStringField
+      FieldName = 'BOL_AVALISTA_NUMERO'
+      Origin = 'BOL_AVALISTA_NUMERO'
+      Size = 10
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_COMPL: TStringField
+      FieldName = 'BOL_AVALISTA_COMPL'
+      Origin = 'BOL_AVALISTA_COMPL'
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_BAIRRO: TStringField
+      FieldName = 'BOL_AVALISTA_BAIRRO'
+      Origin = 'BOL_AVALISTA_BAIRRO'
+      Size = 50
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_CIDADE: TStringField
+      FieldName = 'BOL_AVALISTA_CIDADE'
+      Origin = 'BOL_AVALISTA_CIDADE'
+      Size = 50
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_UF: TStringField
+      FieldName = 'BOL_AVALISTA_UF'
+      Origin = 'BOL_AVALISTA_UF'
+      Size = 2
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_CEP: TStringField
+      FieldName = 'BOL_AVALISTA_CEP'
+      Origin = 'BOL_AVALISTA_CEP'
+      Size = 10
+    end
+    object fdqryTB_BOLETOBOL_AVALISTA_FONE: TStringField
+      FieldName = 'BOL_AVALISTA_FONE'
+      Origin = 'BOL_AVALISTA_FONE'
+    end
+    object fdqryTB_BOLETOBOL_BORDERO_COBRANCA: TIntegerField
+      FieldName = 'BOL_BORDERO_COBRANCA'
+      Origin = 'BOL_BORDERO_COBRANCA'
+    end
+  end
+  object dsTB_BOLETO: TDataSource
+    DataSet = fdqryTB_BOLETO
+    Left = 792
+    Top = 299
   end
 end

@@ -1,17 +1,18 @@
 inherited FrmCadImpressoes: TFrmCadImpressoes
   Caption = 'Impress'#245'es'
-  ClientHeight = 464
-  ClientWidth = 1151
-  ExplicitHeight = 503
+  ClientHeight = 552
+  ClientWidth = 895
+  ExplicitWidth = 909
+  ExplicitHeight = 587
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1151
-    Height = 423
-    ExplicitHeight = 423
+    Width = 895
+    Height = 511
+    ExplicitHeight = 419
     inherited pnlControles: TPanel
-      Top = 337
-      Width = 1141
-      ExplicitTop = 337
+      Top = 446
+      Width = 885
+      ExplicitTop = 354
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -50,26 +51,36 @@ inherited FrmCadImpressoes: TFrmCadImpressoes
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1141
+      Width = 885
+      inherited lb1: TLabel
+        Left = 3
+      end
       inherited cbbFiltro: TcxComboBox
-        Width = 220
+        ExplicitWidth = 218
+        Width = 0
+      end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 786
+        ExplicitLeft = 1040
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        Width = 369
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 977
-        LookAndFeel.SkinName = ''
+        ExplicitWidth = 367
+        Width = 113
       end
       inherited btnConfigura: TcxButton
-        Left = 1059
+        Left = 842
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 802
         LookAndFeel.SkinName = ''
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1141
-      Height = 253
-      ExplicitHeight = 280
+      Width = 885
+      Height = 368
+      ExplicitHeight = 276
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMImpressoes.dsLISTA_IMPRESSAO
         object cxgrdCadastroDBTableView1IMP_ID: TcxGridDBColumn
@@ -131,19 +142,16 @@ inherited FrmCadImpressoes: TFrmCadImpressoes
       end
     end
     inherited pnlButoon: TPanel
-      Top = 310
-      Width = 1141
-      ExplicitTop = 331
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 397
-      ExplicitWidth = 1145
-      ExplicitHeight = 21
-      Width = 1141
+      Top = 419
+      Width = 885
+      ExplicitTop = 327
+      inherited acttb1: TActionToolBar
+        Width = 883
+      end
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1151
+    Width = 895
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

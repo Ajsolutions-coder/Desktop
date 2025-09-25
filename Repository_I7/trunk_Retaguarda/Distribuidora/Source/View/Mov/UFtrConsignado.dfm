@@ -1,47 +1,47 @@
 inherited FrmFtrConsignado: TFrmFtrConsignado
   Caption = 'Filtro de Consignados'
-  ClientHeight = 421
-  ClientWidth = 899
-  ExplicitWidth = 905
-  ExplicitHeight = 450
-  PixelsPerInch = 96
+  ClientHeight = 417
+  ClientWidth = 897
+  ExplicitWidth = 913
+  ExplicitHeight = 456
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 375
-    Width = 899
+    Top = 357
+    Width = 897
     ExplicitTop = 375
     ExplicitWidth = 899
-    inherited btnFechar: TBitBtn
-      Left = 767
-      ExplicitLeft = 767
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 642
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 642
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 767
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 767
+    end
+    inherited btnFechar: TcxButton
+      Left = 767
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 767
     end
   end
   inherited pnlDados: TPanel
-    Width = 899
-    Height = 375
+    Width = 897
+    Height = 357
     ExplicitWidth = 899
     ExplicitHeight = 375
     inherited pgcManutencao: TPageControl
       Width = 895
-      Height = 371
+      Height = 357
       ExplicitWidth = 895
       ExplicitHeight = 371
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 887
-        ExplicitHeight = 343
+        ExplicitHeight = 329
         inherited pnlDadosPrincipais: TPanel
           Width = 887
-          Height = 343
+          Height = 329
           ExplicitWidth = 887
           ExplicitHeight = 343
           object pnl1: TPanel
@@ -192,7 +192,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
               AlignWithMargins = True
               Left = 544
               Top = 7
-              Width = 332
+              Width = 330
               Height = 69
               Align = alClient
               Caption = '| Informe o Per'#237'odo da Consulta |'
@@ -203,6 +203,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 4
+              ExplicitWidth = 332
               object lbl1: TLabel
                 Left = 120
                 Top = 17
@@ -301,7 +302,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
           object pnl2: TPanel
             Left = 2
             Top = 85
-            Width = 883
+            Width = 881
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -309,6 +310,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
+            ExplicitWidth = 883
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -498,7 +500,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
           object pnl3: TPanel
             Left = 2
             Top = 168
-            Width = 883
+            Width = 881
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -506,6 +508,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
+            ExplicitWidth = 883
             object grpTipoFrete: TGroupBox
               AlignWithMargins = True
               Left = 754
@@ -550,7 +553,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
               AlignWithMargins = True
               Left = 439
               Top = 7
-              Width = 309
+              Width = 307
               Height = 69
               Align = alClient
               Caption = '| Informe o Transportador |'
@@ -561,6 +564,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 309
               object edtCodigoTransportador: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -706,7 +710,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
           object pnl4: TPanel
             Left = 2
             Top = 251
-            Width = 883
+            Width = 881
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -714,6 +718,7 @@ inherited FrmFtrConsignado: TFrmFtrConsignado
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 3
+            ExplicitWidth = 883
             object grpNatOp: TGroupBox
               AlignWithMargins = True
               Left = 7

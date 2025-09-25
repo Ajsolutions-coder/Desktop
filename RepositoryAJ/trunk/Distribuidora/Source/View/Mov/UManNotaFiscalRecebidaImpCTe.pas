@@ -553,7 +553,7 @@ begin
   edtDataInicial.Date := getDate;
   edtDataFinal.Date := getDate;
   dbedtNF_NAT_OP.SetFocus;
-  cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := True;
+  //cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := True;
 end;
 
 procedure TFrmManNotaFiscalRecebidaImpCTe.PreencherFiltros;

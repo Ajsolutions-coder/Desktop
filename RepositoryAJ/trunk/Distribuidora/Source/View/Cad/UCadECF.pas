@@ -46,11 +46,6 @@ type
     cxgrdCadastroDBTableView1ECFS_DATA_CADASTRO: TcxGridDBColumn;
     ilECF: TImageList;
     cxgrdCadastroDBTableView1ECF_DESCRICAO: TcxGridDBColumn;
-    grp1: TGroupBox;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);

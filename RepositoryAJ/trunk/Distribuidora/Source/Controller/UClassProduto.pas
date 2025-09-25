@@ -728,6 +728,7 @@ Type
   procedure AbrirProdutoAnalise(pProduto: TProduto; pQualEstoque, pOpcoes: string; pDias: integer; pDtInicial, pDtFinal: TDate; pFornecedor: integer = 0);
   procedure FecharProdutoAnalise();
   procedure DesmarcarTodosProdutos(pTransacao: TFDTransaction);
+  function EnviarProdutosGondola(pRegistros: TCxGridDBTableView; pTrocarPreco: boolean = False): integer;
 
   var
     // Querys para Lançar a Auditoria
@@ -750,7 +751,7 @@ Type
 implementation
 
 uses UClassAuditoria, UClassUnidadeMedida, UClassGrade, UClassExportarCadastro,
-  UClassEmpresa, UDMEmpresa, UClassCliente, UClassGondola, UClassSetorMov, UDMAcertoEstoque, UClassAcertoEstoque, UClassRegistroUtilizado, UManProduto;
+  UClassEmpresa, UDMEmpresa, UClassCliente, UClassGondola, UClassSetorMov, UDMAcertoEstoque, UClassAcertoEstoque, UClassRegistroUtilizado, UManProduto, USplash;
 
 procedure AbrirQueryLista;
 begin
@@ -1619,9 +1620,9 @@ begin
       DMProduto.fdqryTB_PRODUTO.Post;
 
     //Abro a tabela com os dados
-    UClassProduto.AbrirQueryProdutoHeranca(vCodigoProduto);
+    //UClassProduto.AbrirQueryProdutoHeranca(vCodigoProduto);
     // Gravar cabeçalho do produto nas outras empresas
-    UClassProduto.ExportarProdutoEmpresasHeranca();
+    //UClassProduto.ExportarProdutoEmpresasHeranca();
 
     // Incluir registro Produto Tributos
     DMProduto.fdqryTB_PRODUTO_TRIBUTO.Insert;
@@ -8318,5 +8319,56 @@ begin
     FreeAndNil(Query);
   end;
 end;
+
+function EnviarProdutosGondola(pRegistros: TCxGridDBTableView; pTrocarPreco: boolean = False): integer;
+var
+  vNumeroAlterados, I: integer;
+  vParametro: TParametro;
+  vGondola: TGondola;
+begin
+  ConstruiSplash('Enviando Produtos para Gôndola', 'V', True);
+  FrmSplash.pbProgresso.Position := 1;
+  FrmSplash.pbProgresso.Properties.Min := 1;
+  FrmSplash.pbProgresso.Properties.Max := pRegistros.Controller.SelectedRecordCount;
+  try
+    vNumeroAlterados := 0;
+    for I := 0 to pRegistros.Controller.SelectedRecordCount - 1 do
+    begin
+      FrmSplash.pbProgresso.Position := I + 1;
+      FrmSplash.pbProgresso.Refresh;
+      if (I mod 10 = 0) then
+        Application.ProcessMessages;
+      vGondola := TGondola.Create;
+      try
+        if not(VarToStrDef(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_ID').Index], '') = EmptyStr) then
+        begin
+          vGondola.GdlProduto := integer(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_ID').Index]);
+          vGondola.GdlQuantidade := 1;
+          vGondola.GdlUN := VarToStrDef(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_UN_VENDA').Index], '');
+          vGondola.GdlDescricao := VarToStrDef(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_DESCRICAO').Index], '');
+
+          if (pTrocarPreco) then
+            vGondola.GdlPrecoVenda := Currency(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_PRECO_VENDA').Index]);
+
+          try
+            vGondola.GdlPedidoVenda := integer(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_ID').Index]);
+            vGondola.GdlNotaFiscal := integer(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_ID').Index]);
+          except
+
+          end;
+
+          UClassGondola.IncluirProdutoGondola(vGondola, DMProduto.fdtrnsProduto);
+          Inc(vNumeroAlterados);
+        end;
+      finally
+        FreeAndNil(vGondola);
+      end;
+    end;
+    Result := vNumeroAlterados;
+  finally
+    DestruirSplash();
+  end;
+end;
+
 end.
 

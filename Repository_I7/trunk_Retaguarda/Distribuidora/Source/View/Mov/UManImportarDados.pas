@@ -902,7 +902,10 @@ begin
             pQuery.ParamByName('REP_ENDERECO').AsString := UpperCase(Trim(TGlobal.GetInstance.SubstituirCaracterEspecial(QueryRepresentada.FieldByName('repEndereco').AsString, True)));
             pQuery.ParamByName('REP_BAIRRO').AsString := UpperCase(Trim(TGlobal.GetInstance.SubstituirCaracterEspecial(QueryRepresentada.FieldByName('repBairro').AsString, True)));
 
-            vCidade := UClassCidade.RetornarDadosCidade(0, EmptyStr, QueryRepresentada.FieldByName('repNomeCidade').AsString, QueryRepresentada.FieldByName('repUf').AsString, True);
+            vCidade := UClassCidade.RetornarDadosCidade(0,
+                                                        EmptyStr,
+                                                        QueryRepresentada.FieldByName('repNomeCidade').AsString,
+                                                        QueryRepresentada.FieldByName('repUf').AsString);
             try
               pQuery.ParamByName('REP_CIDADE').AsInteger := vCidade.CidId;
             finally
@@ -1247,7 +1250,7 @@ begin
           pQuery.ParamByName('VDR_COMPLEMENTO').AsString := UpperCase(Trim(TGlobal.GetInstance.SubstituirCaracterEspecial(QueryVendedor.FieldByName('venComplemento').AsString, True)));
           pQuery.ParamByName('VDR_BAIRRO').AsString := UpperCase(Trim(TGlobal.GetInstance.SubstituirCaracterEspecial(QueryVendedor.FieldByName('venBairro').AsString, True)));
 
-          vCidade := UClassCidade.RetornarDadosCidade(0, EmptyStr, QueryVendedor.FieldByName('venNomeCidade').AsString, QueryVendedor.FieldByName('venUF').AsString, True);
+          vCidade := UClassCidade.RetornarDadosCidade(0, EmptyStr, QueryVendedor.FieldByName('venNomeCidade').AsString, QueryVendedor.FieldByName('venUF').AsString);
           try
             if vCidade.CidId > 0 then
               pQuery.ParamByName('VDR_CIDADE').AsInteger := vCidade.CidId;
@@ -1473,7 +1476,7 @@ begin
           pQuery.ParamByName('CLI_COMPLEMENTO').AsString := UpperCase(Trim(TGlobal.GetInstance.SubstituirCaracterEspecial(QueryCliente.FieldByName('cliComplemento').AsString, True)));
           pQuery.ParamByName('CLI_BAIRRO').AsString := UpperCase(Trim(TGlobal.GetInstance.SubstituirCaracterEspecial(QueryCliente.FieldByName('cliBairro').AsString, True)));
 
-          vCidade := UClassCidade.RetornarDadosCidade(0, EmptyStr, QueryCliente.FieldByName('cliNomeCidade').AsString, QueryCliente.FieldByName('cliUF').AsString, True);
+          vCidade := UClassCidade.RetornarDadosCidade(0, EmptyStr, QueryCliente.FieldByName('cliNomeCidade').AsString, QueryCliente.FieldByName('cliUF').AsString);
           try
             if vCidade.CidId > 0 then
               pQuery.ParamByName('CLI_CIDADE').AsInteger := vCidade.CidId;

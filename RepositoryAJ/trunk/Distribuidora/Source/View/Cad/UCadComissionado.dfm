@@ -1,14 +1,9 @@
 inherited FrmCadComissionado: TFrmCadComissionado
   Caption = ' Comissionados'
-  ClientWidth = 1147
   OnClose = FormClose
-  ExplicitWidth = 1163
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1147
-    ExplicitWidth = 1147
     inherited pnlControles: TPanel
-      Width = 1137
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -31,32 +26,20 @@ inherited FrmCadComissionado: TFrmCadComissionado
       end
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 812
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1137
-      ExplicitWidth = 1137
-      inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 216
-        Width = 216
-      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-        Width = 365
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 973
-        LookAndFeel.SkinName = ''
       end
       inherited btnConfigura: TcxButton
-        Left = 1055
+        LookAndFeel.SkinName = ''
+      end
+      inherited btnFiltrar: TcxButton
         LookAndFeel.SkinName = ''
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1137
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMComissionado.dsLISTA_COMISSIONADO
         object cxgrdCadastroDBTableView1COM_ID: TcxGridDBColumn
@@ -69,16 +52,8 @@ inherited FrmCadComissionado: TFrmCadComissionado
         end
       end
     end
-    inherited pnlButoon: TPanel
-      Width = 1137
-    end
-    inherited pgbStatus: TcxProgressBar
-      ExplicitWidth = 1141
-      Width = 1137
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 1147
     Caption = 'Cadastro de Comissionados'
   end
   inherited cxstylrpstryCores: TcxStyleRepository

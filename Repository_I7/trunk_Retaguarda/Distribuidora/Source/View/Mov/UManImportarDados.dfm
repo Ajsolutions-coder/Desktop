@@ -1,14 +1,14 @@
 inherited frmManImportarDados: TfrmManImportarDados
   Caption = 'Importa'#231#227'o de Dados'
-  ClientHeight = 601
-  ClientWidth = 1101
+  ClientHeight = 597
+  ClientWidth = 1099
   OnDestroy = FormDestroy
-  ExplicitWidth = 1113
-  ExplicitHeight = 639
+  ExplicitWidth = 1115
+  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 541
-    Width = 1101
+    Top = 537
+    Width = 1099
     ExplicitTop = 540
     ExplicitWidth = 1097
     inherited btnCancelar: TcxButton
@@ -28,8 +28,8 @@ inherited frmManImportarDados: TfrmManImportarDados
     end
   end
   inherited pnlDados: TPanel
-    Width = 1101
-    Height = 541
+    Width = 1099
+    Height = 537
     ExplicitWidth = 1097
     ExplicitHeight = 540
     inherited pgcManutencao: TPageControl
@@ -52,8 +52,8 @@ inherited frmManImportarDados: TfrmManImportarDados
   object pgc1: TPageControl [2]
     Left = 0
     Top = 0
-    Width = 1101
-    Height = 541
+    Width = 1099
+    Height = 537
     ActivePage = tsRepresentada
     Align = alClient
     TabOrder = 2
@@ -624,7 +624,7 @@ inherited frmManImportarDados: TfrmManImportarDados
           end
           object grpOpcoes: TGroupBox
             Left = 1
-            Top = 263
+            Top = 259
             Width = 435
             Height = 241
             Align = alBottom

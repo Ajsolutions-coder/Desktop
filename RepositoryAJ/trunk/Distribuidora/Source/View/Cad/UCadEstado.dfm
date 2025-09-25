@@ -1,21 +1,22 @@
 inherited frmCadEstado: TfrmCadEstado
   Caption = 'Cadastro de Estado'
-  ClientHeight = 520
-  ClientWidth = 741
+  ClientHeight = 519
+  ClientWidth = 737
   OnClose = FormClose
-  ExplicitWidth = 757
-  ExplicitHeight = 559
+  ExplicitWidth = 749
+  ExplicitHeight = 557
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 741
-    Height = 479
-    ExplicitWidth = 741
-    ExplicitHeight = 479
+    Width = 737
+    Height = 478
+    ExplicitWidth = 733
+    ExplicitHeight = 477
     inherited pnlControles: TPanel
-      Top = 366
-      Width = 731
-      ExplicitTop = 414
-      ExplicitWidth = 731
+      Top = 413
+      Width = 727
+      ExplicitLeft = 20
+      ExplicitTop = 418
+      ExplicitWidth = 727
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -55,8 +56,8 @@ inherited frmCadEstado: TfrmCadEstado
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 731
-      ExplicitWidth = 731
+      Width = 727
+      ExplicitWidth = 723
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'NOME'
@@ -64,29 +65,38 @@ inherited frmCadEstado: TfrmCadEstado
           'SIGLA'
           'REGIAO')
         Text = 'NOME'
+        ExplicitWidth = 204
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 487
         Width = 487
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+        ExplicitLeft = 1026
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 567
-        LookAndFeel.SkinName = ''
-        ExplicitTop = 73
+        ExplicitWidth = 353
+        Width = 357
       end
       inherited btnConfigura: TcxButton
-        Left = 649
+        Left = 684
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 680
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 644
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 640
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 731
-      Height = 309
-      ExplicitWidth = 731
-      ExplicitHeight = 331
+      Width = 727
+      Height = 335
+      ExplicitWidth = 723
+      ExplicitHeight = 334
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMEstado.dsLISTA_ESTADO
         object cxgrdCadastroDBTableView1EST_ID: TcxGridDBColumn
@@ -120,30 +130,25 @@ inherited frmCadEstado: TfrmCadEstado
       end
     end
     inherited pnlButoon: TPanel
-      Top = 447
-      Width = 731
-      ExplicitTop = 447
-      ExplicitWidth = 731
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 426
-      ExplicitHeight = 21
-      Width = 731
+      Top = 386
+      Width = 727
+      ExplicitTop = 445
+      ExplicitWidth = 723
+      inherited acttb1: TActionToolBar
+        Width = 725
+        ExplicitWidth = 721
+      end
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 741
+    Width = 737
     Caption = 'Cadastro de Estado'
-    ExplicitWidth = 741
+    ExplicitWidth = 733
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 80
     Top = 352
     PixelsPerInch = 96
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    Left = 176
-    Top = 352
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 272
@@ -172,5 +177,9 @@ inherited frmCadEstado: TfrmCadEstado
   end
   inherited tmrPesquisa: TTimer
     OnTimer = nil
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 176
+    Top = 352
   end
 end

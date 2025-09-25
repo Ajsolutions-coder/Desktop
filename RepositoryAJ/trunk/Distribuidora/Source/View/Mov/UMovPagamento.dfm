@@ -3,15 +3,15 @@ inherited FrmMovPagamento: TFrmMovPagamento
   ClientWidth = 1140
   OnClose = FormClose
   ExplicitWidth = 1152
-  ExplicitHeight = 636
+  ExplicitHeight = 628
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1140
     ExplicitWidth = 1136
-    ExplicitHeight = 556
+    ExplicitHeight = 548
     inherited pnlControles: TPanel
       Width = 1130
-      ExplicitTop = 491
+      ExplicitTop = 483
       ExplicitWidth = 1126
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -44,32 +44,36 @@ inherited FrmMovPagamento: TFrmMovPagamento
       ExplicitWidth = 1126
       inherited lb1: TLabel
         Left = 14
+        ExplicitLeft = 14
       end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 201
         Width = 205
       end
+      inherited chkTodaParte: TcxCheckBox
+        ExplicitLeft = 1030
+        ExplicitWidth = 77
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 350
         Width = 354
       end
+      inherited btnConfigura: TcxButton
+        Left = 1087
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 1083
+      end
       inherited btnFiltrar: TcxButton
-        Left = 966
+        Left = 1047
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 962
-      end
-      inherited btnConfigura: TcxButton
-        Left = 1048
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 1044
+        ExplicitLeft = 1043
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1130
-      Height = 384
       ExplicitWidth = 1126
-      ExplicitHeight = 383
+      ExplicitHeight = 405
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         DataController.DataSource = DMPagamento.dsLISTA_PAGAMENTO
@@ -274,19 +278,12 @@ inherited FrmMovPagamento: TFrmMovPagamento
     end
     inherited pnlButoon: TPanel
       Width = 1130
-      ExplicitTop = 464
+      ExplicitTop = 456
       ExplicitWidth = 1126
       inherited acttb1: TActionToolBar
         Width = 1128
         ExplicitWidth = 1124
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 441
-      ExplicitTop = 440
-      ExplicitWidth = 1126
-      ExplicitHeight = 24
-      Width = 1130
     end
   end
   inherited pnlTitulo: TPanel

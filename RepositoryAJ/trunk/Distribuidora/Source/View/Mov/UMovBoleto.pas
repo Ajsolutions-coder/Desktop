@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, System.SysUtils, System.Classes,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, Data.DB, Vcl.StdCtrls,  cxGridDBTableView,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, Data.DB, Vcl.StdCtrls,  cxGridDBTableView,
   Vcl.Buttons, Vcl.ExtCtrls, cxControls,
   cxStyles,
   Vcl.ImgList,
@@ -36,10 +36,15 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, UMovPadrao,
+  cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit,
+  cxDropDownEdit;
 
 type
-  TFrmMovBoleto = class(TFrmMovPadrao)
+  TFrmMovBoleto = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1BOL_DOCUMENTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BOL_DT_DOCUMENTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BOL_DT_VENCIMENTO: TcxGridDBColumn;
@@ -48,25 +53,12 @@ type
     cxgrdbclmnCadastroDBTableView1BOL_SACADO_CNPJ_CPF: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BOL_RECEBIMENTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BOL_STATUS: TcxGridDBColumn;
-    lblAberto: TLabel;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img4: TImage;
-    img5: TImage;
-    img7: TImage;
     btnConfiguracao: TBitBtn;
-    btnRetorno: TBitBtn;
-    btnRemessa: TBitBtn;
     cxgrdbclmnCadastroDBTableView1BOL_REMESSA: TcxGridDBColumn;
-    lbl5: TLabel;
-    img2: TImage;
-    btnBaixarBoleta: TBitBtn;
     cxgrdCadastroDBTableView1BOL_DT_BAIXA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BOL_CARTEIRA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BOL_BOLETO_CONF: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1REC_CLIENTE: TcxGridDBColumn;
-    lbl3: TLabel;
-    img1: TImage;
     cxgrdCadastroDBTableView1BOL_NOSSO_NUMERO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BOL_PARCELA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BOL_VALOR_MORA_JUROS: TcxGridDBColumn;
@@ -77,7 +69,9 @@ type
     cxgrdCadastroDBTableView1BOL_ID: TcxGridDBColumn;
     btnVoltarDesconto: TBitBtn;
     cxgrdCadastroDBTableView1BOL_DT_RET_DESC: TcxGridDBColumn;
-    procedure btnConfiguracaoClick(Sender: TObject);
+    btnRetorno: TcxButton;
+    btnRemessa: TcxButton;
+    btnBaixarBoleta: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);
@@ -90,6 +84,7 @@ type
     procedure btnRemessaClick(Sender: TObject);
     procedure btnBaixarBoletaClick(Sender: TObject);
     procedure btnVoltarDescontoClick(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
 
@@ -192,7 +187,7 @@ begin
   end;
 end;
 
-procedure TFrmMovBoleto.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovBoleto.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TFrmCadBoletoConf, FrmCadBoletoConf);
@@ -392,9 +387,6 @@ begin
   UClassBoleto.FecharQueryLista();
   UClassBoleto.FecharQueryBoletoConf;
   DMBoleto.fdqryLISTA_BOLETO.SQL.Text := SqlPadrao;
-  FreeAndNil(FrmFtrBoleto);
-  FrmMovBoleto.Release;
-  FrmMovBoleto := nil;
 end;
 
 procedure TFrmMovBoleto.FormKeyDown(Sender: TObject; var Key: Word;
@@ -409,8 +401,6 @@ procedure TFrmMovBoleto.FormShow(Sender: TObject);
 begin
   vAction:='act_Mov_Boleto';
   inherited;
-  Self.Height := 600;
-  Self.Width := 1200;
   // Guarda Sql Query
   SqlPadrao := DMBoleto.fdqryLISTA_BOLETO.SQL.Text;
   // Criar tela de filtro

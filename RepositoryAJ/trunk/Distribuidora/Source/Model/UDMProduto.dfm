@@ -5595,6 +5595,8 @@ object DMProduto: TDMProduto
     Top = 217
   end
   object fdmtbPRODUTO_ALTERAR: TFDMemTable
+    FieldDefs = <>
+    IndexDefs = <>
     FetchOptions.AssignedValues = [evMode]
     FetchOptions.Mode = fmAll
     ResourceOptions.AssignedValues = [rvSilentMode]
@@ -5602,6 +5604,7 @@ object DMProduto: TDMProduto
     UpdateOptions.AssignedValues = [uvCheckRequired, uvAutoCommitUpdates]
     UpdateOptions.CheckRequired = False
     UpdateOptions.AutoCommitUpdates = True
+    StoreDefs = True
     Left = 624
     Top = 266
     object fdmtbPRODUTO_ALTERARPRD_STATUS: TStringField
@@ -5632,28 +5635,10 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_ICMS_CST'
       Size = 2
     end
-    object fdmtbPRODUTO_ALTERARPRDT_ICMS_ALIQ: TBCDField
-      DisplayLabel = 'ICMS Al'#237'quota'
-      FieldName = 'PRDT_ICMS_ALIQ'
-      Origin = 'PRDT_ICMS_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
     object fdmtbPRODUTO_ALTERARPRDT_IPI_CST: TStringField
       DisplayLabel = 'IPI CST'
       FieldName = 'PRDT_IPI_CST'
       Origin = 'PRDT_IPI_CST'
-      Size = 2
-    end
-    object fdmtbPRODUTO_ALTERARPRDT_IPI_ALIQ: TBCDField
-      DisplayLabel = 'IPI Al'#237'quota'
-      FieldName = 'PRDT_IPI_ALIQ'
-      Origin = 'PRDT_IPI_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
       Size = 2
     end
     object fdmtbPRODUTO_ALTERARPRDT_PIS_CST_SAI: TStringField
@@ -5668,28 +5653,10 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_PIS_NAT'
       Size = 3
     end
-    object fdmtbPRODUTO_ALTERARPRDT_PIS_ALIQ_SAI: TBCDField
-      DisplayLabel = 'PIS Al'#237'quota Sa'#237'da'
-      FieldName = 'PRDT_PIS_ALIQ_SAI'
-      Origin = 'PRDT_PIS_ALIQ_SAI'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
     object fdmtbPRODUTO_ALTERARPRDT_PIS_CST_ENT: TStringField
       DisplayLabel = 'PIS CST Entrada'
       FieldName = 'PRDT_PIS_CST_ENT'
       Origin = 'PRDT_PIS_CST_ENT'
-      Size = 2
-    end
-    object fdmtbPRODUTO_ALTERARPRDT_PIS_ALIQ_ENT: TBCDField
-      DisplayLabel = 'PIS Al'#237'quota Entrada'
-      FieldName = 'PRDT_PIS_ALIQ_ENT'
-      Origin = 'PRDT_PIS_ALIQ_ENT'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
       Size = 2
     end
     object fdmtbPRODUTO_ALTERARPRDT_CONFINS_CST_SAI: TStringField
@@ -5704,26 +5671,10 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_CONFINS_NAT'
       Size = 3
     end
-    object fdmtbPRODUTO_ALTERARPRDT_CONFINS_ALIQ_SAI: TBCDField
-      DisplayLabel = 'COFINS Al'#237'quota Sa'#237'da'
-      FieldName = 'PRDT_CONFINS_ALIQ_SAI'
-      Origin = 'PRDT_CONFINS_ALIQ_SAI'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
     object fdmtbPRODUTO_ALTERARPRDT_CONFINS_CST_ENT: TStringField
       DisplayLabel = 'COFINS CST Entrada'
       FieldName = 'PRDT_CONFINS_CST_ENT'
       Origin = 'PRDT_CONFINS_CST_ENT'
-      Size = 2
-    end
-    object fdmtbPRODUTO_ALTERARPRDT_CONFINS_ALIQ_ENT: TBCDField
-      DisplayLabel = 'COFINS Al'#237'quota Entrada'
-      FieldName = 'PRDT_CONFINS_ALIQ_ENT'
-      Origin = 'PRDT_CONFINS_ALIQ_ENT'
-      Precision = 18
       Size = 2
     end
     object fdmtbPRODUTO_ALTERARPRDT_ICMS_ORIGEM: TStringField
@@ -5738,40 +5689,6 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_ICMS_CSOSN'
       Size = 4
     end
-    object fdmtbPRODUTO_ALTERARPRDT_FCP_ST_ALIQ: TBCDField
-      DisplayLabel = 'FCP ST (%)'
-      FieldName = 'PRDT_FCP_ST_ALIQ'
-      Origin = 'PRDT_FCP_ST_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdmtbPRODUTO_ALTERARPRDT_FCP_ALIQ: TBCDField
-      DisplayLabel = 'FCP (%)'
-      FieldName = 'PRDT_FCP_ALIQ'
-      Origin = 'PRDT_FCP_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdmtbPRODUTO_ALTERARPRDT_ICMS_ALIQ_CRED: TBCDField
-      DisplayLabel = 'ICMS Al'#237'quota Cr'#233'dito'
-      FieldName = 'PRDT_ICMS_ALIQ_CRED'
-      Origin = 'PRDT_ICMS_ALIQ_CRED'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdmtbPRODUTO_ALTERARPRDT_ICMS_MVA: TBCDField
-      DisplayLabel = 'MVA'
-      FieldName = 'PRDT_ICMS_MVA'
-      Origin = 'PRDT_ICMS_MVA'
-      Precision = 18
-      Size = 2
-    end
     object fdmtbPRODUTO_ALTERARPRDT_TRIBUTACAO_ECF: TStringField
       DisplayLabel = 'Tributa'#231#227'o ECF'
       FieldName = 'PRDT_TRIBUTACAO_ECF'
@@ -5784,37 +5701,10 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_ICMS_MOD_BC'
       Size = 1
     end
-    object fdmtbPRODUTO_ALTERARPRDT_ICMS_RED_BC: TBCDField
-      DisplayLabel = 'Red. BC ICMS'
-      FieldName = 'PRDT_ICMS_RED_BC'
-      Origin = 'PRDT_ICMS_RED_BC'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
     object fdmtbPRODUTO_ALTERARPRDT_ICMS_ST_MOD_BC: TIntegerField
       DisplayLabel = 'Mod. BC. ST'
       FieldName = 'PRDT_ICMS_ST_MOD_BC'
       Origin = 'PRDT_ICMS_ST_MOD_BC'
-    end
-    object fdmtbPRODUTO_ALTERARPRDT_ICMS_ST_ALIQ: TBCDField
-      DisplayLabel = 'Aliq. ST'
-      FieldName = 'PRDT_ICMS_ST_ALIQ'
-      Origin = 'PRDT_ICMS_ST_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdmtbPRODUTO_ALTERARPRDT_ICMS_ST_RED_BC: TBCDField
-      DisplayLabel = 'Red. BC. ST'
-      FieldName = 'PRDT_ICMS_ST_RED_BC'
-      Origin = 'PRDT_ICMS_ST_RED_BC'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
     end
     object fdmtbPRODUTO_ALTERARPRDT_GRUPO_TRIB: TIntegerField
       DisplayLabel = 'Grupo Tributa'#231#227'o'
@@ -5869,6 +5759,72 @@ object DMProduto: TDMProduto
     end
     object fdmmPRODUTO_ALTERARPRDT_IRRF_ALIQ: TCurrencyField
       FieldName = 'PRDT_IRRF_ALIQ'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_ICMS_ALIQ: TCurrencyField
+      FieldName = 'PRDT_ICMS_ALIQ'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_IPI_ALIQ: TCurrencyField
+      FieldName = 'PRDT_IPI_ALIQ'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_PIS_ALIQ_SAI: TCurrencyField
+      FieldName = 'PRDT_PIS_ALIQ_SAI'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_PIS_ALIQ_ENT: TCurrencyField
+      FieldName = 'PRDT_PIS_ALIQ_ENT'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_CONFINS_ALIQ_SAI: TCurrencyField
+      DisplayLabel = 'COFINS Al'#237'quota Sa'#237'da'
+      FieldName = 'PRDT_CONFINS_ALIQ_SAI'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_CONFINS_ALIQ_ENT: TCurrencyField
+      FieldName = 'PRDT_CONFINS_ALIQ_ENT'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_ICMS_ST_RED_BC: TCurrencyField
+      FieldName = 'PRDT_ICMS_ST_RED_BC'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_ICMS_ST_ALIQ: TCurrencyField
+      FieldName = 'PRDT_ICMS_ST_ALIQ'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_ICMS_RED_BC: TCurrencyField
+      FieldName = 'PRDT_ICMS_RED_BC'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_ICMS_MVA: TCurrencyField
+      FieldName = 'PRDT_ICMS_MVA'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_ICMS_ALIQ_CRED: TCurrencyField
+      FieldName = 'PRDT_ICMS_ALIQ_CRED'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_FCP_ALIQ: TCurrencyField
+      FieldName = 'PRDT_FCP_ALIQ'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdmtbPRODUTO_ALTERARPRDT_FCP_ST_ALIQ: TCurrencyField
+      FieldName = 'PRDT_FCP_ST_ALIQ'
       DisplayFormat = ',0.00'
       EditFormat = ',0.00'
     end

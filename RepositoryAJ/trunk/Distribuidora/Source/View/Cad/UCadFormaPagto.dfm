@@ -1,17 +1,17 @@
 inherited FrmCadFormaPagto: TFrmCadFormaPagto
-  Caption = 'Sistema de Gest'#227'o - Financeiro'
+  Caption = 'Forma de Pagamento'
   ClientWidth = 1010
   OnClose = FormClose
   ExplicitWidth = 1022
-  ExplicitHeight = 636
+  ExplicitHeight = 628
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1010
     ExplicitWidth = 1006
-    ExplicitHeight = 556
+    ExplicitHeight = 548
     inherited pnlControles: TPanel
       Width = 1000
-      ExplicitTop = 491
+      ExplicitTop = 483
       ExplicitWidth = 996
       object bvl1: TBevel [0]
         Left = 150
@@ -21,43 +21,39 @@ inherited FrmCadFormaPagto: TFrmCadFormaPagto
       end
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 245
       end
       inherited btnAlterar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 346
       end
       inherited btnVisualizar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 144
       end
       inherited btnExcluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 447
       end
       inherited btnCancelar: TcxButton
         Left = 711
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 850
+        ExplicitLeft = 711
       end
       inherited btnImprimir: TcxButton
         Left = 610
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 749
+        ExplicitLeft = 610
       end
       inherited btnOpcoes: TcxButton
         Left = 409
-        ExplicitLeft = 548
+        ExplicitLeft = 409
       end
       inherited btnSair: TcxButton
         Left = 509
         LookAndFeel.SkinName = ''
         TabOrder = 8
-        ExplicitLeft = 648
+        ExplicitLeft = 509
       end
       inherited btn1: TBitBtn
         TabOrder = 7
@@ -71,33 +67,35 @@ inherited FrmCadFormaPagto: TFrmCadFormaPagto
           'Descri'#231#227'o'
           'C'#243'digo')
         Text = 'Descri'#231#227'o'
-        ExplicitWidth = 216
+        ExplicitWidth = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 756
         Width = 756
       end
+      inherited chkTodaParte: TcxCheckBox
+        ExplicitLeft = 1030
+        ExplicitWidth = 77
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 836
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 832
+        ExplicitWidth = 357
       end
       inherited btnConfigura: TcxButton
-        Left = 918
+        Left = 957
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 914
+        ExplicitLeft = 953
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 917
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 913
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1000
-      Height = 384
-      ExplicitTop = 52
-      ExplicitWidth = 1000
-      ExplicitHeight = 384
+      ExplicitWidth = 996
+      ExplicitHeight = 405
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMFormaPagto.dsLISTA_FORMA_PAGTO
         DataController.Options = [dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding, dcoImmediatePost]
@@ -309,20 +307,13 @@ inherited FrmCadFormaPagto: TFrmCadFormaPagto
     end
     inherited pnlButoon: TPanel
       Width = 1000
-      ExplicitTop = 464
+      ExplicitTop = 456
       ExplicitWidth = 996
       inherited acttb1: TActionToolBar
         Width = 998
         ActionManager = actmgrLegenda
         ExplicitWidth = 994
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 441
-      ExplicitTop = 443
-      ExplicitWidth = 996
-      ExplicitHeight = 24
-      Width = 1000
     end
   end
   inherited pnlTitulo: TPanel
@@ -340,6 +331,9 @@ inherited FrmCadFormaPagto: TFrmCadFormaPagto
       PixelsPerInch = 96
       BuiltInReportLink = True
     end
+  end
+  inherited ilOpcoes: TcxImageList
+    FormatVersion = 1
   end
   object ilFormaPagto: TImageList [8]
     ColorDepth = cd32Bit
@@ -484,9 +478,6 @@ inherited FrmCadFormaPagto: TFrmCadFormaPagto
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
       000000000000}
-  end
-  inherited ilOpcoes: TcxImageList
-    FormatVersion = 1
   end
   inherited tmrPesquisa: TTimer
     OnTimer = nil

@@ -30,12 +30,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter, System.Actions, Vcl.ActnList, Vcl.Menus, cxButtons,
+  dxSkinscxPCPainter, System.Actions, Vcl.ActnList, XMLDoc, XMLIntf, Xml.xmldom,
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
+  dxDateRanges, dxScrollbarAnnotations, cxButtons;
 
 type
   TFrmManNotaFiscalRecebidaImportarXML = class(TFrmManPadrao)
@@ -105,7 +105,6 @@ type
     cxGridDBTableView1ITEM_NCM: TcxGridDBColumn;
     cxGridDBTableView1ITEM_VALOR_DESC: TcxGridDBColumn;
     cxGridDBTableView1ITEM_VALOR_ACRES: TcxGridDBColumn;
-    btnAbrirXML: TBitBtn;
     grpTotalizadores: TGroupBox;
     lbl1: TLabel;
     lbl2: TLabel;
@@ -199,6 +198,8 @@ type
     btnAbrirArquivoXML: TBitBtn;
     cxGridDBTableView1ITEM_TIPO_PRODUTO: TcxGridDBColumn;
     btnAtualizaAssociacao: TBitBtn;
+    XMLDocument1: TXMLDocument;
+    btnAbrirXML: TcxButton;
     procedure btnAbrirXMLClick(Sender: TObject);
     procedure btnAlterarFornecedorClick(Sender: TObject);
     procedure btnIncluirFornecedorClick(Sender: TObject);
@@ -235,6 +236,7 @@ type
     { Private declarations }
     procedure AjustarControlesTela;
     function ValidarCampos(var mensagem: string): Boolean;
+
   public
     { Public declarations }
   end;
@@ -509,9 +511,12 @@ end;
 
 procedure TFrmManNotaFiscalRecebidaImportarXML.btnAbrirXMLClick(
   Sender: TObject);
+var
+  vCaminho: string;
 begin
   inherited;
-  if DirectoryExists(TGlobal.GetInstance.EmpnCaminhoXMLRecebido) then
+  vCaminho := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + TGlobal.GetInstance.EmpFantasia;
+  if DirectoryExists(vCaminho) then
   begin
     Application.CreateForm(TFrmManNotaRecebidaListaXMLs, FrmManNotaRecebidaListaXMLs);
     DMNotaFiscalRecebida.fdmtbLISTAR_XMLS.Open;
@@ -897,11 +902,13 @@ begin
 
   if (ParametroAbertura.pString01 <> EmptyStr) then
   begin
-    vCaminhoXML := TGlobal.GetInstance.EmpnCaminhoXMLRecebido +
+    vCaminhoXML := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + TGlobal.GetInstance.EmpFantasia +
                    '\' +
                    ParametroAbertura.pString01 + '-nfe.xml';
 
     UClassNotaFiscalRecebida.CarregarXML(vCaminhoXML);
+
+
   end;
 end;
 

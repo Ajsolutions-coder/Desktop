@@ -108,6 +108,7 @@ type
     act_Mov_Bordero_Cobranca_Empresa: TAction;
     act_Rel_Fechamento_Empresa: TAction;
     act_Rel_Carteirinha_Preferencial: TAction;
+    act_Grafico_Movimentacao_Carne: TAction;
 
     procedure Personalizar1Click(Sender: TObject);
     procedure act_Cad_ClienteExecute(Sender: TObject);
@@ -181,6 +182,7 @@ type
     procedure act_Rel_Fechamento_EmpresaExecute(Sender: TObject);
     procedure act_Mov_AuditoriaExecute(Sender: TObject);
     procedure act_Rel_Carteirinha_PreferencialExecute(Sender: TObject);
+    procedure act_Grafico_Movimentacao_CarneExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirloginSistema();
@@ -210,7 +212,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadFeriado, URelBorderoResiduo, UCadSenhaLiberacao, UClassAtivacao, UManSolicitaLicenca, URelChequeEmitido,
   UManGerenciamento, UMovMovimentoConta, UManFastReport, UCadEstado,
   UManContaExtrato, UBemVindo, UManEmpresa, UCadClienteRede, UMovFechamentoCaixa,
-  UClassControleVersao, UControleVersao, UManSkins, UCadEmpCliente, UFrmHome, UCadDependentes, UCadProcedimento, UMovPedidoVenda, UMovMovimentoCaixa, UManImportarDados, UCadSequencial, URelClienteResumo, UFrmMovBorderoCobranca, UFrmMovBorderoCobrancaEmpresa, URelFechamentoEmpresa, RelCarteirinhaPreferencial;
+  UClassControleVersao, UControleVersao, UManSkins, UCadEmpCliente, UFrmHome, UCadDependentes, UCadProcedimento, UMovPedidoVenda, UMovMovimentoCaixa, UManImportarDados, UCadSequencial, URelClienteResumo, UFrmMovBorderoCobranca, UFrmMovBorderoCobrancaEmpresa, URelFechamentoEmpresa, RelCarteirinhaPreferencial, UFrmManGraficoMovCarne;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -550,6 +552,22 @@ begin
     frmManFastReport.ShowModal
   finally
     FreeAndNil(frmManFastReport);
+  end;
+end;
+
+procedure TFrmPrincipal.act_Grafico_Movimentacao_CarneExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Grafico_Movimentacao_Carne.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o responsável pelo sistema.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+
+  Application.CreateForm(TfrmManGraficoMovCarne, frmManGraficoMovCarne);
+  try
+    frmManGraficoMovCarne.ShowModal;
+  finally
+    FreeAndNil(frmManGraficoMovCarne);
   end;
 end;
 

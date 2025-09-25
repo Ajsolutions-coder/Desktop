@@ -365,9 +365,10 @@ uses
   UFrmMovBorderoCobrancaEmpresa in 'View\Mov\UFrmMovBorderoCobrancaEmpresa.pas' {frmMovBorderoCobrancaEmpresa},
   URelFechamentoEmpresa in 'View\Rel\URelFechamentoEmpresa.pas' {frmRelFechamentoEmpresa},
   URelImprimirBoletoCarne in 'View\Rel\URelImprimirBoletoCarne.pas' {frmRelImprimirBoletoCarne},
-  TDI in '..\..\..\trunk_Retaguarda\Global\Source\Controller\TDI.pas',
-  VisualizaImagensDasGuiasAbertas in '..\..\..\trunk_Retaguarda\Global\Source\Controller\VisualizaImagensDasGuiasAbertas.pas',
-  RelCarteirinhaPreferencial in 'View\Rel\RelCarteirinhaPreferencial.pas' {frmRelCarteirinhaPreferencial};
+  VisualizaImagensDasGuiasAbertas in '..\..\..\..\Global\Source\Controller\VisualizaImagensDasGuiasAbertas.pas',
+  RelCarteirinhaPreferencial in 'View\Rel\RelCarteirinhaPreferencial.pas' {frmRelCarteirinhaPreferencial},
+  TDI in '..\..\..\..\Global\Source\Controller\TDI.pas',
+  UFrmManGraficoMovCarne in 'View\Mov\UFrmManGraficoMovCarne.pas' {frmManGraficoMovCarne};
 
 {$R *.res}
 
@@ -481,6 +482,7 @@ begin
   Application.CreateForm(TDMProdCor, DMProdCor);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
   Application.CreateForm(TfrmRelCarteirinhaPreferencial, frmRelCarteirinhaPreferencial);
+  Application.CreateForm(TfrmManGraficoMovCarne, frmManGraficoMovCarne);
   Application.Run;
 
 end.

@@ -1,17 +1,20 @@
 inherited FrmCadComanda: TFrmCadComanda
   Caption = 'Comandas'
-  ClientHeight = 599
-  ClientWidth = 679
+  ClientHeight = 598
+  ClientWidth = 675
   OnClose = FormClose
   ExplicitWidth = 691
+  ExplicitHeight = 637
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 679
-    Height = 558
-    ExplicitWidth = 679
+    Width = 675
+    Height = 557
+    ExplicitWidth = 675
+    ExplicitHeight = 557
     inherited pnlControles: TPanel
-      Top = 493
-      Width = 669
+      Top = 492
+      Width = 665
+      ExplicitTop = 493
       ExplicitWidth = 669
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -50,35 +53,44 @@ inherited FrmCadComanda: TFrmCadComanda
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 669
-      ExplicitWidth = 669
+      Width = 665
+      ExplicitWidth = 665
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'N'#218'MERO'
           'GAR'#199'ON')
         Text = 'N'#218'MERO'
+        ExplicitWidth = 208
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 649
         Width = 649
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
+        ExplicitWidth = 357
+        Width = 357
+      end
+      inherited btnConfigura: TcxButton
+        Left = 622
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 587
       end
       inherited btnFiltrar: TcxButton
-        Left = 505
+        Left = 582
         LookAndFeel.SkinName = ''
         ExplicitLeft = 711
       end
-      inherited btnConfigura: TcxButton
-        Left = 587
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 669
-      Height = 388
+      Width = 665
+      Height = 414
       ExplicitWidth = 669
+      ExplicitHeight = 388
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMComanda.dsLISTA_COMANDA
         object cxgrdCadastroDBTableView1COM_STATUS: TcxGridDBColumn
@@ -147,24 +159,19 @@ inherited FrmCadComanda: TFrmCadComanda
       end
     end
     inherited pnlButoon: TPanel
-      Top = 466
-      Width = 669
+      Top = 465
+      Width = 665
       ExplicitTop = 465
-      ExplicitWidth = 669
+      ExplicitWidth = 665
       inherited acttb1: TActionToolBar
-        Width = 667
+        Width = 663
         ActionManager = actmgrLegenda
         ExplicitWidth = 663
       end
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitWidth = 669
-      Width = 669
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 679
+    Width = 675
     Caption = 'Cadastro de Comandas'
     ExplicitWidth = 679
   end
@@ -172,10 +179,6 @@ inherited FrmCadComanda: TFrmCadComanda
     Left = 176
     Top = 320
     PixelsPerInch = 96
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    Left = 176
-    Top = 360
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 176
@@ -194,6 +197,10 @@ inherited FrmCadComanda: TFrmCadComanda
   end
   inherited tmrPesquisa: TTimer
     OnTimer = nil
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 176
+    Top = 360
   end
   object actmgrLegenda: TActionManager
     ActionBars = <

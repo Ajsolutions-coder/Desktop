@@ -30,7 +30,12 @@ uses
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
   dxSkinscxPCPainter, dxSkinsdxBarPainter, dxSkinsdxRibbonPainter,
   System.ImageList, dxGDIPlusClasses, cxProgressBar, dxSkinMetropolis,
-  dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray;
+  dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
+  dxDateRanges, dxScrollbarAnnotations, cxButtons;
 
 type
   TFrmManBoletoRetorno = class(TFrmManPadrao)
@@ -45,8 +50,6 @@ type
     cxgrdbclmnGridDBTableView1RET_VALOR_RECEBIDO: TcxGridDBColumn;
     cxgrdlvl1: TcxGridLevel;
     dlgOpen: TOpenDialog;
-    btnBaixarBoletas: TBitBtn;
-    btnImprimir: TBitBtn;
     cxgrdbclmncxgrdbtblvw1RET_STATUS: TcxGridDBColumn;
     cxgrdbclmncxgrdbtblvw1RET_SITUACAO: TcxGridDBColumn;
     ilRecebimento: TImageList;
@@ -125,6 +128,8 @@ type
     pbProgresso: TcxProgressBar;
     gridItensDBTableViewRetornoRET_NOME_CLIENTE: TcxGridDBColumn;
     cxgrdbclmnRET_COD_CLIENTE: TcxGridDBColumn;
+    btnImprimir: TcxButton;
+    btnBaixarBoletas: TcxButton;
     procedure btnAbrirArquivoRetornoClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnFecharClick(Sender: TObject);

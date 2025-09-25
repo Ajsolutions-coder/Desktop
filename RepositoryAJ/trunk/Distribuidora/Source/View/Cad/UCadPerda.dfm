@@ -1,16 +1,18 @@
 inherited FrmCadPerdas: TFrmCadPerdas
-  ClientHeight = 599
-  ClientWidth = 987
+  ClientHeight = 598
+  ClientWidth = 983
   ExplicitWidth = 999
+  ExplicitHeight = 637
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 987
-    Height = 558
-    ExplicitWidth = 987
-    ExplicitHeight = 558
+    Width = 983
+    Height = 557
+    ExplicitWidth = 983
+    ExplicitHeight = 557
     inherited pnlControles: TPanel
-      Top = 493
-      Width = 977
+      Top = 492
+      Width = 973
+      ExplicitTop = 493
       ExplicitWidth = 977
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -43,8 +45,8 @@ inherited FrmCadPerdas: TFrmCadPerdas
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 977
-      ExplicitWidth = 977
+      Width = 973
+      ExplicitWidth = 973
       inherited lb1: TLabel
         Left = 13
         ExplicitLeft = 13
@@ -61,8 +63,8 @@ inherited FrmCadPerdas: TFrmCadPerdas
           'N'#218'MERO')
         Text = 'DESCRI'#199#195'O'
         ExplicitLeft = 13
-        ExplicitWidth = 165
-        Width = 165
+        ExplicitWidth = 161
+        Width = 161
       end
       inherited edtFiltro: TcxTextEdit
         Left = 184
@@ -70,20 +72,29 @@ inherited FrmCadPerdas: TFrmCadPerdas
         ExplicitWidth = 694
         Width = 694
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
+      inherited edtPesquisaRapida: TcxTextEdit
+        ExplicitWidth = 357
+        Width = 357
+      end
+      inherited btnConfigura: TcxButton
+        Left = 930
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 895
+      end
       inherited btnFiltrar: TcxButton
-        Left = 813
+        Left = 890
         LookAndFeel.SkinName = ''
         ExplicitLeft = 193
       end
-      inherited btnConfigura: TcxButton
-        Left = 895
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 977
-      Height = 388
+      Width = 973
+      Height = 414
       ExplicitWidth = 977
+      ExplicitHeight = 388
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         object cxgrdCadastroDBTableView1PRD_STATUS: TcxGridDBColumn
           DataBinding.FieldName = 'PRD_STATUS'
@@ -129,18 +140,14 @@ inherited FrmCadPerdas: TFrmCadPerdas
       end
     end
     inherited pnlButoon: TPanel
-      Top = 466
-      Width = 977
+      Top = 465
+      Width = 973
+      ExplicitTop = 466
       ExplicitWidth = 977
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitWidth = 1141
-      Width = 977
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 987
+    Width = 983
     Caption = 'Movimenta'#231#227'o de Perdas (Quebra/Uso Consumo)'
     ExplicitWidth = 987
   end

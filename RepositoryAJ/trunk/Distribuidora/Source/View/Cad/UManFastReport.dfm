@@ -1,51 +1,51 @@
 inherited frmManFastReport: TfrmManFastReport
   Caption = 'Alterar relat'#243'rios do FastReport'
-  ClientHeight = 150
+  ClientHeight = 166
   ClientWidth = 643
-  ExplicitWidth = 649
-  ExplicitHeight = 179
-  PixelsPerInch = 96
+  ExplicitWidth = 655
+  ExplicitHeight = 204
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 104
+    Top = 106
     Width = 643
-    ExplicitTop = 104
-    ExplicitWidth = 643
-    inherited btnFechar: TBitBtn
-      Left = 511
-      ExplicitLeft = 511
-    end
-    inherited btnCancelar: TBitBtn
-      Left = 386
+    ExplicitTop = 89
+    ExplicitWidth = 639
+    inherited btnCancelar: TcxButton
+      Left = 338
       Caption = 'Sair [ESC]'
-      ExplicitLeft = 386
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 334
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 510
+    inherited btnConfirmar: TcxButton
+      Left = 439
       Caption = 'Abrir [F12]'
-      ExplicitLeft = 510
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 435
+    end
+    inherited btnFechar: TcxButton
+      Left = 540
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 536
     end
   end
   inherited pnlDados: TPanel
     Width = 643
-    Height = 104
-    ExplicitWidth = 643
-    ExplicitHeight = 104
+    Height = 106
+    ExplicitWidth = 639
+    ExplicitHeight = 89
     inherited pgcManutencao: TPageControl
       Width = 639
-      Height = 100
-      ExplicitWidth = 639
-      ExplicitHeight = 100
+      Height = 102
+      ExplicitWidth = 635
+      ExplicitHeight = 85
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 631
-        ExplicitHeight = 72
+        ExplicitHeight = 74
         inherited pnlDadosPrincipais: TPanel
           Width = 631
-          Height = 72
-          ExplicitWidth = 631
-          ExplicitHeight = 72
+          Height = 74
+          ExplicitWidth = 627
+          ExplicitHeight = 57
           object pnl2: TPanel
             Left = 2
             Top = 2
@@ -58,6 +58,7 @@ inherited frmManFastReport: TfrmManFastReport
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
+            ExplicitWidth = 623
             object grpArquivoImpressao: TGroupBox
               AlignWithMargins = True
               Left = 6
@@ -73,6 +74,7 @@ inherited frmManFastReport: TfrmManFastReport
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 611
               object btnArquivo: TBitBtn
                 Left = 580
                 Top = 25

@@ -35,7 +35,7 @@ uses
   FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
   FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet,
   FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
-  cxTextEdit, cxMaskEdit, cxDropDownEdit;
+  cxTextEdit, cxMaskEdit, cxDropDownEdit, cxCheckBox;
 
 type
   TFrmMovPedidoVenda = class(TFrmCadPadrao)
@@ -127,9 +127,7 @@ type
     cxgrdbclmnCadastroDBTableView1COL_APELIDO2: TcxGridDBColumn;
     btnNFe: TcxButton;
     btnFaturar: TcxButton;
-    mntmControledeImpresso1: TMenuItem;
-    mntmImpressoporEmail1: TMenuItem;
-    mntmEnviarImpressoporWhatsApp1: TMenuItem;
+    btnWhatsApp: TcxButton;
     procedure btnIncluirClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -156,7 +154,7 @@ type
     procedure mniAlterarpedidoparaConsignado1Click(Sender: TObject);
     procedure btnConfiguraClick(Sender: TObject);
     procedure mntmImpressoporEmail1Click(Sender: TObject);
-    procedure mntmEnviarImpressoporWhatsApp1Click(Sender: TObject);
+    procedure btnWhatsAppClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -435,19 +433,21 @@ end;
 
 procedure TFrmMovPedidoVenda.btnImprimirClick(Sender: TObject);
 begin
-  inherited;
   if (UClassRegistroUtilizado.VerificarRegistroUtilizado(vMensagem, 'PEDIDO VENDA', DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsString)) then
   begin
     MessageDlg(vMensagem, mtWarning, [mbOK], 0);
     Exit;
   end;
 
-  try
-    Application.CreateForm(TFrmManPedidoVendaImprimir, FrmManPedidoVendaImprimir);
-    FrmManPedidoVendaImprimir.ShowModal;
-  finally
-    FreeAndNil(FrmManPedidoVendaImprimir);
-  end;
+  inherited;
+
+  AbrirImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger);
+//  try
+//    Application.CreateForm(TFrmManPedidoVendaImprimir, FrmManPedidoVendaImprimir);
+//    FrmManPedidoVendaImprimir.ShowModal;
+//  finally
+//    FreeAndNil(FrmManPedidoVendaImprimir);
+//  end;
 end;
 
 procedure TFrmMovPedidoVenda.btnImprimirGridClick(Sender: TObject);
@@ -534,6 +534,23 @@ procedure TFrmMovPedidoVenda.btnVisualizarClick(Sender: TObject);
 begin
   inherited;
   AbrirFormularioManutencao;
+end;
+
+procedure TFrmMovPedidoVenda.btnWhatsAppClick(Sender: TObject);
+var
+  vCliente: TCliente;
+begin
+  inherited;
+  try
+    vCliente := UClassCliente.RetornarDadosCliente(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_CLIENTE.AsInteger);
+    if vCliente.CliCelular <> '' then
+       EnviarWhastsAppImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, vCliente.CliCelular)
+     else
+       ShowMessage('Cliente sem celular cadastrado.');
+  finally
+    FreeAndNil(vCliente);
+  end;
+
 end;
 
 procedure TFrmMovPedidoVenda.cxgrdCadastroDBTableView1CustomDrawCell(Sender: TcxCustomGridTableView; ACanvas: TcxCanvas; AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
@@ -635,9 +652,15 @@ begin
     Key := 0;       // limpa o que vem acumulado.
   end;
 
-  if (Key = VK_F9) and (btnFaturar.Enabled) then
+  if (Key = VK_F10) and (btnNFe.Enabled) then
   begin
     btnNFe.Click;
+    Key := 0;       // limpa o que vem acumulado.
+  end;
+
+  if (Key = VK_F7) and (btnWhatsApp.Enabled) then
+  begin
+    btnWhatsApp.Click;
     Key := 0;       // limpa o que vem acumulado.
   end;
 
@@ -705,23 +728,6 @@ begin
     MessageDlg('Pedido de Venda alterado com sucesso.', mtWarning, [mbOK], 0);
   finally
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh;
-  end;
-end;
-
-procedure TFrmMovPedidoVenda.mntmEnviarImpressoporWhatsApp1Click(
-  Sender: TObject);
-var
-  vCliente: TCliente;
-begin
-  inherited;
-  try
-    vCliente := UClassCliente.RetornarDadosCliente(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_CLIENTE.AsInteger);
-    if vCliente.CliCelular <> '' then
-       EnviarWhastsAppImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, vCliente.CliCelular)
-     else
-       ShowMessage('Cliente sem celular cadastrado.');
-  finally
-    FreeAndNil(vCliente);
   end;
 end;
 

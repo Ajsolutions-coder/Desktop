@@ -3556,9 +3556,9 @@ begin
       Query.Close;
       Query.SQL.Clear;
       Query.SQL.Add('insert into tb_bordero_recebimento_item (bri_empresa, bri_bordero_recebimento, bri_sequencial, bri_recebimento, ');
-      Query.SQL.Add('  bri_valor_recebimento, bri_valor_aberto, bri_valor_recebido, bri_valor_juros, bri_valor_multa)  ');
+      Query.SQL.Add('  bri_valor_recebimento, bri_valor_aberto, bri_valor_recebido, bri_valor_juros, bri_valor_multa)                ');
       Query.SQL.Add('values (:bri_empresa, :bri_bordero_recebimento, :bri_sequencial, :bri_recebimento, :bri_valor_aberto,           ');
-      Query.SQL.Add('        :bri_valor_recebimento, :bri_valor_recebido, :bri_valor_juros, :bri_valor_multa)                    ');
+      Query.SQL.Add('        :bri_valor_recebimento, :bri_valor_recebido, :bri_valor_juros, :bri_valor_multa)                        ');
       Query.ParamByName('bri_empresa').AsInteger := TGlobal.GetInstance.EmpId;
       Query.ParamByName('bri_bordero_recebimento').AsInteger := DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsInteger;
       Query.ParamByName('bri_sequencial').AsInteger := SequencialBorderoRecebimentoItem(DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsInteger);

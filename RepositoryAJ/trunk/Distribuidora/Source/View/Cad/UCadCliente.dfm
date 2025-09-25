@@ -4,14 +4,17 @@ inherited FrmCadCliente: TFrmCadCliente
   ClientWidth = 1144
   OnDestroy = FormDestroy
   ExplicitWidth = 1156
+  ExplicitHeight = 637
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1144
     Height = 558
     ExplicitWidth = 1140
+    ExplicitHeight = 557
     inherited pnlControles: TPanel
       Top = 493
       Width = 1134
+      ExplicitTop = 492
       ExplicitWidth = 1130
       object btnReceber: TcxButton [0]
         Left = 611
@@ -78,7 +81,7 @@ inherited FrmCadCliente: TFrmCadCliente
       ExplicitWidth = 1130
       DesignSize = (
         1134
-        52)
+        46)
       inherited lb1: TLabel
         Left = 12
         ExplicitLeft = 12
@@ -100,28 +103,31 @@ inherited FrmCadCliente: TFrmCadCliente
         ExplicitWidth = 537
         Width = 541
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1038
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 155
         Width = 159
       end
-      inherited btnFiltrar: TcxButton
-        Left = 970
-        LookAndFeel.SkinName = ''
-        OnClick = btnFiltrarClick
-        ExplicitLeft = 966
-      end
       inherited btnConfigura: TcxButton
-        Left = 1052
+        Left = 1091
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1048
+        ExplicitLeft = 1087
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 1051
+        LookAndFeel.SkinName = ''
+        OnClick = btnFiltrarClick
+        ExplicitLeft = 1047
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1134
-      Height = 385
+      Height = 415
       ExplicitWidth = 1130
-      ExplicitHeight = 384
+      ExplicitHeight = 414
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         FilterBox.Visible = fvNever
         FindPanel.InfoText = ''
@@ -291,18 +297,13 @@ inherited FrmCadCliente: TFrmCadCliente
     inherited pnlButoon: TPanel
       Top = 466
       Width = 1134
+      ExplicitTop = 465
       ExplicitWidth = 1130
       inherited acttb1: TActionToolBar
         Width = 1132
+        ActionManager = actmgrLegenda
         ExplicitWidth = 1128
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 442
-      ExplicitTop = 441
-      ExplicitWidth = 1130
-      ExplicitHeight = 24
-      Width = 1134
     end
   end
   inherited pnlTitulo: TPanel
@@ -317,10 +318,6 @@ inherited FrmCadCliente: TFrmCadCliente
     inherited cxstylCor1: TcxStyle
       AssignedValues = [svColor, svFont]
     end
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    Left = 136
-    Top = 416
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 232
@@ -348,6 +345,9 @@ inherited FrmCadCliente: TFrmCadCliente
       PixelsPerInch = 96
       BuiltInReportLink = True
     end
+  end
+  inherited ilOpcoes: TcxImageList
+    FormatVersion = 1
   end
   object ilCliente: TImageList [8]
     ColorDepth = cd32Bit
@@ -493,8 +493,9 @@ inherited FrmCadCliente: TFrmCadCliente
       0000000000000000000000000000000000000000000000000000000000000000
       000000000000}
   end
-  inherited ilOpcoes: TcxImageList
-    FormatVersion = 1
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 136
+    Top = 416
   end
   object actmgrLegenda: TActionManager
     ActionBars = <
@@ -682,6 +683,25 @@ inherited FrmCadCliente: TFrmCadCliente
             Caption = '&Inativo'
             ImageIndex = 31
           end>
+      end
+      item
+        Items = <
+          item
+            Action = actAtivo
+            Caption = '&Ativo'
+            ImageIndex = 30
+          end
+          item
+            Action = actInativo
+            Caption = '&Inativo'
+            ImageIndex = 31
+          end
+          item
+            Action = actTodos
+            Caption = '&Todos'
+            ImageIndex = 32
+          end>
+        ActionBar = acttb1
       end>
     Images = DMBase.ilImagens
     Left = 752

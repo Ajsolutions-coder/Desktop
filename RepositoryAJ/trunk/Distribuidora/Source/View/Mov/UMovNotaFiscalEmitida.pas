@@ -94,6 +94,8 @@ type
     btnDesmarcar: TBitBtn;
     btnMarcar: TBitBtn;
     btnNFe: TcxButton;
+    btnGondola: TcxButton;
+    btnDanfe: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);
@@ -113,11 +115,14 @@ type
     procedure mniAtualizarNCMdasNFCe1Click(Sender: TObject);
     procedure mniAtualizarStatusNFCeXML1Click(Sender: TObject);
     procedure btnConfiguraClick(Sender: TObject);
+    procedure btnGondolaClick(Sender: TObject);
+    procedure btnDanfeClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
     procedure AbrirManutencaoXML;
     procedure EnviarXMLContabilidade();
+    procedure EnviarNFeGondola();
   public
     { Public declarations }
   end;
@@ -132,7 +137,7 @@ implementation
 
 uses UDMNotaFiscalEmitida, UFtrNotaFiscalEmitida, UClassNotaFiscalEmitida,
   UManNotaFiscalEmitida, UClassGlobal, UManNotaFiscalEmitidaEmail,
-  UManNotaFiscalImportarXML, UManNotaFiscalImpressaoConf, UClassNotaFiscalEmitidaXML;
+  UManNotaFiscalImportarXML, UManNotaFiscalImpressaoConf, UClassNotaFiscalEmitidaXML, UManEnviarNFeGondola, UClassImpressoras;
 
 procedure TFrmMovNotaFiscalEmitida.AbrirFormularioManutencao;
 begin
@@ -217,6 +222,21 @@ begin
   vComponenteConfigurado := False;
 end;
 
+procedure TFrmMovNotaFiscalEmitida.btnDanfeClick(Sender: TObject);
+begin
+  inherited;
+  if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.RecordCount = 0) and (vAcaoManutencao <> 'I') then
+    Exit;
+  try
+    ParametroAbertura.pInteger01 := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_ID.AsInteger;
+    FrmManNotaFiscalEmitida := TFrmManNotaFiscalEmitida.Create(Self, 'V', ParametroAbertura);
+    UClassNotaFiscalEmitida.AbrirQuery(ParametroAbertura);
+    FrmManNotaFiscalEmitida.btnImprimir.Click;
+  finally
+    FrmManNotaFiscalEmitida.Release;
+  end;
+end;
+
 procedure TFrmMovNotaFiscalEmitida.btnDesmarcarClick(Sender: TObject);
 begin
   inherited;
@@ -268,17 +288,42 @@ begin
   FrmFtrNotaFiscalEmitida.ShowModal;
 end;
 
-procedure TFrmMovNotaFiscalEmitida.btnImprimirClick(Sender: TObject);
+procedure TFrmMovNotaFiscalEmitida.btnGondolaClick(Sender: TObject);
 begin
   inherited;
-  try
-    UClassNotaFiscalEmitida.ImprimirNfeSelecionadas;
-  except
-    on E: Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
+  EnviarNFeGondola;
+end;
+
+procedure TFrmMovNotaFiscalEmitida.btnImprimirClick(Sender: TObject);
+var
+  vImpressora: TImpressora;
+  Impressora : String;
+begin
+  inherited;
+  if (DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.State in [dsEdit]) then
+    DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Post;
+
+  if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
+    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Commit;
+
+  if (TGlobal.GetInstance.UsuImpressora > 0) then
+  begin
+    vImpressora := UClassImpressoras.RetornaDadosImpressora(TGlobal.GetInstance.UsuImpressora);
+    Impressora := '';
+    try
+      if (vImpressora.ImpId > 0) and (vImpressora.ImpCaminho <> EmptyStr) then
+      begin
+        Impressora := vImpressora.ImpCaminho;
+      end;
+    finally
+      FreeAndNil(vImpressora);
     end;
   end;
+
+  if Impressora <> '' then
+    AbrirImpressao(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_ID.AsInteger, '', 0, Impressora)
+  else
+    AbrirImpressao(DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_ID.AsInteger);
 end;
 
 procedure TFrmMovNotaFiscalEmitida.btnIncluirClick(Sender: TObject);
@@ -321,6 +366,19 @@ begin
   AbrirFormularioManutencao;
 end;
 
+procedure TFrmMovNotaFiscalEmitida.EnviarNFeGondola;
+begin
+  try
+    ParametroAbertura.pInteger01 := DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCALNF_ID.AsInteger;
+    frmManEnviarNFeGondola := TfrmManEnviarNFeGondola.Create(Self, vAcaoManutencao, ParametroAbertura);
+    frmManEnviarNFeGondola.ShowModal;
+  finally
+    frmManEnviarNFeGondola.Release;
+  end;
+  DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL.Refresh;
+  cxgrdCadastro.SetFocus;
+end;
+
 procedure TFrmMovNotaFiscalEmitida.EnviarXMLContabilidade;
 begin
 
@@ -342,9 +400,13 @@ procedure TFrmMovNotaFiscalEmitida.FormKeyDown(Sender: TObject; var Key: Word;
 begin
   inherited;
   if (key = vk_F9) then
-  begin
-    btnNFe.Click;
-  end;
+    btnNFe.Click
+  else
+  if (key = vk_F7) then
+    btnDanfe.Click
+  else
+  if (key = vk_F12) then
+    btnGondola.Click;
 end;
 
 procedure TFrmMovNotaFiscalEmitida.FormShow(Sender: TObject);
@@ -372,20 +434,20 @@ procedure TFrmMovNotaFiscalEmitida.mniAtualizarNCMdasNFCe1Click(
   Sender: TObject);
 begin
   inherited;
-  if (MessageDlg('Serão atualizadas todas as NFC-e com os seguintes STATUS:     ' + sLineBreak + sLineBreak +
-                 'DIGITADA' + sLineBreak +
-                 'GERADA' + sLineBreak +
-                 'ASSINADA' + sLineBreak +
-                 'PENDENTE DE RETORNO' + sLineBreak +
-                 'VALIDADA' + sLineBreak + sLineBreak +
-                 'deseja prosseguir?', mtConfirmation, mbYesNo, 0) = mrYes)
-  then
-  begin
-    if (UClassNotaFiscalEmitida.AtualizarNCMGeral) then
-      MessageDlg('Registro(s) atualizado(s) com sucesso.', mtInformation, [mbOK], 0)
-    else
-      MessageDlg('Nenhum registro encontrado.', mtInformation, [mbOK], 0)
-  end;
+//  if (MessageDlg('Serão atualizadas todas as NFC-e com os seguintes STATUS:     ' + sLineBreak + sLineBreak +
+//                 'DIGITADA' + sLineBreak +
+//                 'GERADA' + sLineBreak +
+//                 'ASSINADA' + sLineBreak +
+//                 'PENDENTE DE RETORNO' + sLineBreak +
+//                 'VALIDADA' + sLineBreak + sLineBreak +
+//                 'deseja prosseguir?', mtConfirmation, mbYesNo, 0) = mrYes)
+//  then
+//  begin
+//    if (UClassNotaFiscalEmitida.AtualizarNCMGeral) then
+//      MessageDlg('Registro(s) atualizado(s) com sucesso.', mtInformation, [mbOK], 0)
+//    else
+//      MessageDlg('Nenhum registro encontrado.', mtInformation, [mbOK], 0)
+//  end;
 end;
 
 procedure TFrmMovNotaFiscalEmitida.mniAtualizarStatusNFCeXML1Click(Sender: TObject);

@@ -1,19 +1,19 @@
 inherited frmCadSetorMov: TfrmCadSetorMov
   Caption = 'Cadastro de Setor de Movimenta'#231#227'o'
-  ClientHeight = 455
-  ClientWidth = 633
+  ClientHeight = 454
+  ClientWidth = 629
   OnClose = FormClose
-  ExplicitWidth = 649
-  ExplicitHeight = 494
+  ExplicitWidth = 645
+  ExplicitHeight = 493
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 633
-    Height = 414
-    ExplicitWidth = 633
-    ExplicitHeight = 414
+    Width = 629
+    Height = 413
+    ExplicitWidth = 629
+    ExplicitHeight = 413
     inherited pnlControles: TPanel
-      Top = 301
-      Width = 623
+      Top = 321
+      Width = 619
       ExplicitTop = 322
       ExplicitWidth = 623
       inherited btnIncluir: TcxButton
@@ -49,34 +49,43 @@ inherited frmCadSetorMov: TfrmCadSetorMov
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 623
-      ExplicitWidth = 623
+      Width = 619
+      ExplicitWidth = 619
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
           'C'#211'DIGO')
         Text = 'DESCRI'#199#195'O'
+        ExplicitWidth = 208
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 379
         Width = 379
       end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 459
-        LookAndFeel.SkinName = ''
-        ExplicitTop = 77
+        ExplicitWidth = 357
+        Width = 357
       end
       inherited btnConfigura: TcxButton
-        Left = 541
+        Left = 576
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 541
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 536
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 459
+        ExplicitTop = 77
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 623
-      Height = 244
+      Width = 619
+      Height = 270
       ExplicitWidth = 623
       ExplicitHeight = 266
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -113,19 +122,14 @@ inherited frmCadSetorMov: TfrmCadSetorMov
       end
     end
     inherited pnlButoon: TPanel
-      Top = 361
-      Width = 623
+      Top = 381
+      Width = 619
       ExplicitTop = 382
       ExplicitWidth = 623
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 388
-      ExplicitHeight = 21
-      Width = 623
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 633
+    Width = 629
     Caption = 'Cadastro de Setor de Movimenta'#231#227'o'
     ExplicitWidth = 633
   end

@@ -96,7 +96,7 @@ begin
           try
             UClassNotaFiscalEmitida.IniciarCadastro('NFE', vAberturaNota);
 
-            UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal('V');
+            UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal(vAberturaNota.pInteger01,'V', DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
 
             try
               UClassNotaFiscalEmitidaXML.ConsultarSituacaoXMLSefaz();
@@ -525,7 +525,7 @@ begin
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CNF.AsString := UClassNotaFiscalEmitida.RetornarDadosDuplicidade('cNF', DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.XMotivo);
     end;
 
-    UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal(vNotoStatus);
+    UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, vNotoStatus, DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
 
     UClassNotaFiscalEmitidaXML.CarregarComponenteNFe('');
 

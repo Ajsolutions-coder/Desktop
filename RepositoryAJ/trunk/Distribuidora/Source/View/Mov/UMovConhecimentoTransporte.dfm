@@ -2,7 +2,7 @@ inherited FrmMovConhecimentoTransporte: TFrmMovConhecimentoTransporte
   Caption = 'Sistema de Gest'#227'o - Documentos Fiscais'
   ClientWidth = 1184
   OnClose = FormClose
-  ExplicitWidth = 1200
+  ExplicitWidth = 1196
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1184

@@ -99,7 +99,7 @@ uses UClassGlobal, UDMNotaFiscalRecebida, UClassProduto, FireDAC.Comp.Client, DB
   procedure FiltrarListaXMLs(pValor: string);
 
   //Pedido compra
-  procedure IncluirPedidoCompra();
+  procedure IncluirPedidoCompra(pCodFor: Integer = 0);
   procedure IncluirPedidoCompraItem();
   function VerificaSeExistePedidoCompra(pPedido: integer): Boolean;
 
@@ -143,7 +143,8 @@ implementation
 
 uses UClassCFOP, UClassAuditoria, UClassPagamento,
   UClassUnidadeMedida, UClassGondola, UClassMovimentoConta,
-  UManNotaFiscalRecebidaImpCTe, UClassConhecimentoTranspPessoa, UDMConhecimentoTranspPessoa, UClassCidade;
+  UManNotaFiscalRecebidaImpCTe, UClassConhecimentoTranspPessoa,
+  UDMConhecimentoTranspPessoa, UClassCidade, UClassIntermediador;
 
 procedure AbrirQueryLista;
 begin
@@ -264,7 +265,7 @@ begin
 
   DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' order by tb_nota_fiscal.nf_id desc');
 
-//  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
+  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
 
   DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.Open();
 end;
@@ -1589,6 +1590,9 @@ begin
     DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_VALOR_ICMS_ST.AsCurrency   := Total.ICMSTot.vST;
     DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_VALOR_IPI.AsCurrency       := Total.ICMSTot.vIPI;
     DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_DADOS_ADIC.AsString        := InfAdic.infCpl;
+
+    DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_INTERMEDIADOR.AsInteger    := UClassIntermediador.RetornarCodigoIntermediador(infIntermed.CNPJ,
+                                                                                                                             infIntermed.idCadIntTran);
   end;
   DMNotaFiscalRecebida.fdmtbXML_CABECALHO.Post;
 end;
@@ -1893,7 +1897,10 @@ begin
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_DATA_SAIDA.AsDateTime      := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_DT_SAIDA.AsDateTime;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_HORA_SAIDA.AsDateTime      := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_HR_SAIDA.AsDateTime;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_CHAVE_ACESSO.AsString;
-  DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML.AsString  := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\Importados\' + ExtractFileName(DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_CAMINHO_XML.AsString);
+  DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML.AsString  := TGlobal.GetInstance.EmpnCaminhoXMLRecebido +
+                                                                           '\' + TGlobal.GetInstance.EmpFantasia +
+                                                                           '\Importados\' +
+                                                                           ExtractFileName(DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_CAMINHO_XML.AsString);
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString          := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_XML.AsString;
 
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_TIPO_FRETE.AsInteger       := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_TIPO_FRETE.AsInteger;
@@ -1901,6 +1908,8 @@ begin
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_FRETE.AsCurrency     := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_VALOR_FRETE.AsCurrency;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_DADOS_ADICIONAIS.AsString  := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_DADOS_ADIC.AsString;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NFE_REFERENCIADA.AsString  := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_CHAVE_REF.AsString;
+
+  DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_INTERMEDIADOR.AsInteger    := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_INTERMEDIADOR.AsInteger;
 
   if (UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopDestinatarioRemetente = 'C') then
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger := DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CLIENTE.AsInteger
@@ -2088,7 +2097,18 @@ begin
                                                                                                                * (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_ALIQ.AsCurrency / 100)), 2);
 
 
+    if not(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsCurrency > 0) and
+          (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '57')
+    then
+    begin
+      DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsString     := '102';
+      DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsString       := '40';
+      DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_IPI_CST.AsString        := '03';
+      DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_NCM.AsString            := '00000000';
+    end;
+
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEM.Post;
+
     // Se tipo Produto for igual a VEICULO incluir Dados Veiculo
     if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString = 'V') then
     begin
@@ -2314,7 +2334,7 @@ begin
         DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CFOP.AsString := UClassCFOP.RetornarEntradaCFOP(vProduto.PrdProdTributo.PrdtTipoProduto,
                                                                                                 DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CFOP_NF.AsString);
 
-      if (TGlobal.GetInstance.EmpCrt = 1) then
+      if ((TGlobal.GetInstance.EmpCrt = 1) or (TGlobal.GetInstance.EmpCrt = 4)) then
       begin
         DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_ICMS_CSOSN.AsString := vProduto.PrdProdTributo.PrdtIcmsCsosn;
         DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_ICMS_CST.Clear;
@@ -2385,20 +2405,23 @@ procedure ListarXmlsImportacao();
 var
   SR: TSearchRec;
   I: integer;
+  vCaminho: string;
 begin
+  vCaminho := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + TGlobal.GetInstance.EmpFantasia;
   DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Clear;
   DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.Clear;
-  I := FindFirst(TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\*.XML', faAnyFile, SR);
+  I := FindFirst(vCaminho + '\*.XML', faAnyFile, SR);
   while I = 0 do
   begin
-    if (DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.LoadFromFile(TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + sr.Name)) then
+    if (DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.LoadFromFile(vCaminho + '\' + sr.Name)) then
     begin
       if (DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Count > 0) then
       begin
+
         DMNotaFiscalRecebida.fdmtbLISTAR_XMLS.Insert;
         with (DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Items[0].NFe) do
         begin
-          DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_CAMINHO_XML.AsString   := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' +sr.Name;
+          DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_CAMINHO_XML.AsString   := vCaminho + '\' +sr.Name;
           DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_MODELO.AsInteger       := Ide.modelo;
           DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_SERIE.AsInteger        := Ide.serie;
           DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_NUMERO.AsInteger       := Ide.nNF;
@@ -2417,13 +2440,13 @@ begin
     end
     else
     begin
-      DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.LoadFromFile(TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + sr.Name);
+      DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.LoadFromFile(vCaminho + '\' + sr.Name);
       if (DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.Count > 0) then
       begin
         DMNotaFiscalRecebida.fdmtbLISTAR_XMLS.Insert;
         with (DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.Items[0].CTe) do
         begin
-          DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_CAMINHO_XML.AsString   := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' +sr.Name;
+          DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_CAMINHO_XML.AsString   := vCaminho + '\' +sr.Name;
           DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_MODELO.AsInteger       := Ide.modelo;
           DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_SERIE.AsInteger        := Ide.serie;
           DMNotaFiscalRecebida.fdmtbLISTAR_XMLSXML_NUMERO.AsInteger       := Ide.nCT;
@@ -2953,7 +2976,7 @@ begin
 end;
 
 
-procedure IncluirPedidoCompra();
+procedure IncluirPedidoCompra(pCodFor: Integer = 0);
 
 var
 
@@ -2984,7 +3007,12 @@ begin
     Query.ParamByName('pdc_dt_lancamento').AsDate       := getNow;
     Query.ParamByName('pdc_dt_recebimento').AsDate      := getNow;
     Query.ParamByName('pdc_status').AsString            := 'A';
-    Query.ParamByName('pdc_fornecedor').AsInteger       := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger;
+
+    if (pCodFor = 0) then
+      Query.ParamByName('pdc_fornecedor').AsInteger := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger
+    else
+      Query.ParamByName('pdc_fornecedor').AsInteger := pCodFor;
+
     Query.ParamByName('pdc_usuario').AsInteger          := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_USUARIO.AsInteger;
     Query.ParamByName('pdc_valor_total').AsCurrency     := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsCurrency;
     Query.ParamByName('pdc_valor_desconto').AsCurrency  := 0; //DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_DESCONTO.AsCurrency;
@@ -3352,7 +3380,7 @@ begin
 
             DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_ORIGEM.AsString   := vObjProduto.PrdProdTributo.PrdtIcmsOrigem;
             // Se CRT 1 - SIMPLES NACIONAL
-            if (TGlobal.GetInstance.EmpCrt = 1) then
+            if ((TGlobal.GetInstance.EmpCrt = 1) or (TGlobal.GetInstance.EmpCrt = 4)) then
             begin
               DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CSOSN.AsString := vObjProduto.PrdProdTributo.PrdtIcmsCsosn;
               DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CRED_ALIQ.AsCurrency := vObjProduto.PrdProdTributo.PrdtIcmsAliqCred;
@@ -3828,7 +3856,7 @@ begin
     DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_ACRES.AsCurrency    := 0;
     DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_FRETE.AsCurrency    := 0;
     DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_SEGURO.AsCurrency   := 0;
-    DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_NCM.AsString              := '9999999';
+    DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_NCM.AsString              := '0000000';
     if (copy(IntToStr(ide.CFOP), 1, 1) = '5') then
       DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CFOP.AsString := '1' + (copy(IntToStr(ide.CFOP), 2, Length(IntToStr(ide.CFOP))))
     else
@@ -3837,7 +3865,7 @@ begin
     else
       DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CFOP.AsString := IntToStr(ide.CFOP);
     DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_ICMS_ORIGEM.AsString := '0';
-    if (TGlobal.GetInstance.EmpCrt = 1) then
+    if ((TGlobal.GetInstance.EmpCrt = 1) or (TGlobal.GetInstance.EmpCrt = 4)) then
     begin
       DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_ICMS_CSOSN.AsString   := '900';
       DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_ICMS_BC.AsCurrency    := 0;
@@ -4312,7 +4340,7 @@ begin
             QueryEdit.SQL.Add(' set NFI_NCM = :NFI_NCM,                  ');
             QueryEdit.SQL.Add('     NFI_CEST = :NFI_CEST                 ');
 
-            if (TGlobal.GetInstance.EmpCrt = 1) then
+            if ((TGlobal.GetInstance.EmpCrt = 1) or (TGlobal.GetInstance.EmpCrt = 4)) then
             begin
               QueryEdit.SQL.Add('    ,NFI_ICMS_CSOSN = :NFI_ICMS_CSOSN,    ');
               QueryEdit.SQL.Add('     NFI_ICMS_BC = 0,                     ');
@@ -4425,3 +4453,4 @@ end;
 
 
 end.
+

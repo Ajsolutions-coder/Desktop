@@ -5,7 +5,6 @@ interface
 uses UClassGlobal, System.SysUtils, FireDAC.Comp.Client, UDMBase, DB, pcnConversao, pcnConversaoNFe, UClassNaturezaOperacao, Dialogs, Winapi.Windows,
      System.StrUtils, System.Character, ACBrNFe.Classes;
 
-
 procedure ListarXmlsImportacao(pCaminho: String);
 procedure MoverXmlNFe(pArquivo: string);
 //function IncluirNatureza(pNat: TNaturezaOperacao): Integer;
@@ -20,6 +19,9 @@ procedure ImportarXMLNotasFiscais(pGerarNovo: Boolean = False);
 function BuscarNatOp(pNatOp: string): integer;
 function SomenteNumeros(AString: string): Integer;
 function ContemLetras(const Codigo: string): Boolean;
+
+ // Configuração
+procedure AbrirQueryConf();
 
 var
   vCodCliente, vCodItem: Integer;
@@ -360,7 +362,9 @@ begin
 
     if (Ide.modelo = 65) then
     begin
-      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := TGlobal.GetInstance.EmpnCodNatOperNFCe;
+      if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger > 0) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := TGlobal.GetInstance.EmpnCodNatOperNFCe;
+
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DATA_SAIDA.AsDateTime := Ide.dEmi;
 
       if (Trim(Dest.CNPJCPF) <> EmptyStr) then
@@ -510,10 +514,13 @@ begin
 //      if (pGerarNovo = False) then
 //      vCodItem := UClassNotaFiscalImportarXML.SomenteNumeros(Prod.cProd);
 
-      if ContemLetras(Prod.cProd) then
+      if (ContemLetras(Prod.cProd) or (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_CONFIGNFC_PRODUTO_JOGAR_REFERENCIA.AsString = 'S')) then
         vProduto := UClassProduto.RetornarDadosProduto(0,0,Prod.cProd, False)
       else
         vProduto := UClassProduto.RetornarDadosProduto(StrToIntDef(Prod.cProd, 0),0,EmptyStr,False);
+
+      if (vProduto.PrdID = 0) then
+        vProduto := UClassProduto.RetornarDadosProduto(0,0,Prod.cProd, False);
 
       vCodItem := vProduto.PrdID;
 
@@ -664,7 +671,7 @@ begin
             DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_ALIQ.AsFloat := COFINS.pCOFINS;
             DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_VALOR.AsFloat := COFINS.vCOFINS;
         end;
-
+       
 
           // Se o Produto for do Tipo Veiculo informa dados do Veículo
           //-----------------------------------------------------------------------------------------------------------------------
@@ -769,6 +776,7 @@ begin
     CarregarDadosXML();
     CarregarItensXML(True);
     DMNotaFiscalEmitida.fdqryLISTA_NOTA_FISCAL_ITEM.Refresh;
+    DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString := 'T';
   finally
     UClassNotaFiscalEmitida.FinalizarCadastro('CON', 'I');
   end;
@@ -910,4 +918,13 @@ begin
   end;
 end;
 
+ // Configuração
+procedure AbrirQueryConf();
+begin
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_CONFIG.Close;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_CONFIG.ParamByName('NFC_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
+  DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_CONFIG.Open;
+end;
+
 end.
+

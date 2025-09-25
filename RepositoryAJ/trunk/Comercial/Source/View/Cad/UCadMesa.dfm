@@ -2,14 +2,14 @@ inherited FrmCadMesa: TFrmCadMesa
   Caption = 'Sistema de Gest'#227'o Comercial'
   ClientWidth = 681
   OnClose = FormClose
-  ExplicitWidth = 697
+  ExplicitWidth = 693
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 681
-    ExplicitWidth = 681
+    ExplicitWidth = 677
     inherited pnlControles: TPanel
       Width = 671
-      ExplicitWidth = 671
+      ExplicitWidth = 667
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -48,7 +48,7 @@ inherited FrmCadMesa: TFrmCadMesa
     end
     inherited pnlFiltro: TPanel
       Width = 671
-      ExplicitWidth = 671
+      ExplicitWidth = 667
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'N'#218'MERO'
@@ -62,22 +62,22 @@ inherited FrmCadMesa: TFrmCadMesa
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
       end
-      inherited btnFiltrar: TcxButton
-        Left = 507
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 629
-        ExplicitTop = 6
-      end
       inherited btnConfigura: TcxButton
-        Left = 589
+        Left = 628
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 624
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 588
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 584
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 671
-      Height = 332
-      ExplicitWidth = 671
-      ExplicitHeight = 355
+      Height = 351
+      ExplicitWidth = 667
+      ExplicitHeight = 350
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMMesa.dsLISTA_MESA
         object cxgrdCadastroDBTableView1MES_STATUS: TcxGridDBColumn
@@ -147,7 +147,7 @@ inherited FrmCadMesa: TFrmCadMesa
     end
     object pnlLegenda: TPanel [3]
       Left = 5
-      Top = 437
+      Top = 429
       Width = 671
       Height = 56
       Align = alBottom
@@ -163,7 +163,8 @@ inherited FrmCadMesa: TFrmCadMesa
       Padding.Bottom = 3
       ParentFont = False
       TabOrder = 3
-      ExplicitTop = 438
+      ExplicitTop = 428
+      ExplicitWidth = 667
       object grpLegenda: TGroupBox
         Left = 5
         Top = 2
@@ -178,6 +179,7 @@ inherited FrmCadMesa: TFrmCadMesa
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 0
+        ExplicitWidth = 657
         object lblAberto: TLabel
           Left = 105
           Top = 33
@@ -751,31 +753,26 @@ inherited FrmCadMesa: TFrmCadMesa
       end
     end
     inherited pnlButoon: TPanel
-      Top = 389
+      Top = 402
       Width = 671
-      TabOrder = 5
-      ExplicitTop = 411
-      ExplicitWidth = 671
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 416
-      ExplicitHeight = 21
-      Width = 671
+      TabOrder = 4
+      ExplicitTop = 401
+      ExplicitWidth = 667
+      inherited acttb1: TActionToolBar
+        Width = 669
+        ExplicitWidth = 665
+      end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 681
     Caption = 'Cadastro de Mesas'
-    ExplicitWidth = 681
+    ExplicitWidth = 677
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 176
     Top = 320
     PixelsPerInch = 96
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    Left = 176
-    Top = 360
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 176
@@ -794,5 +791,9 @@ inherited FrmCadMesa: TFrmCadMesa
   end
   inherited tmrPesquisa: TTimer
     OnTimer = nil
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 176
+    Top = 360
   end
 end

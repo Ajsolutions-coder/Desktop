@@ -1,6 +1,6 @@
 inherited FrmCadProdMarca: TFrmCadProdMarca
   ClientWidth = 628
-  ExplicitWidth = 644
+  ExplicitWidth = 640
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 628
@@ -46,7 +46,7 @@ inherited FrmCadProdMarca: TFrmCadProdMarca
     end
     inherited pnlFiltro: TPanel
       Width = 618
-      ExplicitWidth = 618
+      ExplicitWidth = 614
       inherited edtFiltro: TcxTextEdit [3]
         Left = 142
         ExplicitLeft = 142
@@ -61,21 +61,24 @@ inherited FrmCadProdMarca: TFrmCadProdMarca
           'C'#211'DIGO')
         Text = 'DESCRI'#199#195'O'
       end
+      inherited chkTodaParte: TcxCheckBox [6]
+      end
+      inherited btnConfigura: TcxButton
+        Left = 575
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 536
+      end
       inherited btnFiltrar: TcxButton
-        Left = 454
+        Left = 535
         LookAndFeel.SkinName = ''
         ExplicitLeft = 657
         ExplicitTop = 6
       end
-      inherited btnConfigura: TcxButton
-        Left = 536
-        LookAndFeel.SkinName = ''
-      end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 618
-      Height = 388
       ExplicitWidth = 618
+      ExplicitHeight = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMProdMarca.dsLISTA_MARCA
         DataController.Summary.FooterSummaryItems = <
@@ -98,11 +101,6 @@ inherited FrmCadProdMarca: TFrmCadProdMarca
     inherited pnlButoon: TPanel
       Width = 618
       ExplicitWidth = 618
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitHeight = 21
-      Width = 618
     end
   end
   inherited pnlTitulo: TPanel

@@ -3,49 +3,49 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
   ClientHeight = 335
   ClientWidth = 727
   OnClose = FormClose
-  ExplicitWidth = 733
-  ExplicitHeight = 364
-  PixelsPerInch = 96
+  ExplicitWidth = 739
+  ExplicitHeight = 373
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 289
+    Top = 275
     Width = 727
-    ExplicitTop = 289
-    ExplicitWidth = 727
-    inherited btnFechar: TBitBtn
-      Left = 595
-      ExplicitLeft = 595
+    ExplicitTop = 274
+    ExplicitWidth = 723
+    inherited btnCancelar: TcxButton
+      Left = 422
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 418
     end
-    inherited btnCancelar: TBitBtn
-      Left = 466
-      ExplicitLeft = 466
+    inherited btnConfirmar: TcxButton
+      Left = 523
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 519
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 594
-      ExplicitLeft = 594
+    inherited btnFechar: TcxButton
+      Left = 624
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 620
     end
   end
   inherited pnlDados: TPanel
     Width = 727
-    Height = 289
-    ExplicitWidth = 727
-    ExplicitHeight = 289
+    Height = 275
+    ExplicitWidth = 723
+    ExplicitHeight = 274
     inherited pgcManutencao: TPageControl
       Width = 723
-      Height = 285
+      Height = 271
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 723
-      ExplicitHeight = 285
+      ExplicitWidth = 719
+      ExplicitHeight = 270
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 715
-        ExplicitHeight = 257
+        ExplicitHeight = 243
         inherited pnlDadosPrincipais: TPanel
           Width = 715
-          Height = 257
-          ExplicitWidth = 715
-          ExplicitHeight = 257
+          Height = 243
+          ExplicitWidth = 711
+          ExplicitHeight = 242
           object pnl2: TPanel
             Left = 2
             Top = 85
@@ -57,6 +57,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
+            ExplicitWidth = 707
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -72,6 +73,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 693
               DesignSize = (
                 697
                 69)
@@ -136,6 +138,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
+                ExplicitWidth = 585
                 Width = 589
               end
             end
@@ -151,6 +154,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
+            ExplicitWidth = 707
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 113
@@ -279,6 +283,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 3
+              ExplicitWidth = 319
               object lbl1: TLabel
                 Left = 120
                 Top = 17
@@ -385,6 +390,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
+            ExplicitWidth = 707
             object grpProduto: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -400,6 +406,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 693
               DesignSize = (
                 697
                 69)
@@ -464,6 +471,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
+                ExplicitWidth = 585
                 Width = 589
               end
             end
@@ -596,6 +604,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = dsSelecao
               DataController.Filter.Options = [fcoCaseInsensitive]

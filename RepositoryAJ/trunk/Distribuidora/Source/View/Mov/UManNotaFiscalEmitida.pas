@@ -117,10 +117,6 @@ type
     cxgrdbtblvwItens: TcxGridDBTableView;
     cxGridLevel1: TcxGridLevel;
     pnlControlesItens: TPanel;
-    btnIncluirItem: TBitBtn;
-    btnAlterarItem: TBitBtn;
-    btnExcluirItem: TBitBtn;
-    btnVisualizarItem: TBitBtn;
     btnAlterarTransportador: TSpeedButton;
     btnIncluirTransportador: TSpeedButton;
     cxgrdbclmnItensNFI_SEQUENCIA: TcxGridDBColumn;
@@ -230,7 +226,6 @@ type
     Label63: TLabel;
     dbedtNF_FORMA_PAGTO: TJvDBComboEdit;
     edtDescricaoFormaPagto: TcxTextEdit;
-    btnLancarFinanceiro: TBitBtn;
     btnFaturar: TBitBtn;
     ilFinanceiro: TImageList;
     cxgrdRecebimentosDBTableView1REC_STATUS: TcxGridDBColumn;
@@ -475,7 +470,6 @@ type
     Label106: TLabel;
     dbedtNFE_CNF: TcxDBTextEdit;
     gridItensDBTableView1NCM_STATUS: TcxGridDBColumn;
-    btnAtualizaNCM: TBitBtn;
     dbedtNF_XPED: TcxDBTextEdit;
     Label8: TLabel;
     pnlIntermediador: TPanel;
@@ -518,6 +512,12 @@ type
     mniImportarCupomF111: TMenuItem;
     btnOpcoes: TcxButton;
     btnEditarChave: TcxButton;
+    btnLancarFinanceiro: TcxButton;
+    btnAtualizaNCM: TcxButton;
+    btnVisualizarItem: TcxButton;
+    btnIncluirItem: TcxButton;
+    btnAlterarItem: TcxButton;
+    btnExcluirItem: TcxButton;
     procedure btnCancelarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -1307,7 +1307,7 @@ begin
 
     try
       // Consultar Situação na SEFAZ NF-e
-      UClassNotaFiscalEmitida.AtualizarDadosNFe();
+      UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, '', DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
 
     finally
       AjustarControlesTela('NFE');
@@ -1605,7 +1605,7 @@ begin
       begin
         try
           // Consultar Situação na SEFAZ NF-e
-          UClassNotaFiscalEmitida.AtualizarDadosNFe();
+          UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, 'T', DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
         finally
           AjustarControlesTela('NFE');
         end;
@@ -1669,10 +1669,10 @@ begin
           btnConsultarNFeClick(Self);
         end
         else
-          UClassNotaFiscalEmitida.AtualizarDadosNFe();
+          UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, '', DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
       end
       else
-        UClassNotaFiscalEmitida.AtualizarDadosNFe();
+        UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, '', DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
     end;
 //  except
 //    on E: Exception do
@@ -2075,6 +2075,11 @@ end;
 procedure TFrmManNotaFiscalEmitida.btnImprimirClick(Sender: TObject);
 begin
   inherited;
+  if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+    UClassNotaFiscalEmitida.ConfigurarComponenteNFE('NFE')
+  else
+    UClassNotaFiscalEmitida.ConfigurarComponenteNFE('NFCE');
+
   try
     if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML.AsString = EmptyStr) then
     begin
@@ -2116,7 +2121,7 @@ begin
           Sleep(2000);
 
         // Gerar NF-e
-        UClassNotaFiscalEmitida.GerarNotaFiscal();
+        UClassNotaFiscalEmitida.GerarNotaFiscal(False);
       finally
         if not(FrmLoadingNFe = nil) then
           FrmLoadingNFe.Close;
@@ -2587,7 +2592,7 @@ begin
         else
           FrmLoadingNFe.mmoResposta.Lines.Add('Transmitindo NFC-e modo OFF-LINE.');
 
-        UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal('P');
+        UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, 'P', DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
 
         try
           // Salvand Arquivo em Contifgência NF-e
@@ -3935,4 +3940,5 @@ begin
 end;
 
 end.
+
 

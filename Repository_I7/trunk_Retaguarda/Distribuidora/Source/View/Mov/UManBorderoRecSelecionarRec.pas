@@ -81,7 +81,7 @@ type
     cxgrdbclmnRecebimentosDBTableView1REC_VALOR_DESCONTO: TcxGridDBColumn;
     cxgrdRecebimentosDBTableView1JUROS_ABERTO: TcxGridDBColumn;
     cxgrdRecebimentosDBTableView1FC_VALOR_TOTAL: TcxGridDBColumn;
-    cxgrdRecebimentosDBTableView1FC_VALOR_RECEBER: TcxGridDBColumn;
+    cxgrdbclmnRecebimentosDBTableView1VALOR_ABERTO: TcxGridDBColumn;
     cxgrdRecebimentosLevel1: TcxGridLevel;
     cxgrdbclmnREC_VALOR_ACRESCIMO: TcxGridDBColumn;
     cxgrdbclmnRecebimentosDBTableView1REC_VENDEDOR: TcxGridDBColumn;
@@ -480,7 +480,7 @@ begin
 
   for I := 0 to cxgrdRecebimentosDBTableView1.Controller.SelectedRecordCount - 1 do
   begin
-    vValue    := cxgrdRecebimentosDBTableView1.DataController.Values[cxgrdRecebimentosDBTableView1.Controller.SelectedRecords[I].RecordIndex, cxgrdRecebimentosDBTableView1.GetColumnByFieldName('FC_VALOR_ABERTO').Index];
+    vValue    := cxgrdRecebimentosDBTableView1.DataController.Values[cxgrdRecebimentosDBTableView1.Controller.SelectedRecords[I].RecordIndex, cxgrdRecebimentosDBTableView1.GetColumnByFieldName('VALOR_ABERTO').Index];
     vTipo    := cxgrdRecebimentosDBTableView1.DataController.Values[cxgrdRecebimentosDBTableView1.Controller.SelectedRecords[I].RecordIndex, cxgrdRecebimentosDBTableView1.GetColumnByFieldName('REC_TIPO').Index];
     vJuros   := cxgrdRecebimentosDBTableView1.DataController.Values[cxgrdRecebimentosDBTableView1.Controller.SelectedRecords[I].RecordIndex, cxgrdRecebimentosDBTableView1.GetColumnByFieldName('REC_COBRAR_JUROS').Index];
     vValorJuros    := cxgrdRecebimentosDBTableView1.DataController.Values[cxgrdRecebimentosDBTableView1.Controller.SelectedRecords[I].RecordIndex, cxgrdRecebimentosDBTableView1.GetColumnByFieldName('JUROS_ABERTO').Index];

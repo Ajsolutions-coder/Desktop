@@ -2,7 +2,7 @@ inherited frmCadRegiao: TfrmCadRegiao
   Caption = 'Sistema de Gest'#227'o - Comercial'
   ClientWidth = 714
   OnClose = FormClose
-  ExplicitWidth = 730
+  ExplicitWidth = 726
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 714
@@ -41,7 +41,7 @@ inherited frmCadRegiao: TfrmCadRegiao
     end
     inherited pnlFiltro: TPanel
       Width = 704
-      ExplicitWidth = 704
+      ExplicitWidth = 700
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
@@ -55,22 +55,22 @@ inherited frmCadRegiao: TfrmCadRegiao
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
       end
+      inherited btnConfigura: TcxButton
+        Left = 661
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 661
+      end
       inherited btnFiltrar: TcxButton
-        Left = 540
+        Left = 621
         LookAndFeel.SkinName = ''
         ExplicitLeft = 45
         ExplicitTop = 70
       end
-      inherited btnConfigura: TcxButton
-        Left = 622
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 661
-      end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 704
-      Height = 388
       ExplicitWidth = 704
+      ExplicitHeight = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMRegiao.dsLISTA_REGIAO
         object cxgrdbclmnCadastroDBTableView1REG_ID: TcxGridDBColumn
@@ -85,11 +85,6 @@ inherited frmCadRegiao: TfrmCadRegiao
     inherited pnlButoon: TPanel
       Width = 704
       ExplicitWidth = 704
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitHeight = 21
-      Width = 704
     end
   end
   inherited pnlTitulo: TPanel

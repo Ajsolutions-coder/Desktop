@@ -1,14 +1,14 @@
 inherited frmCadPermissoesECF: TfrmCadPermissoesECF
   ClientWidth = 1094
   OnClose = FormClose
-  ExplicitWidth = 1110
+  ExplicitWidth = 1106
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1094
-    ExplicitWidth = 1094
+    ExplicitWidth = 1090
     inherited pnlControles: TPanel
       Width = 1084
-      ExplicitWidth = 1084
+      ExplicitWidth = 1080
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -40,7 +40,7 @@ inherited frmCadPermissoesECF: TfrmCadPermissoesECF
     end
     inherited pnlFiltro: TPanel
       Width = 1084
-      ExplicitWidth = 1084
+      ExplicitWidth = 1080
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'C'#211'DIGO'
@@ -50,20 +50,20 @@ inherited frmCadPermissoesECF: TfrmCadPermissoesECF
         ExplicitWidth = 840
         Width = 840
       end
-      inherited btnFiltrar: TcxButton
-        Left = 920
-        LookAndFeel.SkinName = ''
-        ExplicitTop = 65
-      end
       inherited btnConfigura: TcxButton
-        Left = 1002
+        Left = 1041
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 1037
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 1001
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 997
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1084
-      Height = 388
-      ExplicitWidth = 1084
+      ExplicitWidth = 1080
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMPermissoesECF.dsLISTA__PERMISSOES_ECF
         object cxgrdbclmnCadastroDBTableView1PER_STATUS: TcxGridDBColumn
@@ -352,18 +352,17 @@ inherited frmCadPermissoesECF: TfrmCadPermissoesECF
     end
     inherited pnlButoon: TPanel
       Width = 1084
-      ExplicitWidth = 1084
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitHeight = 21
-      Width = 1084
+      ExplicitWidth = 1080
+      inherited acttb1: TActionToolBar
+        Width = 1082
+        ExplicitWidth = 1078
+      end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1094
     Caption = 'Cadastro de Permiss'#245'es'
-    ExplicitWidth = 1094
+    ExplicitWidth = 1090
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

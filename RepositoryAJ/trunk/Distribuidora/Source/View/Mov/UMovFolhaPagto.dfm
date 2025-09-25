@@ -2,7 +2,7 @@ inherited FrmMovFolhaPagto: TFrmMovFolhaPagto
   Caption = 'Sistema de Gest'#227'o - Departamento Pessoal'
   ClientWidth = 1034
   OnClose = FormClose
-  ExplicitWidth = 1050
+  ExplicitWidth = 1046
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1034

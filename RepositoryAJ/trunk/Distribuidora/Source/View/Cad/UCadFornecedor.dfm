@@ -2,14 +2,14 @@ inherited FrmCadFornecedor: TFrmCadFornecedor
   Caption = 'Fornecedores'
   ClientWidth = 1140
   OnClose = FormClose
-  ExplicitWidth = 1156
+  ExplicitWidth = 1152
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1140
-    ExplicitWidth = 1140
+    ExplicitWidth = 1136
     inherited pnlControles: TPanel
       Width = 1130
-      ExplicitWidth = 1134
+      ExplicitWidth = 1126
       object bvl1: TBevel [0]
         Left = 102
         Top = 1
@@ -18,46 +18,41 @@ inherited FrmCadFornecedor: TFrmCadFornecedor
       end
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 199
       end
       inherited btnAlterar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 300
       end
       inherited btnVisualizar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 98
       end
       inherited btnExcluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 401
       end
       inherited btnCancelar: TcxButton
         Left = 509
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 602
+        ExplicitLeft = 509
       end
       inherited btnImprimir: TcxButton
         Left = 610
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 703
+        ExplicitLeft = 610
       end
       inherited btnOpcoes: TcxButton
         Left = 409
-        ExplicitLeft = 502
+        ExplicitLeft = 409
       end
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 804
       end
     end
     inherited pnlFiltro: TPanel
       Width = 1130
-      ExplicitWidth = 1130
+      ExplicitWidth = 1126
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'RAZ'#195'O SOCIAL / NOME'
@@ -65,33 +60,27 @@ inherited FrmCadFornecedor: TFrmCadFornecedor
           'C'#211'DIGO'
           'CNPJ / CPF')
         Text = 'RAZ'#195'O SOCIAL / NOME'
-        ExplicitWidth = 160
+        ExplicitWidth = 156
         Width = 160
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 365
-        Width = 365
-      end
-      inherited btnFiltrar: TcxButton
-        Left = 966
-        LookAndFeel.SkinName = ''
-        OnClick = btnFiltrarClick
-        ExplicitLeft = 1051
-        ExplicitTop = 3
       end
       inherited btnConfigura: TcxButton
-        Left = 1048
+        Left = 1087
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 1091
-        ExplicitTop = 3
-        ExplicitHeight = 40
+        ExplicitLeft = 1083
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 1047
+        LookAndFeel.SkinName = ''
+        OnClick = btnFiltrarClick
+        ExplicitLeft = 1043
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1130
-      ExplicitWidth = 1134
-      ExplicitHeight = 387
+      ExplicitWidth = 1126
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMFornecedor.dsLISTA_FORNECEDOR
         DataController.Summary.FooterSummaryItems = <
@@ -181,22 +170,18 @@ inherited FrmCadFornecedor: TFrmCadFornecedor
     end
     inherited pnlButoon: TPanel
       Width = 1130
-      ExplicitWidth = 1130
+      ExplicitWidth = 1126
       inherited acttb1: TActionToolBar
         Width = 1128
         ActionManager = actmgrLegenda
-        ExplicitWidth = 1128
+        ExplicitWidth = 1124
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      ExplicitWidth = 1134
-      Width = 1130
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1140
     Caption = 'Cadastro de Fornecedores'
-    ExplicitWidth = 1144
+    ExplicitWidth = 1136
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 120

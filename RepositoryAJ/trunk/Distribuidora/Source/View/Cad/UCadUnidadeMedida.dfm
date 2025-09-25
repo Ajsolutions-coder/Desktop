@@ -1,19 +1,19 @@
 inherited FrmCadUnidadeMedida: TFrmCadUnidadeMedida
   Caption = 'Unidade de Medida'
-  ClientHeight = 514
-  ClientWidth = 626
+  ClientHeight = 513
+  ClientWidth = 622
   OnClose = FormClose
-  ExplicitWidth = 642
-  ExplicitHeight = 553
+  ExplicitWidth = 638
+  ExplicitHeight = 552
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 626
-    Height = 473
-    ExplicitWidth = 626
-    ExplicitHeight = 473
+    Width = 622
+    Height = 472
+    ExplicitWidth = 622
+    ExplicitHeight = 472
     inherited pnlControles: TPanel
-      Top = 408
-      Width = 616
+      Top = 407
+      Width = 612
       ExplicitLeft = 4
       ExplicitTop = 439
       ExplicitWidth = 624
@@ -52,39 +52,42 @@ inherited FrmCadUnidadeMedida: TFrmCadUnidadeMedida
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 616
-      ExplicitWidth = 616
+      Width = 612
+      ExplicitWidth = 612
       inherited cbbFiltro: TcxComboBox
         ParentFont = False
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
           'SIGLA')
         Text = 'DESCRI'#199#195'O'
-        ExplicitWidth = 212
-        Width = 212
+        ExplicitWidth = 208
+        Width = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 387
         Width = 387
       end
-      inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 361
-        Width = 361
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1030
       end
-      inherited btnFiltrar: TcxButton
-        Left = 452
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 610
+      inherited edtPesquisaRapida: TcxTextEdit
+        ExplicitWidth = 357
+        Width = 357
       end
       inherited btnConfigura: TcxButton
-        Left = 534
+        Left = 569
         LookAndFeel.SkinName = ''
         ExplicitLeft = 538
       end
+      inherited btnFiltrar: TcxButton
+        Left = 529
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 610
+      end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 616
-      Height = 303
+      Width = 612
+      Height = 329
       ExplicitWidth = 624
       ExplicitHeight = 327
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -115,8 +118,8 @@ inherited FrmCadUnidadeMedida: TFrmCadUnidadeMedida
       end
     end
     inherited pnlButoon: TPanel
-      Top = 360
-      Width = 616
+      Top = 380
+      Width = 612
       ExplicitTop = 443
       ExplicitWidth = 624
       inherited acttb1: TActionToolBar
@@ -124,15 +127,9 @@ inherited FrmCadUnidadeMedida: TFrmCadUnidadeMedida
         ExplicitWidth = 622
       end
     end
-    inherited pgbStatus: TcxProgressBar
-      Top = 387
-      ExplicitTop = 388
-      ExplicitWidth = 620
-      Width = 616
-    end
   end
   inherited pnlTitulo: TPanel
-    Width = 626
+    Width = 622
     Caption = 'Cadastro de Unidades de Medida'
     ExplicitWidth = 634
   end
@@ -140,10 +137,6 @@ inherited FrmCadUnidadeMedida: TFrmCadUnidadeMedida
     Left = 576
     Top = 208
     PixelsPerInch = 96
-  end
-  inherited ACBrEnterTab: TACBrEnterTab
-    Left = 568
-    Top = 304
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 568
@@ -159,5 +152,9 @@ inherited FrmCadUnidadeMedida: TFrmCadUnidadeMedida
   end
   inherited ilOpcoes: TcxImageList
     FormatVersion = 1
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 568
+    Top = 304
   end
 end

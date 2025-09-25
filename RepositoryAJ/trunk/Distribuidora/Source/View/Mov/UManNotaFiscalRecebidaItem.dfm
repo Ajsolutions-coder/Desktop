@@ -1,44 +1,44 @@
 inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
   Caption = 'Manuten'#231#227'o de Item de Nota Fiscal Recebida'
-  ClientHeight = 511
+  ClientHeight = 525
   ClientWidth = 667
-  ExplicitWidth = 673
-  ExplicitHeight = 540
-  PixelsPerInch = 96
+  ExplicitWidth = 679
+  ExplicitHeight = 563
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 465
     Width = 667
-    ExplicitTop = 465
-    ExplicitWidth = 667
-    inherited btnFechar: TBitBtn
-      Left = 535
-      ExplicitLeft = 535
+    ExplicitTop = 450
+    ExplicitWidth = 663
+    inherited btnCancelar: TcxButton
+      Left = 362
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 358
     end
-    inherited btnCancelar: TBitBtn
-      Left = 406
-      ExplicitLeft = 406
+    inherited btnConfirmar: TcxButton
+      Left = 463
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 459
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 534
-      ExplicitLeft = 534
+    inherited btnFechar: TcxButton
+      Left = 564
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 560
     end
   end
   inherited pnlDados: TPanel
     Width = 667
     Height = 465
     ParentFont = False
-    ExplicitWidth = 667
-    ExplicitHeight = 465
+    ExplicitWidth = 663
+    ExplicitHeight = 450
     inherited pgcManutencao: TPageControl
       Width = 663
       Height = 461
       ParentFont = False
-      ExplicitWidth = 663
-      ExplicitHeight = 461
+      ExplicitWidth = 659
+      ExplicitHeight = 446
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 655
         ExplicitHeight = 433
         inherited pnlDadosPrincipais: TPanel
@@ -48,8 +48,8 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
           Padding.Right = 3
           Padding.Bottom = 3
           ParentFont = False
-          ExplicitWidth = 655
-          ExplicitHeight = 433
+          ExplicitWidth = 651
+          ExplicitHeight = 418
           object Label8: TLabel
             Left = 505
             Top = 382
@@ -142,6 +142,7 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 641
             object Label1: TLabel
               Left = 10
               Top = 19
@@ -966,6 +967,7 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 641
             object pgcTributacao: TPageControl
               Left = 5
               Top = 15
@@ -980,6 +982,7 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
               Font.Style = []
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 631
               object tsICMS: TTabSheet
                 Caption = 'ICMS'
                 Font.Charset = DEFAULT_CHARSET
@@ -1006,6 +1009,7 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
                   ParentFont = False
                   ShowCaption = False
                   TabOrder = 0
+                  ExplicitWidth = 623
                   object lbl1: TLabel
                     Left = 14
                     Top = 5
@@ -1028,6 +1032,7 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
                     Align = alBottom
                     MultiLine = True
                     TabOrder = 1
+                    ExplicitWidth = 619
                     object tsRegimeNormal: TTabSheet
                       Caption = 'CST'
                       object pnlTributacaoNormal: TPanel
@@ -1042,6 +1047,7 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
                         ParentBackground = False
                         ShowCaption = False
                         TabOrder = 0
+                        ExplicitWidth = 611
                         object lbl5: TLabel
                           Left = 120
                           Top = 51
@@ -1230,10 +1236,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
                     object tsSimplesNacional: TTabSheet
                       Caption = 'CSOSN'
                       ImageIndex = 1
-                      ExplicitLeft = 0
-                      ExplicitTop = 0
-                      ExplicitWidth = 0
-                      ExplicitHeight = 0
                       object pnl1: TPanel
                         Left = 0
                         Top = 0
@@ -1439,10 +1441,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
               object tsICMSST: TTabSheet
                 Caption = 'ICMS ST'
                 ImageIndex = 4
-                ExplicitLeft = 0
-                ExplicitTop = 0
-                ExplicitWidth = 0
-                ExplicitHeight = 0
                 object pnlICMSST: TPanel
                   Left = 0
                   Top = 0
@@ -1640,10 +1638,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
               object tsFCP: TTabSheet
                 Caption = 'FCP'
                 ImageIndex = 5
-                ExplicitLeft = 0
-                ExplicitTop = 0
-                ExplicitWidth = 0
-                ExplicitHeight = 0
                 object pnlFCP: TPanel
                   Left = 0
                   Top = 0
@@ -1992,10 +1986,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
                 Font.Style = []
                 ImageIndex = 1
                 ParentFont = False
-                ExplicitLeft = 0
-                ExplicitTop = 0
-                ExplicitWidth = 0
-                ExplicitHeight = 0
                 object pnlIPI: TPanel
                   Left = 0
                   Top = 0
@@ -2152,10 +2142,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
                 Font.Style = []
                 ImageIndex = 2
                 ParentFont = False
-                ExplicitLeft = 0
-                ExplicitTop = 0
-                ExplicitWidth = 0
-                ExplicitHeight = 0
                 object pnlPIS: TPanel
                   Left = 0
                   Top = 0
@@ -2402,10 +2388,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
               object tsCONFINS: TTabSheet
                 Caption = 'COFINS'
                 ImageIndex = 3
-                ExplicitLeft = 0
-                ExplicitTop = 0
-                ExplicitWidth = 0
-                ExplicitHeight = 0
                 object pnl2: TPanel
                   Left = 0
                   Top = 0
@@ -2719,15 +2701,11 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
         Font.Style = []
         ImageIndex = 1
         ParentFont = False
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlDadosVeiculo: TPanel
           Left = 0
           Top = 0
           Width = 655
-          Height = 433
+          Height = 419
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2741,6 +2719,7 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitHeight = 433
           object Label24: TLabel
             Left = 11
             Top = 16
@@ -3841,7 +3820,7 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
             Width = 72
             Height = 21
             DecimalPlaces = 0
-            DisplayFormat = ',0'
+            DisplayFormat = '0'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11

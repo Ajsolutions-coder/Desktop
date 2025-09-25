@@ -33,6 +33,7 @@ Type
     FForExterior             : string;
     FForMultiplicador        : Currency;
     FForRegimeTributario     : string;
+    FForFunrural             : real;
 
   Published
     property ForId              : Integer read FForId                 write FForId               ;
@@ -61,6 +62,7 @@ Type
     property ForExterior        : string  read FForExterior           write FForExterior         ;
     property ForMultiplicador   : Currency read FForMultiplicador     write FForMultiplicador    ;
     property ForRegimeTributario: string  read FForRegimeTributario   write FForRegimeTributario ;
+    property ForFunrural        : real    read FForFunrural           write FForFunrural        ;
   End;
   procedure AbrirQueryLista();
   procedure FecharQueryLista();
@@ -72,7 +74,7 @@ Type
   procedure AbrirQuery(pAbertura: TParametro);
   function ExisteCNPJCPF(pEmpresa: Integer; pCNPJ: string): Boolean;
   function RetornarDadosFornecedor(pFornecedor: Integer; pCNPJ: string = ''): TFornecedor;
-  procedure IncluirFornecedor(pObjFornecedor: TFornecedor);
+  function IncluirFornecedor(pObjFornecedor: TFornecedor): integer;
   function RetornaQueryPesquisa : TFDQuery;
 
   // Contatos
@@ -397,9 +399,10 @@ begin
   Result := vObjFornecedor;
 end;
 
-procedure IncluirFornecedor(pObjFornecedor: TFornecedor);
+function IncluirFornecedor(pObjFornecedor: TFornecedor): integer;
 var
   Query: TFDQuery;
+  vId: Integer;
 begin
   Query := TFDQuery.Create(nil);
   try
@@ -439,8 +442,12 @@ begin
     Query.SQL.Add('                                :for_telefone,             ');
     Query.SQL.Add('                                :for_dt_cadastro,          ');
     Query.SQL.Add('                                :for_status)               ');
+
+
+    vId := TGlobal.GetInstance.proximoID('TB_FORNECEDOR');
+
     Query.ParamByName('for_empresa').AsInteger         := TGlobal.GetInstance.EmpId;
-    Query.ParamByName('for_id').AsInteger              := TGlobal.GetInstance.proximoID('TB_FORNECEDOR');
+    Query.ParamByName('for_id').AsInteger              := vId;
     Query.ParamByName('for_tipo_pessoa').AsString      := pObjFornecedor.ForTipoPessoa;
     Query.ParamByName('for_rsocial_nome').AsString     := pObjFornecedor.ForRSocialNome;
     Query.ParamByName('for_fantasia_apelido').AsString := pObjFornecedor.ForFantasiaApelido;
@@ -460,6 +467,7 @@ begin
       DMFornecedor.fdtrnsFornecedor.CommitRetaining;
   finally
     FreeAndNil(Query);
+    Result := vId;
   end;
 end;
 

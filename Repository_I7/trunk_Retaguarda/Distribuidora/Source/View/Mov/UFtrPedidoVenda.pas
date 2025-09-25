@@ -20,7 +20,11 @@ uses
   dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic,
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
-  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue;
+  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
 
 type
   TFrmFtrPedidoVenda = class(TFrmManPadrao)
@@ -63,6 +67,10 @@ type
     grpFormaPgto: TGroupBox;
     edtCodigoFormaPgto: TJvComboEdit;
     edtDescricaoFormaPgto: TcxTextEdit;
+    pnlRepresentada: TPanel;
+    grpRepresentada: TGroupBox;
+    edtCodRepresentada: TJvComboEdit;
+    edtNomeRepresentada: TcxTextEdit;
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure edtDataInicialExit(Sender: TObject);
@@ -79,6 +87,8 @@ type
     procedure btnCancelarClick(Sender: TObject);
     procedure edtNatOpButtonClick(Sender: TObject);
     procedure edtNatOpExit(Sender: TObject);
+    procedure edtCodRepresentadaButtonClick(Sender: TObject);
+    procedure edtCodRepresentadaExit(Sender: TObject);
   private
     { Private declarations }
     procedure PreencherFiltros();
@@ -88,6 +98,7 @@ type
     procedure CarregarDadosTransportador;
     procedure CarregarDadosFormaPgto;
     procedure CarregarDadosNatOp();
+    procedure CarregarDadosRepresentada;
   public
     { Public declarations }
   end;
@@ -95,6 +106,7 @@ type
 var
   FrmFtrPedidoVenda: TFrmFtrPedidoVenda;
   vStatus, vTipoData, vPedidoCliente, vPedidoVendedor, vCodigoPedido, vCliente, vVendedor, vFormaPagto, vTipoFrete, vTransportador, vProduto, vNatOp: string;
+  vRepresentada: string;
   vDataInicial, vDataFinal: TDate;
 
 implementation
@@ -103,7 +115,7 @@ implementation
 
 uses UClassPedidoVenda, UClassGlobal, UntPesquisar, UClassCliente, UDMCliente,
   UClassProduto, UDMProduto, UDMVendedor, UClassVendedor, UClassFormaPagto,
-  UDMTransportador, UClassTransportador, UClassNaturezaOperacao;
+  UDMTransportador, UClassTransportador, UClassNaturezaOperacao, UClassRepresentada;
 
 { TFrmFtrPedidoVenda }
 
@@ -135,6 +147,7 @@ begin
                                               vTipoFrete,
                                               vTransportador,
                                               vProduto,
+                                              vRepresentada,
                                               vDataInicial,
                                               vDataFinal);
     Close;
@@ -234,6 +247,30 @@ begin
     end;
   finally
     FreeAndNil(vProduto);
+  end;
+end;
+
+procedure TFrmFtrPedidoVenda.CarregarDadosRepresentada;
+var
+  vRepresentada: TRepresentada;
+begin
+  if (edtCodRepresentada.Text = EmptyStr) then
+  begin
+    edtNomeRepresentada.Clear;
+    Exit;
+  end;
+  vRepresentada := UClassRepresentada.RetornarDadosRepresentada(StrToIntDef(edtCodRepresentada.Text, 0));
+  try
+    edtNomeRepresentada.Text := vRepresentada.RepRSocialNome;
+
+    if (vRepresentada.RepId = 0) then
+    begin
+      edtCodRepresentada.Clear;
+      edtCodRepresentada.SetFocus;
+      raise Exception.Create('Representada informada não Existe');
+    end;
+  finally
+    FreeAndNil(vRepresentada);
   end;
 end;
 
@@ -466,6 +503,43 @@ begin
   end;
 end;
 
+procedure TFrmFtrPedidoVenda.edtCodRepresentadaButtonClick(Sender: TObject);
+begin
+  inherited;
+  FrmPesquisar := TFrmPesquisar.Create(Self, UClassRepresentada.RetornarQueryPesquisa, 800, 600);
+  try
+    FrmPesquisar.Caption := FrmPesquisar.Caption + 'Representada';
+    try
+      if (FrmPesquisar.ShowModal = mrOk) then
+      begin
+        edtCodRepresentada.Text := UClassRepresentada.RetornarQueryPesquisa.FieldByName('REP_ID').AsString;
+        CarregarDadosRepresentada;
+      end;
+    finally
+      FrmPesquisar.Release;
+      UClassRepresentada.FecharQueryPesquisa;
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmFtrPedidoVenda.edtCodRepresentadaExit(Sender: TObject);
+begin
+  inherited;
+  try
+    CarregarDadosRepresentada;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
 procedure TFrmFtrPedidoVenda.edtDataInicialExit(Sender: TObject);
 begin
   inherited;
@@ -529,6 +603,7 @@ begin
   vTipoFrete       := EmptyStr;
   vTransportador   := EmptyStr;
   vProduto         := EmptyStr;
+  vRepresentada    := EmptyStr;
   vNatOp           := EmptyStr;
   vDataInicial     := 0;
   vDataFinal       := 0;
@@ -585,6 +660,8 @@ begin
   if (edtNatOp.Text <> EmptyStr) then
     vNatOp := edtNatOp.Text;
 
+  if (edtCodRepresentada.Text <> EmptyStr) then
+    vRepresentada := edtCodRepresentada.Text;
 end;
 
 end.

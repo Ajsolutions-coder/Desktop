@@ -1101,10 +1101,7 @@ begin
       if (StrToCurr(edtQtd.Text) > 0) and (edtProdutoID.Text <> EmptyStr) then
       begin
         try
-          UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 2); //2 - PESQUISA PELA BARRAS
-
-          if (DMOrcamento.fdqryPESQUISA_PRODUTO.RecordCount = 0) then
-            UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 3); //3 - PESQUISA SÓ NUMERO
+          UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 2); //0 - CONTÉM NA PALAVRA //1 - COMEÇA NA PALAVRA //2 - PESQUISA SÓ NUMERO
 
           if (DMOrcamento.fdqryPESQUISA_PRODUTO.RecordCount > 1) then
           begin

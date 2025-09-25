@@ -3,54 +3,51 @@ inherited FrmManRecebimento: TFrmManRecebimento
   ClientHeight = 561
   ClientWidth = 710
   OnClose = FormClose
-  ExplicitWidth = 716
-  ExplicitHeight = 590
-  PixelsPerInch = 96
+  ExplicitWidth = 722
+  ExplicitHeight = 599
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 501
     Width = 710
-    ExplicitTop = 501
-    ExplicitWidth = 710
+    ExplicitTop = 500
+    ExplicitWidth = 706
     inherited btnCancelar: TcxButton
       Left = 405
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 405
+      ExplicitLeft = 401
     end
     inherited btnConfirmar: TcxButton
       Left = 607
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 607
+      ExplicitLeft = 603
     end
     inherited btnFechar: TcxButton
       Left = 506
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 506
+      ExplicitLeft = 502
     end
   end
   inherited pnlDados: TPanel
     Width = 710
     Height = 501
-    ExplicitWidth = 710
-    ExplicitHeight = 501
+    ExplicitWidth = 706
+    ExplicitHeight = 500
     inherited pgcManutencao: TPageControl
       Width = 706
       Height = 497
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 706
-      ExplicitHeight = 497
+      ExplicitWidth = 702
+      ExplicitHeight = 496
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Recebimento'
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 698
         ExplicitHeight = 469
         inherited pnlDadosPrincipais: TPanel
           Width = 698
           Height = 469
-          ExplicitWidth = 698
-          ExplicitHeight = 469
+          ExplicitWidth = 694
+          ExplicitHeight = 468
           object grpObservacao: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -66,6 +63,8 @@ inherited FrmManRecebimento: TFrmManRecebimento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 548
+            ExplicitHeight = 114
             object cxdbmREC_OBSERVACAO: TcxDBMemo
               AlignWithMargins = True
               Left = 5
@@ -82,6 +81,8 @@ inherited FrmManRecebimento: TFrmManRecebimento
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
+              ExplicitWidth = 538
+              ExplicitHeight = 91
               Height = 92
               Width = 542
             end
@@ -101,6 +102,7 @@ inherited FrmManRecebimento: TFrmManRecebimento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 684
             object Label1: TLabel
               Left = 10
               Top = 15
@@ -1438,6 +1440,7 @@ inherited FrmManRecebimento: TFrmManRecebimento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 684
             object lbl13: TLabel
               Left = 10
               Top = 15
@@ -1964,6 +1967,8 @@ inherited FrmManRecebimento: TFrmManRecebimento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
+            ExplicitLeft = 559
+            ExplicitHeight = 114
             object dbchkREC_SISTEMA: TcxDBCheckBox
               Left = 8
               Top = 14
@@ -1983,7 +1988,6 @@ inherited FrmManRecebimento: TFrmManRecebimento
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 0
-              Width = 68
             end
             object dbchkREC_PAGO_CARTAO: TcxDBCheckBox
               Left = 8
@@ -2004,7 +2008,6 @@ inherited FrmManRecebimento: TFrmManRecebimento
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 2
-              Width = 103
             end
             object dbchkREC_BOLETO: TcxDBCheckBox
               Left = 8
@@ -2026,7 +2029,6 @@ inherited FrmManRecebimento: TFrmManRecebimento
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 3
-              Width = 103
             end
             object dbchkREC_COBRAR_JUROS: TcxDBCheckBox
               Left = 8
@@ -2049,7 +2051,6 @@ inherited FrmManRecebimento: TFrmManRecebimento
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 1
-              Width = 99
             end
             object dbchkREC_BOLETO_ANTECIPADO: TcxDBCheckBox
               Left = 8
@@ -2071,7 +2072,6 @@ inherited FrmManRecebimento: TFrmManRecebimento
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 4
-              Width = 115
             end
           end
         end
@@ -2112,6 +2112,7 @@ inherited FrmManRecebimento: TFrmManRecebimento
             TabOrder = 0
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMRecebimento.dsLISTA_REC_ITEM
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <>
@@ -2890,6 +2891,7 @@ inherited FrmManRecebimento: TFrmManRecebimento
             TabOrder = 1
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -2955,6 +2957,7 @@ inherited FrmManRecebimento: TFrmManRecebimento
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'

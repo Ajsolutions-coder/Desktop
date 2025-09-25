@@ -26,6 +26,7 @@ Type
   procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
   procedure AbrirQuery(pAbertura: TParametro);
   function RetornaDadosIntermediador(pId: Integer): TIntermediador;
+  function RetornarCodigoIntermediador(pCNPJ, pNome: string): integer;
   function ProximoIdIntermediador(): Integer;
 
   var
@@ -226,4 +227,49 @@ begin
   end;
   Result := sequencial;
 end;
+
+function RetornarCodigoIntermediador(pCNPJ, pNome: string): integer;
+var
+  Query: TFDQuery;
+  vIntermediador: TIntermediador;
+  pParametro: TParametro;
+begin
+  Result := 0;
+  if not(Trim(pCNPJ) = EmptyStr) then
+  begin
+    vIntermediador := TIntermediador.Create;
+    Query := TFDQuery.Create(nil);
+    try
+      Query.Connection := DMBase.fdconBase;
+      Query.Transaction := DMIntermediador.fdtrnsIntermediador;
+      Query.Close;
+      Query.SQL.Clear;
+      Query.SQL.Add(' select                                                  ');
+      Query.SQL.Add('    tb_intermediador.int_id                              ');
+      Query.SQL.Add('from tb_intermediador                                    ');
+      Query.SQL.Add('where                                                    ');
+      Query.SQL.Add('    (tb_intermediador.int_empresa = :int_empresa)        ');
+      Query.SQL.Add('    and                                                  ');
+      Query.SQL.Add('    (tb_intermediador.int_cnpj_cpf = :int_cnpj_cpf)      ');
+      Query.ParamByName('int_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+      Query.ParamByName('int_cnpj_cpf').AsString := pCNPJ;
+      Query.Open;
+      if (Query.RecordCount > 0) then
+        Result := Query.FieldByName('int_id').AsInteger
+      else
+      begin
+        pParametro.pInteger01 := 0;
+        UClassIntermediador.IniciarCadastro('I', pParametro);
+          Result := DMIntermediador.fdqryTB_INTERMEDIADORINT_ID.AsInteger;
+          DMIntermediador.fdqryTB_INTERMEDIADORINT_CNPJ_CPF.AsString := pCNPJ;
+          DMIntermediador.fdqryTB_INTERMEDIADORINT_RAZAO_SOCIAL.AsString := pNome;
+        UClassIntermediador.FinalizarCadastro('CON', 'I');
+      end;
+      Query.Close;
+    finally
+      FreeAndNil(Query);
+    end;
+  end;
+end;
+
 end.

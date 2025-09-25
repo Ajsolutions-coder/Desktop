@@ -2,14 +2,14 @@ inherited FrmCadColaborador: TFrmCadColaborador
   Caption = 'Colaboradores'
   ClientWidth = 814
   OnClose = FormClose
-  ExplicitWidth = 830
+  ExplicitWidth = 826
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 814
-    ExplicitWidth = 814
+    ExplicitWidth = 810
     inherited pnlControles: TPanel
       Width = 804
-      ExplicitWidth = 804
+      ExplicitWidth = 800
       object bvl1: TBevel [0]
         Left = 150
         Top = 1
@@ -18,26 +18,20 @@ inherited FrmCadColaborador: TFrmCadColaborador
       end
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 207
       end
       inherited btnAlterar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 308
       end
       inherited btnVisualizar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 106
       end
       inherited btnExcluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 409
       end
       inherited btnCancelar: TcxButton
-        Left = 308
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 308
       end
       inherited btnImprimir: TcxButton
         Left = 610
@@ -52,12 +46,11 @@ inherited FrmCadColaborador: TFrmCadColaborador
       end
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 812
       end
     end
     inherited pnlFiltro: TPanel
       Width = 804
-      ExplicitWidth = 804
+      ExplicitWidth = 800
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'NOME'
@@ -73,21 +66,21 @@ inherited FrmCadColaborador: TFrmCadColaborador
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
       end
-      inherited btnFiltrar: TcxButton
-        Left = 640
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 711
-      end
       inherited btnConfigura: TcxButton
-        Left = 722
+        Left = 761
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 757
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 721
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 717
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 804
-      Height = 388
       Images = ilColaborador
-      ExplicitWidth = 804
+      ExplicitWidth = 800
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMColaborador.dtsLISTA_COLABORADOR
         object cxgrdCadastroDBTableView1COL_STATUS: TcxGridDBColumn
@@ -143,22 +136,17 @@ inherited FrmCadColaborador: TFrmCadColaborador
     end
     inherited pnlButoon: TPanel
       Width = 804
-      ExplicitWidth = 804
+      ExplicitWidth = 800
       inherited acttb1: TActionToolBar
         Width = 802
-        ExplicitWidth = 802
+        ExplicitWidth = 798
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitHeight = 21
-      Width = 804
     end
   end
   inherited pnlTitulo: TPanel
     Width = 814
     Caption = 'Cadastro de Colaboradores'
-    ExplicitWidth = 814
+    ExplicitWidth = 810
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96
@@ -170,6 +158,9 @@ inherited FrmCadColaborador: TFrmCadColaborador
       PixelsPerInch = 96
       BuiltInReportLink = True
     end
+  end
+  inherited ilOpcoes: TcxImageList
+    FormatVersion = 1
   end
   object ilColaborador: TImageList [8]
     ColorDepth = cd32Bit
@@ -314,9 +305,6 @@ inherited FrmCadColaborador: TFrmCadColaborador
       000000000000000000008000000000000000C001000000000000C00300000000
       0000E007000000000000F80F0000000000000000000000000000000000000000
       000000000000}
-  end
-  inherited ilOpcoes: TcxImageList
-    FormatVersion = 1
   end
   inherited tmrPesquisa: TTimer
     OnTimer = nil

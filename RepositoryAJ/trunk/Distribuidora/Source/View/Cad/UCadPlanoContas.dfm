@@ -1,14 +1,14 @@
 inherited FrmCadPlanoContas: TFrmCadPlanoContas
   ClientWidth = 794
   OnClose = FormClose
-  ExplicitWidth = 810
+  ExplicitWidth = 806
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 794
-    ExplicitWidth = 794
+    ExplicitWidth = 790
     inherited pnlControles: TPanel
       Width = 784
-      ExplicitWidth = 784
+      ExplicitWidth = 780
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -45,7 +45,7 @@ inherited FrmCadPlanoContas: TFrmCadPlanoContas
     end
     inherited pnlFiltro: TPanel
       Width = 784
-      ExplicitWidth = 784
+      ExplicitWidth = 780
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
@@ -56,21 +56,20 @@ inherited FrmCadPlanoContas: TFrmCadPlanoContas
         ExplicitWidth = 540
         Width = 540
       end
-      inherited btnFiltrar: TcxButton
-        Left = 620
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 731
-        ExplicitTop = 7
-      end
       inherited btnConfigura: TcxButton
-        Left = 702
+        Left = 741
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 737
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 701
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 697
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 784
-      Height = 388
-      ExplicitWidth = 784
+      ExplicitWidth = 780
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DmPlanoContas.dsLISTA_PLANO_CONTAS
         object cxgrdCadastroDBTableView1PLC_ID: TcxGridDBColumn
@@ -113,9 +112,9 @@ inherited FrmCadPlanoContas: TFrmCadPlanoContas
     end
     object cxDBTreeList1: TcxDBTreeList [3]
       Left = 5
-      Top = 57
+      Top = 51
       Width = 784
-      Height = 388
+      Height = 407
       Align = alClient
       Bands = <
         item
@@ -157,8 +156,8 @@ inherited FrmCadPlanoContas: TFrmCadPlanoContas
       Styles.Content = cxstylCor1
       Styles.ContentEven = cxstylCor2
       TabOrder = 3
-      ExplicitTop = 56
-      ExplicitHeight = 411
+      ExplicitWidth = 780
+      ExplicitHeight = 406
       object cxDBTreeList1PLC_CODIGO: TcxDBTreeListColumn
         DataBinding.FieldName = 'PLC_CODIGO'
         Width = 139
@@ -241,19 +240,18 @@ inherited FrmCadPlanoContas: TFrmCadPlanoContas
     end
     inherited pnlButoon: TPanel
       Width = 784
-      TabOrder = 5
-      ExplicitWidth = 784
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitHeight = 21
-      Width = 784
+      TabOrder = 4
+      ExplicitWidth = 780
+      inherited acttb1: TActionToolBar
+        Width = 782
+        ExplicitWidth = 778
+      end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 794
     Caption = 'Cadastro  de Plano de Contas'
-    ExplicitWidth = 794
+    ExplicitWidth = 790
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

@@ -40,11 +40,6 @@ uses
 
 type
   TfrmCadOcorrencia = class(TFrmCadPadrao)
-    grp1: TGroupBox;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
     cxgrdCadastroDBTableView1OCO_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1OCO_DESCRICAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1OCO_TIPO: TcxGridDBColumn;

@@ -1986,6 +1986,7 @@ end;
 procedure PesquisarProduto(pValor: String; pTipoConsulta: integer = 0);
 var
   SqlPadrao: String;
+  pIdProduto: Integer;
 begin
   DMOrcamento.fdqryPESQUISA_PRODUTO.Close;
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Clear;
@@ -2027,7 +2028,9 @@ begin
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     and                                                                                                                                                      ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    (tb_prod_codigo_barras.prdc_principal =  ''S'')) as prd_cod_barras,                                                                                       ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto_tributo.prdt_icms_cst,                                                                                                                         ');
-  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto_tributo.prdt_icms_aliq                                                                                                                         ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto_tributo.prdt_icms_aliq,                                                                                                                        ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_estoque_minimo,                                                                                                                            ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_estoque_minimo_nf                                                                                                                          ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('from tb_produto                                                                                                                                               ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('   left outer join tb_produto_tributo on (tb_produto.prd_empresa = tb_produto_tributo.prdt_empresa) and (tb_produto.prd_id = tb_produto_tributo.prdt_produto) ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('where                                                                                                                                                         ');
@@ -2062,31 +2065,29 @@ begin
   else
   if (pTipoConsulta = 2) then
   begin
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('   AND EXISTS (                                                                                                                  ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      SELECT 1                                                                                                                   ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      FROM tb_prod_codigo_barras pc                                                                                              ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      WHERE pc.prdc_empresa = :prd_empresa                                                                                       ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('        AND pc.prdc_produto = tb_produto.prd_id                                                                                  ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('        AND pc.prdc_cod_barras  = ' + QuotedStr(pValor) + ')                                                                     ');
-  end
-  else
-  if (pTipoConsulta = 3) then
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  and (tb_produto.prd_id = ' + QuotedStr(pValor) + ')                                                                                            ' );
-
-  if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or (tb_produto.prd_referencia like ' + QuotedStr('%' + pValor + '%') + ')                                                                                  ' );
+    pIdProduto := StrToIntDef(pValor, 0);
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  and ((tb_produto.prd_id = ' + QuotedStr(IntToStr(pIdProduto)) + ')                                                                           ' );
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or (tb_produto.prd_referencia = ' + QuotedStr(pValor) + ')                                                                     ' );
+  end;
 
   if not(pTipoConsulta = 2) then
   begin
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or ((select first 1 tb_prod_codigo_barras.prdc_cod_barras                                                                                                    ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      from tb_prod_codigo_barras                                                                                                                               ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      where                                                                                                                                                    ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                                                                                                       ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      and                                                                                                                                                       ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)                                                                                                  ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      and                                                                                                                                                       ');
-    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_principal =  ''S'')) like ' + QuotedStr('%' + pValor + '%') + '))                                                              ');
+    if (TGlobal.GetInstance.EmpTipoEmpresa <> 'B') then
+      DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or (tb_produto.prd_referencia like ' + QuotedStr('%' + pValor + '%') + ')                                                                                  ' );
   end;
+
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('  or ((select first 1 tb_prod_codigo_barras.prdc_cod_barras                                                                                                    ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      from tb_prod_codigo_barras                                                                                                                               ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      where                                                                                                                                                    ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                                                                                                       ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      and                                                                                                                                                       ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)                                                                                                  ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('      and                                                                                                                                                       ');
+
+  if (pTipoConsulta = 2) then
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_principal =  ''S'')) like ' + QuotedStr(pValor) + '))                                                              ')
+  else
+    DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('     (tb_prod_codigo_barras.prdc_principal =  ''S'')) like ' + QuotedStr('%' + pValor + '%') + '))                                                              ');
 
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add(' order by tb_produto.prd_descricao');
 

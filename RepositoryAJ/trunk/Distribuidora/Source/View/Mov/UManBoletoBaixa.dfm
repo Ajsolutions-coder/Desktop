@@ -3,49 +3,49 @@ inherited FrmManBoletoBaixa: TFrmManBoletoBaixa
   ClientHeight = 423
   ClientWidth = 674
   OnClose = FormClose
-  ExplicitWidth = 680
-  ExplicitHeight = 452
-  PixelsPerInch = 96
+  ExplicitWidth = 686
+  ExplicitHeight = 461
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 377
+    Top = 363
     Width = 674
-    ExplicitTop = 377
-    ExplicitWidth = 674
-    inherited btnFechar: TBitBtn
-      Left = 542
-      ExplicitLeft = 542
+    ExplicitTop = 362
+    ExplicitWidth = 670
+    inherited btnCancelar: TcxButton
+      Left = 369
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 365
     end
-    inherited btnCancelar: TBitBtn
-      Left = 413
-      ExplicitLeft = 413
+    inherited btnConfirmar: TcxButton
+      Left = 470
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 466
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 541
-      ExplicitLeft = 541
+    inherited btnFechar: TcxButton
+      Left = 571
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 567
     end
   end
   inherited pnlDados: TPanel
     Width = 674
-    Height = 377
-    ExplicitWidth = 674
-    ExplicitHeight = 377
+    Height = 363
+    ExplicitWidth = 670
+    ExplicitHeight = 362
     inherited pgcManutencao: TPageControl
       Width = 670
-      Height = 373
-      ExplicitWidth = 670
-      ExplicitHeight = 373
+      Height = 359
+      ExplicitWidth = 666
+      ExplicitHeight = 358
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 662
-        ExplicitHeight = 345
+        ExplicitHeight = 331
         inherited pnlDadosPrincipais: TPanel
           Width = 662
-          Height = 345
+          Height = 331
           ParentFont = False
-          ExplicitWidth = 662
-          ExplicitHeight = 345
+          ExplicitWidth = 658
+          ExplicitHeight = 330
           object grpBoleto: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -61,6 +61,7 @@ inherited FrmManBoletoBaixa: TFrmManBoletoBaixa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 648
             object Label1: TLabel
               Left = 137
               Top = 20
@@ -221,6 +222,7 @@ inherited FrmManBoletoBaixa: TFrmManBoletoBaixa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 654
             object Label3: TLabel
               Left = 13
               Top = 20
@@ -459,7 +461,7 @@ inherited FrmManBoletoBaixa: TFrmManBoletoBaixa
             Left = 5
             Top = 242
             Width = 652
-            Height = 98
+            Height = 84
             Align = alClient
             Caption = '| Dados da Baixa|'
             Font.Charset = DEFAULT_CHARSET
@@ -469,6 +471,8 @@ inherited FrmManBoletoBaixa: TFrmManBoletoBaixa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 648
+            ExplicitHeight = 83
             object Label8: TLabel
               Left = 333
               Top = 21

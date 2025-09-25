@@ -3584,7 +3584,6 @@ var
   vDataC: TDate;
 begin
   DecodeDate(pDataInicial, Ano, Mes, Dia);
-
   // Se for janeiro, voltar para dezembro do ano anterior
   if Mes = 1 then
   begin
@@ -3593,7 +3592,6 @@ begin
   end
   else
     Dec(Mes); // Apenas reduz o mês
-
   // Retorna a nova data no primeiro dia do mês anterior
   vDataC := EncodeDate(Ano, Mes, Dia);
 

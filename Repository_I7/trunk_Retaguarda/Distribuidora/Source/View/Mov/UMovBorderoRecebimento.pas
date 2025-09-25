@@ -48,16 +48,13 @@ type
     cxgrdCadastroDBTableView1BDR_CLIENTE: TcxGridDBColumn;
     cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BDR_DT_EMISSAO: TcxGridDBColumn;
-    cxgrdCadastroDBTableView1BDR_VALOR_CHEQUE: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BDR_VALOR_RECEBIMENTO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BDR_VALOR_CREDITO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BDR_VALOR_RECEBIDO_DINHEIRO: TcxGridDBColumn;
-    cxgrdCadastroDBTableView1BDR_VALOR_RECEBIDO_CARTAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BDR_VALOR_JUROS: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BDR_VALOR_RECEBIDO_TOTAL: TcxGridDBColumn;
     cxgrdCadastroDBTableView1BDR_VALOR_TOTAL_RECEBER: TcxGridDBColumn;
     btnConfiguracao: TBitBtn;
-    cxgrdbclmnCadastroDBTableView1BDR_VALOR_MOV_BANCARIA: TcxGridDBColumn;
     btnImprimirRecibo: TBitBtn;
     cxgrdbclmnCadastroDBTableView1BDR_DT_LANCAMENTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BDR_QUANTIDADE_CHEQUE: TcxGridDBColumn;
@@ -67,8 +64,6 @@ type
     cxgrdbclmnCadastroDBTableView1BDR_USUARIO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BDR_FECHAMENTO: TcxGridDBColumn;
     btnImprimirItensCompras: TBitBtn;
-    cxgrdbclmnBDR_VALOR_PIX: TcxGridDBColumn;
-    cxgrdbclmnBDR_VALOR_TED: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);

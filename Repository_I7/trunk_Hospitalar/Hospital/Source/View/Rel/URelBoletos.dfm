@@ -2,49 +2,44 @@ inherited frmRelBoletos: TfrmRelBoletos
   Caption = 'Listagem de Boletos Emitidos'
   ClientHeight = 179
   ClientWidth = 535
-  ExplicitWidth = 541
-  ExplicitHeight = 208
-  PixelsPerInch = 96
+  ExplicitWidth = 547
+  ExplicitHeight = 217
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 119
     Width = 535
-    ExplicitTop = 119
-    ExplicitWidth = 535
+    ExplicitTop = 118
+    ExplicitWidth = 531
     inherited btnCancelar: TBitBtn
       Left = 289
-      ExplicitLeft = 289
+      ExplicitLeft = 285
       ExplicitTop = 2
-      ExplicitHeight = 56
     end
     inherited btnConfirmar: TBitBtn
       Left = 411
       OnClick = btnConfirmarClick
-      ExplicitLeft = 411
+      ExplicitLeft = 407
       ExplicitTop = 2
-      ExplicitHeight = 56
     end
   end
   inherited pnlDados: TPanel
     Width = 535
     Height = 119
-    ExplicitWidth = 535
-    ExplicitHeight = 119
+    ExplicitWidth = 531
+    ExplicitHeight = 118
     inherited pgcManutencao: TPageControl
       Width = 531
       Height = 115
-      ExplicitWidth = 531
-      ExplicitHeight = 115
+      ExplicitWidth = 527
+      ExplicitHeight = 114
       inherited tsFiltros: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 523
         ExplicitHeight = 87
         inherited pnlFiltros: TPanel
           Width = 523
           Height = 87
-          ExplicitWidth = 523
-          ExplicitHeight = 87
+          ExplicitWidth = 519
+          ExplicitHeight = 86
           object pnl2: TPanel
             Left = 2
             Top = 2
@@ -56,6 +51,7 @@ inherited frmRelBoletos: TfrmRelBoletos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
+            ExplicitWidth = 515
             object grpTipoData: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -111,6 +107,7 @@ inherited frmRelBoletos: TfrmRelBoletos
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 2
+              ExplicitLeft = 277
               object lbl3: TLabel
                 Left = 10
                 Top = 22
@@ -321,8 +318,6 @@ inherited frmRelBoletos: TfrmRelBoletos
         end
       end
       inherited tsConfRDPrint: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 523
         ExplicitHeight = 87
         inherited pnlConfRDPrint: TPanel

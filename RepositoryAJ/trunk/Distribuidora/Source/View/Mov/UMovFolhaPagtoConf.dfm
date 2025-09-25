@@ -1,8 +1,11 @@
 inherited FrmMovFolhaPagtoConf: TFrmMovFolhaPagtoConf
   Caption = 'Sistema de Gest'#227'o - Departamento Pessoal'
+  ClientWidth = 946
   OnClose = FormClose
+  ExplicitWidth = 958
   TextHeight = 13
   inherited pnlDados: TPanel
+    Width = 946
     inherited pnlControles: TPanel
       inherited btnFiltrar: TBitBtn
         Enabled = False
@@ -98,6 +101,7 @@ inherited FrmMovFolhaPagtoConf: TFrmMovFolhaPagtoConf
     end
   end
   inherited pnlTitulo: TPanel
+    Width = 946
     Caption = 'Configura'#231#245'es de Folhas de Pagamentos'
   end
   inherited cxstylrpstryCores: TcxStyleRepository

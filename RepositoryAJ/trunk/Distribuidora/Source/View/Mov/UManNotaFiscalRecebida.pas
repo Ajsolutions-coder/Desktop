@@ -31,11 +31,12 @@ uses
   dxSkinOffice2013LightGray, dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic, dxSkinSharp,
   dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter,
-  Vcl.OleCtrls, SHDocVw, Vcl.Menus, cxButtons, dxSkinBasic,
-  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
-  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
-  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
+  Vcl.OleCtrls, SHDocVw, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
+  cxButtons;
 
 type
   TFrmManNotaFiscalRecebida = class(TFrmManPadrao)
@@ -789,13 +790,34 @@ end;
 procedure TFrmManNotaFiscalRecebida.btnPedidoCompraClick(Sender: TObject);
 var
   vAcaoPedidoCompra: string;
+  vFornecedor: TFornecedor;
+  vCodFor: Integer;
 begin
   inherited;
+  vCodFor := 0;
   //Qual ação devo fazer
   if not(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_PEDIDO_COMPRA.AsInteger > 0) then
   begin
     vAcaoPedidoCompra := 'N';
-    UClassNotaFiscalRecebida.IncluirPedidoCompra;
+
+    if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger > 0) then
+    begin
+
+      vFornecedor := UClassFornecedor.RetornarDadosFornecedor(0, TGlobal.GetInstance.RemoveMascara(edtCNPJCPF.Text));
+
+      try
+        if vFornecedor.ForId > 0 then
+          vCodFor := vFornecedor.ForId
+        else
+        begin
+          raise Exception.Create('Fornecedor não cadastrado. Verifique!');
+        end;
+      finally
+        FreeAndNil(vFornecedor);
+      end;
+    end;
+
+    UClassNotaFiscalRecebida.IncluirPedidoCompra(vCodFor);
   end
   else
     vAcaoPedidoCompra := 'V';
@@ -1205,12 +1227,17 @@ begin
     if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem, 'ITENS')))   then
       raise Exception.Create(mensagem);
 
-    if (edtValorConferencia.Value <= 0) then
+
+    if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsCurrency > 0) then
     begin
-       MessageDlg('Antes de lançar os itens informe o VALOR DE CONFERÊNCIA', mtWarning, [mbOK], 0);
-       edtValorConferencia.SetFocus;
-       Exit;
+      if (edtValorConferencia.Value <= 0) then
+      begin
+         MessageDlg('Antes de lançar os itens informe o VALOR DE CONFERÊNCIA', mtWarning, [mbOK], 0);
+         edtValorConferencia.SetFocus;
+         Exit;
+      end;
     end;
+
     AjustarControlesTela('ITENS');
 
     // 5 - Aplicar um commit não cíclico
@@ -2461,13 +2488,13 @@ begin
         Result := False;
         Exit;
       end;
-      if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsFloat <= 0) then
-      begin
-        mensagem := 'Nota Fiscal não pode ter valor menor ou igual a zero - VERIFIQUE';
-        pgcManutencao.ActivePage := tsDadosPrincipais;
-        Result := False;
-        Exit;
-      end;
+//      if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsFloat <= 0) then
+//      begin
+//        mensagem := 'Nota Fiscal não pode ter valor menor ou igual a zero - VERIFIQUE';
+//        pgcManutencao.ActivePage := tsDadosPrincipais;
+//        Result := False;
+//        Exit;
+//      end;
     end;
     if (vNaturezaOperacao.NopGeraFinanceiro = 'S') and (DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.RecordCount = 0) then
     begin

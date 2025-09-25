@@ -1,11 +1,13 @@
 inherited FrmMovCotacao: TFrmMovCotacao
   Caption = 'Cota'#231#245'es'
+  ClientHeight = 595
   ClientWidth = 1136
   ExplicitWidth = 1148
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1136
-    ExplicitWidth = 1132
+    Height = 554
+    ExplicitWidth = 1136
     inherited pnlControles: TPanel
       Width = 1126
       ExplicitWidth = 1122
@@ -41,7 +43,7 @@ inherited FrmMovCotacao: TFrmMovCotacao
       ExplicitWidth = 1122
       DesignSize = (
         1126
-        52)
+        46)
       inherited lb1: TLabel
         Left = 14
         ExplicitLeft = 14
@@ -54,22 +56,22 @@ inherited FrmMovCotacao: TFrmMovCotacao
         ExplicitWidth = 350
         Width = 354
       end
-      inherited btnFiltrar: TcxButton
-        Left = 962
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 958
-      end
       inherited btnConfigura: TcxButton
-        Left = 1044
+        Left = 1083
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1040
+        ExplicitLeft = 1079
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 1043
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 1039
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1126
       ExplicitWidth = 1122
-      ExplicitHeight = 384
+      ExplicitHeight = 409
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMCotacao.dsLISTA_COTACAO
         object cxgrdCadastroDBTableView1COT_STATUS: TcxGridDBColumn
@@ -135,17 +137,13 @@ inherited FrmMovCotacao: TFrmMovCotacao
     end
     inherited pnlButoon: TPanel
       Width = 1126
+      ExplicitTop = 460
       ExplicitWidth = 1122
       inherited acttb1: TActionToolBar
         Width = 1124
         ActionManager = ActionManager1
         ExplicitWidth = 1120
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      ExplicitTop = 441
-      ExplicitWidth = 1122
-      Width = 1126
     end
   end
   inherited pnlTitulo: TPanel
@@ -158,9 +156,6 @@ inherited FrmMovCotacao: TFrmMovCotacao
   inherited pmOpcoes: TPopupMenu
     object mntmControledeImpresses1: TMenuItem [0]
       Caption = 'Controle de Impress'#245'es'
-    end
-    object mntmImpressoporEmail1: TMenuItem [1]
-      Caption = 'Impress'#227'o por E-mail'
     end
     object mntmN1: TMenuItem [2]
       Caption = '-'

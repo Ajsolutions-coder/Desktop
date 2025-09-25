@@ -2220,9 +2220,9 @@ begin
 
     // Atualizar Status NF
     if (vCodigoRetorno = 0) then
-      UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal('V')
+      UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger,'V', DMOrcamento.fdtrnsOrcamento)
     else
-      UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal('T');
+      UclassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger,'T', DMOrcamento.fdtrnsOrcamento);
 
     DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_PDF.AsString := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString + '.PDF';
 

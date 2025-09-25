@@ -293,6 +293,7 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 3
+              ExplicitWidth = 691
               Width = 693
             end
             object edtCodCliente: TJvComboEdit
@@ -802,8 +803,8 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
                 Styles.Content = cxstylCor3
                 Width = 81
               end
-              object cxgrdRecebimentosDBTableView1FC_VALOR_RECEBER: TcxGridDBColumn
-                DataBinding.FieldName = 'FC_VALOR_ABERTO'
+              object cxgrdbclmnRecebimentosDBTableView1VALOR_ABERTO: TcxGridDBColumn
+                DataBinding.FieldName = 'VALOR_ABERTO'
                 Options.Editing = False
                 Styles.Content = cxstylCor3
                 Width = 85

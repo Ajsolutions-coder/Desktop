@@ -1,11 +1,11 @@
 inherited FrmMovRecepcaoPedidoCompra: TFrmMovRecepcaoPedidoCompra
   Caption = 'Sistema de Gest'#227'o - Compras'
+  ClientWidth = 946
   OnClose = FormClose
-  ExplicitWidth = 895
-  ExplicitHeight = 545
-  PixelsPerInch = 96
+  ExplicitWidth = 958
   TextHeight = 13
   inherited pnlDados: TPanel
+    Width = 946
     inherited pnlControles: TPanel
       inherited btnFiltrar: TBitBtn
         Left = 79
@@ -121,9 +121,6 @@ inherited FrmMovRecepcaoPedidoCompra: TFrmMovRecepcaoPedidoCompra
         end
       end
     end
-    inherited pnlTitulo: TPanel
-      Caption = 'Movimenta'#231#227'o de Recep'#231#227'o de Pedidos de Compra'
-    end
     inherited pnlLegenda: TPanel
       inherited grpLegenda: TGroupBox
         object lbl6: TLabel
@@ -235,15 +232,30 @@ inherited FrmMovRecepcaoPedidoCompra: TFrmMovRecepcaoPedidoCompra
       end
     end
   end
+  inherited pnlTitulo: TPanel
+    Width = 946
+    Caption = 'Movimenta'#231#227'o de Recep'#231#227'o de Pedidos de Compra'
+  end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96
+  end
+  inherited dxComponentPrinter: TdxComponentPrinter
+    PixelsPerInch = 96
+    inherited dxComponentPrinterLink1: TdxGridReportLink
+      ReportDocument.CreationDate = 45896.651263773150000000
+      PixelsPerInch = 96
+      BuiltInReportLink = True
+    end
+  end
+  inherited ilOpcoes: TcxImageList
+    FormatVersion = 1
   end
   object ilCompra: TImageList
     ColorDepth = cd32Bit
     Left = 368
     Top = 296
     Bitmap = {
-      494C010103000800AC0010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010103000800040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000001000000001002000000000000010
       0000000000000000000000000000000000000000000000000000000000000000
       0002000000000000000100000009010101140101011400000009000000010000

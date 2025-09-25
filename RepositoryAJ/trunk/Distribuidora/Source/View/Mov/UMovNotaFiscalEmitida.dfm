@@ -38,38 +38,39 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
         ExplicitWidth = 100
       end
       inherited btnExcluir: TcxButton
-        Left = 405
+        Left = 606
         Width = 100
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 405
+        ExplicitLeft = 606
         ExplicitWidth = 100
       end
       inherited btnCancelar: TcxButton
-        Left = 805
+        Left = 1006
         Enabled = False
         LookAndFeel.SkinName = ''
         TabOrder = 7
         Visible = False
-        ExplicitLeft = 805
+        ExplicitLeft = 1006
       end
       inherited btnImprimir: TcxButton
-        Left = 505
+        Left = 506
         Width = 100
         LookAndFeel.SkinName = ''
         TabOrder = 4
-        ExplicitLeft = 505
+        OnClick = btnImprimirClick
+        ExplicitLeft = 506
         ExplicitWidth = 100
       end
       inherited btnOpcoes: TcxButton
-        Left = 605
-        ExplicitLeft = 605
+        Left = 706
+        ExplicitLeft = 706
       end
       inherited btnSair: TcxButton
-        Left = 705
+        Left = 906
         Width = 100
         LookAndFeel.SkinName = ''
         TabOrder = 8
-        ExplicitLeft = 705
+        ExplicitLeft = 906
         ExplicitWidth = 100
       end
       inherited btn1: TBitBtn
@@ -270,55 +271,101 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
         ParentFont = False
         OnClick = btnNFeClick
       end
+      object btnGondola: TcxButton
+        Left = 806
+        Top = 2
+        Width = 100
+        Height = 53
+        Align = alLeft
+        Caption = 'Gondola [F12]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 10
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 10
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnGondolaClick
+      end
+      object btnDanfe: TcxButton
+        Left = 405
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Danfe [F7]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 71
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 11
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnDanfeClick
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 1380
       ExplicitWidth = 1376
       DesignSize = (
         1380
-        52)
+        46)
       inherited lb1: TLabel
         Left = 25
         ExplicitLeft = 11
       end
       inherited lb2: TLabel
-        Left = 90
-        ExplicitLeft = 90
+        Top = 2
+        ExplicitTop = 2
       end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 453
         Width = 457
       end
       inherited edtFiltro: TcxTextEdit
-        Left = 90
+        Top = 18
         Anchors = [akLeft]
-        ExplicitLeft = 90
+        ExplicitTop = 18
+      end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1038
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 602
         Width = 606
       end
-      inherited btnFiltrar: TcxButton
-        Left = 1216
-        LookAndFeel.SkinName = ''
-        OnClick = btnFiltrarClick
-        ExplicitLeft = 1212
-      end
       inherited btnConfigura: TcxButton
-        Left = 1298
+        Left = 1337
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1294
+        ExplicitLeft = 1333
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 1297
+        LookAndFeel.SkinName = ''
+        TabOrder = 6
+        OnClick = btnFiltrarClick
+        ExplicitLeft = 1293
       end
       object grpMarcar: TGroupBox
         AlignWithMargins = True
-        Left = 3
-        Top = 0
+        Left = 727
+        Top = -2
         Width = 78
-        Height = 52
+        Height = 40
         Margins.Top = 0
         Margins.Bottom = 0
-        Align = alLeft
         Caption = ' Selecionar '
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -327,6 +374,7 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 5
+        Visible = False
         object btnDesmarcar: TBitBtn
           Left = 40
           Top = 15
@@ -401,9 +449,9 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1380
-      Height = 405
+      Height = 435
       ExplicitWidth = 1376
-      ExplicitHeight = 404
+      ExplicitHeight = 434
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMNotaFiscalEmitida.dsLISTA_NOTA_FISCAL
         DataController.Summary.FooterSummaryItems = <
@@ -700,21 +748,14 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
       end
     end
     inherited pnlButoon: TPanel
-      Top = 462
+      Top = 486
       Width = 1380
-      ExplicitTop = 465
-      ExplicitWidth = 1380
+      ExplicitTop = 485
+      ExplicitWidth = 1376
       inherited acttb1: TActionToolBar
         Width = 1378
         ExplicitWidth = 1374
       end
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 489
-      ExplicitTop = 488
-      ExplicitWidth = 1376
-      ExplicitHeight = 24
-      Width = 1380
     end
   end
   inherited pnlTitulo: TPanel

@@ -1,14 +1,14 @@
 inherited FrmCadNumeracaoControleComanda: TFrmCadNumeracaoControleComanda
   ClientWidth = 703
   OnClose = FormClose
-  ExplicitWidth = 719
+  ExplicitWidth = 715
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 703
-    ExplicitWidth = 703
+    ExplicitWidth = 699
     inherited pnlControles: TPanel
       Width = 693
-      ExplicitWidth = 693
+      ExplicitWidth = 689
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -27,35 +27,31 @@ inherited FrmCadNumeracaoControleComanda: TFrmCadNumeracaoControleComanda
       inherited btnImprimir: TcxButton
         LookAndFeel.SkinName = ''
       end
-      inherited btnOpcoes: TcxButton
-        ExplicitLeft = 510
-      end
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
       end
     end
     inherited pnlFiltro: TPanel
       Width = 693
-      ExplicitWidth = 693
+      ExplicitWidth = 689
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 449
         Width = 449
       end
-      inherited btnFiltrar: TcxButton
-        Left = 529
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = -16
-        ExplicitTop = 79
-      end
       inherited btnConfigura: TcxButton
-        Left = 611
+        Left = 650
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 646
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 610
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 606
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 693
-      Height = 388
-      ExplicitWidth = 693
+      ExplicitWidth = 689
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMNumeracaoControleComanda.dsLISTA_NUMERACAO_CONTROLE_COMANDA
         object cxgrdbclmnCadastroDBTableView1NCC_ID: TcxGridDBColumn
@@ -91,17 +87,16 @@ inherited FrmCadNumeracaoControleComanda: TFrmCadNumeracaoControleComanda
     end
     inherited pnlButoon: TPanel
       Width = 693
-      ExplicitWidth = 693
-    end
-    inherited pgbStatus: TcxProgressBar
-      Top = 445
-      ExplicitHeight = 21
-      Width = 693
+      ExplicitWidth = 689
+      inherited acttb1: TActionToolBar
+        Width = 691
+        ExplicitWidth = 687
+      end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 703
-    ExplicitWidth = 703
+    ExplicitWidth = 699
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

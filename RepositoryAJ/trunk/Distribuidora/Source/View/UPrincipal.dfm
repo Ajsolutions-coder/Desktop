@@ -2282,7 +2282,7 @@ object FrmPrincipal: TFrmPrincipal
     ActionManager = Acoes
     Caption = 'BarraPadrao'
     Color = clMenuBar
-    ColorMap.DisabledFontColor = 7171437
+    ColorMap.DisabledFontColor = 10461087
     ColorMap.HighlightColor = clWhite
     ColorMap.BtnSelectedFont = clBlack
     ColorMap.UnusedColor = clWhite
@@ -2306,16 +2306,15 @@ object FrmPrincipal: TFrmPrincipal
     Top = 0
     Width = 1272
     Height = 25
-    UseSystemFont = False
     ActionManager = Acoes
     Caption = 'ActionMainMenuBar'
     Color = clMenuBar
-    ColorMap.DisabledFontColor = 7171437
+    ColorMap.DisabledFontColor = 10461087
     ColorMap.HighlightColor = clWhite
     ColorMap.BtnSelectedFont = clBlack
     ColorMap.UnusedColor = clWhite
     Font.Charset = DEFAULT_CHARSET
-    Font.Color = clBlack
+    Font.Color = clWindowText
     Font.Height = -12
     Font.Name = 'Segoe UI'
     Font.Style = []
@@ -2351,8 +2350,6 @@ object FrmPrincipal: TFrmPrincipal
       item
         Width = 60
       end>
-    ExplicitTop = 581
-    ExplicitWidth = 1268
   end
   object tlb1: TToolBar
     Left = 0
@@ -4392,11 +4389,6 @@ object FrmPrincipal: TFrmPrincipal
       Caption = 'OS Detalhada'
       OnExecute = act_Rel_OS_DetalhadaExecute
     end
-    object act_Exportar_Heranca: TAction
-      Category = 'Sistema'
-      Caption = 'Exportar Dados Heran'#231'a'
-      OnExecute = act_Exportar_HerancaExecute
-    end
     object act_Mov_Gerenciador_Pre_Venda: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Gerenciador de Pr'#233'-Vendas'
@@ -4482,6 +4474,11 @@ object FrmPrincipal: TFrmPrincipal
       Caption = 'Cota'#231#227'o de Compras'
       ImageIndex = 71
       OnExecute = act_Mov_CotacaoExecute
+    end
+    object act_Sis_Impressoes: TAction
+      Category = 'Sistema'
+      Caption = 'Controle Impress'#245'es'
+      ImageIndex = 95
     end
   end
   object CustomizeDlg: TCustomizeDlg

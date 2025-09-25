@@ -1684,7 +1684,7 @@ begin
       // Mostrar Preview ao transmitir a MDFe
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.MostraPreview := True;
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.VersaoDAMDFe   := '3.0';
-      DMManifestoEletronico.ACBrMDFeDAMDFEFast.Sistema        := 'Parmasoft Ltda - O Software na Medida Certa para a Sua Empresa';
+      DMManifestoEletronico.ACBrMDFeDAMDFEFast.Sistema        := 'AJ Solution - Simplificando a gestão, acelerando seus resultados.';
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.Logo           := TGlobal.GetInstance.EmpnGeralLogo;
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.PathPDF        := TGlobal.GetInstance.EmpnCaminhoPDFMDFe;
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.FastFile       := TGlobal.GetInstance.EmpnGeralArquivosRespostaMDFe + '\Report\DAMDFe_Retrato.fr3';

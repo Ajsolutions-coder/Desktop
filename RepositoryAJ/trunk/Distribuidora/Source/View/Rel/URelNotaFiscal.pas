@@ -26,15 +26,16 @@ uses
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter, cxCustomData, cxFilter, cxData, cxDataStorage, cxNavigator, Data.DB, cxDBData, cxGridLevel,
   cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridCustomView, cxGrid, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
-  FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client, dxSkinBasic,
-  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
-  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
-  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
+  FireDAC.DApt.Intf, FireDAC.Comp.DataSet, FireDAC.Comp.Client, JvBaseEdits,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations;
 
 type
   TFrmRelNotaFiscal = class(TFrmRelPadrao)
-    pnl1: TPanel;
+    pnlDiversos: TPanel;
     grpTipoRel: TGroupBox;
     cbbTipoRelatorio: TJvComboBox;
     grpTipoNfe: TGroupBox;
@@ -44,7 +45,7 @@ type
     grpStaus: TGroupBox;
     cbbStatus: TJvComboBox;
     grpSerieNFCe: TGroupBox;
-    pnl3: TPanel;
+    pnlCliente: TPanel;
     grpEscolha: TGroupBox;
     cbbDestinatario: TJvComboBox;
     grpCliente: TGroupBox;
@@ -53,7 +54,7 @@ type
     grpFornecedor: TGroupBox;
     edtCodigoFornecedor: TJvComboEdit;
     edtNomeFornecedor: TcxTextEdit;
-    pnl5: TPanel;
+    pnlPeriodo: TPanel;
     grpDataEmissao: TGroupBox;
     lbl4: TLabel;
     lbl5: TLabel;
@@ -70,9 +71,6 @@ type
     grpProduto: TGroupBox;
     edtCodigoProduto: TJvComboEdit;
     edtNomeProduto: TcxTextEdit;
-    grpGrupo: TGroupBox;
-    edtCodigoGrupo: TJvComboEdit;
-    edtDescricaoGrupo: TcxTextEdit;
     edtNumeroSerie: TJvComboEdit;
     grpCodigoNfe: TGroupBox;
     edtNumero: TcxTextEdit;
@@ -98,7 +96,24 @@ type
     fdqrySelecaoSEL_CODIGO: TIntegerField;
     fdqrySelecaoSEL_NOME: TStringField;
     fdqrySelecaoSEL_CONTATO: TStringField;
-    procedure RDprintNewPage(Sender: TObject; Pagina: Integer);
+    pnlImposto: TPanel;
+    grpGrupo: TGroupBox;
+    edtCodigoGrupo: TJvComboEdit;
+    edtDescricaoGrupo: TcxTextEdit;
+    grpGrupo1: TGroupBox;
+    edtImposto: TJvCalcEdit;
+    pnlMarca: TPanel;
+    grpMarca: TGroupBox;
+    edtCodigoMarca: TJvComboEdit;
+    edtDescricaoMarca: TcxTextEdit;
+    grpQuebra: TGroupBox;
+    cbbQuebra: TJvComboBox;
+    tsLegendas: TTabSheet;
+    Panel1: TPanel;
+    lbl1: TLabel;
+    lbl2: TLabel;
+    lbl3: TLabel;
+    lbl6: TLabel;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnConfirmarClick(Sender: TObject);
@@ -126,6 +141,9 @@ type
     procedure btnExcluirRegistroClick(Sender: TObject);
     procedure btnLimparClick(Sender: TObject);
     procedure pgcManutencaoChange(Sender: TObject);
+    procedure edtCodigoMarcaButtonClick(Sender: TObject);
+    procedure edtCodigoMarcaExit(Sender: TObject);
+    procedure cbbTipoRelatorioChange(Sender: TObject);
   private
     { Private declarations }
     procedure PreencherFiltros;
@@ -136,6 +154,7 @@ type
     procedure CarregarDadosCliente;
     procedure CarregarDadosProduto;
     procedure CarregarDadosGrupo();
+    procedure CarregarDadosMarca();
     procedure GerarRelatorio;
     procedure HabilitaEmitenteDestinatario;
     procedure HabilitaNaturezaOperacao;
@@ -153,7 +172,8 @@ type
 var
   FrmRelNotaFiscal: TFrmRelNotaFiscal;
   vLinha: Integer;
-  vTipoRel, vTipoNota, vEntradaSaida, vStatus, vNumeroNF, vNatOp, vCliente, vFornecedor, vProduto, vGrupo, vDestReme, vFiltro, vNumeroSerie: string;
+  vTipoRel, vTipoNota, vEntradaSaida, vStatus, vNumeroNF, vNatOp, vCliente, vFornecedor, vProduto: string;
+  vGrupo, vDestReme, vFiltro, vNumeroSerie, vMarca: string;
   vEmissaoInicial, vEmissaoFinal: TDate;
 
 implementation
@@ -163,9 +183,12 @@ implementation
 uses UClassGlobal, UClassCliente, UClassFornecedor, UClassNotaFiscalEmitida,
   UDMNotaFiscalEmitida, UntPesquisar, UDMFornecedor, UDMCliente,
   UClassNaturezaOperacao, UClassProduto, UDMProduto, UClassProdGrupo,
-  UDMProdGrupo, UDMOrcamentoConfig, UClassOrcamentoConfig;
+  UDMProdGrupo, UDMOrcamentoConfig, UClassOrcamentoConfig, UDMProdMarca, UClassProdMarca;
 
 procedure TFrmRelNotaFiscal.btnConfirmarClick(Sender: TObject);
+var
+  SqlPadrao: string;
+  vQuebra: string;
 begin
   inherited;
   try
@@ -188,19 +211,19 @@ begin
       if (vTipoRel = 'S') then
       begin
         UClassNotaFiscalEmitida.AbrirQueryRelatorioNotaFiscal(vTipoRel, vTipoNota, vEntradaSaida, vStatus, vNumeroNF, MontaSqlSelecao, vDestReme,
-                                                              vCliente, vFornecedor, vProduto, vGrupo, vNumeroSerie, vEmissaoInicial,
-                                                              vEmissaoFinal);
+                                                              vCliente, vFornecedor, vProduto, vGrupo, vNumeroSerie, vMarca, vEmissaoInicial,
+                                                              vEmissaoFinal, cbbTipoRelatorio.ItemIndex);
 
         if (DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL.RecordCount > 0)  then
         begin
           //Filtrar resumo CFOP
           UClassNotaFiscalEmitida.AbrirQueryRelatorioNotaFiscalResumoCFOP(vTipoRel, vTipoNota, vEntradaSaida, vStatus, vNumeroNF, MontaSqlSelecao,
-                                                                          vDestReme, vCliente, vFornecedor, vProduto, vGrupo, vNumeroSerie,
+                                                                          vDestReme, vCliente, vFornecedor, vProduto, vGrupo, vNumeroSerie, vMarca,
                                                                           vEmissaoInicial, vEmissaoFinal);
 
           //Filtrar resumo PGTO
           UClassNotaFiscalEmitida.AbrirQueryRelatorioNotaFiscalResumoPGTO(vTipoRel, vTipoNota, vEntradaSaida, vStatus, vNumeroNF, MontaSqlSelecao,
-                                                                          vDestReme, vCliente, vFornecedor, vProduto, vGrupo, vNumeroSerie,
+                                                                          vDestReme, vCliente, vFornecedor, vProduto, vGrupo, vNumeroSerie, vMarca,
                                                                           vEmissaoInicial, vEmissaoFinal);
           GerarRelatorio;
         end
@@ -208,17 +231,41 @@ begin
           MessageDlg('Nenhum registro encontrado.  ', mtInformation, [mbOk], 0);
       end
       else
+      if (vTipoRel = 'A') then
       begin
         UClassNotaFiscalEmitida.AbrirQueryRelatorioNotaFiscalItem(vTipoRel, vTipoNota, vEntradaSaida, vStatus, vNumeroNF, MontaSqlSelecao, vDestReme,
-                                                                  vCliente, vFornecedor, vProduto, vGrupo, vNumeroSerie, vEmissaoInicial,
+                                                                  vCliente, vFornecedor, vProduto, vGrupo, vNumeroSerie, vMarca, vEmissaoInicial,
                                                                   vEmissaoFinal);
 
         if (DMNotaFiscalEmitida.fdqryREL_NOTA_FISCAL_ITEM.RecordCount > 0)  then
           GerarRelatorio
         else
           MessageDlg('Nenhum registro encontrado.  ', mtInformation, [mbOk], 0);
-      end;
+      end
+      else
+      if (vTipoRel = 'I') or (vTipoRel = 'N') then
+      begin
+        if (cbbQuebra.ItemIndex = 0) then
+          vQuebra := 'G'
+        else
+        if (cbbQuebra.ItemIndex = 1) then
+          vQuebra := 'M'
+        else
+        if (cbbQuebra.ItemIndex = 2) then
+          vQuebra := 'N'
+        else
+        if (cbbQuebra.ItemIndex = 3) then
+          vQuebra := 'C';
 
+        UClassNotaFiscalEmitida.AbrirQueryRelatorioNotaFiscalItemVendidos(vQuebra, vTipoNota, vEntradaSaida, vStatus, vNumeroNF, MontaSqlSelecao, vDestReme,
+                                                                          vCliente, vFornecedor, vProduto, vGrupo, vNumeroSerie, vMarca, vEmissaoInicial,
+                                                                          vEmissaoFinal);
+
+        if (DMNotaFiscalEmitida.fdqryRel_NF_Vendidos.RecordCount > 0)  then
+          GerarRelatorio
+        else
+          MessageDlg('Nenhum registro encontrado.  ', mtInformation, [mbOk], 0);
+      end;
     finally
       if (vTipoRel = 'S') then
       begin
@@ -227,7 +274,10 @@ begin
         DMNotaFiscalEmitida.fdqryREL_NF_RESUMO_PGTO.Close;
       end
       else
+      begin
         UClassNotaFiscalEmitida.FecharQueryRelatorioNotaFiscalItem;
+        DMNotaFiscalEmitida.fdqryRel_NF_Vendidos.Close;
+      end;
 
     end;
   except
@@ -376,6 +426,30 @@ begin
   end;
 end;
 
+procedure TFrmRelNotaFiscal.CarregarDadosMarca;
+var
+  vProdMarca: TProdMarca;
+begin
+  if (edtCodigoMarca.Text = EmptyStr) then
+  begin
+    edtDescricaoMarca.Clear;
+    Exit;
+  end;
+  vProdMarca := UClassProdMarca.RetornaDadosMarca(StrToInt(edtCodigoMarca.Text));
+  try
+    if (vProdMarca.PMarId = 0) then
+    begin
+      edtDescricaoMarca.Clear;
+      edtCodigoMarca.Clear;
+      edtCodigoMarca.SetFocus;
+      raise Exception.Create('Marca informado não existe.');
+    end;
+    edtDescricaoMarca.Text := vProdMarca.PMarNome;
+  finally
+    FreeAndNil(vProdMarca);
+  end;
+end;
+
 procedure TFrmRelNotaFiscal.CarregarDadosNatOp;
 var
   vNaturezaOperacao : TNaturezaOperacao;
@@ -393,14 +467,14 @@ begin
     edtNaturezaOp.SetFocus;
     raise Exception.Create('Natureza de operação informada não Existe');
   end;
-  if (vNaturezaOperacao.NopEmitirReceber <> vTipoNota) then
-  begin
-    edtNaturezaOp.Clear;
-    edtCFOP.Clear;
-    edtDescricaoNatOp.Clear;
-    edtNaturezaOp.SetFocus;
-    raise Exception.Create('Natureza de operação informada deve ser de ' + TGlobal.GetInstance.iif(vTipoNota = 'E', 'EMISSÃO', 'RECEBIMENTO'));
-  end;
+//  if (vNaturezaOperacao.NopEmitirReceber <> vTipoNota) then
+//  begin
+//    edtNaturezaOp.Clear;
+//    edtCFOP.Clear;
+//    edtDescricaoNatOp.Clear;
+//    edtNaturezaOp.SetFocus;
+//    raise Exception.Create('Natureza de operação informada deve ser de ' + TGlobal.GetInstance.iif(vTipoNota = 'E', 'EMISSÃO', 'RECEBIMENTO'));
+//  end;
 end;
 
 procedure TFrmRelNotaFiscal.CarregarDadosNatOper;
@@ -420,14 +494,14 @@ begin
     edtNaturezaOp1.SetFocus;
     raise Exception.Create('Natureza de operação informada não Existe');
   end;
-  if (vNaturezaOperacao.NopEmitirReceber <> vTipoNota) then
-  begin
-    edtNaturezaOp1.Clear;
-    edtCFOP1.Clear;
-    edtDescricaoNatOp1.Clear;
-    edtNaturezaOp1.SetFocus;
-    raise Exception.Create('Natureza de operação informada deve ser de ' + TGlobal.GetInstance.iif(vTipoNota = 'E', 'EMISSÃO', 'RECEBIMENTO'));
-  end;
+//  if (vNaturezaOperacao.NopEmitirReceber <> vTipoNota) then
+//  begin
+//    edtNaturezaOp1.Clear;
+//    edtCFOP1.Clear;
+//    edtDescricaoNatOp1.Clear;
+//    edtNaturezaOp1.SetFocus;
+//    raise Exception.Create('Natureza de operação informada deve ser de ' + TGlobal.GetInstance.iif(vTipoNota = 'E', 'EMISSÃO', 'RECEBIMENTO'));
+//  end;
 end;
 
 procedure TFrmRelNotaFiscal.CarregarDadosProduto;
@@ -470,6 +544,28 @@ begin
   else
   begin
     grpStaus.Enabled := True;
+  end;
+end;
+
+procedure TFrmRelNotaFiscal.cbbTipoRelatorioChange(Sender: TObject);
+begin
+  inherited;
+  if (cbbTipoRelatorio.ItemIndex = 4) then
+  begin
+//    edtCodigoMarca.Clear;
+//    edtDescricaoMarca.Clear;
+//    grpMarca.Enabled := False;
+    grpQuebra.Enabled := False;
+    cbbQuebra.ItemIndex := 2;
+
+//    grpTipoNfe.Enabled := True;
+//    grpTipo.Enabled := True;
+//    grpStaus.Enabled := True;
+  end
+  else
+  begin
+    grpQuebra.Enabled := True;
+    cbbQuebra.ItemIndex := 0;
   end;
 end;
 
@@ -570,6 +666,37 @@ begin
   inherited;
   try
     CarregarDadosGrupo;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmRelNotaFiscal.edtCodigoMarcaButtonClick(Sender: TObject);
+begin
+  inherited;
+  try
+    FrmPesquisar := TFrmPesquisar.Create(Self, DMProdMarca.fdqryLISTA_MARCA, 740, 600);
+    FrmPesquisar.Caption := FrmPesquisar.Caption + 'Marca de Produtos';
+    if (FrmPesquisar.ShowModal = mrOk) then
+    begin
+      edtCodigoMarca.Text := DMProdMarca.fdqryLISTA_MARCAPMAR_ID.AsString;
+      CarregarDadosMarca;
+      edtCodigoMarca.SetFocus;
+    end;
+  finally
+    FrmPesquisar.Release;
+  end;
+
+end;
+
+procedure TFrmRelNotaFiscal.edtCodigoMarcaExit(Sender: TObject);
+begin
+  inherited;
+  try
+    CarregarDadosMarca;
   except
     on E : Exception do
     begin
@@ -739,6 +866,10 @@ begin
   cbbTipoRelatorio.SetFocus;
   HabilitaNaturezaOperacao;
   HabilitaEmitenteDestinatario;
+  // Abrir Query Lista Grupo para Lookup
+  UClassProdGrupo.AbrirQueryLista;
+  // Abrir Query Lista Marca para Lookup
+  UClassProdMarca.AbrirQueryLista;
   // Abrir Query Pesquisa Cliente para Lookup
   UClassCliente.AbrirQueryPesquisa;
   // Abrir Query Pesquisa Fornecedor para Lookup
@@ -746,14 +877,16 @@ begin
   //Prepara selecao
   PreparaTabelaSelecao;
   pgcManutencao.ActivePage := tsFiltros;
+  cbbTipoRelatorioChange(Self);
 end;
 
 procedure TFrmRelNotaFiscal.GerarRelatorio;
 begin
-  if (vTipoRel = 'S') then
+  if (cbbTipoRelatorio.ItemIndex = 0) then
   begin
     try
       DMNotaFiscalEmitida.frxrprtREL_NOTA_FISCAL.variables['vTituloRelatorio'] := QuotedStr('Listagem de Notas Fiscais');
+      DMNotaFiscalEmitida.frxrprtREL_NOTA_FISCAL.variables['vImposto']      := QuotedStr(CurrToStr(edtImposto.Value));
       DMNotaFiscalEmitida.frxrprtREL_NOTA_FISCAL.variables['vTipoNota']     := QuotedStr(vTipoNota);
       DMNotaFiscalEmitida.frxrprtREL_NOTA_FISCAL.variables['vDescFiltros']     := QuotedStr(vFiltro);
       DMNotaFiscalEmitida.frxrprtREL_NOTA_FISCAL.variables['vNomeEmpresa']     := QuotedStr(TGlobal.GetInstance.EmpFantasia);
@@ -771,6 +904,30 @@ begin
     end;
   end
   else
+  if (cbbTipoRelatorio.ItemIndex = 1) then
+  begin
+    try
+      DMNotaFiscalEmitida.frxREL_NOTA_FISCAL2.variables['vTituloRelatorio'] := QuotedStr('Listagem de Notas Fiscais');
+      DMNotaFiscalEmitida.frxREL_NOTA_FISCAL2.variables['vImposto']      := QuotedStr(CurrToStr(edtImposto.Value));
+      DMNotaFiscalEmitida.frxREL_NOTA_FISCAL2.variables['vTipoNota']     := QuotedStr(vTipoNota);
+      DMNotaFiscalEmitida.frxREL_NOTA_FISCAL2.variables['vDescFiltros']     := QuotedStr(vFiltro);
+      DMNotaFiscalEmitida.frxREL_NOTA_FISCAL2.variables['vNomeEmpresa']     := QuotedStr(TGlobal.GetInstance.EmpFantasia);
+      DMNotaFiscalEmitida.frxREL_NOTA_FISCAL2.variables['vEndEmpresa1']     := QuotedStr(TGlobal.GetInstance.EmpEndereco);
+      DMNotaFiscalEmitida.frxREL_NOTA_FISCAL2.variables['vEndEmpresa2']     := QuotedStr(TGlobal.GetInstance.CidNome + ', ' + TGlobal.GetInstance.EstSigla +
+                                                                               '  ' + TGlobal.GetInstance.FormatarCampo('CEP', TGlobal.GetInstance.EmpCep) +
+                                                                               '  ' + TGlobal.GetInstance.FormataTelefone(TGlobal.GetInstance.EmpTelefone));
+
+      DMNotaFiscalEmitida.frxREL_NOTA_FISCAL2.ShowReport();
+    except
+      on E: Exception do
+      begin
+        raise Exception.Create('Erro ao Montar Impressao: ' + E.Message);
+      end;
+    end;
+
+  end
+  else
+  if (vTipoRel = 'A') then
   begin
     try
       DMNotaFiscalEmitida.frxrprtREL_NOTA_FISCAL_ITEM.variables['vTituloRelatorio'] := QuotedStr('Listagem de Notas Fiscais');
@@ -783,6 +940,22 @@ begin
         DMNotaFiscalEmitida.frxrprtREL_NOTA_FISCAL_ITEM.variables['vMostraSoma'] := QuotedStr('N');
 
       DMNotaFiscalEmitida.frxrprtREL_NOTA_FISCAL_ITEM.ShowReport();
+    except
+      on E: Exception do
+      begin
+        raise Exception.Create('Erro ao Montar Impressao: ' + E.Message);
+      end;
+    end;
+  end
+  else
+  if (vTipoRel = 'I') or (vTipoRel = 'N') then
+  begin
+    try
+      DMNotaFiscalEmitida.frxrprtREL_NF_VENDIDOS.variables['vTituloRelatorio'] := QuotedStr('Listagem Itens Vendidos de NF-e');
+      DMNotaFiscalEmitida.frxrprtREL_NF_VENDIDOS.variables['vDescFiltros']     := QuotedStr(vFiltro);
+      DMNotaFiscalEmitida.frxrprtREL_NF_VENDIDOS.variables['vNomeEmpresa']     := QuotedStr(TGlobal.GetInstance.EmpFantasia);
+      DMNotaFiscalEmitida.frxrprtREL_NF_VENDIDOS.variables['vNCM']             := QuotedStr(vTipoRel);
+      DMNotaFiscalEmitida.frxrprtREL_NF_VENDIDOS.ShowReport();
     except
       on E: Exception do
       begin
@@ -916,7 +1089,10 @@ begin
 
   case (cbbTipoRelatorio.ItemIndex) of
     0 : vTipoRel := 'S';
-    1 : vTipoRel := 'A';
+    1 : vTipoRel := 'S';
+    2 : vTipoRel := 'A';
+    3 : vTipoRel := 'I';
+    4 : vTipoRel := 'N';
   end;
 
   case (cbbTipoNota.ItemIndex) of
@@ -979,6 +1155,12 @@ begin
     vGrupo   := edtCodigoGrupo.Text
   else
     vGrupo   := EmptyStr;
+
+  if (edtCodigoMarca.Text <> EmptyStr) then
+    vMarca   := edtCodigoMarca.Text
+  else
+    vMarca   := EmptyStr;
+
 end;
 
 procedure TFrmRelNotaFiscal.PreparaTabelaSelecao;
@@ -986,58 +1168,6 @@ begin
   fdmSelecao.Close;
   fdmSelecao.Open;
   fdmSelecao.EmptyDataSet;
-end;
-
-procedure TFrmRelNotaFiscal.RDprintNewPage(Sender: TObject; Pagina: Integer);
-begin
-  inherited;
-//                                     RAZAO SOCIAL DA EMPRESA
-// LISTAGEM DE NOTAS FISCAIS - EMITIDAS - ANALITICO
-// PERIODO DE DD/MM/AAAA A DD/MM/AAAA                         EMISSAO: 01/01/9999         PAG: 999
-//-------------------------------------  SAÍDAS  -------------------------------------------------
-//------------------------------------------------------------------------------------------------
-//STATUS CODIGO  DT EMISSÃO NUMERO   DESTINATARIO                                     VALOR TOTAL
-//------------------------------------------------------------------------------------------------
-//CANC.  0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-//GERADA 0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-//EMAIL  0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-//PEND.  0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-//TRANS. 0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-
-//-------------------------------------  ENTRADAS  -----------------------------------------------
-//------------------------------------------------------------------------------------------------
-//STATUS CODIGO  DT ENTRADA NUMERO   REMETENTE                                        VALOR TOTAL
-//------------------------------------------------------------------------------------------------
-//CANC.  0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-//GERADA 0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-//EMAIL  0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-//PEND.  0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-//TRANS. 0000002 DD/MM/AAAA 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                  1.000.000.00
-//TOTAL GERAL - >     QTDE NOTAS        TOTAL ENTRADA       TOTAL CANCELADAS         TOTAL SAIDA
-//                       100.000        1.000.000,00           1.000.000,00          1.000.000,00
-//------------------------------------------------------------------------------------------------
-//STATUS  CODIGO  NUMERO   DESTINATARIO  / REMETENTE                                  VALOR TOTAL
-//------------------------------------------------------------------------------------------------
-//CANC.   0000002 9999999  CLI: 1 - DIEGO DAVI DE OLIVEIRA                            1.000.000.00
-//   ------------------------------------------------------------------------------------------
-//   SEQ PRODUTO  DESCRIÇÃO ITEM                       CFOP CST QUANT.    VLR UNIT. VALOR TOTAL
-//   ------------------------------------------------------------------------------------------
-//   001 00000001 DESCRICAO DO PRODUTO                 5101 260 00.000,00 0.000,00 0.000.000,00
-//   002 00000001 DESCRICAO DO PRODUTO                 5101 260 00.000,00 0.000,00 0.000.000,00
-//   003 00000001 DESCRICAO DO PRODUTO                 5101 260 00.000,00 0.000,00 0.000.000,00
-//   004 00000001 DESCRICAO DO PRODUTO                 5101 260 00.000,00 0.000,00 0.000.000,00
-//
-// TOTAL DA NOTA - >                 VALOR PRODUTOS    VALOR DESC.    VALOR ACRESC.  VALOR TOTAL
-//                                    1.000.000,00     1.000.000,00   1.000.000,00   1.000.000,00
-//-----------------------------------------------------------------------------------------------
-//  RDprint.ImpF(02, Round(48 - (Length(TGlobal.GetInstance.EmpRazao_social)/2)), TGlobal.GetInstance.EmpRazao_social, [negrito]);
-//  RDprint.ImpF(03, 02, 'LISTAGEM DE NOTAS FISCAIS ' +TGlobal.GetInstance.iif(vTipoNota <> EmptyStr, TGlobal.GetInstance.iif(vTipoNota = 'E', 'EMITIDAS', 'RECEBIDAS'), '') + ' - ' + TGlobal.GetInstance.iif(cbbTipoRelatorio.ItemIndex = 0, 'SINTETICO', 'ANALITICO'), [negrito]);
-//  RDprint.ImpF(04, 02, 'PERIODO DE ' + FormatDateTime('dd/mm/yyyy', edtEmissaoInicial.Date) + ' A ' + FormatDateTime('dd/mm/yyyy', edtEmissaoFinal.Date), []);
-//
-//  RDprint.ImpF(04, 60, 'DATA EMISSAO: ' + FormatDateTime('dd/mm/yyyy', Date), []);
-//  RDprint.ImpF(04, 88, 'PAG: ' + IntToStr(Pagina), []);
-//  RDprint.LinhaH(05, 01, 96, 0, false);
-//  vLinha := 06;
 end;
 
 function TFrmRelNotaFiscal.RetornarStatus(pStatus: string): string;

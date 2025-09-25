@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxControls,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics, cxControls,
   cxLookAndFeels, cxLookAndFeelPainters, cxStyles, cxCustomData, cxFilter,
   cxData, cxDataStorage, cxEdit, cxNavigator, Data.DB, cxDBData, dxPSGlbl,
   dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
@@ -34,18 +34,14 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, UMovPadrao, cxContainer, FireDAC.Stan.Intf,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan,
+  Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovOrdemProducao = class(TFrmMovPadrao)
-    lbl2: TLabel;
-    img2: TImage;
-    img3: TImage;
-    lbl3: TLabel;
-    lblAberto: TLabel;
-    lbl4: TLabel;
-    img4: TImage;
-    img5: TImage;
+  TFrmMovOrdemProducao = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1OP_ID: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1OP_PRODUTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1OP_DT_EMISSAO: TcxGridDBColumn;
@@ -59,10 +55,10 @@ type
     cxgrdbclmnCadastroDBTableView1OP_DT_PRODUCAO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1COL_NOME: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1USU_NOME: TcxGridDBColumn;
-    btnProducao: TBitBtn;
     cxgrdCadastroDBTableView1OP_NR_CONTROLE: TcxGridDBColumn;
     cxgrdCadastroDBTableView1OP_DESCRICAO: TcxGridDBColumn;
     btnConfiguracao: TBitBtn;
+    btnProducao: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure cxgrdCadastroDBTableView1FocusedRecordChanged(
@@ -77,7 +73,7 @@ type
     procedure btnFiltrarClick(Sender: TObject);
     procedure btnProducaoClick(Sender: TObject);
     procedure btnImprimirClick(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -126,7 +122,7 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovOrdemProducao.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovOrdemProducao.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TfrmManOrdemProducaoConf, frmManOrdemProducaoConf);
@@ -195,6 +191,7 @@ procedure TFrmMovOrdemProducao.cxgrdCadastroDBTableView1FocusedRecordChanged(
   AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
 begin
   inherited;
+
   btnAlterar.Enabled  := (Permissao.pAlterar = 'S') and (DMOrdemProducao.fdqryLISTA_ORDEM_PRODUCAOOP_STATUS.AsString = 'A');
   btnCancelar.Enabled := (Permissao.pCancelar = 'S') and (DMOrdemProducao.fdqryLISTA_ORDEM_PRODUCAOOP_STATUS.AsString <> 'C');
   btnExcluir.Enabled  := (Permissao.pExcluir = 'S') and(DMOrdemProducao.fdqryLISTA_ORDEM_PRODUCAOOP_STATUS.AsString = 'A') or (DMOrdemProducao.fdqryLISTA_ORDEM_PRODUCAOOP_STATUS.AsString = 'E');

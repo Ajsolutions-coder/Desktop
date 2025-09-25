@@ -22,7 +22,12 @@ uses
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
   cxCustomData, cxFilter, cxData, cxDataStorage, cxNavigator, Data.DB, cxDBData,
   cxGridLevel, cxGridCustomTableView, cxGridTableView, cxGridDBTableView,
-  cxGridCustomView, cxGrid, UManPedidoVendaItemGrade, dxSkinscxPCPainter, UClassGlobal;
+  cxGridCustomView, cxGrid, UManPedidoVendaItemGrade, dxSkinscxPCPainter, UClassGlobal,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
+  dxDateRanges, dxScrollbarAnnotations, cxButtons;
 
 type
   TFrmManPedidoVendaItem = class(TFrmManPadrao)
@@ -275,15 +280,11 @@ begin
     grpItem.Enabled            := (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString <> 'F');
     grpDesconto.Enabled        := (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString <> 'F');
     grpAcrescimo.Enabled       := (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString <> 'F');
-
     grpCalcularDollarNet.Visible := (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_CALCULO_DOLLAR_NET.AsString = 'S');
     grpCalcularDollarNet.Enabled := (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString <> 'F');
-
     pnlControleGrade.Visible := ((Acao = 'I') or (Acao = 'A')) and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString <> 'F');
-
     AjustarcontrolesTela('UN');
     pgcManutencao.ActivePage := tsDadosPrincipais;
-
     if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
     begin
       dbedtPEVI_REFERENCIA.Visible := True;
@@ -294,7 +295,6 @@ begin
       dbedtPEVI_REFERENCIA.Visible := False;
       dbedtPEVI_PRODUTO.Visible := True;
     end;
-
     if (Acao = 'I') and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString <> 'F') then
     begin
       if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
@@ -302,7 +302,6 @@ begin
       else
         dbedtPEVI_PRODUTO.SetFocus;
     end;
-
     if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString = 'M') then
     begin
       if (Acao = 'I') or (Acao = 'A') then
@@ -310,18 +309,14 @@ begin
         DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString := 'V';
         DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString := 'V';
       end;
-
       dbcbbPEVI_TIPO_DESCONTO.Enabled := False;
       dbcbbPEVI_TIPO_ACRESCIMO.Enabled := False;
     end;
-
     dbedtPEVI_PRODUTO.Enabled := (Acao <> 'A');
     dbedtPEVI_REFERENCIA.Enabled := (Acao <> 'A');
     dbedtPEVI_TABELA_PRECO.Enabled := (Acao <> 'A');
     grpGrade.Visible := DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_PRODUTO.AsString = 'G';
-
     dbedtPEVI_QUANTIDADE.Enabled := DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_PRODUTO.AsString <> 'G';
-
     if (Acao = 'A') and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString <> 'F') then
     begin
       if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
@@ -334,21 +329,17 @@ begin
         dbedtPEVI_REFERENCIA.Visible := False;
         dbedtPEVI_PRODUTO.Visible := True;
       end;
-
       if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_PRODUTO.AsString = 'G') then
         cxgrdGrade.SetFocus;
       if (dbedtPEVI_QUANTIDADE.Enabled) then
         dbedtPEVI_QUANTIDADE.SetFocus;
     end;
-
     if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_ALTERA_DESCRICAO_ITEM.AsString = 'S') then
       dbedtPEVI_DESCRICAO.Enabled := True;
-
     // Antes pegava da configuração do Pedido de Venda, mas, na Unibelle eles precisavam que fosse uma censura mais ampla. Por isto
     // eu Jorginho, troquei ideia e fizemos pegar do cadastro de Usuários, pois, aí ficaria mais acertada essa censura pelo que eles necessitavam.
     if not(DMPedidoVenda.fdqryLISTA_PERMISSAO_USUUSU_PEDIDO_VALOR_UNITARIO.AsString = 'S') then
       dbedtPEVI_VALOR_UNITARIO.Enabled := False;    // Censurando Valor Unitário
-
     if not(DMPedidoVenda.fdqryLISTA_PERMISSAO_USUUSU_PEDIDO_COMISSAO.AsString = 'S') then
     begin
       edt1.Visible := True;
@@ -371,9 +362,7 @@ begin
       CarregarDadosReferencia
     else
       CarregarDadosProduto;
-
     CarregarDadosTabelaPreco;
-
     if ((Acao = 'I') or (Acao = 'A')) then
       dbedtPEVI_TABELA_PRECO.Enabled := (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_ALTERAR_TABELA_NO_ITEM.AsString <> 'N');
 
@@ -386,7 +375,6 @@ begin
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString := 'V';
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsCurrency    := DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency / DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsCurrency;
     end;
-
     // Se for alterar e for Pedido de Tablet e tipo Desconto igual total, muda pra unitario
     if (Acao = 'A') and (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString = 'T') and (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency > 0)
         and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_PEDIDO_TABLET.AsInteger > 0)
@@ -395,7 +383,6 @@ begin
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString := 'V';
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency    := DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency / DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsCurrency;
     end;
-
     if not(DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_DESCONTO_PROMOCAO.AsString = 'N') then
     begin
       grpDesconto.Enabled := ((Acao = 'I') or (Acao = 'A')) and

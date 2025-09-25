@@ -1,49 +1,49 @@
 inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
   Caption = 'Filtro de Pedido de Venda'
-  ClientHeight = 421
+  ClientHeight = 510
   ClientWidth = 899
-  ExplicitWidth = 905
-  ExplicitHeight = 450
-  PixelsPerInch = 96
+  ExplicitWidth = 913
+  ExplicitHeight = 545
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 375
+    Top = 450
     Width = 899
-    ExplicitTop = 375
-    ExplicitWidth = 899
-    inherited btnFechar: TBitBtn
-      Left = 767
-      ExplicitLeft = 767
+    ExplicitTop = 357
+    ExplicitWidth = 897
+    inherited btnCancelar: TcxButton
+      Left = 594
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 592
     end
-    inherited btnCancelar: TBitBtn
-      Left = 642
-      ExplicitLeft = 642
+    inherited btnConfirmar: TcxButton
+      Left = 695
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 693
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 767
-      ExplicitLeft = 767
+    inherited btnFechar: TcxButton
+      Left = 796
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 794
     end
   end
   inherited pnlDados: TPanel
     Width = 899
-    Height = 375
-    ExplicitWidth = 899
-    ExplicitHeight = 375
+    Height = 450
+    ExplicitWidth = 897
+    ExplicitHeight = 357
     inherited pgcManutencao: TPageControl
       Width = 895
-      Height = 371
-      ExplicitWidth = 895
-      ExplicitHeight = 371
+      Height = 446
+      ExplicitWidth = 893
+      ExplicitHeight = 353
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 887
-        ExplicitHeight = 343
+        ExplicitHeight = 418
         inherited pnlDadosPrincipais: TPanel
           Width = 887
-          Height = 343
-          ExplicitWidth = 887
-          ExplicitHeight = 343
+          Height = 418
+          ExplicitWidth = 885
+          ExplicitHeight = 325
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -55,6 +55,7 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
+            ExplicitWidth = 881
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 113
@@ -203,6 +204,7 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 4
+              ExplicitWidth = 330
               object lbl1: TLabel
                 Left = 120
                 Top = 17
@@ -300,7 +302,7 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
           end
           object pnl2: TPanel
             Left = 2
-            Top = 85
+            Top = 168
             Width = 883
             Height = 83
             Align = alTop
@@ -308,7 +310,9 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
             Padding.Top = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            TabOrder = 1
+            TabOrder = 2
+            ExplicitTop = 85
+            ExplicitWidth = 881
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -406,6 +410,7 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 435
               object edtCodigoVendedor: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -497,7 +502,7 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
           end
           object pnl3: TPanel
             Left = 2
-            Top = 168
+            Top = 251
             Width = 883
             Height = 83
             Align = alTop
@@ -505,7 +510,9 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
             Padding.Top = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            TabOrder = 2
+            TabOrder = 3
+            ExplicitTop = 168
+            ExplicitWidth = 881
             object grpTipoFrete: TGroupBox
               AlignWithMargins = True
               Left = 754
@@ -521,6 +528,7 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
+              ExplicitLeft = 752
               object cbbTipoFrete: TJvComboBox
                 Left = 10
                 Top = 32
@@ -561,6 +569,7 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 307
               object edtCodigoTransportador: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -705,7 +714,7 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
           end
           object pnl4: TPanel
             Left = 2
-            Top = 251
+            Top = 334
             Width = 883
             Height = 83
             Align = alTop
@@ -713,7 +722,9 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
             Padding.Top = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            TabOrder = 3
+            TabOrder = 4
+            ExplicitTop = 251
+            ExplicitWidth = 881
             object grpNatOp: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -811,6 +822,7 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 435
               object edtCodigoFormaPgto: TJvComboEdit
                 Left = 13
                 Top = 32
@@ -897,6 +909,99 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
                 Width = 359
+              end
+            end
+          end
+          object pnlRepresentada: TPanel
+            Left = 2
+            Top = 85
+            Width = 883
+            Height = 83
+            Align = alTop
+            Padding.Left = 3
+            Padding.Top = 3
+            Padding.Right = 3
+            Padding.Bottom = 3
+            TabOrder = 1
+            ExplicitLeft = 9
+            ExplicitTop = 68
+            object grpRepresentada: TGroupBox
+              AlignWithMargins = True
+              Left = 7
+              Top = 7
+              Width = 869
+              Height = 69
+              Align = alClient
+              Caption = '| Represenada |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 0
+              ExplicitWidth = 426
+              object edtCodRepresentada: TJvComboEdit
+                Left = 10
+                Top = 32
+                Width = 86
+                Height = 21
+                Alignment = taCenter
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                Glyph.Data = {
+                  36030000424D3603000000000000360000002800000010000000100000000100
+                  18000000000000030000120B0000120B00000000000000000000FF00FF4A667C
+                  BE9596FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FFFF00FFFF00FFFF00FF6B9CC31E89E84B7AA3C89693FF00FFFF00FFFF00FFFF
+                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF4BB4FE51B5FF
+                  2089E94B7AA2C69592FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FFFF00FFFF00FFFF00FFFF00FF51B7FE51B3FF1D87E64E7AA0CA9792FF00FFFF
+                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+                  51B7FE4EB2FF1F89E64E7BA2B99497FF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                  FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF52B8FE4BB1FF2787D95F6A76FF
+                  00FFB0857FC09F94C09F96BC988EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+                  FF00FFFF00FF55BDFFB5D6EDBF9D92BB9B8CE7DAC2FFFFE3FFFFE5FDFADAD8C3
+                  B3B58D85FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFCEA795FD
+                  EEBEFFFFD8FFFFDAFFFFDBFFFFE6FFFFFBEADDDCAE837FFF00FFFF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFC1A091FBDCA8FEF7D0FFFFDBFFFFE3FFFFF8FFFF
+                  FDFFFFFDC6A99CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1A091FEE3ACF1
+                  C491FCF2CAFFFFDDFFFFE4FFFFF7FFFFF7FFFFE9EEE5CBB9948CFF00FFFF00FF
+                  FF00FFFF00FFFF00FFC2A191FFE6AEEEB581F7DCAEFEFDD8FFFFDFFFFFE3FFFF
+                  E4FFFFE0F3ECD2BB968EFF00FFFF00FFFF00FFFF00FFFF00FFBC978CFBE7B7F4
+                  C791F2C994F8E5B9FEFCD8FFFFDDFFFFDCFFFFE0E2D2BAB68E86FF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFD9C3A9FFFEE5F7DCB8F2C994F5D4A5FAE8BDFDF4
+                  C9FDFBD6B69089FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB58D85E8
+                  DEDDFFFEF2F9D8A3F4C48CF9D49FFDEAB8D0B49FB89086FF00FFFF00FFFF00FF
+                  FF00FFFF00FFFF00FFFF00FFFF00FFAD827FC9AA9EEFE0B7EFDFB2E7CEACB890
+                  86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+                  00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
+                ParentFont = False
+                TabOrder = 0
+                Text = ''
+                OnButtonClick = edtCodRepresentadaButtonClick
+                OnExit = edtCodRepresentadaExit
+              end
+              object edtNomeRepresentada: TcxTextEdit
+                Left = 99
+                Top = 32
+                Enabled = False
+                ParentFont = False
+                Properties.AutoSelect = False
+                Properties.HideSelection = False
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clWindowText
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.IsFontAssigned = True
+                StyleDisabled.Color = clWindow
+                StyleDisabled.TextColor = clBackground
+                TabOrder = 1
+                Width = 760
               end
             end
           end
