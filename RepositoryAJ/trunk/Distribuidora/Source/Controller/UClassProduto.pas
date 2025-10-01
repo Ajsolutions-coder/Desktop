@@ -8351,8 +8351,8 @@ begin
             vGondola.GdlPrecoVenda := Currency(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_PRECO_VENDA').Index]);
 
           try
-            vGondola.GdlPedidoVenda := integer(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_ID').Index]);
-            vGondola.GdlNotaFiscal := integer(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('PRD_ID').Index]);
+            vGondola.GdlPedidoVenda := integer(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('NF_PEDIDO_VENDA').Index]);
+            vGondola.GdlNotaFiscal := integer(pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('NFI_NOTA_FISCAL').Index]);
           except
 
           end;

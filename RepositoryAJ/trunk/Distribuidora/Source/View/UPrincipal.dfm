@@ -4456,7 +4456,6 @@ object FrmPrincipal: TFrmPrincipal
     object act_Rel_Etiqueta_Roupa: TAction
       Category = 'Relat'#243'rios'
       Caption = 'Etiqueta de Roupas'
-      OnExecute = act_Rel_Etiqueta_RoupaExecute
     end
     object act_Rel_Notas_Frete: TAction
       Category = 'Relat'#243'rios'

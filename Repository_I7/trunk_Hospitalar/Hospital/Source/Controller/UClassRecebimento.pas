@@ -3597,8 +3597,15 @@ begin
   DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.Close;
   DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_id').AsInteger := pPedido;
-  DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_documento').AsString := pDocumento;
+
+  if not(pDocumento = EmptyStr) then
+    DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_documento').AsString := pDocumento;
+
   DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.Open;
+
+  if DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.RecordCount > 0 then
+    Sleep(1);
+
 end;
 
 procedure EmitirBoletoIndividual(pId: integer);

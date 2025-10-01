@@ -7,10 +7,10 @@ inherited FrmCadGondola: TFrmCadGondola
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 998
-    ExplicitWidth = 994
+    ExplicitWidth = 998
     inherited pnlControles: TPanel
       Width = 988
-      ExplicitWidth = 984
+      ExplicitWidth = 988
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -46,7 +46,7 @@ inherited FrmCadGondola: TFrmCadGondola
     end
     inherited pnlFiltro: TPanel
       Width = 988
-      ExplicitWidth = 984
+      ExplicitWidth = 988
       inherited cbbFiltro: TcxComboBox
         Left = 13
         Properties.Items.Strings = (
@@ -55,7 +55,7 @@ inherited FrmCadGondola: TFrmCadGondola
           'USU'#193'RIO')
         Text = 'DESCRI'#199#195'O'
         ExplicitLeft = 13
-        ExplicitWidth = 154
+        ExplicitWidth = 158
         Width = 158
       end
       inherited edtFiltro: TcxTextEdit
@@ -68,7 +68,6 @@ inherited FrmCadGondola: TFrmCadGondola
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 357
       end
       inherited btnConfigura: TcxButton
         Left = 945

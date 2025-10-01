@@ -49,6 +49,8 @@ type
     cxgrdbclmnItensPRD_ID: TcxGridDBColumn;
     cxgrdbclmnItensPRD_UN_VENDA: TcxGridDBColumn;
     cxgrdbclmnItensPRD_PRECO_VENDA: TcxGridDBColumn;
+    cxgrdbclmnItensNF_PEDIDO_VENDA: TcxGridDBColumn;
+    cxgrdbclmnItensNFI_NOTA_FISCAL: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure rdgrpTipoClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);

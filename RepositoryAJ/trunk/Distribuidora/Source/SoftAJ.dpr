@@ -80,7 +80,6 @@ uses
   UCadNCMGrupoTrib in '..\..\..\..\Global\Source\View\Cad\UCadNCMGrupoTrib.pas' {FrmCadNCMGrupoTrib},
   UManCorrigirSped in '..\..\..\..\Global\Source\View\Cad\UManCorrigirSped.pas' {frmManCorrigirSped},
   UManGondola in '..\..\..\..\Global\Source\View\Cad\UManGondola.pas' {FrmManGondola},
-  UManGondolaImprimir in '..\..\..\..\Global\Source\View\Cad\UManGondolaImprimir.pas' {FrmManGondolaImprimir},
   UManImportarTabIBPT in '..\..\..\..\Global\Source\View\Cad\UManImportarTabIBPT.pas' {frmManImportarTabIBPT},
   UManNCM in '..\..\..\..\Global\Source\View\Cad\UManNCM.pas' {FrmManNCM},
   UManNCMGrupo in '..\..\..\..\Global\Source\View\Cad\UManNCMGrupo.pas' {FrmManNCMGrupo},
@@ -927,7 +926,6 @@ uses
   UManProdModoPreparo in '..\..\Comercial\Source\View\Cad\UManProdModoPreparo.pas' {frmManProdModoPreparo},
   UManModoPreparo in '..\..\Comercial\Source\View\Cad\UManModoPreparo.pas' {frmManModoPreparo},
   UCadGondolaNut in 'View\Cad\UCadGondolaNut.pas' {FrmCadGondolaNut},
-  UManGondolaNutImprimir in 'View\Cad\UManGondolaNutImprimir.pas' {FrmManGondolaNutImprimir},
   UDMPedidoCompra in 'Model\UDMPedidoCompra.pas' {DMPedidoCompra: TDataModule},
   UDMSetorMov in 'Model\UDMSetorMov.pas' {DMSetorMov: TDataModule},
   UClassSetorMov in 'Controller\UClassSetorMov.pas',
@@ -959,7 +957,6 @@ uses
   UMovPadrao in '..\..\..\..\Global\Source\View\UMovPadrao.pas' {FrmMovPadrao},
   UManSpedFiscal1601 in 'View\Mov\UManSpedFiscal1601.pas' {frmManSpedFiscal1601},
   UDMSpedFiscal in '..\..\..\..\Global\Source\Model\UDMSpedFiscal.pas' {DMSpedFiscal: TDataModule},
-  URelEtiquetaRoupas in 'View\Rel\URelEtiquetaRoupas.pas' {frmRelEtiquetaRoupas},
   UManPadrao in '..\..\..\..\Global\Source\View\UManPadrao.pas' {FrmManPadrao},
   UManCadProdutoRapido in 'View\Cad\UManCadProdutoRapido.pas' {frmManCadProdutoRapido},
   UFrmConexoes in '..\..\..\..\Global\Source\View\UFrmConexoes.pas' {FrmConexoes},
@@ -1063,7 +1060,8 @@ uses
   UClassNFeDadosAdicionais in 'Controller\UClassNFeDadosAdicionais.pas',
   UclassNotaFiscalEmitidaItemVeiculo in 'Controller\UclassNotaFiscalEmitidaItemVeiculo.pas',
   UDMCartaoCredito in 'Model\UDMCartaoCredito.pas' {DMCartaoCredito: TDataModule},
-  URelNotaFiscal in 'View\Rel\URelNotaFiscal.pas' {FrmRelNotaFiscal};
+  URelNotaFiscal in 'View\Rel\URelNotaFiscal.pas' {FrmRelNotaFiscal},
+  UManPDV in 'View\Mov\UManPDV.pas' {frmManPDV};
 
 {$R *.res}
 
@@ -1271,6 +1269,6 @@ begin
   Application.CreateForm(TDMImendes, DMImendes);
   Application.CreateForm(TDMNotaFiscalEmitida115, DMNotaFiscalEmitida115);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
-  Application.CreateForm(TFrmRelNotaFiscal, FrmRelNotaFiscal);
+  Application.CreateForm(TfrmManPDV, frmManPDV);
   Application.Run;
 end.

@@ -180,6 +180,16 @@ inherited frmManEnviarNFeGondola: TfrmManEnviarNFeGondola
                 DataBinding.FieldName = 'PRD_PRECO_VENDA'
                 Visible = False
               end
+              object cxgrdbclmnItensNF_PEDIDO_VENDA: TcxGridDBColumn
+                Caption = 'Pedido Venda'
+                DataBinding.FieldName = 'NF_PEDIDO_VENDA'
+                Visible = False
+              end
+              object cxgrdbclmnItensNFI_NOTA_FISCAL: TcxGridDBColumn
+                Caption = 'Id. NF-e'
+                DataBinding.FieldName = 'NFI_NOTA_FISCAL'
+                Visible = False
+              end
             end
             object cxgrdlvl1: TcxGridLevel
               GridView = cxgrdbtblvwItens

@@ -1,12 +1,10 @@
 inherited frmManTaxaAdesao: TfrmManTaxaAdesao
   Caption = 'Manuten'#231#227'o Taxa de Ades'#227'o'
-  ClientHeight = 260
-  ClientWidth = 625
+  ClientHeight = 259
   ExplicitHeight = 298
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 200
-    Width = 625
+    Top = 199
     ExplicitTop = 199
     ExplicitWidth = 621
     inherited btnCancelar: TcxButton
@@ -26,8 +24,7 @@ inherited frmManTaxaAdesao: TfrmManTaxaAdesao
     end
   end
   inherited pnlDados: TPanel
-    Width = 625
-    Height = 200
+    Height = 199
     ExplicitWidth = 621
     ExplicitHeight = 199
     inherited pgcManutencao: TPageControl

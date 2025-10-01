@@ -82,8 +82,8 @@
         <DCC_RemoteDebug>true</DCC_RemoteDebug>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
-        <VerInfo_Keys>CompanyName=;FileVersion=1.0.0.6;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.0;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
-        <VerInfo_Build>6</VerInfo_Build>
+        <VerInfo_Keys>CompanyName=;FileVersion=1.0.0.7;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProductVersion=1.0.0.0;Comments=;ProgramID=com.embarcadero.$(MSBuildProjectName);FileDescription=$(MSBuildProjectName);ProductName=$(MSBuildProjectName)</VerInfo_Keys>
+        <VerInfo_Build>7</VerInfo_Build>
         <Icon_MainIcon>SoftAJ_Icon.ico</Icon_MainIcon>
         <DCC_Description>Parma Gestor</DCC_Description>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
@@ -305,9 +305,6 @@
         </DCCReference>
         <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManGondola.pas">
             <Form>FrmManGondola</Form>
-        </DCCReference>
-        <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManGondolaImprimir.pas">
-            <Form>FrmManGondolaImprimir</Form>
         </DCCReference>
         <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UManImportarTabIBPT.pas">
             <Form>frmManImportarTabIBPT</Form>
@@ -2715,9 +2712,6 @@
         <DCCReference Include="View\Cad\UCadGondolaNut.pas">
             <Form>FrmCadGondolaNut</Form>
         </DCCReference>
-        <DCCReference Include="View\Cad\UManGondolaNutImprimir.pas">
-            <Form>FrmManGondolaNutImprimir</Form>
-        </DCCReference>
         <DCCReference Include="Model\UDMPedidoCompra.pas">
             <Form>DMPedidoCompra</Form>
             <DesignClass>TDataModule</DesignClass>
@@ -2807,9 +2801,6 @@
         <DCCReference Include="..\..\..\..\Global\Source\Model\UDMSpedFiscal.pas">
             <Form>DMSpedFiscal</Form>
             <DesignClass>TDataModule</DesignClass>
-        </DCCReference>
-        <DCCReference Include="View\Rel\URelEtiquetaRoupas.pas">
-            <Form>frmRelEtiquetaRoupas</Form>
         </DCCReference>
         <DCCReference Include="..\..\..\..\Global\Source\View\UManPadrao.pas">
             <Form>FrmManPadrao</Form>
@@ -3072,6 +3063,10 @@
         </DCCReference>
         <DCCReference Include="View\Rel\URelNotaFiscal.pas">
             <Form>FrmRelNotaFiscal</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManPDV.pas">
+            <Form>frmManPDV</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">

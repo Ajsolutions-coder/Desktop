@@ -557,7 +557,7 @@ begin
   tsDadosPrincipais.Visible := True;
   pnlDados.Enabled := True;
   vAbrirVenda := True;
-  actntlbrAtalhos.Visible := (Acao = 'I') or (Acao = 'A');
+  //actntlbrAtalhos.Visible := (Acao = 'I') or (Acao = 'A');
   if (pSituacao = 'SHOW') then
   begin
     btnCancelar.Visible := False;
@@ -1565,12 +1565,12 @@ begin
 
     if (Acao = 'I') then
     begin
-      if not(FrmMovOrcamento = nil) then
-        FrmMovOrcamento.vIdOrigemNFCe := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
+      if TGlobal.GetInstance.VerificaFormularioAberto(TFrmMovOrcamento) then
+        TGlobal.GetInstance.vIdOrigemNFCe := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
     end;
 
-    if not(frmManMapaMesaTouch = nil) then
-      frmManMapaMesaTouch.vIdOrigemNFCe := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
+    if TGlobal.GetInstance.VerificaFormularioAberto(TfrmManMapaMesaTouch) then
+      TGlobal.GetInstance.vIdOrigemNFCe := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
 
     if ((Acao = 'I') or (Acao = 'A')) then
       UClassOrcamento.OnCalcFields;

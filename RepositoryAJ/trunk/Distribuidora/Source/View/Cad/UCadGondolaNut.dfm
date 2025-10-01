@@ -3,19 +3,19 @@ inherited FrmCadGondolaNut: TFrmCadGondolaNut
   ClientHeight = 598
   ClientWidth = 990
   OnClose = FormClose
-  ExplicitWidth = 1006
-  ExplicitHeight = 637
+  ExplicitWidth = 1002
+  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 990
     Height = 557
-    ExplicitWidth = 990
-    ExplicitHeight = 557
+    ExplicitWidth = 986
+    ExplicitHeight = 556
     inherited pnlControles: TPanel
       Top = 492
       Width = 980
-      ExplicitTop = 493
-      ExplicitWidth = 984
+      ExplicitTop = 491
+      ExplicitWidth = 976
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -38,7 +38,6 @@ inherited FrmCadGondolaNut: TFrmCadGondolaNut
       inherited btnImprimir: TcxButton
         Left = 409
         LookAndFeel.SkinName = ''
-        OnClick = btnImprimirClick
         ExplicitLeft = 409
       end
       inherited btnOpcoes: TcxButton
@@ -51,7 +50,7 @@ inherited FrmCadGondolaNut: TFrmCadGondolaNut
     end
     inherited pnlFiltro: TPanel
       Width = 980
-      ExplicitWidth = 980
+      ExplicitWidth = 976
       inherited cbbFiltro: TcxComboBox
         Left = 13
         Properties.Items.Strings = (
@@ -60,7 +59,7 @@ inherited FrmCadGondolaNut: TFrmCadGondolaNut
           'USU'#193'RIO')
         Text = 'DESCRI'#199#195'O'
         ExplicitLeft = 13
-        ExplicitWidth = 154
+        ExplicitWidth = 150
         Width = 154
       end
       inherited edtFiltro: TcxTextEdit
@@ -69,28 +68,29 @@ inherited FrmCadGondolaNut: TFrmCadGondolaNut
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1030
+        ExplicitLeft = 1026
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 357
+        ExplicitWidth = 353
         Width = 357
       end
       inherited btnConfigura: TcxButton
         Left = 937
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 902
+        ExplicitLeft = 933
       end
       inherited btnFiltrar: TcxButton
         Left = 897
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 711
+        ExplicitLeft = 893
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 980
       Height = 414
-      ExplicitWidth = 984
-      ExplicitHeight = 388
+      ExplicitWidth = 976
+      ExplicitHeight = 413
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMGondola.dsLISTA_GONDOLA
         DataController.Summary.FooterSummaryItems = <
@@ -160,18 +160,18 @@ inherited FrmCadGondolaNut: TFrmCadGondolaNut
     inherited pnlButoon: TPanel
       Top = 465
       Width = 980
-      ExplicitTop = 466
-      ExplicitWidth = 984
+      ExplicitTop = 464
+      ExplicitWidth = 976
       inherited acttb1: TActionToolBar
-        Width = 982
-        ExplicitWidth = 982
+        Width = 978
+        ExplicitWidth = 974
       end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 990
     Caption = 'Impress'#227'o de G'#244'ndola com Valores Nutricional'
-    ExplicitWidth = 994
+    ExplicitWidth = 986
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

@@ -364,11 +364,11 @@ begin
 //      begin
         if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_EMITIR_FINALIZAR.AsString = 'S') then
         begin
-          if not(FrmMovOrcamento = nil) then
-            FrmMovOrcamento.vTirarNFCe := True;
+          if TGlobal.GetInstance.VerificaFormularioAberto(TFrmMovOrcamento) then
+            TGlobal.GetInstance.vTirarNFCe := True;
 
-          if not(frmManMapaMesaTouch = nil) then
-            frmManMapaMesaTouch.vTirarNFCe := True;
+          if TGlobal.GetInstance.VerificaFormularioAberto(TfrmManMapaMesaTouch) then
+            TGlobal.GetInstance.vTirarNFCe := True;
         end;
 //      end;
 

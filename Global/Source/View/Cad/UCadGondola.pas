@@ -56,7 +56,6 @@ type
     procedure btnAlterarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure btnImprimirClick(Sender: TObject);
-    procedure mniEtiquetadeRoupas1Click(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { Private declarations }
@@ -73,7 +72,7 @@ implementation
 {$R *.dfm}
 
 uses UDMGondola, UClassGondola, UClassRegistroUtilizado, UManGondola,
-  UManGondolaImprimir, URelEtiquetaRoupas, UClassGlobal, UClassImpressoras;
+  UClassGlobal, UClassImpressoras;
 
 procedure TFrmCadGondola.AbrirFormularioManutencao;
 begin
@@ -193,17 +192,6 @@ begin
   UClassGondola.FecharQueryLista;
   UClassGondola.AbrirQueryLista();
   edtFiltro.SetFocus;
-end;
-
-procedure TFrmCadGondola.mniEtiquetadeRoupas1Click(Sender: TObject);
-begin
-  inherited;
-  Application.CreateForm(TfrmRelEtiquetaRoupas, frmRelEtiquetaRoupas);
-  try
-    frmRelEtiquetaRoupas.ShowModal
-  finally
-    FreeAndNil(frmRelEtiquetaRoupas);
-  end;
 end;
 
 end.

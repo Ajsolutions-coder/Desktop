@@ -25,7 +25,12 @@ uses
   cxButtons, System.ImageList, Vcl.ImgList, cxNavigator, cxDBNavigator,
   dxSkinscxPCPainter, cxCustomData, cxFilter, cxData, cxDataStorage, Data.DB,
   cxDBData, cxCheckBox, cxImageComboBox, cxGridLevel, cxGridCustomTableView,
-  cxGridTableView, cxGridDBTableView, cxGridCustomView, cxGrid, System.IniFiles;
+  cxGridTableView, cxGridDBTableView, cxGridCustomView, cxGrid, System.IniFiles,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations, cxImageList;
 
 type
   TfrmManMapaMesaTouch = class(TFrmManPadrao)
@@ -150,7 +155,7 @@ type
   public
     { Public declarations }
     var
-      vAbrirVenda, vTirarNFCe, vStatuServicoNFCe: Boolean;
+      vAbrirVenda, vStatuServicoNFCe: Boolean;
       vIdOrigemNFCe, vIdNFCe, vSerieNFCe, vCodNFCe: Integer;
   end;
 
@@ -176,7 +181,7 @@ procedure TfrmManMapaMesaTouch.AbrirFormularioManutencao;
 var
   vStatusPreVenda: string;
 begin
-  vTirarNFCe := False;
+  TGlobal.GetInstance.vTirarNFCe := False;
 
   try
     ParametroAbertura.pInteger01 := vVenda;
@@ -197,12 +202,13 @@ begin
       //D = Emitir NFCe ao gravar
       if (vStatusPreVenda <> 'C') then
       begin
-        if ((DMOrcamento.fdqryTB_ECFECF_PRE_VENDA.AsString = 'D') or (vTirarNFCe)) then //Se deu tudo certo emite o NFC-e
+        if ((DMOrcamento.fdqryTB_ECFECF_PRE_VENDA.AsString = 'D') or (TGlobal.GetInstance.vTirarNFCe)) then //Se deu tudo certo emite o NFC-e
         begin
           //Mostrar msg
           Self.MostrarMensagem;
           Sleep(500);
 
+          vIdOrigemNFCe := TGlobal.GetInstance.vIdOrigemNFCe;
           if (UClassOrcamento.VerificarSeOrcamentoTemPgto(vIdOrigemNFCe) > 0) then
           begin
             TransmitirNFCe(vIdOrigemNFCe, 0, 'N');

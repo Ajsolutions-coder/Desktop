@@ -4,8 +4,8 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
   BorderIcons = []
   BorderStyle = bsSingle
   Caption = 'Finaliza'#231#227'o de Or'#231'amento'
-  ClientHeight = 724
-  ClientWidth = 1024
+  ClientHeight = 723
+  ClientWidth = 1020
   Color = clBtnFace
   DoubleBuffered = True
   Font.Charset = DEFAULT_CHARSET

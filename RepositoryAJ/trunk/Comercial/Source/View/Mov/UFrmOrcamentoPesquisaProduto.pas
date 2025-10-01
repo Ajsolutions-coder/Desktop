@@ -338,13 +338,13 @@ begin
 
   cxgrdbtblvwGrid1DBTableView1.DataController.DataModeController.GridMode := False;
 
-  CarregarConfiguracaoIni;
-
   if (vTipoConsulta = 2) then
   begin
     edtFiltro.Text := 'ESCOLHA O ITEM DESEJADO';
     cxgrdProdutos.SetFocus;
   end;
+
+  CarregarConfiguracaoIni;
   Self.BringToFront;
 end;
 

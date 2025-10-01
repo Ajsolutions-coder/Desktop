@@ -325,6 +325,7 @@ begin
   UClassRecebimento.AbrirQueryImpressaoRecibo(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.Asinteger);
   try
     try
+      DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.variables['pValorRecebido'] := QuotedStr(FormatCurr('#,##0.00', DMRecebimento.fdqryIMPRIMIR_RECEBIMENTOREC_VALOR.AsCurrency));
       DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.variables['vVlrExtenso'] := QuotedStr(TGlobal.GetInstance.valorPorExtenso(DMRecebimento.fdqryIMPRIMIR_RECEBIMENTOREC_VALOR.AsCurrency));
       DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.ShowReport();
     finally

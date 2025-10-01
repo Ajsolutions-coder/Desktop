@@ -10171,6 +10171,10 @@ object DMRecebimento: TDMRecebimento
       '    /* Soma com ou sem juros */'
       '    SUM('
       '      CASE'
+      '        WHEN r.rec_origem = '#39'GUIA'#39' or'
+      
+        '             r.rec_origem = '#39'ADESAO'#39' THEN COALESCE(r.rec_valor, ' +
+        '0)'
       
         '        WHEN r.rec_cobrar_juros = '#39'S'#39' THEN COALESCE(sra.valor_ab' +
         'erto, 0)'
@@ -10215,10 +10219,11 @@ object DMRecebimento: TDMRecebimento
       'WHERE'
       '    r.rec_empresa = :rec_empresa'
       'AND ('
-      '      r.rec_documento = :rec_documento'
+      '      ((r.rec_documento = :rec_documento))'
+      '   OR'
       
-        '   OR ( COALESCE(:rec_id, 0) > 0 AND r.rec_origem = '#39'GUIA'#39' AND r' +
-        '.rec_id_origem = :rec_id )'
+        '      (COALESCE(:rec_id, 0) > 0 AND r.rec_origem = '#39'GUIA'#39' AND r.' +
+        'rec_id_origem = :rec_id )'
       '    )'
       
         '-- AND fp.fpg_especie_moeda NOT IN ('#39'BL'#39','#39'PZ'#39')   -- reative se p' +
@@ -10399,7 +10404,7 @@ object DMRecebimento: TDMRecebimento
     PrintOptions.Printer = 'Default'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 45523.427896423600000000
-    ReportOptions.LastChange = 45891.696285775460000000
+    ReportOptions.LastChange = 45891.696285775500000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       'procedure mmExtensoOnBeforePrint(Sender: TfrxComponent);'

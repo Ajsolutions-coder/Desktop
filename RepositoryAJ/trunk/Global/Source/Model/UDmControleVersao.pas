@@ -61,6 +61,7 @@ type
     actVersao5: TAction;
     actVersao6: TAction;
     actVersao7: TAction;
+    actVersao8: TAction;
     procedure fdscrptATUALIZARSpoolPut(AEngine: TFDScript;
       const AMessage: string; AKind: TFDScriptOutputKind);
     procedure FDGUIxScriptDialog1Hide(Sender: TObject);
@@ -71,6 +72,7 @@ type
     procedure actVersao5Execute(Sender: TObject);
     procedure actVersao6Execute(Sender: TObject);
     procedure actVersao7Execute(Sender: TObject);
+    procedure actVersao8Execute(Sender: TObject);
   private
     { Private declarations }
   public
@@ -273,6 +275,24 @@ begin
     vSql.Add('     ADD GDL_PEDIDO_VENDA INTEGER,                                                   ');
     vSql.Add('     ADD GDL_NOTA_FISCAL INTEGER;                                                    ');
     UClassControleVersao.InserirScript(actVersao7.Caption, '1.0.0.7', vSql);
+  finally
+    FreeAndNil(vSql);
+  end;
+end;
+
+procedure TDMControleVersao.actVersao8Execute(Sender: TObject);
+var
+  vSql: TStringList;
+  vArqScript: string;
+begin
+  vSql := TStringList.Create;
+  try
+    vSql.Clear;
+    vSql.Add(' /******************************************************************************/    ');
+    vSql.Add(' /****                           Altering tables                            ****/    ');
+    vSql.Add(' /******************************************************************************/    ');
+    vSql.Add(' ALTER TABLE TB_NOTA_FISCAL DROP CONSTRAINT FK_TB_NOTA_FISCAL_PRE_VENDA;             ');
+    UClassControleVersao.InserirScript(actVersao8.Caption, '1.0.0.8', vSql);
   finally
     FreeAndNil(vSql);
   end;

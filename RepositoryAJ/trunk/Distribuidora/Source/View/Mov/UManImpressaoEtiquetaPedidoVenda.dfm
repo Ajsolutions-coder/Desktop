@@ -3,56 +3,54 @@ inherited frmManImpressaoEtiquetaPedidoVenda: TfrmManImpressaoEtiquetaPedidoVend
   ClientHeight = 544
   ClientWidth = 949
   OnClose = FormClose
-  ExplicitWidth = 955
-  ExplicitHeight = 573
-  PixelsPerInch = 96
+  ExplicitWidth = 961
+  ExplicitHeight = 582
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 498
+    Top = 484
     Width = 949
-    ExplicitTop = 498
-    ExplicitWidth = 949
-    inherited btnFechar: TBitBtn
-      Left = 817
-      Top = 60
-      ExplicitLeft = 817
-      ExplicitTop = 60
+    ExplicitTop = 483
+    ExplicitWidth = 945
+    inherited btnCancelar: TcxButton
+      Left = 644
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 640
     end
-    inherited btnCancelar: TBitBtn
-      Left = 694
-      ExplicitLeft = 694
+    inherited btnConfirmar: TcxButton
+      Left = 846
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 842
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 819
-      ExplicitLeft = 819
+    inherited btnFechar: TcxButton
+      Left = 745
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 741
     end
   end
   inherited pnlDados: TPanel
     Width = 949
-    Height = 498
-    ExplicitWidth = 949
-    ExplicitHeight = 498
+    Height = 484
+    ExplicitWidth = 945
+    ExplicitHeight = 483
     inherited pgcManutencao: TPageControl
       Width = 945
-      Height = 494
-      ExplicitWidth = 945
-      ExplicitHeight = 494
+      Height = 480
+      ExplicitWidth = 941
+      ExplicitHeight = 479
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 937
-        ExplicitHeight = 466
+        ExplicitHeight = 452
         inherited pnlDadosPrincipais: TPanel
           Width = 937
-          Height = 466
-          ExplicitWidth = 937
-          ExplicitHeight = 466
+          Height = 452
+          ExplicitWidth = 933
+          ExplicitHeight = 451
           object grpProdutos: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 69
             Width = 927
-            Height = 392
+            Height = 378
             Align = alClient
             BiDiMode = bdLeftToRight
             Caption = '| Itens do Pedido  |'
@@ -67,11 +65,13 @@ inherited frmManImpressaoEtiquetaPedidoVenda: TfrmManImpressaoEtiquetaPedidoVend
             ParentBiDiMode = False
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 923
+            ExplicitHeight = 377
             object cxgrdItens: TcxGrid
               Left = 5
               Top = 15
               Width = 917
-              Height = 372
+              Height = 358
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -80,8 +80,11 @@ inherited frmManImpressaoEtiquetaPedidoVenda: TfrmManImpressaoEtiquetaPedidoVend
               Font.Style = []
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 913
+              ExplicitHeight = 357
               object cxgrdItensDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMPedidoVenda.dsLISTA_PEDIDO_VENDA_ITEM
                 DataController.Filter.Options = [fcoCaseInsensitive]
                 DataController.Options = [dcoCaseInsensitive, dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding]
@@ -193,6 +196,7 @@ inherited frmManImpressaoEtiquetaPedidoVenda: TfrmManImpressaoEtiquetaPedidoVend
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 923
             DesignSize = (
               927
               58)

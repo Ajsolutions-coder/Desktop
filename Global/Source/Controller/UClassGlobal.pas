@@ -398,6 +398,9 @@ type
     FUsuEmailReplayNome: string;
     FEmpnFunrural : currency;
 
+    FvTirarNFCe : Boolean;
+    FvIdOrigemNFCe: integer;
+
   Published
     property UsuId                 : Integer read FUsuId            write FUsuId            ;
     property UsuNome               : string read FUsuNome           write FUsuNome          ;
@@ -732,6 +735,9 @@ type
     property UsuEmailReplayNome: string read FUsuEmailReplayNome write FUsuEmailReplayNome;
 
     property EmpnFunrural: currency read FEmpnFunrural write FEmpnFunrural;
+    property vTirarNFCe: Boolean read FvTirarNFCe write FvTirarNFCe;
+    property vIdOrigemNFCe: integer read FvIdOrigemNFCe write FvIdOrigemNFCe;
+
 
     class var FInstance: TGlobal;
     class function GetInstance: TGlobal;
@@ -739,7 +745,7 @@ type
     function valorPorExtenso(Vlr: Real; pTipo: string = 'MOEDA'): string;
     function FrFileExists(FileName : string):boolean;
     function MostraHora(): string;
-    function MostraData(): string;
+    function MostraData(pMostrarDia: Boolean = True): string;
     function RetornaMesPorExtenso(Mes: Integer): string;
     function ValidarCampos(var Msg: string; pCampo, pValorCampo: string): Boolean;
     function VerificarCaracterEspecial(key: char): Boolean;
@@ -818,6 +824,8 @@ type
 
     function RetornarMascaraTelefone(vTelefone: string): string;
     function RetornarInscUF(pUF: String): String;
+    function VerificaFormularioAberto(AFormClass: TFormClass): Boolean;
+    procedure MakeRounded(Control: TWinControl);
 
   private
     PermissoesUsuario: Array [0..500] of TPermissao;
@@ -1945,7 +1953,7 @@ begin
     Result := RetornaFalse;
 end;
 
-function TGlobal.MostraData: string;
+function TGlobal.MostraData(pMostrarDia: Boolean = True): string;
 var
   DtHoje: TDatetime;
   DiaSemana: integer;
@@ -1962,7 +1970,11 @@ begin
     6: StrDiaSemana := 'Sexta-feira';
     7: StrDiaSemana := 'Sábado';
   end;
-  MostraData := StrDiaSemana + ' ' + DateToStr(DtHoje);
+
+  if (pMostrarDia) then
+    MostraData := StrDiaSemana + ' ' + DateToStr(DtHoje)
+  else
+    MostraData := DateToStr(DtHoje);
 end;
 
 function TGlobal.MostraHora: string;
@@ -2534,6 +2546,21 @@ begin
     Result := False;
 end;
 
+function TGlobal.VerificaFormularioAberto(AFormClass: TFormClass): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 0 to Screen.FormCount - 1 do
+  begin
+    if Screen.Forms[I] is AFormClass then
+    begin
+      Result := True;
+      Exit;
+    end;
+  end;
+end;
+
 function TGlobal.VerificarCaracterEspecial(key: char): Boolean;
 Const
   especiais = '¹²³º¢¬§¤Ö╔!@#$%Å▓×▓ŸÐ─├Ä█¨&*+=?*"~^´`¨âÂàÀãÃéÉêÊèÈíÍîÎìÌæÆôòûùø£ØƒáÁóúñÑªº¿®½¼ÓßÔÒõÕµþÚÛÙýÝçÇ';//caracteres especiais que sql não aceita
@@ -2836,6 +2863,23 @@ begin
   UClassUsuario.IncluirUsuarioLogin(UsulID);
 
   Result := logou;
+end;
+
+procedure TGlobal.MakeRounded(Control: TWinControl);
+var
+  R: TRect;
+  Rgn: HRGN;
+begin
+  with Control do
+  begin
+    R := ClientRect;
+    rgn := CreateRoundRectRgn(R.Left, R.Top, R.Right, R.Bottom, 20, 20);
+    Perform(EM_GETRECT, 0, lParam(@r));
+    InflateRect(r, -5, -5);
+    Perform(EM_SETRECTNP, 0, lParam(@r));
+    SetWindowRgn(Handle, rgn, True);
+    Invalidate;
+  end;
 end;
 
 function TGlobal.MensagemAviso(const Msg: string; const Tempo: Cardinal): THintWindow;

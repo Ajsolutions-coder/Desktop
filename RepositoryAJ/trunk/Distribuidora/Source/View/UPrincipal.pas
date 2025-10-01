@@ -500,7 +500,6 @@ type
     procedure act_Rel_Vendas_Canceladas_Pre_VendaExecute(Sender: TObject);
     procedure act_Importar_Xml_FornecedorExecute(Sender: TObject);
     procedure act_Mov_ConsignadoExecute(Sender: TObject);
-    procedure act_Rel_Etiqueta_RoupaExecute(Sender: TObject);
     procedure btnAgendamentoClick(Sender: TObject);
     procedure btnGraficoClick(Sender: TObject);
     procedure act_Rel_Notas_FreteExecute(Sender: TObject);
@@ -575,7 +574,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadMesa, UCadComplemento, UCadLocalPreparo, UCadComanda, UMovFechamentoCxHotel, UMovCaixaEmail, UManSkins, UCadAdmCartao,
   UMovNotaSerieD, UManAtualizarDadosProduto, URelOS, URelOSDetalhada, UManHerancaEmpresa, UMovGerenciadorPreVenda, URelResumoVendas, UCadTabelaPrecoApto, UCadGondolaNut, UCadSetorMov,
   UCadDelivery, URelComissaoParmasoft, UFrmAbertura, URelListagemFrigobarVendidosHotel, URelContasReceberME, URelMovimentacaoVendasPowerBi, URelContasPagarME,
-  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, URelEtiquetaRoupas, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal;
+  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -3209,21 +3208,6 @@ begin
     frmRelEstoqueHotel.ShowModal;
   finally
     FreeAndNil(frmRelEstoqueHotel);
-  end;
-end;
-
-procedure TFrmPrincipal.act_Rel_Etiqueta_RoupaExecute(Sender: TObject);
-begin
-  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Rel_Etiqueta_Roupa.Name))) then
-  begin
-    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
-    Exit;
-  end;
-  Application.CreateForm(TfrmRelEtiquetaRoupas, frmRelEtiquetaRoupas);
-  try
-    frmRelEtiquetaRoupas.ShowModal
-  finally
-    FreeAndNil(frmRelEtiquetaRoupas);
   end;
 end;
 

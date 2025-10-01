@@ -3,54 +3,50 @@ inherited frmManGerarCarne: TfrmManGerarCarne
   ClientHeight = 627
   ClientWidth = 726
   OnClose = FormClose
-  ExplicitWidth = 732
-  ExplicitHeight = 656
-  PixelsPerInch = 96
+  ExplicitWidth = 738
+  ExplicitHeight = 665
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 567
     Width = 726
-    ExplicitTop = 567
-    ExplicitWidth = 726
+    ExplicitTop = 566
+    ExplicitWidth = 722
     inherited btnCancelar: TcxButton
       Left = 522
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 522
+      ExplicitLeft = 518
     end
     inherited btnConfirmar: TcxButton
       Left = 421
       Caption = 'Imprimir [F12]'
       LookAndFeel.SkinName = ''
       OptionsImage.ImageIndex = 5
-      ExplicitLeft = 421
-      ExplicitTop = 4
+      ExplicitLeft = 417
     end
     inherited btnFechar: TcxButton
       Left = 623
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 623
+      ExplicitLeft = 619
     end
   end
   inherited pnlDados: TPanel
     Width = 726
     Height = 567
-    ExplicitWidth = 726
-    ExplicitHeight = 567
+    ExplicitWidth = 722
+    ExplicitHeight = 566
     inherited pgcManutencao: TPageControl
       Width = 722
       Height = 563
-      ExplicitWidth = 722
-      ExplicitHeight = 563
+      ExplicitWidth = 718
+      ExplicitHeight = 562
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 714
         ExplicitHeight = 535
         inherited pnlDadosPrincipais: TPanel
           Width = 714
           Height = 535
-          ExplicitWidth = 714
-          ExplicitHeight = 535
+          ExplicitWidth = 710
+          ExplicitHeight = 534
           object pnlCedente: TPanel
             Left = 2
             Top = 2
@@ -58,6 +54,7 @@ inherited frmManGerarCarne: TfrmManGerarCarne
             Height = 118
             Align = alTop
             TabOrder = 0
+            ExplicitWidth = 706
             object grpCedente: TGroupBox
               AlignWithMargins = True
               Left = 100
@@ -73,6 +70,7 @@ inherited frmManGerarCarne: TfrmManGerarCarne
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 506
               object lbl4: TLabel
                 Left = 10
                 Top = 22
@@ -324,6 +322,7 @@ inherited frmManGerarCarne: TfrmManGerarCarne
               Font.Style = [fsBold]
               ParentFont = False
               OnClick = btnGerarClick
+              ExplicitLeft = 609
             end
           end
           object cxgrdCadastro: TcxGrid
@@ -339,8 +338,11 @@ inherited frmManGerarCarne: TfrmManGerarCarne
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 706
+            ExplicitHeight = 412
             object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMCliente.dsLISTA_RECEBIMENTO
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Summary.DefaultGroupSummaryItems = <>

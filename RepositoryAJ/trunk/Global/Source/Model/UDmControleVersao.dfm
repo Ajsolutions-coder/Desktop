@@ -106,6 +106,10 @@ object DMControleVersao: TDMControleVersao
   object actlstScripts: TActionList
     Left = 304
     Top = 32
+    object actVersao8: TAction
+      Caption = 'Vers'#227'o 1.0.0.8'
+      OnExecute = actVersao8Execute
+    end
     object actVersao7: TAction
       Caption = 'Vers'#227'o 1.0.0.7'
       OnExecute = actVersao7Execute

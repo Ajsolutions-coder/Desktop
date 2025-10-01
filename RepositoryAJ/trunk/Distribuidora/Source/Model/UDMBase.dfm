@@ -13306,7 +13306,6 @@ object DMBase: TDMBase
       'IBAdvanced=lock_timeout=10'
       'Server=localhost'
       'Protocol=TCPIP'
-      'Port=3030'
       'DriverID=FB')
     FormatOptions.AssignedValues = [fvMapRules, fvMaxBcdPrecision]
     FormatOptions.OwnMapRules = True

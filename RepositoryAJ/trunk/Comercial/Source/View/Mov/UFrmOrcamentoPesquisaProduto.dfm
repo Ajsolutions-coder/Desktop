@@ -179,7 +179,7 @@ object FrmOrcamentoPesquisaProduto: TFrmOrcamentoPesquisaProduto
       OnExit = edtFiltroExit
       OnKeyDown = edtFiltroKeyDown
       OnKeyPress = edtFiltroKeyPress
-      ExplicitTop = -4
+      ExplicitWidth = 1106
     end
     object pnlControles: TPanel
       Left = 2

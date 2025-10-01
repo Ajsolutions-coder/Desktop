@@ -54,7 +54,6 @@ type
     procedure btnIncluirClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
-    procedure btnImprimirClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -69,8 +68,7 @@ implementation
 
 {$R *.dfm}
 
-uses UDMGondola, UClassGondola, UClassRegistroUtilizado, UManGondola,
-  UManGondolaNutImprimir;
+uses UDMGondola, UClassGondola, UClassRegistroUtilizado, UManGondola;
 
 procedure TFrmCadGondolaNut.AbrirFormularioManutencao;
 begin
@@ -116,34 +114,6 @@ begin
   if (MessageDlg('Deseja excluir os Produtos selecionados?', mtConfirmation, mbYesNo, 0) = mrYes) then
     UClassGondola.ExcluirProdutosGondolaSelecionados;
   DMGondola.fdqryLISTA_GONDOLA.Refresh;
-end;
-
-procedure TFrmCadGondolaNut.btnImprimirClick(Sender: TObject);
-begin
-  inherited;
-  //primeiro verifico se o registro na lista esta em edição com o dsEdit
-  if (DMGondola.fdqryLISTA_GONDOLA.State in [dsEdit,dsInsert]) then
-    DMGondola.fdqryLISTA_GONDOLA.Post; //se estiver em edição eu mando gravar
-
-  if (DMGondola.fdtrnsGondola.Active) then //se a conexão estiver aberta
-    DMGondola.fdtrnsGondola.CommitRetaining; //jogo os dados para o banco mas não fecho a transação
-
-  UClassGondola.AbrirQueryRelatorio(); //abro a query do relatório
-  try
-    if (DMGondola.fdqryREL_GONDOLA.RecordCount > 0) then //verifico se tem dados selecionados
-    begin
-      Application.CreateForm(TFrmManGondolaNutImprimir, FrmManGondolaNutImprimir);
-      try
-        FrmManGondolaNutImprimir.ShowModal
-      finally
-        FreeAndNil(FrmManGondolaNutImprimir);
-      end
-    end
-    else
-      MessageDlg('Nenhum registro a ser impresso.', mtWarning, [mbOk], 0);
-  finally
-    UClassGondola.FecharQueryRelatorio();
-  end;
 end;
 
 procedure TFrmCadGondolaNut.btnIncluirClick(Sender: TObject);

@@ -954,7 +954,6 @@ inherited FrmManOrcamento: TFrmManOrcamento
     inherited pgcManutencao: TPageControl
       Width = 1656
       Height = 798
-      ActivePage = nil
       ParentFont = False
       ExplicitWidth = 1652
       ExplicitHeight = 797
@@ -1475,8 +1474,8 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     object imgProduto: TImage
                       Left = 2
                       Top = 2
-                      Width = 1024
-                      Height = 1024
+                      Width = 487
+                      Height = 378
                       Align = alClient
                       AutoSize = True
                       Picture.Data = {
@@ -7412,6 +7411,8 @@ inherited FrmManOrcamento: TFrmManOrcamento
                         0373E7010AC03828126F010EC1BA1EE01D4C3917D603374859BA426EC563E6B7
                         2864C0C126108FFFD9}
                       Stretch = True
+                      ExplicitWidth = 1024
+                      ExplicitHeight = 1024
                     end
                   end
                 end
@@ -7658,7 +7659,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                 AllowHiding = False
                 Caption = 'actntlbrAtalhos'
                 Color = clMenuBar
-                ColorMap.DisabledFontColor = 7171437
+                ColorMap.DisabledFontColor = 10461087
                 ColorMap.HighlightColor = clWhite
                 ColorMap.BtnSelectedFont = clBlack
                 ColorMap.UnusedColor = clWhite

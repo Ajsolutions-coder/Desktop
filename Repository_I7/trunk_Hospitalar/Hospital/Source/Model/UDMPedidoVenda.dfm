@@ -3093,7 +3093,7 @@ object DMPedidoVenda: TDMPedidoVenda
     PrintOptions.Printer = 'Default'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 45523.427896423600000000
-    ReportOptions.LastChange = 45699.387733229170000000
+    ReportOptions.LastChange = 45699.387733229200000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       'begin'
@@ -3704,7 +3704,7 @@ object DMPedidoVenda: TDMPedidoVenda
         end
         object Memo31: TfrxMemoView
           AllowVectorExport = True
-          Top = 71.370130000000010000
+          Top = 71.370130000000000000
           Width = 283.464750000000000000
           Height = 18.897650000000000000
           Font.Charset = DEFAULT_CHARSET

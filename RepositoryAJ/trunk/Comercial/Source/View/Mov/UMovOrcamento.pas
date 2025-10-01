@@ -208,7 +208,7 @@ type
 
   public
     { Public declarations }
-    vAbrirVenda, vTirarNFCe, vStatuServicoNFCe: Boolean;
+    vAbrirVenda, vStatuServicoNFCe: Boolean;
     vIdOrigemNFCe, vIdNFCe, vSerieNFCe, vCodNFCe, vQtdeViasPrazoNFCe: Integer;
 
   end;
@@ -222,6 +222,7 @@ var
   vCxAberto: Boolean;
   PermissaoInut: TPermissao;
   Permissao: TPermissao;
+  vTirarNFCe: Boolean;
 
 implementation
 
@@ -233,7 +234,7 @@ uses UDMOrcamento, UManOrcamento, UClassOrcamento,
   UFrmManTecladoComandaTouch, UFrmManAlteraStatusDelivery,
   UManOrcamentoExportar, UManNotaFiscalEmitida, UManNotaFiscalInutilizada, UDMPedidoVenda, UClassPedidoVenda,
   UManPedidoVendaFat, UClassNotaFiscalEmitida, ULoadingNFe, UDMNotaFiscalEmitida, UClassEmpresa, UDMEmpresa, UPrincipal,
-  UManExcluindoDadosOrcamento, UManNFCe, UDMNFCe, UManInutilizacaoAutomarica, ULoadingNFCe, UManDevolucaoProduto, UManOrcamentoDadosFiscais, UClassBorderoRecebimento, UDMBorderoRecebimento, UManInicioDia;
+  UManExcluindoDadosOrcamento, UManNFCe, UDMNFCe, UManInutilizacaoAutomarica, ULoadingNFCe, UManDevolucaoProduto, UManOrcamentoDadosFiscais, UClassBorderoRecebimento, UDMBorderoRecebimento, UManInicioDia, UManPDV;
 
 { TFrmMovOrcamento }
 
@@ -272,7 +273,8 @@ begin
       end;
     end;
 
-    vTirarNFCe := False;
+    TGlobal.GetInstance.vTirarNFCe := False;
+    vIdOrigemNFCe := 0;
 
     if (vAcaoManutencao <> 'V') and (vAcaoManutencao <> 'I') then
     begin
@@ -292,10 +294,11 @@ begin
     begin
       try
         ParametroAbertura.pInteger01 := DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsInteger;
-        FrmManOrcamento := TFrmManOrcamento.Create(Self, vAcaoManutencao, ParametroAbertura);
-        FrmManOrcamento.ShowModal;
+        FrmManPDV := TFrmManPDV.Create(Self, vAcaoManutencao, ParametroAbertura);
+        FrmManPDV.ShowModal;
       finally
-        FrmManOrcamento.Release;
+         FrmManPDV.Release;
+//        FrmManOrcamento.Release;
         UClassRegistroUtilizado.ExcluirRegistroUtilizado('ORCAMENTO', DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsString);
       end;
     end
@@ -337,6 +340,7 @@ begin
         //D = Emitir NFCe ao gravar
         if (vStatusPreVenda <> 'C') then
         begin
+          vTirarNFCe := TGlobal.GetInstance.vTirarNFCe;
           if ((DMOrcamento.fdqryTB_ECFECF_PRE_VENDA.AsString = 'D') or (vTirarNFCe)) then //Se deu tudo certo emite o NFC-e
           begin
             if (TGlobal.GetInstance.EmpCrt = 99) then
@@ -364,6 +368,7 @@ begin
               end;
             end;
 
+            vIdOrigemNFCe := TGlobal.GetInstance.vIdOrigemNFCe;
             if (UClassOrcamento.VerificarSeOrcamentoTemPgto(vIdOrigemNFCe) > 0) then
             begin
               TransmitirNFCe(vIdOrigemNFCe, 0, 'N');
@@ -1136,7 +1141,7 @@ var
   vStatusPreVenda, vStatusAtual: string;
 begin
   inherited;
-  vTirarNFCe := False;
+  TGlobal.GetInstance.vTirarNFCe := False;
   if (Key = VK_RETURN) then
   begin
     tmrAtualizar.Enabled := False;
@@ -1186,7 +1191,7 @@ begin
       //D = Emitir NFCe ao gravar
       if (vStatusPreVenda <> 'C') then
       begin
-        if ((DMOrcamento.fdqryTB_ECFECF_PRE_VENDA.AsString = 'D') or (vTirarNFCe)) then //Se deu tudo certo emite o NFC-e
+        if ((DMOrcamento.fdqryTB_ECFECF_PRE_VENDA.AsString = 'D') or (TGlobal.GetInstance.vTirarNFCe)) then //Se deu tudo certo emite o NFC-e
         begin
           if (TGlobal.GetInstance.EmpCrt = 99) then
           begin
@@ -2151,7 +2156,7 @@ begin
     vAberturaNF.pInteger03 := 0;
     if not(pLote = 'LOTE') then
     begin
-      if not(FrmManNotaFiscalEmitida = nil) then
+      if (TGlobal.GetInstance.VerificaFormularioAberto(TFrmManNotaFiscalEmitida)) then
         FrmManNotaFiscalEmitida.Release;
       if not(FrmLoadingNFe = nil) then
         FrmLoadingNFe.Close;
