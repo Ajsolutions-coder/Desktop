@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="43640,6986859838" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;&#13;&#10;procedure CabecalhoOnAfterCalcHeight(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if &#60;frxDBDatasetPedidoCapa.&#34;PC_OBSERVACAO&#34;&#62; = '' then                        &#13;&#10;    ReportObservacao.Visible := False&#13;&#10;  else&#13;&#10;    ReportObservacao.Visible := True;&#13;&#10;end;&#13;&#10;&#13;&#10;procedure ItensOnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) &#60;&#62; 0.5 then&#13;&#10;   mmoLinha.Color := clBtnFace&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;procedure Memo48OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;       &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstPedidoCapa" DataSetName="frxDBDatasetPedidoCapa"/>
+    <item DataSet="frxdbdtstPedidoFinanceiro" DataSetName="frxDBDatasetPedidoFinanceiro"/>
+    <item DataSet="frxdbdtstPedidoItens" DataSetName="frxDBDatasetPedidoItens"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vDataPedido"/>
+    <item Name="vValorDolar"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="ImpressaoPedidoIndustrialCotacao" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" DataSet="frxdbdtstPedidoCapa" DataSetName="frxDBDatasetPedidoCapa" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="Itens" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="17,12598425" Left="0" Top="260,78757" Width="755,906" OnBeforePrint="ItensOnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstPedidoItens" DataSetName="frxDBDatasetPedidoItens" Filter="&#60;frxDBDatasetPedidoItens.&#34;PI_FILTRO&#34;&#62; = &#60;frxDBDatasetPedidoCapa.&#34;PC_FILTRO&#34;&#62;" PrintIfDetailEmpty="True" RowCount="0">
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="755,906" Height="17,12598425" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo49" Left="1" Top="0" Width="365,95454619" Height="15,11811024" StretchMode="smMaxHeight" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetPedidoItens.&#34;PI_PRODUTO&#34;] - [frxDBDatasetPedidoItens.&#34;PI_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo50" Left="368,37007874" Top="0" Width="68,03154" Height="15,11811024" StretchMode="smMaxHeight" DataField="PI_DOLAR_NET_UN" DataSet="frxdbdtstPedidoItens" DataSetName="frxDBDatasetPedidoItens" DisplayFormat.FormatStr="%2.4n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPedidoItens.&#34;PI_DOLAR_NET_UN&#34;]"/>
+      <TfrxMemoView Name="Memo51" Left="507,4488189" Top="0" Width="60,47248" Height="15,11811024" StretchMode="smMaxHeight" DataField="PI_ALIQ_ICMS" DataSet="frxdbdtstPedidoItens" DataSetName="frxDBDatasetPedidoItens" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPedidoItens.&#34;PI_ALIQ_ICMS&#34;]"/>
+      <TfrxMemoView Name="Memo52" Left="437,76190476" Top="0" Width="68,03154" Height="15,11811024" StretchMode="smMaxHeight" DataField="PI_UNITARIO" DataSet="frxdbdtstPedidoItens" DataSetName="frxDBDatasetPedidoItens" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPedidoItens.&#34;PI_UNITARIO&#34;]"/>
+      <TfrxMemoView Name="Memo53" Left="632,97681" Top="0" Width="60,47248" Height="15,11811024" StretchMode="smMaxHeight" DataField="PI_ALIQ_COFINS" DataSet="frxdbdtstPedidoItens" DataSetName="frxDBDatasetPedidoItens" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPedidoItens.&#34;PI_ALIQ_COFINS&#34;]"/>
+      <TfrxMemoView Name="Memo90" Left="569,9295" Top="0" Width="60,47248" Height="15,11811024" StretchMode="smMaxHeight" DataField="PI_ALIQ_PIS" DataSet="frxdbdtstPedidoItens" DataSetName="frxDBDatasetPedidoItens" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPedidoItens.&#34;PI_ALIQ_PIS&#34;]"/>
+      <TfrxMemoView Name="Memo2" Left="695" Top="0" Width="60,47248" Height="15,11811024" StretchMode="smMaxHeight" DataField="PI_ALIQ_IPI" DataSet="frxdbdtstPedidoItens" DataSetName="frxDBDatasetPedidoItens" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetPedidoItens.&#34;PI_ALIQ_IPI&#34;]"/>
+    </TfrxMasterData>
+    <TfrxReportSummary Name="ReportObservacao" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="156,10498687" Left="0" Top="340,1577" Width="755,906" Stretched="True">
+      <TfrxMemoView Name="Memo66" Align="baClient" Left="0" Top="0" Width="755,906" Height="156,10498687" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="4" ParentFont="False" WordBreak="True" Text=".&#13;&#10;[frxDBDatasetPedidoCapa.&#34;PC_OBSERVACAO&#34;]"/>
+      <TfrxMemoView Name="Memo88" Left="0" Top="1,88976377999995" Width="79,37013" Height="15,11811024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="OBSERVAÇÃO:"/>
+    </TfrxReportSummary>
+    <TfrxPageHeader Name="Cabecalho" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="182,05511567" Left="0" Top="18,89765" Width="755,906" OnAfterCalcHeight="CabecalhoOnAfterCalcHeight" OnBeforePrint="CabecalhoOnBeforePrint">
+      <TfrxMemoView Name="Memo38" Left="1" Top="46,10235" Width="752,12647" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Empresa: [vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo39" Align="baWidth" Left="0" Top="0,102350000000001" Width="755,906" Height="44,89764024" Font.Charset="1" Font.Color="0" Font.Height="-32" Font.Name="Arial" Font.Style="1" Frame.Typ="8" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Cotação de Químicos"/>
+      <TfrxMemoView Name="Memo22" Left="1" Top="103,10235" Width="755,906" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" Text="Cliente: [frxDBDatasetPedidoCapa.&#34;PC_CLIENTE&#34;] - [frxDBDatasetPedidoCapa.&#34;PC_NOME_CLIENTE&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo28" Left="1" Top="122,10235" Width="755,906" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" Text="Forma Pgto: [frxDBDatasetPedidoCapa.&#34;PC_FORMA_PGTO&#34;] - [frxDBDatasetPedidoCapa.&#34;PC_DESC_FORMA_PGTO&#34;] - [frxDBDatasetPedidoCapa.&#34;PC_PARCELAS&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo41" Left="1" Top="140,66141" Width="755,906" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" Text="Frete: [frxDBDatasetPedidoCapa.&#34;PC_TIPO_FRETE&#34;]"/>
+      <TfrxMemoView Name="Memo13" Left="1" Top="160,10235" Width="755,906" Height="19,67718" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="12" Fill.BackColor="-16777201" ParentFont="False" VAlign="vaCenter" Text=""/>
+      <TfrxMemoView Name="Memo15" Left="1" Top="160,88188976" Width="365,95454619" Height="18,89764024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Descrição do Produto"/>
+      <TfrxMemoView Name="Memo16" Left="368,37007874" Top="160,88188976" Width="68,03154" Height="18,89764024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="U$ NET"/>
+      <TfrxMemoView Name="Memo17" Left="508,4488189" Top="159,88188976" Width="60,47248" Height="18,89764024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="ICMS(%)"/>
+      <TfrxMemoView Name="Memo18" Left="437,76190476" Top="160,88188976" Width="68,03154" Height="18,89764024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Unitário"/>
+      <TfrxMemoView Name="Memo19" Left="632,97681" Top="160,88188976" Width="60,47248" Height="18,89764024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Cofins(%)"/>
+      <TfrxMemoView Name="Memo4" Left="570,9295" Top="160,88188976" Width="60,47248" Height="18,89764024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Pis(%)"/>
+      <TfrxMemoView Name="Memo1" Left="695" Top="161,10235" Width="60,47248" Height="18,89764024" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="IPI(%)"/>
+      <TfrxMemoView Name="Memo3" Left="1" Top="65,10235" Width="226,7718" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Data Emissão: [frxDBDatasetPedidoCapa.&#34;PC_DT_VENDA&#34;]"/>
+      <TfrxMemoView Name="Memo5" Left="1" Top="84,10235" Width="204,09462" Height="18,8976378" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Dólar para esta cotação: [vValorDolar]"/>
+    </TfrxPageHeader>
+  </TfrxReportPage>
+</TfrxReport>

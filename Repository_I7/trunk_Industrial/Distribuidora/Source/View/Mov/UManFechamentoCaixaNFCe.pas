@@ -1,0 +1,581 @@
+unit UManFechamentoCaixaNFCe;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UManPadrao, cxStyles, cxClasses,
+  Vcl.AppEvnts, Vcl.ComCtrls, Vcl.StdCtrls, Vcl.Buttons,
+  Vcl.ExtCtrls, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters,
+  cxContainer, cxEdit, cxCurrencyEdit, cxDBEdit, cxDropDownEdit, cxCalendar,
+  cxTextEdit, cxMaskEdit, cxSpinEdit, Vcl.Mask, JvExMask, JvToolEdit,
+  JvBaseEdits, JvDBControls, JvExStdCtrls, JvCombobox, JvDBCombobox,
+  cxDataStorage, cxNavigator, Data.DB, cxDBData,
+  cxImageComboBox, cxGridLevel, cxGridCustomTableView, cxGridTableView,
+  cxGridDBTableView, cxGridCustomView, cxGrid, dxGDIPlusClasses, dxSkinsCore,
+  dxSkinBlack, dxSkinBlue, dxSkinBlueprint, dxSkinCaramel, dxSkinCoffee,
+  dxSkinDarkRoom, dxSkinDarkSide, dxSkinDevExpressDarkStyle,
+  dxSkinDevExpressStyle, dxSkinFoggy, dxSkinGlassOceans, dxSkinHighContrast,
+  dxSkiniMaginary, dxSkinLilian, dxSkinLiquidSky, dxSkinLondonLiquidSky,
+  dxSkinMcSkin, dxSkinMoneyTwins, dxSkinOffice2007Black, dxSkinOffice2007Blue,
+  dxSkinOffice2007Green, dxSkinOffice2007Pink, dxSkinOffice2007Silver,
+  dxSkinOffice2010Black, dxSkinOffice2010Blue, dxSkinOffice2010Silver,
+  dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic,
+  dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
+  dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
+  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
+  dxSkinscxPCPainter, UClassGlobal, dxSkinMetropolis, dxSkinMetropolisDark,
+  dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, cxCustomData, cxFilter,
+  cxData, ACBrBase, ACBrEnterTab, System.StrUtils;
+
+type
+  TFrmManFechamentoCaixaNFCe = class(TFrmManPadrao)
+    grpValores: TGroupBox;
+    cxgrdValoresCaixa: TcxGrid;
+    cxGridDBTableView5: TcxGridDBTableView;
+    cxGridLevel6: TcxGridLevel;
+    cxGridDBTableView5FHCI_ESPECIE_MOEDA: TcxGridDBColumn;
+    cxGridDBTableView5FHCI_VALOR_MOEDA: TcxGridDBColumn;
+    cxGridDBTableView5FHCI_VALOR_GAVETA: TcxGridDBColumn;
+    cxGridDBTableView5FHCI_DIFERENCA: TcxGridDBColumn;
+    cxGridDBTableView5FHCI_VALOR_SANGRIA: TcxGridDBColumn;
+    cxGridDBTableView5FHCI_TOTAL_MOEDA: TcxGridDBColumn;
+    cxGridDBTableView5FHCI_VALOR_SUPRIMENTO: TcxGridDBColumn;
+    cxStyle1: TcxStyle;
+    pnlCabecalho: TPanel;
+    grpTotais: TGroupBox;
+    dbedtFHC_QTDE_VENDA: TcxDBCurrencyEdit;
+    Label8: TLabel;
+    dbedtFHC_VALOR_VENDA: TcxDBCurrencyEdit;
+    Label9: TLabel;
+    dbedtFHC_VALOR_SUP: TcxDBCurrencyEdit;
+    Label10: TLabel;
+    dbedtFHC_VALOR_SAN: TcxDBCurrencyEdit;
+    Label11: TLabel;
+    dbedtFHC_VALOR_TOTAL: TcxDBCurrencyEdit;
+    Label12: TLabel;
+    dbedtFHC_VALOR_GAVETA: TcxDBCurrencyEdit;
+    Label13: TLabel;
+    dbedtFHC_VALOR_DIFERENCA: TcxDBCurrencyEdit;
+    Label16: TLabel;
+    tsSupSang: TTabSheet;
+    Panel1: TPanel;
+    cxGrid2: TcxGrid;
+    cxgrdbtblvwSupSan: TcxGridDBTableView;
+    cxGridLevel2: TcxGridLevel;
+    gridItensDBTableView1NFCES_ID: TcxGridDBColumn;
+    gridItensDBTableView1NFCES_DT_LANCAMENTO: TcxGridDBColumn;
+    gridItensDBTableView1NFCES_ESPECIE_MOEDA: TcxGridDBColumn;
+    gridItensDBTableView1NFCES_VALOR: TcxGridDBColumn;
+    gridItensDBTableView1NFCES_TIPO: TcxGridDBColumn;
+    cxgrdbtblvwSupSanUSU_NOME: TcxGridDBColumn;
+    cxStyle2: TcxStyle;
+    tsAuditoria: TTabSheet;
+    pnlAuditoria: TPanel;
+    pnlLegenda: TPanel;
+    grpLegenda: TGroupBox;
+    img7: TImage;
+    img1: TImage;
+    img2: TImage;
+    img3: TImage;
+    Label17: TLabel;
+    Label18: TLabel;
+    Label19: TLabel;
+    Label20: TLabel;
+    cxStyle3: TcxStyle;
+    cxGrid5: TcxGrid;
+    cxgrdbtblvw1: TcxGridDBTableView;
+    cxgrdbclmnCadastroDBTableView1AUD_ACAO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1AUD_DT_LANCAMENTO: TcxGridDBColumn;
+    cxgrdbclmncxgrdbtblvw1AUD_TABELA_DESC: TcxGridDBColumn;
+    cxgrdbclmncxgrdbtblvw1AUD_DESC_REGISTRO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1AUD_USUARIO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1USU_NOME: TcxGridDBColumn;
+    cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView;
+    cxgrdbclmnCadastroDBTableView2AUDI_CAMPO_DESC: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2AUDI_VALOR_ANTIGO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2AUDI_VALOR_NOVO: TcxGridDBColumn;
+    cxGridLevel7: TcxGridLevel;
+    cxgrdlvlCadastroLevel2: TcxGridLevel;
+    lbl1: TLabel;
+    gridItensDBTableView1NFCES_OBS: TcxGridDBColumn;
+    grpCabecalho: TGroupBox;
+    lbl2: TLabel;
+    lbl4: TLabel;
+    lbl5: TLabel;
+    lbl6: TLabel;
+    dbedtFHC_ID: TcxDBTextEdit;
+    dbcbbFHC_STATUS: TJvDBComboBox;
+    dbcbbFHC_SISTEMA: TJvDBComboBox;
+    dbedtFHC_DT_LANCAMENTO: TcxDBTextEdit;
+    grpPdv: TGroupBox;
+    lbl8: TLabel;
+    lbl10: TLabel;
+    edtDescricaoCaixa: TcxTextEdit;
+    dbedtFHC_ECF: TcxDBTextEdit;
+    grpCaixaDestino: TGroupBox;
+    lbl7: TLabel;
+    lbl9: TLabel;
+    dbedtFHC_CAIXA: TJvDBComboEdit;
+    edtNomeCaixaDestino: TcxTextEdit;
+    tsChequeRecebido: TTabSheet;
+    pnl4: TPanel;
+    cxgrdChequeRecebido: TcxGrid;
+    cxgrdbtblvwCadastroDBTableView3: TcxGridDBTableView;
+    cxgrdbclmnCadastroDBTableView3CHR_STATUS: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CHR_SITUACAO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CHR_ID: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CHR_NUMERO_CHEQUE: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CHR_NUMERO_AGENCIA: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CHR_NUMERO_CONTA: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CHR_DT_EMISSAO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CHR_DT_VENCIMENTO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CHR_VALOR_CHEQUE: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CHR_CLIENTE: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView3CLI_RSOCIAL_NOME: TcxGridDBColumn;
+    cxGridLevel8: TcxGridLevel;
+    btnExtraIncluir: TBitBtn;
+    btnExtraAlterar: TBitBtn;
+    btnExtraExcluir: TBitBtn;
+    cxDBCurrencyEdit1: TcxDBCurrencyEdit;
+    Label1: TLabel;
+    dbedtFHC_DT_FECHAMENTO: TJvDBDateEdit;
+    lbl3: TLabel;
+    tsRecebimentos: TTabSheet;
+    tsPagamentos: TTabSheet;
+    pnl3: TPanel;
+    cxgrd1: TcxGrid;
+    cxGridDBTableView4: TcxGridDBTableView;
+    cxgrdbclmnCadastroDBTableView2BDR_STATUS: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_ID: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_DT_EMISSAO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_VALOR_TOTAL_RECEBER: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_VALOR_RECEBIDO_TOTAL: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_VALOR_RECEBIMENTO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_VALOR_JUROS: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_VALOR_CREDITO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_VALOR_CHEQUE: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_VALOR_RECEBIDO_DINHEIRO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_VALOR_RECEBIDO_CARTAO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1BDR_VALOR_MOV_BANCARIA: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2BDR_CLIENTE: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView2CLI_RSOCIAL_NOME: TcxGridDBColumn;
+    cxGridLevel9: TcxGridLevel;
+    Panel2: TPanel;
+    cxGrid6: TcxGrid;
+    cxGridDBTableView6: TcxGridDBTableView;
+    cxGridDBColumn12: TcxGridDBColumn;
+    cxGridDBColumn13: TcxGridDBColumn;
+    cxGridDBColumn14: TcxGridDBColumn;
+    cxGridDBColumn15: TcxGridDBColumn;
+    cxGridDBColumn16: TcxGridDBColumn;
+    cxGridDBColumn17: TcxGridDBColumn;
+    cxGridDBColumn18: TcxGridDBColumn;
+    cxGridDBColumn19: TcxGridDBColumn;
+    cxGridDBColumn20: TcxGridDBColumn;
+    cxGridDBColumn21: TcxGridDBColumn;
+    cxGridDBColumn22: TcxGridDBColumn;
+    cxGridDBColumn23: TcxGridDBColumn;
+    cxGridDBColumn24: TcxGridDBColumn;
+    cxGridDBColumn25: TcxGridDBColumn;
+    cxGridLevel10: TcxGridLevel;
+    lbl11: TLabel;
+    tsNFCe: TTabSheet;
+    Panel3: TPanel;
+    cxGrid7: TcxGrid;
+    cxGridDBTableView7: TcxGridDBTableView;
+    gridItensDBTableView1ItensDBTableVieNF_STATUS: TcxGridDBColumn;
+    gridItensDBTableView1ItensDBTableVieNF_ID: TcxGridDBColumn;
+    gridItensDBTableView1ItensDBTableVieNF_DT_EMISSAO: TcxGridDBColumn;
+    gridItensDBTableView1ItensDBTableVieNF_VOLUME: TcxGridDBColumn;
+    gridItensDBTableView1ItensDBTableVieNF_VALOR_TOTAL: TcxGridDBColumn;
+    gridItensDBTableView1ItensDBTableVieNF_CLIENTE: TcxGridDBColumn;
+    gridItensDBTableView1ItensDBTableVieCLI_RSOCIAL_NOME: TcxGridDBColumn;
+    gridItensDBTableView1ItensDBTableVieUSU_NOME: TcxGridDBColumn;
+    cxGridDBTableView8: TcxGridDBTableView;
+    gridItensDBTableView1ItensDBTableVieNFPG_SEQ_PGTO: TcxGridDBColumn;
+    gridItensDBTableView1ItensDBTableVieNFPG_ESPECIE_MOEDA: TcxGridDBColumn;
+    gridItensDBTableView1ItensDBTableVieNFPG_VALOR_PGTO: TcxGridDBColumn;
+    cxGridLevel11: TcxGridLevel;
+    cxGridLevel12: TcxGridLevel;
+    procedure FormShow(Sender: TObject);
+    procedure btnCancelarClick(Sender: TObject);
+    procedure btnConfirmarClick(Sender: TObject);
+    procedure cxGridDBTableView5EditValueChanged(Sender: TcxCustomGridTableView;
+      AItem: TcxCustomGridTableItem);
+    procedure pgcManutencaoChange(Sender: TObject);
+    procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure dbedtFHC_CAIXAExit(Sender: TObject);
+    procedure dbedtFHC_CAIXAButtonClick(Sender: TObject);
+    procedure dbedtFHC_CAIXAKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
+    procedure btnExtraIncluirClick(Sender: TObject);
+    procedure btnExtraAlterarClick(Sender: TObject);
+    procedure btnExtraExcluirClick(Sender: TObject);
+    procedure cxGridDBTableView5FocusedRecordChanged(
+      Sender: TcxCustomGridTableView; APrevFocusedRecord,
+      AFocusedRecord: TcxCustomGridRecord;
+      ANewItemRecordFocusingChanged: Boolean);
+  private
+    { Private declarations }
+    procedure CarregarDadosCaixa();
+    procedure CarregarDadosCaixaDestino();
+    procedure CarregarDadosUsuario();
+    procedure AjustarControlesTela(pSituacao: string);
+    function ValidarCampos(var mensagem: string): Boolean;
+
+    procedure AbrirFormularioManutencao();
+
+  public
+    vCodigoFechamento: Integer;
+    vDelivery: Boolean;
+    { Public declarations }
+  end;
+
+var
+  FrmManFechamentoCaixaNFCe: TFrmManFechamentoCaixaNFCe;
+  vAbertura: TParametro;
+  vAcaoItem: string;
+
+implementation
+
+{$R *.dfm}
+
+uses UDMFechamentoCaixa, UClassFechamentoCaixa,
+  UClassECF, UClassAuditoria, UClassCupomFiscal, UClassCaixa, UntPesquisar,
+  UDMCaixa, UManFxCaixaItem;
+
+procedure TFrmManFechamentoCaixaNFCe.AbrirFormularioManutencao;
+begin
+  try
+    try
+      if (vAcaoItem <> 'I') then
+        ParametroAbertura.pString01 := DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_ESPECIE_MOEDA.AsString;
+      ParametroAbertura.pInteger01 := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger;
+      frmManFxCaixaItem := TfrmManFxCaixaItem.Create(Self, vAcaoItem, ParametroAbertura);
+      frmManFxCaixaItem.ShowModal;
+    finally
+      frmManFxCaixaItem.Release;
+    end;
+    UClassFechamentoCaixa.AbrirQueryListaItens(DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger);
+    UClassFechamentoCaixa.CalcularFechamentoCaixa;
+    cxgrdValoresCaixa.SetFocus;
+  except
+    on E: Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
+    end;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.AjustarControlesTela(pSituacao: string);
+begin
+  if (pSituacao = 'SHOW') then
+  begin
+    pgcManutencao.ActivePage   := tsDadosPrincipais;
+    pnlCabecalho.Enabled       := True;
+    //grpCabecalho.Enabled       := False;
+    grpPdv.Enabled             := False;
+    grpCaixaDestino.Enabled    := True;
+    pnlDados.Enabled           := True;
+    pnlDadosPrincipais.Enabled := (Acao = 'I') or ((Acao = 'A'));
+    CarregarDadosCaixa;
+    CarregarDadosUsuario;
+    tsPagamentos.TabVisible := False;
+    tsChequeRecebido.TabVisible := False;
+    tsRecebimentos.TabVisible := False;
+
+    if ((Acao = 'I') or ((Acao = 'A'))) then
+      dbedtFHC_CAIXA.SetFocus;
+
+    if (vDelivery = True) then
+    begin
+      btnExtraIncluir.Visible := True;
+      btnExtraAlterar.Visible := True;
+      btnExtraExcluir.Visible := True;
+      btnExtraIncluir.Enabled := True;
+      btnExtraAlterar.Enabled := True;
+      btnExtraExcluir.Enabled := True;
+    end
+    else
+    begin
+      btnExtraIncluir.Visible := False;
+      btnExtraAlterar.Visible := False;
+      btnExtraExcluir.Visible := False;
+    end;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.btnExtraAlterarClick(Sender: TObject);
+begin
+  inherited;
+  vAcaoItem := 'A';
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.btnExtraExcluirClick(Sender: TObject);
+begin
+  inherited;
+  vAcaoItem := 'E';
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.btnCancelarClick(Sender: TObject);
+begin
+  inherited;
+  try
+    if (Acao = 'I')and (not((MessageDlg('Deseja Cancelar a inclusão do Fechamento de Caixa?', mtConfirmation, mbYesNo, 0) = mrYes))) then
+      Exit;
+    UClassFechamentoCaixa.FinalizarCadastro('CAN', Acao);
+    vCodigoFechamento := 0;
+    ModalResult := mrCancel;
+    if (vDelivery = False) then
+      Self.Close;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXA), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.btnConfirmarClick(Sender: TObject);
+var
+  vFechamento: Integer; // Armazenar id do fechamento para imprimir
+  vSistema: string;     // Armazenar se é SISTEMA = S ou N para impressao
+begin
+  inherited;
+  try
+    vFechamento := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger;
+    vSistema := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_SISTEMA.AsString;
+
+    if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem)))   then
+      raise Exception.Create(mensagem);
+
+    if (Acao = 'I') and not(MessageDlg('Tem certeza que deseja Fechar o Caixa?', mtConfirmation, mbYesNo, 0) = mrYes) then
+      Exit;
+    if ((Acao = 'C')and not((MessageDlg('Deseja Cancelar o Fechamento de Caixa?', mtConfirmation, mbYesNo, 0) = mrYes))) then
+      Exit;
+    UClassFechamentoCaixa.FinalizarCadastro('CON', Acao);
+    if (vSistema = 'F') then
+    begin
+      if (ifthen(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_POR_DATA.AsString = 'S', 'S', 'N') = 'S') then
+      begin
+        if (Acao = 'I') and (MessageDlg('Deseja Imprimir Fechamento?', mtConfirmation, mbYesNo, 0) = mrYes) then
+          UClassFechamentoCaixa.ImprimirFechamentoCaixa(vFechamento, 0);
+      end;
+    end;
+    ModalResult := mrOk;
+    if (vDelivery = False) then
+      Self.Close;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXA), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.btnExtraIncluirClick(Sender: TObject);
+begin
+  inherited;
+  vAcaoItem := 'I';
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.CarregarDadosCaixa;
+var
+  vCaixa: TECF;
+begin
+  if not(DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ECF.AsInteger > 0) then
+    Exit;
+  vCaixa := UClassECF.RetornarDadosECF(DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ECF.AsInteger);
+  try
+    edtDescricaoCaixa.Text := vCaixa.ECFDescricao;
+  finally
+    FreeAndNil(vCaixa);
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.CarregarDadosCaixaDestino;
+var
+  vCaixa: TCaixa;
+begin
+  if (dbedtFHC_CAIXA.Text = EmptyStr) then
+  begin
+    edtNomeCaixaDestino.Clear;
+    Exit;
+  end;
+  vCaixa := UClassCaixa.RetornaDadosCaixa(StrToInt(dbedtFHC_CAIXA.Text));
+  try
+    if (Acao = 'I') and (vCaixa.PCaxId = 0) then
+    begin
+      MessageDlg('Caixa não encontrada, verifique!', mtWarning, [mbOk], 0);
+      dbedtFHC_CAIXA.Clear;
+      dbedtFHC_CAIXA.SetFocus;
+      Exit;
+    end;
+    edtNomeCaixaDestino.Text := vCaixa.PCaxNome;
+  finally
+    FreeAndNil(vCaixa);
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.CarregarDadosUsuario;
+begin
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.cxGridDBTableView5EditValueChanged(
+  Sender: TcxCustomGridTableView; AItem: TcxCustomGridTableItem);
+begin
+  inherited;
+  try
+    UClassFechamentoCaixa.CalcularFechamentoItem();
+    DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEM.Refresh;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXA), mtWarning, [mbOK], 0);
+      Self.Close;
+    end;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.cxGridDBTableView5FocusedRecordChanged(
+  Sender: TcxCustomGridTableView; APrevFocusedRecord,
+  AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
+begin
+  inherited;
+  if ((DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_ESPECIE_MOEDA.AsString = 'BG') or
+  (DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_ESPECIE_MOEDA.AsString = 'SD'))
+  then
+  begin
+    btnExtraAlterar.Enabled := True;
+    btnExtraExcluir.Enabled := True;
+  end
+  else
+  begin
+    btnExtraAlterar.Enabled := False;
+    btnExtraExcluir.Enabled := False;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.dbedtFHC_CAIXAButtonClick(Sender: TObject);
+begin
+  inherited;
+  try
+    FrmPesquisar := TFrmPesquisar.Create(Self, UClassCaixa.RetornarQueryPesquisa('T'), 900, 400);
+    FrmPesquisar.Caption := FrmPesquisar.Caption + 'Caixas';
+    if (FrmPesquisar.ShowModal = mrOk) then
+    begin
+      DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_CAIXA.AsInteger := DMCaixa.fdqryPESQUISA_CAIXACAX_ID.AsInteger;
+      CarregarDadosCaixaDestino;
+      dbedtFHC_CAIXA.SetFocus;
+    end;
+  finally
+    FrmPesquisar.Release;
+    UClassCaixa.FecharQueryPesquisa;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.dbedtFHC_CAIXAExit(Sender: TObject);
+begin
+  inherited;
+  try
+    CarregarDadosCaixaDestino;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXA), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.dbedtFHC_CAIXAKeyDown(Sender: TObject;
+  var Key: Word; Shift: TShiftState);
+begin
+  inherited;
+  if (Key = VK_RETURN) and (dbedtFHC_CAIXA.Text = EmptyStr) then
+    dbedtFHC_CAIXAButtonClick(sender);
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.FormKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+  inherited;
+  //Tecla [CTRL+F12] - Menu Fiscal
+  if ((Shift = [ssCtrl]) and (Key = VK_F12)) then
+  begin
+    UClassCupomFiscal.MostrarMenuFiscal(vAbertura, true);
+    Key := 0;
+    Exit;
+  end;
+  if ((Key = VK_F2) and (btnExtraIncluir.Enabled = True)) then
+  begin
+    btnExtraIncluirClick(Self);
+    Exit;
+  end
+  else
+  if ((Key = VK_F3) and (btnExtraAlterar.Enabled = True)) then
+  begin
+    btnExtraAlterarClick(Self);
+    Exit;
+  end
+  else
+  if ((Key = VK_F10) and (btnExtraExcluir.Enabled = True)) then
+  begin
+    btnExtraExcluirClick(Self);
+    Exit;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.FormShow(Sender: TObject);
+begin
+  inherited;
+  try
+    if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIG.RecordCount = 0) then
+      UClassFechamentoCaixa.AbrirQueryConf;
+
+    UClassFechamentoCaixa.IniciarCadastro(Acao, ParametroAbertura);
+    ParametroAbertura.pInteger01 := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger;
+    vCodigoFechamento := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger;
+    AjustarControlesTela('SHOW');
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXA), mtWarning, [mbOK], 0);
+      Self.Close;
+    end;
+  end;
+end;
+
+procedure TFrmManFechamentoCaixaNFCe.pgcManutencaoChange(Sender: TObject);
+begin
+  inherited;
+  if (pgcManutencao.ActivePage = tsAuditoria) then
+  begin
+    // Abrir Query Auditoria
+    UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_FECHAMENTO_CAIXA', DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsString, DMFechamentoCaixa.fdtrnsFechamentoCaixa);
+  end
+end;
+
+function TFrmManFechamentoCaixaNFCe.ValidarCampos(var mensagem: string): Boolean;
+begin
+  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'CAIXA DESTINO', dbedtFHC_CAIXA.Text)) then
+  begin
+    pgcManutencao.ActivePage := tsDadosPrincipais;
+    dbedtFHC_CAIXA.SetFocus;
+    Result := False;
+    Exit;
+  end;
+//  if not(DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_TOTAL.AsCurrency > 0)  then
+//  begin
+//    mensagem := 'Não é possível fechar caixa sem Valor de Venda - VERIFIQUE';
+//    Result := False;
+//    Exit;
+//  end;
+
+  Result := True;
+end;
+
+end.

@@ -1,14 +1,14 @@
 inherited frmManGerarCarne: TfrmManGerarCarne
   Caption = 'Manute'#231#227'o Gerar Carn'#234
-  ClientHeight = 627
-  ClientWidth = 726
+  ClientHeight = 626
+  ClientWidth = 722
   OnClose = FormClose
   ExplicitWidth = 738
   ExplicitHeight = 665
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 567
-    Width = 726
+    Top = 566
+    Width = 722
     ExplicitTop = 566
     ExplicitWidth = 722
     inherited btnCancelar: TcxButton
@@ -30,8 +30,8 @@ inherited frmManGerarCarne: TfrmManGerarCarne
     end
   end
   inherited pnlDados: TPanel
-    Width = 726
-    Height = 567
+    Width = 722
+    Height = 566
     ExplicitWidth = 722
     ExplicitHeight = 566
     inherited pgcManutencao: TPageControl
@@ -45,8 +45,8 @@ inherited frmManGerarCarne: TfrmManGerarCarne
         inherited pnlDadosPrincipais: TPanel
           Width = 714
           Height = 535
-          ExplicitWidth = 710
-          ExplicitHeight = 534
+          ExplicitWidth = 718
+          ExplicitHeight = 535
           object pnlCedente: TPanel
             Left = 2
             Top = 2
@@ -54,7 +54,7 @@ inherited frmManGerarCarne: TfrmManGerarCarne
             Height = 118
             Align = alTop
             TabOrder = 0
-            ExplicitWidth = 706
+            ExplicitWidth = 714
             object grpCedente: TGroupBox
               AlignWithMargins = True
               Left = 100
@@ -70,7 +70,7 @@ inherited frmManGerarCarne: TfrmManGerarCarne
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitWidth = 506
+              ExplicitWidth = 514
               object lbl4: TLabel
                 Left = 10
                 Top = 22

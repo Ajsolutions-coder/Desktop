@@ -13,12 +13,10 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
   Font.Name = 'Tahoma'
   Font.Style = []
   KeyPreview = True
-  OldCreateOrder = False
   Position = poScreenCenter
   OnCreate = FormCreate
   OnKeyDown = FormKeyDown
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object pnlControles: TPanel
     Left = 0
@@ -36,11 +34,13 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
     ParentFont = False
     ShowCaption = False
     TabOrder = 1
+    ExplicitTop = 256
+    ExplicitWidth = 694
     DesignSize = (
       698
       46)
     object btnCancelar: TBitBtn
-      Left = 441
+      Left = 437
       Top = 9
       Width = 122
       Height = 30
@@ -73,9 +73,10 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
       ParentFont = False
       TabOrder = 1
       OnClick = btnCancelarClick
+      ExplicitLeft = 433
     end
     object btnConfirmar: TBitBtn
-      Left = 565
+      Left = 561
       Top = 9
       Width = 122
       Height = 30
@@ -107,6 +108,7 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
       ParentFont = False
       TabOrder = 0
       OnClick = btnConfirmarClick
+      ExplicitLeft = 557
     end
   end
   object pnlDados: TPanel
@@ -120,6 +122,8 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
     ParentBackground = False
     ShowCaption = False
     TabOrder = 0
+    ExplicitWidth = 694
+    ExplicitHeight = 256
     object pnlFiltros: TPanel
       Left = 2
       Top = 2
@@ -137,6 +141,8 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
       ParentFont = False
       ShowCaption = False
       TabOrder = 0
+      ExplicitWidth = 690
+      ExplicitHeight = 252
       object pnl1: TPanel
         Left = 2
         Top = 2
@@ -148,6 +154,7 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
         Padding.Right = 3
         Padding.Bottom = 3
         TabOrder = 0
+        ExplicitWidth = 686
         object grpStatus: TGroupBox
           AlignWithMargins = True
           Left = 7
@@ -316,6 +323,7 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
           Font.Style = [fsBold]
           ParentFont = False
           TabOrder = 5
+          ExplicitWidth = 90
           object edtOrigemNumero: TcxTextEdit
             Left = 10
             Top = 32
@@ -375,6 +383,7 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
         Padding.Right = 3
         Padding.Bottom = 3
         TabOrder = 1
+        ExplicitWidth = 686
         object grpCliente: TGroupBox
           AlignWithMargins = True
           Left = 7
@@ -390,6 +399,7 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
           Font.Style = [fsBold]
           ParentFont = False
           TabOrder = 0
+          ExplicitWidth = 672
           object edtCodCliente: TJvComboEdit
             Left = 9
             Top = 32
@@ -466,6 +476,7 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
         Padding.Right = 3
         Padding.Bottom = 3
         TabOrder = 2
+        ExplicitWidth = 686
         object grpDataEmissao: TGroupBox
           AlignWithMargins = True
           Left = 7
@@ -557,6 +568,7 @@ object FrmFtrRecebimento: TFrmFtrRecebimento
           Font.Style = [fsBold]
           ParentFont = False
           TabOrder = 1
+          ExplicitLeft = 349
           object lbl3: TLabel
             Left = 10
             Top = 19

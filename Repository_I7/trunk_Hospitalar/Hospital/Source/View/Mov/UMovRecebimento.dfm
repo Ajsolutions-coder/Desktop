@@ -1,7 +1,7 @@
 inherited FrmMovRecebimento: TFrmMovRecebimento
   Caption = 'Recebimentos'
   ClientWidth = 1234
-  OnClose = FormClose
+  OnDestroy = FormDestroy
   ExplicitWidth = 1246
   ExplicitHeight = 636
   TextHeight = 13
@@ -318,6 +318,9 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
     inherited pnlFiltro: TPanel
       Width = 1224
       ExplicitWidth = 1220
+      DesignSize = (
+        1224
+        52)
       inherited lb1: TLabel
         Left = 19
         ExplicitLeft = 19
@@ -674,7 +677,8 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
     Left = 264
   end
   inherited pmOpcoes: TPopupMenu
-    Top = 312
+    Left = 336
+    Top = 240
     object N1: TMenuItem
       Caption = '-'
     end

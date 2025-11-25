@@ -4,16 +4,15 @@ inherited FrmMovMovimentoCaixa: TFrmMovMovimentoCaixa
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnResize = FormResize
-  ExplicitWidth = 1100
-  ExplicitHeight = 639
-  PixelsPerInch = 96
+  ExplicitWidth = 1096
+  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1084
-    ExplicitWidth = 1084
+    ExplicitWidth = 1080
     inherited pnlControles: TPanel
       Width = 1074
-      ExplicitWidth = 1074
+      ExplicitWidth = 1070
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -53,41 +52,39 @@ inherited FrmMovMovimentoCaixa: TFrmMovMovimentoCaixa
     end
     inherited pnlFiltro: TPanel
       Width = 1074
-      ExplicitWidth = 1074
+      ExplicitWidth = 1070
       inherited lb1: TLabel
         Left = 11
         ExplicitLeft = 11
       end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 151
+        ExplicitWidth = 147
         Width = 151
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 973
-        Style.IsFontAssigned = True
-        ExplicitLeft = 973
-        ExplicitHeight = 21
+        ExplicitLeft = 969
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 300
+        ExplicitWidth = 296
         Width = 300
       end
       inherited btnFiltrar: TcxButton
         Left = 910
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 910
+        ExplicitLeft = 906
       end
       inherited btnConfigura: TcxButton
         Left = 992
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 992
+        ExplicitLeft = 988
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1074
-      Height = 386
+      Height = 384
       ExplicitWidth = 1074
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
@@ -256,16 +253,15 @@ inherited FrmMovMovimentoCaixa: TFrmMovMovimentoCaixa
     end
     inherited pnlButoon: TPanel
       Width = 1074
-      ExplicitWidth = 1074
+      ExplicitWidth = 1070
       inherited acttb1: TActionToolBar
         Width = 1072
         ActionManager = actmgrLegenda
-        ExplicitWidth = 1072
+        ExplicitWidth = 1068
       end
     end
     inherited pgbStatus: TcxProgressBar
-      Top = 443
-      Style.IsFontAssigned = True
+      Top = 441
       ExplicitWidth = 1074
       ExplicitHeight = 24
       Width = 1074
@@ -274,7 +270,7 @@ inherited FrmMovMovimentoCaixa: TFrmMovMovimentoCaixa
   inherited pnlTitulo: TPanel
     Width = 1084
     Caption = 'Movimento de Caixa'
-    ExplicitWidth = 1084
+    ExplicitWidth = 1080
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96
@@ -283,9 +279,10 @@ inherited FrmMovMovimentoCaixa: TFrmMovMovimentoCaixa
     Left = 192
   end
   inherited dxComponentPrinter: TdxComponentPrinter
+    PixelsPerInch = 96
     inherited dxComponentPrinterLink1: TdxGridReportLink
       ReportDocument.CreationDate = 42790.439926527780000000
-      AssignedFormatValues = []
+      PixelsPerInch = 96
       BuiltInReportLink = True
     end
   end
@@ -297,7 +294,7 @@ inherited FrmMovMovimentoCaixa: TFrmMovMovimentoCaixa
     Left = 48
     Top = 128
     Bitmap = {
-      494C010103000800300110001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010103000800040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000001000000001002000000000000010
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000909090A1E1E1E2336363644363636441E1E1E230909090A0000

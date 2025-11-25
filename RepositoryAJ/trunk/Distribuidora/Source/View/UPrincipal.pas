@@ -277,6 +277,9 @@ type
     act_Rel_Gerador: TAction;
     act_Mov_Cotacao: TAction;
     act_Sis_Impressoes: TAction;
+    act_Cad_Produto_Locacao: TAction;
+    act_Mov_Pedido_Locacao: TAction;
+    act_Cad_Cliente_Locacao: TAction;
 
     procedure Personalizar1Click(Sender: TObject);
     procedure act_Cad_ClienteExecute(Sender: TObject);
@@ -507,6 +510,9 @@ type
     procedure act_Rel_GeradorExecute(Sender: TObject);
     procedure act_Mov_CotacaoExecute(Sender: TObject);
     procedure act_Rel_Nota_FiscalExecute(Sender: TObject);
+    procedure act_Cad_Produto_LocacaoExecute(Sender: TObject);
+    procedure act_Mov_Pedido_LocacaoExecute(Sender: TObject);
+    procedure act_Cad_Cliente_LocacaoExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirloginSistema();
@@ -574,7 +580,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadMesa, UCadComplemento, UCadLocalPreparo, UCadComanda, UMovFechamentoCxHotel, UMovCaixaEmail, UManSkins, UCadAdmCartao,
   UMovNotaSerieD, UManAtualizarDadosProduto, URelOS, URelOSDetalhada, UManHerancaEmpresa, UMovGerenciadorPreVenda, URelResumoVendas, UCadTabelaPrecoApto, UCadGondolaNut, UCadSetorMov,
   UCadDelivery, URelComissaoParmasoft, UFrmAbertura, URelListagemFrigobarVendidosHotel, URelContasReceberME, URelMovimentacaoVendasPowerBi, URelContasPagarME,
-  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal;
+  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal, UCadProdutoLocacao, UMovPedidoLocacao, UCadClienteLocacao;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -946,6 +952,17 @@ begin
     Exit;
   end;
   FTDI.MostrarFormulario(TfrmCadClienteGrupo, False, act_Cad_Cliente_Grupo.ImageIndex);
+end;
+
+procedure TFrmPrincipal.act_Cad_Cliente_LocacaoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Cliente_Locacao.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  FTDI.MostrarFormulario(TFrmCadClienteLocacao, False, act_Cad_Cliente_Locacao.ImageIndex);
+
 end;
 
 procedure TFrmPrincipal.act_Cad_ColaboradorExecute(Sender: TObject);
@@ -2869,6 +2886,26 @@ begin
   finally
     FreeAndNil(frmManTouchEscolhaProduto);
   end;
+end;
+
+procedure TFrmPrincipal.act_Mov_Pedido_LocacaoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Pedido_Locacao.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  FTDI.MostrarFormulario(TFrmMovPedidoLocacao, False, act_Mov_Pedido_Locacao.ImageIndex);
+end;
+
+procedure TFrmPrincipal.act_Cad_Produto_LocacaoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Produto_Locacao.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  FTDI.MostrarFormulario(TFrmCadProdutoLocacao, False, act_Cad_Produto_Locacao.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Nota_Fiscal_Serie_DExecute(Sender: TObject);

@@ -1061,7 +1061,16 @@ uses
   UclassNotaFiscalEmitidaItemVeiculo in 'Controller\UclassNotaFiscalEmitidaItemVeiculo.pas',
   UDMCartaoCredito in 'Model\UDMCartaoCredito.pas' {DMCartaoCredito: TDataModule},
   URelNotaFiscal in 'View\Rel\URelNotaFiscal.pas' {FrmRelNotaFiscal},
-  UManPDV in 'View\Mov\UManPDV.pas' {frmManPDV};
+  UFrmManPDV in 'View\Mov\UFrmManPDV.pas' {frmManPDV},
+  UCadProdutoLocacao in 'View\Cad\UCadProdutoLocacao.pas',
+  UManProdutoLocacao in 'View\Cad\UManProdutoLocacao.pas' {FrmManProdutoLocacao},
+  UMovPedidoLocacao in 'View\Mov\UMovPedidoLocacao.pas' {FrmMovPedidoLocacao},
+  UFtrPedidoLocacao in 'View\Mov\UFtrPedidoLocacao.pas' {FrmFtrPedidoLocacao},
+  UManPedidoLocacao in 'View\Mov\UManPedidoLocacao.pas' {FrmManPedidoLocacao},
+  UManPedidoLocacaoItem in 'View\Mov\UManPedidoLocacaoItem.pas' {FrmManPedidoLocacaoItem},
+  UFtrProdutoLocacao in 'View\Cad\UFtrProdutoLocacao.pas' {FrmFtrProdutoLocacao},
+  UCadClienteLocacao in 'View\Cad\UCadClienteLocacao.pas',
+  UManClienteLocacao in 'View\Cad\UManClienteLocacao.pas' {FrmManClienteLocacao};
 
 {$R *.res}
 
@@ -1269,6 +1278,6 @@ begin
   Application.CreateForm(TDMImendes, DMImendes);
   Application.CreateForm(TDMNotaFiscalEmitida115, DMNotaFiscalEmitida115);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
-  Application.CreateForm(TfrmManPDV, frmManPDV);
+  Application.CreateForm(TFrmManClienteLocacao, FrmManClienteLocacao);
   Application.Run;
 end.

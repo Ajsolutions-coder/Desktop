@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintMode="pmSplit" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="42425,7264290046" ReportOptions.Description.Text="" ReportOptions.LastChange="45091,7362759606" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure ItensOrcamentoOnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstDAOS_CLIENTE" DataSetName="frxDBDatasetDADOS_CLIENTE"/>
+    <item DataSet="frxdbdtstITENS_COMPRADOS" DataSetName="frxDBDatasetITENS_COMPRADOS"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variaveis Externas"/>
+    <item Name="vEmpresa"/>
+    <item Name="vMostraRestante"/>
+    <item Name="vValorRestante"/>
+    <item Name="vMostraVendedor"/>
+    <item Name="vDadosEmpresa"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="ImpressaoTicketItensCompradosClientesA4" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="10" RightMargin="10" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" PrintIfEmpty="False" ResetPageNumbers="True" HGuides.Text="" VGuides.Text="">
+    <TfrxFooter Name="Footer1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89761827" Left="0" Top="215,43321" Width="718,1107">
+      <TfrxMemoView Name="Memo23" Align="baClient" Left="0" Top="0" Width="718,1107" Height="18,89761827" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo5" Left="615,40993213" Top="2,16100263000001" Width="100,15747787" Height="15,11812" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDatasetITENS_COMPRADOS.&#34;VALOR_TOTAL&#34;&#62;,ItensOrcamento)]"/>
+      <TfrxMemoView Name="Memo7" Left="447,12626984" Top="2,16100263000001" Width="166,29932" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Valor Total:"/>
+    </TfrxFooter>
+    <TfrxMasterData Name="ItensOrcamento" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,8976377952756" Left="0" Top="173,85838" Width="718,1107" OnBeforePrint="ItensOrcamentoOnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstITENS_COMPRADOS" DataSetName="frxDBDatasetITENS_COMPRADOS" RowCount="0">
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="718,1107" Height="18,8976377952756" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo3" Left="59,14953551" Top="2,93400683999999" Width="83,14966" Height="13,60629921" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetITENS_COMPRADOS.&#34;CODIGO&#34;]"/>
+      <TfrxMemoView Name="Memo17" Left="144,14953551" Top="2,93400683999999" Width="373,41731307" Height="13,60629921" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetITENS_COMPRADOS.&#34;DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo18" Left="518,80303" Top="2,93400683999999" Width="64,25201" Height="13,60629921" DisplayFormat.FormatStr="%2.3n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetITENS_COMPRADOS.&#34;QUANTIDADE&#34;]"/>
+      <TfrxMemoView Name="Memo20" Left="584,62245" Top="2,93400683999999" Width="64,25201" Height="13,60629921" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetITENS_COMPRADOS.&#34;VALOR_UNITARIO&#34;]"/>
+      <TfrxMemoView Name="Memo21" Left="651,3154" Top="2,93400683999999" Width="64,25201" Height="13,60629921" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetITENS_COMPRADOS.&#34;VALOR_TOTAL&#34;]"/>
+      <TfrxMemoView Name="Memo14" Left="0" Top="2,93400683999999" Width="56,69291339" Height="13,60629921" DataField="DT_EMISSAO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetITENS_COMPRADOS.&#34;DT_EMISSAO&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="94,48825" Left="0" Top="18,89765" Width="718,1107">
+      <TfrxMemoView Name="Memo2" Left="-0,440939999999998" Top="75,25201" Width="718,110699999998" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo10" Align="baBottom" Left="0" Top="75,5906122" Width="56,69291339" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Emissão"/>
+      <TfrxMemoView Name="Memo11" Align="baBottom" Left="144,14953551" Top="75,5906122" Width="335,62201307" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Descrição Produto"/>
+      <TfrxMemoView Name="Memo1" Align="baBottom" Left="59,14953551" Top="75,5906122" Width="83,14966" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Código"/>
+      <TfrxMemoView Name="Memo8" Left="1" Top="1" Width="374,17347" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Listagem de Itens Comprados"/>
+      <TfrxMemoView Name="vDescFiltro" Left="1" Top="27,126005" Width="374,17347" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Cliente: [frxDBDatasetDADOS_CLIENTE.&#34;CLI_ID&#34;] - [frxDBDatasetDADOS_CLIENTE.&#34;CLI_RSOCIAL_NOME&#34;]"/>
+      <TfrxMemoView Name="Memo9" Left="1" Top="57,25201" Width="149,47248" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: [Date]"/>
+      <TfrxMemoView Name="Memo4" Left="152,96073" Top="57,25201" Width="221,7953" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: [Time]"/>
+      <TfrxMemoView Name="vNomeEmpresa" Left="425,51206" Top="3,33859" Width="355,27582" Height="68,03154" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[vDadosEmpresa]"/>
+      <TfrxMemoView Name="Memo6" Align="baBottom" Left="518,80303" Top="75,5906122" Width="64,25201" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Quantidade"/>
+      <TfrxMemoView Name="Memo19" Align="baBottom" Left="584,62245" Top="75,5906122" Width="64,25201" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Unitário"/>
+      <TfrxMemoView Name="Memo22" Align="baBottom" Left="651,3154" Top="75,5906122" Width="64,25201" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Total Item"/>
+    </TfrxPageHeader>
+  </TfrxReportPage>
+</TfrxReport>

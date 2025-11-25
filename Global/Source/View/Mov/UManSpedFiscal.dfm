@@ -2,15 +2,14 @@ inherited FrmManSpedFiscal: TFrmManSpedFiscal
   Caption = 'Manuten'#231#227'o Sped Fiscal'
   ClientHeight = 551
   ClientWidth = 1046
-  ExplicitWidth = 1052
-  ExplicitHeight = 580
-  PixelsPerInch = 96
+  ExplicitWidth = 1058
+  ExplicitHeight = 589
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 491
     Width = 1046
-    ExplicitTop = 480
-    ExplicitWidth = 1046
+    ExplicitTop = 490
+    ExplicitWidth = 1042
     object lblStatus: TLabel [0]
       Left = 17
       Top = 12
@@ -27,22 +26,25 @@ inherited FrmManSpedFiscal: TFrmManSpedFiscal
       Left = 693
       Width = 117
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 741
+      ExplicitLeft = 689
       ExplicitWidth = 117
     end
     inherited btnConfirmar: TcxButton
       Left = 927
       Width = 117
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 943
+      ExplicitLeft = 923
       ExplicitWidth = 117
     end
     inherited btnFechar: TcxButton
       Left = 810
       Width = 117
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 842
+      ExplicitLeft = 806
       ExplicitWidth = 117
+    end
+    inherited btn1: TBitBtn
+      TabOrder = 4
     end
     object btnGerarSpedFiscal: TBitBtn
       Left = 576
@@ -107,24 +109,24 @@ inherited FrmManSpedFiscal: TFrmManSpedFiscal
       ParentFont = False
       TabOrder = 3
       OnClick = btnGerarSpedFiscalClick
-      ExplicitLeft = 625
+      ExplicitLeft = 572
     end
   end
   inherited pnlDados: TPanel
     Width = 1046
     Height = 491
-    ExplicitWidth = 1046
-    ExplicitHeight = 480
+    ExplicitWidth = 1042
+    ExplicitHeight = 490
     inherited pgcManutencao: TPageControl
       Width = 1042
       Height = 487
       ParentFont = False
-      ExplicitWidth = 1042
-      ExplicitHeight = 476
+      ExplicitWidth = 1038
+      ExplicitHeight = 486
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Dados Sped Fiscal'
         ExplicitWidth = 1034
-        ExplicitHeight = 448
+        ExplicitHeight = 459
         inherited pnlDadosPrincipais: TPanel
           Width = 1034
           Height = 459
@@ -132,8 +134,8 @@ inherited FrmManSpedFiscal: TFrmManSpedFiscal
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ExplicitWidth = 1034
-          ExplicitHeight = 448
+          ExplicitWidth = 1030
+          ExplicitHeight = 458
           object Label6: TLabel
             Left = 285
             Top = 11
@@ -4267,7 +4269,8 @@ inherited FrmManSpedFiscal: TFrmManSpedFiscal
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 14
-            ExplicitTop = 163
+            ExplicitTop = 173
+            ExplicitWidth = 1020
             object mmoArquivo: TcxMemo
               Left = 2
               Top = 15
@@ -4283,6 +4286,7 @@ inherited FrmManSpedFiscal: TFrmManSpedFiscal
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
+              ExplicitWidth = 1016
               Height = 263
               Width = 1020
             end
@@ -4540,7 +4544,6 @@ inherited FrmManSpedFiscal: TFrmManSpedFiscal
               Properties.ValueChecked = 'S'
               Properties.ValueUnchecked = 'N'
               TabOrder = 0
-              Width = 81
             end
             object chckSPF_GERAR_BLOCO_K: TcxDBCheckBox
               Left = 3
@@ -4551,7 +4554,6 @@ inherited FrmManSpedFiscal: TFrmManSpedFiscal
               Properties.ValueChecked = 'S'
               Properties.ValueUnchecked = 'N'
               TabOrder = 1
-              Width = 81
             end
           end
         end
@@ -4583,6 +4585,7 @@ inherited FrmManSpedFiscal: TFrmManSpedFiscal
             object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = DMSpedFiscal.dsLISTA_1601
               DataController.Filter.Options = [fcoCaseInsensitive]

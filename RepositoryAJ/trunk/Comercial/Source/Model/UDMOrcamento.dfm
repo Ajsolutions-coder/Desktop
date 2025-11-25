@@ -3301,6 +3301,11 @@ object DMOrcamento: TDMOrcamento
       Origin = 'ECF_MOSTRAR_ABAIXO_MINIMO'
       Size = 1
     end
+    object fdqryTB_ECFECF_PDV_NOVO: TStringField
+      FieldName = 'ECF_PDV_NOVO'
+      Origin = 'ECF_PDV_NOVO'
+      Size = 1
+    end
   end
   object fdqryLISTA_ORCAMENTO_PARCELA: TFDQuery
     Connection = DMBase.fdconBase

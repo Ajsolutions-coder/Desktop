@@ -518,9 +518,9 @@ type
     chckEMPN_NFCE_ESCOLHER_IMPRESSORA: TcxDBCheckBox;
     chckEMPN_CAMPOS_FAT_OBRIG_NFCE: TcxDBCheckBox;
     chckEMPN_NFCE_CALC_PIS_COFINS: TcxDBCheckBox;
-    chckEMPN_ASSINCRONO_SINCRONO: TcxDBCheckBox;
     dbcbbEMPN_VERSAO_NFE: TJvDBComboBox;
     lbl18: TLabel;
+    chckEMPN_ASSINCRONO_SINCRONO: TcxDBCheckBox;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -849,28 +849,49 @@ begin
   end;
 end;
 procedure TFrmManEmpresa.btnConsultarCNPJCPFClick(Sender: TObject);
+var
+  vCidade: TCidade;
 begin
   inherited;
+
   // Consultar CNPJ
   try
     FrmManConsultaCNPJ := TFrmManConsultaCNPJ.Create(Self, 'IMP', ParametroAbertura);
-    FrmManConsultaCNPJ.medtCNPJ.Text := Trim(dbedtEMP_CNPJ.Text);
+    FrmManConsultaCNPJ.medtCNPJ.Text := TGlobal.GetInstance.RemoveMascara(Trim(dbedtEMP_CNPJ.Text));
     if (FrmManConsultaCNPJ.ShowModal = mrOk) then
     begin
+      DMEmpresa.fdqryTB_EMPRESAEMP_CNPJ.AsString             := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.CNPJ);
       DMEmpresa.fdqryTB_EMPRESAEMP_RAZAO_SOCIAL.AsString     := FrmManConsultaCNPJ.ACBrConsultaCNPJ.RazaoSocial;
-      DMEmpresa.fdqryTB_EMPRESAEMP_CNPJ.AsString         := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.CNPJ);
-      DMEmpresa.fdqryTB_EMPRESAEMP_DT_INSTITUICAO.AsDateTime  := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Abertura;
-      DMEmpresa.fdqryTB_EMPRESAEMP_FANTASIA.AsString := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Fantasia;
+      //DMEmpresa.fdqryTB_EMPRESAEMP_DT_NASCIMENTO.AsDateTime  := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Abertura;
+      DMEmpresa.fdqryTB_EMPRESAEMP_FANTASIA.AsString         := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Fantasia;
       DMEmpresa.fdqryTB_EMPRESAEMP_ENDERECO.AsString         := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Endereco;
       DMEmpresa.fdqryTB_EMPRESAEMP_NUMERO.AsString           := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Numero;
       DMEmpresa.fdqryTB_EMPRESAEMP_COMPLEMENTO.AsString      := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Complemento;
       DMEmpresa.fdqryTB_EMPRESAEMP_BAIRRO.AsString           := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Bairro;
       DMEmpresa.fdqryTB_EMPRESAEMP_CEP.AsString              := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.CEP);
-      FormatarCampos;
+
+      vCidade := UClassCidade.RetornarDadosCidade(0,
+                                                  '',
+                                                  FrmManConsultaCNPJ.ACBrConsultaCNPJ.Cidade,
+                                                  FrmManConsultaCNPJ.ACBrConsultaCNPJ.UF);
+      try
+         if (vCidade.CidId > 0) then
+         begin
+           DMEmpresa.fdqryTB_EMPRESAEMP_CIDADE.AsInteger := vCidade.CidId;
+           cbbEMP_CIDADEExit(Sender);
+         end;
+      finally
+        vCidade.Free;
+      end;
+
+      DMEmpresa.fdqryTB_EMPRESAEMP_EMAIL.AsString            := FrmManConsultaCNPJ.ACBrConsultaCNPJ.EndEletronico;
+      DMEmpresa.fdqryTB_EMPRESAEMP_TELEFONE.AsString         := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Telefone;
+      DMEmpresa.fdqryTB_EMPRESAEMP_IE.AsString               := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.InscricaoEstadual);
     end;
   finally
     FrmManConsultaCNPJ.Release;
   end;
+
 end;
 
 procedure TFrmManEmpresa.btnIncluirNatOpClick(Sender: TObject);

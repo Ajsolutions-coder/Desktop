@@ -353,6 +353,7 @@ type
     dbedtECF_ARQUIVO_IMPRESSAO_COZINHA: TcxDBTextEdit;
     btnArquivoCozinha: TBitBtn;
     chckECF_PERGUNTAR_LOCAL_VENDA: TcxDBCheckBox;
+    cxDBCheckBox2: TcxDBCheckBox;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);

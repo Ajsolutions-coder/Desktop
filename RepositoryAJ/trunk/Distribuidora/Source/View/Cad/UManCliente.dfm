@@ -2285,7 +2285,6 @@ inherited FrmManCliente: TFrmManCliente
     inherited pgcManutencao: TPageControl
       Width = 845
       Height = 504
-      ActivePage = tsDadosComerciais
       MultiLine = True
       ParentFont = False
       OnChange = pgcManutencaoChange

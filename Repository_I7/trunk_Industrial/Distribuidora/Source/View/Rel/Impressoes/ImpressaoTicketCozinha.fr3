@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Tag="1" Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintMode="pmSplit" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="42425,7264290046" ReportOptions.Description.Text="" ReportOptions.LastChange="45408,3889579051" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;&#13;&#10;procedure ReportTitle1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  ReportSummary1.Visible := False;                                                 &#13;&#10;  if &#60;frxDBDtsCozinhaCapa.&#34;COZ_TOTAL&#34;&#62; &#62; 0 then&#13;&#10;    ReportSummary1.Visible := True;                 &#13;&#10;end;&#13;&#10;&#13;&#10;procedure DetailData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if &#60;frxDBDtsCozinhaComplemento.&#34;COZ_COMP_DESC&#34;&#62; = '' then&#13;&#10;    DetailData1.Height := 0;                                             &#13;&#10;end;&#13;&#10;&#13;&#10;procedure GroupFooter1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if &#60;frxDBDtsCozinhaItens.&#34;COZ_ITEM_OBS&#34;&#62; = '' then&#13;&#10;    GroupFooter1.Height := 0;        &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;          &#13;&#10;end." OnReportPrint="frxReportOnReportPrint">
+  <Datasets>
+    <item DataSet="DMOrcamento.frxdbCozinhaCapa" DataSetName="frxDBDtsCozinhaCapa"/>
+    <item DataSet="DMOrcamento.frxdbCozinhaComplemento" DataSetName="frxDBDtsCozinhaComplemento"/>
+    <item DataSet="DMOrcamento.frxdbCozinhaItens" DataSetName="frxDBDtsCozinhaItens"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variaveis Externas"/>
+    <item Name="vEmpresa"/>
+    <item Name="vMostraRestante"/>
+    <item Name="vValorRestante"/>
+    <item Name="vMostraVendedor"/>
+    <item Name="vDadosEmpresa"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="ImpressaoTicketCozinha" Font.Charset="1" Font.Color="0" Font.Height="-8" Font.Name="Arial" Font.Style="0" PaperWidth="72" PaperHeight="10000" PaperSize="256" LeftMargin="1" RightMargin="2" TopMargin="5" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Duplex="dmSimplex" EndlessHeight="True" ResetPageNumbers="True" HGuides.Text="" VGuides.Text="">
+    <TfrxReportTitle Name="ReportTitle1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="28,34642496" Left="0" Top="18,89765" Width="260,78757" OnBeforePrint="ReportTitle1OnBeforePrint">
+      <TfrxMemoView Name="Memo2" Left="0,92125984" Top="1" Width="258,89763047" Height="26,45671" Font.Charset="0" Font.Color="0" Font.Height="-16" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Setor: [frxDBDtsCozinhaCapa.&#34;COZ_SETOR&#34;]"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="ItensOrcamento" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="31,37007874" Left="0" Top="207,87415" Width="260,78757" ColumnWidth="0" ColumnGap="0" DataSet="DMOrcamento.frxdbCozinhaItens" DataSetName="frxDBDtsCozinhaItens" RowCount="0">
+      <TfrxMemoView Name="Memo17" Left="0,92125984" Top="0,93400684" Width="257,76383079" Height="11,33858268" DataField="COZ_ITEM_DESC" DataSet="DMOrcamento.frxdbCozinhaItens" DataSetName="frxDBDtsCozinhaItens" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDtsCozinhaItens.&#34;COZ_ITEM_DESC&#34;]"/>
+      <TfrxMemoView Name="Memo18" Left="73,92125984" Top="17,76377953" Width="39,68503937" Height="11,33858268" DataField="COZ_ITEM_QTD" DataSet="DMOrcamento.frxdbCozinhaItens" DataSetName="frxDBDtsCozinhaItens" DisplayFormat.FormatStr="%2.3n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsCozinhaItens.&#34;COZ_ITEM_QTD&#34;]"/>
+      <TfrxMemoView Name="Memo20" Left="139,52631579" Top="17,76377953" Width="55,55904535" Height="11,33858268" DataField="COZ_ITEM_UNIT" DataSet="DMOrcamento.frxdbCozinhaItens" DataSetName="frxDBDtsCozinhaItens" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsCozinhaItens.&#34;COZ_ITEM_UNIT&#34;]"/>
+      <TfrxMemoView Name="Memo21" Left="196,38827669" Top="17,76377953" Width="60,47248" Height="11,33858268" DataField="COZ_ITEM_TOTAL" DataSet="DMOrcamento.frxdbCozinhaItens" DataSetName="frxDBDtsCozinhaItens" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" Text="[frxDBDtsCozinhaItens.&#34;COZ_ITEM_TOTAL&#34;]"/>
+    </TfrxMasterData>
+    <TfrxColumnHeader Name="ColumnHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="52,15748031" Left="0" Top="71,81107" Width="260,78757">
+      <TfrxMemoView Name="Memo24" Left="0" Top="20,85838" Width="260,78757" Height="31,52922894" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo27" Left="0" Top="22,85907947" Width="235,08665079" Height="11,33858268" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="DESCRIÇÃO DO PRODUTO"/>
+      <TfrxMemoView Name="Memo28" Left="73,92125984" Top="38,59592158" Width="39,68503937" Height="11,33858268" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="QTDE"/>
+      <TfrxMemoView Name="Memo30" Left="139,52631579" Top="38,59592158" Width="55,55904535" Height="11,33858268" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="UNIT.(R$)"/>
+      <TfrxMemoView Name="Memo31" Left="196,38827669" Top="38,59592158" Width="64,25201" Height="11,33858268" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="VL. ITEM(R$)"/>
+      <TfrxMemoView Name="mmCliente" Left="90,08668984" Top="2,61966571" Width="88,81878047" Height="15,11812" DataSet="DMOrcamento.frxDBDtsCupom" DataSetName="frxDBDtsCupom" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="COMANDA: [frxDBDtsCozinhaCapa.&#34;COZ_COMANDA&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo3" Left="0,92125984" Top="0,72990071" Width="85,03925047" Height="18,89765" Font.Charset="0" Font.Color="0" Font.Height="-16" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Ped.: [frxDBDtsCozinhaCapa.&#34;COZ_PEDIDO&#34;]"/>
+      <TfrxMemoView Name="Memo6" Left="182,33869984" Top="2,61966571" Width="77,48019047" Height="15,11812" DataSet="DMOrcamento.frxDBDtsCupom" DataSetName="frxDBDtsCupom" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordWrap="False" Text="[frxDBDtsCozinhaCapa.&#34;COZ_DATA&#34;]"/>
+    </TfrxColumnHeader>
+    <TfrxDetailData Name="DetailData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89765" Left="0" Top="260,78757" Width="260,78757" OnBeforePrint="DetailData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="DMOrcamento.frxdbCozinhaComplemento" DataSetName="frxDBDtsCozinhaComplemento" Filter="&#60;frxDBDtsCozinhaComplemento.&#34;COZ_COMP_SEQ&#34;&#62;=&#60;frxDBDtsCozinhaItens.&#34;COZ_ITEM_SEQ&#34;&#62;" RowCount="0">
+      <TfrxMemoView Name="frxDBDtsCozinhaComplementoCOZ_COMP_DESC" Left="1" Top="1,75590551" Width="257,00804" Height="15,11811024" DataField="COZ_COMP_DESC" DataSet="DMOrcamento.frxdbCozinhaComplemento" DataSetName="frxDBDtsCozinhaComplemento" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaCenter" Text="[frxDBDtsCozinhaComplemento.&#34;COZ_COMP_DESC&#34;]"/>
+    </TfrxDetailData>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="0" Left="0" Top="185,19697" Width="260,78757" Condition="frxDBDtsCozinhaItens.&#34;COZ_ITEM_SEQ&#34;"/>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89765" Left="0" Top="302,3624" Width="260,78757" OnBeforePrint="GroupFooter1OnBeforePrint">
+      <TfrxMemoView Name="Memo7" Align="baClient" Left="0" Top="0" Width="260,78757" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-8" Font.Name="Arial" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBDtsCozinhaItensCOZ_ITEM_OBS" Left="0" Top="0,75590551" Width="257,00804" Height="15,11812" DataField="COZ_ITEM_OBS" DataSet="DMOrcamento.frxdbCozinhaItens" DataSetName="frxDBDtsCozinhaItens" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="[frxDBDtsCozinhaItens.&#34;COZ_ITEM_OBS&#34;]"/>
+    </TfrxGroupFooter>
+    <TfrxReportSummary Name="ReportSummary1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="28,34645669" Left="0" Top="381,73253" Width="260,78757">
+      <TfrxMemoView Name="Memo1" Left="0,77953" Top="0,755905511811024" Width="77,48019047" Height="26,45671" Font.Charset="0" Font.Color="0" Font.Height="-16" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Total: "/>
+      <TfrxMemoView Name="Memo5" Left="88,62997984" Top="0,755905511811024" Width="171,96844047" Height="26,45671" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-16" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDtsCozinhaCapa.&#34;COZ_TOTAL&#34;]"/>
+    </TfrxReportSummary>
+  </TfrxReportPage>
+</TfrxReport>

@@ -234,7 +234,7 @@ uses UDMOrcamento, UManOrcamento, UClassOrcamento,
   UFrmManTecladoComandaTouch, UFrmManAlteraStatusDelivery,
   UManOrcamentoExportar, UManNotaFiscalEmitida, UManNotaFiscalInutilizada, UDMPedidoVenda, UClassPedidoVenda,
   UManPedidoVendaFat, UClassNotaFiscalEmitida, ULoadingNFe, UDMNotaFiscalEmitida, UClassEmpresa, UDMEmpresa, UPrincipal,
-  UManExcluindoDadosOrcamento, UManNFCe, UDMNFCe, UManInutilizacaoAutomarica, ULoadingNFCe, UManDevolucaoProduto, UManOrcamentoDadosFiscais, UClassBorderoRecebimento, UDMBorderoRecebimento, UManInicioDia, UManPDV;
+  UManExcluindoDadosOrcamento, UManNFCe, UDMNFCe, UManInutilizacaoAutomarica, ULoadingNFCe, UManDevolucaoProduto, UManOrcamentoDadosFiscais, UClassBorderoRecebimento, UDMBorderoRecebimento, UManInicioDia, UFrmManPDV;
 
 { TFrmMovOrcamento }
 
@@ -242,6 +242,7 @@ uses UDMOrcamento, UManOrcamento, UClassOrcamento,
 procedure TFrmMovOrcamento.AbrirFormularioManutencao;
 var
   vStatusPreVenda, vStatusAtual: string;
+  frmEscolhido: TForm;
 begin
   try
     tmrAtualizar.Enabled := False;
@@ -290,15 +291,19 @@ begin
     if (DMOrcamento.fdqryLISTA_ORCAMENTO.RecordCount = 0) and (vAcaoManutencao <> 'I') then
       Exit;
 
+    if (DMOrcamento.fdqryTB_ECFECF_PDV_NOVO.AsString = 'S') then
+      frmEscolhido := TfrmManPDV.Create(Self, vAcaoManutencao, ParametroAbertura)
+    else
+      frmEscolhido := TFrmManOrcamento.Create(Self, vAcaoManutencao, ParametroAbertura);
+
+
     if (DMOrcamento.fdqryTB_ECFECF_ORCAMENTO_VENDA_CONTINUA.AsString <> 'C') then
     begin
       try
         ParametroAbertura.pInteger01 := DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsInteger;
-        FrmManPDV := TFrmManPDV.Create(Self, vAcaoManutencao, ParametroAbertura);
-        FrmManPDV.ShowModal;
+        frmEscolhido.ShowModal;
       finally
-         FrmManPDV.Release;
-//        FrmManOrcamento.Release;
+        frmEscolhido.Release;
         UClassRegistroUtilizado.ExcluirRegistroUtilizado('ORCAMENTO', DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsString);
       end;
     end
@@ -310,10 +315,9 @@ begin
 
         vAbrirVenda := True;
         ParametroAbertura.pInteger01 := DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsInteger;
-        FrmManOrcamento := TFrmManOrcamento.Create(Self, vAcaoManutencao, ParametroAbertura);
-        FrmManOrcamento.ShowModal
+        frmEscolhido.ShowModal
       finally
-        FrmManOrcamento.Release;
+        frmEscolhido.Release;
         UClassRegistroUtilizado.ExcluirRegistroUtilizado('ORCAMENTO', DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsString);
       end;
     end;

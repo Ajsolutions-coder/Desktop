@@ -57,12 +57,18 @@ type
     actVersao1: TAction;
     actVersao2: TAction;
     actVersao3: TAction;
+    actVersao4: TAction;
+    actVersao5: TAction;
+    actVersao6: TAction;
     procedure fdscrptATUALIZARSpoolPut(AEngine: TFDScript;
       const AMessage: string; AKind: TFDScriptOutputKind);
     procedure actversao1Execute(Sender: TObject);
     procedure FDGUIxScriptDialog1Hide(Sender: TObject);
     procedure actVersao2Execute(Sender: TObject);
     procedure actVersao3Execute(Sender: TObject);
+    procedure actVersao4Execute(Sender: TObject);
+    procedure actVersao5Execute(Sender: TObject);
+    procedure actVersao6Execute(Sender: TObject);
   private
     { Private declarations }
   public
@@ -149,6 +155,62 @@ begin
     vSql.Add(' ALTER TABLE TB_BORDERO_COBRANCA_ITEM             ');
     vSql.Add('   DROP CONSTRAINT FK_TB_BORDERO_COBRANCA;        ');
     UClassControleVersao.InserirScript(actVersao3.Caption, '1.0.0.3', vSql);
+  finally
+    FreeAndNil(vSql);
+  end;
+end;
+
+procedure TDMControleVersao.actVersao4Execute(Sender: TObject);
+var
+  vSql: TStringList;
+  vArqScript: string;
+begin
+  vSql := TStringList.Create;
+  try
+    vSql.Clear;
+    vSql.Add(' ALTER TABLE TB_BORDERO_COBRANCA          ');
+    vSql.Add('     ADD BDC_FORMA_PGTO INTEGER;          ');
+    vSql.Add(' ALTER TABLE TB_BORDERO_COBRANCA_CLIENTE  ');
+    vSql.Add('    ADD BCC_FORMA_PGTO INTEGER;           ');
+    vSql.Add(' ALTER TABLE TB_BORDERO_COBRANCA_ITEM     ');
+    vSql.Add('    ADD BCI_FORMA_PGTO INTEGER;           ');
+    vSql.Add(' ALTER TABLE TB_BORDERO_COBRANCA_ITEM     ');
+    vSql.Add('    ADD BCI_DATA_REFERENCIA DATE;         ');
+    vSql.Add(' ALTER TABLE TB_BORDERO_COBRANCA_ITEM     ');
+    vSql.Add('    ADD BCI_COBRANCA_ORIGEM INTEGER;      ');
+    UClassControleVersao.InserirScript(actVersao4.Caption, '1.0.0.4', vSql);
+  finally
+    FreeAndNil(vSql);
+  end;
+end;
+
+procedure TDMControleVersao.actVersao5Execute(Sender: TObject);
+var
+  vSql: TStringList;
+  vArqScript: string;
+begin
+  vSql := TStringList.Create;
+  try
+    vSql.Clear;
+    vSql.Add(' ALTER TABLE TB_CLIENTE                   ');
+    vSql.Add('     ADD CLI_BLOQUEADO2 VARCHAR(1);       ');
+    UClassControleVersao.InserirScript(actVersao5.Caption, '1.0.0.5', vSql);
+  finally
+    FreeAndNil(vSql);
+  end;
+end;
+
+procedure TDMControleVersao.actVersao6Execute(Sender: TObject);
+var
+  vSql: TStringList;
+  vArqScript: string;
+begin
+  vSql := TStringList.Create;
+  try
+    vSql.Clear;
+    vSql.Add(' ALTER TABLE TB_CLIENTE                   ');
+    vSql.Add('     ADD CLI_FIM_CONTRATO VARCHAR(1);     ');
+    UClassControleVersao.InserirScript(actVersao6.Caption, '1.0.0.6', vSql);
   finally
     FreeAndNil(vSql);
   end;

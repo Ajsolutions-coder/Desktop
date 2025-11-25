@@ -1,0 +1,17 @@
+/******************************************************************************/
+/****                           Altering tables                            ****/
+/******************************************************************************/
+ALTER TABLE TB_BORDERO_NEGOCIACAO
+  ADD BDN_VALOR_NEGOCIADO NUMERIC(15,2);
+
+ALTER TABLE TB_BORDERO_NEGOCIACAO
+  ADD BDN_VALOR_CESSAO_TITULO NUMERIC(15,2);
+
+ALTER TABLE TB_CHEQUE_EMITIDO ALTER COLUMN CHE_BANCO
+  TYPE VARCHAR(50);
+
+ALTER TABLE TB_FCI_INSUMOS ALTER COLUMN FCII_VALOR_IMPORTADO
+  TYPE NUMERIC(18,2);
+
+ALTER TABLE TB_RECEBIMENTO
+  ADD REC_CESSAO_TITULO VARCHAR(1);

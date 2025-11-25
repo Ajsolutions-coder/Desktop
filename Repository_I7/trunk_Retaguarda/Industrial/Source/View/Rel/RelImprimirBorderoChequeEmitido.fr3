@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="43161,3433920602" ScriptLanguage="PascalScript" ScriptText.Text="begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbIMPRIMIR_CHEQUE" DataSetName="frxDBDatasetREL_IMP_CHEQUE"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vExtenso"/>
+    <item Name="vDataCheque"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelImprimirChequeEmitido" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="" OnBeforePrint="Page1OnBeforePrint">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="402,33859" Left="0" Top="18,89765" Width="755,906" ColumnWidth="0" ColumnGap="0" DataSet="frxdbIMPRIMIR_CHEQUE" DataSetName="frxDBDatasetREL_IMP_CHEQUE" RowCount="0" StartNewPage="True">
+      <TfrxMemoView Name="Memo1" Left="1,88976378" Top="3,10235" Width="752,37013" Height="18,89765" DataSet="frxdbIMPRIMIR_CHEQUE" DataSetName="frxDBDatasetREL_IMP_CHEQUE" Text="Empresa: [frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_EMPRESA&#34;]"/>
+      <TfrxMemoView Name="Memo2" Left="1" Top="22,10235" Width="767,48825" Height="18,89765" Text="Banco: [frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_BANCO&#34;]"/>
+      <TfrxMemoView Name="Memo3" Left="2" Top="41,10235" Width="752,37013" Height="18,89765" Text="Agência: [frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_AGENCIA&#34;]                                      Conta: [frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_CONTA&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+      <TfrxMemoView Name="Memo4" Left="2" Top="60,10235" Width="752,37013" Height="18,89765" Text="Cheque: [frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_NUMERO&#34;]"/>
+      <TfrxMemoView Name="Memo5" Left="2" Top="183,10235" Width="752,37013" Height="18,89765" DataField="CHE_NOME_BANCO" DataSet="frxdbIMPRIMIR_CHEQUE" DataSetName="frxDBDatasetREL_IMP_CHEQUE" Text="[frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_NOME_BANCO&#34;]"/>
+      <TfrxMemoView Name="Memo6" Left="2" Top="88,10235" Width="752,37013" Height="82,44094" Text="[frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_EXTENSO&#34;]&#13;&#10;&#13;&#10;[frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_NOMINAL&#34;]"/>
+      <TfrxMemoView Name="Memo7" Left="2" Top="244,10235" Width="752,37013" Height="152,33859" DataField="CHE_OBSERVACAO" DataSet="frxdbIMPRIMIR_CHEQUE" DataSetName="frxDBDatasetREL_IMP_CHEQUE" Text="[frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_OBSERVACAO&#34;]"/>
+      <TfrxMemoView Name="Memo8" Left="2" Top="217,10235" Width="658,48825" Height="18,89765" DataField="CHE_DATA" DataSet="frxdbIMPRIMIR_CHEQUE" DataSetName="frxDBDatasetREL_IMP_CHEQUE" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetREL_IMP_CHEQUE.&#34;CHE_DATA&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

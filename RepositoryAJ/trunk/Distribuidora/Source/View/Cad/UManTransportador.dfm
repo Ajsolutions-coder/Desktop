@@ -1,50 +1,50 @@
 inherited frmManTransportador: TfrmManTransportador
   Caption = 'Cadastro de Transportadores'
-  ClientHeight = 497
-  ClientWidth = 737
+  ClientHeight = 496
+  ClientWidth = 733
   OnClose = FormClose
-  ExplicitWidth = 743
-  ExplicitHeight = 526
-  PixelsPerInch = 96
+  ExplicitWidth = 749
+  ExplicitHeight = 535
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 451
-    Width = 737
+    Top = 436
+    Width = 733
     ExplicitTop = 451
     ExplicitWidth = 737
-    inherited btnFechar: TBitBtn
-      Left = 605
-      ExplicitLeft = 605
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 477
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 477
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 605
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 605
+    end
+    inherited btnFechar: TcxButton
+      Left = 605
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 605
     end
   end
   inherited pnlDados: TPanel
-    Width = 737
-    Height = 451
+    Width = 733
+    Height = 436
     ExplicitWidth = 737
     ExplicitHeight = 451
     inherited pgcManutencao: TPageControl
       Width = 733
-      Height = 447
+      Height = 433
       ParentFont = False
       OnChange = pgcManutencaoChange
       ExplicitWidth = 733
       ExplicitHeight = 447
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 725
-        ExplicitHeight = 419
+        ExplicitHeight = 405
         inherited pnlDadosPrincipais: TPanel
           Width = 725
-          Height = 419
+          Height = 405
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
@@ -489,7 +489,7 @@ inherited frmManTransportador: TfrmManTransportador
           object grpEndereco: TGroupBox
             Left = 5
             Top = 153
-            Width = 715
+            Width = 711
             Height = 152
             Align = alTop
             Caption = '| Endere'#231'o |'
@@ -500,6 +500,7 @@ inherited frmManTransportador: TfrmManTransportador
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 715
             object Label7: TLabel
               Left = 118
               Top = 20
@@ -722,8 +723,8 @@ inherited frmManTransportador: TfrmManTransportador
           object grpContato: TGroupBox
             Left = 5
             Top = 305
-            Width = 715
-            Height = 109
+            Width = 711
+            Height = 94
             Align = alClient
             Caption = '| Contato |'
             Font.Charset = DEFAULT_CHARSET
@@ -733,6 +734,8 @@ inherited frmManTransportador: TfrmManTransportador
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 715
+            ExplicitHeight = 109
             object Label13: TLabel
               Left = 15
               Top = 62
@@ -858,15 +861,11 @@ inherited frmManTransportador: TfrmManTransportador
       object tsObservacao: TTabSheet
         Caption = 'Observa'#231#227'o'
         ImageIndex = 2
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlObservacao: TPanel
           Left = 0
           Top = 0
           Width = 725
-          Height = 419
+          Height = 405
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -883,9 +882,10 @@ inherited frmManTransportador: TfrmManTransportador
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitHeight = 419
           object Panel2: TPanel
             Left = 5
-            Top = 358
+            Top = 344
             Width = 715
             Height = 56
             Align = alBottom
@@ -902,6 +902,7 @@ inherited frmManTransportador: TfrmManTransportador
             ParentBackground = False
             ParentFont = False
             TabOrder = 0
+            ExplicitTop = 358
             object GroupBox1: TGroupBox
               Left = 5
               Top = 2
@@ -1171,18 +1172,15 @@ inherited frmManTransportador: TfrmManTransportador
             Style.Font.Style = []
             Style.IsFontAssigned = True
             TabOrder = 1
-            Height = 353
-            Width = 715
+            ExplicitHeight = 353
+            Height = 338
+            Width = 711
           end
         end
       end
       object tsAuditoria: TTabSheet
         Caption = 'Auditoria'
         ImageIndex = 1
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
@@ -1491,6 +1489,7 @@ inherited frmManTransportador: TfrmManTransportador
             TabOrder = 1
             object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -1556,6 +1555,7 @@ inherited frmManTransportador: TfrmManTransportador
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'

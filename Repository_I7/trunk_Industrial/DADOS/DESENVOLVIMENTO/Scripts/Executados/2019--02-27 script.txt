@@ -1,0 +1,24 @@
+/******************************************************************************/
+/****              Creating tables (without computed fields)               ****/
+/******************************************************************************/
+CREATE TABLE TB_COTACAO (
+    CTC_ID INTEGER NOT NULL,
+    CTC_DATA DATE,
+    CTC_VALOR NUMERIC(15,4));
+
+
+/******************************************************************************/
+/****                           Altering tables                            ****/
+/******************************************************************************/
+ALTER TABLE TB_PEDIDO_VENDA
+  ADD PEV_DT_COTACAO DATE;
+
+ALTER TABLE TB_PEDIDO_VENDA
+  ADD PEV_TIPO_DOLLAR_NET VARCHAR(1);
+
+
+/******************************************************************************/
+/****                   Creating primary key constraints                   ****/
+/******************************************************************************/
+ALTER TABLE TB_COTACAO ADD CONSTRAINT PK_TB_COTACAO PRIMARY KEY (CTC_ID);
+

@@ -419,40 +419,21 @@ begin
 end;
 
 procedure TFrmManFornecedor.btnConsultarCNPJCPFClick(Sender: TObject);
+var
+  vCidade: TCidade;
 begin
   inherited;
-  if (DMFornecedor.fdqryTB_FORNECEDORFOR_TIPO_PESSOA.AsString = 'F') then
-  begin
-    // Consultar CPF
-    try
-      FrmManConsultaCPF := TFrmManConsultaCPF.Create(Self, 'IMP', ParametroAbertura);
 
-      FrmManConsultaCPF.edtCPF.Text := Trim(dbmskFOR_CNPJ_CPF.Text);
-
-      if (dbedtFOR_DT_NASCIMENTO.Date > 0) then
-      FrmManConsultaCPF.edtDtNasc.Date := dbedtFOR_DT_NASCIMENTO.Date;
-
-      if (FrmManConsultaCPF.ShowModal = mrOk) then
-      begin
-        DMFornecedor.fdqryTB_FORNECEDORFOR_RSOCIAL_NOME.AsString := FrmManConsultaCPF.ACBrConsultaCPF.Nome;
-        DMFornecedor.fdqryTB_FORNECEDORFOR_CNPJ_CPF.AsString := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCPF.ACBrConsultaCPF.CPF);
-        FormatarCampos;
-      end;
-    finally
-      FrmManConsultaCPF.Release;
-    end;
-  end
-  else
   if (DMFornecedor.fdqryTB_FORNECEDORFOR_TIPO_PESSOA.AsString = 'J') then
   begin
     // Consultar CNPJ
     try
       FrmManConsultaCNPJ := TFrmManConsultaCNPJ.Create(Self, 'IMP', ParametroAbertura);
-      FrmManConsultaCNPJ.medtCNPJ.Text := Trim(dbmskFOR_CNPJ_CPF.Text);
+      FrmManConsultaCNPJ.medtCNPJ.Text := TGlobal.GetInstance.RemoveMascara(Trim(dbmskFOR_CNPJ_CPF.Text));
       if (FrmManConsultaCNPJ.ShowModal = mrOk) then
       begin
-        DMFornecedor.fdqryTB_FORNECEDORFOR_RSOCIAL_NOME.AsString     := FrmManConsultaCNPJ.ACBrConsultaCNPJ.RazaoSocial;
         DMFornecedor.fdqryTB_FORNECEDORFOR_CNPJ_CPF.AsString         := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.CNPJ);
+        DMFornecedor.fdqryTB_FORNECEDORFOR_RSOCIAL_NOME.AsString     := FrmManConsultaCNPJ.ACBrConsultaCNPJ.RazaoSocial;
         DMFornecedor.fdqryTB_FORNECEDORFOR_DT_NASCIMENTO.AsDateTime  := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Abertura;
         DMFornecedor.fdqryTB_FORNECEDORFOR_FANTASIA_APELIDO.AsString := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Fantasia;
         DMFornecedor.fdqryTB_FORNECEDORFOR_ENDERECO.AsString         := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Endereco;
@@ -460,10 +441,28 @@ begin
         DMFornecedor.fdqryTB_FORNECEDORFOR_COMPLEMENTO.AsString      := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Complemento;
         DMFornecedor.fdqryTB_FORNECEDORFOR_BAIRRO.AsString           := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Bairro;
         DMFornecedor.fdqryTB_FORNECEDORFOR_CEP.AsString              := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.CEP);
-        FormatarCampos;
+
+        vCidade := UClassCidade.RetornarDadosCidade(0,
+                                                    '',
+                                                    FrmManConsultaCNPJ.ACBrConsultaCNPJ.Cidade,
+                                                    FrmManConsultaCNPJ.ACBrConsultaCNPJ.UF);
+        try
+           if (vCidade.CidId > 0) then
+           begin
+             DMFornecedor.fdqryTB_FORNECEDORFOR_CIDADE.AsInteger := vCidade.CidId;
+             dbcbbFOR_CIDADEExit(Sender);
+           end;
+        finally
+          vCidade.Free;
+        end;
+
+        DMFornecedor.fdqryTB_FORNECEDORFOR_EMAIL.AsString            := FrmManConsultaCNPJ.ACBrConsultaCNPJ.EndEletronico;
+        DMFornecedor.fdqryTB_FORNECEDORFOR_TELEFONE.AsString         := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Telefone;
+        DMFornecedor.fdqryTB_FORNECEDORFOR_IE_RG.AsString            := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.InscricaoEstadual);
       end;
     finally
       FrmManConsultaCNPJ.Release;
+
     end;
   end;
 end;

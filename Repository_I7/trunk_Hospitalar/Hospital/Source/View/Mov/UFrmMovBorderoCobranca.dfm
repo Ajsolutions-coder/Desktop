@@ -2,16 +2,15 @@ inherited frmMovBorderoCobranca: TfrmMovBorderoCobranca
   Caption = 'Border'#244' de Cobran'#231'a'
   ClientWidth = 943
   OnClose = FormClose
-  ExplicitWidth = 959
-  ExplicitHeight = 639
-  PixelsPerInch = 96
+  ExplicitWidth = 955
+  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 943
-    ExplicitWidth = 943
+    ExplicitWidth = 939
     inherited pnlControles: TPanel
       Width = 933
-      ExplicitWidth = 933
+      ExplicitWidth = 929
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -43,23 +42,21 @@ inherited frmMovBorderoCobranca: TfrmMovBorderoCobranca
     end
     inherited pnlFiltro: TPanel
       Width = 933
-      ExplicitWidth = 933
+      ExplicitWidth = 929
       inherited lb1: TLabel
         Left = 5
         ExplicitLeft = 5
       end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 16
+        ExplicitWidth = 12
         Width = 16
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 838
-        Style.IsFontAssigned = True
-        ExplicitLeft = 838
-        ExplicitHeight = 21
+        ExplicitLeft = 834
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 165
+        ExplicitWidth = 161
         Width = 165
       end
       inherited btnFiltrar: TcxButton
@@ -67,19 +64,20 @@ inherited frmMovBorderoCobranca: TfrmMovBorderoCobranca
         LookAndFeel.SkinName = ''
         Visible = False
         OnClick = btnFiltrarClick
-        ExplicitLeft = 769
+        ExplicitLeft = 765
       end
       inherited btnConfigura: TcxButton
         Left = 851
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 851
+        ExplicitLeft = 847
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 933
-      Height = 386
+      Height = 384
       ExplicitWidth = 933
+      ExplicitHeight = 387
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMBorderoCobranca.dsLISTA_BORDERO_COB
         object cxgrdCadastroDBTableView1BDC_STATUS: TcxGridDBColumn
@@ -136,16 +134,17 @@ inherited frmMovBorderoCobranca: TfrmMovBorderoCobranca
     end
     inherited pnlButoon: TPanel
       Width = 933
-      ExplicitWidth = 933
+      ExplicitTop = 464
+      ExplicitWidth = 929
       inherited acttb1: TActionToolBar
         Width = 931
         ActionManager = actmgrLegenda
-        ExplicitWidth = 931
+        ExplicitWidth = 927
       end
     end
     inherited pgbStatus: TcxProgressBar
-      Top = 443
-      Style.IsFontAssigned = True
+      Top = 441
+      ExplicitTop = 444
       ExplicitWidth = 933
       ExplicitHeight = 24
       Width = 933
@@ -154,15 +153,16 @@ inherited frmMovBorderoCobranca: TfrmMovBorderoCobranca
   inherited pnlTitulo: TPanel
     Width = 943
     Caption = 'Movimenta'#231#227'o de Border'#244' de Cobran'#231'a'
-    ExplicitWidth = 943
+    ExplicitWidth = 939
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96
   end
   inherited dxComponentPrinter: TdxComponentPrinter
+    PixelsPerInch = 96
     inherited dxComponentPrinterLink1: TdxGridReportLink
       ReportDocument.CreationDate = 42790.440300173610000000
-      AssignedFormatValues = []
+      PixelsPerInch = 96
       BuiltInReportLink = True
     end
   end

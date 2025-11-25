@@ -178,14 +178,17 @@ end;
 procedure TFrmCadPadrao.btnSairClick(Sender: TObject);
 begin
 //  Self.Close;
-  if (Self.Parent.ClassName = 'TcxTabSheet') then
-  begin
-    keybd_event(27, 0, KEYEVENTF_EXTENDEDKEY, 0);
-    keybd_event(27, 0, KEYEVENTF_KEYUP, 0);
-  end
-  else
-    Self.Close;
+  try
+    if (Self.Parent.ClassName = 'TcxTabSheet') then
+    begin
+      keybd_event(27, 0, KEYEVENTF_EXTENDEDKEY, 0);
+      keybd_event(27, 0, KEYEVENTF_KEYUP, 0);
+    end
+    else
+      Self.Close;
+  except
 
+  end;
 end;
 
 procedure TFrmCadPadrao.btnVisualizarClick(Sender: TObject);

@@ -372,8 +372,71 @@ type
     fdqryGRAFICO_CARNEMES: TSmallintField;
     fdqryGRAFICO_CARNECLIENTES_PAGARAM: TIntegerField;
     fdqryGRAFICO_CARNEMES_EXTENSO: TStringField;
+    dsLISTA_REC_ABERTO: TDataSource;
+    fdqryLISTA_REC_ABERTO: TFDQuery;
+    fdqryLISTA_REC_ABERTOREC_ID: TIntegerField;
+    fdqryLISTA_REC_ABERTOREC_EMPRESA: TIntegerField;
+    fdqryLISTA_REC_ABERTOREC_TIPO: TStringField;
+    fdqryLISTA_REC_ABERTOREC_STATUS: TStringField;
+    fdqryLISTA_REC_ABERTOREC_DT_EMISSAO: TDateField;
+    fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_REC_ABERTOREC_DOCUMENTO: TStringField;
+    fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_REC_ABERTOVALOR_JUROS: TBCDField;
+    fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS: TStringField;
+    fdqryLISTA_REC_ABERTODIAS_ATRASO: TIntegerField;
+    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO: TCurrencyField;
+    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO: TCurrencyField;
+    fdqryLISTA_REC_ABERTOREC_VALOR: TBCDField;
+    fdqryLISTA_REC_ABERTOFC_REC_VALOR: TCurrencyField;
+    fdqryLISTA_REC_ABERTOREC_SELECIONADO: TStringField;
+    fdqryLISTA_REC_ABERTOREC_MULTA: TBCDField;
+    fdqryLISTA_REC_ABERTOREC_VALOR_MULTA: TBCDField;
+    fdqryLISTA_REC_ABERTOREC_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_REC_ABERTOREC_VALOR_ACRESCIMO: TBCDField;
+    fdqryLISTA_REC_ABERTOREC_DIAS_CARENCIA: TIntegerField;
+    fdqryLISTA_REC_ABERTOREC_OBSERVACAO: TStringField;
+    fdqryLISTA_REC_ABERTOVALOR_TOTAL: TBCDField;
+    fdqryLISTA_REC_ABERTOJUROS_ABERTO: TBCDField;
+    fdqryLISTA_REC_ABERTOVALOR_DOC_ABERTO: TBCDField;
+    fdqryLISTA_REC_ABERTOVALOR_DOC_TOTAL: TBCDField;
+    fdqryLISTA_REC_ABERTOVALOR_ABERTO: TBCDField;
+    fdqryLISTA_REC_ABERTOREC_CLIENTE: TIntegerField;
+    fdqryLISTA_REC_ABERTOREC_NOSSO_NUMERO: TIntegerField;
+    dsLISTA_ADESAO: TDataSource;
+    fdqryLISTA_ADESAO: TFDQuery;
+    fdqryLISTA_ADESAOREC_ID: TIntegerField;
+    fdqryLISTA_ADESAOREC_EMPRESA: TIntegerField;
+    fdqryLISTA_ADESAOREC_TIPO: TStringField;
+    fdqryLISTA_ADESAOREC_STATUS: TStringField;
+    fdqryLISTA_ADESAOREC_DT_EMISSAO: TDateField;
+    fdqryLISTA_ADESAOREC_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_ADESAOREC_DOCUMENTO: TStringField;
+    fdqryLISTA_ADESAOVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_ADESAOVALOR_JUROS: TBCDField;
+    fdqryLISTA_ADESAOREC_COBRAR_JUROS: TStringField;
+    fdqryLISTA_ADESAODIAS_ATRASO: TIntegerField;
+    fdqryLISTA_ADESAOFC_VALOR_DOCUMENTO: TCurrencyField;
+    fdqryLISTA_ADESAOFC_VALOR_ABERTO: TCurrencyField;
+    fdqryLISTA_ADESAOREC_VALOR: TBCDField;
+    fdqryLISTA_ADESAOFC_REC_VALOR: TCurrencyField;
+    fdqryLISTA_ADESAOREC_SELECIONADO: TStringField;
+    fdqryLISTA_ADESAOREC_MULTA: TBCDField;
+    fdqryLISTA_ADESAOREC_VALOR_MULTA: TBCDField;
+    fdqryLISTA_ADESAOREC_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_ADESAOREC_VALOR_ACRESCIMO: TBCDField;
+    fdqryLISTA_ADESAOREC_DIAS_CARENCIA: TIntegerField;
+    fdqryLISTA_ADESAOREC_OBSERVACAO: TStringField;
+    fdqryLISTA_ADESAOVALOR_TOTAL: TBCDField;
+    fdqryLISTA_ADESAOJUROS_ABERTO: TBCDField;
+    fdqryLISTA_ADESAOVALOR_DOC_ABERTO: TBCDField;
+    fdqryLISTA_ADESAOVALOR_DOC_TOTAL: TBCDField;
+    fdqryLISTA_ADESAOVALOR_ABERTO: TBCDField;
+    fdqryLISTA_ADESAOREC_CLIENTE: TIntegerField;
+    fdqryLISTA_ADESAOREC_NOSSO_NUMERO: TIntegerField;
     procedure fdqryTB_RECEBIMENTOCalcFields(DataSet: TDataSet);
     procedure fdqryLISTA_RECEBIMENTOCalcFields(DataSet: TDataSet);
+    procedure fdqryLISTA_REC_ABERTOCalcFields(DataSet: TDataSet);
   private
     { Private declarations }
   public
@@ -387,7 +450,7 @@ implementation
 
 {%CLASSGROUP 'Vcl.Controls.TControl'}
 
-uses UClassGlobal;
+uses UClassGlobal, UDMBase;
 
 {$R *.dfm}
 
@@ -416,6 +479,27 @@ begin
     fdqryLISTA_RECEBIMENTOFC_VALOR_TOTAL.AsFloat  := fdqryLISTA_RECEBIMENTOFC_VALOR_TOTAL.AsFloat  * -1;
     fdqryLISTA_RECEBIMENTOFC_VALOR_ABERTO.AsFloat := fdqryLISTA_RECEBIMENTOFC_VALOR_ABERTO.AsFloat * -1;
   end;                
+end;
+
+procedure TDMRecebimento.fdqryLISTA_REC_ABERTOCalcFields(DataSet: TDataSet);
+begin
+ if (fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') then
+  begin
+    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat  := fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO.AsFloat + fdqryLISTA_REC_ABERTOVALOR_JUROS.AsFloat;
+    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat     := fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat;
+  end
+  else
+  begin
+    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat  := fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO.AsFloat;
+    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat     := fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat;
+  end;
+
+
+  if (fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'CR') then
+  begin
+    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat  := fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO.AsFloat  * -1;
+    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat := fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat * -1;
+  end;
 end;
 
 procedure TDMRecebimento.fdqryTB_RECEBIMENTOCalcFields(DataSet: TDataSet);

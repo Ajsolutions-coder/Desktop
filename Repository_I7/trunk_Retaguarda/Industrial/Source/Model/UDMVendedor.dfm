@@ -1,0 +1,7180 @@
+object DMVendedor: TDMVendedor
+  OldCreateOrder = False
+  Height = 623
+  Width = 981
+  object fdtrnsVendedor: TFDTransaction
+    Options.AutoStop = False
+    Connection = DMBase.fdconBase
+    Left = 96
+    Top = 16
+  end
+  object fdqryLISTA_VENDEDOR: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select '
+      '    tb_vendedor.vdr_empresa,'
+      '    tb_vendedor.vdr_id,'
+      '    tb_vendedor.vdr_tipo_pessoa,'
+      '    tb_vendedor.vdr_rsocial_nome,'
+      '    tb_vendedor.vdr_fantasia_apelido,'
+      '    tb_vendedor.vdr_cnpj_cpf,'
+      '    tb_vendedor.vdr_ie_rg,'
+      '    tb_vendedor.vdr_endereco,'
+      '    tb_vendedor.vdr_complemento,'
+      '    tb_vendedor.vdr_numero,'
+      '    tb_vendedor.vdr_bairro,'
+      '    tb_vendedor.vdr_cidade,'
+      '    tb_vendedor.vdr_cep,'
+      '    tb_vendedor.vdr_telefone,'
+      '    tb_vendedor.vdr_fax,'
+      '    tb_vendedor.vdr_celular,'
+      '    tb_vendedor.vdr_email,'
+      '    tb_vendedor.vdr_contato,'
+      '    tb_vendedor.vdr_observacao,'
+      '    tb_vendedor.vdr_dt_cadastro,'
+      '    tb_vendedor.vdr_dt_nascimento,'
+      '    tb_vendedor.vdr_status,'
+      '    tb_vendedor.vdr_comissao,'
+      '    tb_vendedor.vdr_objetivo_venda,'
+      '    tb_vendedor.vdr_premio_obj_venda,'
+      '    tb_vendedor.vdr_adimplencia,'
+      '    tb_vendedor.vdr_premio_adimplencia'
+      'from tb_vendedor'
+      'order by tb_vendedor.vdr_rsocial_nome')
+    Left = 104
+    Top = 64
+    object fdqryLISTA_VENDEDORVDR_EMPRESA: TIntegerField
+      FieldName = 'VDR_EMPRESA'
+      Origin = 'VDR_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryLISTA_VENDEDORVDR_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'VDR_ID'
+      Origin = 'VDR_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryLISTA_VENDEDORVDR_TIPO_PESSOA: TStringField
+      DisplayLabel = 'Tipo'
+      FieldName = 'VDR_TIPO_PESSOA'
+      Origin = 'VDR_TIPO_PESSOA'
+      Size = 1
+    end
+    object fdqryLISTA_VENDEDORVDR_RSOCIAL_NOME: TStringField
+      DisplayLabel = 'Raz'#227'o Social / Nome'
+      FieldName = 'VDR_RSOCIAL_NOME'
+      Origin = 'VDR_RSOCIAL_NOME'
+      Size = 100
+    end
+    object fdqryLISTA_VENDEDORVDR_FANTASIA_APELIDO: TStringField
+      DisplayLabel = 'Nome Fantasia / Apelido'
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      Size = 100
+    end
+    object fdqryLISTA_VENDEDORVDR_CNPJ_CPF: TStringField
+      DisplayLabel = 'CNPJ / CPF'
+      FieldName = 'VDR_CNPJ_CPF'
+      Origin = 'VDR_CNPJ_CPF'
+      Size = 14
+    end
+    object fdqryLISTA_VENDEDORVDR_IE_RG: TStringField
+      DisplayLabel = 'Insc. Estadual / RG'
+      FieldName = 'VDR_IE_RG'
+      Origin = 'VDR_IE_RG'
+      Size = 18
+    end
+    object fdqryLISTA_VENDEDORVDR_ENDERECO: TStringField
+      FieldName = 'VDR_ENDERECO'
+      Origin = 'VDR_ENDERECO'
+      Size = 100
+    end
+    object fdqryLISTA_VENDEDORVDR_COMPLEMENTO: TStringField
+      FieldName = 'VDR_COMPLEMENTO'
+      Origin = 'VDR_COMPLEMENTO'
+    end
+    object fdqryLISTA_VENDEDORVDR_NUMERO: TStringField
+      FieldName = 'VDR_NUMERO'
+      Origin = 'VDR_NUMERO'
+      Size = 10
+    end
+    object fdqryLISTA_VENDEDORVDR_BAIRRO: TStringField
+      FieldName = 'VDR_BAIRRO'
+      Origin = 'VDR_BAIRRO'
+      Size = 50
+    end
+    object fdqryLISTA_VENDEDORVDR_CIDADE: TIntegerField
+      FieldName = 'VDR_CIDADE'
+      Origin = 'VDR_CIDADE'
+    end
+    object fdqryLISTA_VENDEDORVDR_CEP: TStringField
+      FieldName = 'VDR_CEP'
+      Origin = 'VDR_CEP'
+      Size = 10
+    end
+    object fdqryLISTA_VENDEDORVDR_TELEFONE: TStringField
+      FieldName = 'VDR_TELEFONE'
+      Origin = 'VDR_TELEFONE'
+    end
+    object fdqryLISTA_VENDEDORVDR_FAX: TStringField
+      FieldName = 'VDR_FAX'
+      Origin = 'VDR_FAX'
+    end
+    object fdqryLISTA_VENDEDORVDR_CELULAR: TStringField
+      FieldName = 'VDR_CELULAR'
+      Origin = 'VDR_CELULAR'
+    end
+    object fdqryLISTA_VENDEDORVDR_EMAIL: TStringField
+      FieldName = 'VDR_EMAIL'
+      Origin = 'VDR_EMAIL'
+      Size = 50
+    end
+    object fdqryLISTA_VENDEDORVDR_CONTATO: TStringField
+      FieldName = 'VDR_CONTATO'
+      Origin = 'VDR_CONTATO'
+      Size = 50
+    end
+    object fdqryLISTA_VENDEDORVDR_OBSERVACAO: TStringField
+      FieldName = 'VDR_OBSERVACAO'
+      Origin = 'VDR_OBSERVACAO'
+      Size = 100
+    end
+    object fdqryLISTA_VENDEDORVDR_DT_CADASTRO: TDateField
+      FieldName = 'VDR_DT_CADASTRO'
+      Origin = 'VDR_DT_CADASTRO'
+    end
+    object fdqryLISTA_VENDEDORVDR_DT_NASCIMENTO: TDateField
+      FieldName = 'VDR_DT_NASCIMENTO'
+      Origin = 'VDR_DT_NASCIMENTO'
+    end
+    object fdqryLISTA_VENDEDORVDR_STATUS: TStringField
+      DisplayLabel = 'Status'
+      FieldName = 'VDR_STATUS'
+      Origin = 'VDR_STATUS'
+      Size = 1
+    end
+    object fdqryLISTA_VENDEDORVDR_COMISSAO: TBCDField
+      DisplayLabel = 'Comiss'#227'o'
+      FieldName = 'VDR_COMISSAO'
+      Origin = 'VDR_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_VENDEDORVDR_OBJETIVO_VENDA: TBCDField
+      DisplayLabel = 'Objetivo de Venda'
+      FieldName = 'VDR_OBJETIVO_VENDA'
+      Origin = 'VDR_OBJETIVO_VENDA'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_VENDEDORVDR_PREMIO_OBJ_VENDA: TBCDField
+      DisplayLabel = 'Pr'#234'mio Objetivo de Venda'
+      FieldName = 'VDR_PREMIO_OBJ_VENDA'
+      Origin = 'VDR_PREMIO_OBJ_VENDA'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_VENDEDORVDR_ADIMPLENCIA: TBCDField
+      DisplayLabel = 'Adimpl'#234'ncia'
+      FieldName = 'VDR_ADIMPLENCIA'
+      Origin = 'VDR_ADIMPLENCIA'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_VENDEDORVDR_PREMIO_ADIMPLENCIA: TBCDField
+      DisplayLabel = 'Pr'#234'mio Adimpl'#234'ncia'
+      FieldName = 'VDR_PREMIO_ADIMPLENCIA'
+      Origin = 'VDR_PREMIO_ADIMPLENCIA'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+  end
+  object fdqryTB_VENDEDOR: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select '
+      '    tb_vendedor.vdr_empresa,'
+      '    tb_vendedor.vdr_id,'
+      '    tb_vendedor.vdr_supervisor,'
+      '    tb_vendedor.vdr_tipo_pessoa,'
+      '    tb_vendedor.vdr_rsocial_nome,'
+      '    tb_vendedor.vdr_fantasia_apelido,'
+      '    tb_vendedor.vdr_cnpj_cpf,'
+      '    tb_vendedor.vdr_ie_rg,'
+      '    tb_vendedor.vdr_endereco,'
+      '    tb_vendedor.vdr_complemento,'
+      '    tb_vendedor.vdr_numero,'
+      '    tb_vendedor.vdr_bairro,'
+      '    tb_vendedor.vdr_cidade,'
+      '    tb_vendedor.vdr_cep,'
+      '    tb_vendedor.vdr_telefone,'
+      '    tb_vendedor.vdr_fax,'
+      '    tb_vendedor.vdr_celular,'
+      '    tb_vendedor.vdr_email,'
+      '    tb_vendedor.vdr_contato,'
+      '    tb_vendedor.vdr_observacao,'
+      '    tb_vendedor.vdr_dt_cadastro,'
+      '    tb_vendedor.vdr_dt_nascimento,'
+      '    tb_vendedor.vdr_status,'
+      '    tb_vendedor.vdr_login,'
+      '    tb_vendedor.vdr_senha,'
+      '    tb_vendedor.vdr_comissao,'
+      '    tb_vendedor.vdr_objetivo_venda,'
+      '    tb_vendedor.vdr_premio_obj_venda,'
+      '    tb_vendedor.vdr_adimplencia,'
+      '    tb_vendedor.vdr_premio_adimplencia,'
+      '    tb_vendedor.vdr_fornecedor'
+      'from tb_vendedor'
+      'where '
+      '   ('
+      '      (tb_vendedor.vdr_id = :vdr_id)'
+      '   )')
+    Left = 282
+    Top = 64
+    ParamData = <
+      item
+        Name = 'VDR_ID'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object fdqryTB_VENDEDORVDR_EMPRESA: TIntegerField
+      FieldName = 'VDR_EMPRESA'
+      Origin = 'VDR_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_VENDEDORVDR_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'VDR_ID'
+      Origin = 'VDR_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_VENDEDORVDR_TIPO_PESSOA: TStringField
+      DisplayLabel = 'Tipo Pessoa'
+      FieldName = 'VDR_TIPO_PESSOA'
+      Origin = 'VDR_TIPO_PESSOA'
+      Size = 1
+    end
+    object fdqryTB_VENDEDORVDR_RSOCIAL_NOME: TStringField
+      DisplayLabel = 'Raz'#227'o Social / Nome'
+      FieldName = 'VDR_RSOCIAL_NOME'
+      Origin = 'VDR_RSOCIAL_NOME'
+      Size = 100
+    end
+    object fdqryTB_VENDEDORVDR_FANTASIA_APELIDO: TStringField
+      DisplayLabel = 'Nome Fantasia / Apelido'
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      Size = 100
+    end
+    object fdqryTB_VENDEDORVDR_CNPJ_CPF: TStringField
+      DisplayLabel = 'CNPJ / CPF'
+      FieldName = 'VDR_CNPJ_CPF'
+      Origin = 'VDR_CNPJ_CPF'
+      Size = 14
+    end
+    object fdqryTB_VENDEDORVDR_IE_RG: TStringField
+      DisplayLabel = 'IE / RG'
+      FieldName = 'VDR_IE_RG'
+      Origin = 'VDR_IE_RG'
+      Size = 18
+    end
+    object fdqryTB_VENDEDORVDR_ENDERECO: TStringField
+      DisplayLabel = 'Endere'#231'o'
+      FieldName = 'VDR_ENDERECO'
+      Origin = 'VDR_ENDERECO'
+      Size = 100
+    end
+    object fdqryTB_VENDEDORVDR_COMPLEMENTO: TStringField
+      DisplayLabel = 'Complemento'
+      FieldName = 'VDR_COMPLEMENTO'
+      Origin = 'VDR_COMPLEMENTO'
+    end
+    object fdqryTB_VENDEDORVDR_NUMERO: TStringField
+      DisplayLabel = 'N'#250'mero'
+      FieldName = 'VDR_NUMERO'
+      Origin = 'VDR_NUMERO'
+      Size = 10
+    end
+    object fdqryTB_VENDEDORVDR_BAIRRO: TStringField
+      DisplayLabel = 'Bairro'
+      FieldName = 'VDR_BAIRRO'
+      Origin = 'VDR_BAIRRO'
+      Size = 50
+    end
+    object fdqryTB_VENDEDORVDR_CIDADE: TIntegerField
+      DisplayLabel = 'Cidade'
+      FieldName = 'VDR_CIDADE'
+      Origin = 'VDR_CIDADE'
+    end
+    object fdqryTB_VENDEDORVDR_CEP: TStringField
+      DisplayLabel = 'CEP'
+      FieldName = 'VDR_CEP'
+      Origin = 'VDR_CEP'
+      Size = 10
+    end
+    object fdqryTB_VENDEDORVDR_TELEFONE: TStringField
+      DisplayLabel = 'Telefone'
+      FieldName = 'VDR_TELEFONE'
+      Origin = 'VDR_TELEFONE'
+    end
+    object fdqryTB_VENDEDORVDR_FAX: TStringField
+      DisplayLabel = 'Fax'
+      FieldName = 'VDR_FAX'
+      Origin = 'VDR_FAX'
+    end
+    object fdqryTB_VENDEDORVDR_CELULAR: TStringField
+      DisplayLabel = 'Celular'
+      FieldName = 'VDR_CELULAR'
+      Origin = 'VDR_CELULAR'
+    end
+    object fdqryTB_VENDEDORVDR_EMAIL: TStringField
+      DisplayLabel = 'E-Mail'
+      FieldName = 'VDR_EMAIL'
+      Origin = 'VDR_EMAIL'
+      Size = 50
+    end
+    object fdqryTB_VENDEDORVDR_CONTATO: TStringField
+      DisplayLabel = 'Contato'
+      FieldName = 'VDR_CONTATO'
+      Origin = 'VDR_CONTATO'
+      Size = 50
+    end
+    object fdqryTB_VENDEDORVDR_OBSERVACAO: TStringField
+      DisplayLabel = 'Observa'#231#227'o'
+      FieldName = 'VDR_OBSERVACAO'
+      Origin = 'VDR_OBSERVACAO'
+      Size = 100
+    end
+    object fdqryTB_VENDEDORVDR_DT_CADASTRO: TDateField
+      DisplayLabel = 'Data Cadastro'
+      FieldName = 'VDR_DT_CADASTRO'
+      Origin = 'VDR_DT_CADASTRO'
+    end
+    object fdqryTB_VENDEDORVDR_DT_NASCIMENTO: TDateField
+      DisplayLabel = 'Data Nascimento'
+      FieldName = 'VDR_DT_NASCIMENTO'
+      Origin = 'VDR_DT_NASCIMENTO'
+    end
+    object fdqryTB_VENDEDORVDR_STATUS: TStringField
+      DisplayLabel = 'Status'
+      FieldName = 'VDR_STATUS'
+      Origin = 'VDR_STATUS'
+      Size = 1
+    end
+    object fdqryTB_VENDEDORVDR_COMISSAO: TBCDField
+      DisplayLabel = 'Comiss'#227'o (%)'
+      FieldName = 'VDR_COMISSAO'
+      Origin = 'VDR_COMISSAO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_VENDEDORVDR_LOGIN: TStringField
+      DisplayLabel = 'Login'
+      FieldName = 'VDR_LOGIN'
+      Origin = 'VDR_LOGIN'
+      Size = 50
+    end
+    object fdqryTB_VENDEDORVDR_SENHA: TStringField
+      DisplayLabel = 'Senha'
+      FieldName = 'VDR_SENHA'
+      Origin = 'VDR_SENHA'
+    end
+    object fdqryTB_VENDEDORVDR_OBJETIVO_VENDA: TBCDField
+      DisplayLabel = 'Objetivo de Venda'
+      FieldName = 'VDR_OBJETIVO_VENDA'
+      Origin = 'VDR_OBJETIVO_VENDA'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_VENDEDORVDR_PREMIO_OBJ_VENDA: TBCDField
+      DisplayLabel = 'Pr'#234'mio Objetivo Venda'
+      FieldName = 'VDR_PREMIO_OBJ_VENDA'
+      Origin = 'VDR_PREMIO_OBJ_VENDA'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_VENDEDORVDR_ADIMPLENCIA: TBCDField
+      DisplayLabel = 'Adimpl'#234'ncia'
+      FieldName = 'VDR_ADIMPLENCIA'
+      Origin = 'VDR_ADIMPLENCIA'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_VENDEDORVDR_PREMIO_ADIMPLENCIA: TBCDField
+      DisplayLabel = 'Pr'#234'mio Adimpl'#234'ncia'
+      FieldName = 'VDR_PREMIO_ADIMPLENCIA'
+      Origin = 'VDR_PREMIO_ADIMPLENCIA'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_VENDEDORVDR_SUPERVISOR: TStringField
+      DisplayLabel = 'Supervisor'
+      FieldName = 'VDR_SUPERVISOR'
+      Origin = 'VDR_SUPERVISOR'
+      Size = 1
+    end
+    object fdqryTB_VENDEDORVDR_FORNECEDOR: TIntegerField
+      DisplayLabel = 'Fornecedor'
+      FieldName = 'VDR_FORNECEDOR'
+      Origin = 'VDR_FORNECEDOR'
+    end
+  end
+  object fdqryPESQUISA_VENDEDOR: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select '
+      '    tb_vendedor.vdr_id,'
+      '    tb_vendedor.vdr_rsocial_nome,'
+      
+        '    coalesce (tb_vendedor.vdr_fantasia_apelido, tb_vendedor.vdr_' +
+        'rsocial_nome) as vdr_fantasia_apelido, '
+      '    tb_vendedor.vdr_cnpj_cpf,'
+      '    tb_vendedor.vdr_ie_rg'
+      '    '
+      'from tb_vendedor'
+      'where '
+      '   ('
+      '      (tb_vendedor.vdr_status = '#39'A'#39' )      '
+      '   )'
+      'order by tb_vendedor.vdr_rsocial_nome')
+    Left = 104
+    Top = 270
+    object fdqryPESQUISA_VENDEDORVDR_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'VDR_ID'
+      Origin = 'VDR_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryPESQUISA_VENDEDORVDR_RSOCIAL_NOME: TStringField
+      DisplayLabel = 'Raz'#227'o Social / Nome'
+      DisplayWidth = 40
+      FieldName = 'VDR_RSOCIAL_NOME'
+      Origin = 'VDR_RSOCIAL_NOME'
+      Size = 100
+    end
+    object fdqryPESQUISA_VENDEDORVDR_FANTASIA_APELIDO: TStringField
+      DisplayLabel = 'Nome Fantasia / Apelido'
+      DisplayWidth = 40
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      Size = 100
+    end
+    object fdqryPESQUISA_VENDEDORVDR_CNPJ_CPF: TStringField
+      DisplayLabel = 'CNPJ / CPF'
+      FieldName = 'VDR_CNPJ_CPF'
+      Origin = 'VDR_CNPJ_CPF'
+      Size = 14
+    end
+    object fdqryPESQUISA_VENDEDORVDR_IE_RG: TStringField
+      DisplayLabel = 'Insc. Est. / RG'
+      DisplayWidth = 20
+      FieldName = 'VDR_IE_RG'
+      Origin = 'VDR_IE_RG'
+      Size = 18
+    end
+  end
+  object dsLISTA_VENDEDOR: TDataSource
+    AutoEdit = False
+    DataSet = fdqryLISTA_VENDEDOR
+    Left = 104
+    Top = 115
+  end
+  object dsTB_VENDEDOR: TDataSource
+    DataSet = fdqryTB_VENDEDOR
+    Left = 282
+    Top = 115
+  end
+  object dsPESQUISA_VENDEDOR: TDataSource
+    AutoEdit = False
+    DataSet = fdqryPESQUISA_VENDEDOR
+    Left = 104
+    Top = 321
+  end
+  object fdqryREL_COMISSAO_SINTETICO: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select'
+      '  tb_vendedor.vdr_id,'
+      '  tb_vendedor.vdr_fantasia_apelido,'
+      '  tb_vendedor.vdr_comissao,'
+      '  (select'
+      
+        '      coalesce(sum(tb_recebimento_item.rit_valor),0) as valor_to' +
+        'tal'
+      '    from tb_recebimento_item'
+      
+        '      left outer join tb_recebimento on (tb_recebimento_item.rit' +
+        '_recebimento = tb_recebimento.rec_id) and (tb_recebimento_item.r' +
+        'it_empresa = tb_recebimento.rec_empresa) '
+      
+        '      left outer join tb_pdv on (tb_recebimento.rec_empresa = tb' +
+        '_pdv.pdv_empresa) and (tb_recebimento.rec_id_origem = tb_pdv.pdv' +
+        '_id) and (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      '    where'
+      '      ('
+      '        (tb_recebimento_item.rit_empresa = :empresa)'
+      '        and'
+      
+        '        (cast(tb_recebimento_item.rit_dt_lancamento as date) bet' +
+        'ween :data_inicial and :data_final)'
+      '        and'
+      '         (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      '        and'
+      '          (tb_pdv.pdv_vendedor = tb_vendedor.vdr_id)'
+      '        and '
+      
+        '        ((tb_recebimento.rec_tipo = '#39'DP'#39') and (tb_recebimento_it' +
+        'em.rit_acao = '#39'RC'#39'))'
+      '        and'
+      
+        '         ((tb_recebimento_item.rit_especie_moeda <> '#39'CR'#39') and (t' +
+        'b_recebimento_item.rit_especie_moeda <> '#39'RS'#39'))'
+      '      )'
+      '    ) as valor_total,'
+      
+        '    cast(((select coalesce(sum(tb_recebimento_item.rit_valor), 0' +
+        ') from tb_recebimento_item'
+      
+        '      left outer join tb_recebimento on (tb_recebimento_item.rit' +
+        '_recebimento = tb_recebimento.rec_id) and (tb_recebimento_item.r' +
+        'it_empresa = tb_recebimento.rec_empresa) '
+      
+        '      left outer join tb_pdv on (tb_recebimento.rec_empresa = tb' +
+        '_pdv.pdv_empresa) and (tb_recebimento.rec_id_origem = tb_pdv.pdv' +
+        '_id) and (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      '    where'
+      '      ('
+      '        (tb_recebimento_item.rit_empresa = :empresa)'
+      '        and'
+      
+        '        (cast(tb_recebimento_item.rit_dt_lancamento as date) bet' +
+        'ween :data_inicial and :data_final)'
+      '        and'
+      '         (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      '        and'
+      '          (tb_pdv.pdv_vendedor = tb_vendedor.vdr_id)'
+      '        and '
+      
+        '        ((tb_recebimento.rec_tipo = '#39'DP'#39') and (tb_recebimento_it' +
+        'em.rit_acao = '#39'RC'#39'))'
+      '        and'
+      
+        '         ((tb_recebimento_item.rit_especie_moeda <> '#39'CR'#39') and (t' +
+        'b_recebimento_item.rit_especie_moeda <> '#39'RS'#39'))'
+      '      )'
+      '    )'
+      
+        '    ) * tb_vendedor.vdr_comissao / 100 as numeric(15, 2)) as VAL' +
+        'OR_COMISSAO'
+      '   from tb_vendedor'
+      ' '
+      '   where'
+      '     (tb_vendedor.vdr_comissao > 0)'
+      '     and'
+      '     ((select'
+      
+        '       coalesce(sum(tb_recebimento_item.rit_valor),0) as valor_t' +
+        'otal'
+      '     from tb_recebimento_item'
+      
+        '       left outer join tb_recebimento on (tb_recebimento_item.ri' +
+        't_recebimento = tb_recebimento.rec_id) and (tb_recebimento_item.' +
+        'rit_empresa = tb_recebimento.rec_empresa)'
+      
+        '       left outer join tb_pdv on (tb_recebimento.rec_empresa = t' +
+        'b_pdv.pdv_empresa) and (tb_recebimento.rec_id_origem = tb_pdv.pd' +
+        'v_id) and (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      '     where'
+      '       ('
+      '         (tb_recebimento_item.rit_empresa = :empresa)'
+      '         and'
+      
+        '         (cast(tb_recebimento_item.rit_dt_lancamento as date) be' +
+        'tween :data_inicial and :data_final)'
+      '         and'
+      '          (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      '         and'
+      '           (tb_pdv.pdv_vendedor = tb_vendedor.vdr_id)'
+      '         and'
+      
+        '         ((tb_recebimento.rec_tipo = '#39'DP'#39') and (tb_recebimento_i' +
+        'tem.rit_acao = '#39'RC'#39'))'
+      '         and'
+      
+        '         ((tb_recebimento_item.rit_especie_moeda <> '#39'CR'#39') and (t' +
+        'b_recebimento_item.rit_especie_moeda <> '#39'RS'#39'))'
+      '       )'
+      '     ) > 0)'
+      
+        '  Order by  VALOR_COMISSAO desc, tb_vendedor.vdr_fantasia_apelid' +
+        'o')
+    Left = 462
+    Top = 64
+    ParamData = <
+      item
+        Name = 'EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryREL_COMISSAO_SINTETICOVDR_ID: TIntegerField
+      FieldName = 'VDR_ID'
+      Origin = 'VDR_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryREL_COMISSAO_SINTETICOVDR_FANTASIA_APELIDO: TStringField
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      Size = 100
+    end
+    object fdqryREL_COMISSAO_SINTETICOVDR_COMISSAO: TBCDField
+      FieldName = 'VDR_COMISSAO'
+      Origin = 'VDR_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryREL_COMISSAO_SINTETICOVALOR_TOTAL: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_TOTAL'
+      Origin = 'VALOR_TOTAL'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryREL_COMISSAO_SINTETICOVALOR_COMISSAO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_COMISSAO'
+      Origin = 'VALOR_COMISSAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+  end
+  object frxdbdtstCOMISSAO_SINTETICO: TfrxDBDataset
+    UserName = 'frxDBDatasetComissaoSintetico'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'VDR_ID=VDR_ID'
+      'VDR_FANTASIA_APELIDO=VDR_FANTASIA_APELIDO'
+      'VDR_COMISSAO=VDR_COMISSAO'
+      'VALOR_TOTAL=VALOR_TOTAL'
+      'VALOR_COMISSAO=VALOR_COMISSAO')
+    DataSet = fdqryREL_COMISSAO_SINTETICO
+    BCDToCurrency = False
+    Left = 462
+    Top = 115
+  end
+  object frxrprtCOMISSAO_SINTETICO: TfrxReport
+    Version = '5.3.16'
+    DotMatrixReport = False
+    IniFile = '\Software\Fast Reports'
+    PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
+    PreviewOptions.Zoom = 1.000000000000000000
+    PrintOptions.Printer = 'Padr'#227'o'
+    PrintOptions.PrintOnSheet = 0
+    ReportOptions.CreateDate = 41976.595750300900000000
+    ReportOptions.LastChange = 42464.621601261570000000
+    ScriptLanguage = 'PascalScript'
+    ScriptText.Strings = (
+      ''
+      'procedure MasterData1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '   mmoLinha.Color := $00EBEBEB'
+      '  else'
+      '   mmoLinha.Color := clWhite;  '
+      'end;'
+      ''
+      'begin'
+      ''
+      'end.')
+    Left = 462
+    Top = 168
+    Datasets = <
+      item
+        DataSet = frxdbdtstCOMISSAO_SINTETICO
+        DataSetName = 'frxDBDatasetComissaoSintetico'
+      end>
+    Variables = <
+      item
+        Name = ' Variav'#233'is Externas'
+        Value = Null
+      end
+      item
+        Name = 'vNomeEmpresa'
+        Value = Null
+      end
+      item
+        Name = 'vTituloRelatorio'
+        Value = Null
+      end
+      item
+        Name = 'vDescFiltros'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa1'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa2'
+        Value = Null
+      end>
+    Style = <
+      item
+        Name = 'Title'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Group header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = 52479
+      end
+      item
+        Name = 'Data'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+      end
+      item
+        Name = 'Group footer'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+      end
+      item
+        Name = 'Header line'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Width = 2.000000000000000000
+      end>
+    object Data: TfrxDataPage
+      Height = 1000.000000000000000000
+      Width = 1000.000000000000000000
+    end
+    object RelatorioVendedorComissaoSintetico: TfrxReportPage
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 297.000000000000000000
+      PaperSize = 9
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      Frame.Typ = [ftBottom]
+      object PageHeader1: TfrxPageHeader
+        FillType = ftBrush
+        Height = 105.826840000000000000
+        Top = 18.897650000000000000
+        Width = 755.905999999999900000
+        object Memo2: TfrxMemoView
+          Top = 83.149660000000000000
+          Width = 755.906000000000000000
+          Height = 22.677180000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo6: TfrxMemoView
+          Left = 393.070663540000000000
+          Top = 31.236215590000000000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vEndEmpresa1]')
+          ParentFont = False
+        end
+        object Memo7: TfrxMemoView
+          Left = 393.070663540000000000
+          Top = 60.472436060000010000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vEndEmpresa2]')
+          ParentFont = False
+        end
+        object Memo8: TfrxMemoView
+          Width = 374.173470000000000000
+          Height = 30.236240000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -21
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vTituloRelatorio]')
+          ParentFont = False
+        end
+        object vDescFiltro: TfrxMemoView
+          Top = 34.236240000000000000
+          Width = 374.173470000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vDescFiltros]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo9: TfrxMemoView
+          Top = 64.252010000000000000
+          Width = 60.472480000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            'Emiss'#227'o: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo26: TfrxMemoView
+          Left = 151.960730000000000000
+          Top = 64.252053940000000000
+          Width = 37.795300000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            'Hora: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Date: TfrxMemoView
+          Left = 65.031540000000000000
+          Top = 64.252053940000000000
+          Width = 79.370130000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[Date]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Time: TfrxMemoView
+          Left = 194.315090000000000000
+          Top = 64.252010000000000000
+          Width = 64.252010000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[Time]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object vNomeEmpresa: TfrxMemoView
+          Left = 393.512060000000000000
+          Top = 4.338590000000000000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Memo.UTF8W = (
+            '[vNomeEmpresa]')
+        end
+        object Memo10: TfrxMemoView
+          Top = 84.929190000000010000
+          Width = 52.913388270000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'digo')
+          ParentFont = False
+        end
+        object Memo11: TfrxMemoView
+          Left = 56.692950000000000000
+          Top = 84.929190000000010000
+          Width = 309.921460000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Nome Vendedor')
+          ParentFont = False
+        end
+        object Memo12: TfrxMemoView
+          Left = 501.913730000000000000
+          Top = 83.149660000000000000
+          Width = 60.472440940000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '(%)')
+          ParentFont = False
+        end
+        object Memo13: TfrxMemoView
+          Left = 566.386210000000000000
+          Top = 83.149660000000000000
+          Width = 90.708661420000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Total')
+          ParentFont = False
+        end
+        object Memo14: TfrxMemoView
+          Left = 660.858690000000000000
+          Top = 83.149660000000000000
+          Width = 90.708661420000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Comiss'#227'o')
+          ParentFont = False
+        end
+      end
+      object MasterData1: TfrxMasterData
+        FillType = ftBrush
+        Height = 24.566943780000000000
+        Top = 185.196970000000000000
+        Width = 755.905999999999900000
+        OnBeforePrint = 'MasterData1OnBeforePrint'
+        DataSet = frxdbdtstCOMISSAO_SINTETICO
+        DataSetName = 'frxDBDatasetComissaoSintetico'
+        RowCount = 0
+        object mmoLinha: TfrxMemoView
+          Align = baClient
+          Width = 755.905999999999900000
+          Height = 24.566943780000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object frxDBDataset1PDV_VENDEDOR: TfrxMemoView
+          Left = 3.779530000000000000
+          Top = 3.889763780000010000
+          Width = 49.133858270000000000
+          Height = 18.897650000000000000
+          DataSetName = 'frxDBDatasetComissao'
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoSintetico."VDR_ID"]')
+        end
+        object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          Left = 56.692950000000000000
+          Top = 3.889763780000010000
+          Width = 421.205010000000000000
+          Height = 18.897650000000000000
+          DataSetName = 'frxDBDatasetComissao'
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoSintetico."VDR_FANTASIA_APELIDO"]')
+        end
+        object frxDBDataset1VDR_COMISSAO: TfrxMemoView
+          Left = 501.913730000000000000
+          Top = 3.889763780000010000
+          Width = 60.472480000000000000
+          Height = 18.897650000000000000
+          DataSetName = 'frxDBDatasetComissao'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoSintetico."VDR_COMISSAO"]')
+        end
+        object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          Left = 566.386210000000000000
+          Top = 3.889763780000010000
+          Width = 90.708720000000000000
+          Height = 18.897650000000000000
+          DataSetName = 'frxDBDatasetComissao'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoSintetico."VALOR_TOTAL"]')
+        end
+        object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          Left = 660.858690000000000000
+          Top = 3.889763780000010000
+          Width = 90.708661420000000000
+          Height = 18.897650000000000000
+          DataSetName = 'frxDBDatasetComissao'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoSintetico."VALOR_COMISSAO"]')
+        end
+      end
+      object PageFooter1: TfrxPageFooter
+        FillType = ftBrush
+        Height = 22.677180000000000000
+        Top = 328.819110000000000000
+        Width = 755.905999999999900000
+      end
+      object Footer1: TfrxFooter
+        FillType = ftBrush
+        Height = 34.015770000000000000
+        Top = 234.330860000000000000
+        Width = 755.905999999999900000
+        object Memo1: TfrxMemoView
+          Left = 562.606680000000000000
+          Top = 3.779529999999994000
+          Width = 94.488249999999990000
+          Height = 18.897650000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoSintetico."VALOR_TOTAL">,MasterData1)]')
+        end
+        object Memo15: TfrxMemoView
+          Left = 660.858690000000000000
+          Top = 3.779529999999994000
+          Width = 90.708661420000000000
+          Height = 18.897650000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoSintetico."VALOR_COMISSAO">,MasterData' +
+              '1)]')
+        end
+      end
+      object Memo4: TfrxMemoView
+        Top = 328.716760000000000000
+        Height = 18.897650000000000000
+        AutoWidth = True
+        Memo.UTF8W = (
+          '[Date] [Time]')
+      end
+      object Memo5: TfrxMemoView
+        Align = baRight
+        Left = 680.315400000000000000
+        Top = 328.716760000000000000
+        Width = 75.590599999999990000
+        Height = 18.897650000000000000
+        HAlign = haRight
+        Memo.UTF8W = (
+          'P'#225'gina [Page#]')
+      end
+    end
+  end
+  object fdqryREL_COMISSAO_ANALITICO: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select'
+      '  tb_recebimento_item.rit_dt_acao,'
+      '  tb_pdv.pdv_id,'
+      
+        '  coalesce(tb_cliente.cli_fantasia_apelido, tb_cliente.cli_rsoci' +
+        'al_nome) as cli_rsocial_nome,'
+      '  tb_pdv.pdv_vendedor,'
+      '  tb_vendedor.vdr_fantasia_apelido,'
+      '  sum(tb_recebimento_item.rit_valor) as valor_total,'
+      
+        '  sum(tb_recebimento_item.rit_valor * (tb_vendedor.vdr_comissao ' +
+        '/ 100)) as valor_comissao'
+      'from tb_recebimento_item'
+      
+        '  left outer join tb_recebimento on (tb_recebimento_item.rit_rec' +
+        'ebimento = tb_recebimento.rec_id) and (tb_recebimento_item.rit_e' +
+        'mpresa = tb_recebimento.rec_empresa) '
+      
+        '  left outer join tb_pdv on (tb_recebimento.rec_empresa = tb_pdv' +
+        '.pdv_empresa) and (tb_recebimento.rec_id_origem = tb_pdv.pdv_id)' +
+        ' and (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      
+        '  left outer join tb_vendedor on (tb_pdv.pdv_empresa = tb_vended' +
+        'or.vdr_empresa) and (tb_pdv.pdv_vendedor = tb_vendedor.vdr_id)'
+      
+        '  left outer join tb_cliente on (tb_recebimento.rec_empresa = tb' +
+        '_cliente.cli_empresa) and (tb_recebimento.rec_cliente = tb_clien' +
+        'te.cli_id)'
+      'where'
+      '  ('
+      '    (tb_recebimento_item.rit_empresa = :rit_empresa)'
+      '    and'
+      
+        '    (cast(tb_recebimento_item.rit_dt_lancamento as date) between' +
+        ' :data_inicial and :data_final)'
+      '    and'
+      '     (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      '    and '
+      
+        '    ((tb_recebimento.rec_tipo = '#39'DP'#39') and (tb_recebimento_item.r' +
+        'it_acao = '#39'RC'#39'))'
+      '    and'
+      
+        '    ((tb_recebimento_item.rit_especie_moeda <> '#39'CR'#39') and (tb_rec' +
+        'ebimento_item.rit_especie_moeda <> '#39'RS'#39'))'
+      '    and'
+      '    (tb_pdv.pdv_vendedor > 0)'
+      '  )'
+      '  group by'
+      '  tb_recebimento_item.rit_dt_acao,'
+      '  tb_pdv.pdv_id,'
+      '  cli_rsocial_nome,'
+      '  tb_pdv.pdv_vendedor,'
+      '  tb_vendedor.vdr_fantasia_apelido'
+      
+        '  Order by tb_vendedor.vdr_fantasia_apelido, tb_recebimento_item' +
+        '.rit_dt_acao, tb_pdv.pdv_id')
+    Left = 662
+    Top = 64
+    ParamData = <
+      item
+        Name = 'RIT_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryREL_COMISSAO_ANALITICORIT_DT_ACAO: TDateField
+      FieldName = 'RIT_DT_ACAO'
+      Origin = 'RIT_DT_ACAO'
+    end
+    object fdqryREL_COMISSAO_ANALITICOPDV_ID: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'PDV_ID'
+      Origin = 'PDV_ID'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryREL_COMISSAO_ANALITICOCLI_RSOCIAL_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryREL_COMISSAO_ANALITICOPDV_VENDEDOR: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'PDV_VENDEDOR'
+      Origin = 'PDV_VENDEDOR'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryREL_COMISSAO_ANALITICOVDR_FANTASIA_APELIDO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryREL_COMISSAO_ANALITICOVALOR_TOTAL: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_TOTAL'
+      Origin = 'VALOR_TOTAL'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryREL_COMISSAO_ANALITICOVALOR_COMISSAO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_COMISSAO'
+      Origin = 'VALOR_COMISSAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+    end
+  end
+  object frxdbdtstCOMISSAO_ANALITICO: TfrxDBDataset
+    UserName = 'frxDBDatasetComissaoAnalitico'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'RIT_DT_ACAO=RIT_DT_ACAO'
+      'PDV_ID=PDV_ID'
+      'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
+      'PDV_VENDEDOR=PDV_VENDEDOR'
+      'VDR_FANTASIA_APELIDO=VDR_FANTASIA_APELIDO'
+      'VALOR_TOTAL=VALOR_TOTAL'
+      'VALOR_COMISSAO=VALOR_COMISSAO')
+    DataSet = fdqryREL_COMISSAO_ANALITICO
+    BCDToCurrency = False
+    Left = 662
+    Top = 115
+  end
+  object frxrprtCOMISSAO_ANALITICO: TfrxReport
+    Version = '5.3.16'
+    DotMatrixReport = False
+    IniFile = '\Software\Fast Reports'
+    PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
+    PreviewOptions.Zoom = 1.000000000000000000
+    PrintOptions.Printer = 'Padr'#227'o'
+    PrintOptions.PrintOnSheet = 0
+    ReportOptions.CreateDate = 41976.595750300900000000
+    ReportOptions.LastChange = 42464.449797141200000000
+    ScriptLanguage = 'PascalScript'
+    ScriptText.Strings = (
+      ''
+      'procedure MasterData1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '   mmoLinha.Color := $00EBEBEB'
+      '  else'
+      '   mmoLinha.Color := clWhite;  '
+      'end;'
+      ''
+      'begin'
+      ''
+      'end.')
+    Left = 662
+    Top = 168
+    Datasets = <
+      item
+        DataSet = frxdbdtstCOMISSAO_ANALITICO
+        DataSetName = 'frxDBDatasetComissaoAnalitico'
+      end>
+    Variables = <
+      item
+        Name = ' Variav'#233'is Externas'
+        Value = Null
+      end
+      item
+        Name = 'vNomeEmpresa'
+        Value = Null
+      end
+      item
+        Name = 'vTituloRelatorio'
+        Value = Null
+      end
+      item
+        Name = 'vDescFiltros'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa1'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa2'
+        Value = Null
+      end>
+    Style = <
+      item
+        Name = 'Title'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Group header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = 52479
+      end
+      item
+        Name = 'Data'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+      end
+      item
+        Name = 'Group footer'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+      end
+      item
+        Name = 'Header line'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Width = 2.000000000000000000
+      end>
+    object Data: TfrxDataPage
+      Height = 1000.000000000000000000
+      Width = 1000.000000000000000000
+    end
+    object RelatorioVendedorComissaoAnalitico: TfrxReportPage
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 297.000000000000000000
+      PaperSize = 9
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      Frame.Typ = [ftBottom]
+      object PageHeader1: TfrxPageHeader
+        FillType = ftBrush
+        Height = 105.826840000000000000
+        Top = 18.897650000000000000
+        Width = 755.905999999999900000
+        object Memo2: TfrxMemoView
+          Top = 83.149660000000000000
+          Width = 755.906000000000000000
+          Height = 22.677180000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo6: TfrxMemoView
+          Left = 393.070663540000000000
+          Top = 31.236215590000000000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vEndEmpresa1]')
+          ParentFont = False
+        end
+        object Memo7: TfrxMemoView
+          Left = 393.070663540000000000
+          Top = 60.472436060000010000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vEndEmpresa2]')
+          ParentFont = False
+        end
+        object Memo8: TfrxMemoView
+          Width = 374.173470000000000000
+          Height = 30.236240000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -21
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vTituloRelatorio]')
+          ParentFont = False
+        end
+        object vDescFiltro: TfrxMemoView
+          Top = 34.236240000000000000
+          Width = 374.173470000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vDescFiltros]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo9: TfrxMemoView
+          Top = 64.252010000000000000
+          Width = 60.472480000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            'Emiss'#227'o: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo26: TfrxMemoView
+          Left = 151.960730000000000000
+          Top = 64.252053940000000000
+          Width = 37.795300000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            'Hora: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Date: TfrxMemoView
+          Left = 65.031540000000000000
+          Top = 64.252053940000000000
+          Width = 79.370130000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[Date]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Time: TfrxMemoView
+          Left = 194.315090000000000000
+          Top = 64.252010000000000000
+          Width = 64.252010000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[Time]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object vNomeEmpresa: TfrxMemoView
+          Left = 393.512060000000000000
+          Top = 4.338590000000000000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Memo.UTF8W = (
+            '[vNomeEmpresa]')
+        end
+        object Memo10: TfrxMemoView
+          Top = 87.929190000000010000
+          Width = 68.031508270000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'd. Venda')
+          ParentFont = False
+        end
+        object Memo11: TfrxMemoView
+          Left = 135.692950000000000000
+          Top = 87.929190000000010000
+          Width = 359.055350000000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Raz'#227'o Social')
+          ParentFont = False
+        end
+        object Memo13: TfrxMemoView
+          Left = 598.386210000000000000
+          Top = 86.149660000000000000
+          Width = 75.590541420000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Total')
+          ParentFont = False
+        end
+        object Memo14: TfrxMemoView
+          Left = 676.858690000000000000
+          Top = 86.149660000000000000
+          Width = 75.590541420000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Comiss'#227'o')
+          ParentFont = False
+        end
+        object Memo12: TfrxMemoView
+          Left = 68.692950000000000000
+          Top = 87.929190000000010000
+          Width = 64.252010000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Faturado')
+          ParentFont = False
+        end
+      end
+      object MasterData1: TfrxMasterData
+        FillType = ftBrush
+        Height = 24.566943780000000000
+        Top = 230.551330000000000000
+        Width = 755.905999999999900000
+        OnBeforePrint = 'MasterData1OnBeforePrint'
+        DataSet = frxdbdtstCOMISSAO_ANALITICO
+        DataSetName = 'frxDBDatasetComissaoAnalitico'
+        RowCount = 0
+        object mmoLinha: TfrxMemoView
+          Align = baClient
+          Width = 755.905999999999900000
+          Height = 24.566943780000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
+        end
+        object frxDBDataset1PDV_VENDEDOR: TfrxMemoView
+          Top = 3.889763780000010000
+          Width = 68.031496060000000000
+          Height = 15.118120000000000000
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoAnalitico."PDV_ID"]')
+          ParentFont = False
+        end
+        object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          Left = 135.692950000000000000
+          Top = 3.889763780000010000
+          Width = 359.055169370000000000
+          Height = 15.118120000000000000
+          DataField = 'CLI_RSOCIAL_NOME'
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoAnalitico."CLI_RSOCIAL_NOME"]')
+          ParentFont = False
+        end
+        object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          Left = 598.386210000000000000
+          Top = 3.889763780000010000
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          DataField = 'VALOR_TOTAL'
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoAnalitico."VALOR_TOTAL"]')
+          ParentFont = False
+        end
+        object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          Left = 676.858690000000000000
+          Top = 3.889763780000010000
+          Width = 75.590541420000000000
+          Height = 15.118120000000000000
+          DataField = 'VALOR_COMISSAO'
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoAnalitico."VALOR_COMISSAO"]')
+          ParentFont = False
+        end
+        object frxDBDatasetComissaoAnaliticoPDV_DT_FATURAMENTO: TfrxMemoView
+          Left = 68.692950000000000000
+          Top = 3.889763780000010000
+          Width = 64.252010000000000000
+          Height = 15.118120000000000000
+          DataField = 'RIT_DT_ACAO'
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoAnalitico."RIT_DT_ACAO"]')
+          ParentFont = False
+        end
+      end
+      object PageFooter1: TfrxPageFooter
+        FillType = ftBrush
+        Height = 42.574830000000000000
+        Top = 408.189240000000000000
+        Width = 755.905999999999900000
+        object Memo3: TfrxMemoView
+          Align = baWidth
+          Top = 18.897650000000000000
+          Width = 755.905999999999900000
+          Frame.Typ = [ftTop]
+          Frame.Width = 2.000000000000000000
+        end
+        object Memo4: TfrxMemoView
+          Top = 19.897650000000000000
+          Height = 22.677180000000000000
+          AutoWidth = True
+          Memo.UTF8W = (
+            '[Date] [Time]')
+        end
+        object Memo5: TfrxMemoView
+          Align = baRight
+          Left = 680.315400000000000000
+          Top = 19.897650000000000000
+          Width = 75.590600000000000000
+          Height = 18.897650000000000000
+          HAlign = haRight
+          Memo.UTF8W = (
+            'P'#225'gina [Page#]')
+        end
+      end
+      object GroupHeader2: TfrxGroupHeader
+        FillType = ftBrush
+        Height = 22.677180000000000000
+        Top = 185.196970000000000000
+        Width = 755.905999999999900000
+        Condition = 'frxDBDatasetComissaoAnalitico."VDR_FANTASIA_APELIDO"'
+        object Memo16: TfrxMemoView
+          Left = 3.779530000000000000
+          Top = 4.779529999999994000
+          Width = 90.708720000000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Nome Vendedor:')
+          ParentFont = False
+        end
+        object frxDBDatasetComissaoAnaliticoVDR_FANTASIA_APELIDO: TfrxMemoView
+          Left = 96.677180000000000000
+          Top = 3.779529999999994000
+          Width = 177.637910000000000000
+          Height = 15.118110240000000000
+          DataField = 'VDR_FANTASIA_APELIDO'
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoAnalitico."VDR_FANTASIA_APELIDO"]')
+          ParentFont = False
+        end
+      end
+      object GroupFooter1: TfrxGroupFooter
+        FillType = ftBrush
+        Height = 22.677180000000000000
+        Top = 279.685220000000000000
+        Width = 755.905999999999900000
+        object Memo19: TfrxMemoView
+          Align = baClient
+          Width = 755.905999999999900000
+          Height = 22.677180000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo1: TfrxMemoView
+          Left = 597.165740000000000000
+          Top = 2.000000000000000000
+          Width = 75.590551180000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoAnalitico."VALOR_TOTAL">,MasterData1)]')
+          ParentFont = False
+        end
+        object Memo15: TfrxMemoView
+          Left = 675.638161420000000000
+          Top = 2.000000000000000000
+          Width = 75.590551180000000000
+          Height = 15.118120000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoAnalitico."VALOR_COMISSAO">,MasterData' +
+              '1)]')
+          ParentFont = False
+        end
+        object Memo21: TfrxMemoView
+          Left = 499.559370000000000000
+          Top = 2.000000000000000000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total Vendedor:')
+          ParentFont = False
+        end
+      end
+      object ReportSummary1: TfrxReportSummary
+        FillType = ftBrush
+        Height = 22.677180000000000000
+        Top = 362.834880000000000000
+        Width = 755.905999999999900000
+        object Memo17: TfrxMemoView
+          Left = 597.165740000000000000
+          Top = 3.779530000000022000
+          Width = 75.590551180000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoAnalitico."VALOR_TOTAL">,MasterData1)]')
+          ParentFont = False
+        end
+        object Memo18: TfrxMemoView
+          Left = 675.638161420000000000
+          Top = 3.779530000000022000
+          Width = 75.590551180000000000
+          Height = 15.118120000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoAnalitico."VALOR_COMISSAO">,MasterData' +
+              '1)]')
+          ParentFont = False
+        end
+        object Memo22: TfrxMemoView
+          Left = 499.653543307087000000
+          Top = 3.779530000000022000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total Geral:')
+          ParentFont = False
+        end
+      end
+    end
+  end
+  object fdqryREL_COMISSAO_DETALHADO: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select'
+      '  tb_recebimento_item.rit_dt_acao,'
+      '  tb_recebimento.rec_id,'
+      '  tb_recebimento.rec_documento,'
+      '  tb_cliente.cli_rsocial_nome,'
+      '  tb_pdv.pdv_vendedor,'
+      '  tb_vendedor.vdr_fantasia_apelido,'
+      '  Sum(tb_recebimento_item.rit_valor) as valor_total,'
+      
+        '  Sum(tb_recebimento_item.rit_valor * (tb_vendedor.vdr_comissao ' +
+        '/ 100)) as valor_comissao,'
+      
+        '  case tb_recebimento_item.rit_especie_moeda when '#39'DN'#39' then '#39'DIN' +
+        'HEIRO'#39
+      
+        '                                             when '#39'CH'#39' then '#39'CHE' +
+        'QUE'#39
+      
+        '                                             when '#39'CC'#39' then '#39'CAR' +
+        'TAO'#39
+      
+        '                                             when '#39'BL'#39' then '#39'BOL' +
+        'ETO'#39
+      '  end as tipo_pagamento'
+      'from tb_recebimento_item'
+      
+        '  left outer join tb_recebimento on (tb_recebimento_item.rit_rec' +
+        'ebimento = tb_recebimento.rec_id) and (tb_recebimento_item.rit_e' +
+        'mpresa = tb_recebimento.rec_empresa) '
+      
+        '  left outer join tb_pdv on (tb_recebimento.rec_empresa = tb_pdv' +
+        '.pdv_empresa) and (tb_recebimento.rec_id_origem = tb_pdv.pdv_id)' +
+        ' and (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      
+        '  left outer join tb_vendedor on (tb_pdv.pdv_empresa = tb_vended' +
+        'or.vdr_empresa) and (tb_pdv.pdv_vendedor = tb_vendedor.vdr_id)'
+      
+        '  left outer join tb_cliente on (tb_recebimento.rec_empresa = tb' +
+        '_cliente.cli_empresa) and (tb_recebimento.rec_cliente = tb_clien' +
+        'te.cli_id)'
+      'where'
+      '  ('
+      '    (tb_recebimento_item.rit_empresa = :rit_empresa)'
+      '    and'
+      
+        '    (cast(tb_recebimento_item.rit_dt_lancamento as date) between' +
+        ' :data_inicial and :data_final)'
+      '    and'
+      '     (tb_recebimento.rec_origem = '#39'PDV'#39')'
+      '    and '
+      
+        '    ((tb_recebimento.rec_tipo = '#39'DP'#39') and (tb_recebimento_item.r' +
+        'it_acao = '#39'RC'#39'))'
+      '    and'
+      
+        '    ((tb_recebimento_item.rit_especie_moeda <> '#39'CR'#39') and (tb_rec' +
+        'ebimento_item.rit_especie_moeda <> '#39'RS'#39'))'
+      '    and'
+      '    (tb_pdv.pdv_vendedor > 0)'
+      '  )'
+      '  group by'
+      '  tb_recebimento_item.rit_dt_acao,'
+      '  tb_recebimento.rec_id,'
+      '  tb_recebimento.rec_documento,'
+      '  tb_cliente.cli_rsocial_nome,'
+      '  tb_pdv.pdv_vendedor,'
+      '  tb_vendedor.vdr_fantasia_apelido,'
+      '  tb_recebimento_item.rit_especie_moeda'
+      
+        '  Order by tb_vendedor.vdr_fantasia_apelido, tb_recebimento_item' +
+        '.rit_dt_acao, tb_recebimento.rec_id')
+    Left = 846
+    Top = 64
+    ParamData = <
+      item
+        Name = 'RIT_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryREL_COMISSAO_DETALHADORIT_DT_ACAO: TDateField
+      FieldName = 'RIT_DT_ACAO'
+      Origin = 'RIT_DT_ACAO'
+    end
+    object fdqryREL_COMISSAO_DETALHADOCLI_RSOCIAL_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryREL_COMISSAO_DETALHADOPDV_VENDEDOR: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'PDV_VENDEDOR'
+      Origin = 'PDV_VENDEDOR'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryREL_COMISSAO_DETALHADOVDR_FANTASIA_APELIDO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryREL_COMISSAO_DETALHADOVALOR_TOTAL: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_TOTAL'
+      Origin = 'VALOR_TOTAL'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryREL_COMISSAO_DETALHADOVALOR_COMISSAO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_COMISSAO'
+      Origin = 'VALOR_COMISSAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+    end
+    object fdqryREL_COMISSAO_DETALHADOTIPO_PAGAMENTO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'TIPO_PAGAMENTO'
+      Origin = 'TIPO_PAGAMENTO'
+      ProviderFlags = []
+      ReadOnly = True
+      FixedChar = True
+      Size = 8
+    end
+    object fdqryREL_COMISSAO_DETALHADOREC_ID: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'REC_ID'
+      Origin = 'REC_ID'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryREL_COMISSAO_DETALHADOREC_DOCUMENTO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'REC_DOCUMENTO'
+      Origin = 'REC_DOCUMENTO'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+  end
+  object frxdbdtstCOMISSAO_DETALHADO: TfrxDBDataset
+    UserName = 'frxDBDatasetComissaoDetalhado'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'RIT_DT_ACAO=RIT_DT_ACAO'
+      'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
+      'PDV_VENDEDOR=PDV_VENDEDOR'
+      'VDR_FANTASIA_APELIDO=VDR_FANTASIA_APELIDO'
+      'VALOR_TOTAL=VALOR_TOTAL'
+      'VALOR_COMISSAO=VALOR_COMISSAO'
+      'TIPO_PAGAMENTO=TIPO_PAGAMENTO'
+      'REC_ID=REC_ID'
+      'REC_DOCUMENTO=REC_DOCUMENTO')
+    DataSet = fdqryREL_COMISSAO_DETALHADO
+    BCDToCurrency = False
+    Left = 846
+    Top = 115
+  end
+  object frxrprtCOMISSAO_DETALHADO: TfrxReport
+    Version = '5.3.16'
+    DotMatrixReport = False
+    IniFile = '\Software\Fast Reports'
+    PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
+    PreviewOptions.Zoom = 1.000000000000000000
+    PrintOptions.Printer = 'Padr'#227'o'
+    PrintOptions.PrintOnSheet = 0
+    ReportOptions.CreateDate = 41976.595750300900000000
+    ReportOptions.LastChange = 42445.683923414400000000
+    ScriptLanguage = 'PascalScript'
+    ScriptText.Strings = (
+      ''
+      'procedure MasterData1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '   mmoLinha.Color := $00EBEBEB'
+      '  else'
+      '   mmoLinha.Color := clWhite;'
+      'end;'
+      ''
+      'begin'
+      ''
+      'end.')
+    Left = 846
+    Top = 168
+    Datasets = <
+      item
+        DataSet = frxdbdtstCOMISSAO_DETALHADO
+        DataSetName = 'frxDBDatasetComissaoDetalhado'
+      end>
+    Variables = <
+      item
+        Name = ' Variav'#233'is Externas'
+        Value = Null
+      end
+      item
+        Name = 'vNomeEmpresa'
+        Value = Null
+      end
+      item
+        Name = 'vTituloRelatorio'
+        Value = Null
+      end
+      item
+        Name = 'vDescFiltros'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa1'
+        Value = Null
+      end
+      item
+        Name = 'vEndEmpresa2'
+        Value = Null
+      end>
+    Style = <
+      item
+        Name = 'Title'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Group header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = 52479
+      end
+      item
+        Name = 'Data'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+      end
+      item
+        Name = 'Group footer'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+      end
+      item
+        Name = 'Header line'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Width = 2.000000000000000000
+      end>
+    object Data: TfrxDataPage
+      Height = 1000.000000000000000000
+      Width = 1000.000000000000000000
+    end
+    object RelatorioVendedorComissaoDetalhado: TfrxReportPage
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 297.000000000000000000
+      PaperSize = 9
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      Frame.Typ = [ftBottom]
+      object PageHeader1: TfrxPageHeader
+        FillType = ftBrush
+        Height = 102.047310000000000000
+        Top = 18.897650000000000000
+        Width = 755.905999999999900000
+        object Memo2: TfrxMemoView
+          Top = 83.149660000000000000
+          Width = 755.906000000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo6: TfrxMemoView
+          Left = 393.070663540000000000
+          Top = 31.236215590000000000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vEndEmpresa1]')
+          ParentFont = False
+        end
+        object Memo7: TfrxMemoView
+          Left = 393.070663540000000000
+          Top = 60.472436060000010000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vEndEmpresa2]')
+          ParentFont = False
+        end
+        object Memo8: TfrxMemoView
+          Width = 374.173470000000000000
+          Height = 30.236240000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -21
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vTituloRelatorio]')
+          ParentFont = False
+        end
+        object vDescFiltro: TfrxMemoView
+          Top = 34.236240000000000000
+          Width = 374.173470000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vDescFiltros]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo9: TfrxMemoView
+          Top = 64.252010000000000000
+          Width = 60.472480000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            'Emiss'#227'o: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo26: TfrxMemoView
+          Left = 151.960730000000000000
+          Top = 64.252053940000000000
+          Width = 37.795300000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            'Hora: ')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Date: TfrxMemoView
+          Left = 65.031540000000000000
+          Top = 64.252053940000000000
+          Width = 79.370130000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[Date]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Time: TfrxMemoView
+          Left = 194.315090000000000000
+          Top = 64.252010000000000000
+          Width = 64.252010000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[Time]')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object vNomeEmpresa: TfrxMemoView
+          Left = 393.512060000000000000
+          Top = 4.338590000000000000
+          Width = 359.055350000000000000
+          Height = 18.897650000000000000
+          Memo.UTF8W = (
+            '[vNomeEmpresa]')
+        end
+        object Memo10: TfrxMemoView
+          Top = 84.929190000000010000
+          Width = 68.031508270000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Documento')
+          ParentFont = False
+        end
+        object Memo11: TfrxMemoView
+          Left = 135.692950000000000000
+          Top = 84.929190000000010000
+          Width = 359.055350000000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Raz'#227'o Social')
+          ParentFont = False
+        end
+        object Memo13: TfrxMemoView
+          Left = 598.386210000000000000
+          Top = 84.929190000000010000
+          Width = 75.590541420000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Total')
+          ParentFont = False
+        end
+        object Memo14: TfrxMemoView
+          Left = 676.858690000000000000
+          Top = 84.929190000000010000
+          Width = 75.590541420000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Comiss'#227'o')
+          ParentFont = False
+        end
+        object Memo12: TfrxMemoView
+          Left = 68.692950000000000000
+          Top = 84.929190000000010000
+          Width = 64.252010000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Faturado')
+          ParentFont = False
+        end
+        object Memo20: TfrxMemoView
+          Left = 496.897960000000000000
+          Top = 84.929190000000010000
+          Width = 98.267780000000000000
+          Height = 15.118120000000000000
+          DataSet = frxdbdtstCOMISSAO_DETALHADO
+          DataSetName = 'frxDBDatasetComissaoDetalhado'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Forma Pgto')
+          ParentFont = False
+        end
+      end
+      object MasterData1: TfrxMasterData
+        FillType = ftBrush
+        Height = 24.566943780000000000
+        Top = 226.771800000000000000
+        Width = 755.905999999999900000
+        OnBeforePrint = 'MasterData1OnBeforePrint'
+        DataSet = frxdbdtstCOMISSAO_DETALHADO
+        DataSetName = 'frxDBDatasetComissaoDetalhado'
+        RowCount = 0
+        object mmoLinha: TfrxMemoView
+          Align = baClient
+          Width = 755.905999999999900000
+          Height = 24.566943780000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          ParentFont = False
+        end
+        object frxDBDataset1PDV_VENDEDOR: TfrxMemoView
+          Top = 3.889763780000010000
+          Width = 68.031496060000000000
+          Height = 15.118120000000000000
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoDetalhado."REC_DOCUMENTO"]')
+          ParentFont = False
+        end
+        object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          Left = 135.692950000000000000
+          Top = 3.889763780000010000
+          Width = 356.055169370000000000
+          Height = 15.118120000000000000
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoDetalhado."CLI_RSOCIAL_NOME"]')
+          ParentFont = False
+        end
+        object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          Left = 598.386210000000000000
+          Top = 3.889763780000010000
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoDetalhado."VALOR_TOTAL"]')
+          ParentFont = False
+        end
+        object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          Left = 676.858690000000000000
+          Top = 3.889763780000010000
+          Width = 75.590541420000000000
+          Height = 15.118120000000000000
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoDetalhado."VALOR_COMISSAO"]')
+          ParentFont = False
+        end
+        object frxDBDatasetComissaoAnaliticoPDV_DT_FATURAMENTO: TfrxMemoView
+          Left = 68.692950000000000000
+          Top = 3.889763780000010000
+          Width = 64.252010000000000000
+          Height = 15.118120000000000000
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoDetalhado."RIT_DT_ACAO"]')
+          ParentFont = False
+        end
+        object frxDBDatasetComissaoAnaliticoTIPO_PAGAMENTO: TfrxMemoView
+          Left = 496.897960000000000000
+          Top = 3.889763780000010000
+          Width = 98.267780000000000000
+          Height = 15.118120000000000000
+          DataSet = frxdbdtstCOMISSAO_DETALHADO
+          DataSetName = 'frxDBDatasetComissaoDetalhado'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoDetalhado."TIPO_PAGAMENTO"]')
+          ParentFont = False
+        end
+      end
+      object PageFooter1: TfrxPageFooter
+        FillType = ftBrush
+        Height = 18.897637800000000000
+        Top = 400.630180000000000000
+        Width = 755.905999999999900000
+        object Memo4: TfrxMemoView
+          Left = 1.000000000000000000
+          Top = 0.897649999999998700
+          Width = 430.866420000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[Date] [Time]')
+          ParentFont = False
+        end
+        object Memo5: TfrxMemoView
+          Align = baRight
+          Left = 680.315400000000000000
+          Top = 0.897649999999998700
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'P'#225'gina [Page#]')
+          ParentFont = False
+        end
+      end
+      object GroupHeader2: TfrxGroupHeader
+        FillType = ftBrush
+        Height = 22.677180000000000000
+        Top = 181.417440000000000000
+        Width = 755.905999999999900000
+        Condition = 'frxDBDatasetComissaoDetalhado."VDR_FANTASIA_APELIDO"'
+        object Memo16: TfrxMemoView
+          Left = 3.779530000000000000
+          Top = 4.779529999999994000
+          Width = 90.708720000000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Nome Vendedor:')
+          ParentFont = False
+        end
+        object frxDBDatasetComissaoAnaliticoVDR_FANTASIA_APELIDO: TfrxMemoView
+          Left = 96.677180000000000000
+          Top = 4.779529999999994000
+          Width = 177.637910000000000000
+          Height = 15.118110240000000000
+          DataSet = frxdbdtstCOMISSAO_ANALITICO
+          DataSetName = 'frxDBDatasetComissaoAnalitico'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoDetalhado."VDR_FANTASIA_APELIDO"]')
+          ParentFont = False
+        end
+      end
+      object GroupFooter1: TfrxGroupFooter
+        FillType = ftBrush
+        Height = 18.897650000000000000
+        Top = 275.905690000000000000
+        Width = 755.905999999999900000
+        object Memo19: TfrxMemoView
+          Align = baClient
+          Width = 755.905999999999900000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo1: TfrxMemoView
+          Left = 597.165740000000000000
+          Top = 2.000000000000000000
+          Width = 75.590551180000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoDetalhado."VALOR_TOTAL">,MasterData1)]')
+          ParentFont = False
+        end
+        object Memo15: TfrxMemoView
+          Left = 675.638161420000000000
+          Top = 2.000000000000000000
+          Width = 75.590551180000000000
+          Height = 15.118120000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoDetalhado."VALOR_COMISSAO">,MasterData' +
+              '1)]')
+          ParentFont = False
+        end
+        object Memo21: TfrxMemoView
+          Left = 499.559370000000000000
+          Top = 2.000000000000000000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total Vendedor:')
+          ParentFont = False
+        end
+      end
+      object ReportSummary1: TfrxReportSummary
+        FillType = ftBrush
+        Height = 22.677180000000000000
+        Top = 355.275820000000000000
+        Width = 755.905999999999900000
+        object Memo17: TfrxMemoView
+          Left = 597.165740000000000000
+          Top = 3.779530000000022000
+          Width = 75.590551180000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoDetalhado."VALOR_TOTAL">,MasterData1)]')
+          ParentFont = False
+        end
+        object Memo18: TfrxMemoView
+          Left = 675.638161420000000000
+          Top = 3.779530000000022000
+          Width = 75.590551180000000000
+          Height = 15.118120000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoDetalhado."VALOR_COMISSAO">,MasterData' +
+              '1)]')
+          ParentFont = False
+        end
+        object Memo22: TfrxMemoView
+          Left = 499.653543307087000000
+          Top = 3.779530000000022000
+          Width = 94.488250000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total Geral:')
+          ParentFont = False
+        end
+      end
+    end
+  end
+  object fdqryREL_COMISSAO_NAYNA: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select '
+      '    sum(tb_pedido_venda.pev_valor_total) as pev_valor_total,'
+      '    (select'
+      '        sum(tb_pedido_venda.pev_valor_total) as pev_valor_troca'
+      '    from tb_pedido_venda'
+      
+        '       left outer join tb_natureza_operacao on (tb_pedido_venda.' +
+        'pev_empresa = tb_natureza_operacao.nop_empresa) and (tb_pedido_v' +
+        'enda.pev_natureza_operacao = tb_natureza_operacao.nop_id)'
+      '    where'
+      '      ('
+      '        (tb_pedido_venda.pev_empresa = :pev_empresa)'
+      '      and'
+      '        (tb_pedido_venda.pev_vendedor = :pev_vendedor)'
+      '      and'
+      
+        '        ((tb_natureza_operacao.nop_cfop = '#39'5949'#39') or (tb_naturez' +
+        'a_operacao.nop_cfop = '#39'6949'#39'))'
+      '      and'
+      
+        '        (tb_pedido_venda.pev_dt_faturamento between :DataInicial' +
+        ' and :DataFinal)'
+      '       )),'
+      '    (select'
+      
+        '        sum(tb_pedido_venda.pev_valor_total) as pev_valor_bonifi' +
+        'cacao'
+      '      from tb_pedido_venda'
+      
+        '       left outer join tb_natureza_operacao on (tb_pedido_venda.' +
+        'pev_empresa = tb_natureza_operacao.nop_empresa) and (tb_pedido_v' +
+        'enda.pev_natureza_operacao = tb_natureza_operacao.nop_id)'
+      '    where'
+      '      ('
+      '        (tb_pedido_venda.pev_empresa = :pev_empresa)'
+      '      and'
+      '        (tb_pedido_venda.pev_vendedor = :pev_vendedor)'
+      '      and'
+      
+        '        ((tb_natureza_operacao.nop_cfop = '#39'5910'#39') or (tb_naturez' +
+        'a_operacao.nop_cfop = '#39'6910'#39'))'
+      '      and'
+      
+        '        (tb_pedido_venda.pev_dt_faturamento between :DataInicial' +
+        ' and :DataFinal)'
+      '       )),'
+      '    (select'
+      
+        '        Sum(tb_devolucao.dev_total_devolucao) as pev_valor_devol' +
+        'ucao'
+      '    from tb_pedido_venda'
+      
+        '       left outer join tb_devolucao on (tb_pedido_venda.pev_empr' +
+        'esa = tb_devolucao.dev_empresa) and (tb_pedido_venda.pev_id = tb' +
+        '_devolucao.dev_pedido) and (tb_pedido_venda.pev_vendedor = tb_de' +
+        'volucao.dev_vendedor)'
+      '    where'
+      '      ('
+      '        (tb_pedido_venda.pev_empresa = :pev_empresa)'
+      '      and'
+      '        (tb_pedido_venda.pev_vendedor = :pev_vendedor)'
+      '      and'
+      
+        '        (tb_pedido_venda.pev_dt_faturamento between :DataInicial' +
+        ' and :DataFinal)'
+      '       ))'
+      'from tb_pedido_venda'
+      
+        '   left outer join tb_natureza_operacao on (tb_pedido_venda.pev_' +
+        'empresa = tb_natureza_operacao.nop_empresa) and (tb_pedido_venda' +
+        '.pev_natureza_operacao = tb_natureza_operacao.nop_id)'
+      
+        '   left outer join tb_vendedor on (tb_pedido_venda.pev_empresa =' +
+        ' tb_vendedor.vdr_empresa) and (tb_pedido_venda.pev_vendedor = tb' +
+        '_vendedor.vdr_id)'
+      'where'
+      '   ('
+      '      (tb_pedido_venda.pev_empresa = :pev_empresa)'
+      '   and '
+      '      (tb_pedido_venda.pev_vendedor = :pev_vendedor)'
+      '   and'
+      '      (tb_natureza_operacao.nop_gera_financeiro = '#39'S'#39')'
+      '   and'
+      
+        '      (tb_pedido_venda.pev_dt_faturamento between :DataInicial a' +
+        'nd :DataFinal)'
+      '   )')
+    Left = 846
+    Top = 321
+    ParamData = <
+      item
+        Name = 'PEV_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'PEV_VENDEDOR'
+        DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAINICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATAFINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryREL_COMISSAO_NAYNAPEV_VALOR_TOTAL: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PEV_VALOR_TOTAL'
+      Origin = 'PEV_VALOR_TOTAL'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryREL_COMISSAO_NAYNAPEV_VALOR_TROCA: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PEV_VALOR_TROCA'
+      Origin = 'PEV_VALOR_TROCA'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryREL_COMISSAO_NAYNAPEV_VALOR_BONIFICACAO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PEV_VALOR_BONIFICACAO'
+      Origin = 'PEV_VALOR_BONIFICACAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryREL_COMISSAO_NAYNAPEV_VALOR_DEVOLUCAO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PEV_VALOR_DEVOLUCAO'
+      Origin = 'PEV_VALOR_DEVOLUCAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+  end
+  object fdqryREL_VENDEDOR_NAYNA: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select '
+      '    tb_vendedor.vdr_empresa,'
+      '    tb_vendedor.vdr_id,'
+      '    tb_vendedor.vdr_tipo_pessoa,'
+      '    tb_vendedor.vdr_rsocial_nome,'
+      '    tb_vendedor.vdr_fantasia_apelido,'
+      '    tb_vendedor.vdr_cnpj_cpf,'
+      '    tb_vendedor.vdr_ie_rg,'
+      '    tb_vendedor.vdr_endereco,'
+      '    tb_vendedor.vdr_complemento,'
+      '    tb_vendedor.vdr_numero,'
+      '    tb_vendedor.vdr_bairro,'
+      '    tb_vendedor.vdr_cidade,'
+      '    tb_vendedor.vdr_cep,'
+      '    tb_vendedor.vdr_telefone,'
+      '    tb_vendedor.vdr_fax,'
+      '    tb_vendedor.vdr_celular,'
+      '    tb_vendedor.vdr_email,'
+      '    tb_vendedor.vdr_contato,'
+      '    tb_vendedor.vdr_observacao,'
+      '    tb_vendedor.vdr_dt_cadastro,'
+      '    tb_vendedor.vdr_dt_nascimento,'
+      '    tb_vendedor.vdr_status,'
+      '    tb_vendedor.vdr_comissao,'
+      '    tb_empresa.emp_fantasia'
+      'from tb_vendedor'
+      
+        '   left outer join tb_empresa on (tb_vendedor.vdr_empresa = tb_e' +
+        'mpresa.emp_id)    '
+      'where'
+      '    ('
+      '      (tb_vendedor.vdr_status = '#39'A'#39' )'
+      '    and'
+      '      (tb_vendedor.vdr_empresa = :vdr_empresa)'
+      '    and'
+      '      (tb_vendedor.vdr_id = :vdr_id)'
+      '    and'
+      '      ((select'
+      '          sum(tb_pedido_venda.pev_valor_total)'
+      '      from tb_pedido_venda'
+      '          where'
+      '        ('
+      
+        '          (tb_pedido_venda.pev_empresa = tb_vendedor.vdr_empresa' +
+        ')'
+      '        and'
+      '          (tb_pedido_venda.pev_vendedor = tb_vendedor.vdr_id)'
+      '        and'
+      
+        '          (tb_pedido_venda.pev_dt_faturamento between :DataInici' +
+        'al and :DataFinal)'
+      '         )) > 0)'
+      '      or'
+      '      ((select'
+      '        Sum(tb_devolucao.dev_total_devolucao)'
+      '      from tb_pedido_venda'
+      
+        '         left outer join tb_devolucao on (tb_pedido_venda.pev_em' +
+        'presa = tb_devolucao.dev_empresa) and (tb_pedido_venda.pev_id = ' +
+        'tb_devolucao.dev_pedido) and (tb_pedido_venda.pev_vendedor = tb_' +
+        'devolucao.dev_vendedor)'
+      '      where'
+      '        ('
+      
+        '          (tb_pedido_venda.pev_empresa = tb_vendedor.vdr_empresa' +
+        ')'
+      '        and'
+      '          (tb_pedido_venda.pev_vendedor = tb_vendedor.vdr_id)'
+      '        and'
+      
+        '          (tb_pedido_venda.pev_dt_faturamento between :DataInici' +
+        'al and :DataFinal)'
+      '        )) > 0)'
+      '   )'
+      
+        'order by tb_vendedor.vdr_fantasia_apelido, tb_vendedor.vdr_empre' +
+        'sa')
+    Left = 846
+    Top = 270
+    ParamData = <
+      item
+        Name = 'VDR_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'VDR_ID'
+        DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAINICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATAFINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryREL_VENDEDOR_NAYNAVDR_EMPRESA: TIntegerField
+      FieldName = 'VDR_EMPRESA'
+      Origin = 'VDR_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_ID: TIntegerField
+      FieldName = 'VDR_ID'
+      Origin = 'VDR_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_TIPO_PESSOA: TStringField
+      FieldName = 'VDR_TIPO_PESSOA'
+      Origin = 'VDR_TIPO_PESSOA'
+      Size = 1
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_RSOCIAL_NOME: TStringField
+      FieldName = 'VDR_RSOCIAL_NOME'
+      Origin = 'VDR_RSOCIAL_NOME'
+      Size = 100
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_FANTASIA_APELIDO: TStringField
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      Size = 100
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_CNPJ_CPF: TStringField
+      FieldName = 'VDR_CNPJ_CPF'
+      Origin = 'VDR_CNPJ_CPF'
+      Size = 14
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_IE_RG: TStringField
+      FieldName = 'VDR_IE_RG'
+      Origin = 'VDR_IE_RG'
+      Size = 18
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_ENDERECO: TStringField
+      FieldName = 'VDR_ENDERECO'
+      Origin = 'VDR_ENDERECO'
+      Size = 100
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_COMPLEMENTO: TStringField
+      FieldName = 'VDR_COMPLEMENTO'
+      Origin = 'VDR_COMPLEMENTO'
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_NUMERO: TStringField
+      FieldName = 'VDR_NUMERO'
+      Origin = 'VDR_NUMERO'
+      Size = 10
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_BAIRRO: TStringField
+      FieldName = 'VDR_BAIRRO'
+      Origin = 'VDR_BAIRRO'
+      Size = 50
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_CIDADE: TIntegerField
+      FieldName = 'VDR_CIDADE'
+      Origin = 'VDR_CIDADE'
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_CEP: TStringField
+      FieldName = 'VDR_CEP'
+      Origin = 'VDR_CEP'
+      Size = 10
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_TELEFONE: TStringField
+      FieldName = 'VDR_TELEFONE'
+      Origin = 'VDR_TELEFONE'
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_FAX: TStringField
+      FieldName = 'VDR_FAX'
+      Origin = 'VDR_FAX'
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_CELULAR: TStringField
+      FieldName = 'VDR_CELULAR'
+      Origin = 'VDR_CELULAR'
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_EMAIL: TStringField
+      FieldName = 'VDR_EMAIL'
+      Origin = 'VDR_EMAIL'
+      Size = 50
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_CONTATO: TStringField
+      FieldName = 'VDR_CONTATO'
+      Origin = 'VDR_CONTATO'
+      Size = 50
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_OBSERVACAO: TStringField
+      FieldName = 'VDR_OBSERVACAO'
+      Origin = 'VDR_OBSERVACAO'
+      Size = 100
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_DT_CADASTRO: TDateField
+      FieldName = 'VDR_DT_CADASTRO'
+      Origin = 'VDR_DT_CADASTRO'
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_DT_NASCIMENTO: TDateField
+      FieldName = 'VDR_DT_NASCIMENTO'
+      Origin = 'VDR_DT_NASCIMENTO'
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_STATUS: TStringField
+      FieldName = 'VDR_STATUS'
+      Origin = 'VDR_STATUS'
+      Size = 1
+    end
+    object fdqryREL_VENDEDOR_NAYNAVDR_COMISSAO: TBCDField
+      FieldName = 'VDR_COMISSAO'
+      Origin = 'VDR_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryREL_VENDEDOR_NAYNAEMP_FANTASIA: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'EMP_FANTASIA'
+      Origin = 'EMP_FANTASIA'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 80
+    end
+  end
+  object fdqryREL_EMPRESA_NAYNA: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select '
+      '    Count(tb_vendedor.vdr_empresa) as vrd_Qtde_Empresa'
+      'from tb_vendedor'
+      'where '
+      '   ('
+      '     (tb_vendedor.vdr_id = :vdr_id)'
+      '   )')
+    Left = 846
+    Top = 218
+    ParamData = <
+      item
+        Name = 'VDR_ID'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object fdqryREL_EMPRESA_NAYNAVRD_QTDE_EMPRESA: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'VRD_QTDE_EMPRESA'
+      Origin = 'VRD_QTDE_EMPRESA'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+  end
+  object fdqryRelComissaoSintetico: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select'
+      '    tb_pedido_venda.pev_vendedor, '
+      '    tb_vendedor.vdr_fantasia_apelido,'
+      '    tb_vendedor.vdr_comissao,'
+      
+        '    sum(coalesce(tb_pedido_venda.pev_valor_total,0)) as valor_pe' +
+        'dido,'
+      
+        '    sum(coalesce(tb_pedido_venda.pev_valor_comissao,0)) as valor' +
+        '_comissao,'
+      '    count(distinct(tb_pedido_venda.pev_cliente)) as nr_clientes,'
+      '    count(distinct(tb_pedido_venda.pev_id)) as nr_pedidos,'
+      '    (select '
+      
+        '       coalesce(sum(coalesce(tb_devolucao.dev_valor_comissao,0))' +
+        ',0) as valor_dev'
+      '     from tb_devolucao'
+      
+        '       left outer join tb_pedido_venda pedido on (tb_devolucao.d' +
+        'ev_empresa = pedido.pev_empresa) and (tb_devolucao.dev_pedido = ' +
+        'pedido.pev_id)'
+      
+        '       left outer join tb_natureza_operacao on (pedido.pev_empre' +
+        'sa = tb_natureza_operacao.nop_empresa) and (pedido.pev_natureza_' +
+        'operacao = tb_natureza_operacao.nop_id)'
+      '     where '
+      '      ('
+      '        (tb_devolucao.dev_empresa = :pev_empresa)'
+      '       and '
+      '        (tb_devolucao.dev_status <> '#39'C'#39')'
+      '       and '
+      '        (tb_devolucao.dev_origem = '#39'P'#39')     '
+      '       and '
+      
+        '        (tb_devolucao.dev_vendedor = tb_pedido_venda.pev_vendedo' +
+        'r)'
+      '       and '
+      
+        '        (tb_devolucao.dev_dt_emissao between :data_inicial and :' +
+        'data_final)'
+      '       and '
+      '        (tb_natureza_operacao.nop_gera_financeiro = '#39'S'#39')'
+      '      )'
+      '     ) as valor_dev'
+      'from tb_pedido_venda'
+      
+        '  left outer join tb_vendedor on (tb_pedido_venda.pev_vendedor =' +
+        ' tb_vendedor.vdr_id)'
+      
+        '  left outer join tb_natureza_operacao on (tb_pedido_venda.pev_n' +
+        'atureza_operacao = tb_natureza_operacao.nop_id)'
+      'where '
+      '   ('
+      '     (tb_pedido_venda.pev_empresa = :pev_empresa)'
+      '    and'
+      '     (tb_pedido_venda.pev_status = '#39'F'#39')'
+      '   and'
+      '      (tb_natureza_operacao.nop_gera_financeiro = '#39'S'#39')'
+      '    and'
+      
+        '     (tb_pedido_venda.pev_dt_faturamento between :data_inicial a' +
+        'nd :data_final)'
+      '   )'
+      
+        'group by tb_pedido_venda.pev_vendedor, tb_vendedor.vdr_fantasia_' +
+        'apelido, tb_vendedor.vdr_comissao'
+      'order by valor_comissao desc')
+    Left = 262
+    Top = 294
+    ParamData = <
+      item
+        Name = 'PEV_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryRelComissaoSinteticoPEV_VENDEDOR: TIntegerField
+      FieldName = 'PEV_VENDEDOR'
+      Origin = 'PEV_VENDEDOR'
+    end
+    object fdqryRelComissaoSinteticoVDR_FANTASIA_APELIDO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryRelComissaoSinteticoVDR_COMISSAO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VDR_COMISSAO'
+      Origin = 'VDR_COMISSAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSinteticoVALOR_PEDIDO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_PEDIDO'
+      Origin = 'VALOR_PEDIDO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSinteticoVALOR_COMISSAO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_COMISSAO'
+      Origin = 'VALOR_COMISSAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSinteticoNR_CLIENTES: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'NR_CLIENTES'
+      Origin = 'NR_CLIENTES'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryRelComissaoSinteticoNR_PEDIDOS: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'NR_PEDIDOS'
+      Origin = 'NR_PEDIDOS'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryRelComissaoSinteticoVALOR_DEV: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_DEV'
+      Origin = 'VALOR_DEV'
+      ProviderFlags = []
+      ReadOnly = True
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+  end
+  object fdqryRelComissaoAnalitico: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select'
+      '    tb_pedido_venda.pev_id,'
+      '    tb_pedido_venda.pev_dt_faturamento,'
+      '    tb_pedido_venda.pev_cliente,'
+      '    tb_cliente.cli_rsocial_nome,'
+      '    tb_pedido_venda.pev_valor_total,'
+      '    tb_pedido_venda.pev_comissao,'
+      '    tb_pedido_venda.pev_valor_comissao'
+      'from tb_pedido_venda'
+      
+        '  left outer join tb_natureza_operacao on (tb_pedido_venda.pev_n' +
+        'atureza_operacao = tb_natureza_operacao.nop_id)'
+      
+        '  left outer join tb_cliente on (tb_pedido_venda.pev_cliente = t' +
+        'b_cliente.cli_id)'
+      'where '
+      '   ('
+      '     (tb_pedido_venda.pev_empresa = :pev_empresa)'
+      '    and'
+      '     (tb_pedido_venda.pev_status = '#39'F'#39')'
+      '   and'
+      '      (tb_natureza_operacao.nop_gera_financeiro = '#39'S'#39')'
+      '   and'
+      
+        '     (tb_pedido_venda.pev_dt_faturamento between :data_inicial a' +
+        'nd :data_final)'
+      '   and'
+      '     (tb_pedido_venda.pev_vendedor = :pev_vendedor)'
+      '   )'
+      
+        'order by tb_pedido_venda.pev_dt_faturamento, tb_pedido_venda.pev' +
+        '_id'
+      '  '
+      '')
+    Left = 406
+    Top = 295
+    ParamData = <
+      item
+        Name = 'PEV_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'PEV_VENDEDOR'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object fdqryRelComissaoAnaliticoPEV_ID: TIntegerField
+      FieldName = 'PEV_ID'
+      Origin = 'PEV_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryRelComissaoAnaliticoPEV_CLIENTE: TIntegerField
+      FieldName = 'PEV_CLIENTE'
+      Origin = 'PEV_CLIENTE'
+    end
+    object fdqryRelComissaoAnaliticoCLI_RSOCIAL_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryRelComissaoAnaliticoPEV_VALOR_TOTAL: TBCDField
+      FieldName = 'PEV_VALOR_TOTAL'
+      Origin = 'PEV_VALOR_TOTAL'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoAnaliticoPEV_VALOR_COMISSAO: TBCDField
+      FieldName = 'PEV_VALOR_COMISSAO'
+      Origin = 'PEV_VALOR_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoAnaliticoPEV_DT_FATURAMENTO: TDateField
+      FieldName = 'PEV_DT_FATURAMENTO'
+      Origin = 'PEV_DT_FATURAMENTO'
+      DisplayFormat = 'dd/mm/yy'
+    end
+    object fdqryRelComissaoAnaliticoPEV_COMISSAO: TBCDField
+      FieldName = 'PEV_COMISSAO'
+      Origin = 'PEV_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+  end
+  object frxrprtGRAFICO_VENDEDOR: TfrxReport
+    Version = '5.3.16'
+    DotMatrixReport = False
+    IniFile = '\Software\Fast Reports'
+    PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
+    PreviewOptions.Zoom = 0.970000000000000000
+    PrintOptions.Printer = 'Default'
+    PrintOptions.PrintOnSheet = 0
+    ReportOptions.CreateDate = 42073.451113553200000000
+    ReportOptions.LastChange = 42076.434426169000000000
+    ScriptLanguage = 'PascalScript'
+    ScriptText.Strings = (
+      'begin'
+      ''
+      'end.')
+    Left = 462
+    Top = 218
+    Datasets = <
+      item
+        DataSet = frxdbdtstCOMISSAO_SINTETICO
+        DataSetName = 'frxDBDatasetComissaoSintetico'
+      end>
+    Variables = <>
+    Style = <>
+    object Data: TfrxDataPage
+      Height = 1000.000000000000000000
+      Width = 1000.000000000000000000
+    end
+    object Page1: TfrxReportPage
+      Orientation = poLandscape
+      PaperWidth = 297.000000000000000000
+      PaperHeight = 210.000000000000000000
+      PaperSize = 9
+      LeftMargin = 10.000000000000000000
+      RightMargin = 10.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      object Memo1: TfrxMemoView
+        Align = baWidth
+        Width = 1046.929810000000000000
+        Height = 60.472480000000000000
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlue
+        Font.Height = -32
+        Font.Name = 'Arial'
+        Font.Style = []
+        HAlign = haCenter
+        Memo.UTF8W = (
+          '[vTituloRelatorio]')
+        ParentFont = False
+        VAlign = vaCenter
+      end
+    end
+  end
+  object fdmComissaoRec: TFDMemTable
+    FieldDefs = <>
+    IndexDefs = <
+      item
+        Name = 'OrdenarPorRepresentante'
+        Fields = 'cr_nome_vendedor;cr_vlr_comissao'
+        Options = [ixCaseInsensitive]
+      end
+      item
+        Name = 'OrdenarPorComissao'
+        Fields = 'cr_vlr_comissao;cr_nome_vendedor'
+        Options = [ixDescending, ixCaseInsensitive]
+      end
+      item
+        Name = 'OrdenarPorDevolvido'
+        Fields = 'cr_vlr_devolvido;cr_nome_vendedor'
+        Options = [ixDescending, ixCaseInsensitive]
+      end
+      item
+        Name = 'OrdenarPorJuros'
+        Fields = 'cr_vlr_juros;cr_nome_vendedor'
+        Options = [ixDescending, ixCaseInsensitive]
+      end
+      item
+        Name = 'OrdenarPorMulta'
+        Fields = 'cr_vlr_multa;cr_nome_vendedor'
+        Options = [ixDescending, ixCaseInsensitive]
+      end
+      item
+        Name = 'OrdenarPorTotal'
+        Fields = 'cr_vlr_recebido;cr_nome_vendedor'
+        Options = [ixDescending, ixCaseInsensitive]
+      end>
+    FetchOptions.AssignedValues = [evMode]
+    FetchOptions.Mode = fmAll
+    ResourceOptions.AssignedValues = [rvSilentMode]
+    ResourceOptions.SilentMode = True
+    UpdateOptions.AssignedValues = [uvCheckRequired, uvAutoCommitUpdates]
+    UpdateOptions.CheckRequired = False
+    UpdateOptions.AutoCommitUpdates = True
+    StoreDefs = True
+    Left = 101
+    Top = 371
+    object fdqryComissaoRecCR_VENDEDOR: TIntegerField
+      FieldName = 'CR_VENDEDOR'
+    end
+    object fdqryComissaoRecCR_NOME_VENDEDOR: TStringField
+      FieldName = 'CR_NOME_VENDEDOR'
+      Size = 255
+    end
+    object fdqryComissaoRecCR_COMISSAO: TCurrencyField
+      FieldName = 'CR_COMISSAO'
+    end
+    object fdqryComissaoRecCR_VLR_RECEBIDO: TCurrencyField
+      FieldName = 'CR_VLR_RECEBIDO'
+    end
+    object fdqryComissaoRecCR_VLR_COMISSAO: TCurrencyField
+      FieldName = 'CR_VLR_COMISSAO'
+    end
+    object fdqryComissaoRecCR_VLR_DEVOLVIDO: TCurrencyField
+      FieldName = 'CR_VLR_DEVOLVIDO'
+    end
+    object fdqryComissaoRecCR_VLR_COMISSAO_DEVOLVIDO: TCurrencyField
+      FieldName = 'CR_VLR_COMISSAO_DEVOLVIDO'
+    end
+    object fdqryComissaoRecCR_VLR_JUROS: TCurrencyField
+      FieldName = 'CR_VLR_JUROS'
+    end
+    object fdqryComissaoRecCR_VLR_COMISSAO_JUROS: TCurrencyField
+      FieldName = 'CR_VLR_COMISSAO_JUROS'
+    end
+    object fdqryComissaoRecCR_VLR_MULTA: TCurrencyField
+      FieldName = 'CR_VLR_MULTA'
+    end
+    object fdqryComissaoRecCR_VLR_COMISSAO_MULTA: TCurrencyField
+      FieldName = 'CR_VLR_COMISSAO_MULTA'
+    end
+  end
+  object frxdbdtstCOMISSAO_REC: TfrxDBDataset
+    UserName = 'frxDBDatasetComissaoRec'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'CR_VENDEDOR=CR_VENDEDOR'
+      'CR_NOME_VENDEDOR=CR_NOME_VENDEDOR'
+      'CR_COMISSAO=CR_COMISSAO'
+      'CR_VLR_RECEBIDO=CR_VLR_RECEBIDO'
+      'CR_VLR_COMISSAO=CR_VLR_COMISSAO'
+      'CR_VLR_DEVOLVIDO=CR_VLR_DEVOLVIDO'
+      'CR_VLR_COMISSAO_DEVOLVIDO=CR_VLR_COMISSAO_DEVOLVIDO'
+      'CR_VLR_JUROS=CR_VLR_JUROS'
+      'CR_VLR_COMISSAO_JUROS=CR_VLR_COMISSAO_JUROS'
+      'CR_VLR_MULTA=CR_VLR_MULTA'
+      'CR_VLR_COMISSAO_MULTA=CR_VLR_COMISSAO_MULTA')
+    DataSet = fdmComissaoRec
+    BCDToCurrency = False
+    Left = 101
+    Top = 421
+  end
+  object frxComissaoRec: TfrxReport
+    Version = '5.3.16'
+    DotMatrixReport = False
+    IniFile = '\Software\Fast Reports'
+    PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
+    PreviewOptions.Zoom = 1.000000000000000000
+    PrintOptions.Printer = 'Padr'#227'o'
+    PrintOptions.PrintOnSheet = 0
+    ReportOptions.CreateDate = 41976.595750300900000000
+    ReportOptions.LastChange = 42703.677409201390000000
+    ScriptLanguage = 'PascalScript'
+    ScriptText.Strings = (
+      ''
+      'procedure SinteticoOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if <vTipo> <> '#39'A'#39' then'
+      '  begin              '
+      '    if Frac(<Line> / 2) = 0.5 then'
+      '      mmoLinha.Color := $00EBEBEB'
+      '    else'
+      '      mmoLinha.Color := clWhite;'
+      '  end;'
+      ''
+      '  if <vTipo> = '#39'A'#39' then'
+      '  begin'
+      
+        '    mmNomeVendedor.Font.Style := fsBold;                        ' +
+        '                             '
+      '    mmNomeVendedor.Text       := '#39'Representante: '#39' +'
+      
+        '                                 IntToStr(<frxDBDatasetComissaoR' +
+        'ec."CR_VENDEDOR">) + '#39' - '#39' +'
+      
+        '                                          <frxDBDatasetComissaoR' +
+        'ec."CR_NOME_VENDEDOR">;                                 '
+      '  end;            '
+      'end;'
+      ''
+      'procedure RecRecebimentosOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '   mmoLinhaRec.Color := $00EBEBEB'
+      '  else'
+      '   mmoLinhaRec.Color := clWhite;  '
+      'end;'
+      ''
+      'procedure RecDevolvidosOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '   mmoLinhaDev.Color := $00EBEBEB'
+      '  else'
+      '   mmoLinhaDev.Color := clWhite;  '
+      'end;'
+      ''
+      'procedure RecJurosOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '   mmoLinhaJur.Color := $00EBEBEB'
+      '  else'
+      '   mmoLinhaJur.Color := clWhite;  '
+      'end;'
+      ''
+      'procedure RecMultasOnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '   mmoLinhaMul.Color := $00EBEBEB'
+      '  else'
+      '   mmoLinhaMul.Color := clWhite;  '
+      'end;'
+      ''
+      'procedure PageHeader1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      
+        '  //Limpos os filtros pois por algum motivo fica acumolado na me' +
+        'moria do fasst                                                  ' +
+        '                                                                ' +
+        '                                                            '
+      '  if <vTipo> = '#39'S'#39' then'
+      '  begin'
+      
+        '    RecRecebimentos.Filter := '#39'<frxDBDatasetComissaoRecLista."RE' +
+        'C_VENDEDOR"> < 0'#39';                     '
+      
+        '    RecDevolvidos.Filter   := '#39'<frxDBDatasetComissaoRecDev."REC_' +
+        'VENDEDOR"> < 0'#39';      '
+      
+        '    RecJuros.Filter        := '#39'<frxDBDatasetComissaoRecJuros."RE' +
+        'C_VENDEDOR"> < 0'#39';      '
+      
+        '    RecMultas.Filter       := '#39'<frxDBDatasetComissaoRecMulta."RE' +
+        'C_VENDEDOR"> < 0'#39';      '
+      '  end;'
+      ' '
+      '  if <vTipo> = '#39'A'#39' then'
+      '  begin'
+      '    PageHeader1.Height     := 60;'
+      '    ReportSummary1.Visible := False;        '
+      '    Sintetico.StartNewPage := True;'
+      '    mmTitCabecalho.Visible := False;          '
+      
+        '    mmTitVendedor.Visible  := False;                            ' +
+        '                 '
+      
+        '    mmTitPorcento.Visible  := False;                            ' +
+        '          '
+      '    mmTitTotal.Visible     := False;  '
+      '    mmTitDevolvido.Visible := False;  '
+      '    mmTitJuros.Visible     := False;  '
+      '    mmTitMulta.Visible     := False;  '
+      '    mmTitComissao.Visible  := False;  '
+      '    mmPorcento.Visible     := False;'
+      '    mmTotal.Visible        := False;  '
+      '    mmDevolvido.Visible    := False;  '
+      '    mmJuros.Visible        := False;  '
+      '    mmMulta.Visible        := False;  '
+      '    mmComissao.Visible     := False;'
+      '  end;'
+      'end;'
+      ''
+      'begin'
+      ''
+      'end.')
+    Left = 101
+    Top = 471
+    Datasets = <
+      item
+        DataSet = frxdbdtstCOMISSAO_REC
+        DataSetName = 'frxDBDatasetComissaoRec'
+      end
+      item
+        DataSet = frxdbdtstComissaoRecDev
+        DataSetName = 'frxDBDatasetComissaoRecDev'
+      end
+      item
+        DataSet = frxdbdtstComissaoRecJuros
+        DataSetName = 'frxDBDatasetComissaoRecJuros'
+      end
+      item
+        DataSet = frxdbdtstComissaoRecLista
+        DataSetName = 'frxDBDatasetComissaoRecLista'
+      end
+      item
+        DataSet = frxdbdtstComissaoRecMulta
+        DataSetName = 'frxDBDatasetComissaoRecMulta'
+      end>
+    Variables = <
+      item
+        Name = ' Variav'#233'is Externas'
+        Value = Null
+      end
+      item
+        Name = 'vNomeEmpresa'
+        Value = Null
+      end
+      item
+        Name = 'vDescFiltros'
+        Value = Null
+      end
+      item
+        Name = 'vTipo'
+        Value = Null
+      end>
+    Style = <
+      item
+        Name = 'Title'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Group header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Fill.BackColor = 52479
+      end
+      item
+        Name = 'Data'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+      end
+      item
+        Name = 'Group footer'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+      end
+      item
+        Name = 'Header line'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Width = 2.000000000000000000
+      end>
+    object Data: TfrxDataPage
+      Height = 1000.000000000000000000
+      Width = 1000.000000000000000000
+    end
+    object RelComissaoPorRecebimento: TfrxReportPage
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 297.000000000000000000
+      PaperSize = 9
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      PrintIfEmpty = False
+      object PageFooter1: TfrxPageFooter
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 907.087200000000000000
+        Width = 755.906000000000000000
+        object Memo28: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          ParentFont = False
+        end
+        object Memo4: TfrxMemoView
+          Top = 1.889763779999950000
+          Width = 446.179344760000000000
+          Height = 17.007874015748000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[Date] [Time]')
+          ParentFont = False
+        end
+        object Memo5: TfrxMemoView
+          Align = baRight
+          Left = 680.315400000000000000
+          Top = 1.889763779999950000
+          Width = 75.590600000000000000
+          Height = 17.007874015748000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'P'#225'gina [Page#]')
+          ParentFont = False
+        end
+      end
+      object PageHeader1: TfrxPageHeader
+        FillType = ftBrush
+        Height = 79.370081180000000000
+        Top = 18.897650000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'PageHeader1OnBeforePrint'
+        object mmTitCabecalho: TfrxMemoView
+          Align = baBottom
+          Top = 58.582677160000000000
+          Width = 755.906000000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo8: TfrxMemoView
+          Top = 1.889763780000000000
+          Width = 374.173470000000000000
+          Height = 26.456710000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -21
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            'Relat'#243'rio Comiss'#227'o por Recebimento')
+          ParentFont = False
+        end
+        object vDescFiltro: TfrxMemoView
+          Top = 28.724409450000000000
+          Width = 374.173470000000000000
+          Height = 26.456710000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Memo.UTF8W = (
+            '[vDescFiltros]')
+          ParentFont = False
+        end
+        object vNomeEmpresa: TfrxMemoView
+          Left = 393.512060000000000000
+          Top = 1.889763780000000000
+          Width = 359.055350000000000000
+          Height = 52.913420000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[vNomeEmpresa]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmTitVendedor: TfrxMemoView
+          Align = baBottom
+          Top = 58.582679605196800000
+          Width = 281.574793390000000000
+          Height = 20.787401574803200000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Nome Representante')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmTitPorcento: TfrxMemoView
+          Align = baBottom
+          Left = 299.485158570000000000
+          Top = 58.582679610000000000
+          Width = 54.803149610000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'M'#233'dia(%)')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmTitJuros: TfrxMemoView
+          Align = baBottom
+          Left = 531.386210000000000000
+          Top = 58.582679605196800000
+          Width = 73.700787400000000000
+          Height = 20.787401574803200000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Juros')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmTitComissao: TfrxMemoView
+          Align = baBottom
+          Left = 681.866564020000000000
+          Top = 58.582679605196800000
+          Width = 73.700787400000000000
+          Height = 20.787401574803200000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Comiss'#227'o')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmTitTotal: TfrxMemoView
+          Align = baBottom
+          Left = 356.095238100000000000
+          Top = 58.582679605196800000
+          Width = 98.462692160000000000
+          Height = 20.787401574803200000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Total')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmTitDevolvido: TfrxMemoView
+          Align = baBottom
+          Left = 456.190476190000000000
+          Top = 58.582679605196800000
+          Width = 73.700787400000000000
+          Height = 20.787401574803200000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Devolvido')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmTitMulta: TfrxMemoView
+          Align = baBottom
+          Left = 606.761904760000000000
+          Top = 58.582679605196800000
+          Width = 73.700787400000000000
+          Height = 20.787401574803200000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Multa')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+      object Sintetico: TfrxMasterData
+        FillType = ftBrush
+        Height = 22.677165350000000000
+        Top = 158.740260000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'SinteticoOnBeforePrint'
+        DataSet = frxdbdtstCOMISSAO_REC
+        DataSetName = 'frxDBDatasetComissaoRec'
+        PrintIfDetailEmpty = True
+        RowCount = 0
+        object mmoLinha: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 22.677165350000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object mmNomeVendedor: TfrxMemoView
+          Top = 1.889763780000010000
+          Width = 296.692913390000000000
+          Height = 18.897637800000000000
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            
+              '[frxDBDatasetComissaoRec."CR_VENDEDOR"] - [frxDBDatasetComissaoR' +
+              'ec."CR_NOME_VENDEDOR"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object mmPorcento: TfrxMemoView
+          Left = 299.485158570000000000
+          Top = 1.889763780000000000
+          Width = 54.803149610000000000
+          Height = 18.897637800000000000
+          DataField = 'CR_COMISSAO'
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRec."CR_COMISSAO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object mmJuros: TfrxMemoView
+          Left = 531.386210000000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 18.897637800000000000
+          DataField = 'CR_VLR_JUROS'
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRec."CR_VLR_JUROS"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object mmComissao: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 18.897637800000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[<frxDBDatasetComissaoRec."CR_VLR_COMISSAO">]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object mmTotal: TfrxMemoView
+          Left = 356.095238100000000000
+          Top = 1.889763780000010000
+          Width = 98.462692160000000000
+          Height = 18.897637800000000000
+          DataField = 'CR_VLR_RECEBIDO'
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRec."CR_VLR_RECEBIDO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object mmDevolvido: TfrxMemoView
+          Left = 456.190476190000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 18.897637800000000000
+          DataField = 'CR_VLR_DEVOLVIDO'
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRec."CR_VLR_DEVOLVIDO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object mmMulta: TfrxMemoView
+          Left = 606.761904760000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 18.897637800000000000
+          DataField = 'CR_VLR_MULTA'
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRec."CR_VLR_MULTA"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object RecRecebimentos: TfrxDetailData
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 268.346630000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'RecRecebimentosOnBeforePrint'
+        DataSet = frxdbdtstComissaoRecLista
+        DataSetName = 'frxDBDatasetComissaoRecLista'
+        Filter = 
+          '<frxDBDatasetComissaoRec."CR_VENDEDOR"> = <frxDBDatasetComissaoR' +
+          'ecLista."REC_VENDEDOR">'
+        RowCount = 0
+        object mmoLinhaRec: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo16: TfrxMemoView
+          Top = 1.889775980000020000
+          Width = 75.590568270000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_ORIGEM'
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecLista."REC_ORIGEM"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo20: TfrxMemoView
+          Left = 77.502473810000000000
+          Top = 1.889775980000000000
+          Width = 52.913385826771650000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecLista."REC_ID_ORIGEM"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo21: TfrxMemoView
+          Left = 310.811023620000000000
+          Top = 1.889778430000000000
+          Width = 255.118120000000000000
+          Height = 17.007874020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            
+              '[<frxDBDatasetComissaoRecLista."REC_CLIENTE">] - [<frxDBDatasetC' +
+              'omissaoRecLista."CLI_RSOCIAL_NOME">]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo22: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889778429999980000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecLista."VALOR_COMISSAO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo23: TfrxMemoView
+          Left = 568.283847790000000000
+          Top = 1.889778429999980000
+          Width = 39.685029610000000000
+          Height = 17.007874020000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            
+              '[((<frxDBDatasetComissaoRecLista."VALOR_COMISSAO">/<frxDBDataset' +
+              'ComissaoRecLista."VALOR_RECEBIDO">) * 100)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo29: TfrxMemoView
+          Left = 609.761904760000000000
+          Top = 1.889778429999980000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecLista."VALOR_RECEBIDO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo31: TfrxMemoView
+          Left = 131.761904760000000000
+          Top = 1.889775980000000000
+          Width = 52.913420000000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecLista."REC_ID"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo2: TfrxMemoView
+          Left = 248.857142860000000000
+          Top = 2.099566670000000000
+          Width = 60.472480000000000000
+          Height = 17.007874020000000000
+          DataField = 'RIT_DT_ACAO'
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecLista."RIT_DT_ACAO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo53: TfrxMemoView
+          Left = 187.000000000000000000
+          Top = 1.889775980000000000
+          Width = 60.472480000000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_DT_EMISSAO'
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecLista."REC_DT_EMISSAO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object Cabecalho_Recebimento: TfrxHeader
+        FillType = ftBrush
+        Height = 41.574803150000000000
+        Top = 204.094620000000000000
+        Width = 755.906000000000000000
+        object Memo6: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 41.574803150000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          Fill.BackColor = clMoneyGreen
+          GapY = 3.000000000000000000
+          Memo.UTF8W = (
+            'Listagem de Recebimentos')
+          ParentFont = False
+        end
+        object Memo3: TfrxMemoView
+          Align = baBottom
+          Top = 20.787399130000000000
+          Width = 755.906000000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo12: TfrxMemoView
+          Align = baBottom
+          Top = 20.787399130000000000
+          Width = 75.590568270000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Origem')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo13: TfrxMemoView
+          Align = baBottom
+          Left = 77.502473810000000000
+          Top = 20.787399130000000000
+          Width = 52.913385826771650000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'digo')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo14: TfrxMemoView
+          Align = baBottom
+          Left = 310.811023620000000000
+          Top = 20.787401580000000000
+          Width = 255.118120000000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Cliente')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo17: TfrxMemoView
+          Align = baBottom
+          Left = 681.866564020000000000
+          Top = 20.787401580000000000
+          Width = 73.700787400000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Comiss'#227'o')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo18: TfrxMemoView
+          Align = baBottom
+          Left = 568.283847790000000000
+          Top = 20.787401580000000000
+          Width = 39.685029610000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '(%)')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo19: TfrxMemoView
+          Align = baBottom
+          Left = 609.761904760000000000
+          Top = 20.787401580000000000
+          Width = 73.700787400000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Recebido')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo30: TfrxMemoView
+          Align = baBottom
+          Left = 131.761904760000000000
+          Top = 20.787399130000000000
+          Width = 52.913420000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'd. Rec.')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo10: TfrxMemoView
+          Align = baBottom
+          Left = 248.857142860000000000
+          Top = 20.787399130000000000
+          Width = 60.472480000000000000
+          Height = 20.787404020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Dt. Rcbto')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo11: TfrxMemoView
+          Align = baBottom
+          Left = 187.000000000000000000
+          Top = 20.787399130000000000
+          Width = 60.472480000000000000
+          Height = 20.787404020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Emiss'#227'o')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object Rodape_Recebimentos: TfrxFooter
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 313.700990000000000000
+        Width = 755.906000000000000000
+        object Memo7: TfrxMemoView
+          Top = 1.889763780000010000
+          Width = 75.590568270000000000
+          Height = 17.007874020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Qtde: [COUNT(RecRecebimentos)]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo9: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoRecLista."VALOR_COMISSAO">,RecRecebime' +
+              'ntos)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo26: TfrxMemoView
+          Left = 609.761904760000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoRecLista."VALOR_RECEBIDO">,RecRecebime' +
+              'ntos)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo32: TfrxMemoView
+          Left = 534.386210000000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total:')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object ReportSummary1: TfrxReportSummary
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 861.732840000000000000
+        Width = 755.906000000000000000
+        object Memo95: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          ParentFont = False
+        end
+        object Memo1: TfrxMemoView
+          Left = 531.386210000000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoRec."CR_VLR_JUROS">,Sintetico)]')
+          ParentFont = False
+        end
+        object Memo15: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoRec."CR_VLR_COMISSAO">,Sintetico)]')
+          ParentFont = False
+        end
+        object Memo24: TfrxMemoView
+          Left = 356.190476190000000000
+          Top = 1.889763779999950000
+          Width = 98.462692160000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoRec."CR_VLR_RECEBIDO">,Sintetico)]')
+          ParentFont = False
+        end
+        object Memo25: TfrxMemoView
+          Left = 456.285714280000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoRec."CR_VLR_DEVOLVIDO">,Sintetico)]')
+          ParentFont = False
+        end
+        object Memo27: TfrxMemoView
+          Left = 606.761904760000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstCOMISSAO_REC
+          DataSetName = 'frxDBDatasetComissaoRec'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoRec."CR_VLR_MULTA">,Sintetico)]')
+          ParentFont = False
+        end
+        object Memo96: TfrxMemoView
+          Left = 281.000000000000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total Geral:')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object RecDevolvidos: TfrxDetailData
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 423.307360000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'RecDevolvidosOnBeforePrint'
+        DataSet = frxdbdtstComissaoRecDev
+        DataSetName = 'frxDBDatasetComissaoRecDev'
+        Filter = 
+          '<frxDBDatasetComissaoRec."CR_VENDEDOR"> = <frxDBDatasetComissaoR' +
+          'ecDev."REC_VENDEDOR">'
+        RowCount = 0
+        object mmoLinhaDev: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo33: TfrxMemoView
+          Top = 1.889775980000020000
+          Width = 75.590568270000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecDev."REC_ORIGEM"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo34: TfrxMemoView
+          Left = 77.502473810000000000
+          Top = 1.889775980000020000
+          Width = 60.472480000000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_ID_ORIGEM'
+          DataSet = frxdbdtstComissaoRecDev
+          DataSetName = 'frxDBDatasetComissaoRecDev'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecDev."REC_ID_ORIGEM"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo35: TfrxMemoView
+          Left = 202.294682380000000000
+          Top = 1.889778429999980000
+          Width = 348.850393700787000000
+          Height = 17.007874020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            
+              '[<frxDBDatasetComissaoRecDev."REC_CLIENTE">] - [<frxDBDatasetCom' +
+              'issaoRecDev."CLI_RSOCIAL_NOME">]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+          Formats = <
+            item
+            end
+            item
+            end>
+        end
+        object Memo36: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889778429999980000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataField = 'VALOR_COMISSAO_DEVOLVIDO'
+          DataSet = frxdbdtstComissaoRecDev
+          DataSetName = 'frxDBDatasetComissaoRecDev'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecDev."VALOR_COMISSAO_DEVOLVIDO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo37: TfrxMemoView
+          Left = 553.283847790000000000
+          Top = 1.889778429999980000
+          Width = 54.803149610000000000
+          Height = 17.007874020000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            
+              '[((<frxDBDatasetComissaoRecDev."VALOR_COMISSAO_DEVOLVIDO">/<frxD' +
+              'BDatasetComissaoRecDev."VALOR_DEVOLVIDO">) * 100)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo38: TfrxMemoView
+          Left = 609.761904760000000000
+          Top = 1.889778429999980000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataField = 'VALOR_DEVOLVIDO'
+          DataSet = frxdbdtstComissaoRecDev
+          DataSetName = 'frxDBDatasetComissaoRecDev'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecDev."VALOR_DEVOLVIDO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo39: TfrxMemoView
+          Left = 139.761904760000000000
+          Top = 1.889775980000020000
+          Width = 60.472480000000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_ID'
+          DataSet = frxdbdtstComissaoRecDev
+          DataSetName = 'frxDBDatasetComissaoRecDev'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecDev."REC_ID"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object Cabecalho_Devolvidos: TfrxHeader
+        FillType = ftBrush
+        Height = 41.574803150000000000
+        Top = 359.055350000000000000
+        Width = 755.906000000000000000
+        object Memo40: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 41.574803150000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          Fill.BackColor = clMoneyGreen
+          GapY = 3.000000000000000000
+          Memo.UTF8W = (
+            'Listagem de Devolu'#231#245'es')
+          ParentFont = False
+        end
+        object Memo41: TfrxMemoView
+          Align = baBottom
+          Top = 20.787399130000000000
+          Width = 755.906000000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo42: TfrxMemoView
+          Align = baBottom
+          Top = 20.787399130000000000
+          Width = 75.590568270000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Origem')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo43: TfrxMemoView
+          Align = baBottom
+          Left = 77.502473810000000000
+          Top = 20.787399130000000000
+          Width = 60.472480000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'digo')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo44: TfrxMemoView
+          Align = baBottom
+          Left = 203.247063330000000000
+          Top = 20.787401580000000000
+          Width = 348.850393700000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Cliente')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo45: TfrxMemoView
+          Align = baBottom
+          Left = 681.866564020000000000
+          Top = 20.787401580000000000
+          Width = 73.700787400000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Comiss'#227'o')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo46: TfrxMemoView
+          Align = baBottom
+          Left = 553.283847790000000000
+          Top = 20.787401580000000000
+          Width = 54.803149610000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '(%)')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo47: TfrxMemoView
+          Align = baBottom
+          Left = 609.761904760000000000
+          Top = 20.787401580000000000
+          Width = 73.700787400000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Recebido')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo48: TfrxMemoView
+          Align = baBottom
+          Left = 139.761904760000000000
+          Top = 20.787399130000000000
+          Width = 60.472480000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'd. Rec.')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+      object Rodape_Devolucao: TfrxFooter
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 468.661720000000000000
+        Width = 755.906000000000000000
+        object Memo49: TfrxMemoView
+          Top = 1.889763780000010000
+          Width = 75.590568270000000000
+          Height = 17.007874020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Qtde: [COUNT(RecDevolvidos)]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo50: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoRecDev."VALOR_COMISSAO_DEVOLVIDO">,Rec' +
+              'Devolvidos)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo51: TfrxMemoView
+          Left = 609.761904760000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoRecDev."VALOR_DEVOLVIDO">,RecDevolvido' +
+              's)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo52: TfrxMemoView
+          Left = 534.386210000000000000
+          Top = 1.889763780000010000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total:')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object RecJuros: TfrxDetailData
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 578.268090000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'RecJurosOnBeforePrint'
+        DataSet = frxdbdtstComissaoRecJuros
+        DataSetName = 'frxDBDatasetComissaoRecJuros'
+        Filter = 
+          '<frxDBDatasetComissaoRec."CR_VENDEDOR"> = <frxDBDatasetComissaoR' +
+          'ecJuros."REC_VENDEDOR">'
+        RowCount = 0
+        object mmoLinhaJur: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo54: TfrxMemoView
+          Top = 1.889775979999970000
+          Width = 75.590568270000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_ORIGEM'
+          DataSet = frxdbdtstComissaoRecJuros
+          DataSetName = 'frxDBDatasetComissaoRecJuros'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecJuros."REC_ORIGEM"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo55: TfrxMemoView
+          Left = 77.502473810000000000
+          Top = 1.889775979999970000
+          Width = 60.472480000000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_ORIGEM'
+          DataSet = frxdbdtstComissaoRecJuros
+          DataSetName = 'frxDBDatasetComissaoRecJuros'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecJuros."REC_ORIGEM"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo56: TfrxMemoView
+          Left = 202.294682380000000000
+          Top = 1.889778429999980000
+          Width = 348.850393700787000000
+          Height = 17.007874020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            
+              '[<frxDBDatasetComissaoRecJuros."REC_CLIENTE">] - [<frxDBDatasetC' +
+              'omissaoRecJuros."CLI_RSOCIAL_NOME">]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+          Formats = <
+            item
+            end
+            item
+            end>
+        end
+        object Memo57: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889778429999980000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataField = 'VALOR_COMISSAO_JUROS'
+          DataSet = frxdbdtstComissaoRecJuros
+          DataSetName = 'frxDBDatasetComissaoRecJuros'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecJuros."VALOR_COMISSAO_JUROS"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo58: TfrxMemoView
+          Left = 553.283847790000000000
+          Top = 1.889778429999980000
+          Width = 54.803149610000000000
+          Height = 17.007874020000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            
+              '[((<frxDBDatasetComissaoRecJuros."VALOR_COMISSAO_JUROS">/<frxDBD' +
+              'atasetComissaoRecJuros."VALOR_JUROS">) * 100)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo59: TfrxMemoView
+          Left = 609.761904760000000000
+          Top = 1.889778429999980000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataField = 'VALOR_JUROS'
+          DataSet = frxdbdtstComissaoRecJuros
+          DataSetName = 'frxDBDatasetComissaoRecJuros'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecJuros."VALOR_JUROS"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo60: TfrxMemoView
+          Left = 139.761904760000000000
+          Top = 1.889775979999970000
+          Width = 60.472480000000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_ID'
+          DataSet = frxdbdtstComissaoRecJuros
+          DataSetName = 'frxDBDatasetComissaoRecJuros'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecJuros."REC_ID"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object Cabecalho_Juros: TfrxHeader
+        FillType = ftBrush
+        Height = 41.574803150000000000
+        Top = 514.016080000000000000
+        Width = 755.906000000000000000
+        object Memo61: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 41.574803150000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          Fill.BackColor = clMoneyGreen
+          GapY = 3.000000000000000000
+          Memo.UTF8W = (
+            'Listagem de Juros')
+          ParentFont = False
+        end
+        object Memo62: TfrxMemoView
+          Align = baBottom
+          Top = 20.787399130000000000
+          Width = 755.906000000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo63: TfrxMemoView
+          Align = baBottom
+          Top = 20.787399130000000000
+          Width = 75.590568270000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Origem')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo64: TfrxMemoView
+          Align = baBottom
+          Left = 77.502473810000000000
+          Top = 20.787399130000000000
+          Width = 60.472480000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'digo')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo65: TfrxMemoView
+          Align = baBottom
+          Left = 202.294682380000000000
+          Top = 20.787401580000000000
+          Width = 348.850393700000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Cliente')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo66: TfrxMemoView
+          Align = baBottom
+          Left = 681.866564020000000000
+          Top = 20.787401580000000000
+          Width = 73.700787400000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Comiss'#227'o')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo67: TfrxMemoView
+          Align = baBottom
+          Left = 553.283847790000000000
+          Top = 20.787401580000000000
+          Width = 54.803149610000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '(%)')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo68: TfrxMemoView
+          Align = baBottom
+          Left = 609.761904760000000000
+          Top = 20.787401580000000000
+          Width = 73.700787400000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Recebido')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo69: TfrxMemoView
+          Align = baBottom
+          Left = 139.761904760000000000
+          Top = 20.787399130000000000
+          Width = 60.472480000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'd. Rec.')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+      object Rodape_Juros: TfrxFooter
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 623.622450000000000000
+        Width = 755.906000000000000000
+        object Memo70: TfrxMemoView
+          Top = 1.889763779999950000
+          Width = 75.590568270000000000
+          Height = 17.007874020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Qtde: [COUNT(RecJuros)]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo71: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoRecJuros."VALOR_COMISSAO_JUROS">,RecJu' +
+              'ros)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo72: TfrxMemoView
+          Left = 609.761904760000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoRecJuros."VALOR_JUROS">,RecJuros)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo73: TfrxMemoView
+          Left = 534.386210000000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total:')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object RecMultas: TfrxDetailData
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 733.228820000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'RecMultasOnBeforePrint'
+        DataSet = frxdbdtstComissaoRecMulta
+        DataSetName = 'frxDBDatasetComissaoRecMulta'
+        Filter = 
+          '<frxDBDatasetComissaoRec."CR_VENDEDOR"> = <frxDBDatasetComissaoR' +
+          'ecJuros."REC_VENDEDOR">'
+        RowCount = 0
+        object mmoLinhaMul: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+        end
+        object Memo75: TfrxMemoView
+          Top = 1.889775979999970000
+          Width = 75.590568270000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_ORIGEM'
+          DataSet = frxdbdtstComissaoRecMulta
+          DataSetName = 'frxDBDatasetComissaoRecMulta'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecMulta."REC_ORIGEM"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo76: TfrxMemoView
+          Left = 77.502473810000000000
+          Top = 1.889775979999970000
+          Width = 60.472480000000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_ID_ORIGEM'
+          DataSet = frxdbdtstComissaoRecMulta
+          DataSetName = 'frxDBDatasetComissaoRecMulta'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecMulta."REC_ID_ORIGEM"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo77: TfrxMemoView
+          Left = 202.294682380000000000
+          Top = 1.889778429999980000
+          Width = 348.850393700787000000
+          Height = 17.007874020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Memo.UTF8W = (
+            
+              '[<frxDBDatasetComissaoRecMulta."REC_CLIENTE">] - [<frxDBDatasetC' +
+              'omissaoRecMulta."CLI_RSOCIAL_NOME">]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+          Formats = <
+            item
+            end
+            item
+            end>
+        end
+        object Memo78: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889778429999980000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataField = 'VALOR_COMISSAO_MULTA'
+          DataSet = frxdbdtstComissaoRecMulta
+          DataSetName = 'frxDBDatasetComissaoRecMulta'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecMulta."VALOR_COMISSAO_MULTA"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo79: TfrxMemoView
+          Left = 553.283847790000000000
+          Top = 1.889778429999980000
+          Width = 54.803149610000000000
+          Height = 17.007874020000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            
+              '[((<frxDBDatasetComissaoRecMulta."VALOR_COMISSAO_MULTA">/<frxDBD' +
+              'atasetComissaoRecMulta."VALOR_MULTA">) * 100)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo80: TfrxMemoView
+          Left = 609.761904760000000000
+          Top = 1.889778429999980000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataField = 'VALOR_MULTA'
+          DataSet = frxdbdtstComissaoRecMulta
+          DataSetName = 'frxDBDatasetComissaoRecMulta'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecMulta."VALOR_MULTA"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo81: TfrxMemoView
+          Left = 139.761904760000000000
+          Top = 1.889775979999970000
+          Width = 60.472480000000000000
+          Height = 17.007874020000000000
+          DataField = 'REC_ID'
+          DataSet = frxdbdtstComissaoRecMulta
+          DataSetName = 'frxDBDatasetComissaoRecMulta'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetComissaoRecMulta."REC_ID"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object Cabecalho_Multa: TfrxHeader
+        FillType = ftBrush
+        Height = 41.574803149606300000
+        Top = 668.976810000000000000
+        Width = 755.906000000000000000
+        object Memo82: TfrxMemoView
+          Align = baClient
+          Width = 755.906000000000000000
+          Height = 41.574803149606300000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          Fill.BackColor = clMoneyGreen
+          GapY = 3.000000000000000000
+          Memo.UTF8W = (
+            'Listagem de Multas')
+          ParentFont = False
+        end
+        object Memo83: TfrxMemoView
+          Align = baBottom
+          Top = 20.787399129606300000
+          Width = 755.906000000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo84: TfrxMemoView
+          Align = baBottom
+          Top = 20.787399129606300000
+          Width = 75.590568270000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'Origem')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo85: TfrxMemoView
+          Align = baBottom
+          Left = 77.502473810000000000
+          Top = 20.787399129606300000
+          Width = 60.472480000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'digo')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo86: TfrxMemoView
+          Align = baBottom
+          Left = 202.294682380000000000
+          Top = 20.787401579606300000
+          Width = 348.850393700000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Cliente')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo87: TfrxMemoView
+          Align = baBottom
+          Left = 681.866564020000000000
+          Top = 20.787401579606300000
+          Width = 73.700787400000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Comiss'#227'o')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo88: TfrxMemoView
+          Align = baBottom
+          Left = 553.283847790000000000
+          Top = 20.787401579606300000
+          Width = 54.803149610000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '(%)')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo89: TfrxMemoView
+          Align = baBottom
+          Left = 609.761904760000000000
+          Top = 20.787401579606300000
+          Width = 73.700787400000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Vlr Recebido')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo90: TfrxMemoView
+          Align = baBottom
+          Left = 139.761904760000000000
+          Top = 20.787399129606300000
+          Width = 60.472480000000000000
+          Height = 20.787404020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'd. Rec.')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+      object Footer2: TfrxFooter
+        FillType = ftBrush
+        Height = 20.787401570000000000
+        Top = 778.583180000000000000
+        Width = 755.906000000000000000
+        object Memo91: TfrxMemoView
+          Top = 1.889763779999950000
+          Width = 75.590568270000000000
+          Height = 17.007874020000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Memo.UTF8W = (
+            'Qtde: [COUNT(RecMultas)]')
+          ParentFont = False
+          WordWrap = False
+        end
+        object Memo92: TfrxMemoView
+          Left = 681.866564020000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[SUM(<frxDBDatasetComissaoRecMulta."VALOR_COMISSAO_MULTA">,RecMu' +
+              'ltas)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo93: TfrxMemoView
+          Left = 609.761904760000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[SUM(<frxDBDatasetComissaoRecMulta."VALOR_MULTA">,RecMultas)]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo94: TfrxMemoView
+          Left = 534.386210000000000000
+          Top = 1.889763779999950000
+          Width = 73.700787400000000000
+          Height = 17.007874020000000000
+          DataSet = frxdbdtstComissaoRecLista
+          DataSetName = 'frxDBDatasetComissaoRecLista'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Total:')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+    end
+  end
+  object fdqryComissaoRecLista: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      ' select'
+      '     tb_recebimento.rec_id,'
+      '     tb_recebimento.rec_dt_emissao,'
+      '     tb_recebimento_item.rit_dt_acao,'
+      '     tb_recebimento.rec_vendedor,'
+      '     tb_vendedor.vdr_fantasia_apelido,'
+      
+        '     tb_recebimento.rec_perc_comissao,                          ' +
+        '                                                                ' +
+        '                                       '
+      '     tb_recebimento.rec_cliente,'
+      '     tb_cliente.cli_rsocial_nome,'
+      '     tb_recebimento.rec_origem,'
+      '     tb_recebimento.rec_id_origem,'
+      
+        '     coalesce(tb_recebimento_item.rit_valor, 0) as valor_recebid' +
+        'o,'
+      
+        '     coalesce((tb_recebimento_item.rit_valor) * (tb_recebimento.' +
+        'rec_perc_comissao / 100), 0) as valor_comissao'
+      
+        ' from tb_recebimento_item                                       ' +
+        '                                                                ' +
+        '                                       '
+      
+        '    left outer join tb_recebimento on (tb_recebimento.rec_id = t' +
+        'b_recebimento_item.rit_recebimento) and (tb_recebimento.rec_empr' +
+        'esa = tb_recebimento_item.rit_empresa) '
+      
+        '    left outer join tb_cliente on (tb_cliente.cli_id = tb_recebi' +
+        'mento.rec_cliente) and (tb_cliente.cli_empresa = tb_recebimento.' +
+        'rec_empresa)'
+      
+        '    left outer join tb_vendedor on (tb_recebimento.rec_empresa =' +
+        ' tb_vendedor.vdr_empresa) and (tb_recebimento.rec_vendedor = tb_' +
+        'vendedor.vdr_id)                       '
+      
+        ' where                                                          ' +
+        '                                                                ' +
+        '                                       '
+      
+        '    (                                                           ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_empresa = :empresa)'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      
+        '       (tb_recebimento_item.rit_dt_acao between :DataInicial and' +
+        ' :DataFinal)'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_acao = '#39'RC'#39')'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_especie_moeda <> '#39'RS'#39')'
+      '    and'
+      '       (tb_recebimento.rec_vendedor > 0)'
+      '    )'
+      'order by tb_vendedor.vdr_fantasia_apelido')
+    Left = 238
+    Top = 371
+    ParamData = <
+      item
+        Name = 'EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAINICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAFINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryComissaoRecListaREC_ID: TIntegerField
+      FieldName = 'REC_ID'
+      Origin = 'REC_ID'
+    end
+    object fdqryComissaoRecListaREC_VENDEDOR: TIntegerField
+      FieldName = 'REC_VENDEDOR'
+      Origin = 'REC_VENDEDOR'
+    end
+    object fdqryComissaoRecListaVDR_FANTASIA_APELIDO: TStringField
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      Size = 100
+    end
+    object fdqryComissaoRecListaREC_PERC_COMISSAO: TBCDField
+      FieldName = 'REC_PERC_COMISSAO'
+      Origin = 'REC_PERC_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryComissaoRecListaREC_CLIENTE: TIntegerField
+      FieldName = 'REC_CLIENTE'
+      Origin = 'REC_CLIENTE'
+    end
+    object fdqryComissaoRecListaCLI_RSOCIAL_NOME: TStringField
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      Size = 100
+    end
+    object fdqryComissaoRecListaREC_ORIGEM: TStringField
+      FieldName = 'REC_ORIGEM'
+      Origin = 'REC_ORIGEM'
+      Size = 30
+    end
+    object fdqryComissaoRecListaREC_ID_ORIGEM: TIntegerField
+      FieldName = 'REC_ID_ORIGEM'
+      Origin = 'REC_ID_ORIGEM'
+    end
+    object fdqryComissaoRecListaVALOR_RECEBIDO: TBCDField
+      FieldName = 'VALOR_RECEBIDO'
+      Origin = 'VALOR_RECEBIDO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryComissaoRecListaVALOR_COMISSAO: TBCDField
+      FieldName = 'VALOR_COMISSAO'
+      Origin = 'VALOR_COMISSAO'
+      Precision = 18
+    end
+    object fdqryComissaoRecListaRIT_DT_ACAO: TDateField
+      FieldName = 'RIT_DT_ACAO'
+      Origin = 'RIT_DT_ACAO'
+    end
+    object fdqryComissaoRecListaREC_DT_EMISSAO: TDateField
+      FieldName = 'REC_DT_EMISSAO'
+      Origin = 'REC_DT_EMISSAO'
+    end
+  end
+  object fdqryComissaoRecDev: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      
+        ' select                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '     tb_recebimento.rec_id,'
+      '     tb_recebimento.rec_vendedor,'
+      '     tb_vendedor.vdr_fantasia_apelido,'
+      
+        '     tb_recebimento.rec_perc_comissao,                          ' +
+        '                                                                ' +
+        '                                       '
+      '     tb_recebimento.rec_cliente,'
+      '     tb_cliente.cli_rsocial_nome,'
+      '     tb_recebimento.rec_origem,'
+      '     tb_recebimento.rec_id_origem,'
+      
+        '     coalesce(tb_recebimento_item.rit_valor, 0) as valor_devolvi' +
+        'do,'
+      
+        '     coalesce((tb_recebimento_item.rit_valor) * (tb_recebimento.' +
+        'rec_perc_comissao / 100), 0) as valor_comissao_devolvido'
+      
+        ' from tb_recebimento_item                                       ' +
+        '                                                                ' +
+        '                                       '
+      
+        '    left outer join tb_recebimento on (tb_recebimento.rec_id = t' +
+        'b_recebimento_item.rit_recebimento) and (tb_recebimento.rec_empr' +
+        'esa = tb_recebimento_item.rit_empresa) '
+      
+        '    left outer join tb_cliente on (tb_cliente.cli_id = tb_recebi' +
+        'mento.rec_cliente) and (tb_cliente.cli_empresa = tb_recebimento.' +
+        'rec_empresa)'
+      
+        '    left outer join tb_vendedor on (tb_recebimento.rec_empresa =' +
+        ' tb_vendedor.vdr_empresa) and (tb_recebimento.rec_vendedor = tb_' +
+        'vendedor.vdr_id)                       '
+      
+        ' where                                                          ' +
+        '                                                                ' +
+        '                                       '
+      
+        '    (                                                           ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_empresa = :empresa)'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      
+        '       (tb_recebimento_item.rit_dt_acao between :DataInicial and' +
+        ' :DataFinal)'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_acao = '#39'RC'#39')'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_especie_moeda <> '#39'RS'#39')'
+      '    and'
+      '       (tb_recebimento.rec_vendedor > 0)'
+      '    )'
+      'order by tb_vendedor.vdr_fantasia_apelido')
+    Left = 376
+    Top = 371
+    ParamData = <
+      item
+        Name = 'EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAINICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAFINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryComissaoRecDevREC_ID: TIntegerField
+      FieldName = 'REC_ID'
+      Origin = 'REC_ID'
+    end
+    object fdqryComissaoRecDevREC_VENDEDOR: TIntegerField
+      FieldName = 'REC_VENDEDOR'
+      Origin = 'REC_VENDEDOR'
+    end
+    object fdqryComissaoRecDevVDR_FANTASIA_APELIDO: TStringField
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      Size = 100
+    end
+    object fdqryComissaoRecDevREC_PERC_COMISSAO: TBCDField
+      FieldName = 'REC_PERC_COMISSAO'
+      Origin = 'REC_PERC_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryComissaoRecDevREC_CLIENTE: TIntegerField
+      FieldName = 'REC_CLIENTE'
+      Origin = 'REC_CLIENTE'
+    end
+    object fdqryComissaoRecDevCLI_RSOCIAL_NOME: TStringField
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      Size = 100
+    end
+    object fdqryComissaoRecDevREC_ORIGEM: TStringField
+      FieldName = 'REC_ORIGEM'
+      Origin = 'REC_ORIGEM'
+      Size = 30
+    end
+    object fdqryComissaoRecDevREC_ID_ORIGEM: TIntegerField
+      FieldName = 'REC_ID_ORIGEM'
+      Origin = 'REC_ID_ORIGEM'
+    end
+    object fdqryComissaoRecDevVALOR_DEVOLVIDO: TBCDField
+      FieldName = 'VALOR_DEVOLVIDO'
+      Origin = 'VALOR_DEVOLVIDO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryComissaoRecDevVALOR_COMISSAO_DEVOLVIDO: TBCDField
+      FieldName = 'VALOR_COMISSAO_DEVOLVIDO'
+      Origin = 'VALOR_COMISSAO_DEVOLVIDO'
+      Precision = 18
+    end
+  end
+  object frxdbdtstComissaoRecLista: TfrxDBDataset
+    UserName = 'frxDBDatasetComissaoRecLista'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'REC_ID=REC_ID'
+      'REC_VENDEDOR=REC_VENDEDOR'
+      'VDR_FANTASIA_APELIDO=VDR_FANTASIA_APELIDO'
+      'REC_PERC_COMISSAO=REC_PERC_COMISSAO'
+      'REC_CLIENTE=REC_CLIENTE'
+      'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
+      'REC_ORIGEM=REC_ORIGEM'
+      'REC_ID_ORIGEM=REC_ID_ORIGEM'
+      'VALOR_RECEBIDO=VALOR_RECEBIDO'
+      'VALOR_COMISSAO=VALOR_COMISSAO'
+      'RIT_DT_ACAO=RIT_DT_ACAO'
+      'REC_DT_EMISSAO=REC_DT_EMISSAO')
+    DataSet = fdqryComissaoRecLista
+    BCDToCurrency = False
+    Left = 238
+    Top = 421
+  end
+  object frxdbdtstComissaoRecDev: TfrxDBDataset
+    UserName = 'frxDBDatasetComissaoRecDev'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'REC_ID=REC_ID'
+      'REC_VENDEDOR=REC_VENDEDOR'
+      'VDR_FANTASIA_APELIDO=VDR_FANTASIA_APELIDO'
+      'REC_PERC_COMISSAO=REC_PERC_COMISSAO'
+      'REC_CLIENTE=REC_CLIENTE'
+      'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
+      'REC_ORIGEM=REC_ORIGEM'
+      'REC_ID_ORIGEM=REC_ID_ORIGEM'
+      'VALOR_DEVOLVIDO=VALOR_DEVOLVIDO'
+      'VALOR_COMISSAO_DEVOLVIDO=VALOR_COMISSAO_DEVOLVIDO')
+    DataSet = fdqryComissaoRecDev
+    BCDToCurrency = False
+    Left = 376
+    Top = 421
+  end
+  object fdqryComissaoRecJuros: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      
+        ' select                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '     tb_recebimento.rec_id,'
+      '     tb_recebimento.rec_vendedor,'
+      '     tb_vendedor.vdr_fantasia_apelido,'
+      
+        '     tb_recebimento.rec_perc_comissao,                          ' +
+        '                                                                ' +
+        '                                       '
+      '     tb_recebimento.rec_cliente,'
+      '     tb_cliente.cli_rsocial_nome,'
+      '     tb_recebimento.rec_origem,'
+      '     tb_recebimento.rec_id_origem,'
+      '     coalesce(tb_recebimento.rec_valor_juros, 0) as valor_juros,'
+      
+        '     coalesce(tb_recebimento.rec_valor_juros, 0) * (tb_recebimen' +
+        'to.rec_perc_comissao / 100) as valor_comissao_juros'
+      
+        ' from tb_recebimento_item                                       ' +
+        '                                                                ' +
+        '                                       '
+      
+        '    left outer join tb_recebimento on (tb_recebimento.rec_id = t' +
+        'b_recebimento_item.rit_recebimento) and (tb_recebimento.rec_empr' +
+        'esa = tb_recebimento_item.rit_empresa) '
+      
+        '    left outer join tb_cliente on (tb_cliente.cli_id = tb_recebi' +
+        'mento.rec_cliente) and (tb_cliente.cli_empresa = tb_recebimento.' +
+        'rec_empresa)'
+      
+        '    left outer join tb_vendedor on (tb_recebimento.rec_empresa =' +
+        ' tb_vendedor.vdr_empresa) and (tb_recebimento.rec_vendedor = tb_' +
+        'vendedor.vdr_id)                       '
+      
+        ' where                                                          ' +
+        '                                                                ' +
+        '                                       '
+      
+        '    (                                                           ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_empresa = :empresa)'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      
+        '       (tb_recebimento_item.rit_dt_acao between :DataInicial and' +
+        ' :DataFinal)'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_acao = '#39'RC'#39')'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_especie_moeda <> '#39'RS'#39')'
+      '    and'
+      '       (tb_recebimento.rec_vendedor > 0)'
+      '    )'
+      'order by tb_vendedor.vdr_fantasia_apelido')
+    Left = 512
+    Top = 371
+    ParamData = <
+      item
+        Name = 'EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAINICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAFINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryComissaoRecJurosREC_ID: TIntegerField
+      FieldName = 'REC_ID'
+      Origin = 'REC_ID'
+    end
+    object fdqryComissaoRecJurosREC_VENDEDOR: TIntegerField
+      FieldName = 'REC_VENDEDOR'
+      Origin = 'REC_VENDEDOR'
+    end
+    object fdqryComissaoRecJurosVDR_FANTASIA_APELIDO: TStringField
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      Size = 100
+    end
+    object fdqryComissaoRecJurosREC_PERC_COMISSAO: TBCDField
+      FieldName = 'REC_PERC_COMISSAO'
+      Origin = 'REC_PERC_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryComissaoRecJurosREC_CLIENTE: TIntegerField
+      FieldName = 'REC_CLIENTE'
+      Origin = 'REC_CLIENTE'
+    end
+    object fdqryComissaoRecJurosCLI_RSOCIAL_NOME: TStringField
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      Size = 100
+    end
+    object fdqryComissaoRecJurosREC_ORIGEM: TStringField
+      FieldName = 'REC_ORIGEM'
+      Origin = 'REC_ORIGEM'
+      Size = 30
+    end
+    object fdqryComissaoRecJurosREC_ID_ORIGEM: TIntegerField
+      FieldName = 'REC_ID_ORIGEM'
+      Origin = 'REC_ID_ORIGEM'
+    end
+    object fdqryComissaoRecJurosVALOR_JUROS: TBCDField
+      FieldName = 'VALOR_JUROS'
+      Origin = 'VALOR_JUROS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryComissaoRecJurosVALOR_COMISSAO_JUROS: TBCDField
+      FieldName = 'VALOR_COMISSAO_JUROS'
+      Origin = 'VALOR_COMISSAO_JUROS'
+      Precision = 18
+    end
+  end
+  object frxdbdtstComissaoRecJuros: TfrxDBDataset
+    UserName = 'frxDBDatasetComissaoRecJuros'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'REC_ID=REC_ID'
+      'REC_VENDEDOR=REC_VENDEDOR'
+      'VDR_FANTASIA_APELIDO=VDR_FANTASIA_APELIDO'
+      'REC_PERC_COMISSAO=REC_PERC_COMISSAO'
+      'REC_CLIENTE=REC_CLIENTE'
+      'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
+      'REC_ORIGEM=REC_ORIGEM'
+      'REC_ID_ORIGEM=REC_ID_ORIGEM'
+      'VALOR_JUROS=VALOR_JUROS'
+      'VALOR_COMISSAO_JUROS=VALOR_COMISSAO_JUROS')
+    DataSet = fdqryComissaoRecJuros
+    BCDToCurrency = False
+    Left = 512
+    Top = 421
+  end
+  object fdqryComissaoRecMulta: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      
+        ' select                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '     tb_recebimento.rec_id,'
+      '     tb_recebimento.rec_vendedor,'
+      '     tb_vendedor.vdr_fantasia_apelido,'
+      
+        '     tb_recebimento.rec_perc_comissao,                          ' +
+        '                                                                ' +
+        '                                       '
+      '     tb_recebimento.rec_cliente,'
+      '     tb_cliente.cli_rsocial_nome,'
+      '     tb_recebimento.rec_origem,'
+      '     tb_recebimento.rec_id_origem,'
+      '     coalesce(tb_recebimento.rec_valor_multa, 0) as valor_multa,'
+      
+        '     coalesce(tb_recebimento.rec_valor_multa, 0) * (tb_recebimen' +
+        'to.rec_perc_comissao / 100) as valor_comissao_multa'
+      
+        ' from tb_recebimento_item                                       ' +
+        '                                                                ' +
+        '                                       '
+      
+        '    left outer join tb_recebimento on (tb_recebimento.rec_id = t' +
+        'b_recebimento_item.rit_recebimento) and (tb_recebimento.rec_empr' +
+        'esa = tb_recebimento_item.rit_empresa) '
+      
+        '    left outer join tb_cliente on (tb_cliente.cli_id = tb_recebi' +
+        'mento.rec_cliente) and (tb_cliente.cli_empresa = tb_recebimento.' +
+        'rec_empresa)'
+      
+        '    left outer join tb_vendedor on (tb_recebimento.rec_empresa =' +
+        ' tb_vendedor.vdr_empresa) and (tb_recebimento.rec_vendedor = tb_' +
+        'vendedor.vdr_id)                       '
+      
+        ' where                                                          ' +
+        '                                                                ' +
+        '                                       '
+      
+        '    (                                                           ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_empresa = :empresa)'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      
+        '       (tb_recebimento_item.rit_dt_acao between :DataInicial and' +
+        ' :DataFinal)'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_acao = '#39'RC'#39')'
+      
+        '    and                                                         ' +
+        '                                                                ' +
+        '                                       '
+      '       (tb_recebimento_item.rit_especie_moeda <> '#39'RS'#39')'
+      '    and'
+      '       (tb_recebimento.rec_vendedor > 0)'
+      '    )'
+      'order by tb_vendedor.vdr_fantasia_apelido')
+    Left = 652
+    Top = 363
+    ParamData = <
+      item
+        Name = 'EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAINICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATAFINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryComissaoRecMultaREC_ID: TIntegerField
+      FieldName = 'REC_ID'
+      Origin = 'REC_ID'
+    end
+    object fdqryComissaoRecMultaREC_VENDEDOR: TIntegerField
+      FieldName = 'REC_VENDEDOR'
+      Origin = 'REC_VENDEDOR'
+    end
+    object fdqryComissaoRecMultaVDR_FANTASIA_APELIDO: TStringField
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      Size = 100
+    end
+    object fdqryComissaoRecMultaREC_PERC_COMISSAO: TBCDField
+      FieldName = 'REC_PERC_COMISSAO'
+      Origin = 'REC_PERC_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryComissaoRecMultaREC_CLIENTE: TIntegerField
+      FieldName = 'REC_CLIENTE'
+      Origin = 'REC_CLIENTE'
+    end
+    object fdqryComissaoRecMultaCLI_RSOCIAL_NOME: TStringField
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      Size = 100
+    end
+    object fdqryComissaoRecMultaREC_ORIGEM: TStringField
+      FieldName = 'REC_ORIGEM'
+      Origin = 'REC_ORIGEM'
+      Size = 30
+    end
+    object fdqryComissaoRecMultaREC_ID_ORIGEM: TIntegerField
+      FieldName = 'REC_ID_ORIGEM'
+      Origin = 'REC_ID_ORIGEM'
+    end
+    object fdqryComissaoRecMultaVALOR_MULTA: TBCDField
+      FieldName = 'VALOR_MULTA'
+      Origin = 'VALOR_MULTA'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryComissaoRecMultaVALOR_COMISSAO_MULTA: TBCDField
+      FieldName = 'VALOR_COMISSAO_MULTA'
+      Origin = 'VALOR_COMISSAO_MULTA'
+      Precision = 18
+    end
+  end
+  object frxdbdtstComissaoRecMulta: TfrxDBDataset
+    UserName = 'frxDBDatasetComissaoRecMulta'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'REC_ID=REC_ID'
+      'REC_VENDEDOR=REC_VENDEDOR'
+      'VDR_FANTASIA_APELIDO=VDR_FANTASIA_APELIDO'
+      'REC_PERC_COMISSAO=REC_PERC_COMISSAO'
+      'REC_CLIENTE=REC_CLIENTE'
+      'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
+      'REC_ORIGEM=REC_ORIGEM'
+      'REC_ID_ORIGEM=REC_ID_ORIGEM'
+      'VALOR_MULTA=VALOR_MULTA'
+      'VALOR_COMISSAO_MULTA=VALOR_COMISSAO_MULTA')
+    DataSet = fdqryComissaoRecMulta
+    BCDToCurrency = False
+    Left = 652
+    Top = 421
+  end
+  object fdqryRelComissaoDevolucao: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select '
+      '    tb_devolucao.dev_valor_comissao,'
+      '    tb_devolucao.dev_total_devolucao,'
+      '    tb_devolucao.dev_cliente,'
+      '    tb_cliente.cli_rsocial_nome,'
+      '    tb_devolucao.dev_dt_emissao,'
+      '    tb_devolucao.dev_pedido'
+      'from tb_devolucao'
+      
+        '   left outer join tb_pedido_venda pedido on (tb_devolucao.dev_e' +
+        'mpresa = pedido.pev_empresa) and (tb_devolucao.dev_pedido = pedi' +
+        'do.pev_id)'
+      
+        '   left outer join tb_natureza_operacao on (pedido.pev_empresa =' +
+        ' tb_natureza_operacao.nop_empresa) and (pedido.pev_natureza_oper' +
+        'acao = tb_natureza_operacao.nop_id)'
+      
+        '   left outer join tb_cliente on (tb_devolucao.dev_empresa = tb_' +
+        'cliente.cli_empresa) and (tb_devolucao.dev_cliente = tb_cliente.' +
+        'cli_id)'
+      'where '
+      '   ('
+      '      (tb_devolucao.dev_empresa = :dev_empresa)'
+      '   and '
+      '      (tb_devolucao.dev_status <> '#39'C'#39')'
+      '   and '
+      '      (tb_devolucao.dev_origem = '#39'P'#39')'
+      '   and '
+      '      (tb_devolucao.dev_vendedor = :dev_vendedor)'
+      '   and '
+      
+        '      (tb_devolucao.dev_dt_emissao between :data_inicial and :da' +
+        'ta_final)'
+      '   and '
+      '      (tb_natureza_operacao.nop_gera_financeiro = '#39'S'#39')'
+      '   )')
+    Left = 554
+    Top = 296
+    ParamData = <
+      item
+        Name = 'DEV_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DEV_VENDEDOR'
+        DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryRelComissaoDevolucaoDEV_PEDIDO: TIntegerField
+      FieldName = 'DEV_PEDIDO'
+      Origin = 'DEV_PEDIDO'
+    end
+    object fdqryRelComissaoDevolucaoDEV_DT_EMISSAO: TDateField
+      FieldName = 'DEV_DT_EMISSAO'
+      Origin = 'DEV_DT_EMISSAO'
+    end
+    object fdqryRelComissaoDevolucaoDEV_CLIENTE: TIntegerField
+      FieldName = 'DEV_CLIENTE'
+      Origin = 'DEV_CLIENTE'
+    end
+    object fdqryRelComissaoDevolucaoCLI_RSOCIAL_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryRelComissaoDevolucaoDEV_VALOR_COMISSAO: TBCDField
+      FieldName = 'DEV_VALOR_COMISSAO'
+      Origin = 'DEV_VALOR_COMISSAO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoDevolucaoDEV_TOTAL_DEVOLUCAO: TBCDField
+      FieldName = 'DEV_TOTAL_DEVOLUCAO'
+      Origin = 'DEV_TOTAL_DEVOLUCAO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+  end
+  object fdqryRelComissaoSupervisorSintetico: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select'
+      '    tb_pedido_venda.pev_supervisor, '
+      '    tb_vendedor.vdr_fantasia_apelido,'
+      '    tb_vendedor.vdr_comissao,'
+      
+        '    sum(coalesce(tb_pedido_venda.pev_valor_total,0)) as valor_pe' +
+        'dido,'
+      
+        '    sum(coalesce(tb_pedido_venda.pev_valor_comissao,0)) as valor' +
+        '_comissao,'
+      '    count(distinct(tb_pedido_venda.pev_cliente)) as nr_clientes,'
+      '    count(distinct(tb_pedido_venda.pev_id)) as nr_pedidos,'
+      '    (select '
+      
+        '       coalesce(sum(coalesce(tb_devolucao.dev_valor_comissao,0))' +
+        ',0) as valor_dev'
+      '     from tb_devolucao'
+      
+        '       left outer join tb_pedido_venda pedido on (tb_devolucao.d' +
+        'ev_empresa = pedido.pev_empresa) and (tb_devolucao.dev_pedido = ' +
+        'pedido.pev_id)'
+      
+        '       left outer join tb_natureza_operacao on (pedido.pev_empre' +
+        'sa = tb_natureza_operacao.nop_empresa) and (pedido.pev_natureza_' +
+        'operacao = tb_natureza_operacao.nop_id)'
+      '     where '
+      '      ('
+      '        (tb_devolucao.dev_empresa = :pev_empresa)'
+      '       and '
+      '        (tb_devolucao.dev_status <> '#39'C'#39')'
+      '       and '
+      '        (tb_devolucao.dev_origem = '#39'P'#39')     '
+      '       and '
+      
+        '        (tb_devolucao.dev_vendedor = tb_pedido_venda.pev_supervi' +
+        'sor)'
+      '       and '
+      
+        '        (tb_devolucao.dev_dt_emissao between :data_inicial and :' +
+        'data_final)'
+      '       and '
+      '        (tb_natureza_operacao.nop_gera_financeiro = '#39'S'#39')'
+      '      )'
+      '     ) as valor_dev'
+      'from tb_pedido_venda'
+      
+        '  left outer join tb_vendedor on (tb_pedido_venda.pev_supervisor' +
+        ' = tb_vendedor.vdr_id)'
+      
+        '  left outer join tb_natureza_operacao on (tb_pedido_venda.pev_n' +
+        'atureza_operacao = tb_natureza_operacao.nop_id)'
+      'where '
+      '   ('
+      '     (tb_pedido_venda.pev_empresa = :pev_empresa)'
+      '    and'
+      '     (tb_pedido_venda.pev_status = '#39'F'#39')'
+      '   and'
+      '      (tb_natureza_operacao.nop_gera_financeiro = '#39'S'#39')'
+      '    and'
+      
+        '     (tb_pedido_venda.pev_dt_faturamento between :data_inicial a' +
+        'nd :data_final)'
+      '   )'
+      
+        'group by tb_pedido_venda.pev_supervisor, tb_vendedor.vdr_fantasi' +
+        'a_apelido, tb_vendedor.vdr_comissao'
+      'order by valor_comissao desc')
+    Left = 254
+    Top = 502
+    ParamData = <
+      item
+        Name = 'PEV_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryRelComissaoSupervisorSinteticoPEV_SUPERVISOR: TIntegerField
+      FieldName = 'PEV_SUPERVISOR'
+      Origin = 'PEV_SUPERVISOR'
+    end
+    object fdqryRelComissaoSupervisorSinteticoVDR_FANTASIA_APELIDO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'VDR_FANTASIA_APELIDO'
+      Origin = 'VDR_FANTASIA_APELIDO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryRelComissaoSupervisorSinteticoVDR_COMISSAO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VDR_COMISSAO'
+      Origin = 'VDR_COMISSAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSupervisorSinteticoVALOR_PEDIDO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_PEDIDO'
+      Origin = 'VALOR_PEDIDO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSupervisorSinteticoVALOR_COMISSAO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_COMISSAO'
+      Origin = 'VALOR_COMISSAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSupervisorSinteticoNR_CLIENTES: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'NR_CLIENTES'
+      Origin = 'NR_CLIENTES'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryRelComissaoSupervisorSinteticoNR_PEDIDOS: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'NR_PEDIDOS'
+      Origin = 'NR_PEDIDOS'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryRelComissaoSupervisorSinteticoVALOR_DEV: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_DEV'
+      Origin = 'VALOR_DEV'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+  end
+  object fdqryRelComissaoSupervisorAnalitico: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select'
+      '    tb_pedido_venda.pev_id,'
+      '    tb_pedido_venda.pev_dt_faturamento,'
+      '    tb_pedido_venda.pev_cliente,'
+      '    tb_cliente.cli_rsocial_nome,'
+      '    tb_pedido_venda.pev_valor_total,'
+      '    tb_pedido_venda.pev_comissao_supervisor,'
+      '    tb_pedido_venda.pev_valor_comissao_supervisor'
+      'from tb_pedido_venda'
+      
+        '  left outer join tb_natureza_operacao on (tb_pedido_venda.pev_n' +
+        'atureza_operacao = tb_natureza_operacao.nop_id)'
+      
+        '  left outer join tb_cliente on (tb_pedido_venda.pev_cliente = t' +
+        'b_cliente.cli_id)'
+      'where '
+      '   ('
+      '     (tb_pedido_venda.pev_empresa = :pev_empresa)'
+      '    and'
+      '     (tb_pedido_venda.pev_status = '#39'F'#39')'
+      '   and'
+      '      (tb_natureza_operacao.nop_gera_financeiro = '#39'S'#39')'
+      '   and'
+      
+        '     (tb_pedido_venda.pev_dt_faturamento between :data_inicial a' +
+        'nd :data_final)'
+      '   and'
+      '     (tb_pedido_venda.pev_supervisor = :pev_supervisor)'
+      '   )'
+      
+        'order by tb_pedido_venda.pev_dt_faturamento, tb_pedido_venda.pev' +
+        '_id'
+      '  '
+      '')
+    Left = 462
+    Top = 503
+    ParamData = <
+      item
+        Name = 'PEV_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'PEV_SUPERVISOR'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object fdqryRelComissaoSupervisorAnaliticoPEV_ID: TIntegerField
+      FieldName = 'PEV_ID'
+      Origin = 'PEV_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryRelComissaoSupervisorAnaliticoPEV_DT_FATURAMENTO: TDateField
+      FieldName = 'PEV_DT_FATURAMENTO'
+      Origin = 'PEV_DT_FATURAMENTO'
+    end
+    object fdqryRelComissaoSupervisorAnaliticoPEV_CLIENTE: TIntegerField
+      FieldName = 'PEV_CLIENTE'
+      Origin = 'PEV_CLIENTE'
+    end
+    object fdqryRelComissaoSupervisorAnaliticoCLI_RSOCIAL_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryRelComissaoSupervisorAnaliticoPEV_VALOR_TOTAL: TBCDField
+      FieldName = 'PEV_VALOR_TOTAL'
+      Origin = 'PEV_VALOR_TOTAL'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSupervisorAnaliticoPEV_COMISSAO_SUPERVISOR: TBCDField
+      FieldName = 'PEV_COMISSAO_SUPERVISOR'
+      Origin = 'PEV_COMISSAO_SUPERVISOR'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSupervisorAnaliticoPEV_VALOR_COMISSAO_SUPERVISOR: TBCDField
+      FieldName = 'PEV_VALOR_COMISSAO_SUPERVISOR'
+      Origin = 'PEV_VALOR_COMISSAO_SUPERVISOR'
+      Precision = 18
+      Size = 2
+    end
+  end
+  object fdqryRelComissaoSupervisorDevolucao: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
+    SQL.Strings = (
+      'select '
+      '    tb_devolucao.dev_valor_comissao,'
+      '    tb_devolucao.dev_total_devolucao,'
+      '    tb_devolucao.dev_cliente,'
+      '    tb_cliente.cli_rsocial_nome,'
+      '    tb_devolucao.dev_dt_emissao,'
+      '    tb_devolucao.dev_pedido'
+      'from tb_devolucao'
+      
+        '   left outer join tb_pedido_venda pedido on (tb_devolucao.dev_e' +
+        'mpresa = pedido.pev_empresa) and (tb_devolucao.dev_pedido = pedi' +
+        'do.pev_id)'
+      
+        '   left outer join tb_natureza_operacao on (pedido.pev_empresa =' +
+        ' tb_natureza_operacao.nop_empresa) and (pedido.pev_natureza_oper' +
+        'acao = tb_natureza_operacao.nop_id)'
+      
+        '   left outer join tb_cliente on (tb_devolucao.dev_empresa = tb_' +
+        'cliente.cli_empresa) and (tb_devolucao.dev_cliente = tb_cliente.' +
+        'cli_id)'
+      'where '
+      '   ('
+      '      (tb_devolucao.dev_empresa = :dev_empresa)'
+      '   and '
+      '      (tb_devolucao.dev_status <> '#39'C'#39')'
+      '   and '
+      '      (tb_devolucao.dev_origem = '#39'P'#39')'
+      '   and '
+      '      (tb_devolucao.dev_vendedor = :dev_supervisor)'
+      '   and '
+      
+        '      (tb_devolucao.dev_dt_emissao between :data_inicial and :da' +
+        'ta_final)'
+      '   and '
+      '      (tb_natureza_operacao.nop_gera_financeiro = '#39'S'#39')'
+      '   )')
+    Left = 666
+    Top = 504
+    ParamData = <
+      item
+        Name = 'DEV_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'DEV_SUPERVISOR'
+        DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_INICIAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end
+      item
+        Name = 'DATA_FINAL'
+        DataType = ftDate
+        ParamType = ptInput
+      end>
+    object fdqryRelComissaoSupervisorDevolucaoDEV_VALOR_COMISSAO: TBCDField
+      FieldName = 'DEV_VALOR_COMISSAO'
+      Origin = 'DEV_VALOR_COMISSAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSupervisorDevolucaoDEV_TOTAL_DEVOLUCAO: TBCDField
+      FieldName = 'DEV_TOTAL_DEVOLUCAO'
+      Origin = 'DEV_TOTAL_DEVOLUCAO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryRelComissaoSupervisorDevolucaoDEV_CLIENTE: TIntegerField
+      FieldName = 'DEV_CLIENTE'
+      Origin = 'DEV_CLIENTE'
+    end
+    object fdqryRelComissaoSupervisorDevolucaoCLI_RSOCIAL_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryRelComissaoSupervisorDevolucaoDEV_DT_EMISSAO: TDateField
+      FieldName = 'DEV_DT_EMISSAO'
+      Origin = 'DEV_DT_EMISSAO'
+    end
+    object fdqryRelComissaoSupervisorDevolucaoDEV_PEDIDO: TIntegerField
+      FieldName = 'DEV_PEDIDO'
+      Origin = 'DEV_PEDIDO'
+    end
+  end
+end

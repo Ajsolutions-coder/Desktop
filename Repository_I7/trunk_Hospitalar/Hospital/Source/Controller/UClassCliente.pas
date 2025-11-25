@@ -70,6 +70,7 @@ Type
     FCliTrabTelefone         : string;
     FCliVctoBoleto           : Integer;
     FCliPlanoContas          : Integer;
+    FCliBloquearFuncionario  : string;
 
   Published
     property CliId               : Integer  read FCliId                 write FCliId               ;
@@ -124,6 +125,8 @@ Type
     property CliDiasCarencia     : Integer  read FCliDiasCarencia       write FCliDiasCarencia      ;
     property CliProfissao        : string   read FCliProfissao          write FCliProfissao;
     property CliVctoBoleto       : Integer  read FCliVctoBoleto        write FCliVctoBoleto        ;
+
+    property CliBloquearFuncionario : string   read FCliBloquearFuncionario write FCliBloquearFuncionario;
 
     property CliTrabRazao        : string   read FCliTrabRazao          write FCliTrabRazao;
     property CliTrabComplemento  : string   read FCliTrabComplemento    write FCliTrabComplemento;
@@ -271,6 +274,8 @@ Type
   procedure AlterarStatusCliente(pId: Integer; pStatus: string);
 
   procedure GerarBoletos(pBoletoConf, pModelo: Integer);
+  function VerificarExistenciaIDCliente(pId: Integer): Boolean;
+  function VerificarExistenciaIDCarteirinha(pId: Integer): Boolean;
 
   var
     QryProdPrecoLicitacaoAnterior, QryProdPrecoLicitacaoNovo : TFDQuery;
@@ -283,7 +288,7 @@ Type
 implementation
 
 uses UClassAuditoria, UClassEmpresa, UDMEmpresa,
-  UClassCaixa, UDMBorderoRecebimento, UClassBorderoRecebimento, UManCliente, UClassRegistroUtilizado, UClassBoleto, UDMBoleto, UDMRecebimento;
+  UClassCaixa, UDMBorderoRecebimento, UClassBorderoRecebimento, UManCliente, UClassRegistroUtilizado, UClassBoleto, UDMBoleto, UDMRecebimento, UClassSequencial;
 
 procedure AbrirQueryLista(pTipoPessoa: string);
 begin
@@ -588,7 +593,7 @@ begin
       TGlobal.GetInstance.DeletarID('TB_CLIENTE', vId);
   end;
   // Fechar Querys Financeiro
-  DMCliente.fdqryLISTA_REC_ABERTO.Close;
+  DMRecebimento.fdqryLISTA_REC_ABERTO.Close;
   DMCliente.fdqryLISTA_REC_BAIXADO.Close;
   DMCliente.fdqryLISTA_CHEQUE_ABERTO.Close;
   DMCliente.fdqryLISTA_CHEQUE_BAIXADO.Close;
@@ -619,8 +624,24 @@ begin
     DMCliente.fdqryTB_CLIENTECLI_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
     DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_CLIENTE');
 
+    while VerificarExistenciaIDCliente(DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger) do
+    begin
+      DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger := UClassSequencial.RetornarID('TB_CLIENTE', 0) + 1;
+      TGlobal.GetInstance.AtualizarSequencia('TB_CLIENTE', DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger, True);
+    end;
+
+    pAbertura.pInteger01 := DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger;
+
     if (pAbertura.pString09 = EmptyStr) then
+    begin
       DMCliente.fdqryTB_CLIENTECLI_CARTEIRA.AsString := IntToStr(TGlobal.GetInstance.proximoID('TB_CARTEIRINHA'));
+
+      while VerificarExistenciaIDCarteirinha(DMCliente.fdqryTB_CLIENTECLI_CARTEIRA.AsInteger) do
+      begin
+        DMCliente.fdqryTB_CLIENTECLI_CARTEIRA.AsInteger := UClassSequencial.RetornarID('TB_CARTEIRINHA', 0) + 1;
+        TGlobal.GetInstance.AtualizarSequencia('TB_CARTEIRINHA', DMCliente.fdqryTB_CLIENTECLI_CARTEIRA.AsInteger, True);
+      end;
+    end;
 
     // 4 - Preecher os campos chave
     DMCliente.fdqryTB_CLIENTECLI_DT_CADASTRO.AsDateTime := getDate;
@@ -628,6 +649,7 @@ begin
     DMCliente.fdqryTB_CLIENTECLI_TIPO_PESSOA.AsString := 'F';
     DMCliente.fdqryTB_CLIENTECLI_ESPECIAL.AsString := 'N';
     DMCliente.fdqryTB_CLIENTECLI_BLOQUEADO.AsString := 'N';
+    DMCliente.fdqryTB_CLIENTECLI_BLOQUEADO2.AsString := 'N';
     DMCliente.fdqryTB_CLIENTECLI_AJUSTAR.AsString := 'S';
     DMCliente.fdqryTB_CLIENTECLI_ALTERAR_FORMA_PAGTO.AsString := 'S';
     DMCliente.fdqryTB_CLIENTECLI_LIMITE_CREDITO.AsFloat := 0;
@@ -735,6 +757,7 @@ begin
     Query.SQL.Add('    tb_cliente.cli_mensagem_alerta,                       ');
     Query.SQL.Add('    tb_cliente.cli_dt_cadastro,                           ');
     Query.SQL.Add('    tb_cliente.cli_dt_nascimento,                         ');
+    Query.SQL.Add('    tb_cliente.cli_bloqueado2,                            ');
     Query.SQL.Add('    tb_cliente.cli_limite_credito,                        ');
     Query.SQL.Add('    tb_cliente.cli_comprador_autorizado_1,                ');
     Query.SQL.Add('    tb_cliente.cli_comprador_autorizado_2,                ');
@@ -877,6 +900,8 @@ begin
       vCliente.CliEndCobranca      :=   Query.FieldByName('cli_endereco_cobranca').AsInteger;
       vCliente.CliVctoBoleto       :=   Query.FieldByName('cli_vcto_boleto').AsInteger;
 
+      vCliente.CliBloquearFuncionario :=   Query.FieldByName('cli_bloqueado2').AsString;
+
       vCliente.CliTrabEndereco     :=   Query.FieldByName('cli_trabalho_endereco').AsString;
       vCliente.CliTrabNumero       :=   Query.FieldByName('cli_trabalho_numero').AsString;
       vCliente.CliTrabComplemento  :=   Query.FieldByName('cli_trabalho_complemento').AsString;
@@ -988,10 +1013,10 @@ end;
 // Financeiro
 procedure AbrirQueryRecebimentosAbertos(pCliente: integer);
 begin
-  DMCliente.fdqryLISTA_REC_ABERTO.Close;
-  DMCliente.fdqryLISTA_REC_ABERTO.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMCliente.fdqryLISTA_REC_ABERTO.ParamByName('rec_cliente').AsInteger := pCliente;
-  DMCliente.fdqryLISTA_REC_ABERTO.Open;
+  DMRecebimento.fdqryLISTA_REC_ABERTO.Close;
+  DMRecebimento.fdqryLISTA_REC_ABERTO.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMRecebimento.fdqryLISTA_REC_ABERTO.ParamByName('rec_cliente').AsInteger := pCliente;
+  DMRecebimento.fdqryLISTA_REC_ABERTO.Open;
 end;
 
 procedure AbrirQueryRecebimentosBaixados(pCliente: integer);
@@ -2764,11 +2789,11 @@ begin
     Query.Connection := DmBase.fdconBase;
     Query.Transaction := DMCliente.fdtrnsCliente;
 
-    DMCliente.fdqryLISTA_REC_ABERTO.First;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.First;
 
-    while (not(DMCliente.fdqryLISTA_REC_ABERTO.Eof)) do
+    while (not(DMRecebimento.fdqryLISTA_REC_ABERTO.Eof)) do
     begin
-      if (Trim(DMCliente.fdqryLISTA_REC_ABERTOREC_SELECIONADO.AsString) = 'S') then
+      if (Trim(DMRecebimento.fdqryLISTA_REC_ABERTOREC_SELECIONADO.AsString) = 'S') then
       begin
         Query.Close;
         Query.SQL.Clear;
@@ -2779,14 +2804,14 @@ begin
         Query.ParamByName('bri_empresa').AsInteger := TGlobal.GetInstance.EmpId;
         Query.ParamByName('bri_bordero_recebimento').AsInteger := vBorderoRecebimento;
         Query.ParamByName('bri_sequencial').AsInteger := SequencialBorderoRecebimentoItem(vBorderoRecebimento);
-        Query.ParamByName('bri_recebimento').AsInteger := DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger;
-        Query.ParamByName('bri_valor_aberto').AsFloat := DMCliente.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat;
-        if (DMCliente.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S')  and
-           (DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > DMCliente.fdqryLISTA_REC_ABERTOREC_DIAS_CARENCIA.AsInteger)
+        Query.ParamByName('bri_recebimento').AsInteger := DMRecebimento.fdqryLISTA_REC_ABERTOREC_ID.AsInteger;
+        Query.ParamByName('bri_valor_aberto').AsFloat := DMRecebimento.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat;
+        if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S')  and
+           (DMRecebimento.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > DMRecebimento.fdqryLISTA_REC_ABERTOREC_DIAS_CARENCIA.AsInteger)
         then
         begin
-          Query.ParamByName('bri_valor_juros').AsFloat := DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat;
-          Query.ParamByName('bri_valor_multa').AsFloat := DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat;
+          Query.ParamByName('bri_valor_juros').AsFloat := DMRecebimento.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat;
+          Query.ParamByName('bri_valor_multa').AsFloat := DMRecebimento.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat;
         end
         else
         begin
@@ -2798,7 +2823,7 @@ begin
         if (DMCliente.fdtrnsCliente.Active) then
           DMCliente.fdtrnsCliente.CommitRetaining;
       end;
-      DMCliente.fdqryLISTA_REC_ABERTO.Next
+      DMRecebimento.fdqryLISTA_REC_ABERTO.Next
     end;
     Query.Close;
   finally
@@ -3315,25 +3340,25 @@ procedure MarcarRecebimentos(str: string);
 var
   registro: TBookmark;
 begin
-  if not(DMCliente.fdqryLISTA_REC_ABERTO.active) then
+  if not(DMRecebimento.fdqryLISTA_REC_ABERTO.active) then
     exit;
-  registro := DMCliente.fdqryLISTA_REC_ABERTO.GetBookmark;
+  registro := DMRecebimento.fdqryLISTA_REC_ABERTO.GetBookmark;
   try
-    DMCliente.fdqryLISTA_REC_ABERTO.First;
-    while not(DMCliente.fdqryLISTA_REC_ABERTO.Eof) do
+    DMRecebimento.fdqryLISTA_REC_ABERTO.First;
+    while not(DMRecebimento.fdqryLISTA_REC_ABERTO.Eof) do
     begin
-      DMCliente.fdqryLISTA_REC_ABERTO.Edit;
-      DMCliente.fdqryLISTA_REC_ABERTOREC_SELECIONADO.AsString := str;
-      DMCliente.fdqryLISTA_REC_ABERTO.Post;
-      DMCliente.fdqryLISTA_REC_ABERTO.Next
+      DMRecebimento.fdqryLISTA_REC_ABERTO.Edit;
+      DMRecebimento.fdqryLISTA_REC_ABERTOREC_SELECIONADO.AsString := str;
+      DMRecebimento.fdqryLISTA_REC_ABERTO.Post;
+      DMRecebimento.fdqryLISTA_REC_ABERTO.Next
     end;
   finally
-    if (Registro <> nil) and (DMCliente.fdqryLISTA_REC_ABERTO.RecordCount > 0) then
+    if (Registro <> nil) and (DMRecebimento.fdqryLISTA_REC_ABERTO.RecordCount > 0) then
     begin
-      DMCliente.fdqryLISTA_REC_ABERTO.GotoBookmark(Registro);
-      DMCliente.fdqryLISTA_REC_ABERTO.FreeBookmark(Registro);
+      DMRecebimento.fdqryLISTA_REC_ABERTO.GotoBookmark(Registro);
+      DMRecebimento.fdqryLISTA_REC_ABERTO.FreeBookmark(Registro);
     end;
-    DMCliente.fdqryLISTA_REC_ABERTO.EnableControls;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.EnableControls;
   end;
 end;
 
@@ -3501,7 +3526,7 @@ begin
   vHint := TGlobal.GetInstance.MensagemAviso('GERANDO BOLETOS...', 000);
   try
     vBoleto := TBoleto.Create;
-    vCliente := UClassCliente.RetornarDadosCliente(DMCliente.fdqryLISTA_REC_ABERTOREC_CLIENTE.AsInteger);
+    vCliente := UClassCliente.RetornarDadosCliente(DMRecebimento.fdqryLISTA_REC_ABERTOREC_CLIENTE.AsInteger);
     try
       vBoleto.BolId := TGlobal.GetInstance.proximoID('TB_BOLETO');
       vBoleto.BolBoletoConf           := pBoletoConf;
@@ -3509,17 +3534,17 @@ begin
       vBoleto.BolStatus               := 'A';
       vBoleto.BolCarteira             := DMBoleto.fdqryTB_BOLETO_CONFBOLC_CARTEIRA.AsString;
       vBoleto.BolEspecieDoc           := DMBoleto.fdqryTB_BOLETO_CONFBOLC_ESPECIE_DOC.AsString;
-      vBoleto.BolDocumento            := DMCliente.fdqryLISTA_REC_ABERTOREC_DOCUMENTO.AsString;
+      vBoleto.BolDocumento            := DMRecebimento.fdqryLISTA_REC_ABERTOREC_DOCUMENTO.AsString;
       vBoleto.BolParcela              := 1;
-      vBoleto.BolDtDocumento          := DMCliente.fdqryLISTA_REC_ABERTOREC_DT_EMISSAO.AsDateTime;
-      vBoleto.BolDtVencimento         := DMCliente.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime;
+      vBoleto.BolDtDocumento          := DMRecebimento.fdqryLISTA_REC_ABERTOREC_DT_EMISSAO.AsDateTime;
+      vBoleto.BolDtVencimento         := DMRecebimento.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime;
       vBoleto.BolDtLancamento         := getNow;
 
       if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_PAG_FACIL.AsString = 'S') then
       begin
         vTM := Length(DMBoleto.fdqryTB_BOLETO_CONFBOLC_PREFIXO_PAG_FACIL.AsString);
 
-        if (DMCliente.fdqryLISTA_REC_ABERTOREC_STATUS.AsString <> 'BL') then
+        if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_STATUS.AsString <> 'BL') then
         begin
           vBoleto.BolNossoNumero := DMBoleto.fdqryTB_BOLETO_CONFBOLC_PREFIXO_PAG_FACIL.AsString +
                                     TGlobal.GetInstance.PreencherEspacoEsquerda(IntToStr(TGlobal.GetInstance.proximoID('TB_PAG_FACIL')), '0', (10 - vTM));
@@ -3536,19 +3561,19 @@ begin
           vBoleto.BolAvalistaCep            := TGlobal.GetInstance.RemoveMascara(TGlobal.GetInstance.EmpCep);
         end
         else
-          vBoleto.BolNossoNumero := DMCliente.fdqryLISTA_REC_ABERTOREC_NOSSO_NUMERO.AsString;
+          vBoleto.BolNossoNumero := DMRecebimento.fdqryLISTA_REC_ABERTOREC_NOSSO_NUMERO.AsString;
       end
       else
       begin
         //Na GramDecor como o id está maior que 1.000.000 tive que fazer essa rotina para funcionar
         //pois, o boleto do santander estava dando problema
         if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_PREFIXO_PAG_FACIL.AsInteger > 0) then
-          vBoleto.BolNossoNumero := IntToStr(DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger - DMBoleto.fdqryTB_BOLETO_CONFBOLC_PREFIXO_PAG_FACIL.AsInteger)
+          vBoleto.BolNossoNumero := IntToStr(DMRecebimento.fdqryLISTA_REC_ABERTOREC_ID.AsInteger - DMBoleto.fdqryTB_BOLETO_CONFBOLC_PREFIXO_PAG_FACIL.AsInteger)
         else
-          vBoleto.BolNossoNumero := DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsString;
+          vBoleto.BolNossoNumero := DMRecebimento.fdqryLISTA_REC_ABERTOREC_ID.AsString;
       end;
 
-      vBoleto.BolValorDocumento       := DMCliente.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsCurrency;
+      vBoleto.BolValorDocumento       := DMRecebimento.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsCurrency;
       vBoleto.BolValorAbatimento      := 0;
       vBoleto.BolDtAbatimento         := 0;
       vBoleto.BolValorMoraJuros       := 0;
@@ -3565,7 +3590,7 @@ begin
       begin
         vBoleto.BolValorAbatimento := DMBoleto.fdqryTB_BOLETO_CONFBOLC_ABAT_VALOR.AsCurrency;
         if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_ABAT_DIAS.AsInteger > 0) then
-          vBoleto.BolDtAbatimento  := (DMCliente.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime - DMBoleto.fdqryTB_BOLETO_CONFBOLC_ABAT_DIAS.AsInteger);
+          vBoleto.BolDtAbatimento  := (DMRecebimento.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime - DMBoleto.fdqryTB_BOLETO_CONFBOLC_ABAT_DIAS.AsInteger);
       end;
 
       // Desconto
@@ -3573,7 +3598,7 @@ begin
       begin
         vBoleto.BolValorDesconto := DMBoleto.fdqryTB_BOLETO_CONFBOLC_DESC_VALOR.AsCurrency;
         if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_DESC_DIAS.AsInteger > 0) then
-          vBoleto.BolDtDesconto := (DMCliente.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime - DMBoleto.fdqryTB_BOLETO_CONFBOLC_DESC_DIAS.AsInteger);
+          vBoleto.BolDtDesconto := (DMRecebimento.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime - DMBoleto.fdqryTB_BOLETO_CONFBOLC_DESC_DIAS.AsInteger);
       end;
 
       // Juros SEMPRE TRANSFORMAR EM VALOR POR DIA
@@ -3593,7 +3618,7 @@ begin
         end;
 
         if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_JUROS_DIAS.AsInteger > 0) then
-          vBoleto.BolDtMoraJuros := (DMCliente.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime + DMBoleto.fdqryTB_BOLETO_CONFBOLC_JUROS_DIAS.AsInteger)
+          vBoleto.BolDtMoraJuros := (DMRecebimento.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime + DMBoleto.fdqryTB_BOLETO_CONFBOLC_JUROS_DIAS.AsInteger)
         else
           vBoleto.BolDtMoraJuros := 0;
       end;
@@ -3603,7 +3628,7 @@ begin
       begin
         if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_MULTA_TIPO.AsString = '1') then
         begin
-          vBoleto.BolPercentualMulta := ((DMBoleto.fdqryTB_BOLETO_CONFBOLC_MULTA_VALOR.AsCurrency * 100) / DMCliente.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsCurrency)
+          vBoleto.BolPercentualMulta := ((DMBoleto.fdqryTB_BOLETO_CONFBOLC_MULTA_VALOR.AsCurrency * 100) / DMRecebimento.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsCurrency)
         end
         else
         begin
@@ -3611,22 +3636,22 @@ begin
         end;
       end;
       if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_MULTA_DIAS.AsInteger > 0) then
-        vBoleto.BolDtMulta := (DMCliente.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime + DMBoleto.fdqryTB_BOLETO_CONFBOLC_MULTA_DIAS.AsInteger)
+        vBoleto.BolDtMulta := (DMRecebimento.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime + DMBoleto.fdqryTB_BOLETO_CONFBOLC_MULTA_DIAS.AsInteger)
       else
-        vBoleto.BolDtMulta := DMCliente.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime;
+        vBoleto.BolDtMulta := DMRecebimento.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime;
 
       // Protesto
       if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_PROTESTO_DIAS.AsInteger > 0) then
       begin
         vBoleto.BolTipoProtesto := DMBoleto.fdqryTB_BOLETO_CONFBOLC_PROTESTO_TIPO.AsString;
-        vBoleto.BolDtProtesto    := (DMCliente.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime + DMBoleto.fdqryTB_BOLETO_CONFBOLC_PROTESTO_DIAS.AsInteger);
+        vBoleto.BolDtProtesto    := (DMRecebimento.fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO.AsDateTime + DMBoleto.fdqryTB_BOLETO_CONFBOLC_PROTESTO_DIAS.AsInteger);
       end;
 
       vBoleto.BolLocalPag             := DMBoleto.fdqryTB_BOLETO_CONFBOLC_LOCAL_PAG.AsString; //'PAGAVÉL EM QUALQUER BANCO ATÉ O VENCIMENTO.';
       vBoleto.BolMensagem             := DMBoleto.fdqryTB_BOLETO_CONFBOLC_MENSAGEM.AsString;//'MORA DE 0,57 AO DIA, A PARTIR DE ' + DMPedidoVenda.fdqryLISTA_RECEBIMENTOREC_DT_VENCIMENTO.AsString + '. SE NÃO PAGO ENVIAR PARA CARTÓRIO 5 DIAS CORRIDOS APÓS O VENCIMENTO.';
-      vBoleto.BolRecebimento          := DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger;
+      vBoleto.BolRecebimento          := DMRecebimento.fdqryLISTA_REC_ABERTOREC_ID.AsInteger;
       vBoleto.BolOrigem               := 'MANUAL';
-      vBoleto.BolIdOrigem             := DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger;
+      vBoleto.BolIdOrigem             := DMRecebimento.fdqryLISTA_REC_ABERTOREC_ID.AsInteger;
 
       vBoleto.BolSacadoNome           := vCliente.CliRSocialNome;
       vBoleto.BolSacadoCnpjCpf        := TGlobal.GetInstance.RemoveMascara(vCliente.CliCnpjCpf);
@@ -3638,13 +3663,13 @@ begin
       vBoleto.BolSacadoUf             := vCliente.CliCidade.CidUF;
       vBoleto.BolSacadoCep            := TGlobal.GetInstance.RemoveMascara(vCliente.CliCep);
       // Incluir Boleto
-      if (DMCliente.fdqryLISTA_REC_ABERTOREC_STATUS.AsString = 'AB') then
+      if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_STATUS.AsString = 'AB') then
         UClassBoleto.IncluirBoleto(vBoleto, DMRecebimento.fdtrnsRecebimento);
     finally
       FreeAndNil(vCliente);
       FreeAndNil(vBoleto);
     end;
-    DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.Refresh;
   finally
     FreeAndNil(vHint);
     UClassBoleto.FecharQueryBoletoConf;
@@ -3660,9 +3685,10 @@ begin
                                           EmptyStr,
                                           EmptyStr,
                                           'MANUAL',
-                                          DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsString,
+                                          DMRecebimento.fdqryLISTA_REC_ABERTOREC_ID.AsString,
                                           EmptyStr,
                                           EmptyStr,
+                                          0,
                                           0,
                                           0,
                                           0);
@@ -3674,5 +3700,64 @@ begin
     UClassBoleto.AbrirQueryLista();
   end;
 end;
+
+function VerificarExistenciaIDCliente(pId: Integer): Boolean;
+var
+  Query: TFDQuery;
+  existe: Boolean;
+begin
+  Query := TFDQuery.Create(nil);
+  existe := False;
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMCliente.fdtrnsCliente;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                       ');
+    Query.SQL.Add('     tb_cliente.cli_id                        ');
+    Query.SQL.Add(' from tb_cliente                              ');
+    Query.SQL.Add(' where                                        ');
+    Query.SQL.Add('     (tb_cliente.cli_empresa = :cli_empresa)  ');
+    Query.SQL.Add('  and                                         ');
+    Query.SQL.Add('     (tb_cliente.cli_id = :cli_id)            ');
+    Query.ParamByName('cli_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('cli_id').AsInteger := pId;
+    Query.Open;
+    Result := (Query.RecordCount > 0);
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+function VerificarExistenciaIDCarteirinha(pId: Integer): Boolean;
+var
+  Query: TFDQuery;
+  existe: Boolean;
+begin
+  Query := TFDQuery.Create(nil);
+  existe := False;
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMCliente.fdtrnsCliente;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                       ');
+    Query.SQL.Add('     tb_cliente.cli_carteira                  ');
+    Query.SQL.Add(' from tb_cliente                              ');
+    Query.SQL.Add(' where                                        ');
+    Query.SQL.Add('     (tb_cliente.cli_empresa = :cli_empresa)  ');
+    Query.SQL.Add('  and                                         ');
+    Query.SQL.Add('     (tb_cliente.cli_id = :cli_carteira)      ');
+    Query.ParamByName('cli_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('cli_carteira').AsInteger := pId;
+    Query.Open;
+    Result := (Query.RecordCount > 0);
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
 
 end.

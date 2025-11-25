@@ -1,0 +1,182 @@
+unit UCadVendedor;
+
+interface
+
+uses
+  System.Classes,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao,
+  cxContainer,
+  Data.DB,
+
+  cxGridDBTableView,
+  cxCheckBox, cxTextEdit, cxDropDownEdit, Vcl.StdCtrls,
+  Vcl.ExtCtrls, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters,
+  cxEdit, cxStyles, cxCustomData, cxFilter, cxData, cxDataStorage, cxNavigator,
+  cxDBData, cxImageComboBox, Vcl.ImgList, cxGridCustomTableView,
+  cxGridTableView, dxGDIPlusClasses, Vcl.AppEvnts, ACBrBase, ACBrEnterTab,
+  cxClasses, cxGridLevel, cxGridCustomView, cxGrid, cxMaskEdit, Vcl.Buttons,
+  Vcl.Menus, dxPSGlbl, dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev,
+  dxPSCompsProvider, dxPSFillPatterns, dxPSEdgePatterns, dxPSPDFExportCore,
+  dxPSPDFExport, cxDrawTextUtils, dxPSPrVwStd, dxPSPrVwAdv, dxPSPrVwRibbon,
+  dxPScxPageControlProducer, dxPScxGridLnk, dxPScxGridLayoutViewLnk,
+  dxPScxEditorProducers, dxPScxExtEditorProducers, System.ImageList, dxPSCore,
+  dxPScxCommon, cxGridCustomPopupMenu, cxGridPopupMenu, cxButtons;
+
+type
+  TFrmCadVendedor = class(TFrmCadPadrao)
+    cxgrdCadastroDBTableView1VDR_ID: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1VDR_RSOCIAL_NOME: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1VDR_FANTASIA_APELIDO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1VDR_CNPJ_CPF: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1VDR_STATUS: TcxGridDBColumn;
+    ilVendedor: TImageList;
+    bvl1: TBevel;
+    grp1: TGroupBox;
+    lbl1: TLabel;
+    lbl2: TLabel;
+    img1: TImage;
+    img2: TImage;
+    procedure FormShow(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure edtFiltroPropertiesChange(Sender: TObject);
+    procedure chkTodaPartePropertiesChange(Sender: TObject);
+    procedure btnVisualizarClick(Sender: TObject);
+    procedure btnIncluirClick(Sender: TObject);
+    procedure btnAlterarClick(Sender: TObject);
+    procedure btnExcluirClick(Sender: TObject);
+    procedure btnFiltrarClick(Sender: TObject);
+  private
+    { Private declarations }
+    procedure AbrirFormularioManutencao();
+  public
+    { Public declarations }
+  end;
+
+var
+  FrmCadVendedor: TFrmCadVendedor;
+
+implementation
+
+{$R *.dfm}
+
+uses UDMVendedor, UClassVendedor, UManVendedor, UClassRegistroUtilizado,
+  UClassGlobal, UFtrVendedor;
+
+procedure TFrmCadVendedor.AbrirFormularioManutencao;
+begin
+  if (DMVendedor.fdqryLISTA_VENDEDOR.RecordCount = 0) and (vAcaoManutencao <> 'I') then
+    Exit;
+
+  if (vAcaoManutencao = 'A') or (vAcaoManutencao = 'E') then
+  begin
+    if (UClassRegistroUtilizado.VerificarRegistroUtilizado(vMensagem, 'VENDEDOR', DMVendedor.fdqryLISTA_VENDEDORVDR_ID.AsString)) then
+    begin
+      MessageDlg(vMensagem, mtWarning, [mbOK], 0);
+      Exit;
+    end
+    else
+      UClassRegistroUtilizado.IncluirRegistroUtilizado('VENDEDOR', DMVendedor.fdqryLISTA_VENDEDORVDR_ID.AsString, vAcaoManutencao);
+  end;
+
+  try
+    ParametroAbertura.pInteger01 := DMVendedor.fdqryLISTA_VENDEDORVDR_ID.AsInteger;
+    FrmManVendedor := TFrmManVendedor.Create(Self, vAcaoManutencao, ParametroAbertura);
+    FrmManVendedor.ShowModal;
+  finally
+    FrmManVendedor.Release;
+    UClassRegistroUtilizado.ExcluirRegistroUtilizado('VENDEDOR', DMVendedor.fdqryLISTA_VENDEDORVDR_ID.AsString);
+  end;
+  DMVendedor.fdqryLISTA_VENDEDOR.Refresh;
+  edtFiltro.SetFocus;
+end;
+
+procedure TFrmCadVendedor.btnAlterarClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadVendedor.btnExcluirClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadVendedor.btnFiltrarClick(Sender: TObject);
+begin
+  inherited;
+  frmFtrVendedor.ShowModal;
+end;
+
+procedure TFrmCadVendedor.btnIncluirClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadVendedor.btnVisualizarClick(Sender: TObject);
+begin
+  inherited;
+  AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadVendedor.chkTodaPartePropertiesChange(Sender: TObject);
+begin
+  inherited;
+  edtFiltroPropertiesChange(self);
+end;
+
+procedure TFrmCadVendedor.edtFiltroPropertiesChange(Sender: TObject);
+var
+  vCampo, vValor: String;
+  vTodaParte: Boolean;
+begin
+  inherited;
+  if (cbbFiltro.ItemIndex = -1) then
+    Exit;
+  case cbbFiltro.ItemIndex of
+    0: vCampo := 'vdr_rsocial_nome';
+    1: vCampo := 'vdr_fantasia_apelido';
+    2: vCampo := 'vdr_id';
+    3: vCampo := 'vdr_cnpj_cpf';
+  end;
+  vValor := edtFiltro.Text;
+  vTodaParte := chkTodaParte.Checked;
+  UClassVendedor.FiltrarQuery(vCampo, vValor, vTodaParte);
+end;
+
+procedure TFrmCadVendedor.FormClose(Sender: TObject; var Action: TCloseAction);
+begin
+  inherited;
+  UClassVendedor.FecharQueryLista();
+  DMVendedor.fdqryLISTA_VENDEDOR.SQL.Text := SqlPadrao;
+  FrmCadVendedor.Release;
+  FrmCadVendedor := nil;
+end;
+
+procedure TFrmCadVendedor.FormShow(Sender: TObject);
+begin
+  vAction:='act_Cad_Vendedor';
+  inherited;
+
+  // se Empresa herda de outra empresa então não pode Alterar nem Incluir nem Excluir
+  if (TGlobal.GetInstance.EmpcHerda = 'S') and (TGlobal.GetInstance.EmpcHerdaVendedor = 'S') then
+  begin
+    btnIncluir.Enabled := False;
+    btnAlterar.Enabled := False;
+    btnExcluir.Enabled := False;
+  end;
+
+ // Self.Height := 500;
+  Self.Width := 850;
+  // Guarda Sql Query
+  SqlPadrao := DMVendedor.fdqryLISTA_VENDEDOR.SQL.Text;
+  // Criar tela de filtro
+  Application.CreateForm(TfrmFtrVendedor, frmFtrVendedor);
+  // Abrir a Query que apresenta os dados no GRID
+  UClassVendedor.FecharQueryLista;
+  UClassVendedor.AbrirQueryLista();
+  edtFiltro.SetFocus;
+end;
+
+end.

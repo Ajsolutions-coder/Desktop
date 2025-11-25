@@ -96,7 +96,6 @@ type
     act6: TAction;
     act7: TAction;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
@@ -123,6 +122,7 @@ type
     procedure act5Execute(Sender: TObject);
     procedure act6Execute(Sender: TObject);
     procedure act7Execute(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -130,6 +130,8 @@ type
     procedure AbrirFormularioBoletoConfig();
   public
     { Public declarations }
+    var
+      vSqlPadrao: string;
   end;
 
 var
@@ -376,17 +378,14 @@ begin
   end;
 end;
 
-procedure TFrmMovRecebimento.FormClose(Sender: TObject;
-  var Action: TCloseAction);
+procedure TFrmMovRecebimento.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassRecebimento.FecharQueryLista();
   UClassBoleto.FecharQueryConf;
   DMRecebimento.fdqryRECEBIMENTO_CONFIG.Close;
-  DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Text := SqlPadrao;
-//  FreeAndNil(FrmFtrRecebimento);
-//  FrmMovRecebimento.Release;
-//  FrmMovRecebimento := nil;
+  DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Clear;
+  DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.ADD(vSqlPadrao);
 end;
 
 procedure TFrmMovRecebimento.FormKeyDown(Sender: TObject; var Key: Word;
@@ -417,7 +416,7 @@ begin
 //  Self.Height := 600;
 //  Self.Width := 1250;
   // Guarda Sql Query
-  SqlPadrao := DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Text;
+  vSqlPadrao := DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Text;
   // Criar tela de filtro
   Application.CreateForm(TFrmFtrRecebimento, FrmFtrRecebimento);
   // Abrir a Query que apresenta os dados no GRID

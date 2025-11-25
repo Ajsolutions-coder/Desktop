@@ -1,11 +1,13 @@
 inherited frmManTaxaAdesao: TfrmManTaxaAdesao
   Caption = 'Manuten'#231#227'o Taxa de Ades'#227'o'
   ClientHeight = 259
-  ExplicitHeight = 298
+  ClientWidth = 625
+  ExplicitHeight = 297
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 199
-    ExplicitTop = 199
+    Width = 625
+    ExplicitTop = 198
     ExplicitWidth = 621
     inherited btnCancelar: TcxButton
       Left = 421
@@ -24,26 +26,27 @@ inherited frmManTaxaAdesao: TfrmManTaxaAdesao
     end
   end
   inherited pnlDados: TPanel
+    Width = 625
     Height = 199
     ExplicitWidth = 621
-    ExplicitHeight = 199
+    ExplicitHeight = 198
     inherited pgcManutencao: TPageControl
-      Height = 196
+      Height = 195
       ExplicitWidth = 617
-      ExplicitHeight = 195
+      ExplicitHeight = 194
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitHeight = 168
+        ExplicitHeight = 167
         inherited pnlDadosPrincipais: TPanel
           Width = 613
-          Height = 168
+          Height = 167
           ExplicitWidth = 609
-          ExplicitHeight = 167
+          ExplicitHeight = 166
           object grpDadosBaixa: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
             Width = 603
-            Height = 158
+            Height = 157
             Align = alClient
             Caption = '| Dados do Recebimento |'
             Font.Charset = DEFAULT_CHARSET
@@ -54,7 +57,7 @@ inherited frmManTaxaAdesao: TfrmManTaxaAdesao
             ParentFont = False
             TabOrder = 0
             ExplicitWidth = 599
-            ExplicitHeight = 157
+            ExplicitHeight = 156
             object lbl1: TLabel
               Left = 500
               Top = 68

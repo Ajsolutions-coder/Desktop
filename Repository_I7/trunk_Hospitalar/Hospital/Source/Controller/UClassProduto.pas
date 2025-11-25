@@ -603,8 +603,10 @@ Type
   procedure ExcluirCodigoBarrasEmpresasHeranca(pProduto: Integer; pCodBarras: string = '');
 
   // Procedure que inclui ou atuliza a ligação entre os produtos no sistema
-  // e os produtos dos emitentes do XML  (ESTOU USANDO TAMBEM PARA LIGAR PRODUTOS EMITIDOS POR EMPRESAS DIFERENTES DESSE SISTEMA)
-  procedure AtualizarTabelaProdXMLImportado(pCNPJ_Emitente, pProduto_Emitente: String; pProduto: Integer; pTransacao: TFDTransaction);
+
+  // e os produtos dos emitentes do XML  (ESTOU USANDO TAMBEM PARA LIGAR PRODUTOS EMITIDOS POR EMPRESAS DIFERENTES DESSE SISTEMA)
+
+  procedure AtualizarTabelaProdXMLImportado(pCNPJ_Emitente, pProduto_Emitente: String; pProduto: Integer; pTransacao: TFDTransaction);
   function RetornarProdutoEquivalente(pEmitente, pCodProdEmitente: String; pTransacao: TFDTransaction): Integer;
   function RetornarProdutoMesmaDescricao(pEmpresa: Integer; pDescricao: string; pTransacao: TFDTransaction): Integer;
 
@@ -5335,9 +5337,12 @@ end;
 
 // Procedure que inclui ou atuliza a ligação entre os produtos no sistema
 // e os produtos dos emitentes do XML
-procedure AtualizarTabelaProdXMLImportado(pCNPJ_Emitente, pProduto_Emitente: String; pProduto: Integer; pTransacao: TFDTransaction);
-var
-  Query: TFDQuery;
+
+procedure AtualizarTabelaProdXMLImportado(pCNPJ_Emitente, pProduto_Emitente: String; pProduto: Integer; pTransacao: TFDTransaction);
+
+var
+
+  Query: TFDQuery;
 begin
   Query := TFDQuery.Create(nil);
   try
@@ -5364,9 +5369,12 @@ begin
   end;
 end;
 
-function RetornarProdutoEquivalente(pEmitente, pCodProdEmitente: String; pTransacao: TFDTransaction): Integer;
-var
-  Query: TFDQuery;
+
+function RetornarProdutoEquivalente(pEmitente, pCodProdEmitente: String; pTransacao: TFDTransaction): Integer;
+
+var
+
+  Query: TFDQuery;
 begin
   Query := TFDQuery.Create(nil);
   try
@@ -5375,7 +5383,8 @@ begin
     Query.Close;
     Query.SQL.Clear;
     Query.SQL.Add('select                                                              ');
-    Query.SQL.Add('    coalesce(tb_prod_xml_importado.pxi_produto, 0) as pxi_produto   ');
+
+    Query.SQL.Add('    coalesce(tb_prod_xml_importado.pxi_produto, 0) as pxi_produto   ');
     Query.SQL.Add('from tb_prod_xml_importado                                          ');
     Query.SQL.Add('   left outer join tb_produto on (tb_prod_xml_importado.pxi_empresa = tb_produto.prd_empresa) and (tb_prod_xml_importado.pxi_produto = tb_produto.prd_id) ');
     Query.SQL.Add('where                                                               ');
@@ -5407,7 +5416,8 @@ begin
     Query.Close;
     Query.SQL.Clear;
     Query.SQL.Add('select                                                              ');
-    Query.SQL.Add('    coalesce(tb_produto.prd_id, 0) as prd_id                        ');
+
+    Query.SQL.Add('    coalesce(tb_produto.prd_id, 0) as prd_id                        ');
     Query.SQL.Add('from tb_produto                                                     ');
     Query.SQL.Add('where                                                               ');
     Query.SQL.Add('      (tb_produto.prd_empresa = :prd_empresa)                       ');
@@ -5575,7 +5585,8 @@ begin
     Query.Close;
     Query.SQL.Clear;
     Query.SQL.Add('update tb_produto set                                     ');
-    Query.SQL.Add('    tb_produto.prd_selecionado = ''N''                    ');
+
+    Query.SQL.Add('    tb_produto.prd_selecionado = ''N''                    ');
     Query.SQL.Add('where                                                     ');
     Query.SQL.Add('      (tb_produto.prd_empresa = :prd_empresa)             ');
     Query.SQL.Add('   and                                                    ');
@@ -6835,7 +6846,8 @@ end;
 
 function RetornarProdutoCTE(pRemetente: string; pTransacao: TFDTransaction): Integer;
 var
-  Query: TFDQuery;
+
+  Query: TFDQuery;
 begin
   Query := TFDQuery.Create(nil);
   try
@@ -6844,7 +6856,8 @@ begin
     Query.Close;
     Query.SQL.Clear;
     Query.SQL.Add('select                                                              ');
-    Query.SQL.Add('    coalesce(tb_prod_xml_importado.pxi_produto, 0) as pxi_produto   ');
+
+    Query.SQL.Add('    coalesce(tb_prod_xml_importado.pxi_produto, 0) as pxi_produto   ');
     Query.SQL.Add('from tb_prod_xml_importado                                          ');
     Query.SQL.Add('   left outer join tb_produto on (tb_prod_xml_importado.pxi_empresa = tb_produto.prd_empresa) and (tb_prod_xml_importado.pxi_produto = tb_produto.prd_id) ');
     Query.SQL.Add('where                                                               ');

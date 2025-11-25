@@ -1,5 +1,4 @@
 object DMBorderoCobranca: TDMBorderoCobranca
-  OldCreateOrder = False
   Height = 595
   Width = 889
   object fdtrnsBorderoCobranca: TFDTransaction
@@ -214,6 +213,10 @@ object DMBorderoCobranca: TDMBorderoCobranca
       FieldName = 'BDC_DT_FINAL'
       Origin = 'BDC_DT_FINAL'
     end
+    object fdqryTB_BORDERO_COBBDC_FORMA_PGTO: TIntegerField
+      FieldName = 'BDC_FORMA_PGTO'
+      Origin = 'BDC_FORMA_PGTO'
+    end
   end
   object dsTB_BORDERO_COB: TDataSource
     DataSet = fdqryTB_BORDERO_COB
@@ -243,6 +246,7 @@ object DMBorderoCobranca: TDMBorderoCobranca
       '    tb_cidade.cid_nome,'
       '    tb_cliente.cli_telefone,'
       '    tb_cliente.cli_celular,'
+      '    tb_cliente.cli_cnpj_cpf,'
       '    tb_bordero_cobranca_item.bci_status,'
       '    tb_recebimento.rec_documento,'
       '    tb_recebimento.rec_status,'
@@ -289,8 +293,8 @@ object DMBorderoCobranca: TDMBorderoCobranca
       '      (tb_bordero_cobranca_item.bci_empresa = :bci_empresa)'
       '   and '
       
-        '      (tb_bordero_cobranca_item.bci_bordero_cobranca = :bci_bord' +
-        'ero_cobranca)'
+        '      (tb_bordero_cobranca_item.bci_cobranca_origem = :bci_cobra' +
+        'nca_origem)'
       '   and'
       '      (tb_cliente.cli_status <> '#39'I'#39')'
       '   )'
@@ -305,8 +309,8 @@ object DMBorderoCobranca: TDMBorderoCobranca
         Value = Null
       end
       item
-        Name = 'BCI_BORDERO_COBRANCA'
-        DataType = ftInteger
+        Name = 'BCI_COBRANCA_ORIGEM'
+        DataType = ftLargeint
         ParamType = ptInput
       end>
     object fdqryLISTA_BORDERO_COB_ITEMBCI_EMPRESA: TIntegerField
@@ -480,7 +484,8 @@ object DMBorderoCobranca: TDMBorderoCobranca
       '    tb_cliente.cli_gerar_boletos,'
       '    coalesce(tb_cliente.cli_vcto_boleto, 10) as cli_vcto_boleto,'
       '    tb_cliente.cli_valor_mensalidade,'
-      '    tb_cliente.cli_dt_inicio'
+      '    tb_cliente.cli_dt_inicio,'
+      '    tb_cliente.cli_cnpj_cpf'
       'from tb_cliente'
       'where'
       '  ('
@@ -931,18 +936,7 @@ object DMBorderoCobranca: TDMBorderoCobranca
     Connection = DMBase.fdconBase
     Transaction = fdtrnsBorderoCobranca
     SQL.Strings = (
-      'select '
-      '    tb_bordero_cobranca_item.bci_empresa,'
-      '    tb_bordero_cobranca_item.bci_bordero_cobranca,'
-      '    tb_bordero_cobranca_item.bci_sequencial,'
-      '    tb_bordero_cobranca_item.bci_cliente,'
-      '    tb_bordero_cobranca_item.bci_valor,'
-      '    tb_bordero_cobranca_item.bci_gerar,'
-      '    tb_bordero_cobranca_item.bci_dt_emissao,'
-      '    tb_bordero_cobranca_item.bci_dt_vcto,'
-      '    tb_bordero_cobranca_item.bci_recebimento,'
-      '    tb_bordero_cobranca_item.bci_status,'
-      '    tb_bordero_cobranca_item.bci_vendedor'
+      'select *'
       'from tb_bordero_cobranca_item'
       'where '
       '   ('
@@ -963,6 +957,7 @@ object DMBorderoCobranca: TDMBorderoCobranca
         Name = 'BCI_EMPRESA'
         DataType = ftInteger
         ParamType = ptInput
+        Value = Null
       end
       item
         Name = 'BCI_BORDERO_COBRANCA'
@@ -1028,6 +1023,14 @@ object DMBorderoCobranca: TDMBorderoCobranca
       FieldName = 'BCI_VENDEDOR'
       Origin = 'BCI_VENDEDOR'
     end
+    object fdqryTB_BORDERO_COB_ITEMBCI_PARCELA: TIntegerField
+      FieldName = 'BCI_PARCELA'
+      Origin = 'BCI_PARCELA'
+    end
+    object fdqryTB_BORDERO_COB_ITEMBCI_FORMA_PGTO: TIntegerField
+      FieldName = 'BCI_FORMA_PGTO'
+      Origin = 'BCI_FORMA_PGTO'
+    end
   end
   object dsTB_BORDERO_COB_ITEM: TDataSource
     DataSet = fdqryTB_BORDERO_COB_ITEM
@@ -1042,22 +1045,47 @@ object DMBorderoCobranca: TDMBorderoCobranca
     Attempts = 3
     DefaultCharset = UTF_8
     IDECharset = CP1252
-    Left = 440
-    Top = 97
+    Left = 272
+    Top = 33
   end
   object fdqryLISTA_CARNE: TFDQuery
     Connection = DMBase.fdconBase
     Transaction = fdtrnsBorderoCobranca
     SQL.Strings = (
-      'select *'
-      'from tb_bordero_cobranca_item'
-      'where'
-      '   ('
-      '      (tb_bordero_cobranca_item.bci_empresa = :bci_empresa)'
-      '   and '
-      '      (tb_bordero_cobranca_item.bci_cliente = :bci_cliente)'
-      '   )'
-      'order by tb_bordero_cobranca_item.bci_bordero_cobranca desc')
+      'SELECT DISTINCT'
+      '    bci_empresa,'
+      '    bci_bordero_cobranca,'
+      '    bci_sequencial,'
+      '    bci_cliente,'
+      '    bci_valor,'
+      '    bci_gerar,'
+      '    bci_dt_emissao,'
+      '    bci_dt_vcto,'
+      '    bci_recebimento,'
+      '    bci_status,'
+      '    bci_vendedor,'
+      '    bci_parcela,'
+      '    bci_forma_pgto,'
+      
+        '    COALESCE(bci_data_referencia, bci_dt_emissao) AS bci_data_re' +
+        'ferencia'
+      'FROM tb_bordero_cobranca_item'
+      'INNER JOIN tb_recebimento'
+      
+        '    ON tb_bordero_cobranca_item.bci_empresa = tb_recebimento.rec' +
+        '_empresa'
+      
+        '    AND tb_bordero_cobranca_item.bci_bordero_cobranca = tb_receb' +
+        'imento.rec_id_origem'
+      '    AND tb_recebimento.rec_origem = '#39'CARNE'#39
+      'WHERE'
+      '    ('
+      '        (tb_bordero_cobranca_item.bci_empresa = :bci_empresa)'
+      
+        '        AND (tb_bordero_cobranca_item.bci_cliente = :bci_cliente' +
+        ')'
+      '    )'
+      'ORDER BY tb_bordero_cobranca_item.bci_bordero_cobranca DESC')
     Left = 536
     Top = 224
     ParamData = <
@@ -1133,6 +1161,18 @@ object DMBorderoCobranca: TDMBorderoCobranca
       DisplayLabel = 'Parcelas'
       FieldName = 'BCI_PARCELA'
       Origin = 'BCI_PARCELA'
+    end
+    object fdqryLISTA_CARNEBCI_FORMA_PGTO: TIntegerField
+      FieldName = 'BCI_FORMA_PGTO'
+      Origin = 'BCI_FORMA_PGTO'
+    end
+    object fdqryLISTA_CARNEBCI_DATA_REFERENCIA: TDateField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Data Emiss'#227'o'
+      FieldName = 'BCI_DATA_REFERENCIA'
+      Origin = 'BCI_DATA_REFERENCIA'
+      ProviderFlags = []
+      ReadOnly = True
     end
   end
   object dsLISTA_CARNE: TDataSource
@@ -1222,6 +1262,10 @@ object DMBorderoCobranca: TDMBorderoCobranca
       FieldName = 'BCC_PARCELA'
       Origin = 'BCC_PARCELA'
     end
+    object fdqryTB_BORDERO_COB_CLIENTEBCC_FORMA_PGTO: TIntegerField
+      FieldName = 'BCC_FORMA_PGTO'
+      Origin = 'BCC_FORMA_PGTO'
+    end
   end
   object dsTB_BORDERO_COB_CLIENTE: TDataSource
     DataSet = fdqryTB_BORDERO_COB_CLIENTE
@@ -1239,7 +1283,9 @@ object DMBorderoCobranca: TDMBorderoCobranca
       '    tb_cliente.cli_email,'
       '    tb_cidade.cid_nome,'
       '    tb_cliente.cli_telefone,'
-      '    tb_cliente.cli_celular'
+      '    tb_cliente.cli_celular,'
+      '    tb_cliente.cli_cnpj_cpf,'
+      '    tb_cliente.cli_cep'
       'from tb_bordero_cobranca_cliente bcc'
       
         '   left outer join tb_bordero_cobranca on (bcc.bcc_empresa = tb_' +
@@ -1265,6 +1311,7 @@ object DMBorderoCobranca: TDMBorderoCobranca
         Name = 'BCC_EMPRESA'
         DataType = ftInteger
         ParamType = ptInput
+        Value = Null
       end
       item
         Name = 'BCC_BORDERO_COBRANCA'
@@ -1381,6 +1428,24 @@ object DMBorderoCobranca: TDMBorderoCobranca
       Origin = 'CLI_CELULAR'
       ProviderFlags = []
       ReadOnly = True
+    end
+    object fdqryLISTA_BORDERO_COB_CLIENTECLI_CNPJ_CPF: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'CPF'
+      FieldName = 'CLI_CNPJ_CPF'
+      Origin = 'CLI_CNPJ_CPF'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 14
+    end
+    object fdqryLISTA_BORDERO_COB_CLIENTECLI_CEP: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'CEP'
+      FieldName = 'CLI_CEP'
+      Origin = 'CLI_CEP'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 10
     end
   end
   object dsLISTA_BORDERO_COB_CLIENTE: TDataSource
@@ -2209,5 +2274,508 @@ object DMBorderoCobranca: TDMBorderoCobranca
     DataSet = fdqryLISTA_BORDERO_COB_E
     Left = 280
     Top = 504
+  end
+  object fdqryREL_CARNE_NAO_GERADO: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsBorderoCobranca
+    SQL.Strings = (
+      'select '
+      '    bcc.*,'
+      '    tb_cliente.cli_rsocial_nome,'
+      '    tb_cliente.cli_fantasia_apelido,'
+      '    tb_cliente.cli_email,'
+      '    tb_cidade.cid_nome,'
+      '    tb_cliente.cli_telefone,'
+      '    tb_cliente.cli_celular,'
+      '    tb_cliente.cli_cnpj_cpf'
+      'from tb_bordero_cobranca_cliente bcc'
+      
+        '   left outer join tb_bordero_cobranca on (bcc.bcc_empresa = tb_' +
+        'bordero_cobranca.bdc_empresa) and (bcc.bcc_bordero_cobranca = tb' +
+        '_bordero_cobranca.bdc_id)'
+      
+        '   left outer join tb_cliente on (bcc.bcc_empresa = tb_cliente.c' +
+        'li_empresa) and (bcc.bcc_cliente = tb_cliente.cli_id)'
+      
+        '   left outer join tb_cidade on (tb_cliente.cli_cidade = tb_cida' +
+        'de.cid_id)'
+      'where '
+      '   ('
+      '      (bcc.bcc_empresa = :bcc_empresa)'
+      '   and '
+      '      (bcc.bcc_bordero_cobranca = :bcc_bordero_cobranca)'
+      '   and'
+      '      (bcc.bcc_gerar = '#39'N'#39')'
+      '   )'
+      'order by tb_cliente.cli_fantasia_apelido')
+    Left = 567
+    Top = 24
+    ParamData = <
+      item
+        Name = 'BCC_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end
+      item
+        Name = 'BCC_BORDERO_COBRANCA'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object fdqryREL_CARNE_NAO_GERADOBCC_EMPRESA: TIntegerField
+      FieldName = 'BCC_EMPRESA'
+      Origin = 'BCC_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryREL_CARNE_NAO_GERADOBCC_BORDERO_COBRANCA: TIntegerField
+      FieldName = 'BCC_BORDERO_COBRANCA'
+      Origin = 'BCC_BORDERO_COBRANCA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryREL_CARNE_NAO_GERADOBCC_CLIENTE: TIntegerField
+      FieldName = 'BCC_CLIENTE'
+      Origin = 'BCC_CLIENTE'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryREL_CARNE_NAO_GERADOBCC_VALOR: TBCDField
+      FieldName = 'BCC_VALOR'
+      Origin = 'BCC_VALOR'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryREL_CARNE_NAO_GERADOBCC_GERAR: TStringField
+      FieldName = 'BCC_GERAR'
+      Origin = 'BCC_GERAR'
+      Size = 1
+    end
+    object fdqryREL_CARNE_NAO_GERADOBCC_DT_EMISSAO: TDateField
+      FieldName = 'BCC_DT_EMISSAO'
+      Origin = 'BCC_DT_EMISSAO'
+    end
+    object fdqryREL_CARNE_NAO_GERADOBCC_DIA_VCTO: TIntegerField
+      FieldName = 'BCC_DIA_VCTO'
+      Origin = 'BCC_DIA_VCTO'
+    end
+    object fdqryREL_CARNE_NAO_GERADOBCC_RECEBIMENTO: TIntegerField
+      FieldName = 'BCC_RECEBIMENTO'
+      Origin = 'BCC_RECEBIMENTO'
+    end
+    object fdqryREL_CARNE_NAO_GERADOBCC_STATUS: TStringField
+      FieldName = 'BCC_STATUS'
+      Origin = 'BCC_STATUS'
+      Size = 1
+    end
+    object fdqryREL_CARNE_NAO_GERADOBCC_PARCELA: TIntegerField
+      FieldName = 'BCC_PARCELA'
+      Origin = 'BCC_PARCELA'
+    end
+    object fdqryREL_CARNE_NAO_GERADOCLI_RSOCIAL_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_RSOCIAL_NOME'
+      Origin = 'CLI_RSOCIAL_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryREL_CARNE_NAO_GERADOCLI_FANTASIA_APELIDO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_FANTASIA_APELIDO'
+      Origin = 'CLI_FANTASIA_APELIDO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryREL_CARNE_NAO_GERADOCLI_EMAIL: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_EMAIL'
+      Origin = 'CLI_EMAIL'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 50
+    end
+    object fdqryREL_CARNE_NAO_GERADOCID_NOME: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CID_NOME'
+      Origin = 'CID_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 80
+    end
+    object fdqryREL_CARNE_NAO_GERADOCLI_TELEFONE: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_TELEFONE'
+      Origin = 'CLI_TELEFONE'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryREL_CARNE_NAO_GERADOCLI_CELULAR: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_CELULAR'
+      Origin = 'CLI_CELULAR'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryREL_CARNE_NAO_GERADOCLI_CNPJ_CPF: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_CNPJ_CPF'
+      Origin = 'CLI_CNPJ_CPF'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 14
+    end
+  end
+  object frxDBREL_CARNE_NAO_GERADO: TfrxDBDataset
+    UserName = 'frxDBDatasetREL_CARNE_NAO_GERADO'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'BCC_EMPRESA=BCC_EMPRESA'
+      'BCC_BORDERO_COBRANCA=BCC_BORDERO_COBRANCA'
+      'BCC_CLIENTE=BCC_CLIENTE'
+      'BCC_VALOR=BCC_VALOR'
+      'BCC_GERAR=BCC_GERAR'
+      'BCC_DT_EMISSAO=BCC_DT_EMISSAO'
+      'BCC_DIA_VCTO=BCC_DIA_VCTO'
+      'BCC_RECEBIMENTO=BCC_RECEBIMENTO'
+      'BCC_STATUS=BCC_STATUS'
+      'BCC_PARCELA=BCC_PARCELA'
+      'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
+      'CLI_FANTASIA_APELIDO=CLI_FANTASIA_APELIDO'
+      'CLI_EMAIL=CLI_EMAIL'
+      'CID_NOME=CID_NOME'
+      'CLI_TELEFONE=CLI_TELEFONE'
+      'CLI_CELULAR=CLI_CELULAR'
+      'CLI_CNPJ_CPF=CLI_CNPJ_CPF')
+    DataSet = fdqryREL_CARNE_NAO_GERADO
+    BCDToCurrency = False
+    DataSetOptions = []
+    Left = 569
+    Top = 82
+  end
+  object frxREL_CARNE_NAO_GERADO: TfrxReport
+    Version = '2022.1.3'
+    DotMatrixReport = False
+    IniFile = '\Software\Fast Reports'
+    PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick, pbCopy, pbSelection]
+    PreviewOptions.Zoom = 1.000000000000000000
+    PrintOptions.Printer = 'Padr'#227'o'
+    PrintOptions.PrintOnSheet = 0
+    ReportOptions.CreateDate = 41976.595750300900000000
+    ReportOptions.LastChange = 45932.756741817130000000
+    ScriptLanguage = 'PascalScript'
+    ScriptText.Strings = (
+      ''
+      'procedure MasterData1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if Frac(<Line> / 2) = 0.5 then'
+      '   mmoLinha.Color := $00EBEBEB'
+      '  else'
+      '   mmoLinha.Color := clWhite;'
+      ''
+      'end;'
+      ''
+      'begin'
+      ''
+      'end.')
+    Left = 568
+    Top = 144
+    Datasets = <
+      item
+        DataSet = frxDBREL_CARNE_NAO_GERADO
+        DataSetName = 'frxDBDatasetREL_CARNE_NAO_GERADO'
+      end>
+    Variables = <
+      item
+        Name = ' Variav'#233'is Externas'
+        Value = Null
+      end
+      item
+        Name = 'vNomeEmpresa'
+        Value = Null
+      end
+      item
+        Name = 'vTituloRelatorio'
+        Value = Null
+      end
+      item
+        Name = 'vDescFiltros'
+        Value = Null
+      end
+      item
+        Name = 'vSaldoInicial'
+        Value = Null
+      end>
+    Style = <
+      item
+        Name = 'Title'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Group header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+        Fill.BackColor = 52479
+      end
+      item
+        Name = 'Data'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Typ = []
+      end
+      item
+        Name = 'Group footer'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+      end
+      item
+        Name = 'Header line'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Typ = []
+        Frame.Width = 2.000000000000000000
+      end>
+    object Data: TfrxDataPage
+      Height = 1000.000000000000000000
+      Width = 1000.000000000000000000
+    end
+    object RelMovimentoCaixaDiario: TfrxReportPage
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 297.000000000000000000
+      PaperSize = 9
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
+      object Movimento_Caixa: TfrxMasterData
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 20.787401570000000000
+        Top = 136.063080000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'MasterData1OnBeforePrint'
+        DataSet = frxDBREL_CARNE_NAO_GERADO
+        DataSetName = 'frxDBDatasetREL_CARNE_NAO_GERADO'
+        RowCount = 0
+        object mmoLinha: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 20.787401570000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo2: TfrxMemoView
+          AllowVectorExport = True
+          Top = 1.133858270000020000
+          Width = 94.488250000000000000
+          Height = 17.763779530000000000
+          DataField = 'BCC_CLIENTE'
+          DataSet = frxDBREL_CARNE_NAO_GERADO
+          DataSetName = 'frxDBDatasetREL_CARNE_NAO_GERADO'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_CARNE_NAO_GERADO."BCC_CLIENTE"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo3: TfrxMemoView
+          AllowVectorExport = True
+          Left = 97.929190000000000000
+          Top = 1.133858270000000000
+          Width = 631.181510000000000000
+          Height = 17.763779530000000000
+          DataField = 'CLI_RSOCIAL_NOME'
+          DataSet = frxDBREL_CARNE_NAO_GERADO
+          DataSetName = 'frxDBDatasetREL_CARNE_NAO_GERADO'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetREL_CARNE_NAO_GERADO."CLI_RSOCIAL_NOME"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object PageFooter1: TfrxPageFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.677180000000000000
+        Top = 219.212740000000000000
+        Width = 755.906000000000000000
+        object Memo4: TfrxMemoView
+          AllowVectorExport = True
+          Top = 3.000000000000000000
+          Width = 616.063390000000000000
+          Height = 15.118120000000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[Date] [Time]')
+          ParentFont = False
+        end
+        object Memo5: TfrxMemoView
+          Align = baRight
+          AllowVectorExport = True
+          Left = 680.315400000000000000
+          Top = 3.000000000000000000
+          Width = 75.590600000000000000
+          Height = 15.118120000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'P'#225'gina [Page#]')
+          ParentFont = False
+        end
+      end
+      object PageHeader1: TfrxPageHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 55.559079530000000000
+        Top = 18.897650000000000000
+        Width = 755.906000000000000000
+        object Memo16: TfrxMemoView
+          Align = baBottom
+          AllowVectorExport = True
+          Top = 36.661429530000000000
+          Width = 755.906000000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = []
+          Frame.Typ = [ftLeft, ftRight, ftTop, ftBottom]
+          HAlign = haCenter
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo12: TfrxMemoView
+          AllowVectorExport = True
+          Top = 3.779530000000000000
+          Width = 491.338900000000000000
+          Height = 30.236240000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -21
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Listagem Carn'#234's n'#227'o Gerados')
+          ParentFont = False
+        end
+        object Memo8: TfrxMemoView
+          AllowVectorExport = True
+          Top = 37.370130000000000000
+          Width = 94.488250000000000000
+          Height = 17.763779530000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'C'#243'digo')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo11: TfrxMemoView
+          AllowVectorExport = True
+          Left = 97.929190000000000000
+          Top = 37.370130000000000000
+          Width = 544.252320000000000000
+          Height = 17.763779530000000000
+          DataSetName = 'frxDBDatasetREL_MOVIMENTO_CAIXA'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Arial'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Nome Cliente')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+    end
   end
 end

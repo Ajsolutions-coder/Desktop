@@ -88,7 +88,6 @@
         <VerInfo_Locale>1033</VerInfo_Locale>
         <DCC_ExeOutput>..\Bin\</DCC_ExeOutput>
         <DCC_DcuOutput>..\DCU\</DCC_DcuOutput>
-        <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
         <DCC_RemoteDebug>false</DCC_RemoteDebug>
         <AppDPIAwarenessMode>PerMonitor</AppDPIAwarenessMode>
         <BT_BuildType>Debug</BT_BuildType>
@@ -707,9 +706,6 @@
         <DCCReference Include="View\Mov\UManBorderoRecSelecionarRec.pas">
             <Form>FrmManBorderoRecSelecionarRec</Form>
         </DCCReference>
-        <DCCReference Include="View\Mov\UManBorderoResiduo.pas">
-            <Form>FrmManBorderoResiduo</Form>
-        </DCCReference>
         <DCCReference Include="View\Mov\UManBorderoResiduoSelecionarPag.pas">
             <Form>frmManBorderoResiduoSelecionarPag</Form>
         </DCCReference>
@@ -781,9 +777,6 @@
         </DCCReference>
         <DCCReference Include="View\Mov\UMovBorderoRecebimento.pas">
             <Form>FrmMovBorderoRecebimento</Form>
-        </DCCReference>
-        <DCCReference Include="View\Mov\UMovBorderoResiduo.pas">
-            <Form>FrmMovBorderoResiduo</Form>
         </DCCReference>
         <DCCReference Include="View\Mov\UMovChequeEmitido.pas">
             <Form>FrmMovChequeEmitido</Form>
@@ -1167,6 +1160,18 @@
             <Form>frmManGraficoMovCarne</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="View\Mov\UMovBorderoResiduo.pas">
+            <Form>FrmMovBorderoResiduo</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManBorderoResiduo.pas">
+            <Form>FrmManBorderoResiduo</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UCadTaxaAdesao.pas">
+            <Form>frmCadTaxaAdesao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -1188,13 +1193,8 @@
                     <Source Name="MainSource">Hospitalar.dpr</Source>
                 </Source>
                 <Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\dclDataSnapNativeServer230.bpl">Embarcadero DBExpress DataSnap Native Server Components</Excluded_Packages>
-                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\17.0\Bpl\dclcxPivotGridOLAPRS23.bpl">ExpressPivotGrid OLAP by Developer Express Inc.</Excluded_Packages>
-                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\17.0\Bpl\dclcxSchedulerTreeBrowserRS23.bpl">ExpressScheduler tree browser by Developer Express Inc.</Excluded_Packages>
-                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\17.0\Bpl\GMLib_D_Seattle10_FMX.bpl">GoogleMaps Library v1.5.2 FMX (Copyright © Xavier Martínez - cadetill)</Excluded_Packages>
-                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\17.0\Bpl\GMLibEdit_D_Seattle10.bpl">GoogleMaps Library Editors (Copyright © Xavier Martínez - cadetill)</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\dcloffice2k230.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\dclofficexp230.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dcloffice2k280.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dclofficexp280.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
                 </Excluded_Packages>
             </Delphi.Personality>
             <Deployment Version="4">

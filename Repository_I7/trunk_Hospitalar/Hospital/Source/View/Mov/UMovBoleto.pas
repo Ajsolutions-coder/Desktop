@@ -76,7 +76,6 @@ type
     btnVoltarDesconto: TcxButton;
     btnRetorno: TcxButton;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -89,6 +88,8 @@ type
     procedure btnVoltarDescontoClick(Sender: TObject);
     procedure btnConfiguraClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure FormResize(Sender: TObject);
   private
     { Private declarations }
 
@@ -99,6 +100,7 @@ type
 
 var
   FrmMovBoleto: TFrmMovBoleto;
+  vSqlFiltro: string;
 
 implementation
 
@@ -253,6 +255,7 @@ procedure TFrmMovBoleto.btnFiltrarClick(Sender: TObject);
 begin
   inherited;
   FrmFtrBoleto.ShowModal;
+  vSqlFiltro := DMBoleto.fdqryLISTA_BOLETO.SQL.Text;
 end;
 
 procedure TFrmMovBoleto.btnImprimirClick(Sender: TObject);
@@ -415,15 +418,14 @@ begin
   end;
 end;
 
-procedure TFrmMovBoleto.FormClose(Sender: TObject; var Action: TCloseAction);
+procedure TFrmMovBoleto.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassBoleto.FecharQueryLista();
   UClassBoleto.FecharQueryBoletoConf;
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Clear;
   DMBoleto.fdqryLISTA_BOLETO.SQL.Text := SqlPadrao;
-//  FreeAndNil(FrmFtrBoleto);
-//  FrmMovBoleto.Release;
-//  FrmMovBoleto := nil;
+  vSqlFiltro := EmptyStr;
 end;
 
 procedure TFrmMovBoleto.FormKeyDown(Sender: TObject; var Key: Word;
@@ -443,12 +445,29 @@ begin
     btnBaixarBoletaClick(Sender);
 end;
 
+procedure TFrmMovBoleto.FormResize(Sender: TObject);
+begin
+  inherited;
+  if not(vSqlFiltro = EmptyStr) then
+  begin
+    DMBoleto.fdqryLISTA_BOLETO.SQL.Clear;
+    DMBoleto.fdqryLISTA_BOLETO.SQL.Text := vSqlFiltro;
+    DMBoleto.fdqryLISTA_BOLETO.Open;
+  end
+  else
+  begin
+    UClassBoleto.FecharQueryLista;
+    UClassBoleto.AbrirQueryLista();
+  end;
+end;
+
 procedure TFrmMovBoleto.FormShow(Sender: TObject);
 begin
   vAction:='act_Mov_Boleto';
   inherited;
   // Guarda Sql Query
   SqlPadrao := DMBoleto.fdqryLISTA_BOLETO.SQL.Text;
+  vSqlFiltro := EmptyStr;
   // Criar tela de filtro
   Application.CreateForm(TFrmFtrBoleto, FrmFtrBoleto);
   // Abrir a Query que apresenta os dados no GRID

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<inherited ParentReport="Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3" PrintOptions.Printer="Padrão" ReportOptions.CreateDate="42016,7323557639" ReportOptions.LastChange="42685,6778804861" ScriptText.Text="procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;&#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+    <item Name="vVendedor"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data"/>
+  <TfrxReportPage Name="RelOS" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="48,25200024" Left="0" Top="226,7718" Width="755,906" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO" RowCount="0">
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="755,906" Height="48,25200024" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="0" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBClienteCLI_ID" Left="74,95238095" Top="1,88976378000001" Width="49,13385094" Height="15,11811024" DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetREL_GEO_PEDIDO.&#34;PEV_ID&#34;]"/>
+      <TfrxMemoView Name="mmoDetalheVendedor" Left="257,69511428" Top="1,88976378000001" Width="381,5599881" Height="15,11811024" DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_GEO_PEDIDO.&#34;CLI_RSOCIAL_NOME&#34;]"/>
+      <TfrxMemoView Name="frxDBClienteCLI_FANTASIA_APELIDO" Left="125,60592426" Top="1,88976378000001" Width="63,91465714" Height="15,11811024" DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO" DisplayFormat.Kind="fkDateTime" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetREL_GEO_PEDIDO.&#34;PEV_DT_EMISSAO&#34;]"/>
+      <TfrxMemoView Name="Memo6" Left="192,23809524" Top="1,88976378000001" Width="63,91465714" Height="15,11811024" DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO" DisplayFormat.Kind="fkDateTime" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetREL_GEO_PEDIDO.&#34;PEV_DT_FATURAMENTO&#34;]"/>
+      <TfrxMemoView Name="Memo27" Left="0,95238095" Top="2" Width="71,81103094" Height="15,11811024" DataField="PEV_STATUS" DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetREL_GEO_PEDIDO.&#34;PEV_STATUS&#34;]"/>
+      <TfrxMemoView Name="Memo15" Left="650,07916" Top="2" Width="94,15089714" Height="15,11811024" DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_GEO_PEDIDO.&#34;PEV_VALOR_TOTAL&#34;]"/>
+      <TfrxMemoView Name="Memo10" Align="baBottom" Left="4" Top="29,35436244" Width="98,0952381" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Enviado de: "/>
+      <TfrxMemoView Name="Memo16" Left="106,04731" Top="32,13389" Width="646,1270881" Height="15,11811024" DataField="LOC_ENDERECO" DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_GEO_PEDIDO.&#34;LOC_ENDERECO&#34;]"/>
+      <TfrxMemoView Name="Memo17" Left="3,77953" Top="15,67718" Width="98,0952381" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Endereço do Cliente: "/>
+      <TfrxMemoView Name="Memo18" Left="105,82684" Top="17,67718" Width="646,1270881" Height="15,11811024" DataSet="frxdbdtstREL_GEOLOCALIZACAO_PEDIDO" DataSetName="frxDBDatasetREL_GEO_PEDIDO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="0" ParentFont="False" Text="[frxDBDatasetREL_GEO_PEDIDO.&#34;CLI_ENDERECO&#34;] - [frxDBDatasetREL_GEO_PEDIDO.&#34;CLI_NUMERO&#34;] , [frxDBDatasetREL_GEO_PEDIDO.&#34;CLI_BAIRRO&#34;] - [frxDBDatasetREL_GEO_PEDIDO.&#34;CID_NOME&#34;] - [frxDBDatasetREL_GEO_PEDIDO.&#34;EST_SIGLA&#34;] - [frxDBDatasetREL_GEO_PEDIDO.&#34;CLI_CEP&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+          <item/>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89763291" Left="0" Top="377,953" Width="755,906">
+      <TfrxMemoView Name="Memo4" Align="baClient" Left="0" Top="0" Width="755,906" Height="18,89763291" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="4" ParentFont="False" VAlign="vaCenter" Text="[Date] [Time]"/>
+      <TfrxMemoView Name="Memo5" Align="baRight" Left="680,3154" Top="1,88976378000001" Width="75,5906" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Página [Page#]"/>
+    </TfrxPageFooter>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="30,23620583" Left="0" Top="173,85838" Width="755,906" Condition="&#60;frxDBDatasetREL_GEO_PEDIDO.&#34;PRELQUEBRA&#34;&#62;">
+      <TfrxMemoView Name="mmoQuebraCliente" Left="0,95238095" Top="0" Width="752,12647" Height="26,45671" DataSetName="frxDBPOSITIVACAO" Font.Charset="0" Font.Color="0" Font.Height="-12" Font.Name="Arial Narrow" Font.Style="1" Frame.Typ="12" ParentFont="False" VAlign="vaCenter" Text="[frxDBDatasetREL_GEO_PEDIDO.&#34;PRELTITQUEBRA&#34;]"/>
+    </TfrxGroupHeader>
+    <TfrxReportSummary Name="ReportSummary1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,8976378" Left="0" Top="336,37817" Width="755,906">
+      <TfrxMemoView Name="Memo23" Align="baClient" Left="0" Top="0" Width="755,906" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" Frame.Typ="12" HAlign="haRight" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo19" Left="695,59060095" Top="1,88976378000001" Width="60,13512714" Height="15,11811024" DataSetName="frxDBPOSITIVACAO" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDatasetREL_GEO_PEDIDO.&#34;PEV_VALOR_TOTAL&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo21" Left="552,33333333" Top="1,88976378000001" Width="105,48948714" Height="15,11811024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Total Geral:"/>
+    </TfrxReportSummary>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="96" Left="0" Top="18,89765" Width="755,906">
+      <TfrxMemoView Name="Memo2" Align="baBottom" Left="0,95238095" Top="77,10235" Width="755,906" Height="18,89765" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" Frame.Typ="12" HAlign="haCenter" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo8" Left="0,95238095" Top="1,07977714" Width="393,07112" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="Localização Geográfica de Pedidos de Venda"/>
+      <TfrxMemoView Name="vDescFiltro" Left="0,95238095" Top="31,31601714" Width="393,07112" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordBreak="True" VAlign="vaCenter" Text="[vDescFiltros]"/>
+      <TfrxMemoView Name="Memo9" Left="0,95238095" Top="60,33178714" Width="147,40167" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: [Date]"/>
+      <TfrxMemoView Name="Memo26" Left="152,91311095" Top="60,33183108" Width="124,72449" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: [Time]"/>
+      <TfrxMemoView Name="vNomeEmpresa" Left="398,29993904" Top="1,07977714" Width="359,05535" Height="75,5906" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo1" Align="baBottom" Left="74,95238095" Top="77,1023622" Width="49,13385094" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Código"/>
+      <TfrxMemoView Name="Memo11" Align="baBottom" Left="257,69511428" Top="77,1023622" Width="381,5599881" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Razão Social"/>
+      <TfrxMemoView Name="Memo12" Align="baBottom" Left="125,60592426" Top="77,1023622" Width="63,91465714" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Dt. Emissão"/>
+      <TfrxMemoView Name="Memo14" Align="baBottom" Left="192,23809524" Top="77,1023622" Width="63,91465714" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Dt. Faturado"/>
+      <TfrxMemoView Name="Memo7" Align="baBottom" Left="0,95238095" Top="77,1023622" Width="71,81103094" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Status"/>
+      <TfrxMemoView Name="Memo13" Align="baBottom" Left="650,07916" Top="77,1023622" Width="94,15089714" Height="18,8976378" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Valor"/>
+    </TfrxPageHeader>
+  </TfrxReportPage>
+</inherited>

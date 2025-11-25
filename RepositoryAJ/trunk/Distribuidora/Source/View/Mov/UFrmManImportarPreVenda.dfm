@@ -2,72 +2,66 @@ inherited frmManImportarPreVenda: TfrmManImportarPreVenda
   Caption = ''
   ClientHeight = 196
   ClientWidth = 439
-  ExplicitWidth = 445
-  ExplicitHeight = 225
-  PixelsPerInch = 96
+  ExplicitWidth = 451
+  ExplicitHeight = 234
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 141
     Width = 439
     Height = 55
     TabOrder = 0
-    ExplicitTop = 141
-    ExplicitWidth = 439
+    ExplicitTop = 140
+    ExplicitWidth = 435
     ExplicitHeight = 55
-    inherited btnFechar: TBitBtn
-      Left = 307
-      Top = 68
-      ExplicitLeft = 307
-      ExplicitTop = 68
-    end
-    inherited btnCancelar: TBitBtn
-      Left = 169
-      Top = 2
+    inherited btnCancelar: TcxButton
+      Left = 68
       Width = 134
       Height = 51
-      Align = alRight
-      ExplicitLeft = 169
-      ExplicitTop = 2
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 64
       ExplicitWidth = 134
       ExplicitHeight = 51
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 303
-      Top = 2
       Width = 134
       Height = 51
-      Align = alRight
-      ExplicitLeft = 303
-      ExplicitTop = 2
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 299
       ExplicitWidth = 134
       ExplicitHeight = 51
+    end
+    inherited btnFechar: TcxButton
+      Left = 202
+      Height = 51
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 202
     end
   end
   inherited pnlDados: TPanel
     Width = 439
     Height = 141
     TabOrder = 1
-    ExplicitWidth = 439
-    ExplicitHeight = 141
+    ExplicitWidth = 435
+    ExplicitHeight = 140
     inherited pgcManutencao: TPageControl
       Width = 435
       Height = 137
       Font.Height = -16
       Font.Style = [fsBold]
       ParentFont = False
-      ExplicitWidth = 435
-      ExplicitHeight = 137
+      ExplicitWidth = 431
+      ExplicitHeight = 136
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Digite o n'#250'mero desejado'
-        ExplicitLeft = 4
         ExplicitTop = 30
         ExplicitWidth = 427
         ExplicitHeight = 103
         inherited pnlDadosPrincipais: TPanel
           Width = 427
           Height = 103
-          ExplicitWidth = 427
-          ExplicitHeight = 103
+          ExplicitWidth = 423
+          ExplicitHeight = 102
           object edtNumero: TJvComboEdit
             Left = 2
             Top = 2
@@ -139,6 +133,7 @@ inherited frmManImportarPreVenda: TfrmManImportarPreVenda
             OnButtonClick = edtNumeroButtonClick
             OnKeyPress = edtNumeroKeyPress
             NumbersOnly = True
+            ExplicitWidth = 419
             ExplicitHeight = 85
           end
         end

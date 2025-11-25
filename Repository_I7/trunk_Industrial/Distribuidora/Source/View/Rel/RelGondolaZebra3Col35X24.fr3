@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="45420,3751359259" ScriptLanguage="PascalScript" ScriptText.Text="procedure BarCode1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;                               &#13;&#10;end;&#13;&#10;&#13;&#10;procedure BarCode2OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;end;&#13;&#10;&#13;&#10;procedure BarCode3OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;end;&#13;&#10;&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelGondolaZebra3Col35X24" PaperWidth="114" PaperHeight="26" PaperSize="256" LeftMargin="3" RightMargin="2" TopMargin="2" BottomMargin="2" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="98,26771654" Left="0" Top="18,89765" Width="411,96877" OnBeforePrint="MasterData1OnBeforePrint" Columns="3" ColumnWidth="128,503937007874" ColumnGap="11,3385826771654" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" RowCount="0">
+      <TfrxBarCodeView Name="BarCode1" Left="12,64173716" Top="47,91342" Width="103" Height="22,67715559" OnBeforePrint="BarCode1OnBeforePrint" BarType="bcCodeEAN13" DataField="PRD_COD_BARRAS" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Expression="&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_COD_BARRAS&#34;&#62;" Rotation="0" Text="7891035210006" WideBarRatio="1" Zoom="1" Font.Charset="1" Font.Color="0" Font.Height="-8" Font.Name="Arial" Font.Style="1"/>
+      <TfrxMemoView Name="frxDBdtsGONDOLA_ZEBRAPRD_CODIGO" Left="2,33859" Top="6,33859" Width="124,72441433" Height="22,67718" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Font.Charset="1" Font.Color="0" Font.Height="-8" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Wysiwyg="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_CODIGO&#34;] - [frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo1" Left="2,33859" Top="28,45671" Width="124,72441433" Height="20,7874015748032" DataField="PRD_PRECO_VENDA" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Wysiwyg="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_PRECO_VENDA&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

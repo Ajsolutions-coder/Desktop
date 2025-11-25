@@ -1,5 +1,4 @@
 object DMFormaPagto: TDMFormaPagto
-  OldCreateOrder = False
   Height = 434
   Width = 814
   object fdtrnsFormaPagto: TFDTransaction

@@ -29,7 +29,7 @@ uses UClassGlobal, System.SysUtils, UClassCliente, DB, FireDAC.Comp.Client, UDMB
   procedure AlterarSelecaoItens(pBordero: Integer; pSelecionar: string);
 
   //Selecionar clientes
-  procedure AbrirQueryListaCliente;
+  procedure AbrirQueryListaCliente(pTipo: integer);
   procedure FecharQueryListaCliente();
   procedure IncluirBorderoCobrancaItem();
   procedure ExcluirBorderoCobrancaItem(pBorderoCobranca: integer);
@@ -81,7 +81,7 @@ var
 implementation
 
 uses UDMBorderoCobranca, UClassAuditoria, UClassBoleto, UCadBoletoConf,
-  UDMBoleto, USplash;
+  UDMBoleto, USplash, UClassFormaPagto, UDMFormaPagto;
 
 procedure AbrirQueryLista;
 begin
@@ -117,6 +117,8 @@ begin
   UClassBorderoCobranca.AbrirQueryListaItem(pAbertura);
   // Abrir Query Lista cliente
   UClassBorderoCobranca.AbrirQueryListaCobrancaCliente(pAbertura);
+  // Abrir Query Recebimentos
+  UClassFormaPagto.AbrirQueryPesquisa;
 
   // Abrir Query para manutenção do Recebimento
   DMBorderoCobranca.fdqryTB_BORDERO_COB.Close;
@@ -151,24 +153,24 @@ begin
       DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_STATUS.AsString := 'C';
       DMBorderoCobranca.fdqryTB_BORDERO_COB.Post;
       try
-        registro := DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.GetBookmark;
-        DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.DisableControls;
-        DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.First;
-        while not(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.Eof) do
+        registro := DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.GetBookmark;
+        DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.DisableControls;
+        DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.First;
+        while not(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Eof) do
         begin
           //Cancelar recebimento
           if (DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEMBCI_RECEBIMENTO.AsInteger > 0) then
             UClassBorderoCobranca.CancelarRecebimento(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEMBCI_RECEBIMENTO.AsInteger);
 
-          DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.Next;
+          DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Next;
         end;
       finally
-        if (Registro <> nil) and (DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.RecordCount > 0) then
+        if (Registro <> nil) and (DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.RecordCount > 0) then
         begin
-          DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.GotoBookmark(Registro);
-          DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.FreeBookmark(Registro);
+          DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.GotoBookmark(Registro);
+          DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.FreeBookmark(Registro);
         end;
-        DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.EnableControls;
+        DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.EnableControls;
       end;
     end
     else
@@ -220,6 +222,10 @@ begin
   DMBorderoCobranca.fdqryTB_BORDERO_COB.Close;
   DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.Close;
   DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Close;
+
+  DMFormaPagto.fdqryPESQUISA_FORMA_PAGTO.Filtered := False;
+  DMFormaPagto.fdqryPESQUISA_FORMA_PAGTO.Close;
+
   // Fehar Query que mostra auditoria do registro
   UClassAuditoria.FecharQueryAuditoriaRegistro;
 end;
@@ -333,7 +339,7 @@ begin
   // Abrir Query para manutenção dos Itens do bordero
   DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.Close;
   DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.ParamByName('bci_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.ParamByName('bci_bordero_cobranca').AsInteger := pAbertura.pInteger01;
+  DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.ParamByName('bci_cobranca_origem').AsInteger := pAbertura.pInteger01;
   DMBorderoCobranca.fdqryLISTA_BORDERO_COB_ITEM.Open;
 end;
 
@@ -434,24 +440,67 @@ begin
 
 end;
 
-procedure AbrirQueryListaCliente;
+procedure AbrirQueryListaCliente(pTipo: integer);
 var
   SqlPadrao: String;
 begin
   DMBorderoCobranca.fdqryLISTA_CLIENTES.Close;
-  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMBorderoCobranca.fdqryLISTA_CLIENTES);
   DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Clear;
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add(SqlPadrao);
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add(' where                                                          ');
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('      (tb_cliente.cli_empresa = :cli_empresa)                   ');
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    and                                                         ');
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('      (tb_cliente.cli_status <> ''I'')                          ');
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    and                                                         ');
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('      (tb_cliente.cli_bloqueado <> ''S'')                       ');
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    and                                                         ');
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('      (tb_cliente.cli_grupo = ''23888'')                        ');
 
-  DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add(' order by tb_cliente.cli_rsocial_nome                           ');
+  if (pTipo = 0) then
+  begin
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add(' select                                                            ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    tb_cliente.cli_id,                                             ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    tb_cliente.cli_fantasia_apelido,                               ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    tb_cliente.cli_vendedor,                                       ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    tb_cliente.cli_gerar_boletos,                                  ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    coalesce(tb_cliente.cli_vcto_boleto, 10) as cli_vcto_boleto,   ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    tb_cliente.cli_valor_mensalidade,                              ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    tb_cliente.cli_dt_inicio                                       ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add(' from tb_cliente                                                   ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add(' where                                                             ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('      (tb_cliente.cli_empresa = :cli_empresa)                      ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    and                                                            ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('      (tb_cliente.cli_status <> ''I'')                             ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    and                                                            ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('      (tb_cliente.cli_bloqueado <> ''S'')                          ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    and                                                            ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('      (tb_cliente.cli_grupo = ''23888'')                           ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add(' order by tb_cliente.cli_rsocial_nome                              ');
+  end
+  else
+  begin
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('SELECT                                                             ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    DISTINCT c.cli_id,                                             ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    C.cli_rsocial_nome as cli_fantasia_apelido,                    ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    c.cli_vendedor,                                                ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    c.cli_gerar_boletos,                                           ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    coalesce(c.cli_vcto_boleto, 10) as cli_vcto_boleto,            ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    c.cli_valor_mensalidade,                                       ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    c.cli_dt_inicio                                                ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('FROM tb_cliente c                                                  ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('INNER JOIN tb_recebimento r                                        ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    ON r.rec_empresa = c.cli_empresa                               ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    AND r.rec_cliente = c.cli_id                                   ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('INNER JOIN tb_recebimento_item ri                                  ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    ON r.rec_empresa = ri.rit_empresa                              ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    AND r.rec_id = ri.rit_recebimento                              ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('    AND ri.rit_acao = ''RC''                                       ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('WHERE c.cli_empresa = :cli_empresa                                 ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('  AND r.rec_status IN (''BX'', ''PB'') -- pago                     ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('  AND ri.rit_dt_acao BETWEEN :data_inicial AND :data_final         ');
+
+    //DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('  AND ((c.cli_grupo = 23888) OR (c.cli_grupo IS NULL))             ');
+
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('  AND (c.cli_grupo = 23888)                                        ');
+
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('  AND (c.cli_status <> ''I'')                                      ');
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.SQL.Add('  AND (c.cli_bloqueado <> ''S'')                                   ');
+
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.ParamByName('data_inicial').AsDate := EncodeDate(YearOf(Date), 1, 1);
+    DMBorderoCobranca.fdqryLISTA_CLIENTES.ParamByName('data_final').AsDate := EncodeDate(YearOf(Date), 12, 31);
+  end;
+
   DMBorderoCobranca.fdqryLISTA_CLIENTES.ParamByName('cli_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMBorderoCobranca.fdqryLISTA_CLIENTES.Open();
 end;
@@ -692,10 +741,22 @@ begin
     Query.Connection := DmBase.fdconBase;
     Query.Transaction := DMBorderoCobranca.fdtrnsBorderoCobranca;
 
+    ConstruiSplash('Aguarde... Incluíndo os clientes.', 'V', True);
+
     DMBorderoCobranca.fdqryLISTA_CLIENTES.First;
+    i := 0;
+
+    FrmSplash.pbProgresso.Position := 1;
+    FrmSplash.pbProgresso.Properties.Min := 1;
+    FrmSplash.pbProgresso.Properties.Max := DMBorderoCobranca.fdqryLISTA_CLIENTES.RecordCount;
 
     while (not(DMBorderoCobranca.fdqryLISTA_CLIENTES.Eof)) do
     begin
+      i := i + 1;
+
+      FrmSplash.pbProgresso.Position := i + 1;
+      FrmSplash.pbProgresso.Refresh;
+
       Query.Close;
       Query.SQL.Clear;
       Query.SQL.Add(' update or insert into TB_BORDERO_COBRANCA_CLIENTE (BCC_EMPRESA,                ');
@@ -705,6 +766,7 @@ begin
       Query.SQL.Add('                                                    BCC_GERAR,                  ');
       Query.SQL.Add('                                                    BCC_DIA_VCTO,               ');
       Query.SQL.Add('                                                    BCC_STATUS,                 ');
+      Query.SQL.Add('                                                    BCC_FORMA_PGTO,             ');
       Query.SQL.Add('                                                    BCC_PARCELA)                ');
       Query.SQL.Add(' values (:BCC_EMPRESA,                                                          ');
       Query.SQL.Add('         :BCC_BORDERO_COBRANCA,                                                 ');
@@ -713,6 +775,7 @@ begin
       Query.SQL.Add('         :BCC_GERAR,                                                            ');
       Query.SQL.Add('         :BCC_DIA_VCTO,                                                         ');
       Query.SQL.Add('         :BCC_STATUS,                                                           ');
+      Query.SQL.Add('         :BCC_FORMA_PGTO,                                                       ');
       Query.SQL.Add('         :BCC_PARCELA)                                                          ');
       Query.SQL.Add(' matching (BCC_EMPRESA, BCC_BORDERO_COBRANCA, BCC_CLIENTE)                      ');
 
@@ -724,6 +787,7 @@ begin
       Query.ParamByName('BCC_STATUS').AsString            := 'N';
       Query.ParamByName('BCC_PARCELA').AsInteger          := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_NR_PARCELAS.AsInteger;
       Query.ParamByName('BCC_DIA_VCTO').AsInteger         := DMBorderoCobranca.fdqryLISTA_CLIENTESCLI_VCTO_BOLETO.AsInteger;
+      Query.ParamByName('BCC_FORMA_PGTO').AsInteger       := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_FORMA_PGTO.AsInteger;
       Query.ExecSQL;
 
       DMBorderoCobranca.fdqryLISTA_CLIENTES.Next
@@ -732,6 +796,7 @@ begin
     Query.Close;
   finally
     FreeAndNil(Query);
+    DestruirSplash;
   end;
 end;
 
@@ -956,33 +1021,30 @@ begin
     Query             := TFDQuery.Create(nil);
     Query.Connection  := DMBase.fdconBase;
     Query.Transaction := DMBorderoCobranca.fdtrnsBorderoCobranca;
+
+    Query.Close;
     Query.SQL.Clear;
-    Query.SQL.Add(' UPDATE tb_recebimento                                                             ');
-    Query.SQL.Add(' SET tb_recebimento.rec_status = :pStatus,                                         ');
-    Query.SQL.Add('     tb_recebimento.rec_aberto = :pAberto                                          ');
+    Query.SQL.Add(' Delete from tb_recebimento_item                                                   ');
+    Query.SQL.Add(' where                                                                             ');
+    Query.SQL.Add('     ((tb_recebimento_item.rit_empresa = :rec_empresa)                             ');
+    Query.SQL.Add('   and                                                                             ');
+    Query.SQL.Add('     (tb_recebimento_item.rit_recebimento = :rec_id))                              ');
+    Query.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('rec_id').AsInteger      := pRecebimento;
+    Query.ExecSQL;
+
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' Delete from tb_recebimento                                                             ');
     Query.SQL.Add(' where                                                                             ');
     Query.SQL.Add('     ((tb_recebimento.rec_empresa = :rec_empresa)                                  ');
     Query.SQL.Add('   and                                                                             ');
     Query.SQL.Add('     (tb_recebimento.rec_id = :rec_id))                                            ');
     Query.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
     Query.ParamByName('rec_id').AsInteger      := pRecebimento;
-    Query.ParamByName('pStatus').AsString      := 'CN';
-    Query.ParamByName('pAberto').AsString      := 'N';
     Query.ExecSQL;
     Query.Close;
 
-    ClassRecebimentoItem := TRecebimentoItem.Create;
-    ClassRecebimentoItem.RitRecebimento     := pRecebimento;
-    ClassRecebimentoItem.RitAcao            := 'CN';
-    ClassRecebimentoItem.RitDtAcao          := getDate;
-    ClassRecebimentoItem.RitValor           := 0;
-    ClassRecebimentoItem.RitHistorico       := 'CANCELAMENTO MANUAL DO RECEBIMENTO';
-    ClassRecebimentoItem.RitDtLancamento    := getNow();
-    ClassRecebimentoItem.RitOrigemMovimento := 'MANUAL';
-    ClassRecebimentoItem.RitOrigemNumero    := pRecebimento;
-    ClassRecebimentoItem.RitUsuario         := TGlobal.GetInstance.UsuId;
-    // Incluir Movimentação para o Recebimento
-    UClassRecebimento.IncluirMovimentacaoRecebimento(ClassRecebimentoItem, DMBorderoCobranca.fdtrnsBorderoCobranca);
     // Comitar
     if (DMBorderoCobranca.fdtrnsBorderoCobranca.Active) then
       DMBorderoCobranca.fdtrnsBorderoCobranca.Commit;
@@ -1052,6 +1114,7 @@ begin
                                               EmptyStr,
                                               EmptyStr,
                                               DMBoleto.fdqryTB_BOLETO_CONFBOLC_ID.AsString,
+                                              0,
                                               0,
                                               0,
                                               0);
@@ -1267,6 +1330,7 @@ begin
                                             DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsString,
                                             EmptyStr,
                                             DMBoleto.fdqryTB_BOLETO_CONFBOLC_ID.AsString,
+                                            0,
                                             0,
                                             0,
                                             0);
@@ -1516,6 +1580,7 @@ begin
                                               EmptyStr,
                                               EmptyStr,
                                               IntToStr(vBoletoConf),
+                                              0,
                                               0,
                                               0,
                                               0);
@@ -1868,7 +1933,6 @@ begin
   try
     if not(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.RecordCount = 0) then
     begin
-
       if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString = 'E') then
         UClassRecebimento.ExcluirRecebimentosGerados('COBRANCA', DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsInteger, DMBorderoCobranca.fdtrnsBorderoCobranca);
 
@@ -1893,108 +1957,121 @@ begin
         FrmSplash.pbProgresso.Position := vContador + 1;
         FrmSplash.pbProgresso.Refresh;
 
-        if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E') then
+        if (DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_GERAR.AsString = 'S') then
         begin
-          vCarne := TGlobal.GetInstance.proximoID('TB_NUMERO_CARNE');
-          vAbertura.pInteger01 := vCarne;
-        end
-        else
-        begin
-          vCarne := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsInteger;
-          vAbertura.pInteger01 := vCarne;
-        end;
-
-        Query := TFDQuery.Create(nil);
-        try
-          Query.Connection := DMBase.fdconBase;
-          Query.Transaction := DMBorderoCobranca.fdtrnsBorderoCobranca;
-          Query.Close;
-          Query.SQL.Clear;
-          Query.SQL.Add(' update or insert into TB_BORDERO_COBRANCA_ITEM (BCI_EMPRESA,              ');
-          Query.SQL.Add('                                                 BCI_BORDERO_COBRANCA,     ');
-          Query.SQL.Add('                                                 BCI_SEQUENCIAL,           ');
-          Query.SQL.Add('                                                 BCI_CLIENTE,              ');
-          Query.SQL.Add('                                                 BCI_DT_EMISSAO,           ');
-          Query.SQL.Add('                                                 BCI_PARCELA)              ');
-          Query.SQL.Add('                                         values (:BCI_EMPRESA,             ');
-          Query.SQL.Add('                                                 :BCI_BORDERO_COBRANCA,    ');
-          Query.SQL.Add('                                                 :BCI_SEQUENCIAL,          ');
-          Query.SQL.Add('                                                 :BCI_CLIENTE,             ');
-          Query.SQL.Add('                                                 :BCI_DT_EMISSAO,          ');
-          Query.SQL.Add('                                                 :BCI_PARCELA)             ');
-          Query.SQL.Add(' matching (BCI_EMPRESA, BCI_BORDERO_COBRANCA, BCI_SEQUENCIAL)              ');
-
-          Query.ParamByName('BCI_EMPRESA').AsInteger   := TGlobal.GetInstance.EmpId;
-          Query.ParamByName('BCI_BORDERO_COBRANCA').AsInteger := vCarne;
-          Query.ParamByName('BCI_SEQUENCIAL').AsInteger := 1;
-          Query.ParamByName('BCI_CLIENTE').AsInteger := DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_CLIENTE.AsInteger;
-          Query.ParamByName('BCI_DT_EMISSAO').AsDate := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_DT_EMISSAO.AsDateTime;
-          Query.ParamByName('BCI_PARCELA').AsInteger := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_NR_PARCELAS.AsInteger;
-          Query.ExecSQL;
-        finally
-          FreeAndNil(Query);
-        end;
-
-        if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E') then
-          UClassRecebimento.ExcluirRecebimentosGerados('CARNE', vCarne, DMBorderoCobranca.fdtrnsBorderoCobranca);
-
-        vInicioAno := (MonthOf(DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_DATA_REF.AsDateTime) = 1);
-
-        for vParcela := 1 to DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_NR_PARCELAS.AsInteger do
-        begin
-          // Adiciona um mês à data inicial
-
-           if (vParcela = 1) then
-             vDataVencimento := CalcularDataVencimento(DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_DATA_REF.AsDateTime, Trunc(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_DIA_VCTO.AsInteger), vInicioAno)
-           else
-             vDataVencimento := CalcularDataVencimento(vDataVencimento, Trunc(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_DIA_VCTO.AsInteger));
-
-          objRecebimento := TRecebimento.Create;
-          try
-            objRecebimento.RecTipo          := 'DP';
-            objRecebimento.RecStatus        := 'AB';
-            objRecebimento.RecCliente       := DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_CLIENTE.AsInteger;
-            objRecebimento.RecDtVencimento  := vDataVencimento;
-            objRecebimento.RecDtLancamento  := getNow();
-
-            if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E') then
-              objRecebimento.RecDocumento     := 'C' + IntToStr(vCarne) + '-' + IntToStr(vParcela)
-            else
-              objRecebimento.RecDocumento     := 'C' + IntToStr(vCarne) + '-' + IntToStr(vContador);
-
-            objRecebimento.RecValor         := DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_VALOR.AsCurrency;
-            objRecebimento.RecAberto        := 'S';
-            objRecebimento.RecUsuario       := TGlobal.GetInstance.UsuId;
-            objRecebimento.RecIdOrigem      := vCarne;
-
-            if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E') then
-            begin
-              objRecebimento.RecDtEmissao     := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_DATA_REF.AsDateTime;
-              objRecebimento.RecOrigem        := 'CARNE';
-              objRecebimento.RecObservacao    := 'INCLUSÃO DO RECEBIMENTO PELO CARNÊ: ' + IntToStr(vCarne);
-            end
-            else
-            begin
-              objRecebimento.RecDtEmissao     := getNow();
-              objRecebimento.RecOrigem        := 'COBRANCA';
-              objRecebimento.RecObservacao    := 'INCLUSÃO DO RECEBIMENTO PELA COBRANÇA: ' + IntToStr(vCarne);
-            end;
-
-            objRecebimento.RecSistema       := 'S';
-            objRecebimento.RecPagoCartao    := 'N';
-            objRecebimento.RecParcela       := vParcela;
-            objRecebimento.RecQtdeParcela   := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_NR_PARCELAS.AsInteger;
-            objRecebimento.RecBorderoCobranca := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsInteger;
-
-            UClassRecebimento.IncluirRecebimento(objRecebimento, DMBorderoCobranca.fdtrnsBorderoCobranca, 'I');
-          finally
-            FreeAndNil(objRecebimento);
+          if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E') then
+          begin
+            vCarne := TGlobal.GetInstance.proximoID('TB_NUMERO_CARNE');
+            vAbertura.pInteger01 := vCarne;
+          end
+          else
+          begin
+            vCarne := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsInteger;
+            vAbertura.pInteger01 := vCarne;
           end;
-        end;
 
-        DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Edit;
-          DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_STATUS.AsString := 'S';
-        DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Post;
+          Query := TFDQuery.Create(nil);
+          try
+            Query.Connection := DMBase.fdconBase;
+            Query.Transaction := DMBorderoCobranca.fdtrnsBorderoCobranca;
+            Query.Close;
+            Query.SQL.Clear;
+            Query.SQL.Add(' update or insert into TB_BORDERO_COBRANCA_ITEM (BCI_EMPRESA,              ');
+            Query.SQL.Add('                                                 BCI_BORDERO_COBRANCA,     ');
+            Query.SQL.Add('                                                 BCI_SEQUENCIAL,           ');
+            Query.SQL.Add('                                                 BCI_CLIENTE,              ');
+            Query.SQL.Add('                                                 BCI_DT_EMISSAO,           ');
+            Query.SQL.Add('                                                 BCI_FORMA_PGTO,           ');
+            Query.SQL.Add('                                                 BCI_DATA_REFERENCIA,      ');
+            Query.SQL.Add('                                                 BCI_COBRANCA_ORIGEM,      ');
+            Query.SQL.Add('                                                 BCI_PARCELA)              ');
+            Query.SQL.Add('                                         values (:BCI_EMPRESA,             ');
+            Query.SQL.Add('                                                 :BCI_BORDERO_COBRANCA,    ');
+            Query.SQL.Add('                                                 :BCI_SEQUENCIAL,          ');
+            Query.SQL.Add('                                                 :BCI_CLIENTE,             ');
+            Query.SQL.Add('                                                 :BCI_DT_EMISSAO,          ');
+            Query.SQL.Add('                                                 :BCI_FORMA_PGTO,          ');
+            Query.SQL.Add('                                                 :BCI_DATA_REFERENCIA,     ');
+            Query.SQL.Add('                                                 :BCI_COBRANCA_ORIGEM,     ');
+            Query.SQL.Add('                                                 :BCI_PARCELA)             ');
+            Query.SQL.Add(' matching (BCI_EMPRESA, BCI_BORDERO_COBRANCA, BCI_SEQUENCIAL)              ');
+
+            Query.ParamByName('BCI_EMPRESA').AsInteger   := TGlobal.GetInstance.EmpId;
+            Query.ParamByName('BCI_BORDERO_COBRANCA').AsInteger := vCarne;
+            Query.ParamByName('BCI_SEQUENCIAL').AsInteger := 1;
+            Query.ParamByName('BCI_CLIENTE').AsInteger := DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_CLIENTE.AsInteger;
+            Query.ParamByName('BCI_DT_EMISSAO').AsDate := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_DT_EMISSAO.AsDateTime;
+            Query.ParamByName('BCI_PARCELA').AsInteger := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_NR_PARCELAS.AsInteger;
+            Query.ParamByName('BCI_FORMA_PGTO').AsInteger := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_FORMA_PGTO.AsInteger;
+            Query.ParamByName('BCI_DATA_REFERENCIA').AsDate := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_DATA_REF.AsDateTime;
+            Query.ParamByName('BCI_COBRANCA_ORIGEM').AsInteger := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsInteger;
+            Query.ExecSQL;
+          finally
+            FreeAndNil(Query);
+          end;
+
+          if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E') then
+            UClassRecebimento.ExcluirRecebimentosGerados('CARNE', vCarne, DMBorderoCobranca.fdtrnsBorderoCobranca);
+
+          vInicioAno := (MonthOf(DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_DATA_REF.AsDateTime) = 1);
+
+          for vParcela := 1 to DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_NR_PARCELAS.AsInteger do
+          begin
+            // Adiciona um mês à data inicial
+
+             if (vParcela = 1) then
+               vDataVencimento := CalcularDataVencimento(DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_DATA_REF.AsDateTime, Trunc(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_DIA_VCTO.AsInteger), vInicioAno)
+             else
+               vDataVencimento := CalcularDataVencimento(vDataVencimento, Trunc(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_DIA_VCTO.AsInteger));
+
+            objRecebimento := TRecebimento.Create;
+            try
+              objRecebimento.RecTipo          := 'DP';
+              objRecebimento.RecStatus        := 'AB';
+              objRecebimento.RecCliente       := DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_CLIENTE.AsInteger;
+              objRecebimento.RecDtVencimento  := vDataVencimento;
+              objRecebimento.RecDtLancamento  := getNow();
+              objRecebimento.RecFormaPagto    := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_FORMA_PGTO.AsInteger;
+
+              if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E') then
+                objRecebimento.RecDocumento     := 'C' + IntToStr(vCarne) + '-' + IntToStr(vParcela)
+              else
+                objRecebimento.RecDocumento     := 'C' + IntToStr(vCarne) + '-' + IntToStr(vContador);
+
+              objRecebimento.RecValor         := DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_VALOR.AsCurrency;
+              objRecebimento.RecAberto        := 'S';
+              objRecebimento.RecUsuario       := TGlobal.GetInstance.UsuId;
+              objRecebimento.RecIdOrigem      := vCarne;
+
+              if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E') then
+              begin
+                objRecebimento.RecDtEmissao     := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_DATA_REF.AsDateTime;
+                objRecebimento.RecOrigem        := 'CARNE';
+                objRecebimento.RecObservacao    := 'INCLUSÃO DO RECEBIMENTO PELO CARNÊ: ' + IntToStr(vCarne);
+              end
+              else
+              begin
+                objRecebimento.RecDtEmissao     := getNow();
+                objRecebimento.RecOrigem        := 'COBRANCA';
+                objRecebimento.RecObservacao    := 'INCLUSÃO DO RECEBIMENTO PELA COBRANÇA: ' + IntToStr(vCarne);
+              end;
+
+              objRecebimento.RecSistema       := 'S';
+              objRecebimento.RecPagoCartao    := 'N';
+              objRecebimento.RecParcela       := vParcela;
+              objRecebimento.RecQtdeParcela   := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_NR_PARCELAS.AsInteger;
+              objRecebimento.RecBorderoCobranca := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsInteger;
+
+              UClassRecebimento.IncluirRecebimento(objRecebimento, DMBorderoCobranca.fdtrnsBorderoCobranca, 'I');
+            finally
+              FreeAndNil(objRecebimento);
+            end;
+          end;
+
+          DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Edit;
+            DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_STATUS.AsString := 'S';
+          DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Post;
+        end;
 
         DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Next;
       end;
@@ -2013,23 +2090,18 @@ var
 begin
   // Obtém o ano e mês da data inicial
   DecodeDate(DataInicial, Ano, Mes, Dia);
-
   // Adiciona um mês à data inicial
   if not(pInicioAno) then
     DataFinal := IncMonth(DataInicial, 1)
   else
     DataFinal := DataInicial;
-
   // Ajusta o mês para garantir que a data final esteja no mês correto
   DecodeDate(DataFinal, Ano, Mes, Dia);
-
   // Ajusta o dia da data final para o dia de vencimento
   // Se o dia do vencimento é maior do que o último dia do mês, ajusta para o último dia do mês
   if DiaVencimento > DaysInMonth(DataFinal) then
     DiaVencimento := DaysInMonth(DataFinal);
-
   DataFinal := EncodeDate(Ano, Mes, DiaVencimento);
-
   Result := DataFinal;
 end;
 
@@ -2295,6 +2367,7 @@ var
   vBoleto: TBoleto;
   vAberturaConf: TParametro;
   vContador: Integer;
+  vCaminhoPDF: String;
 begin
   ConstruiSplash('Aguarde... Gerando os carnês dos clientes.', 'V', True);
   FrmSplash.pbProgresso.Position := 1;
@@ -2386,7 +2459,18 @@ begin
     DestruirSplash;
   end;
   // Imprimir Boletos Selecionados
-  DMBoleto.ACBrBoleto.Imprimir;
+  //DMBoleto.ACBrBoleto.GerarPDF('C:\Temp\Boleto.pdf');
+
+  ConstruiSplash('Aguarde... Criando arquivo PDF dos carnês.', 'V', False);
+
+  try
+    vCaminhoPDF := ExtractFilePath(Application.ExeName) + '\Boleto_' + FormatDateTime('yyyymmdd_hhnnss', Now) + '.pdf';
+    DMBoleto.ACBrBoletoFCFR.NomeArquivo := vCaminhoPDF;
+    DMBoleto.ACBrBoletoFCFR.GerarPDF;
+  finally
+    DestruirSplash;
+    MessageDlg('Caminho do PDF ' + vCaminhoPDF, mtInformation, [mbOK], 0);
+  end;
 
   // Limpar Boletos
   DMBoleto.ACBrBoleto.ListadeBoletos.Clear;
@@ -2399,28 +2483,29 @@ end;
 
 procedure AlterarSelecaoClientes(pBordero: Integer; pSelecionar: string);
 var
-  QueryAlterarItens: TFDQuery;
-  registro: TBookmark;
+  Query: TFDQuery;
+  vDtVcto, vDia: string;
+  i, vParcelas, vMeses: Integer;
+  vParcelaPorporcional, vVlrParcela: Currency;
 begin
-  if not(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.active) then
-    exit;
-  registro := DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.GetBookmark;
+  Query := TFDQuery.Create(nil);
   try
-    DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.First;
-    while not(DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Eof) do
-    begin
-      DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Edit;
-      DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTEBCC_GERAR.AsString := pSelecionar;
-      DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Post;
-      DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Next
-    end;
+    Query.Connection := DmBase.fdconBase;
+    Query.Transaction := DMBorderoCobranca.fdtrnsBorderoCobranca;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('  update TB_BORDERO_COBRANCA_CLIENTE                   ');
+    Query.SQL.Add(' set                                                  ');
+    Query.SQL.Add('     BCC_GERAR = :BCC_GERAR                            ');
+    Query.SQL.Add(' where (BCC_EMPRESA = :BCC_EMPRESA) and                ');
+    Query.SQL.Add('       (BCC_BORDERO_COBRANCA = :BCC_BORDERO_COBRANCA)  ');
+    Query.ParamByName('BCC_EMPRESA').AsInteger          := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('BCC_BORDERO_COBRANCA').AsInteger := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsInteger;
+    Query.ParamByName('BCC_GERAR').AsString             := pSelecionar;
+    Query.ExecSQL;
+    Query.Close;
   finally
-    if (Registro <> nil) and (DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.RecordCount > 0) then
-    begin
-      DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.GotoBookmark(Registro);
-      DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.FreeBookmark(Registro);
-    end;
-    DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.EnableControls;
+    FreeAndNil(Query);
   end;
 end;
 

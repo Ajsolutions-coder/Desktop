@@ -1,0 +1,609 @@
+unit UDMCliente;
+
+interface
+
+uses
+  System.Classes, FireDAC.Comp.Client,
+
+
+  Data.DB, frxClass, frxExportPDF, frxDBSet, FireDAC.Stan.Intf,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Stan.Async, FireDAC.DApt,
+  FireDAC.Comp.DataSet, RDprint, FireDAC.Phys.Intf, FireDAC.DApt.Intf, UDMBase;
+
+type
+  TDMCliente = class(TDataModule)
+    fdtrnsCliente: TFDTransaction;
+    fdqryLISTA_CLIENTE: TFDQuery;
+    dsLISTA_CLIENTE: TDataSource;
+    dsTB_CLIENTE: TDataSource;
+    fdqryLISTA_CLIENTECLI_EMPRESA: TIntegerField;
+    fdqryLISTA_CLIENTECLI_ID: TIntegerField;
+    fdqryLISTA_CLIENTECLI_TIPO_PESSOA: TStringField;
+    fdqryLISTA_CLIENTECLI_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_CLIENTECLI_FANTASIA_APELIDO: TStringField;
+    fdqryLISTA_CLIENTECLI_CNPJ_CPF: TStringField;
+    fdqryLISTA_CLIENTECLI_IE_RG: TStringField;
+    fdqryLISTA_CLIENTECLI_ENDERECO: TStringField;
+    fdqryLISTA_CLIENTECLI_COMPLEMENTO: TStringField;
+    fdqryLISTA_CLIENTECLI_NUMERO: TStringField;
+    fdqryLISTA_CLIENTECLI_BAIRRO: TStringField;
+    fdqryLISTA_CLIENTECLI_CIDADE: TIntegerField;
+    fdqryLISTA_CLIENTECLI_CEP: TStringField;
+    fdqryLISTA_CLIENTECLI_TELEFONE: TStringField;
+    fdqryLISTA_CLIENTECLI_FAX: TStringField;
+    fdqryLISTA_CLIENTECLI_CELULAR: TStringField;
+    fdqryLISTA_CLIENTECLI_EMAIL: TStringField;
+    fdqryLISTA_CLIENTECLI_CONTATO: TStringField;
+    fdqryLISTA_CLIENTECLI_DT_CADASTRO: TDateField;
+    fdqryLISTA_CLIENTECLI_DT_NASCIMENTO: TDateField;
+    fdqryLISTA_CLIENTECLI_STATUS: TStringField;
+    fdqryPESQUISA_CLIENTE: TFDQuery;
+    fdqryPESQUISA_CLIENTECLI_ID: TIntegerField;
+    fdqryPESQUISA_CLIENTECLI_RSOCIAL_NOME: TStringField;
+    fdqryPESQUISA_CLIENTECLI_FANTASIA_APELIDO: TStringField;
+    fdqryPESQUISA_CLIENTECLI_CNPJ_CPF: TStringField;
+    fdqryPESQUISA_CLIENTECLI_IE_RG: TStringField;
+    dsPESQUISA_CLIENTE: TDataSource;
+    fdqryTB_CLIENTE: TFDQuery;
+    fdqryTB_CLIENTECLI_EMPRESA: TIntegerField;
+    fdqryTB_CLIENTECLI_ID: TIntegerField;
+    fdqryTB_CLIENTECLI_TIPO_PESSOA: TStringField;
+    fdqryTB_CLIENTECLI_RSOCIAL_NOME: TStringField;
+    fdqryTB_CLIENTECLI_FANTASIA_APELIDO: TStringField;
+    fdqryTB_CLIENTECLI_CNPJ_CPF: TStringField;
+    fdqryTB_CLIENTECLI_IE_RG: TStringField;
+    fdqryTB_CLIENTECLI_ENDERECO: TStringField;
+    fdqryTB_CLIENTECLI_COMPLEMENTO: TStringField;
+    fdqryTB_CLIENTECLI_NUMERO: TStringField;
+    fdqryTB_CLIENTECLI_BAIRRO: TStringField;
+    fdqryTB_CLIENTECLI_CIDADE: TIntegerField;
+    fdqryTB_CLIENTECLI_CEP: TStringField;
+    fdqryTB_CLIENTECLI_TELEFONE: TStringField;
+    fdqryTB_CLIENTECLI_FAX: TStringField;
+    fdqryTB_CLIENTECLI_CELULAR: TStringField;
+    fdqryTB_CLIENTECLI_EMAIL: TStringField;
+    fdqryTB_CLIENTECLI_CONTATO: TStringField;
+    fdqryTB_CLIENTECLI_OBSERVACAO: TStringField;
+    fdqryTB_CLIENTECLI_DT_CADASTRO: TDateField;
+    fdqryTB_CLIENTECLI_DT_NASCIMENTO: TDateField;
+    fdqryTB_CLIENTECLI_STATUS: TStringField;
+    fdqryLISTA_CLIENTECLI_LIMITE_CREDITO: TBCDField;
+    fdqryTB_CLIENTECLI_LIMITE_CREDITO: TBCDField;
+    fdqryTB_CLIENTECLI_NACIONALIDADE: TStringField;
+    fdqryTB_CLIENTECLI_ESTADO_CIVIL: TStringField;
+    fdqryTB_CLIENTECLI_PROFISSAO: TStringField;
+    fdqryLISTA_CLIENTECLI_NACIONALIDADE: TStringField;
+    fdqryLISTA_CLIENTECLI_ESTADO_CIVIL: TStringField;
+    fdqryLISTA_CLIENTECLI_PROFISSAO: TStringField;
+    fdqryTB_CLIENTECLI_EDITADO: TStringField;
+    fdqryLISTA_REC_ABERTO: TFDQuery;
+    fdqryLISTA_REC_ABERTOREC_ID: TIntegerField;
+    fdqryLISTA_REC_ABERTOREC_EMPRESA: TIntegerField;
+    fdqryLISTA_REC_ABERTOREC_TIPO: TStringField;
+    fdqryLISTA_REC_ABERTOREC_STATUS: TStringField;
+    fdqryLISTA_REC_ABERTOREC_DT_EMISSAO: TDateField;
+    fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_REC_ABERTOREC_DOCUMENTO: TStringField;
+    fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_REC_ABERTOVALOR_ABERTO: TBCDField;
+    dsLISTA_REC_ABERTO: TDataSource;
+    fdqryLISTA_REC_BAIXADO: TFDQuery;
+    dsLISTA_REC_BAIXADO: TDataSource;
+    fdqryLISTA_REC_BAIXADOREC_ID: TIntegerField;
+    fdqryLISTA_REC_BAIXADOREC_EMPRESA: TIntegerField;
+    fdqryLISTA_REC_BAIXADOREC_TIPO: TStringField;
+    fdqryLISTA_REC_BAIXADOREC_STATUS: TStringField;
+    fdqryLISTA_REC_BAIXADOREC_DT_EMISSAO: TDateField;
+    fdqryLISTA_REC_BAIXADOREC_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_REC_BAIXADOREC_DOCUMENTO: TStringField;
+    fdqryLISTA_REC_BAIXADOVALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_REC_BAIXADOVALOR_PAGO: TBCDField;
+    fdqryLISTA_CHEQUE_ABERTO: TFDQuery;
+    fdqryLISTA_CHEQUE_ABERTOCHR_EMPRESA: TIntegerField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_ID: TIntegerField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_STATUS: TStringField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_SITUACAO: TStringField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_NUMERO_CHEQUE: TStringField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_NUMERO_AGENCIA: TStringField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_NUMERO_CONTA: TStringField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_VALOR_CHEQUE: TBCDField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_DT_EMISSAO: TDateField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_CHEQUE_ABERTOCHR_VENCIMENTO_ORIGINAL: TDateField;
+    dsLISTA_CHEQUE_ABERTO: TDataSource;
+    fdqryLISTA_CHEQUE_BAIXADO: TFDQuery;
+    dsLISTA_CHEQUE_BAIXADO: TDataSource;
+    fdqryLISTA_CHEQUE_ABERTOCHR_BANCO: TStringField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_EMPRESA: TIntegerField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_ID: TIntegerField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_STATUS: TStringField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_SITUACAO: TStringField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_NUMERO_CHEQUE: TStringField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_BANCO: TStringField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_NUMERO_AGENCIA: TStringField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_NUMERO_CONTA: TStringField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_VALOR_CHEQUE: TBCDField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_DT_EMISSAO: TDateField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_CHEQUE_BAIXADOCHR_VENCIMENTO_ORIGINAL: TDateField;
+    fdqryLISTA_CLIENTECLI_COMPRADOR_AUTORIZADO_1: TStringField;
+    fdqryLISTA_CLIENTECLI_COMPRADOR_AUTORIZADO_2: TStringField;
+    fdqryLISTA_CLIENTECLI_TEL_COMP_AUTORIZADO_1: TStringField;
+    fdqryLISTA_CLIENTECLI_TEL_COMP_AUTORIZADO_2: TStringField;
+    fdqryTB_CLIENTECLI_COMPRADOR_AUTORIZADO_1: TStringField;
+    fdqryTB_CLIENTECLI_COMPRADOR_AUTORIZADO_2: TStringField;
+    fdqryTB_CLIENTECLI_TEL_COMP_AUTORIZADO_1: TStringField;
+    fdqryTB_CLIENTECLI_TEL_COMP_AUTORIZADO_2: TStringField;
+    fdqryTB_CLIENTELIMITE_DISPONIVEL: TBCDField;
+    fdqryTB_CLIENTELIMITE_UTILIZADO: TBCDField;
+    fdqryLISTA_CONTATO: TFDQuery;
+    fdqryLISTA_CONTATOCON_EMPRESA: TIntegerField;
+    fdqryLISTA_CONTATOCON_STATUS: TStringField;
+    fdqryLISTA_CONTATOCON_ID: TIntegerField;
+    fdqryLISTA_CONTATOCON_NOME: TStringField;
+    fdqryLISTA_CONTATOCON_APELIDO: TStringField;
+    fdqryLISTA_CONTATOCON_CPF: TStringField;
+    fdqryLISTA_CONTATOCON_RG: TStringField;
+    fdqryLISTA_CONTATOCON_ENDERECO: TStringField;
+    fdqryLISTA_CONTATOCON_COMPLEMENTO: TStringField;
+    fdqryLISTA_CONTATOCON_NUMERO: TStringField;
+    fdqryLISTA_CONTATOCON_BAIRRO: TStringField;
+    fdqryLISTA_CONTATOCON_CIDADE: TIntegerField;
+    fdqryLISTA_CONTATOCON_CEP: TStringField;
+    fdqryLISTA_CONTATOCON_TELEFONE: TStringField;
+    fdqryLISTA_CONTATOCON_CELULAR: TStringField;
+    fdqryLISTA_CONTATOCON_EMAIL: TStringField;
+    fdqryLISTA_CONTATOCON_OBSERVACAO: TBlobField;
+    fdqryLISTA_CONTATOCON_DT_CADASTRO: TDateField;
+    fdqryLISTA_CONTATOCON_DT_NASCIMENTO: TDateField;
+    fdqryLISTA_CONTATOCON_CARGO: TStringField;
+    fdqryLISTA_CONTATOCON_CLIENTE: TIntegerField;
+    fdqryLISTA_CONTATOCON_FORNECEDOR: TIntegerField;
+    dsLISTA_CONTATO: TDataSource;
+    fdqryTB_CLIENTECLI_ESPECIAL: TStringField;
+    fdqryTB_CLIENTECLI_ESP_PERCENTUAL_DESCONTO: TBCDField;
+    fdqryTB_CLIENTECLI_FORMA_PGTO: TIntegerField;
+    fdqryTB_CLIENTECLI_AJUSTE: TBCDField;
+    fdqryLISTA_CLIENTECLI_VENDEDOR: TIntegerField;
+    fdqryLISTA_CLIENTEVDR_FANTASIA_APELIDO: TStringField;
+    fdqryTB_CLIENTECLI_VENDEDOR: TIntegerField;
+    fdqryTB_CLIENTECLI_BLOQUEADO: TStringField;
+    fdqryTB_CLIENTECLI_AJUSTAR: TStringField;
+    fdqryTB_CLIENTECLI_REGIME: TStringField;
+    fdqryTB_CLIENTECLI_FORMA_PAGTO_TABLET: TIntegerField;
+    fdqryTB_CLIENTECLI_ALTERAR_FORMA_PAGTO: TStringField;
+    fdqryRel_Cliente: TFDQuery;
+    frxdbdtstCliente: TfrxDBDataset;
+    frxrprtCliente: TfrxReport;
+    fdqry1: TFDQuery;
+    fdqry1CLI_ID: TIntegerField;
+    fdqry1CLI_RSOCIAL_NOME: TStringField;
+    fdqry1CLI_ENDERECO: TStringField;
+    fdqry1TRIM: TStringField;
+    fdqry1CLI_NUMERO: TStringField;
+    fdqryEXPORTAR_CLIENTE: TFDQuery;
+    fdqryEXPORTAR_CLIENTECLI_EMPRESA: TIntegerField;
+    fdqryEXPORTAR_CLIENTECLI_ID: TIntegerField;
+    fdqryEXPORTAR_CLIENTECLI_TIPO_PESSOA: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_RSOCIAL_NOME: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_FANTASIA_APELIDO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_CNPJ_CPF: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_IE_RG: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_ENDERECO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_COMPLEMENTO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_NUMERO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_BAIRRO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_CIDADE: TIntegerField;
+    fdqryEXPORTAR_CLIENTECLI_CEP: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_TELEFONE: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_FAX: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_CELULAR: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_BLOQUEADO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_EMAIL: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_CONTATO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_OBSERVACAO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_DT_CADASTRO: TDateField;
+    fdqryEXPORTAR_CLIENTECLI_DT_NASCIMENTO: TDateField;
+    fdqryEXPORTAR_CLIENTECLI_NACIONALIDADE: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_ESTADO_CIVIL: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_PROFISSAO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_LIMITE_CREDITO: TBCDField;
+    fdqryEXPORTAR_CLIENTECLI_COMPRADOR_AUTORIZADO_1: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_COMPRADOR_AUTORIZADO_2: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_TEL_COMP_AUTORIZADO_1: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_TEL_COMP_AUTORIZADO_2: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_ESPECIAL: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_ESP_PERCENTUAL_DESCONTO: TBCDField;
+    fdqryEXPORTAR_CLIENTECLI_AJUSTAR: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_AJUSTE: TBCDField;
+    fdqryEXPORTAR_CLIENTECLI_REGIME: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_STATUS: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_EDITADO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_VENDEDOR: TIntegerField;
+    fdqryTB_CLIENTECLI_TABELA_PRECO: TIntegerField;
+    fdqryTB_CLIENTECLI_GRUPO: TIntegerField;
+    fdqryRel_Cliente_Endereco: TFDQuery;
+    fdqryRel_Cliente_EnderecoCID_NOME: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_ID: TIntegerField;
+    fdqryRel_Cliente_EnderecoCLI_RSOCIAL_NOME: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_FANTASIA_APELIDO: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_CNPJ_CPF: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_IE_RG: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_ENDERECO: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_NUMERO: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_BAIRRO: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_CEP: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_TELEFONE: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_CELULAR: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_EMAIL: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_CONTATO: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_OBSERVACAO: TStringField;
+    fdqryRel_Cliente_EnderecoCLI_LIMITE_CREDITO: TBCDField;
+    fdqryRel_Cliente_EnderecoEST_SIGLA: TStringField;
+    fdqryRel_Cliente_EnderecoVDR_FANTASIA_APELIDO: TStringField;
+    fdqryEXPORTAR_CLIENTECLI_ALTERAR_FORMA_PAGTO: TStringField;
+    fdqryRel_ClienteCLI_ID: TIntegerField;
+    fdqryRel_ClienteCLI_RSOCIAL_NOME: TStringField;
+    fdqryRel_ClienteCLI_FANTASIA_APELIDO: TStringField;
+    fdqryRel_ClienteCLI_LIMITE_CREDITO: TBCDField;
+    fdqryRel_ClienteCLI_ESPECIAL: TStringField;
+    fdqryRel_ClienteCLI_ESP_PERCENTUAL_DESCONTO: TBCDField;
+    fdqryRel_ClienteCLI_STATUS: TStringField;
+    fdqryRel_ClienteVDR_FANTASIA_APELIDO: TStringField;
+    fdqryRel_ClienteCID_NOME: TStringField;
+    fdqryRel_ClienteEST_SIGLA: TStringField;
+    fdqryRel_ClienteLIMITE_UTILIZADO: TBCDField;
+    fdqryRel_ClienteCLI_DATA_ULTIMA_COMPRA: TDateField;
+    fdqryRel_ClienteCLI_TEMPO: TLargeintField;
+    fdqryRel_ClienteCLI_ID_ULTIMA_COMPRA: TIntegerField;
+    fdqryRel_ClienteCLI_VALOR_ULTIMA_COMPRA: TBCDField;
+    fdqryLISTA_CLIENTEEST_SIGLA: TStringField;
+    fdqryLISTA_CLIENTECID_NOME: TStringField;
+    fdqryPESQUISA_CLIENTECID_NOME: TStringField;
+    fdqryTB_CLIENTECLI_NR_PARCELAS: TIntegerField;
+    fdqryTB_CLIENTECLI_INTERVALO: TIntegerField;
+    fdqryTB_CLIENTECLI_REGIAO: TIntegerField;
+    fdqryLISTA_CLIENTECLI_REGIAO: TIntegerField;
+    fdqryLISTA_CLIENTECLI_OBSERVACAO: TStringField;
+    fdqryLISTA_CLIENTEREG_DESCRICAO: TStringField;
+    fdqryLISTA_REC_ABERTOVALOR_JUROS: TBCDField;
+    fdqryLISTA_REC_BAIXADOVALOR_JUROS: TBCDField;
+    fdqryLISTA_REC_BAIXADOREC_VALOR_JUROS: TBCDField;
+    fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS: TStringField;
+    fdqryLISTA_REC_ABERTODIAS_ATRASO: TIntegerField;
+    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO: TCurrencyField;
+    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO: TCurrencyField;
+    fdqryLISTA_REC_BAIXADOFC_VALOR_PAGO: TCurrencyField;
+    fdqryLISTA_REC_BAIXADOFC_VALOR_TOTAL: TCurrencyField;
+    fdqryLISTA_REC_BAIXADOREC_DIAS_ATRASO: TIntegerField;
+    fdqryLISTA_REC_BAIXADODATA_ULT_REC: TDateField;
+    fdqryLISTA_REC_BAIXADOREC_COBRAR_JUROS: TStringField;
+    fdqryLISTA_REC_BAIXADOFC_DIAS_ATRASO: TIntegerField;
+    fdqryLISTA_REC_BAIXADOREC_ABERTO: TStringField;
+    fdqryLISTA_REC_ITEM: TFDQuery;
+    fdqryLISTA_REC_ITEMRIT_EMPRESA: TIntegerField;
+    fdqryLISTA_REC_ITEMRIT_RECEBIMENTO: TIntegerField;
+    fdqryLISTA_REC_ITEMRIT_SEQUENCIAL: TIntegerField;
+    fdqryLISTA_REC_ITEMRIT_ACAO: TStringField;
+    fdqryLISTA_REC_ITEMRIT_DT_ACAO: TDateField;
+    fdqryLISTA_REC_ITEMRIT_VALOR: TBCDField;
+    fdqryLISTA_REC_ITEMRIT_HISTORICO: TStringField;
+    fdqryLISTA_REC_ITEMRIT_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_REC_ITEMRIT_ORIGEM_MOVIMENTO: TStringField;
+    fdqryLISTA_REC_ITEMRIT_ORIGEM_NUMERO: TIntegerField;
+    fdqryLISTA_REC_ITEMRIT_USUARIO: TIntegerField;
+    fdqryLISTA_REC_ITEMUSU_NOME: TStringField;
+    fdqryLISTA_REC_ITEMUSU_ID: TIntegerField;
+    fdqryLISTA_REC_ITEMRIT_ESPECIE_MOEDA: TStringField;
+    dsLISTA_REC_ITEM: TDataSource;
+    fdqryImprimeItensComprasECF: TFDQuery;
+    print: TRDprint;
+    printA4: TRDprint;
+    fdqryImprimeItensComprasORC: TFDQuery;
+    fdqryImprimeItensComprasORCORCI_PRODUTO: TIntegerField;
+    fdqryImprimeItensComprasORCQUANTIDADE: TFMTBCDField;
+    fdqryImprimeItensComprasORCORCI_VALOR_UNITARIO: TBCDField;
+    fdqryImprimeItensComprasORCVALOR_TOTAL: TBCDField;
+    fdqryImprimeItensComprasORCPRD_DESCRICAO: TStringField;
+    fdqryImprimeItensComprasECFCFII_PRODUTO: TIntegerField;
+    fdqryImprimeItensComprasECFQUANTIDADE: TFMTBCDField;
+    fdqryImprimeItensComprasECFCFII_VALOR_UNITARIO: TBCDField;
+    fdqryImprimeItensComprasECFVALOR_TOTAL: TBCDField;
+    fdqryImprimeItensComprasECFPRD_DESCRICAO: TStringField;
+    fdqryTB_CLIENTECLI_GERAR_BOLETOS: TStringField;
+    fdqryTB_CLIENTECLI_VCTO_BOLETO: TIntegerField;
+    fdqryTB_CLIENTECLI_PORCENTAGEM_MENSALIDADE: TBCDField;
+    fdqryTB_CLIENTECLI_VALOR_MENSALIDADE: TBCDField;
+    fdqryTB_CLIENTECLI_DT_INICIO: TDateField;
+    fdqryTB_CLIENTECLI_PERMITE_DESCONTO: TStringField;
+    fdqryLISTA_REC_BAIXADOREC_VALOR: TBCDField;
+    fdqryLISTA_REC_ABERTOREC_VALOR: TBCDField;
+    frxPDFExport: TfrxPDFExport;
+    fdqryPRODUTOS_VENDIDOS: TFDQuery;
+    fdqryPRODUTOS_VENDIDOSPEVI_EMPRESA: TIntegerField;
+    fdqryPRODUTOS_VENDIDOSPEVI_PRODUTO: TIntegerField;
+    fdqryPRODUTOS_VENDIDOSPRD_DESCRICAO: TStringField;
+    fdqryPRODUTOS_VENDIDOSPEVI_CUSTO_TOTAL: TBCDField;
+    fdqryPRODUTOS_VENDIDOSPEVI_QUANTIDADE: TBCDField;
+    fdqryPRODUTOS_VENDIDOSPEVI_VALOR_TOTAL: TBCDField;
+    fdqryPRODUTOS_VENDIDOSPEVI_MARGEM: TBCDField;
+    dsPRODUTOS_VENDIDOS: TDataSource;
+    fdqryLISTA_CLIENTECLI_DT_INICIO: TDateField;
+    fdqryTB_CLIENTECLI_COMISSAO_PREPOSTO: TBCDField;
+    fdqryLISTA_PRECO_LICITACAO: TFDQuery;
+    fdqryLISTA_PRECO_LICITACAOPRPL_EMPRESA: TIntegerField;
+    fdqryLISTA_PRECO_LICITACAOPRPL_ID: TIntegerField;
+    fdqryLISTA_PRECO_LICITACAOPRPL_PRODUTO: TIntegerField;
+    fdqryLISTA_PRECO_LICITACAOPRD_DESCRICAO: TStringField;
+    fdqryLISTA_PRECO_LICITACAOPRPL_CLIENTE: TIntegerField;
+    fdqryLISTA_PRECO_LICITACAOPRPL_PRECO_VENDA: TBCDField;
+    fdqryLISTA_PRECO_LICITACAOPRPL_DATA_INICIO: TDateField;
+    fdqryLISTA_PRECO_LICITACAOPRPL_DATA_TERMINO: TDateField;
+    fdqryTB_PRECO_LICITACAO: TFDQuery;
+    fdqryTB_PRECO_LICITACAOPRPL_EMPRESA: TIntegerField;
+    fdqryTB_PRECO_LICITACAOPRPL_ID: TIntegerField;
+    fdqryTB_PRECO_LICITACAOPRPL_PRODUTO: TIntegerField;
+    fdqryTB_PRECO_LICITACAOPRPL_CLIENTE: TIntegerField;
+    fdqryTB_PRECO_LICITACAOPRPL_PRECO_VENDA: TBCDField;
+    fdqryTB_PRECO_LICITACAOPRPL_DATA_INICIO: TDateField;
+    fdqryTB_PRECO_LICITACAOPRPL_DATA_TERMINO: TDateField;
+    fdqryTB_PRECO_LICITACAOPRD_DESCRICAO: TStringField;
+    dsLISTA_PROD_LICITACAO: TDataSource;
+    dsTB_PRECO_LICITACAO: TDataSource;
+    fdqryTB_PRECO_LICITACAOPRPL_TIPO_SERVICO: TIntegerField;
+    fdqryLISTA_PRECO_LICITACAOPRPL_TIPO_SERVICO: TIntegerField;
+    fdqryLISTA_PRECO_LICITACAOTPS_DESCRICAO: TStringField;
+    fdqryLISTA_CLIENTE_ALTERAR: TFDQuery;
+    dsLISTA_CLIENTE_ALTERAR: TDataSource;
+    fdmtbCLIENTE_ALTERAR: TFDMemTable;
+    dsCLIENTE_ALTERAR: TDataSource;
+    fdqryLISTA_CLIENTE_ALTERARCLI_EMPRESA: TIntegerField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_ID: TIntegerField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_TIPO_PESSOA: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_RSOCIAL_NOME: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_FANTASIA_APELIDO: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_CNPJ_CPF: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_IE_RG: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_ENDERECO: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_COMPLEMENTO: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_NUMERO: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_BAIRRO: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCID_NOME: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_CEP: TStringField;
+    fdqryLISTA_CLIENTE_ALTERAREST_SIGLA: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_LIMITE_CREDITO: TBCDField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_STATUS: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_VENDEDOR: TIntegerField;
+    fdqryLISTA_CLIENTE_ALTERARVDR_FANTASIA_APELIDO: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_REGIAO: TIntegerField;
+    fdqryLISTA_CLIENTE_ALTERARREG_DESCRICAO: TStringField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_GRUPO: TIntegerField;
+    fdqryLISTA_CLIENTE_ALTERARCLIG_DESCRICAO: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_REGIAO: TIntegerField;
+    fdmtbCLIENTE_ALTERARCLI_GRUPO: TIntegerField;
+    fdmtbCLIENTE_ALTERARCLI_TABELA_PRECO: TIntegerField;
+    fdmtbCLIENTE_ALTERARCLI_VENDEDOR: TIntegerField;
+    fdmtbCLIENTE_ALTERARCLI_FORMA_PGTO: TIntegerField;
+    fdmtbCLIENTE_ALTERARCLI_FORMA_PAGTO_TABLET: TIntegerField;
+    fdmtbCLIENTE_ALTERARCLI_PERMITE_DESCONTO: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_ALTERAR_FORMA_PAGTO: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_REGIME: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_AJUSTAR: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_AJUSTE: TCurrencyField;
+    fdmtbCLIENTE_ALTERARCLI_ESPECIAL: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_ESP_PERCENTUAL_DESCONTO: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_BLOQUEADO: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_NR_PARCELAS: TIntegerField;
+    fdmtbCLIENTE_ALTERARCLI_INTERVALO: TIntegerField;
+    fdmtbCLIENTE_ALTERARCLI_STATUS: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_CIDADE: TIntegerField;
+    fdqryLISTA_CLIENTE_ALTERARCLI_SELECIONADO: TStringField;
+    fdmtbCLIENTE_ALTERARCLI_LIMITE_CREDITO: TCurrencyField;
+    fdqryLISTA_CLIENTECLIG_DESCRICAO: TStringField;
+    fdqryLISTA_CLIENTECLI_GRUPO: TIntegerField;
+    fdqryLISTA_CHEQUE_BAIXADODIAS_ATRASO: TIntegerField;
+    fdqryLISTA_CHEQUE_ABERTODIAS_ATRASO: TIntegerField;
+    fdqryTB_CLIENTECLI_PLANO_CONTAS: TIntegerField;
+    fdqryImprimeItensComprasECFCFI_DT_EMISSAO: TDateField;
+    fdqryImprimeItensComprasORCORC_DT_EMISSAO: TDateField;
+    frxItensComprados: TfrxReport;
+    frxdbdtstREL_ITENS_COMPRADOS: TfrxDBDataset;
+    fdqryREL_ITENS_COMPRADOS: TFDQuery;
+    fdqryREL_ITENS_COMPRADOSPCC_DT_EMISSAO: TDateField;
+    fdqryREL_ITENS_COMPRADOSPCC_PRODUTO: TIntegerField;
+    fdqryREL_ITENS_COMPRADOSPCC_DESCRICAO: TStringField;
+    fdqryREL_ITENS_COMPRADOSPCC_QUANTIDADE: TFMTBCDField;
+    fdqryREL_ITENS_COMPRADOSPCC_VLR_UNITARIO: TBCDField;
+    fdqryREL_ITENS_COMPRADOSPCC_VLR_ITEM: TBCDField;
+    fdqryDADOS_CLIENTE_ITENS: TFDQuery;
+    frxdbdtstDADOS_CLIENTE: TfrxDBDataset;
+    fdqryDADOS_CLIENTE_ITENSCLI_RSOCIAL_NOME: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCLI_CNPJ_CPF: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCLI_IE_RG: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCLI_ENDERECO: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCLI_COMPLEMENTO: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCLI_NUMERO: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCLI_BAIRRO: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCLI_CIDADE: TIntegerField;
+    fdqryDADOS_CLIENTE_ITENSCLI_CEP: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCLI_TELEFONE: TStringField;
+    fdqryDADOS_CLIENTE_ITENSEST_SIGLA: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCID_NOME: TStringField;
+    fdqryCLIENTE_CONFIG: TFDQuery;
+    dsCLIENTE_CONFIG: TDataSource;
+    fdqryCLIENTE_CONFIGCLIC_EMPRESA: TIntegerField;
+    fdqryCLIENTE_CONFIGCLIC_TIPO_IMPRESSAO: TStringField;
+    fdqryCLIENTE_CONFIGCLIC_ARQUIVO_IMPRESSAO: TStringField;
+    fdqryCLIENTE_CONFIGCLIC_MOSTRAR_PREVIEW: TStringField;
+    fdqryCLIENTE_CONFIGCLIC_MOSTRAR_IMP: TStringField;
+    fdqryCLIENTE_CONFIGCLIC_IMP_CUPOM: TStringField;
+    fdqryCLIENTE_CONFIGCLIC_IMP_ORCAMENTO: TStringField;
+    fdqryCLIENTE_CONFIGCLIC_IMP_PEDIDO_VENDA: TStringField;
+    fdqryDADOS_CLIENTE_ITENSCLI_ID: TIntegerField;
+    fdqryRel_ClienteCLI_ENDERECO: TStringField;
+    fdqryRel_ClienteCLI_NUMERO: TStringField;
+    fdqryRel_ClienteCLI_BAIRRO: TStringField;
+    fdqryREL_POSITIVACAO: TFDQuery;
+    fdqryREL_POSITIVACAOCLI_ID: TIntegerField;
+    fdqryREL_POSITIVACAOCLI_RSOCIAL_NOME: TStringField;
+    fdqryREL_POSITIVACAOCLI_VENDEDOR: TIntegerField;
+    fdqryREL_POSITIVACAOPEV_ULTIMO_FATURAMENTO: TDateField;
+    fdqryREL_POSITIVACAOPEV_TOTAL_ULTIMO_FATURAMENTO: TBCDField;
+    fdqryREL_POSITIVACAOPEV_TEMPO: TIntegerField;
+    fdqryREL_POSITIVACAOPEV_TOTAL_FATURAMENTO: TBCDField;
+    fdqryREL_POSITIVACAOPEV_QUEBRA: TStringField;
+    fdqryREL_POSITIVACAO_SINTETICO: TFDQuery;
+    frxdbdtstREL_POSITIVACAO_SINTETICO: TfrxDBDataset;
+    frxdbdtstREL_POSITIVACAO: TfrxDBDataset;
+    frxREL_POSITIVACAO: TfrxReport;
+    fdqryRel_Cliente_EnderecoCLI_DT_CADASTRO: TDateField;
+    fdqryREL_POSITIVACAOCLIENTES_ATIVOS: TIntegerField;
+    fdqryREL_POSITIVACAODESC_QUEBRA: TStringField;
+    fdqryREL_POSITIVACAOCOD_QUEBRA: TIntegerField;
+    fdqryTB_CLIENTECLI_PRECO_VENDA_CUSTO: TStringField;
+    fdqryREL_POSITIVACAO_SINTETICOCOD_QUEBRA: TIntegerField;
+    fdqryREL_POSITIVACAO_SINTETICODESC_QUEBRA: TStringField;
+    fdqryREL_POSITIVACAO_SINTETICOPEV_QUEBRA: TStringField;
+    fdqryREL_POSITIVACAO_SINTETICOCLIENTES_ATENDIDOS: TIntegerField;
+    fdqryREL_POSITIVACAO_SINTETICOVALOR_TOTAL: TBCDField;
+    fdqryREL_POSITIVACAO_SINTETICOFC_CLIETES_ATIVOS: TIntegerField;
+    fdqryREL_POSITIVACAO_SINTETICOFC_PORC_ATENDIMENTO: TCurrencyField;
+    frxrprtREL_POSITIVACAO_ANALITICO: TfrxReport;
+    fdqryTB_CLIENTECLI_MENSAGEM_ALERTA: TStringField;
+    fdqryLISTA_CLIENTE_PARCELAS: TFDQuery;
+    dsLISTA_CLIENTE_PARCELAS: TDataSource;
+    fdqryLISTA_CLIENTE_PARCELASCLIP_CLIENTE: TIntegerField;
+    fdqryLISTA_CLIENTE_PARCELASCLIP_SEQUENCIA: TIntegerField;
+    fdqryLISTA_CLIENTE_PARCELASCLIP_DIAS: TIntegerField;
+    fdqryLISTA_CLIENTE_PARCELASCLIP_ESPECIE_MOEDA: TStringField;
+    fdqryTB_CLIENTECLI_TRIBUTA_ICMS: TStringField;
+    fdqryTB_CLIENTECLI_TRIBUTA_IPI: TStringField;
+    fdqryTB_CLIENTECLI_TRANSPORTADOR: TIntegerField;
+    fdqryTB_CLIENTECLI_OBS_NOTA: TStringField;
+    fdqryTB_CLIENTE_END_ENT: TFDQuery;
+    dsTB_CLIENTE_END_ENT: TDataSource;
+    fdqryTB_CLIENTE_END_ENTENDT_CLIENTE: TIntegerField;
+    fdqryTB_CLIENTE_END_ENTENDT_CNPJ: TStringField;
+    fdqryTB_CLIENTE_END_ENTENDT_ENDERECO: TStringField;
+    fdqryTB_CLIENTE_END_ENTENDT_NUMERO: TStringField;
+    fdqryTB_CLIENTE_END_ENTENDT_COMPLEMENTO: TStringField;
+    fdqryTB_CLIENTE_END_ENTENDT_BAIRRO: TStringField;
+    fdqryTB_CLIENTE_END_ENTENDT_CIDADE: TIntegerField;
+    fdqryTB_CLIENTE_END_ENTENDT_CEP: TStringField;
+    fdqryTB_CLIENTECLI_REDESPACHO: TIntegerField;
+    fdqryTB_CLIENTECLI_TIPO_FRETE_RED: TIntegerField;
+    fdqryTB_CLIENTECLI_ENDERECO_ENTREGA: TIntegerField;
+    fdqryTB_CLIENTECLI_ENDERECO_COBRANCA: TIntegerField;
+    fdqryLISTA_CLIENTECLI_ENDERECO_ENTREGA: TIntegerField;
+    fdqryLISTA_CLIENTECLI_ENDERECO_COBRANCA: TIntegerField;
+    fdqryTB_CLIENTECLI_FORNECEDOR: TStringField;
+    fdqryREL_CLIENTE_PRODUTO: TFDQuery;
+    frxdbREL_CLIENTE_PRODUTO: TfrxDBDataset;
+    frxREL_CLIENTE_PRODUTO: TfrxReport;
+    fdqryREL_CLIENTE_PRODUTOPEVI_PRODUTO: TIntegerField;
+    fdqryREL_CLIENTE_PRODUTOPRD_DESCRICAO: TStringField;
+    fdqryREL_CLIENTE_PRODUTOPEV_CLIENTE: TIntegerField;
+    fdqryREL_CLIENTE_PRODUTOCLI_RSOCIAL_NOME: TStringField;
+    fdqryREL_CLIENTE_PRODUTOCLI_TELEFONE: TStringField;
+    fdqryREL_CLIENTE_PRODUTOPEVI_QUANTIDADE: TFMTBCDField;
+    fdqryTB_CLIENTECLI_DIAS_DESCARGA: TIntegerField;
+    fdqryTB_CLIENTECLI_SUPERVISOR: TIntegerField;
+    fdqryLISTA_CLIENTEVDR_FANTASIA_APELIDO_SUPERVISOR: TStringField;
+    fdqryLISTA_CLIENTECLI_SUPERVISOR: TIntegerField;
+    fdqryTB_CLIENTE_LIMITE: TFDQuery;
+    dsTB_CLIENTE_LIMITE: TDataSource;
+    fdqryTB_CLIENTE_LIMITECLIL_EMPRESA: TIntegerField;
+    fdqryTB_CLIENTE_LIMITECLIL_LIMITE_CREDITO: TBCDField;
+    fdqryLISTA_CLIENTE_LIMITE: TFDQuery;
+    fdqryLISTA_CLIENTE_LIMITECLIL_EMPRESA: TIntegerField;
+    fdqryLISTA_CLIENTE_LIMITECLIL_LIMITE_CREDITO: TBCDField;
+    fdqryLISTA_CLIENTE_LIMITEEMP_FANTASIA: TStringField;
+    dsLISTA_CLIENTE_LIMITE: TDataSource;
+    fdqryTB_CLIENTE_LIMITECLIL_CLIENTE: TIntegerField;
+    fdqryLISTA_CLIENTE_LIMITECLIL_CLIENTE: TIntegerField;
+    fdqryTB_CLIENTE_LIMITELIMITE_DISPONIVEL: TBCDField;
+    fdqryTB_CLIENTE_LIMITELIMITE_UTILIZADO: TBCDField;
+    fdqryLISTA_CLIENTE_LIMITELIMITE_DISPONIVEL: TBCDField;
+    fdqryLISTA_CLIENTE_LIMITELIMITE_UTILIZADO: TBCDField;
+    fdqryTB_CLIENTECLI_TIPO_FRETE: TIntegerField;
+    fdqryTB_CLIENTECLI_EMAIL_COTACAO: TStringField;
+    frxEtq_Cliente_MalaDireta: TfrxReport;
+    procedure fdqryLISTA_REC_ABERTOCalcFields(DataSet: TDataSet);
+    procedure fdqryLISTA_REC_BAIXADOCalcFields(DataSet: TDataSet);
+    procedure fdqryREL_POSITIVACAO_SINTETICOCalcFields(DataSet: TDataSet);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMCliente: TDMCliente;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+uses UClassGlobal, UClassCliente;
+
+
+
+{$R *.dfm}
+
+procedure TDMCliente.fdqryLISTA_REC_ABERTOCalcFields(DataSet: TDataSet);
+begin
+  if (fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') then
+  begin
+    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat  := fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO.AsFloat + fdqryLISTA_REC_ABERTOVALOR_JUROS.AsFloat;
+    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat     := fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat;
+  end
+  else
+  begin
+    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat  := fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO.AsFloat;
+    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat     := fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat;
+  end;
+
+
+  if (fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'CR') then
+  begin
+    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat  := fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO.AsFloat  * -1;
+    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat := fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat * -1;
+  end;
+end;
+
+procedure TDMCliente.fdqryLISTA_REC_BAIXADOCalcFields(DataSet: TDataSet);
+begin
+  if (fdqryLISTA_REC_BAIXADOREC_ABERTO.AsString = 'S')then
+    fdqryLISTA_REC_BAIXADOFC_DIAS_ATRASO.AsCurrency := (getDate - fdqryLISTA_REC_BAIXADOREC_DT_VENCIMENTO.AsDateTime)
+  else
+    fdqryLISTA_REC_BAIXADOFC_DIAS_ATRASO.AsInteger := fdqryLISTA_REC_BAIXADOREC_DIAS_ATRASO.AsInteger;
+
+
+  if (fdqryLISTA_REC_BAIXADOREC_COBRAR_JUROS.AsString = 'S') then
+  begin
+    fdqryLISTA_REC_BAIXADOFC_VALOR_TOTAL.AsFloat  := fdqryLISTA_REC_BAIXADOVALOR_DOCUMENTO.AsFloat + fdqryLISTA_REC_BAIXADOVALOR_JUROS.AsFloat;
+    fdqryLISTA_REC_BAIXADOFC_VALOR_PAGO.AsFloat   := fdqryLISTA_REC_BAIXADOVALOR_PAGO.AsFloat;
+  end
+  else
+  begin
+    fdqryLISTA_REC_BAIXADOFC_VALOR_TOTAL.AsFloat  := fdqryLISTA_REC_BAIXADOVALOR_DOCUMENTO.AsFloat;
+    fdqryLISTA_REC_BAIXADOFC_VALOR_PAGO.AsFloat   := fdqryLISTA_REC_BAIXADOVALOR_PAGO.AsFloat;
+  end;
+
+  if (fdqryLISTA_REC_BAIXADOREC_TIPO.AsString = 'CR') then
+  begin
+    fdqryLISTA_REC_BAIXADOFC_VALOR_TOTAL.AsFloat  := fdqryLISTA_REC_BAIXADOVALOR_DOCUMENTO.AsFloat  * -1;
+    fdqryLISTA_REC_BAIXADOFC_VALOR_PAGO.AsFloat   := fdqryLISTA_REC_BAIXADOVALOR_PAGO.AsFloat * -1;
+  end;
+end;
+
+procedure TDMCliente.fdqryREL_POSITIVACAO_SINTETICOCalcFields(
+  DataSet: TDataSet);
+begin
+  fdqryREL_POSITIVACAO_SINTETICOFC_CLIETES_ATIVOS.AsInteger := UClassCliente.QtdeClientesAtivos(fdqryREL_POSITIVACAO_SINTETICO.ParamByName('pQuebra').AsString, fdqryREL_POSITIVACAO_SINTETICOCOD_QUEBRA.AsInteger);
+
+  fdqryREL_POSITIVACAO_SINTETICOFC_PORC_ATENDIMENTO.AsCurrency := TGlobal.GetInstance.Arredondar((fdqryREL_POSITIVACAO_SINTETICOCLIENTES_ATENDIDOS.AsCurrency * 100 / fdqryREL_POSITIVACAO_SINTETICOFC_CLIETES_ATIVOS.AsCurrency), 2);
+end;
+
+end.

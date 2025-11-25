@@ -1,15 +1,14 @@
 inherited frmManDependente: TfrmManDependente
   Caption = 'Manuten'#231#227'o de Dependentes'
-  ClientHeight = 667
-  ClientWidth = 753
+  ClientHeight = 666
+  ClientWidth = 749
   OnClose = FormClose
-  ExplicitWidth = 759
-  ExplicitHeight = 696
-  PixelsPerInch = 96
+  ExplicitWidth = 765
+  ExplicitHeight = 705
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 607
-    Width = 753
+    Top = 606
+    Width = 749
     ExplicitTop = 607
     ExplicitWidth = 753
     inherited btnCancelar: TcxButton
@@ -29,8 +28,8 @@ inherited frmManDependente: TfrmManDependente
     end
   end
   inherited pnlDados: TPanel
-    Width = 753
-    Height = 607
+    Width = 749
+    Height = 606
     ExplicitWidth = 753
     ExplicitHeight = 607
     inherited pgcManutencao: TPageControl
@@ -39,8 +38,6 @@ inherited frmManDependente: TfrmManDependente
       ExplicitWidth = 749
       ExplicitHeight = 603
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 741
         ExplicitHeight = 575
         inherited pnlDadosPrincipais: TPanel
@@ -766,7 +763,7 @@ inherited frmManDependente: TfrmManDependente
             AlignWithMargins = True
             Left = 8
             Top = 420
-            Width = 725
+            Width = 721
             Height = 63
             Align = alTop
             Caption = '| Dados Complementares |'
@@ -777,6 +774,7 @@ inherited frmManDependente: TfrmManDependente
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
+            ExplicitWidth = 725
             object lbl2: TLabel
               Left = 10
               Top = 19
@@ -902,7 +900,7 @@ inherited frmManDependente: TfrmManDependente
             AlignWithMargins = True
             Left = 8
             Top = 489
-            Width = 725
+            Width = 721
             Height = 80
             Align = alTop
             Caption = '| Observa'#231#227'o |'
@@ -917,6 +915,7 @@ inherited frmManDependente: TfrmManDependente
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 4
+            ExplicitWidth = 725
             object dbedtDEP_OBSERVACAO: TcxDBMemo
               Left = 5
               Top = 18
@@ -933,14 +932,14 @@ inherited frmManDependente: TfrmManDependente
               Style.IsFontAssigned = True
               TabOrder = 0
               Height = 57
-              Width = 715
+              Width = 711
             end
           end
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 8
             Top = 8
-            Width = 725
+            Width = 721
             Height = 48
             Align = alTop
             Caption = '| Dados Cliente |'
@@ -951,6 +950,7 @@ inherited frmManDependente: TfrmManDependente
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 725
             object btnPesquisarFornecedor: TSpeedButton
               Left = 689
               Top = 20

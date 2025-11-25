@@ -381,7 +381,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 637
+            ExplicitLeft = 4
+            ExplicitTop = 2
             object lblCodigoECF: TLabel
               Left = 10
               Top = 20
@@ -799,6 +800,28 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
               TabOrder = 3
               OnButtonClick = dbedtECF_NFCE_SERIEButtonClick
               OnChange = dbedtECF_NFCE_SERIEChange
+            end
+            object cxDBCheckBox2: TcxDBCheckBox
+              Left = 567
+              Top = 3
+              Caption = 'PDV Novo'
+              DataBinding.DataField = 'ECF_PDV_NOVO'
+              DataBinding.DataSource = DMOrcamentoConfig.dsTB_ECF
+              ParentFont = False
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Properties.OnChange = chck1PropertiesChange
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = False
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clBtnText
+              TabOrder = 6
             end
           end
           object pgcECF: TPageControl

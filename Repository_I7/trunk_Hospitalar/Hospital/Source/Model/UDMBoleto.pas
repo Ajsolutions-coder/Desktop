@@ -12,7 +12,7 @@ uses
   ACBrBase, FireDAC.Comp.DataSet, FireDAC.Stan.Option, FireDAC.Stan.Param,
   FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Stan.Async, FireDAC.DApt, ACBrMail, FireDAC.Phys.Intf,
-  FireDAC.DApt.Intf;
+  FireDAC.DApt.Intf, ACBrBoletoFPDF;
 
 type
   TDMBoleto = class(TDataModule)
@@ -21,8 +21,6 @@ type
     dsLISTA_BOLETO: TDataSource;
     fdqryTB_BOLETO_CONF: TFDQuery;
     dsTB_BOLETO_CONF: TDataSource;
-    ACBrBoleto: TACBrBoleto;
-    ACBrBoletoFCFR: TACBrBoletoFCFR;
     fdqryTB_BOLETO_CONFBOLC_EMPRESA: TIntegerField;
     fdqryTB_BOLETO_CONFBOLC_BANCO: TIntegerField;
     fdqryTB_BOLETO_CONFBOLC_BANCO_NOME: TStringField;
@@ -86,7 +84,6 @@ type
     fdqryTB_BOLETO_CONFBOLC_TIPO: TStringField;
     fdmtbRETORNO: TFDMemTable;
     dsRETORNO: TDataSource;
-    fdmtbRETORNORET_VALOR_DOCUMENTO: TBCDField;
     fdmtbRETORNORET_VALOR_RECEBIDO: TCurrencyField;
     fdmtbRETORNORET_NOSSO_NUMERO: TStringField;
     fdqryLISTA_BOLETOBOL_NOSSO_NUMERO: TStringField;
@@ -511,6 +508,9 @@ type
     fdqryTB_BOLETOBOL_AVALISTA_CEP: TStringField;
     fdqryTB_BOLETOBOL_AVALISTA_FONE: TStringField;
     fdqryTB_BOLETOBOL_BORDERO_COBRANCA: TIntegerField;
+    ACBrBoleto: TACBrBoleto;
+    ACBrBoletoFCFR: TACBrBoletoFCFR;
+    fdmtbRETORNORET_VALOR_DOCUMENTO: TCurrencyField;
   private
     { Private declarations }
   public

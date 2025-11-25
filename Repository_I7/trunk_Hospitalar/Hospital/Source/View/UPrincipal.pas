@@ -183,6 +183,7 @@ type
     procedure act_Mov_AuditoriaExecute(Sender: TObject);
     procedure act_Rel_Carteirinha_PreferencialExecute(Sender: TObject);
     procedure act_Grafico_Movimentacao_CarneExecute(Sender: TObject);
+    procedure act_Mov_Bordero_ResiduoExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirloginSistema();
@@ -212,7 +213,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadFeriado, URelBorderoResiduo, UCadSenhaLiberacao, UClassAtivacao, UManSolicitaLicenca, URelChequeEmitido,
   UManGerenciamento, UMovMovimentoConta, UManFastReport, UCadEstado,
   UManContaExtrato, UBemVindo, UManEmpresa, UCadClienteRede, UMovFechamentoCaixa,
-  UClassControleVersao, UControleVersao, UManSkins, UCadEmpCliente, UFrmHome, UCadDependentes, UCadProcedimento, UMovPedidoVenda, UMovMovimentoCaixa, UManImportarDados, UCadSequencial, URelClienteResumo, UFrmMovBorderoCobranca, UFrmMovBorderoCobrancaEmpresa, URelFechamentoEmpresa, RelCarteirinhaPreferencial, UFrmManGraficoMovCarne;
+  UClassControleVersao, UControleVersao, UManSkins, UCadEmpCliente, UFrmHome, UCadDependentes, UCadProcedimento, UMovPedidoVenda, UMovMovimentoCaixa, UManImportarDados, UCadSequencial, URelClienteResumo, UFrmMovBorderoCobranca, UFrmMovBorderoCobrancaEmpresa, URelFechamentoEmpresa, RelCarteirinhaPreferencial, UFrmManGraficoMovCarne, UMovBorderoResiduo;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -691,6 +692,16 @@ begin
     FrmMovBorderoRecebimento := TFrmMovBorderoRecebimento.Create(Self);
   FrmMovBorderoRecebimento.Show;
   FrmMovBorderoRecebimento.WindowState := wsNormal;
+end;
+
+procedure TFrmPrincipal.act_Mov_Bordero_ResiduoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Bordero_Residuo.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o responsável pelo sistema.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  FTDI.MostrarFormulario(TFrmMovBorderoResiduo, False, act_Mov_Bordero_Residuo.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Cheque_EmitidoExecute(Sender: TObject);

@@ -119,7 +119,7 @@ begin
                                                 wsMotivo);
 
 
-            if (wsStat = 100) then
+            if (wsStat = 100) or (wsStat = 150) then
             begin
               if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString <> Trim(wsChaveAcesso)) then
               begin
@@ -489,7 +489,7 @@ begin
     vTeste := DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Items[0].XMLAssinado;
 
     // Atualizar Status NF
-    if (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.cStat = 100) then
+    if (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.cStat = 100) or (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.cStat = 150) then
     begin
       vNotoStatus := 'T';
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_PROTOCOLO_AUT.AsString := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.Protocolo;

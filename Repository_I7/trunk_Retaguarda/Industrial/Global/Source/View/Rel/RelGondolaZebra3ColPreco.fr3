@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="42711,6535277315" ScriptLanguage="PascalScript" ScriptText.Text="procedure BarCode1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;                               &#13;&#10;end;&#13;&#10;&#13;&#10;procedure BarCode2OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;                               &#13;&#10;end;&#13;&#10;&#13;&#10;procedure BarCode3OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;                               &#13;&#10;end;&#13;&#10;&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelGondolaZebra3ColPreco" PaperWidth="120" PaperHeight="21" PaperSize="256" LeftMargin="3" RightMargin="2" TopMargin="0" BottomMargin="2" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="79,37007874" Left="0" Top="18,89765" Width="434,64595" OnBeforePrint="MasterData1OnBeforePrint" Columns="1" ColumnWidth="132,283464566929" ColumnGap="13,2283464566929" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" RowCount="0">
+      <TfrxMemoView Name="frxDBdtsGONDOLA_ZEBRAPRD_CODIGO" Left="21,33859" Top="2,33859" Width="117,16535433" Height="30,23624" DataField="PRD_DESCRICAO" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo1" Left="155" Top="2,33859" Width="120,94488433" Height="30,23624" DataField="PRD_DESCRICAO2" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO2&#34;]"/>
+      <TfrxMemoView Name="Memo2" Left="288" Top="2,33859" Width="120,94488433" Height="30,23624" DataField="PRD_DESCRICAO3" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Font.Charset="1" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO3&#34;]"/>
+      <TfrxMemoView Name="frxDBdtsGONDOLA_ZEBRAPRD_PRECO_VENDA" Left="27,21259843" Top="32,362245" Width="103" Height="22,67715559" DataField="PRD_PRECO_VENDA" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_PRECO_VENDA&#34;]"/>
+      <TfrxMemoView Name="Memo3" Left="159" Top="32,362245" Width="103" Height="22,67715559" DataField="PRD_PRECO_VENDA2" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_PRECO_VENDA2&#34;]"/>
+      <TfrxMemoView Name="Memo4" Left="296" Top="32,362245" Width="103" Height="22,67715559" DataField="PRD_PRECO_VENDA3" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" DisplayFormat.FormatStr="%2.2m" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_PRECO_VENDA3&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

@@ -1,7 +1,7 @@
 inherited FrmManEmpCliente: TFrmManEmpCliente
   Caption = 'Manuten'#231#227'o Empresa de Clientes'
-  ClientHeight = 525
-  ClientWidth = 853
+  ClientHeight = 524
+  ClientWidth = 849
   Icon.Data = {
     0000010001008080000001002000280801001600000028000000800000000001
     0000010020000000000000000100270000002700000000000000000000000000
@@ -2118,13 +2118,12 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
   OnClose = FormClose
-  ExplicitWidth = 859
-  ExplicitHeight = 554
-  PixelsPerInch = 96
+  ExplicitWidth = 865
+  ExplicitHeight = 563
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 465
-    Width = 853
+    Top = 464
+    Width = 849
     ExplicitTop = 465
     ExplicitWidth = 853
     inherited btnCancelar: TcxButton
@@ -2144,8 +2143,8 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
     end
   end
   inherited pnlDados: TPanel
-    Width = 853
-    Height = 465
+    Width = 849
+    Height = 464
     ExplicitWidth = 853
     ExplicitHeight = 465
     inherited pgcManutencao: TPageControl
@@ -2157,8 +2156,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
       ExplicitWidth = 849
       ExplicitHeight = 461
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 841
         ExplicitHeight = 433
         inherited pnlDadosPrincipais: TPanel
@@ -2546,7 +2543,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             AlignWithMargins = True
             Left = 5
             Top = 324
-            Width = 831
+            Width = 827
             Height = 108
             Align = alTop
             Caption = '| Contato |'
@@ -2557,6 +2554,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 831
             object Label13: TLabel
               Left = 15
               Top = 62
@@ -2681,17 +2679,14 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
           object pgcEndereco: TPageControl
             Left = 2
             Top = 156
-            Width = 837
+            Width = 833
             Height = 165
             ActivePage = tsEndereco
             Align = alTop
             TabOrder = 1
+            ExplicitWidth = 837
             object tsEndereco: TTabSheet
               Caption = 'Endere'#231'o'
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlEndereco: TPanel
                 Left = 0
                 Top = 0
@@ -2926,10 +2921,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             object tsLocalCobranca: TTabSheet
               Caption = 'Local de Cobran'#231'a'
               ImageIndex = 2
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlLocalCobranca: TPanel
                 Left = 0
                 Top = 0
@@ -3352,10 +3343,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
       object tsDadosComerciais: TTabSheet
         Caption = 'Dados Comerciais'
         ImageIndex = 1
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlDadosComerciais: TPanel
           Left = 0
           Top = 0
@@ -3397,10 +3384,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
               Font.Style = []
               ImageIndex = 2
               ParentFont = False
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Panel4: TPanel
                 Left = 0
                 Top = 0
@@ -3504,7 +3487,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
                         Height = 21
                         Alignment = taCenter
                         DecimalPlaces = 0
-                        DisplayFormat = ',0'
+                        DisplayFormat = '0'
                         Font.Charset = DEFAULT_CHARSET
                         Font.Color = clWindowText
                         Font.Height = -11
@@ -3707,10 +3690,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
       object tsFuncionarios: TTabSheet
         Caption = 'Colaboradores'
         ImageIndex = 6
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object cxGrid2: TcxGrid
           Left = 0
           Top = 0
@@ -3727,6 +3706,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
           object cxGridDBTableView4: TcxGridDBTableView
             Navigator.Buttons.CustomButtons = <>
             FilterBox.Visible = fvNever
+            ScrollbarAnnotations.CustomAnnotations = <>
             DataController.DataSource = DMCliente.dsLISTA_COLABORADORES
             DataController.Filter.Options = [fcoCaseInsensitive]
             DataController.Summary.DefaultGroupSummaryItems = <>
@@ -3791,10 +3771,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
       object tsFinanceiro: TTabSheet
         Caption = 'Financeiro'
         ImageIndex = 3
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlFinanceiro: TPanel
           Left = 0
           Top = 0
@@ -3837,10 +3813,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
               Font.Style = []
               ImageIndex = 3
               ParentFont = False
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlRecebimentosAbertos: TPanel
                 Left = 0
                 Top = 0
@@ -5213,6 +5185,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
                   object cxGridDBTableView3: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     OnCustomDrawCell = cxGridDBTableView3CustomDrawCell
                     DataController.DataSource = DMCliente.dsLISTA_REC_ABERTO
                     DataController.Filter.Options = [fcoCaseInsensitive]
@@ -5432,10 +5405,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             object tsRecebimentosBaixados: TTabSheet
               Caption = 'Recebimentos Baixados'
               ImageIndex = 1
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlRecebimentosBaixados: TPanel
                 Left = 0
                 Top = 0
@@ -6030,6 +5999,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
                     PopupMenu = pmOpcoes
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMCliente.dsLISTA_REC_BAIXADO
                     DataController.Filter.Options = [fcoCaseInsensitive]
                     DataController.Summary.DefaultGroupSummaryItems = <>
@@ -6195,6 +6165,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
                     Navigator.Buttons.SaveBookmark.Visible = True
                     Navigator.Buttons.GotoBookmark.Visible = True
                     Navigator.Buttons.Filter.Visible = True
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMCliente.dsLISTA_REC_ITEM
                     DataController.DetailKeyFieldNames = 'RIT_RECEBIMENTO'
                     DataController.KeyFieldNames = 'RIT_SEQUENCIAL'
@@ -6304,10 +6275,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             object tsChequesAbertos: TTabSheet
               Caption = 'Cheques Abertos'
               ImageIndex = 2
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlChequesAbertos: TPanel
                 Left = 0
                 Top = 0
@@ -6724,6 +6691,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
                   object cxGridDBTableView1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     OnCustomDrawCell = cxGridDBTableView1CustomDrawCell
                     DataController.DataSource = DMCliente.dsLISTA_CHEQUE_ABERTO
                     DataController.Filter.Options = [fcoCaseInsensitive]
@@ -7013,10 +6981,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             object tsChequesBaixados: TTabSheet
               Caption = 'Cheques Baixados'
               ImageIndex = 3
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlChequesBaixados: TPanel
                 Left = 0
                 Top = 0
@@ -7518,6 +7482,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
                   object cxGridDBTableView2: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     OnCustomDrawCell = cxGridDBTableView2CustomDrawCell
                     DataController.DataSource = DMCliente.dsLISTA_CHEQUE_BAIXADO
                     DataController.Filter.Options = [fcoCaseInsensitive]
@@ -7664,10 +7629,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
       object tsContatos: TTabSheet
         Caption = 'Contatos'
         ImageIndex = 4
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlContato: TPanel
           Left = 0
           Top = 0
@@ -7705,7 +7666,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             ShowCaption = False
             TabOrder = 0
             DesignSize = (
-              831
+              827
               44)
             object btnIncluirContato: TBitBtn
               Left = 119
@@ -8227,8 +8188,8 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
           object cxGrid1: TcxGrid
             Left = 5
             Top = 5
-            Width = 831
-            Height = 379
+            Width = 827
+            Height = 378
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -8237,9 +8198,12 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 831
+            ExplicitHeight = 379
             object cxGridDBTableView5: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMCliente.dsLISTA_CONTATO
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Summary.DefaultGroupSummaryItems = <>
@@ -8307,10 +8271,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
       object tsObservacao: TTabSheet
         Caption = 'Observa'#231#227'o'
         ImageIndex = 5
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlObservacao: TPanel
           Left = 0
           Top = 0
@@ -8358,15 +8318,15 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 164
-              Width = 821
+              Height = 163
+              Width = 817
             end
           end
           object GroupBox2: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 198
-            Width = 831
+            Top = 197
+            Width = 827
             Height = 230
             Align = alBottom
             Caption = '| Mensagem de alerta (M'#225'ximo 2000 Caract'#233'res)|'
@@ -8381,6 +8341,8 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
+            ExplicitTop = 198
+            ExplicitWidth = 831
             object dbmmoCLI_MENSAGEM_ALERTA: TcxDBMemo
               Left = 5
               Top = 18
@@ -8398,7 +8360,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
               Style.IsFontAssigned = True
               TabOrder = 0
               Height = 207
-              Width = 821
+              Width = 817
             end
           end
         end
@@ -8412,10 +8374,6 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
         Font.Style = []
         ImageIndex = 2
         ParentFont = False
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
@@ -8452,6 +8410,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             TabOrder = 0
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -8517,6 +8476,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'
@@ -8847,7 +8807,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
     Left = 328
     Top = 605
     Bitmap = {
-      494C01010F0018003C0010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010F001800040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000004000000001002000000000000040
       0000000000000000000000000000000000000000F3F30000FEFE0000FEFE0000
       FEFE0000FEFE0000FEFE0000FEFE0000FEFE0000FEFE0000FEFE0000FEFE0000
@@ -9402,7 +9362,7 @@ inherited FrmManEmpCliente: TFrmManEmpCliente
     Left = 504
     Top = 613
     Bitmap = {
-      494C0101080020003C0010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010108002000040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000003000000001002000000000000030
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

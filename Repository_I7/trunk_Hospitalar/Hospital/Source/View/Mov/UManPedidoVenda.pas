@@ -38,7 +38,12 @@ uses
   System.ImageList, Vcl.DBCtrls, dxSkinMetropolis, dxSkinMetropolisDark,
   dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, dxSkinsdxBarPainter,
   dxSkinsdxRibbonPainter, cxButtons, UClassEndereco, UDMEndereco, UManEndereco,
-  cxCalendar, cxMaskEdit, cxDropDownEdit, cxLookupEdit, cxDBLookupEdit, cxDBLookupComboBox;
+  cxCalendar, cxMaskEdit, cxDropDownEdit, cxLookupEdit, cxDBLookupEdit, cxDBLookupComboBox,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu;
 
 type
   TFrmManPedidoVenda = class(TFrmManPadrao)
@@ -159,6 +164,7 @@ type
     cxdbmskdtPEV_CNPJ_CPF: TcxDBMaskEdit;
     edtCli_Nome_RazaoSocial: TcxTextEdit;
     Label2: TLabel;
+    imgAtencao: TImage;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -210,6 +216,7 @@ type
       Shift: TShiftState);
     procedure cxdbmskdtPEV_CNPJ_CPFExit(Sender: TObject);
     procedure dbedtPEV_RSOCIAL_NOMEExit(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string; pSituacao: string): Boolean;
@@ -232,7 +239,7 @@ var
   vAjusteCliente, vAjusteFormaPagto: Currency;
   vFormaPgto: Integer;
   vClientePermiteDesconto: string;
-  vBloquearEstoque: Boolean;
+  vBloquearEstoque, vClienteBloqueado: Boolean;
   vControleCliente, vControleNatOp: integer;
 
 implementation
@@ -246,7 +253,7 @@ uses UClassPedidoVenda, UDMPedidoVenda, UClassGlobal, UClassCliente,
   UClassAuditoria, UCadBoletoConf, UClassCaixa, UDMCaixa,
   UDMBase, UManLiberacaoSenha,
   UClassUsuario, UClassColaborador, UDMColaborador, UDMAuditoria, UDMDiversos,
-  UDMFornecedor, UManTipoGuia, UManFornecedor, UManPedidoVendaItem, UClassDependente, UDMCidade, UManDependente, UClassCidade;
+  UDMFornecedor, UManTipoGuia, UManFornecedor, UManPedidoVendaItem, UClassDependente, UDMCidade, UManDependente, UClassCidade, UClassRegistroUtilizado;
 
 procedure TFrmManPedidoVenda.AbrirFormularioManutencaoItem;
 var
@@ -664,6 +671,7 @@ begin
       exit;
     //Carregando o objeto cliente;
     objCliente := UClassCliente.RetornarDadosCliente(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_CLIENTE.AsInteger);
+
     {Caso não encontrar CLIENTE para o ID informado}
     if (objCliente.CliId = 0) then
     begin
@@ -672,6 +680,9 @@ begin
       dbedtPEV_CLIENTE.SetFocus;
       Exit;
     end;
+
+    vClienteBloqueado := (objCliente.CliBloquearFuncionario = 'S');
+    imgAtencao.Visible := (objCliente.CliBloquearFuncionario = 'S');
 
     if ((Acao = 'I') or (Acao = 'A')) then
     begin
@@ -684,7 +695,6 @@ begin
 
         dbcbbPEV_PARCELAS.Items.Clear;
         dbcbbPEV_PARCELAS.Values.Clear;
-
         for i := 1 to vTotParc do
         begin
           dbcbbPEV_PARCELAS.Items.Add(IntToStr(i));   // Adiciona ao Items (texto visível)
@@ -790,6 +800,7 @@ begin
     end;
 
     DMFormaPagto.fdqryPESQUISA_FORMA_PAGTO.Filtered := False;
+
     if (vTipoTabela = 'N') then
       DMFormaPagto.fdqryPESQUISA_FORMA_PAGTO.Filter := '((FPG_ESPECIE_MOEDA <> ''BL'') AND (FPG_ESPECIE_MOEDA <> ''MN''))'
     else
@@ -991,6 +1002,13 @@ begin
   cxgrdbtblvwItens.ViewData.Collapse(True);
 end;
 
+procedure TFrmManPedidoVenda.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  inherited;
+  UClassRegistroUtilizado.ExcluirRegistroUtilizado('GUIA', IntToStr(ParametroAbertura.pInteger01));
+end;
+
 procedure TFrmManPedidoVenda.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
   inherited;
@@ -1017,6 +1035,9 @@ begin
     //    .......................................................................................................................
     UClassPedidoVenda.IniciarCadastro(Acao, ParametroAbertura);
     ParametroAbertura.pInteger01 := DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger;
+    UClassRegistroUtilizado.IncluirRegistroUtilizado('GUIA',
+                                                     IntToStr(ParametroAbertura.pInteger01),
+                                                     vAcaoManutencao);
     AjustarControlesTela('SHOW');
   except
     on E : Exception do
@@ -1360,6 +1381,13 @@ begin
         Result := False;
         Exit;
       end;
+    end;
+
+    if (vClienteBloqueado and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_VALOR_TOTAL.AsCurrency > 150)) then
+    begin
+      mensagem := 'Valor da Guia não pode ser maior que R$150,00. - VERIFIQUE!';
+      Result := False;
+      Exit;
     end;
   end;
   Result := True;

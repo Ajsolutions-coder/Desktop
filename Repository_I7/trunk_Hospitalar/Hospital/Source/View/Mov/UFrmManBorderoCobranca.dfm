@@ -3,29 +3,28 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
   ClientHeight = 598
   ClientWidth = 1202
   OnClose = FormClose
-  ExplicitWidth = 1208
-  ExplicitHeight = 627
-  PixelsPerInch = 96
+  ExplicitWidth = 1214
+  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 538
     Width = 1202
-    ExplicitTop = 538
-    ExplicitWidth = 1202
+    ExplicitTop = 537
+    ExplicitWidth = 1198
     inherited btnCancelar: TcxButton
       Left = 897
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 897
+      ExplicitLeft = 893
     end
     inherited btnConfirmar: TcxButton
       Left = 998
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 998
+      ExplicitLeft = 994
     end
     inherited btnFechar: TcxButton
       Left = 1099
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1099
+      ExplicitLeft = 1095
     end
     inherited btn1: TBitBtn
       Left = -48
@@ -33,27 +32,113 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
       ExplicitLeft = -48
       ExplicitTop = 19
     end
+    object btnImpressao: TcxButton
+      Left = 2
+      Top = 2
+      Width = 101
+      Height = 56
+      Align = alLeft
+      Caption = 'N'#227'o Gerados'
+      LookAndFeel.NativeStyle = True
+      LookAndFeel.SkinName = ''
+      OptionsImage.ImageIndex = 3
+      OptionsImage.Images = DMBase.ilOpcoes
+      OptionsImage.Layout = blGlyphTop
+      TabOrder = 4
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentFont = False
+      OnClick = btnImpressaoClick
+    end
+    object btnGerarRecebimentos: TcxButton
+      Left = 103
+      Top = 2
+      Width = 101
+      Height = 56
+      Align = alLeft
+      Caption = 'Filtrar Clientes'
+      LookAndFeel.NativeStyle = True
+      LookAndFeel.SkinName = ''
+      OptionsImage.ImageIndex = 25
+      OptionsImage.Images = DMBase.ilOpcoes
+      OptionsImage.Layout = blGlyphTop
+      TabOrder = 5
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentFont = False
+      OnClick = btnGerarRecebimentosClick
+      ExplicitLeft = 881
+      ExplicitTop = 1
+      ExplicitHeight = 75
+    end
+    object btnGerar: TcxButton
+      Left = 204
+      Top = 2
+      Width = 101
+      Height = 56
+      Align = alLeft
+      Caption = 'Gerar Carn'#234
+      OptionsImage.ImageIndex = 15
+      OptionsImage.Images = DMBase.ilOpcoes
+      OptionsImage.Layout = blGlyphTop
+      TabOrder = 6
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentFont = False
+      OnClick = btnGerarClick
+    end
+    object btnImprimir: TcxButton
+      Left = 305
+      Top = 2
+      Width = 101
+      Height = 56
+      Align = alLeft
+      Caption = 'Imprimir'
+      LookAndFeel.NativeStyle = True
+      LookAndFeel.SkinName = ''
+      OptionsImage.ImageIndex = 14
+      OptionsImage.Images = DMBase.ilOpcoes
+      OptionsImage.Layout = blGlyphTop
+      TabOrder = 7
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentFont = False
+      OnClick = btnImprimirClick
+      ExplicitLeft = 1078
+      ExplicitTop = 1
+      ExplicitHeight = 75
+    end
   end
   inherited pnlDados: TPanel
     Width = 1202
     Height = 538
-    ExplicitWidth = 1202
-    ExplicitHeight = 538
+    ExplicitWidth = 1198
+    ExplicitHeight = 537
     inherited pgcManutencao: TPageControl
       Width = 1198
       Height = 534
-      ExplicitWidth = 1198
-      ExplicitHeight = 534
+      ExplicitWidth = 1194
+      ExplicitHeight = 533
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 1190
         ExplicitHeight = 506
         inherited pnlDadosPrincipais: TPanel
           Width = 1190
           Height = 506
-          ExplicitWidth = 1190
-          ExplicitHeight = 506
+          ExplicitWidth = 1186
+          ExplicitHeight = 505
           object pnlControlPage: TPanel
             Left = 2
             Top = 2
@@ -61,6 +146,8 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
             Height = 502
             Align = alClient
             TabOrder = 0
+            ExplicitWidth = 1182
+            ExplicitHeight = 501
             object pnlTituloItens: TPanel
               Tag = 50
               Left = 1
@@ -81,7 +168,7 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 0
-              ExplicitTop = 1
+              ExplicitWidth = 1180
               object lbl57: TLabel
                 Left = 55
                 Top = 5
@@ -156,7 +243,8 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                 StyleDisabled.TextColor = clBlack
                 StyleDisabled.TextStyle = []
                 TabOrder = 1
-                Width = 870
+                ExplicitWidth = 854
+                Width = 858
               end
               object btnDesmarcar: TBitBtn
                 Left = 30
@@ -245,8 +333,11 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
               Font.Style = []
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 1180
+              ExplicitHeight = 311
               object cxgrdbtblvwItens: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMBorderoCobranca.dsLISTA_BORDERO_COB_CLIENTE
                 DataController.Filter.AutoDataSetFilter = True
                 DataController.Filter.IgnoreOrigin = False
@@ -284,6 +375,7 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                   Caption = 'Sel.'
                   DataBinding.FieldName = 'BCC_GERAR'
                   PropertiesClassName = 'TcxCheckBoxProperties'
+                  Properties.Alignment = taCenter
                   Properties.ValueChecked = 'S'
                   Properties.ValueUnchecked = 'N'
                   Width = 44
@@ -312,7 +404,12 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                 object cxgrdbclmnItensCLI_RSOCIAL_NOME: TcxGridDBColumn
                   DataBinding.FieldName = 'CLI_RSOCIAL_NOME'
                   Options.Editing = False
-                  Width = 318
+                  Width = 270
+                end
+                object cxgrdbclmnItensCLI_CNPJ_CPF: TcxGridDBColumn
+                  DataBinding.FieldName = 'CLI_CNPJ_CPF'
+                  OnCustomDrawCell = cxgrdbclmnItensCLI_CNPJ_CPFCustomDrawCell
+                  Width = 109
                 end
                 object cxgrdbclmnItensBCC_DIA_VCTO: TcxGridDBColumn
                   DataBinding.FieldName = 'BCC_DIA_VCTO'
@@ -330,6 +427,10 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                   DataBinding.FieldName = 'CID_NOME'
                   Options.Editing = False
                   Width = 186
+                end
+                object cxgrdbclmnItensCLI_CEP: TcxGridDBColumn
+                  DataBinding.FieldName = 'CLI_CEP'
+                  Width = 84
                 end
                 object cxgrdbclmnItensCLI_EMAIL: TcxGridDBColumn
                   DataBinding.FieldName = 'CLI_EMAIL'
@@ -372,11 +473,13 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
               ShowCaption = False
               TabOrder = 2
               Visible = False
+              ExplicitTop = 448
+              ExplicitWidth = 1180
               DesignSize = (
                 1184
                 52)
               object lbl4: TLabel
-                Left = 1069
+                Left = 1057
                 Top = 4
                 Width = 100
                 Height = 13
@@ -389,9 +492,10 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                 Font.Style = [fsBold]
                 ParentFont = False
                 Visible = False
+                ExplicitLeft = 1069
               end
               object Label1: TLabel
-                Left = 957
+                Left = 945
                 Top = 4
                 Width = 77
                 Height = 13
@@ -404,9 +508,10 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                 Font.Style = [fsBold]
                 ParentFont = False
                 Visible = False
+                ExplicitLeft = 957
               end
               object dbedtFC_TOTAL_SELECIONADO: TcxDBCurrencyEdit
-                Left = 1069
+                Left = 1057
                 Top = 20
                 Anchors = [akTop, akRight]
                 DataBinding.DataField = 'FC_TOTAL_SELECIONADO'
@@ -431,6 +536,7 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                 StyleDisabled.TextColor = clBlue
                 TabOrder = 0
                 Visible = False
+                ExplicitLeft = 1053
                 Width = 106
               end
               object btnIncluirItem: TBitBtn
@@ -824,7 +930,7 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                 Visible = False
               end
               object dbedtFC_TOTAL_BORDERO: TcxDBCurrencyEdit
-                Left = 957
+                Left = 945
                 Top = 20
                 Anchors = [akTop, akRight]
                 DataBinding.DataField = 'FC_TOTAL_BORDERO'
@@ -849,6 +955,7 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                 StyleDisabled.TextColor = clBlue
                 TabOrder = 4
                 Visible = False
+                ExplicitLeft = 941
                 Width = 106
               end
             end
@@ -861,7 +968,7 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
               Align = alBottom
               Caption = 'acttb1'
               Color = clMenuBar
-              ColorMap.DisabledFontColor = 7171437
+              ColorMap.DisabledFontColor = 10461087
               ColorMap.HighlightColor = clWhite
               ColorMap.BtnSelectedFont = clBlack
               ColorMap.UnusedColor = clWhite
@@ -872,6 +979,8 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
               Font.Style = []
               ParentFont = False
               Spacing = 0
+              ExplicitTop = 422
+              ExplicitWidth = 1180
             end
             object pnlCabecalho: TPanel
               Left = 1
@@ -880,8 +989,7 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
               Height = 77
               Align = alTop
               TabOrder = 4
-              ExplicitLeft = -8
-              ExplicitTop = -28
+              ExplicitWidth = 1180
               object grpCabecalho: TGroupBox
                 AlignWithMargins = True
                 Left = 4
@@ -897,7 +1005,6 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                 Font.Style = [fsBold]
                 ParentFont = False
                 TabOrder = 0
-                ExplicitTop = 1
                 DesignSize = (
                   219
                   69)
@@ -1128,7 +1235,7 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                   Width = 55
                   Height = 21
                   DecimalPlaces = 0
-                  DisplayFormat = ',0'
+                  DisplayFormat = '0'
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
                   Font.Height = -11
@@ -1159,69 +1266,6 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                   DataField = 'BDC_VALOR'
                   DataSource = DMBorderoCobranca.dsTB_BORDERO_COB
                 end
-              end
-              object btnGerarRecebimentos: TcxButton
-                Left = 885
-                Top = 1
-                Width = 101
-                Height = 75
-                Align = alRight
-                Caption = 'Filtrar Clientes'
-                LookAndFeel.NativeStyle = True
-                LookAndFeel.SkinName = ''
-                OptionsImage.ImageIndex = 25
-                OptionsImage.Images = DMBase.ilOpcoes
-                OptionsImage.Layout = blGlyphTop
-                TabOrder = 3
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-                OnClick = btnGerarRecebimentosClick
-              end
-              object btnGerar: TcxButton
-                Left = 986
-                Top = 1
-                Width = 96
-                Height = 75
-                Align = alRight
-                Caption = 'Gerar Carn'#234
-                OptionsImage.ImageIndex = 15
-                OptionsImage.Images = DMBase.ilOpcoes
-                OptionsImage.Layout = blGlyphTop
-                TabOrder = 4
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-                OnClick = btnGerarClick
-                ExplicitLeft = 980
-              end
-              object btnImprimir: TcxButton
-                Left = 1082
-                Top = 1
-                Width = 101
-                Height = 75
-                Align = alRight
-                Caption = 'Imprimir'
-                LookAndFeel.NativeStyle = True
-                LookAndFeel.SkinName = ''
-                OptionsImage.ImageIndex = 14
-                OptionsImage.Images = DMBase.ilOpcoes
-                OptionsImage.Layout = blGlyphTop
-                TabOrder = 5
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-                OnClick = btnImprimirClick
-                ExplicitLeft = 1088
               end
               object grpPeriodo: TGroupBox
                 AlignWithMargins = True
@@ -1301,6 +1345,73 @@ inherited frmManBorderoCobranca: TfrmManBorderoCobranca
                   ShowNullDate = False
                   TabOrder = 1
                   DisabledTextColor = clWindowText
+                end
+              end
+              object grpOpcao: TGroupBox
+                AlignWithMargins = True
+                Left = 758
+                Top = 4
+                Width = 139
+                Height = 69
+                Align = alLeft
+                Caption = '| Op'#231#227'o |'
+                TabOrder = 3
+                object rbTodos: TcxRadioButton
+                  Left = 8
+                  Top = 23
+                  Width = 113
+                  Height = 17
+                  Caption = 'Todos'
+                  TabOrder = 0
+                end
+                object rbNovo: TcxRadioButton
+                  Left = 8
+                  Top = 46
+                  Width = 113
+                  Height = 17
+                  Caption = 'Adimplentes'
+                  Checked = True
+                  TabOrder = 1
+                  TabStop = True
+                  GroupIndex = 1
+                end
+              end
+              object grpFormaPgto: TGroupBox
+                AlignWithMargins = True
+                Left = 903
+                Top = 4
+                Width = 277
+                Height = 69
+                Align = alClient
+                Caption = '| Forma Pgto |'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = [fsBold]
+                ParentFont = False
+                TabOrder = 4
+                ExplicitWidth = 260
+                DesignSize = (
+                  277
+                  69)
+                object cbbBDC_FORMA_PGTO: TcxDBLookupComboBox
+                  Left = 10
+                  Top = 32
+                  Anchors = [akLeft, akTop, akRight]
+                  DataBinding.DataField = 'BDC_FORMA_PGTO'
+                  DataBinding.DataSource = DMBorderoCobranca.dsTB_BORDERO_COB
+                  ParentFont = False
+                  Properties.CharCase = ecUpperCase
+                  Properties.KeyFieldNames = 'FPG_ID'
+                  Properties.ListColumns = <
+                    item
+                      FieldName = 'FPG_DESCRICAO'
+                    end>
+                  Properties.ListOptions.ShowHeader = False
+                  Properties.ListSource = DMFormaPagto.dsPESQUISA_FORMA_PAGTO
+                  TabOrder = 0
+                  Width = 257
                 end
               end
             end

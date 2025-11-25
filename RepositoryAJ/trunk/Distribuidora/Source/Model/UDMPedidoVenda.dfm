@@ -10537,34 +10537,56 @@ object DMPedidoVenda: TDMPedidoVenda
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
     PreviewOptions.Zoom = 1.000000000000000000
-    PrintOptions.Printer = 'Padr'#227'o'
+    PrintOptions.Printer = 'Default'
     PrintOptions.PrintOnSheet = 0
-    ReportOptions.CreateDate = 41976.595750300900000000
-    ReportOptions.LastChange = 45421.451460393500000000
+    ReportOptions.CreateDate = 39069.938386493100000000
+    ReportOptions.LastChange = 45926.960797685200000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       ''
-      'procedure MasterData1OnBeforePrint(Sender: TfrxComponent);'
+      'procedure CabecalhoOnAfterCalcHeight(Sender: TfrxComponent);'
       'begin'
+      '  if (<PedidoCapa."PEV_OBSERVACAO"> = '#39#39') then'
+      '    ReportObservacao.Visible := False'
+      '  else'
+      '    ReportObservacao.Visible := True;'
+      ''
+      '  if (<PedidoCapa."PEV_DT_FATURAMENTO"> > 0) then'
+      '  begin'
+      '    mmTitFaturado.Visible := True;'
       
-        '  if <frxDBDatasetIMPRIMIR_OS."OS_GERAR_FINANCEIRO"> <> '#39'GERAR'#39' ' +
-        'THEN'
-      '  begin                      '
+        '    mmTitFaturado.Text := '#39'FATURADO: '#39' + DateToStr(<PedidoCapa."' +
+        'PEV_DT_FATURAMENTO">);'
+      '  end'
+      '  else'
+      '    mmTitFaturado.Visible := False;'
+      'end;'
+      ''
+      'procedure Header1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if (<PedidoCapa."PEV_ENDERECO_ENTREGA"> > 0) then'
+      '  begin'
       
-        '    if ((<frxDBDatasetIMPRIMIR_OS."CLI_PORCENTAGEM_MENSALIDADE">' +
-        ' > 0) or '
+        '    TitEndereco.Text := <PedidoCapa."END_ENDERECO"> + '#39' '#39' + <Ped' +
+        'idoCapa."END_NUMERO">;'
+      '    TitBairro.Text := <PedidoCapa."END_BAIRRO">;'
       
-        '       (<frxDBDatasetIMPRIMIR_OS."CLI_VALOR_MENSALIDADE"> > 0)) ' +
-        'then'
-      '    begin'
-      '      mmUnitario.Text   := '#39'0,00'#39';'
-      '      mmTotal.Text      := '#39'0,00'#39';'
-      '      mmSubtotal.Text   := '#39'0,00'#39';'
-      '      mmDesconto.Text   := '#39'0,00'#39';'
-      '      mmISS.Text        := '#39'0,00'#39';'
-      '      mmTotalGeral.Text := '#39'0,00'#39';'
-      '    end              '
-      '  end          '
+        '    TitCidade.Text := <PedidoCapa."END_CID_NOME"> + '#39' - '#39' + <Ped' +
+        'idoCapa."END_EST_SIGLA">;'
+      '    TitCep.Text := <PedidoCapa."END_CEP">;'
+      '    TitCNPJ.Text := <PedidoCapa."END_CNPJ">;'
+      '  end'
+      '  else'
+      '  begin'
+      '    TitEndereco.Text := <PedidoCapa."CLI_ENDERECO">;'
+      '    TitBairro.Text := <PedidoCapa."CLI_BAIRRO">;'
+      
+        '    TitCidade.Text := <PedidoCapa."CID_NOME"> + '#39' - '#39' + <PedidoC' +
+        'apa."EST_SIGLA">;'
+      '    TitCep.Text := <PedidoCapa."CLI_CEP">;'
+      '    TitCNPJ.Text := <PedidoCapa."CLI_CNPJ_CPF">;'
+      '    TitInsc.Text := <PedidoCapa."CLI_IE_RG">;'
+      '  end;'
       'end;'
       ''
       'begin'
@@ -10574,1317 +10596,2053 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 483
     Datasets = <
       item
-        DataSetName = 'frxDBDatasetIMPRIMIR_OS'
+        DataSet = frxPedido.PedidoCapa
+        DataSetName = 'PedidoCapa'
       end
       item
-        DataSetName = 'frxDBDatasetIMPRIMIR_OS_ITEM'
+        DataSet = frxPedido.PedidoItem
+        DataSetName = 'PedidoItem'
       end
       item
-        DataSetName = 'frxDBDatasetIMPRIMIR_OS_RCBTO'
+        DataSet = frxPedido.PedidoFinanceiro
+        DataSetName = 'PedidoFinanceiro'
       end>
     Variables = <
       item
-        Name = ' Variav'#233'is Externas'
+        Name = ' Dados Empresa'
         Value = Null
       end
       item
-        Name = 'vNomeEmpresa'
+        Name = 'RazaoSocial'
+        Value = #39'ZAYA ESTOFADOS LTDA'#39
+      end
+      item
+        Name = 'NomeFantasia'
+        Value = #39'ZAYA ESTOFADOS LTDA'#39
+      end
+      item
+        Name = 'CNPJ'
+        Value = #39'61.129.163/0001-63'#39
+      end
+      item
+        Name = 'IE'
+        Value = #39'0052144090009'#39
+      end
+      item
+        Name = 'Endereco'
+        Value = #39'R WENCESLAU CAMPOS FILHO'#39
+      end
+      item
+        Name = 'Numero'
+        Value = #39'105'#39
+      end
+      item
+        Name = 'Bairro'
+        Value = #39'MANGUEIRA RURAL'#39
+      end
+      item
+        Name = 'CEP'
+        Value = #39'36500-971'#39
+      end
+      item
+        Name = 'Cidade'
+        Value = #39'UBA'#39
+      end
+      item
+        Name = 'Uf'
+        Value = #39'MG'#39
+      end
+      item
+        Name = 'Telefone'
+        Value = #39#39
+      end
+      item
+        Name = 'Celular'
+        Value = #39'21992094423'#39
+      end
+      item
+        Name = 'Fax'
+        Value = #39#39
+      end
+      item
+        Name = 'Email'
+        Value = #39'MAURYVENDA@GMAIL.COM'#39
+      end
+      item
+        Name = 'CodigoEmpresa'
+        Value = #39'1'#39
+      end
+      item
+        Name = ' Dados Registro'
         Value = Null
       end
       item
-        Name = 'vTituloRelatorio'
+        Name = 'ID'
+        Value = '0'
+      end
+      item
+        Name = 'ID2'
+        Value = '0'
+      end
+      item
+        Name = 'VARIOSID'
+        Value = '0'
+      end
+      item
+        Name = ' Dados Usuario'
         Value = Null
       end
       item
-        Name = 'vDescFiltros'
-        Value = Null
+        Name = 'IdUsuarioLogado'
+        Value = #39'2'#39
       end
       item
-        Name = 'vEndEmpresa1'
-        Value = Null
+        Name = 'NomeUsuarioLogado'
+        Value = #39'MAURY'#39
       end
       item
-        Name = 'vEndEmpresa2'
-        Value = Null
+        Name = 'IdVendedorUsuarioLogado'
+        Value = #39'0'#39
       end
       item
-        Name = 'vMensalista'
-        Value = Null
+        Name = 'TelaOrigem'
+        Value = 'GeradorRelatorios'
       end>
-    Style = <
-      item
-        Name = 'Title'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWhite
-        Font.Height = -16
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        Frame.Typ = []
-        Fill.BackColor = clBlack
-      end
-      item
-        Name = 'Header'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWhite
-        Font.Height = -13
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        Frame.Typ = []
-        Fill.BackColor = clBlack
-      end
-      item
-        Name = 'Group header'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        Frame.Typ = []
-        Fill.BackColor = 52479
-      end
-      item
-        Name = 'Data'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Arial'
-        Font.Style = []
-        Frame.Typ = []
-      end
-      item
-        Name = 'Group footer'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Arial'
-        Font.Style = [fsBold]
-        Frame.Typ = []
-      end
-      item
-        Name = 'Header line'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -13
-        Font.Name = 'Arial'
-        Font.Style = []
-        Frame.Typ = []
-        Frame.Width = 2.000000000000000000
-      end>
+    Style = <>
     object Data: TfrxDataPage
-      Height = 1000.000000000000000000
-      Width = 1000.000000000000000000
+      Height = 968.000000000000000000
+      Left = 8.000000000000000000
+      Top = 32.000000000000000000
+      Width = 992.000000000000000000
+      object PedidoCapa: TfrxFDQuery
+        UserName = 'PedidoCapa'
+        CloseDataSource = True
+        FieldAliases.Strings = (
+          'PEV_EMPRESA=PEV_EMPRESA'
+          'PEV_ID=PEV_ID'
+          'PEV_DT_EMISSAO=PEV_DT_EMISSAO'
+          'PEV_DT_ENTREGA=PEV_DT_ENTREGA'
+          'PEV_CARGA=PEV_CARGA'
+          'PEV_CARGA_ORDEM=PEV_CARGA_ORDEM'
+          'PEV_TIPO_FRETE=PEV_TIPO_FRETE'
+          'PEV_DT_FATURAMENTO=PEV_DT_FATURAMENTO'
+          'PEV_PESO_BRUTO=PEV_PESO_BRUTO'
+          'PEV_QTDE_ITENS=PEV_QTDE_ITENS'
+          'PEV_TRANSPORTADOR=PEV_TRANSPORTADOR'
+          'TRANSP_RSOCIAL_NOME=TRANSP_RSOCIAL_NOME'
+          'RECP_ID=RECP_ID'
+          'PEV_CLIENTE=PEV_CLIENTE'
+          'PEV_VALOR_DESCONTO=PEV_VALOR_DESCONTO'
+          'PEV_VALOR_ACRESCIMO=PEV_VALOR_ACRESCIMO'
+          'PEV_STATUS=PEV_STATUS'
+          'PEV_VALOR_TOTAL=PEV_VALOR_TOTAL'
+          'PEV_SUB_TOTAL=PEV_SUB_TOTAL'
+          'PEV_VOLUME=PEV_VOLUME'
+          'PEV_DT_LANCAMENTO=PEV_DT_LANCAMENTO'
+          'PEV_OBSERVACAO=PEV_OBSERVACAO'
+          'PEV_AJUSTE=PEV_AJUSTE'
+          'PEV_VENDEDOR=PEV_VENDEDOR'
+          'PEV_RELATO_CLIENTE=PEV_RELATO_CLIENTE'
+          'PEV_RELATO_TECNICO=PEV_RELATO_TECNICO'
+          'PEV_DT_EMBALAGEM=PEV_DT_EMBALAGEM'
+          'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
+          'CLI_FANTASIA_APELIDO=CLI_FANTASIA_APELIDO'
+          'VDR_RSOCIAL_NOME=VDR_RSOCIAL_NOME'
+          'FPG_DESCRICAO=FPG_DESCRICAO'
+          'FPG_AJUSTAR=FPG_AJUSTAR'
+          'FPG_NR_PARCELAS=FPG_NR_PARCELAS'
+          'FPG_IMPRIME_NO_PEDIDO=FPG_IMPRIME_NO_PEDIDO'
+          'PEV_FORMA_PAGAMENTO=PEV_FORMA_PAGAMENTO'
+          'CLI_TIPO_PESSOA=CLI_TIPO_PESSOA'
+          'CLI_CNPJ_CPF=CLI_CNPJ_CPF'
+          'CLI_IE_RG=CLI_IE_RG'
+          'CLI_ENDERECO=CLI_ENDERECO'
+          'CLI_NUMERO=CLI_NUMERO'
+          'CLI_BAIRRO=CLI_BAIRRO'
+          'CID_NOME=CID_NOME'
+          'EST_SIGLA=EST_SIGLA'
+          'CLI_TELEFONE=CLI_TELEFONE'
+          'CLI_CEP=CLI_CEP'
+          'CLI_EMAIL=CLI_EMAIL'
+          'CLI_COMPLEMENTO=CLI_COMPLEMENTO'
+          'CLI_CELULAR=CLI_CELULAR'
+          'CLI_FAX=CLI_FAX'
+          'USU_NOME=USU_NOME'
+          'PEV_ENDERECO_ENTREGA=PEV_ENDERECO_ENTREGA'
+          'END_ENDERECO=END_ENDERECO'
+          'END_NUMERO=END_NUMERO'
+          'END_COMPLEMENTO=END_COMPLEMENTO'
+          'END_BAIRRO=END_BAIRRO'
+          'END_CID_NOME=END_CID_NOME'
+          'END_EST_SIGLA=END_EST_SIGLA'
+          'END_CEP=END_CEP'
+          'END_CNPJ=END_CNPJ'
+          'COL_APELIDO=COL_APELIDO'
+          'PEV_VALOR_ABERTO=PEV_VALOR_ABERTO'
+          'PEV_VALOR_CREDITO=PEV_VALOR_CREDITO'
+          'TBP_DESCRICAO=TBP_DESCRICAO'
+          'PEV_COD_PED_CLIENTE=PEV_COD_PED_CLIENTE'
+          'PEV_COD_PED_VENDEDOR=PEV_COD_PED_VENDEDOR')
+        BCDToCurrency = False
+        DataSetOptions = []
+        IgnoreDupParams = False
+        Params = <
+          item
+            Name = 'pev_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pev_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pev_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pev_id'
+            DataType = ftInteger
+            Expression = '<ID>'
+          end>
+        SQL.Strings = (
+          'select'
+          
+            '    tb_pedido_venda.pev_empresa,                                ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_id,                                     ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_dt_emissao,                             ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_dt_entrega,                             ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_carga,                                  ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_carga_ordem,                            ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_tipo_frete,                             ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_dt_faturamento,                         ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_peso_bruto,                             ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_qtde_itens,                             ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_transportador,                          ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_transportador.transp_rsocial_nome,                       ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_recepcao_pedido.recp_id,                                 ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_cliente,                                ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_valor_desconto,                         ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_valor_acrescimo,                        ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_status,                                 ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_valor_total,                            ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_sub_total,                              ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_volume,                                 ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_dt_lancamento,                          ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_observacao,                             ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_ajuste,                                 ' +
+            '                                                                ' +
+            '             '
+          '    tb_pedido_venda.pev_vendedor, '
+          
+            '    tb_pedido_venda.pev_relato_cliente,                         ' +
+            '                                                 '
+          
+            '    tb_pedido_venda.pev_relato_tecnico,                         ' +
+            '                                                 '
+          
+            '    tb_pedido_venda.pev_dt_embalagem,                           ' +
+            '                                               '
+          
+            '    tb_cliente.cli_rsocial_nome,                                ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cliente.cli_fantasia_apelido,                            ' +
+            '                                                                ' +
+            '             '
+          
+            '    coalesce(tb_vendedor.vdr_fantasia_apelido, tb_vendedor.vdr_r' +
+            'social_nome) as vdr_rsocial_nome,                               ' +
+            '             '
+          
+            '    tb_forma_pagto.fpg_descricao,                               ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_forma_pagto.fpg_ajustar,                                 ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_forma_pagto.fpg_nr_parcelas,                             ' +
+            '                                                                ' +
+            '                 '
+          
+            '    tb_forma_pagto.fpg_imprime_no_pedido,                       ' +
+            '                                                                ' +
+            '             '
+          '    tb_pedido_venda.pev_forma_pagamento,'
+          '    tb_cliente.cli_tipo_pessoa,'
+          
+            '    tb_cliente.cli_cnpj_cpf,                                    ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cliente.cli_ie_rg,                                       ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cliente.cli_endereco,                                    ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cliente.cli_numero,                                      ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cliente.cli_bairro,                                      ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cidade.cid_nome,                                         ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_estado.est_sigla,                                        ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cliente.cli_telefone,                                    ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cliente.cli_cep,                                         ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cliente.cli_email,                                       ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_cliente.cli_complemento,                                 ' +
+            '                                                                ' +
+            '                   '
+          '    tb_cliente.cli_celular,'
+          '    tb_cliente.cli_fax,'
+          
+            '    tb_usuario.usu_nome,                                        ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_pedido_venda.pev_endereco_entrega,                       ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_endereco.end_endereco,                                   ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_endereco.end_numero,                                     ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_endereco.end_complemento,                                ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_endereco.end_bairro,                                     ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_endereco_cid.cid_nome as end_cid_nome,                   ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_endereco_est.est_sigla as end_est_sigla,                 ' +
+            '                                                                ' +
+            '             '
+          
+            '    tb_endereco.end_cep,                                        ' +
+            '                                                                ' +
+            '             '
+          '    tb_endereco.end_cnpj,'
+          '    tb_colaborador.col_apelido,'
+          
+            '    (select                                                     ' +
+            '                                                                ' +
+            '             '
+          
+            '       sum ((select coalesce(valor_aberto, 0) from sp_recebiment' +
+            'o_aberto(tb_recebimento.rec_empresa, tb_recebimento.rec_id, curr' +
+            'ent_date))) as VALOR_ABERTO  '
+          
+            '     from tb_recebimento                                        ' +
+            '                                                                ' +
+            '                             '
+          
+            '     where                                                      ' +
+            '                                                                ' +
+            '                             '
+          
+            '        (                                                       ' +
+            '                                                                ' +
+            '                             '
+          '           (tb_recebimento.rec_empresa = :pev_empresa)'
+          
+            '        and                                                     ' +
+            '                                                                ' +
+            '                             '
+          
+            '           (tb_recebimento.rec_cliente = tb_pedido_venda.pev_cli' +
+            'ente)                                                           ' +
+            '                             '
+          
+            '        and                                                     ' +
+            '                                                                ' +
+            '                             '
+          
+            '           (tb_recebimento.rec_aberto = '#39'S'#39')                    ' +
+            '                                                                ' +
+            '                           '
+          
+            '        and                                                     ' +
+            '                                                                ' +
+            '                             '
+          
+            '           (tb_recebimento.rec_tipo <> '#39'CR'#39')                    ' +
+            '                                                                ' +
+            '                           '
+          
+            '        )                                                       ' +
+            '                                                                ' +
+            '                             '
+          '    ) as pev_valor_aberto,'
+          
+            '    (select                                                     ' +
+            '                                                                ' +
+            '             '
+          
+            '       sum ((select coalesce(valor_aberto, 0) from sp_recebiment' +
+            'o_aberto(tb_recebimento.rec_empresa, tb_recebimento.rec_id, curr' +
+            'ent_date))) as VALOR_ABERTO  '
+          
+            '     from tb_recebimento                                        ' +
+            '                                                                ' +
+            '                             '
+          
+            '     where                                                      ' +
+            '                                                                ' +
+            '                             '
+          
+            '        (                                                       ' +
+            '                                                                ' +
+            '                             '
+          '           (tb_recebimento.rec_empresa = :pev_empresa)'
+          
+            '        and                                                     ' +
+            '                                                                ' +
+            '                             '
+          
+            '           (tb_recebimento.rec_cliente = tb_pedido_venda.pev_cli' +
+            'ente)                                                           ' +
+            '                             '
+          
+            '        and                                                     ' +
+            '                                                                ' +
+            '                             '
+          
+            '           (tb_recebimento.rec_aberto = '#39'S'#39')                    ' +
+            '                                                                ' +
+            '                           '
+          
+            '        and                                                     ' +
+            '                                                                ' +
+            '                             '
+          '           (tb_recebimento.rec_tipo = '#39'CR'#39')'
+          
+            '        )                                                       ' +
+            '                                                                ' +
+            '                             '
+          '    ) as pev_valor_credito,'
+          '    tb_tabela_preco.tbp_descricao,'
+          '    tb_pedido_venda.pev_cod_ped_cliente,'
+          '    tb_pedido_venda.pev_cod_ped_vendedor'
+          
+            'from tb_pedido_venda                                            ' +
+            '                                                                ' +
+            '                             '
+          
+            '   left outer join tb_recepcao_pedido on (tb_pedido_venda.pev_em' +
+            'presa = tb_recepcao_pedido.recp_empresa) and (tb_pedido_venda.pe' +
+            'v_pedido_tablet = tb_recepcao_pedido.recp_id and (tb_pedido_vend' +
+            'a.pev_vendedor = tb_recepcao_pedido.recp_vendedor))  '
+          
+            '   left outer join tb_cliente on (tb_pedido_venda.pev_empresa = ' +
+            'tb_cliente.cli_empresa) and (tb_pedido_venda.pev_cliente = tb_cl' +
+            'iente.cli_id)                                   '
+          
+            '   left outer join tb_cidade on (tb_cliente.cli_cidade = tb_cida' +
+            'de.cid_id)                                                      ' +
+            '                                                '
+          
+            '   left outer join tb_estado on (tb_cidade.cid_estado = tb_estad' +
+            'o.est_id)                                                       ' +
+            '                                                '
+          
+            '   left outer join tb_vendedor on (tb_pedido_venda.pev_empresa =' +
+            ' tb_vendedor.vdr_empresa) and (tb_pedido_venda.pev_vendedor = tb' +
+            '_vendedor.vdr_id)                               '
+          
+            '   left outer join tb_transportador on (tb_pedido_venda.pev_empr' +
+            'esa = tb_transportador.transp_empresa) and (tb_pedido_venda.pev_' +
+            'transportador = tb_transportador.transp_id)     '
+          
+            '   left outer join tb_forma_pagto on (tb_pedido_venda.pev_empres' +
+            'a = tb_forma_pagto.fpg_empresa) and (tb_pedido_venda.pev_forma_p' +
+            'agamento = tb_forma_pagto.fpg_id)               '
+          
+            '   left outer join tb_usuario on (tb_pedido_venda.pev_usuario = ' +
+            'tb_usuario.usu_id)                                              ' +
+            '                                                '
+          
+            '   left outer join tb_endereco on (tb_pedido_venda.pev_endereco_' +
+            'entrega = tb_endereco.end_id)'
+          
+            '   left outer join tb_cidade tb_endereco_cid on (tb_endereco.end' +
+            '_cidade = tb_endereco_cid.cid_id)                               ' +
+            '                                                '
+          
+            '   left outer join tb_estado tb_endereco_est on (tb_cidade.cid_e' +
+            'stado = tb_endereco_est.est_id)                                 ' +
+            '                                                '
+          
+            '   left outer join tb_colaborador on (tb_pedido_venda.pev_empres' +
+            'a = tb_colaborador.col_empresa) and (tb_pedido_venda.pev_separad' +
+            'or = tb_colaborador.col_id)'
+          
+            '   left outer join tb_tabela_preco on (tb_pedido_venda.pev_empre' +
+            'sa = tb_tabela_preco.tbp_empresa) and (tb_pedido_venda.pev_tabel' +
+            'a_preco = tb_tabela_preco.tbp_id)'
+          'where '
+          '   (tb_pedido_venda.pev_empresa = :pev_empresa)'
+          ' and'
+          '   (tb_pedido_venda.pev_id = :pev_id)              '
+          'order by tb_pedido_venda.pev_id              '
+          '                                             ')
+        SQLSchema = 
+          'eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH' +
+          '+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ=='
+        MacroCreate = True
+        MacroExpand = True
+        ReadOnly = False
+        Macros = <>
+        Left = 168.000000000000000000
+        Top = 108.000000000000000000
+        pLeft = 168
+        pTop = 108
+        Parameters = <
+          item
+            Name = 'pev_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pev_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pev_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pev_id'
+            DataType = ftInteger
+            Expression = '<ID>'
+          end>
+        Macross = <>
+      end
+      object PedidoItem: TfrxFDQuery
+        UserName = 'PedidoItem'
+        CloseDataSource = True
+        FieldAliases.Strings = (
+          'PEVI_EMPRESA=PEVI_EMPRESA'
+          'PEVI_PEDIDO_VENDA=PEVI_PEDIDO_VENDA'
+          'PEVI_SEQUENCIA=PEVI_SEQUENCIA'
+          'PEVI_PRODUTO=PEVI_PRODUTO'
+          'PEVI_UN_VENDA=PEVI_UN_VENDA'
+          'PEVI_QUANTIDADE=PEVI_QUANTIDADE'
+          'PEVI_VALOR_UNITARIO=PEVI_VALOR_UNITARIO'
+          'PEVI_VALOR_DESCONTO=PEVI_VALOR_DESCONTO'
+          'PEVI_VALOR_ACRESCIMO=PEVI_VALOR_ACRESCIMO'
+          'PEVI_SUB_TOTAL=PEVI_SUB_TOTAL'
+          'PEVI_VALOR_TOTAL=PEVI_VALOR_TOTAL'
+          'PEVI_OBSERVACAO=PEVI_OBSERVACAO'
+          'PEVI_DESCRICAO=PEVI_DESCRICAO'
+          'PEV_CARGA_ORDEM=PEV_CARGA_ORDEM'
+          'PEV_RELATO_CLIENTE=PEV_RELATO_CLIENTE'
+          'PEV_RELATO_TECNICO=PEV_RELATO_TECNICO'
+          'PRD_DESCRICAO=PRD_DESCRICAO'
+          'PRD_QTDE_CAIXA=PRD_QTDE_CAIXA'
+          'PRD_NCM=PRD_NCM'
+          'PMAR_DESCRICAO=PMAR_DESCRICAO'
+          'PGRU_DESCRICAO=PGRU_DESCRICAO'
+          'UN_DESCRICAO=UN_DESCRICAO'
+          'PRD_COD_BARRAS=PRD_COD_BARRAS')
+        BCDToCurrency = False
+        DataSetOptions = []
+        IgnoreDupParams = False
+        Params = <
+          item
+            Name = 'pevi_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pevi_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pevi_pedido'
+            DataType = ftInteger
+            Expression = '<ID>'
+          end>
+        SQL.Strings = (
+          'select '
+          '    tb_pedido_venda_item.pevi_empresa,'
+          '    tb_pedido_venda_item.pevi_pedido_venda,'
+          '    tb_pedido_venda_item.pevi_sequencia,'
+          '    tb_pedido_venda_item.pevi_produto,'
+          '    tb_pedido_venda_item.pevi_un_venda,'
+          '    tb_pedido_venda_item.pevi_quantidade,'
+          '    tb_pedido_venda_item.pevi_valor_unitario,'
+          '    tb_pedido_venda_item.pevi_valor_desconto,'
+          '    tb_pedido_venda_item.pevi_valor_acrescimo,'
+          '    tb_pedido_venda_item.pevi_sub_total,'
+          '    tb_pedido_venda_item.pevi_valor_total,'
+          '    tb_pedido_venda_item.pevi_observacao,'
+          '    tb_pedido_venda_item.pevi_descricao,'
+          '    tb_pedido_venda.pev_carga_ordem,'
+          
+            '    tb_pedido_venda.pev_relato_cliente,                         ' +
+            '                                                 '
+          
+            '    tb_pedido_venda.pev_relato_tecnico,                         ' +
+            '                                                 '
+          '    tb_produto.prd_descricao,'
+          '    tb_produto.prd_qtde_caixa,'
+          '    tb_produto.prd_ncm,'
+          '    tb_prod_marca.pmar_descricao,'
+          '    tb_prod_grupo.pgru_descricao,'
+          '    tb_unidade_medida.un_descricao,'
+          
+            '    (select first 1 tb_prod_codigo_barras.prdc_cod_barras from t' +
+            'b_prod_codigo_barras'
+          
+            '        where (tb_prod_codigo_barras.prdc_empresa = :pevi_empres' +
+            'a)'
+          
+            '           and (tb_prod_codigo_barras.prdc_produto = tb_produto.' +
+            'prd_id)'
+          '           and (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')'
+          '     ) as prd_cod_barras'
+          'from tb_pedido_venda_item'
+          
+            '   left outer join tb_pedido_venda on (tb_pedido_venda_item.pevi' +
+            '_empresa = tb_pedido_venda.pev_empresa) and (tb_pedido_venda_ite' +
+            'm.pevi_pedido_venda = tb_pedido_venda.pev_id)'
+          
+            '   left outer join tb_produto on (tb_pedido_venda_item.pevi_empr' +
+            'esa = tb_produto.prd_empresa) and (tb_pedido_venda_item.pevi_pro' +
+            'duto = tb_produto.prd_id)'
+          
+            '   left outer join tb_prod_marca on (tb_produto.prd_marca = tb_p' +
+            'rod_marca.pmar_id) and (tb_produto.prd_empresa = tb_prod_marca.p' +
+            'mar_empresa)'
+          
+            '   left outer join tb_prod_grupo on (tb_produto.prd_grupo = tb_p' +
+            'rod_grupo.pgru_id) and (tb_produto.prd_empresa = tb_prod_grupo.p' +
+            'gru_empresa)'
+          
+            '   left outer join tb_unidade_medida on (tb_pedido_venda_item.pe' +
+            'vi_un_venda = tb_unidade_medida.un_sigla)'
+          'where '
+          '   ('
+          '      (tb_pedido_venda_item.pevi_empresa = :pevi_empresa)'
+          '   and '
+          '      (tb_pedido_venda_item.pevi_pedido_venda = :pevi_pedido)'
+          '   )                                           ')
+        SQLSchema = 
+          'eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH' +
+          '+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ=='
+        MacroCreate = True
+        MacroExpand = True
+        ReadOnly = False
+        Macros = <>
+        Left = 256.000000000000000000
+        Top = 108.000000000000000000
+        pLeft = 256
+        pTop = 108
+        Parameters = <
+          item
+            Name = 'pevi_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pevi_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'pevi_pedido'
+            DataType = ftInteger
+            Expression = '<ID>'
+          end>
+        Macross = <>
+      end
+      object PedidoFinanceiro: TfrxFDQuery
+        UserName = 'PedidoFinanceiro'
+        CloseDataSource = True
+        FieldAliases.Strings = (
+          'REC_ID=REC_ID'
+          'REC_EMPRESA=REC_EMPRESA'
+          'REC_STATUS=REC_STATUS'
+          'REC_CLIENTE=REC_CLIENTE'
+          'REC_DT_EMISSAO=REC_DT_EMISSAO'
+          'REC_DT_VENCIMENTO=REC_DT_VENCIMENTO'
+          'REC_DOCUMENTO=REC_DOCUMENTO'
+          'VALOR_DOCUMENTO=VALOR_DOCUMENTO'
+          'VALOR_ABERTO=VALOR_ABERTO'
+          'REC_VALOR=REC_VALOR'
+          'REC_ORIGEM=REC_ORIGEM'
+          'REC_VALOR_DESCONTO=REC_VALOR_DESCONTO'
+          'REC_ID_ORIGEM=REC_ID_ORIGEM')
+        BCDToCurrency = False
+        DataSetOptions = []
+        IgnoreDupParams = False
+        Params = <
+          item
+            Name = 'rec_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'id_origem'
+            DataType = ftInteger
+            Expression = '<ID>'
+          end>
+        SQL.Strings = (
+          'select '
+          '    tb_recebimento.rec_id,'
+          '    tb_recebimento.rec_empresa,'
+          '    tb_recebimento.rec_status,'
+          '    tb_recebimento.rec_cliente,'
+          '    tb_recebimento.rec_dt_emissao, '
+          '    tb_recebimento.rec_dt_vencimento,   '
+          '    tb_recebimento.rec_documento,'
+          
+            '    ( coalesce(tb_recebimento.rec_valor, 0) - coalesce(tb_recebi' +
+            'mento.rec_valor_desc_cartao, 0)- coalesce(tb_recebimento.rec_val' +
+            'or_desconto, 0) + coalesce(tb_recebimento.rec_valor_acrescimo, 0' +
+            ') ) as VALOR_DOCUMENTO,'
+          
+            '    (select coalesce(valor_aberto, 0) from sp_recebimento_aberto' +
+            '(tb_recebimento.rec_empresa, tb_recebimento.rec_id, current_date' +
+            ')) as VALOR_ABERTO,'
+          '    tb_recebimento.rec_valor,    '
+          '    tb_recebimento.rec_origem,'
+          '    tb_recebimento.rec_valor_desconto,'
+          '    tb_recebimento.rec_id_origem'
+          'from tb_recebimento '
+          'where '
+          '   ('
+          '      (tb_recebimento.rec_empresa = :rec_empresa)'
+          '   and '
+          '      (tb_recebimento.rec_origem = '#39'VENDA'#39')'
+          '   and '
+          '      (tb_recebimento.rec_id_origem = :id_origem)'
+          '   and '
+          '      (tb_recebimento.rec_status <> '#39'CN'#39')'
+          '   )'
+          
+            'order by tb_recebimento.rec_id                                  ' +
+            '         ')
+        SQLSchema = 
+          'eAGLdkksSXRKLE6N5eUKDvSxNTY1NrCwMDc2N+Llig5JTMpJLQbKhNiGOMUHuAYH' +
+          '+zvqGJqCkJGBAZAyACpyL8pMASoxsNXSQSgK0THUMQBDoAqfzLxskCkA/robKQ=='
+        MacroCreate = True
+        MacroExpand = True
+        ReadOnly = False
+        Macros = <>
+        Left = 344.000000000000000000
+        Top = 136.000000000000000000
+        pLeft = 344
+        pTop = 136
+        Parameters = <
+          item
+            Name = 'rec_empresa'
+            DataType = ftInteger
+            Expression = '<CodigoEmpresa>'
+          end
+          item
+            Name = 'id_origem'
+            DataType = ftInteger
+            Expression = '<ID>'
+          end>
+        Macross = <>
+      end
     end
-    object ImpressaoOS_JBS: TfrxReportPage
+    object Page1: TfrxReportPage
       PaperWidth = 210.000000000000000000
-      PaperHeight = 148.500000000000000000
+      PaperHeight = 297.000000000000000000
       PaperSize = 256
       LeftMargin = 5.000000000000000000
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
-      Duplex = dmSimplex
       Frame.Typ = []
       MirrorMode = []
-      object PageHeader1: TfrxPageHeader
+      object Cabecalho: TfrxPageHeader
         FillType = ftBrush
         FillGap.Top = 0
         FillGap.Left = 0
         FillGap.Bottom = 0
         FillGap.Right = 0
-        Frame.Typ = []
-        Height = 154.204714650000000000
+        Frame.Typ = [ftBottom]
+        Height = 66.811070000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
-        object Memo1: TfrxMemoView
-          Align = baWidth
+        OnAfterCalcHeight = 'CabecalhoOnAfterCalcHeight'
+        object Picture1: TfrxPictureView
+          Align = baLeft
           AllowVectorExport = True
-          Left = 131.252010000000000000
-          Top = 56.000000000000000000
-          Width = 436.747990000000000000
-          Height = 0.102350000000000000
+          Left = 755.906000000000000000
+          Top = 2.760226020000000000
+          Width = 113.385411810000000000
+          Height = 56.291280000000000000
+          Frame.Typ = []
+          HightQuality = False
+          Transparent = True
+          TransparentColor = clWhite
+        end
+        object Memo38: TfrxMemoView
+          AllowVectorExport = True
+          Left = 113.385900000000000000
+          Top = 2.760226020000000000
+          Width = 529.134200000000000000
+          Height = 37.393630000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -16
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = [ftTop]
-          HAlign = haCenter
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo6: TfrxMemoView
-          AllowVectorExport = True
-          Left = 70.779530000000000000
-          Top = 10.102350000000000000
-          Width = 60.472480000000000000
-          Height = 11.338590000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Cliente:')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo7: TfrxMemoView
-          AllowVectorExport = True
-          Left = 67.000000000000000000
-          Top = 24.102350000000000000
-          Width = 64.252010000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Contato:')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo8: TfrxMemoView
-          AllowVectorExport = True
-          Left = 67.000000000000000000
-          Top = 39.102350000000000000
-          Width = 64.252010000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Endere'#231'o:')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo9: TfrxMemoView
-          AllowVectorExport = True
-          Left = 67.000000000000000000
-          Top = 54.102350000000000000
-          Width = 64.252010000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Cidade:')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo10: TfrxMemoView
-          AllowVectorExport = True
-          Left = 135.000000000000000000
-          Top = 9.102350000000000000
-          Width = 430.236240000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS."CLI_RSOCIAL_NOME"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo15: TfrxMemoView
-          AllowVectorExport = True
-          Left = 568.000000000000000000
-          Top = 9.102350000000000000
-          Width = 183.488250000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -12
-          Font.Name = 'Times New Roman'
+          Font.Height = -21
+          Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           Frame.Typ = []
-          HAlign = haCenter
           Memo.UTF8W = (
-            'OS: [frxDBDatasetIMPRIMIR_OS."OS_ID"]')
+            'PEDIDO DE VENDA: [PedidoCapa."PEV_ID"]')
           ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo11: TfrxMemoView
-          AllowVectorExport = True
-          Left = 135.000000000000000000
-          Top = 24.102350000000000000
-          Width = 430.236240000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS."CLI_CONTATO"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo13: TfrxMemoView
-          AllowVectorExport = True
-          Left = 135.000000000000000000
-          Top = 39.102350000000000000
-          Width = 430.236240000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            
-              '[<frxDBDatasetIMPRIMIR_OS."CLI_ENDERECO">] N'#186'. [<frxDBDatasetIMP' +
-              'RIMIR_OS."CLI_NUMERO">]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo14: TfrxMemoView
-          AllowVectorExport = True
-          Left = 135.000000000000000000
-          Top = 54.102350000000000000
-          Width = 240.236240000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS."CID_NOME"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo16: TfrxMemoView
-          Align = baWidth
-          AllowVectorExport = True
-          Top = 118.102350000000000000
-          Width = 755.906000000000000000
-          Height = 0.102350000000000000
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -16
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = [ftTop]
-          HAlign = haCenter
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo17: TfrxMemoView
-          AllowVectorExport = True
-          Left = 568.000000000000000000
-          Top = 24.102350000000000000
-          Width = 183.488250000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            'Data: [frxDBDatasetIMPRIMIR_OS."OS_DT_EMISSAO"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo19: TfrxMemoView
-          AllowVectorExport = True
-          Left = 568.000000000000000000
-          Top = 39.102350000000000000
-          Width = 183.488250000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            'Telefone: [frxDBDatasetIMPRIMIR_OS."CLI_TELEFONE"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo20: TfrxMemoView
-          AllowVectorExport = True
-          Left = 568.000000000000000000
-          Top = 54.102350000000000000
-          Width = 183.488250000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            'Bairro: [frxDBDatasetIMPRIMIR_OS."CLI_BAIRRO"]')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo21: TfrxMemoView
-          AllowVectorExport = True
-          Left = 375.000000000000000000
-          Top = 54.102350000000000000
-          Width = 64.252010000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'CEP:')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo22: TfrxMemoView
-          AllowVectorExport = True
-          Left = 439.000000000000000000
-          Top = 54.102350000000000000
-          Width = 120.252010000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS."CLI_CEP"]')
-          ParentFont = False
-          VAlign = vaCenter
+          VAlign = vaBottom
         end
         object Memo3: TfrxMemoView
           AllowVectorExport = True
-          Left = 1.559060000000000000
-          Top = 120.102350000000000000
-          Width = 79.370130000000000000
-          Height = 27.212598430000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            'C'#243'digo '
-            'Produto')
-          ParentFont = False
-        end
-        object Memo24: TfrxMemoView
-          AllowVectorExport = True
-          Left = 83.000000000000000000
-          Top = 120.102350000000000000
-          Width = 512.055350000000000000
-          Height = 27.212598430000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'Nome do produto')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo26: TfrxMemoView
-          AllowVectorExport = True
-          Left = 600.000000000000000000
-          Top = 120.102350000000000000
-          Width = 40.440944880000000000
-          Height = 27.212598430000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            'Qtde')
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Memo27: TfrxMemoView
-          AllowVectorExport = True
-          Left = 642.000000000000000000
-          Top = 120.102350000000000000
-          Width = 47.244094490000000000
-          Height = 27.212598430000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            'Pre'#231'o'
-            'Unit'#225'rio')
-          ParentFont = False
-        end
-        object Memo28: TfrxMemoView
-          AllowVectorExport = True
-          Left = 691.000000000000000000
-          Top = 120.102350000000000000
-          Width = 64.252010000000000000
-          Height = 27.212598430000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            'Total'
-            'do Item')
-          ParentFont = False
-        end
-        object Memo38: TfrxMemoView
-          Align = baWidth
-          AllowVectorExport = True
-          Top = 147.102350000000000000
-          Width = 755.906000000000000000
-          Height = 0.102350000000000000
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -16
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = [ftTop]
-          HAlign = haCenter
-          ParentFont = False
-          VAlign = vaCenter
-        end
-        object Picture1: TfrxPictureView
-          AllowVectorExport = True
-          Top = 0.866110000000000000
-          Width = 102.047310000000000000
-          Height = 83.149660000000000000
-          Frame.Typ = []
-          Picture.Data = {
-            0A544A504547496D616765EB2A0000FFD8FFE000104A46494600010101000000
-            000000FFDB004300080606070605080707070909080A0C140D0C0B0B0C191213
-            0F141D1A1F1E1D1A1C1C20242E2720222C231C1C2837292C30313434341F2739
-            3D38323C2E333432FFDB0043010909090C0B0C180D0D1832211C213232323232
-            3232323232323232323232323232323232323232323232323232323232323232
-            32323232323232323232323232FFC000110801CC01CB03012200021101031101
-            FFC4001C0001000203010101000000000000000000000106040507020308FFC4
-            0047100002010302030307080805030403000000010203041105061221311341
-            510714226171728115163234355491922342526293A1C1D144536373B1334382
-            2436F0F13783A2FFC4001A010100030101010000000000000000000000030405
-            020106FFC4003311010002010203070206020105000000000001020304111221
-            3105131432334151156122526271A1F03481432391B1C1E1FFDA000C03010002
-            110311003F00E000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000800482001208004820012080048209400064012082500019004820940006
-            4012080048200120825000030008004808300082500019004820012080048200
-            1208004820012080048200120825000190048200000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            00000000000000000000000000000000000000000009400129679236367A35DD
-            EE1C21C30FDB9724736B4579CB9B5AB58DED2D6E0F6A0E5FAAFE08B75AED7B5A
-            493AF51D59782E48DAD2B0B4A1CA9508471DF859FC4AD7D6523947353BEBF1D7
-            CBCD42A7637357E85BD497FE2CCAA5A16A1517D5DC7DEE45ED24BA0209D75BDA
-            15ADDA36F6852FE6CDF6338A5ECE3447CDABFC7D1A5F9D175073E37238FA8655
-            125B7F518FF87CFB1E4F854D2EF297D3B69FB7859D081D46BADF0EE3B46F1D61
-            CD254E5178706BDA8F3C3CBA1D26A50A55962A5284D784A299ADB8DBD63709B8
-            41D297EE74FC09ABACACF5E49E9DA149F346CA3F7740D1BDBCDB575432E8355A
-            2BB9755F0349521283E19269AEE68B34C95BC7E195CA64A5E37ACBC000ED2000
-            0000000000000000000000000000000000000000000000000000000000000000
-            000000000000007A8ACBC1E4D8E894A854D460EE2A4214E2F399C925FCCF2D6E
-            18DDCDADC3132DDE8DA0C1538DC5D4549BE71835D3DA58E292E492497448F83B
-            EB2FBEDBFF00163FDC8F3FB3FBEDBFF163FDCC7C96C992D33312C1CB7CB96779
-            89D992198DE7F67F7DB7FE2C7FB8F3EB2FBEDBFF00163FDC8F82DF1287BBB7C7
-            F0C84198FE7D65F7DB7FE2C7FB8F3EB2FBEDBFF163FDC70DBE24EEEDF1FC3210
-            663F9F597DF6DFF8B1FEE3CFACBEFB6FFC58FF0071C16F893BBBFC7F0C84498D
-            E7D65F7DB7FE2C7FB8F3FB3FBEDBFF00163FDC705BE24EEEFF001FC32460C6F3
-            FB3FBEDBFF00163FDC79FD9FDF6DFF008B1FEE382DF127777F8FE192D9AED474
-            9B6D4A2DC928D6EEA98FF9323CFECBEFB6FF00C58FF7255F59B78F3DB7FE2C7F
-            B9D53BCACEF589774EF293BD62541BCB5A967712A35638945FE2633F616ADCDE
-            69716F4EB52AF4A75632E16A124DE1FB3D855A7DDCCD7C579BD7796F61C93929
-            169EAF200244A000000000000000000000000000000000000000000000000000
-            00000000000000000000000001EE1194DB8C62DB7DC8F06F76AA4F539657EA33
-            9BDB86B32E325F82B366A5D1AAB9B84BF03CF61571F425F81D27857821C2BC11
-            47C6FD99BF528F8736EC6A7EC4BF01D855FF002E5F833A4F0AF043857823DF1D
-            F63EA5FA5CDBB0ABFE5CBF063B1A9FE5CBF03A4F0C7C17E03857821E3BEC7D4B
-            F4B9B76153F625F80EC2AFF972FC19D27857821C2BC10F1BF63EA5FA5CDBB0AB
-            FE5CBF06150AABFEDCBF2B3A4F0C7F657E01463E0BF01E37EC7D4BF4B9BF6357
-            FCA9FE564AB7AD2E9467F959D23863E0BF027A1E78DFB3DFA8CFE573676B5FFC
-            9A9F9592ADABFF009335FF008B3A4646790F1DF63EA33F95CD674EAC39CE334B
-            C5A3E522EFB912F921F2FD7452196F0E4EF29BAEE9F377B4E2D9000254E00000
-            0000000000000000000000000000000000004000600000000000000000000000
-            0000000006FB69FDA92FF6D9A137BB53ED497B8C8B37A728353E8DBF65C91243
-            25188F9EFF00E2184483D03CCE70A70739C9462BAB64BF02B9BA6F6718D2B586
-            5297A53F5F87F524C38FBCB6C9B0629CB78AC26EF74C69D470B5A2A697EBCBFB
-            18F4B75D652FD25BC24BF772995CCB25F4EF35634F8F6DB66D46930C46DB3A15
-            86A16FA8D2E2A2DA925E941BE68CB283A3DDCECF50A53E2C45CB12F617E4F3D0
-            CED4E2EEADCBDD93ABC1DCDB9749190184575500600D46E6FB1A5EFC4A4C8BB6
-            E6FB1A5EFC4A4C8D5D27A70DBECFF47FDBC800B4BA0000000000000000000000
-            0000000000000000000000000000000000000000000000000000001BEDA7F6A4
-            BDC6684DF6D3FB525EE322CDE9CA1D4FA565C421DE1188F9C8FF00D2430C83D7
-            A153DD949ABCA3539F0B8617C0B6A30F52B0A7A85A3A551F0B5CE12F064DA7C9
-            18EFBCAC6972463C9133D1CF09EEEA675E695776751C6A52963F692CA3E146CE
-            BD6970D3A52937E099AF17ACC6FBB7A2F598DF77AB2A53B9BBA54E0B9CA583A2
-            47924BC160D2689A2BB1976F5D275B1E8AF0376BD4666AF2C5ED111ECC7D7678
-            C96888F64820155446000351B9BEC697BF12932EE2EDB9BEC697BF1293235749
-            E9C36FB3FD1FF6F2002D2E80000000000000000000000000DEEDFDAB7DB8695E
-            DC51A96F6D67634D55B8BABB9F052A69BC259C3CC9F3C2EAF0CD2D44A2F09A7E
-            B5DE07800000000000000000000000000000000000000000000000037DB53ED4
-            97FB6CD09BBDB15A951D4672AB38C23D9BF4A4F0479637A4A1CF1338ADB2E9DE
-            0D6D6D7F4EA2F0AB4A6D75508E7FE4C1ABBAE8C1FE8ED6A4BD72960CAAE9F24C
-            72862534B9ADD2BECB0609C154A9BB6BB5FA3B7847DE6D98F2DD1A86793A697A
-            A0491A3C93D52C68334FC2E7EC1CCA43DCDA93E9562BD9047CDEE1D49FF887F9
-            51EF81BFCBB8ECEC93D657AE78C770C7824517E706A5F787F821F38352FBC3FC
-            11D783C9F99D7D3F2FE65EB00A27CE0D4BEF2FF047B8EE2D497FDE4FDB1479E0
-            AFF2F3E9D93E578052E3B9F515D654DFB608FBC3765D2FA74694BD89A399D1E4
-            733A0CBECB682B90DD9078ED2D5AF7646651DC9A7D4E537529BF1925823B69B2
-            4474436D266AFB6E6E5FB1E5EFC4A432E3AF5EDADCE8EFB0AF0A8F8E3C93E653
-            A4686922631ED30D5D0D66B8B69E48001656C0000000000000094B3C80EBFE4A
-            34BB4B8D8DB9F527B6AD35DD42D2A52F36B7AF6DDAB9653CA5DFEBE5E066EEFD
-            B1A0DB6BFB06BFC894349D4354BAA4B50D294B8E11876905CE3D1756B1859E7D
-            E995AD93BC2CF6EF939DD3630D4EB596B3772A4ECBB153526D3E789C5623CBC5
-            AF51B0D4F76EDDDC579B4F75DE5F2B5DC365756F4F55A3D84DAAB4E9CD3ED938
-            C787384FD1EBCF1DDCC2C7E5374AB9D1ADF58859793AD12968D4A30E0D5614A1
-            1A914F872D24F3F49B8FF3234AD776F6A3E4CF5EDD553616DD857D36BD3A30A3
-            1B65C3352942397CB3FAFF00C8D1F945BDD9DB86E756D66C37DDDD5AF5E31952
-            D2FCCABAA736925C3C4D24BA6799A3D0771E9167E46F73E837176A1A9DF5D51A
-            942876727DA4633A6DFA4961728BEAFB80DC68F474BD7BC9BEFED6E5A2D8DB57
-            854A32B7851A4B16D96B2A1DE8B1596991B0F263B5AFB49F27FA76E0BDBBA753
-            CE6752CFB494712E4DE39F3E7CFD451B6AEE4D274EF25DBBB46BBBCECF50D41D
-            276D47B293ED30F9F349A5F168CBD737EAA3E4D769E93A06BB796DA859C6AABD
-            A76B3AB47872FD14DAC2977F46C0C8D134CD3F50F277E50B53BBD1ECE85F50B9
-            8CA8C7B159B4CCDE610E5E8A5D307DE14742F275B0342D5AEF6ED96B5ACEBB19
-            568ABF871D2A14961A4A3E389479F5797E1834DB677469B69E4CF786977F7D2F
-            94F5395395084A139BACD4B326E49349F7FA4F99B4A1AF6D0DE7B1746D13736A
-            D5F45D4B454E950BA85B4ABD3AB49A4B8711E79C463D718C7AC0D06976B69E50
-            FCA669B6B63A3DB6996B73520AB5B5B6785422B8AA49772CA52C6318E45A3CA9
-            693A0EA7B5E96E3DB5A65AD952B0D4EBE99770B5A4A119E25E84DA497725CFF7
-            D2EE3E1B435CD9BB1357DC5AAE9DAC54BEAF4EC7B1D2D5C5ACD76D564B326D61
-            28A528C57369E1B32F4DF2A3A6EE5DB5B8340DCF6BA4E916F776DC56D52C2CEA
-            462EBA798F125C5CF2A2F3CBE881C6DF5F6907A92C258E9E2790000000000000
-            00000000000000000000000003380009CBF1632FC5900065F892967241B1D1EC
-            5DF5FC29FEA2799BF51E4CC56379736B4562665B3B2DB1E716B0AD52BB83973E
-            1E1C992F68D37FE2A5F90B0C5251492C2C725E07A326755926794B0EDADCB33B
-            C4ED0ADFCD1A6BFC5CBE3035DAC68B4B4BA109AB873A9396145A5D0BAF2E5ED2
-            97B9AEFCE352ECD3F4692E1F8F793E9B2E4C97E73C96B499F2E5C9B4CF286919
-            192590683500000CBF1197E2001397E2C8000000000000000000000006465F88
-            003A8CBF10006402574607DADA854BAB88D1A6B329BC160F99B7D8E756972FDE
-            3EBB3EC3B4B8A97735E8C1623ED2D97B774EC6D675EA3588ACA5E2CA99735A2D
-            C3565EAB5992B97BBC4E77AAE93534B946356AD39CA5CDA8BCE0D637D3065EA1
-            7B56FEEA75EA37993E5EA46232CD77DB9B471F170C71F54000E9D80000000000
-            0000000000000000000000000000004A2095E007A4B2FA175D074E56566AA4D6
-            2AD5F49F2E8BB91A3DBFA679E5C76D523FA2A6F3CFBD9735D3A60CFD666FF8E1
-            97AFCFFF0015521900CFD9952F15AA2A3467524F9422E4738B8A92AD5E7564F3
-            29B7265D371DC761A54A29E1D59287C3AFF428F27934F454DAB36F96CF67D36A
-            4DFE50002EB400000464DAD8DC5E392B7A52A8E3D70B263A2DDB27E9DD7B11C6
-            4BF0566D087519271639BC7B345F216A39FAA54FCACF85D69D7567152AF4654D
-            4B926D1D54ABEF5FA9DBFBFF00D0AF8F5136B455434FAFBE5C9149854AD74FB9
-            BC4DD0A329A5D785670643D0B51FBAD4FCACB26C9E76F71EF2FEA5A51EE4D45A
-            B698351AFBE2C93488E8E63F216A5F74A9F9598D75675ECE4A15E94A127D3896
-            0EB182ADBCAD3B4B6A3729738BE17F1FFE8F29A89B5A224D3EBED932456D1CA5
-            49E59E8674346BFAB4E3385B4DC5F34D44F85A5095CDD52A2BACE491D528528D
-            1A10A515CA314893366EEF6D96359AA9C1B444739734F90B52FBA54FCAC95A16
-            A387FF00A49FC6274E21F4F810F8AB7C28FD4F27C4391CE0E9CDC24B128BC346
-            752D0AFEBD38CE9DBC9C64B299F2D47ED1B8F7D9D1F49FB2EDFDC44D972CD2B1
-            30BDAAD4DB0D2B6AC7550D6D8D55FF0086FF00FA3D7CD8D512E76FFCD1D1C15F
-            C55943EA797E21CB6E749BCB559AB6F24977E39184D63B8EBD24A4B85ACA7D4A
-            B6E4D0293A12BBB6A7C338BCCE2BBD7892E3D4EF3B4AC69FB462F68AE48D94EA
-            16F56E6AAA74A0E537D124677C87A8AFF0751FFE2CFBED7E7AE51CAEF3A2A3DC
-            D9E71DB6877ABD6DB05E2B11BA8769F2FD8D1EC6DEDE50875FA1D4F37B0D7B50
-            A6A9DC51A8E29E70A2D17F185E041DFF003DF8547C7FE2E2E18DDCC1E89A8A5C
-            4ED6A249679A30E9D0A95AAAA508666DE384EAD71F57A9EEB39DE8FF006FD1F5
-            D42C63CD368995FD36AEF9AB6B4C744476E6A535CADA47BF9B1AA7DDFF0099D1
-            FC410789B29CF69E4F687359EDBD4E9C72EDB3EC79302B5A57B76D55A5283F5C
-            4EB3D4F85D5A50BBA32857A719471DFD51DD7553EEEE9DA76DFF0014393F2CF4
-            3EF6D657178DC6DE94A6D75C233F5ED29E9778E31E74E5CE2FD46D364FD66E3D
-            D44F6C9B538A1A3933ED8672D39B4BF216A3F74A9F959F1B9D36EAD20A55E8CA
-            9C5BC26D60EAABA159DE7F67D0FF0073FA10E3D44DADB2960ED0BE4C91498514
-            949BE8B27BA34A75EAC69534DCA4F0922FBA36DBB7B2A71AB5E2AA57EB86B944
-            9F2648C7D57751A9A608DECA7DAE8B7D7493A76F2C3E8DAC196F6A6A8967B05F
-            9D1D0D24B92270559D4DB7E4CB9ED4C9BF28E4E5975A5DDDA7FD5B79C578F0B3
-            11AC7723AE4E10A91719C54A2FAC5AEA5535EDB5054E573671E16B9CA097712D
-            35113CACB3A7ED1ADE787246CA66398C1324E2F0C8E65969A000000270C08009
-            5D1813DDD0CED374EAB7F70A9C23E8AFA52F51EF4DD26BEA1516170D3EF9BE88
-            B9D95952B1A0A9528E3C5F7B2B67D45691B47553D4EAAB8A36AF57D2DADA9DAD
-            08D1A514A115C8FB100CA99999999624DA6D333292003C78AB6EEAD9AB6F413F
-            A31726BDB82B4FB8DBEE3A9DAEB35527CA385FC8D4336B0D7871C43E8B4D4E0C
-            558FB20004A9808040116FD93F4EEBD88A822DFB27E9DD7B11167F24AA6BBD0B
-            7F7DD712AFBD7EA743DF2D055F7AFD4E87BE52C1EA431B43FE4551B27EAF71ED
-            5FD4B4A2ADB2BEAF71ED5FD4B4F70CDEA49AEF5EC930B56B6577A6D7A58CB716
-            D7B51F59DCA85E53A2F971A78F6A3EF8CF27CD11F966255EBBD2D1650B6AD9BA
-            DABF1CD3C5159F897E46B74CD3558D5B99E12ED2A6563C0CDAF595BD09D59748
-            2CFB4932DF8ECB1ACCDDFE4DE1F5225D3E078A337528C26FF5A299EE5D3E045D
-            1576D9CAF51FB4ABFBECE91A47D956FEE239BEA3F6957F7D9D2348FB2ADFDC45
-            BD4792AD8ED1F4A9FDF66694FADADEA14B5F9D0849CE9769C3C18EE2E07C15A5
-            BAACEB2A30551F5970AC9052D1599DD9B832D31CCCDABBEEFAC5E6397F81E6BC
-            54E8548CBA38B4CF7DDEA35DAE6A10B0D3AA49C92A925C318E79E7C4E6B1336E
-            4E31D66F68AD7E54DDB4B1AF534BBB2744FEE73ADB3CF5CA6D9D149B53E685DE
-            D3F523F663DED4AD4AD273B7A7C75574468BE53D7F97FE823F81650454BC5639
-            C2A63CB5A473AEEAADCEADAE53B79CAAD945412F49E0AF68B2E3D72DA4D7373E
-            65F35AFB1EE7DC283A17DB56BEF9670CC4D26621ABA4B56D82F31110E9A8C5D4
-            AACE8E9F5EAC1B528C1B4D78E0CA4799C23520E138A945F26994E279B1AB3116
-            8998DD5FDB5AA5E5FAAB1B9CC9456549AC161FEE78A5429508F0D2A70847C22B
-            07D1F2CF2C9D5ED16B6F10EF3DAB9324DAB1B2AFBD2119595193FA4A660EC9FA
-            D5C7BA89DE37F1AD714ED29C9350E6DA7DFC86C9FACDC7BABFE4B51131839B56
-            2B35D16D2BAAEA5677A7D9D47FDC2CC5677A7D9D47FDCFE857C3EA433F45EB57
-            F7606CEB18D5AF3BB9C57A1CA3CBBCBAFF00CF795DD9C92D224D7573E65899EE
-            69DEF2EB5D79B67B7D9F3AF5E9DB51756ACD4211EAD9A9A5BA34EAB5D53E371E
-            7F49F430F79CEA46C2928B6A2E7E91484DF89261C116A6F2B3A5D0E3CB8B8ED3
-            D5D7232528A945A945F34D77869639F4EF35BA04EA4F47A2EA672B92CF81B365
-            7B46D3B33725786F35F8737DC962ACB559C62BD09FA4B91A82D7BD62BCEADDF7
-            F03FF92ABD0D1C53BD21F49A6BCDF0D6CF04AE8C82624AB0D8697A7BD46EE34D
-            728F593C7716F868BA6C69F66ADE12FDE6F9985B6ACFB1B195792C4AA3FE48DE
-            67265EA73DA6F315F6636B35179C935ACF4572F36AD39BE3B5ABC3FBB3EE3ED6
-            5B62DA8A52B96EAC9F7771BD0473A9C931B6E867579A6BC3BBCD2A74E8C153A5
-            05082E9147B231E03297592443B4DB9ABED6B74E69047AFF00A8E679B3C9DE39
-            4C248E8D01DE073FD5E5C5AB5CBFF525FF00260BE8676B11E1D5AE97FAB2FF00
-            9303B91BB4F2C3E9A9E4800074E808040116FD93F4EEBD88A822DFB27E9DD7B1
-            1167F24AA6BBD0B7F7DD712AFBD7EA743DE2D055F7AFD4EDFDF2960F5218DA2F
-            F22A8D95F57B8F6AFEA5ABBBE0557657D5EBFB57F52D5E033F9E5EEB7FC8B2BB
-            B86E9DA6A3A7554F094DF17B391608352829279CF7953DEB9E1B4C7EF7F4379A
-            15D79DE934A79E715C2FE07B7AFF00D3ACBDCB8F7D363BFF00A6CB1FC8D16E8B
-            BEC34F8D28CBD2AB24BE06F1945DD977DB6AD4E8C65E8D2E5F1E47982BC5679A
-            1C7C79B6F685D6D3EA94BDD47D65D3E07CAD3EA9497EE23EAFA7C08A7CCAB6EB
-            FF007FFCB95EA3F6957F7D9D2348FB2ADFDC4737D47ED2B8F7D9D2348FB2ADFD
-            C45BD4792AD7ED2F4ABFDF666334177BAADACEF2ADBCEDEA37096329A2C0CE63
-            AEF2D6AEBDF23C34ADE67755D0E1A66BCC5FE160B8DE91E06A85B352EE726566
-            FF0051B8D42B7695E6DF82EE461925CAE2AD3A367169B162F2C373B5FEDBA5EC
-            674639CED7FB6E97B19D18A9AAF34327B4FD58FD98F7B2B885A4E56D052AA972
-            4CD13BCDC7F73A7FFCF89650455BC563A29E3CD148E75DD55B9A9B86EADA7427
-            694F866B0F1FFD9A0D1E94E8EBF6F4EA45C6719E1A3A432834BFF787FF00B8B1
-            8727145A3668E97371D2F58888DA17F47C6EABAB6B5A959ACA847383EC8C1D63
-            EC9B9FF6E5FF00055AF565E388B5E227FBCD9542B46E2842AC1E6125947AA91E
-            3A728F1632B192AFB4353ED293B2A92F4A3CE19F02D2B2F99D64A705B85DE7C5
-            386F359F9FE1CC757B3AD65A854A755B7CF2A4FBD1BAD95F5AB8F757FC9B9DC7
-            A4AD42C9D582FD353E69F7B5E069F664786EEE62FAA8AC9667245F14B56D9E32
-            E927E61745D4ACEF3FB3A8FF00B9FD0B32EA56779FD9F47FDCFE857C3EA433B4
-            5EB5589B36F631EDAD252C37E947D65C4E4F677552CEEA15A94B128BC9D174AD
-            66DF53A29A9A8D5FD68B78E64DA8C5316DE3A2D76869ED17EF2BD25957D6546F
-            EDA542B47317CD3EF4CAFD2D994A15D4AA5794A9A7F4784B48C105725AB1B429
-            63D465C51C359E4F14A9C28D28D2A6928C161247A7F87AC97C965F42BFAF6E0A
-            5634654285453AF2E595D22795ACDE5CE3C57CB6E18577755EABAD55C6124E34
-            D70A68D11EA739549B949E5B7CD9E0D3AD786367D362C7C148A47B07DECE84AE
-            6EA9D18AE73783E08B26D6B4E2AD56EA51E50E50CAEF3CC97E0ACD9E66C9DDD2
-            6CB3D1A51A34A34A2BD18A491F4209461EFBF37CE4CEFCD0FD4635F6A1434EA3
-            DAD69736BD1827CD9F7AB5634694EA4DE23159673FD4AFAA5FDD3AD37C9BF456
-            7A22C69B0F793BCF45CD269FBDB4CCF4665EEE0BCBA9354E6E8D3EE8C3FB9AB9
-            56AB36DCAA49BF1C9F30CD5AD2B58DA21B35C74AC6D586451BCB9A32CD3AF522
-            FD52658B4BDC8E73546F9AC3E4AA7479F5955251CE4C55BC6D2E7261A648DA61
-            D3534D269A69AEEE6195FDB5A94AB41D9D57E9479C1BF02C063E4C738EDC32C0
-            CD8A715B82551DCD64E95E2BA8C730ABCDFA995F7D1723A0EAD68EF74FAB492E
-            29FD28FB4A1D7B7AB427C1560E0D75CA34F4B922F488DDB1A2CDC78E2B33CE1F
-            104B20B2B800001B1D3357B9D2DCDDBF07A4B0F8964D712BDA7931131B4B9B56
-            2D1B5A392C3F3BF53FF4BF2183A96B577A9D3842E38311795C2B06B39F88398A
-            5627788475C18AB3BD6BB4B67A6EB775A64251B7E0C4DE5E639360F77EA3FE9F
-            E42B8BE24FC589C7599DE60B69F15A77B4736C752D66E754E0EDF87D0CE38560
-            F7A76BB7BA651952A0E0E2DE7D259354C947BC15DB6DB93AEEA9C3C131C960F9
-            DDAA3E9D97E434F737352E6E1D7A9C3DA4A5C4DFACC75ED3A06DBF27167ACECF
-            5B9351DCD6FA4DB4AE5DB255E8392E25FBD95D4F2295AF4831E1C749FC3110AF
-            53DDBA8D3A7187E8F11585E81EBE77EA38EB4BE102C13F2557F6FE50B4EDA771
-            7D412D429CAAD0BDA51E384A0A32967195CFD1E99EF31375ECCD0F6DDA5C79A6
-            EFB4D4AFE856ECA7670B694269A6D4B9E5AE583CEEE9BF471E1716FBCD54CAD5
-            655AB4EACF1C527966E6DF74EA16F421469F67C305859896DA3E4AED2CF4EB3A
-            DBA375D8683797B0ED285956A6E73517D1CDE5707C73EBE69A55FDB7B32A6E5D
-            ECF6EDA5FD19538CAAF15EC22E54D4219FD22E6B31784973FD64753489EAEED8
-            E978DAD0C7F9DFA9F852FC8692F2E6A5D57956A98E3936DE1162DDFB3AE36AEE
-            3A7A442E237B0B8A54AADADC421C0ABC27D1A5978F4B2BAF7163D67C96E99A05
-            A56A3A9EF5D3286B742DFB79D83A52C6785C9454F8B9B7D17A3CCF2295ACF287
-            94C38F1F3AC6CE644A36DB6B447B877269FA32ACA84AF2B2A5DAB8F170E7BF19
-            45A375EC2D136BDADF461BCAD2F753B49283B18DACA1394B8926B39696165FC0
-            ED2A97617B52C2E635E925C71E9946E1EEFD4BBBB2FC87DB64ECCB8DE5A9DCDB
-            D3BBA1656B6941DC5CDD57E71A504FD5D5FC5747CCCED4B65E914B58D1ACB48D
-            D967AB4753BA8DB3952A2E13A399463C52837C97A5CB9F3C3F0389A567AA2BE1
-            C779DED1BB55F3BF53FF004BF20F9DFA9FFA3F94B26EAF273A2ED7A57D4AA6F5
-            B4AFAA5AC53F3156B28CE6DA4F19E26972699B0B3F23F6D5F4CD0EBD7DDD6167
-            79AD5BC2B5A5ADC5171E394945F029679BCC92E9979E499E7774F873E1707E58
-            52FE77EA6FA765F90D6AD42B46FBCED461DB71716705B25E4D2FA8695B9EB57B
-            CA6B51DBD38AB8B38438B8E9CB0D548CB2B9632FA745EB35DA6ECE95E6C4D537
-            5DC5F46DEDACEB46DE95374DC9DC4DE3293CAC63893EFEFF0003D8A563D9D530
-            E2AEFB57AB1FE77EA7E14BF21F2B8DD3A85C5BCE8D4ECF866B0F1136DB93605E
-            685A8687616D71F285D6AF6D4EBD1A70A7C0E2E6F0A3D5E7DA6E352F25FA468F
-            4AB5B6A1BE74BA1ACD0A2EA54B174A4D26967878F3CE4FA631979E499E7775F8
-            731A6C313BC561CF2D2EEAD95C42BD196271374F786A5DDD97C606F742F26D0B
-            DDB34B716BFAFDA685A5DC4F82DE75A9BA952AF5CB504D72E4FBF9A59E9CDE26
-            ECF27B79B6969D736D796FAA69BA9615A5E5B7D19CB97A2D73C3F8BF6F26756A
-            56DD61DDF0E3C93BDE1AC7BBF527FAB45FFE0625B6B775677352BD18528CEA7D
-            25C3C8BB6B3E4BB4CD02D6BD0D4B7AE9B435AA16FDBCEC1D297ECB928AA99E72
-            7D12E1E673469AEFE67918EBD36731A7C5113115EAB07CEFD4FF00D2FC8616A5
-            AEDDEA74634EE383862F2B8560D5F3F10FDA231D6277882B8315677AD798D9EE
-            956AB467C74EA4A325DE99F3251DEDBA69889E52DFDAEECBFA11519C9544BF69
-            196F7A5CB8F2B7827E25549F8B239C54F857B6930DA779AB7379B9B50BB8B8F6
-            8E9C5F74560D34E7293CCA4DB7DEC8219D56B11D212D31D691B563632FC40074
-            EDEA29CA584B9B3A169968ACEC2952C6258CCBDACE7F4E4E9D452F0793A35B5C
-            53BBB6856A724D4978F3C94B5B36E188F667768CDB82223A3EC08066B21A6DCD
-            5E54B4CECE2F1DA4927F0294F25C7754252D3E9C9748CF994E66B68E23BA6E68
-            36EE610002CAE04A64040676935A54753A134FF5D26742EBD4E73A7C5CEFE845
-            75734745F619FAE88E2864F69446F549F1B8B6A173171AF4A3517AD1F50FD6CA
-            31335E8CE8B4D79C29DAFE910B19C2B50FFA5378C7ECB344FA2E45BF75D751B2
-            A5479714A7C5F05FFD95091AFA7B4DB1C4D9BDA4BDAF8626C80013AC80000000
-            00000000251DB76D5E68963E4029D7D7F4BA9A9597CB125E6F4EB3A4DCB1C9B9
-            269E3A9C44CBF95350F933E4CF3EBAF30E3ED3CD7B69765C7FB5C19C67D7803A
-            E6D4DE75B7B7973DB978ECE1656B6D4AA5BDADBD39655382A551F378E6F9F82E
-            8BC0C5F29352F3CE6EA777B02869B654B54739EA94EDA5195C454E4B9C9F27C5
-            9CFB51CAACEFAF34EBC85E58DD57B5B9A79E0AD42A384E39587892E6B936BE26
-            7DF6E8D7F55B676DA96BDA9DE5BF129765717752A473E38936B20753F2BDB4B5
-            FDCDBC6DB5BD0F4FAFA9E9D7D6749D0AD6D0738C79747E1E3CF1D4F5E4C747B3
-            DBBB43756B5B86F65A576CE5A442E3B2752749F49E231CB6F8B852F5C7D455B6
-            AEF7B7D03606B7A44AFB54F3CBCE56B4EDE52A70A12586A7DA29A6BACB3151C3
-            C7794BB9D6754BAB08585C6A57956CE351D68DBD4AF2953536DE64A2DE389F14
-            B9E33CDF881D877CE9165B83C9DEDAD536C6A53D567A45C474A95D7652A3279C
-            707129258C3E0597FB793675349BFDF3A16AD4B7DED5A9A5EADA6D94EAD2D714
-            3B3551C5728CBBA5D33C9B58CE387BF84DBEB1A9DA58D5B1B6D46EE8D9D6929D
-            4A14EBCA34E725869B8A786D617E08C9BCDCFAFEA162AC6F35CD4AE6D17FD8AD
-            7539C3F2B780373E4CFF00FC97B7563A5EC39FC7A979F2B4F50956D6F3B0EDAD
-            2DA1749FCB91B66A735C6B1273E9E93697C4E3B6D757165754EE6D2BD5A1714A
-            4A54EAD29B8CE0D77A6B9A66CAF7766E4D4ED27697FB8355BBB6A98E3A35EF2A
-            5484B0F2B316F0F0D27F002C3E4D6EF75699AB5DEA5B6B4C7A94695150BDB5E0
-            E3552949F4E0CE5F35D5671F1C3BBEE3DB5A558EE1D85B82CF479E8379A9EA54
-            95CE93297FD36AAC79C563D15F04B9AE4B99C6F4ED5B51D22BF6FA6DFDD59D5F
-            DBB7AD2A6FF18B5E2CF775ADEAD7BA8D3D42EB53BDAF7B49A953B8AB5E52A906
-            9E53526F2B0FA01DA3CB07CA152FB5FA70D876F2B6FD1BF9755BBED30941B7C5
-            D3F77D9C8B25A6A7B6EC6D3C9851D734EA752E2BE9F0F33BEA951F0DB5450A78
-            CC7A3CCB8567B9A5EB3F3EDD6EFDCD7D6952D6EF716AF716D5570D4A356F6A4E
-            135E0D396198375AA6A37D42DA8DE5FDD5C52B58705BC2B5694E3463CB94137E
-            8AE4B92F04075FDB37DAA69DE5BF56D1F76B8CA5AE42AD8DD707A34E719C7F46
-            E09FEAB49457AA5ED35DE5428FCD1D97B6B634669D7A6A7A85EB5FAD39392867
-            D999AF8239ADDEB9AB5FDF52BEBCD52F6E2EE8E3B2AF5AE273A90C3CAE193795
-            87CF9779F2BFD4AFF55BA775A8DEDCDE5C34A2EB5C559549B4BA2CC9B6077BD7
-            2FAD34DF29FE4D6E6FA518DBC74CA517293C454A519462DBEEC49C5942DF7E4F
-            B75FCF6D7EEE3A3DD57B69DCD7BB57308E69F65293926E5D1613E9EA7E050EF3
-            54D4352ECBCFEFAE6EBB182A74BB7AB2A9D9C5748C739C2F522EFA96FBA753C9
-            8E9DB72DF50D5AA5FD1AAE552A3A8E9C152716A549E26F8D27D32961724059F7
-            4E8F7FBCFC946C9BBDBD6952FA3A6D09DADD5BDBAE29C6A620B3C2B9BE74E5F8
-            AF1237469D79A1791CDA5B5AEE3C3AF5CEA5E7146D94D71D34DD44B9F44F3522
-            B9F2CB7E0727D3B5CD5F449CE5A5EA97B653A9CAA3B6AF2A7C58F1E16B27C2EF
-            51BEBFBC95E5E5EDC5CDD4B0DD6AD56539BC74F49BC81DE67A5DF6F9D0B56A7B
-            EF6A4F4BD574DB29D4A5AEF03A4AA38AE5193E92F1E4DAC67E8F7FE7E9F72F03
-            6979BA35FD46CBCCAF75CD4AE6D7FC9AD7539C3F2B7835200000000000000000
-            000032FC4CBB3D42EACA59A35A51F56729FC0C4251E4C44F579358B46D2B8E95
-            B855E57A742BD34AA49E14D3C27F037AB91CDA8D4950AD1A917CE0D34743B4B9
-            85DDA42B41E54973F53EF33357862931358636BB046398B56394BC6A16AAF2C6
-            AD0C736B8A3ED473DAB09539B84A38945E19D2CAFEBBA1F9C37756D15C7D671F
-            1F59EE8F2C53F0CBAD0EA229334B2A219EA70706E32586BC51E59A7BB63F641E
-            A3D1AC1E4CDD3F4EAF7F5BB3A5178EF97723C99888DE5E5AD158DE5B3DB567DB
-            5EBB9943F47496572EACB798F63674EC2DA3469AE9CDBF17E26418F9F2F796E2
-            F6606A7377B926DEC224830B56BCF32D3AAD54FD37E8C7DAC8EB5E2B4550D293
-            7B456152D76F3CEF52A8D3CC21E8C7D86AD9E9E64FAE4F2FA236EB1C31B3E929
-            58A562B1EC8001D3A00000000000000000000000006720000000000000000000
-            0000190006400000000000000000000000000000004A7EB37BB7B5756755D0AD
-            2FD04DF5FD9668498BC1CDE917AF0CB8C98EB92BC36E8E9DD56534D7763BFD63
-            A3CAEA53B48DC152D12A35D3A947BB9F3896CB7B9A1770E3B7AB19A7E0FA1919
-            305F1CF3E8C2CDA6BE29DE79C31EEB4AB3BD6E55A92E3FDA5C99AD9ED4B693CC
-            6BCE2BC1AC9BFF00692794CD92BD25CD35196B1B44B4B476CD9529666E551AEE
-            7C8DAD1A14ADE0A1469C6115DC8FA8C6797F25D4E6D92F6EB2E6F9EF7F34A018
-            D71A85A5AD450AD7118CDF2E13EF09C2A454A9CE335E31793C9A5A239C727338
-            EF11BCC3D7FF001953DD578A7714ED612E54D665ED2CF73710B4B7A95AAC9249
-            724FBDF7239E5DD795CDCCEB4DE653936D96F478E66D369F65FECFC53379BCF4
-            8E8F8E5F89001A4D700000000000000000000000000000000000000000000000
-            00000000000000000000000000000000000000000000032FC4FAD1B8AB467C74
-            EACE0D77A67C8942637EAF2622794B7F6DBA2EA9A4ABC23552F1587FC8CF8EEC
-            B7C7A56B553F54932A39279905B4F8ADCE615EFA4C369DE61699EED861F6768F
-            3E3297235977B86FEE62E31A8A9C5F74163F99A9FC087EC3AAE1A579C43AA69B
-            153A55329CE52CB949B7D72CFB5BDEDD5ACB346BD487B1F2FC0C704931129A62
-            2794B26E6FAEAE9E6BD79CFD4DF2FC0C600446DD08888E8000F5E80000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000320000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000480201200804802012008048020120080480
-            2012008048020120080480201200804802012008048020120080480201200804
-            8020120080480201200808900430480201200804802012008048020120000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            00000000000000000000000000000000000000000000000FFFD9}
-          HightQuality = False
-          Transparent = False
-          TransparentColor = clWhite
-        end
-        object Memo12: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.984230000000000000
-          Top = 83.826840000000000000
-          Width = 302.362168110000000000
-          Height = 37.795300000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -9
-          Font.Name = 'Tahoma'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'AV. EX COMBATENTES, 396 - SANTA LUZIA'
-            '(32)99986-0878 ---  (32)3531-3996'
-            'brunojpneus@hotmail.com')
-          ParentFont = False
-        end
-      end
-      object MasterData1: TfrxMasterData
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Height = 16.275510000000000000
-        Top = 234.330860000000000000
-        Width = 755.906000000000000000
-        OnBeforePrint = 'MasterData1OnBeforePrint'
-        DataSetName = 'frxDBDatasetIMPRIMIR_OS_ITEM'
-        RowCount = 0
-        object Memo29: TfrxMemoView
-          AllowVectorExport = True
-          Left = 1.559060000000000000
-          Top = 0.212430000000012000
-          Width = 79.370130000000000000
-          Height = 15.118110240000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS_ITEM."OSI_PRODUTO"]')
-          ParentFont = False
-        end
-        object Memo33: TfrxMemoView
-          AllowVectorExport = True
-          Left = 83.000000000000000000
-          Top = 0.212430000000012000
-          Width = 512.055350000001000000
-          Height = 15.118110240000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS_ITEM."OSI_DESCRICAO"]')
-          ParentFont = False
-        end
-        object mmQtde: TfrxMemoView
-          AllowVectorExport = True
-          Left = 600.000000000000000000
-          Top = 0.212430000000012000
-          Width = 40.440944880000000000
-          Height = 15.118110240000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS_ITEM."OSI_QUANTIDADE"]')
-          ParentFont = False
-        end
-        object mmUnitario: TfrxMemoView
-          AllowVectorExport = True
-          Left = 642.000000000000000000
-          Top = 0.212430000000012000
-          Width = 47.244094490000000000
-          Height = 15.118110240000000000
-          DisplayFormat.FormatStr = '%2.3n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS_ITEM."OSI_VALOR_UNITARIO"]')
-          ParentFont = False
-        end
-        object mmTotal: TfrxMemoView
-          AllowVectorExport = True
-          Left = 691.000000000000000000
-          Top = 0.212430000000012000
-          Width = 64.252010000000000000
-          Height = 15.118110240000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS_ITEM."OSI_VALOR_SUB_TOTAL"]')
-          ParentFont = False
-        end
-      end
-      object PageFooter1: TfrxPageFooter
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Height = 17.007874020000000000
-        Top = 498.897960000000000000
-        Width = 755.906000000000000000
-        object Memo51: TfrxMemoView
-          AllowVectorExport = True
-          Left = 600.291280000000000000
-          Width = 154.960730000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'P'#225'g.: [<Page#>]')
-          ParentFont = False
-          Formats = <
-            item
-            end
-            item
-            end>
-        end
-      end
-      object Footer1: TfrxFooter
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Height = 78.677180000000000000
-        Top = 272.126160000000000000
-        Width = 755.906000000000000000
-        AllowSplit = True
-        object Memo39: TfrxMemoView
-          AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 50.330718420000000000
-          Width = 370.488250000000000000
-          Height = 26.456710000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'Data: _____/_____/__________     __________________________'
-            
-              '                                                                ' +
-              '           Assinatura')
-          ParentFont = False
-        end
-        object Memo40: TfrxMemoView
-          AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 2.330735510000010000
-          Width = 370.393940000000000000
-          Height = 45.354360000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haBlock
-          Memo.UTF8W = (
-            'Obs.: [frxDBDatasetIMPRIMIR_OS."OS_OBSERVACAO"]')
-          ParentFont = False
-          WordBreak = True
-        end
-        object Memo41: TfrxMemoView
-          AllowVectorExport = True
-          Left = 568.000000000000000000
-          Top = 3.653370000000000000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'SubTotal:')
-          ParentFont = False
-        end
-        object Memo42: TfrxMemoView
-          AllowVectorExport = True
-          Left = 568.000000000000000000
-          Top = 21.653370000000000000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Desconto:')
-          ParentFont = False
-        end
-        object Memo43: TfrxMemoView
-          AllowVectorExport = True
-          Left = 568.000000000000000000
-          Top = 39.653370000000000000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Valor ISS:')
-          ParentFont = False
-        end
-        object Memo44: TfrxMemoView
-          AllowVectorExport = True
-          Left = 568.000000000000000000
-          Top = 57.653370000000000000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Valor Total:')
-          ParentFont = False
-        end
-        object mmSubtotal: TfrxMemoView
-          AllowVectorExport = True
-          Left = 661.763760000000000000
-          Top = 3.653370000000000000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS."OS_VALOR_PROD_SERV"]')
-          ParentFont = False
-        end
-        object mmDesconto: TfrxMemoView
-          AllowVectorExport = True
-          Left = 661.763760000000000000
-          Top = 21.653370000000000000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS."OS_VALOR_DESCONTO"]')
-          ParentFont = False
-        end
-        object mmISS: TfrxMemoView
-          AllowVectorExport = True
-          Left = 661.763760000000000000
-          Top = 39.653370000000000000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS."OS_ISS_VALOR"]')
-          ParentFont = False
-        end
-        object mmTotalGeral: TfrxMemoView
-          AllowVectorExport = True
-          Left = 661.763760000000000000
-          Top = 57.653370000000000000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Times New Roman'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS."OS_VALOR_TOTAL"]')
-          ParentFont = False
-        end
-        object Memo50: TfrxMemoView
-          Align = baWidth
-          AllowVectorExport = True
-          Top = 1.653370000000000000
-          Width = 755.906000000000000000
-          Height = 0.102350000000000000
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -16
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = [ftTop]
-          HAlign = haCenter
-          ParentFont = False
-          VAlign = vaCenter
-        end
-      end
-      object MasterData2: TfrxMasterData
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Height = 18.897650000000000000
-        Top = 419.527830000000000000
-        Width = 755.906000000000000000
-        DataSetName = 'frxDBDatasetIMPRIMIR_OS_RCBTO'
-        RowCount = 0
-        object Memo47: TfrxMemoView
-          Align = baClient
-          AllowVectorExport = True
-          Width = 755.906000000000000000
+          Left = 113.385900000000000000
+          Top = 39.795300000000000000
+          Width = 529.134200000000000000
           Height = 18.897650000000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
           Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = [ftTop, ftBottom]
-          ParentFont = False
-        end
-        object frxDBDatasetIMPRIMIR_RECEBIMENTOREC_DT_VENCIMENTO: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.779530000000000000
-          Top = 1.779530000000020000
-          Width = 90.708720000000000000
-          Height = 15.118110240000000000
-          DataField = 'REC_DOCUMENTO'
-          DataSetName = 'frxDBDatasetIMPRIMIR_OS_RCBTO'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS_RCBTO."REC_DOCUMENTO"]')
-          ParentFont = False
-          WordWrap = False
-        end
-        object Memo48: TfrxMemoView
-          AllowVectorExport = True
-          Left = 94.488250000000000000
-          Top = 1.779530000000020000
-          Width = 90.708720000000000000
-          Height = 15.118110240000000000
-          DataField = 'REC_DT_VENCIMENTO'
-          DataSetName = 'frxDBDatasetIMPRIMIR_OS_RCBTO'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS_RCBTO."REC_DT_VENCIMENTO"]')
-          ParentFont = False
-          WordWrap = False
-        end
-        object Memo52: TfrxMemoView
-          AllowVectorExport = True
-          Left = 186.976500000000000000
-          Top = 1.779530000000020000
-          Width = 90.708720000000000000
-          Height = 15.118110240000000000
-          DataField = 'REC_VALOR'
-          DataSetName = 'frxDBDatasetIMPRIMIR_OS_RCBTO'
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
+          Font.Name = 'Segoe UI'
           Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            '[frxDBDatasetIMPRIMIR_OS_RCBTO."REC_VALOR"]')
+            
+              'Data da Venda: [PedidoCapa."PEV_DT_EMISSAO"] - P'#225'gina: 1 de [Tot' +
+              'alPages#]')
           ParentFont = False
-          WordWrap = False
+          VAlign = vaBottom
+        end
+        object Picture2: TfrxPictureView
+          AllowVectorExport = True
+          Left = 7.559060000000000000
+          Width = 94.488250000000000000
+          Height = 60.472480000000000000
+          Center = True
+          Frame.Typ = []
+          Picture.Data = {
+            0A544A504547496D61676532880000FFD8FFE000104A46494600010100000100
+            010000FFE201D84943435F50524F46494C45000101000001C800000000043000
+            006D6E74725247422058595A2007E00001000100000000000061637370000000
+            000000000000000000000000000000000000000000000000010000F6D6000100
+            000000D32D000000000000000000000000000000000000000000000000000000
+            0000000000000000000000000000000000000000000000000964657363000000
+            F0000000247258595A00000114000000146758595A0000012800000014625859
+            5A0000013C000000147774707400000150000000147254524300000164000000
+            2867545243000001640000002862545243000001640000002863707274000001
+            8C0000003C6D6C756300000000000000010000000C656E555300000008000000
+            1C007300520047004258595A200000000000006FA2000038F50000039058595A
+            2000000000000062990000B785000018DA58595A2000000000000024A000000F
+            840000B6CF58595A20000000000000F6D6000100000000D32D70617261000000
+            0000040000000266660000F2A700000D59000013D000000A5B00000000000000
+            006D6C756300000000000000010000000C656E5553000000200000001C004700
+            6F006F0067006C006500200049006E0063002E00200032003000310036FFDB00
+            43000302020302020303030304030304050805050404050A070706080C0A0C0C
+            0B0A0B0B0D0E12100D0E110E0B0B1016101113141515150C0F17181614181214
+            1514FFC0000B0801F401F401011100FFC4001E00010002020301010100000000
+            00000000000809010705060A020304FFC4006110000103030302040203070E09
+            060B0901010002030405110607210812091331412251146171151932819195D2
+            1618233842525556577594B3B4D11733363774A1B1D3D42426475376F0283435
+            454654636485B2C1436572828492A2E1F1A3FFDA0008010100003F00B3D44444
+            4444444444444444444444444444444444444444444444444444444444444444
+            4444444444444444444444444444444444444444444444444444444444444444
+            4444444444444444444444444444444444444444444444444444444444444444
+            4444444444444444444444444444444444444444444444444444444444444444
+            44444590B00E56434BB381903E5CAE32BF5359AD354EA6AFBC5BE86A1A0130D4
+            D5C71BC03E87B5C41C2D6BABBABBD95D097EA8B2EA0DCCD3F6CBA401AE969A4A
+            AEE2D0E68737968239041F5F75C05775EDD3E50D0D454FF855B0D47931BA4F26
+            095CE91F804F6B476F2E38C01EE56ABFBEE9D3DFFEBBA93F339FF789F7DD3A7B
+            FF00D77527E673FEF17E94DE2DDD3DD4544517DD1D43177B837CC92D0435B938
+            C93DFC01EEB6BFEBEBE9F07FD2DE9BFE90EFD15DBF41751BB5DB9F156CBA575F
+            58AF11D1B9ADA874558D67965D92DCF7E339ED3E9F25DDED97EB5DEE4923B6DD
+            28AE12463B9EDA4A964A583E64349C2FEF2307183F61F5584444444444444444
+            444444444444444444444444444444459009E00E4FA67DD744DCCDF6DBDD9EA0
+            A9ABD69ABED5606D388CC9054CE0D400F776B0F92DCC8413EE1BF5FA02A27EF0
+            F8BDED368635549A3682E3AFEE313A2F2E5847D0E8656B865F895E0BC39BE983
+            1727DFDD44FDCFF18BDD7D4EEBB52E91B359B475BAA5AD6D24FD8EABAFA4C06F
+            7384AE22371243BD62C00EC633CA8E3AFBAD2DF0DCA7D0BEFDB977D7BA883C43
+            F409C50E038827BBE8E19DDF8231DD9C7B63273AA750EA9BCEAEB93AE37EBB57
+            5EEE0E6B586AEE352FA894B470077BC9381EC32B8C27EAC2C653299590EC7B2C
+            13CFC96411EE32B9AD2FAE351688A89EA34E5FAE7609E7608E596D75B2533A46
+            E73DAE2C7024679C15BE36B7C4537E76B1B6AA5A4D6F517BB4DBE473C5B6F91B
+            6A993871738B64948F388CB89E24047001C0C2947B6BE35779A7822A7D77B7B4
+            7719DF563CCAFB1D5BA9591539ED0710BC485EF6FC67F0DA0E40E3D54CAD9DF1
+            10D8DDE5929A968756B74F5D6A249191DB75133E89290C6F71717E5D1004038C
+            BF2718C67D645D057D2DD28A9EB68AA61ABA3A860921A9A790491CAC3C8735CD
+            243811EE385FD0391958444444444444444444444444444444444444444445C3
+            6AED6960D05639AF5A96F54361B4C2435F5B71A86431027868EE710324F007A9
+            2A14EEE78C0ED268EA79A1D154373D797034E25826642EA3A312F711E5CAE971
+            20E0672D638723EBC409DDEF134DF3DD56CD4B1EA18F49DA9EDA885D47618BC9
+            32C32F1D92BCE4B8B5BC070ED3C93EFC45FBA5EABEF9566AAE75D5370AA2D0DF
+            3EAA674AFC0F41DCE24E02FE40FC678F55803B93B4A7690B18E111164373EE16
+            08C1590DC82721034942D2065607057D177B2DC7B31D606ED6C3BA9E1D23AC2B
+            69AD714EC9DD6AA9779D4B2F68C0639879ECC0C76B485647D3878BDE8CD6ACA4
+            B36E9DBDDA36F24363FBAF4CD74F413B80637B9C07C7139CF2F38C1635A397A9
+            F5A7F515AB55D9E9AEF64B9D25E2D5520BA0AEA09DB3412804825AF6920F208E
+            0FB15C8858444444444444444444444444444444444445958F9FD4BA86E6EEF6
+            8DD9BD3B35F35A6A2A1D3F6E8F203EAE60D74AF0D7383236FAB9E431D868E491
+            855BFD4678C7CF23EA6D1B37676C2C6BBB46A3BCC3DCE700E690E8A0770039BD
+            CD3DE32320855E1B8FBD1AE7776AE0AAD6BAB2EBA9A6A7618E175CAA9D2F96D2
+            E2EED682781939C2E9A5DC7D6B01A4FA040D257EB4D4551585C29E09272D1970
+            8985D81F896EAD0BD12EF8EBEABB4C76CDB6BEC74D746364A6B8D6D23A9E93B1
+            CDEF6BDD33C06B5A463049C723E6A41682F075DE3D48CAE76A3BA58747984B04
+            0D9EA7E99F48CE7B88F273DB8C0F5F5EEE3D16F6D3FE09DA5FEE251FDDCDC9BB
+            FDD7F2C7D2BEE7514469FCCF7ECEFF008BB7EDE56C5D09E0FBB29A7ADF510EA3
+            AABEEAEAA925EF8EAA4AA346626600ECED8B83CE4E4F3CE176CA1F0A7E9D286B
+            29EA5BA6AE933A191B208E7BC4CF8DF839C39A78734FA107D42DA67A2DD8527F
+            CD0690FCD71FF727EB2DD84FE483487E6B8FFB97E551D136C254D3CB0BB68F4A
+            462463985F15B58D7B7208CB4E383F23ECB550F09DE9CF1FE4F5E7F3DCEBAE6B
+            9F07ED92D436D820D3B537DD2356C97BE4AB8AACD61919DA47676CBC0E48391C
+            F1F5AD43AEFC13A9C51537EA2B7264356643F48FD5051811F6638ECF2813DD9F
+            9F185A0F5BF848EFBE9CBA57C567A4B46A7B65346248EBE96BE384CFF0773836
+            29087E41CB718E48E3D428C9AF36277176C3E85FAAED137DD3BF4DEFFA37DD1A
+            0922F37B71DDDB91CE3B9B9FB42E8C5A41208C11C107D93B48F5F6590EC03EF9
+            5B93A70EAD370BA61BFCD5FA42E80D15588D95B6AAD6F9B4D50C63FBB1DA7F05
+            D8EE01EDE407BB1EAAE6BA58EBD36E3A9EA4651D1D5B34D6AD3218BF53B729DB
+            F489B0D2E2F879FD91B80EF4E4639524BD33F244444444444444444444444444
+            4444444445FCB74BB50D8E865ADB95653D051C7F8751552B62637ED73880AB6B
+            AA8F178B55BA82E7A736669E5ACBB777943555646DF2212D91CD718617022404
+            35AE6BDDC61C72D5587B83B97AA375351CF7DD5D7EAED41759723E915D3BA42C
+            69739DD8C04FC0C05CEC35B8033C00BAC60FC967B4FC9773DB2D96D75BC7737D
+            BF44E96B96A4AA631CF7328A12E0D0DC672E38008EE6F19CF214B4DA0F087DDE
+            D794F0566AAACB7681A19E9DD235B580D4D5B240FC08E485A5BDB919767B8F18
+            E39E26AEDD78486C5E93A19E3D414F77D6B5529639B35C6B9F4E2121BF106083
+            B016B8F3F1771181CA94FA2767F42EDB4F513693D1D62D373D446D8A796D56E8
+            69DF2B1A7203DCC682E00F3CFBAEDC06060640C7A2CAC22222222204ED04E480
+            71E9F528EFBB7E1FFB1BBC104AEB8688A2B2DC4C33322B8D847D0A463E4E4CCE
+            6C786CAF0791E6070FC44A803BE9E0F1AE746D15C2EBB757D875A51C724AF8ED
+            33C5E4573611CB0077E0CB21F4C00D19E540AD57A3EF7A1EF95566D416AABB3D
+            D29A47472D2D644637B5CD716BBD7D477348C8E385C4617F7D9AF35BA7EEB477
+            3B6564F6FB951CADA8A6ABA690C72C3234E5AE6B86082080410ADDBA15F13C66
+            ECDE69341EEA7D06D5A8A66470DB2F90FEC50D7C81A0164C09ED64AE3C82DC34
+            E7181EA6C37D0907D738E511111111111111111111111111111111169CEA8FAA
+            2D25D2CEDE4DA8B51CA2AAE1387476BB2C4F027AF9B1C01FBD60F573C821A3E6
+            4806963AA7EB7F707AA4BBD5C177AC7D9F46FD204D47A6695E0C30768C34BDF8
+            0657FB92EE33C86B547827D70B0A5374E5E1CFBB9BFD2D3D6BAD4ED1FA5DEF1E
+            65E2F6C7465CC0E687F950E3BDEEED7770C86B5D83F1AB10D8DF098DA3DB9A27
+            C9ACFCFDC7BBBF8F36B3BA92963C3FB9AE6431BFB83B1C1EE7B81F9053234DE9
+            4B1E8EA2968EC166B7D8A8E493CD7C16CA48E9E37BF007716B0004E00E7EAC7B
+            2E5318CA22222222222222222D77BC9D3DEDEEFDD99D6ED73A628EF2037B62AB
+            733CBAA8301DDBD93370E0017B9C1B9EDC9E415571D56F84E6A8DB3A692FFB51
+            3D66B6B18748F9ED133582BE8A26C7DDDFDD902707B5F9ED6B5C09600D764915
+            F5244F8A47C6F6398F612D735C305A47A8217D44F744E6BD8E2D7B48735CD382
+            0FCC2B88F0C0EB7EBB772D936D96BFBB53CBAA2D70B3EE357D4CA4545D20190E
+            8DD918749180DE73DCE0E1C12D738D830F444444444444444444444444444444
+            44C7AA8CBD6D75B7A7BA50D21E44261BB6BEB9444DAECFDD9F2DBC8FA44F8FC1
+            8C11C0F579040E0388A2FDC6DC9D4BBABA9EBB50EAABC54DE6EB5933E6925A89
+            090D2EF50D6FA34700607B00BABAFD692264D550C724CDA763DE1AE99E096B01
+            3CB88009C0F5E012AD57A2BA1E8B36FE7A1035A5AF526BC829454545E75453CB
+            47491C83B9AF14C2A18C60C897B7049738341C0C1C59369ED4168D4D64A2B9D8
+            EE34774B5554424A5ABA199B2C32C7C8058E6920B78F6E385C92222222222222
+            22222222C838391C15103AC8F0E7D25D4B86DF6C53C1A3B5A52C0F636A69E987
+            D1ABB0D3E5B276B71DB8763E3682719E0AA53DC7DB9D45B4DACEE9A5755DAE6B
+            45F6DD218A7A698723F7AE69F47348C10E190410415C3596F55FA6EED4974B5D
+            64D4170A495B353D553B8B2489ED390E691E84617A01E883AA0A2EA8765E8EF4
+            E0DA6D476B2DB7DDE91D50D965F35AC189F0390C93923B80C96BC7B29058C222
+            222222222222222222222222222D73D476E5D7ECEEC56B9D6F6BA782AAE363B6
+            49574F0D4E7CB73C1007763920673F8979D5DC2DC0D41BA1AC2E9AA3545CE6BB
+            DF2E5299AA2AA7392E3EC00F40D0300347000007A2EBA8881763D1BB87A9F405
+            EA9AF1A6750DC6C373A50E1055D0553E29230E696B83483C64123F1A977B45E2
+            D9BCBB7D4D1526A16DBB5D50C34F1D3C5F74E3F2EA1BDA7991D3478748F23825
+            E4FCD585EC57894ECB6F2D03055DF59A1EF3DCD63AD7A8256C59739EE631B1C9
+            F8321200240F4EE00A94F0CD1D4442486464B13BF05F1B839A7DB8217D222222
+            222222222222228DFD68F45DA73AAFD184384369D6D6E89DF72AF61BCFB9F226
+            C72E8C9FC6D2723DD510EE36DE6A0DA9D6D77D25AA2DF25AEFB6B98C1534D272
+            5A7190E07DDAE690E04704381F75B9BA08EA18F4E9D43D8EF3593362D3B753F7
+            22F05E5AD6B69E573712173BF0447208DE48E7B5AE1EEBD02C1347510B2689ED
+            96291A1EC7B4E439A464107E585F68888888888888888888888888888BAF6E1E
+            82B36E8687BE691D4303EA6CB79A575255C51C8637163BE4E1C839C11F62A51D
+            F1F0BFDE4DBFDC3B85AB46E99AED75A67FC6D0DDE883038C649C3256923B646E
+            3071C1E08C6703A0FDEF8EA2BF928BE7E48BF4D0787C75143FE8A2F87F145FA6
+            BAAEBEE93B7876C20A39753EDD5F2D91D639CC808A6F3BBCB402EFF17DD8F51E
+            AB57DC6D95568AD968EBE966A1AB88E24A7A98DD1C8C38C8CB4E08E085FC8993
+            F34CA92BD2BF5E9B8FD30D5B6968EACEA5D26F6B2292C3759A47C303049DC4D3
+            FC5FB0BB0E78E3E125D9735D818B7CE997ADFDB6EA5EC9486D97482C5AA1EDCD
+            469AB854345444EEF0D018E2009412E182DE4E7F054811E88888888888888888
+            88B2A06789AF44906F06909B71B44587CFDC1B6769AE8A8DC18EB8D1B5AEEE2E
+            663F6495986F691825B9049ED6814EDA7B4ADDF55EA5A2D3D67B654DC2F55B3B
+            6969E8208C995F2938EDEDF9FCF3E9CE7185E8EBA79D2FA8F456C7686B06AEA9
+            7566A6B75A60A7B84EFA833B9F301CE643CBBD864FC96C144444444444444444
+            44444444444441C2CE511AE2CCF6923EC5D135F6C46DDEE8D15CA975568BB2DE
+            45C7B7E953CD46C6D44BDA416E666812023B5BE8EF418F4512F73BC1F368B564
+            776AAD2D73BCE8EB9D5C8D92998D91B554548323B98D85C1AF70201033264139
+            E718500B7CFC3637AB63E81B729ACB0EADB481996B34CB9F5460CB8801F11636
+            4CE06496B5CD03D4851680183C2C7711F897EF415D536DAC82B28EA25A4ABA79
+            1B2C35103CB248DED396B9AE1C82080410AD43A33F15F8EE127EA5B7CEB29E85
+            D1C11B28754414EFC4A5AD0D2DA96373F1B8F3E63406E4E0868E559A515653DC
+            68E0ABA4A88AAA9678DB2C35103C3E3958E196B9AE048208208238C10BF64444
+            444444444444459071E9C2E89A5B6276F7456B1BCEACB1E8FB55B751DDE61515
+            9728A9C79AE9035CDEE6139F2F21CECF676F764E72BBD0F7591F612BEBCA7F3F
+            0BBF135754D4BBA9A2B46DC7EE7EA0D6161B157F9625FA2DCEE7053CBD873877
+            63DE0E0E0E0E3D8FC9713FAE0B6B7F949D21F9FA97FDE27EB82DADFE527487E7
+            EA5FF789FAE0B6B7F949D21F9FA97FDE2ED7A675459B595B3EE8E9FBBD05FADF
+            DE63FA5DB2A59510F78C7737BD8E23233E9ECB952C70F569057CE739C73F2C20
+            F7F7444444444444444444444444444F623D41E30A30752DE1EBB59D4250DC2B
+            DB68874BEB092277917AB630441F2F6B5ACF3E3031234063460608049E553CF5
+            27D216E1F4C5A866A3D536B7D559FBA36D3EA2A08DEEB7D439E1C435B21030EF
+            81FF0003B0EF8738C104E933C14EE53CBC3EBC45E6D88F2F41EE3D554D6EDF9E
+            E3455E18E9A6B4BBD4B43465CF89C7F72012D2781827170FA3B58D975FE97B6E
+            A3D3B7182ED64B942D9E96B29DE1CC9187FD841C823D8820F217308888888888
+            88889F35C1EAFD79A6F6FECF25DB53DFADBA7AD8C7B637565CEA994F1073B86B
+            4B9E40049F451BB73BC4EB60F6E1D76A587543F555DA81AD2CA3B1D3BE78EA8B
+            834F6C7520792701D927BF1C11EBC28E7AEFC6C6D90BE8BF513B6B5558C21DF4
+            A3A82B1B0169E3B3CBF28BF3FBACE71ED85A235178C06F9DC2EF5D3DA99A7AD1
+            6D9A471A7A236F13BA061F46F98482E23E6405A4AA3AEBEA02AE096197763523
+            E295A58F69AAE0823047A7D6B530D79A947A6A1BAFF4E97F4971971BA56DDE7F
+            3EBAAE7AD9F01BE6D448E91D81E83249385FCC88B93B7EA8BCDA69FC8A1BB575
+            14192EF2A9EA5F1B727D4E01032BB8E82EA2B73B6C2B6AEAF4B6BABDD9AA6AA3
+            114D24158E25EC07201EE27DD6F2DB9F145DFED094AEA6A8D4F0EA885F52277B
+            EFD4C2A26EDE018DB26416B486FC8E092549AD11E3670CD7695BAC76C8D25AC4
+            24B1F62AFF003A7F372300B65EC6F6E3BB2739CE38E54CADA4EB9F64779E48E9
+            AC1AEE829EE324B0D332DF76CD15449349F831C4C97B4CA73F0FC1919C7CC2DE
+            ED7B5EDEE6B839BF3072B3FF00F8888888888888888888888888B2385C46ACD2
+            163D7760AAB1EA4B4515F6CD521A26A0B840D9A1930E0E1DCC7020E0807F12AA
+            9EB3FC29EB7494536ADD98A6AFBFD1CD54E7556976B4493D2B1EEF84D3E397B1
+            B9E41C9039F40556FD4524B4B3CB04D1BA19A27163E391A5AE6B8704107D0E7D
+            97E7F8054AEE84FAEABDF4B3AA05A2EEE9EEDB7172981AFB7025CFA379E3E930
+            0F6701F84DF4701F30D22F374A6AAB4EB7D376CD4162AE8AE566B940CAAA4AB8
+            4E592C6E190E0B95444444444441CFB818F5C95D4F5F6ED68ADADB71AFD61AA6
+            D5A72904AD80C970AA6C7891C096B48CE464027D1434DDDF184DAED2225A4D15
+            68B96B4AFED9E313BDBF45A68A56F11B89773246E39396E0E07D6142FDCBF161
+            DF4D73357C569B85068EB655D37D18D25AA95A5F112087491CEFCC8C79CE410E
+            E0818C28A7AC75FEA5DC2BCCF77D517EB8EA0BA4E18D96B2E552F9A57868ED68
+            2E7124E00002E033EAB21C4042ECAC220195F5D9C1FA9630B3D9F5AC35993858
+            5907013B8ACB65735E1C0E1C3D1C38216F1D8EEB5B7836028DF41A475754476A
+            3E96CAF636AE99997F7B8C6C93218E71272E6E09CFAAB2BE99FC59F44EE956D0
+            69FDC1B70D11A8AAA56C1155C4F325BA67B9EEED1DCE25D1003B325C4E5CEE14
+            F18278AAA16CD04AC9E170CB6489C1CD77D608E0AFB444444444444444444444
+            4444FF00BE157D78887876C3BB105C372B6D68594FAD63699AE7688406B2EC07
+            26460F69FE7ECFF7F8B24D3C5452CD49512D3D444F82785E6392291A5AE6381C
+            16B81E410720E57E58ED19CFBA9D7D057890D574FB487456E19AEBDE826B1C68
+            26A76896AAD8FF0050C60247744E3C76923B7391C65A6E3B47EB0B2EBFD336ED
+            45A76E54F77B2DC216CF4D5B4AEEE648D23FD47D883820F0795CC2222222CAFE
+            0BD5F6D9A6E8DB5777B951DA691CF11B6A2BAA190465C7243439E40C900F1F52
+            86FBD5E2C7B3FB672D7D069C6D6EBEBC53F67636800868A425F87B4CEEC905A0
+            13C3083C0079CA847BB9E2E5BCBAE27960D286DFA0EDADA891D11A28054553E1
+            7021B1CB24BDCD240E7B98C61CFE450C750EA6BB6ACBBD45D6F973ACBCDD2A31
+            E7575C2A1F3CD260068EE7BC9270001C9F40171C1DC616100CACF6FAF3E8B90B
+            269BBB6A6AB7D2D9AD95976A9633CC743434EF99E19900B8B5A0903240CFD616
+            F5D0DE1FBBF9AFA3B2D4D06DEDC296D9753198AE35EE6430C6C71C7992027BDA
+            D1EA7E1CE3D96F9D17E0C9BB374BDB60D51A974E69FB5F96E71ACA2964AE903F
+            1F0B7CAED8F83F3EEE3E456DDD0FE09967A4BC3E4D5FB995775B5F924360B35B
+            9B47389323B5DDF23A5696E03B23B73C8E47BF7B1E0C1B383D355EB4FE954BFF
+            000EBBA683F09CD81D23475705D6D375D6324F207B27BC5C1F1BE00060B5BF47
+            F2860FAFC409FAD767FBD95D367F270CFCED5DFEF9746D71E10FB15AAEEF1D65
+            B0EA0D2303616C4686D15CD7C4E702499099D923BB88201C3B1F08E3D73D4EEF
+            E0BBB552DAAB596CD63AB29AE4E85C29A6AA969A58592E0F6B9EC6C2D2E68382
+            4070247B85A5358F828EB1B6D8A5A8D35B8D69BF5D83DA1945596F7D146E6E7E
+            2265EF93181CE3B4E7EA5A13713C32BA81DBEA8EC1A419A969DB4C6A64ACB054
+            B678A303BB2D777F63BB806E7001E08FB146FBEE90BE697308BD59EE16733026
+            2FA7D2C907998C67B7BC0CE323D3E61713D8531DA9DD8F40A4EF483D7B6B7E97
+            2F629E592AB5668A921F264D3B5758E6B21C77163A9DC43842439C7200ED7071
+            C8CE08BB2D88DF5D27D43EDED0EAFD215C2A68E701B514CF204F47363E28A56F
+            B387E42390B610E511111111111111111111111164120F071F62879D73F87FD8
+            7A90D332DF34A51D1583716818F7C13C5188A1B9025CE7433F68FC22E24B64F5
+            CB887641CB691354696BBE8BD4170B0DF6DF3DAAF14133A0AAA2AA676C913C7A
+            823FD87D08208E17140639F50A577437D78DF3A53BF3AD7758EA6FBB775CFEFA
+            CB544E065A67FF00D753F71003BE6D24077CC1E55D26CAEFC689DFED2349A834
+            5DF29AE70CB03269E8848DFA55197123B278B3DD19EE6B873C1ED25A48C13B04
+            0E09F6FF006A63FEF84C719FFE8B0395C7EA0D456AD27689EEB7CB9D1D9AD707
+            6F9B5D70A8641047921A3B9EF21A32481C9F521457DDDF145D8CDADA89A8A96E
+            F59AD2E50D4494B35369EA7EF642E683F199642C8DEC2780E8DCEFC9CA83BBBB
+            E311BA7ACE9A6A3D1B64B6684A49E9FCA7CED7BAB6AD927713E6452B831ADE30
+            3058EF739E78875B89BCBADF762E7535FAC354DCEFF51532B6791B57504C4640
+            DED0E118C31A4378E00F53F32BA697642C2CF614ED38CADE7B75D0DEFAEE8D1D
+            455D876E2EC69A0731AE92E4D65077778CB4B04EE6178C7396E4297DB75E0A77
+            DADA3925D71B874369A96CCDF2E9EC946FAC6C916013DCF90C45AECE46035C3D
+            0E7D94B1DB5F0BFD82DB9B84D5A74ED6EA89DCF8A48BF54359E7B69DCC2482C1
+            1B6307248C87641ED1F5E64AD874469CD2F572555974F5A6CF55233CB7CF6FA0
+            8A9DEE6E412D2E634123201C7D4B9BCE4E49C93EBF5AC7B2222222C8E1071E9E
+            BFF7E5703AC741E9BDC0B7BE8B5358ADF7EA67452401B70A664A58C78C3C31CE
+            04B7B8639690781CF0A196F7F8456D66E2544359A2AB6A76E6A9A5AD920A588D
+            652BD81AE1C46F78735E4904BBBC8E3F0556FF0050FD06EEE74E8E9EAEF56137
+            9D3CC1DDF77AC9DD514A006F738BF80F8C37382E7B5ADCFA12A3C76FAFA2630B
+            6D74E7D50EBAE98B564B7CD155F1C42A6330D65BEB1865A5A96FB77C61CDCB9A
+            79041041FAB20DFA6C36FAE94EA1B6EE8357E91AF15747300CA8A79006CF4730
+            1F1C52B013DAE1F8C11C82460AD868888888888888888888888888A2D7591D01
+            E91EAB590DE5B55FA98D6B4913A38EEF0421EDAB6F6BBB22A86FA9687969EE19
+            701DC003954BFBEFD3A6BDE9D75432C5AE6CAFB754CF1F9F4F511BC4B054479C
+            773246E5A71C023391900E0AD68D69EEE4640F92E7F456BDD47B737D82F7A5AF
+            75B61BAD3BBBA3ABA099D1BDA704678FA9CE1F8CA97DA27C5EF7BF4F5CEDCFBD
+            8B2EA6B65347E5CD473510824A8C30B4174CDF881CE1C4FBE3EB5B2BEFDC6ADF
+            E4B6C7F9CA7FEE5F9D4F8DA6B1929E5645B6562865730864BF74267763B1C3B0
+            47383CE1688D6DE283D426B6B432DEFD5F15883256CDF4AB151B692776011DA5
+            EDE7B4E7247CC0F928EDABB723546BDBA57DC751EA1B95E6B6BE412D4CB5752E
+            7F9AEE39702704F03F22EBA0F04E38F45820927FD6BE7B4AE42C9A7AE9A92E54
+            96FB4DBEA6E55D593369E9E9E962748F9A471C358D00724920003E6A4EED7F86
+            36FDEE3C76CAC934A8D316BAAA830CB537D9DB4D2D3343B0E91F4EE3E6E3DC61
+            A491E99532B677C19B485962A7AADC8D5557A8EAFCA9193DBECF9A6A60F2EF81
+            EC948EF3868E4168E49F60A5D6D0F487B45B2104234AE89B7415B1D3BA95F73A
+            C885455CD1B9FDE4492387C5C86F38F603D96E1030D000C35A301BF241F6E511
+            11111111111642FCE5823A885F0CD1B2689E3B5F1C8D0E6B87C883EA3ED50D3A
+            A6F0C4DBBDEDA1B85DF47D2D3687D712B848DAB8016D1543CBDEF90CD1341F89
+            C5E7E36F3F0B4630AA177CFA7AD73D3DEAAA8B16B4B1555B489A48A92B8C47E8
+            B5CD6632F864C61EDC39A78F4CE0F395ADBB4B79F45217A20EA9AB7A5DDE3A4B
+            CC9F48ACD3570028EED6E8EA3CB6491B8E04B83F097467919FAF95E80EDB73A4
+            BCDBA96E16FAA8AB682AE264F4F534EF0F8E68DC32D7B5C382D20820FC8AFE94
+            4444444444444444444444440B84D63A1F4F6E158A7B2EA7B2506A0B4CE5AE92
+            8AE5036689C5A72DF85C08C82011F5AAD7DF5F0681515B72BA6D56A964103992
+            4D0D82F4D27F642F25B14738FC16069032FEE3C724E5411DE9E93374F61EF6CB
+            6EACD27591F9CE2DA6ADA18CD452D4F6B5AE779723473DBDED07EBCFC969F7C6
+            E8DEE63DA5AF69C16B86083F22B08985FDB6EB15CAF0D90D05BEAAB84780F34D
+            0BA4EDCFA6700E3D0ADEFB5FD03EFA6EA3EDCFB5684AEA1B75C69FE954F74BB0
+            FA352399DBDC097BBD3BBD811CE548ADBCF064DC8BE5319B57EACB2E97919501
+            9F44A70EAD74B0E012F0F6901A7970008F6CFBA975B6FE139B11A26185D77A1B
+            A6B2AF82AC55475775AC747F08ED222745176C6F665A721CD39EE20E42957A3B
+            6FB4BEDED9C5A74BE9DB669EB636574C28ED94AC8220F77E13835A00C9C0C9FA
+            973FEBEA88888888888888888888BA46EFECAE8DDF8D1F2697D73658AF5677CA
+            D98465EE8E48A469E1EC91B8731D82465A4705C3D09548FD6FF4417EE953563A
+            B293CFBBE80B8CA45B6EC5B9309E48827C701E07A1F470190A2E00BD0178735E
+            ABAFFD19EDB55DCAB27AFA914D51079D51217BFB23AA9A38DB93ECD635AD03D8
+            003D94915844444444444444444444444444596B8B73DA4B73CF1C15A8370BA4
+            1D98DD0A314DA876E2C5301506A9D2D1537D0A5748438173A483B1EECF712438
+            919E7190BA17DED3E9BBF93583F39D6FFBE4FBDA7D377F26B4FF009CEB7FDF2E
+            C3A1BA0ED83DBCBBC973B36DA5A7E94F85D0137032D747DA482711CEF7B41F84
+            7C4067D467939DBDA4F41699D091D4C7A674EDA74EC7545AE9D969A18A944C46
+            434BC46D1DC464E33F32B9DE4924E72561111111111111111111111113D9703A
+            F341D83733495D34C6A7B5C178B1DCA230D4D1D40CB5E0FA107D5AE1EA1C0820
+            80410555CDCBC17351CFBAF5D4D41AD2868F6E5CF7494D5F331D2DC5ACE0889D
+            080D692396F7F760E33DBCE15A1EDDE83B46D9687B1E93B14029ED567A48E8E0
+            686358E706000BDFDA037B9C4173881C9713EEBB12C222222222222222222222
+            22222222222222222222222222222222222222222222222222D59D4EEF8DBFA7
+            AD92D4BAD6B658DB534D0186DF03DCC0E9EADE0889AD0E2038839796FA96B1CA
+            8D2B3AE7DFEABAB9E776EC6A888CAF7486386BDEC63727386B41C003D80F40BF
+            1FD7BFBFBFCAE6ACFCE4FF00EF4FD7BFBFBFCAE6ACFCE4FF00EF4FD7BFBFBFCA
+            E6ACFCE4FF00EF4FD7BFBFBFCAE6ACFCE4FF00EF591D6FEFE9FF00A5CD59F9C9
+            FF00DEB62691F146EA1B48D829ED4CD594D766C25C455DE2823AAA97E5C5DF14
+            8EE5D8CE067D000172FF007DAFA89FE1AB1FE6487FB93EFB5F513FC3563FCC90
+            FF00727DF6BEA27F86AC7F9921FEE4FBED7D44FF000D58FF003243FDC9F7DAFA
+            89FE1AB1FE6487FB93EFB5F513FC3563FCC90FF72EF5B3DE311B9B63D531BB70
+            E82DBA9F4FCCF8D933686919493D3B3BBE37C7DBC3DD8F6771C2B7BD2DA96835
+            9699B4EA0B548E9AD975A486BA9647B0B1CE864607B0969E412D70383E995C9A
+            2222222222222222222222222222222222222222222222AA4F1A6DD4AA9753E8
+            6DB983E9705253D1BEF952E6D411055191EE8A20E8FDDD1F93210E39FF001A71
+            8E735907D4A2FA60CE7DD7EF45415172AA8E96929E4AAA990E19140C2F7B8FC8
+            34727D172E76FB53E38D3578CFFA04BFA2B036FF00547F16AEFF00D025FD15DE
+            741F4A1BC1B996CA8B8697DBABF5DE8E09BC89268A90B435F80EEDC3B07D1C0F
+            E35D93F583F50BFC92EA3FE8EDFEF4FD60FD42FF0024BA8FFA3B7FBD6A0D61A1
+            F506DFDF6AACDA92CD5964BA52C8E8A5A5AD84C6E0E692D70E783823191C2E09
+            117EB4B4F2554F1C10B0C9348E0C631BEAE7138002F4ABB1365AED39B25B7D69
+            BA52C94573A0D3F6FA5AAA69461F0CACA78DAF6387CC1041FB17784444444444
+            44444444444444444444444444444444444468C903E7EEBCFA75F9B9116E8756
+            7B8573A59AB64A0A5AC16C822AD3CC3F47608646B1BDC435865648E00119EECE
+            01254783EA5773DA8D9CD65BDDA9DBA7744582AB505DCC6E99D053E00646DF57
+            3DCE21AD1F69E4F03255ADF4EFE107A0B4651C371DD2AC935BDE648BE3B5D3BD
+            F4D4101731BDCDCB489242D70761FDCC041196299FA536476F743BADB2583446
+            9FB554DB636C549574D6C85B51135ADEC044BDBDF9EDE0B8BB272724F2BBC79A
+            FF00DFBBF2A79AFF00DFBBF2AF92E2EF524FDA995D6B727702D1B57A0EFDABEF
+            D379368B352495939616873C3013D8CEE2017B88ED6B7232E207BAF3CDD49EFF
+            005F7A8FDD7BD6B1BD54551A7A899CDB6DBEA26F31B414BDC7CB819800600C64
+            E0171E4E4F2B5522FA0DCB73F5A9D3E177D2149BC7B90CDC2D494553168FD353
+            327A56CB4EC7C173AB6BB88897E41637D5D869CFA6415751F358444444444444
+            4444444444444444444444444444444445D5F74F5ADBF6E76DB546A9BA563ADF
+            4169B74F532D5B2373DD161A70E0D682490EC7A02BCD1DEEF95FA8AF35F76B9D
+            4BEB2E55F512555554CBF852CAF7173DC7EB2E2495D9F66B692FDBE7B9363D0F
+            A66389F79BBCC6388D448238E36B5A5EF7B89F66B1AE710324E3001380AFD7A5
+            6E95B49F4B1B7D1D82C318ACBAD4B5AFBADEA5601356CA3FF9580FE0B33C7BE4
+            ADD39FAD161111543F8BA75494BADB55D16D169FA899D45A72A5D35EDCE88B1A
+            FACC619135D9F89AC6B893C63BBB48270715CDDC561176FDA3DB0BCEF26E2D83
+            45D82174B73BC55B2958FF002DEF6C2D27E295E18090C60CB9C71C004AF44DB0
+            DB3D6AD86DA5D37A12CE5B252DA299B14952D8FCBFA4CC799662DC9C17BB2E23
+            3EA577DFFF00C444444444444444444444444444444444444444444444451A3C
+            4775E53685E8FB5EBEA2965AB177819668FCA701E5BE77102439FDC8EDE40E55
+            0306FE4572FE125D36C3B7DB4751B9577A28CDFF0055102865918C73E0A16120
+            76B87C4DF31E09734FFD5B0FBA9F4B08888A3475F7D53C3D316CB5454D0964DA
+            AEFF00E65BAD30B6A3CA921258EEFAA18F8888B2DE47A39F1E7854175D5F5172
+            AB9EAEAE67D4D54EF7492CF2B8B9F2389C97389E49257E08B2071EEAE73C27FA
+            5AA6DB4DAF6EE8DDA397F54DAAE98B2998E9018E1A0EE0E61007A3DE5B939E40
+            18F72A7AA22222CE3271EEBADEB3DC9D27B7766A8BB6A9D496BB05B69DED8E6A
+            AB855322646E71ED6B5D93C127851F356789CF4EFA42FD516A9F5A4B739210D2
+            6AACF41255D33B2D0EF865670EC67071E8411ECBAFDC3C59BA79A6A0AA9A96F7
+            79AEA98E27BE2A56D9E66199C012181C461A49C0C9E06795F749E2C9D3B4D4B0
+            C935FEF14F33D8D73E13669DC6371192DC818383C6470B9FD1DE269D3C6B4BE4
+            76B835B3AD5248C73C54DEA8A4A3A66F68CE0CAFF84138E07B9E1485D17B81A6
+            3716CD4F77D2DA82DDA82D951DE61ABB7D4B65649DAE2D76307D9C083F62E7D1
+            640CAC0E7EC3E8BF9A6BAD0D3CAE8A5AEA68A56F0E63E66B5C3ED04F0BE3EEDD
+            B7F84693FA433FBD3EEDDB7F8468FF00A433FBD3EEDDB7F8468FFA433FBD3EED
+            DB7F8468FF00A433FBD3EEDDB7F8468FFA433FBD7ED4D5D4D585C29EA61A82DF
+            51148D7E3EDC15FB7E2C22C819581CF3EC7D17F34D75A1A795D14B5B4D14ADE1
+            CC9266B5C3ED04AF8FBB76DFE11A4FE90CFEF4FBB76DFE11A3FE90CFEF4FBB76
+            DFE11A3FE90CFEF5965E2DF2383195F4AF79380D6CEC24FE2CF2BFAF1F344587
+            3831AE7388635A32E2E3803EB3F52E9FAE779741ED9DBE9EBB566B1B2E9EA3A8
+            93C9867B856B236C8FC13DA093C9C027F128FD79F14CE9D2CB77ADB7C9AB6BAA
+            DF4B33A1754515AA69A090B491DD1BDA30F69C70E1C10BF8FEFB074E3FC65BC7
+            E649FF00B93EFB074E3FC65BC7E649FF00B9771D07E21FD3EEBEA5AB9E9F716D
+            F656D33C30B2FF009A07C9919CB1B260B871C91EEB7DE9DD4D68D5B6BA5B9592
+            E74975B7D542CA882A29276C8C92270CB5E083F8241182B9244445AB3A9DD86A
+            0EA47662FF00A0EBA76D1C95AD6CB475B207B9B4B52C398E52D6B9A5E064FC24
+            E0E5402B2F826DC292EF4135CB742DD70B745511BEA295B689A374D10702F607
+            0972DEE1919F6CAB47B55B296C96BA3B6D0C5E45151C0CA6822C93D91B1A1AD6
+            E4F270001CAFE944445FC37DBE51E99B1DC2EF719853505040FA99E57100358C
+            0493C903DB8E795E7D7ACCEA86E7D51EF05CB5019EB63D2D4AE3058ED754F18A
+            4830039DDAD00073DC3B89E4FE0B493DA16854590DC8C852ABC3AFA55FD729BC
+            ED96EA248F48E98F2AE3727885B2C750FF003018A95C1D90049DAF272082D8DE
+            3824157CB0C31D3C4C8A18DB1431B43191B061AC68E0003D801C617D22220E7D
+            8AD29D49757DB75D30D8A3ABD5573FA55D2A1CF8E96CD6E2D96AA47B59DDF1B7
+            3FB1B39602E3FBF1805554F519E29FBA9BC4EA9B669598EDDE9A79C362B54A7E
+            9D237B98E6F7D48C38105A47EC7D8087104150F2F57DB8EA3BAD5DD2ED5F5373
+            B955C866A8ACAB95D2CB33CFAB9EE7125C4FCCAFE20EC2CF7FCC6563281D85CF
+            E87DC0D49B6D7F86F7A5AF95F60BAC43B5B576FA8744F2DC825A4B4F2D240CB4
+            F071C85639D3078C0DCDB70B6E9EDE4B741594D3CAC84EA9B7B042F8725E5D24
+            F0B476B80CC63E00CC00490E2ACF3456B6B0EE2E9AA2D43A62ED4B7BB256B7BE
+            9EBA8DFDD1C83383F5823E4795CD2D35D656B6BD6DCF4BDB93A934ED73AD97BA
+            0B597D35646D05D139D231848C8233871C7C8F3EABCF35FF0052DDF55DE2AAEF
+            7BBA565DEE95243E7ADAF9DF34D2900005CF7125C7000E4FB2E33CC77EF8FE54
+            EF77EF8FE54EF77EF8FE54EF77EF8FE5596B9CECFC47F2AED7B79BABABF6A6EC
+            EB8694D4774B0CD23A3350DB756CB4E2A5AC7770649D8E1DCDCE783F32BD206D
+            86A9A8D71B6DA4B5255C51415578B4525C268A007CB63E5859239ADC92700BB0
+            3249C6395D9516A2EAF35A5E76EFA66DC9D49A7EB5D6DBDDBAD0F9696AD8D0E7
+            44F2E0DEE0082338271FDEBCF06A2D4F78D5B78A8BBDF6EB5979BA549067ADAF
+            A87CD34A400D05CF7124E000393E81715E63BF7C7F2A77BBF7C7F2A77BBF7C7F
+            2AFE9B75C6AAD95905651D54D4B594D236686785E5AF8DED396B9A4721C08041
+            0AEAFC2977EB5CEF46CFEA1A4D6B592DE0E9DAC869686EF541CEA8A98DED7B9C
+            D9243FE30B0B47C47E2F8BE227853780CFFB07D6A26F567E22FB7DD36B2A2CD6
+            F7C5ACB5BC72BA9E5B351CFDADA177677074EFC11EAE6FC0393F172D215596F7
+            7886EF5EF8415F6FB8EA7758AC1572771B45859F458DAC31963A2320FD95F1B8
+            39D963DEE073F50C46D121C60F3F6AC177D5C7DAB194CAC823DFFD4BBAED5EF5
+            6B7D94D44DBE688D495DA7EBC39AE7FD164FD8A70D24B5B2C672C91A093F0BC1
+            1F52B3CE91FC5A6975EDF2D3A3F762DD4B64B8553853C3A9A91E594AF93B58D6
+            09E339EC73DDDE4BDA43412D1DA072AC6E8EB29EE34B1D5525445554D20EE64F
+            03C3D8F1E990E04823EC5FA84444444444FC9F8D55AF8BC7559347551EC8D85E
+            C1106435F7EAA63E46CA1E417454D8C005A58E6C84E5C0F7346016AAB9EE0320
+            670785F28B98D23A62E5AD7535AF4FDA299F5573B954474D4F146C738B9EE380
+            48682703D4E01E015E84FA49E9AAD3D2FED05AF4A52C7473DF1CD135E6EB4B11
+            61AEA9249C92E2496B461ADF41819C02E2B738E1111647FAFD9447EBBFAF1B3F
+            4BBA724B1585F4F77DC9AF849A5A2CF7476F6381C4F3E0FE36B382EF53818268
+            EB556ACBBEB7D4571BFDFEE13DDAF37199D3D55654BFB9F2BCFA93FF00D00E00
+            C01C05C4ACF69C290FD3FF00411BC3D44C42B6C3606D9EC659DCDBCDF9CEA5A6
+            90F6B5ED0CF84BDE1CD7021CD6969FDF2DD3F79A37BBF87B45FE70A9FF00875A
+            2F7BBA15DE7D868EB6B350E919EB2C54D2BA3FBB56870AAA6786B0BCC9F0FC6C
+            606B5D973D8D031CFB2D0446111A70A627873F5A2CE9A77026B26ABACAD7EDF5
+            F3114EC63FBE3B7D4170EDAAF2F04918CB5C1A41C3B3871680AF32291B2C4D91
+            872C7B439A71EA0F217F15FF004FDB355592BACD78A082E76AAE88C1534754C0
+            F8E661E0B5C0FF00DFDFD555CEFEF8375C2092F57BDA9D4F0D5C6E9DF3D2E9AB
+            AC6637450F639C6265482448FEF01AD0E6B461C32EE326B9B70B6E752ED5EADA
+            ED31AB6CF5163BED13BB67A3A903B9BF220824381F6734907D8AEB688BE999F6
+            FCAAC7BC3F3C36687746C3A77757716A9CEB04B3BE6A3D2FF477B1D591B1D864
+            934870431CE0486B41EF6969EE19C2B6EA5A582869A2A6A6863A6A7898D8E286
+            168632363461AD6B470001C003D97E88BF8AF963B76A5B3D6DA6ED4505CAD95B
+            1182A692A581F1CCC2082D703C15579D5378413EDF415BA8B656B2A6E1307B5D
+            FA93AF7B3BDC1CF7F7982A0968C341600C78F46B89793806B3B5069DB9E95BDD
+            759EF1433DB6E9432BA0A9A4A96164913C1C10E0571CB90D3DA76E7AAEF74367
+            B350CF72BA574AD829A929985F24AF2701AD015956C7F83157D6414172DD2D5E
+            2DBDCF2EA8B1D863124BE598C168352FE18F0F27B808DE3E1E1C739164DB49B4
+            1A4B63F4641A57465A9B67B24323A6F204AF93BA47603DE4B893971009C71F20
+            15767892F887D6DB2E578DA1DB4ACA8B7D552C8EA5D417F8BBA295923490FA68
+            0F05B83C3A4F5CF0DFDF1AB9ACAD9EE3553D5554F2D4D5CF23A596799E5EF91E
+            492E739C7924924927D72BF0032564349380A58ED3785FEFBEEA5BDB70758E8F
+            49504B4D1D5534FA8AABC9FA435FC80191B5EF6B80C121ED6919F9F0BBF8F067
+            DEE27FF2F68B1FFC42A3FE1D458DE8E9C7717602F0EB7EB8D31596705C1B1569
+            6F7D2CF9EFEDEC99B9692431CE0D243B1EA02D6DDA5630B21D8690AC57C2C3AD
+            58B6FAF6CDA4D675B5B2D9AF555145A7EA5EEF323A1AA712DF23B71DC192B9CD
+            C10486B80E00739C2DF718E3F17D8B08888888B2065695EAEBA93B5F4BDB3772
+            D5D591475D73908A5B5DB4D43627D4D43B20632725ACFC2776824019C2F3D7AA
+            3545D759DFEE37CBE5C2A2EB77B84CEA8A9ACAA797C92BDC725CE2B8A44C1C2B
+            48F091E90E39621BDBAAA860999DC59A5C19B2E8DEC73A39AA1CC1C0E4163727
+            23B5C71820AB4A08888BAC6E86BCA5DAFDB8D51AC2BA096AA8EC56D9EE32C106
+            3CC91B1B0B8B5BDC40C9C7B90BCE36EDEEAEA3DEBD7F79D67AAAB8D7DEAE72F7
+            CB28606B5AD03B591B5A3F05AD680D03D800BA6A29B3E18DD1F5A7A8AD7973D4
+            DABE95F59A374CBA22EA40F6F656D5BBE264320CF7067682E381838EDC8CABB6
+            A7823A5A78E0863645044D0C8E289A1AC6340C00D038000E30BEFD323D97C4D0
+            C75304904D1B258246963E2907735ED3EA1C0F047D4A93BC4F3A3DB574F7AE2D
+            7AAF47D1BA8F47EA59240693B9BE5D1558CB9D14633DDD85BF10C8C37D325421
+            C223783C7AABD4F0BADF7ABDE5E9B296DF73123EEBA4256D9A5A978004D10687
+            42E07B89243301CE763272A5F20518FAEAE8F6C7D4E6DA57D5D3D108F5FD9E96
+            496CD5F4E58D7CEF0D2452C8E7100B1E46324FC24E7DB06832685F04AF8DEDC3
+            D8E2D23E441C15F08BE99C67EA5E857A0ED7B47B85D24EDA5C28A09E9E3A3B54
+            7687B2A31DC64A5FD81EE1827E12E8C91EF823385BED11130A887C50EB34CD5F
+            585AAFF5351B237C30C115D8B23733BABC03E693DDEA7059C8E0A89647AABA9F
+            0C4E8E2CDB55B6567DCDBF507D235D6A1A51534EF9CB1EDB7D1BF98BCAED2477
+            48CED7B89C11DC1B81DA733A547EEBBF7CE7D82E9A7556A0B655C34BA86AA36D
+            B6D65F5021944D31EC3243EA5CF8DA5D20001FC0E78C95E7D6B6B2A2E1553555
+            5CD254D4CCF324934CE2E7BDC792E24F249F9AFC11BEAAD43C22BA54B4DC2C95
+            BBC9A819417733BA6B55AADF534DE6FD19CC204B338BB8EE20960001E1C4F055
+            A18F4C7E2585C5EA6D2D67D6765AAB3DFED74978B5D4C6F8E5A4AC8848C70734
+            B5DC1F4C871191CF279541DD7474B955D2EEF3D65AE9E36374A5DCC95D617B67
+            F31DF46EEC796FC8043987839183EC4A8E6EF53ECB0BF4A5A89692764D0C8F86
+            68DC1EC923716B9AE0720823907EB5E8B3A41DE21BEBD3B68BD5D25532B2E53D
+            1B69AE4F8A0742C6D5C5F0CCD0D77B070F51907D895B89111111161F23218DF2
+            48F6B18C1DCE738E00039C93ECA82FC417AA187A9ADEE9AB6D0666E94B2446DD
+            6A65446D63DC038F9921039F8DF9700EE40E1462445BB3A45E9B2EFD4EEEFDAF
+            4BD1D3547DC48A464F7BAFA7ED1F43A4EEC3DF9771DC7D1A3DCF0BD08690D296
+            DD0BA5AD1A72CD09A6B55A6922A2A489CE2E2C8A3606372E3C93868C93C9F55C
+            BAC2222897E2A323A3E8AB5896B8B49ACB70241C71F4B8F215119F4C7E45F298
+            2AF73C2E36C9DB7BD25E9FABAAB752525C7514B25D5F530105F5303CFEC0E91C
+            3DC332307D3D14B64451CFC4374151EBFE90B7120AC9E4A716AA137989F13412
+            E929FF00646B0E7D1AE23071CE179FB79C9FABD97CA34E0AB17F057D456FA0DE
+            0D796AA9AE8A0ADB8D9A2FA252BDF875418E5EE7F6B7DCB5BC9FA95BDA21E7EB
+            FEE5487E29DD393F6877EAA356DB695ECD33AC5CEAF6BC35C59156124CF1971E
+            325D99034701AF03D94293C928B2D38072ACE7C1877BE9E82EFAB36A2AD804D7
+            171BDD04CD6B8B9EE631AC998E39ED6B435AD70F99255AC04445C3EB4D534FA1
+            F47DF751D5C665A6B450CF5F2441E1AE9044C73CB438F00BBB7033EE579A9DC2
+            D695BB87AEAFFA9AE55353595975AC96A9F3564A6494F738968738FAE1B81F89
+            6D7E87B63A97A80EA3F4AE97B8BB168648EB857B7E3699608477BE30E6F2D738
+            0C03F32BD0B318D8D818D01AD68C0006000B2AB17C6C75B564164DB6D1E28E33
+            6FA99EA2EEEAC3DDDED9636988463DB044A4FCF80AAA1C7207CD600CFA72BEA2
+            89F23DAD630BDCE2035AD1924FB0C2F4A7B03B7F4BB5BB2BA2B49D14F2D4D35A
+            ED54F0B679DA1B249968712E038CF2BBEA22811E30FB534DA9B602DBAE236D24
+            370D31708D924CF8B33CB04EEF2FCA6BC7A37BDC1E41E38F9AA643EA511BEEAE
+            43C18F585CEF7B0BAB2C7573324B758EF2D6D0C6230D31899864932E1CBB2EE7
+            9F456048888888ABABC58BABA668AD22767F4BD5C12DE2FB1175EAAA9AA9CD9A
+            829C3811090CC61D2E083927E00E05BF102AA10FE0FAAF945FAD2524F5F550D3
+            52C3254D44CF11C70C2C2E7BDC4E035A072493EC15F6F87BF4BD4BD3A6C6DAE5
+            B8DAE2A4D777D85B5979A97C45B511F77C4CA671EE38118E30DC024671952811
+            11116ACEA8F681BBEBB09ACF4536961ABAFB850BDD6E6544CE8A36D633E3A77B
+            9CDE70D9034F391C72085E76758690BD682D4972D3DA86DB5168BD5BA6741554
+            554DED7C4F0791F5FDA382390B865B6FA69E9AB57753DB894FA5F4C5398E16E2
+            5B8DDA66934F6F8338323FE67D9AC1CB8E0703247A17DBFD116CDB6D0F62D2B6
+            584535A6CD471D1D2C5DCE716B18DC0E5C49FCA4FAAEC038445C46AFB5515EF4
+            9DEADF72A482BE82A68A68E7A6A98C491CAC2C396B9A7820FC8AF30F2E3BDD8E
+            395F08A64F84A7EDCAB27F34DC3FA82AF251145DF117E9CDDD41F4F37165BA9D
+            D51A9F4E175D6D4D607174840FD9610DEE0DCBDA072ECE31C054207D4AC22D81
+            B05BBF75D89DDAD39ADAD1296CF6CAA6BE58BB9E193C24E248DE1AE69734B7F7
+            39C1E17A3ED29A928F58E97B3DFEDC2514175A286BE984EDED93CA9581ECEE6F
+            383DAE19195CA22284DE2D7BBB0E83E99DFA5A29A90DCB57D6328BE8D387191D
+            4B11F365963C7196BDB034E7DA43C7B8A46C2B93F07DD8CA5D1DB2F72DC7A963
+            CDEB54CCEA688BD8F8DD15242FC06E09ED707BC7787068E38C90A7FE31FF00F4
+            8A22F89EEC1DEF7CBA737C961A88C56E94A97DF9D46F8DCE755C6C8646BE3616
+            E487F6B890307B88C719CAA297671CFAFA2C30904E14B0F0E8E986FDBE9BE761
+            BF7D0EA69F47697AE8AE370BAB1C1804B19F3218585CD21EE73DAC25A3F701C7
+            20E337C44F712791F6AC2228FDD7E685A2D7DD21EE5D1D74F3C11D05B1F778CD
+            39682E969BF66634E41F84B9A01F7C7A10BCF722056EDE099FE69B72FF009EE9
+            BFA82AC711111116BCDFFDEEB374F5B517DD777C67D269EDB18F268992B2392A
+            E671ED644C2E232493938C90D6B8E0E30BCEBEE6EBFBAEE96BEBFEAEBD4EEA8B
+            9DE2ADF5533DE413971E1B9000381819C0F45D61102B01F09BE96297743706B3
+            72F52D0BE6B1E9696236B6B9CF8DB35C438398F1F0E1ED8C349203810F31E410
+            AE45111111647C96B0DDEE9976BF7D7CB935BE8DB75EEAA30EECAD2D74550D25
+            BDB9323082EC00301D90303851EF4C7846EC2E9DBED1DC678B515F22A77173AD
+            F73B8B1D4F3F0461E23898EC739E1C39014AADB9DAED25B4DA7A2B1E8ED3F41A
+            7ADB1B437C9A38B0E7805C417BCFC4F232705C49192BB422201FF70B57EF4F50
+            DB6DB3961BB0D63ACED366A98E1F2DF42F9C4957991A4467C867749839073DB8
+            F7380BCE048417388F72BE114C9F094FDB9564FE69B87F5055E4A2216B5C0B5E
+            D0F63861CD23208F4C10BCF975DFB1B59B13D4AEABB4CAC6FDCCBB543EF56C95
+            9132263A9E77B9D86C6D27B5AC7F9918CE33E5E70010A3DB860AC2CB3DD5D7F8
+            48EF6CDB8FD3ED5E93B9DC1B5778D2157F466445B2191B4528EF85CF7B890E3D
+            FE7B400461B1B4606013389165A0B8803925510F89B6FAD2EF4F5317482D32BE
+            4B2E99845921779AF31CB2C6F799A411B80EC777B8C67839F281C918C46BDBFD
+            1F59B85AE74F696B7C90C35F7AB853DBA9E4A9716C4D92591AC69790090DCB86
+            700FD8BD2C689D276ED09A3ECBA6ED34ACA2B65A68E2A3A7A68C92D8D8C6801A
+            0B8938E3DCAE651647BF2A3FEE87419B1BBB12DD6AEEDA0E8A8AED708442EB9D
+            A9CEA5961C37B43E3637F630E007A961CFBE56B8D11E13BB03A46F2EAFA9B75E
+            B53C462745F41BDD787419247C788991BBB8638F8B1C9E0A961A574859343D96
+            0B3E9EB4D1D96D700023A5A185B1306006F7600E4E1A0127938192B964459009
+            38032545CEB9BA88DB5D27B01B91A62E3ACED2DD4774B4575A29AD54F38A8A9F
+            A53A17011C91C7DCE8BED786807DD5079440ADDBC133FCD36E5FF3DD37F50558
+            E222222C8FC59F65483E28DD52536F9EF043A574FCD33B4C68E74D464CB1797E
+            7577796D43C73973076318DEE0396BC8E1C0985488DF50BBE6C76D4DCB7B7767
+            4CE85B483F4ABCD6360748D2D0638865D2BC7710096B1AF7609E7007BAF453B4
+            BB6166D9ADBAB0E89D3ED7FDCAB3D30A785F29CC9263973DE40E5C4E7FD8BB6A
+            2222222222EB1ADF74B46EDAD1D3D5EACD5567D354D53218619AEB5B1D3B2490
+            024B5A5E40270338518F72BC56B61B41C55D1DB2ED5FACAE74954695D4967A47
+            06C80121D23279311BD831C10E3DC08232A2EEE778D36A1AEFBAD47A0743525A
+            607F68B7DD2EF3F9D5117E09719206E5849C3801DDE841F5E145DDCAF104DF8D
+            D292B5B70D75596BA1ACA53453DB6CBFF25A57C64383B2C6FBB8388273F251F2
+            BEE15573A87545654CD573B800659E42F710381C9395FCE88A64F84A7EDCAB27
+            F34DC3FA82AF25111417F173D9566BDE9F69F59D1D019EEFA4AA84D24ED95B18
+            6514BF0CC5C0FE1E1E21C00723B9C71C954AC7D4AC2292BE1DDBD6ED95EA8B4B
+            55D4D77D0AC77979B3DCB313A50E8E5C7661A3D1DE688C777B02EF6255FE9182
+            471C7D7945AA7AA6DE266C56C1EB0D66D9A9A3AEA2A3732DF1D4CFE489AA1F96
+            C6C69F5EFF005200E4F6AF3A375BA55DF2E95B72B8543EAEBEB267D4D44F29CB
+            E591EE2E7BDC7E65C493F6A9E5E0F5B2CCD65BD37AD7970A13516FD2B47D94B3
+            F9ADC475B37C2DEE8F92E1E579C41F40E0D39CE15C9222222C39CD6B4973835A
+            3D492B5B6E4752BB59B48FAF8756EBCB1D9EBA8A9BE972DB66AC67D31D1E0B9A
+            59003DEF2E00E034127D9470D77E2EFB15A629E925B13AF9ACA599EE13434342
+            EA6300C64389A8EC0ECE718049E145DDC8F19ED7B7882A69F45690B4E9AEDAB2
+            E82BEB5E6AE575382EC35F11C34388ED24827041032A2E6E875B7BD9BB8CBB53
+            DFF5EDCDB6AB9BDAF9AD343218291BDA5A5A18C6FE0805A0E01F55A3EA6A66AC
+            A89279E57CF3484B9F2C8E2E738FCC93C92BF3440ADDBC133FCD36E5FF003DD3
+            7F50558E22222CFF00B3DD426F139EAE1BB1BB5EED17A7EA98758EA882480C94
+            F56639EDB4DE866C348702FE5AD39F67672A91DC73C9E49F5257CA2CC6D2E786
+            805C49C000672AEAFC2DFA461B31B6CEDC1D454CE6EADD55031D1D355D208E5B
+            6D20738B581C477665F85EEF62D11F19054E6444444445F8D6D6D3DB28AA2AEB
+            278E96969E374B2CF2B83591B1BC97389E00C72A09F519E2DBB7BB6FF49B56DC
+            D3B75FDF5A0815A1C596D8CE18E07BC61D2821CE1F091873705577EE478866FE
+            6E4D7435151AFEE3628E074861A7D3EFFA03435EECF6BFCAED3276E0005D9206
+            7E65476AAAFA9AD7B9F51512CEE738BDC64797124FA9E7DD7E4DC6395DDB416C
+            A6BDDCEB99B6E94D1F78BF56F906A7C9A3A47B8988100BFD391F137F2A96BB73
+            E0F5BC7AA2A4FEA92E165D1F44EA613473C937D2DE5E48FD89D1B305A704924F
+            A16E3DD4A5DBCF07CDACD1F60AAAAD6973BA6B2B98B79EF8D93BA8E9A19DA092
+            F8BCBC3C838C00F25537C830E2318C1C2F945327C253F6E5593F9A6E1FD41579
+            2888BF92F167A4D4167AFB55C22F3E82BA0929AA22EE2D2F8DED2D7804723827
+            95E74FAA6D8AADE9E37BF52E8BAB89EDA4A69BCFB7CE58E6B67A4792627B7BB9
+            2060B73EE5856A570FAB0B0B2CCE783CAF433D106FAD1EFEF4EBA62FB136386E
+            3430B6D570A68810D8A785AD6F1DC4920B7B0E7DC93F25BE1547F8C3F511517E
+            D776CDA2B64F3456EB1C6CAFBB3017B04F552B03A26919ED7B5B19639A71C39E
+            E0AB741215FA7873EC553EC9F4CFA7CCB6F9287516A160BADD0D5C0D8E70F771
+            1C6E2064B5ADE5BDD9C7987E6A4F2222E2F54EAAB3E89D3F5D7DD4173A6B3D9E
+            86332D4D7564819144C1EA492ABE3A8FF182D37A5DF5965DA7B57EA9AE0C2E88
+            DF2E00B28D843A46931301EE93D18F6BC9ED20FA2AF2DE0EB2B78F7BA2A8A7D5
+            7AE6E3516FA8863827B6513C52D1CCD63BBDA5D047DAC2EEEC1EE233C0F905A6
+            2495F3BFBA47B9EEF4EE71C9596B492001927D00F72B6A6DC74ABBB7BAF4CDAA
+            D2DA02F774A2FA50A37D63291CD86293E1243DC470007024FB02A5E6DAF830EE
+            05E60A6AAD69AB2D3A680AB0CA8A0A369AB95D4E0B72E648DF80388EE0011C10
+            32B74EEDF8606CC6CF74D3B837C64176BFEA8B3596BAE14978ADAE7C4448C8DC
+            E8C18A322321A40F6E7DD5417B9440ADDBC133FCD36E5FF3DD37F50558E22222
+            EAFBA3B8969DA6DBCD43AC6F9218AD766A392AE62CEDEF7868243180901CE711
+            80DCE49380BCE6EF5EF0EA0DF7DCCBE6B8D4F2C325DEE92873DB4F108E3898D6
+            86C71B47EF5AC6B5A3249C0E49392BA3A23464F2A637865F4AF4BD416F24B79D
+            454D2CBA434B359593B5923A2F3EA8BB30C5DC07201697380734E3B7D8ABCD71
+            EE249F52B08888888B8BD51A9ADBA2F4D5D7505EAAD94168B5D2C95959532025
+            B142C6973DC71CF001F62A917ACFF113D61D44DD6F5A774CD65469CDB2908859
+            6C635AD9EBDAD713E6D43C7C43BBFEAC1EDC601EE23261DE5327E6A4474A7D0E
+            EBEEAB2AA6A9B1B60B3698A39991565F6E01DE5B7240736168FF001AF68CBBB7
+            207182E0AD67A78F0D2DA0D8FA38AA2E5698F5E6A33176CF70BF44D9A004B1AD
+            7B62A723CB0C2E6970EF0E78EEFC252B28A920B751C147490C74B494F1B62860
+            85A1B1C4C68C35AD68E00000000F4C2FD57F15EC0FB8972E07FE2B28FF00F839
+            797C90FC6EFB4AF945327C253F6E5593F9A6E1FD4157928889ED855DBE31BB1D
+            06A1DAEB16E6DBEDEF7DDAC356DA2B854C2D8DAD1452E407CA71DEEED9444D60
+            0703CD771CE454038616165BEAA797842EF6C5A037DAE7A2AE7707D2DAB56D27
+            974F0B9B188DD5D17C7139EF382DFD8FCE68009EE73DA319C116F7B97AE6876C
+            36F352EAFB9B267DBEC54135C2A1B4ECEF79646C2E3819193C7A647DABCDEEE9
+            6E3DE377770B50EB2BF4FE6DCEF159255CA03DEE6461CE2446CEE2E218D186B5
+            A49C3401ECBB9749BB30CDFAEA034768B9FBDB6EADAC125748D89F235B4F1B4C
+            8F0EED20B43837B3BB2305E0FD4BD16DBE829ED5414D43491F934B4D1320863C
+            93D8C6B7B5A3279E000BF7445D4377775F4EEC96DDDE75B6ABAA7D258ED5187C
+            CE8D85EF7B9C7B591B07BB9CE2D68CE0648C90A8A7AB1EB8B5FF0054776ADA5B
+            8573ED1A21B55E7D069AA720471068C31D2BC00E95F8E4F71C07125A1AA39771
+            F9AC824FD6A6DF497E17BADB7C853DFF005ABEA742E8E7361A885F2421D59718
+            9C72444D27F63F873F1BC1C123E120AB37DA2E8376436729A3FB95A1E82EB70F
+            222826B8DF1BF4E966733912F6C99646F2792636B7F22901939273CAC616A0EB
+            0BF6A9EEFF0003FC97B87B7FEC5CBCE665102B76F04CFF0034DB97FCF74DFD41
+            563888883FD4A9ABC543ABE8776F5AC7B67A52BA92BB48E9E9C4B5370A295CF1
+            5959DA43984F0D2C8CF031DC09E41500CFDB9584032BB46DAEDBDFF75F5ADAB4
+            AE97B6D45DAF1719845153D3B72719E5C49C06B5A324B890001C90BD0FF4E3B1
+            165E9C7692CBA12C933EB21A16B9F515D331AD92AA7792E924776FCC92002496
+            B406E4E16CB4444595A4FA9CEAF34074A962A0AED5F5153555F707F6D259ED8D
+            6C95733738749DAE7340637DDC4804F032785AF7A76F124DB1EA3F71E0D1363B
+            75EECB75A8A7927824BDB29E28A62CC7EC4C2D99C5CF20E4340F46BBE4A568E7
+            EB0AADFC5EBAA8B8505653ECA58BE9D6D698E2B8DEAB593064759148D263A700
+            725BFBA7648E463042AB6CF18585B1FA73DA89F7B37BF46E8A8A9A6AA8AE9708
+            9956C82664520A569EFA8735CFE016C4D91C3D7D3804F07D17685D0B61DB4D29
+            6DD33A62DB05A2C96E88434D4B4EDC0681EE7DCB8FA927927D573A38445FC77B
+            FF00C8B71FF4697FF90AF2F92801EEF9E57C22993E129FB72AC9FCD370FEA0AB
+            C944445C16BBD1569DC6D1B7BD2D7C87CFB4DDE924A3A9600D2E0C7B4B4B9A48
+            2039B9CB4E38201F65E7177CB692EFB1FBA9A8F44DEA22CABB5553E2649DAF0C
+            9A2C9EC9185CD69735C3043B182BA220385CDE88D5B5BA1758D8B52DB442EB8D
+            9EBA0B8530A8677C6658A41233B8646465A33C8E159DF89075876DD7BD296DFD
+            2E92BA36376BD6B6BABE9307CF8E9A2FC3639F1B8B1844A3B1CC2E271C10AAA8
+            B893F2FB15ACF82CED1450D935CEE654C3492CD3CCCB1504C1CFFA442D6012D4
+            348FC1EC7F7D3FCCE633E9EF67088B2067EBFB1526F8A0756D72DDCDD9B8680B
+            0DDDCED07A76510BA1A67B4C55B58DCF99297B1CE12301E1B9C639C8CE0A83C8
+            DF55277C3A7616977E7A9AB250DC5D1BACB6161BED740F761D3B217B0318D05A
+            E0ECCAF8FB9AEC02CEE19CE15FAB5A1800680D68186868C003D801F259F40B08
+            B50F58233D2AEEFF00AFF92D70CF1FFB07AF3967D5102B76F04CFF0034DB97FC
+            F74DFD4156388881447F11DEADDDD376D3FDC9B05654516BED4B1BE2B4D44310
+            70A4898E689E72E3C021AEED6E39EE78207C255154F512544F24B23CBE491C5C
+            E7B8E4B89392495F913928B2C1CFB1FB55B9F849F49CFD23A7DFBCBA8A12DBA5
+            E207D3D9A92A298B24A6A7270EA80E7007F656E40C64169F5563DFED444445FC
+            77ABD5069CB3D75D6EB590DBED9430BEA6AAAEA640C8A18980973DC4F000009C
+            95E7E3AE0EA324EA4B7F6FBA8A9AA5F369BA479A0B2C64BC3452B090D786B802
+            C321CC85BEC5C5764F0CED2373D57D63E849ADD03668ECD24D74AD73A40DECA7
+            64658E70C9E4F748C181CF3F52BF068CBBF18FC4BCD8750DB8957BABBDBADB55
+            D6D3B692A2E7749E534EC90BDB10EF2035A4F38185AED14A7F0C63FF0086CEDD
+            E4F39AEC9FFF00433ABEB4445AA7AABDCC7ED174EFAFF5553DC292DD72A2B54D
+            F4096B7B7CB7D539A444CED770E739C400DF72BCE2BC92727D7DD7CA2993E129
+            FB72AC9FCD370FEA0ABC9444459CAAAAF190E9E278EE964DE2B5C12CD04EC8ED
+            379ED0F7889CD188243C76B1A47C1EBCB9C1560918F7CA20E17E8FA89248D91B
+            A47398CCF634B8E1B9F5C0F6CAFDED56BA8BCDCA92DF46CF36AEAE66410C7E9D
+            CF73835A327D39217A41E9CB6A29764B64B47E8CA6A4FA14B6EB7C62AE232090
+            FD29C3BE7CBC7E17EC8E7807E406380B63222E95BD9AF23DB2DA2D65AA9D5F4B
+            6C96D56AA8A8A7A9AD2042DA811BBC80ECF07BA4EC681EE481EEBCD65D2E135D
+            AE5575D5041A8AA95F3CA5A300B9CE24E07B7257F2ACB7D54F8F063C8EA63537
+            FD969FFB5532B9944450C7C5AB5ADBF4DF49370B454554905C6FD73A5A6A2646
+            D711218E412CAD7387007635DEBEBE8A8F0FA95840ADDBC133FCD36E5FF3DD37
+            F50558E222E0B5DEBAB1EDA68EBBEAAD4B5CDB6D8AD501A9ABA9773D8C1C600F
+            9924003DCB82F3B5D4B6F7DCFA82DE7D4BAD6E12BDD1D6D4165140E7BCB69E99
+            A488D8C0E712D18F88B41C65CE5AC09C95840320FD4A41F43FD30567541BD741
+            637794CD396CECB8DF2495CF68752B6468744C2DC1EF9321A3041192EFDCAF41
+            74D4F1D253434F0B7B22898D631BF2681803FD8BF4444595F1248C8A3748F7B5
+            91B41739EE38000192493E831EEAA3FC467C459DAEDD72DACDB0B8399A681753
+            DE6FB4EEC1B87A874111F687D9C7F77E9F83906B83D7D158BF82B685A4BAEECE
+            BCD5B254CCCADB25AA1A3860663CB91B52F77797719C8F21B8C7CCE55BE34FC4
+            3ED5E60F588FF9D97C3FFBF4FF00D63970E8BBAECAEE5D56CFEEBE94D6747255
+            35F66B8C3552B28E730CB342D78F3620F1E81ECEE61F621C41C85E91344EB1B4
+            6E1694B5EA4B0574172B45CA06CF054D3481EC7070CE323DC7A1FB1733F34F9A
+            F99A58E9E19259646C7146D2F7C8F706B5A07A924FA0FAD53AF894F5F749BCDF
+            4ADADD06F8AA74652D4B1F70BBF6871B8CF1BB2D1113F83135C321C3971FAB85
+            5F39441CA975E15F7FB6E9CEB1F4CBEE75B151B6B28EAE869CCA70259E58BB63
+            8C7D6E27015EC0444445D2F79F6AECFBD5B5FA8F44DF626BE82EF4AF80C86363
+            DD03F1F04AC0E0407B1D8734E382015E6FF5F68DB86DE6B5BF696BB0885D2CB5
+            D35BEA842FEF609627963BB5DEE32D3CAE05107AA9A1E14FB2336E875274DA96
+            494C36CD14C65D25EC7B439F33896C2CED20E5A487E718230395785FECF54445
+            1B7C476096A3A2DDCE6431BE593E8B4C7B58D2E38157092703E4064FD4150038
+            9F75841C1520BA16EA14F4E7D44D8350D448D8AC1703F72AF19ED0052CAE6E5E
+            5CE07B431ED8E424724308F75E82A86BA9AE9454F5B45511D5D15430490D442E
+            0E648C3C87348F5042FDB3C67DBE69FEBFB171BA93535A34759AAAEF7DB9D2DA
+            2D94B1BE59AAAB2511B18D6B4B9C727D70D04E073C1544BD7F75813F541BA6F6
+            596B6B5BB7F683E5DAA86A30C6C92005AFA92C1FBA7FB7764B41C6545938CF08
+            838569BE099AF62F2372B44FD0E4F3C982F5F4BEF1DBDA310F97DBEB9CBB39CA
+            B45459C7E3FB154678B0F57B36ABD52ED9CD2B5D5505A2CD2775FE7827679370
+            9CB5AE643F0E496C5CE72402F7105B9602AB7CF24A22FEDB25A6B2FD77A2B5DB
+            E075557D74F1D353C0DC66491EE0D634678C9240E57A08E86FA69774D1B0B69D
+            3D5B4AC66A7AE26BEF52B3B5F99DDE9187B5AD2E6B1B8001CE097E0905480F26
+            4E7E077AE7D0A792FF00DE3BF214F25FFBC77E429E4BFF007AEFC8574D76F26D
+            FB5C5A75E6980E07041BD53641FF00F7AD15BABE255B0FB676EB9187558D5577
+            A39DD4A6D56485F248656F70FC3706C7D81CDC1735CEF504072AD1EA67C4DB73
+            F7F692E362B618F43E8FAC8DD04B6DB73BCCA8A989DDA4B26A82013CB5DF8019
+            96BC8702143F3EAB2D24655D1783A686A9D3DD375DEFB5B698E924BEDEE59A92
+            B8B19E65552C71C718F887C5DAD95B3001DE87B881CE4CF069C1F7C83ECBCE97
+            581B412EC8F511AD74AF93551D0455AFA9B7BEB1EC7C9353484BA39096E07C43
+            3EC0FD4B4D769C656116E1D84EAD773BA72B943368ED495115B5AF0E96CB58E3
+            350CE3BC39CD3113F07711CB985AE3F3532F41F8D7EA4A0B75433596DCDBAF55
+            E65EE866B3D73E86364781F0B98F6CA5CECE4F7770E0818F73C8EA7F1B6B854D
+            86AE2D3DB5D05BAF2E6814D5570BB1A982376464BE26C51B9C319180F1C907DB
+            0628EFF75FBBC5D43531A1BCDF5B62B139818FB369F6BA9A9E5F85CC7779EE74
+            8F0E6BC8731CF2D3C7C2A3DDB2D3597AB8D2DBEDF4B356D754C8D860A68185F2
+            48F71C35AD68E4927D82FDB51E9DB8E93BF5CAC977A57515D2DB53251D5D33C8
+            2E8A68DC58F61209190E04707D971C8382BB7ED16E2D5ED36E7697D676F8619E
+            B2C77086BE38EA185CC716381C100827F285E84B6F3A9FDADDCAD1B6AD4B6AD6
+            F64A7A2B8442464171B8434D5111C90E6491B9E0B5CD2083EA38E091C9E376DF
+            ABEDA6DD9DC9B9685D2BAB696EB7EA1844DDAC05B1D461CE6C8C85CEC798E676
+            82E03D9E082E192371A222C8E1538F8BFF004FB4BA0B756D3B8F6A6434F41AB9
+            AE8EAE9D85AD22B2268EF7B58D60E1CC2C739C5C4B9E5C7DD57D630883D55E7F
+            85A6C843B57D33DB2FD556E929350EAD71BA54C9388DCF34E4E29831ED19F2DD
+            10649DA49C17B8F19C2986888B83D79A58EB8D0FA8F4D8AA1446F16DA9B77D24
+            B3BFC9F3A2747DFDB91DD8EECE323D1799FD59A6EAF496A6BAD92B63963AAB7D
+            4C94B236688C4FCB5C464B0F2DCE338FAD712461102901D3EF5D3BB9D393994D
+            A77501B9D89ADEDFB857B0EA9A40034B5A1A3B83E30DCE4358E68C819054C4B2
+            78DC4D05A28A3BAED4B6AEE8D8982AAA292F5E4C324807C4E631D0B8B1A4FA34
+            B9D8F995C66B6F1B2BF56D9DB1E91DB5A0B45D7CE6B9D5178B83AB6131F3DCDF
+            2D8C88F713DB83DDC60F073C41CDEAEA43717A81BB1AFD73A9AB2EEC0EEE8A87
+            BBCBA48305FDBD90B70D05A1EE6F7905C41C1715D2F4768BBE6BFD4943A7F4E5
+            B2A2EF79AD7F974F474CDEE7BCFF00B00006493800724AE19CD2C71691820E08
+            5845253C3FBA91674DFBFF006CB9DCEA853694BC016DBD39C70D642E3F0CCE21
+            8E7623761FDADC138C679576555D4DED2D0E8FFD54CBB89A78593E8CCACF3DB5
+            EC749E53802D3E48264CF23E1EDEEF985C66D87573B49BB3A65D7CB2EB7B453D
+            2B6A65A574574AB8E9266BD8EC67B24703DAE1DAE691EA1C3D0E40E7FA83DC6A
+            8DA3D8FD73AD28E9856D5D92D5355C303A4F2FB9C0607C5838C120FA7B2F37B7
+            ABCD76A3BC57DDEE750FACB8D7CF255555449F852CAF7173DC7EB2E24FE35C79
+            F5288BF4A69E4A599934523A296370731EC387348390411E8738E5765FF0A9AD
+            0FFE97DF89FE739FF4D63FC2A6B5FE37DFBF39CFFA69FE1535AFF1BEFDF9CE7F
+            D34FF0A9AD7F8DF7EFCE73FE9A7F854D69FC6FBF7E739FF49758272493C93EE8
+            08C7AAC1F5400904FC965A3195E857A0AD0B5BB79D236DADA2BE782A2A1F6E37
+            00FA724B3B2A647D4307201EE0D95A0F18C8382472B7E85107C44BA3193A9BDB
+            F82EDA569A8E3D7D632E969DF230324B8C3839A6326700E796F70C640196824A
+            A37BBDA6BAC573ACB65CA927A0B8D24AE82A296A6331CB0C8D24398E69E41041
+            041F45FC7DA5611130B95D33A5EF3AC6F105A2C16AADBD5D67EEF2A86DD4EF9E
+            69300B9DDAC6024E002781C0055CC787C787C526C1DB6975DEBBA58AB7716A63
+            0FA7A5761F1D9D8E1F82D3C874D8F570E1BE809F5509BC58F692E9A1FA9FAFD5
+            0FA38A2B16AAA686AE8E6A585CD8C491C6D8A5639DDA1A64EE61790093891A4F
+            2542B23088DF55F646467D7F129D5E12DB017DD67BF749B8EFA7A9A3D33A5193
+            385798879553572466214E0920E432473C9683DBDAD071DC15D2A22228FF00D7
+            66C9B37CBA69D5D6786DEEAFBDD0D39B95A991C8C8DFF488812077BF80D23391
+            919C0E579EE3E8163D56D1E993656E3BFDBDDA5B44DBDCE87E9D541F5352D0C7
+            1A7A667C534BDAE7343BB5809EDCE4FA05E8EE8E8E1B7D2434D4D1474F040C11
+            C7144C0C631A06006B47007D4BF64444554BE2A1D135E19A8EE7BD7A3689B5B6
+            AA98DAFD43414AC3E7D34833DD578C9EF61E3B88C76E338EDC915927E2C9C2F9
+            C10888985DDB68F67B58EF86AE8F4C687B1CF7DBCBE274E6085CD6358C68E5EF
+            91E4358DF41971009701EA405769D11742F60E97347BAAEE421BBEE05D20ECB8
+            DD1ADCB6998E1CD3D392321BF37632EFA870A99FAA1DA29763F7EF5AE8C34D2D
+            2D25BEE121A16CF336591D48F3DF4EF739BC12E8DCC3EC79E403C2D5B8C22CB0
+            E0AFA1C725B83EAA5BEC178666E87501B676FD7369B9D82CF69B8BE4148CB9D4
+            49E6CCC638B4C988D8F0017070C120FC278C104DE0EB1D296CD77A52EFA76F54
+            B1575AAE94CFA5A9A7999DEC7B1C08E5A783EC7F12A63D77E11DBDF65D6176A3
+            D2F456DD45A7E2988A1B9C972829DF3C5EA0BA37B816B867047A641C7185C07D
+            E9FEA33F8B16BFCF74BFA69F7A7FA8CFE2C5AFF3DD2FE9A7DE9FEA33F8B16BFC
+            F74BFA69F7A7FA8CFE2C5AFF003DD2FE9AFE5BA7859751565B5D657BF4951D4B
+            29617CCE8692EB4F34D206824B58C6B897B8E301A3927016AEFD669BEC47F9A3
+            D61F99E6FD158FD667BEDFC91EB0FCCF37E8A7EB33DF6FE48F587E679BF453F5
+            99EFB7F247AC3F33CDFA29FACCF7DBF923D61F99E6FD14FD667BEDFC91EB0FCC
+            F37E8A7EB33DF6FE48F587E679BF457D37A35DF603FCD1EB0CFF0033CDFA2B6B
+            6D2F85FEF9EE0CF66ADB96996E98B1D55508EAA4BCCEDA7A8A7883F0F7BA9C9F
+            331807181939042BC1D27A668345E97B3E9FB531F15B2D3470D052B24797BDB1
+            44C0C602E3EA70D1CFBAE553190A19F5C5E1D967EA6E566A9D2F5147A675EC60
+            32A2AA58CF91718C03812868CF983801FEE383C00AA5B77FA4FDD8D8D9AA46B1
+            D1572B7D1433329FEE9C5119A8A491ECEE6B593332C71C67D0FAB48F65A89CD2
+            D2410411C107D9172FA5F47DF35B5E28ED3A7ED15B79B9564A21A7A5A181D2C9
+            2BCF21AD00727EA52F7637C29B78F72A7B7566A6A48741D82A1A64925BA387D2
+            C06C81A63FA38F8DAF23B9CDEF007033EA15A774CFD1DEDDF4BF62820D376D8E
+            B750796F8EA7525642DFA6D407104B491F82CF85B868E38FAD6F0F9FCFFD8B4E
+            754DD2F696EA9F6E64D37A819F45B853174D6ABB4633250CE46323E6C761A1CD
+            F7007B80A8C37BBA4FDD0D86BB5C29F54694B8C56BA6ACFA1437B8699EEA1AA7
+            105CC314B8C1EE68271EA3041E415A86489F0C8E648C731EDE0B5C3047E25D93
+            46ED8EAEDC0BE4766D35A66EB7DBAC8C74ACA3A0A47CB2B9AD19738340CE0053
+            AFA6FF00083D5DACE3A5BCEE9DC868FB5481B2B6D34B896BE4690C737BFF0073
+            1E72F6B9A7E3696FA2B63D03A0EC1B65A46DBA634C5B61B4592DD10869A92018
+            6B47B927DDC4F25C7924AE7911117C4F4F155412C13C6D9A095A6392370C87B0
+            821CD3F511C2F39DD5C6D7B366FA8DD7DA46234DF46A2B93E5A7651B0B618A19
+            809A28DA0FA763246B3FFCBC70B50B7D42B67F068D8CABB3699D4FBA95E4B23B
+            C0FB936E88F610F8E37874927EF9A7BC76E0E320AB2B444445892364D13E3918
+            D922782D7B1C010E07D4107D42AC8EAE7C253EEDDC6B754ECB18A1ADACAB124D
+            A5AA646414D0B5DF84E8247101A03B27B1DC00703D156EEE7EC9EB9D9DD49358
+            758699B8596E31873DAD9E07764B187B99E6C6EC61EC258EC387070BA3A2ED3A
+            136B357EE65FE9EC9A574E5CAFB749DA5F1D351533A47160F57F03F046724FA0
+            53DB60FC1D3575EABCD5EECDE29F4D5B6194816CB54CCAAA9A803B083E6372C6
+            B5D97B4F3DC300E159D6CDEC868CD86D1B4FA6344D9A2B55B212E7971FD92799
+            CE20B9D2487979386F27D9A3E4BBCA869E219D09C9D50D9E8F53E949A3835F5A
+            29FE8D0D3D4482382BE0EE2EF2DCE3C31E0B890E3C6383E81536EE4ECBEB8DA5
+            D4D358356E99B8D9AE7182E6C53D3B809581EE60918718730963B0E1C1C70BA6
+            08DEE90461AE2F27B4340E73F2C2EE3A0765F5E6E85C2A68749690BC6A1ABA76
+            09268A8289F298985DDA1CEC0E064E325594F47FE131269BBED36AADEB65BEE4
+            D8584C1A522789E2F33B9C03AA1E3E17B7B40706B49FC2C1F4565768B451582D
+            5496CB6D241416FA389B053D2C1106C7146D186B5A07A00005FD688888888888
+            888888883842D07D403F680B5954F4BFB3B5B53354D4ED668F9EA267BA496592
+            C54CE73DE4925C4967A924927DF2BF2FD6A7B2FF00C9368BFCC14DFA0BB868BD
+            B8D27B71433D1693D3569D35473CBE7CB4F69A28E998F9301BDE430004E0019F
+            5C00BB1AC22216B5C30E1DC3E4B5EDEFA74DAAD4D79ABBBDE36DF4A5D6EB5727
+            9B515B5966A796699FFBE73DCC25C781C92BBFC50470B40646D6068ED01A3181
+            EC17DA22222212034973835A064B89C003DCAF3D1D786BBB46E47567B917FB1C
+            AF9ADD2DC1B4CC91ED03B9D042C81E4609C8EF8DD839E460FBAD43A1345DD371
+            3595934BD92113DD6EF571515331D90DEF7B83417100E1A33927D80257A47D9F
+            DBBA6DA6DAED2BA2E92796AA9AC56D8681934E417BFB1B8CBB000CE73E802EDC
+            888888B217E157434D5F4F3D3D54115453CCC7452452B039AF638105A41F5046
+            73F3CAD66DE95365F18FF04DA2C0FAAC14DFA09FAD4F65FF00926D17F9829BF4
+            16C6B3D92DD60B651DBAD7434D6EA0A389B05352D2C4D8E286368C358C6B400D
+            6803000E17F62222C16349C96B491EE56BCA5E9BF6A286F515E29F6D74A41768
+            AA055B2BA3B340D999307778943FB721DDDCF77AE795B0DAC6B7243437EC1859
+            44444444444444444444444444444444445FC17CBF5B34CDAE6B95E2E34969B7
+            4381256574ED861664E002E79001270064FA95A3AC3D7EF4F9A92F94967B7EE7
+            5ADF5D57288616CB0D4431979F4CC923031A3EB73805BD2CD7AB76A2B6C371B4
+            DC296E96F9F262ABA29DB343260907B5ED241C104707D415FD88A3675F5D4DC5
+            D346C6D5D752C34D5BA8EFAE7DB2D94757DE237773089653DA390C6B81ED25B9
+            EE1CF0A80BB71C15629E0E1B2136A0DD1BF6E657DBD8FB658290D15BEA653231
+            C2B66E0BA3C0ED7810895AEC938F31BC7208B7C4444444444444444444444444
+            44444444444444444444444444445C7EA0BFD0E95B05CEF5749BE8D6CB653495
+            95730639C638636B9EF7768049C35A4E0024E179F6EACBAB6D5DD4FEE0575CAE
+            75B25269D85CE86DB65A691C29E1803B2D241C77B8E038B9C339C7030B431C8C
+            852B3A1FEB9B52F4C7A9ADF64B85C25AADB4ADAD6CB73A030F9F253B4821D253
+            82E1D849ED2E03390DE067D6F13426E2697DCCD3D15F74A5FE83505A653DA2AE
+            DF3B656077687163B07E1780E6E5A7046790174EDFFEA5F4174E1A42B2F7ABEF
+            34F0D4B29DD351D9E295A6B6B883DA1B0C79C9F88805DF82DCE5C40543FD4EF5
+            39ABBAA0DC1A8D4BA967F229184C76DB442F269E820C9C31BF377BB9C465C727
+            8F41AE347690BCEBDD4F6DD3BA7ADD5176BDDC666D3D251D337B9F2BCFB0FA80
+            C924F00024E005E893A5AD8DA1E9DF6434DE8AA4637E954F0FD22E133581A67A
+            B780657B807119180DC83821816D644444444444444444444444444444444444
+            44444444444444444451D3C442FB71D39D1AEE5D6DAAB67B7D5FD12083CFA779
+            63BB24AA8A391B91ECE63DCD23DC3885E7E324222FE9A7B9D65247E5C1573C2C
+            CE7B6390B467EC057C54D6D45639A6A279672DE0191E5D8FCABF26FBE55A9F84
+            DF46D250368F7D3531A791B510CB0E9EB798C3DF1FC5D8FAA713F80EF85CC681
+            CE0B89E1C159F222222222222222222222222222222222222222222222222222
+            2222EA7BB1B7D49BABB69AA34856B699F0DE6DF35135F57009A38A473088E42C
+            3EA58FED78FADA318232BCEDEF9EC4EACE9EF702BF486AEA034B5D4E7BA2A866
+            4C355167E196277EE9A7FD5E856BD3EA517D34020E7F2AFD6928E6AEA98A9A9A
+            192A2A2670647144D2E7BDC4E006B47249F92B16E88BC2D6B35DD3D8370B754B
+            EDDA7A47FD269F4B3E3736A2B62C031BA676418D8E392598EE2DC7233856DD41
+            414D6BA1A7A2A3A78A928E9A36C30D3C0C0C8E263400D635A386B40000038017
+            EE888888888888888888888888888888888888888888888888888888B2B58EFB
+            74DDB7FD46E9D65A75CD8D971F21B20A3AE8DC63AAA273DA5A5F13C7B8CE70E0
+            E6E4025A70ABB375BC162FB4F5AE9F6E35C5057D2CB5321143A863753BA9A0F5
+            8C79D187F9AEF627B1838CFD4B5FFDE66DECFE3068AFCE153FF0EBB8680F054D
+            65708EB7F567B8367B13DA59F456D9A964AF128E7BBBFBCC3DB8F8718EECE4FA
+            6399E3D3D7433B4BD39C5154D82C2DBADFDBC9BEDE7B6A2A41EE0E1D9C06C7DA
+            E03B4B5A1C3DDC5480F727D49F527DD611111111111111111111111111111111
+            11111111111111111111111111647080E07A929F956111111111111111111111
+            11111110725647298FB5161113FD5F6A22222C8E7E698FB531F6A6161113D89F
+            60B38F5FABE4B0B2B08883EC2B38FB531F6AC0E51107BF0784F4CE7DBDD11111
+            671F6A63ED458444441CA27CD111640CAC0E467DBE69F3FA93FEF8F9ACAC2222
+            8C9D7FF541A97A54DA6B26A9D2F6DB5DCEBABAF2CB6C915D9923E31198669090
+            18F61CE636FBFA12A038F1A1DE039FF9A5A33FA3557FC427DFA1DE0FE2968BFE
+            8D55FF001083C6877839FF009A5A33FA3557FC42B0FE853A89D41D4EEC67EAD7
+            52D05BADD72FBAB5143E45AD92321EC8C4641C3DEE39F8CE79C7A70A422FE4BB
+            DDE86C16AACB9DCEAE1A0B7D244E9EA2AAA1E191C4C68C97389F40154FF52FE2
+            F7AAAAB52DF6C3B434D416DD3D186C14BA8AAE9CC959248D7E5F344C738C6D63
+            80ED0D7B1C7193C120363DFDF3AEA4FF009453F9A287FDCA90BB13E327A92D55
+            9416DDD4D394B79B5B638A096F1666986B320FC734919718E4247EE182319F70
+            385673B47BB9A5B7BB425B757E8FB9B2E767AE67735DC09217FEEA295B9F81ED
+            3C11F932304F715097C437AE1D69D256A3D176ED2B67B1DD21BDD1D454D41BC4
+            533CB1D1C8D680DEC9183182739CA88DF7E837839FF9A5A30FDB4D55FF00109F
+            7E837839FF009A5A2F8FFDDAABFE210F8D06F00FFD12D17FD1AABFE216F0E8B3
+            C4B3717A8DEA0AC5A0F50E9FD35416AAF82AA5927B6C13B66698A07C8DC17CCE
+            1C968078F456468B58F503D47E86E9A747B351EB7B8BE9A9E695B0D2D1D2304B
+            5554F27911C7919ED1924920003D73806AFB79BC62372356495B45B7D67B7E89
+            B73CC660AD9DA2B2BD85A7E3F89FFB176BBE4632403EB9E56A21E271D499691F
+            E119C3FF008450F1FF00FC5493D89F197BA5357416FDD8D2F4F576EF2E28BEEB
+            E9F6965430B58EEF92485EE2D91CF776F0D3181971F4C01663B6FB9FA5F76B4B
+            51EA1D2579A5BCDB2AA164CD753C81CF8C381C3646E72C770460E3D0AED08B52
+            7565BBD76D87E9F3586BDB1D2D1D6DD6CD0C3241057B5EE85E5F3C719EE0D734
+            FA3C9E08E70AB1FEFD0EEF81FE4968CFE8D55FF10B27C67F7847AE92D17FD1AA
+            BFE217CFDFA1DE0FE2968BFE8D55FF0010ACFF00A57DD8BAEF8F4FFA335DDEE9
+            6928EE97AA57CF3C142D7361639B34918EC0E738818603C93CADAA8A28789075
+            3B78E9B365292A749DD292DBACAF55CDA5A2754402691B034174F2C6D702CCB7
+            310F8811FB27A1F6AC11E26FD49E0E3715C3FF0084D17FB95713D206FB9EA336
+            034CEB69E2105CE763A96E2C645E5C7F4A88F6CA6305CEF809E4127F22DC888A
+            B9BADDF122DC3E9AB7F6E5A174E5834DDC6D74F454B52C9EE704EE98BA58FBDC
+            0964CD1807D385A17EFCFEF07F14B45FF46AAFF8841E341BC07FF44B45FF0046
+            AAFF00885B57677C68A96A24A6A3DCFD13F45EF92433DDB4E484B238FB72C68A
+            7909738970C13E60F5CE38C1B1ED09B81A737334E525F74B5E692F76BA98D92B
+            27A4943F01CDEE6870F569C1F4760AEC088B42F545D686DF74B964AAFBB95ECB
+            9EABF21B351E99A59315351DC70D2E76088DBC6727271C805562EE978B8EF66B
+            1AF1FA9692D9A168229E6746DA1A46D4CD2C4E3FB1B6674FDED2E681EAC6B324
+            9E3D00E8BF7CDFA94FE514FE68A1FF0072A526C578CD4AEAEFA16ED695863A37
+            6032EDA6DAEEE8C061FC382479EF2E76396B9A1A09E0AB32D1FAC2CBAFB4C5B7
+            5169DB8C177B2DC616CF4B594CEEE648C3EFF51F983C83C1E57308BA3EF3EF3E
+            94D86D0171D5FAC2E2DA0B5D2B0F6B061D354C9FB98A2664773DC7803DBDC81C
+            AAA2DE1F185DD1D6125652E84B55BB435039F1BE0AA73056573401F1B5CF93F6
+            221C727FC5820639F73AA0F89C7525838DC577D67EE450FF00B9529BA76F18BA
+            9B8EA3A1B26EE69FA1A2B75549153FEA82CFDEC14A3B4874B3C4E73BBC177692
+            585BDA3B8869E02B32D2BAA6D3ADF4DDB75058ABA3B9D9AE5036AA92B21CF64D
+            13B96B8640383F5AE51111403F1A0FDADDA4FF00ED545FD96A555574F9A16DBB
+            9BBDFA0F48DE1D3B2D77BBD52DBEA9D4CF0C944524AD6BBB5C4100E0F07055B6
+            FDE74D88E7FE5DABF8FF00EF487FDC27DE75D88E7FE5DAC3F3A43FEE1499E9EB
+            A7ED31D356DF9D19A465B84D68FA64B5DDD739DB2CBE6481A1C3B9AD68C7C038
+            C7E32B658F755EFE333B8979D33B39A3B4CDBE510DBB515C66FA7969707BC40C
+            6398C04103B4990F7020E70DF4C2ACCE9676828F7EF7F746681B8574B6DA1BCD
+            5B993D4C0C0E7B58C89F2B83727197061683EDDD9C1C60DAC7DE74D8724E2BB5
+            7FD9F7521FF87519F7C7C1EB57D935BDA23DB1BA36FF00A66E956E8EA1F74736
+            196CF1177C2E94E7F66606FAB98D0E27F718E559274CBD37E99E97F6C2974769
+            C325412FFA55C2E13FF8CADAA2D0D7CA5B9C3461AD01A3D000324824ED85A0FA
+            98E8AB6FFAACBA586BF5AD45EA19ECD04B4F4C2D556C85A5B23839DDDDD1BF27
+            2D1E985A2AF5E103B196FB2DC6AE3AED5E65A7A69666F75CE1C1735848CFEC1F
+            30A97DA467FDBC2B55E947C31B6877A7A78D11ADF50566A68EF379A37CF52DA2
+            B8451C21C269183B5A6171030D1EE5497D88F0E2DA9E9E772ADFAE74B55EA296
+            F3431CD144CB857472C24491BA3765AD89A4F0E38E7D54A45AF77FB7B2CBD3E6
+            D45FF5DDF1BE7D3DB62062A38E5647255CEE3DAC8985C40249E7032434388070
+            BCF96F9EF7EA3DFDDC6BCEAED473B84D5D50F9A1A064CF753D1B5D81D9135C4F
+            68C35B9C6324654B5E90BC2BEF9BD9A76C5AE75BDF23D3BA3AE51B2AE9A8A87F
+            65AEAB87BC7A9FC0843D992D765E47BB0296751E0E7B18FA695B05CB57473398
+            E11C8EB8C2E6B5D8E091E40C8079C67FBD406EAE3C3B35D74BB6E76A3655C5AB
+            B4599843F7568E17325A5CB5B8353173E58738B835C1CE1F08C905C01E8DD1A7
+            54371E96F782DFA8C3EBAAB4CD47FC9EF569A49433E9509040761DC17B090F6F
+            A64B7B7B80715E832C77AA1D4966A2BB5B2AA2ADB7D6C2CA882A2091B247231C
+            321CD7349041CFA8242FED51AFC487F6956E7FFA2D2FF6C815116DE694935D6B
+            CD39A6E26D43E4BB5C20A16B68D8C7CC4C92067C0D7BD8D2EE780E73467D48F5
+            57170F83B6C59859E6576B00FED1DD9B94239F7FFEC4AFAFBCE9B11FFAF6B0FC
+            57387FDC2969B41B5966D94DB6B1E87D3CFAA92CD6685D0533EBA4124C5AE91C
+            F3DCE01A0F2E3EC177041CFA73F62A46F15CDF6A9DCCEA2AA34953D5452E9ED1
+            B18A3A76D3543268E5A991AD7CF2E40F85C09644E6E4E0C3EC72143FACD2B74B
+            7E9AB5DFEA690C769B9CD514D4951DED224920F2CCA3B41C8EDF3A3F5033DDC6
+            795635E0D1BED4B6AD45A9F6AAE52BDB2DD87DD4B539F2BDCD3244D3E6C4C660
+            B5B9677485C48CF6E304E15AFF00CFFEF944546BE2D5FB72EF9FCD56EFEA02FA
+            F0DEE92743F55BA835D516B49EED0C365A3A59E98DAAA59012E91EF6BBBBB98F
+            C8C347C94C4D71E0C7B5F73B4321D27AAF50E9FB9099AE7555C4C75F198F0ECB
+            0461B17249690EEEE307839E20B7575E1FDAEBA5583EEDCB3C5AA345CB50618E
+            F3451B9AE80F1D82A63E7CA2E39030E737200EEC900F58E8CFAA9BDF4BDBAF6F
+            BAC55D51FA91AD9E38AFD6D8D9E6B67A7CE1CE6B0B80F31A396BB23F18E17A02
+            D31A8EDDAC34DDAEFD68A91596ABA52C55B49501A5BE6C32343D8EC380232D20
+            E08CF2B925A47AC3EA52D7D306CBDCF53D53C9BD5507D0D929FC832B66AD731C
+            630F008018DC173B247C2D38C9C03E7F359EB3BFEE66AEB8EA1D4571A9BDDFAE
+            73996A2AA73DD248F278007B0F60D1C018002B02E987C21EBF5DE97B2EAADD1B
+            E566998EADFE7BB4D52538FA59A62DF83CC95C710C849EEEDEC760601C389024
+            15CFC1C764E7B6D5C54376D59495AF89ED82A26AF865645210435CE6792DEE00
+            E091919C632156C7575D1E6ADE9375A36DD74EEBC69AAD27EE5EA08612C8AA87
+            A963DB93E5CA31CB327E6091CAD8FE1DFD685EBA7CDC5B7694BC5789F6EAF958
+            C86B20A92F70B7C8F38FA4441A1C41C91DCD030EFA8F2AF3882091F2F558554F
+            E365A9AE6CD47B67A7BE98F1657D1D4DC1D4981DBE7893CB1267D73D848F5C28
+            CDD0274834DD5A6E65CE8AEF747DB34C58608EAEE4DA63FF002A9DAF716B2388
+            905ADC969CB8E703D8FB583D778396C84B43531D25D75653D5BA273619A4B842
+            F6C6FC1ED716F923B803824646718C8F551AF4DF83CEB366FCB6C57ABBC72ED8
+            D3B5B5526A6A6ED8E7AA6679A76424B8B2627D49CB00E439C4769B67D1DA46D3
+            A074B5A74DD8691B4165B55332928E958491146C1868C9249FC6B97444500FC6
+            83F6B7693FFB5517F65A9554BB0BAFA8B6B779F43EB1B84135550D8AF14B719E
+            0A7C798F647235C5ADC9C6481EEAE8878A9F4DB8E759D77E3B1D67FBB5FDF61F
+            137E9E352DF2DD67B7EAFAD9ABAE15315253C66CB56D0F91EE0D6024B3001247
+            254A620B4907D563D32A2F7889F4D972EA3F6125A0D356FA4AED5B65A915F6FF
+            003CF6C8F60044D0C4EF40E900670783D98F5C2A3AD1BAC3546CB6E2505FACF2
+            D458354D86AC961918592432B4963D8F69FABB9AE69F6242B38DA4F1A3B2DC26
+            8A9371F44D45A8BE5862171B1CBE7C51B4F12CD231D877070435809C647AE333
+            87657A97DB4EA0ADD255683D5549787C40BA5A271F26AE101FDBDCF81F87B5A4
+            FA12307D96CD445C66A8FF0025EF5FE833FF0056E5E6002F419E1E9FB4C76ABF
+            9B64FED33290C83855B9E359AD2E56DDBDDBAD2F0BE2FB9376B8555654B5D1E5
+            E64A7646222D77B0C4F2647BF1F255E9D206D5C7BD1D49E81D2730A4928EAAE2
+            DA8AA86B9AE743353C00CF344E0393DEC8DCD1F5B8657A29A3A3A7B752434B47
+            0474B4D0B0470C31303591B40C068038030BF65D677336EED5BB3A02FF00A36F
+            71326B6DE691F492F98C0F0D27F01E07B963C35E07CDA179A8D51676E9DD4F78
+            B4C72BA6650D64D4AD95CDC17863DCDC91ED9C2BD8F0CBD6971D6DD1CE8B9AE6
+            F89F2DB4CF6987CA606E2081FD91023DCF68E4FBA948A35F890FED2ADCFF00F4
+            5A5FED902A34D97D6B4BB6FBBBA2B5657412D55158EF149729E0831E648C8A66
+            BDCD6E481921A7195756CF153E9BDF1B5C758D7B490096FDC4ABF84FCBFC5AE6
+            347789374F9AE753DB34F5AF5AC82E3719DB4D4FF4DB6545344643F821D23D81
+            ADC9E393EA4052748C120FA8585D3779B71E2DA3DA7D5DAD67825AB8AC56D96B
+            8C10E0BDDDA3803240F5C7AAF3797FBD5D77135A5CAEB5117D2EF77DB8495524
+            54B163CDA89A42E218C1F373B803E602B66EAB7A53369F0D9D3560A28AB2A6EF
+            A229E9AF2E8E2A01F4999CEEEFA432568E58236CEF738FAE2019F438ABCD87DD
+            DBBEC76EDE9BD6D6679FA5DAEAD923E11298DB5109389617B87218F665A7EA25
+            7A45B15EA875259682ED6CAB82BEDD5D032A69AAA9A41247346F68735ED70E08
+            20F047AAFED4546BE2D5FB72AF9FCD56EFEA02DD5E089FE58EECFF00375BFF00
+            AD955B02E0F5D68DB5EE1E8CBE698BDC0EA8B4DDE8E5A2A98D87B5C59234B496
+            9FDCB86720FB1C15E68755E9FACD29A9AED65B8D1D45BABA82AA4A69A92AD859
+            2C4E6B882D7B4F208C7BABE3F0DBD4372D4DD19EDE565D6BA6B854C7154D2B25
+            9DD973628AA658A267D8D631AD1F534292FF00F7FA954478CDEEDCF77DCED2DB
+            75049570D1D968BEE954C2F78FA3CD34D9113DA3D7B9AC0F6927F7DC2D1FE1AD
+            B2769DECEA66D749A86C93DEB4DDAA9A5B8D53435C60648C19844C40C76B9E00
+            C1C777A2BE82724F39F7CFCFEB585A7BABCD9B8B7DBA78D69A49B45F4EB94D44
+            FA8B5C4256C27E9B182F80F7BB8682F6B41CE32090785E751E1D0CAE6F2D7B1C
+            471EA082BD0DF43FB8553B9FD29EDBDFEB299B4B506DA289CC6C864EEFA33DD4
+            E1E49E49708838FC8B8ADE2ABAFC60BA7ABF6BED1DA7771EC14D55736E988A5A
+            6B95253B03BC8A57B8BCD41E7B886B800700868C93801566F4FF00D406ABE9BB
+            7023D5FA465A765C442FA6922AB8BCC8A589C47734B73EBC707DB2AD17687C63
+            B6D753430536BFB25CB45D7085F25455D330D651F787FC11B03332925A739734
+            00411F2CCD1DB8DE1D11BBB4535568BD5569D4D140D8DD502DB56C99D4FDE096
+            B646B492C2403C1C1E0FC977158444500FC683F6B7693FFB5517F65A95511A03
+            44DCF7235AD8B4A591914977BCD6454348D9E411B0CB23835A1CE3C01923952C
+            7EF46F50DFC1BA7FF3D47FDCBB1EDA78556FDE97DC5D2B7AAEB7585B456DBAD2
+            565418EF11B9C238E66BDC40C7270D5742F3DCF791E8492BE51477EA2BA0CDA5
+            EA3C54D75EECA2C9A9A5F88EA0B30115539DF00EE9463B66F8630D1E603804E3
+            0ABA3773C20375B4541355E90B95B75C514514D3BE1889A6A9686F2C8DAC767C
+            C7B87A76E39E3DC2869514FAB36775CC90C9F74B496ACB2D56080E753D5524CC
+            3C10460B5C0FB85749E1A1D59CFD44ED44DA7F5154D657EB6D291B23B857D480
+            45642F738412F78F57F6B4B1D9E49677127B94C645C66A8FF25EF5FE833FF56E
+            5E6002F419E1E9FB4C76ABF9B64FED33290C8AAFBC6F3FF27ED08F7F36E9FECA
+            65117C383505B74DF597B715975AD86DF4AE9EA699B34EEED69965A69628999F
+            9BA47B5A3EB7057F9E99CFB2C2CB646427CC91CD63187B9CE71C0007A9257991
+            DC97B5FB89AA9CD21ED75D6A882D390479CF572DE113A4AD965E93A2BD51C2E8
+            EE17BBB553EBA43239C1E62798E3C349C370D18E3D7DD4D751AFC487F6956E7F
+            FA2D2FF6C81508D82C570D4F7CB7D9ED3472DC2E95F3C74B4B490B7B9F34AF70
+            6B18D1EE49200FB56E7FD62DD408FF00A23D51FD08ADBDD20F49DBE5B6FD4AED
+            EEA5B9ED2DF996FB75CDB2CF2564629E2630B1CD2E7C8EC86819CF3EB8C7BABB
+            E3EA79CAC2AFFF00181DF4A8D13B4566D016AB8474F5DAA2673EE10C73399502
+            8A3F4E0100C6F7F735C1D907B556AF47B6CD2370EA2348546BCBB5BECDA4ADD5
+            42E15D5172AC34CD2D8FE2635AE1C9777F61ED1EA01F65753AA3AC0E9C75969C
+            BBD8AEBBAFA667B6DD6925A2AB89B5E632F8646398F687019196B8F2390A85F7
+            2B4F5AB4A6E06A0B3D92F54BA86CF45592434974A227C9AA8813DAF6679C630A
+            ECFC2FF79D9BADD2D592DD535BF4ABDE9571B35533CA6C419133FF00160D03F0
+            8087CB05D8E4839C9CA96C8A8D7C5ABF6E55F3F9AADDFD405BABC113FCB1DD9F
+            E6EB7FF5B2AB605F9CF3329A9E49657B238E369739EF776B5A0024924FA05E68
+            F79B5DD56E76EC6AFD5B5B4F05255DE6E9515B2C14C498D8E7C8E2437249C7DA
+            55DC785EFED25DBFFF00F1DC3FB74EA540FF00FA54A5E30B60B8D0F54F05DAA2
+            8E68ADB71B252B292A9EDC473BA2EE12069F7ED2E00FDAB93F06FDC3A5D33D41
+            5FB4CCF4E5D36A4B498E1A93206B62740EF37041E5DDDE8005735EE793F8D170
+            1B83ABADDA03426A2D4D7874ACB559EDF3D755BA18FCC788A3639CE2D6FB9C03
+            C2F32754F13544F237F05CF2E1F61255F8F86A43253F455B6CC9637C4FF26B1D
+            DAF6969C1AD9C83CFB11C8526961F13668DCC7B43D8E1DA5AF19041F51850AFA
+            8AF0ABDADDDD8EA6E5A3E16EDDEA3737E036D8FF00E412B835AD687C03860182
+            4F9782E24924A801BDBE17DBD1B414D71B950DBA0D6B61A57002B2CCE2E9DD18
+            8CBDF23A9CFC4C6B7B5C093F57CD474DAFDDAD65B2FA9997DD19A82BB4EDD585
+            AD91D4B296099AD7B5FE5CADF47B0B98DCB1C0838E42F40DD29EFA45D45EC4E9
+            9D72226D3D6564461AF8638CB238EAE33DB33580924B7BBD0E56D9444500FC68
+            3F6B7693FF00B5517F65A9558BD2257535B7A9FDA9ABACA98692961D4B4124B3
+            D43C3238DA276E5CE71E0003DCAF414377B417F1E74D7E79A6FD341BBDA0B9FF
+            009F1A6BF3C537E9AE7ACB7FB5EA4A235968B9D1DDA8FB8B3E914150C9E3EE1E
+            ADEE6123238E3EB5FDE1686EAEBABBD2DD29E827DCAE6E65C752D6B1CDB458E3
+            931254BFF7EFF76C4D3EAEF7F41939C6A2E8E7C4C3486FA59E2B3EBFADB668BD
+            7AD94C622739D15157370E707C4F793E5901A439AF77CB04F7604CFB657535E2
+            822ADB7D4C35F453B43E2A9A5904B148DE796B9BC11F5854B7E2EBAF7496B3EA
+            12D14FA69F4B595B6BB4321B9DC28C46F8EA24738BE31E6B09F30B584379FC1C
+            63D96CFF00042FF29377BFD0ADBFD6542B5B45C66A8FF25EF5FE833FF56E5E60
+            02F419E1E9FB4C76ABF9B64FED33290C8A36F880F4EB1750FD3CDEA8A969D926
+            A6B20376B4CA5A03CBD8D3E645DDD8E776BD99F85B82E7363E78542D60BEDCF4
+            4EA6B7DE6DB33A82F369AB8EAA9E57460BA19E27873496B81196B9A3823DB957
+            8DD187880692EA2B44F93A9EE36DD2BAE2DB1B5B70A4ABA86C1054E70D1340E7
+            9F427D584E5A4FB8E54AEB8D6D359E866ADB8544341450B7BE5AAA99047146D1
+            FBA739D8007D65576788BF888DBB48596E5B5FB675D4B75BE5CA98C177BD405B
+            3D3D1C1234874311E5AF91ED772790D69E32E3F0D50E90D2379D77A96DDA7B4F
+            5B6A2EF79B84CD82968E919DD248F27803EAF993C01924E17A37E9F36AA0D94D
+            97D21A262F21F2DA2DF141513D3D38804F3F68F3252C04FC4E764939249F5256
+            C151AFC487F6956E7FFA2D2FF6C8152AF4A5FB66F69BFED4DB3FB546BD207CD7
+            CA27A64FFB5506788A6FA55EF67537A95DE6B1D65D392BEC96C6472B26618E27
+            90F91B2340EE123FB9E325D8EEC0380A3FD8741EA5D534B2555934EDD6F14CC7
+            98DD3D0514B3B1AFC03DA5CC6900E0838F5E42E44ECEEBE24FFCC8D47F9A2A3F
+            417197CD0BA934AD3C73DEF4F5D2D104AEEC8E5B8514B035EEC67B417B464E39
+            C298DE11BBBD1681EA427D3359352D3D06AEA2FA107CCC7995D51192E8238C83
+            805C4BB3DC08E3D42BAF08A8D7C5ABF6E5DF3F9AADDFD405B5BC19355D8F4B6A
+            EDD27DEEF56EB3C735BE81B13AE1591D389089652434BC8C91F57CD5A0D7EF66
+            DE5AE82AAB6AB5DE9B653D344E9A5736EB038863412486B5E49C0078009F92AE
+            FEBFFC4B6C37CD1757B77B437186F50DEE91D0DDF50B623E5B29DE0B5D042D78
+            04BDC090E711F08271C9EE6D69E80D097CDCDD5D6BD31A72DB3DD6EF7199B041
+            4D4ACEE7924F27E4001C9248007A95E8FF006776E29768F6B74B68CA3FA3BE3B
+            2DBA1A37CD4D4E2064F235803E6EC19C17BBB9E79272E3924F2BB8284BE2A5D3
+            3D4EF46CBD3EADB05BE6AFD55A45C656414D1BA496A28DE7F668DADEE0076F12
+            67B5CE3E5F68F554D5A035ADD76DB5CD9354D9A7752DDECD591D6534A1AD25AF
+            63B2387023DBDC157D3D36F5D3B61D4858E5A8B75DA2D3779A630C75767BDCF1
+            C12091ED04794E2EC4ADEEEE682304F6FE08C8CEFEBADCA92C56F96BAE75705B
+            686203CCAAAC95B1451E4E065EE200C920727DD55978917886E9DD6DA3AAB6B7
+            6C2E22ED47700D379D414CF9226760764D3C5C82EEEC61E4FC25A4B7073915F3
+            B33B5B75DE8DD0D3DA2AC8CEFADBBD5B29C3C821B1B09F89EE21AEED0064E704
+            0F75E90B46696A5D0FA3EC7A6E8249A6A1B3D0C16EA792A1C0C8F8E28DB1B0BB
+            0002E21A09C01F89732A1575CFE2336CE9AAA62D29A360A1D4BAF0BD8FAC8AA4
+            B9D4B6F8B392D93B1C0991C380D0476E727F7A76A74EDD70ED6F509A5A92B68F
+            50D0D82FDE4B1F5F62BA54B619A9642E2DEC6BDDDAD901703DA5BC904121B9C2
+            DF572B8D2D8A826AFB8D5436EA284074955572B628A3E700B9CEC01C90393EAB
+            CEDF58B78D357FEA77722E1A464A29B4ECF767BE924B7C62381C3B407160000C
+            17077B7279F756BDE1231DC1BD20DB5F553D34942EBB56FD0E28A173248C799F
+            1F98E2E21F9772301B81C73EAA66A222809E33DC74DFA4FF00ED545EBFE8B52A
+            9A4FA958C2C81EAAEE7C20463A4318FE31577FF2C2A6C7B150EBC42FA1BACEAA
+            ED362BD694A9B7DBB59D99AF80BEBFB9ADADA5397087BDB9ED2D79716E5B8264
+            3920054BFAFB6A3596D6D78A4D61A5EEBA7267CB2C517DD1A47C2C9DD19C3FCB
+            791DB20048E5A48E41CE08CFE16FDC8D5D69A18A8A87555EE8E8E16F6454F4F7
+            19A38D8DF5C35A1D803EA1F35FD5B65B4DACB78B51C763D19A7ABF515CE47B1A
+            5949117322EE386BA590E1B1B49E3B9E40FAD5E0F87F74910F4BFB4919BBD147
+            16BFBEB5B35F268E7F34330E718A9DBE830C69E719F8CBF0E230A50845C66A8F
+            F25EF5FE833FF56E5E609BC1F6CAF415E1E83FF031DAAFE6D93FB4CAA4322C83
+            CFAE0FCD575F881786ABF74EBA5DC1DA4B74316AB9E41F752C0D7B218ABF2706
+            789CE218C907AB9A480E19230461D535AAF475FB425EE5B3EA3B3D758AEB080E
+            7D1DC29DF04AD07D1DDAE00E0FA83E847217F5D76E4EAEBAD14D455DAAAF7594
+            5337B65A7A8B8CD246F6FC9CD2EC11F6AE536A364F5CEF7DFBEE3685D315DA8A
+            B721B21A68F10C190E2DF365761918218EC17B80246072AE03A19F0E1B674DB7
+            3A3D77AA2E22FBAF4D186C50C2D2CA6B539ED2D9431D9CCAE2D776F7100005C0
+            039054DAC01E8B0A35F890FED2ADCFFF0045A5FED902A57E9531FAE6B69F047F
+            9536CE4FFA546BD1EFB9E16116AEEA877723D8DD83D6DACDD530D355DBEDF236
+            85D530BA58DD56F0594EC735BCE1D216B4FA0E792072BCE280FAC9C86B0BE595
+            FF000B18DC92E278000FAD7A1FE8A76A4ECB74CBA134DBFBD95C681B5D5BE652
+            FD1A613CE4CCE648DF5EE8FBFCBCBB9C463D3D06EFF3A4FDFBBF2A87FE29FB45
+            36E974B175B9D2C1515773D273B6F30B2399AC63626E5B50F7F77E106C45EE00
+            1CE4719F4547FA66FF0051A5F515B2F3492491D4D054C7531986431BB2D70380
+            E1C8CE3191F35E97B6F755BB5DE81D33A99F4C289D7AB6535C4D30797884CB13
+            64EC0EC0CE3BB19C7385CF8FA951AF8B4FEDC9BE7F355BBFA80A1BA616F5DA5E
+            8A379F77F50535B6D5A12ED6E86564733EE77AA5928A96385CE6B7CDEF91A3BC
+            00E0EC33B9C4648055BFF447D0ED83A51D2C6AEADD4F7BD7F5F1F6DC2F0C69EC
+            85BFF514FDC010C1EEE20177B8038527B8E71E8898CFAFA1E3D70AAA7AC2F099
+            B853D65C7576CB66E11555579B2E9195CC8DD4CC70CB8C12BDD87B43B27B1D82
+            06002E2AB6AF960BCE8BBECB6DBC5BABEC578A4734BE96BA17D3D442480E692D
+            700E6920823ED057F6DDB71355DF6825A2B96A7BCDC28E5C7994F57709658DF8
+            39196B9C41C100AEE9B21D2F6E3EFF00DFED36FD27A6ABA6A1B84E61FBB93D34
+            8CB741DBCBDD24FDA5A3B4725A0971F4009201BA1E89BA24D3FD28690F36734F
+            79D7B708C0B9DE5ADCB59EFE453E464463DCF05DEA71E824CA2ADFF108F0DAAF
+            DCCBF556E4ED4518A9D4B5D379979B0BE66C62ADEE3CD444F790D0EF7730900F
+            2473F09AAED57A1B53EDDDCA1A5D4B60BAE9BAE919E74115D2924A591CD0E23B
+            DA1E0123208C8F70BEEE5B8FAB2F5453515C3545E6BE8E600494F55719A48DE0
+            1CFC4D73B07900FE25DF3617A51DCCEA36E71D3E8CD3551516EF30326BC548F2
+            68601DEC6BCBA5770E2DEF0E2C6773F1E8D2AFE76476734F6C36DA59B44E98A5
+            752DB6DF1E4F99217BE595DCC9239DC64B9D93E83EC0BBCA222FC2AEDF4B5EC0
+            CAAA582A980E43278DAF00FCF041F995FC9FA97B2FF035BBFA1C7FA29FA97B2F
+            F035BBFA1C7FA29FA97B2FF035BBFA1C7FA2BFB2928A9A822F2A969E1A58B39E
+            C8230C6E7E78017EC9F3FAD7F3D6DB68EE259F4CA3A7ABECFC0FA444D93B7ECC
+            8385A82A7A2CD86ABA896A26DA5D2D2CD2BCC8F7BA8065CE2724FE52B62682DB
+            6D29B5F656D9F4869EB769CB634B9C29ADD008DB971EE77A73C9E57634442010
+            410083C107DD71A34BD947FE66B77F438FF457F753D3434913628228E089BC36
+            389A1AD1F601C05FA2222E1B53689D3FACADB5D6FBF59282EF475D0BA9EA62AC
+            A76C9E6C6460B1C48CE31F5AD614FD15EC35254453C3B4BA5A39A2707B1EDA01
+            96B81C83F956E0A3B651DBBCCFA1D1D3D27998EFFA3C2D8FBB1E99C019F53F95
+            7F4222FCEA29A1AB85D0D4431CF13BF0A39581CD3F683C15FC7169DB44123248
+            AD3411C8C3DCD7B29630E69F98207057218C222FCAA6920AD84C3530455109F5
+            8E6607B4FE23C2FE26E98B2B5C1CDB3DB811C822923FD15C922F99618E789D1C
+            AC6CB1BC61CC7B439AE1F220FAAE3C697B28FF00CCD6EFE871FE8AE4238D90C6
+            D646D6B18D0035AD18000F4007B2FA5FC55563B6D74C66A9B6D1D4CC400649A9
+            D8F7103D39232BF2FD4BD97F81ADDFD0E3FD14FD4BD97F81ADDFD0E3FD15C937
+            E1686B7868E001E813D111167D175FD59B7DA635DDA6BAD9A8F4FDBAF5415CC1
+            1D543594CD7899A082038E327D07BFB2E91A5BA4ED99D137EA5BDD876CB4D5AE
+            ED4A5C60ABA7A1687C64B4B4E339F5048FC6B68D251D3D04020A5822A6841C88
+            E0606373F3C0E17EA888B85D5BA234F6BCB455DAF5259286F96FAB88C13C15D0
+            3646C91939ED3919C656B4A1E8C7626D95B4F5949B4FA5A0AAA791B3452B281B
+            963DA72D70FAC100ADC149474F4117954B4F152C592EF2E08C31B9F7381C657E
+            A888888888888888888888888888888888888888888888888888888888888888
+            8888888888888888888888888888888888888888888888888888888888888888
+            8888888888888888888888888888888888888888888888888888888888888888
+            8888888888888888888888888888888888888888888888888888888888888888
+            8888888888888888888888888888888888888888888888888888888888888888
+            8888888888888888888888888888888888888888888888888888888888888BFF
+            D9}
+          HightQuality = False
+          Transparent = False
+          TransparentColor = clWhite
+        end
+        object mmTitFaturado: TfrxMemoView
+          AllowVectorExport = True
+          Left = 642.520173230000000000
+          Top = 2.760226020000000000
+          Width = 113.385826770000000000
+          Height = 56.291280000000000000
+          Visible = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -15
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Fill.BackColor = 9079551
+          HAlign = haCenter
+          ParentFont = False
+          VAlign = vaCenter
         end
       end
       object Header1: TfrxHeader
@@ -11894,65 +12652,1295 @@ object DMPedidoVenda: TDMPedidoVenda
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Height = 22.677180000000000000
-        Top = 374.173470000000000000
+        Height = 139.842610000000000000
+        Top = 147.401670000000000000
         Width = 755.906000000000000000
-        object Memo54: TfrxMemoView
+        OnBeforePrint = 'Header1OnBeforePrint'
+        object Memo39: TfrxMemoView
           AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 3.779530000000020000
-          Width = 90.708720000000000000
-          Height = 15.118110240000000000
-          DataSetName = 'frxDBDatasetIMPRIMIR_OS_RCBTO'
+          Top = 82.208101430000000000
+          Width = 755.906000000000000000
+          Height = 3.779520240000000000
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          HAlign = haCenter
-          Memo.UTF8W = (
-            'Documento')
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = [ftTop]
           ParentFont = False
-          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo40: TfrxMemoView
+          AllowVectorExport = True
+          Top = 123.960739760000000000
+          Width = 755.906000000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = [ftTop]
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo41: TfrxMemoView
+          AllowVectorExport = True
+          Top = 5.017625240000000000
+          Width = 79.370078740000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'CLIENTE:')
+          ParentFont = False
+        end
+        object Memo46: TfrxMemoView
+          AllowVectorExport = True
+          Top = 19.874768100000000000
+          Width = 79.370078740000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'ENDERECO:')
+          ParentFont = False
+        end
+        object Memo47: TfrxMemoView
+          AllowVectorExport = True
+          Top = 34.970006190000000000
+          Width = 79.370078740000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'CIDADE:')
+          ParentFont = False
+        end
+        object Memo54: TfrxMemoView
+          AllowVectorExport = True
+          Top = 49.922387150000000000
+          Width = 79.370078740000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'CNPJ/CPF:')
+          ParentFont = False
         end
         object Memo55: TfrxMemoView
           AllowVectorExport = True
-          Left = 94.488250000000000000
-          Top = 3.779530000000020000
-          Width = 90.708720000000000000
+          Top = 83.255720480000000000
+          Width = 79.370130000000000000
           Height = 15.118110240000000000
-          DataSetName = 'frxDBDatasetIMPRIMIR_OS_RCBTO'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
-          Font.Style = [fsBold]
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
           Frame.Typ = []
-          HAlign = haCenter
+          HAlign = haRight
           Memo.UTF8W = (
-            'Vencimento')
+            'VENDEDOR:')
           ParentFont = False
-          WordWrap = False
         end
         object Memo56: TfrxMemoView
           AllowVectorExport = True
-          Left = 186.976500000000000000
-          Top = 3.779530000000020000
-          Width = 90.708720000000000000
+          Top = 99.208101430000000000
+          Width = 79.370130000000000000
           Height = 15.118110240000000000
-          DataSetName = 'frxDBDatasetIMPRIMIR_OS_RCBTO'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Arial'
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'FORMA PGTO:')
+          ParentFont = False
+        end
+        object Memo57: TfrxMemoView
+          AllowVectorExport = True
+          Left = 10.000000000000000000
+          Top = 123.960739760000000000
+          Width = 71.811070000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -15
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'CODIGO')
+          ParentFont = False
+        end
+        object Memo58: TfrxMemoView
+          AllowVectorExport = True
+          Left = 82.047619050000000000
+          Top = 123.960739760000000000
+          Width = 381.072666190000000000
+          Height = 15.118110240000000000
+          DataField = 'PEVI_UN_VENDA'
+          DataSet = frxPedido.PedidoItem
+          DataSetName = 'PedidoItem'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          Memo.UTF8W = (
+            '[PedidoItem."PEVI_UN_VENDA"]')
+          ParentFont = False
+        end
+        object Memo59: TfrxMemoView
+          AllowVectorExport = True
+          Left = 463.370078740000000000
+          Top = 123.960739760000000000
+          Width = 22.677180000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -15
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'UN')
+          ParentFont = False
+        end
+        object Memo60: TfrxMemoView
+          AllowVectorExport = True
+          Left = 489.448818900000000000
+          Top = 123.960739760000000000
+          Width = 86.929190000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -15
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          HAlign = haRight
+          Memo.UTF8W = (
+            'QUANTIDADE')
+          ParentFont = False
+        end
+        object Memo61: TfrxMemoView
+          AllowVectorExport = True
+          Left = 578.761904760000000000
+          Top = 123.960739760000000000
+          Width = 86.929190000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -15
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          HAlign = haRight
+          Memo.UTF8W = (
+            'UNITARIO')
+          ParentFont = False
+        end
+        object Memo62: TfrxMemoView
+          AllowVectorExport = True
+          Left = 668.976810000000000000
+          Top = 123.960739760000000000
+          Width = 77.480310080000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -15
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          HAlign = haRight
+          Memo.UTF8W = (
+            'TOTAL')
+          ParentFont = False
+        end
+        object Memo63: TfrxMemoView
+          AllowVectorExport = True
+          Left = 78.857142860000000000
+          Top = 4.779530000000000000
+          Width = 455.800505410000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."PEV_CLIENTE"] - [PedidoCapa."CLI_RSOCIAL_NOME"]')
+          ParentFont = False
+          Formats = <
+            item
+            end
+            item
+            end>
+        end
+        object TitEndereco: TfrxMemoView
+          AllowVectorExport = True
+          Left = 78.857142860000000000
+          Top = 19.874768100000000000
+          Width = 455.800505410000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."CLI_ENDERECO"], N'#186' [PedidoCapa."CLI_NUMERO"]')
+          ParentFont = False
+        end
+        object TitCidade: TfrxMemoView
+          AllowVectorExport = True
+          Left = 78.857142860000000000
+          Top = 34.970006190000000000
+          Width = 455.800505410000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."CLI_CIDADE"]/[PedidoCapa."CLI_UF"]')
+          ParentFont = False
+          Formats = <
+            item
+            end
+            item
+            end>
+        end
+        object TitCNPJ: TfrxMemoView
+          AllowVectorExport = True
+          Left = 78.857142860000000000
+          Top = 49.922387150000000000
+          Width = 214.608173980000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."CLI_CNPJ_CPF"]')
+          ParentFont = False
+        end
+        object Memo69: TfrxMemoView
+          AllowVectorExport = True
+          Left = 78.857142860000000000
+          Top = 83.255720480000000000
+          Width = 455.800505410000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."PEV_VENDEDOR"] - [PedidoCapa."VDR_RSOCIAL_NOME"]')
+          ParentFont = False
+          Formats = <
+            item
+            end
+            item
+            end>
+        end
+        object Memo72: TfrxMemoView
+          AllowVectorExport = True
+          Left = 78.857142860000000000
+          Top = 99.208101430000000000
+          Width = 456.188834800000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            
+              '[PedidoCapa."PEV_FORMA_PAGAMENTO"] - [PedidoCapa."FPG_DESCRICAO"' +
+              ']')
+          ParentFont = False
+          Formats = <
+            item
+            end
+            item
+            end>
+        end
+        object Memo73: TfrxMemoView
+          AllowVectorExport = True
+          Left = 534.571428570000000000
+          Top = 19.874768100000000000
+          Width = 68.031540000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'BAIRRO:')
+          ParentFont = False
+        end
+        object Memo74: TfrxMemoView
+          AllowVectorExport = True
+          Left = 534.523809520000000000
+          Top = 34.970006190000000000
+          Width = 68.031540000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'CEP:')
+          ParentFont = False
+        end
+        object Memo75: TfrxMemoView
+          AllowVectorExport = True
+          Left = 534.571428570000000000
+          Top = 49.922387150000000000
+          Width = 68.031540000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'I.E./C.I.:')
+          ParentFont = False
+        end
+        object Memo76: TfrxMemoView
+          AllowVectorExport = True
+          Left = 78.857142860000000000
+          Top = 65.252010000000000000
+          Width = 457.323130000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."CLI_TELEFONE"]')
+          ParentFont = False
+        end
+        object TitBairro: TfrxMemoView
+          AllowVectorExport = True
+          Left = 603.047619050000000000
+          Top = 19.874768100000000000
+          Width = 151.181200000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."CLI_BAIRRO"]')
+          ParentFont = False
+        end
+        object TitCep: TfrxMemoView
+          AllowVectorExport = True
+          Left = 603.047619050000000000
+          Top = 34.970006190000000000
+          Width = 151.181200000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."CLI_CEP"]')
+          ParentFont = False
+        end
+        object TitInsc: TfrxMemoView
+          AllowVectorExport = True
+          Left = 603.047619050000000000
+          Top = 49.922387150000000000
+          Width = 151.181200000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."CLI_IE_RG"]')
+          ParentFont = False
+        end
+        object Memo81: TfrxMemoView
+          AllowVectorExport = True
+          Top = 65.252010000000000000
+          Width = 79.370078740000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'TELEFONE:')
+          ParentFont = False
+        end
+        object Memo77: TfrxMemoView
+          AllowVectorExport = True
+          Left = 534.571428570000000000
+          Top = 83.255720480000000000
+          Width = 113.385900000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'PEDIDO CLIENTE:')
+          ParentFont = False
+        end
+        object Memo78: TfrxMemoView
+          AllowVectorExport = True
+          Left = 649.047619050000000000
+          Top = 83.370130000000000000
+          Width = 105.826840000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."PEV_COD_PED_CLIENTE"]')
+          ParentFont = False
+        end
+        object Memo79: TfrxMemoView
+          AllowVectorExport = True
+          Left = 534.571428570000000000
+          Top = 99.208101430000000000
+          Width = 113.385900000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'PEDIDO VENDEDOR:')
+          ParentFont = False
+        end
+        object Memo80: TfrxMemoView
+          AllowVectorExport = True
+          Left = 649.047619050000000000
+          Top = 99.208101430000000000
+          Width = 105.826840000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."PEV_COD_PED_VENDEDOR"]')
+          ParentFont = False
+        end
+      end
+      object Itens: TfrxMasterData
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 22.299212598425200000
+        Top = 309.921460000000000000
+        Width = 755.906000000000000000
+        DataSet = frxPedido.PedidoItem
+        DataSetName = 'PedidoItem'
+        PrintIfDetailEmpty = True
+        RowCount = 0
+        object Memo48: TfrxMemoView
+          AllowVectorExport = True
+          Top = 4.000000000000000000
+          Width = 79.370130000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoItem."PEVI_PRODUTO"]')
+          ParentFont = False
+        end
+        object Memo49: TfrxMemoView
+          AllowVectorExport = True
+          Left = 82.047619050000000000
+          Top = 4.000000000000000000
+          Width = 381.072666190000000000
+          Height = 15.118110240000000000
+          DataField = 'PEVI_DESCRICAO'
+          DataSet = frxPedido.PedidoItem
+          DataSetName = 'PedidoItem'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoItem."PEVI_DESCRICAO"]')
+          ParentFont = False
+        end
+        object Memo50: TfrxMemoView
+          AllowVectorExport = True
+          Left = 463.370078740000000000
+          Top = 4.000000000000000000
+          Width = 22.677180000000000000
+          Height = 15.118110240000000000
+          DataField = 'PEVI_UN_VENDA'
+          DataSet = frxPedido.PedidoItem
+          DataSetName = 'PedidoItem'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[PedidoItem."PEVI_UN_VENDA"]')
+          ParentFont = False
+        end
+        object Memo51: TfrxMemoView
+          AllowVectorExport = True
+          Left = 489.448818900000000000
+          Top = 4.000000000000000000
+          Width = 86.929190000000000000
+          Height = 15.118110240000000000
+          DataField = 'PEVI_QUANTIDADE'
+          DataSet = frxPedido.PedidoItem
+          DataSetName = 'PedidoItem'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[PedidoItem."PEVI_QUANTIDADE"]')
+          ParentFont = False
+        end
+        object Memo52: TfrxMemoView
+          AllowVectorExport = True
+          Left = 578.761904760000000000
+          Top = 4.000000000000000000
+          Width = 86.929190000000000000
+          Height = 15.118110240000000000
+          DataField = 'PEVI_VALOR_UNITARIO'
+          DataSet = frxPedido.PedidoItem
+          DataSetName = 'PedidoItem'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[PedidoItem."PEVI_VALOR_UNITARIO"]')
+          ParentFont = False
+        end
+        object Memo53: TfrxMemoView
+          AllowVectorExport = True
+          Left = 668.976810000000000000
+          Top = 4.000000000000000000
+          Width = 85.039370080000000000
+          Height = 15.118110240000000000
+          DataField = 'PEVI_VALOR_TOTAL'
+          DataSet = frxPedido.PedidoItem
+          DataSetName = 'PedidoItem'
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[PedidoItem."PEVI_VALOR_TOTAL"]')
+          ParentFont = False
+        end
+      end
+      object Totais: TfrxFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 18.185219520000000000
+        Top = 355.275820000000000000
+        Width = 755.906000000000000000
+        object Memo67: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 18.185219520000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          ParentFont = False
+        end
+        object Memo70: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.049783330000000000
+          Top = 2.000000000000000000
+          Width = 30.236215590000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'VOL:')
+          ParentFont = False
+        end
+        object Memo71: TfrxMemoView
+          AllowVectorExport = True
+          Left = 31.621211900000000000
+          Top = 2.000000000000000000
+          Width = 75.590551180000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[COUNT(Itens)]')
+          ParentFont = False
+        end
+        object Memo84: TfrxMemoView
+          AllowVectorExport = True
+          Left = 625.181487080000000000
+          Top = 2.000000000000000000
+          Width = 43.086577560000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -18
+          Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            'Valor (R$)')
+            'TOTAL:')
           ParentFont = False
-          WordWrap = False
+        end
+        object Memo85: TfrxMemoView
+          AllowVectorExport = True
+          Left = 668.220904490000000000
+          Top = 2.000000000000000000
+          Width = 85.795275590000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -20
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[PedidoCapa."PEV_VALOR_TOTAL"]')
+          ParentFont = False
+        end
+        object Memo1: TfrxMemoView
+          AllowVectorExport = True
+          Left = 453.543600000000000000
+          Top = 2.000000000000000000
+          Width = 77.102347560000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'DESCONTO:')
+          ParentFont = False
+        end
+        object Memo10: TfrxMemoView
+          AllowVectorExport = True
+          Left = 530.598787410000000000
+          Top = 2.000000000000000000
+          Width = 85.795275590000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."PEV_VALOR_DESCONTO"]')
+          ParentFont = False
+        end
+        object Memo11: TfrxMemoView
+          AllowVectorExport = True
+          Left = 283.803340000000000000
+          Top = 2.000000000000000000
+          Width = 77.102347560000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'ACRESCIMO:')
+          ParentFont = False
+        end
+        object Memo26: TfrxMemoView
+          AllowVectorExport = True
+          Left = 360.858527410000000000
+          Top = 2.000000000000000000
+          Width = 85.795275590000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."PEV_VALOR_ACRESCIMO"]')
+          ParentFont = False
+        end
+        object Memo27: TfrxMemoView
+          AllowVectorExport = True
+          Left = 124.724490000000000000
+          Top = 2.000000000000000000
+          Width = 65.763757560000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'SUBTOTAL:')
+          ParentFont = False
+        end
+        object Memo29: TfrxMemoView
+          AllowVectorExport = True
+          Left = 190.441087410000000000
+          Top = 2.000000000000000000
+          Width = 85.795275590000000000
+          Height = 15.118110240000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoCapa."PEV_SUB_TOTAL"]')
+          ParentFont = False
+        end
+      end
+      object ReportObservacao: TfrxReportSummary
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 69.175796870000000000
+        Top = 608.504330000000000000
+        Visible = False
+        Width = 755.906000000000000000
+        Stretched = True
+        object Memo88: TfrxMemoView
+          AllowVectorExport = True
+          Top = 1.889763780000000000
+          Width = 79.370130000000000000
+          Height = 15.118110240000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -15
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = 13882323
+          Frame.Typ = [ftRight, ftBottom]
+          Memo.UTF8W = (
+            'OBSERVA'#199#195'O:')
+          ParentFont = False
+        end
+        object Memo66: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 69.175796870000000000
+          AutoWidth = True
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = [ftTop]
+          Memo.UTF8W = (
+            '.'
+            '[PedidoCapa."PEV_OBSERVACAO"]')
+          ParentFont = False
+          WordBreak = True
+        end
+      end
+      object ColumnFooter: TfrxColumnFooter
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 83.869511430000000000
+        Top = 502.677490000000000000
+        Width = 755.906000000000000000
+        object Memo42: TfrxMemoView
+          Align = baClient
+          AllowVectorExport = True
+          Width = 755.906000000000000000
+          Height = 83.869511430000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftTop]
+          HAlign = haRight
+          ParentFont = False
+        end
+        object Memo43: TfrxMemoView
+          AllowVectorExport = True
+          Top = 17.571734760000000000
+          Width = 452.583488100000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            
+              'ASS. DO CLIENTE: _______________________________________________' +
+              '____________')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo64: TfrxMemoView
+          AllowVectorExport = True
+          Top = 50.286020470000000000
+          Width = 377.952755910000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'SEPAROU: _____________________________________________________')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo65: TfrxMemoView
+          AllowVectorExport = True
+          Left = 378.095238100000000000
+          Top = 50.286020470000000000
+          Width = 377.952755910000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'LIBEROU: ______________________________________________________')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo68: TfrxMemoView
+          AllowVectorExport = True
+          Left = 484.136054280000000000
+          Top = 17.571734760000000000
+          Width = 268.346630000000000000
+          Height = 18.897650000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'DATA DO PEDIDO: _______/_______/___________')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+      end
+      object ParcelasHeader: TfrxHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 14.000000000000000000
+        Top = 396.850650000000000000
+        Width = 755.906000000000000000
+        object ParcTitulo: TfrxMemoView
+          AllowVectorExport = True
+          Left = 5.000000000000000000
+          Width = 200.000000000000000000
+          Height = 6.000000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -18
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'CONDI'#199#195'O DE PAGAMENTO')
+          ParentFont = False
+        end
+        object ParcH0: TfrxMemoView
+          AllowVectorExport = True
+          Left = 5.000000000000000000
+          Top = 7.000000000000000000
+          Width = 14.000000000000000000
+          Height = 6.000000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          Memo.UTF8W = (
+            'PARC')
+          ParentFont = False
+        end
+        object ParcH1: TfrxMemoView
+          AllowVectorExport = True
+          Left = 19.000000000000000000
+          Top = 7.000000000000000000
+          Width = 40.000000000000000000
+          Height = 6.000000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          Memo.UTF8W = (
+            'DOCUMENTO')
+          ParentFont = False
+        end
+        object ParcH2: TfrxMemoView
+          AllowVectorExport = True
+          Left = 59.000000000000000000
+          Top = 7.000000000000000000
+          Width = 28.000000000000000000
+          Height = 6.000000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          Memo.UTF8W = (
+            'VENCIMENTO')
+          ParentFont = False
+        end
+        object ParcH3: TfrxMemoView
+          AllowVectorExport = True
+          Left = 87.000000000000000000
+          Top = 7.000000000000000000
+          Width = 26.000000000000000000
+          Height = 6.000000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          HAlign = haRight
+          Memo.UTF8W = (
+            'VALOR')
+          ParentFont = False
+        end
+        object ParcH4: TfrxMemoView
+          AllowVectorExport = True
+          Left = 113.000000000000000000
+          Top = 7.000000000000000000
+          Width = 26.000000000000000000
+          Height = 6.000000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          HAlign = haRight
+          Memo.UTF8W = (
+            'ABERTO')
+          ParentFont = False
+        end
+        object ParcH5: TfrxMemoView
+          AllowVectorExport = True
+          Left = 139.000000000000000000
+          Top = 7.000000000000000000
+          Width = 66.000000000000000000
+          Height = 6.000000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Segoe UI'
+          Font.Style = [fsBold]
+          Frame.Color = clGray
+          Frame.Typ = [ftRight, ftBottom]
+          Fill.BackColor = 15790320
+          Memo.UTF8W = (
+            'STATUS')
+          ParentFont = False
+        end
+      end
+      object Parcelas: TfrxMasterData
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 7.000000000000000000
+        Top = 434.645950000000000000
+        Width = 755.906000000000000000
+        DataSet = frxPedido.PedidoFinanceiro
+        DataSetName = 'PedidoFinanceiro'
+        RowCount = 0
+        object ParcN: TfrxMemoView
+          AllowVectorExport = True
+          Left = 5.000000000000000000
+          Top = 0.800000000000000000
+          Width = 14.000000000000000000
+          Height = 5.600000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[Line]')
+          ParentFont = False
+        end
+        object ParcDoc: TfrxMemoView
+          AllowVectorExport = True
+          Left = 19.000000000000000000
+          Top = 0.800000000000000000
+          Width = 40.000000000000000000
+          Height = 5.600000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoFinanceiro."REC_DOCUMENTO"]')
+          ParentFont = False
+        end
+        object ParcVenc: TfrxMemoView
+          AllowVectorExport = True
+          Left = 59.000000000000000000
+          Top = 0.800000000000000000
+          Width = 28.000000000000000000
+          Height = 5.600000000000000000
+          DisplayFormat.FormatStr = 'dd/mm/yyyy'
+          DisplayFormat.Kind = fkDateTime
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[PedidoFinanceiro."REC_DT_VENCIMENTO"]')
+          ParentFont = False
+        end
+        object ParcValor: TfrxMemoView
+          AllowVectorExport = True
+          Left = 87.000000000000000000
+          Top = 0.800000000000000000
+          Width = 26.000000000000000000
+          Height = 5.600000000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[PedidoFinanceiro."REC_VALOR"]')
+          ParentFont = False
+        end
+        object ParcAberto: TfrxMemoView
+          AllowVectorExport = True
+          Left = 113.000000000000000000
+          Top = 0.800000000000000000
+          Width = 26.000000000000000000
+          Height = 5.600000000000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[PedidoFinanceiro."VALOR_ABERTO"]')
+          ParentFont = False
+        end
+        object ParcStatus: TfrxMemoView
+          AllowVectorExport = True
+          Left = 139.000000000000000000
+          Top = 0.800000000000000000
+          Width = 66.000000000000000000
+          Height = 5.600000000000000000
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clBlack
+          Font.Height = -12
+          Font.Name = 'Segoe UI'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[PedidoFinanceiro."REC_STATUS"]')
+          ParentFont = False
         end
       end
     end

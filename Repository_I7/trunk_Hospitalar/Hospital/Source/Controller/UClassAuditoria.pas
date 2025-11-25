@@ -57,7 +57,7 @@ Type
 
 implementation
 
-uses UDMAuditoria, UDMBase;
+uses UDMAuditoria, UDMBase, UClassSequencial;
 
 
 procedure AbrirQueryLista;
@@ -171,7 +171,8 @@ begin
         // Se encontrar o field de mesmo nome na Query Atual e na Query Antes das alterações e valor dos fields forem diferente
         // e field for visível Grava auditoria
         if (QryAtual.Fields[i].FieldName = QryAnterior.Fields[j].FieldName)
-          and (QryAtual.Fields[i].AsString <> QryAnterior.Fields[j].AsString) and QryAtual.Fields[i].Visible then
+          and (QryAtual.Fields[i].AsString <> QryAnterior.Fields[j].AsString) and QryAtual.Fields[i].Visible
+        then
         begin
           if (QryAtual.Fields[i].DataType in [ftFloat, ftCurrency, ftBCD]) then
           begin
@@ -186,9 +187,13 @@ begin
           vObjAuditoria := TAuditoria.Create;
           vObjAuditoria.AudTabela      := pTabela;
           vObjAuditoria.AudIdRegistro  := pIdRegistro;
+
           // Se sequencia ainda não obtido buscar proximo sequencial
           if (vSequencia = 0) then
-            vSequencia := SequencialAuditoria(pTabela, pIdRegistro, pTransacao);
+          begin
+            vSequencia := TGlobal.GetInstance.proximoID('TB_AUDITORIA', True); //SequencialAuditoria(pTabela, pIdRegistro, pTransacao);
+          end;
+
           vObjAuditoria.AudSeq          := vSequencia;
           vObjAuditoria.AudDescRegistro := pDescRegistro;
           vObjAuditoria.AudTabelaDesc  := pTabelaDesc;
@@ -203,10 +208,18 @@ begin
           vObjAuditoria.AudUsuarioCan   := pUsuarioCan;
           if not(pAudPai) then
           begin
-            IncluirRegistroAuditoria(vObjAuditoria, pTransacao);
+            try
+              IncluirRegistroAuditoria(vObjAuditoria, pTransacao);
+            except
+
+            end;
             pAudPai := True;
           end;
-          IncluirRegistroAuditoriaItem(vObjAuditoria, pTransacao);
+          try
+            IncluirRegistroAuditoriaItem(vObjAuditoria, pTransacao);
+          except
+
+          end;
         end;
       end;
     end;
@@ -220,7 +233,7 @@ begin
     try
       vObjAuditoria.AudTabela      := pTabela;
       vObjAuditoria.AudIdRegistro  := pIdRegistro;
-      vObjAuditoria.AudSeq         := SequencialAuditoria(pTabela, pIdRegistro, pTransacao);
+      vObjAuditoria.AudSeq         := TGlobal.GetInstance.proximoID('TB_AUDITORIA', True); //SequencialAuditoria(pTabela, pIdRegistro, pTransacao);
       vObjAuditoria.AudDescRegistro := pDescRegistro;
       vObjAuditoria.AudTabelaDesc  := pTabelaDesc;
       vObjAuditoria.AudCampo       := EmptyStr;
@@ -232,7 +245,13 @@ begin
       vObjAuditoria.AudDtLancamento := pDataAcao;
       vObjAuditoria.AudUsuario      := pUsuario;
       vObjAuditoria.AudUsuarioCan   := pUsuarioCan;
-      IncluirRegistroAuditoria(vObjAuditoria, pTransacao);
+
+      try
+        IncluirRegistroAuditoria(vObjAuditoria, pTransacao);
+      except
+
+      end;
+
     finally
       FreeAndNil(vObjAuditoria);
     end;

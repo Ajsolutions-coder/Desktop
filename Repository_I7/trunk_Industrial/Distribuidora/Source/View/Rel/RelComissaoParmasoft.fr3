@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="44950,6476444676" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbCOMISSAO_PARMASOFT" DataSetName="frxDBDatasetComissaoParmasoft"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vTipo"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelComissaoParmasoft" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" PrintIfEmpty="False" HGuides.Text="" VGuides.Text="">
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="20,78740157" Left="0" Top="366,61441" Width="755,906">
+      <TfrxMemoView Name="Memo28" Align="baClient" Left="0" Top="0" Width="755,906" Height="20,78740157" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="4" HAlign="haRight" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo4" Left="0" Top="1,88976377999995" Width="446,17934476" Height="17,007874015748" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[Date] [Time]"/>
+      <TfrxMemoView Name="Memo5" Align="baRight" Left="680,3154" Top="1,88976377999995" Width="75,5906" Height="17,007874015748" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Página [Page#]"/>
+    </TfrxPageFooter>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="60,47243118" Left="0" Top="18,89765" Width="755,906" OnBeforePrint="PageHeader1OnBeforePrint">
+      <TfrxMemoView Name="Memo8" Left="0" Top="1,88976378" Width="374,17347" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="Comissão por Recebimento Parmasoft"/>
+      <TfrxMemoView Name="vDescFiltro" Left="0" Top="28,72440945" Width="374,17347" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vDescFiltros]"/>
+      <TfrxMemoView Name="vNomeEmpresa" Left="393,51206" Top="1,88976378" Width="359,05535" Height="52,91342" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[vNomeEmpresa]"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="Sintetico" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67716535" Left="0" Top="238,11039" Width="755,906" ColumnWidth="0" ColumnGap="0" DataSet="frxdbCOMISSAO_PARMASOFT" DataSetName="frxDBDatasetComissaoParmasoft" PrintIfDetailEmpty="True" RowCount="0">
+      <TfrxMemoView Name="mmoLinhaRec" Align="baClient" Left="0" Top="0" Width="755,906" Height="22,67716535" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo21" Left="206,76371362" Top="2,88977843" Width="396,85041811" Height="17,00787402" DataField="CLI_RSOCIAL_NOME" DataSet="frxdbCOMISSAO_PARMASOFT" DataSetName="frxDBDatasetComissaoParmasoft" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetComissaoParmasoft.&#34;CLI_RSOCIAL_NOME&#34;]"/>
+      <TfrxMemoView Name="Memo22" Left="681,86656402" Top="2,88977843" Width="73,7007874" Height="17,00787402" DataField="VALOR_COMISSAO" DataSet="frxdbCOMISSAO_PARMASOFT" DataSetName="frxDBDatasetComissaoParmasoft" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetComissaoParmasoft.&#34;VALOR_COMISSAO&#34;]"/>
+      <TfrxMemoView Name="Memo29" Left="606,76190476" Top="2,88977843" Width="73,7007874" Height="17,00787402" DataField="RIT_VALOR" DataSet="frxdbCOMISSAO_PARMASOFT" DataSetName="frxDBDatasetComissaoParmasoft" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetComissaoParmasoft.&#34;RIT_VALOR&#34;]"/>
+      <TfrxMemoView Name="Memo31" Left="0,76190476" Top="2,88977598" Width="79,37013" Height="17,00787402" DataField="REC_ID" DataSet="frxdbCOMISSAO_PARMASOFT" DataSetName="frxDBDatasetComissaoParmasoft" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetComissaoParmasoft.&#34;REC_ID&#34;]"/>
+      <TfrxMemoView Name="Memo2" Left="144,19697" Top="3,09956666999997" Width="60,47248" Height="17,00787402" DataField="CLI_ID" DataSet="frxdbCOMISSAO_PARMASOFT" DataSetName="frxDBDatasetComissaoParmasoft" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetComissaoParmasoft.&#34;CLI_ID&#34;]"/>
+      <TfrxMemoView Name="Memo53" Left="81,85714286" Top="2,88977598" Width="60,47248" Height="17,00787402" DataField="RIT_DT_ACAO" DataSet="frxdbCOMISSAO_PARMASOFT" DataSetName="frxDBDatasetComissaoParmasoft" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetComissaoParmasoft.&#34;RIT_DT_ACAO&#34;]"/>
+    </TfrxMasterData>
+    <TfrxGroupHeader Name="Cabeçalho" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="76,7244094488189" Left="0" Top="139,84261" Width="755,906" Condition="frxDBDatasetComissaoParmasoft.&#34;VDR_FANTASIA_APELIDO&#34;" StartNewPage="True">
+      <TfrxMemoView Name="Memo33" Left="0" Top="31,14966" Width="755,906" Height="45,35433315" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="12" Fill.BackColor="12639424" GapY="3" ParentFont="False" Text="Listagem de Recebimentos"/>
+      <TfrxMemoView Name="Memo34" Left="0" Top="55,71658913" Width="755,906" Height="20,78740402" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" Frame.Typ="12" ParentFont="False" VAlign="vaCenter" Text=""/>
+      <TfrxMemoView Name="Memo37" Left="206,76371362" Top="55,71658913" Width="396,85041811" Height="20,78740157" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Cliente"/>
+      <TfrxMemoView Name="Memo38" Left="681,86656402" Top="55,71658913" Width="73,7007874" Height="20,78740157" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Vlr Comissão"/>
+      <TfrxMemoView Name="Memo40" Left="606,76190476" Top="55,71658913" Width="73,7007874" Height="20,78740157" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Vlr Recebido"/>
+      <TfrxMemoView Name="Memo41" Left="0,76190476" Top="55,71658913" Width="79,37013" Height="20,78740402" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Cód. Rec."/>
+      <TfrxMemoView Name="Memo42" Left="81,85714286" Top="55,71658913" Width="60,47248" Height="20,78740402" DataSet="frxdbdtstComissaoRecLista" DataSetName="frxDBDatasetComissaoRecLista" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Dt. Rcbto"/>
+      <TfrxMemoView Name="Memo12" Left="144,19697" Top="55,71658913" Width="60,47248" Height="20,78740402" DataSet="frxdbdtstComissaoRecLista" DataSetName="frxDBDatasetComissaoRecLista" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Código"/>
+      <TfrxMemoView Name="Memo1" Align="baWidth" Left="0" Top="0" Width="755,906" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-27" Font.Name="Arial" Font.Style="1" Frame.Typ="4" Fill.BackColor="-16777192" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[frxDBDatasetComissaoParmasoft.&#34;VDR_FANTASIA_APELIDO&#34;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="Rodape_Recebimentos" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="283,46475" Width="755,906">
+      <TfrxMemoView Name="Memo7" Left="0,76190476" Top="2,77953" Width="75,59056827" Height="17,00787402" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" Text="Qtde: [COUNT(Sintetico)]"/>
+      <TfrxMemoView Name="Memo9" Left="681,86656402" Top="2,77953" Width="73,7007874" Height="17,00787402" DataSet="frxdbdtstComissaoRecLista" DataSetName="frxDBDatasetComissaoRecLista" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[SUM(&#60;frxDBDatasetComissaoParmasoft.&#34;VALOR_COMISSAO&#34;&#62;,Sintetico)]"/>
+      <TfrxMemoView Name="Memo26" Left="606,76190476" Top="2,77953" Width="73,7007874" Height="17,00787402" DataSet="frxdbdtstComissaoRecLista" DataSetName="frxDBDatasetComissaoRecLista" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[SUM(&#60;frxDBDatasetComissaoParmasoft.&#34;RIT_VALOR&#34;&#62;,Sintetico)]"/>
+      <TfrxMemoView Name="Memo32" Left="534,16574" Top="2,77953" Width="73,7007874" Height="17,00787402" DataSet="frxdbdtstComissaoRecLista" DataSetName="frxDBDatasetComissaoRecLista" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Total:"/>
+    </TfrxGroupFooter>
+  </TfrxReportPage>
+</TfrxReport>

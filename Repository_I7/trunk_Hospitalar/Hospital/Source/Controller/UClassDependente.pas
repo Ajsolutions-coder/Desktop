@@ -63,7 +63,7 @@ Type
 
 implementation
 
-uses UClassAuditoria, UClassCliente, UClassDiversos, UDMDiversos;
+uses UClassAuditoria, UClassCliente, UClassDiversos, UDMDiversos, UDMCliente;
 
 procedure AbrirQueryLista;
 begin
@@ -75,8 +75,6 @@ end;
 procedure FecharQueryLista;
 begin
   DMDependente.fdqryLISTA_DEPENDENTE.Close;
-  if (DMDependente.fdtrnsDependente.Active) then
-    DMDependente.fdtrnsDependente.Commit;
 end;
 
 procedure AbrirQueryPesquisa;
@@ -160,11 +158,11 @@ begin
     if (Acao <> 'V') then
     begin
       QryNovo := DMDependente.fdqryTB_Dependente;
-      UClassAuditoria.AuditarQuery('TB_DEPENDENTE', 'DEPENDENTE', vDependenteID, vDependenteNome, Acao, getNow, QryAnterior, QryNovo, DMDependente.fdtrnsDependente, TGlobal.GetInstance.UsuId);
+      UClassAuditoria.AuditarQuery('TB_DEPENDENTE', 'DEPENDENTE', vDependenteID, vDependenteNome, Acao, getNow, QryAnterior, QryNovo, DMCliente.fdtrnsCliente, TGlobal.GetInstance.UsuId);
     end;
     // Comitar
-    if (DMDependente.fdtrnsDependente.Active) then
-      DMDependente.fdtrnsDependente.Commit;
+//    if (DMDependente.fdtrnsDependente.Active) then
+//      DMDependente.fdtrnsDependente.Commit;
   end;
   if (Botao = 'CAN') then
   begin
@@ -176,8 +174,6 @@ begin
 //    end;
     if (DMDependente.fdqryTB_Dependente.State in [dsEdit]) then
       DMDependente.fdqryTB_Dependente.Cancel;
-    if (DMDependente.fdtrnsDependente.Active) then
-      DMDependente.fdtrnsDependente.Rollback;
   end;
   DMDependente.fdqryTB_Dependente.Close;
   DMDiversos.fdqryPESQUISA_PARENTESCO.Close;
@@ -189,7 +185,6 @@ end;
 
 procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
 begin
-  DMDependente.fdtrnsDependente.StartTransaction;
   DMDependente.fdqryTB_Dependente.Close;
   if (Acao = 'I') then
   begin
@@ -222,7 +217,7 @@ begin
     // Copiar Query para Auditar
     QryAnterior := TFDQuery.Create(nil);
     QryAnterior.Connection := DMBase.fdconBase;
-    QryAnterior.Transaction := DMDependente.fdtrnsDependente;
+    QryAnterior.Transaction := DMCliente.fdtrnsCliente;
     QryAnterior.Close;
     QryAnterior.SQL.Clear;
     QryAnterior.SQL.Text := DMDependente.fdqryTB_Dependente.SQL.Text;
@@ -250,7 +245,7 @@ begin
   existe := False;
   try
     Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMDependente.fdtrnsDependente;
+    Query.Transaction := DMCliente.fdtrnsCliente;
     Query.Close;
     Query.SQL.Clear;
     Query.SQL.Add('select * from tb_Dependente ');
@@ -280,7 +275,7 @@ begin
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMDependente.fdtrnsDependente;
+    Query.Transaction := DMCliente.fdtrnsCliente;
     Query.Close;
     Query.SQL.Clear;
     Query.SQL.Add('select                                                    ');

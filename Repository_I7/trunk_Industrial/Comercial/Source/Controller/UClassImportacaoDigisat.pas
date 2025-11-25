@@ -1,0 +1,782 @@
+unit UClassImportacaoDigisat;
+
+interface
+  uses System.SysUtils, Vcl.Dialogs, Vcl.Forms, firedac.comp.client, Data.DB, System.StrUtils, UClassProduto;
+
+  procedure AbrirConexaoDIGISAT(Caminho : string);
+  function RetornaCodMunicipioDigisat(NomeCidade : String) : String;
+  procedure ImportarClienteDigisat(VersaoDigisat, TipoCliente : String);
+  procedure ImportarFornecedorDigisat(VersaoDigisat : String);
+  procedure ImportarProdutoDigisat(VersaoDigisat : String);
+
+
+implementation
+
+uses UDMImportacaoWGestor, UClassImportacaoWGestor, UDMBase, UManImportacaoWGestor, UClassGlobal, UClassRegiao,
+  UClassCliente, UClassCidade, UClassFornecedor, UClassImportacaoProduto, UClassImportacaoDados;
+
+procedure AbrirConexaoDIGISAT(Caminho : string);
+begin
+  try
+    DMImportacaoWGestor.conDigisat.Params.Values['Database'] := trim(Caminho);
+    DMImportacaoWGestor.conDigisat.Params.Values['Server'] := DMBase.fdconBase.Params.Values['Server'];
+    DMImportacaoWGestor.FDPhysFBDriverLink1.VendorLib := dmbase.fdlnkBase.VendorLib;
+    DMImportacaoWGestor.conDigisat.Connected := True;
+  except
+    ShowMessage('Falha ao concectao ao banco de dados DIGISAT.');
+  end;
+  if (DMImportacaoWGestor.conDigisat.Connected = true) then
+    ShowMessage('Base DIGISAT conectada com sucesso! - Pronto para iniciar importação.');
+end;
+
+function RetornaCodMunicipioDigisat(NomeCidade : String) : String;
+var
+  qryCidade : TFDQuery;
+begin
+  qryCidade := TFDQuery.Create(nil);
+  qryCidade.Connection := DMImportacaoWGestor.conDigisat;
+  try
+    with qryCidade do
+    begin
+      Close;
+      SQL.Clear;
+      SQL.Add('select CODCIDADE, CIDADE from CIDADES where CIDADE = :CIDADE');
+      ParamByName('CIDADE').AsString := NomeCidade;
+      Open;
+      if qryCidade.RecordCount > 0 then
+        Result := qryCidade.FieldByName('CODCIDADE').AsString
+      else
+        Result := EmptyStr;
+    end;
+  finally
+    qryCidade.Destroy;
+  end;
+end;
+
+procedure ImportarClienteDigisat(VersaoDigisat, TipoCliente : String);
+var
+  qryCliente, qryDigisat: TFDQuery;
+  dtsCliente : TdataSource;
+  iCodCliente : Integer;
+  cSql : string;
+  objCliente : TCliente;
+  objCidade : TCidade;
+
+begin
+  {Inicializando e conectando Querys}
+  qryCliente := TFDQuery.Create(nil);
+  qryCliente.Connection := DMBase.fdconBase;
+  qryCliente.Transaction := DMBase.fdtrnsBase;
+
+  qryDigisat := TFDQuery.Create(nil);
+  qryDigisat.Connection := DMImportacaoWGestor.conDigisat;
+  qryDigisat.Transaction := DMImportacaoWGestor.fdtrnsImportacao;
+
+  dtsCliente := TDataSource.Create(nil);
+  dtsCliente.DataSet := qryDigisat;
+  {Sql}
+  cSql := EmptyStr;
+  {Inicializando Objeto Cliente (Instanciado da Calsse Cliente)}
+  objCliente := TCliente.Create;
+  objCidade  := TCidade.Create;
+
+  if (VersaoDigisat = 'G4') then
+  begin// Sql Clientes Geração 4
+    cSql :=  'select                                                                               ' +
+             '    clientes.codigo,                                                                 ' +
+             '    clientes.nome,                                                                   ' +
+             '    clientes.fantasia,                                                               ' +
+             '    clientes.contato,                                                                ' +
+             '    clientes.cnpj,                                                                   ' +
+             '    clientes.cpf,                                                                    ' +
+             '    clientes.ie,                                                                     ' +
+             '    clientes.rg,                                                                     ' +
+             '    clientes.uf,                                                                     ' +
+             '    clientes.telefone,                                                               ' +
+             '    clientes.fax,                                                                    ' +
+             '    clientes.celular,                                                                ' +
+             '    clientes.fis_jur,                                                                ' +
+             '    clientes.tipo,                                                                   ' +
+             '    clientes.vendedor,                                                               ' +
+             '    clientes.limite_credito,                                                         ' +
+             '    clientes.observacoes,                                                            ' +
+             '    clientes.ativo,                                                                  ' +
+             '    cli_enderecos.endereco,                                                          ' +
+             '    cli_enderecos.complemento,                                                       ' +
+             '    cli_enderecos.bairro,                                                            ' +
+             '    cli_enderecos.cep,                                                               ' +
+             '    cli_enderecos.cidade,                                                            ' +
+             '    cli_enderecos.uf,                                                                ' +
+             '    cli_enderecos.numero,                                                            ' +
+             '    cli_adicionais.email,                                                            ' +
+             '    cli_adicionais.nascimento,                                                       ' +
+             '    cli_adicionais.nome_pai,                                                         ' +
+             '    cli_adicionais.nome_mae,                                                         ' +
+             '    cli_adicionais.data_cadastro,                                                    ' +
+             '    cli_adicionais.profissao                                                         ' +
+             'from clientes                                                                        ' +
+             '   left outer join cli_adicionais on (clientes.codigo = cli_adicionais.codigo)       ' +
+             '   left outer join cli_enderecos on (clientes.codigo = cli_enderecos.codigo)         ' +
+             '   order by clientes.codigo                                                          ' ;
+  end
+  else
+  begin
+    //Sql Geração 5
+  end;
+
+  with qryDigisat do
+  begin
+    Close;
+    SQL.Clear;
+    SQL.Text := cSql;
+    Open;
+  end;
+
+  with frmImportacaoWgestor do
+  begin
+    gridImportacaoDigisat.DataSource := nil;
+    gridImportacaoDigisat.Columns.Clear;
+    qryDigisat.DisableControls;
+    gridImportacaoDigisat.DataSource := dtsCliente;
+    qryDigisat.EnableControls;
+    lblImportandoDigisat.Caption := 'Importando';
+  end;
+
+  iCodCliente := 1;
+  qryDigisat.First;
+
+  while not qryDigisat.Eof do
+  begin
+    //Carregar o objeto
+    if (VersaoDigisat = 'G4') then
+    begin
+      with objCliente do
+      begin
+        CliId := qryDigisat.FieldByName('codigo').AsInteger;
+
+        if (qryDigisat.FieldByName('fis_jur').AsString = 'F') then
+        begin      //Pessoa física
+          CliTipoPessoa := 'F';
+          CliCnpjCpf    := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('cpf').AsString), 0, 14);
+          CliIeRg       := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('rg').AsString), 0, 18);
+        end
+        else       //Pessoa jurídica
+        if (qryDigisat.FieldByName('fis_jur').AsString = 'J') then
+        begin
+          CliTipoPessoa := 'J';
+          CliCnpjCpf    := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('cnpj').AsString), 0, 14);
+          CliIeRg       := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('ie').AsString), 0, 18);
+        end;
+
+        CliRSocialNome     := Trim(Copy(qryDigisat.FieldByName('nome').AsString, 0, 100));
+        CliFantasiaApelido := Trim(Copy(qryDigisat.FieldByName('fantasia').AsString, 0, 100));
+        CliEndereco        := Trim(Copy(qryDigisat.FieldByName('endereco').AsString, 0, 100));
+        CliNumero          := Trim(Copy(qryDigisat.FieldByName('numero').AsString, 0, 10));
+        CliComplemento     := Trim(Copy(qryDigisat.FieldByName('complemento').AsString, 0, 20));
+        CliCep             := Trim(Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('cep').AsString), 0, 10));
+        CliBairro          := Trim(Copy(qryDigisat.FieldByName('bairro').AsString, 0, 50));
+
+        {Para obter o código correto da cidade}
+        if (RetornaCodMunicipioDigisat(qryDigisat.FieldByName('cidade').AsString) = EmptyStr) then
+        begin
+          CliObservacao := Copy(qryDigisat.FieldByName('cidade').AsString, 0, 100);
+        end
+        else
+        begin
+          objCidade.CidId := UClassImportacaoWGestor.RetornaMeuCodigoCidade(RetornaCodMunicipioDigisat(qryDigisat.FieldByName('cidade').AsString));
+          CliObservacao   := Trim(Copy(qryDigisat.FieldByName('observacoes').AsString, 0, 100));
+        end;
+
+        CliTelefone     := Trim(Copy(qryDigisat.FieldByName('telefone').AsString, 0, 20));
+        CliFax          := Trim(Copy(qryDigisat.FieldByName('fax').AsString, 0, 20));
+        CliCelular      := Trim(Copy(qryDigisat.FieldByName('celular').AsString, 0, 20));
+        CliEmail        := EmptyStr;
+        CliContato      := EmptyStr;
+
+        if (qryDigisat.FieldByName('data_cadastro').AsDateTime > 0) then
+          CliDtCadastro := qryDigisat.FieldByName('data_cadastro').AsDateTime
+        else
+          CliDtCadastro := getNow;
+
+        CliDtNascimento := qryDigisat.FieldByName('nascimento').AsDateTime;
+
+        if (qryDigisat.FieldByName('ativo').AsInteger <> 0) then
+          CliStatus := 'A'
+        else
+          CliStatus := 'I';
+
+        CliLimiteCredito := qryDigisat.FieldByName('limite_credito').AsCurrency;
+        CliVendedor := qryDigisat.FieldByName('vendedor').AsInteger;
+      end;
+    end
+    else
+    begin
+
+    end;
+
+    with qryCliente do
+    begin
+      Close;
+      SQL.Clear;
+      SQL.Add('update or insert into tb_cliente(cli_empresa, cli_id, cli_tipo_pessoa, cli_rsocial_nome, cli_fantasia_apelido, cli_cnpj_cpf,             ');
+      SQL.Add('                                 cli_ie_rg, cli_endereco, cli_numero, cli_complemento, cli_cep, cli_bairro, cli_cidade,                  ');
+      SQL.Add('                                 cli_telefone, cli_fax, cli_celular, cli_email, cli_contato, cli_observacao,                             ');
+      SQL.Add('                                 cli_dt_cadastro, cli_dt_nascimento, cli_status, cli_limite_credito,                                     ');
+      SQL.Add('                                 cli_nacionalidade, cli_estado_civil, cli_profissao, cli_editado, cli_prazo, cli_comprador_autorizado_1, ');
+      SQL.Add('                                 cli_comprador_autorizado_2, cli_regiao, cli_regime, cli_vendedor)                                                     ');
+      SQL.Add('values (:cli_empresa, :cli_id, :cli_tipo_pessoa, :cli_rsocial_nome, :cli_fantasia_apelido, :cli_cnpj_cpf, :cli_ie_rg,                    ');
+      SQL.Add('        :cli_endereco, :cli_numero, :cli_complemento, :cli_cep, :cli_bairro, :cli_cidade, :cli_telefone, :cli_fax, :cli_celular,         ');
+      SQL.Add('        :cli_email, :cli_contato, :cli_observacao, :cli_dt_cadastro, :cli_dt_nascimento, :cli_status, :cli_limite_credito,               ');
+      SQL.Add('        :cli_nacionalidade, :cli_estado_civil, :cli_profissao, :cli_editado, :cli_prazo, :cli_comprador_autorizado_1,                    ');
+      SQL.Add('        :cli_comprador_autorizado_2, :cli_regiao, :cli_regime, :cli_vendedor) ');
+      SQL.Add('matching (cli_empresa, cli_id)'                                                                                                           );
+      ParamByName('cli_empresa').AsInteger               := DMImportacaoWGestor.qryEmpresa.FieldByName('EMP_ID').AsInteger;
+      ParamByName('cli_id').AsInteger                    := objCliente.CliId; //iCodCliente;
+      ParamByName('cli_tipo_pessoa').AsString            := objCliente.CliTipoPessoa;
+      ParamByName('cli_cnpj_cpf').AsString               := objCliente.CliCnpjCpf;
+      ParamByName('cli_ie_rg').AsString                  := objCliente.CliIeRg;
+      ParamByName('cli_rsocial_nome').AsString           := objCliente.CliRSocialNome;
+      ParamByName('cli_fantasia_apelido').AsString       := objCliente.CliFantasiaApelido;
+      ParamByName('cli_endereco').AsString               := objCliente.CliEndereco;
+      ParamByName('cli_numero').AsString                 := objCliente.CliNumero;
+      ParamByName('cli_complemento').AsString            := objCliente.CliComplemento;
+      ParamByName('cli_cep').AsString                    := objCliente.CliCep;
+      ParamByName('cli_bairro').AsString                 := objCliente.CliBairro;
+      ParamByName('cli_observacao').AsString             := objCliente.CliObservacao;
+
+      if (objCidade.CidId > 0) then
+        ParamByName('cli_cidade').AsInteger              := objCidade.CidId
+      else
+        ParamByName('cli_cidade').IsNull;
+
+      ParamByName('cli_telefone').AsString               := objCliente.CliTelefone;
+      ParamByName('cli_fax').AsString                    := objCliente.CliFax;
+      ParamByName('cli_celular').AsString                := objCliente.CliCelular;
+      ParamByName('cli_email').AsString                  := objCliente.CliEmail;
+      ParamByName('cli_contato').AsString                := EmptyStr;
+      ParamByName('cli_dt_cadastro').AsDate              := objCliente.CliDtCadastro;
+      ParamByName('cli_dt_nascimento').AsDate            := objCliente.CliDtNascimento;
+      ParamByName('cli_status').AsString                 := objCliente.CliStatus;
+      ParamByName('cli_limite_credito').AsCurrency       := objCliente.CliLimiteCredito;
+      ParamByName('cli_nacionalidade').AsString          := EmptyStr;
+      ParamByName('cli_estado_civil').AsString           := EmptyStr;
+      ParamByName('cli_profissao').AsString              := EmptyStr;
+      ParamByName('cli_editado').AsString                := 'S';
+      ParamByName('cli_prazo').AsInteger                 := 30;
+      ParamByName('cli_comprador_autorizado_1').AsString := EmptyStr;
+      ParamByName('cli_comprador_autorizado_2').AsString := EmptyStr;
+      ParamByName('cli_vendedor').AsInteger              := objCliente.CliVendedor;
+      ParamByName('cli_regiao').IsNull;
+      {'C' - Consumidor final, 'M' - Micro empreendedor, 'I' - Indústria, 'S' - Simples Nacional, 'P' - Produtor Rural, 'N' - Normal}
+      ParamByName('cli_regime').AsString                 := TipoCliente;
+
+      ExecSQL;
+      if DMBase.fdtrnsBase.Active then
+        dmbase.fdtrnsBase.CommitRetaining;
+    end;
+
+    qryDigisat.Next;
+    inc(iCodCliente);
+  end;                                                                                                     {iCodCliente -1}
+  UClassImportacaoDados.AtualizaSequencial(DMImportacaoWGestor.qryEmpresa.FieldByName('EMP_ID').AsInteger, objCliente.CliId, 'TB_CLIENTE');
+
+  FreeAndNil(objCliente);
+  FreeAndNil(objCidade);
+
+  with frmImportacaoWgestor do
+  begin
+    lblImportando.Caption := IntToStr(qryDigisat.RecordCount);
+    lblStatus.Caption := 'Status : Importação de Clientes concluída.';
+  end;
+  MessageDlg('FIM DA IMPORTAÇÃO DE CLIENTES',  mtInformation, [mbOK], 0);
+end;
+
+procedure ImportarFornecedorDigisat(VersaoDigisat : String);
+var
+  qryFornecedor, qryDigisat: TFDQuery;
+  dtsFornecedor : TdataSource;
+  iCodFornecedor : Integer;
+  cSql : string;
+  objFornecedor : TFornecedor;
+  objCidade : TCidade;
+
+begin
+  {Inicializando e conectando Querys}
+  qryFornecedor := TFDQuery.Create(nil);
+  qryFornecedor.Connection := DMBase.fdconBase;
+  qryFornecedor.Transaction := DMBase.fdtrnsBase;
+
+  qryDigisat := TFDQuery.Create(nil);
+  qryDigisat.Connection := DMImportacaoWGestor.conDigisat;
+  qryDigisat.Transaction := DMImportacaoWGestor.fdtrnsImportacao;
+
+  dtsFornecedor := TDataSource.Create(nil);
+  dtsFornecedor.DataSet := qryDigisat;
+  {Sql}
+  cSql := EmptyStr;
+  {Inicializando Objeto Fornecedor (Instanciado da Calsse Fornecedor)}
+  objFornecedor := TFornecedor.Create;
+  objCidade  := TCidade.Create;
+
+  if (VersaoDigisat = 'G4') then
+  begin// Sql Fornecedor Geração 4
+    cSql :=  'select                                                                                   ' +
+             '    fornecedores.codigo,                                                                 ' +
+             '    fornecedores.nome,                                                                   ' +
+             '    fornecedores.fantasia,                                                               ' +
+             '    fornecedores.contato,                                                                ' +
+             '    fornecedores.cnpj,                                                                   ' +
+             '    fornecedores.cpf,                                                                    ' +
+             '    fornecedores.ie,                                                                     ' +
+             '    fornecedores.rg,                                                                     ' +
+             '    fornecedores.uf,                                                                     ' +
+             '    fornecedores.telefone,                                                               ' +
+             '    fornecedores.fax,                                                                    ' +
+             '    fornecedores.celular,                                                                ' +
+             '    fornecedores.dia_acerto,                                                             ' +
+             '    fornecedores.ativo,                                                                  ' +
+             '    fornecedores.observacoes,                                                            ' +
+             '    for_adicionais.email,                                                                ' +
+             '    for_adicionais.data_cadastro,                                                        ' +
+             '    for_enderecos.endereco,                                                              ' +
+             '    for_enderecos.complemento,                                                           ' +
+             '    for_enderecos.bairro,                                                                ' +
+             '    for_enderecos.numero,                                                                ' +
+             '    for_enderecos.cidade,                                                                ' +
+             '    for_enderecos.cep                                                                    ' +
+             'from fornecedores                                                                        ' +
+             '   left outer join for_adicionais on (fornecedores.codigo = for_adicionais.codigo)       ' +
+             '   left outer join for_enderecos on (fornecedores.codigo = for_enderecos.codigo)         ' +
+             'order by fornecedores.codigo                                                             ' ;
+  end
+  else
+  begin
+    //Sql Geração 5
+  end;
+
+  with qryDigisat do
+  begin
+    Close;
+    SQL.Clear;
+    SQL.Text := cSql;
+    Open;
+  end;
+
+  with frmImportacaoWgestor do
+  begin
+    gridImportacaoDigisat.DataSource := nil;
+    gridImportacaoDigisat.Columns.Clear;
+    qryDigisat.DisableControls;
+    gridImportacaoDigisat.DataSource := dtsFornecedor;
+    qryDigisat.EnableControls;
+    lblImportandoDigisat.Caption := 'Importando';
+  end;
+
+  iCodFornecedor := 1;
+  qryDigisat.First;
+
+  while not qryDigisat.Eof do
+  begin
+    //Carregar o objeto
+    if (VersaoDigisat = 'G4') then
+    begin
+      with objFornecedor do
+      begin
+        ForId := qryDigisat.FieldByName('codigo').AsInteger;
+
+        if (qryDigisat.FieldByName('cpf').AsString <> EmptyStr) then
+        begin      //Pessoa física
+          ForTipoPessoa := 'F';
+          ForCnpjCpf    := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('cpf').AsString), 0, 14);
+          ForIeRg       := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('rg').AsString), 0, 18);
+        end
+        else       //Pessoa jurídica
+        if (qryDigisat.FieldByName('cnpj').AsString <> EmptyStr) then
+        begin
+          ForTipoPessoa := 'J';
+          ForCnpjCpf    := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('cnpj').AsString), 0, 14);
+          ForIeRg       := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('ie').AsString), 0, 18);
+        end;
+
+        ForRSocialNome     := Trim(Copy(qryDigisat.FieldByName('nome').AsString, 0, 100));
+        ForFantasiaApelido := Trim(Copy(qryDigisat.FieldByName('fantasia').AsString, 0, 100));
+        ForEndereco        := Trim(Copy(qryDigisat.FieldByName('endereco').AsString, 0, 100));
+        ForNumero          := Trim(Copy(qryDigisat.FieldByName('numero').AsString, 0, 10));
+        ForComplemento     := Trim(Copy(qryDigisat.FieldByName('complemento').AsString, 0, 20));
+        ForCep             := Trim(Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(qryDigisat.FieldByName('cep').AsString), 0, 10));
+        ForBairro          := Trim(Copy(qryDigisat.FieldByName('bairro').AsString, 0, 50));
+
+        {Para obter o código correto da cidade}
+        if (RetornaCodMunicipioDigisat(qryDigisat.FieldByName('cidade').AsString) = EmptyStr) then
+        begin
+          ForObservacao := Copy(qryDigisat.FieldByName('cidade').AsString, 0, 100);
+        end
+        else
+        begin
+          objCidade.CidId := UClassImportacaoWGestor.RetornaMeuCodigoCidade(RetornaCodMunicipioDigisat(qryDigisat.FieldByName('cidade').AsString));
+          ForObservacao   := Trim(Copy(qryDigisat.FieldByName('observacoes').AsString, 0, 100));
+        end;
+
+        ForTelefone     := Trim(Copy(qryDigisat.FieldByName('telefone').AsString, 0, 20));
+        ForFax          := Trim(Copy(qryDigisat.FieldByName('fax').AsString, 0, 20));
+        ForCelular      := Trim(Copy(qryDigisat.FieldByName('celular').AsString, 0, 20));
+        ForEmail        := EmptyStr;
+        ForContato      := EmptyStr;
+
+        if (qryDigisat.FieldByName('data_cadastro').AsDateTime > 0) then
+          ForDtCadastro := qryDigisat.FieldByName('data_cadastro').AsDateTime
+        else
+          ForDtCadastro := getNow;
+
+        if (qryDigisat.FieldByName('ativo').AsInteger <> 0) then
+          ForStatus := 'A'
+        else
+          ForStatus := 'I';
+      end;
+    end
+    else
+    begin
+
+    end;
+
+    with qryFornecedor do
+    begin
+      Close;
+      SQL.Clear;
+      SQL.Add('update or insert into TB_FORNECEDOR (FOR_EMPRESA, FOR_ID, FOR_TIPO_PESSOA, FOR_RSOCIAL_NOME, FOR_FANTASIA_APELIDO,    ');
+      SQL.Add('                                 FOR_CNPJ_CPF, FOR_IE_RG, FOR_ENDERECO, FOR_BAIRRO,                                   ');
+      SQL.Add('                                 FOR_CIDADE, FOR_CEP, FOR_TELEFONE, FOR_FAX, FOR_CELULAR, FOR_EMAIL, FOR_CONTATO,     ');
+      SQL.Add('                                 FOR_OBSERVACAO, FOR_DT_CADASTRO, FOR_STATUS)                                         ');
+      SQL.Add('values (:FOR_EMPRESA, :FOR_ID, :FOR_TIPO_PESSOA, :FOR_RSOCIAL_NOME, :FOR_FANTASIA_APELIDO, :FOR_CNPJ_CPF, :FOR_IE_RG, ');
+      SQL.Add('        :FOR_ENDERECO,  :FOR_BAIRRO, :FOR_CIDADE, :FOR_CEP, :FOR_TELEFONE, :FOR_FAX,                                  ');
+      SQL.Add('        :FOR_CELULAR, :FOR_EMAIL, :FOR_CONTATO, :FOR_OBSERVACAO, :FOR_DT_CADASTRO, :FOR_STATUS)                       ');
+      SQL.Add('matching (FOR_EMPRESA, FOR_ID)'                                                                                        );
+      ParamByName('FOR_EMPRESA').AsInteger         := DMImportacaoWGestor.qryEmpresa.FieldByName('EMP_ID').AsInteger;
+      ParamByName('FOR_ID').AsInteger              := objFornecedor.ForId; 
+      ParamByName('FOR_TIPO_PESSOA').AsString      := objFornecedor.ForTipoPessoa;
+      ParamByName('FOR_RSOCIAL_NOME').AsString     := objFornecedor.ForRSocialNome;
+      ParamByName('FOR_FANTASIA_APELIDO').AsString := objFornecedor.ForFantasiaApelido;
+      ParamByName('FOR_CNPJ_CPF').AsString         := objFornecedor.ForCnpjCpf;
+      ParamByName('FOR_IE_RG').AsString            := objFornecedor.ForIeRg;
+      ParamByName('FOR_ENDERECO').AsString         := objFornecedor.ForEndereco;
+      ParamByName('FOR_BAIRRO').AsString           := objFornecedor.ForBairro;
+      ParamByName('FOR_CEP').AsString              := objFornecedor.ForCep;
+      ParamByName('FOR_TELEFONE').AsString         := objFornecedor.ForTelefone;
+      ParamByName('FOR_FAX').AsString              := objFornecedor.ForFax;
+      ParamByName('FOR_CELULAR').AsString          := objFornecedor.ForCelular;
+
+      if (objCidade.CidId > 0) then
+        ParamByName('FOR_CIDADE').AsInteger        := objCidade.CidId
+      else
+        ParamByName('FOR_CIDADE').IsNull;
+
+      ParamByName('FOR_EMAIL').AsString            := objFornecedor.ForEmail;
+      ParamByName('FOR_CONTATO').AsString          := objFornecedor.ForContato;
+      ParamByName('FOR_OBSERVACAO').AsString       := objFornecedor.ForObservacao;
+      ParamByName('FOR_DT_CADASTRO').AsDateTime    := objFornecedor.ForDtCadastro;
+      ParamByName('FOR_STATUS').AsString           := objFornecedor.ForStatus;
+
+      ExecSQL;
+      if DMBase.fdtrnsBase.Active then
+        dmbase.fdtrnsBase.CommitRetaining;
+    end;
+
+    qryDigisat.Next;
+    inc(iCodFornecedor);
+  end;
+  AtualizaSequencial(DMImportacaoWGestor.qryEmpresa.FieldByName('EMP_ID').AsInteger, objFornecedor.ForId, 'TB_FORNECEDOR');
+
+  FreeAndNil(objFornecedor);
+  FreeAndNil(objCidade);
+
+  with frmImportacaoWgestor do
+  begin
+    lblImportando.Caption := IntToStr(qryDigisat.RecordCount);
+    lblStatus.Caption := 'Status : Importação de Fornecedores concluída.';
+  end;
+  MessageDlg('FIM DA IMPORTAÇÃO DE FORNECEDORES',  mtInformation, [mbOK], 0);
+end;
+
+procedure ImportarProdutoDigisat(VersaoDigisat : String);
+var
+  qryProduto, qryDigisat, qryDuplicidade: TFDQuery;
+  dtsProduto : TdataSource;
+  vCodMarca, vSequencialBalanca, vSequencialNutricional : Integer;
+  cSql : string;
+  objProduto : TProduto;
+  objProdutoTributo : TProdutoTributo;
+
+begin
+  {Inicializando e conectando Querys}
+  qryProduto := TFDQuery.Create(nil);
+  qryProduto.Connection := DMBase.fdconBase;
+  qryProduto.Transaction := DMBase.fdtrnsBase;
+
+  qryDigisat := TFDQuery.Create(nil);
+  qryDigisat.Connection := DMImportacaoWGestor.conDigisat;
+  qryDigisat.Transaction := DMImportacaoWGestor.fdtrnsImportacao;
+
+  qryDuplicidade := TFDQuery.Create(nil);
+  qryDuplicidade.Connection := DMImportacaoWGestor.conDigisat;
+  qryDuplicidade.Transaction := DMImportacaoWGestor.fdtrnsImportacao;
+
+  dtsProduto := TDataSource.Create(nil);
+  dtsProduto.DataSet := qryDigisat;
+
+  {Sql}
+  cSql := EmptyStr;
+  {Inicializando Objeto Produto (Instanciado da Calsse Produto)}
+  objProduto := TProduto.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  vSequencialBalanca := 0;
+  vSequencialNutricional := 0;
+
+  if (VersaoDigisat = 'G4') then
+  begin// Sql Produto Geração 4
+    cSql :=  'select                                                                              ' +
+             '    estoque.codigo,                                                                 ' +
+             '    estoque.barras,                                                                 ' +
+             '    estoque.nome,                                                                   ' +
+             '    estoque.descricao,                                                              ' +
+             '    estoque.und_v,                                                                  ' +
+             '    estoque.und_c,                                                                  ' +
+             '    estoque.qtd,                                                                    ' +
+             '    estoque.preco_custo,                                                            ' +
+             '    estoque.preco_cons,                                                             ' +
+             '    estoque.ativo,                                                                  ' +
+             '    estoque.obs,                                                                    ' +
+             '    estoque.qtd_minimo,                                                             ' +
+             '    estoque.fator,                                                                  ' +
+             '    est_adicionais.ncm,                                                             ' +
+             '    est_adicionais.ultima_compra,                                                   ' +
+             '    est_adicionais.ultima_venda,                                                    ' +
+             '    est_adicionais.data_cadastro,                                                   ' +
+             '    est_adicionais.tributacao,                                                      ' +
+             '    est_adicionais.st,                                                              ' +
+             '    est_adicionais.ipi,                                                             ' +
+             '    est_adicionais.icms_red,                                                        ' +
+             '    est_adicionais.icms_sub,                                                        ' +
+             '    est_adicionais.icms,                                                            ' +
+             '    est_adicionais.pis_st,                                                          ' +
+             '    est_adicionais.pis_base,                                                        ' +
+             '    est_adicionais.pis_aliq,                                                        ' +
+             '    est_adicionais.cofins_st,                                                       ' +
+             '    est_adicionais.cofins_base,                                                     ' +
+             '    est_adicionais.cofins_aliq,                                                     ' +
+             '    est_adicionais.csosn,                                                           ' +
+             '    est_adicionais.pis_st_entrada,                                                  ' +
+             '    est_adicionais.pis_base_entrada,                                                ' +
+             '    est_adicionais.pis_aliq_entrada,                                                ' +
+             '    est_adicionais.cofins_st_entrada,                                               ' +
+             '    est_adicionais.cofins_base_entrada,                                             ' +
+             '    est_adicionais.cofins_aliq_entrada,                                             ' +
+             '    est_adicionais.stipi                                                            ' +
+             'from estoque                                                                        ' +
+             '   left outer join est_adicionais on (estoque.codigo = est_adicionais.codigo)       ' +
+             'order by estoque.codigo                                                             ' ;
+  end
+  else
+  begin
+    //Sql Geração 5
+  end;
+
+  with qryDigisat do
+  begin
+    Close;
+    SQL.Clear;
+    SQL.Text := cSql;
+    Open;
+  end;
+
+  with frmImportacaoWgestor do
+  begin
+    gridImportacaoDigisat.DataSource := nil;
+    gridImportacaoDigisat.Columns.Clear;
+    qryDigisat.DisableControls;
+    gridImportacaoDigisat.DataSource := dtsProduto;
+    qryDigisat.EnableControls;
+    lblImportandoDigisat.Caption := 'Importando';
+  end;
+
+  qryDigisat.First;
+
+  while not qryDigisat.Eof do
+  begin
+    //Carregar o objeto
+    if (VersaoDigisat = 'G4') then
+    begin
+      with objProduto do
+      begin
+        PrdID := qryDigisat.FieldByName('codigo').AsInteger;
+
+        if (qryDigisat.FieldByName('ativo').AsInteger <> 0) then
+          PrdStatus := 'A'
+        else
+          PrdStatus := 'I';
+
+        PrdDescricao       := Trim(Copy(qryDigisat.FieldByName('nome').AsString, 0, 100));
+        PrdGrupo           := 1;
+        PrdMarca           := 1;
+        if (qryDigisat.FieldByName('und_c').AsString <> EmptyStr) then
+          PrdUNCompra      := Trim(Copy(qryDigisat.FieldByName('und_c').AsString, 0, 3))
+        else
+          PrdUNCompra      := 'UN';
+
+        if (qryDigisat.FieldByName('und_v').AsString <> EmptyStr) then
+          PrdUNVenda       := Trim(Copy(qryDigisat.FieldByName('und_v').AsString, 0, 3))
+        else
+          PrdUNVenda       := 'UN';
+
+        PrdPrecoCusto      := qryDigisat.FieldByName('preco_custo').AsCurrency;
+        PrdPrecoVenda      := qryDigisat.FieldByName('preco_cons').AsCurrency;
+        PrdNCM             := Trim(Copy(qryDigisat.FieldByName('ncm').AsString, 0, 8));
+        PrdCodBarras       := qryDigisat.FieldByName('barras').Asstring;
+        PrdControlaEstoque := 'S';
+        PrdEstoqueMinimo   := qryDigisat.FieldByName('qtd_minimo').AsCurrency;
+        PrdEstoque         := qryDigisat.FieldByName('qtd').AsCurrency;
+
+        if ((qryDigisat.FieldByName('fator').AsString <> EmptyStr)) and
+           (not (qryDigisat.FieldByName('fator').IsNull)) and
+           ((qryDigisat.FieldByName('fator').AsString <> 'Nulo')) and
+           ((qryDigisat.FieldByName('fator').AsString <> 'NULO')) then
+          PrdCaixaMaster   := StrtoCurr(UClassGlobal.TGlobal.GetInstance.RetornaNumerosString(qryDigisat.FieldByName('fator').AsString));
+
+        PrdTipoProduto     := 'N';
+        { Fazer o pesável
+        if (qryDigisat.FieldByName('data_cadastro').AsDateTime > 0) then
+          ForDtCadastro := qryDigisat.FieldByName('data_cadastro').AsDateTime
+        else
+          ForDtCadastro := getNow;}
+
+        PrdPercentualComissao := 0;
+        PrdCalculaComissao := 'S';
+        PrdAplicaDesconto := 'S';
+        PrdCalculaComissao := 'S';
+
+         {Tributação}
+        case (AnsiIndexStr((qryDigisat.FieldByName('st').AsString), ['000', '040','060'])) of
+          0 :
+          begin
+            objProdutoTributo.PrdtIcmsCst := '00';
+            objProdutoTributo.PrdtTributacaoECF := 'T';
+            objProdutoTributo.PrdtIcmsCsosn := '102';
+          end;
+          1 :
+          begin
+            objProdutoTributo.PrdtIcmsCst := '40';
+            objProdutoTributo.PrdtTributacaoECF := 'I';
+            objProdutoTributo.PrdtIcmsCsosn := '103';
+          end;
+          2 :
+          begin
+            objProdutoTributo.PrdtIcmsCst := '60';
+            objProdutoTributo.PrdtTributacaoECF := 'F';
+            objProdutoTributo.PrdtIcmsCsosn := '500';
+          end;
+        end;
+
+        objProdutoTributo.PrdtProduto        := qryDigisat.FieldByName('codigo').AsInteger;
+        objProdutoTributo.PrdtTipoProduto    := '00';
+        objProdutoTributo.PrdtIcmsOrigem     := '0';
+        objProdutoTributo.PrdtIpiCst         := '53';
+        objProdutoTributo.PrdtIpiAliq        := qryDigisat.FieldByName('ipi').AsCurrency;
+        objProdutoTributo.PrdtIcmsRedBC      := qryDigisat.FieldByName('icms_red').AsCurrency;
+        objProdutoTributo.PrdtIcmsStRedBC    := qryDigisat.FieldByName('icms_sub').AsCurrency;
+        objProdutoTributo.PrdtIcmsAliq       := qryDigisat.FieldByName('icms').AsCurrency;
+        objProdutoTributo.PrdtPisCstEnt      := qryDigisat.FieldByName('pis_st').AsString;
+        objProdutoTributo.PrdtPisAliqEnt     := qryDigisat.FieldByName('pis_aliq_entrada').AsCurrency;
+        objProdutoTributo.PrdtPisCstSai      := qryDigisat.FieldByName('pis_st').AsString;
+        objProdutoTributo.PrdtPisAliqSai     := qryDigisat.FieldByName('pis_aliq').AsCurrency;
+        objProdutoTributo.PrdtConfinsCstEnt  := qryDigisat.FieldByName('cofins_st_entrada').AsString;
+        objProdutoTributo.PrdtConfinsAliqEnt := qryDigisat.FieldByName('cofins_aliq_entrada').AsCurrency;
+        objProdutoTributo.PrdtConfinsCstSai  := qryDigisat.FieldByName('cofins_st').AsString;
+        objProdutoTributo.PrdtConfinsAliqSai := qryDigisat.FieldByName('cofins_aliq').AsCurrency;
+
+      end;
+    end
+    else
+    begin
+
+    end;
+
+    with qryProduto do
+    begin
+      Close;
+      SQL.Clear;
+      SQL.Add('update or insert into tb_produto(PRD_EMPRESA, PRD_ID, PRD_STATUS, PRD_DESCRICAO, PRD_GRUPO,                    ');
+      SQL.Add('                                 PRD_MARCA, PRD_UN_COMPRA, PRD_PRECO_CUSTO, PRD_UN_VENDA, PRD_LUCRO,           ');
+      SQL.Add('                                 PRD_PRECO_VENDA, PRD_NCM, PRD_PESO_LIQUIDO, PRD_PESO_BRUTO,                   ');
+      SQL.Add('                                 PRD_CONTROLA_ESTOQUE, PRD_ESTOQUE_MINIMO, PRD_TIPO_PRODUTO,                   ');
+      SQL.Add('                                 PRD_COMISSAO_PERC, PRD_CALCULA_COMISSAO, PRD_EDITADO, PRD_APLICA_DESCONTO,    ');
+      SQL.Add('                                 PRD_ESTOQUE_MINIMO_NF, PRD_DT_CADASTRO, PRD_CAIXA_MASTER)                     ');
+      SQL.Add('values (:PRD_EMPRESA, :PRD_ID, :PRD_STATUS,  :PRD_DESCRICAO, :PRD_GRUPO, :PRD_MARCA,                           ');
+      SQL.Add('        :PRD_UN_COMPRA, :PRD_PRECO_CUSTO, :PRD_UN_VENDA, :PRD_LUCRO, :PRD_PRECO_VENDA, :PRD_NCM,               ');
+      SQL.Add('        :PRD_PESO_LIQUIDO, :PRD_PESO_BRUTO, :PRD_CONTROLA_ESTOQUE, :PRD_ESTOQUE_MINIMO, :PRD_TIPO_PRODUTO,     ');
+      SQL.Add('        :PRD_COMISSAO_PERC, :PRD_CALCULA_COMISSAO, :PRD_EDITADO, :PRD_APLICA_DESCONTO,                         ');
+      SQL.Add('        :PRD_ESTOQUE_MINIMO_NF, :PRD_DT_CADASTRO, :PRD_CAIXA_MASTER)                                           ');
+      SQL.Add('matching (PRD_EMPRESA, PRD_ID)'                                                                                 );
+      ParamByName('PRD_EMPRESA').AsInteger            := DMImportacaoWGestor.qryEmpresa.FieldByName('EMP_ID').AsInteger;
+      ParamByName('PRD_ID').AsInteger                 := objProduto.PrdID;
+      ParamByName('PRD_STATUS').AsString              := objProduto.PrdStatus;
+      ParamByName('PRD_DESCRICAO').AsString           := objProduto.PrdDescricao;
+      ParamByName('PRD_GRUPO').AsInteger              := objProduto.PrdGrupo;
+      ParamByName('PRD_MARCA').AsInteger              := objProduto.PrdMarca;
+      ParamByName('PRD_UN_COMPRA').AsString           := objProduto.PrdUNCompra;
+      ParamByName('PRD_PRECO_CUSTO').AsCurrency       := objProduto.PrdPrecoCusto;
+      ParamByName('PRD_UN_VENDA').AsString            := objProduto.PrdUNVenda;
+      ParamByName('PRD_LUCRO').AsCurrency             := (Frac(objProduto.PrdPrecoVenda / objProduto.PrdPrecoCusto)) * 100;
+      ParamByName('PRD_PRECO_VENDA').AsCurrency       := objProduto.PrdPrecoVenda;
+      ParamByName('PRD_NCM').AsString                 := objProduto.PrdNCM;
+      ParamByName('PRD_PESO_LIQUIDO').IsNull;
+      ParamByName('PRD_PESO_BRUTO').IsNull;
+      ParamByName('PRD_CONTROLA_ESTOQUE').AsString    := objProduto.PrdControlaEstoque;
+      ParamByName('PRD_ESTOQUE_MINIMO').AsCurrency    := objProduto.PrdEstoqueMinimo;
+      ParamByName('PRD_CAIXA_MASTER').AsCurrency      := objProduto.PrdCaixaMaster;
+      ParamByName('PRD_TIPO_PRODUTO').AsString        := objProduto.PrdTipoProduto;
+      ParamByName('PRD_COMISSAO_PERC').AsCurrency     := objProduto.PrdPercentualComissao;
+      ParamByName('PRD_CALCULA_COMISSAO').AsString    := objProduto.PrdCalculaComissao;
+      ParamByName('PRD_EDITADO').AsString             := 'S';
+      ParamByName('PRD_APLICA_DESCONTO').AsString     := 'S';
+      ParamByName('PRD_ESTOQUE_MINIMO_NF').AsCurrency := 1;
+      ParamByName('PRD_DT_CADASTRO').AsDateTime       := now;
+
+      ExecSQL;
+      if DMBase.fdtrnsBase.Active then
+        dmbase.fdtrnsBase.CommitRetaining;
+    end;
+
+    {Inclusão dos Códigos de Barras}
+    if (objProduto.PrdCodBarras <> EmptyStr) then
+      UClassImportacaoProduto.IncluirCodigosBarras(DMImportacaoWGestor.qryEmpresaEMP_ID.AsInteger,
+                                                   objProduto.PrdID, objProduto.PrdCodBarras, '1', 'S', DMBase.fdtrnsBase);
+    {Inclusão da tributação}
+    UClassImportacaoProduto.IncluirTributacaoProduto(objProdutoTributo, DMBase.fdtrnsBase);
+
+    {Inclusão do estoque REAL}
+    UClassImportacaoProduto.IncluirMovimentacaoImportacaoProduto(DMImportacaoWGestor.qryEmpresaEMP_ID.AsInteger,
+                                                   objProduto.PrdID, objProduto.PrdEstoque,
+                                                   'IMPORTAÇÃO DE DADOS COM INCLUSÃO DE LINHA DE INVENTÁRIO', DMBase.fdtrnsBase);
+
+    {Inclusão do estoque FISCAL}
+    UClassImportacaoProduto.IncluirMovimentacaoImportacaoProdutoNF(DMImportacaoWGestor.qryEmpresaEMP_ID.AsInteger,
+                                                   objProduto.PrdID, objProduto.PrdEstoque,
+                                                   'IMPORTAÇÃO DE DADOS COM INCLUSÃO DE LINHA DE INVENTÁRIO', DMBase.fdtrnsBase);
+
+    qryDigisat.Next;
+  end;
+  UClassImportacaoDados.AtualizaSequencial(DMImportacaoWGestor.qryEmpresa.FieldByName('EMP_ID').AsInteger, objProduto.PrdID, 'TB_PRODUTO');
+
+  FreeAndNil(objProduto);
+  FreeAndNil(objProdutoTributo);
+
+  with frmImportacaoWgestor do
+  begin
+    lblImportando.Caption := IntToStr(qryDigisat.RecordCount);
+    lblStatus.Caption := 'Status : Importação de Produtos concluída.';
+  end;
+  MessageDlg('FIM DA IMPORTAÇÃO DE PRODUTOS',  mtInformation, [mbOK], 0);
+end;
+
+
+end.

@@ -10,6 +10,9 @@ uses UClassGlobal, DB, FireDAC.Comp.Client, UDMBase, SysUtils;
   procedure FiltrarQuery(pCampo, pValor: String; pTodaParte: Boolean);
   procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
   procedure AbrirQuery(pAbertura: TParametro);
+
+  function RetornarID(pTabela: String; pEmpresa: Integer): Integer;
+
   var
     QryAnterior, QryNovo: TFDQuery;
 
@@ -142,6 +145,48 @@ begin
   begin
     // 1 - Abrir o dataset
     AbrirQuery(pAbertura);
+  end;
+end;
+
+function RetornarID(pTabela: String; pEmpresa: Integer): Integer;
+var
+  vSQL: String;
+  Query: TFDQuery;
+begin
+  if (pTabela = 'TB_GUIAS') then
+    vSQL := 'select first 1 coalesce(pev_id, 0) as id from TB_GUIAS order by 1 desc'
+  else
+  if (pTabela = 'TB_RECEBIMENTO') then
+    vSQL := 'select first 1 coalesce(rec_id, 0) as id from TB_RECEBIMENTO order by 1 desc'
+  else
+  if (pTabela = 'TB_AUDITORIA') then
+    vSQL := 'select first 1 coalesce(aud_sequencia, 0) as id from TB_AUDITORIA order by 1 desc'
+  else
+  if (pTabela = 'TB_CLIENTE') then
+    vSQL := 'select first 1 coalesce(cli_id, 0) as id from TB_CLIENTE order by 1 desc'
+  else
+  if (pTabela = 'TB_CARTEIRINHA') then
+    vSQL := 'select first 1 coalesce(cast(cli_carteira as integer), 0) as id from TB_CLIENTE order by 1 desc';
+
+
+  if (vSQL = EmptyStr) then
+  begin
+    Result := 0;
+    Exit;
+  end;
+
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMBase.fdtrnsBase;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(vSql);
+    Query.Open;
+    Result := Query.FieldByName('id').AsInteger;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
   end;
 end;
 

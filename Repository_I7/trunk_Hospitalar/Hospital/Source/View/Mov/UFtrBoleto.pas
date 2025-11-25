@@ -48,26 +48,33 @@ type
     cbbTipoData: TJvComboBox;
     grpCodigoOrigem: TGroupBox;
     edtOrigemID: TcxTextEdit;
+    Panel1: TPanel;
+    grpCliente: TGroupBox;
+    edtCodCliente: TJvComboEdit;
+    edtCli_Nome_RazaoSocial: TcxTextEdit;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
+    procedure edtCodClienteButtonClick(Sender: TObject);
+    procedure edtCodClienteExit(Sender: TObject);
   private
     { Private declarations }
     procedure PreencherFiltros();
+    procedure CarregarDadosCliente;
   public
     { Public declarations }
   end;
 
 var
   FrmFtrBoleto: TFrmFtrBoleto;
-  vDocumento, vStatus, vRemessa, vOrigem, vOrigemID, vTipo: string;
+  vDocumento, vStatus, vRemessa, vOrigem, vOrigemID, vTipo, vCliente: string;
   vDataInicial, vDataFinal: TDate;
 
 implementation
 
 {$R *.dfm}
 
-uses UClassBoleto, UClassGlobal;
+uses UClassBoleto, UClassGlobal, UClassCliente, UntPesquisar, UDMCliente;
 
 { TFrmFtrBoleto }
 
@@ -87,8 +94,79 @@ begin
       edtDataInicial.SetFocus;
       raise Exception.Create('Data Documento Final não pode ser menor que a Data Documento Inicial - VERIFIQUE!!!');
     end;
-    UClassBoleto.FiltrarQueryListaBoletos(vDocumento, vStatus, vRemessa, vOrigem, vOrigemID, vTipo, EmptyStr, vDataInicial, vDataFinal, 0);
+    UClassBoleto.FiltrarQueryListaBoletos(vDocumento,
+                                          vStatus,
+                                          vRemessa,
+                                          vOrigem,
+                                          vOrigemID,
+                                          vTipo,
+                                          EmptyStr,
+                                          vDataInicial,
+                                          vDataFinal,
+                                          0,
+                                          StrToIntDef(vCliente,0));
     Close;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmFtrBoleto.CarregarDadosCliente;
+var
+  vCliente: TCliente;
+begin
+  if (edtCodCliente.Text = EmptyStr) then
+  begin
+    edtCli_Nome_RazaoSocial.Clear;
+    Exit;
+  end;
+  vCliente := UClassCliente.RetornarDadosCliente(StrToInt(edtCodCliente.Text));
+  try
+    edtCli_Nome_RazaoSocial.Text := vCliente.CliRSocialNome;
+    if (vCliente.CliId = 0) then
+    begin
+      edtCodCliente.Clear;
+      edtCli_Nome_RazaoSocial.Clear;
+      edtCodCliente.SetFocus;
+      raise Exception.Create('Cliente informado não existe.');
+    end;
+  finally
+    FreeAndNil(vCliente);
+  end;
+end;
+
+procedure TFrmFtrBoleto.edtCodClienteButtonClick(Sender: TObject);
+begin
+  inherited;
+  FrmPesquisar := TFrmPesquisar.Create(Self, UClassCliente.RetornaQueryPesquisa('T'), 800, 600);
+  try
+    FrmPesquisar.Caption := FrmPesquisar.Caption + 'Clientes';
+    try
+      if (FrmPesquisar.ShowModal = mrOk) then
+      begin
+        edtCodCliente.Text := DMCliente.fdqryPESQUISA_CLIENTECLI_ID.AsString;
+        CarregarDadosCliente;
+      end;
+    finally
+      FrmPesquisar.Release;
+      UClassCliente.FecharQueryPesquisa;
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMCliente.fdqryTB_CLIENTE), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmFtrBoleto.edtCodClienteExit(Sender: TObject);
+begin
+  inherited;
+  try
+    CarregarDadosCliente;
   except
     on E : Exception do
     begin
@@ -140,6 +218,7 @@ begin
   vOrigemID := Trim(edtOrigemID.Text);
   vDataInicial := edtDataInicial.Date;
   vDataFinal := edtDataFinal.Date;
+  vCliente := Trim(edtCodCliente.Text);
 end;
 
 end.

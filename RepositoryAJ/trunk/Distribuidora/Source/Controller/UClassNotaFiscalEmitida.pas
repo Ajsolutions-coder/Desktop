@@ -11747,8 +11747,8 @@ begin
     Query.SQL.Add('     NFE_CAMINHO_PDF = :NFE_CAMINHO_PDF,           ');
     Query.SQL.Add('     NFE_CAMINHO_XML = :NFE_CAMINHO_XML,           ');
     Query.SQL.Add('     NFE_USUARIO = :NFE_USUARIO,                   ');
-    Query.SQL.Add('     NFE_XML = :NFE_XML,                           ');
-    Query.SQL.Add('     NFE_LOTE = :NFE_LOTE                          ');
+    Query.SQL.Add('     NFE_XML = :NFE_XML                            ');
+//  Query.SQL.Add('     NFE_LOTE = :NFE_LOTE                          ');
     Query.SQL.Add(' where (NFE_EMPRESA = :NFE_EMPRESA) and            ');
     Query.SQL.Add('       (NFE_NOTAFISCAL = :NFE_NOTAFISCAL)          ');
 
@@ -11774,11 +11774,11 @@ begin
       Query.ParamByName('NFE_DATA_HORA_TRANS').AsDateTime := pDataHora;
 
     // Se tiver Lote Foi transmitido
-    if (pLote > 0) then
-    begin
-      Query.ParamByName('NFE_LOTE').AsInteger := pLote;
+//  if (pLote > 0) then
+//  begin
+//    Query.ParamByName('NFE_LOTE').AsInteger := pLote;
       Query.ParamByName('NFE_CAMINHO_PDF').AsString := TGlobal.GetInstance.EmpnCaminhoPDF + '\' + pChaveAcesso + '.PDF';
-    end;
+//  end;
 
     Query.ParamByName('NFE_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
     Query.ParamByName('NFE_NOTAFISCAL').AsInteger := pIdNotaFiscal;

@@ -1,0 +1,128 @@
+unit UManBorderoRecebimentoConf;
+
+interface
+
+uses
+  Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UManPadrao, cxStyles, cxClasses,
+  Vcl.AppEvnts, ACBrBase, ACBrEnterTab, Vcl.ComCtrls, Vcl.StdCtrls, Vcl.Buttons,
+  Vcl.ExtCtrls, Vcl.DBCtrls, JvExStdCtrls, JvCombobox, JvDBCombobox, cxGraphics,
+  cxControls, cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit,
+  cxTextEdit, cxDBEdit, Vcl.ExtDlgs, dxSkinsCore, dxSkinBlack, dxSkinBlue,
+  dxSkinBlueprint, dxSkinCaramel, dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide,
+  dxSkinDevExpressDarkStyle, dxSkinDevExpressStyle, dxSkinFoggy,
+  dxSkinGlassOceans, dxSkinHighContrast, dxSkiniMaginary, dxSkinLilian,
+  dxSkinLiquidSky, dxSkinLondonLiquidSky, dxSkinMcSkin, dxSkinMetropolis,
+  dxSkinMetropolisDark, dxSkinMoneyTwins, dxSkinOffice2007Black,
+  dxSkinOffice2007Blue, dxSkinOffice2007Green, dxSkinOffice2007Pink,
+  dxSkinOffice2007Silver, dxSkinOffice2010Black, dxSkinOffice2010Blue,
+  dxSkinOffice2010Silver, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
+  dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic,
+  dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
+  dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
+  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue;
+
+type
+  TfrmManBorderoRecebimentoConf = class(TFrmManPadrao)
+    grpImpressaoConfig: TGroupBox;
+    lbl1: TLabel;
+    Label1: TLabel;
+    grpImpressao: TGroupBox;
+    lbl6: TLabel;
+    dbedtBRC_ARQUIVO_IMPRESSAO: TcxDBTextEdit;
+    btnArquivo: TBitBtn;
+    dbcbbBRC_TIPO_IMPRESSAO: TJvDBComboBox;
+    lbl5: TLabel;
+    dbcbbBRC_IMPRIME_RECIBO: TJvDBComboBox;
+    dbcbbBRC_IMPRIME_ITENS_DOCUMENTO: TJvDBComboBox;
+    dlgOpenPicPicture: TOpenPictureDialog;
+    grpMostrar: TGroupBox;
+    lbl11: TLabel;
+    lbl12: TLabel;
+    dbcbbECF_ORCAMENTO_MOSTRAR_PREVIEW: TJvDBComboBox;
+    dbcbbECF_ORCAMENTO_MOSTRAR_IMP: TJvDBComboBox;
+    grpItens: TGroupBox;
+    lbl2: TLabel;
+    dbedtBRC_ARQUIVO_IMPRESSAO_ITENS: TcxDBTextEdit;
+    btn1: TBitBtn;
+    procedure FormShow(Sender: TObject);
+    procedure btnCancelarClick(Sender: TObject);
+    procedure btnConfirmarClick(Sender: TObject);
+    procedure btnArquivoClick(Sender: TObject);
+    procedure btn1Click(Sender: TObject);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf;
+
+implementation
+
+{$R *.dfm}
+
+uses UDMBorderoRecebimento, UClassGlobal, UClassBorderoRecebimento;
+
+procedure TfrmManBorderoRecebimentoConf.btn1Click(Sender: TObject);
+begin
+  inherited;
+  if dlgOpenPicPicture.Execute then
+    DMBorderoRecebimento.fdqryBORDERO_RECEBIMENTO_CONFIGBRC_ARQUIVO_IMPRESSAO_ITENS.AsString := Copy(dlgOpenPicPicture.FileName, 1, 255);
+end;
+
+procedure TfrmManBorderoRecebimentoConf.btnArquivoClick(Sender: TObject);
+begin
+  inherited;
+  if dlgOpenPicPicture.Execute then
+    DMBorderoRecebimento.fdqryBORDERO_RECEBIMENTO_CONFIGBRC_ARQUIVO_IMPRESSAO.AsString := Copy(dlgOpenPicPicture.FileName, 1, 255);
+end;
+
+procedure TfrmManBorderoRecebimentoConf.btnCancelarClick(Sender: TObject);
+begin
+  inherited;
+  try
+    if (MessageDlg('Deseja cancelar Alteração na Configuração do Borderô de Recebimento?', mtConfirmation, mbYesNo, 0) = mrNo) then
+      Exit;
+    UClassBorderoRecebimento.FinalizarCadastroConf('CAN');
+    Self.Close;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMBorderoRecebimento.fdqryBORDERO_RECEBIMENTO_CONFIG), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmManBorderoRecebimentoConf.btnConfirmarClick(Sender: TObject);
+begin
+  inherited;
+  try
+    if (MessageDlg('Tem certeza que deseja gravar a Configuração do Borderô de Recebimento?', mtConfirmation, mbYesNo, 0) = mrNo) then
+      Exit;
+    UClassBorderoRecebimento.FinalizarCadastroConf('CON');
+    Self.Close;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMBorderoRecebimento.fdqryBORDERO_RECEBIMENTO_CONFIG), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmManBorderoRecebimentoConf.FormShow(Sender: TObject);
+begin
+  inherited;
+  try
+    UClassBorderoRecebimento.IniciarCadastroConf();
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMBorderoRecebimento.fdqryBORDERO_RECEBIMENTO_CONFIG), mtWarning, [mbOK], 0);
+      Self.Close;
+    end;
+  end
+end;
+
+end.

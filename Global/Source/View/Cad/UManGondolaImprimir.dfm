@@ -1,31 +1,34 @@
 inherited FrmManGondolaImprimir: TFrmManGondolaImprimir
   Caption = 'Op'#231#245'es de Impress'#227'o G'#244'ndola'
-  ClientHeight = 190
+  ClientHeight = 210
   ClientWidth = 567
-  ExplicitWidth = 573
-  ExplicitHeight = 219
-  PixelsPerInch = 96
+  ExplicitWidth = 579
+  ExplicitHeight = 248
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 144
+    Top = 150
     Width = 567
-    ExplicitTop = 144
-    ExplicitWidth = 567
-    inherited btnFechar: TBitBtn
-      Left = 435
-      TabOrder = 3
-      ExplicitLeft = 435
+    ExplicitTop = 129
+    ExplicitWidth = 563
+    inherited btnCancelar: TcxButton
+      Left = 262
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 258
     end
-    inherited btnCancelar: TBitBtn
-      Left = 310
-      ExplicitLeft = 310
+    inherited btnConfirmar: TcxButton
+      Left = 464
+      LookAndFeel.SkinName = ''
+      TabOrder = 2
+      ExplicitLeft = 460
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 436
-      ExplicitLeft = 436
+    inherited btnFechar: TcxButton
+      Left = 363
+      LookAndFeel.SkinName = ''
+      TabOrder = 4
+      ExplicitLeft = 359
     end
     object btnEtqSimples: TBitBtn
-      Left = 183
+      Left = 179
       Top = 9
       Width = 122
       Height = 30
@@ -96,35 +99,34 @@ inherited FrmManGondolaImprimir: TFrmManGondolaImprimir
       ParentFont = False
       TabOrder = 0
       OnClick = btnEtqSimplesClick
+      ExplicitLeft = 175
     end
   end
   inherited pnlDados: TPanel
     Width = 567
-    Height = 144
-    ExplicitWidth = 567
-    ExplicitHeight = 144
+    Height = 150
+    ExplicitWidth = 563
+    ExplicitHeight = 129
     inherited pgcManutencao: TPageControl
       Width = 563
-      Height = 140
+      Height = 146
       ParentFont = False
-      ExplicitWidth = 563
-      ExplicitHeight = 140
+      ExplicitWidth = 559
+      ExplicitHeight = 125
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 555
-        ExplicitHeight = 112
+        ExplicitHeight = 118
         inherited pnlDadosPrincipais: TPanel
           Width = 555
-          Height = 112
-          ExplicitWidth = 555
-          ExplicitHeight = 112
+          Height = 118
+          ExplicitWidth = 551
+          ExplicitHeight = 97
           object grpEstoque: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
             Width = 154
-            Height = 102
+            Height = 108
             Align = alLeft
             Caption = '|Op'#231#245'es de Impress'#227'o|'
             Font.Charset = DEFAULT_CHARSET
@@ -137,6 +139,7 @@ inherited FrmManGondolaImprimir: TFrmManGondolaImprimir
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 0
+            ExplicitHeight = 87
             object cxrdgrpOpcoesImpressao: TcxRadioGroup
               Left = 5
               Top = 15
@@ -167,7 +170,8 @@ inherited FrmManGondolaImprimir: TFrmManGondolaImprimir
               TabOrder = 0
               OnClick = cxrdgrpOpcoesImpressaoClick
               OnExit = cxrdgrpOpcoesImpressaoExit
-              Height = 82
+              ExplicitHeight = 67
+              Height = 88
               Width = 144
             end
           end
@@ -176,7 +180,7 @@ inherited FrmManGondolaImprimir: TFrmManGondolaImprimir
             Left = 165
             Top = 5
             Width = 385
-            Height = 102
+            Height = 108
             Align = alClient
             Caption = '|Op'#231#245'es de G'#244'ndola|'
             Font.Charset = DEFAULT_CHARSET
@@ -189,6 +193,8 @@ inherited FrmManGondolaImprimir: TFrmManGondolaImprimir
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 381
+            ExplicitHeight = 87
             object Label4: TLabel
               Left = 8
               Top = 20
@@ -296,7 +302,7 @@ inherited FrmManGondolaImprimir: TFrmManGondolaImprimir
           Left = 0
           Top = 0
           Width = 555
-          Height = 112
+          Height = 118
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -308,7 +314,7 @@ inherited FrmManGondolaImprimir: TFrmManGondolaImprimir
             Left = 5
             Top = 5
             Width = 545
-            Height = 102
+            Height = 108
             Align = alClient
             Caption = '|Impressora de G'#244'ndola|'
             Font.Charset = DEFAULT_CHARSET

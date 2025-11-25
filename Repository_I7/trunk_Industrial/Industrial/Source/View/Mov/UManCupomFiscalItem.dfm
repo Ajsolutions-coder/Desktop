@@ -1,0 +1,492 @@
+inherited frmManCupomFiscalItem: TfrmManCupomFiscalItem
+  Caption = 'Retaguarda Parmasoft - Manuten'#231#227'o de Cupons Fiscais.'
+  ClientHeight = 193
+  ClientWidth = 652
+  ExplicitWidth = 658
+  ExplicitHeight = 222
+  PixelsPerInch = 96
+  TextHeight = 13
+  inherited pnlControles: TPanel
+    Top = 147
+    Width = 652
+    ExplicitTop = 147
+    ExplicitWidth = 652
+    inherited btnFechar: TBitBtn
+      Left = 520
+      ExplicitLeft = 520
+    end
+    inherited btnConfirmar: TBitBtn
+      Left = 519
+      ExplicitLeft = 519
+    end
+    inherited btnCancelar: TBitBtn
+      Left = 394
+      ExplicitLeft = 394
+    end
+  end
+  inherited pnlDados: TPanel
+    Width = 652
+    Height = 147
+    ExplicitWidth = 652
+    ExplicitHeight = 147
+    inherited pgcManutencao: TPageControl
+      Width = 648
+      Height = 143
+      ExplicitWidth = 648
+      ExplicitHeight = 143
+      inherited tsDadosPrincipais: TTabSheet
+        ExplicitLeft = 4
+        ExplicitTop = 24
+        ExplicitWidth = 640
+        ExplicitHeight = 115
+        inherited pnlDadosPrincipais: TPanel
+          Width = 640
+          Height = 115
+          Padding.Left = 3
+          Padding.Top = 3
+          Padding.Right = 3
+          Padding.Bottom = 3
+          ExplicitWidth = 640
+          ExplicitHeight = 115
+          object grpDadosItem: TGroupBox
+            Left = 5
+            Top = 5
+            Width = 630
+            Height = 105
+            Align = alClient
+            Caption = '| Dados do Item |'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 0
+            object lbl9: TLabel
+              Left = 9
+              Top = 19
+              Width = 22
+              Height = 13
+              Caption = 'Seq.'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl8: TLabel
+              Left = 154
+              Top = 18
+              Width = 80
+              Height = 13
+              Caption = 'Produto Digitado'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl7: TLabel
+              Left = 254
+              Top = 18
+              Width = 102
+              Height = 13
+              Caption = 'Descri'#231#227'o do Produto'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl1: TLabel
+              Left = 9
+              Top = 61
+              Width = 25
+              Height = 13
+              Caption = 'Unid.'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl2: TLabel
+              Left = 52
+              Top = 18
+              Width = 31
+              Height = 13
+              Caption = 'Status'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl13: TLabel
+              Left = 52
+              Top = 61
+              Width = 56
+              Height = 13
+              Caption = 'Quantidade'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl10: TLabel
+              Left = 139
+              Top = 61
+              Width = 62
+              Height = 13
+              Caption = 'Unit'#225'rio Item'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl11: TLabel
+              Left = 226
+              Top = 61
+              Width = 67
+              Height = 13
+              Caption = 'SubTotal Item'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl3: TLabel
+              Left = 313
+              Top = 62
+              Width = 45
+              Height = 13
+              Caption = 'Desconto'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl4: TLabel
+              Left = 400
+              Top = 62
+              Width = 48
+              Height = 13
+              Caption = 'Acr'#233'scimo'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl5: TLabel
+              Left = 487
+              Top = 62
+              Width = 49
+              Height = 13
+              Caption = 'Total Item'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl6: TLabel
+              Left = 574
+              Top = 61
+              Width = 22
+              Height = 13
+              Caption = 'Trib.'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object dbedtCFII_SEQUENCIAL: TcxDBTextEdit
+              Left = 9
+              Top = 35
+              DataBinding.DataField = 'CFII_SEQUENCIAL'
+              DataBinding.DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+              Enabled = False
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.CharCase = ecUpperCase
+              Properties.ReadOnly = True
+              Style.Color = clInactiveBorder
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.IsFontAssigned = True
+              StyleDisabled.TextColor = clWindowText
+              TabOrder = 0
+              Width = 37
+            end
+            object dbedtCFII_PRODUTO_DIGITADO: TcxDBTextEdit
+              Left = 154
+              Top = 34
+              DataBinding.DataField = 'CFII_PRODUTO_DIGITADO'
+              DataBinding.DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+              Enabled = False
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.CharCase = ecUpperCase
+              Properties.ReadOnly = False
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.TextStyle = []
+              Style.IsFontAssigned = True
+              StyleDisabled.TextColor = clWindowText
+              TabOrder = 2
+              Width = 94
+            end
+            object edtDescricaoProduto: TcxTextEdit
+              Left = 254
+              Top = 34
+              Enabled = False
+              ParentFont = False
+              Properties.AutoSelect = False
+              Properties.HideSelection = False
+              StyleDisabled.Color = clWindow
+              StyleDisabled.TextColor = clBackground
+              TabOrder = 3
+              Width = 366
+            end
+            object dbedtCFII_UNIDADE: TcxDBTextEdit
+              Left = 9
+              Top = 77
+              DataBinding.DataField = 'CFII_UNIDADE'
+              DataBinding.DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+              Enabled = False
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.CharCase = ecUpperCase
+              Properties.ReadOnly = False
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.TextStyle = []
+              Style.IsFontAssigned = True
+              StyleDisabled.TextColor = clWindowText
+              TabOrder = 4
+              Width = 37
+            end
+            object dbcbbCFII_SITUACAO: TJvDBComboBox
+              Left = 52
+              Top = 34
+              Width = 96
+              Height = 22
+              Style = csOwnerDrawFixed
+              DataField = 'CFII_SITUACAO'
+              DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+              Enabled = False
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              Items.Strings = (
+                'ATIVO'
+                'CANCELADO')
+              ParentFont = False
+              TabOrder = 1
+              UpdateFieldImmediatelly = True
+              Values.Strings = (
+                'A'
+                'C')
+              ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+              ListSettings.OutfilteredValueFont.Color = clRed
+              ListSettings.OutfilteredValueFont.Height = -11
+              ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+              ListSettings.OutfilteredValueFont.Style = []
+            end
+            object dbedtCFII_QUANTIDADE: TJvDBCalcEdit
+              Left = 52
+              Top = 77
+              Width = 81
+              Height = 21
+              Alignment = taCenter
+              DisplayFormat = ',0.000'
+              Enabled = False
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 5
+              DisabledTextColor = clWindowText
+              DecimalPlacesAlwaysShown = False
+              DataField = 'CFII_QUANTIDADE'
+              DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+            end
+            object dbedtCFII_VALOR_UNITARIO: TJvDBCalcEdit
+              Left = 139
+              Top = 77
+              Width = 81
+              Height = 21
+              Alignment = taCenter
+              DisplayFormat = ',0.00'
+              Enabled = False
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 6
+              DisabledTextColor = clWindowText
+              DecimalPlacesAlwaysShown = False
+              DataField = 'CFII_VALOR_UNITARIO'
+              DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+            end
+            object dbedtCFII_SUB_TOTAL: TJvDBCalcEdit
+              Left = 226
+              Top = 77
+              Width = 81
+              Height = 21
+              Alignment = taCenter
+              DisplayFormat = ',0.00'
+              Enabled = False
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 7
+              DisabledTextColor = clWindowText
+              DecimalPlacesAlwaysShown = False
+              DataField = 'CFII_SUB_TOTAL'
+              DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+            end
+            object dbedtCFII_DESCONTO_ITEM: TJvDBCalcEdit
+              Left = 313
+              Top = 77
+              Width = 81
+              Height = 21
+              Alignment = taCenter
+              DisplayFormat = ',0.00'
+              Enabled = False
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 8
+              DisabledTextColor = clWindowText
+              DisabledColor = 12895487
+              DecimalPlacesAlwaysShown = False
+              DataField = 'CFII_DESCONTO_ITEM'
+              DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+            end
+            object dbedtCFII_ACRESCIMO_ITEM: TJvDBCalcEdit
+              Left = 400
+              Top = 77
+              Width = 81
+              Height = 21
+              Alignment = taCenter
+              DisplayFormat = ',0.00'
+              Enabled = False
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 9
+              DisabledTextColor = clWindowText
+              DisabledColor = 12713921
+              DecimalPlacesAlwaysShown = False
+              DataField = 'CFII_ACRESCIMO_ITEM'
+              DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+            end
+            object dbedtCFII_VALOR_TOTAL: TJvDBCalcEdit
+              Left = 487
+              Top = 77
+              Width = 81
+              Height = 21
+              Alignment = taCenter
+              DisplayFormat = ',0.00'
+              Enabled = False
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 10
+              DisabledTextColor = clWindowText
+              DecimalPlacesAlwaysShown = False
+              DataField = 'CFII_VALOR_TOTAL'
+              DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+            end
+            object dbedtCFII_TRIBUTACAO: TcxDBTextEdit
+              Left = 574
+              Top = 77
+              DataBinding.DataField = 'CFII_TRIBUTACAO'
+              DataBinding.DataSource = DMCupomFiscal.dsTB_CUPOM_FISCAL_ITEM
+              Enabled = False
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.CharCase = ecUpperCase
+              Properties.ReadOnly = False
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.TextStyle = []
+              Style.IsFontAssigned = True
+              StyleDisabled.TextColor = clWindowText
+              TabOrder = 11
+              Width = 46
+            end
+          end
+        end
+      end
+    end
+  end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 224
+    Top = 442
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Left = 72
+    Top = 442
+  end
+  inherited cxstylrpstryCores: TcxStyleRepository
+    Left = 160
+    Top = 442
+    PixelsPerInch = 96
+  end
+end

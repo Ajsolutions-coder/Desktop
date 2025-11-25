@@ -3371,7 +3371,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
             Height = 232
             Align = alClient
             TabOrder = 2
-            ExplicitWidth = 862
             object grpDocReferenciado: TGroupBox
               AlignWithMargins = True
               Left = 4
@@ -3774,7 +3773,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
             end
           end
           object btnImportarDados: TBitBtn
-            Left = 698
+            Left = 686
             Top = 68
             Width = 127
             Height = 50
@@ -3902,7 +3901,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
             Spacing = 2
             TabOrder = 1
             OnClick = btnImportarDadosClick
-            ExplicitLeft = 702
           end
         end
       end
@@ -3932,8 +3930,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitWidth = 864
-          ExplicitHeight = 424
           object cxgrdItensNotaFiscal: TcxGrid
             Left = 2
             Top = 35
@@ -3948,8 +3944,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
             ParentFont = False
             PopupMenu = pmOpcoes
             TabOrder = 0
-            ExplicitWidth = 860
-            ExplicitHeight = 343
             object cxgrdbtblvwItens: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -4293,8 +4287,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
             ParentFont = False
             ShowCaption = False
             TabOrder = 1
-            ExplicitTop = 378
-            ExplicitWidth = 860
             object btnOpcoes: TcxButton
               AlignWithMargins = True
               Left = 520
@@ -4409,7 +4401,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
               Font.Style = [fsBold]
               ParentFont = False
               OnClick = btnLancarFinanceiroClick
-              ExplicitLeft = 684
             end
             object btnVisualizarItem: TcxButton
               AlignWithMargins = True
@@ -4513,7 +4504,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 860
             object dbedtNFI_PRODUTO: TcxDBTextEdit
               Left = 129
               Top = 7
@@ -6397,8 +6387,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitWidth = 852
-                ExplicitHeight = 248
                 object Label47: TLabel
                   Left = 176
                   Top = 13
@@ -6520,7 +6508,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                   ParentFont = False
                   ShowCaption = False
                   TabOrder = 0
-                  ExplicitHeight = 240
                   object btnGerar: TBitBtn
                     Left = 2
                     Top = 2
@@ -7323,6 +7310,8 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
+                ExplicitWidth = 852
+                ExplicitHeight = 248
                 object grpDadosConsulta: TGroupBox
                   Left = 172
                   Top = 4
@@ -7340,6 +7329,8 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                   Padding.Bottom = 3
                   ParentFont = False
                   TabOrder = 0
+                  ExplicitWidth = 676
+                  ExplicitHeight = 240
                   object mmoConsultaSituacaoSefaz: TcxMemo
                     Left = 5
                     Top = 15
@@ -7362,6 +7353,8 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                     StyleHot.LookAndFeel.NativeStyle = True
                     StyleHot.LookAndFeel.SkinName = 'UserSkin'
                     TabOrder = 0
+                    ExplicitWidth = 666
+                    ExplicitHeight = 220
                     Height = 221
                     Width = 670
                   end
@@ -7377,6 +7370,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                   Caption = 'pnlControlesConsultarNFe'
                   ShowCaption = False
                   TabOrder = 1
+                  ExplicitHeight = 240
                   object btnConsultarNFe: TBitBtn
                     Left = 2
                     Top = 2
@@ -7633,7 +7627,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                   object lblAvisoMotivo: TLabel
                     Left = 5
                     Top = 87
-                    Width = 200
+                    Width = 668
                     Height = 13
                     Align = alBottom
                     Alignment = taCenter
@@ -7644,6 +7638,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                     Font.Name = 'Tahoma'
                     Font.Style = []
                     ParentFont = False
+                    ExplicitWidth = 200
                   end
                   object mmoMotivoCancelamento: TcxMemo
                     Left = 5
@@ -8194,7 +8189,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                   object Label82: TLabel
                     Left = 5
                     Top = 80
-                    Width = 200
+                    Width = 846
                     Height = 13
                     Align = alBottom
                     Alignment = taCenter
@@ -8205,6 +8200,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                     Font.Name = 'Tahoma'
                     Font.Style = []
                     ParentFont = False
+                    ExplicitWidth = 200
                   end
                   object mmoCorrecao: TcxMemo
                     Left = 5

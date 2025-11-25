@@ -215,7 +215,6 @@ uses
   UManBorderoRecebimento in 'View\Mov\UManBorderoRecebimento.pas' {FrmManBorderoRecebimento},
   UManBorderoRecebimentoConf in 'View\Mov\UManBorderoRecebimentoConf.pas' {frmManBorderoRecebimentoConf},
   UManBorderoRecSelecionarRec in 'View\Mov\UManBorderoRecSelecionarRec.pas' {FrmManBorderoRecSelecionarRec},
-  UManBorderoResiduo in 'View\Mov\UManBorderoResiduo.pas' {FrmManBorderoResiduo},
   UManBorderoResiduoSelecionarPag in 'View\Mov\UManBorderoResiduoSelecionarPag.pas' {frmManBorderoResiduoSelecionarPag},
   UManBorderoResiduoSelecionarRec in 'View\Mov\UManBorderoResiduoSelecionarRec.pas' {FrmManBorderoResiduoSelecionarRec},
   UManChequeEmitido in 'View\Mov\UManChequeEmitido.pas' {FrmManChequeEmitido},
@@ -240,7 +239,6 @@ uses
   UMovBorderoNegociacao in 'View\Mov\UMovBorderoNegociacao.pas' {frmMovBorderoNegociacao},
   UMovBorderoPagamento in 'View\Mov\UMovBorderoPagamento.pas' {FrmMovBorderoPagamento},
   UMovBorderoRecebimento in 'View\Mov\UMovBorderoRecebimento.pas' {FrmMovBorderoRecebimento},
-  UMovBorderoResiduo in 'View\Mov\UMovBorderoResiduo.pas' {FrmMovBorderoResiduo},
   UMovChequeEmitido in 'View\Mov\UMovChequeEmitido.pas' {FrmMovChequeEmitido},
   UMovChequeRecebido in 'View\Mov\UMovChequeRecebido.pas' {FrmMovChequeRecebido},
   UMovColaboradorOcorrencia in 'View\Mov\UMovColaboradorOcorrencia.pas' {frmMovColaboradorOcorrencia},
@@ -368,7 +366,10 @@ uses
   VisualizaImagensDasGuiasAbertas in '..\..\..\..\Global\Source\Controller\VisualizaImagensDasGuiasAbertas.pas',
   RelCarteirinhaPreferencial in 'View\Rel\RelCarteirinhaPreferencial.pas' {frmRelCarteirinhaPreferencial},
   TDI in '..\..\..\..\Global\Source\Controller\TDI.pas',
-  UFrmManGraficoMovCarne in 'View\Mov\UFrmManGraficoMovCarne.pas' {frmManGraficoMovCarne};
+  UFrmManGraficoMovCarne in 'View\Mov\UFrmManGraficoMovCarne.pas' {frmManGraficoMovCarne},
+  UMovBorderoResiduo in 'View\Mov\UMovBorderoResiduo.pas' {FrmMovBorderoResiduo},
+  UManBorderoResiduo in 'View\Mov\UManBorderoResiduo.pas' {FrmManBorderoResiduo},
+  UCadTaxaAdesao in 'View\Cad\UCadTaxaAdesao.pas' {frmCadTaxaAdesao};
 
 {$R *.res}
 
@@ -481,8 +482,7 @@ begin
   Application.CreateForm(TDMProdLigacao, DMProdLigacao);
   Application.CreateForm(TDMProdCor, DMProdCor);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
-  Application.CreateForm(TfrmRelCarteirinhaPreferencial, frmRelCarteirinhaPreferencial);
-  Application.CreateForm(TfrmManGraficoMovCarne, frmManGraficoMovCarne);
+  Application.CreateForm(TfrmCadTaxaAdesao, frmCadTaxaAdesao);
   Application.Run;
 
 end.

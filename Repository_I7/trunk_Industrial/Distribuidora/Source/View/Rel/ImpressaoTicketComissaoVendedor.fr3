@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Tag="1" Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintMode="pmSplit" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="42425,7264290046" ReportOptions.Description.Text="" ReportOptions.LastChange="45952,3841196759" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure ReportTitle1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;&#13;&#10;end;&#13;&#10;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end." OnReportPrint="frxReportOnReportPrint">
+  <Datasets>
+    <item DataSet="frxdbdtstCOMISSAO_REC" DataSetName="frxDBDatasetComissaoRec"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variaveis Externas"/>
+    <item Name="vEmpresa"/>
+    <item Name="vMostraRestante"/>
+    <item Name="vValorRestante"/>
+    <item Name="vMostraVendedor"/>
+    <item Name="vDadosEmpresa"/>
+    <item Name="vConsumidorFinal"/>
+    <item Name="vFiltro"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="ImpressaoTicketComissaoVendedor" PaperWidth="74" PaperHeight="297" PaperSize="256" LeftMargin="0" RightMargin="0" TopMargin="0" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" Duplex="dmSimplex" EndlessHeight="True" ResetPageNumbers="True" HGuides.Text="" VGuides.Text="">
+    <TfrxHeader Name="Header1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="20,19063894" Left="0" Top="188,9765" Width="279,68522">
+      <TfrxMemoView Name="Memo24" Align="baClient" Left="0" Top="0" Width="279,68522" Height="20,19063894" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo25" Left="0,92125984" Top="2,00069947" Width="94,77009105" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="NOME"/>
+      <TfrxMemoView Name="Memo31" Left="191,38827669" Top="2,00069947" Width="79,37013" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="COMISSAO"/>
+      <TfrxMemoView Name="Memo34" Left="98,26778" Top="2,00069947" Width="90,70872" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="VENDAS"/>
+    </TfrxHeader>
+    <TfrxReportTitle Name="ReportTitle1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="47,24407496" Left="0" Top="18,89765" Width="279,68522" OnBeforePrint="ReportTitle1OnBeforePrint">
+      <TfrxMemoView Name="mmDadosEmpresa" Left="0,92125984" Top="0,83611619" Width="270,23622047" Height="41,57483" Font.Charset="0" Font.Color="0" Font.Height="-19" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Relatório Comissão de Vendedor"/>
+    </TfrxReportTitle>
+    <TfrxMasterData Name="ItensOrcamento" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="28,34645669" Left="0" Top="230,55133" Width="279,68522" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstCOMISSAO_REC" DataSetName="frxDBDatasetComissaoRec" RowCount="0">
+      <TfrxMemoView Name="Memo10" Align="baClient" Left="0" Top="0" Width="279,68522" Height="28,34645669" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo7" Left="0" Top="2,77953" Width="94,77009105" Height="22,67718" DataField="CR_NOME_VENDEDOR" DataSet="frxdbdtstCOMISSAO_REC" DataSetName="frxDBDatasetComissaoRec" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[frxDBDatasetComissaoRec.&#34;CR_NOME_VENDEDOR&#34;]"/>
+      <TfrxMemoView Name="Memo8" Left="190,46701685" Top="2,77953" Width="79,37013" Height="22,67716535" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[(&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_COMISSAO&#34;&#62;+&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_COMISSAO_JUROS&#34;&#62;+&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_COMISSAO_MULTA&#34;&#62;)-&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_COMISSAO_DEVOLVIDO&#34;&#62;]"/>
+      <TfrxMemoView Name="Memo9" Left="97,34652016" Top="2,77953" Width="90,70872" Height="22,67718" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[(&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_RECEBIDO&#34;&#62;+&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_JUROS&#34;&#62;+&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_MULTA&#34;&#62;) -&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_DEVOLVIDO&#34;&#62;]"/>
+    </TfrxMasterData>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="37,79526827" Left="0" Top="90,70872" Width="279,68522">
+      <TfrxMemoView Name="Memo6" Align="baClient" Left="0" Top="0" Width="279,68522" Height="37,79526827" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Times New Roman" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo4" Left="0,92125984" Top="1,51735965" Width="270,23622047" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="DATA EMISSAO: [&#60;Date&#62;] [&#60;Time&#62;]"/>
+      <TfrxMemoView Name="Memo1" Left="0,92125984" Top="18,89765" Width="270,23622047" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="[vFiltro]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxPageHeader>
+    <TfrxFooter Name="Footer1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="56,69295" Left="0" Top="283,46475" Width="279,68522">
+      <TfrxMemoView Name="Memo23" Align="baClient" Left="0" Top="0" Width="279,68522" Height="56,69295" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" Frame.Typ="8" ParentFont="False" WordWrap="False" Text=""/>
+      <TfrxMemoView Name="Memo11" Left="0" Top="2,77953" Width="94,77009105" Height="30,23622535" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="TOTAL  GERAL:"/>
+      <TfrxMemoView Name="Memo12" Left="190,46701685" Top="2,77953" Width="79,37007874" Height="30,23622535" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[SUM((&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_COMISSAO&#34;&#62;+&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_COMISSAO_JUROS&#34;&#62;+&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_COMISSAO_MULTA&#34;&#62;) -&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_COMISSAO_DEVOLVIDO&#34;&#62;,ItensOrcamento)]"/>
+      <TfrxMemoView Name="Memo13" Left="97,34652016" Top="2,77953" Width="90,70866142" Height="30,23622535" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" Text="[SUM((&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_RECEBIDO&#34;&#62;+&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_JUROS&#34;&#62;+&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_MULTA&#34;&#62;)-&#60;frxDBDatasetComissaoRec.&#34;CR_VLR_DEVOLVIDO&#34;&#62;,ItensOrcamento)]"/>
+      <TfrxLineView Name="Line1" Left="-1" Top="49,13389" Width="283,46475" Height="0" Color="0" Diagonal="True"/>
+    </TfrxFooter>
+  </TfrxReportPage>
+</TfrxReport>

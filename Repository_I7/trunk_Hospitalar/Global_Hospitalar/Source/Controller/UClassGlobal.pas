@@ -795,12 +795,24 @@ begin
     fdQuery.SQL.Add(' matching (seq_empresa, seq_tabela) ');
 
     fdQuery.ParamByName('seq_sequencial').AsInteger := PSequencia;
+
     if (pMultiEmpresa) then
       fdQuery.ParamByName('seq_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+
     fdQuery.ParamByName('seq_tabela').AsString := PTabela;
-    fdQuery.ExecSQL;
+
+    try
+      fdQuery.ExecSQL;
+    except
+      if (DMBase.fdtrnsBase.Active) then
+        DMBase.fdtrnsBase.Rollback;
+
+      //TGlobal.GetInstance.AtualizarSequencia(PTabela, PSequencia, pMultiEmpresa);
+    end;
+
     if (DMBase.fdtrnsBase.Active) then
       DMBase.fdtrnsBase.Commit;
+
     fdQuery.Close;
   finally
     FreeAndNil(fdQuery);
@@ -1807,18 +1819,24 @@ begin
 
     if (pMultiEmpresa) then
       Query.SQL.Add('and  (tb_sequencial.seq_empresa = :seq_empresa) ');
+
     Query.SQL.Add(' order by tb_sequencial.seq_sequencial desc ');
+
     if (pMultiEmpresa) then
       Query.ParamByName('seq_empresa').AsInteger := TGlobal.GetInstance.EmpId;
 
     Query.ParamByName('seq_tabela').AsString := PTabela;
     Query.Open;
+
     if (Query.RecordCount > 0) then
       proximo_id := Query.FieldByName('seq_sequencial').AsInteger + 1;
     // Atualizar a sequencia
+
     TGlobal.GetInstance.AtualizarSequencia(PTabela, proximo_id, pMultiEmpresa);
+
     if (DMBase.fdtrnsBase.Active) then
       DMBase.fdtrnsBase.Commit;
+
     Query.Close;
   finally
     FreeAndNil(Query);

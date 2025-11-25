@@ -3,52 +3,49 @@ inherited FrmManMovimentoCaixa: TFrmManMovimentoCaixa
   ClientHeight = 442
   ClientWidth = 557
   OnClose = FormClose
-  ExplicitWidth = 563
-  ExplicitHeight = 471
-  PixelsPerInch = 96
+  ExplicitWidth = 569
+  ExplicitHeight = 480
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 382
     Width = 557
-    ExplicitTop = 369
-    ExplicitWidth = 557
+    ExplicitTop = 381
+    ExplicitWidth = 553
     inherited btnCancelar: TcxButton
       Left = 252
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 252
+      ExplicitLeft = 248
     end
     inherited btnConfirmar: TcxButton
       Left = 353
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 353
+      ExplicitLeft = 349
     end
     inherited btnFechar: TcxButton
       Left = 454
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 454
+      ExplicitLeft = 450
     end
   end
   inherited pnlDados: TPanel
     Width = 557
     Height = 382
-    ExplicitWidth = 557
-    ExplicitHeight = 369
+    ExplicitWidth = 553
+    ExplicitHeight = 381
     inherited pgcManutencao: TPageControl
       Width = 553
       Height = 378
-      ExplicitWidth = 553
-      ExplicitHeight = 365
+      ExplicitWidth = 549
+      ExplicitHeight = 377
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 545
-        ExplicitHeight = 337
+        ExplicitHeight = 350
         inherited pnlDadosPrincipais: TPanel
           Width = 545
           Height = 350
           ParentFont = False
-          ExplicitWidth = 545
-          ExplicitHeight = 337
+          ExplicitWidth = 541
+          ExplicitHeight = 349
           object lbl1: TLabel
             Left = 10
             Top = 15
@@ -763,7 +760,8 @@ inherited FrmManMovimentoCaixa: TFrmManMovimentoCaixa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 12
-            ExplicitTop = 222
+            ExplicitTop = 234
+            ExplicitWidth = 531
             object dbmmoMOV_OBSERVACAO: TcxDBMemo
               AlignWithMargins = True
               Left = 5
@@ -780,6 +778,7 @@ inherited FrmManMovimentoCaixa: TFrmManMovimentoCaixa
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
+              ExplicitWidth = 521
               Height = 87
               Width = 525
             end

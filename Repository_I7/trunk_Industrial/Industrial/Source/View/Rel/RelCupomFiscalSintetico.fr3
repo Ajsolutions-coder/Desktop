@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Padrão" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="41976,5957503009" ReportOptions.Description.Text="" ReportOptions.LastChange="42495,6032136343" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;  &#13;&#10;end;&#13;&#10;               &#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM"/>
+    <item DataSet="frxdbdtstREL_CUPOM_ITEM" DataSetName="frxDBDatasetREL_CUPOM_ITEM"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelCupomFiscalSintetico" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="4" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89765" Left="0" Top="415,7483" Width="759,68553">
+      <TfrxMemoView Name="Memo4" Left="0" Top="1" Width="506,45702" Height="15,11812" AutoWidth="True" Text="[Date] [Time]"/>
+      <TfrxMemoView Name="Memo5" Align="baRight" Left="684,09493" Top="1" Width="75,5906" Height="15,11812" HAlign="haRight" Text="Página [Page#]"/>
+    </TfrxPageFooter>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89765" Left="0" Top="245,66945" Width="759,68553" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" PrintIfDetailEmpty="True" RowCount="0">
+      <TfrxMemoView Name="Memo29" Align="baClient" Left="0" Top="0" Width="759,68553" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="4" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="759,68553" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBDatasetREL_CUPOMCFI_SITUACAO" Left="0" Top="1,88976988000002" Width="71,81107" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetREL_CUPOM.&#34;CFI_SITUACAO&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetREL_CUPOMCFI_ID" Left="75" Top="1,88976988000002" Width="64,25201" Height="15,11811024" DataField="CFI_ID" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetREL_CUPOM.&#34;CFI_ID&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetREL_CUPOMCFI_COO" Left="141" Top="1,88976988000002" Width="64,2519685" Height="15,11811024" DataField="CFI_COO" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetREL_CUPOM.&#34;CFI_COO&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetREL_CUPOMCFI_DT_EMISSAO" Left="208" Top="1,88976988000002" Width="79,37013" Height="15,11811024" DataField="CFI_DT_EMISSAO" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[frxDBDatasetREL_CUPOM.&#34;CFI_DT_EMISSAO&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetREL_CUPOMCFI_VALOR_TOTAL" Left="674,55133" Top="1,88976988000002" Width="81,96073" Height="15,11811024" DataField="CFI_VALOR_TOTAL" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDatasetREL_CUPOM.&#34;CFI_VALOR_TOTAL&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetREL_CUPOMCLI_RSOCIAL_NOME" Left="290" Top="1,88976988000002" Width="381,73253" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[&#60;frxDBDatasetREL_CUPOM.&#34;CFI_CLIENTE&#34;&#62;] - [&#60;frxDBDatasetREL_CUPOM.&#34;CLI_RSOCIAL_NOME&#34;&#62;]"/>
+    </TfrxMasterData>
+    <TfrxReportSummary Name="ReportSummary1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="370,39394" Width="759,68553">
+      <TfrxMemoView Name="Memo28" Left="541,98423" Top="3,77953000000008" Width="113,3859" Height="15,11811024" Font.Charset="1" Font.Color="8388608" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Total do Período:"/>
+      <TfrxMemoView Name="Memo24" Left="655,65368" Top="3,77953000000002" Width="100,85838" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDatasetREL_CUPOM.&#34;CFI_VALOR_TOTAL&#34;&#62;,MasterData1)]"/>
+    </TfrxReportSummary>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89765" Left="0" Top="204,09462" Width="759,68553" Condition="frxDBDatasetREL_CUPOM.&#34;ECF_DESCRICAO&#34;">
+      <TfrxMemoView Name="frxDBDatasetREL_CUPOMECF_NUMERO_CX" Left="0" Top="1,70068000000001" Width="751,45671" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="8388608" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="ECF: [&#60;frxDBDatasetREL_CUPOM.&#34;ECF_NUMERO_SERIE&#34;&#62;] - [&#60;frxDBDatasetREL_CUPOM.&#34;ECF_DESCRICAO&#34;&#62;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="287,24428" Width="759,68553">
+      <TfrxMemoView Name="Memo2" Align="baClient" Left="0" Top="0" Width="759,68553" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo22" Left="541,98423" Top="4,77149000000003" Width="113,3859" Height="15,11811024" Font.Charset="1" Font.Color="8388608" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Valor Total:"/>
+      <TfrxMemoView Name="Memo23" Left="655,65368" Top="4,77149000000003" Width="100,85838" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[SUM(&#60;frxDBDatasetREL_CUPOM.&#34;CFI_VALOR_TOTAL&#34;&#62;,MasterData1)]"/>
+    </TfrxGroupFooter>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="125,48031496" Left="0" Top="18,89765" Width="759,68553">
+      <TfrxMemoView Name="Memo7" Align="baClient" Left="0" Top="0" Width="759,68553" Height="125,48031496" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo3" Align="baClient" Left="0" Top="0" Width="759,68553" Height="125,48031496" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo1" Left="1" Top="106,62987" Width="755,906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo10" Left="397,85019354" Top="34,81877559" Width="359,05535" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vEndEmpresa1]"/>
+      <TfrxMemoView Name="Memo11" Left="397,85019354" Top="64,05499606" Width="359,05535" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vEndEmpresa2]"/>
+      <TfrxMemoView Name="Memo12" Left="1" Top="3,58256" Width="389,29159" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[vTituloRelatorio]"/>
+      <TfrxMemoView Name="Memo13" Left="1" Top="37,8188" Width="389,29159" Height="45,35436" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordWrap="False" Text="[vDescFiltros]"/>
+      <TfrxMemoView Name="Memo14" Left="1" Top="87,83457" Width="60,47248" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: "/>
+      <TfrxMemoView Name="Memo15" Left="156,74026" Top="87,83461394" Width="37,7953" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: "/>
+      <TfrxMemoView Name="Memo16" Left="60,81107" Top="87,83461394" Width="79,37013" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Date]"/>
+      <TfrxMemoView Name="Memo18" Left="397,8506378" Top="7,58256" Width="359,05511811" Height="18,8976378" Text="[vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo17" Left="194,53556" Top="87,83457" Width="94,48825" Height="15,11811024" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="[Time]"/>
+      <TfrxMemoView Name="Memo6" Left="0" Top="108,79514988" Width="71,81107" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Status"/>
+      <TfrxMemoView Name="Memo8" Left="75" Top="108,79514988" Width="64,25201" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Código"/>
+      <TfrxMemoView Name="Memo9" Left="141" Top="108,79514988" Width="64,2519685" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Nº COO"/>
+      <TfrxMemoView Name="Memo19" Left="208" Top="108,79514988" Width="79,37013" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Data Venda"/>
+      <TfrxMemoView Name="Memo20" Left="674,55133" Top="108,79514988" Width="81,96073" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Valor Cupom"/>
+      <TfrxMemoView Name="Memo21" Left="290" Top="108,79514988" Width="381,73253" Height="15,11811024" DataSet="frxdbdtstREL_CUPOM" DataSetName="frxDBDatasetREL_CUPOM" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="Cliente">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxPageHeader>
+  </TfrxReportPage>
+</TfrxReport>

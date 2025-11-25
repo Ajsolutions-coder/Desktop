@@ -29,7 +29,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter, cxMemo, ACBrCEP;
+  dxSkinscxPCPainter, cxMemo, ACBrCEP, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
+  cxButtons;
 
 type
   TfrmManTransportador = class(TFrmManPadrao)
@@ -427,45 +432,45 @@ begin
 end;
 
 procedure TfrmManTransportador.btnConsultarCNPJCPFClick(Sender: TObject);
+var
+  vCidade: TCidade;
 begin
   inherited;
-  if (DMTransportador.fdqryTB_TRANSPORTADORTRANSP_TIPO_PESSOA.AsString = 'F') then
-  begin
-    // Consultar CPF
-    try
-      FrmManConsultaCPF := TFrmManConsultaCPF.Create(Self, 'IMP', ParametroAbertura);
-
-      FrmManConsultaCPF.edtCPF.Text := Trim(dbedtTRANSP_CPF_CNPJ.Text);
-
-      if (FrmManConsultaCPF.ShowModal = mrOk) then
-      begin
-        DMTransportador.fdqryTB_TRANSPORTADORTRANSP_RSOCIAL_NOME.AsString := FrmManConsultaCPF.ACBrConsultaCPF.Nome;
-        DMTransportador.fdqryTB_TRANSPORTADORTRANSP_CPF_CNPJ.AsString := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCPF.ACBrConsultaCPF.CPF);
-        FormatarCampos;
-      end;
-    finally
-      FrmManConsultaCPF.Release;
-    end;
-  end
-  else
   if (DMTransportador.fdqryTB_TRANSPORTADORTRANSP_TIPO_PESSOA.AsString = 'J') then
   begin
     // Consultar CNPJ
     try
       FrmManConsultaCNPJ := TFrmManConsultaCNPJ.Create(Self, 'IMP', ParametroAbertura);
-      FrmManConsultaCNPJ.medtCNPJ.Text := Trim(dbedtTRANSP_CPF_CNPJ.Text);
+      FrmManConsultaCNPJ.medtCNPJ.Text := TGlobal.GetInstance.RemoveMascara(Trim(dbedtTRANSP_CPF_CNPJ.Text));
       if (FrmManConsultaCNPJ.ShowModal = mrOk) then
       begin
-        DMTransportador.fdqryTB_TRANSPORTADORTRANSP_RSOCIAL_NOME.AsString     := FrmManConsultaCNPJ.ACBrConsultaCNPJ.RazaoSocial;
         DMTransportador.fdqryTB_TRANSPORTADORTRANSP_CPF_CNPJ.AsString         := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.CNPJ);
-//        DMFornecedor.fdqryTB_FORNECEDORFOR_DT_NASCIMENTO.AsDateTime  := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Abertura;
+        DMTransportador.fdqryTB_TRANSPORTADORTRANSP_RSOCIAL_NOME.AsString     := FrmManConsultaCNPJ.ACBrConsultaCNPJ.RazaoSocial;
+        //DMTransportador.fdqryTB_TRANSPORTADORTRANSP_DT_NASCIMENTO.AsDateTime  := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Abertura;
         DMTransportador.fdqryTB_TRANSPORTADORTRANSP_FANTASIA.AsString         := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Fantasia;
         DMTransportador.fdqryTB_TRANSPORTADORTRANSP_ENDERECO.AsString         := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Endereco;
         DMTransportador.fdqryTB_TRANSPORTADORTRANSP_NUMERO.AsString           := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Numero;
         DMTransportador.fdqryTB_TRANSPORTADORTRANSP_COMPLEMENTO.AsString      := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Complemento;
         DMTransportador.fdqryTB_TRANSPORTADORTRANSP_BAIRRO.AsString           := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Bairro;
         DMTransportador.fdqryTB_TRANSPORTADORTRANSP_CEP.AsString              := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.CEP);
-        FormatarCampos;
+
+        vCidade := UClassCidade.RetornarDadosCidade(0,
+                                                    '',
+                                                    FrmManConsultaCNPJ.ACBrConsultaCNPJ.Cidade,
+                                                    FrmManConsultaCNPJ.ACBrConsultaCNPJ.UF);
+        try
+           if (vCidade.CidId > 0) then
+           begin
+             DMTransportador.fdqryTB_TRANSPORTADORTRANSP_CIDADE.AsInteger := vCidade.CidId;
+             dbcbbTRANSP_CIDADEExit(Sender);
+           end;
+        finally
+          vCidade.Free;
+        end;
+
+        DMTransportador.fdqryTB_TRANSPORTADORTRANSP_EMAIL.AsString            := FrmManConsultaCNPJ.ACBrConsultaCNPJ.EndEletronico;
+        DMTransportador.fdqryTB_TRANSPORTADORTRANSP_TELEFONE.AsString         := FrmManConsultaCNPJ.ACBrConsultaCNPJ.Telefone;
+        DMTransportador.fdqryTB_TRANSPORTADORTRANSP_IE_RG.AsString            := TGlobal.GetInstance.RemoveMascara(FrmManConsultaCNPJ.ACBrConsultaCNPJ.InscricaoEstadual);
       end;
     finally
       FrmManConsultaCNPJ.Release;

@@ -1,0 +1,109 @@
+unit UDMColaborador;
+
+interface
+
+uses
+  System.Classes,
+  Data.DB,
+  FireDAC.Comp.Client, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet;
+
+type
+  TDMColaborador = class(TDataModule)
+    transColaborador: TFDTransaction;
+    fdqryLISTA_COLABORADOR: TFDQuery;
+    dtsLISTA_COLABORADOR: TDataSource;
+    dtsTB_COLABORADOR: TDataSource;
+    fdqryPESQUISA_COLABORADOR: TFDQuery;
+    dtsPESQUISA_COLABORADOR: TDataSource;
+    fdqryTB_COLABORADOR: TFDQuery;
+    fdqryPESQUISA_COLABORADORCOL_ID: TIntegerField;
+    fdqryPESQUISA_COLABORADORCOL_NOME: TStringField;
+    fdqryPESQUISA_COLABORADORCOL_APELIDO: TStringField;
+    fdqryLISTA_COLABORADORCOL_EMPRESA: TIntegerField;
+    fdqryLISTA_COLABORADORCOL_ID: TIntegerField;
+    fdqryLISTA_COLABORADORCOL_NOME: TStringField;
+    fdqryLISTA_COLABORADORCOL_APELIDO: TStringField;
+    fdqryLISTA_COLABORADORCOL_DT_NASCIMENTO: TDateField;
+    fdqryLISTA_COLABORADORCOL_ENDERECO: TStringField;
+    fdqryLISTA_COLABORADORCOL_BAIRRO: TStringField;
+    fdqryLISTA_COLABORADORCOL_NUMERO: TStringField;
+    fdqryLISTA_COLABORADORCOL_COMPLEMENTO: TStringField;
+    fdqryLISTA_COLABORADORCOL_CIDADE: TIntegerField;
+    fdqryLISTA_COLABORADORCOL_CEP: TStringField;
+    fdqryLISTA_COLABORADORCOL_SALARIO: TBCDField;
+    fdqryLISTA_COLABORADORCOL_STATUS: TStringField;
+    fdqryLISTA_COLABORADORCOL_PROFISSAO: TStringField;
+    fdqryLISTA_COLABORADORCOL_CPF: TStringField;
+    fdqryLISTA_COLABORADORCOL_RG: TStringField;
+    fdqryLISTA_COLABORADORCOL_ESTADO_CIVIL: TStringField;
+    fdqryLISTA_COLABORADORCOL_DT_CADASTRO: TDateField;
+    fdqryLISTA_COLABORADORCOL_EDITADO: TStringField;
+    fdqryTB_COLABORADORCOL_EMPRESA: TIntegerField;
+    fdqryTB_COLABORADORCOL_ID: TIntegerField;
+    fdqryTB_COLABORADORCOL_NOME: TStringField;
+    fdqryTB_COLABORADORCOL_APELIDO: TStringField;
+    fdqryTB_COLABORADORCOL_DT_NASCIMENTO: TDateField;
+    fdqryTB_COLABORADORCOL_ENDERECO: TStringField;
+    fdqryTB_COLABORADORCOL_BAIRRO: TStringField;
+    fdqryTB_COLABORADORCOL_NUMERO: TStringField;
+    fdqryTB_COLABORADORCOL_COMPLEMENTO: TStringField;
+    fdqryTB_COLABORADORCOL_CIDADE: TIntegerField;
+    fdqryTB_COLABORADORCOL_CEP: TStringField;
+    fdqryTB_COLABORADORCOL_SALARIO: TBCDField;
+    fdqryTB_COLABORADORCOL_STATUS: TStringField;
+    fdqryTB_COLABORADORCOL_PROFISSAO: TStringField;
+    fdqryTB_COLABORADORCOL_CPF: TStringField;
+    fdqryTB_COLABORADORCOL_RG: TStringField;
+    fdqryTB_COLABORADORCOL_ESTADO_CIVIL: TStringField;
+    fdqryTB_COLABORADORCOL_DT_CADASTRO: TDateField;
+    fdqryTB_COLABORADORCOL_EDITADO: TStringField;
+    fdqryTB_COLABORADORCOL_FUNCAO: TStringField;
+    fdqryLISTA_COLABORADORCOL_FUNCAO: TStringField;
+    fdqryLISTA_COLABORADORCOL_SERIE: TStringField;
+    fdqryLISTA_COLABORADORCOL_TITULO_ELEITOR: TStringField;
+    fdqryLISTA_COLABORADORCOL_TITULO_ZONA: TStringField;
+    fdqryLISTA_COLABORADORCOL_PIS: TStringField;
+    fdqryLISTA_COLABORADORCOL_DATA_ADMISSAO: TDateField;
+    fdqryLISTA_COLABORADORCOL_DATA_AFASTAMENTO: TDateField;
+    fdqryLISTA_COLABORADORCOL_HORARIO_ENTRADA: TTimeField;
+    fdqryLISTA_COLABORADORCOL_INTERVALO_INCIAIL: TTimeField;
+    fdqryLISTA_COLABORADORCOL_INTERVALO_FINAL: TTimeField;
+    fdqryLISTA_COLABORADORCOL_HORARIO_SAIDA: TTimeField;
+    fdqryLISTA_COLABORADORCOL_RAZAO_SOCIAL_REGISTRADA: TStringField;
+    fdqryLISTA_COLABORADORCOL_CARTAO_PONTO: TStringField;
+    fdqryTB_COLABORADORCOL_SERIE: TStringField;
+    fdqryTB_COLABORADORCOL_TITULO_ELEITOR: TStringField;
+    fdqryTB_COLABORADORCOL_TITULO_ZONA: TStringField;
+    fdqryTB_COLABORADORCOL_PIS: TStringField;
+    fdqryTB_COLABORADORCOL_DATA_ADMISSAO: TDateField;
+    fdqryTB_COLABORADORCOL_DATA_AFASTAMENTO: TDateField;
+    fdqryTB_COLABORADORCOL_HORARIO_ENTRADA: TTimeField;
+    fdqryTB_COLABORADORCOL_INTERVALO_INCIAIL: TTimeField;
+    fdqryTB_COLABORADORCOL_INTERVALO_FINAL: TTimeField;
+    fdqryTB_COLABORADORCOL_HORARIO_SAIDA: TTimeField;
+    fdqryTB_COLABORADORCOL_RAZAO_SOCIAL_REGISTRADA: TStringField;
+    fdqryTB_COLABORADORCOL_CARTAO_PONTO: TStringField;
+    fdqryTB_COLABORADORCOL_TITULO_SECAO: TStringField;
+    fdqryLISTA_COLABORADORCOL_TITULO_SECAO: TStringField;
+    fdqryLISTA_COLABORADORCOL_CARTEIRA_TRABALHO: TStringField;
+    fdqryTB_COLABORADORCOL_CARTEIRA_TRABALHO: TStringField;
+    fdqryTB_COLABORADORCOL_SALARIO_VALOR: TBCDField;
+    fdqryLISTA_COLABORADORCOL_SALARIO_VALOR: TBCDField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMColaborador: TDMColaborador;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+{$R *.dfm}
+
+end.

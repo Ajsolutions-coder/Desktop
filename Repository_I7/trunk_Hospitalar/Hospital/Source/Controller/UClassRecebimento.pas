@@ -258,6 +258,10 @@ Type
   procedure ImprimirRecibo(pCliente, pTipo, pDocumento: string; pValorRecebido: Currency = 0);
 
   function AbrirQueryGraficoMovCarne(pDataInicial, pDataFinal: TDate): integer;
+  function VerificarExistenciaIDRecebimento(pId: Integer): Boolean;
+
+  procedure AbrirQueryListaTaxaAdesao(pCliente: integer);
+  procedure FecharQueryListaTaxaAdesao;
 
   var
     // Querys para Lançar a Auditoria
@@ -267,7 +271,7 @@ Type
 implementation
 
 uses UClassCliente, UClassFormaPagto, UClassAuditoria, UClassBoleto,
-  UCadBoletoConf, UDMBoleto, UClassMovimentoConta, UManConfigBoletoPadrao, UDMFormaPagto;
+  UCadBoletoConf, UDMBoleto, UClassMovimentoConta, UManConfigBoletoPadrao, UDMFormaPagto, UClassSequencial;
 
 procedure AbrirQueryLista;
 begin
@@ -289,9 +293,7 @@ var
   SqlPadrao: String;
 begin
   DMRecebimento.fdqryLISTA_RECEBIMENTO.Close;
-//  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMRecebimento.fdqryLISTA_RECEBIMENTO);
   DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Clear;
-//  DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Add(SqlPadrao);
   DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Add(' select distinct                                                                    ' );
   DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Add('     tb_recebimento.rec_id,                                                         ' );
   DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Add('     tb_recebimento.rec_empresa,                                                    ' );
@@ -591,6 +593,12 @@ begin
     // 3 - Buscar o ultimo sequencial
     DMRecebimento.fdqryTB_RECEBIMENTOREC_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
     DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_RECEBIMENTO');
+
+    while VerificarExistenciaIDRecebimento(DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger) do
+    begin
+      DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger := UClassSequencial.RetornarID('TB_RECEBIMENTO', 0) + 1;
+      TGlobal.GetInstance.AtualizarSequencia('TB_RECEBIMENTO', DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger, True);
+    end;
 
     // 4 - Preecher os campos chave
     DMRecebimento.fdqryTB_RECEBIMENTOREC_TIPO.AsString := 'DP';
@@ -2757,13 +2765,14 @@ begin
   // Abrir Query Boletos
 
   try
-    UClassBoleto.FiltrarQueryListaBoletos(EmptyStr,
+    UClassBoleto.FiltrarQueryListaBoletos(DMRecebimento.fdqryLISTA_RECEBIMENTOREC_DOCUMENTO.AsString,
                                           EmptyStr,
                                           EmptyStr,
-                                          'MANUAL',
-                                          IntToStr(pId),
                                           EmptyStr,
                                           EmptyStr,
+                                          EmptyStr,
+                                          EmptyStr,
+                                          0,
                                           0,
                                           0,
                                           0);
@@ -3466,7 +3475,7 @@ begin
                                             DMBoleto.fdqryTB_BOLETO_CONFBOLC_ID.AsString,
                                             0,
                                             0,
-                                            0);
+                                            0,0);
 
       // Imprimir boletos originados desse PDV
       UClassBoleto.ImprimirBoletos;
@@ -3496,26 +3505,23 @@ begin
     Query.SQL.Add('   and                                                               ');
     Query.SQL.Add('      (tb_recebimento.rec_cliente = :rec_cliente)                    ');
     Query.SQL.Add('   and                                                               ');
-    Query.SQL.Add('      (tb_recebimento.rec_documento = :rec_documento)                ');
+    Query.SQL.Add('      (tb_recebimento.rec_origem = ''ADESAO'')                       ');
     Query.SQL.Add('   and                                                               ');
-    Query.SQL.Add('      (tb_recebimento.rec_status <> ''CN'')                        ');
+    Query.SQL.Add('      (tb_recebimento.rec_status <> ''CN'')                          ');
+
+    if not(pDocumento = EmptyStr) then
+    begin
+      Query.SQL.Add('   and                                                             ');
+      Query.SQL.Add('      (tb_recebimento.rec_documento = :rec_documento)              ');
+      Query.ParamByName('rec_documento').AsString := 'A' + pDocumento;
+    end;
 
     Query.ParamByName('rec_empresa').AsInteger    := TGlobal.GetInstance.EmpId;
     Query.ParamByName('rec_cliente').AsInteger    := pCliente;
-    Query.ParamByName('rec_documento').AsString   := pDocumento;
+
     Query.Open;
 
-    if (pAcao = 'I') then
-    begin
-      if (Query.RecordCount = 1) then
-        Result := 1
-    end;
-
-    if (pAcao = 'A') then
-    begin
-      if (Query.RecordCount > 1) then
-        Result := 1
-    end;
+    Result := Query.RecordCount;
   finally
     FreeAndNil(Query);
   end;
@@ -3596,7 +3602,12 @@ procedure AbrirQueryImpressaoRecibo(pPedido: integer = 0; pDocumento: string = '
 begin
   DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.Close;
   DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_id').AsInteger := pPedido;
+
+  DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_id').AsInteger := 0;
+  DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_documento').AsString := EmptyStr;
+
+  if (pPedido > 0) then
+    DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_id').AsInteger := pPedido;
 
   if not(pDocumento = EmptyStr) then
     DMRecebimento.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_documento').AsString := pDocumento;
@@ -3636,7 +3647,7 @@ end;
 procedure ImprimirRecibo(pCliente, pTipo, pDocumento: string; pValorRecebido: Currency = 0);
 begin
   if (pTipo = 'TAXA') then
-    UClassRecebimento.AbrirQueryImpressaoRecibo(0, 'A' + pCliente)
+    UClassRecebimento.AbrirQueryImpressaoRecibo(0, pDocumento)
   else
   if (pTipo = 'RECIBO') then
     UClassRecebimento.AbrirQueryImpressaoRecibo(0, pDocumento)
@@ -3711,6 +3722,50 @@ begin
     DMRecebimento.fdqryGRAFICO_CARNE.ParamByName('data_inicial').AsDate := pDataInicial;
     DMRecebimento.fdqryGRAFICO_CARNE.ParamByName('data_final').AsDate := pDataFinal;
   DMRecebimento.fdqryGRAFICO_CARNE.Open;
+end;
+
+function VerificarExistenciaIDRecebimento(pId: Integer): Boolean;
+var
+  Query: TFDQuery;
+  existe: Boolean;
+begin
+  Query := TFDQuery.Create(nil);
+  existe := False;
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMRecebimento.fdtrnsRecebimento;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                           ');
+    Query.SQL.Add('     tb_recebimento.rec_id                        ');
+    Query.SQL.Add(' from tb_recebimento                              ');
+    Query.SQL.Add(' where                                            ');
+    Query.SQL.Add('     (tb_recebimento.rec_empresa = :rec_empresa)  ');
+    Query.SQL.Add('  and                                             ');
+    Query.SQL.Add('     (tb_recebimento.rec_id = :rec_id)            ');
+    Query.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('rec_id').AsInteger := pId;
+    Query.Open;
+    Result := (Query.RecordCount > 0);
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure AbrirQueryListaTaxaAdesao(pCliente: integer);
+begin
+  DMRecebimento.fdqryLISTA_ADESAO.Close;
+  DMRecebimento.fdqryLISTA_ADESAO.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMRecebimento.fdqryLISTA_ADESAO.ParamByName('rec_cliente').AsInteger := pCliente;
+  DMRecebimento.fdqryLISTA_ADESAO.Open();
+end;
+
+procedure FecharQueryListaTaxaAdesao;
+begin
+  DMRecebimento.fdqryLISTA_ADESAO.Close;
+  if (DMRecebimento.fdtrnsRecebimento.Active) then
+    DMRecebimento.fdtrnsRecebimento.Commit;
 end;
 
 end.

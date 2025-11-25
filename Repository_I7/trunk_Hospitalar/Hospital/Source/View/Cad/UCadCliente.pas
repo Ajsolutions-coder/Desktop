@@ -155,7 +155,7 @@ implementation
 {$R *.dfm}
 
 uses UDMCliente, UClassCliente, UManCliente, UClassRegistroUtilizado,
-  UClassGlobal, UFtrCliente, UManClienteConfig, UClassBorderoRecebimento, UDMBorderoRecebimento, UDMBase, UFrmManTaxaAdesao, UClassRecebimento, UManGerarCarne;
+  UClassGlobal, UFtrCliente, UManClienteConfig, UClassBorderoRecebimento, UDMBorderoRecebimento, UDMBase, UFrmManTaxaAdesao, UClassRecebimento, UManGerarCarne, UCadTaxaAdesao;
 
 procedure TFrmCadCliente.AbrirFormularioGerarCarne;
 var
@@ -306,16 +306,22 @@ procedure TFrmCadCliente.btnImprimirClick(Sender: TObject);
 begin
   inherited;
   if (UClassRecebimento.VerificarDuplicidadeRecebimento('I',
-                                                       'A' + DMCliente.fdqryLISTA_CLIENTECLI_ID.AsString,
-                                                       DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger) = 1)
+                                                        EmptyStr,
+                                                        DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger) > 0)
   then
   begin
-    //MessageDlg('Taxa de adesão já foi recebida.', mtInformation, [mbOK], 0);
-    UClassRecebimento.ImprimirRecibo(DMCliente.fdqryLISTA_CLIENTECLI_ID.AsString, 'TAXA', '');
-    exit;
+    Application.CreateForm(TfrmCadTaxaAdesao, frmCadTaxaAdesao);
+    try
+      frmCadTaxaAdesao.pCliente := DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger;
+      frmCadTaxaAdesao.ShowModal;
+    finally
+      FreeAndNil(frmCadTaxaAdesao);
+    end;
+  end
+  else
+  begin
+    AbrirFormularioTaxaAdesao;
   end;
-
-  AbrirFormularioTaxaAdesao;
 end;
 
 procedure TFrmCadCliente.btnImprimirFichaClick(Sender: TObject);

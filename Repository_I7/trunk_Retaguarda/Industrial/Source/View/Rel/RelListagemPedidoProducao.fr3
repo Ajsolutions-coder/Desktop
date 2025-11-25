@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<inherited ParentReport="Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3" PrintOptions.Printer="Padrão" ReportOptions.CreateDate="42016,7323557639" ReportOptions.LastChange="42921,5622315509" ScriptText.Text="procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstREL_PED_PRODUCAO" DataSetName="frxDBDatasetREL_PED_PRODUCAO"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variavéis Externas"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vTituloRelatorio"/>
+    <item Name="vDescFiltros"/>
+    <item Name="vEndEmpresa1"/>
+    <item Name="vEndEmpresa2"/>
+    <item Name="vSituacao"/>
+    <item Name="vDescPeriodo"/>
+    <item Name="vMostrarClientes"/>
+    <item Name=" Variavéis Internas"/>
+    <item Name="vAtendimento"/>
+  </Variables>
+  <Styles>
+    <item Name="Title" Font.Charset="1" Font.Color="16777215" Font.Height="-16" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Header" Font.Charset="1" Font.Color="16777215" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="0"/>
+    <item Name="Group header" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1" Fill.BackColor="52479"/>
+    <item Name="Data" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0"/>
+    <item Name="Group footer" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="1"/>
+    <item Name="Header line" Font.Charset="1" Font.Color="-16777208" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Width="2"/>
+  </Styles>
+  <TfrxDataPage Name="Data"/>
+  <TfrxReportPage Name="RelListagemPedidoProducao" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="10" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="" OnBeforePrint="PageHeader1OnBeforePrint">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="19,9999878" Left="0" Top="215,43321" Width="755,906" OnAfterPrint="MasterData1OnAfterPrint" OnBeforePrint="MasterData1OnBeforePrint" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstREL_PED_PRODUCAO" DataSetName="frxDBDatasetREL_PED_PRODUCAO" RowCount="0">
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="755,906" Height="19,9999878" Font.Charset="0" Font.Color="-16777208" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haCenter" LineSpacing="3" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="frxDBDatasetREL_PED_ITEM_GRADEPEVG_GRADE" Left="0" Top="0,88976378000001" Width="49,13385094" Height="17,00787402" DataField="PEVG_GRADE" DataSet="frxdbdtstREL_PED_PRODUCAO" DataSetName="frxDBDatasetREL_PED_PRODUCAO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" Frame.Typ="8" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="[frxDBDatasetREL_PED_PRODUCAO.&#34;PEVG_GRADE&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetREL_PED_ITEM_GRADEGRA_DESCRICAO" Left="49,38545426" Top="0,88976378000001" Width="219,0401981" Height="17,00787402" DataField="GRA_DESCRICAO" DataSet="frxdbdtstREL_PED_PRODUCAO" DataSetName="frxDBDatasetREL_PED_PRODUCAO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" Frame.Typ="8" ParentFont="False" VAlign="vaCenter" Text="[frxDBDatasetREL_PED_PRODUCAO.&#34;GRA_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetREL_PED_ITEM_GRADEPEVG_QUANTIDADE" Left="267,80303095" Top="0,88976378000001" Width="71,47371714" Height="17,00787402" DataField="PEVG_QUANTIDADE" DataSet="frxdbdtstREL_PED_PRODUCAO" DataSetName="frxDBDatasetREL_PED_PRODUCAO" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" Frame.Typ="8" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="[frxDBDatasetREL_PED_PRODUCAO.&#34;PEVG_QUANTIDADE&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageFooter Name="PageFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89763291" Left="0" Top="385,51206" Width="755,906">
+      <TfrxMemoView Name="Memo4" Left="0" Top="1,88976378000001" Width="419,52783" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="[Date] [Time]"/>
+      <TfrxMemoView Name="Memo5" Align="baRight" Left="680,3154" Top="1,88976378000001" Width="75,5906" Height="15,11812" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="Página [Page#]"/>
+    </TfrxPageFooter>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="92,22047488" Left="0" Top="18,89765" Width="755,906" OnBeforePrint="PageHeader1OnBeforePrint">
+      <TfrxMemoView Name="Memo23" Left="0" Top="0" Width="374,17347" Height="30,23624" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="Listagem Pedidos Vendas Produção"/>
+      <TfrxMemoView Name="Memo27" Left="0" Top="30,23624" Width="374,17347" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" WordWrap="False" Text="[vDescFiltros]"/>
+      <TfrxMemoView Name="Memo28" Left="0" Top="52,91342" Width="147,40167" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: [Date]"/>
+      <TfrxMemoView Name="Memo29" Left="155,74026" Top="52,91342" Width="124,72449" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: [Time]"/>
+      <TfrxMemoView Name="Memo38" Left="391,85065" Top="0" Width="359,05535" Height="68,03154" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo12" Align="baBottom" Left="-0,22047" Top="73,32282488" Width="755,906" Height="18,89765" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" Frame.Typ="12" HAlign="haCenter" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo13" Align="baBottom" Left="0" Top="73,32283464" Width="49,13385094" Height="18,89764024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Código"/>
+      <TfrxMemoView Name="Memo14" Align="baBottom" Left="49,38545426" Top="73,32283464" Width="219,040198099999" Height="18,89764024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Descrição"/>
+      <TfrxMemoView Name="Memo15" Align="baBottom" Left="267,80303095" Top="73,32283464" Width="71,47371714" Height="18,89764024" Font.Charset="0" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial Narrow" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Quantidade"/>
+    </TfrxPageHeader>
+    <TfrxGroupHeader Name="GroupHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="170,07885" Width="755,906" Condition="&#60;frxDBDatasetREL_PED_PRODUCAO.&#34;PEVI_PRODUTO&#34;&#62;">
+      <TfrxMemoView Name="frxDBClienteCLI_ID" Left="3" Top="2,92115000000001" Width="49,13385094" Height="15,11811024" DataSetName="frxDBPOSITIVACAO_SINTETICO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" ParentFont="False" Text="Produto:"/>
+      <TfrxMemoView Name="frxDBClienteCLI_RSOCIAL_NOME" Left="51,65354331" Top="2,92115000000001" Width="686,4734081" Height="15,11811024" DataSetName="frxDBPOSITIVACAO_SINTETICO" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" ParentFont="False" Text="[&#60;frxDBDatasetREL_PED_PRODUCAO.&#34;PEVI_PRODUTO&#34;&#62;] - [&#60;frxDBDatasetREL_PED_PRODUCAO.&#34;PRD_DESCRICAO&#34;&#62;]">
+        <Formats>
+          <item/>
+          <item/>
+        </Formats>
+      </TfrxMemoView>
+    </TfrxGroupHeader>
+    <TfrxGroupFooter Name="GroupFooter1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="257,00804" Width="755,906">
+      <TfrxMemoView Name="Memo3" Align="baClient" Left="0" Top="0" Width="755,906" Height="22,67718" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" Frame.Typ="8" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text=""/>
+      <TfrxMemoView Name="Memo1" Left="267,80303095" Top="2,99196000000001" Width="71,47371714" Height="17,00787402" DataSet="frxdbdtstREL_PED_PRODUCAO" DataSetName="frxDBDatasetREL_PED_PRODUCAO" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="[SUM(&#60;frxDBDatasetREL_PED_PRODUCAO.&#34;PEVG_QUANTIDADE&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo2" Left="173,37061236" Top="2,99196000000001" Width="94,48825" Height="17,00787402" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Total:"/>
+    </TfrxGroupFooter>
+    <TfrxReportSummary Name="ReportSummary1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="340,1577" Width="755,906">
+      <TfrxMemoView Name="Memo6" Left="267,80303095" Top="2,84230000000002" Width="71,47371714" Height="17,00787402" DataSet="frxdbdtstREL_PED_PRODUCAO" DataSetName="frxDBDatasetREL_PED_PRODUCAO" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="0" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="[SUM(&#60;frxDBDatasetREL_PED_PRODUCAO.&#34;PEVG_QUANTIDADE&#34;&#62;,MasterData1)]"/>
+      <TfrxMemoView Name="Memo7" Left="173,37061236" Top="2,84230000000002" Width="94,48825" Height="17,00787402" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Microsoft Sans Serif" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Total Geral:"/>
+    </TfrxReportSummary>
+  </TfrxReportPage>
+</inherited>

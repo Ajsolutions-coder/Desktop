@@ -977,6 +977,16 @@ object DMCliente: TDMCliente
       Precision = 18
       Size = 2
     end
+    object fdqryTB_CLIENTECLI_BLOQUEADO2: TStringField
+      FieldName = 'CLI_BLOQUEADO2'
+      Origin = 'CLI_BLOQUEADO2'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_FIM_CONTRATO: TStringField
+      FieldName = 'CLI_FIM_CONTRATO'
+      Origin = 'CLI_FIM_CONTRATO'
+      Size = 1
+    end
   end
   object fdqryLISTA_REC_BAIXADO: TFDQuery
     OnCalcFields = fdqryLISTA_REC_BAIXADOCalcFields
@@ -34807,6 +34817,7 @@ object DMCliente: TDMCliente
     Top = 479
   end
   object fdqryIMPRIMIR_RECEBIMENTO: TFDQuery
+    Connection = DMBase.fdconBase
     Transaction = fdtrnsCliente
     SQL.Strings = (
       'SELECT '
@@ -62766,7 +62777,6 @@ object DMCliente: TDMCliente
     end
   end
   object dsLISTA_DEPENDENTE: TDataSource
-    AutoEdit = False
     DataSet = fdqryLISTA_DEPENDENTE
     Left = 64
     Top = 584
@@ -63477,6 +63487,7 @@ object DMCliente: TDMCliente
     Top = 584
   end
   object fdqryFICHA_CLIENTE: TFDQuery
+    Connection = DMBase.fdconBase
     Transaction = fdtrnsCliente
     SQL.Strings = (
       'select '
@@ -63639,7 +63650,7 @@ object DMCliente: TDMCliente
     PrintOptions.Printer = 'Default'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 45523.427896423600000000
-    ReportOptions.LastChange = 45551.581193692130000000
+    ReportOptions.LastChange = 45933.366304444450000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       'begin'
@@ -64399,336 +64410,5 @@ object DMCliente: TDMCliente
     DataSet = fdqryLISTA_EMPRESA
     Left = 384
     Top = 632
-  end
-  object fdqryLISTA_REC_ABERTO: TFDQuery
-    OnCalcFields = fdqryLISTA_REC_ABERTOCalcFields
-    Connection = DMBase.fdconBase
-    Transaction = fdtrnsCliente
-    SQL.Strings = (
-      'select '
-      '    tb_recebimento.rec_selecionado,'
-      '    tb_recebimento.rec_id,'
-      '    tb_recebimento.rec_empresa,'
-      '    tb_recebimento.rec_tipo,'
-      '    tb_recebimento.rec_status,'
-      '    tb_recebimento.rec_cliente,'
-      '    tb_recebimento.rec_dt_emissao,'
-      '    tb_recebimento.rec_dt_vencimento,'
-      '    tb_recebimento.rec_documento,'
-      '    tb_recebimento.rec_valor,'
-      
-        '    coalesce(tb_recebimento.rec_cobrar_juros, '#39'N'#39') as rec_cobrar' +
-        '_juros,'
-      '    tb_recebimento.rec_multa,'
-      '    tb_recebimento.rec_valor_multa,'
-      '    tb_recebimento.rec_valor_desconto,'
-      '    tb_recebimento.rec_valor_acrescimo,'
-      '    tb_recebimento.rec_dias_carencia,'
-      '    tb_recebimento.rec_nosso_numero,'
-      
-        '    cast(tb_recebimento.rec_observacao as varchar(1000)) as rec_' +
-        'observacao,'
-      '    (coalesce(tb_recebimento.rec_valor, 0) - '
-      '     - coalesce(tb_recebimento.rec_valor_desc_cartao, 0)'
-      '     - coalesce(tb_recebimento.rec_valor_desconto, 0)'
-      '     + coalesce(tb_recebimento.rec_valor_acrescimo, 0)'
-      '     /* + coalesce(tb_recebimento.rec_valor_juros, 0) */'
-      '    ) as VALOR_DOCUMENTO,'
-      
-        '    (select coalesce(valor_aberto, 0) from sp_recebimento_aberto' +
-        '(tb_recebimento.rec_empresa, tb_recebimento.rec_id, current_date' +
-        ')) as VALOR_ABERTO,'
-      
-        '    ((select coalesce(valor_juros, 0) from sp_rec_juros_aberto(t' +
-        'b_recebimento.rec_empresa, tb_recebimento.rec_id, current_date))' +
-        ') as VALOR_JUROS,'
-      
-        '    (current_date - (select(DATA) from SP_PROXIMO_DIA_UTIL(tb_re' +
-        'cebimento.rec_dt_vencimento))) as DIAS_ATRASO,    '
-      '    (coalesce(tb_recebimento.rec_valor, 0) '
-      '     - coalesce(tb_recebimento.rec_valor_desc_cartao, 0) '
-      '     - coalesce(tb_recebimento.rec_valor_desconto, 0) '
-      '     + coalesce(tb_recebimento.rec_valor_acrescimo, 0)'
-      
-        '     + coalesce(iif(tb_recebimento.rec_cobrar_juros = '#39'S'#39' and cu' +
-        'rrent_date > tb_recebimento.rec_dt_vencimento,'
-      '                    tb_recebimento.rec_valor_multa +'
-      
-        '                    (select coalesce(valor_juros, 0) from sp_rec' +
-        '_juros_aberto(tb_recebimento.rec_empresa, tb_recebimento.rec_id,' +
-        ' current_date)), 0), 0)'
-      '    ) as VALOR_TOTAL,'
-      
-        '    (select coalesce(valor_juros, 0) from sp_rec_juros_aberto(tb' +
-        '_recebimento.rec_empresa, tb_recebimento.rec_id, current_date)) ' +
-        'as JUROS_ABERTO,'
-      ''
-      
-        '    ((select coalesce(valor_aberto, 0) from sp_recebimento_abert' +
-        'o(tb_recebimento.rec_empresa, tb_recebimento.rec_id, current_dat' +
-        'e)) -'
-      
-        '    coalesce(iif(tb_recebimento.rec_cobrar_juros = '#39'S'#39' and curre' +
-        'nt_date > tb_recebimento.rec_dt_vencimento,'
-      '    tb_recebimento.rec_valor_multa +'
-      
-        '    (select coalesce(valor_juros, 0) from sp_rec_juros_aberto(tb' +
-        '_recebimento.rec_empresa, tb_recebimento.rec_id, current_date)),' +
-        ' 0), 0)) as VALOR_DOC_ABERTO,'
-      
-        '    ((select coalesce(valor_aberto, 0) from sp_recebimento_abert' +
-        'o(tb_recebimento.rec_empresa, tb_recebimento.rec_id, current_dat' +
-        'e))'
-      '     - coalesce(tb_recebimento.rec_valor_desc_cartao, 0) '
-      '     - coalesce(tb_recebimento.rec_valor_desconto, 0) '
-      '     + coalesce(tb_recebimento.rec_valor_acrescimo, 0)'
-      '    ) VALOR_DOC_TOTAL'
-      'from tb_recebimento'
-      '   where'
-      '   ('
-      '      (tb_recebimento.rec_empresa = :rec_empresa)'
-      '   and '
-      
-        '      ((tb_recebimento.rec_status = '#39'AB'#39') or (tb_recebimento.rec' +
-        '_status = '#39'PB'#39') or (tb_recebimento.rec_status = '#39'PC'#39') or (tb_rec' +
-        'ebimento.rec_status = '#39'BL'#39'))'
-      '   and '
-      '      (tb_recebimento.rec_cliente = :rec_cliente)'
-      '   )'
-      'order by tb_recebimento.rec_dt_vencimento ')
-    Left = 64
-    Top = 132
-    ParamData = <
-      item
-        Name = 'REC_EMPRESA'
-        DataType = ftInteger
-        ParamType = ptInput
-        Value = Null
-      end
-      item
-        Name = 'REC_CLIENTE'
-        DataType = ftInteger
-        ParamType = ptInput
-      end>
-    object fdqryLISTA_REC_ABERTOREC_ID: TIntegerField
-      DisplayLabel = 'C'#243'digo'
-      FieldName = 'REC_ID'
-      Origin = 'REC_ID'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryLISTA_REC_ABERTOREC_EMPRESA: TIntegerField
-      FieldName = 'REC_EMPRESA'
-      Origin = 'REC_EMPRESA'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryLISTA_REC_ABERTOREC_TIPO: TStringField
-      DisplayLabel = 'Tipo'
-      FieldName = 'REC_TIPO'
-      Origin = 'REC_TIPO'
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOREC_STATUS: TStringField
-      DisplayLabel = 'Status'
-      FieldName = 'REC_STATUS'
-      Origin = 'REC_STATUS'
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOREC_DT_EMISSAO: TDateField
-      DisplayLabel = 'Dt. Emiss'#227'o'
-      FieldName = 'REC_DT_EMISSAO'
-      Origin = 'REC_DT_EMISSAO'
-    end
-    object fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO: TDateField
-      DisplayLabel = 'Dt. Vencto'
-      FieldName = 'REC_DT_VENCIMENTO'
-      Origin = 'REC_DT_VENCIMENTO'
-    end
-    object fdqryLISTA_REC_ABERTOREC_DOCUMENTO: TStringField
-      DisplayLabel = 'Documento'
-      FieldName = 'REC_DOCUMENTO'
-      Origin = 'REC_DOCUMENTO'
-    end
-    object fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO: TBCDField
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Valor Total'
-      FieldName = 'VALOR_DOCUMENTO'
-      Origin = 'VALOR_DOCUMENTO'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOVALOR_JUROS: TBCDField
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Juros Aberto'
-      FieldName = 'VALOR_JUROS'
-      Origin = 'VALOR_JUROS'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS: TStringField
-      DisplayLabel = 'C. Juros'
-      FieldName = 'REC_COBRAR_JUROS'
-      Origin = 'REC_COBRAR_JUROS'
-      Size = 1
-    end
-    object fdqryLISTA_REC_ABERTODIAS_ATRASO: TIntegerField
-      Alignment = taCenter
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Atraso'
-      FieldName = 'DIAS_ATRASO'
-      Origin = 'DIAS_ATRASO'
-      ProviderFlags = []
-      ReadOnly = True
-    end
-    object fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO: TCurrencyField
-      DisplayLabel = 'Valor Total'
-      FieldKind = fkInternalCalc
-      FieldName = 'FC_VALOR_DOCUMENTO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-    end
-    object fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO: TCurrencyField
-      DisplayLabel = 'Valor Aberto'
-      FieldKind = fkInternalCalc
-      FieldName = 'FC_VALOR_ABERTO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-    end
-    object fdqryLISTA_REC_ABERTOREC_VALOR: TBCDField
-      DisplayLabel = 'Valor Doc.'
-      FieldName = 'REC_VALOR'
-      Origin = 'REC_VALOR'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOFC_REC_VALOR: TCurrencyField
-      DisplayLabel = 'Valor Doc.'
-      FieldKind = fkInternalCalc
-      FieldName = 'FC_REC_VALOR'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-    end
-    object fdqryLISTA_REC_ABERTOREC_SELECIONADO: TStringField
-      DisplayLabel = 'Sel.'
-      FieldName = 'REC_SELECIONADO'
-      Origin = 'REC_SELECIONADO'
-      Size = 1
-    end
-    object fdqryLISTA_REC_ABERTOREC_MULTA: TBCDField
-      FieldName = 'REC_MULTA'
-      Origin = 'REC_MULTA'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOREC_VALOR_MULTA: TBCDField
-      FieldName = 'REC_VALOR_MULTA'
-      Origin = 'REC_VALOR_MULTA'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOREC_VALOR_DESCONTO: TBCDField
-      FieldName = 'REC_VALOR_DESCONTO'
-      Origin = 'REC_VALOR_DESCONTO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOREC_VALOR_ACRESCIMO: TBCDField
-      FieldName = 'REC_VALOR_ACRESCIMO'
-      Origin = 'REC_VALOR_ACRESCIMO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOREC_DIAS_CARENCIA: TIntegerField
-      FieldName = 'REC_DIAS_CARENCIA'
-      Origin = 'REC_DIAS_CARENCIA'
-    end
-    object fdqryLISTA_REC_ABERTOREC_OBSERVACAO: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'REC_OBSERVACAO'
-      Origin = 'REC_OBSERVACAO'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 1000
-    end
-    object fdqryLISTA_REC_ABERTOVALOR_TOTAL: TBCDField
-      AutoGenerateValue = arDefault
-      FieldName = 'VALOR_TOTAL'
-      Origin = 'VALOR_TOTAL'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOJUROS_ABERTO: TBCDField
-      AutoGenerateValue = arDefault
-      FieldName = 'JUROS_ABERTO'
-      Origin = 'JUROS_ABERTO'
-      ProviderFlags = []
-      ReadOnly = True
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOVALOR_DOC_ABERTO: TBCDField
-      AutoGenerateValue = arDefault
-      FieldName = 'VALOR_DOC_ABERTO'
-      Origin = 'VALOR_DOC_ABERTO'
-      ProviderFlags = []
-      ReadOnly = True
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOVALOR_DOC_TOTAL: TBCDField
-      AutoGenerateValue = arDefault
-      FieldName = 'VALOR_DOC_TOTAL'
-      Origin = 'VALOR_DOC_TOTAL'
-      ProviderFlags = []
-      ReadOnly = True
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOVALOR_ABERTO: TBCDField
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Valor Aberto'
-      FieldName = 'VALOR_ABERTO'
-      Origin = 'VALOR_ABERTO'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = '0,00'
-      EditFormat = '0,00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_REC_ABERTOREC_CLIENTE: TIntegerField
-      FieldName = 'REC_CLIENTE'
-      Origin = 'REC_CLIENTE'
-    end
-    object fdqryLISTA_REC_ABERTOREC_NOSSO_NUMERO: TIntegerField
-      FieldName = 'REC_NOSSO_NUMERO'
-      Origin = 'REC_NOSSO_NUMERO'
-    end
-  end
-  object dsLISTA_REC_ABERTO: TDataSource
-    DataSet = fdqryLISTA_REC_ABERTO
-    Left = 64
-    Top = 181
   end
 end

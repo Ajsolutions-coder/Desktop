@@ -54,8 +54,6 @@ type
     grpModelo: TGroupBox;
     cbbFormaEmissao: TJvComboBox;
     grpMarcar: TGroupBox;
-    btnDesmarcar: TBitBtn;
-    btnMarcar: TBitBtn;
     grpSerie: TGroupBox;
     edtSerie: TcxTextEdit;
     lblStatus: TLabel;
@@ -77,6 +75,8 @@ type
     cxgrdbclmnCadastroDBTableView1NF_XML_VALIDADO: TcxGridDBColumn;
     btnNFe: TcxButton;
     btnSelecionar: TcxButton;
+    btnMarcar: TBitBtn;
+    btnDesmarcar: TBitBtn;
     procedure btnSelecionarClick(Sender: TObject);
     procedure btnMarcarClick(Sender: TObject);
     procedure btnDesmarcarClick(Sender: TObject);

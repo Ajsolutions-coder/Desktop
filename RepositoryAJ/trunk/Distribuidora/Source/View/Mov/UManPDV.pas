@@ -32,24 +32,7 @@ uses
 type
   TfrmManPDV = class(TFrmManPadrao)
     tmr1: TTimer;
-    pnlTopo: TPanel;
-    imgLogo: TImage;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    pnlLateralEsquerda: TPanel;
-    pnlLateralDireita: TPanel;
-    Label1: TLabel;
-    lblDataHora: TLabel;
     tmrHora: TTimer;
-    imgProduto: TImage;
-    pnl1: TPanel;
-    pnlTotal: TPanel;
-    lbl3: TLabel;
-    edtdbORC_VALOR_TOTAL: TcxDBCurrencyEdit;
-    Label2: TLabel;
-    pnlQtde: TPanel;
-    edtdbORC_NR_ITENS: TcxDBCurrencyEdit;
-    pnlItens: TPanel;
     procedure tmr1Timer(Sender: TObject);
     procedure tmrHoraTimer(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -78,9 +61,9 @@ uses
 procedure TfrmManPDV.FormShow(Sender: TObject);
 begin
   inherited;
-  btnConfirmar.Visible := False;
-  btnCancelar.Visible := False;
-  btnFechar.Visible := False;
+  //btnConfirmar.Visible := False;
+  //btnCancelar.Visible := False;
+  //btnFechar.Visible := False;
 end;
 
 procedure TfrmManPDV.tmr1Timer(Sender: TObject);
@@ -89,13 +72,10 @@ begin
   tglobal.getinstance.MakeRounded(pnlTopo);
   tglobal.getinstance.MakeRounded(pnlLateralEsquerda);
   tglobal.getinstance.MakeRounded(pnlLateralDireita);
-  tglobal.getinstance.MakeRounded(pnlControles);
   tglobal.getinstance.MakeRounded(pnlTotal);
   tglobal.getinstance.MakeRounded(pnlQtde);
 
   tmr1.enabled := False;
-
-
 end;
 
 procedure TfrmManPDV.tmrHoraTimer(Sender: TObject);

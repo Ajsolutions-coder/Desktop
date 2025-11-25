@@ -10,7 +10,7 @@ object DMBoleto: TDMBoleto
     Connection = DMBase.fdconBase
     Transaction = fdtrnsBoleto
     SQL.Strings = (
-      'select  '
+      'SELECT                                                     '
       '    tb_boleto.bol_empresa,'
       '    tb_boleto.bol_id,'
       '    tb_boleto.bol_boleto_conf,'
@@ -78,33 +78,42 @@ object DMBoleto: TDMBoleto
       '    tb_boleto.bol_origem,'
       '    tb_boleto.bol_id_origem,'
       
-        '    case when tb_recebimento.rec_cobrar_juros = '#39'S'#39' then (select' +
-        ' coalesce(valor_aberto, 0) from sp_recebimento_aberto(tb_boleto.' +
+        '    CASE WHEN tb_recebimento.rec_cobrar_juros = '#39'S'#39' THEN (SELECT' +
+        ' COALESCE(valor_aberto, 0) FROM sp_recebimento_aberto(tb_boleto.' +
         'bol_empresa, tb_boleto.bol_recebimento, current_date))'
+      '         ELSE tb_boleto.bol_valor_documento'
+      '    END AS VALOR_ABERTO'
+      'FROM tb_boleto'
       
-        '                                                    else tb_bole' +
-        'to.bol_valor_documento'
-      '    end as VALOR_ABERTO'
-      'from tb_boleto'
+        '   LEFT OUTER JOIN tb_boleto_conf ON (tb_boleto.bol_empresa = tb' +
+        '_boleto_conf.bolc_empresa) '
       
-        '   left outer join tb_boleto_conf on (tb_boleto.bol_empresa = tb' +
-        '_boleto_conf.bolc_empresa) and (tb_boleto.bol_boleto_conf = tb_b' +
-        'oleto_conf.bolc_id)'
+        '                                 AND (tb_boleto.bol_boleto_conf ' +
+        '= tb_boleto_conf.bolc_id)'
       
-        '   left outer join tb_recebimento on (tb_boleto.bol_empresa = tb' +
-        '_recebimento.rec_empresa) and (tb_boleto.bol_recebimento = tb_re' +
-        'cebimento.rec_id)'
-      'where '
+        '   LEFT OUTER JOIN tb_recebimento ON (tb_boleto.bol_empresa = tb' +
+        '_recebimento.rec_empresa) '
+      
+        '                                 AND (tb_boleto.bol_recebimento ' +
+        '= tb_recebimento.rec_id)'
+      'WHERE '
       '   ('
       '      (tb_boleto.bol_empresa = :bol_empresa)'
-      '   and '
+      '   and'
       '      (tb_boleto.bol_status <> '#39'C'#39')'
+      '   and'
+      '      (cast(tb_boleto.bol_dt_lancamento as date) = current_date)'
       '   and'
       
         '      ((:bol_recebimento = 0) or (tb_boleto.bol_recebimento = :b' +
-        'ol_recebimento))'
+        'ol_recebimento)'
+      '   or (tb_boleto.bol_recebimento = -0))'
+      ''
       '   )'
-      'order by tb_boleto.bol_recebimento desc')
+      'ORDER BY tb_boleto.bol_recebimento DESC'
+      ''
+      ''
+      '')
     Left = 82
     Top = 70
     ParamData = <
@@ -116,7 +125,6 @@ object DMBoleto: TDMBoleto
       end
       item
         Name = 'BOL_RECEBIMENTO'
-        DataType = ftInteger
         ParamType = ptInput
       end>
     object fdqryLISTA_BOLETOBOL_EMPRESA: TIntegerField
@@ -941,14 +949,6 @@ object DMBoleto: TDMBoleto
       DisplayLabel = 'Data Arquivo'
       FieldName = 'RET_DT_PROCESSAMENTO'
     end
-    object fdmtbRETORNORET_VALOR_DOCUMENTO: TBCDField
-      DisplayLabel = 'Valor Doc.'
-      FieldName = 'RET_VALOR_DOCUMENTO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
     object fdmtbRETORNORET_VALOR_RECEBIDO: TCurrencyField
       DisplayLabel = 'Valor Recebido'
       FieldName = 'RET_VALOR_RECEBIDO'
@@ -1056,6 +1056,11 @@ object DMBoleto: TDMBoleto
     object fdmtbRETORNORET_NOME_CLIENTE: TStringField
       FieldName = 'RET_NOME_CLIENTE'
       Size = 255
+    end
+    object fdmtbRETORNORET_VALOR_DOCUMENTO: TCurrencyField
+      DisplayLabel = 'Valor Doc.'
+      FieldKind = fkInternalCalc
+      FieldName = 'RET_VALOR_DOCUMENTO'
     end
   end
   object dsRETORNO: TDataSource

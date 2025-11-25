@@ -20,7 +20,6 @@ inherited FrmManFornecedor: TFrmManFornecedor
       Left = 530
       LookAndFeel.SkinName = ''
       ExplicitLeft = 526
-      ExplicitTop = 2
     end
     inherited btnFechar: TcxButton
       Left = 631

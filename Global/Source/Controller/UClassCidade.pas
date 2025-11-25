@@ -110,21 +110,21 @@ begin
       Query.SQL.Add('from tb_cidade ');
       Query.SQL.Add('  left outer join tb_estado on (tb_cidade.cid_estado = tb_estado.est_id) ');
 
-      if ((pCodMunicipio <> EmptyStr) and (vBuscaNome = False)) then
+      if not(pCodMunicipio = EmptyStr) then
       begin
         Query.SQL.Add('where ');
         Query.SQL.Add('  (tb_cidade.cid_codigo_municipio = :cid_codigo_municipio) ');
         Query.ParamByName('cid_codigo_municipio').AsString := pCodMunicipio;
       end
       else
-      if ((PCidId > 0) and (vBuscaNome = False)) then
+      if (PCidId > 0) then
       begin
         Query.SQL.Add('where ');
         Query.SQL.Add('  (tb_cidade.cid_id = :CID_ID) ');
         Query.ParamByName('CID_ID').AsInteger := PCidId;
       end
       else
-      if (vBuscaNome = True) then
+      if (not(pNomeCid = EmptyStr) and not(pSigla = EmptyStr)) then
       begin
         Query.SQL.Add('where ');
         Query.SQL.Add('  (tb_cidade.cid_nome = :cid_nome) ');

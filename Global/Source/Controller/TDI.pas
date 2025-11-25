@@ -410,6 +410,13 @@ begin
   vForm := Formulario(PageControl.ActivePageIndex);
   if (vForm = nil) then
     Exit;
+
+  try
+    vForm.OnResize(Sender);
+  except
+
+  end;
+
   if (vForm.ClassType = FFormPadrao) then
   begin
 //    UClassDashboard.AtualizarDashBoard;

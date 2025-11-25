@@ -105,7 +105,7 @@ begin
   begin
       EdtTipo.Text         := ACBrConsultaCNPJ.EmpresaTipo;
       EdtRazaoSocial.Text  := ACBrConsultaCNPJ.RazaoSocial;
-      EdtAbertura.Text     := DateToStr( ACBrConsultaCNPJ.Abertura );
+      EdtAbertura.Text     := DateToStr(ACBrConsultaCNPJ.Abertura);
       EdtFantasia.Text     := ACBrConsultaCNPJ.Fantasia;
       EdtEndereco.Text     := ACBrConsultaCNPJ.Endereco;
       EdtNumero.Text       := ACBrConsultaCNPJ.Numero;
@@ -118,6 +118,7 @@ begin
       EdtSituacao.Text     := ACBrConsultaCNPJ.Situacao;
       EdtEmail.Text        := ACBrConsultaCNPJ.EndEletronico;
       EdtTelefone.Text     := ACBrConsultaCNPJ.Telefone;
+      edtie.Text           := ACBrConsultaCNPJ.InscricaoEstadual;
   end;
 end;
 

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintMode="pmSplit" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="42425,7264290046" ReportOptions.Description.Text="" ReportOptions.LastChange="45832,5995658565" ScriptLanguage="PascalScript" ScriptText.Text="procedure Memo7OnBeforePrint(Sender: TfrxComponent);&#13;&#10;begin&#13;&#10;  if Frac(&#60;Line&#62; / 2) = 0.5 then&#13;&#10;   mmoLinha.Color := $00EBEBEB&#13;&#10;  else&#13;&#10;   mmoLinha.Color := clWhite;  &#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.  ">
+  <Datasets>
+    <item DataSet="frxdbdtstDAOS_CLIENTE" DataSetName="frxDBDatasetDADOS_CLIENTE"/>
+    <item DataSet="frxdbdtstLISTA_ANIVERSARIANTES" DataSetName="frxDBDatasetLISTA_ANIVERSARIANTES"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variaveis Externas"/>
+    <item Name="vEmpresa"/>
+    <item Name="vMostraRestante"/>
+    <item Name="vValorRestante"/>
+    <item Name="vMostraVendedor"/>
+    <item Name="vDadosEmpresa"/>
+    <item Name="vFiltro"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="ImpressaoAniversariantesA4" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="5" BottomMargin="5" ColumnWidth="0" ColumnPositions.Text="" PrintIfEmpty="False" ResetPageNumbers="True" HGuides.Text="" VGuides.Text="">
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="94,48825" Left="0" Top="18,89765" Width="755,906">
+      <TfrxMemoView Name="Memo2" Left="0" Top="75,25201" Width="755,906" Height="18,89765" Font.Charset="1" Font.Color="-16777208" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo11" Align="baBottom" Left="79,89752551" Top="75,5906122" Width="320,50389307" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Nome do Cliente"/>
+      <TfrxMemoView Name="Memo1" Align="baBottom" Left="-1,32294449" Top="75,5906122" Width="79,37013" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" VAlign="vaCenter" Text="Código"/>
+      <TfrxMemoView Name="Memo8" Left="1" Top="1" Width="374,17347" Height="26,45671" Font.Charset="1" Font.Color="0" Font.Height="-21" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="Listagem de Aniversariantes"/>
+      <TfrxMemoView Name="Memo9" Left="1" Top="57,25201" Width="149,47248" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Emissão: [Date]"/>
+      <TfrxMemoView Name="Memo4" Left="152,96073" Top="57,25201" Width="221,7953" Height="15,11812" AutoWidth="True" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" VAlign="vaBottom" Text="Hora: [Time]"/>
+      <TfrxMemoView Name="vNomeEmpresa" Left="425,51206" Top="3,33859" Width="355,27582" Height="68,03154" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="[vDadosEmpresa]"/>
+      <TfrxMemoView Name="Memo6" Align="baBottom" Left="572,00773" Top="75,5906122" Width="90,70872" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Dt. Nascimento"/>
+      <TfrxMemoView Name="Memo19" Left="403,20501" Top="75,5906122" Width="166,29932" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="Cidade"/>
+      <TfrxMemoView Name="Memo3" Align="baBottom" Left="664,40198" Top="75,5906122" Width="90,70872" Height="18,8976378" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Idade"/>
+      <TfrxMemoView Name="Memo12" Left="1" Top="27,45671" Width="374,17347" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="1" ParentFont="False" VAlign="vaCenter" Text="[vFiltro]"/>
+    </TfrxPageHeader>
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="18,89765" Left="0" Top="173,85838" Width="755,906" ColumnWidth="0" ColumnGap="0" DataSet="frxdbdtstLISTA_ANIVERSARIANTES" DataSetName="frxDBDatasetLISTA_ANIVERSARIANTES" RowCount="0">
+      <TfrxMemoView Name="mmoLinha" Align="baClient" Left="0" Top="0" Width="755,906" Height="18,89765" OnBeforePrint="Memo7OnBeforePrint" Text=""/>
+      <TfrxMemoView Name="frxDBDatasetDADOS_CLIENTECLI_ID" Left="-1,32294449" Top="0" Width="79,37013" Height="18,89765" DataSet="frxdbdtstDAOS_CLIENTE" DataSetName="frxDBDatasetDADOS_CLIENTE" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetLISTA_ANIVERSARIANTES.&#34;CLI_ID&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetDADOS_CLIENTECLI_RSOCIAL_NOME" Left="79,89752551" Top="0" Width="320,50389307" Height="18,89765" DataSet="frxdbdtstDAOS_CLIENTE" DataSetName="frxDBDatasetDADOS_CLIENTE" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetLISTA_ANIVERSARIANTES.&#34;CLI_RSOCIAL_NOME&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetDADOS_CLIENTECLI_DT_NASCIMENTO" Left="572,00773" Top="0" Width="90,70872" Height="18,89765" DataField="CLI_DT_NASCIMENTO" DataSet="frxdbdtstLISTA_ANIVERSARIANTES" DataSetName="frxDBDatasetLISTA_ANIVERSARIANTES" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetLISTA_ANIVERSARIANTES.&#34;CLI_DT_NASCIMENTO&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetDADOS_CLIENTECLI_CIDADE" Left="403,20501" Top="0" Width="166,29932" Height="18,89765" DataField="CID_NOME" DataSet="frxdbdtstLISTA_ANIVERSARIANTES" DataSetName="frxDBDatasetLISTA_ANIVERSARIANTES" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetLISTA_ANIVERSARIANTES.&#34;CID_NOME&#34;]"/>
+      <TfrxMemoView Name="Memo5" Left="664,40198" Top="0" Width="90,70872" Height="18,89765" DataField="IDADE" DataSet="frxdbdtstLISTA_ANIVERSARIANTES" DataSetName="frxDBDatasetLISTA_ANIVERSARIANTES" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haCenter" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="[frxDBDatasetLISTA_ANIVERSARIANTES.&#34;IDADE&#34;]"/>
+    </TfrxMasterData>
+    <TfrxFooter Name="Footer1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="22,67718" Left="0" Top="215,43321" Width="755,906">
+      <TfrxMemoView Name="Memo7" Align="baClient" Left="0" Top="0" Width="755,906" Height="22,67718" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" Frame.Typ="4" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo10" Left="1" Top="1,77953" Width="151,1812" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="Tot. Reg.: [COUNT(MasterData1)]"/>
+    </TfrxFooter>
+  </TfrxReportPage>
+</TfrxReport>

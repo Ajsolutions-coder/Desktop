@@ -1462,6 +1462,7 @@ type
     fdqryTB_ECFECF_COPIAS_COZINHA: TIntegerField;
     fdqryTB_ECFECF_ARQUIVO_PAINEL_SENHA: TStringField;
     fdqryTB_ECFECF_MOSTRAR_ABAIXO_MINIMO: TStringField;
+    fdqryTB_ECFECF_PDV_NOVO: TStringField;
     procedure fdqryTB_ORCAMENTOCalcFields(DataSet: TDataSet);
     procedure rdprtTICKETNewPage(Sender: TObject; Pagina: Integer);
     procedure rdprtA4NewPage(Sender: TObject; Pagina: Integer);

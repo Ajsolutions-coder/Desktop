@@ -10,7 +10,6 @@ uses
 
 type
   TDMDependente = class(TDataModule)
-    fdtrnsDependente: TFDTransaction;
     fdqryLISTA_DEPENDENTE: TFDQuery;
     fdqryLISTA_DEPENDENTEDEP_ID: TIntegerField;
     fdqryLISTA_DEPENDENTEDEP_NOME: TStringField;
@@ -85,6 +84,9 @@ var
   DMDependente: TDMDependente;
 
 implementation
+
+uses
+  UDMCliente;
 
 {%CLASSGROUP 'Vcl.Controls.TControl'}
 

@@ -666,6 +666,7 @@ object FrmPrincipal: TFrmPrincipal
       Category = 'Financeiro'
       Caption = 'Border'#244' de Res'#237'duos'
       Hint = 'Border'#244' de Res'#237'duos'
+      OnExecute = act_Mov_Bordero_ResiduoExecute
     end
     object act_Rel_Boleto_Importados: TAction
       Category = 'Relat'#243'rios'

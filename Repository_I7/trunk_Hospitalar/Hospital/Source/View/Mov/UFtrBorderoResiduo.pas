@@ -21,7 +21,10 @@ uses
   cxLookAndFeelPainters, cxContainer, cxEdit, JvToolEdit, JvExStdCtrls,
   JvCombobox, cxTextEdit, Vcl.Mask, JvExMask, Vcl.Menus, dxSkinMetropolis,
   dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
-  cxButtons;
+  cxButtons, dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light;
 
 type
   TFrmFtrBorderoResiduo = class(TFrmManPadrao)

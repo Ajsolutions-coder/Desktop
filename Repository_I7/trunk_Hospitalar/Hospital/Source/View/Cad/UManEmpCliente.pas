@@ -33,7 +33,11 @@ uses
   dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter, cxCheckBox,
   Vcl.Menus, System.ImageList, dxSkinMetropolis, dxSkinMetropolisDark,
   dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, UClassEndereco,
-  UDMEndereco, UManEndereco, cxCalc, ACBrCEP, cxButtons;
+  UDMEndereco, UManEndereco, cxCalc, ACBrCEP, cxButtons, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
 
 type
   TFrmManEmpCliente = class(TFrmManPadrao)
@@ -477,7 +481,8 @@ uses UClassGlobal, UClassCliente, UClassCidade,
   UDMRegiao, UClassRegiao, UManRegiao,  UDMCidade,
   UDMClienteRede, UClassClienteRede, UManBorderoRecebimento,
   UClassBorderoRecebimento, UClassUsuario, UDMUsuario, UDMFormaPagto,
-  UClassPlanoContas, UDMPlanoContas, UDMBorderoRecebimento, UDMBase, UClassBoleto, UCadBoletoConf;
+  UClassPlanoContas, UDMPlanoContas, UDMBorderoRecebimento, UDMBase, UClassBoleto, UCadBoletoConf,
+  UDMRecebimento;
 
 { TFrmManEmpCliente }
 
@@ -601,7 +606,7 @@ begin
     try
       // abrir Query Pedido e Recebimntos
       UClassCliente.GerarBoletos(vBoletoConf, rdgrp1.ItemIndex);
-      DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
+      DMRecebimento.fdqryLISTA_REC_ABERTO.Refresh;
     except
       on E: Exception do
       begin
@@ -666,7 +671,7 @@ begin
     FrmManBorderoRecebimento.Release;
 
     //UClassCliente.AbrirQueryRecebimentosAbertos(DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);
-    DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.Refresh;
   end;
 end;
 
@@ -1098,40 +1103,40 @@ begin
   vValorJuros := 0;
   vValorTotal := 0;
   // Percorre Recebimentos Abertos e Calcula totais apenas se Query estiver ativa
-  if (DMCliente.fdqryLISTA_REC_ABERTO.Active) then
+  if (DMRecebimento.fdqryLISTA_REC_ABERTO.Active) then
   begin
     //  Recebimentos Abertos
-    registro := DMCliente.fdqryLISTA_REC_ABERTO.GetBookmark;
-    DMCliente.fdqryLISTA_REC_ABERTO.DisableControls;
-    DMCliente.fdqryLISTA_REC_ABERTO.First;
+    registro := DMRecebimento.fdqryLISTA_REC_ABERTO.GetBookmark;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.DisableControls;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.First;
 
-    while not(DMCliente.fdqryLISTA_REC_ABERTO.Eof) do
+    while not(DMRecebimento.fdqryLISTA_REC_ABERTO.Eof) do
     begin
       // Se for Debito
-      if (DMCliente.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'DP') then
+      if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'DP') then
       begin
-        if (DMCliente.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') then
+        if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') then
         begin
-          vValorDebito := (vValorDebito + DMCliente.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat - DMCliente.fdqryLISTA_REC_ABERTOVALOR_JUROS.AsFloat);
-          vValorJuros := (vValorJuros + DMCliente.fdqryLISTA_REC_ABERTOVALOR_JUROS.AsFloat)
+          vValorDebito := (vValorDebito + DMRecebimento.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat - DMRecebimento.fdqryLISTA_REC_ABERTOVALOR_JUROS.AsFloat);
+          vValorJuros := (vValorJuros + DMRecebimento.fdqryLISTA_REC_ABERTOVALOR_JUROS.AsFloat)
         end
         else
-          vValorDebito := (vValorDebito + DMCliente.fdqryLISTA_REC_ABERTOVALOR_DOC_ABERTO.AsFloat);
+          vValorDebito := (vValorDebito + DMRecebimento.fdqryLISTA_REC_ABERTOVALOR_DOC_ABERTO.AsFloat);
       end
       else // Se For Juros
-      if (DMCliente.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'JR') then
-        vValorJuros := (vValorJuros + DMCliente.fdqryLISTA_REC_ABERTOVALOR_DOC_ABERTO.AsFloat)
+      if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'JR') then
+        vValorJuros := (vValorJuros + DMRecebimento.fdqryLISTA_REC_ABERTOVALOR_DOC_ABERTO.AsFloat)
       else // Se For Crédito
-      if (DMCliente.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'CR') then
-        vValorCredito := (vValorCredito + DMCliente.fdqryLISTA_REC_ABERTOVALOR_DOC_ABERTO.AsFloat);
+      if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'CR') then
+        vValorCredito := (vValorCredito + DMRecebimento.fdqryLISTA_REC_ABERTOVALOR_DOC_ABERTO.AsFloat);
 
-      DMCliente.fdqryLISTA_REC_ABERTO.Next;
+      DMRecebimento.fdqryLISTA_REC_ABERTO.Next;
     end;
-    DMCliente.fdqryLISTA_REC_ABERTO.EnableControls;
-    if (Registro <> nil) and (DMCliente.fdqryLISTA_REC_ABERTO.RecordCount > 0) then
+    DMRecebimento.fdqryLISTA_REC_ABERTO.EnableControls;
+    if (Registro <> nil) and (DMRecebimento.fdqryLISTA_REC_ABERTO.RecordCount > 0) then
     begin
-      DMCliente.fdqryLISTA_REC_ABERTO.GotoBookmark(Registro);
-      DMCliente.fdqryLISTA_REC_ABERTO.FreeBookmark(Registro);
+      DMRecebimento.fdqryLISTA_REC_ABERTO.GotoBookmark(Registro);
+      DMRecebimento.fdqryLISTA_REC_ABERTO.FreeBookmark(Registro);
     end;
 
     // Total Recebido = (Debito + Juros - Crédito)
@@ -1328,9 +1333,9 @@ procedure TFrmManEmpCliente.cxgrdGridDBTableViewSelecionadoPropertiesChange(
   Sender: TObject);
 begin
   inherited;
-  if (DMCliente.fdqryLISTA_REC_ABERTO.State in [dsEdit, dsInsert]) then
+  if (DMRecebimento.fdqryLISTA_REC_ABERTO.State in [dsEdit, dsInsert]) then
   begin
-    DMCliente.fdqryLISTA_REC_ABERTO.Post;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.Post;
 
     if (DMCliente.fdtrnsCliente.Active) then
       DMCliente.fdtrnsCliente.CommitRetaining;
@@ -1369,17 +1374,17 @@ end;
 procedure TFrmManEmpCliente.cxGridDBTableView3REC_COBRAR_JUROSPropertiesChange(Sender: TObject);
 begin
   inherited;
-  if (DMCliente.fdqryLISTA_REC_ABERTO.State in [dsEdit, dsInsert]) then
+  if (DMRecebimento.fdqryLISTA_REC_ABERTO.State in [dsEdit, dsInsert]) then
   begin
-    DMCliente.fdqryLISTA_REC_ABERTO.Post;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.Post;
 
-    UClassCliente.AtualizarCobrarJurosCliente(DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger,
-                                              DMCliente.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString);
+    UClassCliente.AtualizarCobrarJurosCliente(DMRecebimento.fdqryLISTA_REC_ABERTOREC_ID.AsInteger,
+                                              DMRecebimento.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString);
 
     if (DMCliente.fdtrnsCliente.Active) then
       DMCliente.fdtrnsCliente.CommitRetaining;
 
-    DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.Refresh;
   end;
 
   TotalizarSelecao;
@@ -1389,7 +1394,7 @@ procedure TFrmManEmpCliente.cxGridDBTableView3REC_VALOR_DESCONTOPropertiesEditVa
   Sender: TObject);
 begin
   inherited;
-  DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
+  DMRecebimento.fdqryLISTA_REC_ABERTO.Refresh;
 end;
 
 procedure TFrmManEmpCliente.dbcbbCLI_CIDADEExit(Sender: TObject);
@@ -1720,36 +1725,36 @@ var
   qtSel: Integer;
   reg: TBookmark;
 begin
-  if not(DMCliente.fdqryLISTA_REC_ABERTO.Active) then
+  if not(DMRecebimento.fdqryLISTA_REC_ABERTO.Active) then
     Exit;
   // Atualizar dados rodapé
   qtSel := 0;
-  reg := DMCliente.fdqryLISTA_REC_ABERTO.GetBookmark;
-  DMCliente.fdqryLISTA_REC_ABERTO.DisableControls;
+  reg := DMRecebimento.fdqryLISTA_REC_ABERTO.GetBookmark;
+  DMRecebimento.fdqryLISTA_REC_ABERTO.DisableControls;
   try
-    DMCliente.fdqryLISTA_REC_ABERTO.First;
-    while (not (DMCliente.fdqryLISTA_REC_ABERTO.Eof)) do
+    DMRecebimento.fdqryLISTA_REC_ABERTO.First;
+    while (not (DMRecebimento.fdqryLISTA_REC_ABERTO.Eof)) do
     begin
       if (DMCliente.fdqryTB_CLIENTECLI_DIAS_CARENCIA.AsInteger > 0) then
       begin
-        if (DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > DMCliente.fdqryTB_CLIENTECLI_DIAS_CARENCIA.AsInteger) then
-          UClassCliente.AtualizarCobrarJurosCliente(DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger, 'S')
+        if (DMRecebimento.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > DMCliente.fdqryTB_CLIENTECLI_DIAS_CARENCIA.AsInteger) then
+          UClassCliente.AtualizarCobrarJurosCliente(DMRecebimento.fdqryLISTA_REC_ABERTOREC_ID.AsInteger, 'S')
         else
-          UClassCliente.AtualizarCobrarJurosCliente(DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger, 'N');
+          UClassCliente.AtualizarCobrarJurosCliente(DMRecebimento.fdqryLISTA_REC_ABERTOREC_ID.AsInteger, 'N');
       end;
-      DMCliente.fdqryLISTA_REC_ABERTO.Next;
+      DMRecebimento.fdqryLISTA_REC_ABERTO.Next;
     end;
     if (DMCliente.fdtrnsCliente.Active) then
       DMCliente.fdtrnsCliente.CommitRetaining;
   finally
-    if (reg <> nil) and (DMCliente.fdqryLISTA_REC_ABERTO.RecordCount > 0) then
+    if (reg <> nil) and (DMRecebimento.fdqryLISTA_REC_ABERTO.RecordCount > 0) then
     begin
-       DMCliente.fdqryLISTA_REC_ABERTO.GotoBookmark(reg);
-       DMCliente.fdqryLISTA_REC_ABERTO.FreeBookmark(reg);
+       DMRecebimento.fdqryLISTA_REC_ABERTO.GotoBookmark(reg);
+       DMRecebimento.fdqryLISTA_REC_ABERTO.FreeBookmark(reg);
     end;
-    DMCliente.fdqryLISTA_REC_ABERTO.EnableControls;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.EnableControls;
   end;
-  DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
+  DMRecebimento.fdqryLISTA_REC_ABERTO.Refresh;
 end;
 
 procedure TFrmManEmpCliente.ExpandirAgrupamentos1Click(Sender: TObject);
@@ -1890,7 +1895,7 @@ procedure TFrmManEmpCliente.pgcFinanceiroChange(Sender: TObject);
 begin
   inherited;
   // se acessar a Aba de Recebimentos Baixados e Query ainda não estiver aberta abre a query
-  if (pgcFinanceiro.ActivePage = tsRecebimentosAbertos) and not(DMCliente.fdqryLISTA_REC_ABERTO.active) then
+  if (pgcFinanceiro.ActivePage = tsRecebimentosAbertos) and not(DMRecebimento.fdqryLISTA_REC_ABERTO.active) then
   begin
     UClassCliente.AbrirQueryRecebimentosAbertos(DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);
     CalcularTotalRecebimentosAbertos;
@@ -2109,7 +2114,7 @@ begin
   //Aqui apelei
   CalcularTotalRecebimentosAbertos;
 
-  if not(DMCliente.fdqryLISTA_REC_ABERTO.Active) then
+  if not(DMRecebimento.fdqryLISTA_REC_ABERTO.Active) then
     Exit;
 
   // Atualizar dados rodapé
@@ -2120,62 +2125,62 @@ begin
   vlCredSelecionado := 0;
   vlRecSelecionado := 0;
   vlJurosSelecionado := 0;
-  reg := DMCliente.fdqryLISTA_REC_ABERTO.GetBookmark;
-  DMCliente.fdqryLISTA_REC_ABERTO.DisableControls;
+  reg := DMRecebimento.fdqryLISTA_REC_ABERTO.GetBookmark;
+  DMRecebimento.fdqryLISTA_REC_ABERTO.DisableControls;
   try
-    DMCliente.fdqryLISTA_REC_ABERTO.First;
-    while (not (DMCliente.fdqryLISTA_REC_ABERTO.Eof)) do
+    DMRecebimento.fdqryLISTA_REC_ABERTO.First;
+    while (not (DMRecebimento.fdqryLISTA_REC_ABERTO.Eof)) do
     begin
       // Verificar se o titulo está selecionado
-      if (DMCliente.fdqryLISTA_REC_ABERTOREC_SELECIONADO.AsString = 'S') then
+      if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_SELECIONADO.AsString = 'S') then
       begin
-        if (DMCliente.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'CR') then
+        if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'CR') then
         begin
           inc(qtCredSelecionado);
-          vlCredSelecionado := vlCredSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
+          vlCredSelecionado := vlCredSelecionado + DMRecebimento.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
         end
         else
-        if (DMCliente.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'DP') then
+        if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'DP') then
         begin
-          if (DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat > (DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat + TGlobal.GetInstance.iif(DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0))) then
+          if (DMRecebimento.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat > (DMRecebimento.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat + TGlobal.GetInstance.iif(DMRecebimento.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMRecebimento.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0))) then
           begin
             inc(qtRecSelecionado);
-            if (DMCliente.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') then
-              //vlRecSelecionado := vlRecSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat - DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat - TGlobal.GetInstance.iif(DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0)
-              vlRecSelecionado := vlRecSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat
+            if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') then
+              //vlRecSelecionado := vlRecSelecionado + DMRecebimento.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat - DMRecebimento.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat - TGlobal.GetInstance.iif(DMRecebimento.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMRecebimento.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0)
+              vlRecSelecionado := vlRecSelecionado + DMRecebimento.fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat
             else
-              vlRecSelecionado := vlRecSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
+              vlRecSelecionado := vlRecSelecionado + DMRecebimento.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
 
-            if (DMCliente.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') and (DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat +  TGlobal.GetInstance.iif(DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0) > 0) then
+            if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') and (DMRecebimento.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat +  TGlobal.GetInstance.iif(DMRecebimento.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMRecebimento.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0) > 0) then
             begin
               inc(qtJurosSelecionado);
-              vlJurosSelecionado := vlJurosSelecionado + DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat + TGlobal.GetInstance.iif(DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0);
+              vlJurosSelecionado := vlJurosSelecionado + DMRecebimento.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat + TGlobal.GetInstance.iif(DMRecebimento.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMRecebimento.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0);
             end
           end
           else
           begin
             inc(qtJurosSelecionado);
-            vlJurosSelecionado := vlJurosSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
+            vlJurosSelecionado := vlJurosSelecionado + DMRecebimento.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
           end;
         end
         else
-        if (DMCliente.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'JR') then
+        if (DMRecebimento.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'JR') then
         begin
           inc(qtJurosSelecionado);
-          vlJurosSelecionado := vlJurosSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
+          vlJurosSelecionado := vlJurosSelecionado + DMRecebimento.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
         end;
         inc(qtSel);
       end;
 
-      DMCliente.fdqryLISTA_REC_ABERTO.Next;
+      DMRecebimento.fdqryLISTA_REC_ABERTO.Next;
     end;
   finally
-    if (reg <> nil) and (DMCliente.fdqryLISTA_REC_ABERTO.RecordCount > 0) then
+    if (reg <> nil) and (DMRecebimento.fdqryLISTA_REC_ABERTO.RecordCount > 0) then
     begin
-       DMCliente.fdqryLISTA_REC_ABERTO.GotoBookmark(reg);
-       DMCliente.fdqryLISTA_REC_ABERTO.FreeBookmark(reg);
+       DMRecebimento.fdqryLISTA_REC_ABERTO.GotoBookmark(reg);
+       DMRecebimento.fdqryLISTA_REC_ABERTO.FreeBookmark(reg);
     end;
-    DMCliente.fdqryLISTA_REC_ABERTO.EnableControls;
+    DMRecebimento.fdqryLISTA_REC_ABERTO.EnableControls;
   end;
 
   // Atualizar Labels

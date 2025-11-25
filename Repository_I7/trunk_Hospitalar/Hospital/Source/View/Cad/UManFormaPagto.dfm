@@ -2,51 +2,48 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
   Caption = 'Manuten'#231#227'o de Forma de Pagamento'
   ClientHeight = 195
   ClientWidth = 433
-  ExplicitWidth = 439
-  ExplicitHeight = 224
-  PixelsPerInch = 96
+  ExplicitWidth = 445
+  ExplicitHeight = 233
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 135
     Width = 433
-    ExplicitTop = 135
-    ExplicitWidth = 433
+    ExplicitTop = 134
+    ExplicitWidth = 429
     inherited btnCancelar: TcxButton
       Left = 128
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 128
+      ExplicitLeft = 124
     end
     inherited btnConfirmar: TcxButton
       Left = 229
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 229
+      ExplicitLeft = 225
     end
     inherited btnFechar: TcxButton
       Left = 330
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 330
+      ExplicitLeft = 326
     end
   end
   inherited pnlDados: TPanel
     Width = 433
     Height = 135
-    ExplicitWidth = 433
-    ExplicitHeight = 135
+    ExplicitWidth = 429
+    ExplicitHeight = 134
     inherited pgcManutencao: TPageControl
       Width = 429
       Height = 131
-      ExplicitWidth = 429
-      ExplicitHeight = 131
+      ExplicitWidth = 425
+      ExplicitHeight = 130
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 421
         ExplicitHeight = 103
         inherited pnlDadosPrincipais: TPanel
           Width = 421
           Height = 103
-          ExplicitWidth = 421
-          ExplicitHeight = 103
+          ExplicitWidth = 417
+          ExplicitHeight = 102
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
@@ -62,6 +59,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
             Font.Style = []
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 413
             object Label1: TLabel
               Left = 10
               Top = 8
@@ -229,7 +227,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               Height = 21
               DecimalPlaceRound = True
               DecimalPlaces = 0
-              DisplayFormat = ',0'
+              DisplayFormat = '0'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -11

@@ -828,38 +828,8 @@ type
     fdqryRel_ClienteCLI_CNPJ_CPF: TStringField;
     fdqryRel_ClienteCLI_DT_CADASTRO: TDateField;
     fdqryRel_ClienteCLI_TELEFONE: TStringField;
-    fdqryLISTA_REC_ABERTO: TFDQuery;
-    fdqryLISTA_REC_ABERTOREC_ID: TIntegerField;
-    fdqryLISTA_REC_ABERTOREC_EMPRESA: TIntegerField;
-    fdqryLISTA_REC_ABERTOREC_TIPO: TStringField;
-    fdqryLISTA_REC_ABERTOREC_STATUS: TStringField;
-    fdqryLISTA_REC_ABERTOREC_DT_EMISSAO: TDateField;
-    fdqryLISTA_REC_ABERTOREC_DT_VENCIMENTO: TDateField;
-    fdqryLISTA_REC_ABERTOREC_DOCUMENTO: TStringField;
-    fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO: TBCDField;
-    fdqryLISTA_REC_ABERTOVALOR_JUROS: TBCDField;
-    fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS: TStringField;
-    fdqryLISTA_REC_ABERTODIAS_ATRASO: TIntegerField;
-    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO: TCurrencyField;
-    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO: TCurrencyField;
-    fdqryLISTA_REC_ABERTOREC_VALOR: TBCDField;
-    fdqryLISTA_REC_ABERTOFC_REC_VALOR: TCurrencyField;
-    fdqryLISTA_REC_ABERTOREC_SELECIONADO: TStringField;
-    fdqryLISTA_REC_ABERTOREC_MULTA: TBCDField;
-    fdqryLISTA_REC_ABERTOREC_VALOR_MULTA: TBCDField;
-    fdqryLISTA_REC_ABERTOREC_VALOR_DESCONTO: TBCDField;
-    fdqryLISTA_REC_ABERTOREC_VALOR_ACRESCIMO: TBCDField;
-    fdqryLISTA_REC_ABERTOREC_DIAS_CARENCIA: TIntegerField;
-    fdqryLISTA_REC_ABERTOREC_OBSERVACAO: TStringField;
-    fdqryLISTA_REC_ABERTOVALOR_TOTAL: TBCDField;
-    fdqryLISTA_REC_ABERTOJUROS_ABERTO: TBCDField;
-    fdqryLISTA_REC_ABERTOVALOR_DOC_ABERTO: TBCDField;
-    fdqryLISTA_REC_ABERTOVALOR_DOC_TOTAL: TBCDField;
-    fdqryLISTA_REC_ABERTOVALOR_ABERTO: TBCDField;
-    dsLISTA_REC_ABERTO: TDataSource;
-    fdqryLISTA_REC_ABERTOREC_CLIENTE: TIntegerField;
-    fdqryLISTA_REC_ABERTOREC_NOSSO_NUMERO: TIntegerField;
-    procedure fdqryLISTA_REC_ABERTOCalcFields(DataSet: TDataSet);
+    fdqryTB_CLIENTECLI_BLOQUEADO2: TStringField;
+    fdqryTB_CLIENTECLI_FIM_CONTRATO: TStringField;
     procedure fdqryLISTA_REC_BAIXADOCalcFields(DataSet: TDataSet);
     procedure fdqryREL_POSITIVACAO_SINTETICOCalcFields(DataSet: TDataSet);
   private
@@ -880,27 +850,6 @@ uses UClassGlobal, UClassCliente, UDMBase;
 
 
 {$R *.dfm}
-
-procedure TDMCliente.fdqryLISTA_REC_ABERTOCalcFields(DataSet: TDataSet);
-begin
-  if (fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') then
-  begin
-    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat  := fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO.AsFloat + fdqryLISTA_REC_ABERTOVALOR_JUROS.AsFloat;
-    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat     := fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat;
-  end
-  else
-  begin
-    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat  := fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO.AsFloat;
-    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat     := fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat;
-  end;
-
-
-  if (fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'CR') then
-  begin
-    fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat  := fdqryLISTA_REC_ABERTOVALOR_DOCUMENTO.AsFloat  * -1;
-    fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat := fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsFloat * -1;
-  end;
-end;
 
 procedure TDMCliente.fdqryLISTA_REC_BAIXADOCalcFields(DataSet: TDataSet);
 begin

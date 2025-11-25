@@ -49,11 +49,13 @@ type
     { Private declarations }
     procedure AjustarControlesTela(pAcao: string);
     procedure CarregarDadosCliente;
-    procedure GerarFinanceiro();
+    function GerarFinanceiro(): string;
     procedure LancarMovimentacaoCaixa();
     procedure ImprimirRecibo;
   public
     { Public declarations }
+    var
+      pDocumento: string;
   end;
 
 var
@@ -113,7 +115,7 @@ begin
     if (MessageDlg('Tem certeza que deseja gravar o Recebimento?', mtConfirmation, mbYesNo, 0) = mrNo) then
       Exit;
 
-    Self.GerarFinanceiro;
+    pDocumento := Self.GerarFinanceiro;
     Self.ImprimirRecibo;
     MessageDlg('Recebimento gerado com sucesso.', mtInformation, [mbOK], 0);
     Self.Close;
@@ -163,7 +165,7 @@ begin
   AjustarControlesTela('SHOW');
 end;
 
-procedure TfrmManTaxaAdesao.GerarFinanceiro();
+function TfrmManTaxaAdesao.GerarFinanceiro(): string;
 procedure BaixarRecebimentoDinheiro(pNumDoc: string);
   var
     vIndiceEspecieMoeda: Integer;
@@ -322,7 +324,22 @@ begin
     objRecebimento.RecFormaPagto    := vFormaPgto;
     objRecebimento.RecDtVencimento  := getdate;
     objRecebimento.RecDtLancamento  := getNow();
-    objRecebimento.RecDocumento     := 'A' + IntToStr(ParametroAbertura.pInteger01);
+
+    if not(UClassRecebimento.VerificarDuplicidadeRecebimento('I', EmptyStr, DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger) > 0) then
+    begin
+      objRecebimento.RecDocumento     := 'A' +
+                                         IntToStr(ParametroAbertura.pInteger01)
+    end
+    else
+    begin
+      objRecebimento.RecDocumento     := 'A' +
+                                         IntToStr(ParametroAbertura.pInteger01) +
+                                         '-' +
+                                         IntToStr(UClassRecebimento.VerificarDuplicidadeRecebimento('I', EmptyStr, DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger));
+    end;
+
+    Result := objRecebimento.RecDocumento;
+
     objRecebimento.RecValor         :=  edtVALOR_RECEBIDO.Value;
     objRecebimento.RecVendedor      :=  0;
     objRecebimento.RecAberto        := 'S';
@@ -355,7 +372,7 @@ end;
 
 procedure TfrmManTaxaAdesao.ImprimirRecibo;
 begin
-  UClassRecebimento.AbrirQueryImpressaoRecibo(0, 'A' + edtCodigoCliente.Text);
+  UClassRecebimento.AbrirQueryImpressaoRecibo(0, pDocumento);
   try
     try
       DMRecebimento.frxrIMPRIMIR_RECEBIMENTO.variables['pValorRecebido'] := QuotedStr(FormatCurr('#,##0.00', DMRecebimento.fdqryIMPRIMIR_RECEBIMENTOREC_VALOR.AsCurrency));

@@ -3065,8 +3065,38 @@
             <Form>FrmRelNotaFiscal</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="View\Mov\UManPDV.pas">
+        <DCCReference Include="View\Mov\UFrmManPDV.pas">
             <Form>frmManPDV</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UCadProdutoLocacao.pas"/>
+        <DCCReference Include="View\Cad\UManProdutoLocacao.pas">
+            <Form>FrmManProdutoLocacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UMovPedidoLocacao.pas">
+            <Form>FrmMovPedidoLocacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UFtrPedidoLocacao.pas">
+            <Form>FrmFtrPedidoLocacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManPedidoLocacao.pas">
+            <Form>FrmManPedidoLocacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Mov\UManPedidoLocacaoItem.pas">
+            <Form>FrmManPedidoLocacaoItem</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UFtrProdutoLocacao.pas">
+            <Form>FrmFtrProdutoLocacao</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="View\Cad\UCadClienteLocacao.pas"/>
+        <DCCReference Include="View\Cad\UManClienteLocacao.pas">
+            <Form>FrmManClienteLocacao</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">

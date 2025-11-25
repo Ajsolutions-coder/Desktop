@@ -159,7 +159,7 @@ End;
 
   procedure AbrirQueryLista(pRecebimento: Integer = 0);
   procedure FecharQueryLista();
-  procedure FiltrarQueryListaBoletos(pDocumento, pStatus, pRemessa, pOrigem, pOrigemID, pTipo, pConf: string; pDataIni, pDataFinal: TDate; pBorderoCobranca: Integer);
+  procedure FiltrarQueryListaBoletos(pDocumento, pStatus, pRemessa, pOrigem, pOrigemID, pTipo, pConf: string; pDataIni, pDataFinal: TDate; pBorderoCobranca, pCliente: Integer);
   procedure FecharQueryListaBoletos();
   procedure AbrirQueryBoletoConf(pAbertura: TParametro);
   procedure FecharQueryBoletoConf();
@@ -251,13 +251,37 @@ implementation
 uses UClassAuditoria, UManBoletoRetorno;
 
 procedure AbrirQueryLista(pRecebimento: Integer = 0);
+var
+  SqlPadrao: String;
 begin
-  // Salvar sql padrao e retorna-la qdo fechar query
-  vSqlPadraoBol := DMBoleto.fdqryLISTA_BOLETO.SQL.Text;
   DMBoleto.fdqryLISTA_BOLETO.Close;
-  DMBoleto.fdqryLISTA_BOLETO.ParamByName('bol_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMBoleto.fdqryLISTA_BOLETO.ParamByName('bol_recebimento').AsInteger := pRecebimento;
-//  DMBoleto.fdqryLISTA_BOLETO.ParamByName('bol_status').AsString  := 'A';
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMBoleto.fdqryLISTA_BOLETO);
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Clear;
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add(SqlPadrao);
+
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('WHERE                                                                              ');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('(                                                                                  ');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('      (tb_boleto.bol_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ' )       ');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('   and                                                                             ');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('      (tb_boleto.bol_status <> ''C'')                                              ');
+
+  if not(pRecebimento > 0) then
+  begin
+    DMBoleto.fdqryLISTA_BOLETO.SQL.Add('   and                                                                             ');
+    DMBoleto.fdqryLISTA_BOLETO.SQL.Add('      (cast(tb_boleto.bol_dt_lancamento as date) = current_date)                   ');
+  end;
+
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('   and                                                                             ');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('      ((:bol_recebimento = 0) or (tb_boleto.bol_recebimento = :bol_recebimento)    ');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('   or (tb_boleto.bol_recebimento = -0))                                            ');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('   )                                                                               ');
+
+  if (pRecebimento > 0) then
+    DMBoleto.fdqryLISTA_BOLETO.ParamByName('bol_recebimento').AsInteger := pRecebimento
+  else
+    DMBoleto.fdqryLISTA_BOLETO.ParamByName('bol_recebimento').AsInteger := 0;
+
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('ORDER BY tb_boleto.bol_recebimento DESC                                            ');
   DMBoleto.fdqryLISTA_BOLETO.Open;
 end;
 
@@ -268,14 +292,16 @@ begin
     DMBoleto.fdtrnsBoleto.Commit;
 end;
 
-procedure FiltrarQueryListaBoletos(pDocumento, pStatus, pRemessa, pOrigem, pOrigemID, pTipo, pConf: string; pDataIni, pDataFinal: TDate; pBorderoCobranca: Integer);
+procedure FiltrarQueryListaBoletos(pDocumento, pStatus, pRemessa, pOrigem, pOrigemID, pTipo, pConf: string; pDataIni, pDataFinal: TDate; pBorderoCobranca, pCliente: Integer);
 var
   SqlPadrao: String;
 begin
   DMBoleto.fdqryLISTA_BOLETO.Close;
+
   // Salvar sql padrao e retorna-la qdo fechar query
   if (vSqlPadraoBol = EmptyStr) then
     vSqlPadraoBol := DMBoleto.fdqryLISTA_BOLETO.SQL.Text;
+
   SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMBoleto.fdqryLISTA_BOLETO);
   DMBoleto.fdqryLISTA_BOLETO.SQL.Clear;
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('   select                                                    ');
@@ -346,7 +372,7 @@ begin
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('    left outer join tb_boleto_conf on (tb_boleto.bol_empresa = tb_boleto_conf.bolc_empresa) and (tb_boleto.bol_boleto_conf = tb_boleto_conf.bolc_id) ');
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('    left outer join tb_recebimento on (tb_boleto.bol_empresa = tb_recebimento.rec_empresa) and (tb_boleto.bol_recebimento = tb_recebimento.rec_id)   ');
 //  DMBoleto.fdqryLISTA_BOLETO.SQL.Add(SqlPadrao);
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('where (tb_boleto.bol_empresa = :bol_empresa)');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('where (tb_boleto.bol_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ' )');
 
   if (pConf <> EmptyStr)then
     DMBoleto.fdqryLISTA_BOLETO.SQL.Add(' and (tb_boleto.bol_boleto_conf = ' + pConf + ')');
@@ -368,6 +394,9 @@ begin
 
   if (pRemessa <> EmptyStr)then
     DMBoleto.fdqryLISTA_BOLETO.SQL.Add(' and (tb_boleto.bol_remessa = ' + pRemessa + ') ');
+
+  if (pCliente > 0)then
+    DMBoleto.fdqryLISTA_BOLETO.SQL.Add(' and (tb_recebimento.rec_cliente = ' + QuotedStr(IntToStr(pCliente)) + ') ');
 
   if (pTipo = 'B') then
   begin
@@ -395,7 +424,7 @@ begin
 
   DMBoleto.fdqryLISTA_BOLETO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
 
-  DMBoleto.fdqryLISTA_BOLETO.ParamByName('bol_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  //DMBoleto.fdqryLISTA_BOLETO.ParamByName('bol_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMBoleto.fdqryLISTA_BOLETO.Open();
 end;
 
@@ -500,6 +529,7 @@ begin
   DMBoleto.ACBrBoleto.ACBrBoletoFC.Filtro         := fiNenhum;
   DMBoleto.ACBrBoleto.ACBrBoletoFC.LayOut         := lPadraoEntrega;
   DMBoleto.ACBrBoleto.ACBrBoletoFC.MostrarPreview := (DMBoleto.fdqryTB_BOLETO_CONFBOLC_VISUALIZAR.AsString = 'S');
+
   if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_LAYOUT_CONV.AsString = '400') then
     DMBoleto.ACBrBoleto.LayoutRemessa             := c400
   else
@@ -508,8 +538,8 @@ begin
   DMBoleto.ACBrBoleto.DirArqRemessa             := DMBoleto.fdqryTB_BOLETO_CONFBOLC_CAMINHO_REMESSA.AsString;
   DMBoleto.ACBrBoleto.DirArqRetorno             := DMBoleto.fdqryTB_BOLETO_CONFBOLC_CAMINHO_RETORNO.AsString;
   DMBoleto.ACBrBoleto.Banco.Numero              := DMBoleto.fdqryTB_BOLETO_CONFBOLC_BANCO.AsInteger;
-//  DMBoleto.ACBrBoleto.Banco.Digito              := DMBoleto.fdqryTB_BOLETO_CONFBOLC_BANCO.AsInteger;
   DMBoleto.ACBrBoleto.Banco.Nome                := DMBoleto.fdqryTB_BOLETO_CONFBOLC_BANCO_NOME.AsString;
+
   if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_BANCO.AsInteger = 1) then
     DMBoleto.ACBrBoleto.Banco.TipoCobranca := cobBancoDoBrasil
   else

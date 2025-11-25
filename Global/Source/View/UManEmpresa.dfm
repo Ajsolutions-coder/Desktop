@@ -1124,8 +1124,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitWidth = 716
-          ExplicitHeight = 489
           object grpCertificado: TGroupBox
             Left = 5
             Top = 304
@@ -1140,7 +1138,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 706
             object Label25: TLabel
               Left = 351
               Top = 21
@@ -1284,8 +1281,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 3
-            ExplicitWidth = 706
-            ExplicitHeight = 109
             object Label26: TLabel
               Left = 10
               Top = 26
@@ -1480,15 +1475,12 @@ inherited FrmManEmpresa: TFrmManEmpresa
               TabOrder = 3
               Properties.ActivePage = ts1
               Properties.CustomButtons.Buttons = <>
-              ExplicitLeft = 204
-              ExplicitHeight = 89
               ClientRectBottom = 90
               ClientRectRight = 497
               ClientRectTop = 24
               object ts1: TcxTabSheet
                 Caption = 'Configura'#231#227'o'
                 ImageIndex = 1
-                ExplicitHeight = 65
                 object pnl3: TPanel
                   Left = 0
                   Top = 0
@@ -1497,7 +1489,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                   Align = alClient
                   ParentBackground = False
                   TabOrder = 0
-                  ExplicitHeight = 65
                   object Label146: TLabel
                     Left = 20
                     Top = 14
@@ -1810,16 +1801,14 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Height = 189
             Align = alTop
             TabOrder = 0
-            Properties.ActivePage = tsNFCe
+            Properties.ActivePage = tsNFe
             Properties.CustomButtons.Buttons = <>
-            ExplicitWidth = 706
             ClientRectBottom = 189
             ClientRectRight = 710
             ClientRectTop = 24
             object tsNFe: TcxTabSheet
               Caption = 'NF-e'
               ImageIndex = 0
-              ExplicitWidth = 706
               object pnlTotalizadorMDFe: TPanel
                 Left = 0
                 Top = 0
@@ -1837,7 +1826,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitWidth = 706
                 object grpGeral: TGroupBox
                   AlignWithMargins = True
                   Left = 5
@@ -1853,7 +1841,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                   Font.Style = [fsBold]
                   ParentFont = False
                   TabOrder = 0
-                  ExplicitWidth = 532
                   object lbl41: TLabel
                     Left = 71
                     Top = 16
@@ -2121,6 +2108,27 @@ inherited FrmManEmpresa: TFrmManEmpresa
                     ListSettings.OutfilteredValueFont.Name = 'Tahoma'
                     ListSettings.OutfilteredValueFont.Style = []
                   end
+                  object chckEMPN_ASSINCRONO_SINCRONO: TcxDBCheckBox
+                    AlignWithMargins = True
+                    Left = 440
+                    Top = 2
+                    Caption = 'Envio Sincrono'
+                    DataBinding.DataField = 'EMPN_ASSINCRONO_SINCRONO'
+                    DataBinding.DataSource = DMEmpresa.dsTB_EMP_CONF_NFE
+                    ParentFont = False
+                    Properties.ValueChecked = 'S'
+                    Properties.ValueUnchecked = 'A'
+                    Style.Font.Charset = DEFAULT_CHARSET
+                    Style.Font.Color = clNavy
+                    Style.Font.Height = -11
+                    Style.Font.Name = 'Tahoma'
+                    Style.Font.Style = []
+                    Style.TransparentBorder = False
+                    Style.IsFontAssigned = True
+                    StyleDisabled.BorderColor = clWindowText
+                    StyleDisabled.TextColor = clBtnText
+                    TabOrder = 8
+                  end
                 end
                 object grpOpcoesNFE: TGroupBox
                   AlignWithMargins = True
@@ -2138,7 +2146,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                   Font.Style = [fsBold]
                   ParentFont = False
                   TabOrder = 1
-                  ExplicitLeft = 540
                   object dbchkEMPN_CAMPOS_FAT_OBRIG: TcxDBCheckBox
                     Left = 2
                     Top = 15
@@ -2956,7 +2963,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                   Font.Style = [fsBold]
                   ParentFont = False
                   TabOrder = 0
-                  ExplicitWidth = 682
                   object Label126: TLabel
                     Left = 132
                     Top = 14
@@ -3617,9 +3623,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                     StyleDisabled.BorderColor = clWindowText
                     StyleDisabled.TextColor = clNavy
                     TabOrder = 0
-                    ExplicitLeft = 8
-                    ExplicitTop = 98
-                    ExplicitWidth = 95
                   end
                   object chckEMPN_NFCE_PREVIEW: TcxDBCheckBox
                     AlignWithMargins = True
@@ -3642,9 +3645,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                     StyleDisabled.BorderColor = clWindowText
                     StyleDisabled.TextColor = clBtnText
                     TabOrder = 1
-                    ExplicitLeft = 64
-                    ExplicitTop = 98
-                    ExplicitWidth = 81
                   end
                   object chckEMPN_NFCE_ESCOLHER_IMPRESSORA: TcxDBCheckBox
                     AlignWithMargins = True
@@ -3667,9 +3667,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                     StyleDisabled.BorderColor = clWindowText
                     StyleDisabled.TextColor = clBtnText
                     TabOrder = 2
-                    ExplicitLeft = 64
-                    ExplicitTop = 98
-                    ExplicitWidth = 85
                   end
                   object chckEMPN_CAMPOS_FAT_OBRIG_NFCE: TcxDBCheckBox
                     AlignWithMargins = True
@@ -3692,9 +3689,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                     StyleDisabled.BorderColor = clWindowText
                     StyleDisabled.TextColor = clBtnText
                     TabOrder = 3
-                    ExplicitLeft = 64
-                    ExplicitTop = 98
-                    ExplicitWidth = 114
                   end
                   object chckEMPN_NFCE_CALC_PIS_COFINS: TcxDBCheckBox
                     AlignWithMargins = True
@@ -3717,34 +3711,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
                     StyleDisabled.BorderColor = clWindowText
                     StyleDisabled.TextColor = clBtnText
                     TabOrder = 4
-                    ExplicitLeft = 64
-                    ExplicitTop = 98
-                    ExplicitWidth = 105
-                  end
-                  object chckEMPN_ASSINCRONO_SINCRONO: TcxDBCheckBox
-                    AlignWithMargins = True
-                    Left = 5
-                    Top = 133
-                    Align = alTop
-                    Caption = 'Envio Sincrono'
-                    DataBinding.DataField = 'EMPN_ASSINCRONO_SINCRONO'
-                    DataBinding.DataSource = DMEmpresa.dsTB_EMP_CONF_NFE
-                    ParentFont = False
-                    Properties.ValueChecked = 'S'
-                    Properties.ValueUnchecked = 'A'
-                    Style.Font.Charset = DEFAULT_CHARSET
-                    Style.Font.Color = clNavy
-                    Style.Font.Height = -11
-                    Style.Font.Name = 'Tahoma'
-                    Style.Font.Style = []
-                    Style.TransparentBorder = False
-                    Style.IsFontAssigned = True
-                    StyleDisabled.BorderColor = clWindowText
-                    StyleDisabled.TextColor = clBtnText
-                    TabOrder = 5
-                    ExplicitLeft = 1
-                    ExplicitTop = 123
-                    ExplicitWidth = 12
                   end
                 end
               end
@@ -4191,7 +4157,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 706
             object lbl42: TLabel
               Left = 351
               Top = 21
@@ -4920,6 +4885,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitWidth = 716
+          ExplicitHeight = 489
           object lbl20: TLabel
             Left = 427
             Top = 443
@@ -4948,6 +4915,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 700
             object Label39: TLabel
               Left = 444
               Top = 12
@@ -5153,6 +5121,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 14
+              ExplicitWidth = 690
               object Label22: TLabel
                 Left = 602
                 Top = 18
@@ -5499,6 +5468,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 15
+              ExplicitWidth = 690
               object Label63: TLabel
                 Left = 602
                 Top = 17
@@ -5845,6 +5815,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 13
+              ExplicitWidth = 690
               object Label20: TLabel
                 Left = 602
                 Top = 18
@@ -6045,6 +6016,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 16
+              ExplicitWidth = 696
               Height = 21
               Width = 700
             end
@@ -9106,7 +9078,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
           object dbedtEMPC_WHATSUP_PASTA: TJvDBComboEdit
             Left = 10
             Top = 70
-            Width = 689
+            Width = 681
             Height = 21
             CharCase = ecUpperCase
             DataField = 'EMPC_WHATSUP_PASTA'

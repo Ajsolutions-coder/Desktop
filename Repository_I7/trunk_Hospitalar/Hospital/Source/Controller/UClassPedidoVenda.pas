@@ -214,6 +214,8 @@ type
 
   function CalcularDataVencimento(DataInicial: TDateTime; DiaVencimento: Word; pInicioAno: Boolean = False): TDateTime;
 
+  function VerificarExistenciaIDGuia(pId: Integer): Boolean;
+
   var
   // Querys para Lançar a Auditoria
     vValorAplicavel: Currency;
@@ -231,7 +233,7 @@ implementation
 uses UDMBoleto, UDMEmpresa,
   UClassCaixa, UClassMovimentoCaixa,
   UClassMovimentoConta, UClassFormaPagto, UClassTabelaPreco, UClassDiversos,
-  UClassFornecedor, UClassProcedimento, UDMCidade, UDMEstado, UDMRecebimento, UDMCliente, UDMFormaPagto;
+  UClassFornecedor, UClassProcedimento, UDMCidade, UDMEstado, UDMRecebimento, UDMCliente, UDMFormaPagto, UClassSequencial;
 
 
 procedure AbrirQueryConf();
@@ -494,6 +496,9 @@ procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
 var
   vobjCaixa: TCaixa;
 begin
+  if (DMPedidoVenda.fdtrnsPedidoVenda.Active) then
+    DMPedidoVenda.fdtrnsPedidoVenda.Rollback;
+
   DMPedidoVenda.fdtrnsPedidoVenda.StartTransaction;
   DMPedidoVenda.fdqryTB_PEDIDO_VENDA.Close;
   vAcaoManutencao := Acao;
@@ -510,6 +515,14 @@ begin
     // 3 - Buscar o ultimo sequencial
     DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
     DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_GUIAS');
+
+    while VerificarExistenciaIDGuia(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger) do
+    begin
+      DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger := UClassSequencial.RetornarID('TB_GUIAS', 0) + 1;
+      TGlobal.GetInstance.AtualizarSequencia('TB_GUIAS', DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger, True);
+    end;
+
+
     pAbertura.pInteger01 := DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger;
 
     // 4 - Preecher os campos chave
@@ -2700,7 +2713,7 @@ begin
     // Abrir Query Boletos
 
     try
-      UClassBoleto.FiltrarQueryListaBoletos(EmptyStr, EmptyStr, EmptyStr, 'GUIA', DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsString, EmptyStr, EmptyStr, 0, 0,0);
+      UClassBoleto.FiltrarQueryListaBoletos(EmptyStr, EmptyStr, EmptyStr, 'GUIA', DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsString, EmptyStr, EmptyStr, 0, 0,0,0);
       // Imprimir boletos originados desse PDV
       UClassBoleto.ImprimirBoletos;
       UClassBoleto.MarcarBoletos('N');
@@ -3640,6 +3653,35 @@ begin
   DataFinal := EncodeDate(Ano, Mes, DiaVencimento);
 
   Result := DataFinal;
+end;
+
+function VerificarExistenciaIDGuia(pId: Integer): Boolean;
+var
+  Query: TFDQuery;
+  existe: Boolean;
+begin
+  Query := TFDQuery.Create(nil);
+  existe := False;
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMPedidoVenda.fdtrnsPedidoVenda;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                     ');
+    Query.SQL.Add('     tb_guias.pev_id                        ');
+    Query.SQL.Add(' from tb_guias                              ');
+    Query.SQL.Add(' where                                      ');
+    Query.SQL.Add('     (tb_guias.pev_empresa = :pev_empresa)  ');
+    Query.SQL.Add('  and                                       ');
+    Query.SQL.Add('     (tb_guias.pev_id = :pev_id)            ');
+    Query.ParamByName('pev_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('pev_id').AsInteger := pId;
+    Query.Open;
+    Result := (Query.RecordCount > 0);
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
 end;
 
 end.

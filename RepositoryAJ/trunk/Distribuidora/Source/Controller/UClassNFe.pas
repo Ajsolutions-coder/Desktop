@@ -661,12 +661,16 @@ begin
       SalvarEvento       := True;
       SepararPorCNPJ     := False;
       SepararPorModelo   := True;
-      PathSalvar         := TGlobal.GetInstance.EmpnCaminhoLOG;
-      PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema;
+//      PathSalvar         := TGlobal.GetInstance.EmpnCaminhoLOG;
+//      PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema;
       PathNFe            := TGlobal.GetInstance.EmpnCaminhoNFe;
       PathInu            := TGlobal.GetInstance.EmpnCaminhoInu;
       PathEvento         := TGlobal.GetInstance.EmpnCaminhoEVENTO;
       DownloadDFe.PathDownload  := TGlobal.GetInstance.EmpnCaminhoXMLRecebido;
+      PathSalvar         := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\LOG';
+      PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema + '\NFE';
+
+
     end;
 
 //    DMNFe.ACBrNFeNota.Configuracoes.WebServices.AjustaAguardaConsultaRet := (TGlobal.GetInstance.EmpnWsAjustarAguardar = 'S');

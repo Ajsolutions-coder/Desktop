@@ -315,6 +315,7 @@ type
     FEmpnPisCofinsPadraoNFCe       : string;
     FEmpnAssincronoSincrono        : string;
     FEmpnMensagemRodapeDanfe       : string;
+    FEmpnAssincronoSincronoNFe     : string;
 
     FEmpnEmailHost             : string;
     FEmpnEmailPorta            : string;
@@ -643,6 +644,7 @@ type
     property EmpnPisCofinsPadraoNFCe       : string read FEmpnPisCofinsPadraoNFCe   write FEmpnPisCofinsPadraoNFCe   ;
     property EmpnAssincronoSincrono        : string read FEmpnAssincronoSincrono   write FEmpnAssincronoSincrono   ;
     property EmpnMensagemRodapeDanfe       : string read FEmpnMensagemRodapeDanfe  write FEmpnMensagemRodapeDanfe  ;
+    property EmpnAssincronoSincronoNFe     : string read FEmpnAssincronoSincronoNFe   write FEmpnAssincronoSincronoNFe   ;
 
     property EmpnGeralFormaEmissaoCTe     : Integer  read FEmpnGeralFormaEmissaoCTe     write FEmpnGeralFormaEmissaoCTe ;
     property EmpnMotivoContCTe            : string   read FEmpnMotivoContCTe            write FEmpnMotivoContCTe;

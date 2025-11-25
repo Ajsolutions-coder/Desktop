@@ -3,51 +3,50 @@ inherited FrmManVendedor: TFrmManVendedor
   ClientHeight = 546
   ClientWidth = 720
   OnClose = FormClose
-  ExplicitWidth = 726
-  ExplicitHeight = 575
-  PixelsPerInch = 96
+  ExplicitWidth = 732
+  ExplicitHeight = 584
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 486
     Width = 720
-    ExplicitTop = 486
-    ExplicitWidth = 720
+    ExplicitTop = 485
+    ExplicitWidth = 716
     inherited btnCancelar: TcxButton
       Left = 415
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 415
+      ExplicitLeft = 411
     end
     inherited btnConfirmar: TcxButton
       Left = 516
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 516
+      ExplicitLeft = 512
     end
     inherited btnFechar: TcxButton
       Left = 617
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 617
+      ExplicitLeft = 613
     end
   end
   inherited pnlDados: TPanel
     Width = 720
     Height = 486
-    ExplicitWidth = 720
-    ExplicitHeight = 486
+    ExplicitWidth = 716
+    ExplicitHeight = 485
     inherited pgcManutencao: TPageControl
       Width = 716
       Height = 482
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 716
-      ExplicitHeight = 482
+      ExplicitWidth = 712
+      ExplicitHeight = 481
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 708
         ExplicitHeight = 454
         inherited pnlDadosPrincipais: TPanel
           Width = 708
           Height = 454
-          ExplicitWidth = 708
-          ExplicitHeight = 454
+          ExplicitWidth = 704
+          ExplicitHeight = 453
           object grpCliente: TGroupBox
             Left = 2
             Top = 2
@@ -64,6 +63,7 @@ inherited FrmManVendedor: TFrmManVendedor
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 700
             object Label1: TLabel
               Left = 10
               Top = 18
@@ -460,7 +460,6 @@ inherited FrmManVendedor: TFrmManVendedor
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 0
-                Width = 25
               end
             end
             object dbmskVDR_CNPJ_CPF: TcxDBMaskEdit
@@ -509,6 +508,7 @@ inherited FrmManVendedor: TFrmManVendedor
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 700
             object Label7: TLabel
               Left = 113
               Top = 20
@@ -749,6 +749,8 @@ inherited FrmManVendedor: TFrmManVendedor
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 700
+            ExplicitHeight = 106
             object Label13: TLabel
               Left = 10
               Top = 62
@@ -1347,7 +1349,6 @@ inherited FrmManVendedor: TFrmManVendedor
               Top = 30
               Caption = 'Utilizar saldo flex'
               TabOrder = 1
-              Width = 121
             end
           end
         end
@@ -1910,10 +1911,6 @@ inherited FrmManVendedor: TFrmManVendedor
       object tsAuditoria: TTabSheet
         Caption = 'Auditoria'
         ImageIndex = 1
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
@@ -2222,6 +2219,7 @@ inherited FrmManVendedor: TFrmManVendedor
             TabOrder = 1
             object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -2287,6 +2285,7 @@ inherited FrmManVendedor: TFrmManVendedor
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'

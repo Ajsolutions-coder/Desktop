@@ -27,10 +27,20 @@ uses
   dxPScxPageControlProducer, dxPScxGridLnk, dxPScxGridLayoutViewLnk,
   dxPScxEditorProducers, dxPScxExtEditorProducers, Vcl.Menus, dxPSCore,
   dxPScxCommon, cxGridCustomPopupMenu, cxGridPopupMenu, System.ImageList,
-  cxButtons;
+  cxButtons, dxSkinBasic, dxSkinMetropolis, dxSkinMetropolisDark,
+  dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
+  dxBarBuiltInMenu, cxImageList, UCadPadrao, cxContainer, FireDAC.Stan.Intf,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin,
+  Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovBorderoResiduo = class(TFrmMovPadrao)
+  TFrmMovBorderoResiduo = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1BDS_ID: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BDS_TIPO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BDS_DT_EMISSAO: TcxGridDBColumn;
@@ -43,13 +53,8 @@ type
     cxgrdbclmnCadastroDBTableView1BDS_QTDE_CREDITO_PAG: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BDS_VALOR_CREDITO_PAG: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BDS_STATUS: TcxGridDBColumn;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
     ilBorderoResiduo: TImageList;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -59,6 +64,7 @@ type
       Sender: TcxCustomGridTableView; APrevFocusedRecord,
       AFocusedRecord: TcxCustomGridRecord;
       ANewItemRecordFocusingChanged: Boolean);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -152,32 +158,27 @@ procedure TFrmMovBorderoResiduo.cxgrdCadastroDBTableView1FocusedRecordChanged(
   AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
 begin
   inherited;
-  btnCancelar.Enabled :=  (Permissao.pCancelar = 'S') and (DMBorderoResiduo.fdqryLISTA_BORDERO_RESIDUOBDS_STATUS.AsString = 'A');
+  //btnCancelar.Enabled :=  (Permissao.pCancelar = 'S') and (DMBorderoResiduo.fdqryLISTA_BORDERO_RESIDUOBDS_STATUS.AsString = 'A');
 end;
 
-procedure TFrmMovBorderoResiduo.FormClose(Sender: TObject;
-  var Action: TCloseAction);
+procedure TFrmMovBorderoResiduo.FormDestroy(Sender: TObject);
 begin
   inherited;
-  UClassBorderoResiduo.FecharQueryLista();
+  DMBorderoResiduo.fdqryLISTA_BORDERO_RESIDUO.Params.Clear;
   DMBorderoResiduo.fdqryLISTA_BORDERO_RESIDUO.SQL.Text := SqlPadrao;
-  FreeAndNil(FrmFtrBorderoResiduo);
-  FrmMovBorderoResiduo.Release;
-  FrmMovBorderoResiduo := nil;
+  UClassBorderoResiduo.FecharQueryLista()
 end;
 
 procedure TFrmMovBorderoResiduo.FormShow(Sender: TObject);
 begin
   vAction:='act_Mov_Bordero_Residuo';
   inherited;
-  Self.Height := 600;
-  Self.Width := 1024;
   // Guarda Sql Query
   SqlPadrao := DMBorderoResiduo.fdqryLISTA_BORDERO_RESIDUO.SQL.Text;
   // Criar tela de filtro
   Application.CreateForm(TFrmFtrBorderoResiduo, FrmFtrBorderoResiduo);
   // Abrir a Query que apresenta os dados no GRID
-  UClassBorderoResiduo.FecharQueryLista;
+  UClassBorderoResiduo.FecharQueryLista();
   UClassBorderoResiduo.AbrirQueryLista();
   cxgrdcadastro.SetFocus;
 end;

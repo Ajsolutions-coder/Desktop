@@ -1,0 +1,206 @@
+unit UClassProdSubGrupo;
+
+interface
+
+uses UClassGlobal, UClassProdGrupo, UDMProdSubGrupo, DB, FireDAC.Comp.Client, UDMBase, SysUtils;
+
+Type
+  TProdSubGrupo = Class
+  Protected
+    FPSubGrupoId: Integer;
+    FPSubGrupoNome: string;
+
+  Published
+    property PSubGrupId : Integer read FPSubGrupoId write FPSubGrupoId;
+    property PSubGrupoNome : string read FPSubGrupoNome write FPSubGrupoNome;
+  End;
+
+  procedure AbrirQueryLista();
+  procedure FecharQueryLista();
+  procedure AbrirQueryPesquisa(pGrupo: integer);
+  procedure FecharQueryPesquisa;
+  procedure FinalizarCadastro(Botao, Acao: string);
+  procedure FiltrarQuery(pCampo, pValor: String; TodaParte: Boolean);
+  procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
+  procedure AbrirQuery(pAbertura: TParametro);
+  function RetornaDadosSubGrupo(pSubGrupo: Integer): TProdSubGrupo;
+
+  var
+    // Querys para Lançar a Auditoria
+    QryAnterior, QryNovo: TFDQuery;
+
+implementation
+
+uses UClassAuditoria, UDMProdGrupo, UClassEmpresa, UDMEmpresa;
+
+procedure AbrirQueryLista;
+begin
+  DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.Close;
+  DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.Open();
+end;
+
+procedure FecharQueryLista;
+begin
+  DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.Close;
+  if (DMProdSubGrupo.fdtrnsProdSubGrupo.Active) then
+    DMProdSubGrupo.fdtrnsProdSubGrupo.Commit;
+end;
+
+procedure AbrirQueryPesquisa(pGrupo: integer);
+begin
+  DMProdSubGrupo.fdqryPESQUISA_SUB_GRUPO.Close;
+  DMProdSubGrupo.fdqryPESQUISA_SUB_GRUPO.ParamByName('psgr_grupo').AsInteger := pGrupo;
+  DMProdSubGrupo.fdqryPESQUISA_SUB_GRUPO.Open();
+end;
+
+procedure FecharQueryPesquisa;
+begin
+  DMProdSubGrupo.fdqryPESQUISA_SUB_GRUPO.Close;
+  if (DMProdSubGrupo.fdtrnsProdSubGrupo.Active) then
+    DMProdSubGrupo.fdtrnsProdSubGrupo.Commit;
+end;
+
+procedure FiltrarQuery(pCampo, pValor: String; TodaParte: Boolean);
+var
+  SqlPadrao: String;
+begin
+  DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.Close;
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMProdSubGrupo.fdqryLISTA_SUB_GRUPO);
+  DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.SQL.Clear;
+  DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.SQL.Add(SqlPadrao);
+  DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.SQL.Add(' where ( tb_prod_sub_grupo.psgr_empresa > 0 )');
+  if (pValor <> EmptyStr) then
+  begin
+    DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.SQL.Add(' and (UPPER('+pCampo+') like ' + QuotedStr(Trim(TGlobal.GetInstance.iif(TodaParte, '%'+pValor, pValor))+ '%')+')');
+  end;
+  DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.SQL.Add(' order by tb_prod_grupo.pgru_id desc');
+  DMProdSubGrupo.fdqryLISTA_SUB_GRUPO.Open();
+end;
+
+procedure AbrirQuery(pAbertura: TParametro);
+begin
+  UClassProdGrupo.AbrirQueryLista;
+  DMProdSubGrupo.fdqryTB_SUB_GRUPO.Close;
+  DMProdSubGrupo.fdqryTB_SUB_GRUPO.ParamByName('psgr_id').AsInteger := pAbertura.pInteger01;
+  DMProdSubGrupo.fdqryTB_SUB_GRUPO.Open;
+end;
+
+procedure FinalizarCadastro(Botao, Acao: string);
+var
+  vSubGrupoID, vSubGrupoNome: string; // Variavel para armazenar ID e Nome para Auditoria
+  vId: Integer;
+begin
+  vId := DMProdSubGrupo.fdqryTB_SUB_GRUPOPSGR_ID.AsInteger;
+  if (Botao = 'CON') then
+  begin
+    vSubGrupoID := DMProdSubGrupo.fdqryTB_SUB_GRUPOPSGR_ID.AsString;
+    vSubGrupoNome := DMProdSubGrupo.fdqryTB_SUB_GRUPOPSGR_DESCRICAO.AsString;
+    if (Acao = 'I') or (Acao = 'A') or (Acao = 'V') then
+    begin
+      if (DMProdSubGrupo.fdqryTB_SUB_GRUPO.State in [dsEdit, dsInsert]) then
+        DMProdSubGrupo.fdqryTB_SUB_GRUPO.Post;
+    end
+    else
+    if (Acao = 'E') then
+    begin
+      DMProdSubGrupo.fdqryTB_SUB_GRUPO.Delete;
+    end;
+    // Auditar se for diferente de Visualizar
+    if (Acao <> 'V') then
+    begin
+      QryNovo := DMProdSubGrupo.fdqryTB_SUB_GRUPO;
+      UClassAuditoria.AuditarQuery('TB_PROD_SUB_GRUPO', 'SUB GRUPOS DE PRODUTOS', vSubGrupoID, vSubGrupoNome, Acao, getNow, QryAnterior, QryNovo, DMProdSubGrupo.fdtrnsProdSubGrupo, TGlobal.GetInstance.UsuId);
+    end;
+    if (DMProdSubGrupo.fdtrnsProdSubGrupo.Active) then
+      DMProdSubGrupo.fdtrnsProdSubGrupo.Commit;
+  end;
+  if (Botao = 'CAN') then
+  begin
+    if (DMProdSubGrupo.fdqryTB_SUB_GRUPO.State in [dsEdit, dsInsert]) then
+      DMProdSubGrupo.fdqryTB_SUB_GRUPO.Cancel;
+    if (DMProdSubGrupo.fdtrnsProdSubGrupo.Active) then
+      DMProdSubGrupo.fdtrnsProdSubGrupo.Rollback;
+    if (Acao = 'I') then
+      TGlobal.GetInstance.DeletarID('TB_PROD_SUB_GRUPO', vId, False);
+  end;
+  DMProdSubGrupo.fdqryTB_SUB_GRUPO.Close;
+  UClassProdGrupo.FecharQueryLista;
+end;
+
+procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
+begin
+  DMProdSubGrupo.fdtrnsProdSubGrupo.StartTransaction;
+  DMProdSubGrupo.fdqryTB_SUB_GRUPO.Close;
+  if (Acao = 'I') then
+  begin
+    // 1 - Abrir o dataset
+    pAbertura.pInteger01 := 0;
+    AbrirQuery(pAbertura);
+
+    // 2 - Incluir o novo registro
+    DMProdSubGrupo.fdqryTB_SUB_GRUPO.Insert;
+
+    // 3 - Buscar o ultimo sequencial
+    DMProdSubGrupo.fdqryTB_SUB_GRUPOPSGR_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+    DMProdSubGrupo.fdqryTB_SUB_GRUPOPSGR_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_PROD_SUB_GRUPO', false);
+
+  end;
+  if (Acao = 'A') then
+  begin
+    // 1 - Abrir o dataset
+    AbrirQuery(pAbertura);
+    // 2 - Colocar o dataset em modo de edição
+    DMProdSubGrupo.fdqryTB_SUB_GRUPO.Edit;
+
+    // Copiar Query para Auditar
+    QryAnterior := TFDQuery.Create(nil);
+    QryAnterior.Connection := DMBase.fdconBase;
+    QryAnterior.Transaction := DMProdSubGrupo.fdtrnsProdSubGrupo;
+    QryAnterior.Close;
+    QryAnterior.SQL.Clear;
+    QryAnterior.SQL.Text := DMProdSubGrupo.fdqryTB_SUB_GRUPO.SQL.Text;
+    QryAnterior.ParamByName('psgr_id').AsInteger := pAbertura.pInteger01;
+    QryAnterior.Open;
+  end;
+  if (Acao = 'E') or (Acao = 'V') then
+  begin
+    // 1 - Abrir o dataset
+    AbrirQuery(pAbertura);
+  end;
+end;
+
+function RetornaDadosSubGrupo(pSubGrupo: Integer): TProdSubGrupo;
+var
+  Query: TFDQuery;
+  vSubGrupo: TProdSubGrupo;
+begin
+  vSubGrupo := TProdSubGrupo.Create;
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMProdSubGrupo.fdtrnsProdSubGrupo;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                                   ');
+    Query.SQL.Add('    tb_prod_sub_grupo.psgr_id,                            ');
+    Query.SQL.Add('    tb_prod_sub_grupo.psgr_descricao                      ');
+    Query.SQL.Add('from tb_prod_sub_grupo                                    ');
+    Query.SQL.Add('where                                                     ');
+    Query.SQL.Add('   (tb_prod_sub_grupo.psgr_id = :psgr_id)             ');
+    Query.ParamByName('psgr_id').AsInteger      := pSubGrupo;
+    Query.Open;
+    if (Query.RecordCount > 0) then
+    begin
+      vSubGrupo.PSubGrupId := Query.FieldByName('psgr_id').AsInteger;
+      vSubGrupo.PSubGrupoNome := Query.FieldByName('psgr_descricao').AsString;
+    end
+    else
+      vSubGrupo.PSubGrupId := 0;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+  Result := vSubGrupo;
+end;
+
+end.

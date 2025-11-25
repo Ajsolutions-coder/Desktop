@@ -63,10 +63,10 @@ type
     btnImprimirRecibo: TcxButton;
     cxgrdbclmnCadastroDBTableView1PEV_PARCELAMENTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PEV_NOME_EMPRESA: TcxGridDBColumn;
+    tmrAtualizacao: TTimer;
     procedure btnIncluirClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnAlterarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -86,6 +86,8 @@ type
     procedure act3Execute(Sender: TObject);
     procedure act_CanceladaExecute(Sender: TObject);
     procedure btnImprimirReciboClick(Sender: TObject);
+    procedure tmrAtualizacaoTimer(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -156,9 +158,12 @@ end;
 
 procedure TFrmMovPedidoVenda.AbrirFormularioManutencao;
 begin
+  tmrAtualizacao.Enabled := False;
   if (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.RecordCount = 0) and (vAcaoManutencao <> 'I') then
     Exit;
-  if (vAcaoManutencao <> 'V') and (vAcaoManutencao <> 'I') then
+
+
+  if (vAcaoManutencao <> 'I') then  
   begin
     if (UClassRegistroUtilizado.VerificarRegistroUtilizado(vMensagem,
                                                            'GUIA',
@@ -167,12 +172,9 @@ begin
     begin
       MessageDlg(vMensagem, mtWarning, [mbOK], 0);
       Exit;
-    end
-    else
-      UClassRegistroUtilizado.IncluirRegistroUtilizado('GUIA',
-                                                       DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsString,
-                                                       vAcaoManutencao);
+    end;      
   end;
+
   try
     ParametroAbertura.pInteger01 := DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger;
     FrmManPedidoVenda := TFrmManPedidoVenda.Create(Self, vAcaoManutencao, ParametroAbertura);
@@ -188,6 +190,8 @@ begin
 
   if (vAcaoManutencao = 'I') then
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.First;
+
+  tmrAtualizacao.Enabled := True;
 end;
 
 procedure TFrmMovPedidoVenda.act3Execute(Sender: TObject);
@@ -300,6 +304,9 @@ end;
 procedure TFrmMovPedidoVenda.btnImprimirClick(Sender: TObject);
 begin
   inherited;
+  if not(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_VALOR_TOTAL.AsCurrency > 0) then
+     Exit;  
+  
   UClassPedidoVenda.AbrirQueryImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.Asinteger);
   UClassPedidoVenda.AbrirQueryImpressaoItens(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.Asinteger);
   try
@@ -322,6 +329,9 @@ end;
 procedure TFrmMovPedidoVenda.btnImprimirReciboClick(Sender: TObject);
 begin
   inherited;
+  if not(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_VALOR_TOTAL.AsCurrency > 0) then
+     Exit;
+  
   UClassRecebimento.AbrirQueryImpressaoRecibo(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.Asinteger);
   try
     try
@@ -409,12 +419,12 @@ begin
   end;
 end;
 
-procedure TFrmMovPedidoVenda.FormClose(Sender: TObject;
-  var Action: TCloseAction);
+procedure TFrmMovPedidoVenda.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassPedidoVenda.FecharQueryLista();
   UClassPedidoVenda.FecharQueryConf;
+  DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Params.Clear;
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Text := SqlPadrao;
 end;
 
@@ -453,6 +463,18 @@ begin
 
 //Abrur a Query de Configuração
   UclassPedidoVenda.AbrirQueryConf;
+end;
+
+procedure TFrmMovPedidoVenda.tmrAtualizacaoTimer(Sender: TObject);
+begin
+  inherited;
+  Screen.Cursor := crDefault; // garante que esteja normal
+  try
+    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.ResourceOptions.SilentMode := True; // evita popups
+    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh; // ou .Open, .Requery etc
+  finally
+    Screen.Cursor := crDefault; // força o cursor normal no fim
+  end;
 end;
 
 end.

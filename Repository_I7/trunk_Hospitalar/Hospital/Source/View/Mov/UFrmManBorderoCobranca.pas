@@ -26,7 +26,13 @@ uses
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
   dxSkinscxPCPainter, Vcl.Menus, cxButtons, Vcl.ToolWin, Vcl.ActnMan,
-  Vcl.ActnCtrls, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
+  Vcl.ActnCtrls, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations, cxGroupBox, cxRadioGroup, frxClass, cxMaskEdit,
+  cxDropDownEdit, cxLookupEdit, cxDBLookupEdit, cxDBLookupComboBox;
 
 type
   TfrmManBorderoCobranca = class(TFrmManPadrao)
@@ -82,14 +88,22 @@ type
     edtdbBDC_DATA_REF: TJvDBDateEdit;
     dbedtBDC_NR_PARCELAS: TJvDBCalcEdit;
     dbedtBDC_VALOR: TJvDBCalcEdit;
-    btnGerarRecebimentos: TcxButton;
-    btnGerar: TcxButton;
-    btnImprimir: TcxButton;
     grpPeriodo: TGroupBox;
     edtdbBDC_DT_INICIO: TJvDBDateEdit;
     lbl12: TLabel;
     edtdbBDC_DT_FINAL: TJvDBDateEdit;
     lbl121: TLabel;
+    grpOpcao: TGroupBox;
+    rbTodos: TcxRadioButton;
+    rbNovo: TcxRadioButton;
+    cxgrdbclmnItensCLI_CNPJ_CPF: TcxGridDBColumn;
+    btnImpressao: TcxButton;
+    cxgrdbclmnItensCLI_CEP: TcxGridDBColumn;
+    btnGerarRecebimentos: TcxButton;
+    btnGerar: TcxButton;
+    btnImprimir: TcxButton;
+    grpFormaPgto: TGroupBox;
+    cbbBDC_FORMA_PGTO: TcxDBLookupComboBox;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -108,6 +122,10 @@ type
     procedure btnImprimirClick(Sender: TObject);
     procedure actExecute(Sender: TObject);
     procedure act3Execute(Sender: TObject);
+    procedure cxgrdbclmnItensCLI_CNPJ_CPFCustomDrawCell(
+      Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+      AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+    procedure btnImpressaoClick(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string; pSituacao: string): Boolean;
@@ -127,7 +145,7 @@ implementation
 {$R *.dfm}
 
 uses UDMBorderoCobranca, UClassUsuario, UClassBorderoCobranca, UClassGlobal,
-     UClassRecebimento, UFrmManBorderoCobrancaItem, UMovBoleto, UClassBoleto, ULoadingNFe, UntPesquisar, UClassCliente, UDMCliente;
+     UClassRecebimento, UFrmManBorderoCobrancaItem, UMovBoleto, UClassBoleto, ULoadingNFe, UntPesquisar, UClassCliente, UDMCliente, UDMFormaPagto;
 
 { TfrmManBorderoCobranca }
 
@@ -178,6 +196,7 @@ begin
   pgcManutencao.ActivePage := tsDadosPrincipais;
 
   grpPlano.Visible := (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E');
+  grpOpcao.Visible := (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString <> 'E');
   grpPeriodo.Visible := (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString = 'E');
 
   if (DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_TIPO.AsString = 'E') then
@@ -205,6 +224,19 @@ begin
     // Coloquei em tempo de excecução, pois, em tempo de projeto não da certo
     // o filtro fica agarrado e não tem como voltar os dados do grid
     //cxgrdbtblvwItens.DataController.Filter.AutoDataSetFilter := True;
+  end;
+end;
+
+procedure TfrmManBorderoCobranca.cxgrdbclmnItensCLI_CNPJ_CPFCustomDrawCell(
+  Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+begin
+  inherited;
+  if ((AViewInfo.GridRecord.Values[cxgrdbclmnItensCLI_CNPJ_CPF.Index] = EmptyStr)
+    or (AViewInfo.GridRecord.Values[cxgrdbclmnItensCID_NOME.Index] = EmptyStr))
+  then
+  begin
+    ACanvas.Canvas.Font.Color := $000000B9;
   end;
 end;
 
@@ -243,6 +275,10 @@ begin
       if (Acao = 'A') or (Acao = 'I') then
         btnDesmarcarClick(Self);
       AjustarControlesTela('SHOW');
+
+      DMFormaPagto.fdqryPESQUISA_FORMA_PAGTO.Filtered := False;
+      DMFormaPagto.fdqryPESQUISA_FORMA_PAGTO.Filter := '(FPG_ESPECIE_MOEDA = ''BL'')';
+      DMFormaPagto.fdqryPESQUISA_FORMA_PAGTO.Filtered := True;
     finally
       DestruirSplash;
     end;
@@ -282,6 +318,12 @@ begin
     begin
       dbedtBDC_VALOR.SetFocus;
       raise Exception.Create('Valor à Receber não pode ser vazio.');
+    end;
+
+    if not(DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_FORMA_PGTO.AsInteger  > 0) then
+    begin
+      cbbBDC_FORMA_PGTO.SetFocus;
+      raise Exception.Create('Forma de Pagamento não informada.');
     end;
   end
   else
@@ -502,6 +544,8 @@ begin
 end;
 
 procedure TfrmManBorderoCobranca.btnGerarRecebimentosClick(Sender: TObject);
+var
+  vTipo: Integer;
 begin
   inherited;
   try
@@ -525,15 +569,28 @@ begin
         raise Exception.Create('Valor à Receber não pode ser vazio.');
       end;
 
+      vTipo := TGlobal.GetInstance.iif(rbTodos.Checked = True, 0, 1);
+
       try
         // Incluir os recebimentos
-        if (DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.RecordCount = 0) then
+        if (DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.RecordCount > 0) then
         begin
-          //Abrir query de cliente
-          UClassBorderoCobranca.AbrirQueryListaCliente;
-          //Incluir registros no bordero
-          UClassBorderoCobranca.IncluirBorderoCobrancaCliente();
+          if (MessageDlg('Deseja gerar os registros novamente?', mtConfirmation, mbYesNo, 0) = mrNo) then
+            Exit;
         end;
+        //Abrir query de cliente
+        ConstruiSplash('Aguarde... filtrando os clientes.', 'V', False);
+        try
+          UClassBorderoCobranca.AbrirQueryListaCliente(vTipo);
+        finally
+          DestruirSplash;
+        end;
+        //Incluir registros no bordero
+        UClassBorderoCobranca.IncluirBorderoCobrancaCliente();
+
+        UClassBorderoCobranca.AlterarSelecaoClientes(DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsInteger, 'S');
+        DMBorderoCobranca.fdqryLISTA_BORDERO_COB_CLIENTE.Refresh;
+
       finally
         UClassBorderoCobranca.FecharQueryListaCliente;
       end;
@@ -576,6 +633,21 @@ begin
     end;
   end;
 
+end;
+
+procedure TfrmManBorderoCobranca.btnImpressaoClick(Sender: TObject);
+begin
+  inherited;
+  DMBorderoCobranca.fdqryREL_CARNE_NAO_GERADO.Close;
+  DMBorderoCobranca.fdqryREL_CARNE_NAO_GERADO.ParamByName('bcc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMBorderoCobranca.fdqryREL_CARNE_NAO_GERADO.ParamByName('bcc_bordero_cobranca').AsInteger := DMBorderoCobranca.fdqryTB_BORDERO_COBBDC_ID.AsInteger;
+  DMBorderoCobranca.fdqryREL_CARNE_NAO_GERADO.Open;
+
+  with DMBorderoCobranca.frxREL_CARNE_NAO_GERADO do
+  begin
+    PrintOptions.PrintMode := pmDefault;
+    ShowReport();
+  end;
 end;
 
 procedure TfrmManBorderoCobranca.btnImprimirClick(Sender: TObject);

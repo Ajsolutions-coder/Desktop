@@ -339,7 +339,7 @@ begin
         IntToStr(vCarne), //id_origem
         EmptyStr,     // tipo
         IntToStr(vBoletoConf), //conf
-        0, 0, 0);
+        0, 0, 0, 0);
 
       // Imprimir boletos originados desse PDV
       case cbbTipoBoleto.ItemIndex of

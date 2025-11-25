@@ -29,7 +29,11 @@ uses
   dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus,
   dxSkinSilver, dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008,
   dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
-  dxSkinWhiteprint, dxSkinXmas2008Blue, Vcl.Menus, cxButtons, cxMemo, ACBrCEP;
+  dxSkinWhiteprint, dxSkinXmas2008Blue, Vcl.Menus, cxButtons, cxMemo, ACBrCEP,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light;
 
 type
   TfrmManDependente = class(TFrmManPadrao)
@@ -151,9 +155,7 @@ begin
   begin
     if (Acao = 'I')  then
       dbcbbDEP_CLIENTE.SetFocus;
-  end
-  else
-    dbedtDEP_DT_CADASTRO.SetFocus;
+  end;
 
   if (Acao = 'A') then
     dbcbbDEP_STATUS.SetFocus;

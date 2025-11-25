@@ -33,7 +33,11 @@ uses
   dxSkinsdxBarPainter, dxSkinsdxRibbonPainter, Vcl.Menus, cxGridExportLink, Winapi.ShellAPI,
   Vcl.ImgList, System.ImageList, dxSkinMetropolis, dxSkinMetropolisDark,
   dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, dxGDIPlusClasses,
-  cxButtons;
+  cxButtons, dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
 
 type
   TFrmMovPadrao = class(TForm)

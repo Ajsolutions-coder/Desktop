@@ -25,9 +25,11 @@ inherited FrmManConsultaCNPJ: TFrmManConsultaCNPJ
       ExplicitWidth = 130
     end
     inherited btnFechar: TcxButton
+      Left = 522
       Width = 130
       LookAndFeel.SkinName = ''
       TabOrder = 4
+      ExplicitLeft = 518
       ExplicitWidth = 130
     end
     inherited btn1: TBitBtn
@@ -147,8 +149,8 @@ inherited FrmManConsultaCNPJ: TFrmManConsultaCNPJ
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
       ParentFont = False
-      ExplicitLeft = 386
-      ExplicitTop = 0
+      OnClick = btnConfirmarClick
+      ExplicitLeft = 388
     end
   end
   inherited pnlDados: TPanel
@@ -159,6 +161,7 @@ inherited FrmManConsultaCNPJ: TFrmManConsultaCNPJ
     inherited pgcManutencao: TPageControl
       Width = 650
       Height = 354
+      ActivePage = nil
       ParentFont = False
       ExplicitWidth = 646
       ExplicitHeight = 353
@@ -783,6 +786,8 @@ inherited FrmManConsultaCNPJ: TFrmManConsultaCNPJ
     IniServicos = 
       'C:\Program Files (x86)\Embarcadero\Studio\17.0\bin\ACBrConsultaC' +
       'NPJServicos.ini'
+    Mei = False
+    Simples = False
     Left = 69
     Top = 472
   end

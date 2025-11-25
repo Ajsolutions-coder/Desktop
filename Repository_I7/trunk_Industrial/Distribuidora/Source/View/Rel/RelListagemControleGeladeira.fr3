@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Tag="1" Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintMode="pmSplit" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="42425,7264290046" ReportOptions.Description.Text="" ReportOptions.LastChange="45597,7631955556" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;                    &#13;&#10;begin       &#13;&#10;          &#13;&#10;end." OnReportPrint="frxReportOnReportPrint">
+  <Datasets>
+    <item DataSet="DMControleGeladeira.frxDBDtsControleGeladeira" DataSetName="frxDBDtsControleGeladeira"/>
+  </Datasets>
+  <Variables>
+    <item Name=" Variaveis Externas"/>
+    <item Name="vEmpresa"/>
+    <item Name="vMostraRestante"/>
+    <item Name="vValorRestante"/>
+    <item Name="vMostraVendedor"/>
+    <item Name="vDadosEmpresa"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelListagemControleGeladeira" Font.Charset="1" Font.Color="0" Font.Height="-8" Font.Name="Arial" Font.Style="0" PaperWidth="72" PaperHeight="10000" PaperSize="256" LeftMargin="1" RightMargin="2" TopMargin="5" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" Duplex="dmSimplex" EndlessHeight="True" ResetPageNumbers="True" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="ItensOrcamento" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="27,9685137" Left="0" Top="211,65368" Width="260,78757" ColumnWidth="0" ColumnGap="0" DataSet="DMControleGeladeira.frxDBDtsControleGeladeira" DataSetName="frxDBDtsControleGeladeira" RowCount="0" Stretched="True">
+      <TfrxMemoView Name="Memo5" Align="baClient" Left="0" Top="0" Width="260,78757" Height="27,9685137" Font.Charset="1" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" Frame.Typ="8" ParentFont="False" Text=""/>
+      <TfrxMemoView Name="Memo17" Left="0,92125984" Top="2,37795276" Width="256,25205638" Height="11,33858268" DataField="PRD_DESCRICAO" DataSet="DMControleGeladeira.frxDBDtsControleGeladeira" DataSetName="frxDBDtsControleGeladeira" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" WordBreak="True" Text="[frxDBDtsControleGeladeira.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxMemoView Name="Memo18" Left="121,92125984" Top="14,37795276" Width="44,22045535" Height="11,33858268" DataField="VITI_QTDE" DataSet="DMControleGeladeira.frxDBDtsControleGeladeira" DataSetName="frxDBDtsControleGeladeira" DisplayFormat.FormatStr="%2.3n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsControleGeladeira.&#34;VITI_QTDE&#34;]"/>
+      <TfrxMemoView Name="Memo20" Left="167,20349579" Top="14,37795276" Width="44,22045535" Height="11,33858268" DataField="QUANTIDADE_VENDIDA" DataSet="DMControleGeladeira.frxDBDtsControleGeladeira" DataSetName="frxDBDtsControleGeladeira" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" Text="[frxDBDtsControleGeladeira.&#34;QUANTIDADE_VENDIDA&#34;]"/>
+      <TfrxMemoView Name="Memo21" Left="212,67184134" Top="14,37795276" Width="44,22045535" Height="11,33858268" DataField="QUANTIDADE_DISPONIVEL" DataSet="DMControleGeladeira.frxDBDtsControleGeladeira" DataSetName="frxDBDtsControleGeladeira" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" Text="[frxDBDtsControleGeladeira.&#34;QUANTIDADE_DISPONIVEL&#34;]"/>
+    </TfrxMasterData>
+    <TfrxPageHeader Name="PageHeader1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="108,08901035" Left="0" Top="18,89765" Width="260,78757">
+      <TfrxMemoView Name="Memo24" Left="0" Top="91,86854035" Width="260,78757" Height="17,00787646" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" Frame.Typ="12" ParentFont="False" VAlign="vaCenter" Text=""/>
+      <TfrxMemoView Name="Memo26" Left="0,92125984" Top="92,62444586" Width="120,18897638" Height="15,11811268" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" ParentFont="False" VAlign="vaCenter" Text="DESCRICAO PRODUTO"/>
+      <TfrxMemoView Name="Memo28" Left="121,92125984" Top="92,62444586" Width="44,22045535" Height="15,11811268" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="ENTROU"/>
+      <TfrxMemoView Name="Memo30" Left="167,20349579" Top="92,62444586" Width="44,22045535" Height="15,11811268" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="SAIU"/>
+      <TfrxMemoView Name="Memo31" Left="212,67184134" Top="92,62444586" Width="44,22045535" Height="15,11811268" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Arial" Font.Style="0" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="RESTA"/>
+      <TfrxMemoView Name="Memo3" Left="0,92125984" Top="75,04761905" Width="270,23622047" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="CONTROLE: [frxDBDtsControleGeladeira.&#34;VIT_ID&#34;]"/>
+      <TfrxMemoView Name="Memo4" Left="0,92125984" Top="60" Width="270,23622047" Height="15,11812" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0" ParentFont="False" Text="DATA: [frxDBDtsControleGeladeira.&#34;VIT_DT_EMISSAO&#34;]"/>
+      <TfrxMemoView Name="Memo6" Left="0" Top="31,45671" Width="260,78757" Height="22,67718" Font.Charset="0" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="Controle Geladeira/Vitrine"/>
+      <TfrxMemoView Name="Memo2" Left="0" Top="2,48264035" Width="260,78757" Height="26,45671" Font.Charset="0" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[vEmpresa]"/>
+    </TfrxPageHeader>
+    <TfrxHeader Name="Header1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="0" Left="0" Top="188,9765" Width="260,78757"/>
+    <TfrxFooter Name="Footer1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="111,11811023622" Left="0" Top="260,78757" Width="260,78757">
+      <TfrxMemoView Name="Memo1" Left="0" Top="1,07885" Width="266,45669047" Height="106,16663421" Font.Charset="0" Font.Color="0" Font.Height="-9" Font.Name="Courier New" Font.Style="0" HAlign="haCenter" ParentFont="False" Text="&#13;&#10;&#13;&#10;&#13;&#10;Ass: ___________________________________&#13;&#10;&#13;&#10;."/>
+    </TfrxFooter>
+  </TfrxReportPage>
+</TfrxReport>

@@ -1,0 +1,83 @@
+SET TERM ^ ;
+
+create or alter procedure SP_ESTOQUE_LOTE (
+    EMPRESA integer,
+    PRODUTO integer,
+    LOTE varchar(20),
+    FORNECEDOR integer,
+    DATA date)
+returns (
+    PRODUTO_ESTOQUE numeric(15,4))
+as
+declare variable SQL varchar(1000);
+declare variable SEQUENCIA integer;
+declare variable DATA_MOV date;
+declare variable QUANTIDADE numeric(15,4);
+declare variable TIPO_MOVIMENTO varchar(3);
+begin
+  produto_estoque = 0;
+  select first 1 tb_produto_movimento.prdm_sequencia, tb_produto_movimento.prdm_dt_movimento, coalesce(tb_produto_movimento.prdm_quantidade, 0) as quantidade
+  from tb_produto_movimento
+  where
+    (tb_produto_movimento.prdm_empresa = :empresa)
+   and
+    (tb_produto_movimento.prdm_produto = :produto)
+   and
+    (tb_produto_movimento.prdm_lote = :lote)
+   and
+    (tb_produto_movimento.prdm_fornecedor = :fornecedor)
+   and
+     ((tb_produto_movimento.prdm_tipo = 'FEC') or (tb_produto_movimento.prdm_tipo = 'ACE'))
+   and
+     (tb_produto_movimento.prdm_dt_movimento <= :data)
+  order by tb_produto_movimento.prdm_dt_movimento descending, tb_produto_movimento.prdm_sequencia descending
+  into
+    :sequencia,
+    :data_mov, 
+    :quantidade;
+
+  sequencia = coalesce(sequencia, 0);
+  quantidade = coalesce(quantidade, 0);
+
+  produto_estoque = quantidade;
+  sql = 'select ' ||
+        '  tb_produto_movimento.prdm_tipo, ' ||
+        ' sum(coalesce(tb_produto_movimento.prdm_quantidade,0)) as prdm_quantidade ' ||
+        'from tb_produto_movimento ' ||
+        'where ' ||
+        '  (tb_produto_movimento.prdm_empresa = ' || cast(:empresa as varchar(6)) || ') and ' ||
+        '  (tb_produto_movimento.prdm_produto = ' || cast(:produto as varchar(8)) || ') and ' ||
+        '  (tb_produto_movimento.prdm_fornecedor = ' || cast(:fornecedor as varchar(8)) || ') and ' ||
+        '  (tb_produto_movimento.prdm_lote = ''' || cast(:lote as varchar(20)) || ''')  ';
+        if (:data_mov is not null) then
+          sql = sql || ' and ((tb_produto_movimento.prdm_dt_movimento > ''' || cast(:data_mov as varchar(10)) || ''') or ((tb_produto_movimento.prdm_dt_movimento = ''' || cast(:data_mov as varchar(10)) || ''') and  (tb_produto_movimento.prdm_sequencia > ' || cast(:sequencia as varchar(6)) || '))) and ';
+
+        sql = sql || ' and (tb_produto_movimento.prdm_dt_movimento <= ''' || cast(:data as varchar(10)) || ''')  '||
+        'group by tb_produto_movimento.prdm_tipo ' ;
+  for execute statement sql
+    into :tipo_movimento,
+         :quantidade
+  do
+  begin
+    --  TIPO DO MOVIMENTO DO REGISTRO
+    ---------------------------------
+    -- 'ENT' - ENTRADA NO ESTOQUE
+    -- 'SAI' - SAIDA DO ESTOQUE
+    if (tipo_movimento = 'ENT') then
+      produto_estoque = produto_estoque + quantidade;
+    if (tipo_movimento = 'SAI') then
+      produto_estoque = produto_estoque - quantidade;
+  end
+
+  suspend;
+end^
+
+SET TERM ; ^
+
+/* Following GRANT statements are generated automatically */
+
+GRANT SELECT ON TB_PRODUTO_MOVIMENTO TO PROCEDURE SP_ESTOQUE_LOTE;
+
+/* Existing privileges on this procedure */
+
+GRANT EXECUTE ON PROCEDURE SP_ESTOQUE_LOTE TO SYSDBA;

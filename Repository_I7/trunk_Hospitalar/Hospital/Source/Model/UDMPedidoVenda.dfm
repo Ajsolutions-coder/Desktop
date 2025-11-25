@@ -6766,15 +6766,19 @@ object DMPedidoVenda: TDMPedidoVenda
       '        C.CLI_STATUS AS CLI_STATUS,'
       '        C.CLI_DT_CADASTRO AS CLI_DT_CADASTRO,'
       
-        '        CASE WHEN C.CLI_DT_CADASTRO BETWEEN :DATAC1 AND :DATAC2 ' +
-        'THEN E.CLI_PORCENTAGEM_MENSALIDADE'
+        '        COALESCE(CASE WHEN C.CLI_DT_CADASTRO BETWEEN :DATAC1 AND' +
+        ' :DATAC2 THEN E.CLI_PORCENTAGEM_MENSALIDADE'
       
-        '                                                               E' +
-        'LSE 0'
-      '        END AS CLI_ADESAO,'
-      
-        '        COALESCE(E.CLI_VALOR_MENSALIDADE, 0) AS CLI_VALOR_MENSAL' +
-        'IDADE,'
+        '                                                                ' +
+        'ELSE 0'
+      '                 END, 0)'
+      '        AS CLI_ADESAO,'
+      '        COALESCE('
+      '                 CASE'
+      '                     WHEN C.CLI_FIM_CONTRATO = '#39'S'#39' THEN 0'
+      '                     ELSE E.CLI_VALOR_MENSALIDADE'
+      '                 END, 0'
+      '         ) AS CLI_VALOR_MENSALIDADE,'
       '        (SELECT COALESCE(SUM(R.REC_VALOR), 0)'
       '         FROM TB_RECEBIMENTO R'
       

@@ -1,15 +1,9 @@
 object DMDependente: TDMDependente
-  OldCreateOrder = False
   Height = 390
   Width = 838
-  object fdtrnsDependente: TFDTransaction
-    Connection = DMBase.fdconBase
-    Left = 104
-    Top = 40
-  end
   object fdqryLISTA_DEPENDENTE: TFDQuery
     Connection = DMBase.fdconBase
-    Transaction = fdtrnsDependente
+    Transaction = DMCliente.fdtrnsCliente
     SQL.Strings = (
       'select'
       '     tb_dependente.*,'
@@ -225,7 +219,7 @@ object DMDependente: TDMDependente
   end
   object fdqryPESQUISA_DEPENDENTE: TFDQuery
     Connection = DMBase.fdconBase
-    Transaction = fdtrnsDependente
+    Transaction = DMCliente.fdtrnsCliente
     SQL.Strings = (
       'select '
       '    tb_dependente.dep_empresa,'
@@ -288,7 +282,7 @@ object DMDependente: TDMDependente
   end
   object fdqryTB_DEPENDENTE: TFDQuery
     Connection = DMBase.fdconBase
-    Transaction = fdtrnsDependente
+    Transaction = DMCliente.fdtrnsCliente
     SQL.Strings = (
       'select *'
       'from tb_dependente'

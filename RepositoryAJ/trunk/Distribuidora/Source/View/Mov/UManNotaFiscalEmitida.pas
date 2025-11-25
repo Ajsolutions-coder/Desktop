@@ -559,7 +559,6 @@ type
     procedure btnAssinarClick(Sender: TObject);
     procedure pgcManutencaoChange(Sender: TObject);
     procedure btnTransmitirClick(Sender: TObject);
-    procedure btnConsultarNFeClick(Sender: TObject);
     procedure btnCancelarNFeClick(Sender: TObject);
     procedure btnImprimirCancelamentoClick(Sender: TObject);
     procedure btnEmitirCCeClick(Sender: TObject);
@@ -620,6 +619,7 @@ type
     procedure mniImportarNFCeF81Click(Sender: TObject);
     procedure mniImportarPrVenda1Click(Sender: TObject);
     procedure btnEditarChaveClick(Sender: TObject);
+    procedure btnConsultarNFeClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencaoItem();
@@ -639,6 +639,7 @@ type
     procedure ImportarCupomfiscal();
     procedure ImportarNFCe();
     procedure ImportarPreVenda();
+    procedure ConsultarNFE(pChave: Boolean = False);
   public
     { Public declarations }
   end;
@@ -659,7 +660,7 @@ uses UDMNotaFiscalEmitida, UClassNotaFiscalEmitida, UClassGlobal,
   ULoadingNFe, UClassUsuario, ShellApi, UManCliente, UManFornecedor,
   UDMAuditoria, UClassAuditoria, UClassTransportador, UClassBoleto, UDMBoleto,
   UManBoletoConf, UClassPedidoVenda, UCadBoletoConf, UDMNaturezaOperacao,
-  UManSelecionarCupons, UClassCFOP, UMovOrcamento, UDMFormaPagto, UManIntermediador, UManLocalEmbarqueExterior, UDMCidade, UPrincipal, UManOrcamentoSel;
+  UManSelecionarCupons, UClassCFOP, UMovOrcamento, UDMFormaPagto, UManIntermediador, UManLocalEmbarqueExterior, UDMCidade, UPrincipal, UManOrcamentoSel, UDMNFe, UClassNFe;
 
 var
   vNaturezaOperacao: TNaturezaOperacao;
@@ -1521,12 +1522,12 @@ end;
 procedure TFrmManNotaFiscalEmitida.btnConsultarNFeClick(Sender: TObject);
 var
  ok: Boolean;
- wsAmbinete, wsChaveAcesso, wsProtocolo, wsMotivo :String;
+ wsAmbinete, wsChaveAcesso, wsProtocolo, wsMotivo, vCaminhoXML:String;
  wsStat :Integer;
  wsDataRecebimento, wsDataCancelamento: TDateTime;
  vChaveErro, vReciboErro: string;
 begin
-//  try
+  try
     // Verificar se Conponente esta Configurado
     if not(vComponenteConfigurado) then
     begin
@@ -1566,12 +1567,11 @@ begin
 
       if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_COD_RETORNO.AsInteger = 539) then
       begin
-        vChaveErro := Trim(UClassNotaFiscalEmitida.RetornarDadosDuplicidade('[chNFe:', DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_MSG_RETORNO.AsString));
+        vChaveErro := UClassNotaFiscalEmitida.RetornarDadosDuplicidade('[chNFe:', DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_MSG_RETORNO.AsString);
         vReciboErro := UClassNotaFiscalEmitida.RetornarDadosDuplicidade('[nRec:', DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_MSG_RETORNO.AsString);
       end;
 
       // Consultar Situação na SEFAZ NF-e
-//      UClassNotaFiscalEmitida.ConsultarSituacaoXMLSefaz(vChaveErro);
       UClassNotaFiscalEmitida.ConsultarSituacaoXMLSefaz(vChaveErro);
 
       // Preencher variaveis com retorno da consulta
@@ -1581,6 +1581,7 @@ begin
       wsMotivo := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.XMotivo;
       wsStat := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.cStat;
       wsDataRecebimento := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.DhRecbto;
+
       // Exibir Dados no Memo
       mmoConsultaSituacaoSefaz.Lines.Add('AMBIENTE: '+Trim(wsAmbinete));
       mmoConsultaSituacaoSefaz.Lines.Add('CHAVE DE ACESSO: '+Trim(wsChaveAcesso));
@@ -1595,17 +1596,42 @@ begin
       FreeAndNil(FrmLoadingNFe);
     end;
 
-    if ((wsStat = 100) or (wsStat = 101) or (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_COD_RETORNO.AsInteger <> wsStat)) then
+    if ((wsStat = 100) or (wsStat = 101)) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_COD_RETORNO.AsInteger <> wsStat) then
     begin
       btnAtualizaDados.Enabled := True;
 //      MessageDlg('Status da Nota Fiscal na máquina local diferente do Status da Nota Fiscal na SEFAZ.' + sLineBreak+
 //                  'Sistema irá atualizar o status automaticamente.', mtInformation, [mbOk], 0);
 
+
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
+        vCaminhoXML := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\XML\NFE\' +
+                       (FormatDateTime('yyyymm',DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.DhRecbto) + '\' +
+                       DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave + '.XML')
+
+      else
+        vCaminhoXML := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\XML\NFCE\' +
+                       (FormatDateTime('yyyymm',DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.DhRecbto) + '\' +
+                       DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave + '.XML');
+
+
+
+
       if ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString <> 'T') or (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString <> 'E')) then
       begin
         try
           // Consultar Situação na SEFAZ NF-e
-          UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, 'T', DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+          UClassNotaFiscalEmitida.AtualizarDadosNFe(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger,
+                                                    wsStat,
+                                                    1,
+                                                    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave,
+                                                    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.XMotivo,
+                                                    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.Protocolo,
+                                                    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Recibo.Recibo,
+                                                    vCaminhoXML,
+                                                    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.RetornoWS,
+                                                    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.DhRecbto,
+                                                    DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+
         finally
           AjustarControlesTela('NFE');
         end;
@@ -1628,7 +1654,8 @@ begin
       mmoConsultaSituacaoSefaz.Clear;
 
       // Consultar Situação na SEFAZ NF-e
-      UClassNotaFiscalEmitida.ConsultarSituacaoXMLSefaz(UClassNotaFiscalEmitida.RetornarDadosDuplicidade('NF-e', DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.XMotivo));
+      UClassNotaFiscalEmitida.ConsultarSituacaoXMLSefaz(UClassNotaFiscalEmitida.RetornarDadosDuplicidade('NF-e',
+                                                                                                         DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.XMotivo));
       // Preencher variaveis com retorno da consulta
       wsAmbinete := TGlobal.GetInstance.iif(DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.TpAmb = StrToTpAmb(ok,'1'),'1 - PRODUÇÃO', '2 - HOMOLOGAÇÃO');
       wsChaveAcesso := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.NFeChave;
@@ -1669,17 +1696,17 @@ begin
           btnConsultarNFeClick(Self);
         end
         else
-          UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, '', DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+//        UClassNotaFiscalEmitida.AtualizarDadosNFe();
       end
       else
-        UClassNotaFiscalEmitida.AtualizarStatusNotaFiscal(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger, '', DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida);
+//      UClassNotaFiscalEmitida.AtualizarDadosNFe();
     end;
-//  except
-//    on E: Exception do
-//    begin
-//      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
-//    end;
-//  end;
+  except
+    on E: Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
+    end;
+  end;
 end;
 
 procedure TFrmManNotaFiscalEmitida.btnEditarChaveClick(Sender: TObject);
@@ -2971,6 +2998,94 @@ begin
     end;
   finally
     FreeAndNil(vTransportador);
+  end;
+end;
+
+procedure TFrmManNotaFiscalEmitida.ConsultarNFE(pChave: Boolean);
+var
+  ok: Boolean;
+  wsAmbinete, wsChaveAcesso, wsProtocolo, wsMotivo: string;
+  wsStat: Integer;
+  wsDataRecebimento, wsDataCancelamento: TDateTime;
+begin
+  try
+    // Verificar se Conponente esta Configurado
+    vComponenteConfigurado := UClassNFe.ConfigurarComponenteNFE;
+
+    if (pChave) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString = EmptyStr) then
+    begin
+      raise Exception.Create('NF-e não CHAVE DE ACESSO para Consulta');
+    end
+    else
+    if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString = EmptyStr) then
+    begin
+      raise Exception.Create('NF-e não possui XML para Consulta');
+    end;
+
+    // Tela de Aguarde
+    FrmLoadingNFe := TFrmLoadingNFe.Create(Self, 'CONSULTANDO SITUAÇÃO DA NF-e', 'P');
+    try
+      mmoConsultaSituacaoSefaz.clear;
+      // Consultar Situação na SEFAZ NF-e
+      DMNFe.ACBrNFeNota.NotasFiscais.clear;
+
+      if (pChave) then
+      begin
+        UClassNFe.ConsultarSituacaoChaveNFefaz(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString);
+      end
+      else
+      begin
+        UClassNFe.ConsultarSituacaoXMLSefaz(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString);
+      end;
+
+      // Preencher variaveis com retorno da consulta
+      wsAmbinete := iif(DMNFe.ACBrNFeNota.WebServices.Consulta.TpAmb = StrToTpAmb(ok, '1'), '1 - PRODUÇÃO', '2 - HOMOLOGAÇÃO');
+      wsChaveAcesso := DMNFe.ACBrNFeNota.WebServices.Consulta.NFeChave;
+      wsProtocolo := DMNFe.ACBrNFeNota.WebServices.Consulta.Protocolo;
+      wsMotivo := DMNFe.ACBrNFeNota.WebServices.Consulta.XMotivo;
+      wsStat := DMNFe.ACBrNFeNota.WebServices.Consulta.cStat;
+      wsDataRecebimento := DMNFe.ACBrNFeNota.WebServices.Consulta.DhRecbto;
+
+      // Exibir Dados no Memo
+      mmoConsultaSituacaoSefaz.Lines.Add('AMBIENTE: ' + Trim(wsAmbinete));
+      mmoConsultaSituacaoSefaz.Lines.Add('CHAVE DE ACESSO: ' + Trim(wsChaveAcesso));
+      mmoConsultaSituacaoSefaz.Lines.Add('RETORNO: ' + copy(wsMotivo, (pos('[', wsMotivo) + 1), pos(']', wsMotivo) - pos('[', wsMotivo) - 1));
+      mmoConsultaSituacaoSefaz.Lines.Add('PROTOCOLO: ' + Trim(wsProtocolo));
+      mmoConsultaSituacaoSefaz.Lines.Add('SITUAÇÃO: ' + Trim(IntToStr(wsStat) + ' - ' + (wsMotivo)));
+
+      if (wsStat = 101) then
+        mmoConsultaSituacaoSefaz.Lines.Add('DATA CANCELAMENTO PELA SEFAZ: ' + DateTimeToStr(wsDataRecebimento))
+      else
+        mmoConsultaSituacaoSefaz.Lines.Add('DATA RECEBIMENTO PELA SEFAZ: ' + DateTimeToStr(wsDataRecebimento));
+    finally
+      FrmLoadingNFe.Close;
+      FreeAndNil(FrmLoadingNFe);
+    end;
+    if (wsStat = 100) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_COD_RETORNO.AsInteger <> wsStat) then
+    begin
+      btnAtualizaDados.Enabled := True;
+      MessageDlg('Status da Nota Fiscal na máquina local diferente do Status da Nota Fiscal na SEFAZ.' + sLineBreak + 'Para atualizar os dados da Nota Fiscal na máquina local, clique no Botão Atualizar Status', mtInformation, [mbOK], 0);
+    end
+    else if ((wsStat = 100) or (wsStat = 150)) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString <> 'T') then
+    begin
+      btnAtualizaDados.Enabled := True;
+      MessageDlg('Status da Nota Fiscal na máquina local diferente do Status da Nota Fiscal na SEFAZ.' + sLineBreak + 'Para atualizar os dados da Nota Fiscal na máquina local, clique no Botão Atualizar Status', mtInformation, [mbOK], 0);
+    end
+    else if (wsStat = 217) and ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger = 1) or (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger = 6)) then
+    begin
+      btnAtualizaDados.Enabled := True;
+      MessageDlg('Nota Fiscal não existe no SEFAZ.' + sLineBreak + 'Clique no botão atualizar se desejar alterar o status para não transmitida', mtInformation, [mbOK], 0);
+    end
+    else if (wsStat = 613) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString = 'S') and ((DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger = 1) or (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger = 6)) then
+    begin
+      btnAtualizaDados.Enabled := True;
+      MessageDlg('Nota Fiscal existe porém com chave de acesso diferente.' + sLineBreak + 'Clique no botão atualizar se desejar alterar o status para alterar o status e refazer o XML', mtInformation, [mbOK], 0);
+    end;
+  except
+    on E: Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
   end;
 end;
 

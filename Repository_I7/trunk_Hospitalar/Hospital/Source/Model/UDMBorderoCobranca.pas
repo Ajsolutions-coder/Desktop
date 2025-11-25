@@ -7,7 +7,7 @@ uses
   FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
   FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, Data.DB,
   FireDAC.Comp.DataSet, FireDAC.Comp.Client, ACBrBase, ACBrMail, ACBrBoleto,
-  ACBrBoletoFCFR;
+  ACBrBoletoFCFR, frxClass, frxDBSet;
 
 type
   TDMBorderoCobranca = class(TDataModule)
@@ -288,6 +288,34 @@ type
     fdqryLISTA_BORDERO_COB_EBDC_DATA_REF: TDateField;
     fdqryLISTA_BORDERO_COB_EBDC_DT_INICIO: TDateField;
     fdqryLISTA_BORDERO_COB_EBDC_DT_FINAL: TDateField;
+    fdqryLISTA_BORDERO_COB_CLIENTECLI_CNPJ_CPF: TStringField;
+    fdqryREL_CARNE_NAO_GERADO: TFDQuery;
+    fdqryREL_CARNE_NAO_GERADOBCC_EMPRESA: TIntegerField;
+    fdqryREL_CARNE_NAO_GERADOBCC_BORDERO_COBRANCA: TIntegerField;
+    fdqryREL_CARNE_NAO_GERADOBCC_CLIENTE: TIntegerField;
+    fdqryREL_CARNE_NAO_GERADOBCC_VALOR: TBCDField;
+    fdqryREL_CARNE_NAO_GERADOBCC_GERAR: TStringField;
+    fdqryREL_CARNE_NAO_GERADOBCC_DT_EMISSAO: TDateField;
+    fdqryREL_CARNE_NAO_GERADOBCC_DIA_VCTO: TIntegerField;
+    fdqryREL_CARNE_NAO_GERADOBCC_RECEBIMENTO: TIntegerField;
+    fdqryREL_CARNE_NAO_GERADOBCC_STATUS: TStringField;
+    fdqryREL_CARNE_NAO_GERADOBCC_PARCELA: TIntegerField;
+    fdqryREL_CARNE_NAO_GERADOCLI_RSOCIAL_NOME: TStringField;
+    fdqryREL_CARNE_NAO_GERADOCLI_FANTASIA_APELIDO: TStringField;
+    fdqryREL_CARNE_NAO_GERADOCLI_EMAIL: TStringField;
+    fdqryREL_CARNE_NAO_GERADOCID_NOME: TStringField;
+    fdqryREL_CARNE_NAO_GERADOCLI_TELEFONE: TStringField;
+    fdqryREL_CARNE_NAO_GERADOCLI_CELULAR: TStringField;
+    fdqryREL_CARNE_NAO_GERADOCLI_CNPJ_CPF: TStringField;
+    frxDBREL_CARNE_NAO_GERADO: TfrxDBDataset;
+    frxREL_CARNE_NAO_GERADO: TfrxReport;
+    fdqryLISTA_BORDERO_COB_CLIENTECLI_CEP: TStringField;
+    fdqryTB_BORDERO_COBBDC_FORMA_PGTO: TIntegerField;
+    fdqryTB_BORDERO_COB_CLIENTEBCC_FORMA_PGTO: TIntegerField;
+    fdqryTB_BORDERO_COB_ITEMBCI_PARCELA: TIntegerField;
+    fdqryTB_BORDERO_COB_ITEMBCI_FORMA_PGTO: TIntegerField;
+    fdqryLISTA_CARNEBCI_FORMA_PGTO: TIntegerField;
+    fdqryLISTA_CARNEBCI_DATA_REFERENCIA: TDateField;
     procedure fdqryTB_BORDERO_COBCalcFields(DataSet: TDataSet);
   private
     { Private declarations }

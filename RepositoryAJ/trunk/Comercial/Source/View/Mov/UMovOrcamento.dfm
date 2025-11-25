@@ -1,23 +1,23 @@
 inherited FrmMovOrcamento: TFrmMovOrcamento
   Caption = 'Pr'#233'-Venda'
-  ClientHeight = 669
-  ClientWidth = 1446
+  ClientHeight = 666
+  ClientWidth = 1434
   OnClose = FormClose
   OnResize = FormResize
-  ExplicitWidth = 1458
-  ExplicitHeight = 707
+  ExplicitWidth = 1450
+  ExplicitHeight = 705
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1446
-    Height = 607
-    ExplicitWidth = 1442
-    ExplicitHeight = 606
+    Width = 1434
+    Height = 604
+    ExplicitWidth = 1434
+    ExplicitHeight = 604
     inherited pnlControles: TPanel
-      Top = 535
-      Width = 1436
+      Top = 532
+      Width = 1424
       Height = 67
       TabOrder = 4
-      ExplicitTop = 534
+      ExplicitTop = 533
       ExplicitWidth = 1432
       ExplicitHeight = 67
       inherited btnIncluir: TcxButton
@@ -98,7 +98,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         TabOrder = 7
       end
       object grpTroco: TGroupBox
-        Left = 1220
+        Left = 1212
         Top = 2
         Width = 211
         Height = 60
@@ -303,34 +303,34 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1436
+      Width = 1424
       Height = 58
-      ExplicitWidth = 1432
+      ExplicitWidth = 1424
       ExplicitHeight = 58
       DesignSize = (
-        1436
+        1424
         58)
       inherited lb1: TLabel
         Left = 29
         ExplicitLeft = 29
       end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 477
-        Width = 481
+        ExplicitWidth = 453
+        Width = 453
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1002
-        ExplicitLeft = 998
+        Left = 974
+        ExplicitLeft = 994
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Top = 62
         ExplicitTop = 62
-        ExplicitWidth = 626
-        Width = 630
+        ExplicitWidth = 602
+        Width = 602
       end
       inherited btnConfigura: TcxButton
-        Left = 1393
+        Left = 1381
         Height = 52
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
@@ -338,7 +338,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ExplicitHeight = 52
       end
       inherited btnFiltrar: TcxButton
-        Left = 1353
+        Left = 1341
         Height = 52
         LookAndFeel.SkinName = ''
         TabOrder = 8
@@ -348,7 +348,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
       object grpNumPreVenda: TGroupBox
         AlignWithMargins = True
-        Left = 804
+        Left = 792
         Top = 6
         Width = 134
         Height = 46
@@ -375,7 +375,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
       object grpTipoEmissao: TGroupBox
         AlignWithMargins = True
-        Left = 944
+        Left = 932
         Top = 6
         Width = 156
         Height = 46
@@ -478,7 +478,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
       object grpStatusSefaz: TGroupBox
         AlignWithMargins = True
-        Left = 1106
+        Left = 1094
         Top = 6
         Width = 244
         Height = 46
@@ -614,8 +614,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     end
     inherited cxgrdCadastro: TcxGrid
       Top = 63
-      Width = 1436
-      Height = 445
+      Width = 1424
+      Height = 442
       ExplicitTop = 63
       ExplicitWidth = 1432
       ExplicitHeight = 444
@@ -1007,8 +1007,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
     end
     inherited pnlButoon: TPanel
-      Top = 508
-      Width = 1436
+      Top = 505
+      Width = 1424
       ExplicitTop = 507
       ExplicitWidth = 1432
       inherited acttb1: TActionToolBar
@@ -1053,8 +1053,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
   end
   object statPrincipal: TStatusBar [1]
     Left = 0
-    Top = 648
-    Width = 1446
+    Top = 645
+    Width = 1434
     Height = 21
     Panels = <
       item
@@ -1065,7 +1065,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     ExplicitWidth = 1442
   end
   inherited pnlTitulo: TPanel
-    Width = 1446
+    Width = 1434
     Caption = 'Movimenta'#231#227'o de Pr'#233'-Venda'
     ExplicitWidth = 1442
   end

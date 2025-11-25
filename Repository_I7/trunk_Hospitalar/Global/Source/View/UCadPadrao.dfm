@@ -35,12 +35,12 @@ object FrmCadPadrao: TFrmCadPadrao
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 1159
-    ExplicitHeight = 559
+    ExplicitWidth = 1151
+    ExplicitHeight = 557
     object pnlControles: TPanel
       Left = 5
-      Top = 494
-      Width = 1149
+      Top = 493
+      Width = 1145
       Height = 60
       Align = alBottom
       BevelInner = bvRaised
@@ -56,6 +56,8 @@ object FrmCadPadrao: TFrmCadPadrao
       ParentFont = False
       ShowCaption = False
       TabOrder = 2
+      ExplicitTop = 492
+      ExplicitWidth = 1141
       object btnIncluir: TcxButton
         Left = 106
         Top = 2
@@ -221,6 +223,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Font.Style = [fsBold]
         ParentFont = False
         OnClick = btnSairClick
+        ExplicitTop = 5
       end
       object btn1: TBitBtn
         Left = 1002
@@ -236,7 +239,7 @@ object FrmCadPadrao: TFrmCadPadrao
     object pnlFiltro: TPanel
       Left = 5
       Top = 5
-      Width = 1149
+      Width = 1145
       Height = 52
       Hint = 'Tecle [ENTER] para pesquisar'
       Align = alTop
@@ -249,6 +252,7 @@ object FrmCadPadrao: TFrmCadPadrao
       ParentBackground = False
       ParentFont = False
       TabOrder = 0
+      ExplicitWidth = 1141
       DesignSize = (
         1145
         52)
@@ -306,9 +310,9 @@ object FrmCadPadrao: TFrmCadPadrao
         Properties.DropDownListStyle = lsEditFixedList
         TabOrder = 1
         Visible = False
-        ExplicitWidth = 232
+        ExplicitWidth = 220
         Height = 21
-        Width = 228
+        Width = 224
       end
       object edtFiltro: TcxTextEdit
         Left = 10
@@ -320,7 +324,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Width = 300
       end
       object chkTodaParte: TcxCheckBox
-        Left = 1050
+        Left = 1046
         Top = 86
         Anchors = [akTop, akRight]
         Caption = 'Toda Parte'
@@ -341,7 +345,7 @@ object FrmCadPadrao: TFrmCadPadrao
         StyleHot.TextStyle = []
         TabOrder = 3
         Visible = False
-        ExplicitLeft = 1054
+        ExplicitLeft = 1042
       end
       object edtPesquisaRapida: TcxTextEdit
         Left = 655
@@ -353,9 +357,9 @@ object FrmCadPadrao: TFrmCadPadrao
         Properties.OnChange = edtPesquisaRapidaPropertiesChange
         TabOrder = 0
         Visible = False
-        ExplicitWidth = 381
+        ExplicitWidth = 369
         Height = 21
-        Width = 377
+        Width = 373
       end
       object btnFiltrar: TcxButton
         Left = 981
@@ -377,7 +381,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Font.Name = 'Tahoma'
         Font.Style = []
         ParentFont = False
-        ExplicitLeft = 985
+        ExplicitLeft = 977
       end
       object btnConfigura: TcxButton
         Left = 1063
@@ -399,14 +403,14 @@ object FrmCadPadrao: TFrmCadPadrao
         Font.Name = 'Tahoma'
         Font.Style = []
         ParentFont = False
-        ExplicitLeft = 1067
+        ExplicitLeft = 1059
       end
     end
     object cxgrdCadastro: TcxGrid
       Left = 5
       Top = 57
       Width = 1145
-      Height = 388
+      Height = 385
       Align = alClient
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -415,8 +419,8 @@ object FrmCadPadrao: TFrmCadPadrao
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitWidth = 1149
-      ExplicitHeight = 389
+      ExplicitWidth = 1141
+      ExplicitHeight = 387
       object cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnMouseUp = cxgrdCadastroDBTableView1MouseUp
         Navigator.Buttons.CustomButtons = <>
@@ -456,17 +460,17 @@ object FrmCadPadrao: TFrmCadPadrao
       Height = 27
       Align = alBottom
       TabOrder = 3
-      ExplicitTop = 467
-      ExplicitWidth = 1149
+      ExplicitTop = 465
+      ExplicitWidth = 1141
       object acttb1: TActionToolBar
         Left = 1
         Top = 1
-        Width = 1147
+        Width = 1143
         Height = 25
         Align = alClient
         Caption = 'acttb1'
         Color = clMenuBar
-        ColorMap.DisabledFontColor = 7171437
+        ColorMap.DisabledFontColor = 10461087
         ColorMap.HighlightColor = clWhite
         ColorMap.BtnSelectedFont = clBlack
         ColorMap.UnusedColor = clWhite
@@ -477,11 +481,12 @@ object FrmCadPadrao: TFrmCadPadrao
         Font.Style = []
         ParentFont = False
         Spacing = 0
+        ExplicitWidth = 1139
       end
     end
     object pgbStatus: TcxProgressBar
       Left = 5
-      Top = 445
+      Top = 442
       Align = alBottom
       ParentFont = False
       Position = 100.000000000000000000
@@ -508,8 +513,8 @@ object FrmCadPadrao: TFrmCadPadrao
       StyleHot.LookAndFeel.NativeStyle = True
       TabOrder = 4
       Visible = False
-      ExplicitTop = 446
-      ExplicitWidth = 1149
+      ExplicitTop = 444
+      ExplicitWidth = 1141
       Width = 1145
     end
   end
@@ -531,7 +536,7 @@ object FrmCadPadrao: TFrmCadPadrao
     ParentFont = False
     TabOrder = 1
     Visible = False
-    ExplicitWidth = 1159
+    ExplicitWidth = 1151
   end
   object cxstylrpstryCores: TcxStyleRepository
     Left = 32
@@ -753,7 +758,7 @@ object FrmCadPadrao: TFrmCadPadrao
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 45793.706072534730000000
+      ReportDocument.CreationDate = 45943.639969143520000000
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2
       OptionsCards.InterCardsSpaceVert = 2

@@ -1,0 +1,159 @@
+unit UDMBorderoBoleto;
+
+interface
+
+uses
+  System.SysUtils, System.Classes, FireDAC.Stan.Intf, FireDAC.Comp.Client,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  Data.DB, FireDAC.Comp.DataSet, frxClass, frxDBSet;
+
+type
+  TDMBorderoBoleto = class(TDataModule)
+    fdtrnsBorderoBoleto: TFDTransaction;
+    fdqryLISTA_BORDERO_BOLETO: TFDQuery;
+    fdqryTB_BORDERO_BOLETO: TFDQuery;
+    dsLISTA_BORDERO_BOLETO: TDataSource;
+    dsTB_BORDERO_BOLETO: TDataSource;
+    fdqryLISTA_BORDERO_BOLETOBDB_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETOBDB_ID: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETOBDB_BANCO: TStringField;
+    fdqryLISTA_BORDERO_BOLETOBDB_BANCO_AGENCIA: TStringField;
+    fdqryLISTA_BORDERO_BOLETOBDB_CONTA: TStringField;
+    fdqryLISTA_BORDERO_BOLETOBDB_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryLISTA_BORDERO_BOLETOBDB_DT_EMISSAO: TDateField;
+    fdqryLISTA_BORDERO_BOLETOBDB_USUARIO: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETOBDB_STATUS: TStringField;
+    fdqryLISTA_BORDERO_BOLETOBDB_QTDE_BOLETOS: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETOBDB_VALOR_BOLETOS: TBCDField;
+    fdqryLISTA_BORDERO_BOLETOBDB_VALOR_DESCONTO: TBCDField;
+    fdqryLISTA_BORDERO_BOLETOBDB_DESCONTO: TBCDField;
+    fdqryLISTA_BORDERO_BOLETOBCO_NOME_BANCO: TStringField;
+    fdqryLISTA_BORDERO_BOLETOUSU_NOME: TStringField;
+    fdqryTB_BORDERO_BOLETOBDB_EMPRESA: TIntegerField;
+    fdqryTB_BORDERO_BOLETOBDB_ID: TIntegerField;
+    fdqryTB_BORDERO_BOLETOBDB_BANCO: TStringField;
+    fdqryTB_BORDERO_BOLETOBDB_BANCO_AGENCIA: TStringField;
+    fdqryTB_BORDERO_BOLETOBDB_CONTA: TStringField;
+    fdqryTB_BORDERO_BOLETOBDB_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryTB_BORDERO_BOLETOBDB_DT_EMISSAO: TDateField;
+    fdqryTB_BORDERO_BOLETOBDB_USUARIO: TIntegerField;
+    fdqryTB_BORDERO_BOLETOBDB_STATUS: TStringField;
+    fdqryTB_BORDERO_BOLETOBDB_QTDE_BOLETOS: TIntegerField;
+    fdqryTB_BORDERO_BOLETOBDB_VALOR_BOLETOS: TBCDField;
+    fdqryTB_BORDERO_BOLETOBDB_VALOR_DESCONTO: TBCDField;
+    fdqryTB_BORDERO_BOLETOBDB_DESCONTO: TBCDField;
+    fdqryLISTA_BORDERO_BOLETO_ITEM: TFDQuery;
+    dsLISTA_BORDERO_BOLETO_ITEM: TDataSource;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBDBB_EMPRESA: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBDBB_BORDERO_BOLETO: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBDBB_SEQUENCIAL: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBDBB_BOLETO: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBOL_DOCUMENTO: TStringField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBOL_DT_DOCUMENTO: TDateField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBOL_DT_VENCIMENTO: TDateField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBOL_VALOR_DOCUMENTO: TBCDField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBOL_SACADO_NOME: TStringField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBOL_SACADO_CNPJ_CPF: TStringField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMREC_ID: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMREC_CLIENTE: TIntegerField;
+    fdqrySEL_BOLETO: TFDQuery;
+    dsSEL_BOLETO: TDataSource;
+    fdqrySEL_BOLETOBOL_SELECIONADO: TStringField;
+    fdqrySEL_BOLETOBOL_DOCUMENTO: TStringField;
+    fdqrySEL_BOLETOBOL_DT_DOCUMENTO: TDateField;
+    fdqrySEL_BOLETOBOL_DT_VENCIMENTO: TDateField;
+    fdqrySEL_BOLETOBOL_VALOR_DOCUMENTO: TBCDField;
+    fdqrySEL_BOLETOBOL_SACADO_NOME: TStringField;
+    fdqrySEL_BOLETOBOL_SACADO_CNPJ_CPF: TStringField;
+    fdqrySEL_BOLETOREC_CLIENTE: TIntegerField;
+    fdqrySEL_BOLETOBOL_RECEBIMENTO: TIntegerField;
+    fdqryTB_BORDERO_BOLETOFC_QTDE_BOLETO: TIntegerField;
+    fdqryTB_BORDERO_BOLETOFC_VALOR_BOLETOS: TCurrencyField;
+    fdqrySEL_BOLETOBOL_EMPRESA: TIntegerField;
+    fdqrySEL_BOLETOBOL_ID: TIntegerField;
+    fdqryLISTA_BORDERO_BOLETO_ITEMBOL_STATUS: TStringField;
+    fdqryTB_BORDERO_BOLETOBDB_VALOR_TOTAL: TBCDField;
+    fdqryLISTA_BORDERO_BOLETOBDB_VALOR_TOTAL: TBCDField;
+    fdqryREL_BORDERO_BOLETO: TFDQuery;
+    fdqryREL_BORDERO_BOLETO_ITEM: TFDQuery;
+    fdqryREL_BORDERO_BOLETOBDB_EMPRESA: TIntegerField;
+    fdqryREL_BORDERO_BOLETOBDB_ID: TIntegerField;
+    fdmtbREL_BORDERO_BOLETOBDB_BANCO: TStringField;
+    fdmtbREL_BORDERO_BOLETOBDB_BANCO_AGENCIA: TStringField;
+    fdmtbREL_BORDERO_BOLETOBDB_CONTA: TStringField;
+    fdqryREL_BORDERO_BOLETOBDB_DT_LANCAMENTO: TSQLTimeStampField;
+    fdqryREL_BORDERO_BOLETOBDB_DT_EMISSAO: TDateField;
+    fdqryREL_BORDERO_BOLETOBDB_USUARIO: TIntegerField;
+    fdmtbREL_BORDERO_BOLETOBDB_STATUS: TStringField;
+    fdqryREL_BORDERO_BOLETOBDB_QTDE_BOLETOS: TIntegerField;
+    fdqryREL_BORDERO_BOLETOBDB_VALOR_BOLETOS: TBCDField;
+    fdqryREL_BORDERO_BOLETOBDB_VALOR_DESCONTO: TBCDField;
+    fdqryREL_BORDERO_BOLETOBDB_DESCONTO: TBCDField;
+    fdqryREL_BORDERO_BOLETOBDB_VALOR_TOTAL: TBCDField;
+    fdmtbREL_BORDERO_BOLETOBCO_NOME_BANCO: TStringField;
+    fdmtbREL_BORDERO_BOLETOUSU_NOME: TStringField;
+    fdqryREL_BORDERO_BOLETO_ITEMBDBB_EMPRESA: TIntegerField;
+    fdqryREL_BORDERO_BOLETO_ITEMBDBB_BORDERO_BOLETO: TIntegerField;
+    fdqryREL_BORDERO_BOLETO_ITEMBDBB_SEQUENCIAL: TIntegerField;
+    fdqryREL_BORDERO_BOLETO_ITEMBDBB_BOLETO: TIntegerField;
+    fdmtbREL_BORDERO_BOLETO_ITEMBOL_DOCUMENTO: TStringField;
+    fdmtbREL_BORDERO_BOLETO_ITEMBOL_STATUS: TStringField;
+    fdqryREL_BORDERO_BOLETO_ITEMBOL_DT_DOCUMENTO: TDateField;
+    fdqryREL_BORDERO_BOLETO_ITEMBOL_DT_VENCIMENTO: TDateField;
+    fdqryREL_BORDERO_BOLETO_ITEMBOL_VALOR_DOCUMENTO: TBCDField;
+    fdmtbREL_BORDERO_BOLETO_ITEMBOL_SACADO_NOME: TStringField;
+    fdmtbREL_BORDERO_BOLETO_ITEMBOL_SACADO_CNPJ_CPF: TStringField;
+    fdqryREL_BORDERO_BOLETO_ITEMREC_ID: TIntegerField;
+    fdqryREL_BORDERO_BOLETO_ITEMREC_CLIENTE: TIntegerField;
+    frxdbdtstREL_BORDERO_BOLETO: TfrxDBDataset;
+    frxdbdtstREL_BORDERO_BOLETO_ITEM: TfrxDBDataset;
+    frxrprtBorderoBoleto: TfrxReport;
+    fdmtbREL_BORDERO_BOLETO_ITEMBOL_NOSSO_NUMERO: TStringField;
+    procedure fdqryTB_BORDERO_BOLETOCalcFields(DataSet: TDataSet);
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMBorderoBoleto: TDMBorderoBoleto;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+uses UDMBase;
+
+{$R *.dfm}
+
+procedure TDMBorderoBoleto.fdqryTB_BORDERO_BOLETOCalcFields(DataSet: TDataSet);
+var
+  registro: TBookmark;
+begin
+  fdqryTB_BORDERO_BOLETOFC_QTDE_BOLETO.AsInteger := 0;
+  fdqryTB_BORDERO_BOLETOFC_VALOR_BOLETOS.AsFloat := 0;
+
+  registro := fdqryLISTA_BORDERO_BOLETO_ITEM.GetBookmark;
+  fdqryLISTA_BORDERO_BOLETO_ITEM.DisableControls;
+  try
+    fdqryLISTA_BORDERO_BOLETO_ITEM.First;
+    while not(fdqryLISTA_BORDERO_BOLETO_ITEM.Eof) do
+    begin
+      { separar os totais de crédito }
+      fdqryTB_BORDERO_BOLETOFC_QTDE_BOLETO.AsInteger := fdqryTB_BORDERO_BOLETOFC_QTDE_BOLETO.AsInteger + 1;
+      fdqryTB_BORDERO_BOLETOFC_VALOR_BOLETOS.AsFloat := fdqryTB_BORDERO_BOLETOFC_VALOR_BOLETOS.AsFloat + fdqryLISTA_BORDERO_BOLETO_ITEMBOL_VALOR_DOCUMENTO.AsFloat;
+      fdqryLISTA_BORDERO_BOLETO_ITEM.Next;
+    end;
+  finally
+    if (Registro <> nil) and (fdqryLISTA_BORDERO_BOLETO_ITEM.RecordCount > 0) then
+    begin
+      fdqryLISTA_BORDERO_BOLETO_ITEM.GotoBookmark(Registro);
+      fdqryLISTA_BORDERO_BOLETO_ITEM.FreeBookmark(Registro);
+    end;
+    fdqryLISTA_BORDERO_BOLETO_ITEM.EnableControls;
+  end;
+end;
+
+end.

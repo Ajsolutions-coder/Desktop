@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="42863,697245868" ReportOptions.Description.Text="" ReportOptions.LastChange="43047,4503365394" ScriptLanguage="PascalScript" ScriptText.Text="procedure MasterData1OnBeforePrint(Sender: TfrxComponent);&#13;&#10;var Dir: String;                                    &#13;&#10;begin &#13;&#10;  Dir := &#60;frxDBdtsDADOS_EMPRESA.&#34;EMPN_GERAL_LOGO&#34;&#62;;&#13;&#10;  ImgLogo.Picture.LoadFromFile(Dir);&#13;&#10;end;&#13;&#10;&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstLISTA_DADOS_EMPRESA" DataSetName="frxDBdtsDADOS_EMPRESA"/>
+    <item DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA"/>
+  </Datasets>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelGondolaA4_3Colunas_Logo" PaperWidth="210" PaperHeight="297" PaperSize="9" LeftMargin="5" RightMargin="5" TopMargin="17" BottomMargin="10" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="94,48818898" Left="0" Top="18,89765" Width="755,906" OnBeforePrint="MasterData1OnBeforePrint" Columns="3" ColumnWidth="247,181102362205" ColumnGap="7,55905511811024" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" RowCount="0">
+      <TfrxBarCodeView Name="BarCode1" Left="103,77952756" Top="22,33859" Width="103" Height="39,69295" BarType="bcCodeEAN13" DataField="PRD_COD_BARRAS" DataSet="frxDBdtsGONDOLA_ZEBRA" DataSetName="frxDBdtsGONDOLA_ZEBRA" Expression="&#60;frxDBdtsGONDOLA_ZEBRA.&#34;PRD_COD_BARRAS&#34;&#62;" Rotation="0" Text="12345678" WideBarRatio="2" Zoom="1" Font.Charset="0" Font.Color="0" Font.Height="-11" Font.Name="Arial" Font.Style="0"/>
+      <TfrxMemoView Name="Memo1" Left="0" Top="3,10235" Width="244,88188" Height="17,00787402" Font.Charset="1" Font.Color="0" Font.Height="-12" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_DESCRICAO&#34;]"/>
+      <TfrxPictureView Name="ImgLogo" Left="37" Top="22,33859" Width="64,48825" Height="39,69295" Center="True" DataSet="frxdbdtstLISTA_DADOS_EMPRESA" DataSetName="frxDBdtsDADOS_EMPRESA" Frame.Typ="15" HightQuality="False" Transparent="False" TransparentColor="16777215"/>
+      <TfrxMemoView Name="Memo2" Left="103,77952756" Top="66,10235" Width="103" Height="18,89765" DisplayFormat.FormatStr="%2.2n" DisplayFormat.Kind="fkNumeric" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="[frxDBdtsGONDOLA_ZEBRA.&#34;PRD_PRECO_VENDA&#34;]"/>
+      <TfrxMemoView Name="Memo3" Left="37" Top="66,10235" Width="64,48825" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" Text="Preço:"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

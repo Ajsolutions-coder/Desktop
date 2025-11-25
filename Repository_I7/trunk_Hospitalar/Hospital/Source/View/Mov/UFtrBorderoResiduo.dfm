@@ -1,53 +1,50 @@
 inherited FrmFtrBorderoResiduo: TFrmFtrBorderoResiduo
   Caption = 'Filtro de Border'#244' de Res'#237'duos'
-  ClientHeight = 242
+  ClientHeight = 254
   ClientWidth = 747
-  ExplicitWidth = 753
-  ExplicitHeight = 271
-  PixelsPerInch = 96
+  ExplicitWidth = 759
+  ExplicitHeight = 292
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 182
+    Top = 194
     Width = 747
-    ExplicitTop = 196
-    ExplicitWidth = 747
+    ExplicitTop = 181
+    ExplicitWidth = 743
     inherited btnCancelar: TcxButton
-      Left = 488
+      Left = 442
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 488
+      ExplicitLeft = 438
     end
     inherited btnConfirmar: TcxButton
-      Left = 615
+      Left = 543
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 615
+      ExplicitLeft = 539
     end
     inherited btnFechar: TcxButton
-      Left = 615
+      Left = 644
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 615
+      ExplicitLeft = 640
     end
   end
   inherited pnlDados: TPanel
     Width = 747
-    Height = 182
-    ExplicitWidth = 747
-    ExplicitHeight = 196
+    Height = 194
+    ExplicitWidth = 743
+    ExplicitHeight = 181
     inherited pgcManutencao: TPageControl
       Width = 743
-      Height = 178
-      ExplicitWidth = 743
-      ExplicitHeight = 192
+      Height = 190
+      ExplicitWidth = 739
+      ExplicitHeight = 177
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 735
-        ExplicitHeight = 164
+        ExplicitHeight = 162
         inherited pnlDadosPrincipais: TPanel
           Width = 735
-          Height = 150
+          Height = 162
           ParentFont = False
-          ExplicitWidth = 735
-          ExplicitHeight = 164
+          ExplicitWidth = 731
+          ExplicitHeight = 149
           object pnlCliente: TPanel
             Left = 2
             Top = 85
@@ -65,6 +62,7 @@ inherited FrmFtrBorderoResiduo: TFrmFtrBorderoResiduo
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 727
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -177,6 +175,7 @@ inherited FrmFtrBorderoResiduo: TFrmFtrBorderoResiduo
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
+              ExplicitLeft = 365
               object edtFornecedor: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -277,6 +276,7 @@ inherited FrmFtrBorderoResiduo: TFrmFtrBorderoResiduo
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 727
             object grpDocumento: TGroupBox
               AlignWithMargins = True
               Left = 623
@@ -292,6 +292,7 @@ inherited FrmFtrBorderoResiduo: TFrmFtrBorderoResiduo
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 4
+              ExplicitLeft = 619
               object edtDocumento: TcxTextEdit
                 Left = 10
                 Top = 32

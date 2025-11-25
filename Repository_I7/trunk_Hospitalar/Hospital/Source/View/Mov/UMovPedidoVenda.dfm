@@ -2,7 +2,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
   Caption = 'Guias'
   ClientHeight = 615
   ClientWidth = 1244
-  OnClose = FormClose
+  OnDestroy = FormDestroy
   ExplicitWidth = 1256
   ExplicitHeight = 653
   TextHeight = 13
@@ -1154,5 +1154,10 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       ImageIndex = 7
       OnExecute = act_CanceladaExecute
     end
+  end
+  object tmrAtualizacao: TTimer
+    OnTimer = tmrAtualizacaoTimer
+    Left = 616
+    Top = 312
   end
 end

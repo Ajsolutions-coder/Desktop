@@ -23,7 +23,11 @@ uses
   cxNavigator, Data.DB, cxDBData, cxGridLevel, cxGridCustomView,
   cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGrid,
   dxSkinMetropolis, dxSkinMetropolisDark, dxSkinOffice2013DarkGray,
-  dxSkinOffice2013LightGray, frxClass, frxExportPDF, frxDBSet;
+  dxSkinOffice2013LightGray, frxClass, frxExportPDF, frxDBSet, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
 
 type
   TFrmManGondolaImprimir = class(TFrmManPadrao)
@@ -116,19 +120,19 @@ begin
     if (cxrdgrpOpcoesImpressao.ItemIndex = 0) then
     begin
       GravarConfGondola();
-      case (cbbTipoEtq.ItemIndex) of
-        0 : UClassGondola.ImprimirGondolaSimples(UClassGondola.RetornarConfGondola());
-        1 : UClassGondola.ImprimirGondolaSimples76x30(UClassGondola.RetornarConfGondola());
-        2 : UClassGondola.ImprimirGondolaSimples90x50(UClassGondola.RetornarConfGondola());
-        3 : UClassGondola.ImprimirGondolaSimples105x29(UClassGondola.RetornarConfGondola());
-        4 : UClassGondola.ImprimirGondola3Colunas(UClassGondola.RetornarConfGondola());
-        5 : UClassGondola.ImprimirEtiquetaBalanca(UClassGondola.RetornarConfGondola());
-        6 : UClassGondola.SemiJoiasColunaUnica(UClassGondola.RetornarConfGondola());
-        7 : UClassGondola.SemiJoiasColunaDupla(UClassGondola.RetornarConfGondola());
-        8 : UClassGondola.SemiJoiasColunaTripla(UClassGondola.RetornarConfGondola());
-        9 : UClassGondola.SemiJoias_1Col_5Prazo(UClassGondola.RetornarConfGondola());
-        10: UClassGondola.SemiJoias_3Col_5Prazo(UClassGondola.RetornarConfGondola());
-      end;
+//      case (cbbTipoEtq.ItemIndex) of
+//        0 : UClassGondola.ImprimirGondolaSimples(UClassGondola.RetornarConfGondola());
+//        1 : UClassGondola.ImprimirGondolaSimples76x30(UClassGondola.RetornarConfGondola());
+//        2 : UClassGondola.ImprimirGondolaSimples90x50(UClassGondola.RetornarConfGondola());
+//        3 : UClassGondola.ImprimirGondolaSimples105x29(UClassGondola.RetornarConfGondola());
+//        4 : UClassGondola.ImprimirGondola3Colunas(UClassGondola.RetornarConfGondola());
+//        5 : UClassGondola.ImprimirEtiquetaBalanca(UClassGondola.RetornarConfGondola());
+//        6 : UClassGondola.SemiJoiasColunaUnica(UClassGondola.RetornarConfGondola());
+//        7 : UClassGondola.SemiJoiasColunaDupla(UClassGondola.RetornarConfGondola());
+//        8 : UClassGondola.SemiJoiasColunaTripla(UClassGondola.RetornarConfGondola());
+//        9 : UClassGondola.SemiJoias_1Col_5Prazo(UClassGondola.RetornarConfGondola());
+//        10: UClassGondola.SemiJoias_3Col_5Prazo(UClassGondola.RetornarConfGondola());
+//      end;
     end
     else
     if (cxrdgrpOpcoesImpressao.ItemIndex = 1) then

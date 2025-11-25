@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<TfrxReport Version="5.3.16" DotMatrixReport="False" IniFile="\Software\Fast Reports" PreviewOptions.Buttons="4095" PreviewOptions.Zoom="1" PrintOptions.Printer="Default" PrintOptions.PrintOnSheet="0" ReportOptions.CreateDate="42970,6896040625" ReportOptions.Description.Text="" ReportOptions.LastChange="45049,626640162" ScriptLanguage="PascalScript" ScriptText.Text="&#13;&#10;begin&#13;&#10;&#13;&#10;end.">
+  <Datasets>
+    <item DataSet="frxdbdtstEtiqueta" DataSetName="frxDBDatasetEtiqueta"/>
+  </Datasets>
+  <Variables>
+    <item Name=" New Category1"/>
+    <item Name="vNomeEmpresa"/>
+    <item Name="vLogoMarca"/>
+  </Variables>
+  <TfrxDataPage Name="Data" Height="1000" Left="0" Top="0" Width="1000"/>
+  <TfrxReportPage Name="RelEtiquetaGrade100x80" PaperWidth="100" PaperHeight="80" PaperSize="256" LeftMargin="3" RightMargin="3" TopMargin="5" BottomMargin="0" ColumnWidth="0" ColumnPositions.Text="" HGuides.Text="" VGuides.Text="">
+    <TfrxMasterData Name="MasterData1" FillType="ftBrush" FillGap.Top="0" FillGap.Left="0" FillGap.Bottom="0" FillGap.Right="0" Height="272,12597693" Left="0" Top="18,89765" Width="355,27582" OnBeforePrint="MasterData1OnBeforePrint" AllowSplit="True" Columns="1" ColumnWidth="377,952755905512" ColumnGap="22,6771653543307" DataSet="frxdbdtstEtiqueta" DataSetName="frxDBDatasetEtiqueta" RowCount="0">
+      <TfrxMemoView Name="Memo2" Align="baClient" Left="0" Top="0" Width="355,27582" Height="272,12597693" Font.Charset="1" Font.Color="15995723" Font.Height="-35" Font.Name="Arial" Font.Style="1" Frame.Typ="15" HAlign="haCenter" ParentFont="False" Text="[vNomeEmpresa]"/>
+      <TfrxMemoView Name="Memo5" Left="5,40157724" Top="133,82677165" Width="60,60637" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Produto:"/>
+      <TfrxMemoView Name="Memo6" Left="66,40157724" Top="133,82677165" Width="281,5671" Height="60,47248" DataField="ETQ_PRODUTO" DataSet="frxdbdtstEtiqueta" DataSetName="frxDBDatasetEtiqueta" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[frxDBDatasetEtiqueta.&#34;ETQ_PRODUTO&#34;]"/>
+      <TfrxMemoView Name="Memo7" Left="5,40157724" Top="195,62204724" Width="60,60637" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" VAlign="vaCenter" Text="Tecido:"/>
+      <TfrxMemoView Name="Memo8" Left="66,40157724" Top="195,62204724" Width="281,5671" Height="26,45671" DataField="ETQ_GRADE" DataSet="frxdbdtstEtiqueta" DataSetName="frxDBDatasetEtiqueta" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Arial" Font.Style="1" ParentFont="False" Text="[frxDBDatasetEtiqueta.&#34;ETQ_GRADE&#34;]"/>
+      <TfrxMemoView Name="Memo9" Left="5,40157724" Top="93,25197339" Width="60,60637" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" Text="Pedido:"/>
+      <TfrxMemoView Name="Memo10" Left="66,40157724" Top="93,25197339" Width="99,92146" Height="34,01577" DataField="ETQ_PEDIDO" DataSet="frxdbdtstEtiqueta" DataSetName="frxDBDatasetEtiqueta" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" Text="[frxDBDatasetEtiqueta.&#34;ETQ_PEDIDO&#34;]"/>
+      <TfrxMemoView Name="Memo13" Left="228,51196724" Top="93,25197339" Width="49,26778" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" WordWrap="False" Text="Vol.:"/>
+      <TfrxMemoView Name="Memo14" Left="277,51196724" Top="93,25197339" Width="71,68522" Height="34,01577" DataField="ETQ_VOLUME" DataSet="frxdbdtstEtiqueta" DataSetName="frxDBDatasetEtiqueta" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" Text="[frxDBDatasetEtiqueta.&#34;ETQ_VOLUME&#34;]"/>
+      <TfrxMemoView Name="frxDBDatasetEtiquetaETQ_CLIENTE" Left="5,40157724" Top="47,03154" Width="343,93723" Height="41,57483" DataField="ETQ_CLIENTE" DataSet="frxdbdtstEtiqueta" DataSetName="frxDBDatasetEtiqueta" Font.Charset="1" Font.Color="0" Font.Height="-16" Font.Name="Arial" Font.Style="1" HAlign="haCenter" ParentFont="False" VAlign="vaCenter" Text="[frxDBDatasetEtiqueta.&#34;ETQ_CLIENTE&#34;]"/>
+      <TfrxMemoView Name="Memo1" Left="5,40157724" Top="233,41734724" Width="60,60637" Height="18,89765" Font.Charset="1" Font.Color="0" Font.Height="-13" Font.Name="Arial" Font.Style="1" HAlign="haRight" ParentFont="False" Text="Ped Cli:"/>
+      <TfrxMemoView Name="Memo3" Left="66,40157724" Top="233,41734724" Width="281,5671" Height="26,45671" DataField="ETQ_CARGA" DataSet="frxdbdtstEtiqueta" DataSetName="frxDBDatasetEtiqueta" Font.Charset="1" Font.Color="0" Font.Height="-19" Font.Name="Arial" Font.Style="1" ParentFont="False" WordWrap="False" Text="[frxDBDatasetEtiqueta.&#34;ETQ_CARGA&#34;]"/>
+    </TfrxMasterData>
+  </TfrxReportPage>
+</TfrxReport>

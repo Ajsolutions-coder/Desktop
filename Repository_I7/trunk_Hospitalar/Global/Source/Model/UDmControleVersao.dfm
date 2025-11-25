@@ -1,5 +1,4 @@
 object DMControleVersao: TDMControleVersao
-  OldCreateOrder = False
   Height = 349
   Width = 555
   object fdqryLISTA_CONTROLE_VERSAO: TFDQuery
@@ -107,6 +106,18 @@ object DMControleVersao: TDMControleVersao
   object actlstScripts: TActionList
     Left = 304
     Top = 32
+    object actVersao6: TAction
+      Caption = 'Vers'#227'o 6'
+      OnExecute = actVersao6Execute
+    end
+    object actVersao5: TAction
+      Caption = 'Vers'#227'o 5'
+      OnExecute = actVersao5Execute
+    end
+    object actVersao4: TAction
+      Caption = 'Vers'#227'o 4'
+      OnExecute = actVersao4Execute
+    end
     object actVersao3: TAction
       Caption = 'Vers'#227'o 3'
       OnExecute = actVersao3Execute

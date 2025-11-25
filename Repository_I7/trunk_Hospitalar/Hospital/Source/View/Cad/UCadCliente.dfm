@@ -176,7 +176,7 @@ inherited FrmCadCliente: TFrmCadCliente
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1276
-      Height = 181
+      Height = 182
       ExplicitWidth = 1272
       ExplicitHeight = 181
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -289,8 +289,7 @@ inherited FrmCadCliente: TFrmCadCliente
     end
     inherited pnlButoon: TPanel
       Width = 1276
-      ExplicitTop = 466
-      ExplicitWidth = 1276
+      ExplicitWidth = 1272
       inherited acttb1: TActionToolBar
         Width = 1274
         ActionManager = actmgrLegenda
@@ -298,19 +297,17 @@ inherited FrmCadCliente: TFrmCadCliente
       end
     end
     inherited pgbStatus: TcxProgressBar
-      Top = 441
-      ExplicitTop = 444
       ExplicitWidth = 1276
-      ExplicitHeight = 24
       Width = 1276
     end
     object pnlDependentes: TPanel
       Left = 5
-      Top = 238
+      Top = 239
       Width = 1276
       Height = 203
       Align = alBottom
       TabOrder = 5
+      ExplicitTop = 238
       ExplicitWidth = 1272
       object grpColaboradores: TGroupBox
         Left = 1

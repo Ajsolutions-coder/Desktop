@@ -2,8 +2,8 @@ unit UClassManifestacaoDestinatario;
 
 interface
 
-uses UDMBase, ACBrNFe, pcnRetDistDFeInt, System.SysUtils, FireDAC.Comp.Client, UDMManifestacaoDestinario, UClassGlobal, pcnConversao,
-     db, pcnConversaoNFe, pcnAuxiliar, blcksock;
+uses UDMBase, ACBrNFe, ACBrDFeComum.RetDistDFeInt, System.SysUtils, FireDAC.Comp.Client, UDMManifestacaoDestinario, UClassGlobal, pcnConversao,
+     db, Controls, pcnAuxiliar, cxGridDBTableView, Forms, StrUtils, Vcl.Dialogs;
 
 procedure AbrirQuery(pManifestacao, pSituacao, pTipoNF: string; pDataInicial, pDataFinal: TDate);
 procedure FecharQuery();
@@ -14,7 +14,7 @@ procedure PesquisarNotasDestinadasDist(var msg: string; pFormaPesquisa, pNSU, pC
 function EnviarConfirmacao(var pmsg: string; pChave, pConfirmacao, pConfirmacaoAnt: String): Boolean;
 function DownloadNFeDestinada(var pMsg: string; pChave: String): Boolean;
 procedure CancelarConfirmacao();
-procedure IncluirNotaDestinada(pNotaDest: TresDFe; pUltimoNSU, pNSU: string; pDataHoraResposta: TDateTime);
+procedure IncluirNotaDestinada(pNotaDest: TresDFe; pUltimoNSU, pNSU, pXML: string; pDataHoraResposta: TDateTime);
 function UltimoNSU: String;
 procedure AtualizarUltimoNSU(pUltNSU: string);
 function VerificarExistenciaNFeDestinada(pChave: string): Integer;
@@ -23,6 +23,9 @@ var
   ok: Boolean;
 
 implementation
+
+uses
+  UDMNotaFiscalEmitida, UClassNotaFiscalEmitida;
 
 procedure AbrirQuery(pManifestacao, pSituacao, pTipoNF: string; pDataInicial, pDataFinal: TDate);
 var
@@ -72,94 +75,24 @@ var
 begin
   Result := False;
   try
-    // Repassa Dados para componente AcBrNFe
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Certificados.VerificarValidade := True;
-    // Repassa Dados para componente AcBrNFe
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Certificados.ArquivoPFX := TGlobal.GetInstance.EmpnCertificadoCaminho;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Certificados.NumeroSerie := TGlobal.GetInstance.EmpnCertificadoSerial;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Certificados.Senha       := TGlobal.GetInstance.EmpnCertificadoSenha;
+    UClassNotaFiscalEmitida.ConfigurarComponenteNFE('NFE');
 
-    // Geral
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Geral.ModeloDF             := moNFe;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Geral.VersaoDF             := ve400;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Geral.FormaEmissao         := StrToTpEmis(ok, IntToStr(TGlobal.GetInstance.EmpnGeralFormaEmissao));
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Geral.Salvar               := False;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Arquivos.PathSalvar           := TGlobal.GetInstance.EmpnGeralArquivosResposta+'\XML\LOG';
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Arquivos.PathSchemas          := TGlobal.GetInstance.EmpnGeralArquivosSchema + '\NFe';
-
-    // WebServices
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.UF             := TGlobal.GetInstance.EmpnWsUf;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.Ambiente       := StrToTpAmb(ok, IntToStr(TGlobal.GetInstance.EmpnWsAmbiente));
-
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.Visualizar     := False;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.ProxyHost      := TGlobal.GetInstance.EmpnWsProxyHost;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.ProxyPort      := TGlobal.GetInstance.EmpnWsProxyPorta;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.ProxyUser      := TGlobal.GetInstance.EmpnWsProxyUsuario;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.ProxyPass      := TGlobal.GetInstance.EmpnWsProxySenha;
-
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_all')) then
-      DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_all
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_SSHv2')) then
-      DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSHv2
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_SSLv2')) then
-      DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSLv2
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_SSLv3')) then
-      DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSLv3
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1')) then
-      DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1_1')) then
-      DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1_1
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1_2')) then
-      DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1_2;
-
-    with DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Arquivos do
+    DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Geral.Salvar := False;
+    with DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Arquivos do
     begin
+      SalvarEvento       := False;
       SalvarApenasNFeProcessadas := True;
-      Salvar             := True;
-      SepararPorMes      := True;
-      EmissaoPathNFe     := True;
-      SalvarEvento       := True;
+      Salvar             := False;
+      SepararPorMes      := False;
+      AdicionarLiteral   := False;
+      EmissaoPathNFe     := False;
+      SalvarEvento       := False;
       SepararPorCNPJ     := False;
       SepararPorModelo   := False;
-      PathSalvar         := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\LOG';
-      PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema + '\NFE';
-      PathNFe            := TGlobal.GetInstance.EmpnCaminhoNFe;
-//      PathCan            := TGlobal.GetInstance.EmpnCaminhoCanc;
-//      PathCCe            := TGlobal.GetInstance.EmpnCaminhoCCE;
-      PathInu            := TGlobal.GetInstance.EmpnCaminhoInu;
-      PathEvento         := TGlobal.GetInstance.EmpnCaminhoEVENTO;
+      PathSalvar         := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + TGlobal.GetInstance.EmpFantasia;
+      PathNFe            := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + TGlobal.GetInstance.EmpFantasia;
+      DMNotaFiscalEmitida.ACBrNFeDANFEFast.PathPDF := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + TGlobal.GetInstance.EmpFantasia;
     end;
-
-
-    // tempo de retorno
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.AjustaAguardaConsultaRet := True;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := 4000;
-    DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.TimeOut := 20000;
-
-    // Danfe
-    if (DMManifestacaoDestinatario.ACBrNFeNota.DANFE <> nil) then
-    begin
-      // Danfe Retrato
-      DMManifestacaoDestinatario.ACBrNFeNota.DANFE.TipoDANFE := StrToTpImp(ok, '1');
-      // Mostrar Preview ao transmitir a NFe
-      DMManifestacaoDestinatario.ACBrNFeDANFEFast.MostraPreview := True;
-      // Exiber opçoes de impressao ao mandar imprimir
-      //DMManifestacaoDestinatario.ACBrNFeDANFEFast.ShowDialog := True;
-      // Logo
-      DMManifestacaoDestinatario.ACBrNFeDANFEFast.Logo    := TGlobal.GetInstance.EmpnGeralLogo;
-      DMManifestacaoDestinatario.ACBrNFeDANFEFast.PathPDF := TGlobal.GetInstance.EmpnCaminhoPDF;
-      DMManifestacaoDestinatario.ACBrNFeDANFEFast.FastFile := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\DANFeRetrato_Basic.fr3';
-      DMManifestacaoDestinatario.ACBrNFeDANFEFast.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\EVENTOS.fr3';
-      if (not (DirectoryExists(TGlobal.GetInstance.EmpnCaminhoPDF))) then
-        CreateDir(TGlobal.GetInstance.EmpnCaminhoPDF);
-    end;
-
     Result := True;
   except
     on E: Exception do
@@ -171,7 +104,7 @@ end;
 
 function VerificarStatus(): Boolean;
 begin
-  Result := DMManifestacaoDestinatario.ACBrNFeNota.WebServices.StatusServico.Executar;
+  Result := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.StatusServico.Executar;
 end;
 
 procedure PesquisarNotasDestinadas(var msg: string; pIndNFe, pEmissorNfe, pFormaPesquisa, pNSU: string; pQtdeNotas: integer);
@@ -185,9 +118,9 @@ begin
 //    vContNFPesquisadas := 0;
 //    vContNFEncontradas := 0;
 //    msg := EmptyStr;
-//    DMManifestacaoDestinatario.ACBrNFeNota.NotasFiscais.Clear ;
-//    DMManifestacaoDestinatario.ACBrNFeNota.EventoNFe.Evento.Clear ;
-//    DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Clear ;
+//    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear ;
+//    DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Clear ;
+//    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Clear ;
 //    // Forma Pesquisa = 0: Ultimo NSU, 1: Todos, 2: pesquisar apartir do NSU informado
 //    if (pFormaPesquisa = '0') then
 //      vUltUsu := UClassManifestacaoDestinatario.UltimoNSU
@@ -198,26 +131,26 @@ begin
 //    if (pFormaPesquisa = '2') then
 //      vUltUsu := pNSU;
 //    repeat
-//      DMManifestacaoDestinatario.ACBrNFeNota.Consultar(TGlobal.GetInstance.EmpCnpj,
+//      DMNotaFiscalEmitida.ACBrNFeNota.Consultar(TGlobal.GetInstance.EmpCnpj,
 //                             StrToIndicadorNFe(ok,pIndNFe),
 //                             StrToIndicadorEmissor(ok,pEmissorNfe),
 //                             vUltUsu);
 //      // // Alimentar Contador de notas pesquisadas
 //      Inc(vContNFPesquisadas);
-//      vUltUsu := DMManifestacaoDestinatario.ACBrNFeNota.WebServices.Consulta.retConsNFeDest.ultNSU;
-//      for i := 0 to DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Count - 1 do
+//      vUltUsu := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.Consulta.retConsNFeDest.ultNSU;
+//      for i := 0 to DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Count - 1 do
 //      begin
-//         if (DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.cStat = 138) and
-//            (DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe.chNFe <> EmptyStr) then
+//         if (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.cStat = 138) and
+//            (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe.chNFe <> EmptyStr) then
 //         begin
-////           UClassManifestacaoDestinatario.IncluirNotaDestinada(DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe,
-////                                                                DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ultNSU,
-////                                                                DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe.NSU,
-////                                                                DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.dhResp);
+////           UClassManifestacaoDestinatario.IncluirNotaDestinada(DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe,
+////                                                                DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ultNSU,
+////                                                                DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe.NSU,
+////                                                                DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.dhResp);
 //
 //           if (msg = EmptyStr) then
 //             msg := 'Foram encontradas as notas fiscais:';
-//           msg := msg + sLineBreak + 'Chave: ' + DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe.chNFe + ' Valor: ' + FormatCurr(',0.00', DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe.vNF);
+//           msg := msg + sLineBreak + 'Chave: ' + DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe.chNFe + ' Valor: ' + FormatCurr(',0.00', DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.ret.Items[i].resNFe.vNF);
 //           // Alimentar Contador de notas encontradas
 //           inc(vContNFEncontradas);
 //           if (pQtdeNotas > 0) and (vContNFEncontradas = pQtdeNotas) then
@@ -228,7 +161,7 @@ begin
 //        break;
 //      if (pFormaPesquisa <> '2') then
 //        UClassManifestacaoDestinatario.AtualizarUltimoNSU(vUltUsu);
-//    until (DMManifestacaoDestinatario.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.indCont = icNaoPossuiMaisDocumentos);
+//    until (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.ConsNFeDest.retConsNFeDest.indCont = icNaoPossuiMaisDocumentos);
 //    if (msg = EmptyStr) then
 //      msg := 'Não Foram encontradas notas fiscais!';
 //    msg := 'Foram pesquisadas: ' + IntToStr(vContNFPesquisadas) + ' Notas Fiscais.' + sLineBreak + msg;
@@ -247,7 +180,8 @@ var
   vUltUsu: string;
 begin
   UClassManifestacaoDestinatario.ConfigurarComponenteNFE;
-  with DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Arquivos do
+
+  with DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Arquivos do
   begin
     SalvarApenasNFeProcessadas := True;
     Salvar             := True;
@@ -257,58 +191,60 @@ begin
     SalvarEvento       := False;
     SepararPorCNPJ     := False;
     SepararPorModelo   := False;
-    PathSalvar         := TGlobal.GetInstance.EmpnCaminhoXMLRecebido;
+
+    PathSalvar         := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + TGlobal.GetInstance.EmpFantasia;
   end;
+
   try
     vContNFPesquisadas := 0;
     vContNFEncontradas := 0;
     msg := EmptyStr;
-    DMManifestacaoDestinatario.ACBrNFeNota.NotasFiscais.Clear ;
-    DMManifestacaoDestinatario.ACBrNFeNota.EventoNFe.Evento.Clear ;
-    DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Clear ;
+    DMNotaFiscalEmitida.ACBrNFeNota.NotasFiscais.Clear ;
+    DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Clear ;
+    DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Clear ;
     // Forma Pesquisa = 0: Ultimo NSU, 1: Apartir NSU Informado, 2: NSU Expecifico, 3: Chave de Acesso NFe
     if (pFormaPesquisa = '0') then
-      vUltUsu := UClassManifestacaoDestinatario.UltimoNSU
+      vUltUsu := pNSU
     else
     if (pFormaPesquisa = '1') or (pFormaPesquisa = '2') then
       vUltUsu := pNSU;
 
     repeat
       if (pFormaPesquisa = '0') or (pFormaPesquisa = '1') then
-        DMManifestacaoDestinatario.ACBrNFeNota.DistribuicaoDFePorUltNSU(UFparaCodigo(TGlobal.GetInstance.EstSigla),
+        DMNotaFiscalEmitida.ACBrNFeNota.DistribuicaoDFePorUltNSU(UFparaCodigo(TGlobal.GetInstance.EstSigla),
                                                                       TGlobal.GetInstance.EmpCnpj,
                                                                       vUltUsu)
       else
       if (pFormaPesquisa = '2') then
-        DMManifestacaoDestinatario.ACBrNFeNota.DistribuicaoDFePorNSU(UFparaCodigo(TGlobal.GetInstance.EstSigla),
+        DMNotaFiscalEmitida.ACBrNFeNota.DistribuicaoDFePorNSU(UFparaCodigo(TGlobal.GetInstance.EstSigla),
                                                                       TGlobal.GetInstance.EmpCnpj,
                                                                       vUltUsu)
       else
       if (pFormaPesquisa = '3') then
-        DMManifestacaoDestinatario.ACBrNFeNota.DistribuicaoDFePorChaveNFe(UFparaCodigo(TGlobal.GetInstance.EstSigla),
+        DMNotaFiscalEmitida.ACBrNFeNota.DistribuicaoDFePorChaveNFe(UFparaCodigo(TGlobal.GetInstance.EstSigla),
                                                                       TGlobal.GetInstance.EmpCnpj,
                                                                       pChaveAcesso);
 
       // // Alimentar Contador de notas pesquisadas
       Inc(vContNFPesquisadas);
-      vUltUsu := DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.ultNSU;
-      for i := 0 to DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Count - 1 do
+      vUltUsu := DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.ultNSU;
+      for i := 0 to DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Count - 1 do
       begin
-         if (DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.cStat = 138) and
-            (DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].resDFe.chDFe <> EmptyStr)
+         if (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.cStat = 138) and
+            (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].resDFe.chDFe <> EmptyStr)
          then
          begin
-           UClassManifestacaoDestinatario.IncluirNotaDestinada(DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].resDFe,
-                                                               DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.ultNSU,
-                                                               DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].NSU,
-                                                               DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.dhResp);
+           UClassManifestacaoDestinatario.IncluirNotaDestinada(DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].resDFe,
+                                                               DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.ultNSU,
+                                                               DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].NSU,
+                                                               DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].XML,
+                                                               DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.dhResp);
 
+           if (msg = EmptyStr) then
+             msg := 'Foram encontradas as notas fiscais:';
 
-//           if (msg = EmptyStr) then
-//             msg := 'Foram encontradas as notas fiscais:';
-//
-//           msg := msg + sLineBreak + DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].resDFe.chDFe +
-//                        sLineBreak + 'Valor: ' + FormatCurr(',0.00', DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].resDFe.vNF);
+           msg := msg + sLineBreak + DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].resDFe.chDFe +
+                        sLineBreak + 'Valor: ' + FormatCurr(',0.00', DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.docZip.Items[i].resDFe.vNF);
 
            // Alimentar Contador de notas encontradas
            inc(vContNFEncontradas);
@@ -319,7 +255,7 @@ begin
       else
         UClassManifestacaoDestinatario.AtualizarUltimoNSU(vUltUsu);     // Se for pelo ultimo NSU salva o Ultimo NSU encontrado e continua loop
 
-    until (DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.cStat = 137);
+    until (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DistribuicaoDFe.retDistDFeInt.cStat = 137);
     if (msg = EmptyStr) then
       msg := 'Não Foram encontradas notas fiscais!'
     else
@@ -338,8 +274,8 @@ var
 begin
   UClassManifestacaoDestinatario.ConfigurarComponenteNFE;
   pLote := 1;
-  DMManifestacaoDestinatario.ACBrNFeNota.EventoNFe.Evento.Clear;
-  with DMManifestacaoDestinatario.ACBrNFeNota.EventoNFe.Evento.Add do
+  DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.Clear;
+  with DMNotaFiscalEmitida.ACBrNFeNota.EventoNFe.Evento.New do
    begin
      infEvento.nSeqEvento := 1;
      infEvento.chNFe := pChave;
@@ -365,9 +301,9 @@ begin
 //  (12,27,16,13,29,23,53,32,52,21,51,50,31,15,25,41,26,22,33,24,43,11,14,42,35,28,17, 91);
      infEvento.cOrgao := 91;
    end;
-  if DMManifestacaoDestinatario.ACBrNFeNota.EnviarEvento(pLote) then
+  if DMNotaFiscalEmitida.ACBrNFeNota.EnviarEvento(pLote) then
   begin
-    with DMManifestacaoDestinatario.ACBrNFeNota.WebServices.EnvEvento.EventoRetorno.retEvento.Items[0].RetInfEvento do
+    with DMNotaFiscalEmitida.ACBrNFeNota.WebServices.EnvEvento.EventoRetorno.retEvento.Items[0].RetInfEvento do
     begin
       if not(DMManifestacaoDestinatario.fdqryLISTA_NOTA_DESTINADA.State in [dsInsert, dsEdit]) then
         DMManifestacaoDestinatario.fdqryLISTA_NOTA_DESTINADA.Edit;
@@ -417,16 +353,16 @@ end;
 function DownloadNFeDestinada(var pMsg: string; pChave: String): Boolean;
 begin
 //  ConfigurarComponenteNFE;
-//  //DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.WebServices.Visualizar := True; //Se quiser receber msg de Retorno em vídeo
-//  DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Arquivos.PathSalvar           := TGlobal.GetInstance.EmpnCaminhoXMLRecebido;
+//  //DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.WebServices.Visualizar := True; //Se quiser receber msg de Retorno em vídeo
+//  DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Arquivos.PathSalvar           := TGlobal.GetInstance.EmpnCaminhoXMLRecebido;
 //
-//  DMManifestacaoDestinatario.ACBrNFeNota.DownloadNFe.Download.tpAmb := StrToTpAmb(ok, IntToStr(TGlobal.GetInstance.EmpnWsAmbiente));
-//  DMManifestacaoDestinatario.ACBrNFeNota.DownloadNFe.Download.Chaves.Clear;
-//  DMManifestacaoDestinatario.ACBrNFeNota.DownloadNFe.Download.CNPJ := TGlobal.GetInstance.EmpCnpj;
-//  DMManifestacaoDestinatario.ACBrNFeNota.DownloadNFe.Download.Chaves.Add.chNFe := pChave;//'411211078806870001465500200001736110000173611005218877';
-//  if (DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DownloadNFe.Executar) then;
+//  DMNotaFiscalEmitida.ACBrNFeNota.DownloadNFe.Download.tpAmb := StrToTpAmb(ok, IntToStr(TGlobal.GetInstance.EmpnWsAmbiente));
+//  DMNotaFiscalEmitida.ACBrNFeNota.DownloadNFe.Download.Chaves.Clear;
+//  DMNotaFiscalEmitida.ACBrNFeNota.DownloadNFe.Download.CNPJ := TGlobal.GetInstance.EmpCnpj;
+//  DMNotaFiscalEmitida.ACBrNFeNota.DownloadNFe.Download.Chaves.Add.chNFe := pChave;//'411211078806870001465500200001736110000173611005218877';
+//  if (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DownloadNFe.Executar) then;
 //  begin
-//    with (DMManifestacaoDestinatario.ACBrNFeNota.WebServices.DownloadNFe.retDownloadNFe.retNFe.Items[0]) do
+//    with (DMNotaFiscalEmitida.ACBrNFeNota.WebServices.DownloadNFe.retDownloadNFe.retNFe.Items[0]) do
 //    begin
 //      if (cStat in [140]) then
 //      begin
@@ -441,7 +377,7 @@ begin
 //      end;
 //    end;
 //  end;
-//  DMManifestacaoDestinatario.ACBrNFeNota.Configuracoes.Arquivos.PathSalvar           := TGlobal.GetInstance.EmpnGeralArquivosResposta+'\XML\LOG';
+//  DMNotaFiscalEmitida.ACBrNFeNota.Configuracoes.Arquivos.PathSalvar           := TGlobal.GetInstance.EmpnGeralArquivosResposta+'\XML\LOG';
 end;
 
 procedure CancelarConfirmacao();
@@ -451,7 +387,7 @@ begin
     DMManifestacaoDestinatario.fdtrnsManifestacaoDestinatario.RollbackRetaining;
 end;
 
-procedure IncluirNotaDestinada(pNotaDest: TresDFe; pUltimoNSU, pNSU: string; pDataHoraResposta: TDateTime);
+procedure IncluirNotaDestinada(pNotaDest: TresDFe; pUltimoNSU, pNSU, pXML: string; pDataHoraResposta: TDateTime);
 var
   Query: TFDQuery;
   vIdNota: Integer;
