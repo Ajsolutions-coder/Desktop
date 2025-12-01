@@ -40,7 +40,8 @@ uses
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
   dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar, cxLabel,
-  cxDBLabel, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
+  cxDBLabel, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls,
+  Vcl.DBCtrls;
 
 type
   TFrmMovOrcamento = class(TFrmCadPadrao)
@@ -116,19 +117,16 @@ type
     btnConsultarPreco: TcxButton;
     grpNumPreVenda: TGroupBox;
     edtNumeroVenda: TJvCalcEdit;
-    grpTipoEmissao: TGroupBox;
-    btnAlterarEmissao: TSpeedButton;
-    dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE: TJvDBComboBox;
     btnNFe: TcxButton;
     GroupBox2: TGroupBox;
     chkSelecionarXml: TcxCheckBox;
     dblblORC_VALOR_TROCO: TcxDBLabel;
     grpStatusSefaz: TGroupBox;
-    lblStatus: TLabel;
     imgVerde: TImage;
     imgVermelho: TImage;
     btnStatus: TBitBtn;
     tmrAbertura: TTimer;
+    dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE: TDBRadioGroup;
     procedure btnIncluirClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -242,7 +240,7 @@ uses UDMOrcamento, UManOrcamento, UClassOrcamento,
 procedure TFrmMovOrcamento.AbrirFormularioManutencao;
 var
   vStatusPreVenda, vStatusAtual: string;
-  frmEscolhido: TForm;
+  //frmEscolhido: TForm;
 begin
   try
     tmrAtualizar.Enabled := False;
@@ -291,19 +289,14 @@ begin
     if (DMOrcamento.fdqryLISTA_ORCAMENTO.RecordCount = 0) and (vAcaoManutencao <> 'I') then
       Exit;
 
-    if (DMOrcamento.fdqryTB_ECFECF_PDV_NOVO.AsString = 'S') then
-      frmEscolhido := TfrmManPDV.Create(Self, vAcaoManutencao, ParametroAbertura)
-    else
-      frmEscolhido := TFrmManOrcamento.Create(Self, vAcaoManutencao, ParametroAbertura);
-
-
     if (DMOrcamento.fdqryTB_ECFECF_ORCAMENTO_VENDA_CONTINUA.AsString <> 'C') then
     begin
       try
         ParametroAbertura.pInteger01 := DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsInteger;
-        frmEscolhido.ShowModal;
+        FrmManOrcamento := TFrmManOrcamento.Create(Self, vAcaoManutencao, ParametroAbertura);
+        FrmManOrcamento.ShowModal;
       finally
-        frmEscolhido.Release;
+        FrmManOrcamento.Release;
         UClassRegistroUtilizado.ExcluirRegistroUtilizado('ORCAMENTO', DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsString);
       end;
     end
@@ -315,9 +308,10 @@ begin
 
         vAbrirVenda := True;
         ParametroAbertura.pInteger01 := DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsInteger;
-        frmEscolhido.ShowModal
+        FrmManOrcamento := TFrmManOrcamento.Create(Self, vAcaoManutencao, ParametroAbertura);
+        FrmManOrcamento.ShowModal
       finally
-        frmEscolhido.Release;
+        FrmManOrcamento.Release;
         UClassRegistroUtilizado.ExcluirRegistroUtilizado('ORCAMENTO', DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsString);
       end;
     end;
@@ -607,7 +601,7 @@ begin
     begin
 //      grpRetornoNFCe.Visible := True;
       grpStatusSefaz.Visible := True;
-      grpTipoEmissao.Visible := True;
+      dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.Visible := True;
       F9NFCe1.Visible := True;
       CTRLIInutilizarNFCe1.Visible := True;
     end
@@ -615,7 +609,7 @@ begin
     begin
       //grpRetornoNFCe.Visible := False;
       grpStatusSefaz.Visible := False;
-      grpTipoEmissao.Visible := False;
+      dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.Visible := False;
       F9NFCe1.Visible := False;
       CTRLIInutilizarNFCe1.Visible := False;
     end;
@@ -963,7 +957,6 @@ begin
 
       imgVerde.Visible := UClassNotaFiscalEmitida.VerificarStatus;
       imgVermelho.Visible := not(imgVerde.Visible);
-      lblStatus.Caption := UpperCase(TGlobal.GetInstance.SubstituirCaracterEspecial(DMNotaFiscalEmitida.ACBrNFeNota.WebServices.StatusServico.xMotivo, True));
     finally
       vStatusVerificado := True;
       vStatuServicoNFCe := True;
@@ -977,9 +970,6 @@ begin
       imgVermelho.Visible := True;
       imgVerde.Visible := False;
       vStatuServicoNFCe := False;
-      lblStatus.Caption := 'INATIVO OU INOPERANTE';
-      //MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
-
     end;
   end;
 end;
@@ -1974,7 +1964,7 @@ begin
   begin
     //grpRetornoNFCe.Visible := True;
     grpStatusSefaz.Visible := True;
-    grpTipoEmissao.Visible := True;
+    dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.Visible := True;
     CTRLIInutilizarNFCe1.Visible := True;
     btnStatusClick(Self); //Verifico disponibilidade do sefaz
 
@@ -1986,7 +1976,7 @@ begin
   begin
     //grpRetornoNFCe.Visible := False;
     grpStatusSefaz.Visible := False;
-    grpTipoEmissao.Visible := False;
+    dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.Visible := False;
     F9NFCe1.Visible := False;
     CTRLIInutilizarNFCe1.Visible := False;
   end;
@@ -2407,11 +2397,10 @@ begin
     try
       imgVerde.Visible := UClassNotaFiscalEmitida.VerificarStatus;
       imgVermelho.Visible := not(imgVerde.Visible);
-      lblStatus.Caption := UpperCase(TGlobal.GetInstance.SubstituirCaracterEspecial(DMNotaFiscalEmitida.ACBrNFeNota.WebServices.StatusServico.xMotivo, True));
 
-      if (dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex = 1) then
+      if (dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex = 1) then
       begin
-        dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex := 0;
+        dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex := 0;
 
         UClassNotaFiscalEmitida.AlteraTipoEmissaoNFCe(1);
 
@@ -2435,11 +2424,10 @@ begin
       imgVermelho.Visible := True;
       imgVerde.Visible := False;
       vStatuServicoNFCe := False;
-      lblStatus.Caption := 'INATIVO OU INOPERANTE';
 
-      if not(dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex = 1) then
+      if not(dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex = 1) then
       begin
-        dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex := 1;
+        dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex := 1;
 
         UClassNotaFiscalEmitida.AlteraTipoEmissaoNFCe(9);
 

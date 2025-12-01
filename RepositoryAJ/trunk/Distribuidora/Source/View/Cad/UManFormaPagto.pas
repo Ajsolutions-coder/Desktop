@@ -33,23 +33,17 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons;
+  cxButtons, cxImage;
 
 type
   TFrmManFormaPagto = class(TFrmManPadrao)
     pnlCabecalho: TPanel;
     Label1: TLabel;
     dbedtFPG_ID: TcxDBTextEdit;
-    cxgrdFormaPagto: TcxGrid;
-    cxgrdFormaPagtoDBTableView1: TcxGridDBTableView;
-    cxgrdFormaPagtoLevel1: TcxGridLevel;
     Label5: TLabel;
     dbedtFPG_DESCRICAO: TcxDBTextEdit;
-    cxgrdFormaPagtoDBTableView1FPGP_SEQUENCIA: TcxGridDBColumn;
-    cxgrdFormaPagtoDBTableView1FPGP_PRAZO_DIAS: TcxGridDBColumn;
     Label21: TLabel;
     dbcbbFPG_STATUS: TJvDBComboBox;
-    cxgrdFormaPagtoDBTableView1FPGP_ESPECIE_MOEDA: TcxGridDBColumn;
     grpAcrescDesc: TGroupBox;
     lbl2: TLabel;
     dbcbbFPG_ACRES_DESC: TJvDBComboBox;
@@ -107,6 +101,16 @@ type
     Label9: TLabel;
     dbedtFPG_BANCO_AGENCIA: TcxDBTextEdit;
     dbedtFPG_BANCO: TcxDBTextEdit;
+    pnlLateral: TPanel;
+    cxgrdFormaPagto: TcxGrid;
+    cxgrdFormaPagtoDBTableView1: TcxGridDBTableView;
+    cxgrdFormaPagtoDBTableView1FPGP_SEQUENCIA: TcxGridDBColumn;
+    cxgrdFormaPagtoDBTableView1FPGP_PRAZO_DIAS: TcxGridDBColumn;
+    cxgrdFormaPagtoDBTableView1FPGP_ESPECIE_MOEDA: TcxGridDBColumn;
+    cxgrdFormaPagtoLevel1: TcxGridLevel;
+    GroupBox3: TGroupBox;
+    Label13: TLabel;
+    dbimgPGRU_IMAGEM: TcxDBImage;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);

@@ -60,6 +60,7 @@ type
     dxskncntrlr1: TdxSkinController;
     ilCirculosStatus: TcxImageList;
     ilOpcoes: TcxImageList;
+    ilBotoesFlat: TcxImageList;
     procedure DataModuleCreate(Sender: TObject);
     procedure fdconBaseError(ASender: TObject; const AInitiator: IFDStanObject;
       var AException: Exception);

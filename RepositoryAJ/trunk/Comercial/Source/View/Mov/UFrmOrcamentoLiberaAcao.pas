@@ -21,7 +21,8 @@ uses
   cxClasses, cxGridCustomView, cxGridCustomTableView, cxGridTableView,
   cxGridDBTableView, cxGrid, Vcl.StdCtrls,
   Vcl.ExtCtrls, dxSkinsForm, Vcl.ImgList, cxImageComboBox, dxGDIPlusClasses,
-  Vcl.Buttons, UClassGlobal, cxContainer, dxSkinMetropolis, dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, cxTextEdit, cxMemo;
+  Vcl.Buttons, UClassGlobal, cxContainer, dxSkinMetropolis, dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, cxTextEdit, cxMemo,
+  JvExExtCtrls, JvShape;
 
 type
   TFrmOrcamentoLiberaAcao = class(TForm)
@@ -29,10 +30,15 @@ type
     pnlControles: TPanel;
     btnSair: TBitBtn;
     pnlDadosPrincipais: TPanel;
+    pnlAcao: TPanel;
+    jvshp1: TJvShape;
     lblTipoAcao: TLabel;
+    pnlSenha: TPanel;
+    jvshp3: TJvShape;
     lblMensagem: TLabel;
     edtSenha: TEdit;
     pnlMotivo: TPanel;
+    jvshp2: TJvShape;
     lbl1: TLabel;
     edtMotivo: TMemo;
     procedure FormShow(Sender: TObject);
@@ -171,7 +177,7 @@ begin
   begin
     edtSenha.SetFocus;
     pnlMotivo.Visible := False;
-    Self.Height := 230;
+    Self.Height := 300;
   end;
 end;
 

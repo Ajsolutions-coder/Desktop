@@ -64,6 +64,7 @@ type
     actVersao8: TAction;
     actVersao9: TAction;
     actVersao10: TAction;
+    actVersao11: TAction;
     procedure fdscrptATUALIZARSpoolPut(AEngine: TFDScript;
       const AMessage: string; AKind: TFDScriptOutputKind);
     procedure FDGUIxScriptDialog1Hide(Sender: TObject);
@@ -77,6 +78,7 @@ type
     procedure actVersao8Execute(Sender: TObject);
     procedure actVersao9Execute(Sender: TObject);
     procedure actVersao10Execute(Sender: TObject);
+    procedure actVersao11Execute(Sender: TObject);
   private
     { Private declarations }
   public
@@ -335,6 +337,25 @@ begin
     vSql.Add('    ALTER TABLE TB_LOCACAO ADD CONSTRAINT PK_TB_LOCACAO PRIMARY KEY (PEV_EMPRESA, PEV_ID); ');
     vSql.Add('    ALTER TABLE TB_LOCACAO_ITEM ADD CONSTRAINT PK_TB_LOCACAO_ITEM_1 PRIMARY KEY (PEVI_EMPRESA, PEVI_PEDIDO_VENDA, PEVI_SEQUENCIA); ');
     UClassControleVersao.InserirScript(actVersao10.Caption, '1.0.0.10', vSql);
+  finally
+    FreeAndNil(vSql);
+  end;
+end;
+
+procedure TDMControleVersao.actVersao11Execute(Sender: TObject);
+var
+  vSql: TStringList;
+  vArqScript: string;
+begin
+  vSql := TStringList.Create;
+  try
+    vSql.Clear;
+    vSql.Add(' /******************************************************************************/    ');
+    vSql.Add(' /****                           Altering tables                            ****/    ');
+    vSql.Add(' /******************************************************************************/    ');
+    vSql.Add(' ALTER TABLE TB_FORMA_PAGTO                                                          ');
+    vSql.Add('    ADD FPG_IMAGEM BLOB SUB_TYPE 0 SEGMENT SIZE 80;                                  ');
+    UClassControleVersao.InserirScript(actVersao11.Caption, '1.0.0.11', vSql);
   finally
     FreeAndNil(vSql);
   end;

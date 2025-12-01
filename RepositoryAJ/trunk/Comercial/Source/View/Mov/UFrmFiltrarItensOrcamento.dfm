@@ -1,10 +1,11 @@
 object FrmFiltrarItensOrcamento: TFrmFiltrarItensOrcamento
   Left = 0
   Top = 0
-  BorderStyle = bsNone
-  Caption = 'Filtrar itens Orcamento'
-  ClientHeight = 148
-  ClientWidth = 884
+  BorderIcons = []
+  BorderStyle = bsSingle
+  Caption = 'Filtrar itens da Venda'
+  ClientHeight = 160
+  ClientWidth = 872
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -12,38 +13,22 @@ object FrmFiltrarItensOrcamento: TFrmFiltrarItensOrcamento
   Font.Name = 'Tahoma'
   Font.Style = []
   KeyPreview = True
-  OldCreateOrder = False
   Position = poMainFormCenter
   OnKeyDown = FormKeyDown
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
-  object jvgrdnt2: TJvGradient
-    Left = 0
-    Top = 0
-    Width = 884
-    Height = 148
-    Style = grVertical
-    StartColor = clWhite
-    EndColor = clSilver
-    ExplicitLeft = 6
-    ExplicitTop = 6
-    ExplicitWidth = 555
-    ExplicitHeight = 269
-  end
   object pnl1: TPanel
     AlignWithMargins = True
-    Left = 10
-    Top = 10
-    Width = 864
-    Height = 128
-    Margins.Left = 10
-    Margins.Top = 10
-    Margins.Right = 10
-    Margins.Bottom = 10
+    Left = 0
+    Top = 0
+    Width = 872
+    Height = 160
+    Margins.Left = 0
+    Margins.Top = 0
+    Margins.Right = 0
+    Margins.Bottom = 0
     Align = alClient
-    BevelInner = bvRaised
-    BevelOuter = bvLowered
+    BevelOuter = bvNone
     Font.Charset = DEFAULT_CHARSET
     Font.Color = clWindowText
     Font.Height = -11
@@ -51,25 +36,54 @@ object FrmFiltrarItensOrcamento: TFrmFiltrarItensOrcamento
     Font.Style = []
     ParentFont = False
     TabOrder = 0
+    ExplicitLeft = -5
+    ExplicitTop = -5
+    ExplicitHeight = 313
+    object jvshp2: TJvShape
+      AlignWithMargins = True
+      Left = 3
+      Top = 3
+      Width = 866
+      Height = 86
+      Align = alTop
+      Brush.Color = 16311004
+      Shape = stRoundRect
+    end
     object lblDescricao: TLabel
-      Left = 137
-      Top = 14
-      Width = 578
+      Left = 168
+      Top = 27
+      Width = 536
       Height = 37
-      Caption = 'Informe o c'#243'digo de barras para filtrar'
+      Caption = 'Por favor, digite o c'#243'digo de barras'
       Font.Charset = ANSI_CHARSET
       Font.Color = clNavy
       Font.Height = -32
       Font.Name = 'Microsoft Sans Serif'
       Font.Style = [fsBold]
       ParentFont = False
+      StyleElements = [seClient, seBorder]
+    end
+    object jvshp1: TJvShape
+      Left = 0
+      Top = 92
+      Width = 872
+      Height = 65
+      Align = alTop
+      Shape = stRoundRect
+      ExplicitLeft = 408
+      ExplicitTop = 128
+      ExplicitWidth = 65
     end
     object edtFiltroItem: TEdit
-      Left = 73
-      Top = 57
+      Left = 72
+      Top = 101
       Width = 729
       Height = 47
       Alignment = taCenter
+      AutoSize = False
+      BevelInner = bvNone
+      BevelOuter = bvNone
+      BorderStyle = bsNone
       Font.Charset = ANSI_CHARSET
       Font.Color = clRed
       Font.Height = -35

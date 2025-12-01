@@ -1263,6 +1263,7 @@ type
     fdqryLISTA_PEDIDO_VENDACOL_APELIDO2: TStringField;
     fdqryLISTA_PEDIDO_VENDACLI_EMAIL: TStringField;
     fdqryLISTA_PEDIDO_VENDACLI_CELULAR: TStringField;
+    frxLocacao: TfrxReport;
     procedure fdqryTB_PEDIDO_VENDACalcFields(DataSet: TDataSet);
     procedure fdqryLISTA_PEDIDO_VENDA_ITEMCalcFields(DataSet: TDataSet);
 

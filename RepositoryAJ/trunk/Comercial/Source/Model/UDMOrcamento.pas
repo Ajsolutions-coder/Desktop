@@ -1463,6 +1463,8 @@ type
     fdqryTB_ECFECF_ARQUIVO_PAINEL_SENHA: TStringField;
     fdqryTB_ECFECF_MOSTRAR_ABAIXO_MINIMO: TStringField;
     fdqryTB_ECFECF_PDV_NOVO: TStringField;
+    fdqryLISTA_FORMA_PGTOFPG_IMAGEM: TBlobField;
+    fdqryLISTA_ORCAMENTO_PARCELAFPG_IMAGEM: TBlobField;
     procedure fdqryTB_ORCAMENTOCalcFields(DataSet: TDataSet);
     procedure rdprtTICKETNewPage(Sender: TObject; Pagina: Integer);
     procedure rdprtA4NewPage(Sender: TObject; Pagina: Integer);

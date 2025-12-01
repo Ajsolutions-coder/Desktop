@@ -1,60 +1,75 @@
 inherited frmManOrcamentoDescontoAcrescimo: TfrmManOrcamentoDescontoAcrescimo
   Caption = ''
-  ClientHeight = 351
-  ClientWidth = 294
-  ExplicitWidth = 300
-  ExplicitHeight = 380
-  PixelsPerInch = 96
+  ClientHeight = 388
+  ClientWidth = 621
+  ExplicitWidth = 633
+  ExplicitHeight = 426
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 305
-    Width = 294
-    ExplicitTop = 305
-    ExplicitWidth = 294
-    inherited btnFechar: TBitBtn
-      Left = 162
-      ExplicitLeft = 162
-    end
-    inherited btnCancelar: TBitBtn
-      Left = 6
+    Top = 328
+    Width = 621
+    ExplicitTop = 371
+    ExplicitWidth = 621
+    inherited btnCancelar: TcxButton
+      Left = 238
       Width = 140
-      ExplicitLeft = 6
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 234
       ExplicitWidth = 140
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 148
+    inherited btnConfirmar: TcxButton
+      Left = 479
       Width = 140
-      ExplicitLeft = 148
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 485
+      ExplicitTop = 4
       ExplicitWidth = 140
+    end
+    inherited btnFechar: TcxButton
+      Left = 378
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 374
     end
   end
   inherited pnlDados: TPanel
-    Width = 294
-    Height = 305
-    ExplicitWidth = 294
-    ExplicitHeight = 305
+    Width = 621
+    Height = 328
+    ExplicitWidth = 617
+    ExplicitHeight = 346
     inherited pgcManutencao: TPageControl
-      Width = 290
-      Height = 301
-      ExplicitWidth = 290
-      ExplicitHeight = 301
+      Width = 617
+      Height = 324
+      ExplicitTop = 0
+      ExplicitWidth = 617
+      ExplicitHeight = 343
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 282
-        ExplicitHeight = 273
+        ExplicitWidth = 609
+        ExplicitHeight = 296
         inherited pnlDadosPrincipais: TPanel
-          Width = 282
-          Height = 273
-          ExplicitWidth = 282
-          ExplicitHeight = 273
-          object lblDescricao: TLabel
-            Left = 2
-            Top = 2
-            Width = 278
-            Height = 43
+          Width = 609
+          Height = 296
+          BevelInner = bvNone
+          BevelOuter = bvNone
+          ExplicitWidth = 605
+          ExplicitHeight = 314
+          object jvshp1: TJvShape
+            AlignWithMargins = True
+            Left = 3
+            Top = 3
+            Width = 603
+            Height = 65
             Align = alTop
+            Brush.Color = 16311004
+            Shape = stRoundRect
+            ExplicitLeft = 1
+          end
+          object lblDescricao: TLabel
+            Left = 10
+            Top = 14
+            Width = 590
+            Height = 43
             Alignment = taCenter
+            Anchors = [akTop, akRight]
             AutoSize = False
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -63,71 +78,110 @@ inherited frmManOrcamentoDescontoAcrescimo: TfrmManOrcamentoDescontoAcrescimo
             Font.Style = [fsBold]
             ParentFont = False
             Layout = tlCenter
-            ExplicitLeft = 4
-            ExplicitTop = 10
-            ExplicitWidth = 412
           end
-          object rgTipo: TcxRadioGroup
-            Left = 2
-            Top = 45
+          object jvshp3: TJvShape
+            AlignWithMargins = True
+            Left = 3
+            Top = 217
+            Width = 603
+            Height = 76
+            Align = alBottom
+            Shape = stRoundRect
+            ExplicitLeft = 0
+            ExplicitTop = 312
+            ExplicitWidth = 609
+          end
+          object pnlTipo: TPanel
+            Left = 0
+            Top = 71
+            Width = 609
+            Height = 160
             Align = alTop
-            Alignment = alCenterCenter
-            ParentFont = False
-            Properties.Items = <
-              item
-                Caption = '[F2] - Valor '
-              end
-              item
-                Caption = '[F3] - Percentual'
-              end
-              item
-                Caption = '[F4] - Total'
-              end>
-            ItemIndex = 0
-            Style.BorderColor = clAppWorkSpace
-            Style.Font.Charset = DEFAULT_CHARSET
-            Style.Font.Color = clWindowText
-            Style.Font.Height = -21
-            Style.Font.Name = 'Arial'
-            Style.Font.Style = [fsBold]
-            Style.IsFontAssigned = True
+            BevelOuter = bvNone
             TabOrder = 0
-            Height = 136
-            Width = 278
+            ExplicitWidth = 605
+            object jvshp2: TJvShape
+              AlignWithMargins = True
+              Left = 1
+              Top = 1
+              Width = 605
+              Height = 157
+              Shape = stRoundRect
+            end
+            object rgTipo: TcxRadioGroup
+              AlignWithMargins = True
+              Left = 15
+              Top = 5
+              Margins.Left = 15
+              Margins.Top = 5
+              Margins.Bottom = 5
+              Align = alLeft
+              Alignment = alCenterCenter
+              ParentBackground = False
+              ParentColor = False
+              ParentFont = False
+              Properties.Items = <
+                item
+                  Caption = '[F2] - Valor '
+                end
+                item
+                  Caption = '[F3] - Percentual'
+                end
+                item
+                  Caption = '[F4] - Total'
+                end>
+              ItemIndex = 0
+              Style.BorderColor = clWhite
+              Style.BorderStyle = ebsNone
+              Style.Color = clWhite
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -21
+              Style.Font.Name = 'Arial'
+              Style.Font.Style = [fsBold]
+              Style.IsFontAssigned = True
+              TabOrder = 0
+              Height = 150
+              Width = 561
+            end
           end
           object edtValor: TJvCalcEdit
-            Left = 2
-            Top = 182
-            Width = 278
-            Height = 89
-            Align = alBottom
+            Left = 33
+            Top = 223
+            Width = 543
+            Height = 66
             Alignment = taCenter
+            BorderStyle = bsNone
             DisplayFormat = ',0.00'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
-            Font.Height = -67
+            Font.Height = -48
             Font.Name = 'Tahoma'
             Font.Style = []
+            Anchors = [akBottom]
             ParentFont = False
             ShowButton = False
             TabOrder = 1
             DecimalPlacesAlwaysShown = True
             OnChange = edtValorChange
             OnKeyDown = edtValorKeyDown
+            ExplicitTop = 241
           end
         end
       end
     end
   end
   inherited ACBrEnterTab: TACBrEnterTab
-    Left = 264
-    Top = 408
+    Left = 256
+    Top = 448
   end
   inherited ApplicationEvents: TApplicationEvents
-    Top = 416
+    Left = 24
+    Top = 456
   end
   inherited cxstylrpstryCores: TcxStyleRepository
-    Top = 400
+    Left = 80
+    Top = 464
     PixelsPerInch = 96
   end
 end

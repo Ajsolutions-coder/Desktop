@@ -82,6 +82,11 @@ type
     fdqryTB_FORMA_PAGTOFPG_BANCO: TStringField;
     fdqryTB_FORMA_PAGTOFPG_BANCO_AGENCIA: TStringField;
     fdqryTB_FORMA_PAGTOFPG_NUMERO_CONTA: TStringField;
+    fdqryTB_FORMA_PAGTOFPG_USAR_NFE: TStringField;
+    fdqryTB_FORMA_PAGTOFPG_USAR_AUTO: TStringField;
+    fdqryTB_FORMA_PAGTOFPG_USAR_IMPORTADOS: TStringField;
+    fdqryTB_FORMA_PAGTOFPG_FOTO: TStringField;
+    fdqryTB_FORMA_PAGTOFPG_IMAGEM: TBlobField;
   private
     { Private declarations }
   public

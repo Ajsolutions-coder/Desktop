@@ -823,6 +823,8 @@ object DMOrcamento: TDMOrcamento
     object fdqryTB_ORCAMENTOORC_SUB_TOTAL: TBCDField
       FieldName = 'ORC_SUB_TOTAL'
       Origin = 'ORC_SUB_TOTAL'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -849,6 +851,8 @@ object DMOrcamento: TDMOrcamento
     object fdqryTB_ORCAMENTOORC_VALOR_TOTAL: TBCDField
       FieldName = 'ORC_VALOR_TOTAL'
       Origin = 'ORC_VALOR_TOTAL'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -888,11 +892,13 @@ object DMOrcamento: TDMOrcamento
       FieldKind = fkInternalCalc
       FieldName = 'FC_TOTAL_PAGO'
       DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
     end
     object fdqryTB_ORCAMENTOFC_VALOR_TROCO: TCurrencyField
       FieldKind = fkInternalCalc
       FieldName = 'FC_VALOR_TROCO'
       DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
     end
     object fdqryTB_ORCAMENTOFC_VALOR_FALTA: TCurrencyField
       FieldKind = fkInternalCalc
@@ -3321,8 +3327,13 @@ object DMOrcamento: TDMOrcamento
       '    tb_orcamento_parcela.orcp_especie_moeda,'
       '    tb_orcamento_parcela.orcp_forma_pagto_nfe,'
       '    tb_orcamento_parcela.orcp_descricao,'
-      '    tb_orcamento_parcela.orcp_plano_contas'
+      '    tb_orcamento_parcela.orcp_plano_contas,'
+      '    tb_forma_pagto.fpg_imagem'
       'from tb_orcamento_parcela'
+      
+        '  left outer join tb_forma_pagto on (tb_orcamento_parcela.orcp_e' +
+        'mpresa = tb_forma_pagto.fpg_empresa) and (tb_orcamento_parcela.o' +
+        'rcp_forma_pagto = tb_forma_pagto.fpg_id)'
       'where '
       '   ('
       '      (tb_orcamento_parcela.orcp_empresa = :orcp_empresa)'
@@ -3402,6 +3413,13 @@ object DMOrcamento: TDMOrcamento
     object fdqryLISTA_ORCAMENTO_PARCELAORCP_PLANO_CONTAS: TIntegerField
       FieldName = 'ORCP_PLANO_CONTAS'
       Origin = 'ORCP_PLANO_CONTAS'
+    end
+    object fdqryLISTA_ORCAMENTO_PARCELAFPG_IMAGEM: TBlobField
+      AutoGenerateValue = arDefault
+      FieldName = 'FPG_IMAGEM'
+      Origin = 'FPG_IMAGEM'
+      ProviderFlags = []
+      ReadOnly = True
     end
   end
   object dsLISTA_ORCAMENTO_PARCELA: TDataSource
@@ -12289,6 +12307,7 @@ object DMOrcamento: TDMOrcamento
       '    tb_forma_pagto.fpg_forma_pagto_nfe,'
       '    tb_forma_pagto.fpg_plano_contas,'
       '    tb_forma_pagto.fpg_emitir_finalizar,'
+      '    tb_forma_pagto.fpg_imagem,'
       
         '    coalesce(tb_forma_pagto.fpg_permitir_troco, '#39'N'#39') as fpg_perm' +
         'itir_troco'
@@ -12406,6 +12425,10 @@ object DMOrcamento: TDMOrcamento
       ProviderFlags = []
       ReadOnly = True
       Size = 1
+    end
+    object fdqryLISTA_FORMA_PGTOFPG_IMAGEM: TBlobField
+      FieldName = 'FPG_IMAGEM'
+      Origin = 'FPG_IMAGEM'
     end
   end
   object dsLISTA_FORMA_PGTO: TDataSource

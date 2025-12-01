@@ -7,20 +7,20 @@
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
 AppId={{C50F5A28-CD99-4263-8F3E-18FB998180D5}
 AppName=UpSystem
-AppVersion=1.0.56.3
+AppVersion=1.0.0.1
 ;AppVerName=UpSystem 1.0.0.1
-AppPublisher=Código Up Ltda
+AppPublisher=Aj Sistemas
 DefaultDirName=C:\SoftAJ
 DisableProgramGroupPage=true
-LicenseFile=C:\SoftAJ\InstaladorUp\Arquivos Texto\Licence.txt
-InfoBeforeFile=C:\SoftAJ\InstaladorUp\Arquivos Texto\Antes Instação.txt
-InfoAfterFile=C:\SoftAJ\InstaladorUp\Arquivos Texto\Depois da Instalção.txt
-OutputDir=C:\SoftAJ\InstaladorUp\UpInstalador
-OutputBaseFilename=UpInstalador
+//LicenseFile=C:\SoftAJ\InstaladorUp\Arquivos Texto\Licence.txt
+//InfoBeforeFile=C:\SoftAJ\InstaladorUp\Arquivos Texto\Antes Instação.txt
+//InfoAfterFile=C:\SoftAJ\InstaladorUp\Arquivos Texto\Depois da Instalção.txt
+OutputDir=C:\SoftAJ\InstaladorUp\AjInstalador
+OutputBaseFilename=AJInstalador
 Password=
 Compression=lzma
 SolidCompression=true
-AppVerName=1.0.56.3
+AppVerName=1.0.0.1
 UninstallDisplayName=DesinstalarSoftAJ
 WindowVisible=false
 BackColor=clSilver
@@ -44,7 +44,7 @@ Name: Servidor; Description: Instalar Servidor; GroupDescription: Instalar banco
 Name: Demo; Description: Instalar Demonstração; GroupDescription: Instalar banco de demonstração e apontar Ini para ele.; Flags: checkedonce
 
 [Files]
-Source: Backup.exe; DestDir: {app}
+//Source: Backup.exe; DestDir: {app}
 Source: Conf.INI; DestDir: {app}
 Source: Rel.fr3; DestDir: {app}
 Source: UpBr.ini; DestDir: {app}
@@ -89,11 +89,11 @@ Source: Dll´s\32\ssleay32.dll; DestDir: {app}; Flags: 32bit
 Source: Dll´s\32\zlib1.dll; DestDir: {app}; Flags: 32bit
 Source: IbExpert\hkIBRS.exe; DestDir: {app}\IbExpert\; Attribs: readonly
 Source: IbExpert\hkSCC.exe; DestDir: {app}\IbExpert\; Attribs: readonly
-Source: IbExpert\IBE201512211.exe; DestDir: {app}\IbExpert\; Attribs: readonly
+//Source: IbExpert\IBE201512211.exe; DestDir: {app}\IbExpert\; Attribs: readonly
 Source: IbExpert\IBEScript.dll; DestDir: {app}\IbExpert\; Attribs: readonly
 Source: IbExpert\IBEScript.exe; DestDir: {app}\IbExpert\; Attribs: readonly
 Source: IbExpert\IBExpert.exe; DestDir: {app}\IbExpert\; Attribs: readonly
-Source: Firebird\Firebird-3.0.7.33374_1_Win32.exe; DestDir: {app}\Firebird\
+Source: Firebird\Firebird-3.0.10.33601_0_Win32.exe; DestDir: {app}\Firebird\
 Source: Boletos\Logos\Colorido\001.bmp; DestDir: {app}\Boletos\Logos\Colorido
 Source: Boletos\Logos\Colorido\003.bmp; DestDir: {app}\Boletos\Logos\Colorido
 Source: Boletos\Logos\Colorido\004.bmp; DestDir: {app}\Boletos\Logos\Colorido

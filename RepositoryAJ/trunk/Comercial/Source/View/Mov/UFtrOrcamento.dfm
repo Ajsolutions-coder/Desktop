@@ -1,13 +1,13 @@
 inherited FrmFtrOrcamento: TFrmFtrOrcamento
   Caption = 'Filtro de Pr'#233'-Venda'
-  ClientHeight = 335
+  ClientHeight = 344
   ClientWidth = 727
   OnClose = FormClose
   ExplicitWidth = 739
-  ExplicitHeight = 373
+  ExplicitHeight = 382
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 275
+    Top = 284
     Width = 727
     ExplicitTop = 274
     ExplicitWidth = 723
@@ -29,21 +29,22 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
   end
   inherited pnlDados: TPanel
     Width = 727
-    Height = 275
+    Height = 284
     ExplicitWidth = 723
     ExplicitHeight = 274
     inherited pgcManutencao: TPageControl
       Width = 723
-      Height = 271
+      Height = 280
+      ActivePage = tsRecebimentos
       OnChange = pgcManutencaoChange
       ExplicitWidth = 719
       ExplicitHeight = 270
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 715
-        ExplicitHeight = 243
+        ExplicitHeight = 252
         inherited pnlDadosPrincipais: TPanel
           Width = 715
-          Height = 243
+          Height = 252
           ExplicitWidth = 711
           ExplicitHeight = 242
           object pnl2: TPanel
@@ -488,7 +489,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
           Left = 3
           Top = 3
           Width = 709
-          Height = 251
+          Height = 246
           Align = alClient
           DoubleBuffered = False
           Font.Charset = DEFAULT_CHARSET
@@ -590,7 +591,7 @@ inherited FrmFtrOrcamento: TFrmFtrOrcamento
           object cxgrdCadastro: TcxGrid
             AlignWithMargins = True
             Left = 5
-            Top = 45
+            Top = 40
             Width = 699
             Height = 201
             Align = alBottom

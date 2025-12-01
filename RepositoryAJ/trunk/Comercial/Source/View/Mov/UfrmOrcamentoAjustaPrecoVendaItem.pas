@@ -20,17 +20,25 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue;
+  dxSkinXmas2008Blue, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, JvExExtCtrls, JvShape, cxButtons,
+  Vcl.Mask, JvExMask, JvToolEdit, JvBaseEdits;
 
 type
   TFrmManOrcamentoAjustaPrecoVendaItem = class(TFrmManPadrao)
-    edtValor: TcxCalcEdit;
+    jvshp1: TJvShape;
     lblProduto: TLabel;
-    lblPreco: TLabel;
-    lbl1: TLabel;
-    lbl2: TLabel;
+    jvshp2: TJvShape;
     lblTitPrecoCusto: TLabel;
+    JvShape1: TJvShape;
+    lbl2: TLabel;
     lblPrecoCusto: TLabel;
+    lblPreco: TLabel;
+    JvShape2: TJvShape;
+    edtValor: TJvCalcEdit;
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);

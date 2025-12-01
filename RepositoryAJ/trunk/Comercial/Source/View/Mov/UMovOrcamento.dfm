@@ -4,12 +4,13 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
   ClientWidth = 1434
   OnClose = FormClose
   OnResize = FormResize
-  ExplicitWidth = 1450
-  ExplicitHeight = 705
+  ExplicitWidth = 1446
+  ExplicitHeight = 704
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1434
     Height = 604
+    ExplicitTop = 35
     ExplicitWidth = 1434
     ExplicitHeight = 604
     inherited pnlControles: TPanel
@@ -17,8 +18,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       Width = 1424
       Height = 67
       TabOrder = 4
-      ExplicitTop = 533
-      ExplicitWidth = 1432
+      ExplicitTop = 531
+      ExplicitWidth = 1420
       ExplicitHeight = 67
       inherited btnIncluir: TcxButton
         Left = 149
@@ -98,7 +99,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         TabOrder = 7
       end
       object grpTroco: TGroupBox
-        Left = 1212
+        Left = 1208
         Top = 2
         Width = 211
         Height = 60
@@ -111,7 +112,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 9
-        ExplicitLeft = 1216
+        ExplicitLeft = 1204
         object dblblORC_VALOR_TROCO: TcxDBLabel
           Left = 2
           Top = 15
@@ -305,6 +306,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     inherited pnlFiltro: TPanel
       Width = 1424
       Height = 58
+      ExplicitTop = 6
       ExplicitWidth = 1424
       ExplicitHeight = 58
       DesignSize = (
@@ -315,43 +317,42 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ExplicitLeft = 29
       end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 453
-        Width = 453
+        ExplicitWidth = 445
+        Width = 449
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 974
-        ExplicitLeft = 994
+        Left = 970
+        ExplicitLeft = 966
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Top = 62
         ExplicitTop = 62
-        ExplicitWidth = 602
-        Width = 602
+        ExplicitWidth = 594
+        Width = 598
       end
       inherited btnConfigura: TcxButton
-        Left = 1381
-        Height = 52
-        LookAndFeel.SkinName = ''
-        OnClick = btnConfiguraClick
-        ExplicitLeft = 1389
-        ExplicitHeight = 52
-      end
-      inherited btnFiltrar: TcxButton
         Left = 1341
         Height = 52
         LookAndFeel.SkinName = ''
-        TabOrder = 8
+        OnClick = btnConfiguraClick
+        ExplicitLeft = 3
+        ExplicitHeight = 52
+      end
+      inherited btnFiltrar: TcxButton
+        Left = 1381
+        Height = 52
+        LookAndFeel.SkinName = ''
+        TabOrder = 7
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1349
+        ExplicitLeft = 1337
         ExplicitHeight = 52
       end
       object grpNumPreVenda: TGroupBox
-        AlignWithMargins = True
-        Left = 792
-        Top = 6
+        Left = 974
+        Top = 3
         Width = 134
-        Height = 46
+        Height = 52
         Align = alRight
         Caption = '| N'#186' Pr'#233'-Venda |'
         Font.Charset = DEFAULT_CHARSET
@@ -362,10 +363,12 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ParentFont = False
         TabOrder = 5
         Visible = False
-        ExplicitLeft = 800
+        ExplicitLeft = 788
+        ExplicitTop = 6
+        ExplicitHeight = 46
         object edtNumeroVenda: TJvCalcEdit
           Left = 10
-          Top = 17
+          Top = 22
           Width = 114
           Height = 21
           TabOrder = 0
@@ -373,14 +376,14 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           OnKeyDown = edtNumeroVendaKeyDown
         end
       end
-      object grpTipoEmissao: TGroupBox
+      object grpStatusSefaz: TGroupBox
         AlignWithMargins = True
-        Left = 932
+        Left = 1270
         Top = 6
-        Width = 156
+        Width = 68
         Height = 46
         Align = alRight
-        Caption = '| Forma de Emiss'#227'o |'
+        Caption = '| SEFAZ |'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -11
@@ -389,129 +392,12 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ParentFont = False
         TabOrder = 6
         Visible = False
-        ExplicitLeft = 940
-        object btnAlterarEmissao: TSpeedButton
-          Left = 120
-          Top = 16
-          Width = 26
-          Height = 23
-          Hint = 'Incluir Cliente'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWindowText
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = [fsBold]
-          Glyph.Data = {
-            36050000424D3605000000000000360400002800000010000000100000000100
-            0800000000000001000000000000000000000001000000000000FF00FF00004B
-            0000098611000A8615000D931A000C9518000C9C19000F991C000E9D1D001392
-            240011A0210011A422001CA134001CB1350024BC430029B548002EC6520035CA
-            5E0039D465000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000001
-            0100000000000000000000000000010808010000000000000000000000010D0B
-            080B0100000000000000000001100E0901040801000000000000000111120C01
-            000103080100000000000000010F010000000001040100000000000000010000
-            0000000001030100000000000000000000000000000001010000000000000000
-            0000000000000001010000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000000000000000
-            0000000000000000000000000000000000000000000000000000}
-          ParentFont = False
-          OnClick = btnAlterarEmissaoClick
-        end
-        object dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE: TJvDBComboBox
-          Left = 10
-          Top = 17
-          Width = 110
-          Height = 21
-          Style = csOwnerDrawVariable
-          DataField = 'EMPN_GERAL_FORMA_EMISSAO_NFCE'
-          DataSource = DMEmpresa.dsTB_EMP_CONF_NFE
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWindowText
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = []
-          ItemHeight = 15
-          Items.Strings = (
-            'NORMAL'
-            'OFF-LINE')
-          ParentFont = False
-          TabOrder = 0
-          Values.Strings = (
-            '1'
-            '9')
-          ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-          ListSettings.OutfilteredValueFont.Color = clRed
-          ListSettings.OutfilteredValueFont.Height = -11
-          ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-          ListSettings.OutfilteredValueFont.Style = []
-        end
-      end
-      object grpStatusSefaz: TGroupBox
-        AlignWithMargins = True
-        Left = 1094
-        Top = 6
-        Width = 244
-        Height = 46
-        Align = alRight
-        Caption = 'Status de Servi'#231'o SEFAZ - MG'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = [fsBold]
-        ParentFont = False
-        TabOrder = 7
-        Visible = False
-        ExplicitLeft = 1102
-        object lblStatus: TLabel
-          Left = 36
-          Top = 22
-          Width = 251
-          Height = 13
-          AutoSize = False
-          Caption = 'STATUS N'#195'O VERIFICADO'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWindowText
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = [fsBold]
-          ParentFont = False
-        end
         object imgVerde: TImage
-          Left = 12
-          Top = 20
-          Width = 18
-          Height = 18
+          Left = 2
+          Top = 15
+          Width = 31
+          Height = 29
+          Align = alLeft
           Center = True
           Picture.Data = {
             0B546478504E47496D61676589504E470D0A1A0A0000000D4948445200000012
@@ -554,10 +440,12 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           Proportional = True
         end
         object imgVermelho: TImage
-          Left = 12
-          Top = 20
-          Width = 18
-          Height = 18
+          Left = 33
+          Top = 15
+          Width = 23
+          Height = 29
+          Align = alLeft
+          Center = True
           Picture.Data = {
             0B546478504E47496D61676589504E470D0A1A0A0000000D4948445200000012
             00000012080600000056CE8E570000000467414D410000B18F0BFC6105000000
@@ -596,20 +484,80 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           Proportional = True
         end
         object btnStatus: TBitBtn
-          Left = 183
-          Top = 12
-          Width = 57
+          Left = 56
+          Top = 15
+          Width = 25
           Height = 29
-          Caption = 'Status'
+          Align = alLeft
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
+          Glyph.Data = {
+            36040000424D3604000000000000360000002800000010000000100000000100
+            2000000000000004000000000000000000000000000000000000000000000000
+            000000000002000000070000000700000004000000070000000D0000000F0000
+            000F0000000C0000000800000002000000010000000000000000000000000000
+            000100000009072C1B95143829950000000E112F227D184732D21E5B40FF1E5C
+            41FF184A34D3102F22910204031C000000050000000100000000000000000000
+            0004020C0837146744FB2A7B5CFB06100C390C21185D37886AFF39CF9DFF24CA
+            92FF23B481FF23966DFF22674CE70A1C14570000000800000001000000010000
+            000C0C3E28BF1EB07DFF27B786FF1E523DBF000000161F533FBF5FC6A6FF6FE5
+            C2FF59E0B7FF3BDAA8FF28B586FF2E8867FF0D251C650000000600000005051B
+            125C1D805AFF28D59EFF28D59EFF2F9671FF0E241B5D07120D362F7D60FA3A8B
+            6EFF53AB8EFF65CEADFF42DDADFF2BBA8BFF308062F6040A08220001010F1454
+            38E026C592FF2AD7A0FF29D8A1FF2ACC98FF2B7357E101030216020504150409
+            072014362A7545987CF95ECFAEFF2DDAA5FF3CAC88FF194434900B2A1C77479D
+            7FFF88EDD0FF34DBA8FF2BDAA5FF83ECCFFF60B89CFF19413284000000060000
+            000100000007194133815CB699FF30DDA9FF38C79BFF2A7258D4317E61EF3488
+            6AFF358A6BFF38D7A7FF30DCA8FF419A7BFF378F70FF36896CF40205040F0000
+            000000000002040A081E3F9475FF61E8C2FF50DFB6FF358C6DF2000000070000
+            000F1D6749F24DDAB1FF43E2B3FF3F9675FF0205041900000007000000020000
+            000000000001040B0820398E6DFF8DF1D8FF98EDD8FF3B997AFA000000000000
+            00061E6047D46ECEB2FF8BF1D7FF59B092FF1237287600000005000000010000
+            0001000000061138268157A98BFF9AF4DEFF98E1CFFF34856AD3000000000000
+            00031642328C6FB8A0FFAAF6E5FF84DFC7FF3D8E6EF90E322275030C0823030C
+            08230E3523833A8767FB82D3BCFFB4F9EAFF81CFBAFF2359478A000000000000
+            0001030A0719419477F59ADAC9FFB5F8EAFF85D4BDFF54A386FF2D7B59FF2D7B
+            59FF56A386FF94E5D0FFBCFAEDFFA5E5D5FF55B295F5050D0A18000000000000
+            000000000002123026575CB096FFA6E5D5FFC7FCF2FFBEFBEEFFB8F9EBFFBAF9
+            ECFFC1FBEFFFCBFDF3FFAAE7D9FF69C6AAFF173A2F5600000002000000000000
+            000000000000000000020F29204450A78CE487D4BFFFB1EADCFFCEF9F1FFCEF9
+            F1FFB2EADDFF8AD7C2FF53AB90E3122E26440000000200000000000000000000
+            000000000000000000000000000103090710255B4A82399075C849B795FC49B8
+            96FC3A9076C8255D4C810409070F000000010000000000000000000000000000
+            0000000000000000000000000000000000000000000100000002000000020000
+            0002000000020000000100000000000000000000000000000000}
           ParentFont = False
           TabOrder = 0
           OnClick = btnStatusClick
+          ExplicitLeft = 208
+          ExplicitTop = 17
         end
+      end
+      object dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE: TDBRadioGroup
+        Left = 1108
+        Top = 3
+        Width = 159
+        Height = 52
+        Align = alRight
+        Caption = '| Forma de Emiss'#227'o |'
+        Columns = 2
+        DataField = 'EMPN_GERAL_FORMA_EMISSAO_NFCE'
+        DataSource = DMEmpresa.dsTB_EMP_CONF_NFE
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        Items.Strings = (
+          'NORMAL'
+          'OFF-LINE')
+        ParentFont = False
+        TabOrder = 8
+        ExplicitLeft = 1002
+        ExplicitTop = 4
       end
     end
     inherited cxgrdCadastro: TcxGrid
@@ -617,8 +565,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       Width = 1424
       Height = 442
       ExplicitTop = 63
-      ExplicitWidth = 1432
-      ExplicitHeight = 444
+      ExplicitWidth = 1420
+      ExplicitHeight = 441
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMOrcamento.dsLISTA_ORCAMENTO
@@ -1009,11 +957,11 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     inherited pnlButoon: TPanel
       Top = 505
       Width = 1424
-      ExplicitTop = 507
-      ExplicitWidth = 1432
+      ExplicitTop = 504
+      ExplicitWidth = 1420
       inherited acttb1: TActionToolBar
-        Width = 1434
-        ExplicitWidth = 1430
+        Width = 1422
+        ExplicitWidth = 1418
       end
     end
     object pnlPendencia: TPanel
@@ -1061,13 +1009,11 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Width = 450
       end>
     Visible = False
-    ExplicitTop = 647
-    ExplicitWidth = 1442
   end
   inherited pnlTitulo: TPanel
     Width = 1434
     Caption = 'Movimenta'#231#227'o de Pr'#233'-Venda'
-    ExplicitWidth = 1442
+    ExplicitWidth = 1430
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 56

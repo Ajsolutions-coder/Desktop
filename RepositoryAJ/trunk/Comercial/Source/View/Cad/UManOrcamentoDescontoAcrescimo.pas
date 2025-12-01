@@ -20,12 +20,21 @@ uses
   Vcl.StdCtrls, Vcl.Mask, JvExMask, JvToolEdit, JvBaseEdits, cxGroupBox,
   cxRadioGroup, cxStyles, cxClasses, Vcl.AppEvnts, ACBrBase, ACBrEnterTab,
   Vcl.ComCtrls, Vcl.Buttons, Vcl.ExtCtrls, dxSkinMetropolis,
-  dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray;
+  dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons,
+  JvExExtCtrls, JvShape;
 
 type
   TfrmManOrcamentoDescontoAcrescimo = class(TFrmManPadrao)
+    jvshp1: TJvShape;
     lblDescricao: TLabel;
+    pnlTipo: TPanel;
+    jvshp2: TJvShape;
     rgTipo: TcxRadioGroup;
+    jvshp3: TJvShape;
     edtValor: TJvCalcEdit;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -51,7 +60,7 @@ implementation
 
 {$R *.dfm}
 
-uses UClassGlobal, UFrmProdutoNaoCadastrado, UClassOrcamento, UDMOrcamento;
+uses UClassGlobal, UFrmProdutoNaoCadastrado, UClassOrcamento, UDMOrcamento, UDMBase;
 
 procedure TfrmManOrcamentoDescontoAcrescimo.btnCancelarClick(Sender: TObject);
 begin
@@ -360,8 +369,8 @@ end;
 procedure TfrmManOrcamentoDescontoAcrescimo.FormShow(Sender: TObject);
 begin
   inherited;
-  Self.Height := 380;
-  Self.Width  := 300;
+//  Self.Height := 380;
+//  Self.Width  := 300;
   tsDadosPrincipais.TabVisible := False;
   tsDadosPrincipais.Visible := True;
   //Tipo da operação

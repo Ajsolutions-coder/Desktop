@@ -28,7 +28,10 @@ uses
   dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, cxImage,
+  cxLabel, dxLayoutContainer, cxGridViewLayoutContainer, cxGridLayoutView,
+  cxGridDBLayoutView, cxGridCustomLayoutView, cxDBLabel, JvExExtCtrls, JvShape,
+  JvExControls, JvAnimatedImage, JvGIFCtrl;
 
 type
   TFrmFinalizarOrcamento = class(TForm)
@@ -36,99 +39,92 @@ type
     cxStyleRepository1: TcxStyleRepository;
     cxStyle1: TcxStyle;
     cxStyle2: TcxStyle;
-    pnlPgtoDigitacao: TPanel;
-    pnlResumo: TPanel;
-    lbl2: TLabel;
-    lbl3: TLabel;
-    lbl4: TLabel;
-    edtValorFPG: TJvCalcEdit;
-    pnlFormaPagto: TPanel;
-    lbl1: TLabel;
-    pnlBotoes: TPanel;
-    pnlMenuAjuda: TPanel;
-    pnlPgtoMostra: TPanel;
-    Panel2: TPanel;
-    lbl5: TLabel;
-    lbl6: TLabel;
-    lbl7: TLabel;
-    dbedtFC_TOTAL_PAGO: TcxDBCurrencyEdit;
-    dbedtFC_VALOR_FALTA: TcxDBCurrencyEdit;
-    dbedtFC_VALOR_TROCO: TcxDBCurrencyEdit;
     cxStyle3: TcxStyle;
     cxStyle4: TcxStyle;
     cxStyle5: TcxStyle;
     cxStyle6: TcxStyle;
-    dbedtORC_VALOR_TOTAL: TcxDBCurrencyEdit;
-    dbedtORC_NR_ITENS: TcxDBCurrencyEdit;
-    pgcParcelas: TPageControl;
-    tsParcelas: TTabSheet;
-    Panel1: TPanel;
-    cxgrdParcelas: TcxGrid;
-    cxgrdParcelasDBTableView1: TcxGridDBTableView;
-    cxgrdParcelasDBTableView1ORCP_PARCELA: TcxGridDBColumn;
-    cxgrdParcelasDBTableView1ORCP_VALOR: TcxGridDBColumn;
-    cxgrdParcelasLevel1: TcxGridLevel;
-    tsCheques: TTabSheet;
-    tsRecebimentos: TTabSheet;
-    Panel3: TPanel;
-    cxgrdCheques: TcxGrid;
-    cxGridDBTableView1: TcxGridDBTableView;
-    cxGridDBTableView1CHR_STATUS: TcxGridDBColumn;
-    cxGridDBTableView1CHR_ID: TcxGridDBColumn;
-    cxGridDBTableView1CHR_NUMERO_CHEQUE: TcxGridDBColumn;
-    cxGridDBTableView1CHR_DT_VENCIMENTO: TcxGridDBColumn;
-    cxGridDBTableView1CHR_VALOR_CHEQUE: TcxGridDBColumn;
-    cxGridDBTableView1EMT_RSOCIAL_NOME: TcxGridDBColumn;
-    cxGridLevel1: TcxGridLevel;
-    Panel4: TPanel;
-    cxgrdRecebimentos: TcxGrid;
-    cxgrdbtblvwRecebimentosDBTableView1: TcxGridDBTableView;
-    cxgrdbclmnRecebimentosDBTableView1REC_STATUS: TcxGridDBColumn;
-    cxgrdbclmnRecebimentosDBTableView1REC_ID: TcxGridDBColumn;
-    cxgrdbclmnRecebimentosDBTableView1REC_DOCUMENTO: TcxGridDBColumn;
-    cxgrdbclmnRecebimentosDBTableView1REC_DT_VENCIMENTO: TcxGridDBColumn;
-    cxgrdbclmnRecebimentosDBTableView1REC_VALOR: TcxGridDBColumn;
-    cxgrdlvlRecebimentosLevel1: TcxGridLevel;
-    cxgrdbtblvwRecebimentosDBTableView1VALOR_ABERTO: TcxGridDBColumn;
-    lbl8: TLabel;
-    lbl9: TLabel;
-    lbl10: TLabel;
-    lbl11: TLabel;
-    lbl12: TLabel;
-    lbl14: TLabel;
-    lbl15: TLabel;
-    edtPercDiferenca: TcxCurrencyEdit;
-    edtDescAcresc: TcxCurrencyEdit;
-    Label1: TLabel;
-    lblLimparPgto: TLabel;
-    cxgrdFormaPgto: TcxGrid;
-    cxgrdbtblvw1: TcxGridDBTableView;
+    pnlPgtoMostra: TPanel;
+    pnlFormaPagto: TPanel;
+    lbl1: TLabel;
+    cxgrdFormasPgto: TcxGrid;
+    cxgrdblytvwFormasPgto: TcxGridDBLayoutView;
+    cxgrdblytvwtmGrupoFPG_IMAGEM: TcxGridDBLayoutViewItem;
+    cxgrdblytvwtmGrupoFPG_DESCRICAO: TcxGridDBLayoutViewItem;
+    cxgrdblytvwtmGrupoFPG_ID: TcxGridDBLayoutViewItem;
+    dxlytgrp1: TdxLayoutGroup;
+    cxgrdlytmFormasPgtoLayoutItem2: TcxGridLayoutItem;
+    cxgrdlytmFormasPgtoLayoutItem5: TcxGridLayoutItem;
+    cxgrdlytmFormasPgtoLayoutItem1: TcxGridLayoutItem;
+    cxgrdlvl2: TcxGridLevel;
+    pnlResumo: TPanel;
+    pFooterItens: TPanel;
+    lbl4: TLabel;
+    lbl5: TLabel;
+    lbl6: TLabel;
+    lbl7: TLabel;
+    edtValorFPG: TJvCalcEdit;
+    dbedtFC_TOTAL_PAGO: TcxDBCurrencyEdit;
+    dbedtFC_VALOR_FALTA: TcxDBCurrencyEdit;
+    dbedtFC_VALOR_TROCO: TcxDBCurrencyEdit;
+    grpTopo: TGroupBox;
+    jvshp1: TJvShape;
+    lblFooterItensTitVolume: TLabel;
+    jvshp2: TJvShape;
+    jvshp3: TJvShape;
+    lblFooterItensTitAcrescimo: TLabel;
+    jvshp4: TJvShape;
+    lblFooterItensTitValorTotal: TLabel;
+    lblFooterItensTitDesconto: TLabel;
+    dblbl1: TcxDBLabel;
+    cxDBLabel1: TcxDBLabel;
+    cxDBLabel2: TcxDBLabel;
+    cxDBLabel3: TcxDBLabel;
+    JvShape1: TJvShape;
+    JvShape2: TJvShape;
+    JvShape3: TJvShape;
+    JvShape4: TJvShape;
+    cxstylrpstry: TcxStyleRepository;
+    cxstyl: TcxStyle;
+    pnlPagmento: TPanel;
+    cxstyl2: TcxStyle;
+    pnlAnimacao: TPanel;
+    jvgfnmtrAnimacao: TJvGIFAnimator;
+    pnlRecebidos: TPanel;
+    cxgrdPagamentos: TcxGrid;
+    cxgrdblytvwPgtoEfetuados: TcxGridDBLayoutView;
+    cxgrdblytvwtmPgtoEfetuadosFPG_IMAGEM: TcxGridDBLayoutViewItem;
+    cxgrdblytvwtmPgtoEfetuadosORCP_PARCELA: TcxGridDBLayoutViewItem;
+    cxgrdblytvwtmPgtoEfetuadosORCP_DESCRICAO: TcxGridDBLayoutViewItem;
+    cxgrdblytvwtmPgtoEfetuadosORCP_VALOR: TcxGridDBLayoutViewItem;
+    dxlytgrp2: TdxLayoutGroup;
+    cxgrdlytmPgtoEfetuadosLayoutItem3: TcxGridLayoutItem;
+    cxgrdlytmPgtoEfetuadosLayoutItem5: TcxGridLayoutItem;
+    cxgrdlytmPgtoEfetuadosLayoutItem9: TcxGridLayoutItem;
+    cxgrdlytmPgtoEfetuadosLayoutItem11: TcxGridLayoutItem;
+    dxlytcrtdgrpPgtoEfetuadosAutoCreatedGroup1: TdxLayoutAutoCreatedGroup;
     cxgrdlvl1: TcxGridLevel;
-    gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_EMPRESA: TcxGridDBColumn;
-    gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_ID: TcxGridDBColumn;
-    gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_DESCRICAO: TcxGridDBColumn;
-    gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_NR_PARCELAS: TcxGridDBColumn;
-    gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_ENTRADA: TcxGridDBColumn;
-    gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_STATUS: TcxGridDBColumn;
-    gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_APLICAR_DESPESA: TcxGridDBColumn;
-    gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_VALOR_DESPESA: TcxGridDBColumn;
-    gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_VALOR_PEDIDO_DESPESA: TcxGridDBColumn;
-    gridItensDBTableViewInventarioDBTableView1ParcelasDBTableView1Column1: TcxGridDBColumn;
-    lblVendedor: TLabel;
-    lblLimparPgto1: TLabel;
-    lblCredito: TLabel;
+    lblRecebimentos: TLabel;
     procedure FormKeyDown(AbrirQueryFormaPagto: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
     procedure edtValorFPGKeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
-    procedure cxgrdbtblvwFormasPagamentoDBTableView1KeyDown(Sender: TObject;
-      var Key: Word; Shift: TShiftState);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure pgcParcelasChange(Sender: TObject);
     procedure edtValorFPGExit(Sender: TObject);
     procedure cxgrdbtblvw1CellDblClick(Sender: TcxCustomGridTableView; ACellViewInfo: TcxGridTableDataCellViewInfo; AButton: TMouseButton; AShift: TShiftState; var AHandled: Boolean);
     procedure FormResize(Sender: TObject);
+    procedure cxgrdblytvwFormasPgtoEditKeyDown(Sender: TcxCustomGridTableView;
+      AItem: TcxCustomGridTableItem; AEdit: TcxCustomEdit; var Key: Word;
+      Shift: TShiftState);
+    procedure cxgrdblytvwFormasPgtoCellClick(Sender: TcxCustomGridTableView;
+      ACellViewInfo: TcxGridTableDataCellViewInfo; AButton: TMouseButton;
+      AShift: TShiftState; var AHandled: Boolean);
+    procedure cxgrdblytvwFormasPgtoCellDblClick(Sender: TcxCustomGridTableView;
+      ACellViewInfo: TcxGridTableDataCellViewInfo; AButton: TMouseButton;
+      AShift: TShiftState; var AHandled: Boolean);
+    procedure cxgrdblytvwFormasPgtoKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
   private
     { Private declarations }
     procedure EfetuarPagamento();
@@ -139,6 +135,9 @@ type
     procedure AbrirTelaChequeRecebido();
     procedure FinalizaOrcamento();
     procedure CarregarDadosVendedor();
+
+    procedure SelecionarFormaPgto(var Key: Word; Shift: TShiftState);
+
     var
       vPodeFechar: Boolean;
   public
@@ -213,14 +212,14 @@ begin
                                                    frmManOrcamentoDescontoAcrescimo.vValor);
       end;
     finally
-      edtDescAcresc.Value := (DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency - DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
+      //edtDescAcresc.Value := (DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency - DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
 
-      edtPercDiferenca.Value := 0;
+      //edtPercDiferenca.Value := 0;
 
-      edtPercDiferenca.Value :=  ((DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency -
-                                   DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency)
-                                   * 100 /
-                                   DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
+//      edtPercDiferenca.Value :=  ((DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency -
+//                                   DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency)
+//                                   * 100 /
+//                                   DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
 
       FreeAndNil(frmManOrcamentoDescontoAcrescimo);
 
@@ -290,11 +289,11 @@ procedure TFrmFinalizarOrcamento.CarregarDadosVendedor;
 var
   vVendedor: TVendedor;
 begin
-  lblVendedor.Caption := EmptyStr;
+  //lblVendedor.Caption := EmptyStr;
   if (DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger = 0) then
   begin
-    lblVendedor.Caption := 'SEM VENDEDOR';
-    lblVendedor.Refresh;
+//    lblVendedor.Caption := 'SEM VENDEDOR';
+//    lblVendedor.Refresh;
     Exit;
   end;
 
@@ -303,21 +302,54 @@ begin
   try
     if (vVendedor.VdrId = 0) then
     begin
-      lblVendedor.Caption := 'SEM VENDEDOR';
-      lblVendedor.Refresh;
+//      lblVendedor.Caption := 'SEM VENDEDOR';
+//      lblVendedor.Refresh;
       Exit;
     end;
 
     if (not(DMOrcamento.fdqryTB_ECFECF_TIPO_CALC_COMISSAO.AsString = 'S') and ((vAcaoForm = 'I') or (vAcaoForm = 'A'))) then
       DMOrcamento.fdqryTB_ORCAMENTOORC_PERC_COMISSAO.AsCurrency := vVendedor.VdrComissao;
 
-    lblVendedor.Caption := IntToStr(vVendedor.VdrId) +
-                           ' - ' +
-                           vVendedor.VdrApelido;
-    lblVendedor.Refresh;
+//    lblVendedor.Caption := IntToStr(vVendedor.VdrId) +
+//                           ' - ' +
+//                           vVendedor.VdrApelido;
+//    lblVendedor.Refresh;
   finally
     FreeAndNil(vVendedor);
   end;
+end;
+
+procedure TFrmFinalizarOrcamento.cxgrdblytvwFormasPgtoCellClick(
+  Sender: TcxCustomGridTableView; ACellViewInfo: TcxGridTableDataCellViewInfo;
+  AButton: TMouseButton; AShift: TShiftState; var AHandled: Boolean);
+var
+  K: Word;
+begin
+  K := VK_RETURN;
+  SelecionarFormaPgto(K, []);
+end;
+
+procedure TFrmFinalizarOrcamento.cxgrdblytvwFormasPgtoCellDblClick(
+  Sender: TcxCustomGridTableView; ACellViewInfo: TcxGridTableDataCellViewInfo;
+  AButton: TMouseButton; AShift: TShiftState; var AHandled: Boolean);
+var
+  K: Word;
+begin
+  K := VK_RETURN;
+  SelecionarFormaPgto(K, []);
+end;
+
+procedure TFrmFinalizarOrcamento.cxgrdblytvwFormasPgtoEditKeyDown(
+  Sender: TcxCustomGridTableView; AItem: TcxCustomGridTableItem;
+  AEdit: TcxCustomEdit; var Key: Word; Shift: TShiftState);
+begin
+  SelecionarFormaPgto(Key, Shift);
+end;
+
+procedure TFrmFinalizarOrcamento.cxgrdblytvwFormasPgtoKeyDown(Sender: TObject;
+  var Key: Word; Shift: TShiftState);
+begin
+  SelecionarFormaPgto(Key, Shift);
 end;
 
 procedure TFrmFinalizarOrcamento.cxgrdbtblvw1CellDblClick(Sender: TcxCustomGridTableView; ACellViewInfo: TcxGridTableDataCellViewInfo; AButton: TMouseButton; AShift: TShiftState;
@@ -326,122 +358,9 @@ var
   MeuKey: word;
 begin
   MeuKey := VK_RETURN;
-  cxgrdbtblvwFormasPagamentoDBTableView1KeyDown(cxgrdFormaPgto ,
-                                                MeuKey,
-                                                []);
-end;
-
-procedure TFrmFinalizarOrcamento.cxgrdbtblvwFormasPagamentoDBTableView1KeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
-begin
-  try
-    //Tecla [CTRL+S] - Suprimento
-    if ((Shift = [ssCtrl]) and (Key = VK_F5)) then
-    begin
-      Application.CreateForm(TfrmManClienteAvulso, frmManClienteAvulso);
-      try
-        if (frmManClienteAvulso.ShowModal = mrOk) then
-          Key := VK_RETURN;
-      finally
-        FreeAndNil(frmManClienteAvulso);
-      end;
-      Exit;
-    end;
-
-    // Tecla Enter = incluir parcela no ECF e Recebimento no Sitema
-    if (Key = VK_RETURN) then
-    begin
-      if not(edtValorFPG.Value > 0) then
-      begin
-        if (pnlResumo.Enabled) then
-          edtValorFPG.SetFocus;
-        Exit;
-      end;
-      //Habilitar e desabilitar digitacao
-      HabilitarDigitacao(False);
-
-      //Verifico se teve pagamento com cartão
-//      if (DMOrcamento.fdqryTB_ECFECF_NFCE_EMITIR_CARTAO.AsString = 'S') then
-//      begin
-        if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_EMITIR_FINALIZAR.AsString = 'S') then
-        begin
-          if TGlobal.GetInstance.VerificaFormularioAberto(TFrmMovOrcamento) then
-            TGlobal.GetInstance.vTirarNFCe := True;
-
-          if TGlobal.GetInstance.VerificaFormularioAberto(TfrmManMapaMesaTouch) then
-            TGlobal.GetInstance.vTirarNFCe := True;
-        end;
-//      end;
-
-      //Verifica se a forma de pagamento vai ter cliente
-      if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'PZ') then
-      begin
-        if not(TGlobal.GetInstance.Arredondar(edtValorFPG.Value, 2) = TGlobal.GetInstance.Arredondar(DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_FALTA.Value, 2)) then
-        begin
-          HabilitarDigitacao(True);
-          edtValorFPG.SetFocus;
-          raise Exception.Create('Valor à Prazo deve ser igual ao Valor Restante - VERIFIQUE');
-        end;
-        AbrirTelaFinalizarPrazo;
-      end
-      else
-      if ((DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'CH') and (DMOrcamento.fdqryTB_ECFECF_LANCAR_CHEQUE.AsString = 'S')) then
-      begin
-        AbrirTelaChequeRecebido;
-        UClassOrcamento.AbrirQueryListaCheques(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger);
-      end
-      else
-      if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'CC') then
-      begin
-        if not(TGlobal.GetInstance.Arredondar(edtValorFPG.Value, 2) <= TGlobal.GetInstance.Arredondar(DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_FALTA.Value, 2)) then
-        begin
-          HabilitarDigitacao(True);
-          edtValorFPG.SetFocus;
-          raise Exception.Create('Valor do Cartão deve ser menor/igual ao Valor Restante - VERIFIQUE');
-        end;
-
-        if (DMOrcamento.fdqryTB_ECFECF_CONTROLAR_CARTAO_CREDITO.AsString <> 'S') then
-          EfetuarPagamento()
-        else
-          AbrirTelaFinalizarPrazo
-      end
-      else
-      if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'CD') then
-      begin
-        if not(TGlobal.GetInstance.Arredondar(edtValorFPG.Value, 2) <= TGlobal.GetInstance.Arredondar(DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_FALTA.Value, 2)) then
-        begin
-          HabilitarDigitacao(True);
-          edtValorFPG.SetFocus;
-          raise Exception.Create('Valor do Cartão deve ser menor/igual ao Valor Restante - VERIFIQUE');
-        end;
-
-        EfetuarPagamento();
-      end
-      else
-      if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'IN') then
-        keybd_event(VK_F12, 0, 0, 0)
-      else
-      begin
-        if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_PERMITIR_TROCO.AsString = 'N') then
-        begin
-          if (TGlobal.GetInstance.Arredondar(dbedtFC_VALOR_TROCO.Value, 2) > 0) then
-          begin
-            HabilitarDigitacao(True);
-            edtValorFPG.SetFocus;
-            raise Exception.Create('Forma de pagamento não permite TROCO.');
-          end;
-        end;
-
-        EfetuarPagamento();
-      end;
-
-      DMOrcamento.fdqryTB_ORCAMENTOORC_DT_FATURAMENTO.AsDateTime := getDate;
-    end;
-  except
-    on E : Exception do
-    begin
-       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-    end;
-  end;
+//  cxgrdbtblvwFormasPagamentoDBTableView1KeyDown(cxgrdFormaPgto ,
+//                                                MeuKey,
+//                                                []);
 end;
 
 procedure TFrmFinalizarOrcamento.edtValorFPGExit(Sender: TObject);
@@ -479,7 +398,7 @@ begin
   // Tecla Enter = se não informou valor joga valor total
   if (Key = VK_RETURN) then
   begin
-    cxgrdFormaPgto.SetFocus;
+    cxgrdFormasPgto.SetFocus;
   end;
 end;
 
@@ -601,10 +520,10 @@ begin
   end
   else
   // F1 - Mostra painel com ajusa para atalho
-  if (Key = VK_F1) then
-    pnlMenuAjuda.Visible := not pnlMenuAjuda.Visible
-  // ESC - Voltar pra tela de Cupom
-  else
+//  if (Key = VK_F1) then
+//    pnlMenuAjuda.Visible := not pnlMenuAjuda.Visible
+//  // ESC - Voltar pra tela de Cupom
+//  else
   if (Key = VK_F7) and (DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString <> 'F') then
   begin
     if (UClassOrcamento.VerificarPermissao('Desconto Venda')) then
@@ -770,7 +689,6 @@ end;
 procedure TFrmFinalizarOrcamento.FormShow(Sender: TObject);
 begin
   vPodeFechar := False;
-  pgcParcelas.ActivePage := tsParcelas;
 
 //  Self.Height := 753;
 //  Self.Width := 1030;
@@ -800,35 +718,37 @@ begin
 
   UClassOrcamento.AbrirQueryListaParcelas(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger);
 
-  if (DMOrcamento.fdqryTB_ECFECF_DELIVERY.AsString <> 'S') then
-    pnlMenuAjuda.Visible := (DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString <> 'F');
+//  if (DMOrcamento.fdqryTB_ECFECF_DELIVERY.AsString <> 'S') then
+//    pnlMenuAjuda.Visible := (DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString <> 'F');
 
   HabilitarDigitacao(DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString <> 'F');
 
-  edtDescAcresc.Value := (DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency - DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
-  edtPercDiferenca.Value := 0;
-
-  edtPercDiferenca.Value :=  ((DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency - DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency)
-                              * 100 / DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
+//  edtDescAcresc.Value := (DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency - DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
+//  edtPercDiferenca.Value := 0;
+//
+//  edtPercDiferenca.Value :=  ((DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency - DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency)
+//                              * 100 / DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
 
   edtValorFPG.Value := DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_FALTA.AsCurrency;
 
-  if (DMOrcamento.fdqryTB_ECFECF_DELIVERY.AsString <> 'S') then
-    lblLimparPgto.Visible := False;
+//  if (DMOrcamento.fdqryTB_ECFECF_DELIVERY.AsString <> 'S') then
+//    lblLimparPgto.Visible := False;
 
   CarregarDadosVendedor;
 
 //  if (DMOrcamento.fdqryTB_ECFECF_HABILITAR_CAIXA_RECEBER.AsString = 'S') then
 //     FrmManOrcamento.Visible := False;
+
+  Self.WindowState := wsMaximized;
 end;
 
 procedure TFrmFinalizarOrcamento.HabilitarDigitacao(pValor: Boolean);
 begin
   //Desabilito os componentes para não ocorrer o problema de o usuário apertar alguma tecla durante o fechamento
   //e assim travar o sistema
-  cxgrdFormaPgto.Enabled   := pValor;
-  pnlPgtoDigitacao.Enabled := pValor;
-  pnlBotoes.Enabled        := pValor;
+  cxgrdFormasPgto.Enabled   := pValor;
+  pnlAnimacao.Visible := not(DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.RecordCount > 0);
+  pnlRecebidos.Visible := (DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.RecordCount > 0);
 end;
 
 procedure TFrmFinalizarOrcamento.MontaComprovanteCliente;
@@ -897,21 +817,135 @@ end;
 
 procedure TFrmFinalizarOrcamento.pgcParcelasChange(Sender: TObject);
 begin
-  if (pgcParcelas.ActivePage = tsRecebimentos) then
-  begin
-    if not(DMOrcamento.fdqryLISTA_RECEBIMENTO.Active) then
-      UClassOrcamento.AbrirQueryListaRecebimentos(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger)
-    else
-      DMOrcamento.fdqryLISTA_RECEBIMENTO.Refresh;
-  end
-  else
-  if (pgcParcelas.ActivePage = tsCheques) then
-  begin
-    if not(DMOrcamento.fdqryLISTA_CHEQUE_RECEBIDO.Active) then
-      UClassOrcamento.AbrirQueryListaCheques(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger)
-    else
-      DMOrcamento.fdqryLISTA_CHEQUE_RECEBIDO.Refresh;
+//  if (pgcParcelas.ActivePage = tsRecebimentos) then
+//  begin
+//    if not(DMOrcamento.fdqryLISTA_RECEBIMENTO.Active) then
+//      UClassOrcamento.AbrirQueryListaRecebimentos(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger)
+//    else
+//      DMOrcamento.fdqryLISTA_RECEBIMENTO.Refresh;
+//  end
+//  else
+//  if (pgcParcelas.ActivePage = tsCheques) then
+//  begin
+//    if not(DMOrcamento.fdqryLISTA_CHEQUE_RECEBIDO.Active) then
+//      UClassOrcamento.AbrirQueryListaCheques(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger)
+//    else
+//      DMOrcamento.fdqryLISTA_CHEQUE_RECEBIDO.Refresh;
+//  end;
+end;
+
+procedure TFrmFinalizarOrcamento.SelecionarFormaPgto;
+begin
+  try
+    //Tecla [CTRL+S] - Suprimento
+    if ((Shift = [ssCtrl]) and (Key = VK_F5)) then
+    begin
+      Application.CreateForm(TfrmManClienteAvulso, frmManClienteAvulso);
+      try
+        if (frmManClienteAvulso.ShowModal = mrOk) then
+          Key := VK_RETURN;
+      finally
+        FreeAndNil(frmManClienteAvulso);
+      end;
+      Exit;
+    end;
+
+    // Tecla Enter = incluir parcela no ECF e Recebimento no Sitema
+    if (Key = VK_RETURN) then
+    begin
+      if not(edtValorFPG.Value > 0) then
+      begin
+        if (pnlResumo.Enabled) then
+          edtValorFPG.SetFocus;
+        Exit;
+      end;
+      //Habilitar e desabilitar digitacao
+      HabilitarDigitacao(False);
+
+      //Verifico se teve pagamento com cartão
+//      if (DMOrcamento.fdqryTB_ECFECF_NFCE_EMITIR_CARTAO.AsString = 'S') then
+//      begin
+        if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_EMITIR_FINALIZAR.AsString = 'S') then
+        begin
+          if TGlobal.GetInstance.VerificaFormularioAberto(TFrmMovOrcamento) then
+            TGlobal.GetInstance.vTirarNFCe := True;
+
+          if TGlobal.GetInstance.VerificaFormularioAberto(TfrmManMapaMesaTouch) then
+            TGlobal.GetInstance.vTirarNFCe := True;
+        end;
+//      end;
+
+      //Verifica se a forma de pagamento vai ter cliente
+      if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'PZ') then
+      begin
+        if not(TGlobal.GetInstance.Arredondar(edtValorFPG.Value, 2) = TGlobal.GetInstance.Arredondar(DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_FALTA.Value, 2)) then
+        begin
+          HabilitarDigitacao(True);
+          edtValorFPG.SetFocus;
+          raise Exception.Create('Valor à Prazo deve ser igual ao Valor Restante - VERIFIQUE');
+        end;
+        AbrirTelaFinalizarPrazo;
+      end
+      else
+      if ((DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'CH') and (DMOrcamento.fdqryTB_ECFECF_LANCAR_CHEQUE.AsString = 'S')) then
+      begin
+        AbrirTelaChequeRecebido;
+        UClassOrcamento.AbrirQueryListaCheques(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger);
+      end
+      else
+      if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'CC') then
+      begin
+        if not(TGlobal.GetInstance.Arredondar(edtValorFPG.Value, 2) <= TGlobal.GetInstance.Arredondar(DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_FALTA.Value, 2)) then
+        begin
+          HabilitarDigitacao(True);
+          edtValorFPG.SetFocus;
+          raise Exception.Create('Valor do Cartão deve ser menor/igual ao Valor Restante - VERIFIQUE');
+        end;
+
+        if (DMOrcamento.fdqryTB_ECFECF_CONTROLAR_CARTAO_CREDITO.AsString <> 'S') then
+          EfetuarPagamento()
+        else
+          AbrirTelaFinalizarPrazo
+      end
+      else
+      if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'CD') then
+      begin
+        if not(TGlobal.GetInstance.Arredondar(edtValorFPG.Value, 2) <= TGlobal.GetInstance.Arredondar(DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_FALTA.Value, 2)) then
+        begin
+          HabilitarDigitacao(True);
+          edtValorFPG.SetFocus;
+          raise Exception.Create('Valor do Cartão deve ser menor/igual ao Valor Restante - VERIFIQUE');
+        end;
+
+        EfetuarPagamento();
+      end
+      else
+      if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = 'IN') then
+        keybd_event(VK_F12, 0, 0, 0)
+      else
+      begin
+        if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_PERMITIR_TROCO.AsString = 'N') then
+        begin
+          if (TGlobal.GetInstance.Arredondar(dbedtFC_VALOR_TROCO.Value, 2) > 0) then
+          begin
+            HabilitarDigitacao(True);
+            edtValorFPG.SetFocus;
+            raise Exception.Create('Forma de pagamento não permite TROCO.');
+          end;
+        end;
+
+        EfetuarPagamento();
+      end;
+
+      DMOrcamento.fdqryTB_ORCAMENTOORC_DT_FATURAMENTO.AsDateTime := getDate;
+    end;
+  except
+    on E : Exception do
+    begin
+       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
   end;
+
 end;
 
 end.

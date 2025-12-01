@@ -1,5 +1,4 @@
 object DMFormaPagto: TDMFormaPagto
-  OldCreateOrder = False
   Height = 434
   Width = 814
   object fdtrnsFormaPagto: TFDTransaction
@@ -133,37 +132,7 @@ object DMFormaPagto: TDMFormaPagto
     Connection = DMBase.fdconBase
     Transaction = fdtrnsFormaPagto
     SQL.Strings = (
-      'select '
-      '    tb_forma_pagto.fpg_empresa,'
-      '    tb_forma_pagto.fpg_id,'
-      '    tb_forma_pagto.fpg_nota_fiscal,'
-      '    tb_forma_pagto.fpg_descricao,'
-      '    tb_forma_pagto.fpg_descricao_resumida,'
-      '    tb_forma_pagto.fpg_nr_parcelas,'
-      '    tb_forma_pagto.fpg_status,'
-      '    tb_forma_pagto.fpg_entrada,'
-      '    tb_forma_pagto.fpg_especie_moeda,'
-      '    tb_forma_pagto.fpg_taxa_cartao,'
-      '    tb_forma_pagto.fpg_acres_desc,'
-      '    tb_forma_pagto.fpg_valor_acres_desc,'
-      '    tb_forma_pagto.fpg_aplicar_acres_desc,'
-      '    tb_forma_pagto.fpg_ajustar,'
-      '    tb_forma_pagto.fpg_ajuste,'
-      '    tb_forma_pagto.fpg_valor_minimo,'
-      '    tb_forma_pagto.fpg_exportar,'
-      '    tb_forma_pagto.fpg_aplicar_despesa,'
-      '    tb_forma_pagto.fpg_valor_despesa,'
-      '    tb_forma_pagto.fpg_valor_pedido_despesa,'
-      '    tb_forma_pagto.fpg_forma_pagto_nfe,'
-      '    tb_forma_pagto.fpg_usar_nfce,'
-      '    tb_forma_pagto.fpg_permitir_troco,'
-      '    tb_forma_pagto.fpg_ordem,'
-      '    tb_forma_pagto.fpg_imprime_no_pedido,'
-      '    tb_forma_pagto.fpg_plano_contas,'
-      '    tb_forma_pagto.fpg_emitir_finalizar,'
-      '    tb_forma_pagto.fpg_banco,'
-      '    tb_forma_pagto.fpg_banco_agencia,'
-      '    tb_forma_pagto.fpg_numero_conta'
+      'select *'
       'from tb_forma_pagto'
       'where '
       '   ('
@@ -371,6 +340,30 @@ object DMFormaPagto: TDMFormaPagto
       FieldName = 'FPG_NUMERO_CONTA'
       Origin = 'FPG_NUMERO_CONTA'
       Size = 15
+    end
+    object fdqryTB_FORMA_PAGTOFPG_USAR_NFE: TStringField
+      FieldName = 'FPG_USAR_NFE'
+      Origin = 'FPG_USAR_NFE'
+      Size = 1
+    end
+    object fdqryTB_FORMA_PAGTOFPG_USAR_AUTO: TStringField
+      FieldName = 'FPG_USAR_AUTO'
+      Origin = 'FPG_USAR_AUTO'
+      Size = 1
+    end
+    object fdqryTB_FORMA_PAGTOFPG_USAR_IMPORTADOS: TStringField
+      FieldName = 'FPG_USAR_IMPORTADOS'
+      Origin = 'FPG_USAR_IMPORTADOS'
+      Size = 1
+    end
+    object fdqryTB_FORMA_PAGTOFPG_FOTO: TStringField
+      FieldName = 'FPG_FOTO'
+      Origin = 'FPG_FOTO'
+      Size = 255
+    end
+    object fdqryTB_FORMA_PAGTOFPG_IMAGEM: TBlobField
+      FieldName = 'FPG_IMAGEM'
+      Origin = 'FPG_IMAGEM'
     end
   end
   object fdqryLISTA_FORMA_PAGTO_PARCELAS: TFDQuery

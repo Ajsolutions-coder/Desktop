@@ -6,55 +6,51 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
   WindowState = wsMaximized
   OnClose = FormClose
   OnCreate = FormCreate
-  ExplicitWidth = 1241
-  ExplicitHeight = 809
+  ExplicitWidth = 1237
+  ExplicitHeight = 808
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 715
     Width = 1225
     Height = 55
     TabOrder = 0
-    ExplicitTop = 716
-    ExplicitWidth = 1229
+    ExplicitTop = 714
+    ExplicitWidth = 1221
     ExplicitHeight = 55
     inherited btnCancelar: TcxButton
-      Left = 739
+      Left = 534
       Height = 51
       Caption = 'Sair [Insert]'
       Enabled = False
       LookAndFeel.SkinName = ''
       Visible = False
-      ExplicitLeft = 739
+      ExplicitLeft = 530
       ExplicitHeight = 51
     end
     inherited btnConfirmar: TcxButton
-      Left = 65
-      Top = 75
+      Left = 210
       Height = 51
       Caption = 'Finalizar [F12]'
       LookAndFeel.SkinName = ''
       OptionsImage.Spacing = 2
       Visible = False
-      ExplicitLeft = 65
-      ExplicitTop = 75
+      ExplicitLeft = 206
       ExplicitHeight = 51
     end
     inherited btnFechar: TcxButton
-      Left = 270
-      Top = 72
+      Left = 311
       Height = 51
       Enabled = False
       LookAndFeel.SkinName = ''
       Visible = False
-      ExplicitLeft = 270
-      ExplicitTop = 72
+      ExplicitLeft = 307
       ExplicitHeight = 51
     end
     inherited btn1: TBitBtn
       TabOrder = 8
     end
     object btnVender: TBitBtn
-      Left = 983
+      Left = 979
       Top = 2
       Width = 122
       Height = 51
@@ -105,9 +101,10 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
       Spacing = 2
       TabOrder = 3
       OnClick = btnVenderClick
+      ExplicitLeft = 975
     end
     object btnFinalizar: TBitBtn
-      Left = 1105
+      Left = 1101
       Top = 2
       Width = 122
       Height = 51
@@ -141,9 +138,10 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
       Spacing = 2
       TabOrder = 4
       OnClick = btnFinalizarClick
+      ExplicitLeft = 1097
     end
     object dbnvgListaProduto: TcxDBNavigator
-      Left = 639
+      Left = 635
       Top = 2
       Width = 222
       Height = 51
@@ -181,9 +179,10 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
       DataSource = DMOrcamento.dslLISTA_PRODUTO_TOUCH
       Align = alRight
       TabOrder = 5
+      ExplicitLeft = 631
     end
     object btnProcurar: TBitBtn
-      Left = 861
+      Left = 857
       Top = 2
       Width = 122
       Height = 51
@@ -242,9 +241,10 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
       Spacing = 2
       TabOrder = 6
       OnClick = btnProcurarClick
+      ExplicitLeft = 853
     end
     object btnTabelaPreco: TBitBtn
-      Left = 517
+      Left = 412
       Top = 2
       Width = 122
       Height = 51
@@ -295,45 +295,49 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
       Spacing = 2
       TabOrder = 7
       OnClick = btnTabelaPrecoClick
+      ExplicitLeft = 408
     end
   end
   inherited pnlDados: TPanel
     Width = 1225
     Height = 715
     TabOrder = 1
-    ExplicitWidth = 1229
-    ExplicitHeight = 716
+    ExplicitWidth = 1221
+    ExplicitHeight = 714
     inherited pgcManutencao: TPageControl
-      Width = 1225
-      Height = 712
-      ExplicitWidth = 1225
-      ExplicitHeight = 712
+      Width = 1221
+      Height = 711
+      ExplicitWidth = 1217
+      ExplicitHeight = 710
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 1217
-        ExplicitHeight = 684
+        ExplicitWidth = 1213
+        ExplicitHeight = 683
         inherited pnlDadosPrincipais: TPanel
-          Width = 1217
-          Height = 684
-          ExplicitWidth = 1217
-          ExplicitHeight = 684
+          Width = 1213
+          Height = 683
+          ExplicitWidth = 1209
+          ExplicitHeight = 682
           object pnlEscolha: TPanel
             Left = 473
             Top = 2
-            Width = 742
-            Height = 680
+            Width = 738
+            Height = 679
             Align = alClient
             TabOrder = 0
+            ExplicitWidth = 734
+            ExplicitHeight = 678
             object pnlPlataforma: TPanel
               Left = 1
               Top = 1
-              Width = 740
+              Width = 736
               Height = 224
               Align = alTop
               TabOrder = 2
+              ExplicitWidth = 732
               object Label2: TLabel
                 Left = 1
                 Top = 1
-                Width = 738
+                Width = 734
                 Height = 24
                 Align = alTop
                 Alignment = taCenter
@@ -350,12 +354,13 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                 Transparent = False
                 Layout = tlCenter
                 ExplicitLeft = 4
+                ExplicitWidth = 738
               end
               object dbctrlgrdPlataforma: TDBCtrlGrid
                 AlignWithMargins = True
                 Left = 4
                 Top = 28
-                Width = 729
+                Width = 728
                 Height = 192
                 Align = alClient
                 ColCount = 8
@@ -363,7 +368,7 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                 DataSource = DMOrcamento.dsLISTA_PLATAFORMA
                 PanelBorder = gbNone
                 PanelHeight = 96
-                PanelWidth = 89
+                PanelWidth = 88
                 ParentColor = False
                 TabOrder = 0
                 RowCount = 2
@@ -371,12 +376,12 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                 OnClick = dbctrlgrdPlataformaClick
                 OnEnter = dbctrlgrdPlataformaEnter
                 OnPaintPanel = dbctrlgrdPlataformaPaintPanel
-                ExplicitWidth = 732
+                ExplicitWidth = 724
                 object imgPlataforma: TImage
                   AlignWithMargins = True
                   Left = 3
                   Top = 3
-                  Width = 83
+                  Width = 82
                   Height = 90
                   Align = alClient
                   Center = True
@@ -390,15 +395,17 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
             object pnlCategoriaProdutos: TPanel
               Left = 1
               Top = 449
-              Width = 740
-              Height = 230
+              Width = 736
+              Height = 229
               Align = alClient
               ParentBackground = False
               TabOrder = 0
+              ExplicitWidth = 732
+              ExplicitHeight = 228
               object lbl2: TLabel
                 Left = 1
                 Top = 1
-                Width = 738
+                Width = 734
                 Height = 24
                 Align = alTop
                 Alignment = taCenter
@@ -414,34 +421,38 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                 ParentFont = False
                 Transparent = False
                 Layout = tlCenter
+                ExplicitWidth = 738
               end
               object dbctrlgrdCategoriaProdutos: TDBCtrlGrid
                 AlignWithMargins = True
                 Left = 4
                 Top = 28
-                Width = 732
-                Height = 198
+                Width = 728
+                Height = 197
                 Align = alClient
                 ColCount = 8
                 DataSource = DMOrcamento.dslLISTA_PRODUTO_TOUCH
                 PanelBorder = gbNone
                 PanelHeight = 49
-                PanelWidth = 89
+                PanelWidth = 88
                 TabOrder = 0
                 RowCount = 4
                 SelectedColor = 13296895
                 OnClick = dbctrlgrdCategoriaProdutosClick
                 OnPaintPanel = dbctrlgrdCategoriaProdutosPaintPanel
+                ExplicitWidth = 724
+                ExplicitHeight = 196
                 object imgCategoriaProduto: TImage
                   AlignWithMargins = True
                   Left = 3
                   Top = 3
-                  Width = 83
+                  Width = 82
                   Height = 5
                   Align = alClient
                   Stretch = True
                   OnClick = imgCategoriaProdutoClick
                   ExplicitLeft = 1
+                  ExplicitWidth = 83
                   ExplicitHeight = 61
                 end
                 object cxdblblPRD_DESCRICAO: TcxDBLabel
@@ -483,11 +494,11 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
               ParentBackground = False
               ParentFont = False
               TabOrder = 1
-              ExplicitWidth = 740
+              ExplicitWidth = 732
               object lbl3: TLabel
                 Left = 1
                 Top = 1
-                Width = 738
+                Width = 734
                 Height = 24
                 Align = alTop
                 Alignment = taCenter
@@ -503,12 +514,13 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                 ParentFont = False
                 Transparent = False
                 Layout = tlCenter
+                ExplicitWidth = 738
               end
               object dbctrlgrdCategoria: TDBCtrlGrid
                 AlignWithMargins = True
                 Left = 4
                 Top = 28
-                Width = 732
+                Width = 728
                 Height = 192
                 Align = alClient
                 ColCount = 10
@@ -523,6 +535,7 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                 SelectedColor = 13296895
                 OnClick = dbctrlgrdCategoriaClick
                 OnPaintPanel = dbctrlgrdCategoriaPaintPanel
+                ExplicitWidth = 724
                 object imgCategoria: TImage
                   AlignWithMargins = True
                   Left = 3
@@ -552,6 +565,7 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                   Style.Font.Name = 'Tahoma'
                   Style.Font.Style = []
                   Style.IsFontAssigned = True
+                  ExplicitWidth = 64
                   Height = 17
                   Width = 65
                   AnchorX = 36
@@ -568,15 +582,16 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
             Align = alLeft
             ParentBackground = False
             TabOrder = 1
-            ExplicitHeight = 680
+            ExplicitHeight = 678
             object pnlProdutosComplemento: TPanel
               Left = 1
-              Top = 531
+              Top = 530
               Width = 469
               Height = 148
               Align = alBottom
               ParentBackground = False
               TabOrder = 0
+              ExplicitTop = 529
               object lbl4: TLabel
                 Left = 1
                 Top = 1
@@ -815,7 +830,7 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
               Align = alClient
               TabOrder = 2
               OnChange = pgcTouchChange
-              ExplicitHeight = 473
+              ExplicitHeight = 471
               object tsProdutos: TTabSheet
                 Caption = 'Produtos Vendidos'
                 object lbl1: TLabel
@@ -906,7 +921,7 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                   Left = 0
                   Top = 0
                   Width = 461
-                  Height = 445
+                  Height = 444
                   Align = alClient
                   BevelInner = bvRaised
                   BevelOuter = bvLowered
@@ -919,6 +934,7 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                   ParentFont = False
                   ShowCaption = False
                   TabOrder = 0
+                  ExplicitHeight = 443
                   object pnlProcTelefone: TPanel
                     Left = 2
                     Top = 2
@@ -1439,7 +1455,7 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                     Height = 345
                     Align = alClient
                     TabOrder = 1
-                    ExplicitHeight = 346
+                    ExplicitHeight = 344
                     object grp1: TGroupBox
                       Left = 1
                       Top = 1
@@ -1873,7 +1889,7 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                       Left = 1
                       Top = 233
                       Width = 455
-                      Height = 112
+                      Height = 111
                       Align = alClient
                       Caption = '| Status Delivery |'
                       DataField = 'ORC_STATUS_DELIVERY'
@@ -1896,6 +1912,7 @@ inherited frmManBalcaoTouch: TfrmManBalcaoTouch
                         'A'
                         'S'
                         'F')
+                      ExplicitHeight = 110
                     end
                   end
                   object pnlGridTelefone: TPanel

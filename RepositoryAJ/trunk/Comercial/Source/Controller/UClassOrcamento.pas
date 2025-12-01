@@ -1238,6 +1238,9 @@ var
   registro, RegistroParcelas: TBookmark;
   vValorFalta, vValorTroco : Currency;
 begin
+  DMOrcamento.fdqryTB_ORCAMENTOFC_TOTAL_PAGO.AsCurrency := 0;
+  DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_TROCO.AsInteger := 0;
+
   if (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Active) then
   begin
     DMOrcamento.fdqryTB_ORCAMENTOFC_NR_ITENS.AsInteger := 0;
@@ -1246,6 +1249,7 @@ begin
     DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_DESC_RAT.AsFloat := 0;
     DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_ACRES_RAT.AsFloat := 0;
     DMOrcamento.fdqryTB_ORCAMENTOFC_TOTAL_DESCONTO.AsFloat := 0;
+    DMOrcamento.fdqryTB_ORCAMENTOFC_TOTAL_pago.AsFloat := 0;
     DMOrcamento.fdqryTB_ORCAMENTOFC_TOTAL_ACRESC.AsFloat := 0;
 
     registro := DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.GetBookmark;
@@ -1293,8 +1297,6 @@ begin
   begin
     try
       // Financeiro
-      DMOrcamento.fdqryTB_ORCAMENTOFC_TOTAL_PAGO.AsCurrency := 0;
-      DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_TROCO.AsInteger := 0;
       vValorFalta := 0;
       vValorTroco := 0;
       registro := DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.GetBookmark;

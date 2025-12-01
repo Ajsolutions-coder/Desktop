@@ -5,14 +5,15 @@ interface
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.ExtCtrls,
-  JvExControls, JvGradient;
+  JvExControls, JvGradient, JvExExtCtrls, JvShape;
 
 type
   TFrmFiltrarItensOrcamento = class(TForm)
     pnl1: TPanel;
-    lblDescricao: TLabel;
     edtFiltroItem: TEdit;
-    jvgrdnt2: TJvGradient;
+    jvshp2: TJvShape;
+    lblDescricao: TLabel;
+    jvshp1: TJvShape;
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
   private

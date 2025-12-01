@@ -8,7 +8,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
   inherited pnlControles: TPanel
     Top = 401
     Width = 990
-    ExplicitTop = 386
+    ExplicitTop = 400
     ExplicitWidth = 986
     inherited btnCancelar: TcxButton
       Left = 685
@@ -30,12 +30,12 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
     Width = 990
     Height = 401
     ExplicitWidth = 986
-    ExplicitHeight = 386
+    ExplicitHeight = 400
     inherited pgcManutencao: TPageControl
       Width = 986
       Height = 397
       ExplicitWidth = 982
-      ExplicitHeight = 382
+      ExplicitHeight = 396
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 978
         ExplicitHeight = 369
@@ -43,7 +43,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
           Width = 978
           Height = 369
           ExplicitWidth = 974
-          ExplicitHeight = 354
+          ExplicitHeight = 368
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
@@ -59,7 +59,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 350
+            ExplicitHeight = 364
             object Label1: TLabel
               Left = 10
               Top = 8
@@ -990,7 +990,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               AlignWithMargins = True
               Left = 10
               Top = 239
-              Width = 675
+              Width = 562
               Height = 51
               Caption = '| Plano de Contas |'
               DoubleBuffered = False
@@ -1012,7 +1012,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 2
-                Width = 485
+                Width = 372
               end
               object dbedtFPG_PLANO_CONTAS: TJvDBComboEdit
                 Left = 10
@@ -1077,7 +1077,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               AlignWithMargins = True
               Left = 10
               Top = 296
-              Width = 675
+              Width = 562
               Height = 61
               Caption = '| Conta Banc'#225'ria |'
               DoubleBuffered = False
@@ -1193,7 +1193,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 Properties.HideSelection = False
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
-                Width = 393
+                Width = 280
               end
               object dbedtFPG_BANCO_AGENCIA: TcxDBTextEdit
                 Left = 108
@@ -1234,107 +1234,169 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 Width = 63
               end
             end
-          end
-          object cxgrdFormaPagto: TcxGrid
-            Left = 704
-            Top = 2
-            Width = 272
-            Height = 365
-            Align = alRight
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 1
-            ExplicitLeft = 700
-            ExplicitHeight = 350
-            object cxgrdFormaPagtoDBTableView1: TcxGridDBTableView
-              Navigator.Buttons.CustomButtons = <>
-              ScrollbarAnnotations.CustomAnnotations = <>
-              OnEditValueChanged = cxgrdFormaPagtoDBTableView1EditValueChanged
-              DataController.DataSource = DMFormaPagto.dsLISTA_FORMA_PAGTO_PARCELAS
-              DataController.Summary.DefaultGroupSummaryItems = <>
-              DataController.Summary.FooterSummaryItems = <
-                item
-                  Format = ',0'
-                  Kind = skCount
-                  FieldName = 'REC_ID'
-                end
-                item
-                  Format = ',0.00'
-                  Kind = skSum
-                  FieldName = 'VALOR_ABERTO'
-                end
-                item
-                  Format = ',0.00'
-                  Kind = skSum
-                  FieldName = 'VALOR_DOCUMENTO'
-                end>
-              DataController.Summary.SummaryGroups = <>
-              OptionsData.CancelOnExit = False
-              OptionsData.Deleting = False
-              OptionsData.DeletingConfirmation = False
-              OptionsData.Inserting = False
-              OptionsView.GroupByBox = False
-              OptionsView.Indicator = True
-              Styles.Content = cxstylCor1
-              Styles.ContentEven = cxstylCor2
-              object cxgrdFormaPagtoDBTableView1FPGP_SEQUENCIA: TcxGridDBColumn
-                DataBinding.FieldName = 'FPGP_SEQUENCIA'
-                Options.Editing = False
-                Width = 63
+            object GroupBox3: TGroupBox
+              AlignWithMargins = True
+              Left = 568
+              Top = 240
+              Width = 117
+              Height = 117
+              Margins.Top = 0
+              Caption = '| Imagem |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 17
+              object Label13: TLabel
+                Left = 2
+                Top = 102
+                Width = 113
+                Height = 13
+                Align = alBottom
+                Alignment = taCenter
+                Caption = 'Bot'#227'o direito Imagem'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clGray
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                Layout = tlCenter
+                ExplicitWidth = 102
               end
-              object cxgrdFormaPagtoDBTableView1FPGP_PRAZO_DIAS: TcxGridDBColumn
-                DataBinding.FieldName = 'FPGP_PRAZO_DIAS'
-                Styles.Content = cxstylCor1
-                Width = 78
-              end
-              object cxgrdFormaPagtoDBTableView1FPGP_ESPECIE_MOEDA: TcxGridDBColumn
-                DataBinding.FieldName = 'FPGP_ESPECIE_MOEDA'
-                PropertiesClassName = 'TcxImageComboBoxProperties'
-                Properties.Alignment.Horz = taCenter
-                Properties.Items = <
-                  item
-                    Description = 'INDEFINIDO'
-                    Value = 'IN'
-                  end
-                  item
-                    Description = 'DINHEIRO'
-                    Value = 'DN'
-                  end
-                  item
-                    Description = 'CHEQUE'
-                    Value = 'CH'
-                  end
-                  item
-                    Description = 'CART'#195'O'
-                    Value = 'CC'
-                  end
-                  item
-                    Description = 'BOLETO'
-                    Value = 'BL'
-                  end
-                  item
-                    Description = 'PRAZO'
-                    Value = 'PZ'
-                  end
-                  item
-                    Description = 'PIX'
-                    Value = 'PX'
-                  end
-                  item
-                    Description = 'ALIMENTA'#199#195'O'
-                    Value = 'AL'
-                  end>
-                Properties.PopupAlignment = taCenter
-                HeaderGlyphAlignmentHorz = taCenter
-                Width = 96
+              object dbimgPGRU_IMAGEM: TcxDBImage
+                AlignWithMargins = True
+                Left = 5
+                Top = 15
+                Margins.Top = 0
+                Align = alClient
+                DataBinding.DataField = 'FPG_IMAGEM'
+                DataBinding.DataSource = DMFormaPagto.dsTB_FORMA_PAGTO
+                Properties.FitMode = ifmNormal
+                Properties.GraphicClassName = 'TdxPNGImage'
+                Properties.PopupMenuLayout.MenuItems = [pmiCut, pmiCopy, pmiPaste, pmiDelete, pmiLoad, pmiSave]
+                TabOrder = 0
+                ExplicitWidth = 676
+                ExplicitHeight = 133
+                Height = 84
+                Width = 107
               end
             end
-            object cxgrdFormaPagtoLevel1: TcxGridLevel
-              GridView = cxgrdFormaPagtoDBTableView1
+          end
+          object pnlLateral: TPanel
+            Left = 698
+            Top = 2
+            Width = 278
+            Height = 365
+            Align = alClient
+            TabOrder = 1
+            ExplicitLeft = 693
+            ExplicitTop = 4
+            object cxgrdFormaPagto: TcxGrid
+              Left = 1
+              Top = 1
+              Width = 276
+              Height = 363
+              Align = alClient
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 0
+              ExplicitLeft = 700
+              ExplicitTop = 2
+              ExplicitWidth = 272
+              ExplicitHeight = 364
+              object cxgrdFormaPagtoDBTableView1: TcxGridDBTableView
+                Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
+                OnEditValueChanged = cxgrdFormaPagtoDBTableView1EditValueChanged
+                DataController.DataSource = DMFormaPagto.dsLISTA_FORMA_PAGTO_PARCELAS
+                DataController.Summary.DefaultGroupSummaryItems = <>
+                DataController.Summary.FooterSummaryItems = <
+                  item
+                    Format = ',0'
+                    Kind = skCount
+                    FieldName = 'REC_ID'
+                  end
+                  item
+                    Format = ',0.00'
+                    Kind = skSum
+                    FieldName = 'VALOR_ABERTO'
+                  end
+                  item
+                    Format = ',0.00'
+                    Kind = skSum
+                    FieldName = 'VALOR_DOCUMENTO'
+                  end>
+                DataController.Summary.SummaryGroups = <>
+                OptionsData.CancelOnExit = False
+                OptionsData.Deleting = False
+                OptionsData.DeletingConfirmation = False
+                OptionsData.Inserting = False
+                OptionsView.GroupByBox = False
+                OptionsView.Indicator = True
+                Styles.Content = cxstylCor1
+                Styles.ContentEven = cxstylCor2
+                object cxgrdFormaPagtoDBTableView1FPGP_SEQUENCIA: TcxGridDBColumn
+                  DataBinding.FieldName = 'FPGP_SEQUENCIA'
+                  Options.Editing = False
+                  Width = 63
+                end
+                object cxgrdFormaPagtoDBTableView1FPGP_PRAZO_DIAS: TcxGridDBColumn
+                  DataBinding.FieldName = 'FPGP_PRAZO_DIAS'
+                  Styles.Content = cxstylCor1
+                  Width = 78
+                end
+                object cxgrdFormaPagtoDBTableView1FPGP_ESPECIE_MOEDA: TcxGridDBColumn
+                  DataBinding.FieldName = 'FPGP_ESPECIE_MOEDA'
+                  PropertiesClassName = 'TcxImageComboBoxProperties'
+                  Properties.Alignment.Horz = taCenter
+                  Properties.Items = <
+                    item
+                      Description = 'INDEFINIDO'
+                      Value = 'IN'
+                    end
+                    item
+                      Description = 'DINHEIRO'
+                      Value = 'DN'
+                    end
+                    item
+                      Description = 'CHEQUE'
+                      Value = 'CH'
+                    end
+                    item
+                      Description = 'CART'#195'O'
+                      Value = 'CC'
+                    end
+                    item
+                      Description = 'BOLETO'
+                      Value = 'BL'
+                    end
+                    item
+                      Description = 'PRAZO'
+                      Value = 'PZ'
+                    end
+                    item
+                      Description = 'PIX'
+                      Value = 'PX'
+                    end
+                    item
+                      Description = 'ALIMENTA'#199#195'O'
+                      Value = 'AL'
+                    end>
+                  Properties.PopupAlignment = taCenter
+                  HeaderGlyphAlignmentHorz = taCenter
+                  Width = 96
+                end
+              end
+              object cxgrdFormaPagtoLevel1: TcxGridLevel
+                GridView = cxgrdFormaPagtoDBTableView1
+              end
             end
           end
         end

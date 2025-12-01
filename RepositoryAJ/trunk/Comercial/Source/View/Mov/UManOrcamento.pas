@@ -34,7 +34,11 @@ uses
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxBarBuiltInMenu, dxDateRanges,
   dxScrollbarAnnotations, cxButtons, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
-  System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
+  System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls, cxLabel,
+  cxDBLabel, JvExExtCtrls, JvShape, JvHtControls, Vcl.ControlList,
+  cxCustomListBox, cxListBox, dxLayoutContainer, cxGridViewLayoutContainer,
+  cxGridLayoutView, cxGridDBLayoutView, cxGridCustomLayoutView,
+  cxGridBandedTableView, cxGridDBBandedTableView;
 
 type
   TFrmManOrcamento = class(TFrmManPadrao)
@@ -53,15 +57,43 @@ type
     btnComanda: TBitBtn;
     btnPesoRapido: TBitBtn;
     pnlCentral: TPanel;
-    pnlInformacaoProduto: TPanel;
-    lblProduto: TLabel;
-    lblDescricaoProduto: TLabel;
-    lblTabelaPreco: TLabel;
-    pnlVendaItem: TPanel;
-    lbl1: TLabel;
-    edtProdutoID: TcxTextEdit;
-    edtQtd: TcxTextEdit;
     pnlCupom: TPanel;
+    pnlTotais: TPanel;
+    pnl3: TPanel;
+    lbl3: TLabel;
+    lbl2: TLabel;
+    dbedtORC_VALOR_TOTAL: TcxDBCurrencyEdit;
+    dbedtORC_NR_ITENS: TcxDBCurrencyEdit;
+    pnl4: TPanel;
+    Label9: TLabel;
+    lblMensagem: TLabel;
+    Label11: TLabel;
+    dbedtORC_CLIENTE: TcxDBTextEdit;
+    cxdbmskdtORC_CLIENTE_CNPJ_CPF: TcxDBMaskEdit;
+    actmgrLegenda: TActionManager;
+    actAcrescimoItem: TAction;
+    actCancelarItem: TAction;
+    actDescontoItem: TAction;
+    actPesoBalanca: TAction;
+    actProcurarProduto: TAction;
+    actFinalizar: TAction;
+    actInformarCliente: TAction;
+    actSuprimento: TAction;
+    actSangria: TAction;
+    actTabelaPreco: TAction;
+    actAlteraPreco: TAction;
+    actItemRapido: TAction;
+    actComanda: TAction;
+    actDevolucao: TAction;
+    actGravar: TAction;
+    actFechar: TAction;
+    actExcluirItem: TAction;
+    actExcluirBarras: TAction;
+    actFinanceiro: TAction;
+    actCancelar: TAction;
+    jvgrdnt1: TJvGradient;
+    pnl1: TPanel;
+    pnlLateralDireita: TPanel;
     gridItens: TcxGrid;
     gridItensDBTableView1: TcxGridDBTableView;
     gridItensDBTableView1ORCI_STATUS: TcxGridDBColumn;
@@ -95,50 +127,43 @@ type
     cxgrdbclmnItensDBTableView1ESTOQUE_PRODUTO_NF: TcxGridDBColumn;
     cxgrdbclmnItensDBTableView1PRD_ESTOQUE_MINIMO_NF: TcxGridDBColumn;
     gridItensLevel1: TcxGridLevel;
-    pnlFundo: TPanel;
     pgcFotoObservacao: TPageControl;
     tsFoto: TTabSheet;
     pnlFotoProduto: TPanel;
     imgProduto: TImage;
     tsObservacao: TTabSheet;
-    dbmmoObservacao: TcxDBMemo;
-    pnlTotais: TPanel;
-    pnl3: TPanel;
-    lbl3: TLabel;
-    lbl2: TLabel;
-    dbedtORC_VALOR_TOTAL: TcxDBCurrencyEdit;
-    dbedtORC_NR_ITENS: TcxDBCurrencyEdit;
-    pnl4: TPanel;
-    Label9: TLabel;
-    lblMensagem: TLabel;
-    Label11: TLabel;
+    cxdbmORC_OBSERVACAO: TcxDBMemo;
+    pFooterItens: TPanel;
+    Panel1: TPanel;
+    pnl2: TPanel;
+    btnInformarCPF: TBitBtn;
+    btnInformarCliente: TBitBtn;
+    pnlDadosProduto: TPanel;
+    pnl5: TPanel;
+    pnl6: TPanel;
+    jvshp1: TJvShape;
+    lblFooterItensTitVolume: TLabel;
+    jvshp2: TJvShape;
+    jvshp3: TJvShape;
+    lblFooterItensTitAcrescimo: TLabel;
+    jvshp4: TJvShape;
+    lblFooterItensTitValorTotal: TLabel;
+    lblFooterItensTitDesconto: TLabel;
+    jvshp5: TJvShape;
+    Label3: TLabel;
+    cxDBTextEdit1: TcxDBTextEdit;
+    jvshp6: TJvShape;
+    edtQtd: TcxTextEdit;
+    jvshp7: TJvShape;
+    edtProdutoID: TcxTextEdit;
+    Panel2: TPanel;
+    jvshp8: TJvShape;
+    lblProduto: TLabel;
+    dblbl1: TcxDBLabel;
+    cxDBLabel1: TcxDBLabel;
+    cxDBLabel2: TcxDBLabel;
+    cxDBLabel3: TcxDBLabel;
     edtRazaoSocial: TcxTextEdit;
-    dbedtORC_CLIENTE: TcxDBTextEdit;
-    cxdbmskdtORC_CLIENTE_CNPJ_CPF: TcxDBMaskEdit;
-    actmgrLegenda: TActionManager;
-    actAcrescimoItem: TAction;
-    actCancelarItem: TAction;
-    actDescontoItem: TAction;
-    actPesoBalanca: TAction;
-    actProcurarProduto: TAction;
-    actFinalizar: TAction;
-    actInformarCliente: TAction;
-    actSuprimento: TAction;
-    actSangria: TAction;
-    actTabelaPreco: TAction;
-    actAlteraPreco: TAction;
-    actItemRapido: TAction;
-    actComanda: TAction;
-    actDevolucao: TAction;
-    actGravar: TAction;
-    actFechar: TAction;
-    actExcluirItem: TAction;
-    actExcluirBarras: TAction;
-    actFinanceiro: TAction;
-    actCancelar: TAction;
-    jvgrdnt1: TJvGradient;
-    pnlBarraTarefas: TPanel;
-    actntlbrAtalhos: TActionToolBar;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure edtProdutoIDKeyDown(Sender: TObject; var Key: Word;
@@ -280,7 +305,7 @@ begin
     finally
       FreeAndNil(FrmManOrcamentoDescontoAcrescimo);
     end;
-    if (pnlVendaItem.Visible) and (edtProdutoID.Enabled) then
+    if (pnlDadosProduto.Visible) and (edtProdutoID.Enabled) then
       edtProdutoID.SetFocus;
   except
     on E : Exception do
@@ -566,7 +591,7 @@ begin
     btnExcluirItemSel.Visible  := (Acao = 'I') or (Acao = 'A');
     btnExcluirItemSel.Enabled  := (Acao = 'I') or (Acao = 'A');
     btnLimparFiltro.Enabled    := False;
-    pnlVendaItem.Visible       := (Acao = 'I') or (Acao = 'A');
+    pnlDadosProduto.Visible       := (Acao = 'I') or (Acao = 'A');
 
     if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
       btnDevolucao.Visible  := (Acao = 'I') or (Acao = 'A');
@@ -676,7 +701,7 @@ begin
       else
         lblMensagem.Caption := 'Acréscimo Aplicado com sucesso! Aguardando itens!';
     end;
-    if (pnlVendaItem.Visible) and (edtProdutoID.Enabled) then
+    if (pnlDadosProduto.Visible) and (edtProdutoID.Enabled) then
       edtProdutoID.SetFocus;
   end;
 end;
@@ -972,8 +997,8 @@ begin
   begin
     try
       vTabelaPreco := UClassTabelaPreco.RetornaDadosTabelaPreco(DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO.AsInteger);
-      lblTabelaPreco.Visible := True;
-      lblTabelaPreco.Caption := 'Usando a Tabela de Preço: ' + vTabelaPreco.TbpDescricao;
+//      lblTabelaPreco.Visible := True;
+//      lblTabelaPreco.Caption := 'Usando a Tabela de Preço: ' + vTabelaPreco.TbpDescricao;
       vDescontoExcedente := vTabelaPreco.TbpExcedente;
 
       if ((Acao = 'A') or (Acao = 'I')) then
@@ -1165,7 +1190,7 @@ begin
     begin
       AbrirTelaPesquisaProduto;
       edtProdutoID.Enabled := True;
-      if (pnlVendaItem.Visible) and (edtProdutoID.Enabled) then
+      if (pnlDadosProduto.Visible) and (edtProdutoID.Enabled) then
         edtProdutoID.SetFocus;
     end;
   end
@@ -1719,7 +1744,7 @@ begin
       Result := True;
       edtQtd.Text := cRetorno;
       edtProdutoID.Enabled := True;
-      if (pnlVendaItem.Visible) and (edtProdutoID.Enabled) then
+      if (pnlDadosProduto.Visible) and (edtProdutoID.Enabled) then
         edtProdutoID.SetFocus;
     end;
 
@@ -1739,13 +1764,13 @@ begin
   begin
     lblProduto.Font.Color       := clRed;
     lblProduto.Caption          := 'DEVOLUÇÃO DO PRODUTO: ' + sLineBreak + pObjProduto.PrdDescricao;
-    lblDescricaoProduto.Caption := pObjProduto.PrdDescricao;
+    //lblDescricaoProduto.Caption := pObjProduto.PrdDescricao;
   end
   else
   begin
     lblProduto.Font.Color       := clBlack;
     lblProduto.Caption          := pObjProduto.PrdDescricao;
-    lblDescricaoProduto.Caption := pObjProduto.PrdDescricao;
+    //lblDescricaoProduto.Caption := pObjProduto.PrdDescricao;
   end;
 
   if FilesExists(pObjProduto.PrdFoto) then
