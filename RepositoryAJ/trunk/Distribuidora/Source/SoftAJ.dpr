@@ -110,7 +110,6 @@ uses
   UDMCarga in 'Model\UDMCarga.pas' {DMCarga: TDataModule},
   UDMCargaBalanca in 'Model\UDMCargaBalanca.pas' {DMCargaBalanca: TDataModule},
   UDmCatalogo in 'Model\UDmCatalogo.pas' {DMCatalogo: TDataModule},
-  UDMCest in 'Model\UDMCest.pas' {DMCEST: TDataModule},
   UDMCfop in 'Model\UDMCfop.pas' {DMCFOP: TDataModule},
   UDMCfopGrupo in 'Model\UDMCfopGrupo.pas' {DMCfopGrupo: TDataModule},
   UDMChequeEmitido in 'Model\UDMChequeEmitido.pas' {DMChequeEmitido: TDataModule},
@@ -202,7 +201,6 @@ uses
   UClassGerenciamento in 'Controller\UClassGerenciamento.pas',
   UDMGrade in 'Model\UDMGrade.pas' {DMGrade: TDataModule},
   UDMInventarioTekSystem in 'Model\UDMInventarioTekSystem.pas' {DMInventarioTekSystem: TDataModule},
-  UDMManifestoEletronico in 'Model\UDMManifestoEletronico.pas' {DMManifestoEletronico: TDataModule},
   UDMMovimentoCaixa in 'Model\UDMMovimentoCaixa.pas' {DMMovimentoCaixa: TDataModule},
   UDMMovimentoConta in 'Model\UDMMovimentoConta.pas' {DMMovimentoConta: TDataModule},
   UDMMovProduto in 'Model\UDMMovProduto.pas' {DMMovProduto: TDataModule},
@@ -669,7 +667,6 @@ uses
   URelOS in 'View\Rel\URelOS.pas' {frmRelOS},
   UDMManifestacaoDestinario in '..\..\..\..\Global\Source\Model\UDMManifestacaoDestinario.pas' {DMManifestacaoDestinatario: TDataModule},
   UClassManifestacaoDestinatario in '..\..\..\..\Global\Source\Controller\UClassManifestacaoDestinatario.pas',
-  UManManifestacaoDestinatario in '..\..\..\..\Global\Source\View\Mov\UManManifestacaoDestinatario.pas' {FrmManManifestacaoDestinatario},
   UManManifestacaoDestinatarioConfirmacao in '..\..\..\..\Global\Source\View\Mov\UManManifestacaoDestinatarioConfirmacao.pas' {FrmManManifestacaoDestinatarioConfirmacao},
   UManManifestacaoDestinatarioConsNFe in '..\..\..\..\Global\Source\View\Mov\UManManifestacaoDestinatarioConsNFe.pas' {FrmManManifestacaoDestinatarioConsNFe},
   UClassSpedPisCofinsPlanoContas in '..\..\..\..\Global\Source\Controller\UClassSpedPisCofinsPlanoContas.pas',
@@ -1070,7 +1067,58 @@ uses
   UManPedidoLocacaoItem in 'View\Mov\UManPedidoLocacaoItem.pas' {FrmManPedidoLocacaoItem},
   UFtrProdutoLocacao in 'View\Cad\UFtrProdutoLocacao.pas' {FrmFtrProdutoLocacao},
   UCadClienteLocacao in 'View\Cad\UCadClienteLocacao.pas',
-  UManClienteLocacao in 'View\Cad\UManClienteLocacao.pas' {FrmManClienteLocacao};
+  UManClienteLocacao in 'View\Cad\UManClienteLocacao.pas' {FrmManClienteLocacao},
+  UManImportacaoWGestor in 'View\Mov\UManImportacaoWGestor.pas' {frmImportacaoWgestor},
+  UClassImportacaoTECMAR in 'Controller\UClassImportacaoTECMAR.pas',
+  UClassImportacaoTekSystemMultiCamadas in 'Controller\UClassImportacaoTekSystemMultiCamadas.pas',
+  UClassImportacaoWGestor in 'Controller\UClassImportacaoWGestor.pas',
+  UDMImportacaoTecmar in 'Model\UDMImportacaoTecmar.pas' {DMImportacaoTecmar: TDataModule},
+  UClassImportacaoCliente in 'Controller\UClassImportacaoCliente.pas',
+  UClassImportacaoDados in 'Controller\UClassImportacaoDados.pas',
+  UClassImportacaoFornecedor in 'Controller\UClassImportacaoFornecedor.pas',
+  UDMImportacaoGDOR in 'Model\UDMImportacaoGDOR.pas' {DMImportacaoGDOR: TDataModule},
+  UDMImportacaoWGestor in 'Model\UDMImportacaoWGestor.pas' {DMImportacaoWGestor: TDataModule},
+  UDMImportacaoTekSystemMulticamadas in 'Model\UDMImportacaoTekSystemMulticamadas.pas' {DMDECOR: TDataModule},
+  UClassImportacaoDATAC in 'Controller\UClassImportacaoDATAC.pas',
+  UDMImportacaoDATAC in 'Model\UDMImportacaoDATAC.pas' {DMImportacaoDATAC: TDataModule},
+  UClassImportacaoProduto in 'Controller\UClassImportacaoProduto.pas',
+  UClassImportacaoVendedor in 'Controller\UClassImportacaoVendedor.pas',
+  UClassImportacaoChipII in 'Controller\UClassImportacaoChipII.pas',
+  UDMImportacaoChipII in 'Model\UDMImportacaoChipII.pas' {DMImportacaoChipII: TDataModule},
+  UClassImportacaoDigisat in 'Controller\UClassImportacaoDigisat.pas',
+  UClassImportacaoGDOR in 'Controller\UClassImportacaoGDOR.pas',
+  UClassImportacaoMosaico in 'Controller\UClassImportacaoMosaico.pas',
+  UDMImportacaoMosaico in 'Model\UDMImportacaoMosaico.pas' {DMImportacaoMOSAICO: TDataModule},
+  UClassImportacaoPadUbaense in 'Controller\UClassImportacaoPadUbaense.pas',
+  UDMImportacaoPadUbaense in 'Model\UDMImportacaoPadUbaense.pas' {DMImportacaoPadUbaense: TDataModule},
+  UClassImportacaoCompuFor in 'Controller\UClassImportacaoCompuFor.pas',
+  UDMImportacaoCompuFor in 'Model\UDMImportacaoCompuFor.pas' {DMImportacaoCompuFor: TDataModule},
+  UTecladoTouch in '..\..\Comercial\Source\View\Mov\UTecladoTouch.pas' {FrmTecladoTouch},
+  UManPedidoLocacaoFat in 'View\Mov\UManPedidoLocacaoFat.pas' {FrmManPedidoLocacaoFat},
+  UClassGradeRadio in 'Controller\UClassGradeRadio.pas',
+  UCadProgramasRadio in 'View\Cad\UCadProgramasRadio.pas' {frmCadProgramasRadio},
+  UBuscarFotosWeb in '..\..\..\..\Global\Source\View\UBuscarFotosWeb.pas' {FrmBuscarFotosWeb},
+  UDMProgramasRadio in 'Model\UDMProgramasRadio.pas' {DMProgramasRadio: TDataModule},
+  UManProgramasRadio in 'View\Cad\UManProgramasRadio.pas' {frmManProgramasRadio},
+  UClassProgramasRadio in 'Controller\UClassProgramasRadio.pas',
+  UMovManifestacaoDestinatario in '..\..\..\..\Global\Source\View\Mov\UMovManifestacaoDestinatario.pas' {FrmMovManifestacaoDestinatario},
+  UVisualizarXML in '..\..\..\..\Global\Source\View\Mov\UVisualizarXML.pas' {FrmVisualizarXML},
+  UManManifestacaoDestinatarioResposta in '..\..\..\..\Global\Source\View\Mov\UManManifestacaoDestinatarioResposta.pas' {FrmManManifestacaoDestinatarioResposta},
+  UDMManifestoEletronico in 'Model\UDMManifestoEletronico.pas' {DMManifestoEletronico: TDataModule},
+  UDMGrupoTributacao in 'Model\UDMGrupoTributacao.pas' {DMGrupoTributacao: TDataModule},
+  UDMCest in 'Model\UDMCest.pas' {DMCEST: TDataModule},
+  UDMCST in 'Model\UDMCST.pas' {DMCST: TDataModule},
+  UDMProdutoComb in 'Model\UDMProdutoComb.pas' {DMProdutoComb: TDataModule},
+  UClassGrupoTributacao in '..\..\..\..\Global\Source\Controller\UClassGrupoTributacao.pas',
+  UClassMsgFiscal in '..\..\..\..\Global\Source\Controller\UClassMsgFiscal.pas',
+  UDMMsgFiscal in '..\..\..\..\Global\Source\Model\UDMMsgFiscal.pas' {DMMsgFiscal: TDataModule},
+  UClassProdutoTributacao in '..\..\..\..\Global\Source\Controller\UClassProdutoTributacao.pas',
+  UClassProdutoComb in '..\..\..\..\Global\Source\Controller\UClassProdutoComb.pas',
+  UClassProdutoMed in '..\..\..\..\Global\Source\Controller\UClassProdutoMed.pas',
+  UDMProdutoMed in '..\..\..\..\Global\Source\Model\UDMProdutoMed.pas' {DMProdutoMed: TDataModule},
+  UClassProdutoServico in '..\..\..\..\Global\Source\Controller\UClassProdutoServico.pas',
+  UDMGTIN in '..\..\..\..\Global\Source\Model\UDMGTIN.pas' {DMGTIN: TDataModule},
+  UClassGTIN in '..\..\..\..\Global\Source\Controller\UClassGTIN.pas';
 
 {$R *.res}
 
@@ -1180,7 +1228,6 @@ begin
   Application.CreateForm(TDMGerenciamento, DMGerenciamento);
   Application.CreateForm(TDMGrade, DMGrade);
   Application.CreateForm(TDMInventarioTekSystem, DMInventarioTekSystem);
-  Application.CreateForm(TDMManifestoEletronico, DMManifestoEletronico);
   Application.CreateForm(TDMMovimentoCaixa, DMMovimentoCaixa);
   Application.CreateForm(TDMMovimentoConta, DMMovimentoConta);
   Application.CreateForm(TDMMovProduto, DMMovProduto);
@@ -1277,7 +1324,24 @@ begin
   Application.CreateForm(TDMImpressora, DMImpressora);
   Application.CreateForm(TDMImendes, DMImendes);
   Application.CreateForm(TDMNotaFiscalEmitida115, DMNotaFiscalEmitida115);
+  Application.CreateForm(TDMImportacaoTecmar, DMImportacaoTecmar);
+  Application.CreateForm(TDMMsgFiscal, DMMsgFiscal);
+  Application.CreateForm(TDMImportacaoGDOR, DMImportacaoGDOR);
+  Application.CreateForm(TDMImportacaoWGestor, DMImportacaoWGestor);
+  Application.CreateForm(TDMDECOR, DMDECOR);
+  Application.CreateForm(TDMImportacaoDATAC, DMImportacaoDATAC);
+  Application.CreateForm(TDMImportacaoChipII, DMImportacaoChipII);
+  Application.CreateForm(TDMImportacaoMOSAICO, DMImportacaoMOSAICO);
+  Application.CreateForm(TDMImportacaoPadUbaense, DMImportacaoPadUbaense);
+  Application.CreateForm(TDMProgramasRadio, DMProgramasRadio);
+  Application.CreateForm(TDMManifestoEletronico, DMManifestoEletronico);
+  Application.CreateForm(TDMGrupoTributacao, DMGrupoTributacao);
+  Application.CreateForm(TDMImportacaoCompuFor, DMImportacaoCompuFor);
+  Application.CreateForm(TDMCST, DMCST);
+  Application.CreateForm(TDMProdutoMed, DMProdutoMed);
+  Application.CreateForm(TDMCEST, DMCEST);
+  Application.CreateForm(TDMProdutoComb, DMProdutoComb);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
-  Application.CreateForm(TFrmManClienteLocacao, FrmManClienteLocacao);
+  Application.CreateForm(TDMGTIN, DMGTIN);
   Application.Run;
 end.

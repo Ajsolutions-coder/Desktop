@@ -33,7 +33,12 @@ uses
   Math, ShlObj, ActiveX, DateUtils, ClipBrd, Shellapi, Winsock, Tlhelp32,
   FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Error, FireDAC.UI.Intf,
   FireDAC.Phys.Intf, FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async,
-  FireDAC.Phys, FireDAC.VCLUI.Wait, FireDAC.Comp.Client;
+  FireDAC.Phys, FireDAC.VCLUI.Wait, FireDAC.Comp.Client, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons, JvBaseDlg,
+  JvSelectDirectory;
 
 type
   TfrmImportacaoWgestor = class(TFrmManPadrao)
@@ -286,12 +291,10 @@ type
     cbbTipoClienteCompuFor: TComboBox;
     dbgrdCompuFor: TDBGrid;
     lbl14: TLabel;
-    lbl15: TLabel;
     gpb1: TGroupBox;
     btnImportaClientesAliber: TButton;
     btnImportaFornecedoresAliber: TButton;
     btnImportaProdutosAliber: TButton;
-    lbl17: TLabel;
     chkFornecedorCompuFor: TCheckBox;
     grp1: TGroupBox;
     btnImportaClientesRNDistribuidora: TButton;
@@ -306,6 +309,19 @@ type
     btnCodigoBarras: TButton;
     btnBuscaCnpj: TButton;
     btnDados: TButton;
+    GroupBox2: TGroupBox;
+    btnImportaProdutosSimpleSoft: TButton;
+    Button4: TButton;
+    Button5: TButton;
+    tsSimpleSoft: TTabSheet;
+    edtPastaSimpleSoft: TEdit;
+    btnArquivoRR: TSpeedButton;
+    GroupBox3: TGroupBox;
+    Button3: TButton;
+    Button6: TButton;
+    Button7: TButton;
+    JvSelectDirectory1: TJvSelectDirectory;
+    lblSimple: TLabel;
 
     procedure spbParmasoftClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -361,6 +377,8 @@ type
     procedure btnCodigoBarrasClick(Sender: TObject);
     procedure btnBuscaCnpjClick(Sender: TObject);
     procedure btnDadosClick(Sender: TObject);
+    procedure btnImportaProdutosSimpleSoftClick(Sender: TObject);
+    procedure btnArquivoRRClick(Sender: TObject);
 
   private
     { Private declarations }
@@ -427,6 +445,19 @@ var
   vVolume     : string;
   vReferencia : string;
   vCadastro   : string;
+  vBarras1    : string;
+  vBarras2    : string;
+  vBarras3    : string;
+  vBarras4    : string;
+  vBarras5    : string;
+  vBarras6    : string;
+  vBarras7    : string;
+  vBarras8    : string;
+  vBarras9    : string;
+  vBarras10   : string;
+
+  vFatorConv  : string;
+  vCodBalanca : string;
 
 implementation
 
@@ -1180,6 +1211,610 @@ begin
            Sheet := Unassigned;
         end;
   end;
+end;
+
+procedure TfrmImportacaoWgestor.btnImportaProdutosSimpleSoftClick(
+  Sender: TObject);
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+  VarGrupo     : string;
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  vObs1, vObs2, vObs3, vObs4        : string;
+
+  objProduto        : TProduto;
+  objTributo        : TProdutoTributo;
+  objProdutoTributo : TProdutoTributo;
+  vProduto          : TProduto;
+  vProdutoBarras    : TProdutoCodBarras;
+
+begin
+  inherited;
+
+  if not(FileExists(edtPastaSimpleSoft.Text + '\ITEMSERV.xls')) then
+    ShowMessage('Arquivo ITEMSERV.xls não existe na pasta.');
+
+  lblSimple.Caption := 'AGUARDE ABRINDO O ARQUIVO ITEMSERV';
+  lblSimple.refresh;
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto        := TProduto.Create;
+  objTributo        := TProdutoTributo.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtPastaSimpleSoft.Text + '\ITEMSERV.xls';
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 500;
+
+
+
+     for k := 1 to NrLinhas do
+     begin
+         ConteudoLinha := '';
+         vCodPro       := '';
+         vBarras       := '';
+         vNome         := '';
+         vLucro        := '';
+         vGrupo        := '';
+         vSubGrupo     := '';
+         vVenda        := '';
+         vCusto        := '';
+         vUnidade      := '';
+         vEstoque      := '';
+         vEstoqueMin   := '';
+         vNcm          := '';
+         vCEST         := '';
+         vCst          := '';
+         vNat          := '';
+         VarGrupo      := '';
+         vVolume       := '';
+         vReferencia   := '';
+         vObs          := '';
+         vObs1         := '';
+         vObs2         := '';
+         vObs3         := '';
+         vObs4         := '';
+         vCadastro     := '';
+         vCodBalanca   := '';
+
+         for r := 1 to NrColunas do
+         begin
+             if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+             begin
+                case (r) of
+                   1  : vCodPro      := VarToStr(RangeMatrix[K, r]);
+                   2  : vCadastro    := VarToStr(RangeMatrix[K, r]);
+                   5  : vNome        := VarToStr(RangeMatrix[K, r]);
+                   26  : vCodBalanca := VarToStr(RangeMatrix[K, r]);
+                   27  : vTipo       := VarToStr(RangeMatrix[K, r]);
+                end;
+             end;
+            Separador := ' / ';
+            ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+         end;
+         Memo1.Lines.Add(ConteudoLinha);
+         vContador := vContador + 1;
+         //Carregar o objeto
+         if k >= 2 then
+         begin
+           if StrToInt(vCodPro) >= 37385 then
+           begin
+             lblSimple.Caption := 'ITEMSERV ' + vCodPro;
+             lblSimple.refresh;
+
+             with objProduto do
+             begin
+                PrdID                 := StrToInt(vCodPro);
+                PrdStatus             := 'A';
+                PrdDescricao          := Trim(Copy(vNome, 0, 100));
+
+                PrdGrupo := 1;
+                PrdMarca := 1;
+
+                PrdControlaEstoque    := 'S';
+
+                if (vTipo = 'S') then
+                begin
+                  PrdCodBalanca :=  StrToInt(vCodBalanca);
+                  PrdTipoProduto := 'B'
+                end
+                else
+                  PrdTipoProduto := 'N';
+
+                PrdPercentualComissao := 0;
+                PrdCalculaComissao    := 'N';
+                PrdAplicaDesconto     := 'S';
+             end;
+
+             {Tributação}
+             objProdutoTributo.PrdtIcmsCst       := '00';
+             objProdutoTributo.PrdtTributacaoECF := 'T';
+             objProdutoTributo.PrdtIcmsCsosn     := '102';
+
+             objProdutoTributo.PrdtProduto        := StrToInt(vCodPro);
+             objProdutoTributo.PrdtTipoProduto    := '00';
+             objProdutoTributo.PrdtIcmsOrigem     := '0';
+             objProdutoTributo.PrdtIpiCst         := '53';
+             objProdutoTributo.PrdtIpiAliq        := 0;
+             objProdutoTributo.PrdtIcmsRedBC      := 0;
+             objProdutoTributo.PrdtIcmsStRedBC    := 0;
+             objProdutoTributo.PrdtCest           := vCEST;
+
+             objProdutoTributo.PrdtPisCstEnt      := '01';
+             objProdutoTributo.PrdtPisAliqEnt     := 1.65;
+             objProdutoTributo.PrdtPisCstSai      := '01';
+             objProdutoTributo.PrdtPisAliqSai     := 1.65;
+             objProdutoTributo.PrdtConfinsCstEnt  := '01';
+             objProdutoTributo.PrdtConfinsAliqEnt := 7.60;
+             objProdutoTributo.PrdtConfinsCstSai  := '01';
+             objProdutoTributo.PrdtConfinsAliqSai := 7.60;
+             objProdutoTributo.PrdtPisNat         := vNat;
+             objProdutoTributo.PrdtConfinsNat     := vNat;
+
+             try
+               vProduto := UClassProduto.RetornarDadosProduto(StrToInt(vCodPro));
+
+               if ((vProduto.PrdId = 0) or (Trim(vProduto.PrdDescricao) = EmptyStr)) then
+               begin
+                //Incluir o Produto
+                 if (UClassImportacaoProduto.IncluirProdutoSimpleSoft(objProduto, objProdutoTributo) = True) then
+                 else
+                 begin
+                    ShowMessage('Erro ao incluir Produto na base de dados.');
+                    Exit;
+                 end;
+
+               end;
+             finally
+
+             end;
+           end;
+         end;
+     end;
+  finally
+    // Destruir Objetos
+    FreeAndNil(objProduto);
+    {Fecha o Excel}
+    if not VarIsEmpty(Excel) then
+    begin
+      Excel.Quit;
+      Excel := Unassigned;
+      Sheet := Unassigned;
+    end;
+  end;
+
+  vBarras1      := '';
+  vBarras2      := '';
+  vBarras3      := '';
+  vBarras4      := '';
+  vBarras5      := '';
+  vBarras6      := '';
+  vBarras7      := '';
+  vBarras8      := '';
+  vBarras9      := '';
+  vBarras10     := '';
+
+  if not(FileExists(edtPastaSimpleSoft.Text + '\ITEMUNIDADE.xls')) then
+    ShowMessage('Arquivo ITEMUNIDADE.xls não existe na pasta.');
+
+   lblSimple.Caption := 'AGUARDE ABRINDO O ARQUIVO ITEMUNIDADE';
+   lblSimple.refresh;
+
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto        := TProduto.Create;
+  objTributo        := TProdutoTributo.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtPastaSimpleSoft.Text + '\ITEMUNIDADE.xls';
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 500;
+
+     for k := 1 to NrLinhas do
+     begin
+         ConteudoLinha := '';
+         vCodPro       := '';
+         vBarras1      := '';
+         vBarras2      := '';
+         vBarras3      := '';
+         vBarras4      := '';
+         vBarras5      := '';
+         vBarras6      := '';
+         vBarras7      := '';
+         vBarras8      := '';
+         vBarras9      := '';
+         vBarras10     := '';
+         vVenda        := '';
+         vCusto        := '';
+         vUnidade      := '';
+         vFatorConv    := '';
+
+         for r := 1 to NrColunas do
+         begin
+             if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+             begin
+                case (r) of
+                   2  : vCodPro     := VarToStr(RangeMatrix[K, r]);
+                   6  : vFatorConv  := VarToStr(RangeMatrix[K, r]);
+
+                   15 : vBarras1    := VarToStr(RangeMatrix[K, r]);
+                   16 : vBarras2    := VarToStr(RangeMatrix[K, r]);
+                   17 : vBarras3    := VarToStr(RangeMatrix[K, r]);
+                   18 : vBarras4    := VarToStr(RangeMatrix[K, r]);
+                   19 : vBarras5    := VarToStr(RangeMatrix[K, r]);
+                   20 : vBarras6    := VarToStr(RangeMatrix[K, r]);
+                   21 : vBarras7    := VarToStr(RangeMatrix[K, r]);
+                   22 : vBarras8    := VarToStr(RangeMatrix[K, r]);
+
+                   27 : vUnidade    := VarToStr(RangeMatrix[K, r]);
+                end;
+             end;
+            Separador := ' / ';
+            ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+         end;
+         Memo1.Lines.Add(ConteudoLinha);
+         vContador := vContador + 1;
+         //Carregar o objeto
+         if k >= 2 then
+         begin
+           if StrToInt(vCodPro) >= 37385 then
+           begin
+             lblSimple.Caption := 'ITEMUNIDADE ' + vCodPro;
+             lblSimple.refresh;
+
+             with objProduto do
+             begin
+               PrdID := StrToInt(vCodPro);
+               PrdUNCompra := vUnidade;
+               PrdUNVenda := vUnidade;
+               PrdCaixaMaster := StrToCurr(vFatorConv);
+             end;
+
+
+             try
+               vProduto := UClassProduto.RetornarDadosProduto(StrToInt(vCodPro));
+
+               if not(vProduto.PrdId = 0) then
+               begin
+                //Incluir o Produto
+                 if (UClassImportacaoProduto.IncluirProdutoSimpleSoftUnidade(objProduto) = True) then
+                 else
+                 begin
+                    ShowMessage('Erro ao incluir Produto na base de dados.');
+                    Exit;
+                 end;
+
+               end;
+             finally
+
+             end;
+
+
+           end;
+         end;
+     end;
+  finally
+    // Destruir Objetos
+    FreeAndNil(objProduto);
+    {Fecha o Excel}
+    if not VarIsEmpty(Excel) then
+    begin
+      Excel.Quit;
+      Excel := Unassigned;
+      Sheet := Unassigned;
+    end;
+  end;
+
+  vBarras1      := '';
+  vBarras2      := '';
+  vBarras3      := '';
+  vBarras4      := '';
+  vBarras5      := '';
+  vBarras6      := '';
+  vBarras7      := '';
+  vBarras8      := '';
+  vBarras9      := '';
+  vBarras10     := '';
+
+  if not(FileExists(edtPastaSimpleSoft.Text + '\ITEMSERV_EMPR.xls')) then
+    ShowMessage('Arquivo ITEMSERV_EMPR.xls não existe na pasta.');
+
+   lblSimple.Caption := 'AGUARDE ABRINDO O ARQUIVO ITEMSERV_EMPR';
+   lblSimple.refresh;
+
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto        := TProduto.Create;
+  objTributo        := TProdutoTributo.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtPastaSimpleSoft.Text + '\ITEMSERV_EMPR.xls';
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 500;
+
+     for k := 1 to NrLinhas do
+     begin
+         ConteudoLinha := '';
+         vCodPro       := '';
+         vVenda        := '';
+         vCusto        := '';
+         vUnidade      := '';
+         vFatorConv    := '';
+
+         for r := 1 to NrColunas do
+         begin
+             if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+             begin
+                case (r) of
+                   2  : vCodPro     := VarToStr(RangeMatrix[K, r]);
+                   4  : vCusto      := VarToStr(RangeMatrix[K, r]);
+                   9  : vVenda      := VarToStr(RangeMatrix[K, r]);
+                end;
+             end;
+            Separador := ' / ';
+            ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+         end;
+         Memo1.Lines.Add(ConteudoLinha);
+         vContador := vContador + 1;
+         //Carregar o objeto
+         if k >= 2 then
+         begin
+           if StrToInt(vCodPro) >= 37385 then
+           begin
+             lblSimple.Caption := 'ITEMSERV_EMPR ' + vCodPro;
+             lblSimple.refresh;
+
+             with objProduto do
+             begin
+               PrdID := StrToInt(vCodPro);
+               PrdPrecoVenda := StrToCurr(vVenda);
+               PrdPrecoCusto := StrToCurr(vCusto);
+             end;
+
+
+             try
+               vProduto := UClassProduto.RetornarDadosProduto(StrToInt(vCodPro));
+
+               if not(vProduto.PrdId = 0) then
+               begin
+                //Incluir o Produto
+                 if (UClassImportacaoProduto.IncluirProdutoSimpleSoftUnidade(objProduto) = True) then
+                 else
+                 begin
+                    ShowMessage('Erro ao incluir Produto na base de dados.');
+                    Exit;
+                 end;
+
+               end;
+             finally
+
+             end;
+           end;
+         end;
+     end;
+  finally
+    // Destruir Objetos
+    FreeAndNil(objProduto);
+    {Fecha o Excel}
+    if not VarIsEmpty(Excel) then
+    begin
+      Excel.Quit;
+      Excel := Unassigned;
+      Sheet := Unassigned;
+    end;
+  end;
+
+  if not(FileExists(edtPastaSimpleSoft.Text + '\ITEMSERV_CBAR.xls')) then
+    ShowMessage('Arquivo ITEMSERV_CBAR.xls não existe na pasta.');
+
+   lblSimple.Caption := 'AGUARDE ABRINDO O ARQUIVO ITEMSERV_CBAR';
+   lblSimple.refresh;
+
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto        := TProduto.Create;
+  objTributo        := TProdutoTributo.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+     UClassGlobal.TGlobal.GetInstance.EmpId := 1;
+
+     {Esconde Excel}
+     Excel.Visible := False;
+
+     {Abre o Workbook}
+     AXLSFile := edtPastaSimpleSoft.Text + '\ITEMSERV_CBAR.xls';
+     Excel.Workbooks.Open(AXLSFile);
+
+     Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+     Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+     {Pegar o número da última linha}
+     NrLinhas := Excel.ActiveCell.Row;
+
+     {Pegar o número da última coluna}
+     NrColunas := Excel.ActiveCell.Column;
+
+     {Associa a variant WorkSheet com a variant do Delphi}
+     RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+     {Cria o loop para listar os registros no TStringGrid}
+     k := 1;
+     vContador := 500;
+
+     for k := 1 to NrLinhas do
+     begin
+         ConteudoLinha := '';
+         vCodPro       := '';
+         vBarras1      := '';
+
+
+         for r := 1 to NrColunas do
+         begin
+             if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+             begin
+                case (r) of
+                   1  : vCodPro     := VarToStr(RangeMatrix[K, r]);
+                   2 : vBarras1    := VarToStr(RangeMatrix[K, r]);
+                end;
+             end;
+            Separador := ' / ';
+            ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+         end;
+         Memo1.Lines.Add(ConteudoLinha);
+         vContador := vContador + 1;
+         //Carregar o objeto
+         if k >= 2 then
+         begin
+           if StrToInt(vCodPro) >= 37385 then
+           begin
+             lblSimple.Caption := 'ITEMSERV_CBAR ' + vCodPro;
+             lblSimple.refresh;
+
+             with objProduto do
+             begin
+               PrdID := StrToInt(vCodPro);
+             end;
+
+             try
+               vProdutoBarras := UClassProduto.RetonarProdutoCodBarras(Trim(vBarras1), True);
+
+               var  Query: TFDQuery;
+
+               Query := TFDQuery.Create(nil);
+               try
+                 Query.Connection := DMBase.fdconBase;
+                 Query.Transaction := DMBase.fdtrnsBase;;
+                 Query.Close;
+                 Query.SQL.Clear;
+                 Query.SQL.Add('update or insert into TB_PROD_CODIGO_BARRAS (PRDC_EMPRESA, PRDC_PRODUTO, PRDC_COD_BARRAS, PRDC_SEQUENCIA, ');
+                 Query.SQL.Add('                                             PRDC_PRINCIPAL)                                              ');
+                 Query.SQL.Add('values (:PRDC_EMPRESA, :PRDC_PRODUTO, :PRDC_COD_BARRAS, :PRDC_SEQUENCIA, :PRDC_PRINCIPAL)                 ');
+                 Query.SQL.Add('matching (PRDC_EMPRESA, PRDC_PRODUTO, PRDC_COD_BARRAS)');
+
+                 Query.ParamByName('PRDC_EMPRESA').AsInteger   := 1;
+                 Query.ParamByName('PRDC_PRODUTO').AsInteger   := objProduto.PrdID;
+                 Query.ParamByName('PRDC_COD_BARRAS').AsString := vBarras1;
+                 Query.ParamByName('PRDC_SEQUENCIA').AsInteger := UClassProduto.SequencialProdutoCodBarras(objProduto.PrdID, DMBase.fdtrnsBase);
+
+                 if UClassProduto.SequencialProdutoCodBarras(objProduto.PrdID, DMBase.fdtrnsBase) = 1 then
+                   Query.ParamByName('PRDC_PRINCIPAL').AsString  := 'S'
+                 else
+                   Query.ParamByName('PRDC_PRINCIPAL').AsString  := 'N';
+
+                 Query.ExecSQL;
+                 Query.Close;
+
+                 if DMBase.fdtrnsBase.Active then
+                   dmbase.fdtrnsBase.CommitRetaining;
+
+
+               finally
+                  FreeAndNil(Query);
+               end;
+             finally
+               FreeAndNil(vProdutoBarras);
+             end;
+
+           end;
+         end;
+     end;
+  finally
+    // Destruir Objetos
+    FreeAndNil(objProduto);
+    {Fecha o Excel}
+    if not VarIsEmpty(Excel) then
+    begin
+      Excel.Quit;
+      Excel := Unassigned;
+      Sheet := Unassigned;
+    end;
+  end;
+
+
 end;
 
 procedure TfrmImportacaoWgestor.btnImportaClientesAliberClick(Sender: TObject);
@@ -1982,21 +2617,21 @@ begin
                        case (r) of
 
                           1  : vCodCli      := VarToStr(RangeMatrix[K, r]);
-                          2  : vCnpj        := VarToStr(RangeMatrix[K, r]);
-                          3  : vInsc        := VarToStr(RangeMatrix[K, r]);
-                          4  : vNome        := VarToStr(RangeMatrix[K, r]);
-                          5  : vFantasia    := VarToStr(RangeMatrix[K, r]);
-                          6  : vEndereco    := VarToStr(RangeMatrix[K, r]);
-                          7  : vNumero      := VarToStr(RangeMatrix[K, r]);
-                          8  : vComplemento := VarToStr(RangeMatrix[K, r]);
-                          9  : vBairro      := VarToStr(RangeMatrix[K, r]);
-                          11 : vCep         := VarToStr(RangeMatrix[K, r]);
-                          12 : vCadastro    := VarToStr(RangeMatrix[K, r]);
-                          13 : vObs1        := VarToStr(RangeMatrix[K, r]);
-                          14 : vTel         := VarToStr(RangeMatrix[K, r]);
-                          15 : vEmail       := VarToStr(RangeMatrix[K, r]);
+                          2  : vNome        := VarToStr(RangeMatrix[K, r]);
+                          3  : vFantasia    := VarToStr(RangeMatrix[K, r]);
+                          4  : vCnpj        := VarToStr(RangeMatrix[K, r]);
+                          5  : vNumero      := VarToStr(RangeMatrix[K, r]);
 
+                          //3  : vInsc        := VarToStr(RangeMatrix[K, r]);
+                          //6  : vEndereco    := VarToStr(RangeMatrix[K, r]);
 
+                          //8  : vComplemento := VarToStr(RangeMatrix[K, r]);
+                          //9  : vBairro      := VarToStr(RangeMatrix[K, r]);
+                          //11 : vCep         := VarToStr(RangeMatrix[K, r]);
+                          //12 : vCadastro    := VarToStr(RangeMatrix[K, r]);
+                          //13 : vObs1        := VarToStr(RangeMatrix[K, r]);
+                          //14 : vTel         := VarToStr(RangeMatrix[K, r]);
+                          //15 : vEmail       := VarToStr(RangeMatrix[K, r]);
                           //2  : vNascimento  := VarToStr(RangeMatrix[K, r]);
                           //10 : vEstado      := VarToStr(RangeMatrix[K, r]);
                           //13 : vCelular     := VarToStr(RangeMatrix[K, r]);
@@ -2049,10 +2684,10 @@ begin
                      CliId              := StrToInt(vCodCli);  //vContador;   //
                      CliRSocialNome     := Trim(Copy(vNome, 0, 100));
                      CliFantasiaApelido := Trim(Copy(vNome, 0, 100));  // vFantasia;
-                     CliEndereco        := vEndereco;
-                     CliNumero          := vNumero;
-                     CliComplemento     := vComplemento;
-                     CliBairro          := vBairro;
+                     //CliEndereco        := vEndereco;
+                     //CliNumero          := vNumero;
+                     //CliComplemento     := vComplemento;
+                     //CliBairro          := vBairro;
 
                      //CliObservacao      := vObs; // +
 
@@ -2067,8 +2702,28 @@ begin
 //                     begin
 //                        objCliente.CliCidade.CidId := RetornaMeuCodigoCidadePorNome(vCidade);
 //                     end;
-                     CliCep             := vCep;
-                     CliTelefone        := vObs1 + Copy(vTel,0, 20);
+
+                     vCidade := '2334';
+
+                     //CliCep             := vCep;
+                     //CliTelefone        := vObs1 + Copy(vTel,0, 20);
+
+
+                     // PARA PUXAR DE SIMÃO PEREIRA (MERCADO TREM BÃO).
+                        if (vNumero <> '5') then
+                        begin
+                          CliCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 11);
+                          CliIeRg            := EmptyStr;
+                          CliTipoPessoa      := 'F';
+                        end
+                        else
+                        begin
+                          CliCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+                          CliIeRg            := vInsc;
+                          CliTipoPessoa      := 'J';
+                        end;
+
+
 
                      //vCPF := StringReplace(vCPF,'.', '',[rfReplaceAll]);
                      //vCPF := StringReplace(vCPF,'/', '',[rfReplaceAll]);
@@ -2137,9 +2792,9 @@ begin
                          //  end
                          //else
                          //  begin
-                             CliCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
-                             CliIeRg            := vInsc;
-                             CliTipoPessoa      := 'J';
+               //              CliCnpjCpf         := Copy(UClassGlobal.TGlobal.GetInstance.RemoveMascara(vCnpj), 0, 14);
+               //              CliIeRg            := vInsc;
+               //              CliTipoPessoa      := 'J';
                          //end;
                      //  end;
 
@@ -2156,17 +2811,17 @@ begin
                      //end;
 
                      //CliCelular       := vCelular;
-                     CliEmail         := Copy(vEmail, 1, 50);
+                     //CliEmail         := Copy(vEmail, 1, 50);
 
-                     vCadastro := Copy(vCadastro, 1, 10);
-                     if (vCadastro = EmptyStr) then
-                       begin
-                         CliDtCadastro  := StrToDate('01/01/2000');
-                       end
-                     else
-                       begin
-                         CliDtCadastro  := StrToDate(vCadastro);   // vNasci := Copy(vNascimento, 3, 1);
-                     end;
+                     //vCadastro := Copy(vCadastro, 1, 10);
+                     //if (vCadastro = EmptyStr) then
+                     //  begin
+                     //    CliDtCadastro  := StrToDate('01/01/2000');
+                     //  end
+                     //else
+                     //  begin
+                     //    CliDtCadastro  := StrToDate(vCadastro);   // vNasci := Copy(vNascimento, 3, 1);
+                     //end;
 
                      //if (vLimiteCred = EmptyStr) then
                      //  begin
@@ -2961,7 +3616,7 @@ begin
 
      {Cria o loop para listar os registros no TStringGrid}
      k := 1;
-     vContador := 0;
+     vContador := 500;
 
      for k := 1 to NrLinhas do
         begin
@@ -2997,18 +3652,21 @@ begin
                     begin
                        case (r) of
 
-                          1  : vCodPro     := VarToStr(RangeMatrix[K, r]);
+                          //1  : vCodPro     := VarToStr(RangeMatrix[K, r]);
+
+                          1  : vBarras     := VarToStr(RangeMatrix[K, r]);
                           2  : vNome       := VarToStr(RangeMatrix[K, r]);
                           3  : vUnidade    := VarToStr(RangeMatrix[K, r]);
-                          4  : vCusto      := VarToStr(RangeMatrix[K, r]);
-                          5  : vVenda      := VarToStr(RangeMatrix[K, r]);
-                          6  : vNcm        := VarToStr(RangeMatrix[K, r]);
-                          7  : vCEST       := VarToStr(RangeMatrix[K, r]);
-                          8  : vCadastro   := VarToStr(RangeMatrix[K, r]);
+                          4  : vVenda      := VarToStr(RangeMatrix[K, r]);
+
+                          //4  : vCusto      := VarToStr(RangeMatrix[K, r]);
+                          //6  : vNcm        := VarToStr(RangeMatrix[K, r]);
+                          //7  : vCEST       := VarToStr(RangeMatrix[K, r]);
+                          //8  : vCadastro   := VarToStr(RangeMatrix[K, r]);
 
 
                           //4  : vLucro      := VarToStr(RangeMatrix[K, r]);
-                          //2  : vBarras     := VarToStr(RangeMatrix[K, r]);
+
                           //3  : vEstoque    := VarToStr(RangeMatrix[K, r]);
                           //5  : vObs        := VarToStr(RangeMatrix[K, r]);   // grupo
                           //7  : vObs1       := VarToStr(RangeMatrix[K, r]);    // fornecedor principal
@@ -3037,7 +3695,7 @@ begin
                   with objProduto do
                   begin
 
-                     PrdID                 := StrToInt(vCodPro);   //vContador;
+                     PrdID                 := vContador; // StrToInt(vCodPro);
                      PrdStatus             := 'A';
                      PrdDescricao          := Trim(Copy(vNome, 0, 100));
 
@@ -3074,6 +3732,14 @@ begin
                      //    PrdLucro := StrToCurr(vLucro);
                      //end;
 
+                     if (vBarras = EmptyStr) then
+                     begin
+                        PrdCodBarras := '';
+                     end
+                     else
+                     begin
+                        PrdCodBarras := vBarras;
+                     end;
                      //PrdCodBarras          := vBarras;
 
                      //if (vUnidade = EmptyStr) then
@@ -3181,7 +3847,7 @@ begin
 //                    objProdutoTributo.PrdtIcmsCsosn := '500';
 //                  end;
 
-                  objProdutoTributo.PrdtProduto        := StrToInt(vCodPro);   // vContador.
+                  objProdutoTributo.PrdtProduto        :=  vContador; // StrToInt(vCodPro);
                   objProdutoTributo.PrdtTipoProduto    := '00';
                   objProdutoTributo.PrdtIcmsOrigem     := '0';
                   objProdutoTributo.PrdtIpiCst         := '53';
@@ -3576,6 +4242,13 @@ begin
      Closefile(VarTXTErro);    //fecha o handle de arquivo
 
   end;
+end;
+
+procedure TfrmImportacaoWgestor.btnArquivoRRClick(Sender: TObject);
+begin
+  inherited;
+  if (JvSelectDirectory1.Execute) then
+    edtPastaSimpleSoft.Text :=  JvSelectDirectory1.Directory;
 end;
 
 procedure TfrmImportacaoWgestor.btnBuscaCnpjClick(Sender: TObject);

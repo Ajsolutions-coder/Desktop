@@ -1,129 +1,125 @@
 inherited frmManAlteraPrecoVenda: TfrmManAlteraPrecoVenda
   Caption = 'Altera Pre'#231'o de Venda'
-  ClientHeight = 330
+  ClientHeight = 314
   ClientWidth = 862
-  ExplicitWidth = 878
-  ExplicitHeight = 369
+  ExplicitWidth = 874
+  ExplicitHeight = 352
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 275
+    Top = 254
     Width = 862
-    Height = 55
-    ExplicitTop = 276
-    ExplicitWidth = 866
-    ExplicitHeight = 55
+    ExplicitTop = 270
+    ExplicitWidth = 862
     object lblStatus: TLabel [0]
       Left = 2
       Top = 2
       Width = 487
-      Height = 51
+      Height = 56
       Align = alLeft
       AutoSize = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clRed
-      Font.Height = -27
+      Font.Height = -24
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
       ParentFont = False
       Layout = tlCenter
+      StyleElements = [seClient, seBorder]
+      ExplicitHeight = 60
     end
     inherited btnCancelar: TcxButton
-      AlignWithMargins = True
-      Left = 615
-      Top = 5
+      Left = 620
       Width = 120
-      Height = 45
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 615
+      ExplicitLeft = 607
       ExplicitTop = 5
       ExplicitWidth = 120
       ExplicitHeight = 45
     end
     inherited btnConfirmar: TcxButton
-      AlignWithMargins = True
-      Left = 741
-      Top = 5
+      Left = 740
       Width = 120
-      Height = 45
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 741
-      ExplicitTop = 4
+      ExplicitLeft = 733
+      ExplicitTop = 5
       ExplicitWidth = 120
       ExplicitHeight = 45
     end
     inherited btnFechar: TcxButton
-      Left = 242
-      Top = 70
+      Left = 519
       Enabled = False
       LookAndFeel.SkinName = ''
       Visible = False
-      ExplicitLeft = 242
-      ExplicitTop = 70
+      ExplicitLeft = 503
+      ExplicitHeight = 51
     end
   end
   inherited pnlDados: TPanel
     Width = 862
-    Height = 275
-    ExplicitWidth = 866
-    ExplicitHeight = 276
+    Height = 254
+    ExplicitWidth = 858
+    ExplicitHeight = 274
     inherited pgcManutencao: TPageControl
-      Width = 862
-      Height = 272
-      ExplicitWidth = 862
-      ExplicitHeight = 272
+      Width = 858
+      Height = 250
+      ExplicitWidth = 854
+      ExplicitHeight = 270
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 854
-        ExplicitHeight = 244
+        ExplicitWidth = 850
+        ExplicitHeight = 222
         inherited pnlDadosPrincipais: TPanel
-          Width = 854
-          Height = 244
-          ExplicitWidth = 858
-          ExplicitHeight = 244
+          Width = 850
+          Height = 222
+          ExplicitWidth = 846
+          ExplicitHeight = 242
           object pnl1: TPanel
             Left = 2
             Top = 2
-            Width = 850
-            Height = 240
+            Width = 846
+            Height = 218
             Align = alClient
             TabOrder = 0
-            ExplicitWidth = 854
+            ExplicitWidth = 842
+            ExplicitHeight = 238
             object lblCodigoBarras: TLabel
               Left = 10
               Top = 13
-              Width = 126
+              Width = 144
               Height = 19
               Caption = 'C'#243'digo de Barras '
               Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
+              Font.Color = clNavy
               Font.Height = -16
               Font.Name = 'Tahoma'
-              Font.Style = []
+              Font.Style = [fsBold]
               ParentFont = False
             end
             object lbl1: TLabel
-              Left = 515
-              Top = 13
-              Width = 110
+              Left = 10
+              Top = 117
+              Width = 127
               Height = 19
               Caption = 'Pre'#231'o de Venda'
               Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
+              Font.Color = clNavy
               Font.Height = -16
               Font.Name = 'Tahoma'
-              Font.Style = []
+              Font.Style = [fsBold]
               ParentFont = False
             end
             object lblDescricao: TLabel
-              Left = 10
-              Top = 114
-              Width = 829
-              Height = 120
+              AlignWithMargins = True
+              Left = 416
+              Top = 4
+              Width = 426
+              Height = 210
+              Align = alRight
               Alignment = taCenter
               AutoSize = False
               Color = clWhite
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
-              Font.Height = -48
+              Font.Height = -37
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentColor = False
@@ -133,9 +129,9 @@ inherited frmManAlteraPrecoVenda: TfrmManAlteraPrecoVenda
               WordWrap = True
             end
             object edtPrecoVenda: TJvCalcEdit
-              Left = 515
-              Top = 38
-              Width = 324
+              Left = 10
+              Top = 142
+              Width = 391
               Height = 66
               DisplayFormat = ',0.00'
               Font.Charset = DEFAULT_CHARSET

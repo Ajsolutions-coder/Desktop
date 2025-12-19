@@ -21,7 +21,11 @@ uses
   cxLookAndFeelPainters, cxContainer, cxEdit, cxDropDownEdit, cxLookupEdit,
   cxDBLookupEdit, cxDBLookupComboBox, cxTextEdit, cxMaskEdit, cxCalc, UClassGlobal,
   dxSkinMetropolis, dxSkinMetropolisDark, dxSkinOffice2013DarkGray,
-  dxSkinOffice2013LightGray, Vcl.Mask, JvExMask, JvToolEdit, JvDBControls;
+  dxSkinOffice2013LightGray, Vcl.Mask, JvExMask, JvToolEdit, JvDBControls,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
 
 type
   TFrmOrcamentoSuprimentoSangria = class(TFrmManPadrao)
@@ -34,10 +38,10 @@ type
     cbbEspecieMoeda: TcxComboBox;
     grpDescricao: TGroupBox;
     edtDescricao: TEdit;
+    lblCaixaDestino: TLabel;
     grpCaixaDestino: TGroupBox;
     edtNomeCaixaDestino: TcxTextEdit;
     edtFHC_CAIXA: TJvComboEdit;
-    lblCaixaDestino: TLabel;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -229,14 +233,14 @@ begin
   begin
     grpCaixaDestino.Enabled := False;
     grpCaixaDestino.Visible := False;
-    Self.Height := 350;
+    Self.Height := 361;
   end
   else
   if not(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_INFORMAR_CX_SANGRIA.AsString = 'S') then
   begin
     grpCaixaDestino.Enabled := False;
     grpCaixaDestino.Visible := False;
-    Self.Height := 350;
+    Self.Height := 361;
   end;
 
   if (ParametroAbertura.pString01 = 'Suprimento') then

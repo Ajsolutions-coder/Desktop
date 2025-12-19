@@ -693,7 +693,7 @@ begin
     else
       vFornecedor.ForTipoPessoa := 'J';
 
-    UClassFornecedor.IncluirFornecedor(vFornecedor);
+    UClassFornecedor.IncluirFornecedor(vFornecedor, DMBase.fdtrnsBase);
   finally
     FreeAndNil(vFornecedor);
   end;

@@ -103,9 +103,6 @@ inherited FrmCadCliente: TFrmCadCliente
         ExplicitWidth = 537
         Width = 541
       end
-      inherited chkTodaParte: TcxCheckBox
-        Left = 1038
-      end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 155
         Width = 159
@@ -325,17 +322,17 @@ inherited FrmCadCliente: TFrmCadCliente
   end
   inherited pmOpcoes: TPopupMenu
     object AlterarVrios1: TMenuItem [0]
-      Caption = 'Alterar V'#225'rios'
-      ImageIndex = 8
+      Caption = 'Altera'#231#227'o em Massa'
+      ImageIndex = 33
       OnClick = AlterarVrios1Click
     end
-    object Exportarcadastrocompleto: TMenuItem
-      Caption = 'Exportar cadastro completo'
+    object Exportarcadastrocompleto: TMenuItem [1]
+      Caption = 'Exportar Dados Outra Empresa'
+      ImageIndex = 51
       OnClick = ExportarcadastrocompletoClick
     end
-    object ExportarDadosSite1: TMenuItem
-      Caption = 'Exportar Dados Site'
-      OnClick = ExportarDadosSite1Click
+    object mntmN1: TMenuItem [2]
+      Caption = '-'
     end
   end
   inherited dxComponentPrinter: TdxComponentPrinter
@@ -687,6 +684,11 @@ inherited FrmCadCliente: TFrmCadCliente
       item
         Items = <
           item
+            Action = actTodos
+            Caption = '&Todos'
+            ImageIndex = 32
+          end
+          item
             Action = actAtivo
             Caption = '&Ativo'
             ImageIndex = 30
@@ -695,11 +697,6 @@ inherited FrmCadCliente: TFrmCadCliente
             Action = actInativo
             Caption = '&Inativo'
             ImageIndex = 31
-          end
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 32
           end>
         ActionBar = acttb1
       end>

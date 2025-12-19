@@ -4,7 +4,7 @@ interface
 uses db, SysUtils, FireDAC.Comp.Client, ACBrValidador, ActnMan, ActnList, Vcl.Controls, System.Types, Vcl.Forms, Math,
     IdIOHandlerSocket, IdIOHandlerStack, IdSSL, IdSSLOpenSSL, IdSMTP, IdMessage, IdIPWatch, FireDAC.FMXUI.Wait,
     IdExplicitTLSClientServerBase, System.Classes, IdAttachmentFile, windows,
-    FireDAC.Phys, FireDAC.Comp.UI, FireDAC.Phys.FB,
+    FireDAC.Phys, FireDAC.Comp.UI, FireDAC.Phys.FB, System.Character,
     FireDAC.Stan.Option, FireDAC.Stan.Error, FireDAC.UI.Intf, IdICMPClient,
     FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.VCLUI.Wait, Dialogs, Printers, WinSpool,
     Messages, Winapi.WinInet, System.IniFiles, ACBRMail, IdFTP, System.JSON, REST.Response.Adapter,
@@ -32,6 +32,7 @@ type
     pString08: string;
     pString09: string;
     pString10: string;
+    pXML: string;
     pData01: TDate;
     pData02: TDate;
     pData03: TDate;
@@ -796,6 +797,7 @@ type
     function getConexaoInternet: Boolean;
     procedure EnviarComandoImpressora(pComando, pMarca: string);
     function RetornaNumerosString(fField : String): String;
+    function StringTemLetras(const S: string): Boolean;
     function SubstituirCaracterEspecial(aTexto : string; aLimExt : boolean) : string;
     function VerificaConexaoInternet(): Boolean;
 
@@ -845,6 +847,7 @@ type
   procedure ConstruiSplash(pMsg, pAcao: String; pProgressBar: Boolean = False);
 
   procedure InitParametro(var vPar: TParametro);
+  function SoNumero(fField : String): String;
 
 
 implementation
@@ -853,6 +856,18 @@ implementation
 
 uses UDMBase, UClassUsuario, USplash, UClassImpressoras, UClassEmpresa, Wpp.Manager, Wpp.Types;
 
+
+function TGlobal.StringTemLetras(const S: string): Boolean;
+var
+  C: Char;
+begin
+  Result := False;
+  for C in S do
+  begin
+    if TCharacter.IsLetter(C) or (C = ' ') then
+      Exit(True);
+  end;
+end;
 
 function TGlobal.StringToHex(S: String): string;
 var I: Integer;
@@ -1737,8 +1752,12 @@ begin
     NovaQuery.FieldByName(pCampoID).AsInteger := pID;
     for i := 0 to NovaQuery.Fields.Count - 1 do
     begin
+      try
       if not(NovaQuery.Fields[i].FieldName = pCampoID) and not(NovaQuery.Fields[i].ReadOnly) then
         NovaQuery.Fields[i].Value := pQuery.FieldByName(NovaQuery.Fields[i].FieldName).Value;
+      except
+
+      end;
     end;
     NovaQuery.Post;
   finally
@@ -3658,6 +3677,16 @@ begin
   vPar.pBoolean05 := False;
 
   vPar.pTransacao := nil;
+end;
+
+function SoNumero(fField : String): String;
+var
+  I : Byte;
+begin
+   Result := '';
+   for I := 1 To Length(fField) do
+       if fField [I] In ['0'..'9'] Then
+            Result := Result + fField [I];
 end;
 
 end.

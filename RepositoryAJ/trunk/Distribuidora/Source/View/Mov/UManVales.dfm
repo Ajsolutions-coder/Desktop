@@ -1,27 +1,38 @@
 inherited frmManVales: TfrmManVales
   Caption = 'Manuten'#231#227'o de Vales'
-  ClientHeight = 283
-  ExplicitWidth = 639
-  ExplicitHeight = 312
-  PixelsPerInch = 96
+  ClientHeight = 282
+  ClientWidth = 621
+  ExplicitWidth = 637
+  ExplicitHeight = 321
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 237
+    Top = 222
+    Width = 621
     ExplicitTop = 237
+    inherited btnCancelar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnConfirmar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnFechar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
   end
   inherited pnlDados: TPanel
-    Height = 237
+    Width = 621
+    Height = 222
     ExplicitHeight = 237
     inherited pgcManutencao: TPageControl
-      Height = 233
+      Width = 621
+      Height = 219
       ExplicitHeight = 233
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 205
+        ExplicitWidth = 613
+        ExplicitHeight = 191
         inherited pnlDadosPrincipais: TPanel
-          Height = 205
+          Width = 613
+          Height = 191
           ExplicitHeight = 205
           object lbl1: TLabel
             Left = 10

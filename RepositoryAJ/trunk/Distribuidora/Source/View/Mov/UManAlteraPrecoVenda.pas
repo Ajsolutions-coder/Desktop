@@ -77,7 +77,7 @@ procedure TfrmManAlteraPrecoVenda.btnConfirmarClick(Sender: TObject);
 begin
   inherited;
   GravarDadosProduto(pCodigoProduto, edtPrecoVenda.Value);
-  lblStatus.Caption := 'Registro(s) atualizado(s): ' + FormatFloat('####0', UClassProduto.VerificaTotalRegistrosAtualizados);
+  lblStatus.Caption := 'Produtos(s) atualizado(s): ' + FormatFloat('####0', UClassProduto.VerificaTotalRegistrosAtualizados);
   lblStatus.Refresh;
   edtCodigo.Clear;
   lblDescricao.Caption := EmptyStr;
@@ -164,7 +164,7 @@ procedure TfrmManAlteraPrecoVenda.FormShow(Sender: TObject);
 begin
   inherited;
   edtCodigo.SetFocus;
-  lblStatus.Caption := 'Registro(s) atualizado(s): ' + FormatFloat('####0', UClassProduto.VerificaTotalRegistrosAtualizados);
+  lblStatus.Caption := 'Produtos(s) atualizado(s): ' + FormatFloat('####0', UClassProduto.VerificaTotalRegistrosAtualizados);
   lblStatus.Refresh;
 end;
 

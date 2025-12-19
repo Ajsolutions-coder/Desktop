@@ -4271,6 +4271,8 @@ inherited FrmManEmpresa: TFrmManEmpresa
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitWidth = 716
+          ExplicitHeight = 489
           object GroupBox1: TGroupBox
             Left = 5
             Top = 2
@@ -4287,6 +4289,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 706
             object Label36: TLabel
               Left = 11
               Top = 22
@@ -4423,6 +4426,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 706
             object Label42: TLabel
               Left = 11
               Top = 20
@@ -4659,6 +4663,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 706
             object Label52: TLabel
               Left = 369
               Top = 19
@@ -4745,6 +4750,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
+            ExplicitWidth = 706
             object lbl3: TLabel
               Left = 11
               Top = 21
@@ -4885,8 +4891,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitWidth = 716
-          ExplicitHeight = 489
           object lbl20: TLabel
             Left = 427
             Top = 443
@@ -4915,7 +4919,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 700
             object Label39: TLabel
               Left = 444
               Top = 12
@@ -5121,7 +5124,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 14
-              ExplicitWidth = 690
               object Label22: TLabel
                 Left = 602
                 Top = 18
@@ -5468,7 +5470,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 15
-              ExplicitWidth = 690
               object Label63: TLabel
                 Left = 602
                 Top = 17
@@ -5815,7 +5816,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 13
-              ExplicitWidth = 690
               object Label20: TLabel
                 Left = 602
                 Top = 18
@@ -6016,7 +6016,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 16
-              ExplicitWidth = 696
               Height = 21
               Width = 700
             end
@@ -9078,7 +9077,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
           object dbedtEMPC_WHATSUP_PASTA: TJvDBComboEdit
             Left = 10
             Top = 70
-            Width = 681
+            Width = 669
             Height = 21
             CharCase = ecUpperCase
             DataField = 'EMPC_WHATSUP_PASTA'

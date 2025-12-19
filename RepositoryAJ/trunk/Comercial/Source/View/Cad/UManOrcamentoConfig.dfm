@@ -381,8 +381,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitLeft = 4
-            ExplicitTop = 2
+            ExplicitWidth = 637
             object lblCodigoECF: TLabel
               Left = 10
               Top = 20

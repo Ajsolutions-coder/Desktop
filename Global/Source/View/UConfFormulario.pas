@@ -24,15 +24,17 @@ uses
   dxSkinSilver, dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008,
   dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
   dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter, dxSkinMetropolis,
-  dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray;
+  dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations, Vcl.Menus, cxButtons;
 
 type
   TfrmConfFormulario = class(TForm)
     pnlTitulo: TPanel;
     pnlControles: TPanel;
-    btnAtualizar: TBitBtn;
-    btnCancelar: TBitBtn;
-    btnGravar: TBitBtn;
     cxgrdFormulario: TcxGrid;
     cxgrdFormularioDBTableView1: TcxGridDBTableView;
     cxgrdFormularioLevel1: TcxGridLevel;
@@ -48,6 +50,9 @@ type
     cxgrdFormularioDBTableView1FORM_HABILITAR: TcxGridDBColumn;
     btnDesmarcar: TBitBtn;
     btnMarcar: TBitBtn;
+    btnCancelar: TcxButton;
+    btnGravar: TcxButton;
+    btnAtualizar: TcxButton;
     constructor Create(AOwner: TComponent; pAction: TActionManager );
     procedure btnAtualizarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);

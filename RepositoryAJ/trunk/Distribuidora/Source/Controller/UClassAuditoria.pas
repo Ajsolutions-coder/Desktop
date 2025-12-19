@@ -154,7 +154,17 @@ begin
   DMAuditoria.fdqryLISTA_AUDITORIA_ITEM.Open();
 end;
 
-procedure AuditarQuery(pTabela, pTabelaDesc, pIdRegistro, pDescRegistro, pAcao: string; pDataAcao: TDateTime; QryAnterior, QryAtual: TFDQuery; pTransacao: TFDTransaction; pUsuario: Integer; pUsuarioCan: string = '');
+procedure AuditarQuery(pTabela,
+                       pTabelaDesc,
+                       pIdRegistro,
+                       pDescRegistro,
+                       pAcao: string;
+                       pDataAcao: TDateTime;
+                       QryAnterior,
+                       QryAtual: TFDQuery;
+                       pTransacao: TFDTransaction;
+                       pUsuario: Integer;
+                       pUsuarioCan: string = '');
 var
   i, j, vSequencia: integer;
   vObjAuditoria: TAuditoria;

@@ -35,7 +35,8 @@ uses
   FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
   FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet,
   FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
-  cxTextEdit, cxMaskEdit, cxDropDownEdit, cxCheckBox;
+  cxTextEdit, cxMaskEdit, cxDropDownEdit, cxCheckBox, System.Actions,
+  Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
 
 type
   TFrmMovPedidoVenda = class(TFrmCadPadrao)
@@ -128,6 +129,13 @@ type
     btnNFe: TcxButton;
     btnFaturar: TcxButton;
     btnWhatsApp: TcxButton;
+    actnmngrLegenda: TActionManager;
+    actAberto: TAction;
+    actFaturado: TAction;
+    actCancelado: TAction;
+    actEmCarga: TAction;
+    actOrcamento: TAction;
+    actBloqueado: TAction;
     procedure btnIncluirClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -155,6 +163,12 @@ type
     procedure btnConfiguraClick(Sender: TObject);
     procedure mntmImpressoporEmail1Click(Sender: TObject);
     procedure btnWhatsAppClick(Sender: TObject);
+    procedure actAbertoExecute(Sender: TObject);
+    procedure actFaturadoExecute(Sender: TObject);
+    procedure actCanceladoExecute(Sender: TObject);
+    procedure actEmCargaExecute(Sender: TObject);
+    procedure actOrcamentoExecute(Sender: TObject);
+    procedure actBloqueadoExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -278,6 +292,42 @@ begin
   finally
     FrmManNotaFiscalEmitida.Release;
   end;
+end;
+
+procedure TFrmMovPedidoVenda.actAbertoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoVenda.actBloqueadoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoVenda.actCanceladoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoVenda.actEmCargaExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoVenda.actFaturadoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoVenda.actOrcamentoExecute(Sender: TObject);
+begin
+  inherited;
+//
 end;
 
 procedure TFrmMovPedidoVenda.btnAlterarClick(Sender: TObject);

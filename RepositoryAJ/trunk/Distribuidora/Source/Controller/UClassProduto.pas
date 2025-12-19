@@ -254,6 +254,7 @@ Type
     FPrdSeqPrcLicitacao: Integer;
     FPrdGrupoExportar : string;
     FPrdCodigo : String;
+    FPrdCodBalanca : Integer;
 
   Published
     property PrdID                 : Integer  read FPrdID                   write FPrdID;
@@ -314,6 +315,8 @@ Type
     property PrdSeqPrcLicitacao    : Integer read FPrdSeqPrcLicitacao       write FPrdSeqPrcLicitacao;
     property PrdGrupoExportar      : string read FPrdGrupoExportar          write FPrdGrupoExportar;
     property PrdCodigo             : string read FPrdCodigo                 write FPrdCodigo;
+
+    property PrdCodBalanca         : Integer read FPrdCodBalanca            write FPrdCodBalanca;
   End;
 
   TProdutoItem = Class
@@ -730,6 +733,11 @@ Type
   procedure DesmarcarTodosProdutos(pTransacao: TFDTransaction);
   function EnviarProdutosGondola(pRegistros: TCxGridDBTableView; pTrocarPreco: boolean = False): integer;
 
+  procedure AtualizarGrupoTributacao(pProdutoMov: TProduto; pTransacao: TFDTransaction);
+  function VerificarCodBalancaExiste(pProduto: integer; pCodBalanca: string): Boolean;
+
+  function ConsultarGTIN(pCodBarras: String; pAletarBarras: Boolean; pMostrarMsg: Boolean; pMostrarMsgFrente: Boolean): String;
+
   var
     // Querys para Lançar a Auditoria
     QryAnterior, QryNovo: TFDQuery;
@@ -751,7 +759,7 @@ Type
 implementation
 
 uses UClassAuditoria, UClassUnidadeMedida, UClassGrade, UClassExportarCadastro,
-  UClassEmpresa, UDMEmpresa, UClassCliente, UClassGondola, UClassSetorMov, UDMAcertoEstoque, UClassAcertoEstoque, UClassRegistroUtilizado, UManProduto, USplash;
+  UClassEmpresa, UDMEmpresa, UClassCliente, UClassGondola, UClassSetorMov, UDMAcertoEstoque, UClassAcertoEstoque, UClassRegistroUtilizado, UManProduto, USplash, UClassGTIN;
 
 procedure AbrirQueryLista;
 begin
@@ -871,6 +879,8 @@ begin
     DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  order by tb_produto.prd_id desc, tb_produto.prd_descricao ')
   else
     DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  order by tb_produto.prd_descricao ');
+
+  DMProduto.fdqryLISTA_PRODUTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
 
   DMProduto.fdqryLISTA_PRODUTO.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMProduto.fdqryLISTA_PRODUTO.Open();
@@ -1209,67 +1219,9 @@ end;
 procedure FiltrarQueryPesquisaProduto(pValor: string; pMostrarInativo: Boolean = False);
 begin
   DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.Close;
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Clear;
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add(' select                                                                                                                                                          ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_empresa,                                                                                                                                     ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_id,                                                                                                                                          ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_referencia,                                                                                                                                          ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     (select first 1 tb_prod_codigo_barras.prdc_cod_barras from tb_prod_codigo_barras                                                                            ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('       where (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                                                                                                 ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('       and (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)                                                                                              ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('       and (tb_prod_codigo_barras.prdc_principal =  ''S'')                                                                                                       ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('      ) as prd_cod_barras,                                                                                                                                       ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_descricao,                                                                                                                                   ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_limite_desconto,                                                                                                                             ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_grupo,                                                                                                                                       ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_subgrupo,                                                                                                                                    ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_marca,                                                                                                                                       ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_un_compra,                                                                                                                                   ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_preco_custo,                                                                                                                                 ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_un_venda,                                                                                                                                    ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_preco_venda,                                                                                                                                 ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_tipo_produto,                                                                                                                                ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_status,                                                                                                                                      ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_lucro,                                                                                                                                       ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_estoque,                                                                                                                                     ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_estoque_nf,                                                                                                                                  ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_estoque_minimo,                                                                                                                              ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_prod_grupo.pgru_descricao,                                                                                                                               ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_prod_marca.pmar_descricao,                                                                                                                               ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_ncm,                                                                                                                                         ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     coalesce(tb_produto.prd_especial, ''N'') as prd_especial,                                  ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_preco_venda_atacado,                                                        ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_preco_venda_varejo,                                                         ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('     tb_produto.prd_preco_venda_shopping                                                        ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add(' from tb_produto                                                                                                                                                 ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('   left outer join tb_prod_grupo on (tb_produto.prd_grupo = tb_prod_grupo.pgru_id) and (tb_produto.prd_empresa = tb_prod_grupo.pgru_empresa)                     ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('   left outer join tb_prod_marca on (tb_produto.prd_marca = tb_prod_marca.pmar_id) and (tb_produto.prd_empresa = tb_prod_marca.pmar_empresa)                     ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add(' where                                                                                                                                                           ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('   (tb_produto.prd_empresa = :prd_empresa)                                                                                                                       ');
-
-  if (pMostrarInativo = False) then
-  begin
-    DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('  and                                                                                                                                                            ');
-    DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('   (tb_produto.prd_status <> ''I'')                                                                                                                              ');
-  end;
-
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('  and ((tb_produto.prd_descricao like ' + QuotedStr('%' + pValor + '%') + ')                                                                                     ');
-
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('  or (tb_produto.prd_id like ' + QuotedStr('%' + pValor + '%') + ')                                                                                              ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('  or (tb_produto.prd_referencia like ' + QuotedStr('%' + pValor + '%') + ')                                                                                      ');
-
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('  or (tb_produto.prd_id in ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('       (select tb_prod_codigo_barras.prdc_produto from tb_prod_codigo_barras                       ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('         where (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                                 ');
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add('         and (tb_prod_codigo_barras.prdc_cod_barras  like ' + QuotedStr('%' + pValor + '%') + '))))');
-
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.Add(' order by tb_produto.prd_descricao');
-
-//  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
-
   DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.ParamByName('incluir_inativos').AsInteger := ifthen(pMostrarInativo = False, 0, 1);
   DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.Open();
-
 end;
 
 procedure AbrirQuery(pAbertura: TParametro);
@@ -1540,7 +1492,9 @@ var
   vCodigoProduto: integer;
 begin
 
-  DMProduto.fdtrnsProduto.StartTransaction;
+  if not(Assigned(pAbertura.pTransacao)) then
+    DMProduto.fdtrnsProduto.StartTransaction;
+
   DMProduto.fdqryTB_PRODUTO.Close;
   if (Acao = 'I') then
   begin
@@ -5417,47 +5371,80 @@ begin
     Query.Transaction := DMProduto.fdtrnsProduto;
     Query.Close;
     Query.SQL.Clear;
-    Query.SQL.Add(' update or insert into TB_PRODUTO (PRD_EMPRESA, PRD_ID, PRD_STATUS, PRD_COD_BARRAS, PRD_DESCRICAO, PRD_GRUPO,                     ');
-    Query.SQL.Add('                                   PRD_SUBGRUPO, PRD_MARCA, PRD_UN_COMPRA, PRD_PRECO_CUSTO, PRD_UN_VENDA, PRD_LUCRO,              ');
-    Query.SQL.Add('                                   PRD_PRECO_VENDA, PRD_FOTO, PRD_NCM, PRD_LIGACAO, PRD_PESO_LIQUIDO, PRD_PESO_BRUTO,             ');
-    Query.SQL.Add('                                   PRD_CONTROLA_ESTOQUE, PRD_ESTOQUE_MINIMO, PRD_TIPO_PRODUTO, PRD_LOCAL,                         ');
-    Query.SQL.Add('                                   PRD_COMISSAO_PERC, PRD_CALCULA_COMISSAO, PRD_EDITADO, PRD_APLICA_DESCONTO,                     ');
-    Query.SQL.Add('                                   PRD_COD_FILIAL, PRD_COD_BARRAS_CAIXA, PRD_COD_ATACADO, PRD_PRECO_CUSTO_ARMOL,                  ');
-    Query.SQL.Add('                                   PRD_CAIXA_MASTER, PRD_QTDE_CAIXA, PRD_EXPORTAR, PRD_QTDE_ARMOL, PRD_ESTOQUE_MINIMO_NF,         ');
-    Query.SQL.Add('                                   PRD_DT_CADASTRO, PRD_REFERENCIA, PRD_DT_ULTIMO_LANCAMENTO, PRD_OBSERVACAO,                     ');
-    Query.SQL.Add('                                   PRD_CATALOGO, PRD_METRAGEM_CUBICA, PRD_DT_INI_PROM, PRD_DT_FIM_PROM, PRD_VALOR_PROM,           ');
-    Query.SQL.Add('                                   PRD_BALANCA_TECLA, PRD_BALANCA_VALIDADE, PRD_BALANCA_TIPO, PRD_BALANCA_CODIGO,                 ');
-    Query.SQL.Add('                                   PRD_PRECO_TABLET, PRD_PRECO_CUSTO_LIQ, PRD_SELECIONADO, PRD_FRACIONADO,                        ');
-    Query.SQL.Add('                                   PRD_SITE_DESCRICAO, PRD_SITE_ALTURA, PRD_SITE_LARGURA, PRD_SITE_COMPRIMENTO,                   ');
-    Query.SQL.Add('                                   PRD_SITE_IMAGEM1, PRD_SITE_IMAGEM2, PRD_SITE_IMAGEM3, PRD_APLICA_DESCONTO_TABLET,              ');
-    Query.SQL.Add('                                   PRD_LOCAL_PREPARO, PRD_ESTOQUE, PRD_ESTOQUE_NF, PRD_SITE_UN_VENDA,                             ');
-    Query.SQL.Add('                                   PRD_SITE_QTDE_CAIXA, PRD_SITE_PRECO_VENDA, PRD_FATOR_VOLUME, PRD_VOLUME,                       ');
-    Query.SQL.Add('                                   PRD_UTILIZAR_GRADE, PRD_CODIGO_CARDAPIO, PRD_LIMITE_DESCONTO, PRD_CUSTO_PRATELEIRA,            ');
-    Query.SQL.Add('                                   PRD_CODIGO_ANP, PRD_PERCENTUAL_GLP, PRD_PERCENTUAL_GAS_NACIONAL,                               ');
-    Query.SQL.Add('                                   PRD_PERCENTUAL_GAS_IMPORTADO, PRD_PRECO_KG_ICMS, PRD_KG_UNID_GLP, PRD_DESC_PROD_ANP,           ');
-    Query.SQL.Add('                                   PRD_CONGELADOR, PRD_GELADEIRA, PRD_FORNECEDOR, PRD_CUSTO1, PRD_CUSTO2, PRD_CUSTO3,             ');
-    Query.SQL.Add('                                   PRD_PERC1, PRD_PERC2, PRD_STATUS_CIRCULACAO, PRD_ESPECIAL, PRD_PRECO_VENDA_ATACADO,            ');
-    Query.SQL.Add('                                   PRD_PRECO_VENDA_VAREJO, PRD_MEDICAMENTO, PRD_PRECO_MAX_CONSUMIDOR, PRD_CODIGO_ANVISA,          ');
-    Query.SQL.Add('                                   PRD_PRECO_VENDA_SHOPPING)                                                                      ');
-    Query.SQL.Add(' values (:PRD_EMPRESA, :PRD_ID, :PRD_STATUS, :PRD_COD_BARRAS, :PRD_DESCRICAO, :PRD_GRUPO, :PRD_SUBGRUPO, :PRD_MARCA,              ');
-    Query.SQL.Add('         :PRD_UN_COMPRA, :PRD_PRECO_CUSTO, :PRD_UN_VENDA, :PRD_LUCRO, :PRD_PRECO_VENDA, :PRD_FOTO, :PRD_NCM,                      ');
-    Query.SQL.Add('         :PRD_LIGACAO, :PRD_PESO_LIQUIDO, :PRD_PESO_BRUTO, :PRD_CONTROLA_ESTOQUE, :PRD_ESTOQUE_MINIMO, :PRD_TIPO_PRODUTO,         ');
-    Query.SQL.Add('         :PRD_LOCAL, :PRD_COMISSAO_PERC, :PRD_CALCULA_COMISSAO, :PRD_EDITADO, :PRD_APLICA_DESCONTO, :PRD_COD_FILIAL,              ');
-    Query.SQL.Add('         :PRD_COD_BARRAS_CAIXA, :PRD_COD_ATACADO, :PRD_PRECO_CUSTO_ARMOL, :PRD_CAIXA_MASTER, :PRD_QTDE_CAIXA,                     ');
-    Query.SQL.Add('         :PRD_EXPORTAR, :PRD_QTDE_ARMOL, :PRD_ESTOQUE_MINIMO_NF, :PRD_DT_CADASTRO, :PRD_REFERENCIA,                               ');
-    Query.SQL.Add('         :PRD_DT_ULTIMO_LANCAMENTO, :PRD_OBSERVACAO, :PRD_CATALOGO, :PRD_METRAGEM_CUBICA, :PRD_DT_INI_PROM,                       ');
-    Query.SQL.Add('         :PRD_DT_FIM_PROM, :PRD_VALOR_PROM, :PRD_BALANCA_TECLA, :PRD_BALANCA_VALIDADE, :PRD_BALANCA_TIPO,                         ');
-    Query.SQL.Add('         :PRD_BALANCA_CODIGO, :PRD_PRECO_TABLET, :PRD_PRECO_CUSTO_LIQ, :PRD_SELECIONADO, :PRD_FRACIONADO,                         ');
-    Query.SQL.Add('         :PRD_SITE_DESCRICAO, :PRD_SITE_ALTURA, :PRD_SITE_LARGURA, :PRD_SITE_COMPRIMENTO, :PRD_SITE_IMAGEM1,                      ');
-    Query.SQL.Add('         :PRD_SITE_IMAGEM2, :PRD_SITE_IMAGEM3, :PRD_APLICA_DESCONTO_TABLET, :PRD_LOCAL_PREPARO, :PRD_ESTOQUE,                     ');
-    Query.SQL.Add('         :PRD_ESTOQUE_NF, :PRD_SITE_UN_VENDA, :PRD_SITE_QTDE_CAIXA, :PRD_SITE_PRECO_VENDA, :PRD_FATOR_VOLUME,                     ');
-    Query.SQL.Add('         :PRD_VOLUME, :PRD_UTILIZAR_GRADE, :PRD_CODIGO_CARDAPIO, :PRD_LIMITE_DESCONTO, :PRD_CUSTO_PRATELEIRA,                     ');
-    Query.SQL.Add('         :PRD_CODIGO_ANP, :PRD_PERCENTUAL_GLP, :PRD_PERCENTUAL_GAS_NACIONAL, :PRD_PERCENTUAL_GAS_IMPORTADO,                       ');
-    Query.SQL.Add('         :PRD_PRECO_KG_ICMS, :PRD_KG_UNID_GLP, :PRD_DESC_PROD_ANP, :PRD_CONGELADOR, :PRD_GELADEIRA, :PRD_FORNECEDOR,              ');
-    Query.SQL.Add('         :PRD_CUSTO1, :PRD_CUSTO2, :PRD_CUSTO3, :PRD_PERC1, :PRD_PERC2, :PRD_STATUS_CIRCULACAO, :PRD_ESPECIAL,                    ');
-    Query.SQL.Add('         :PRD_PRECO_VENDA_ATACADO, :PRD_PRECO_VENDA_VAREJO, :PRD_MEDICAMENTO, :PRD_PRECO_MAX_CONSUMIDOR,                          ');
-    Query.SQL.Add('         :PRD_CODIGO_ANVISA, :PRD_PRECO_VENDA_SHOPPING)                                                                           ');
-    Query.SQL.Add(' matching (PRD_EMPRESA, PRD_ID)                                                                                                   ');
+    Query.SQL.Add(' update or insert into TB_PRODUTO (PRD_EMPRESA, PRD_ID, PRD_STATUS, PRD_COD_BARRAS, PRD_DESCRICAO, PRD_GRUPO,               ');
+    Query.SQL.Add('                                  PRD_SUBGRUPO, PRD_MARCA, PRD_UN_COMPRA, PRD_PRECO_CUSTO, PRD_UN_VENDA, PRD_LUCRO,         ');
+    Query.SQL.Add('                                  PRD_PRECO_VENDA, PRD_FOTO, PRD_NCM, PRD_LIGACAO, PRD_PESO_LIQUIDO, PRD_PESO_BRUTO,        ');
+    Query.SQL.Add('                                  PRD_CONTROLA_ESTOQUE, PRD_ESTOQUE_MINIMO, PRD_TIPO_PRODUTO, PRD_LOCAL,                    ');
+    Query.SQL.Add('                                  PRD_COMISSAO_PERC, PRD_CALCULA_COMISSAO, PRD_EDITADO, PRD_APLICA_DESCONTO,                ');
+    Query.SQL.Add('                                  PRD_COD_FILIAL, PRD_COD_BARRAS_CAIXA, PRD_COD_ATACADO, PRD_PRECO_CUSTO_ARMOL,             ');
+    Query.SQL.Add('                                  PRD_CAIXA_MASTER, PRD_QTDE_CAIXA, PRD_EXPORTAR, PRD_QTDE_ARMOL, PRD_ESTOQUE_MINIMO_NF,    ');
+    Query.SQL.Add('                                  PRD_DT_CADASTRO, PRD_REFERENCIA, PRD_DT_ULTIMO_LANCAMENTO, PRD_OBSERVACAO,                ');
+    Query.SQL.Add('                                  PRD_CATALOGO, PRD_METRAGEM_CUBICA, PRD_DT_INI_PROM, PRD_DT_FIM_PROM, PRD_VALOR_PROM,      ');
+    Query.SQL.Add('                                  PRD_BALANCA_TECLA, PRD_BALANCA_VALIDADE, PRD_BALANCA_TIPO, PRD_BALANCA_CODIGO,            ');
+    Query.SQL.Add('                                  PRD_PRECO_TABLET, PRD_PRECO_CUSTO_LIQ, PRD_SELECIONADO, PRD_FRACIONADO,                   ');
+    Query.SQL.Add('                                  PRD_SITE_DESCRICAO, PRD_SITE_ALTURA, PRD_SITE_LARGURA, PRD_SITE_COMPRIMENTO,              ');
+    Query.SQL.Add('                                  PRD_SITE_IMAGEM1, PRD_SITE_IMAGEM2, PRD_SITE_IMAGEM3, PRD_APLICA_DESCONTO_TABLET,         ');
+    Query.SQL.Add('                                  PRD_LOCAL_PREPARO, PRD_ESTOQUE, PRD_ESTOQUE_NF, PRD_SITE_UN_VENDA,                        ');
+    Query.SQL.Add('                                  PRD_SITE_QTDE_CAIXA, PRD_SITE_PRECO_VENDA, PRD_FATOR_VOLUME, PRD_VOLUME,                  ');
+    Query.SQL.Add('                                  PRD_UTILIZAR_GRADE, PRD_CODIGO_CARDAPIO, PRD_LIMITE_DESCONTO, PRD_CUSTO_PRATELEIRA,       ');
+    Query.SQL.Add('                                  PRD_CODIGO_ANP, PRD_PERCENTUAL_GLP, PRD_PERCENTUAL_GAS_NACIONAL,                          ');
+    Query.SQL.Add('                                  PRD_PERCENTUAL_GAS_IMPORTADO, PRD_PRECO_KG_ICMS, PRD_KG_UNID_GLP, PRD_DESC_PROD_ANP,      ');
+    Query.SQL.Add('                                  PRD_CONGELADOR, PRD_GELADEIRA, PRD_FORNECEDOR, PRD_CUSTO1, PRD_CUSTO2, PRD_CUSTO3,        ');
+    Query.SQL.Add('                                  PRD_PERC1, PRD_PERC2, PRD_STATUS_CIRCULACAO, PRD_ESPECIAL, PRD_PRECO_VENDA_ATACADO,       ');
+    Query.SQL.Add('                                  PRD_PRECO_VENDA_VAREJO, PRD_PRECO_VENDA_SHOPPING, PRD_MEDICAMENTO,                        ');
+    Query.SQL.Add('                                  PRD_PRECO_MAX_CONSUMIDOR, PRD_CODIGO_ANVISA, PRD_RET, PRD_RET_BASE_CFINAL_FORA,           ');
+    Query.SQL.Add('                                  PRD_RET_BASE_REVENDA_FORA, PRD_RET_BASE_CFINAL_DENTRO, PRD_RET_BASE_REVENDA_DENTRO,       ');
+    Query.SQL.Add('                                  PRD_DT_CONSULTA_IMENDES, PRD_STATUS_CONSULTA_IMENDES, PRD_HR_CONSULTA_IMENDES,            ');
+    Query.SQL.Add('                                  PRD_CONTROLE_IMENDES, PRD_CODIGO_IMENDES, PRD_IMAGEM, PRD_CONTROLA_LOTE, PRD_CODIGO,      ');
+    Query.SQL.Add('                                  PRD_GERENCIAL, PRD_INFORMAR_TOTAL, PRD_SISTEMA, PRD_SETOR, PRD_IMPRIMIR_RESTAURANTE,      ');
+    Query.SQL.Add('                                  PRD_STATUS_RESTAURANTE, PRD_ATUAL_FORN, PRD_OBS_RESUMIDA, PRD_ALTERAR_PRECO,              ');
+    Query.SQL.Add('                                  PRD_OBRIGAR_VALIDADE_LOTE, PRD_VALIDAR_QTDE_LOTE, PRD_USAR_LIGACAO, PRD_PRODUTO_NF,       ');
+    Query.SQL.Add('                                  PRD_VASILHAME, PRD_STATUS_VASILHAME, PRD_MOEDA, PRD_IFOOD, PRD_WORDPRESS,                 ');
+    Query.SQL.Add('                                  PRD_PRECO_MINIMO, PRD_FAVORITO, PRD_TIPO_VALIDADE, PRD_VALOR_VALIDADE, PRD_FORN_LOTE,     ');
+    Query.SQL.Add('                                  PRD_INFADPROD, PRD_TIPO_VALOR_PROM, PRD_CASAS_DECIMAIS_PRECO, PRD_ID_IFOOD,               ');
+    Query.SQL.Add('                                  PRD_PRECO_MINIMO_PERC, PRD_CODIGO_FISCAL, PRD_DT_CODIGO, PRD_CODIGO_FISCAL_ANT,           ');
+    Query.SQL.Add('                                  PRD_DT_CODIGO_ANT, PRD_VENDER_AREA_VOLUME, PRD_QUARENTENA_AO_PRODUZIR,                    ');
+    Query.SQL.Add('                                  PRD_QUARENTENA_DIAS, PRD_TRAY, PRD_LARGURA, PRD_ALTURA, PRD_PROFUNDIDADE, PRD_PIZZA,      ');
+    Query.SQL.Add('                                  PRD_NR_PEDACOS, PRD_MAX_SABORES, PRD_MONTAR_PRECO_SABORES, PRD_TIPO_CASHBACK,             ');
+    Query.SQL.Add('                                  PRD_VALOR_CASHBACK, PRD_SOLICITA_COD_DEV_VASILHAME, PRD_AREA_CAIXA, PRD_ID_WORDPRESS,     ');
+    Query.SQL.Add('                                  PRD_URL_BBIMG, PRD_APLICAR_TX_SERVICO, PRD_TIPO_VARIACAO, PRD_ID_MELI, PRD_SKU,           ');
+    Query.SQL.Add('                                  PRD_ULTIMO_ENVIO_ECOMMERCE, PRD_IFOOD_SERVES, PRD_QTD_MAX_SENHA, PRD_PRECO_COMPRA,        ');
+    Query.SQL.Add('                                  PRD_CUSTO_AQUISICAO, PRD_CUSTO_CONTABIL, PRD_INF_ADC_C177, PRD_CESTA_BASICA,              ');
+    Query.SQL.Add('                                  PRD_REFEICAO)                                                                             ');
+    Query.SQL.Add(' values (:PRD_EMPRESA, :PRD_ID, :PRD_STATUS, :PRD_COD_BARRAS, :PRD_DESCRICAO, :PRD_GRUPO, :PRD_SUBGRUPO, :PRD_MARCA,        ');
+    Query.SQL.Add('        :PRD_UN_COMPRA, :PRD_PRECO_CUSTO, :PRD_UN_VENDA, :PRD_LUCRO, :PRD_PRECO_VENDA, :PRD_FOTO, :PRD_NCM,                 ');
+    Query.SQL.Add('        :PRD_LIGACAO, :PRD_PESO_LIQUIDO, :PRD_PESO_BRUTO, :PRD_CONTROLA_ESTOQUE, :PRD_ESTOQUE_MINIMO, :PRD_TIPO_PRODUTO,    ');
+    Query.SQL.Add('        :PRD_LOCAL, :PRD_COMISSAO_PERC, :PRD_CALCULA_COMISSAO, :PRD_EDITADO, :PRD_APLICA_DESCONTO, :PRD_COD_FILIAL,         ');
+    Query.SQL.Add('        :PRD_COD_BARRAS_CAIXA, :PRD_COD_ATACADO, :PRD_PRECO_CUSTO_ARMOL, :PRD_CAIXA_MASTER, :PRD_QTDE_CAIXA,                ');
+    Query.SQL.Add('        :PRD_EXPORTAR, :PRD_QTDE_ARMOL, :PRD_ESTOQUE_MINIMO_NF, :PRD_DT_CADASTRO, :PRD_REFERENCIA,                          ');
+    Query.SQL.Add('        :PRD_DT_ULTIMO_LANCAMENTO, :PRD_OBSERVACAO, :PRD_CATALOGO, :PRD_METRAGEM_CUBICA, :PRD_DT_INI_PROM,                  ');
+    Query.SQL.Add('        :PRD_DT_FIM_PROM, :PRD_VALOR_PROM, :PRD_BALANCA_TECLA, :PRD_BALANCA_VALIDADE, :PRD_BALANCA_TIPO,                    ');
+    Query.SQL.Add('        :PRD_BALANCA_CODIGO, :PRD_PRECO_TABLET, :PRD_PRECO_CUSTO_LIQ, :PRD_SELECIONADO, :PRD_FRACIONADO,                    ');
+    Query.SQL.Add('        :PRD_SITE_DESCRICAO, :PRD_SITE_ALTURA, :PRD_SITE_LARGURA, :PRD_SITE_COMPRIMENTO, :PRD_SITE_IMAGEM1,                 ');
+    Query.SQL.Add('        :PRD_SITE_IMAGEM2, :PRD_SITE_IMAGEM3, :PRD_APLICA_DESCONTO_TABLET, :PRD_LOCAL_PREPARO, :PRD_ESTOQUE,                ');
+    Query.SQL.Add('        :PRD_ESTOQUE_NF, :PRD_SITE_UN_VENDA, :PRD_SITE_QTDE_CAIXA, :PRD_SITE_PRECO_VENDA, :PRD_FATOR_VOLUME,                ');
+    Query.SQL.Add('        :PRD_VOLUME, :PRD_UTILIZAR_GRADE, :PRD_CODIGO_CARDAPIO, :PRD_LIMITE_DESCONTO, :PRD_CUSTO_PRATELEIRA,                ');
+    Query.SQL.Add('        :PRD_CODIGO_ANP, :PRD_PERCENTUAL_GLP, :PRD_PERCENTUAL_GAS_NACIONAL, :PRD_PERCENTUAL_GAS_IMPORTADO,                  ');
+    Query.SQL.Add('        :PRD_PRECO_KG_ICMS, :PRD_KG_UNID_GLP, :PRD_DESC_PROD_ANP, :PRD_CONGELADOR, :PRD_GELADEIRA, :PRD_FORNECEDOR,         ');
+    Query.SQL.Add('        :PRD_CUSTO1, :PRD_CUSTO2, :PRD_CUSTO3, :PRD_PERC1, :PRD_PERC2, :PRD_STATUS_CIRCULACAO, :PRD_ESPECIAL,               ');
+    Query.SQL.Add('        :PRD_PRECO_VENDA_ATACADO, :PRD_PRECO_VENDA_VAREJO, :PRD_PRECO_VENDA_SHOPPING, :PRD_MEDICAMENTO,                     ');
+    Query.SQL.Add('        :PRD_PRECO_MAX_CONSUMIDOR, :PRD_CODIGO_ANVISA, :PRD_RET, :PRD_RET_BASE_CFINAL_FORA, :PRD_RET_BASE_REVENDA_FORA,     ');
+    Query.SQL.Add('        :PRD_RET_BASE_CFINAL_DENTRO, :PRD_RET_BASE_REVENDA_DENTRO, :PRD_DT_CONSULTA_IMENDES,                                ');
+    Query.SQL.Add('        :PRD_STATUS_CONSULTA_IMENDES, :PRD_HR_CONSULTA_IMENDES, :PRD_CONTROLE_IMENDES, :PRD_CODIGO_IMENDES, :PRD_IMAGEM,    ');
+    Query.SQL.Add('        :PRD_CONTROLA_LOTE, :PRD_CODIGO, :PRD_GERENCIAL, :PRD_INFORMAR_TOTAL, :PRD_SISTEMA, :PRD_SETOR,                     ');
+    Query.SQL.Add('        :PRD_IMPRIMIR_RESTAURANTE, :PRD_STATUS_RESTAURANTE, :PRD_ATUAL_FORN, :PRD_OBS_RESUMIDA, :PRD_ALTERAR_PRECO,         ');
+    Query.SQL.Add('        :PRD_OBRIGAR_VALIDADE_LOTE, :PRD_VALIDAR_QTDE_LOTE, :PRD_USAR_LIGACAO, :PRD_PRODUTO_NF, :PRD_VASILHAME,             ');
+    Query.SQL.Add('        :PRD_STATUS_VASILHAME, :PRD_MOEDA, :PRD_IFOOD, :PRD_WORDPRESS, :PRD_PRECO_MINIMO, :PRD_FAVORITO,                    ');
+    Query.SQL.Add('        :PRD_TIPO_VALIDADE, :PRD_VALOR_VALIDADE, :PRD_FORN_LOTE, :PRD_INFADPROD, :PRD_TIPO_VALOR_PROM,                      ');
+    Query.SQL.Add('        :PRD_CASAS_DECIMAIS_PRECO, :PRD_ID_IFOOD, :PRD_PRECO_MINIMO_PERC, :PRD_CODIGO_FISCAL, :PRD_DT_CODIGO,               ');
+    Query.SQL.Add('        :PRD_CODIGO_FISCAL_ANT, :PRD_DT_CODIGO_ANT, :PRD_VENDER_AREA_VOLUME, :PRD_QUARENTENA_AO_PRODUZIR,                   ');
+    Query.SQL.Add('        :PRD_QUARENTENA_DIAS, :PRD_TRAY, :PRD_LARGURA, :PRD_ALTURA, :PRD_PROFUNDIDADE, :PRD_PIZZA, :PRD_NR_PEDACOS,         ');
+    Query.SQL.Add('        :PRD_MAX_SABORES, :PRD_MONTAR_PRECO_SABORES, :PRD_TIPO_CASHBACK, :PRD_VALOR_CASHBACK,                               ');
+    Query.SQL.Add('        :PRD_SOLICITA_COD_DEV_VASILHAME, :PRD_AREA_CAIXA, :PRD_ID_WORDPRESS, :PRD_URL_BBIMG, :PRD_APLICAR_TX_SERVICO,       ');
+    Query.SQL.Add('        :PRD_TIPO_VARIACAO, :PRD_ID_MELI, :PRD_SKU, :PRD_ULTIMO_ENVIO_ECOMMERCE, :PRD_IFOOD_SERVES, :PRD_QTD_MAX_SENHA,     ');
+    Query.SQL.Add('        :PRD_PRECO_COMPRA, :PRD_CUSTO_AQUISICAO, :PRD_CUSTO_CONTABIL, :PRD_INF_ADC_C177, :PRD_CESTA_BASICA,                 ');
+    Query.SQL.Add('        :PRD_REFEICAO)                                                                                                      ');
+    Query.SQL.Add(' matching (PRD_EMPRESA, PRD_ID)                                                                                             ');
 
     // Abrir Query de empresas que herdam dessa
     UClassEmpresa.AbrirQueryEmpresaHeranca(TGlobal.GetInstance.EmpId);
@@ -5501,27 +5488,35 @@ begin
     Query.Close;
     Query.SQL.Clear;
     Query.SQL.Add('    update or insert into TB_PRODUTO_TRIBUTO (PRDT_EMPRESA, PRDT_PRODUTO, PRDT_TIPO_PRODUTO, PRDT_ICMS_CST, PRDT_ICMS_ALIQ,    ');
-    Query.SQL.Add('                                              PRDT_IPI_CST, PRDT_IPI_ALIQ, PRDT_PIS_CST_SAI, PRDT_PIS_NAT,                     ');
-    Query.SQL.Add('                                              PRDT_PIS_ALIQ_SAI, PRDT_PIS_CST_ENT, PRDT_PIS_ALIQ_ENT, PRDT_CONFINS_CST_SAI,    ');
-    Query.SQL.Add('                                              PRDT_CONFINS_NAT, PRDT_CONFINS_ALIQ_SAI, PRDT_CONFINS_CST_ENT,                   ');
-    Query.SQL.Add('                                              PRDT_CONFINS_ALIQ_ENT, PRDT_ICMS_ORIGEM, PRDT_ICMS_CSOSN, PRDT_ICMS_ALIQ_CRED,   ');
-    Query.SQL.Add('                                              PRDT_ICMS_MVA, PRDT_TRIBUTACAO_ECF, PRDT_ICMS_MOD_BC, PRDT_ICMS_ST_MOD_BC,       ');
-    Query.SQL.Add('                                              PRDT_ICMS_ST_ALIQ, PRDT_ICMS_ST_RED_BC, PRDT_ICMS_RED_BC, PRDT_GRUPO_TRIB,       ');
-    Query.SQL.Add('                                              PRDT_CEST, PRDT_CEST_NCM, PRDT_CALCULA_FCI, PRDT_CODIGO_FCI,                     ');
-    Query.SQL.Add('                                              PRDT_CONTEUDO_IMPORTACAO, PRDT_ULTIMO_FCI, PRDT_DT_FCI, PRDT_FCP_ALIQ,           ');
-    Query.SQL.Add('                                              PRDT_FCP_ST_ALIQ, PRDT_FCP_ST_BC_RET, PRDT_FCP_ST_VALOR_RET, PRDT_ST_BC_RET,     ');
-    Query.SQL.Add('                                              PRDT_ST_VALOR_RET, PRDT_ICMS_VALOR_RET, PRDT_FCP_ST_ALIQ_RET, PRDT_MOT_DESON,    ');
-    Query.SQL.Add('                                              PRDT_COD_BENEF, PRDT_DIF_ALIQ, PRDT_IPI_CST_ENT, PRDT_IPI_ALIQ_ENT,PRDT_IRRF_ALIQ) ');
-    Query.SQL.Add('    values (:PRDT_EMPRESA, :PRDT_PRODUTO, :PRDT_TIPO_PRODUTO, :PRDT_ICMS_CST, :PRDT_ICMS_ALIQ, :PRDT_IPI_CST,                  ');
-    Query.SQL.Add('            :PRDT_IPI_ALIQ, :PRDT_PIS_CST_SAI, :PRDT_PIS_NAT, :PRDT_PIS_ALIQ_SAI, :PRDT_PIS_CST_ENT, :PRDT_PIS_ALIQ_ENT,       ');
-    Query.SQL.Add('            :PRDT_CONFINS_CST_SAI, :PRDT_CONFINS_NAT, :PRDT_CONFINS_ALIQ_SAI, :PRDT_CONFINS_CST_ENT, :PRDT_CONFINS_ALIQ_ENT,   ');
-    Query.SQL.Add('            :PRDT_ICMS_ORIGEM, :PRDT_ICMS_CSOSN, :PRDT_ICMS_ALIQ_CRED, :PRDT_ICMS_MVA, :PRDT_TRIBUTACAO_ECF,                   ');
-    Query.SQL.Add('            :PRDT_ICMS_MOD_BC, :PRDT_ICMS_ST_MOD_BC, :PRDT_ICMS_ST_ALIQ, :PRDT_ICMS_ST_RED_BC, :PRDT_ICMS_RED_BC,              ');
-    Query.SQL.Add('            :PRDT_GRUPO_TRIB, :PRDT_CEST, :PRDT_CEST_NCM, :PRDT_CALCULA_FCI, :PRDT_CODIGO_FCI, :PRDT_CONTEUDO_IMPORTACAO,      ');
-    Query.SQL.Add('            :PRDT_ULTIMO_FCI, :PRDT_DT_FCI, :PRDT_FCP_ALIQ, :PRDT_FCP_ST_ALIQ, :PRDT_FCP_ST_BC_RET, :PRDT_FCP_ST_VALOR_RET,    ');
-    Query.SQL.Add('            :PRDT_ST_BC_RET, :PRDT_ST_VALOR_RET, :PRDT_ICMS_VALOR_RET, :PRDT_FCP_ST_ALIQ_RET, :PRDT_MOT_DESON,                 ');
-    Query.SQL.Add('            :PRDT_COD_BENEF, :PRDT_DIF_ALIQ, :PRDT_IPI_CST_ENT, :PRDT_IPI_ALIQ_ENT, :PRDT_IRRF_ALIQ)                           ');
-    Query.SQL.Add('    matching (PRDT_EMPRESA, PRDT_PRODUTO)                                                                                      ');
+    Query.SQL.Add('                                          PRDT_IPI_CST, PRDT_IPI_ALIQ, PRDT_PIS_CST_SAI, PRDT_PIS_NAT,                         ');
+    Query.SQL.Add('                                          PRDT_PIS_ALIQ_SAI, PRDT_PIS_CST_ENT, PRDT_PIS_ALIQ_ENT, PRDT_CONFINS_CST_SAI,        ');
+    Query.SQL.Add('                                          PRDT_CONFINS_NAT, PRDT_CONFINS_ALIQ_SAI, PRDT_CONFINS_CST_ENT,                       ');
+    Query.SQL.Add('                                          PRDT_CONFINS_ALIQ_ENT, PRDT_ICMS_ORIGEM, PRDT_ICMS_CSOSN, PRDT_ICMS_ALIQ_CRED,       ');
+    Query.SQL.Add('                                          PRDT_ICMS_MVA, PRDT_TRIBUTACAO_ECF, PRDT_ICMS_ST_MOD_BC, PRDT_ICMS_ST_ALIQ,          ');
+    Query.SQL.Add('                                          PRDT_ICMS_ST_RED_BC, PRDT_ICMS_RED_BC, PRDT_GRUPO_TRIB, PRDT_CEST,                   ');
+    Query.SQL.Add('                                          PRDT_CEST_NCM, PRDT_CALCULA_FCI, PRDT_CODIGO_FCI, PRDT_CONTEUDO_IMPORTACAO,          ');
+    Query.SQL.Add('                                          PRDT_ULTIMO_FCI, PRDT_DT_FCI, PRDT_FCP_ALIQ, PRDT_FCP_ST_ALIQ,                       ');
+    Query.SQL.Add('                                          PRDT_FCP_ST_BC_RET, PRDT_FCP_ST_VALOR_RET, PRDT_ST_BC_RET, PRDT_ST_VALOR_RET,        ');
+    Query.SQL.Add('                                          PRDT_ICMS_VALOR_RET, PRDT_FCP_ST_ALIQ_RET, PRDT_MOT_DESON, PRDT_COD_BENEF,           ');
+    Query.SQL.Add('                                          PRDT_DIF_ALIQ, PRDT_IPI_CST_ENT, PRDT_IPI_ALIQ_ENT, PRDT_IRRF_ALIQ,                  ');
+    Query.SQL.Add('                                          PRDT_IPI_ENQ, PRDT_AMPARO_LEGAL_IMENDES, PRDT_ICMS_BC, PRDT_ICMS_MONO,               ');
+    Query.SQL.Add('                                          PRDT_ICMS_MONO_RETEN, PRDT_ICMS_RED_MONO, PRDT_ICMS_MOT_RED_MONO,                    ');
+    Query.SQL.Add('                                          PRDT_ICMS_MONO_RET, PRDT_MONO_DIF_ALIQ, PRDT_COD_CRED_PRESUMIDO,                     ');
+    Query.SQL.Add('                                          PRDT_CRED_PRESUMIDO_ALIQ, PRDT_REGRA_TRIBUTARIA, PRDT_TIPO_CREDITO,                  ');
+    Query.SQL.Add('                                          PRDT_CONTRIB_SOCIAL, PRDT_ICMS_MOD_BC)                                               ');
+    Query.SQL.Add('values (:PRDT_EMPRESA, :PRDT_PRODUTO, :PRDT_TIPO_PRODUTO, :PRDT_ICMS_CST, :PRDT_ICMS_ALIQ, :PRDT_IPI_CST,                      ');
+    Query.SQL.Add('        :PRDT_IPI_ALIQ, :PRDT_PIS_CST_SAI, :PRDT_PIS_NAT, :PRDT_PIS_ALIQ_SAI, :PRDT_PIS_CST_ENT, :PRDT_PIS_ALIQ_ENT,           ');
+    Query.SQL.Add('        :PRDT_CONFINS_CST_SAI, :PRDT_CONFINS_NAT, :PRDT_CONFINS_ALIQ_SAI, :PRDT_CONFINS_CST_ENT, :PRDT_CONFINS_ALIQ_ENT,       ');
+    Query.SQL.Add('        :PRDT_ICMS_ORIGEM, :PRDT_ICMS_CSOSN, :PRDT_ICMS_ALIQ_CRED, :PRDT_ICMS_MVA, :PRDT_TRIBUTACAO_ECF,                       ');
+    Query.SQL.Add('        :PRDT_ICMS_ST_MOD_BC, :PRDT_ICMS_ST_ALIQ, :PRDT_ICMS_ST_RED_BC, :PRDT_ICMS_RED_BC, :PRDT_GRUPO_TRIB, :PRDT_CEST,       ');
+    Query.SQL.Add('        :PRDT_CEST_NCM, :PRDT_CALCULA_FCI, :PRDT_CODIGO_FCI, :PRDT_CONTEUDO_IMPORTACAO, :PRDT_ULTIMO_FCI, :PRDT_DT_FCI,        ');
+    Query.SQL.Add('        :PRDT_FCP_ALIQ, :PRDT_FCP_ST_ALIQ, :PRDT_FCP_ST_BC_RET, :PRDT_FCP_ST_VALOR_RET, :PRDT_ST_BC_RET,                       ');
+    Query.SQL.Add('        :PRDT_ST_VALOR_RET, :PRDT_ICMS_VALOR_RET, :PRDT_FCP_ST_ALIQ_RET, :PRDT_MOT_DESON, :PRDT_COD_BENEF,                     ');
+    Query.SQL.Add('        :PRDT_DIF_ALIQ, :PRDT_IPI_CST_ENT, :PRDT_IPI_ALIQ_ENT, :PRDT_IRRF_ALIQ, :PRDT_IPI_ENQ,                                 ');
+    Query.SQL.Add('        :PRDT_AMPARO_LEGAL_IMENDES, :PRDT_ICMS_BC, :PRDT_ICMS_MONO, :PRDT_ICMS_MONO_RETEN, :PRDT_ICMS_RED_MONO,                ');
+    Query.SQL.Add('        :PRDT_ICMS_MOT_RED_MONO, :PRDT_ICMS_MONO_RET, :PRDT_MONO_DIF_ALIQ, :PRDT_COD_CRED_PRESUMIDO,                           ');
+    Query.SQL.Add('        :PRDT_CRED_PRESUMIDO_ALIQ, :PRDT_REGRA_TRIBUTARIA, :PRDT_TIPO_CREDITO, :PRDT_CONTRIB_SOCIAL, :PRDT_ICMS_MOD_BC)        ');
+    Query.SQL.Add('matching (PRDT_EMPRESA, PRDT_PRODUTO)                                                                                          ');
 
     // Abrir Query de empresas que herdam dessa
     UClassEmpresa.AbrirQueryEmpresaHeranca(TGlobal.GetInstance.EmpId);
@@ -5878,6 +5873,10 @@ begin
     Query.ParamByName('PXI_COD_PROD_EMIT').AsString := pProduto_Emitente;
     Query.ParamByName('PXI_PRODUTO').AsInteger := pProduto;
     Query.ExecSQL;
+
+    if (pTransacao.Active) then
+      pTransacao.Commit;
+
   finally
     FreeAndNil(Query);
   end;
@@ -8370,5 +8369,114 @@ begin
   end;
 end;
 
+procedure AtualizarGrupoTributacao(pProdutoMov: TProduto; pTransacao: TFDTransaction);
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := pTransacao;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' update tb_produto_tributo set                                             ');
+    Query.SQL.Add('        tb_produto_tributo.PRDT_GRUPO_TRIB   = :PRDT_GRUPO_TRIB   ');
+    Query.SQL.Add(' where                                                                     ');
+    Query.SQL.Add('   (tb_produto_tributo.prdt_empresa = :prdt_empresa)                       ');
+    Query.SQL.Add('   and                                                                     ');
+    Query.SQL.Add('   (tb_produto_tributo.prdt_produto = :prdt_produto)                       ');
+
+    Query.ParamByName('prdt_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('prdt_produto').AsInteger := pProdutoMov.PrdId;
+    Query.ParamByName('PRDT_GRUPO_TRIB').AsInteger := pProdutoMov.PrdProdTributo.PrdTGrupoTrib;
+    Query.ExecSQL;
+
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+function VerificarCodBalancaExiste(pProduto: integer; pCodBalanca: string): Boolean;
+var
+  Query: TFDQuery;
+begin
+  Result := False;
+  if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString <> 'B') or
+     (DMProduto.fdqryTB_PRODUTOPRD_BALANCA_CODIGO.AsString = '') then
+    exit;
+
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMProduto.fdtrnsProduto;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                                       ');
+    Query.SQL.Add('    coalesce(tb_produto.PRD_BALANCA_CODIGO, 0) as PRD_BALANCA_CODIGO ');
+    Query.SQL.Add(' from tb_produto                                      ');
+    Query.SQL.Add(' where                                                        ');
+    Query.SQL.Add('       (tb_produto.prd_id <> :produto)      ');
+    Query.SQL.Add('    and                                                       ');
+    Query.SQL.Add('       (tb_produto.PRD_BALANCA_CODIGO = :codigobalanca) ');
+
+    Query.ParamByName('produto').AsInteger := pProduto;
+    Query.ParamByName('codigobalanca').AsString := pCodBalanca;
+    Query.Open;
+    if Query.RecordCount > 0 then
+      Result := True
+    else
+      Result := False;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+function ConsultarGTIN(pCodBarras: String; pAletarBarras: Boolean; pMostrarMsg: Boolean; pMostrarMsgFrente: Boolean): String;
+var
+  vGTIN: TGTIN;
+  vNovoValor: String;
+begin
+  vGTIN := TGTIN.Create;
+  try
+    if not(vGTIN.ConfigurarGTIN) then
+      exit;
+
+    Result := EmptyStr;
+
+    vGTIN.ConsultarGTIN(pCodBarras);
+
+    if pAletarBarras then
+    begin
+
+      vNovoValor := iif(vGTIN.Encontrou, 'S', 'N');
+
+      if (DMProduto.fdqryLISTA_CODIGO_BARRASPRDC_PRINCIPAL.AsString <> vNovoValor) then
+      begin
+        DMProduto.fdqryLISTA_CODIGO_BARRAS.Edit;
+        DMProduto.fdqryLISTA_CODIGO_BARRASPRDC_PRINCIPAL.AsString := vNovoValor;
+        DMProduto.fdqryLISTA_CODIGO_BARRAS.Post;
+      end;
+
+    end;
+
+    if pMostrarMsg then
+    begin
+      MessageDlg('GTIN: ' + pCodBarras + sLineBreak +
+                  'Retorno: ' + IntToStr(vGTIN.Stat) + '-' + vGTIN.Motivo + sLineBreak +
+                  'Produto: ' + vGTIN.DescricaoProduto + sLineBreak +
+                  'NCM: ' + vGTIN.NCM + ' CEST: ' + vGTIN.CEST + sLineBreak +
+                  'Data hora: ' + FormatDateTime('DD/MM/YYY hh:mm', vGTIN.DtHrResposta) + sLineBreak +
+                  'Utilizar: ' + iif(vGTIN.Encontrou, 'SIM', 'NÃO'), mtInformation, [mbOk], 0);
+    end;
+
+    if pMostrarMsgFrente then
+      Result := UpperCase(Trim(vGTIN.DescricaoProduto));
+  finally
+    FreeAndNil(vGTIN);
+  end;
+end;
+
 end.
+
 

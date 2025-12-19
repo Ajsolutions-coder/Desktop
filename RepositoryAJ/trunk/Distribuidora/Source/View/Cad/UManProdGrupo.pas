@@ -22,7 +22,11 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  cxCheckBox, Vcl.Mask, JvExMask, JvToolEdit, JvBaseEdits, JvDBControls, Vcl.ExtDlgs;
+  cxCheckBox, Vcl.Mask, JvExMask, JvToolEdit, JvBaseEdits, JvDBControls, Vcl.ExtDlgs,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
 
 type
   TFrmManProdGrupo = class(TFrmManPadrao)

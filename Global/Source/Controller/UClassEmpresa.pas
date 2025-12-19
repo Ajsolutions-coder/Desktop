@@ -24,6 +24,7 @@ Type
     FEmpnEmailThread : String;
     FEmpnEmailReplay : String;
     FEmpnEmailReplayNome : String;
+    FEmpnDescricaoRegime : String;
 
     published
     property EmpId          : Integer read FEmpId           write FEmpId;
@@ -44,6 +45,7 @@ Type
     property EmpnEmailThread     : string  read FEmpnEmailThread      write FEmpnEmailThread;
     property EmpnEmailReplay     : string  read FEmpnEmailReplay      write FEmpnEmailReplay;
     property EmpnEmailReplayNome     : string  read FEmpnEmailReplayNome      write FEmpnEmailReplayNome;
+    property EmpnDescricaoRegime     : string  read FEmpnDescricaoRegime      write FEmpnDescricaoRegime;
 
   End;
 
@@ -1144,6 +1146,13 @@ begin
       vEmpresa.EmpnEmailThread      :=   Trim(Query.FieldByName('empn_email_thread').AsString);
       vEmpresa.EmpnEmailReplay      :=   Trim(Query.FieldByName('empn_email_replay').AsString);
       vEmpresa.EmpnEmailReplayNome  :=   Trim(Query.FieldByName('empn_email_replay_nome').AsString);
+
+      case vEmpresa.EmpCRT of
+        1 : vEmpresa.EmpnDescricaoRegime := '1 - SIMPLES NACIONAL';
+        2 : vEmpresa.EmpnDescricaoRegime := '2 - SIMPLES NACIONAL - EXCESSO DE SUBLIMITE DA RECEITA BRUTA';
+        3 : vEmpresa.EmpnDescricaoRegime := '3 - TRIBUTAÇÃO NORMAL';
+        4 : vEmpresa.EmpnDescricaoRegime := '4 - MICRO EMPRESARIO INDIVIDUAL';
+      end;
     end
     else
       vEmpresa.EmpId := 0;
@@ -1154,6 +1163,7 @@ begin
   end;
   Result := vEmpresa;
 end;
+
 
 end.
 

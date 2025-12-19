@@ -1,48 +1,48 @@
 inherited FrmManConhecimentoTranspImpNF: TFrmManConhecimentoTranspImpNF
   Caption = 'Selecionar Notas Fiscais Eletr'#244'nicas'
-  ClientHeight = 498
-  ClientWidth = 1213
+  ClientHeight = 497
+  ClientWidth = 1209
   OnClose = FormClose
-  ExplicitWidth = 1219
-  ExplicitHeight = 527
-  PixelsPerInch = 96
+  ExplicitWidth = 1225
+  ExplicitHeight = 536
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 452
-    Width = 1213
+    Top = 437
+    Width = 1209
     ExplicitTop = 452
     ExplicitWidth = 1213
-    inherited btnFechar: TBitBtn
-      Left = 1081
-      ExplicitLeft = 1081
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 952
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 952
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 1080
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 1080
+    end
+    inherited btnFechar: TcxButton
+      Left = 1081
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1081
     end
   end
   inherited pnlDados: TPanel
-    Width = 1213
-    Height = 452
+    Width = 1209
+    Height = 437
     ExplicitWidth = 1213
     ExplicitHeight = 452
     inherited pgcManutencao: TPageControl
       Width = 1209
-      Height = 448
+      Height = 434
       ExplicitWidth = 1209
       ExplicitHeight = 448
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 1201
-        ExplicitHeight = 420
+        ExplicitHeight = 406
         inherited pnlDadosPrincipais: TPanel
           Width = 1201
-          Height = 420
+          Height = 406
           ExplicitWidth = 1201
           ExplicitHeight = 420
           object grpCabecalho: TGroupBox
@@ -586,8 +586,8 @@ inherited FrmManConhecimentoTranspImpNF: TFrmManConhecimentoTranspImpNF
             AlignWithMargins = True
             Left = 5
             Top = 73
-            Width = 1191
-            Height = 342
+            Width = 1187
+            Height = 327
             Align = alClient
             Caption = '| Notas Fiscais que dar'#227'o origem '#224' CT-es |'
             Font.Charset = DEFAULT_CHARSET
@@ -597,6 +597,8 @@ inherited FrmManConhecimentoTranspImpNF: TFrmManConhecimentoTranspImpNF
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 1191
+            ExplicitHeight = 342
             object pnlTitulo: TPanel
               Left = 2
               Top = 15
@@ -1023,6 +1025,7 @@ inherited FrmManConhecimentoTranspImpNF: TFrmManConhecimentoTranspImpNF
               object cxgrdCadastroDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataModeController.SmartRefresh = True
                 DataController.DataSource = DMConhecimentoTransp.dsSEL_NOTA_FISCAL
                 DataController.Filter.Options = [fcoCaseInsensitive]

@@ -15,11 +15,9 @@ uses
 type
   TDMManifestacaoDestinatario = class(TDataModule)
     fdtrnsManifestacaoDestinatario: TFDTransaction;
-    ACBrNFeNota: TACBrNFe;
-    ACBrNFeDANFEFast: TACBrNFeDANFEFR;
     fdqryLISTA_NOTA_DESTINADA: TFDQuery;
-    fdqryLISTA_NOTA_DESTINADANFD_ID: TIntegerField;
     fdqryLISTA_NOTA_DESTINADANFD_EMPRESA: TIntegerField;
+    fdqryLISTA_NOTA_DESTINADANFD_ID: TIntegerField;
     fdqryLISTA_NOTA_DESTINADANFD_CHAVE_ACESSO: TStringField;
     fdqryLISTA_NOTA_DESTINADANFD_CNPJ_CPF: TStringField;
     fdqryLISTA_NOTA_DESTINADANFD_IE: TStringField;
@@ -33,13 +31,22 @@ type
     fdqryLISTA_NOTA_DESTINADANFD_CONFIRMACAO: TStringField;
     fdqryLISTA_NOTA_DESTINADANFD_ULTIMO_NSU: TStringField;
     fdqryLISTA_NOTA_DESTINADANFD_DH_RESPOSTA: TSQLTimeStampField;
-    dsLISTA_NOTA_DESTINADA: TDataSource;
     fdqryLISTA_NOTA_DESTINADANFD_PROTOCOLO_CONFIRMACAO: TStringField;
     fdqryLISTA_NOTA_DESTINADANFD_COD_RETORNO: TIntegerField;
     fdqryLISTA_NOTA_DESTINADANFD_MSG_RETORNO: TStringField;
     fdqryLISTA_NOTA_DESTINADANFD_DH_CONFIRMACAO: TSQLTimeStampField;
     fdqryLISTA_NOTA_DESTINADANFD_NSU: TStringField;
     fdqryLISTA_NOTA_DESTINADANFD_JUSTIFICATIVA: TStringField;
+    fdqryLISTA_NOTA_DESTINADANFD_XML: TBlobField;
+    fdqryLISTA_NOTA_DESTINADANFD_NOTA_FISCAL: TIntegerField;
+    fdqryLISTA_NOTA_DESTINADANUMERO: TIntegerField;
+    fdqryLISTA_NOTA_DESTINADAMODELO: TIntegerField;
+    fdqryLISTA_NOTA_DESTINADASERIE: TIntegerField;
+    fdqryLISTA_NOTA_DESTINADANFD_XML_COMPLETO: TStringField;
+    fdqryLISTA_NOTA_DESTINADAID_NF_SQL: TIntegerField;
+    dsLISTA_NOTA_DESTINADA: TDataSource;
+    ACBrNFeNota: TACBrNFe;
+    fdqryLISTA_NOTA_DESTINADANFD_SELECIONADO: TStringField;
   private
     { Private declarations }
   public

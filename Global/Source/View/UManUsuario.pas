@@ -36,7 +36,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, Vcl.ToolWin, Vcl.ActnMan,
+  Vcl.ActnCtrls, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
 
 type
   TFrmManUsuario = class(TFrmManPadrao)
@@ -108,13 +109,6 @@ type
     cxGridDBTableView1USUL_STATUS: TcxGridDBColumn;
     cxGridDBTableView1EMP_RAZAO_SOCIAL: TcxGridDBColumn;
     pnlLegenda: TPanel;
-    grpLegenda: TGroupBox;
-    lbl1: TLabel;
-    lblAberto: TLabel;
-    img4: TImage;
-    img5: TImage;
-    lbl2: TLabel;
-    img7: TImage;
     cxGridPopupMenu1: TcxGridPopupMenu;
     pmCancelar: TPopupMenu;
     Cancelar1: TMenuItem;
@@ -157,6 +151,11 @@ type
     edtNomeSetor: TcxTextEdit;
     Label137: TLabel;
     dbcbbUSU_STATUS: TJvDBComboBox;
+    actntlbracttb1: TActionToolBar;
+    actnmngrLegenda: TActionManager;
+    actAtivo: TAction;
+    actInativo: TAction;
+    actFinalizado: TAction;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -171,6 +170,9 @@ type
     procedure dbedtUSU_VENDEDORKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure dbedtUSU_SETOR_MOVButtonClick(Sender: TObject);
     procedure dbedtUSU_SETOR_MOVExit(Sender: TObject);
+    procedure actFinalizadoExecute(Sender: TObject);
+    procedure actInativoExecute(Sender: TObject);
+    procedure actAtivoExecute(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -206,6 +208,24 @@ begin
   end;
   DMUsuario.fdqryLISTA_USU_PERMISSOES.Refresh;
   cxgrdPermissoes.SetFocus;
+end;
+
+procedure TFrmManUsuario.actAtivoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManUsuario.actFinalizadoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmManUsuario.actInativoExecute(Sender: TObject);
+begin
+  inherited;
+  //
 end;
 
 procedure TFrmManUsuario.AjustarControlesTela(pSituacao: String);

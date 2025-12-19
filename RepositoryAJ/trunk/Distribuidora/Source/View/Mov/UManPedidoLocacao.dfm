@@ -138,18 +138,19 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
     inherited pgcManutencao: TPageControl
       Width = 1118
       Height = 563
+      ActivePage = tsAuditoria
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 1118
-      ExplicitHeight = 563
+      ExplicitWidth = 1114
+      ExplicitHeight = 562
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 1110
         ExplicitHeight = 535
         inherited pnlDadosPrincipais: TPanel
           Width = 1110
           Height = 535
-          ExplicitWidth = 1110
-          ExplicitHeight = 535
+          ExplicitWidth = 1106
+          ExplicitHeight = 534
           object grpCabecalho: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -165,6 +166,7 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 1096
             object lbl11: TLabel
               Left = 329
               Top = 20
@@ -650,7 +652,7 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
               Font.Style = []
               ItemHeight = 15
               Items.Strings = (
-                'ABERTO'
+                'ORCAMENTO'
                 'FATURADO'
                 'EM CARGA'
                 'CANCELADO'
@@ -827,6 +829,8 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
             Font.Style = []
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 1102
+            ExplicitHeight = 290
             object tsObservacao: TTabSheet
               Caption = 'Observa'#231#245'es'
               object pnlObservacoes: TPanel
@@ -841,6 +845,8 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
+                ExplicitWidth = 1094
+                ExplicitHeight = 262
                 object dbmmoPEV_OBSERVACAO: TcxDBMemo
                   Left = 2
                   Top = 2
@@ -856,6 +862,8 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
                   Style.Font.Style = []
                   Style.IsFontAssigned = True
                   TabOrder = 0
+                  ExplicitWidth = 1090
+                  ExplicitHeight = 258
                   Height = 259
                   Width = 1094
                 end
@@ -1033,6 +1041,7 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 1102
             object tsCliente: TTabSheet
               Caption = 'Dados Cliente'
               Font.Charset = DEFAULT_CHARSET
@@ -1053,8 +1062,7 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitLeft = -3
-                ExplicitTop = 40
+                ExplicitWidth = 1094
                 object lbl17: TLabel
                   Left = 9
                   Top = 8
@@ -1165,60 +1173,6 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
                     60CD6C543F8B16110D2200000003000000010000000000000000}
                   ParentFont = False
                   OnClick = btnIncluirClienteClick
-                end
-                object lbl19: TLabel
-                  Left = 616
-                  Top = 92
-                  Width = 80
-                  Height = 13
-                  Caption = 'Limite de Cr'#233'dito'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clNavy
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = []
-                  ParentFont = False
-                end
-                object lbl33: TLabel
-                  Left = 741
-                  Top = 92
-                  Width = 70
-                  Height = 13
-                  Caption = 'Limite Utilizado'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clNavy
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = []
-                  ParentFont = False
-                end
-                object lbl34: TLabel
-                  Left = 865
-                  Top = 92
-                  Width = 78
-                  Height = 13
-                  Caption = 'Limite Dispon'#237'vel'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clNavy
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = []
-                  ParentFont = False
-                end
-                object Label30: TLabel
-                  Left = 989
-                  Top = 92
-                  Width = 62
-                  Height = 13
-                  Caption = 'Utilizar pre'#231'o'
-                  Color = clBtnFace
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clNavy
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = []
-                  ParentColor = False
-                  ParentFont = False
                 end
                 object lbl23: TLabel
                   Left = 814
@@ -1409,75 +1363,6 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
                   OnExit = dbedtPEV_CLIENTEExit
                   OnKeyDown = dbedtPEV_CLIENTEKeyDown
                 end
-                object dbedtPEV_LIMITE_CREDITO: TcxDBCurrencyEdit
-                  Left = 616
-                  Top = 108
-                  DataBinding.DataField = 'PEV_LIMITE_CREDITO'
-                  DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-                  Enabled = False
-                  Style.Color = clCream
-                  StyleDisabled.Color = clCream
-                  StyleDisabled.TextColor = clDefault
-                  TabOrder = 12
-                  Width = 118
-                end
-                object dbedtPEV_LIMITE_UTILIZADO: TcxDBCurrencyEdit
-                  Left = 741
-                  Top = 108
-                  DataBinding.DataField = 'PEV_LIMITE_UTILIZADO'
-                  DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-                  Enabled = False
-                  Style.Color = clCream
-                  StyleDisabled.Color = clCream
-                  StyleDisabled.TextColor = clDefault
-                  TabOrder = 13
-                  Width = 118
-                end
-                object dbedtPEV_LIMITE_DISPONIVEL: TcxDBCurrencyEdit
-                  Left = 865
-                  Top = 108
-                  DataBinding.DataField = 'PEV_LIMITE_DISPONIVEL'
-                  DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-                  Enabled = False
-                  Style.Color = clCream
-                  StyleDisabled.Color = clCream
-                  StyleDisabled.TextColor = clDefault
-                  TabOrder = 14
-                  Width = 118
-                end
-                object dbcbbPEV_PRECO_VENDA_CUSTO: TJvDBComboBox
-                  Left = 989
-                  Top = 108
-                  Width = 100
-                  Height = 21
-                  Hint = 'Utlizar pre'#231'o de venda ou custo'
-                  Style = csOwnerDrawFixed
-                  DataField = 'PEV_PRECO_VENDA_CUSTO'
-                  DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-                  Enabled = False
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = []
-                  ItemHeight = 15
-                  Items.Strings = (
-                    'VENDA'
-                    'CUSTO')
-                  ParentFont = False
-                  ParentShowHint = False
-                  ShowHint = True
-                  TabOrder = 15
-                  UpdateFieldImmediatelly = True
-                  Values.Strings = (
-                    'V'
-                    'C')
-                  ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-                  ListSettings.OutfilteredValueFont.Color = clRed
-                  ListSettings.OutfilteredValueFont.Height = -11
-                  ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-                  ListSettings.OutfilteredValueFont.Style = []
-                end
                 object edtRazaoSocial: TcxDBTextEdit
                   Left = 168
                   Top = 23
@@ -1599,7 +1484,7 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
                   StyleDisabled.Color = clWindow
                   StyleDisabled.TextColor = clBackground
                   TabOrder = 11
-                  Width = 600
+                  Width = 1079
                 end
               end
             end
@@ -2108,9 +1993,6 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitLeft = -7
-          ExplicitWidth = 1106
-          ExplicitHeight = 534
           object pnlTituloItens: TPanel
             Tag = 50
             Left = 2
@@ -2131,12 +2013,11 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 1102
             object lbl57: TLabel
               Left = 55
               Top = 5
               Width = 134
-              Height = 23
+              Height = 19
               Align = alLeft
               Caption = '   Visualizando:  '
               Font.Charset = DEFAULT_CHARSET
@@ -2145,13 +2026,12 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              ExplicitHeight = 19
             end
             object lbl60: TLabel
               Left = 300
               Top = 5
               Width = 5
-              Height = 23
+              Height = 19
               Align = alLeft
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clNavy
@@ -2159,7 +2039,6 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              ExplicitHeight = 19
             end
             object dbedtNFI_PRODUTO: TcxDBTextEdit
               Left = 189
@@ -2202,7 +2081,6 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
               Style.IsFontAssigned = True
               StyleDisabled.TextColor = clWindowText
               TabOrder = 1
-              ExplicitWidth = 790
               Width = 794
             end
             object btnDesmarcar: TBitBtn
@@ -2292,8 +2170,6 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
             ParentFont = False
             PopupMenu = pmOpcoes
             TabOrder = 0
-            ExplicitWidth = 1102
-            ExplicitHeight = 459
             object cxgrdbtblvwItens: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -2521,9 +2397,6 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
             end
             object cxgrdlvl1: TcxGridLevel
               GridView = cxgrdbtblvwItens
-              object cxgrdlvlGrade: TcxGridLevel
-                GridView = cxgrdbtblvwGrade
-              end
             end
           end
           object pnlControlesItens: TPanel
@@ -2545,8 +2418,6 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
             ParentFont = False
             ShowCaption = False
             TabOrder = 2
-            ExplicitTop = 494
-            ExplicitWidth = 1102
             object btnVisualizarItem: TBitBtn
               Left = 4
               Top = 4
@@ -2702,8 +2573,6 @@ inherited FrmManPedidoLocacao: TFrmManPedidoLocacao
               Spacing = 5
               TabOrder = 2
               OnClick = btnAlterarItemClick
-              ExplicitLeft = 252
-              ExplicitTop = 6
             end
             object btnExcluirItem: TBitBtn
               Left = 385

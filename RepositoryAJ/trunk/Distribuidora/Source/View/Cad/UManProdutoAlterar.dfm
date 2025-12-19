@@ -1,14 +1,14 @@
 inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
   Caption = 'Manuten'#231#227'o de Produtos - Alterar V'#225'rios Produtos'
-  ClientHeight = 583
-  ClientWidth = 1111
+  ClientHeight = 582
+  ClientWidth = 1107
   OnClose = FormClose
   ExplicitWidth = 1123
   ExplicitHeight = 621
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 523
-    Width = 1111
+    Top = 522
+    Width = 1107
     ExplicitTop = 507
     ExplicitWidth = 1107
     inherited btnCancelar: TcxButton
@@ -28,13 +28,14 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
     end
   end
   inherited pnlDados: TPanel
-    Width = 1111
-    Height = 523
+    Width = 1107
+    Height = 522
     ExplicitWidth = 1107
     ExplicitHeight = 507
     inherited pgcManutencao: TPageControl
       Width = 1107
       Height = 519
+      ActivePage = nil
       ExplicitWidth = 1103
       ExplicitHeight = 503
       inherited tsDadosPrincipais: TTabSheet
@@ -70,8 +71,8 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
             TabOrder = 0
             ExplicitHeight = 371
             DesignSize = (
-              1089
-              386)
+              1085
+              385)
             object Label26: TLabel
               Left = 9
               Top = 20
@@ -99,7 +100,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               ParentFont = False
             end
             object lbl34: TLabel
-              Left = 919
+              Left = 911
               Top = 20
               Width = 22
               Height = 13
@@ -114,7 +115,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               ExplicitLeft = 731
             end
             object btnAlterarNCM: TSpeedButton
-              Left = 1040
+              Left = 1032
               Top = 36
               Width = 25
               Height = 21
@@ -182,7 +183,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               ExplicitLeft = 852
             end
             object btnIncluirNCM: TSpeedButton
-              Left = 1014
+              Left = 1006
               Top = 36
               Width = 25
               Height = 21
@@ -449,7 +450,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
             object dbcbbPRDT_ICMS_ORIGEM: TJvDBComboBox
               Left = 9
               Top = 78
-              Width = 1056
+              Width = 1048
               Height = 21
               Style = csOwnerDrawVariable
               DataField = 'PRDT_ICMS_ORIGEM'
@@ -509,7 +510,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               ListSettings.OutfilteredValueFont.Style = []
             end
             object dbedtPRD_NCM: TJvDBComboEdit
-              Left = 919
+              Left = 911
               Top = 36
               Width = 94
               Height = 21
@@ -577,6 +578,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               TabOrder = 3
               OnButtonClick = dbedtPRD_NCMButtonClick
               OnExit = dbedtPRD_NCMExit
+              ExplicitLeft = 919
             end
             object dbedtPRDT_GRUPO_TRIB: TJvDBComboEdit
               Left = 313
@@ -658,12 +660,13 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 2
-              Width = 469
+              ExplicitWidth = 469
+              Width = 461
             end
             object pgcICMS: TPageControl
               Left = 5
-              Top = 103
-              Width = 1079
+              Top = 102
+              Width = 1075
               Height = 139
               ActivePage = tsRegimeNormal
               Align = alBottom
@@ -676,6 +679,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               ParentFont = False
               TabOrder = 5
               ExplicitTop = 88
+              ExplicitWidth = 1079
               object tsSimplesNacional: TTabSheet
                 Caption = 'Simples Nacional'
                 ImageIndex = 1
@@ -695,7 +699,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                   ShowCaption = False
                   TabOrder = 0
                   DesignSize = (
-                    1071
+                    1067
                     111)
                   object lbl9: TLabel
                     Left = 10
@@ -711,7 +715,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     ParentFont = False
                   end
                   object lbl10: TLabel
-                    Left = 947
+                    Left = 939
                     Top = 5
                     Width = 73
                     Height = 13
@@ -728,7 +732,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     ExplicitLeft = 955
                   end
                   object dbedtPRDT_ICMS_ALIQ_CRED: TJvDBCalcEdit
-                    Left = 947
+                    Left = 939
                     Top = 21
                     Width = 82
                     Height = 21
@@ -744,11 +748,12 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     DecimalPlacesAlwaysShown = True
                     DataField = 'PRDT_ICMS_ALIQ_CRED'
                     DataSource = DMProduto.dsPRODUTO_ALTERAR
+                    ExplicitLeft = 947
                   end
                   object dbcbbPRDT_ICMS_CSOSN: TJvDBComboBox
                     Left = 10
                     Top = 21
-                    Width = 931
+                    Width = 923
                     Height = 21
                     Style = csOwnerDrawFixed
                     DataField = 'PRDT_ICMS_CSOSN'
@@ -943,7 +948,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                   ShowCaption = False
                   TabOrder = 0
                   DesignSize = (
-                    1071
+                    1067
                     111)
                   object lbl11: TLabel
                     Left = 7
@@ -959,7 +964,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     ParentFont = False
                   end
                   object lbl57: TLabel
-                    Left = 896
+                    Left = 888
                     Top = 4
                     Width = 149
                     Height = 13
@@ -974,7 +979,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     ExplicitLeft = 709
                   end
                   object btnAlterarCest: TSpeedButton
-                    Left = 1031
+                    Left = 1023
                     Top = 19
                     Width = 25
                     Height = 21
@@ -1042,7 +1047,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     ExplicitLeft = 844
                   end
                   object btnIncluirCest: TSpeedButton
-                    Left = 1005
+                    Left = 997
                     Top = 19
                     Width = 25
                     Height = 21
@@ -1112,13 +1117,14 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                   object Panel5: TPanel
                     Left = 5
                     Top = 40
-                    Width = 1061
+                    Width = 1057
                     Height = 66
                     Align = alBottom
                     BevelOuter = bvNone
                     Caption = 'pnl1'
                     ShowCaption = False
                     TabOrder = 2
+                    ExplicitWidth = 1061
                     object grpICMS: TGroupBox
                       AlignWithMargins = True
                       Left = 3
@@ -1400,12 +1406,12 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ParentFont = False
                       TabOrder = 2
                       DesignSize = (
-                        321
+                        317
                         60)
                       object dbcbbPRDT_TRIBUTACAO_ECF: TJvDBComboBox
                         Left = 9
                         Top = 27
-                        Width = 293
+                        Width = 285
                         Height = 21
                         Style = csOwnerDrawVariable
                         DataField = 'PRDT_TRIBUTACAO_ECF'
@@ -1445,7 +1451,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                   object dbcbbPRDT_ICMS_CST: TJvDBComboBox
                     Left = 7
                     Top = 19
-                    Width = 883
+                    Width = 875
                     Height = 21
                     Style = csOwnerDrawVariable
                     DataField = 'PRDT_ICMS_CST'
@@ -1494,7 +1500,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     OnExit = dbcbbPRDT_ICMS_CSTExit
                   end
                   object dbedtPRDT_CEST: TJvDBComboEdit
-                    Left = 896
+                    Left = 888
                     Top = 19
                     Width = 108
                     Height = 21
@@ -1562,26 +1568,31 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     TabOrder = 1
                     OnButtonClick = dbedtPRDT_CESTButtonClick
                     OnExit = dbedtPRDT_CESTExit
+                    ExplicitLeft = 896
                   end
                 end
               end
             end
             object cxPageControl1: TcxPageControl
               Left = 5
-              Top = 242
-              Width = 1079
+              Top = 241
+              Width = 1075
               Height = 139
               Align = alBottom
               TabOrder = 6
               Properties.ActivePage = tsPis
               Properties.CustomButtons.Buttons = <>
               ExplicitTop = 227
+              ExplicitWidth = 1079
               ClientRectBottom = 139
-              ClientRectRight = 1079
+              ClientRectRight = 1075
               ClientRectTop = 24
               object tsPis: TcxTabSheet
                 Caption = 'PIS'
                 ImageIndex = 1
+                ExplicitTop = 0
+                ExplicitWidth = 0
+                ExplicitHeight = 0
                 object Panel2: TPanel
                   Left = 0
                   Top = 0
@@ -1611,10 +1622,10 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     ParentFont = False
                     TabOrder = 0
                     DesignSize = (
-                      1069
+                      1065
                       108)
                     object Label38: TLabel
-                      Left = 959
+                      Left = 955
                       Top = 18
                       Width = 61
                       Height = 13
@@ -1657,7 +1668,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ParentFont = False
                     end
                     object Label44: TLabel
-                      Left = 959
+                      Left = 955
                       Top = 61
                       Width = 61
                       Height = 13
@@ -1674,7 +1685,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ExplicitLeft = 764
                     end
                     object Label40: TLabel
-                      Left = 847
+                      Left = 843
                       Top = 18
                       Width = 40
                       Height = 13
@@ -1691,7 +1702,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ExplicitLeft = 652
                     end
                     object dbedtPRDT_PIS_ALIQ_SAI: TJvDBCalcEdit
-                      Left = 959
+                      Left = 955
                       Top = 34
                       Width = 82
                       Height = 21
@@ -1707,11 +1718,12 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       DecimalPlacesAlwaysShown = True
                       DataField = 'PRDT_PIS_ALIQ_SAI'
                       DataSource = DMProduto.dsPRODUTO_ALTERAR
+                      ExplicitLeft = 959
                     end
                     object dbcbbPRDT_PIS_CST_SAI: TJvDBComboBox
                       Left = 11
                       Top = 34
-                      Width = 828
+                      Width = 824
                       Height = 21
                       Style = csOwnerDrawVariable
                       DataField = 'PRDT_PIS_CST_SAI'
@@ -1835,7 +1847,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     object dbcbbPRDT_PIS_CST_ENT: TJvDBComboBox
                       Left = 11
                       Top = 77
-                      Width = 942
+                      Width = 938
                       Height = 21
                       Style = csOwnerDrawVariable
                       DataField = 'PRDT_PIS_CST_ENT'
@@ -1957,7 +1969,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ListSettings.OutfilteredValueFont.Style = []
                     end
                     object dbedtPRDT_PIS_ALIQ_ENT: TJvDBCalcEdit
-                      Left = 959
+                      Left = 955
                       Top = 78
                       Width = 82
                       Height = 21
@@ -1973,15 +1985,17 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       DecimalPlacesAlwaysShown = True
                       DataField = 'PRDT_PIS_ALIQ_ENT'
                       DataSource = DMProduto.dsPRODUTO_ALTERAR
+                      ExplicitLeft = 959
                     end
                     object dbedtPRDT_PIS_NAT: TcxDBTextEdit
-                      Left = 847
+                      Left = 843
                       Top = 34
                       Anchors = [akTop, akRight]
                       DataBinding.DataField = 'PRDT_PIS_NAT'
                       DataBinding.DataSource = DMProduto.dsPRODUTO_ALTERAR
                       ParentFont = False
                       TabOrder = 1
+                      ExplicitLeft = 847
                       Width = 106
                     end
                   end
@@ -1990,6 +2004,9 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               object tsCofins: TcxTabSheet
                 Caption = 'COFINS'
                 ImageIndex = 2
+                ExplicitTop = 0
+                ExplicitWidth = 0
+                ExplicitHeight = 0
                 object Panel3: TPanel
                   Left = 0
                   Top = 0
@@ -2019,10 +2036,10 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     ParentFont = False
                     TabOrder = 0
                     DesignSize = (
-                      1069
+                      1065
                       108)
                     object Label42: TLabel
-                      Left = 958
+                      Left = 954
                       Top = 17
                       Width = 64
                       Height = 13
@@ -2065,7 +2082,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ParentFont = False
                     end
                     object Label48: TLabel
-                      Left = 958
+                      Left = 954
                       Top = 60
                       Width = 61
                       Height = 13
@@ -2082,7 +2099,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ExplicitLeft = 764
                     end
                     object Label49: TLabel
-                      Left = 846
+                      Left = 842
                       Top = 17
                       Width = 62
                       Height = 13
@@ -2099,7 +2116,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ExplicitLeft = 652
                     end
                     object dbedtPRDT_CONFINS_ALIQ_SAI: TJvDBCalcEdit
-                      Left = 958
+                      Left = 954
                       Top = 33
                       Width = 82
                       Height = 21
@@ -2115,11 +2132,12 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       DecimalPlacesAlwaysShown = True
                       DataField = 'PRDT_CONFINS_ALIQ_SAI'
                       DataSource = DMProduto.dsPRODUTO_ALTERAR
+                      ExplicitLeft = 958
                     end
                     object dbcbbPRDT_CONFINS_CST_SAI: TJvDBComboBox
                       Left = 11
                       Top = 33
-                      Width = 827
+                      Width = 823
                       Height = 21
                       Style = csOwnerDrawVariable
                       DataField = 'PRDT_CONFINS_CST_SAI'
@@ -2243,7 +2261,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     object dbcbbPRDT_CONFINS_CST_ENT: TJvDBComboBox
                       Left = 11
                       Top = 76
-                      Width = 941
+                      Width = 937
                       Height = 21
                       Style = csOwnerDrawVariable
                       DataField = 'PRDT_CONFINS_CST_ENT'
@@ -2365,7 +2383,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ListSettings.OutfilteredValueFont.Style = []
                     end
                     object dbedtPRDT_CONFINS_ALIQ_ENT: TJvDBCalcEdit
-                      Left = 958
+                      Left = 954
                       Top = 77
                       Width = 82
                       Height = 21
@@ -2381,15 +2399,17 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       DecimalPlacesAlwaysShown = True
                       DataField = 'PRDT_CONFINS_ALIQ_ENT'
                       DataSource = DMProduto.dsPRODUTO_ALTERAR
+                      ExplicitLeft = 958
                     end
                     object dbedtPRDT_CONFINS_NAT: TcxDBTextEdit
-                      Left = 846
+                      Left = 842
                       Top = 33
                       Anchors = [akTop, akRight]
                       DataBinding.DataField = 'PRDT_CONFINS_NAT'
                       DataBinding.DataSource = DMProduto.dsPRODUTO_ALTERAR
                       ParentFont = False
                       TabOrder = 1
+                      ExplicitLeft = 846
                       Width = 106
                     end
                   end
@@ -2398,6 +2418,9 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               object tsIpi: TcxTabSheet
                 Caption = 'IPI'
                 ImageIndex = 0
+                ExplicitTop = 0
+                ExplicitWidth = 0
+                ExplicitHeight = 0
                 object Panel1: TPanel
                   Left = 0
                   Top = 0
@@ -2427,10 +2450,10 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     ParentFont = False
                     TabOrder = 0
                     DesignSize = (
-                      1069
+                      1065
                       108)
                     object Label19: TLabel
-                      Left = 958
+                      Left = 954
                       Top = 18
                       Width = 61
                       Height = 13
@@ -2460,7 +2483,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       ParentFont = False
                     end
                     object dbedtPRDT_IPI_ALIQ: TJvDBCalcEdit
-                      Left = 958
+                      Left = 954
                       Top = 34
                       Width = 82
                       Height = 21
@@ -2476,11 +2499,12 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                       DecimalPlacesAlwaysShown = True
                       DataField = 'PRDT_IPI_ALIQ'
                       DataSource = DMProduto.dsPRODUTO_ALTERAR
+                      ExplicitLeft = 958
                     end
                     object dbcbbPRDT_IPI_CST: TJvDBComboBox
                       Left = 11
                       Top = 34
-                      Width = 941
+                      Width = 937
                       Height = 21
                       Style = csOwnerDrawVariable
                       DataField = 'PRDT_IPI_CST'
@@ -2538,6 +2562,9 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               object tsIRRF: TcxTabSheet
                 Caption = 'IRRF'
                 ImageIndex = 3
+                ExplicitTop = 0
+                ExplicitWidth = 0
+                ExplicitHeight = 0
                 object GroupBox4: TGroupBox
                   Left = 0
                   Top = 0
@@ -2553,10 +2580,10 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                   ParentFont = False
                   TabOrder = 0
                   DesignSize = (
-                    1079
+                    1075
                     115)
                   object Label17: TLabel
-                    Left = 19
+                    Left = 15
                     Top = 18
                     Width = 61
                     Height = 13
@@ -2573,7 +2600,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     ExplicitLeft = 11
                   end
                   object dbedtPRDT_IRRF_ALIQ: TJvDBCalcEdit
-                    Left = 19
+                    Left = 15
                     Top = 34
                     Width = 82
                     Height = 21
@@ -2589,6 +2616,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
                     DecimalPlacesAlwaysShown = True
                     DataField = 'PRDT_IRRF_ALIQ'
                     DataSource = DMProduto.dsPRODUTO_ALTERAR
+                    ExplicitLeft = 19
                   end
                 end
               end
@@ -2597,13 +2625,14 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
           object pnlTopo: TPanel
             Left = 2
             Top = 2
-            Width = 1095
+            Width = 1091
             Height = 113
             Align = alTop
             BevelOuter = bvNone
             Caption = 'pnlTopo'
             ShowCaption = False
             TabOrder = 1
+            ExplicitWidth = 1095
             object grpDadosProduto: TGroupBox
               Tag = 1
               AlignWithMargins = True
@@ -3143,7 +3172,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               AlignWithMargins = True
               Left = 822
               Top = 3
-              Width = 270
+              Width = 266
               Height = 107
               Align = alClient
               Caption = '| Alterar Pre'#231'o Venda/Custo |'
@@ -3157,6 +3186,7 @@ inherited FrmManProdutoAlterar: TFrmManProdutoAlterar
               ParentColor = False
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 270
               object Label7: TLabel
                 Left = 107
                 Top = 64

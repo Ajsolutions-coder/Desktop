@@ -2,52 +2,49 @@ inherited FrmManNaturezaOperacao: TFrmManNaturezaOperacao
   Caption = 'Manuten'#231#227'o de Natureza de Opera'#231#227'o'
   ClientHeight = 432
   ClientWidth = 601
-  ExplicitWidth = 607
-  ExplicitHeight = 461
-  PixelsPerInch = 96
+  ExplicitWidth = 613
+  ExplicitHeight = 470
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 372
     Width = 601
-    ExplicitTop = 372
-    ExplicitWidth = 601
+    ExplicitTop = 371
+    ExplicitWidth = 597
     inherited btnCancelar: TcxButton
       Left = 296
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 296
+      ExplicitLeft = 292
     end
     inherited btnConfirmar: TcxButton
       Left = 397
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 397
+      ExplicitLeft = 393
     end
     inherited btnFechar: TcxButton
       Left = 498
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 498
+      ExplicitLeft = 494
     end
   end
   inherited pnlDados: TPanel
     Width = 601
     Height = 372
-    ExplicitWidth = 601
-    ExplicitHeight = 372
+    ExplicitWidth = 597
+    ExplicitHeight = 371
     inherited pgcManutencao: TPageControl
       Width = 597
       Height = 368
-      ExplicitWidth = 597
-      ExplicitHeight = 368
+      ExplicitWidth = 593
+      ExplicitHeight = 367
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 589
         ExplicitHeight = 340
         inherited pnlDadosPrincipais: TPanel
           Width = 589
           Height = 340
           ParentFont = False
-          ExplicitWidth = 589
-          ExplicitHeight = 340
+          ExplicitWidth = 585
+          ExplicitHeight = 339
           object Label1: TLabel
             Left = 15
             Top = 8
@@ -266,6 +263,8 @@ inherited FrmManNaturezaOperacao: TFrmManNaturezaOperacao
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 16
+            ExplicitTop = 207
+            ExplicitWidth = 575
             object dbmmoNOP_MENSAGEM: TcxDBMemo
               AlignWithMargins = True
               Left = 5
@@ -276,6 +275,7 @@ inherited FrmManNaturezaOperacao: TFrmManNaturezaOperacao
               ParentFont = False
               Properties.CharCase = ecUpperCase
               TabOrder = 0
+              ExplicitWidth = 565
               Height = 104
               Width = 569
             end
@@ -459,7 +459,6 @@ inherited FrmManNaturezaOperacao: TFrmManNaturezaOperacao
             StyleDisabled.TextColor = clBtnText
             TabOrder = 11
             OnExit = dbchkNOP_PADRAOExit
-            Width = 105
           end
           object dbedtNOP_CFOP_GRUPO: TJvDBComboEdit
             Left = 103
@@ -538,7 +537,6 @@ inherited FrmManNaturezaOperacao: TFrmManNaturezaOperacao
             StyleDisabled.TextColor = clBtnText
             TabOrder = 12
             OnExit = dbchkNOP_PADRAOExit
-            Width = 105
           end
           object dbchkNOP_MOVIMENTA_ESTOQUE: TcxDBCheckBox
             Left = 239
@@ -560,7 +558,6 @@ inherited FrmManNaturezaOperacao: TFrmManNaturezaOperacao
             StyleDisabled.TextColor = clBtnText
             TabOrder = 13
             OnExit = dbchkNOP_PADRAOExit
-            Width = 119
           end
           object dbchkNOP_EXPORTAR: TcxDBCheckBox
             Left = 472
@@ -582,7 +579,6 @@ inherited FrmManNaturezaOperacao: TFrmManNaturezaOperacao
             StyleDisabled.TextColor = clBtnText
             TabOrder = 15
             OnExit = dbchkNOP_PADRAOExit
-            Width = 101
           end
           object dbedtNOP_ALIQ_CREDITO_ICMS: TJvDBCalcEdit
             Left = 463
@@ -622,7 +618,6 @@ inherited FrmManNaturezaOperacao: TFrmManNaturezaOperacao
             StyleDisabled.TextColor = clBtnText
             TabOrder = 14
             OnExit = dbchkNOP_PADRAOExit
-            Width = 100
           end
         end
       end

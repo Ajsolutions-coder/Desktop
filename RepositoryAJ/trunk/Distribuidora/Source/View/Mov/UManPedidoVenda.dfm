@@ -12,14 +12,14 @@
     Padding.Top = 3
     Padding.Right = 3
     Padding.Bottom = 3
-    ExplicitTop = 635
-    ExplicitWidth = 1122
+    ExplicitTop = 634
+    ExplicitWidth = 1118
     inherited btnCancelar: TcxButton
       Left = 814
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 696
+      ExplicitLeft = 810
       ExplicitTop = 5
       ExplicitHeight = 50
     end
@@ -28,7 +28,7 @@
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 856
+      ExplicitLeft = 911
       ExplicitTop = 5
       ExplicitHeight = 50
     end
@@ -37,7 +37,7 @@
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 957
+      ExplicitLeft = 1012
       ExplicitTop = 5
       ExplicitHeight = 50
     end
@@ -61,8 +61,7 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnLancarItensClick
-      ExplicitLeft = 404
-      ExplicitTop = 4
+      ExplicitLeft = 406
     end
     object btnDesbloquear: TcxButton
       Left = 511
@@ -84,8 +83,7 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnDesbloquearClick
-      ExplicitLeft = 505
-      ExplicitTop = 4
+      ExplicitLeft = 507
     end
     object btnAplicarDesconto: TcxButton
       Left = 612
@@ -107,8 +105,7 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAplicarDescontoClick
-      ExplicitLeft = 318
-      ExplicitTop = 6
+      ExplicitLeft = 608
     end
     object btnAplicaAcrescimo: TcxButton
       Left = 713
@@ -130,22 +127,22 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAplicaAcrescimoClick
-      ExplicitLeft = 719
-      ExplicitTop = 1
+      ExplicitLeft = 709
     end
   end
   inherited pnlDados: TPanel
     Width = 1122
     Height = 635
     ExplicitWidth = 1118
-    ExplicitHeight = 617
+    ExplicitHeight = 634
     inherited pgcManutencao: TPageControl
       Width = 1118
       Height = 563
+      ActivePage = tsAuditoria
       ParentFont = False
       OnChange = pgcManutencaoChange
       ExplicitWidth = 1114
-      ExplicitHeight = 545
+      ExplicitHeight = 562
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 1110
         ExplicitHeight = 535
@@ -153,7 +150,7 @@
           Width = 1110
           Height = 535
           ExplicitWidth = 1106
-          ExplicitHeight = 517
+          ExplicitHeight = 534
           object grpInformacoes: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -172,7 +169,7 @@
             ParentFont = False
             TabOrder = 2
             ExplicitWidth = 597
-            ExplicitHeight = 267
+            ExplicitHeight = 284
             object lbl8: TLabel
               Left = 9
               Top = 59
@@ -2290,7 +2287,7 @@
             ParentFont = False
             TabOrder = 3
             ExplicitLeft = 605
-            ExplicitHeight = 273
+            ExplicitHeight = 290
             object tsObservacao: TTabSheet
               Caption = 'Observa'#231#245'es'
               object pnlObservacoes: TPanel
@@ -2305,7 +2302,7 @@
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 245
+                ExplicitHeight = 262
                 object dbmmoPEV_OBSERVACAO: TcxDBMemo
                   Left = 2
                   Top = 2
@@ -2321,7 +2318,7 @@
                   Style.Font.Style = []
                   Style.IsFontAssigned = True
                   TabOrder = 0
-                  ExplicitHeight = 184
+                  ExplicitHeight = 201
                   Height = 202
                   Width = 487
                 end
@@ -2338,7 +2335,7 @@
                   ShowCaption = False
                   TabOrder = 1
                   Visible = False
-                  ExplicitTop = 186
+                  ExplicitTop = 203
                   object Label12: TLabel
                     Left = 10
                     Top = 9
@@ -2695,7 +2692,6 @@
                   Style.Font.Style = []
                   Style.IsFontAssigned = True
                   TabOrder = 0
-                  ExplicitHeight = 279
                   Height = 259
                   Width = 487
                 end
@@ -2855,7 +2851,6 @@
                   Style.IsFontAssigned = True
                   StyleDisabled.TextColor = clRed
                   TabOrder = 1
-                  ExplicitHeight = 218
                   Height = 198
                   Width = 487
                 end
@@ -5286,7 +5281,8 @@
                   StyleDisabled.Color = clWindow
                   StyleDisabled.TextColor = clBackground
                   TabOrder = 0
-                  Width = 929
+                  ExplicitWidth = 929
+                  Width = 925
                 end
                 object dbedtOS_TECNICO: TJvDBComboEdit
                   Left = 10
@@ -5383,7 +5379,7 @@
               Left = 55
               Top = 5
               Width = 134
-              Height = 23
+              Height = 19
               Align = alLeft
               Caption = '   Visualizando:  '
               Font.Charset = DEFAULT_CHARSET
@@ -5392,13 +5388,12 @@
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              ExplicitHeight = 19
             end
             object lbl60: TLabel
               Left = 300
               Top = 5
               Width = 5
-              Height = 23
+              Height = 19
               Align = alLeft
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clNavy
@@ -5406,7 +5401,6 @@
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              ExplicitHeight = 19
             end
             object dbedtNFI_PRODUTO: TcxDBTextEdit
               Left = 189
@@ -9336,7 +9330,6 @@
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 555
           object pnlLegenda: TPanel
             Left = 5
             Top = 474
@@ -9356,7 +9349,6 @@
             ParentBackground = False
             ParentFont = False
             TabOrder = 0
-            ExplicitTop = 494
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
@@ -9623,7 +9615,6 @@
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 410
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -10110,7 +10101,7 @@
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
-      ExplicitTop = 547
+      ExplicitTop = 564
       ExplicitWidth = 1114
       object grpTotalizadores: TGroupBox
         Left = 3
@@ -10127,7 +10118,7 @@
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 0
-        ExplicitTop = -1
+        ExplicitWidth = 1108
         object lbl13: TLabel
           Left = 839
           Top = 15

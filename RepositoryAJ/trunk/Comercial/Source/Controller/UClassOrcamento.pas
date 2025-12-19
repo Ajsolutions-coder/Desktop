@@ -304,6 +304,8 @@ procedure FiltrarQuerySelecionarOrcamento(pNota, pCliente: Integer; pDataInicial
 
 procedure ImportarComanda(pVenda: integer);
 
+function RetornarValorTecladoTouch(pCaption: string; pMostrarVirgula: Boolean = False): String;
+
 var
   // Querys para Lançar a Auditoria
   QryAnterior, QryNovo: TFDQuery;
@@ -319,7 +321,7 @@ uses UDMOrcamento, UClassAuditoria, UClassRecebimento, UClassRegistroUtilizado,
   UFrmOrcamentoLiberaAcao, UClassChequeRecebido, UFrmProdutoNaoCadastrado,
   UClassNaturezaOperacao, UClassCliente, UDMPedidoVenda, UClassPedidoVenda, UManPedidoVendaFat,
   UClassMovimentoCaixa, ULoadingNFe, UDMCidade, UClassNotaFiscalEmitida, UDMNotaFiscalEmitida,
-  UClassNCMGrupo, UClassCidade, UDMNFCe, UClassVendedor, UFrmManAlteraStatusDelivery, UClassBorderoRecebimento, UManLiberacaoSenha, UClassCaixa;
+  UClassNCMGrupo, UClassCidade, UDMNFCe, UClassVendedor, UFrmManAlteraStatusDelivery, UClassBorderoRecebimento, UManLiberacaoSenha, UClassCaixa, UTecladoTouch;
 
 procedure AbrirQueryListaCidade;
 begin
@@ -1877,6 +1879,7 @@ begin
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_grupo,                                                                                                                                     ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_utilizar_grade,                                                                                                                            ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_descricao,                                                                                                                                 ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_preco_custo,                                                                                                                               ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    (case when tb_produto.prd_status = ''P'' then Cast(tb_produto.prd_valor_prom as Numeric(15,4))                                                                                       ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('          when (:Tabela_preco = ''A'') then Cast(Round((tb_produto.prd_preco_venda + (tb_produto.prd_preco_venda * (Cast(:Tabela_Valor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))  ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('          when (:Tabela_preco = ''D'') then Cast(Round((tb_produto.prd_preco_venda - (tb_produto.prd_preco_venda * (Cast(:Tabela_Valor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))  ');
@@ -2000,6 +2003,7 @@ begin
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_grupo,                                                                                                                                     ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_utilizar_grade,                                                                                                                            ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_descricao,                                                                                                                                 ');
+  DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    tb_produto.prd_preco_custo,                                                                                                                               ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('    (case when tb_produto.prd_status = ''P'' then Cast(tb_produto.prd_valor_prom as Numeric(15,4))                                                                                       ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('          when (:Tabela_preco = ''A'') then Cast(Round((tb_produto.prd_preco_venda + (tb_produto.prd_preco_venda * (Cast(:Tabela_Valor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))  ');
   DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Add('          when (:Tabela_preco = ''D'') then Cast(Round((tb_produto.prd_preco_venda - (tb_produto.prd_preco_venda * (Cast(:Tabela_Valor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))  ');
@@ -10532,6 +10536,25 @@ begin
     begin
       raise Exception.Create(E.Message);
     end;
+  end;
+end;
+
+function RetornarValorTecladoTouch(pCaption: string; pMostrarVirgula: Boolean = False): String;
+var
+  vResultado: string;
+begin
+  vResultado := EmptyStr;
+  Application.CreateForm(TFrmTecladoTouch, FrmTecladoTouch);
+  try
+    FrmTecladoTouch.Caption := pCaption;
+    FrmTecladoTouch.imgVirgula.Visible := pMostrarVirgula;
+    if (FrmTecladoTouch.ShowModal = mrOk) then
+      vResultado := FrmTecladoTouch.vResultado
+    else
+      vResultado :=  '-1';
+  finally
+    FreeAndNil(FrmTecladoTouch);
+    Result := vResultado;
   end;
 end;
 

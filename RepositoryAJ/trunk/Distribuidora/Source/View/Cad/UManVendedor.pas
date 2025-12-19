@@ -647,89 +647,89 @@ begin
     Exit;
   end;
    // Validar CNPJ
-  if (DMVendedor.fdqryTB_VENDEDORVDR_TIPO_PESSOA.AsString = 'J') then
-  begin
-    if not(TGlobal.GetInstance.ValidarDocumento(mensagem, 'CNPJ','', DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.AsString)) then
-    begin
-      pgcManutencao.ActivePage := tsDadosPrincipais;
-      DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.Clear;
-      dbmskVDR_CNPJ_CPF.SetFocus;
-       Result := False;
-      Exit;
-    end;
+//  if (DMVendedor.fdqryTB_VENDEDORVDR_TIPO_PESSOA.AsString = 'J') then
+//  begin
+//    if not(TGlobal.GetInstance.ValidarDocumento(mensagem, 'CNPJ','', DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.AsString)) then
+//    begin
+//      pgcManutencao.ActivePage := tsDadosPrincipais;
+//      DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.Clear;
+//      dbmskVDR_CNPJ_CPF.SetFocus;
+//       Result := False;
+//      Exit;
+//    end;
+//
+//  // Validar IE
+//    if not (TGlobal.GetInstance.ValidarDocumento(mensagem, 'IE',lbUF.Caption , dbedtVDR_IE_RG.text)) then
+//    begin
+//      pgcManutencao.ActivePage := tsDadosPrincipais;
+//      dbedtVDR_IE_RG.SetFocus;
+//      Result := false;
+//     Exit;
+//    end;
+//  end
+//  else
+//  if (DMVendedor.fdqryTB_VENDEDORVDR_TIPO_PESSOA.AsString = 'F') then
+//  begin
+//    if not(TGlobal.GetInstance.ValidarDocumento(mensagem, 'CPF','', DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.AsString)) then
+//    begin
+//      pgcManutencao.ActivePage := tsDadosPrincipais;
+//      DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.Clear;
+//      dbmskVDR_CNPJ_CPF.SetFocus;
+//       Result := False;
+//      Exit;
+//    end;
+//  end;
 
-  // Validar IE
-    if not (TGlobal.GetInstance.ValidarDocumento(mensagem, 'IE',lbUF.Caption , dbedtVDR_IE_RG.text)) then
-    begin
-      pgcManutencao.ActivePage := tsDadosPrincipais;
-      dbedtVDR_IE_RG.SetFocus;
-      Result := false;
-     Exit;
-    end;
-  end
-  else
-  if (DMVendedor.fdqryTB_VENDEDORVDR_TIPO_PESSOA.AsString = 'F') then
-  begin
-    if not(TGlobal.GetInstance.ValidarDocumento(mensagem, 'CPF','', DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.AsString)) then
-    begin
-      pgcManutencao.ActivePage := tsDadosPrincipais;
-      DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.Clear;
-      dbmskVDR_CNPJ_CPF.SetFocus;
-       Result := False;
-      Exit;
-    end;
-  end;
-
-  if (UClassVendedor.ExisteCNPJCPF(DMVendedor.fdqryTB_VENDEDORVDR_ID.AsInteger, DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.AsString)) then
-  begin
-    mensagem := TGlobal.GetInstance.iif(DMVendedor.fdqryTB_VENDEDORVDR_TIPO_PESSOA.AsString = 'J','CNPJ', 'CPF') +' já cadastrado ';
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.Clear;
-    dbmskVDR_CNPJ_CPF.SetFocus;
-    Result := False;
-    Exit;
-  end;
-
-   // Endereço
-  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'ENDEREÇO', dbedtVDR_ENDERECO.Text)) then
-  begin
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    dbedtVDR_ENDERECO.SetFocus;
-    Result := False;
-    Exit;
-  end;
-
-  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'NÚMERO', dbedtVDR_NUMERO.Text)) then
-  begin
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    dbedtVDR_NUMERO.SetFocus;
-    Result := False;
-    Exit;
-  end;
-
-  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'BAIRRO', dbedtVDR_BAIRRO.Text)) then
-  begin
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    dbedtVDR_BAIRRO.SetFocus;
-    Result := False;
-    Exit;
-  end;
-
-  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'CIDADE', dbcbbVDR_CIDADE.Text)) then
-  begin
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    dbcbbVDR_CIDADE.SetFocus;
-    Result := False;
-    Exit;
-  end;
-  // Validar Cep
-  if not (TGlobal.GetInstance.ValidarDocumento(mensagem, 'CEP','', DMVendedor.fdqryTB_VENDEDORVDR_CEP.AsString)) then
-  begin
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    dbmskVDR_CEP.SetFocus;
-    Result := false;
-    Exit;
-  end;
+//  if (UClassVendedor.ExisteCNPJCPF(DMVendedor.fdqryTB_VENDEDORVDR_ID.AsInteger, DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.AsString)) then
+//  begin
+//    mensagem := TGlobal.GetInstance.iif(DMVendedor.fdqryTB_VENDEDORVDR_TIPO_PESSOA.AsString = 'J','CNPJ', 'CPF') +' já cadastrado ';
+//    pgcManutencao.ActivePage := tsDadosPrincipais;
+//    DMVendedor.fdqryTB_VENDEDORVDR_CNPJ_CPF.Clear;
+//    dbmskVDR_CNPJ_CPF.SetFocus;
+//    Result := False;
+//    Exit;
+//  end;
+//
+//   // Endereço
+//  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'ENDEREÇO', dbedtVDR_ENDERECO.Text)) then
+//  begin
+//    pgcManutencao.ActivePage := tsDadosPrincipais;
+//    dbedtVDR_ENDERECO.SetFocus;
+//    Result := False;
+//    Exit;
+//  end;
+//
+//  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'NÚMERO', dbedtVDR_NUMERO.Text)) then
+//  begin
+//    pgcManutencao.ActivePage := tsDadosPrincipais;
+//    dbedtVDR_NUMERO.SetFocus;
+//    Result := False;
+//    Exit;
+//  end;
+//
+//  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'BAIRRO', dbedtVDR_BAIRRO.Text)) then
+//  begin
+//    pgcManutencao.ActivePage := tsDadosPrincipais;
+//    dbedtVDR_BAIRRO.SetFocus;
+//    Result := False;
+//    Exit;
+//  end;
+//
+//  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'CIDADE', dbcbbVDR_CIDADE.Text)) then
+//  begin
+//    pgcManutencao.ActivePage := tsDadosPrincipais;
+//    dbcbbVDR_CIDADE.SetFocus;
+//    Result := False;
+//    Exit;
+//  end;
+//  // Validar Cep
+//  if not (TGlobal.GetInstance.ValidarDocumento(mensagem, 'CEP','', DMVendedor.fdqryTB_VENDEDORVDR_CEP.AsString)) then
+//  begin
+//    pgcManutencao.ActivePage := tsDadosPrincipais;
+//    dbmskVDR_CEP.SetFocus;
+//    Result := false;
+//    Exit;
+//  end;
 
   Result := True;
 end;

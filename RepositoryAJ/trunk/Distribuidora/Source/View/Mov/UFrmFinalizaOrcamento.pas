@@ -703,11 +703,16 @@ begin
       edtValorFPG.SetFocus;
   end;
 
-// Abrir Opções de Forma de Pagto
+  // Abrir Opções de Forma de Pagto
   if (TGlobal.GetInstance.UsuFinalizarOrcamento <> 'N') then
   begin
     UClassOrcamento.AbrirListaFormaPagto;
     UClassOrcamento.AbrirFormasPagto;
+
+    if (DMOrcamento.fdqryLISTA_FORMA_PGTO.RecordCount = 0) then
+    begin
+      UClassOrcamento.MostrarMensagem('Nenhuma forma de pagamento configurada. Verifique|');
+    end;
   end
   else
   begin
@@ -718,26 +723,11 @@ begin
 
   UClassOrcamento.AbrirQueryListaParcelas(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger);
 
-//  if (DMOrcamento.fdqryTB_ECFECF_DELIVERY.AsString <> 'S') then
-//    pnlMenuAjuda.Visible := (DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString <> 'F');
-
   HabilitarDigitacao(DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString <> 'F');
-
-//  edtDescAcresc.Value := (DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency - DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
-//  edtPercDiferenca.Value := 0;
-//
-//  edtPercDiferenca.Value :=  ((DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency - DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency)
-//                              * 100 / DMOrcamento.fdqryTB_ORCAMENTOORC_SUB_TOTAL.AsCurrency);
 
   edtValorFPG.Value := DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_FALTA.AsCurrency;
 
-//  if (DMOrcamento.fdqryTB_ECFECF_DELIVERY.AsString <> 'S') then
-//    lblLimparPgto.Visible := False;
-
   CarregarDadosVendedor;
-
-//  if (DMOrcamento.fdqryTB_ECFECF_HABILITAR_CAIXA_RECEBER.AsString = 'S') then
-//     FrmManOrcamento.Visible := False;
 
   Self.WindowState := wsMaximized;
 end;
@@ -853,6 +843,9 @@ begin
     // Tecla Enter = incluir parcela no ECF e Recebimento no Sitema
     if (Key = VK_RETURN) then
     begin
+      if (DMOrcamento.fdqryLISTA_FORMA_PGTOFPG_ESPECIE_MOEDA.AsString = EmptyStr) then
+        Exit;
+
       if not(edtValorFPG.Value > 0) then
       begin
         if (pnlResumo.Enabled) then

@@ -2,48 +2,48 @@ inherited FrmManNCM: TFrmManNCM
   Caption = 'Manuten'#231#227'o de NCM'
   ClientHeight = 237
   ClientWidth = 834
-  ExplicitWidth = 840
-  ExplicitHeight = 266
-  PixelsPerInch = 96
+  ExplicitWidth = 846
+  ExplicitHeight = 275
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 191
+    Top = 177
     Width = 834
-    ExplicitTop = 191
-    ExplicitWidth = 834
-    inherited btnFechar: TBitBtn
-      Left = 702
-      ExplicitLeft = 702
+    ExplicitTop = 176
+    ExplicitWidth = 830
+    inherited btnCancelar: TcxButton
+      Left = 529
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 525
     end
-    inherited btnCancelar: TBitBtn
-      Left = 578
-      ExplicitLeft = 578
+    inherited btnConfirmar: TcxButton
+      Left = 630
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 626
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 701
-      ExplicitLeft = 701
+    inherited btnFechar: TcxButton
+      Left = 731
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 727
     end
   end
   inherited pnlDados: TPanel
     Width = 834
-    Height = 191
-    ExplicitWidth = 834
-    ExplicitHeight = 191
+    Height = 177
+    ExplicitWidth = 830
+    ExplicitHeight = 176
     inherited pgcManutencao: TPageControl
       Width = 830
-      Height = 187
-      ExplicitWidth = 830
-      ExplicitHeight = 187
+      Height = 173
+      ExplicitWidth = 826
+      ExplicitHeight = 172
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 822
-        ExplicitHeight = 159
+        ExplicitHeight = 145
         inherited pnlDadosPrincipais: TPanel
           Width = 822
-          Height = 159
-          ExplicitWidth = 822
-          ExplicitHeight = 159
+          Height = 145
+          ExplicitWidth = 818
+          ExplicitHeight = 144
           object Label1: TLabel
             Left = 12
             Top = 13

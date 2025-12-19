@@ -185,7 +185,6 @@ type
     btnIncluirItem: TBitBtn;
     btnAlterarItem: TBitBtn;
     btnExcluirItem: TBitBtn;
-    cxgrdlvlGrade: TcxGridLevel;
     cxgrdbtblvwGrade: TcxGridDBTableView;
     cxgrdbtblvwGradePEVG_GRADE: TcxGridDBColumn;
     cxgrdbtblvwGradePEVG_QUANTIDADE: TcxGridDBColumn;
@@ -213,15 +212,7 @@ type
     lbl17: TLabel;
     btnAlterarCliente: TSpeedButton;
     btnIncluirCliente: TSpeedButton;
-    lbl19: TLabel;
-    lbl33: TLabel;
-    lbl34: TLabel;
-    Label30: TLabel;
     dbedtPEV_CLIENTE: TJvDBComboEdit;
-    dbedtPEV_LIMITE_CREDITO: TcxDBCurrencyEdit;
-    dbedtPEV_LIMITE_UTILIZADO: TcxDBCurrencyEdit;
-    dbedtPEV_LIMITE_DISPONIVEL: TcxDBCurrencyEdit;
-    dbcbbPEV_PRECO_VENDA_CUSTO: TJvDBComboBox;
     tsLocalEntrega: TTabSheet;
     pnlLocalEntrega: TPanel;
     Label33: TLabel;
@@ -607,6 +598,11 @@ begin
       btnAplicaAcrescimo.Enabled := ((Acao = 'I') or (Acao = 'A')) and
                                     not(UClassPedidoVenda.RetornarValorDesconto(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger, 'A') > 0);
     end;
+  end;
+
+  if (Acao = 'I') then
+  begin
+    DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_PRECO_VENDA_CUSTO.AsString := 'V';
   end;
 end;
 
@@ -1971,6 +1967,14 @@ begin
     Result := False;
     Exit;
   end;
+  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'PAGAMENTO', dbedtPEV_FORMA_PAGAMENTO.Text)) then
+  begin
+    pgcManutencao.ActivePage := tsDadosPrincipais;
+    dbedtPEV_FORMA_PAGAMENTO.SetFocus;
+    Result := False;
+    Exit;
+  end;
+
   if (pSituacao = 'GRAVAR') then
   begin
     if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_BOTAO_IMPRESSAO_OS.AsString <> 'S') then

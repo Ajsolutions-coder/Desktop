@@ -61,6 +61,8 @@ type
     ilCirculosStatus: TcxImageList;
     ilOpcoes: TcxImageList;
     ilBotoesFlat: TcxImageList;
+    ilImagensGrandesPrincipal: TcxImageList;
+    ilImagensPrincipal: TcxImageList;
     procedure DataModuleCreate(Sender: TObject);
     procedure fdconBaseError(ASender: TObject; const AInitiator: IFDStanObject;
       var AException: Exception);

@@ -29,8 +29,6 @@ object FrmMsgTEF: TFrmMsgTEF
     ParentBackground = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 684
-    ExplicitHeight = 561
     object pgcTEF: TPageControl
       AlignWithMargins = True
       Left = 4
@@ -38,11 +36,9 @@ object FrmMsgTEF: TFrmMsgTEF
       Width = 680
       Height = 492
       Margins.Bottom = 0
-      ActivePage = tsQrCode
+      ActivePage = tsMsg
       Align = alClient
       TabOrder = 0
-      ExplicitWidth = 676
-      ExplicitHeight = 491
       object tsMsg: TTabSheet
         Caption = 'tsMsg'
         object pnlMensagemTEF: TPanel
@@ -62,8 +58,6 @@ object FrmMsgTEF: TFrmMsgTEF
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          ExplicitWidth = 668
-          ExplicitHeight = 463
           object pMensagemOperador: TPanel
             Left = 0
             Top = 0
@@ -75,8 +69,6 @@ object FrmMsgTEF: TFrmMsgTEF
             ParentBackground = False
             TabOrder = 0
             Visible = False
-            ExplicitWidth = 668
-            ExplicitHeight = 214
             object lTituloMsgOperador: TLabel
               Left = 0
               Top = 0
@@ -95,10 +87,13 @@ object FrmMsgTEF: TFrmMsgTEF
               ExplicitWidth = 117
             end
             object lMensagemOperador: TLabel
-              Left = 0
-              Top = 13
-              Width = 672
-              Height = 202
+              AlignWithMargins = True
+              Left = 20
+              Top = 16
+              Width = 632
+              Height = 196
+              Margins.Left = 20
+              Margins.Right = 20
               Align = alClient
               Alignment = taCenter
               Caption = 'lMensagemOperador '
@@ -110,8 +105,10 @@ object FrmMsgTEF: TFrmMsgTEF
               ParentFont = False
               Layout = tlCenter
               WordWrap = True
-              ExplicitWidth = 405
-              ExplicitHeight = 46
+              ExplicitLeft = 120
+              ExplicitTop = -147
+              ExplicitWidth = 672
+              ExplicitHeight = 202
             end
           end
           object pMensagemCliente: TPanel
@@ -123,8 +120,6 @@ object FrmMsgTEF: TFrmMsgTEF
             BevelOuter = bvNone
             TabOrder = 1
             Visible = False
-            ExplicitTop = 214
-            ExplicitWidth = 668
             object lTituloMensagemCliente: TLabel
               Left = 0
               Top = 0
@@ -143,10 +138,13 @@ object FrmMsgTEF: TFrmMsgTEF
               ExplicitWidth = 104
             end
             object lMensagemCliente: TLabel
-              Left = 0
-              Top = 13
-              Width = 672
-              Height = 236
+              AlignWithMargins = True
+              Left = 20
+              Top = 16
+              Width = 632
+              Height = 230
+              Margins.Left = 20
+              Margins.Right = 20
               Align = alClient
               Alignment = taCenter
               Caption = 'lMensagemCliente'
@@ -158,8 +156,10 @@ object FrmMsgTEF: TFrmMsgTEF
               ParentFont = False
               Layout = tlCenter
               WordWrap = True
-              ExplicitWidth = 346
-              ExplicitHeight = 46
+              ExplicitLeft = -224
+              ExplicitTop = 19
+              ExplicitWidth = 672
+              ExplicitHeight = 236
             end
           end
         end
@@ -267,8 +267,6 @@ object FrmMsgTEF: TFrmMsgTEF
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnFecharClick
-      ExplicitTop = 495
-      ExplicitWidth = 682
     end
   end
 end

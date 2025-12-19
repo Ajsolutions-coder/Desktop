@@ -1,5 +1,5 @@
 object DMCliente: TDMCliente
-  Height = 695
+  Height = 753
   Width = 1234
   object fdtrnsCliente: TFDTransaction
     Connection = DMBase.fdconBase

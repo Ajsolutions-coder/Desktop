@@ -3773,7 +3773,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
             end
           end
           object btnImportarDados: TBitBtn
-            Left = 686
+            Left = 682
             Top = 68
             Width = 127
             Height = 50
@@ -6351,7 +6351,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
             Top = 146
             Width = 864
             Height = 277
-            ActivePage = tsConsultarNFe
+            ActivePage = tsEmissaoNFe
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText

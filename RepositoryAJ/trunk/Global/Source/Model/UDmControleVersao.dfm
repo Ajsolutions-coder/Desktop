@@ -106,48 +106,9 @@ object DMControleVersao: TDMControleVersao
   object actlstScripts: TActionList
     Left = 304
     Top = 32
-    object actVersao11: TAction
-      Caption = 'Vers'#227'o 1.0.0.11'
-      OnExecute = actVersao11Execute
-    end
-    object actVersao10: TAction
-      Caption = 'Vers'#227'o 1.0.0.10'
-      OnExecute = actVersao10Execute
-    end
-    object actVersao9: TAction
-      Caption = 'Vers'#227'o 1.0.0.9'
-    end
-    object actVersao8: TAction
-      Caption = 'Vers'#227'o 1.0.0.8'
-      OnExecute = actVersao8Execute
-    end
-    object actVersao7: TAction
-      Caption = 'Vers'#227'o 1.0.0.7'
-      OnExecute = actVersao7Execute
-    end
-    object actVersao6: TAction
-      Caption = 'Vers'#227'o 1.0.0.6'
-      OnExecute = actVersao6Execute
-    end
-    object actVersao5: TAction
-      Caption = 'Vers'#227'o 1.0.0.5'
-      OnExecute = actVersao5Execute
-    end
-    object actVersao4: TAction
-      Caption = 'Vers'#227'o 1.0.0.4'
-      OnExecute = actVersao4Execute
-    end
-    object actVersao3: TAction
-      Caption = 'Vers'#227'o 1.0.0.3'
-      OnExecute = actVersao3Execute
-    end
-    object actVersao2: TAction
-      Caption = 'Vers'#227'o 1.0.0.2'
-      OnExecute = actVersao2Execute
-    end
-    object actVersao1: TAction
-      Caption = 'Vers'#227'o 1.0.0.1'
-      OnExecute = actVersao1Execute
+    object actVersao1010: TAction
+      Caption = 'actVersao1010'
+      OnExecute = actVersao1010Execute
     end
   end
   object FDGUIxScriptDialog1: TFDGUIxScriptDialog

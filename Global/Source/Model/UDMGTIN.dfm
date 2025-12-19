@@ -1,7 +1,7 @@
 object DMGTIN: TDMGTIN
   OldCreateOrder = False
-  Height = 443
-  Width = 636
+  Height = 347
+  Width = 354
   object ACBrGTIN: TACBrGTIN
     Configuracoes.Geral.SSLLib = libNone
     Configuracoes.Geral.SSLCryptLib = cryNone
@@ -13,7 +13,7 @@ object DMGTIN: TDMGTIN
     Configuracoes.WebServices.AguardarConsultaRet = 0
     Configuracoes.WebServices.QuebradeLinha = '|'
     Configuracoes.RespTec.IdCSRT = 0
-    Left = 126
-    Top = 53
+    Left = 160
+    Top = 104
   end
 end

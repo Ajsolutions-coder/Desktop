@@ -3711,8 +3711,9 @@ begin
         DMNotaFiscalEmitida.ACBrNFeDANFEFast.Logo    := TGlobal.GetInstance.EmpnGeralLogo;
         DMNotaFiscalEmitida.ACBrNFeDANFEFast.ExpandeLogoMarca := True;
         DMNotaFiscalEmitida.ACBrNFeDANFEFast.PathPDF := TGlobal.GetInstance.EmpnCaminhoPDF;
-        DMNotaFiscalEmitida.ACBrNFeDANFEFast.FastFile := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\DANFeRetratoNovo.fr3';
-        DMNotaFiscalEmitida.ACBrNFeDANFEFast.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\EVENTOS.fr3';
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.FastFile := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\NFe\DANFeRetratoNovo.fr3';
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\NFe\EVENTOS.fr3';
+        DMNotaFiscalEmitida.ACBrNFeDANFEFast.FastFileInutilizacao := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\NFe\INUTILIZACAO.fr3';
 
         DMNotaFiscalEmitida.ACBrNFeDANFEFast.MargemInferior := 0;
         DMNotaFiscalEmitida.ACBrNFeDANFEFast.MargemSuperior := 0;
@@ -3833,8 +3834,14 @@ begin
         // Logo
         DMNotaFiscalEmitida.ACBrNFeDANFCEFR.Logo    := TGlobal.GetInstance.EmpnGeralLogo;
         DMNotaFiscalEmitida.ACBrNFeDANFCEFR.PathPDF := TGlobal.GetInstance.EmpnCaminhoPDFNFCe;
-        DMNotaFiscalEmitida.ACBrNFeDANFCEFR.FastFile := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\DANFeNFCe.fr3';
-        DMNotaFiscalEmitida.ACBrNFeDANFCEFR.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\EventosNFCe.fr3';
+
+        if (TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe <> EmptyStr) then
+        begin
+          DMNotaFiscalEmitida.ACBrNFeDANFCEFR.FastFile := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\DANFeNFCe5_00.fr3';
+          DMNotaFiscalEmitida.ACBrNFeDANFCEFR.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\EVENTOSNFCE.fr3';
+          DMNotaFiscalEmitida.ACBrNFeDANFCEFR.FastFileInutilizacao := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\INUTILIZACAONFCE.fr3';
+        end;
+
         if (not (DirectoryExists(TGlobal.GetInstance.EmpnCaminhoPDFNFCe))) then
           CreateDir(TGlobal.GetInstance.EmpnCaminhoPDFNFCe);
       end;

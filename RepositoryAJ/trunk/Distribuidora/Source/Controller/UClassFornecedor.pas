@@ -74,7 +74,7 @@ Type
   procedure AbrirQuery(pAbertura: TParametro);
   function ExisteCNPJCPF(pEmpresa: Integer; pCNPJ: string): Boolean;
   function RetornarDadosFornecedor(pFornecedor: Integer; pCNPJ: string = ''): TFornecedor;
-  function IncluirFornecedor(pObjFornecedor: TFornecedor): integer;
+  function IncluirFornecedor(pObjFornecedor: TFornecedor; pTransacao: TFDTransaction): integer;
   function RetornaQueryPesquisa : TFDQuery;
 
   // Contatos
@@ -399,7 +399,7 @@ begin
   Result := vObjFornecedor;
 end;
 
-function IncluirFornecedor(pObjFornecedor: TFornecedor): integer;
+function IncluirFornecedor(pObjFornecedor: TFornecedor; pTransacao: TFDTransaction): integer;
 var
   Query: TFDQuery;
   vId: Integer;
@@ -407,7 +407,12 @@ begin
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMFornecedor.fdtrnsFornecedor;
+
+    if not(Assigned(pTransacao)) then
+      Query.Transaction := DMFornecedor.fdtrnsFornecedor
+    else
+      Query.Transaction := pTransacao;
+
     Query.Close;
     Query.SQL.Clear;
     Query.SQL.Add('insert into tb_fornecedor (for_empresa,                    ');
@@ -443,7 +448,6 @@ begin
     Query.SQL.Add('                                :for_dt_cadastro,          ');
     Query.SQL.Add('                                :for_status)               ');
 
-
     vId := TGlobal.GetInstance.proximoID('TB_FORNECEDOR');
 
     Query.ParamByName('for_empresa').AsInteger         := TGlobal.GetInstance.EmpId;
@@ -463,8 +467,10 @@ begin
     Query.ParamByName('for_dt_cadastro').AsDate        := pObjFornecedor.ForDtCadastro;
     Query.ParamByName('for_status').AsString           := pObjFornecedor.ForStatus;
     Query.ExecSQL;
+
     if (DMFornecedor.fdtrnsFornecedor.Active) then
-      DMFornecedor.fdtrnsFornecedor.CommitRetaining;
+      DMFornecedor.fdtrnsFornecedor.Commit;
+
   finally
     FreeAndNil(Query);
     Result := vId;

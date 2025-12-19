@@ -1,12 +1,10 @@
 inherited frmManColaborador: TfrmManColaborador
   Caption = 'Manuten'#231#227'o de Colaboradores'
-  ClientHeight = 597
-  ClientWidth = 739
+  ClientHeight = 603
+  ClientWidth = 937
   OnClose = FormClose
-  ExplicitTop = -43
-  ExplicitWidth = 745
-  ExplicitHeight = 626
-  PixelsPerInch = 96
+  ExplicitWidth = 949
+  ExplicitHeight = 641
   TextHeight = 13
   object lbl10: TLabel [0]
     Left = 10
@@ -113,48 +111,49 @@ inherited frmManColaborador: TfrmManColaborador
     ParentFont = False
   end
   inherited pnlControles: TPanel
-    Top = 551
-    Width = 739
-    ExplicitTop = 551
-    ExplicitWidth = 739
-    inherited btnFechar: TBitBtn
-      Left = 607
-      ExplicitLeft = 607
+    Top = 543
+    Width = 937
+    ExplicitTop = 536
+    ExplicitWidth = 735
+    inherited btnCancelar: TcxButton
+      Left = 632
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 430
     end
-    inherited btnCancelar: TBitBtn
-      Left = 478
-      ExplicitLeft = 478
+    inherited btnConfirmar: TcxButton
+      Left = 733
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 531
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 606
-      ExplicitLeft = 606
+    inherited btnFechar: TcxButton
+      Left = 834
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 632
     end
   end
   inherited pnlDados: TPanel
-    Width = 739
-    Height = 551
-    ExplicitWidth = 739
-    ExplicitHeight = 551
+    Width = 937
+    Height = 543
+    ExplicitWidth = 735
+    ExplicitHeight = 536
     inherited pgcManutencao: TPageControl
-      Width = 735
-      Height = 547
+      Width = 933
+      Height = 539
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 735
-      ExplicitHeight = 547
+      ExplicitWidth = 731
+      ExplicitHeight = 532
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 727
-        ExplicitHeight = 519
+        ExplicitWidth = 925
+        ExplicitHeight = 511
         inherited pnlDadosPrincipais: TPanel
-          Width = 727
-          Height = 519
-          ExplicitWidth = 727
-          ExplicitHeight = 519
+          Width = 925
+          Height = 511
+          ExplicitWidth = 723
+          ExplicitHeight = 504
           object grpCliente: TGroupBox
             Left = 2
             Top = 2
-            Width = 723
+            Width = 921
             Height = 239
             Align = alTop
             Caption = '| Dados Pessoais |'
@@ -167,6 +166,7 @@ inherited frmManColaborador: TfrmManColaborador
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 719
             object Label1: TLabel
               Left = 15
               Top = 18
@@ -751,11 +751,67 @@ inherited frmManColaborador: TfrmManColaborador
               OnExit = dbmskCOL_CPFExit
               Width = 131
             end
+            object pnlImagem: TPanel
+              AlignWithMargins = True
+              Left = 705
+              Top = 18
+              Width = 211
+              Height = 216
+              Align = alRight
+              BevelInner = bvRaised
+              BevelOuter = bvLowered
+              Caption = 'pnlImagem'
+              Color = clWhite
+              ParentBackground = False
+              ShowCaption = False
+              TabOrder = 18
+              ExplicitLeft = 464
+              ExplicitTop = 15
+              ExplicitHeight = 246
+              object lblImagem: TLabel
+                Left = 2
+                Top = 201
+                Width = 207
+                Height = 13
+                Align = alBottom
+                Alignment = taCenter
+                Caption = 'Bot'#227'o direito para op'#231#245'es'
+                Color = clBtnFace
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clGray
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentColor = False
+                ParentFont = False
+                Transparent = False
+                Layout = tlCenter
+                WordWrap = True
+                ExplicitWidth = 123
+              end
+              object imgPRD_IMAGEM: TcxDBImage
+                Left = 2
+                Top = 2
+                Align = alClient
+                DataBinding.DataField = 'COL_FOTO'
+                DataBinding.DataSource = DMColaborador.dtsTB_COLABORADOR
+                Properties.Caption = 'Foto do Colaborador'
+                Properties.CustomFilter = '*.*'
+                Properties.FitMode = ifmStretch
+                Properties.GraphicClassName = 'TdxPNGImage'
+                ShowHint = True
+                TabOrder = 0
+                Transparent = True
+                ZoomingOptions.ShowZoomTrackBar = True
+                Height = 199
+                Width = 207
+              end
+            end
           end
           object grpEndereco: TGroupBox
             Left = 2
             Top = 241
-            Width = 723
+            Width = 921
             Height = 162
             Align = alTop
             Caption = '| Endere'#231'o |'
@@ -766,6 +822,7 @@ inherited frmManColaborador: TfrmManColaborador
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitTop = 240
             object Label7: TLabel
               Left = 119
               Top = 19
@@ -795,7 +852,7 @@ inherited frmManColaborador: TfrmManColaborador
               ParentFont = False
             end
             object Label9: TLabel
-              Left = 608
+              Left = 821
               Top = 19
               Width = 37
               Height = 13
@@ -849,7 +906,7 @@ inherited frmManColaborador: TfrmManColaborador
               ParentFont = False
             end
             object Label18: TLabel
-              Left = 535
+              Left = 748
               Top = 104
               Width = 13
               Height = 13
@@ -862,7 +919,7 @@ inherited frmManColaborador: TfrmManColaborador
               ParentFont = False
             end
             object lbUF: TLabel
-              Left = 535
+              Left = 748
               Top = 120
               Width = 34
               Height = 21
@@ -880,7 +937,7 @@ inherited frmManColaborador: TfrmManColaborador
               Layout = tlCenter
             end
             object Label19: TLabel
-              Left = 575
+              Left = 788
               Top = 104
               Width = 79
               Height = 13
@@ -893,7 +950,7 @@ inherited frmManColaborador: TfrmManColaborador
               ParentFont = False
             end
             object lbCodMunicipio: TLabel
-              Left = 575
+              Left = 788
               Top = 120
               Width = 123
               Height = 21
@@ -917,7 +974,7 @@ inherited frmManColaborador: TfrmManColaborador
               ParentFont = False
               Properties.CharCase = ecUpperCase
               TabOrder = 1
-              Width = 483
+              Width = 696
             end
             object dbedtCOL_COMPLEMENTO: TcxDBTextEdit
               Left = 15
@@ -930,7 +987,7 @@ inherited frmManColaborador: TfrmManColaborador
               Width = 345
             end
             object dbedtCOL_NUMERO: TcxDBTextEdit
-              Left = 608
+              Left = 821
               Top = 35
               DataBinding.DataField = 'COL_NUMERO'
               DataBinding.DataSource = DMColaborador.dtsTB_COLABORADOR
@@ -947,7 +1004,7 @@ inherited frmManColaborador: TfrmManColaborador
               ParentFont = False
               Properties.CharCase = ecUpperCase
               TabOrder = 4
-              Width = 332
+              Width = 545
             end
             object dbcbbCOL_CIDADE: TcxDBLookupComboBox
               Left = 15
@@ -968,7 +1025,7 @@ inherited frmManColaborador: TfrmManColaborador
               Properties.ListSource = DMCidade.dsLISTA_CIDADE
               TabOrder = 5
               OnExit = dbcbbCOL_CIDADEExit
-              Width = 514
+              Width = 727
             end
             object dbmskCOL_CEP: TcxDBMaskEdit
               Left = 16
@@ -994,7 +1051,7 @@ inherited frmManColaborador: TfrmManColaborador
           object GroupBox1: TGroupBox
             Left = 2
             Top = 403
-            Width = 723
+            Width = 921
             Height = 110
             Align = alTop
             Caption = '| Dados Funcionais |'
@@ -1005,6 +1062,7 @@ inherited frmManColaborador: TfrmManColaborador
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 719
             object Label26: TLabel
               Left = 15
               Top = 20
@@ -1119,7 +1177,7 @@ inherited frmManColaborador: TfrmManColaborador
               ParentFont = False
               Properties.CharCase = ecUpperCase
               TabOrder = 2
-              Width = 329
+              Width = 623
             end
             object dbedtCOL_DATA_ADMISSAO: TJvDBDateEdit
               Left = 15
@@ -1158,7 +1216,7 @@ inherited frmManColaborador: TfrmManColaborador
               Top = 77
               DataBinding.DataField = 'COL_HORARIO_ENTRADA'
               DataBinding.DataSource = DMColaborador.dtsTB_COLABORADOR
-              TabOrder = 4
+              TabOrder = 3
               Width = 121
             end
             object dbedtCOL_HORARIO_SAIDA: TcxDBTimeEdit
@@ -1166,7 +1224,7 @@ inherited frmManColaborador: TfrmManColaborador
               Top = 77
               DataBinding.DataField = 'COL_HORARIO_SAIDA'
               DataBinding.DataSource = DMColaborador.dtsTB_COLABORADOR
-              TabOrder = 5
+              TabOrder = 4
               Width = 121
             end
             object dbedtCOL_INTERVALO_INCIAIL: TcxDBTimeEdit
@@ -1174,7 +1232,7 @@ inherited frmManColaborador: TfrmManColaborador
               Top = 77
               DataBinding.DataField = 'COL_INTERVALO_INCIAIL'
               DataBinding.DataSource = DMColaborador.dtsTB_COLABORADOR
-              TabOrder = 6
+              TabOrder = 5
               Width = 136
             end
             object dbedtCOL_INTERVALO_FINAL: TcxDBTimeEdit
@@ -1182,7 +1240,7 @@ inherited frmManColaborador: TfrmManColaborador
               Top = 77
               DataBinding.DataField = 'COL_INTERVALO_FINAL'
               DataBinding.DataSource = DMColaborador.dtsTB_COLABORADOR
-              TabOrder = 7
+              TabOrder = 6
               Width = 123
             end
             object dbedtCOL_CARTAO_PONTO: TcxDBTextEdit
@@ -1192,42 +1250,30 @@ inherited frmManColaborador: TfrmManColaborador
               DataBinding.DataSource = DMColaborador.dtsTB_COLABORADOR
               ParentFont = False
               Properties.CharCase = ecUpperCase
-              TabOrder = 8
-              Width = 158
+              TabOrder = 7
+              Width = 371
             end
-            object grpSeparador: TGroupBox
-              Left = 623
-              Top = 18
-              Width = 75
-              Height = 38
+            object chckCOL_SEPARADOR: TcxDBCheckBox
+              Left = 841
+              Top = 14
               Caption = 'Separador'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
+              DataBinding.DataField = 'COL_SEPARADOR'
+              DataBinding.DataSource = DMColaborador.dtsTB_COLABORADOR
               ParentFont = False
-              TabOrder = 3
-              object chckCOL_SEPARADOR: TcxDBCheckBox
-                Left = 26
-                Top = 14
-                DataBinding.DataField = 'COL_SEPARADOR'
-                DataBinding.DataSource = DMColaborador.dtsTB_COLABORADOR
-                ParentFont = False
-                Properties.NullStyle = nssUnchecked
-                Properties.ValueChecked = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clBtnText
-                TabOrder = 0
-                Width = 25
-              end
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = False
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clBtnText
+              TabOrder = 8
+              Transparent = True
             end
           end
         end
@@ -1235,15 +1281,11 @@ inherited frmManColaborador: TfrmManColaborador
       object tsOcorrencia: TTabSheet
         Caption = 'Ocorr'#234'ncias'
         ImageIndex = 2
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object Panel1: TPanel
           Left = 0
           Top = 0
-          Width = 727
-          Height = 519
+          Width = 925
+          Height = 511
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1256,10 +1298,11 @@ inherited frmManColaborador: TfrmManColaborador
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitHeight = 505
           object pnlControlesItens: TPanel
             Left = 2
-            Top = 479
-            Width = 723
+            Top = 471
+            Width = 921
             Height = 38
             Align = alBottom
             Caption = 'pnlControlesItens'
@@ -1271,6 +1314,7 @@ inherited frmManColaborador: TfrmManColaborador
             ParentFont = False
             ShowCaption = False
             TabOrder = 0
+            ExplicitTop = 465
             object btnIncluirOcorrencia: TBitBtn
               AlignWithMargins = True
               Left = 240
@@ -1930,8 +1974,8 @@ inherited frmManColaborador: TfrmManColaborador
           object cxgrdOcorrencias: TcxGrid
             Left = 2
             Top = 2
-            Width = 723
-            Height = 477
+            Width = 921
+            Height = 469
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1940,9 +1984,11 @@ inherited frmManColaborador: TfrmManColaborador
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitHeight = 463
             object cxGridDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = DMColaborador.dsLISTA_COL_OCOR
               DataController.Filter.Options = [fcoCaseInsensitive]
@@ -2147,15 +2193,11 @@ inherited frmManColaborador: TfrmManColaborador
       object tsFolhasPagamentos: TTabSheet
         Caption = 'Folhas de Pagamentos'
         ImageIndex = 3
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object Panel2: TPanel
           Left = 0
           Top = 0
-          Width = 727
-          Height = 519
+          Width = 925
+          Height = 511
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2168,10 +2210,11 @@ inherited frmManColaborador: TfrmManColaborador
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitHeight = 505
           object Panel3: TPanel
             Left = 2
-            Top = 479
-            Width = 723
+            Top = 471
+            Width = 921
             Height = 38
             Align = alBottom
             Caption = 'pnlControlesItens'
@@ -2183,6 +2226,7 @@ inherited frmManColaborador: TfrmManColaborador
             ParentFont = False
             ShowCaption = False
             TabOrder = 0
+            ExplicitTop = 465
             object btnIncluirFolhaPagto: TBitBtn
               AlignWithMargins = True
               Left = 122
@@ -2707,8 +2751,8 @@ inherited frmManColaborador: TfrmManColaborador
           object cxgrdFolhaPagto: TcxGrid
             Left = 2
             Top = 65
-            Width = 723
-            Height = 414
+            Width = 921
+            Height = 406
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -2717,9 +2761,11 @@ inherited frmManColaborador: TfrmManColaborador
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitHeight = 400
             object cxGridDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = DMColaborador.dsLISTA_FOLHA_PAG
               DataController.Filter.Options = [fcoCaseInsensitive]
@@ -2877,7 +2923,7 @@ inherited frmManColaborador: TfrmManColaborador
             AlignWithMargins = True
             Left = 5
             Top = 2
-            Width = 717
+            Width = 915
             Height = 60
             Margins.Top = 0
             Align = alTop
@@ -3127,15 +3173,11 @@ inherited frmManColaborador: TfrmManColaborador
       object tsAuditoria: TTabSheet
         Caption = 'Auditoria'
         ImageIndex = 1
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 727
-          Height = 519
+          Width = 925
+          Height = 511
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -3152,11 +3194,12 @@ inherited frmManColaborador: TfrmManColaborador
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitHeight = 505
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
-            Width = 717
-            Height = 453
+            Width = 915
+            Height = 445
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -3165,8 +3208,10 @@ inherited frmManColaborador: TfrmManColaborador
             Font.Style = []
             ParentFont = False
             TabOrder = 0
+            ExplicitHeight = 439
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -3232,6 +3277,7 @@ inherited frmManColaborador: TfrmManColaborador
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'
@@ -3270,8 +3316,8 @@ inherited frmManColaborador: TfrmManColaborador
           end
           object pnlLegenda: TPanel
             Left = 5
-            Top = 458
-            Width = 717
+            Top = 450
+            Width = 915
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -3287,10 +3333,11 @@ inherited frmManColaborador: TfrmManColaborador
             ParentBackground = False
             ParentFont = False
             TabOrder = 1
+            ExplicitTop = 444
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 707
+              Width = 905
               Height = 49
               Align = alClient
               Caption = '| Legenda |'

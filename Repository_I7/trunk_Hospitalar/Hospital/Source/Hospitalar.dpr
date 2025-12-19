@@ -369,7 +369,9 @@ uses
   UFrmManGraficoMovCarne in 'View\Mov\UFrmManGraficoMovCarne.pas' {frmManGraficoMovCarne},
   UMovBorderoResiduo in 'View\Mov\UMovBorderoResiduo.pas' {FrmMovBorderoResiduo},
   UManBorderoResiduo in 'View\Mov\UManBorderoResiduo.pas' {FrmManBorderoResiduo},
-  UCadTaxaAdesao in 'View\Cad\UCadTaxaAdesao.pas' {frmCadTaxaAdesao};
+  UCadTaxaAdesao in 'View\Cad\UCadTaxaAdesao.pas' {frmCadTaxaAdesao},
+  URelNovosPlanos in 'View\Rel\URelNovosPlanos.pas' {frmRelNovosPlanos},
+  UDMClienteRelatorios in 'Model\UDMClienteRelatorios.pas' {DMClienteRelatorios: TDataModule};
 
 {$R *.res}
 
@@ -483,6 +485,8 @@ begin
   Application.CreateForm(TDMProdCor, DMProdCor);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
   Application.CreateForm(TfrmCadTaxaAdesao, frmCadTaxaAdesao);
+  Application.CreateForm(TfrmRelNovosPlanos, frmRelNovosPlanos);
+  Application.CreateForm(TDMClienteRelatorios, DMClienteRelatorios);
   Application.Run;
 
 end.

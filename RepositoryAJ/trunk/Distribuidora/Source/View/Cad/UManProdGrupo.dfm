@@ -2,49 +2,48 @@ inherited FrmManProdGrupo: TFrmManProdGrupo
   Caption = 'Manuten'#231#227'o de Grupo de Produtos '
   ClientHeight = 186
   ClientWidth = 776
-  ExplicitWidth = 782
-  ExplicitHeight = 215
-  PixelsPerInch = 96
+  ExplicitWidth = 788
+  ExplicitHeight = 224
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 140
+    Top = 126
     Width = 776
-    ExplicitTop = 140
-    ExplicitWidth = 776
-    inherited btnFechar: TBitBtn
-      Left = 644
-      ExplicitLeft = 644
+    ExplicitTop = 125
+    ExplicitWidth = 772
+    inherited btnCancelar: TcxButton
+      Left = 471
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 467
     end
-    inherited btnCancelar: TBitBtn
-      Left = 520
-      ExplicitLeft = 520
+    inherited btnConfirmar: TcxButton
+      Left = 572
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 568
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 643
-      ExplicitLeft = 643
+    inherited btnFechar: TcxButton
+      Left = 673
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 669
     end
   end
   inherited pnlDados: TPanel
     Width = 776
-    Height = 140
-    ExplicitWidth = 776
-    ExplicitHeight = 140
+    Height = 126
+    ExplicitWidth = 772
+    ExplicitHeight = 125
     inherited pgcManutencao: TPageControl
       Width = 772
-      Height = 136
-      ExplicitWidth = 772
-      ExplicitHeight = 136
+      Height = 122
+      ExplicitWidth = 768
+      ExplicitHeight = 121
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 764
-        ExplicitHeight = 108
+        ExplicitHeight = 94
         inherited pnlDadosPrincipais: TPanel
           Width = 764
-          Height = 108
-          ExplicitLeft = -3
-          ExplicitWidth = 764
-          ExplicitHeight = 108
+          Height = 94
+          ExplicitWidth = 760
+          ExplicitHeight = 93
           object Label1: TLabel
             Left = 10
             Top = 18
@@ -122,7 +121,6 @@ inherited FrmManProdGrupo: TFrmManProdGrupo
             Properties.ValueChecked = 'S'
             Properties.ValueUnchecked = 'N'
             TabOrder = 1
-            Width = 98
           end
           object edtPGRU_ORDEM: TJvDBCalcEdit
             Left = 79
@@ -379,7 +377,6 @@ inherited FrmManProdGrupo: TFrmManProdGrupo
             Properties.ValueChecked = 'N'
             Properties.ValueUnchecked = 'S'
             TabOrder = 2
-            Width = 121
           end
           object cxDBCheckBox1: TcxDBCheckBox
             Left = 390
@@ -390,7 +387,6 @@ inherited FrmManProdGrupo: TFrmManProdGrupo
             Properties.ValueChecked = 'N'
             Properties.ValueUnchecked = 'S'
             TabOrder = 6
-            Width = 148
           end
         end
       end

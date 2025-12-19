@@ -1,5 +1,4 @@
 object DMCEST: TDMCEST
-  OldCreateOrder = False
   Height = 214
   Width = 466
   object fdtrnsCEST: TFDTransaction

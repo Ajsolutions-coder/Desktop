@@ -41,7 +41,7 @@ uses
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
   dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar, cxLabel,
   cxDBLabel, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls,
-  Vcl.DBCtrls;
+  Vcl.DBCtrls, JvExExtCtrls, JvShape;
 
 type
   TFrmMovOrcamento = class(TFrmCadPadrao)
@@ -53,7 +53,6 @@ type
     cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn;
     cxgrdCadastroDBTableView1ORC_STATUS: TcxGridDBColumn;
     cxgrdCadastroDBTableView1ECF_DESCRICAO: TcxGridDBColumn;
-    grpTroco: TGroupBox;
     cxgrdCadastroDBTableView1USU_NOME: TcxGridDBColumn;
     cxgrdCadastroDBTableView1VDR_FANTASIA_APELIDO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1ORC_DESCONTO_VALOR: TcxGridDBColumn;
@@ -120,13 +119,15 @@ type
     btnNFe: TcxButton;
     GroupBox2: TGroupBox;
     chkSelecionarXml: TcxCheckBox;
-    dblblORC_VALOR_TROCO: TcxDBLabel;
     grpStatusSefaz: TGroupBox;
     imgVerde: TImage;
     imgVermelho: TImage;
     btnStatus: TBitBtn;
     tmrAbertura: TTimer;
     dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE: TDBRadioGroup;
+    jvshp1: TJvShape;
+    dblblORC_VALOR_TROCO: TcxDBLabel;
+    lbl1: TLabel;
     procedure btnIncluirClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -970,6 +971,7 @@ begin
       imgVermelho.Visible := True;
       imgVerde.Visible := False;
       vStatuServicoNFCe := False;
+      tmrAbertura.Enabled := False;
     end;
   end;
 end;
@@ -2019,6 +2021,10 @@ begin
   HabilitarBotoesCaixa;
 
   tmrAbertura.Enabled := False;
+
+  grpStatusSefaz.Left := 500;
+  dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.Left := 500;
+  grpNumPreVenda.Left := 500;
 end;
 
 procedure TFrmMovOrcamento.tmrAtualizarTimer(Sender: TObject);

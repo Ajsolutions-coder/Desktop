@@ -1,4 +1,5 @@
 object DMManifestoEletronico: TDMManifestoEletronico
+  OldCreateOrder = False
   Height = 526
   Width = 1168
   object fdtrnsManifesto: TFDTransaction
@@ -815,30 +816,7 @@ object DMManifestoEletronico: TDMManifestoEletronico
     Connection = DMBase.fdconBase
     Transaction = fdtrnsManifesto
     SQL.Strings = (
-      'select '
-      '    tb_manifesto_eletronico_mdf.mem_empresa,'
-      '    tb_manifesto_eletronico_mdf.mem_manifesto,'
-      '    tb_manifesto_eletronico_mdf.mem_status,'
-      '    tb_manifesto_eletronico_mdf.mem_chave_acesso,'
-      '    tb_manifesto_eletronico_mdf.mem_protocolo_aut,'
-      '    tb_manifesto_eletronico_mdf.mem_recibo,'
-      '    tb_manifesto_eletronico_mdf.mem_cod_retorno,'
-      '    tb_manifesto_eletronico_mdf.mem_msg_retorno,'
-      '    tb_manifesto_eletronico_mdf.mem_caminho_pdf,'
-      '    tb_manifesto_eletronico_mdf.mem_caminho_xml,'
-      '    tb_manifesto_eletronico_mdf.mem_caminho_xml_aut,'
-      '    tb_manifesto_eletronico_mdf.mem_data_hora_trans,'
-      '    tb_manifesto_eletronico_mdf.mem_caminho_xml_canc,'
-      '    tb_manifesto_eletronico_mdf.mem_data_hora_canc,'
-      '    tb_manifesto_eletronico_mdf.mem_protocolo_canc,'
-      '    tb_manifesto_eletronico_mdf.mem_motivo_cancelamento,'
-      '    tb_manifesto_eletronico_mdf.mem_usuario,'
-      '    tb_manifesto_eletronico_mdf.mem_usuario_cancel,'
-      '    tb_manifesto_eletronico_mdf.mem_ambiente,'
-      '    tb_manifesto_eletronico_mdf.mem_forma_emissao,'
-      '    tb_manifesto_eletronico_mdf.mem_caminho_xml_enc,'
-      '    tb_manifesto_eletronico_mdf.mem_data_hora_enc,'
-      '    tb_manifesto_eletronico_mdf.mem_protocolo_enc'
+      'select *'
       'from tb_manifesto_eletronico_mdf'
       'where '
       '   ('
@@ -970,6 +948,10 @@ object DMManifestoEletronico: TDMManifestoEletronico
       FieldName = 'MEM_PROTOCOLO_ENC'
       Origin = 'MEM_PROTOCOLO_ENC'
       Size = 50
+    end
+    object fdqryTB_MANIFESTO_MDFMEM_XML: TBlobField
+      FieldName = 'MEM_XML'
+      Origin = 'MEM_XML'
     end
   end
   object dsTB_MANIFESTO_MDF: TDataSource
@@ -3102,7 +3084,7 @@ object DMManifestoEletronico: TDMManifestoEletronico
   end
   object frxReport1: TfrxReport
     Tag = 1
-    Version = '2022.1.3'
+    Version = '5.3.16'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -3225,8 +3207,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
       Width = 1000.000000000000000000
     end
     object Page1: TfrxReportPage
-      VGuides.Strings = (
-        '699,21305')
       Orientation = poLandscape
       PaperWidth = 297.000000000000000000
       PaperHeight = 210.000000000000000000
@@ -3235,15 +3215,10 @@ object DMManifestoEletronico: TDMManifestoEletronico
       RightMargin = 10.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
-      Frame.Typ = []
-      MirrorMode = []
+      VGuides.Strings = (
+        '699,21305')
       object MasterData1: TfrxMasterData
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 209.763781970000000000
         Top = 18.897650000000000000
         Width = 1046.929810000000000000
@@ -3251,28 +3226,23 @@ object DMManifestoEletronico: TDMManifestoEletronico
         DataSetName = 'Identificacao'
         RowCount = 0
         object Shape1: TfrxShapeView
-          AllowVectorExport = True
           Left = 633.977054090000000000
           Width = 411.968525910000000000
           Height = 26.456710000000000000
           Curve = 1
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Shape = skRoundRectangle
         end
         object Shape2: TfrxShapeView
-          AllowVectorExport = True
           Left = 633.977054090000000000
           Top = 30.236240000000000000
           Width = 411.968525910000000000
           Height = 173.858301890000000000
           Curve = 1
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Shape = skRoundRectangle
         end
         object Memo1: TfrxMemoView
-          AllowVectorExport = True
           Left = 779.488837040000000000
           Top = 30.236240000000000000
           Width = 120.944960000000000000
@@ -3282,24 +3252,20 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -7
           Font.Name = 'Courier New'
           Font.Style = [fsBold]
-          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'CONTROLE DO FISCO')
           ParentFont = False
         end
         object BarCode1: TfrxBarCodeView
-          AllowVectorExport = True
           Left = 701.461317044999900000
           Top = 45.354360000000000000
           Width = 277.000000000000000000
           Height = 75.590551180000000000
           BarType = bcCode128C
           Expression = '<Identificacao."Id">'
-          Frame.Typ = []
           Rotation = 0
           ShowText = False
-          TestLine = False
           Text = '35131086682093000105580010000000011000000019'
           WideBarRatio = 2.000000000000000000
           Zoom = 1.000000000000000000
@@ -3308,10 +3274,8 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
-          ColorBar = clBlack
         end
         object Memo2: TfrxMemoView
-          AllowVectorExport = True
           Left = 633.976810000000000000
           Top = 130.283550000000000000
           Width = 411.968770000000000000
@@ -3328,7 +3292,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo3: TfrxMemoView
-          AllowVectorExport = True
           Left = 633.976810000000000000
           Top = 163.740260000000000000
           Width = 411.968770000000000000
@@ -3345,7 +3308,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo4: TfrxMemoView
-          AllowVectorExport = True
           Left = 633.976810000000000000
           Top = 143.622140000000000000
           Width = 411.968770000000000000
@@ -3355,7 +3317,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -12
           Font.Name = 'Courier New'
           Font.Style = [fsBold]
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3363,7 +3324,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo5: TfrxMemoView
-          AllowVectorExport = True
           Left = 633.976810000000000000
           Top = 175.637910000000000000
           Width = 411.968770000000000000
@@ -3373,7 +3333,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -11
           Font.Name = 'Courier New'
           Font.Style = [fsBold]
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3382,7 +3341,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo6: TfrxMemoView
-          AllowVectorExport = True
           Left = 637.977054090000000000
           Width = 90.708720000000000000
           Height = 26.456710000000000000
@@ -3391,14 +3349,12 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -20
           Font.Name = 'Courier New'
           Font.Style = [fsBold]
-          Frame.Typ = []
           Memo.UTF8W = (
             'DAMDFE')
           ParentFont = False
           VAlign = vaCenter
         end
         object Memo7: TfrxMemoView
-          AllowVectorExport = True
           Left = 732.244590000000000000
           Width = 313.700990000000000000
           Height = 26.456710000000000000
@@ -3407,33 +3363,27 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = [fsBold]
-          Frame.Typ = []
           Memo.UTF8W = (
             'Documento Auxiliar de Manifesto Eletr'#244'nico de Documentos Fiscais')
           ParentFont = False
           VAlign = vaCenter
         end
         object Shape3: TfrxShapeView
-          AllowVectorExport = True
           Width = 630.197524090000000000
           Height = 162.519790000000000000
           Curve = 1
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Shape = skRoundRectangle
         end
         object Shape4: TfrxShapeView
-          AllowVectorExport = True
           Top = 166.299241890000000000
           Width = 630.197524090000000000
           Height = 37.795300000000000000
           Curve = 1
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Shape = skRoundRectangle
         end
         object Memo8: TfrxMemoView
-          AllowVectorExport = True
           Left = 3.779530000000000000
           Top = 1.779530000000000000
           Width = 619.842920000000000000
@@ -3443,7 +3393,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -19
           Font.Name = 'Courier New'
           Font.Style = [fsBold]
-          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[Emitente."xNome"]')
@@ -3451,18 +3400,15 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object imgLogomarca: TfrxPictureView
-          AllowVectorExport = True
           Left = 4.559060000000000000
           Top = 47.574830000000000000
           Width = 204.094620000000000000
           Height = 105.826840000000000000
-          Frame.Typ = []
           HightQuality = False
           Transparent = False
           TransparentColor = clWhite
         end
         object Memo9: TfrxMemoView
-          AllowVectorExport = True
           Left = 215.433210000000000000
           Top = 49.133890000000000000
           Width = 147.401670000000000000
@@ -3472,13 +3418,11 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Memo.UTF8W = (
             'CNPJ: [Emitente."CNPJ"]')
           ParentFont = False
         end
         object Memo10: TfrxMemoView
-          AllowVectorExport = True
           Left = 368.378170000000000000
           Top = 49.133890000000000000
           Width = 120.944960000000000000
@@ -3488,13 +3432,11 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Memo.UTF8W = (
             'IE: [Emitente."IE"]')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
-          AllowVectorExport = True
           Left = 498.323130000000000000
           Top = 49.133890000000000000
           Width = 117.165430000000000000
@@ -3504,7 +3446,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Memo.UTF8W = (
             
               '[IIF(<ModalRodo."RNTRC"> <> '#39#39','#39'RNTRC:'#39' + <ModalRodo."RNTRC">,'#39#39 +
@@ -3512,7 +3453,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo12: TfrxMemoView
-          AllowVectorExport = True
           Left = 215.433210000000000000
           Top = 65.252010000000000000
           Width = 408.189240000000000000
@@ -3522,7 +3462,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Memo.UTF8W = (
             
               '[Emitente."xLgr"] [IIF(<Emitente."Nro"> <> '#39#39', '#39', Nro '#39','#39#39')][Emi' +
@@ -3535,7 +3474,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo13: TfrxMemoView
-          AllowVectorExport = True
           Top = 166.299241890000000000
           Width = 71.811070000000000000
           Height = 37.795300000000000000
@@ -3552,7 +3490,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo14: TfrxMemoView
-          AllowVectorExport = True
           Left = 71.811023620000000000
           Top = 166.299320000000000000
           Width = 60.472480000000000000
@@ -3570,7 +3507,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo15: TfrxMemoView
-          AllowVectorExport = True
           Left = 132.283550000000000000
           Top = 166.299320000000000000
           Width = 113.385900000000000000
@@ -3588,7 +3524,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo16: TfrxMemoView
-          AllowVectorExport = True
           Left = 245.669450000000000000
           Top = 166.299320000000000000
           Width = 79.370130000000000000
@@ -3606,7 +3541,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo17: TfrxMemoView
-          AllowVectorExport = True
           Left = 325.039580000000000000
           Top = 166.299320000000000000
           Width = 113.385900000000000000
@@ -3624,7 +3558,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo18: TfrxMemoView
-          AllowVectorExport = True
           Left = 442.205010000000000000
           Top = 166.299320000000000000
           Width = 83.149660000000000000
@@ -3642,7 +3575,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo19: TfrxMemoView
-          AllowVectorExport = True
           Top = 177.637831890000000000
           Width = 71.811070000000000000
           Height = 26.456710000000000000
@@ -3651,7 +3583,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3660,7 +3591,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo20: TfrxMemoView
-          AllowVectorExport = True
           Left = 71.811023620000000000
           Top = 177.637910000000000000
           Width = 60.472480000000000000
@@ -3670,7 +3600,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3679,7 +3608,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo21: TfrxMemoView
-          AllowVectorExport = True
           Left = 132.283550000000000000
           Top = 177.637910000000000000
           Width = 113.385900000000000000
@@ -3691,7 +3619,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3700,7 +3627,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo22: TfrxMemoView
-          AllowVectorExport = True
           Left = 245.669450000000000000
           Top = 177.637910000000000000
           Width = 79.370130000000000000
@@ -3710,7 +3636,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3719,7 +3644,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo23: TfrxMemoView
-          AllowVectorExport = True
           Left = 325.039580000000000000
           Top = 177.637910000000000000
           Width = 79.370130000000000000
@@ -3729,7 +3653,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3738,7 +3661,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo24: TfrxMemoView
-          AllowVectorExport = True
           Left = 442.205010000000000000
           Top = 177.637910000000000000
           Width = 64.252010000000000000
@@ -3748,7 +3670,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3757,7 +3678,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo135: TfrxMemoView
-          AllowVectorExport = True
           Left = 529.134200000000000000
           Top = 166.299320000000000000
           Width = 105.826840000000000000
@@ -3767,7 +3687,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3775,7 +3694,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo136: TfrxMemoView
-          AllowVectorExport = True
           Left = 529.134200000000000000
           Top = 177.637910000000000000
           Width = 105.826840000000000000
@@ -3785,7 +3703,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -11
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3796,19 +3713,11 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object ChildRodo: TfrxChild
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 18.897615830000000000
         Top = 253.228510000000000000
         Visible = False
         Width = 1046.929810000000000000
-        ToNRows = 0
-        ToNRowsMode = rmCount
         object SBModalRodoviario: TfrxSubreport
-          AllowVectorExport = True
           Width = 94.488250000000000000
           Height = 18.897650000000000000
           Page = frxReport1.Page3
@@ -3816,26 +3725,18 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object Footer1: TfrxFooter
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 120.944960000000000000
         Top = 393.071120000000000000
         Width = 1046.929810000000000000
         object Shape6: TfrxShapeView
           Align = baClient
-          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 120.944960000000000000
           Curve = 1
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Shape = skRoundRectangle
         end
         object Memo52: TfrxMemoView
-          AllowVectorExport = True
           Top = 5.220470000000000000
           Width = 1046.929810000000000000
           Height = 15.118120000000000000
@@ -3844,7 +3745,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -8
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           GapX = 4.000000000000000000
           GapY = 2.000000000000000000
@@ -3853,7 +3753,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo53: TfrxMemoView
-          AllowVectorExport = True
           Top = 22.677180000000000000
           Width = 1046.929810000000000000
           Height = 105.826840000000000000
@@ -3862,7 +3761,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           GapX = 4.000000000000000000
           Memo.UTF8W = (
@@ -3870,7 +3768,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object mPrevisao: TfrxMemoView
-          AllowVectorExport = True
           Left = 124.724490000000000000
           Top = 29.015770000000000000
           Width = 797.480830000000000000
@@ -3881,7 +3778,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -37
           Font.Name = 'Arial'
           Font.Style = [fsBold]
-          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'MDF-E PREVIS'#195'O')
@@ -3889,7 +3785,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object mCancelado: TfrxMemoView
-          AllowVectorExport = True
           Left = 124.724490000000000000
           Top = 71.811070000000000000
           Width = 797.480830000000000000
@@ -3900,7 +3795,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -37
           Font.Name = 'Arial'
           Font.Style = [fsBold]
-          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'MDF-E CANCELADO')
@@ -3910,17 +3804,11 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 15.118120000000000000
         Top = 737.008350000000000000
         Width = 1046.929810000000000000
         object Memo150: TfrxMemoView
           Align = baLeft
-          AllowVectorExport = True
           Top = 3.779530000000000000
           Width = 306.141930000000000000
           Height = 9.448816460000000000
@@ -3930,7 +3818,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -7
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.500000000000000000
           Memo.UTF8W = (
             
@@ -3940,7 +3827,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
         end
         object Memo151: TfrxMemoView
           Align = baWidth
-          AllowVectorExport = True
           Left = 306.141930000000000000
           Top = 3.779530000000000000
           Width = 691.653990000000000000
@@ -3950,7 +3836,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -7
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.500000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -3959,7 +3844,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
         end
         object Memo158: TfrxMemoView
           Align = baRight
-          AllowVectorExport = True
           Left = 997.795920000000000000
           Top = 3.779530000000000000
           Width = 49.133890000000000000
@@ -3969,7 +3853,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -7
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.500000000000000000
           HAlign = haRight
           Memo.UTF8W = (
@@ -3979,18 +3862,12 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object Overlay1: TfrxOverlay
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 75.590600000000000000
         Top = 294.803340000000000000
         Width = 1046.929810000000000000
         OnBeforePrint = 'Overlay1OnBeforePrint'
         object memWatermark: TfrxMemoView
           Align = baWidth
-          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 75.590600000000000000
           OnBeforePrint = 'memWatermarkOnBeforePrint'
@@ -3999,7 +3876,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -48
           Font.Name = 'Courier New'
           Font.Style = [fsBold]
-          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'HOMOLOGA'#199#195'O'
@@ -4011,19 +3887,11 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object ChildAereo: TfrxChild
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 18.897650000000000000
         Top = 536.693260000000000000
         Visible = False
         Width = 1046.929810000000000000
-        ToNRows = 0
-        ToNRowsMode = rmCount
         object SBModalAereo: TfrxSubreport
-          AllowVectorExport = True
           Width = 94.488250000000000000
           Height = 18.897650000000000000
           Page = frxReport1.Page2
@@ -4031,11 +3899,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object MasterData4: TfrxMasterData
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 11.338590000000000000
         Top = 631.181510000000000000
         Width = 1046.929810000000000000
@@ -4045,7 +3908,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
         DataSetName = 'Documentos'
         RowCount = 0
         object DocumentosTipo: TfrxMemoView
-          AllowVectorExport = True
           Width = 34.015770000000000000
           Height = 11.338590000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4053,14 +3915,12 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -8
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Memo.UTF8W = (
             '[Documentos."Tipo"]')
           ParentFont = False
         end
         object DocumentosChave: TfrxMemoView
-          AllowVectorExport = True
           Left = 34.015965280000000000
           Width = 313.700794720000000000
           Height = 11.338590000000000000
@@ -4069,14 +3929,12 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -8
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Memo.UTF8W = (
             '[Documentos."Chave"]')
           ParentFont = False
         end
         object Memo83: TfrxMemoView
-          AllowVectorExport = True
           Width = 347.716760000000000000
           Height = 11.338590000000000000
           StretchMode = smMaxHeight
@@ -4091,7 +3949,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo84: TfrxMemoView
-          AllowVectorExport = True
           Left = 349.496290000000000000
           Width = 342.157700000000000000
           Height = 11.338590000000000000
@@ -4107,7 +3964,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo85: TfrxMemoView
-          AllowVectorExport = True
           Left = 699.213050000000000000
           Width = 347.716760000000000000
           Height = 11.338590000000000000
@@ -4125,26 +3981,18 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object Header1: TfrxHeader
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 30.236220472440900000
         Top = 578.268090000000000000
         Width = 1046.929810000000000000
         object Shape8: TfrxShapeView
-          AllowVectorExport = True
           Top = 2.559060000000000000
           Width = 1046.929810000000000000
           Height = 26.456710000000000000
           Curve = 1
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Shape = skRoundRectangle
         end
         object Memo77: TfrxMemoView
-          AllowVectorExport = True
           Top = 18.559060000000000000
           Width = 1046.929810000000000000
           Height = 11.338590000000000000
@@ -4160,7 +4008,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaBottom
         end
         object Memo75: TfrxMemoView
-          AllowVectorExport = True
           Top = 18.559060000000000000
           Width = 34.015770000000000000
           Height = 11.338590000000000000
@@ -4169,7 +4016,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -8
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -4178,7 +4024,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaBottom
         end
         object Memo76: TfrxMemoView
-          AllowVectorExport = True
           Left = 34.015965280000000000
           Top = 18.559060000000000000
           Width = 313.700794720000000000
@@ -4188,7 +4033,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -8
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Memo.UTF8W = (
             'CNPJ/CPF EMITENTE        S'#201'RIE/NR'#186' DOCUMENTO')
@@ -4196,7 +4040,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaBottom
         end
         object Memo78: TfrxMemoView
-          AllowVectorExport = True
           Left = 349.496290000000000000
           Top = 18.559060000000000000
           Width = 34.015770000000000000
@@ -4214,7 +4057,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaBottom
         end
         object Memo79: TfrxMemoView
-          AllowVectorExport = True
           Left = 383.732283460000000000
           Top = 18.559060000000000000
           Width = 313.700794720000000000
@@ -4224,7 +4066,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -8
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Memo.UTF8W = (
             'CNPJ/CPF EMITENTE        S'#201'RIE/NR'#186' DOCUMENTO')
@@ -4232,7 +4073,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaBottom
         end
         object Memo80: TfrxMemoView
-          AllowVectorExport = True
           Left = 699.213050000000000000
           Top = 18.559060000000000000
           Width = 34.015770000000000000
@@ -4250,7 +4090,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaBottom
         end
         object Memo82: TfrxMemoView
-          AllowVectorExport = True
           Left = 733.228798030000000000
           Top = 18.559060000000000000
           Width = 313.700794720000000000
@@ -4260,7 +4099,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -8
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Memo.UTF8W = (
             'CNPJ/CPF EMITENTE        S'#201'RIE/NR'#186' DOCUMENTO')
@@ -4268,7 +4106,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaBottom
         end
         object Memo88: TfrxMemoView
-          AllowVectorExport = True
           Top = 3.779530000000000000
           Width = 1046.929810000000000000
           Height = 15.118120000000000000
@@ -4288,17 +4125,11 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object Footer2: TfrxFooter
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 11.338590000000000000
         Top = 665.197280000000000000
         Width = 1046.929810000000000000
         object Shape9: TfrxShapeView
           Align = baClient
-          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 11.338590000000000000
           Curve = 1
@@ -4307,7 +4138,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Shape = skRoundRectangle
         end
         object Memo86: TfrxMemoView
-          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 3.779530000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4322,7 +4152,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo81: TfrxMemoView
-          AllowVectorExport = True
           Left = 349.496290000000000000
           Width = 342.157700000000000000
           Height = 11.338590000000000000
@@ -4338,7 +4167,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo87: TfrxMemoView
-          AllowVectorExport = True
           Left = 699.213050000000000000
           Width = 347.716760000000000000
           Height = 11.338590000000000000
@@ -4364,15 +4192,8 @@ object DMManifestoEletronico: TDMManifestoEletronico
       RightMargin = 10.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
-      Frame.Typ = []
-      MirrorMode = []
       object MasterData2: TfrxMasterData
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 213.433124570000000000
         Top = 18.897650000000000000
         Width = 1046.929810000000000000
@@ -4381,7 +4202,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
         RowCount = 0
         object Shape5: TfrxShapeView
           Align = baClient
-          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 213.433124570000000000
           Curve = 1
@@ -4390,7 +4210,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Shape = skRoundRectangle
         end
         object Memo25: TfrxMemoView
-          AllowVectorExport = True
           Top = 1.000000000000000000
           Width = 1046.929810000000000000
           Height = 18.897650000000000000
@@ -4407,7 +4226,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo27: TfrxMemoView
-          AllowVectorExport = True
           Top = 20.677180000000000000
           Width = 132.283550000000000000
           Height = 30.236240000000000000
@@ -4425,7 +4243,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo29: TfrxMemoView
-          AllowVectorExport = True
           Left = 132.960730000000000000
           Top = 20.677180000000000000
           Width = 132.283550000000000000
@@ -4444,7 +4261,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo31: TfrxMemoView
-          AllowVectorExport = True
           Left = 264.567100000000000000
           Top = 20.677180000000000000
           Width = 211.653680000000000000
@@ -4462,7 +4278,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo32: TfrxMemoView
-          AllowVectorExport = True
           Top = 51.472480000000000000
           Width = 389.291590000000000000
           Height = 15.118120000000000000
@@ -4480,7 +4295,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo33: TfrxMemoView
-          AllowVectorExport = True
           Left = 389.291590000000000000
           Top = 51.472480000000000000
           Width = 657.638220000000000000
@@ -4499,7 +4313,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo34: TfrxMemoView
-          AllowVectorExport = True
           Top = 66.590600000000000000
           Width = 177.637910000000000000
           Height = 15.118120000000000000
@@ -4517,7 +4330,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo35: TfrxMemoView
-          AllowVectorExport = True
           Left = 177.637795280000000000
           Top = 66.590600000000000000
           Width = 211.653680000000000000
@@ -4536,7 +4348,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo36: TfrxMemoView
-          AllowVectorExport = True
           Left = 389.291590000000000000
           Top = 66.590600000000000000
           Width = 151.181200000000000000
@@ -4555,7 +4366,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo37: TfrxMemoView
-          AllowVectorExport = True
           Left = 540.472790000000000000
           Top = 66.590600000000000000
           Width = 506.457020000000000000
@@ -4574,7 +4384,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo38: TfrxMemoView
-          AllowVectorExport = True
           Top = 81.708720000000000000
           Width = 177.637910000000000000
           Height = 60.472480000000000000
@@ -4591,7 +4400,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo39: TfrxMemoView
-          AllowVectorExport = True
           Left = 177.637910000000000000
           Top = 81.708720000000000000
           Width = 211.653680000000000000
@@ -4609,7 +4417,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo41: TfrxMemoView
-          AllowVectorExport = True
           Top = 32.015770000000000000
           Width = 132.283550000000000000
           Height = 18.897650000000000000
@@ -4619,7 +4426,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -4628,7 +4434,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo43: TfrxMemoView
-          AllowVectorExport = True
           Left = 132.960730000000000000
           Top = 32.015770000000000000
           Width = 132.283550000000000000
@@ -4639,7 +4444,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -4648,7 +4452,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo45: TfrxMemoView
-          AllowVectorExport = True
           Left = 264.567100000000000000
           Top = 32.015770000000000000
           Width = 211.653680000000000000
@@ -4667,7 +4470,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo46: TfrxMemoView
-          AllowVectorExport = True
           Left = 389.291590000000000000
           Top = 81.708720000000000000
           Width = 151.181200000000000000
@@ -4685,7 +4487,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo47: TfrxMemoView
-          AllowVectorExport = True
           Left = 540.472790000000000000
           Top = 81.708720000000000000
           Width = 506.457020000000000000
@@ -4703,7 +4504,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo48: TfrxMemoView
-          AllowVectorExport = True
           Top = 141.960730000000000000
           Width = 389.291590000000000000
           Height = 15.118120000000000000
@@ -4721,7 +4521,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo49: TfrxMemoView
-          AllowVectorExport = True
           Top = 157.078850000000000000
           Width = 124.724490000000000000
           Height = 56.692915830000000000
@@ -4738,7 +4537,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo50: TfrxMemoView
-          AllowVectorExport = True
           Left = 124.724490000000000000
           Top = 157.078850000000000000
           Width = 128.504020000000000000
@@ -4756,7 +4554,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo51: TfrxMemoView
-          AllowVectorExport = True
           Left = 253.228346460000000000
           Top = 157.078850000000000000
           Width = 136.063080000000000000
@@ -4774,7 +4571,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo54: TfrxMemoView
-          AllowVectorExport = True
           Top = 168.417440000000000000
           Width = 124.724490000000000000
           Height = 45.354360000000000000
@@ -4783,7 +4579,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -4791,7 +4586,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo55: TfrxMemoView
-          AllowVectorExport = True
           Left = 124.724490000000000000
           Top = 168.417440000000000000
           Width = 128.504020000000000000
@@ -4801,7 +4595,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -4809,7 +4602,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo56: TfrxMemoView
-          AllowVectorExport = True
           Left = 253.228510000000000000
           Top = 168.417440000000000000
           Width = 136.063080000000000000
@@ -4819,7 +4611,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -4829,16 +4620,9 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object Child2: TfrxChild
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 3.779530000000000000
         Top = 257.008040000000000000
         Width = 1046.929810000000000000
-        ToNRows = 0
-        ToNRowsMode = rmCount
       end
     end
     object Page2: TfrxReportPage
@@ -4850,15 +4634,8 @@ object DMManifestoEletronico: TDMManifestoEletronico
       RightMargin = 10.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
-      Frame.Typ = []
-      MirrorMode = []
       object MasterData3: TfrxMasterData
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 120.944960000000000000
         Top = 18.897650000000000000
         Width = 1046.929810000000000000
@@ -4867,16 +4644,13 @@ object DMManifestoEletronico: TDMManifestoEletronico
         RowCount = 0
         object Shape7: TfrxShapeView
           Align = baClient
-          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 120.944960000000000000
           Curve = 1
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Shape = skRoundRectangle
         end
         object Memo57: TfrxMemoView
-          AllowVectorExport = True
           Top = 1.779530000000000000
           Width = 1046.929810000000000000
           Height = 18.897650000000000000
@@ -4893,7 +4667,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo59: TfrxMemoView
-          AllowVectorExport = True
           Top = 21.456710000000000000
           Width = 170.078850000000000000
           Height = 37.795300000000000000
@@ -4910,7 +4683,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo60: TfrxMemoView
-          AllowVectorExport = True
           Left = 169.637910000000000000
           Top = 21.456710000000000000
           Width = 170.078850000000000000
@@ -4928,7 +4700,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo61: TfrxMemoView
-          AllowVectorExport = True
           Left = 340.275820000000000000
           Top = 21.456710000000000000
           Width = 170.078850000000000000
@@ -4946,7 +4717,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo62: TfrxMemoView
-          AllowVectorExport = True
           Left = 509.913730000000000000
           Top = 21.456710000000000000
           Width = 170.078850000000000000
@@ -4964,7 +4734,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo63: TfrxMemoView
-          AllowVectorExport = True
           Left = 850.394250000000000000
           Top = 21.456710000000000000
           Width = 196.535560000000000000
@@ -4974,7 +4743,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -8
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -4982,7 +4750,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo65: TfrxMemoView
-          AllowVectorExport = True
           Top = 32.795300000000000000
           Width = 170.078850000000000000
           Height = 26.456710000000000000
@@ -4991,7 +4758,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -5000,7 +4766,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo66: TfrxMemoView
-          AllowVectorExport = True
           Left = 169.637910000000000000
           Top = 32.795300000000000000
           Width = 170.078850000000000000
@@ -5010,7 +4775,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -5019,7 +4783,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo67: TfrxMemoView
-          AllowVectorExport = True
           Left = 340.275820000000000000
           Top = 32.795300000000000000
           Width = 170.078850000000000000
@@ -5029,7 +4792,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -5038,7 +4800,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo68: TfrxMemoView
-          AllowVectorExport = True
           Left = 509.913730000000000000
           Top = 32.795300000000000000
           Width = 170.078850000000000000
@@ -5048,7 +4809,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -5057,7 +4817,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo69: TfrxMemoView
-          AllowVectorExport = True
           Left = 850.394250000000000000
           Top = 32.795300000000000000
           Width = 196.535560000000000000
@@ -5067,7 +4826,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -5076,7 +4834,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           VAlign = vaCenter
         end
         object Memo58: TfrxMemoView
-          AllowVectorExport = True
           Top = 58.960629920000000000
           Width = 449.764070000000000000
           Height = 61.606299212598400000
@@ -5093,7 +4850,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo64: TfrxMemoView
-          AllowVectorExport = True
           Left = 449.897960000000000000
           Top = 58.960629921259800000
           Width = 298.582870000000000000
@@ -5111,7 +4867,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo70: TfrxMemoView
-          AllowVectorExport = True
           Left = 748.346940000000000000
           Top = 58.960629921259800000
           Width = 298.582870000000000000
@@ -5129,7 +4884,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo71: TfrxMemoView
-          AllowVectorExport = True
           Left = 449.677490000000000000
           Top = 89.574803150000000000
           Width = 298.582870000000000000
@@ -5147,7 +4901,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo72: TfrxMemoView
-          AllowVectorExport = True
           Left = 748.346940000000000000
           Top = 89.574803150000000000
           Width = 298.582870000000000000
@@ -5165,7 +4918,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object ModalAereonac: TfrxMemoView
-          AllowVectorExport = True
           Top = 75.590600000000000000
           Width = 449.764070000000000000
           Height = 18.897650000000000000
@@ -5176,7 +4928,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           GapX = 4.000000000000000000
           Memo.UTF8W = (
@@ -5184,7 +4935,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object ModalAereomatr: TfrxMemoView
-          AllowVectorExport = True
           Top = 98.267780000000000000
           Width = 449.764070000000000000
           Height = 18.897650000000000000
@@ -5195,7 +4945,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           GapX = 4.000000000000000000
           Memo.UTF8W = (
@@ -5203,7 +4952,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object ModalAereonVoo: TfrxMemoView
-          AllowVectorExport = True
           Left = 449.897960000000000000
           Top = 70.811070000000000000
           Width = 298.582870000000000000
@@ -5215,14 +4963,12 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Memo.UTF8W = (
             '[ModalAereo."nVoo"]')
           ParentFont = False
         end
         object ModalAereocAerEmb: TfrxMemoView
-          AllowVectorExport = True
           Left = 449.677490000000000000
           Top = 101.826840000000000000
           Width = 298.582870000000000000
@@ -5234,14 +4980,12 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Memo.UTF8W = (
             '[ModalAereo."cAerEmb"]')
           ParentFont = False
         end
         object ModalAereodVoo: TfrxMemoView
-          AllowVectorExport = True
           Left = 748.346940000000000000
           Top = 70.811070000000000000
           Width = 298.582870000000000000
@@ -5253,14 +4997,12 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Memo.UTF8W = (
             '[ModalAereo."dVoo"]')
           ParentFont = False
         end
         object ModalAereocAerDes: TfrxMemoView
-          AllowVectorExport = True
           Left = 748.346940000000000000
           Top = 101.826840000000000000
           Width = 298.582870000000000000
@@ -5272,14 +5014,12 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           Memo.UTF8W = (
             '[ModalAereo."cAerDes"]')
           ParentFont = False
         end
         object Memo89: TfrxMemoView
-          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 21.456710000000000000
           Width = 170.078850000000000000
@@ -5297,7 +5037,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           ParentFont = False
         end
         object Memo90: TfrxMemoView
-          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 32.795300000000000000
           Width = 170.078850000000000000
@@ -5307,7 +5046,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
           Font.Height = -9
           Font.Name = 'Courier New'
           Font.Style = []
-          Frame.Typ = []
           Frame.Width = 0.100000000000000000
           HAlign = haCenter
           Memo.UTF8W = (
@@ -5318,16 +5056,9 @@ object DMManifestoEletronico: TDMManifestoEletronico
       end
       object Child1: TfrxChild
         FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
         Height = 3.779530000000000000
         Top = 162.519790000000000000
         Width = 1046.929810000000000000
-        ToNRows = 0
-        ToNRowsMode = rmCount
       end
     end
   end

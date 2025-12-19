@@ -176,7 +176,6 @@ type
     cxgrdbclmnDuplicatasXML_DUP: TcxGridDBColumn;
     cxgrdbclmnDuplicatasXML_VENCIMENTO: TcxGridDBColumn;
     cxgrdbclmnDuplicatasXML_VALOR: TcxGridDBColumn;
-    btnAbrirProdutos: TBitBtn;
     pnl2: TPanel;
     dbedtITEM_PROD_ID: TcxDBTextEdit;
     dbedtITEM_PROD_DESCRICAO: TcxDBTextEdit;
@@ -194,12 +193,12 @@ type
     cxGridDBTableView1ITEM_CEST: TcxGridDBColumn;
     cxGridDBTableView1ITEM_PINTAR_NCM: TcxGridDBColumn;
     cxGridDBTableView1ITEM_PINTAR_CEST: TcxGridDBColumn;
-    btnAtualizaDados: TBitBtn;
-    btnAbrirArquivoXML: TBitBtn;
     cxGridDBTableView1ITEM_TIPO_PRODUTO: TcxGridDBColumn;
-    btnAtualizaAssociacao: TBitBtn;
     XMLDocument1: TXMLDocument;
     btnAbrirXML: TcxButton;
+    btnAbrirProdutos: TcxButton;
+    btnAtualizaDados: TcxButton;
+    btnAtualizaAssociacao: TcxButton;
     procedure btnAbrirXMLClick(Sender: TObject);
     procedure btnAlterarFornecedorClick(Sender: TObject);
     procedure btnIncluirFornecedorClick(Sender: TObject);
@@ -329,6 +328,8 @@ begin
     if (DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString <> 'SEM GTIN') then
       vAberturaProduto.pString04  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString;  //CODIGO DE BARRAS
 
+    vAberturaProduto.pTransacao := DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida;
+
     try
       FrmManProduto := TFrmManProduto.Create(Self, 'I', vAberturaProduto);
       if (FrmManProduto.ShowModal = mrOk) then
@@ -402,6 +403,8 @@ begin
   dbedtEMI_CEP.Style.Font.Color            := clBlack;
   dbedtEMI_COD_MUNICIPIO.Style.Font.Color  := clBlack;
 
+  btnAbrirXML.Visible := (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString = EmptyStr);
+
   // Se Encontrar ID do Fornecedor Comparar os dados do XML com BD e colocar em vermelho Campos diferentes
   if (DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_FORNECEDOR.AsInteger > 0) then
   begin
@@ -436,31 +439,48 @@ begin
       dbedtEMI_BAIRRO.Style.Font.Color := clRed
     else
       dbedtEMI_BAIRRO.Style.Font.Color := clBlack;
+
     // Cidade
-    if UpperCase(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CIDADE.AsString) <> UpperCase(vObjFornecedor.ForCidade.CidNome) then
-      dbedtEMI_CIDADE.Style.Font.Color := clRed
-    else
-      dbedtEMI_CIDADE.Style.Font.Color := clBlack;
+    try
+      if UpperCase(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CIDADE.AsString) <> UpperCase(vObjFornecedor.ForCidade.CidNome) then
+        dbedtEMI_CIDADE.Style.Font.Color := clRed
+      else
+        dbedtEMI_CIDADE.Style.Font.Color := clBlack;
+    except
+
+    end;
+
     // UF
-    if UpperCase(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_UF.AsString) <> UpperCase(vObjFornecedor.ForCidade.CidUF) then
-      dbedtEMI_UF.Style.Font.Color := clRed
-    else
-      dbedtEMI_UF.Style.Font.Color := clBlack;
+    try
+      if UpperCase(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_UF.AsString) <> UpperCase(vObjFornecedor.ForCidade.CidUF) then
+        dbedtEMI_UF.Style.Font.Color := clRed
+      else
+        dbedtEMI_UF.Style.Font.Color := clBlack;
+    except
+
+    end;
+
     // Cod Municpio
-    if UpperCase(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_COD_MUNICIPIO.AsString) <> UpperCase(vObjFornecedor.ForCidade.CidCodMunicipio) then
-      dbedtEMI_COD_MUNICIPIO.Style.Font.Color := clRed
-    else
-      dbedtEMI_COD_MUNICIPIO.Style.Font.Color := clBlack;
+    try
+      if UpperCase(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_COD_MUNICIPIO.AsString) <> UpperCase(vObjFornecedor.ForCidade.CidCodMunicipio) then
+        dbedtEMI_COD_MUNICIPIO.Style.Font.Color := clRed
+      else
+        dbedtEMI_COD_MUNICIPIO.Style.Font.Color := clBlack;
+    except
+
+    end;
+
     // CEP
     if UpperCase(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CEP.AsString) <> UpperCase(vObjFornecedor.ForCep) then
       dbedtEMI_CEP.Style.Font.Color := clRed
     else
       dbedtEMI_CEP.Style.Font.Color := clBlack;
   end;
+
   if (vTipoEmitente = 'C') then
   begin
     pgcEmitente.ActivePage := tsCliente;
-    lblClienteNaoEncontrado.Visible := (not(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CLIENTE.AsInteger > 0));
+    lblClienteNaoEncontrado.Visible := ((DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CLIENTE.AsInteger > 0));
     btnIncluirCliente.Enabled := (not(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CLIENTE.AsInteger > 0));
     btnAlterarCliente.Enabled := (DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CLIENTE.AsInteger > 0);
   end
@@ -468,10 +488,17 @@ begin
   if (vTipoEmitente = 'F') then
   begin
     pgcEmitente.ActivePage := tsFornecedor;
-    lblFornecedorNaoEncontrado.Visible := (not(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_FORNECEDOR.AsInteger > 0));
+    lblFornecedorNaoEncontrado.Visible := (DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_FORNECEDOR.AsInteger > 0);
     btnIncluirFornecedor.Enabled := (not(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_FORNECEDOR.AsInteger > 0));
     btnAlterarFornecedor.Enabled := (DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_FORNECEDOR.AsInteger > 0);
   end;
+
+  if not(vObjFornecedor = Nil) then
+  begin
+    if (vObjFornecedor.ForId > 0) then
+      lblFornecedorNaoEncontrado.Caption := vObjFornecedor.ForRSocialNome;
+  end;
+
   // Colocar Mensagem se Destinatário da NFE não for a Empresa Logada
   if (TGlobal.GetInstance.EmpCnpj <> DMNotaFiscalRecebida.fdmtbXML_DESTINATARIODEST_CNPJ_CPF.AsString) then
     lblDestinatarioInvalido.Visible := True; //(TGlobal.GetInstance.EmpCnpj <> DMNotaFiscalRecebida.fdmtbXML_DESTINATARIODEST_CNPJ_CPF.AsString);
@@ -515,10 +542,19 @@ var
   vCaminho: string;
 begin
   inherited;
+
   vCaminho := TGlobal.GetInstance.EmpnCaminhoXMLRecebido + '\' + TGlobal.GetInstance.EmpFantasia;
+
+  if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString <> EmptyStr) then
+  begin
+    UClassNotaFiscalRecebida.CarregarXMLNovo(EmptyStr, DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString);
+    AjustarControlesTela;
+  end
+  else
   if DirectoryExists(vCaminho) then
   begin
     Application.CreateForm(TFrmManNotaRecebidaListaXMLs, FrmManNotaRecebidaListaXMLs);
+
     DMNotaFiscalRecebida.fdmtbLISTAR_XMLS.Open;
     try
       if (FrmManNotaRecebidaListaXMLs.ShowModal = mrOk) then
@@ -774,14 +810,25 @@ begin
     vObjFornecedor.ForCidade := UClassCidade.RetornarDadosCidade(0, DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_COD_MUNICIPIO.AsString);
     vObjFornecedor.ForCep := DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CEP.AsString;
     vObjFornecedor.ForTelefone := DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_TELEFONE.AsString;
-    UClassFornecedor.IncluirFornecedor(vObjFornecedor);
+
+    UClassFornecedor.IncluirFornecedor(vObjFornecedor, DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida);
+
+    if (DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active) then
+      DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Commit;
+
     MessageDlg('Fornecedor incluído com sucesso', mtInformation, [mbOK], 0);
 
     if (DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Count > 0) then
-      UClassNotaFiscalRecebida.CarregarDadosEmitenteXML
+    begin
+      UClassNotaFiscalRecebida.CarregarDadosEmitenteXML;
+      lblFornecedorNaoEncontrado.Caption := DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_NOME.AsString;
+    end
     else
     if (DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.Count > 0) then
+    begin
       UClassNotaFiscalRecebida.CarregarDadosEmitenteXMLCTe;
+      lblFornecedorNaoEncontrado.Caption := DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_NOME.AsString;
+    end;
 
     AjustarControlesTela;
   finally
@@ -893,6 +940,9 @@ begin
   btnConfirmar.Caption := 'Importar [F12]';
   pgcManutencao.ActivePage := tsDadosPrincipais;
 
+  if (ParametroAbertura.pXML <> EmptyStr) then
+    btnAbrirXML.Click
+  else
   if (ParametroAbertura.pString01 = EmptyStr) then
     btnAbrirXML.Click;
 
@@ -907,8 +957,6 @@ begin
                    ParametroAbertura.pString01 + '-nfe.xml';
 
     UClassNotaFiscalRecebida.CarregarXML(vCaminhoXML);
-
-
   end;
 end;
 

@@ -1,15 +1,14 @@
 inherited FrmManNotaFiscalRecebidaImpCTe: TFrmManNotaFiscalRecebidaImpCTe
   Caption = 'Selecionar Conhecimentos de Transporte'
-  ClientHeight = 515
-  ClientWidth = 1282
+  ClientHeight = 514
+  ClientWidth = 1278
   OnClose = FormClose
-  ExplicitWidth = 1288
-  ExplicitHeight = 544
-  PixelsPerInch = 96
+  ExplicitWidth = 1294
+  ExplicitHeight = 553
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 469
-    Width = 1282
+    Top = 454
+    Width = 1278
     ExplicitTop = 469
     ExplicitWidth = 1282
     object lbl1: TLabel [0]
@@ -26,17 +25,23 @@ inherited FrmManNotaFiscalRecebidaImpCTe: TFrmManNotaFiscalRecebidaImpCTe
       Layout = tlCenter
       WordWrap = True
     end
-    inherited btnFechar: TBitBtn
-      Left = 1150
-      ExplicitLeft = 1150
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 1021
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 1021
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 1149
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 1149
+    end
+    inherited btnFechar: TcxButton
+      Left = 1150
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1150
+    end
+    inherited btn1: TBitBtn
+      TabOrder = 4
     end
     object pbProgresso: TcxProgressBar
       AlignWithMargins = True
@@ -69,20 +74,18 @@ inherited FrmManNotaFiscalRecebidaImpCTe: TFrmManNotaFiscalRecebidaImpCTe
     end
   end
   inherited pnlDados: TPanel
-    Width = 1282
-    Height = 469
+    Width = 1278
+    Height = 454
     ExplicitWidth = 1282
     ExplicitHeight = 469
     inherited pgcManutencao: TPageControl
       Width = 1278
-      Height = 465
+      Height = 451
       ExplicitWidth = 1278
       ExplicitHeight = 465
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 1270
-        ExplicitHeight = 437
+        ExplicitHeight = 423
         inherited pnlDadosPrincipais: TPanel
           Width = 1270
           Height = 437
@@ -922,6 +925,7 @@ inherited FrmManNotaFiscalRecebidaImpCTe: TFrmManNotaFiscalRecebidaImpCTe
               object cxgrdCadastroDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataModeController.SmartRefresh = True
                 DataController.DataSource = DMNotaFiscalRecebida.dsSEL_CONHECIMENTO_TRANSPORTE
                 DataController.Filter.Options = [fcoCaseInsensitive]

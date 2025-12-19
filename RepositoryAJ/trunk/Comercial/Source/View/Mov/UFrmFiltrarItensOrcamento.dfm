@@ -4,8 +4,8 @@ object FrmFiltrarItensOrcamento: TFrmFiltrarItensOrcamento
   BorderIcons = []
   BorderStyle = bsSingle
   Caption = 'Filtrar itens da Venda'
-  ClientHeight = 160
-  ClientWidth = 872
+  ClientHeight = 159
+  ClientWidth = 868
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -21,8 +21,8 @@ object FrmFiltrarItensOrcamento: TFrmFiltrarItensOrcamento
     AlignWithMargins = True
     Left = 0
     Top = 0
-    Width = 872
-    Height = 160
+    Width = 868
+    Height = 159
     Margins.Left = 0
     Margins.Top = 0
     Margins.Right = 0
@@ -36,25 +36,23 @@ object FrmFiltrarItensOrcamento: TFrmFiltrarItensOrcamento
     Font.Style = []
     ParentFont = False
     TabOrder = 0
-    ExplicitLeft = -5
-    ExplicitTop = -5
-    ExplicitHeight = 313
     object jvshp2: TJvShape
       AlignWithMargins = True
       Left = 3
       Top = 3
-      Width = 866
+      Width = 862
       Height = 86
       Align = alTop
       Brush.Color = 16311004
       Shape = stRoundRect
+      ExplicitWidth = 866
     end
     object lblDescricao: TLabel
-      Left = 168
+      Left = 156
       Top = 27
-      Width = 536
+      Width = 556
       Height = 37
-      Caption = 'Por favor, digite o c'#243'digo de barras'
+      Caption = 'Por favor, digite o c'#243'digo do produto'
       Font.Charset = ANSI_CHARSET
       Font.Color = clNavy
       Font.Height = -32
@@ -66,7 +64,7 @@ object FrmFiltrarItensOrcamento: TFrmFiltrarItensOrcamento
     object jvshp1: TJvShape
       Left = 0
       Top = 92
-      Width = 872
+      Width = 868
       Height = 65
       Align = alTop
       Shape = stRoundRect

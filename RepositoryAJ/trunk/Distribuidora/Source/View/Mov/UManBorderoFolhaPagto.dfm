@@ -2,54 +2,54 @@ inherited FrmManBorderoFolhaPagto: TFrmManBorderoFolhaPagto
   Caption = 'Manuten'#231#227'o de Border'#244' de Folha de Pagamento'
   ClientHeight = 523
   ClientWidth = 1160
-  ExplicitWidth = 1166
-  ExplicitHeight = 552
-  PixelsPerInch = 96
+  ExplicitWidth = 1172
+  ExplicitHeight = 561
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 477
+    Top = 463
     Width = 1160
-    ExplicitTop = 477
-    ExplicitWidth = 1160
-    inherited btnFechar: TBitBtn
-      Left = 1028
-      ExplicitLeft = 1028
+    ExplicitTop = 462
+    ExplicitWidth = 1156
+    inherited btnCancelar: TcxButton
+      Left = 855
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 851
     end
-    inherited btnCancelar: TBitBtn
-      Left = 899
-      ExplicitLeft = 899
+    inherited btnConfirmar: TcxButton
+      Left = 956
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 952
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 1027
-      ExplicitLeft = 1027
+    inherited btnFechar: TcxButton
+      Left = 1057
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1053
     end
   end
   inherited pnlDados: TPanel
     Width = 1160
-    Height = 477
-    ExplicitWidth = 1160
-    ExplicitHeight = 477
+    Height = 463
+    ExplicitWidth = 1156
+    ExplicitHeight = 462
     inherited pgcManutencao: TPageControl
       Width = 1156
-      Height = 473
-      ExplicitWidth = 1156
-      ExplicitHeight = 473
+      Height = 459
+      ExplicitWidth = 1152
+      ExplicitHeight = 458
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 1148
-        ExplicitHeight = 445
+        ExplicitHeight = 431
         inherited pnlDadosPrincipais: TPanel
           Width = 1148
-          Height = 445
-          ExplicitWidth = 1148
-          ExplicitHeight = 445
+          Height = 431
+          ExplicitWidth = 1144
+          ExplicitHeight = 430
           object GroupBox1: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 71
             Width = 1138
-            Height = 369
+            Height = 355
             Align = alClient
             Caption = '| Folhas de Pagamento |'
             Font.Charset = DEFAULT_CHARSET
@@ -59,9 +59,11 @@ inherited FrmManBorderoFolhaPagto: TFrmManBorderoFolhaPagto
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 1134
+            ExplicitHeight = 354
             object pnlControlesItens: TPanel
               Left = 2
-              Top = 329
+              Top = 315
               Width = 1134
               Height = 38
               Align = alBottom
@@ -78,6 +80,8 @@ inherited FrmManBorderoFolhaPagto: TFrmManBorderoFolhaPagto
               ParentFont = False
               ShowCaption = False
               TabOrder = 0
+              ExplicitTop = 314
+              ExplicitWidth = 1130
               object lbl6: TLabel
                 Left = 877
                 Top = 8
@@ -635,7 +639,7 @@ inherited FrmManBorderoFolhaPagto: TFrmManBorderoFolhaPagto
               Left = 2
               Top = 15
               Width = 1134
-              Height = 314
+              Height = 300
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -644,9 +648,12 @@ inherited FrmManBorderoFolhaPagto: TFrmManBorderoFolhaPagto
               Font.Style = []
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 1130
+              ExplicitHeight = 299
               object cxgrdCadastroDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataModeController.SmartRefresh = True
                 DataController.DataSource = DMBorderoFolhaPagto.dsLISTA_FOLHA_PAG
                 DataController.Filter.Options = [fcoCaseInsensitive]
@@ -850,6 +857,7 @@ inherited FrmManBorderoFolhaPagto: TFrmManBorderoFolhaPagto
             Caption = 'pnlCabecalho'
             ShowCaption = False
             TabOrder = 1
+            ExplicitWidth = 1140
             object grpCompetencia: TGroupBox
               AlignWithMargins = True
               Left = 428
@@ -1130,6 +1138,7 @@ inherited FrmManBorderoFolhaPagto: TFrmManBorderoFolhaPagto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
+              ExplicitWidth = 524
               object lbl37: TLabel
                 Left = 10
                 Top = 15
@@ -1445,6 +1454,7 @@ inherited FrmManBorderoFolhaPagto: TFrmManBorderoFolhaPagto
                 Spacing = 2
                 TabOrder = 5
                 OnClick = btnGerarArquivoClick
+                ExplicitLeft = 422
               end
               object dbedtBFP_LOTE: TcxDBTextEdit
                 Left = 372

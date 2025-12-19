@@ -1,16 +1,15 @@
 ﻿inherited frmImportacaoWgestor: TfrmImportacaoWgestor
   Caption = 'Importa'#231#227'o de dados do Parmasoft WGestor - Arquivos .MDB'
-  ClientHeight = 576
-  ClientWidth = 1167
-  ExplicitWidth = 1173
-  ExplicitHeight = 605
-  PixelsPerInch = 96
+  ClientHeight = 575
+  ClientWidth = 1163
+  ExplicitWidth = 1175
+  ExplicitHeight = 613
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 530
-    Width = 1167
-    ExplicitTop = 530
-    ExplicitWidth = 1167
+    Top = 515
+    Width = 1163
+    ExplicitTop = 514
+    ExplicitWidth = 1159
     object Label3: TLabel [0]
       Left = 16
       Top = 15
@@ -26,50 +25,47 @@
       Font.Style = [fsBold]
       ParentFont = False
     end
-    inherited btnFechar: TBitBtn
-      Left = 1035
-      ExplicitLeft = 1035
+    inherited btnCancelar: TcxButton
+      Left = 959
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 955
     end
-    inherited btnCancelar: TBitBtn
-      Left = 908
-      Top = 6
-      ExplicitLeft = 908
-      ExplicitTop = 6
-    end
-    inherited btnConfirmar: TBitBtn
-      Left = 907
-      Top = 6
+    inherited btnConfirmar: TcxButton
+      Left = 858
+      LookAndFeel.SkinName = ''
       Visible = False
-      ExplicitLeft = 907
-      ExplicitTop = 6
+      ExplicitLeft = 854
+    end
+    inherited btnFechar: TcxButton
+      Left = 1060
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1056
     end
   end
   inherited pnlDados: TPanel
-    Width = 1167
-    Height = 530
-    ExplicitWidth = 1167
-    ExplicitHeight = 530
+    Width = 1163
+    Height = 515
+    ExplicitWidth = 1159
+    ExplicitHeight = 514
     inherited pgcManutencao: TPageControl
-      Width = 1163
-      Height = 526
-      ActivePage = tsImportacaoGDOR
-      ExplicitWidth = 1163
-      ExplicitHeight = 526
+      Width = 1159
+      Height = 511
+      ActivePage = tsSimpleSoft
+      ExplicitWidth = 1159
+      ExplicitHeight = 511
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Importa'#231#227'o Dados WGESTOR'
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 1155
-        ExplicitHeight = 498
+        ExplicitWidth = 1151
+        ExplicitHeight = 483
         inherited pnlDadosPrincipais: TPanel
-          Width = 1155
-          Height = 498
-          ExplicitWidth = 1155
-          ExplicitHeight = 498
+          Width = 1151
+          Height = 483
+          ExplicitWidth = 1151
+          ExplicitHeight = 483
           object pnl1: TPanel
             Left = 2
             Top = 2
-            Width = 1151
+            Width = 1147
             Height = 175
             Align = alTop
             Color = clWhite
@@ -353,8 +349,8 @@
               Top = 109
               Width = 155
               Height = 21
-              Date = 42268.430030497700000000
-              Time = 42268.430030497700000000
+              Date = 42268.000000000000000000
+              Time = 0.430030497700499800
               TabOrder = 5
             end
             object cbbProcessamento: TcxComboBox
@@ -375,8 +371,8 @@
           object gridImportacao: TDBGrid
             Left = 2
             Top = 177
-            Width = 1151
-            Height = 319
+            Width = 1147
+            Height = 304
             Align = alClient
             TabOrder = 1
             TitleFont.Charset = DEFAULT_CHARSET
@@ -393,7 +389,7 @@
         object pnl2: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 158
           Align = alTop
           TabOrder = 0
@@ -548,8 +544,8 @@
         object gridExportacao: TDBGrid
           Left = 0
           Top = 158
-          Width = 1155
-          Height = 340
+          Width = 1151
+          Height = 325
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -565,7 +561,7 @@
         object Panel1: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 161
           Align = alTop
           Color = clWhite
@@ -932,8 +928,8 @@
         object gridImportacaoDigisat: TDBGrid
           Left = 0
           Top = 161
-          Width = 1155
-          Height = 337
+          Width = 1151
+          Height = 322
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -949,7 +945,7 @@
         object Panel2: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 153
           Align = alTop
           Color = clWhite
@@ -1253,8 +1249,8 @@
         object gridGDOR: TDBGrid
           Left = 0
           Top = 153
-          Width = 1155
-          Height = 345
+          Width = 1151
+          Height = 330
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -1270,7 +1266,7 @@
         object Panel3: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 153
           Align = alTop
           Color = clWhite
@@ -1458,7 +1454,6 @@
                 FieldName = 'EMP_CNPJ'
               end>
             Properties.ListOptions.SyncMode = True
-            Properties.ListSource = DMImportacaoDATAC.dsEmpresa
             TabOrder = 2
             Width = 325
           end
@@ -1565,8 +1560,8 @@
         object dbgrdDATAC: TDBGrid
           Left = 0
           Top = 153
-          Width = 1155
-          Height = 345
+          Width = 1151
+          Height = 330
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -1582,7 +1577,7 @@
         object pnl3: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 153
           Align = alTop
           Color = clWhite
@@ -1766,7 +1761,6 @@
                 FieldName = 'EMP_CNPJ'
               end>
             Properties.ListOptions.SyncMode = True
-            Properties.ListSource = DMImportacaoMOSAICO.dsEmpresa
             TabOrder = 6
             OnEnter = cbbEmpresaMosaicoEnter
             Width = 325
@@ -1918,8 +1912,8 @@
         object dbgrdMosaico: TDBGrid
           Left = 0
           Top = 153
-          Width = 1155
-          Height = 345
+          Width = 1151
+          Height = 330
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -1935,7 +1929,7 @@
         object Panel4: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 113
           Align = alTop
           Color = clWhite
@@ -2177,8 +2171,8 @@
         object dbgrdtecmar: TDBGrid
           Left = 0
           Top = 113
-          Width = 1155
-          Height = 385
+          Width = 1151
+          Height = 370
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -2191,14 +2185,10 @@
       object tsImportacaoTekSystemMulti: TTabSheet
         Caption = 'TekSystem Multi Camadas'
         ImageIndex = 7
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object Panel5: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 113
           Align = alTop
           Color = clWhite
@@ -2356,8 +2346,8 @@
         object dbgridMultiCamadas: TDBGrid
           Left = 0
           Top = 113
-          Width = 1155
-          Height = 385
+          Width = 1151
+          Height = 370
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -2373,7 +2363,7 @@
         object Panel6: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 153
           Align = alTop
           Color = clWhite
@@ -2677,8 +2667,8 @@
         object gridChipII: TDBGrid
           Left = 0
           Top = 153
-          Width = 1155
-          Height = 345
+          Width = 1151
+          Height = 330
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -2692,55 +2682,30 @@
         Caption = 'Imp. Excel Aliber/Hotel'
         ImageIndex = 9
         DesignSize = (
-          1155
-          498)
+          1151
+          483)
         object lbl14: TLabel
           Left = 16
-          Top = 112
-          Width = 738
-          Height = 19
+          Top = 114
+          Width = 381
+          Height = 52
           Caption = 
             'Banco em DBF. S'#243' entrar no Excel e mandar abr'#237'-lo. Pronto, j'#225' te' +
-            'nho um arquivo em Excel.'
+            'nho um arquivo em Excel. Tendo o arquivo j'#225' em Excel, j'#225' posso u' +
+            'tilizar esta exporta'#231#227'o. N'#227'o esque'#231'a de conferir se as colunas d' +
+            'o Excel est'#227'o na ordem da numera'#231#227'o do Fonte.'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clRed
-          Font.Height = -16
+          Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
           ParentFont = False
-        end
-        object lbl15: TLabel
-          Left = 16
-          Top = 137
-          Width = 513
-          Height = 19
-          Caption = 'Tendo o arquivo j'#225' em Excel, j'#225' posso utilizar esta exporta'#231#227'o.'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clRed
-          Font.Height = -16
-          Font.Name = 'Tahoma'
-          Font.Style = [fsBold]
-          ParentFont = False
-        end
-        object lbl17: TLabel
-          Left = 165
-          Top = 167
-          Width = 714
-          Height = 19
-          Caption = 
-            'N'#227'o esque'#231'a de conferir se as colunas do Excel est'#227'o na ordem da' +
-            ' numera'#231#227'o do Fonte.'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlue
-          Font.Height = -16
-          Font.Name = 'Tahoma'
-          Font.Style = [fsBold]
-          ParentFont = False
+          WordWrap = True
         end
         object gpbImportacaoChipII1: TGroupBox
           Left = 448
           Top = 16
-          Width = 63
+          Width = 186
           Height = 78
           Caption = 'Hot'#233'is Excel'
           Font.Charset = DEFAULT_CHARSET
@@ -2751,8 +2716,8 @@
           ParentFont = False
           TabOrder = 0
           object btnImportaClienteFornecedorHotel: TButton
-            Left = 18
-            Top = 29
+            Left = 10
+            Top = 25
             Width = 162
             Height = 32
             Caption = 'Clientes/Fornecedores'
@@ -2818,16 +2783,16 @@
         end
         object Memo1: TMemo
           Left = 3
-          Top = 189
-          Width = 923
-          Height = 307
+          Top = 188
+          Width = 911
+          Height = 306
           Anchors = [akLeft, akTop, akRight, akBottom]
           TabOrder = 2
         end
         object gpb1: TGroupBox
-          Left = 644
-          Top = 16
-          Width = 58
+          Left = 449
+          Top = 100
+          Width = 186
           Height = 80
           Caption = 'Aliber (DBF)'
           Font.Charset = DEFAULT_CHARSET
@@ -2838,9 +2803,9 @@
           ParentFont = False
           TabOrder = 3
           object btnImportaClientesAliber: TButton
-            Left = 5
-            Top = 32
-            Width = 84
+            Left = 10
+            Top = 25
+            Width = 162
             Height = 38
             Caption = 'Clientes'
             Font.Charset = DEFAULT_CHARSET
@@ -2884,9 +2849,9 @@
           end
         end
         object grp1: TGroupBox
-          Left = 551
+          Left = 638
           Top = 16
-          Width = 61
+          Width = 186
           Height = 78
           Caption = 'RN Distrib. (DBF)'
           Font.Charset = DEFAULT_CHARSET
@@ -2897,9 +2862,9 @@
           ParentFont = False
           TabOrder = 4
           object btnImportaClientesRNDistribuidora: TButton
-            Left = 6
-            Top = 32
-            Width = 84
+            Left = 10
+            Top = 25
+            Width = 162
             Height = 38
             Caption = 'Clientes'
             Font.Charset = DEFAULT_CHARSET
@@ -3076,6 +3041,65 @@
             OnClick = btnDadosClick
           end
         end
+        object GroupBox2: TGroupBox
+          Left = 641
+          Top = 100
+          Width = 186
+          Height = 80
+          Caption = 'Simple Soft'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 6
+          object btnImportaProdutosSimpleSoft: TButton
+            Left = 10
+            Top = 25
+            Width = 162
+            Height = 38
+            Caption = 'Produtos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 0
+            OnClick = btnImportaProdutosSimpleSoftClick
+          end
+          object Button4: TButton
+            Left = 5
+            Top = 93
+            Width = 84
+            Height = 38
+            Caption = 'Fornecedores'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 1
+            OnClick = btnImportaFornecedoresAliberClick
+          end
+          object Button5: TButton
+            Left = 5
+            Top = 156
+            Width = 84
+            Height = 38
+            Caption = 'Produtos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 2
+            OnClick = btnImportaProdutosAliberClick
+          end
+        end
       end
       object ts2: TTabSheet
         Caption = 'Pad. Ubaense'
@@ -3083,7 +3107,7 @@
         object pnl4: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 153
           Align = alTop
           Color = clWhite
@@ -3284,7 +3308,6 @@
                 FieldName = 'EMP_CNPJ'
               end>
             Properties.ListOptions.SyncMode = True
-            Properties.ListSource = DMImportacaoPadUbaense.dsEmpresa
             TabOrder = 2
             Width = 325
           end
@@ -3367,8 +3390,8 @@
         object dbgrdPadUbaense: TDBGrid
           Left = 0
           Top = 153
-          Width = 1155
-          Height = 345
+          Width = 1151
+          Height = 330
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -3384,7 +3407,7 @@
         object pnl5: TPanel
           Left = 0
           Top = 0
-          Width = 1155
+          Width = 1151
           Height = 153
           Align = alTop
           Color = clWhite
@@ -3572,7 +3595,6 @@
                 FieldName = 'EMP_CNPJ'
               end>
             Properties.ListOptions.SyncMode = True
-            Properties.ListSource = DMImportacaoPadUbaense.dsEmpresa
             TabOrder = 2
             Width = 325
           end
@@ -3663,8 +3685,8 @@
         object dbgrdCompuFor: TDBGrid
           Left = 0
           Top = 153
-          Width = 1155
-          Height = 345
+          Width = 1151
+          Height = 330
           Align = alClient
           TabOrder = 1
           TitleFont.Charset = DEFAULT_CHARSET
@@ -3672,6 +3694,136 @@
           TitleFont.Height = -11
           TitleFont.Name = 'Tahoma'
           TitleFont.Style = []
+        end
+      end
+      object tsSimpleSoft: TTabSheet
+        Caption = 'SimpleSoft Excel'
+        ImageIndex = 12
+        object btnArquivoRR: TSpeedButton
+          Left = 685
+          Top = 22
+          Width = 23
+          Height = 22
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Glyph.Data = {
+            36030000424D3603000000000000360000002800000010000000100000000100
+            18000000000000030000120B0000120B00000000000000000000FF00FFFF00FF
+            FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+            FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+            00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0274AC
+            0274AC0274AC0274AC0274AC0274AC0274AC0274AC0274AC0274AC0274AC0274
+            ACFF00FFFF00FFFF00FF0274AC138AC456B6E16ACBF84BBFF74ABFF74ABFF74A
+            BFF74ABFF64ABFF74ABFF64BC0F72398CC0C81BAFF00FFFF00FF0274AC33AAE0
+            2392C489D9FA54C7F854C7F753C7F854C7F754C7F854C7F854C7F853C7F7279D
+            CEBAEBEF0274ACFF00FF0274AC57CAF80274AC99E2FB5ED1FA5ED1FA5ED1FA5E
+            D1FA5ED1FA5FD1FA5ED1F85ED1F82CA1CEBAEBEF0274ACFF00FF0274AC5ED3FA
+            0B81B782D5EF79E0FB6ADCFA69DCFB69DCFB6ADCFB69DCFB69DCFA6ADDFB2FA6
+            CFBAEBEF097EB4FF00FF0274AC68DAFB2BA4D14AB1D796EBFB74E5FB74E5FB74
+            E5FC74E5FC74E5FB74E5FC74E5FB33A9CFBAEBEFBAEBEF0274AC0274AC70E3FB
+            5CD1EF1184B7FEFFFFB8F4FCBAF4FCBAF4FCBAF4FEB8F4FEBAF4FCB8F4FE83C9
+            DEE3FEFEC5EFF60274AC0274AC7AEBFE7AEBFC0A7FB50274AC0274AC0274AC02
+            74AC0274AC0274AC0274AC0274AC0274AC0274AC0274AC0274AC0274AC83F2FE
+            82F3FE82F3FE83F2FC83F3FE82F3FE83F2FE82F3FC83F2FE82F3FE82F3FE036F
+            A7FF00FFFF00FFFF00FF0274ACFEFEFE89FAFF89FAFE89FAFE8AF8FE8AFAFE89
+            F8FE8AFAFE8AFAFF89FAFF8AFAFF036FA7FF00FFFF00FFFF00FFFF00FF0274AC
+            FEFEFE8FFEFF8FFEFF8FFEFF0274AC0274AC0274AC0274AC0274AC0274ACFF00
+            FFFF00FFFF00FFFF00FFFF00FFFF00FF0274AC0274AC0274AC0274ACFF00FFFF
+            00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+            FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+            FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+            00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+          ParentFont = False
+          OnClick = btnArquivoRRClick
+        end
+        object lblSimple: TLabel
+          Left = 223
+          Top = 89
+          Width = 18
+          Height = 23
+          Caption = '...'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clRed
+          Font.Height = -19
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+        end
+        object edtPastaSimpleSoft: TEdit
+          Left = 10
+          Top = 22
+          Width = 674
+          Height = 21
+          Enabled = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 0
+        end
+        object GroupBox3: TGroupBox
+          Left = 10
+          Top = 49
+          Width = 186
+          Height = 80
+          Caption = 'Simple Soft'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 1
+          object Button3: TButton
+            Left = 10
+            Top = 25
+            Width = 162
+            Height = 38
+            Caption = 'Produtos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 0
+            OnClick = btnImportaProdutosSimpleSoftClick
+          end
+          object Button6: TButton
+            Left = 5
+            Top = 93
+            Width = 84
+            Height = 38
+            Caption = 'Fornecedores'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 1
+            OnClick = btnImportaFornecedoresAliberClick
+          end
+          object Button7: TButton
+            Left = 5
+            Top = 156
+            Width = 84
+            Height = 38
+            Caption = 'Produtos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 2
+            OnClick = btnImportaProdutosAliberClick
+          end
         end
       end
     end
@@ -3694,5 +3846,9 @@
   object dlgOpen3: TOpenDialog
     Left = 240
     Top = 48
+  end
+  object JvSelectDirectory1: TJvSelectDirectory
+    Left = 362
+    Top = 365
   end
 end

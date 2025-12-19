@@ -109,6 +109,7 @@ type
     act_Rel_Fechamento_Empresa: TAction;
     act_Rel_Carteirinha_Preferencial: TAction;
     act_Grafico_Movimentacao_Carne: TAction;
+    act_Rel_Novos_Cadastros: TAction;
 
     procedure Personalizar1Click(Sender: TObject);
     procedure act_Cad_ClienteExecute(Sender: TObject);
@@ -184,6 +185,7 @@ type
     procedure act_Rel_Carteirinha_PreferencialExecute(Sender: TObject);
     procedure act_Grafico_Movimentacao_CarneExecute(Sender: TObject);
     procedure act_Mov_Bordero_ResiduoExecute(Sender: TObject);
+    procedure act_Rel_Novos_CadastrosExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirloginSistema();
@@ -213,7 +215,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadFeriado, URelBorderoResiduo, UCadSenhaLiberacao, UClassAtivacao, UManSolicitaLicenca, URelChequeEmitido,
   UManGerenciamento, UMovMovimentoConta, UManFastReport, UCadEstado,
   UManContaExtrato, UBemVindo, UManEmpresa, UCadClienteRede, UMovFechamentoCaixa,
-  UClassControleVersao, UControleVersao, UManSkins, UCadEmpCliente, UFrmHome, UCadDependentes, UCadProcedimento, UMovPedidoVenda, UMovMovimentoCaixa, UManImportarDados, UCadSequencial, URelClienteResumo, UFrmMovBorderoCobranca, UFrmMovBorderoCobrancaEmpresa, URelFechamentoEmpresa, RelCarteirinhaPreferencial, UFrmManGraficoMovCarne, UMovBorderoResiduo;
+  UClassControleVersao, UControleVersao, UManSkins, UCadEmpCliente, UFrmHome, UCadDependentes, UCadProcedimento, UMovPedidoVenda, UMovMovimentoCaixa, UManImportarDados, UCadSequencial, URelClienteResumo, UFrmMovBorderoCobranca, UFrmMovBorderoCobrancaEmpresa, URelFechamentoEmpresa, RelCarteirinhaPreferencial, UFrmManGraficoMovCarne, UMovBorderoResiduo, URelNovosPlanos;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -596,6 +598,21 @@ begin
     FreeAndNil(frmRelFechamentoEmpresa);
   end;
 
+end;
+
+procedure TFrmPrincipal.act_Rel_Novos_CadastrosExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Rel_Novos_Cadastros.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o responsável pelo sistema.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  Application.CreateForm(TfrmRelNovosPlanos, frmRelNovosPlanos);
+  try
+    frmRelNovosPlanos.ShowModal
+  finally
+    FreeAndNil(frmRelNovosPlanos);
+  end;
 end;
 
 procedure TFrmPrincipal.act_Mov_BoletoExecute(Sender: TObject);

@@ -1172,6 +1172,15 @@
             <Form>frmCadTaxaAdesao</Form>
             <FormType>dfm</FormType>
         </DCCReference>
+        <DCCReference Include="View\Rel\URelNovosPlanos.pas">
+            <Form>frmRelNovosPlanos</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="Model\UDMClienteRelatorios.pas">
+            <Form>DMClienteRelatorios</Form>
+            <FormType>dfm</FormType>
+            <DesignClass>TDataModule</DesignClass>
+        </DCCReference>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

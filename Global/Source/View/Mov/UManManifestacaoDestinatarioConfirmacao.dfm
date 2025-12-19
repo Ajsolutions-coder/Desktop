@@ -1,43 +1,58 @@
 inherited FrmManManifestacaoDestinatarioConfirmacao: TFrmManManifestacaoDestinatarioConfirmacao
   Caption = 'Manifesta'#231#227'o Destinat'#225'rio - Confirma'#231#227'o'
-  ClientHeight = 428
-  ExplicitWidth = 639
-  ExplicitHeight = 457
-  PixelsPerInch = 96
+  ClientHeight = 445
+  ClientWidth = 636
+  ExplicitWidth = 648
+  ExplicitHeight = 483
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 382
-    ExplicitTop = 382
-    inherited btnCancelar: TBitBtn
-      Left = 373
-      ExplicitLeft = 373
+    Top = 385
+    Width = 636
+    ExplicitTop = 366
+    ExplicitWidth = 617
+    inherited btnCancelar: TcxButton
+      Left = 432
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 413
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
+      Left = 331
       Caption = 'Enviar [F12]'
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 312
+    end
+    inherited btnFechar: TcxButton
+      Left = 533
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 514
     end
   end
   inherited pnlDados: TPanel
-    Height = 382
-    ExplicitHeight = 382
+    Width = 636
+    Height = 385
+    ExplicitWidth = 617
+    ExplicitHeight = 366
     inherited pgcManutencao: TPageControl
-      Height = 378
-      ExplicitHeight = 378
+      Width = 632
+      Height = 381
+      ExplicitWidth = 613
+      ExplicitHeight = 362
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 350
+        ExplicitWidth = 624
+        ExplicitHeight = 353
         inherited pnlDadosPrincipais: TPanel
-          Height = 350
+          Width = 624
+          Height = 353
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
           ParentFont = False
-          ExplicitHeight = 350
+          ExplicitWidth = 605
+          ExplicitHeight = 334
           object grp1: TGroupBox
             Left = 5
             Top = 2
-            Width = 611
+            Width = 614
             Height = 193
             Align = alTop
             Caption = '| Nota Destinada|'
@@ -48,6 +63,7 @@ inherited FrmManManifestacaoDestinatarioConfirmacao: TFrmManManifestacaoDestinat
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 595
             object lbl1: TLabel
               Left = 12
               Top = 21
@@ -428,8 +444,8 @@ inherited FrmManManifestacaoDestinatarioConfirmacao: TFrmManManifestacaoDestinat
           object grp2: TGroupBox
             Left = 5
             Top = 195
-            Width = 611
-            Height = 150
+            Width = 614
+            Height = 153
             Align = alClient
             Caption = '| Resposta |'
             Font.Charset = DEFAULT_CHARSET
@@ -439,6 +455,8 @@ inherited FrmManManifestacaoDestinatarioConfirmacao: TFrmManManifestacaoDestinat
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 595
+            ExplicitHeight = 134
             object lbl10: TLabel
               Left = 12
               Top = 22

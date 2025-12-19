@@ -375,6 +375,7 @@ type
     fdqryTB_MANIFESTOMAN_LATITUDE_CARREGA: TFMTBCDField;
     fdqryTB_MANIFESTOMAN_LONG_DESCARREGA: TFMTBCDField;
     fdqryTB_MANIFESTOMAN_LATITUDE_DESCARREGA: TFMTBCDField;
+    fdqryTB_MANIFESTO_MDFMEM_XML: TBlobField;
     procedure fdqryTB_MANIFESTOCalcFields(DataSet: TDataSet);
   private
     { Private declarations }

@@ -3,14 +3,14 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
   ClientHeight = 589
   ClientWidth = 920
   OnClose = FormClose
-  ExplicitWidth = 936
-  ExplicitHeight = 628
+  ExplicitWidth = 932
+  ExplicitHeight = 627
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 529
     Width = 920
-    ExplicitTop = 520
-    ExplicitWidth = 924
+    ExplicitTop = 528
+    ExplicitWidth = 916
     object lblOutrasDespesas: TLabel [0]
       Left = 2
       Top = 2
@@ -28,27 +28,28 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
       ExplicitHeight = 42
     end
     inherited btnCancelar: TBitBtn
-      Left = 654
+      Left = 650
       Width = 134
-      ExplicitLeft = 654
+      ExplicitLeft = 646
       ExplicitTop = 2
       ExplicitWidth = 134
       ExplicitHeight = 56
     end
     inherited btnConfirmar: TBitBtn
-      Left = 788
+      Left = 784
       Width = 134
       OnClick = btnConfirmarClick
-      ExplicitLeft = 788
+      ExplicitLeft = 780
       ExplicitTop = 2
       ExplicitWidth = 134
       ExplicitHeight = 56
     end
     object btnMatricial: TBitBtn
-      Left = 510
-      Top = 8
+      Left = 516
+      Top = 2
       Width = 134
-      Height = 30
+      Height = 56
+      Align = alRight
       Caption = '40 Colunas [F8]'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -112,33 +113,37 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
         FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
         FFFF00FFFF00FFBD8281BD8281BD8281BD8281BD8281FF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+      Layout = blGlyphTop
       ParentFont = False
       TabOrder = 2
       OnClick = btnMatricialClick
+      ExplicitLeft = 510
+      ExplicitTop = 8
+      ExplicitHeight = 30
     end
   end
   inherited pnlDados: TPanel
     Width = 920
     Height = 529
-    ExplicitWidth = 924
-    ExplicitHeight = 520
+    ExplicitWidth = 916
+    ExplicitHeight = 528
     inherited pgcManutencao: TPageControl
-      Width = 920
-      Height = 526
-      ExplicitWidth = 920
-      ExplicitHeight = 516
+      Width = 916
+      Height = 525
+      ExplicitWidth = 912
+      ExplicitHeight = 524
       inherited tsFiltros: TTabSheet
-        ExplicitWidth = 912
-        ExplicitHeight = 498
+        ExplicitWidth = 908
+        ExplicitHeight = 497
         inherited pnlFiltros: TPanel
-          Width = 912
-          Height = 498
-          ExplicitWidth = 912
-          ExplicitHeight = 488
+          Width = 908
+          Height = 497
+          ExplicitWidth = 904
+          ExplicitHeight = 496
           object pnl1: TPanel
             Left = 2
             Top = 2
-            Width = 908
+            Width = 904
             Height = 83
             Align = alTop
             BevelInner = bvRaised
@@ -148,6 +153,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
+            ExplicitWidth = 900
             object grpRelatorio: TGroupBox
               AlignWithMargins = True
               Left = 186
@@ -263,7 +269,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 5
-              ExplicitWidth = 200
+              ExplicitWidth = 192
               object lbl1: TLabel
                 Left = 10
                 Top = 22
@@ -511,7 +517,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 908
+            ExplicitWidth = 900
             object grpGrupo: TGroupBox
               AlignWithMargins = True
               Left = 242
@@ -629,7 +635,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 3
-              ExplicitWidth = 244
+              ExplicitWidth = 236
               DesignSize = (
                 240
                 67)
@@ -714,7 +720,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBlack
                 TabOrder = 1
-                ExplicitWidth = 161
+                ExplicitWidth = 153
                 Width = 157
               end
             end
@@ -936,7 +942,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 908
+            ExplicitWidth = 900
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 8
@@ -1097,7 +1103,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 807
+              ExplicitLeft = 799
               object cbbEstado: TcxLookupComboBox
                 Left = 10
                 Top = 32
@@ -1135,7 +1141,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 4
-            ExplicitWidth = 908
+            ExplicitWidth = 900
             object grpNatOperacao: TGroupBox
               AlignWithMargins = True
               Left = 8
@@ -1382,7 +1388,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 5
-              ExplicitLeft = 798
+              ExplicitLeft = 790
               object cbbCusto: TJvComboBox
                 Left = 10
                 Top = 33
@@ -1466,7 +1472,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 3
-            ExplicitWidth = 908
+            ExplicitWidth = 900
             object GroupBox1: TGroupBox
               AlignWithMargins = True
               Left = 459
@@ -1687,10 +1693,10 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 5
-            ExplicitWidth = 908
+            ExplicitWidth = 900
             object grpBairro: TGroupBox
               AlignWithMargins = True
-              Left = 589
+              Left = 585
               Top = 7
               Width = 312
               Height = 69
@@ -1707,6 +1713,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 2
+              ExplicitLeft = 581
               DesignSize = (
                 312
                 69)
@@ -1939,8 +1946,8 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
           AlignWithMargins = True
           Left = 3
           Top = 3
-          Width = 906
-          Height = 492
+          Width = 902
+          Height = 491
           Align = alClient
           DoubleBuffered = False
           Font.Charset = DEFAULT_CHARSET
@@ -1952,7 +1959,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
           ParentDoubleBuffered = False
           ParentFont = False
           TabOrder = 0
-          ExplicitHeight = 482
           object lbl3: TLabel
             Left = 5
             Top = 4
@@ -1969,8 +1975,8 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
           object cxgrdCadastro: TcxGrid
             AlignWithMargins = True
             Left = 5
-            Top = 43
-            Width = 896
+            Top = 42
+            Width = 892
             Height = 444
             Align = alBottom
             Font.Charset = DEFAULT_CHARSET
@@ -1980,7 +1986,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Font.Style = []
             ParentFont = False
             TabOrder = 3
-            ExplicitTop = 33
             object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
@@ -2324,10 +2329,10 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
         ExplicitWidth = 908
         ExplicitHeight = 497
         inherited pnlConfRDPrint: TPanel
-          Width = 912
-          Height = 502
-          ExplicitWidth = 912
-          ExplicitHeight = 502
+          Width = 908
+          Height = 497
+          ExplicitWidth = 908
+          ExplicitHeight = 497
         end
       end
     end

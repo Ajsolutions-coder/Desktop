@@ -2,55 +2,57 @@ inherited FrmManNotaFiscalInutilizada: TFrmManNotaFiscalInutilizada
   Caption = 'Manuten'#231#227'o de Notas Fiscais Inutilizadas'
   ClientHeight = 486
   ClientWidth = 705
-  ExplicitWidth = 711
-  ExplicitHeight = 515
-  PixelsPerInch = 96
+  ExplicitWidth = 717
+  ExplicitHeight = 524
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 440
+    Top = 426
     Width = 705
-    ExplicitTop = 440
-    ExplicitWidth = 699
-    inherited btnFechar: TBitBtn
+    ExplicitTop = 425
+    ExplicitWidth = 701
+    inherited btnCancelar: TcxButton
       AlignWithMargins = True
-      Left = 578
+      Left = 385
       Top = 5
-      Height = 36
-      Align = alRight
-      ExplicitLeft = 525
-      ExplicitTop = 6
-      ExplicitHeight = 36
-    end
-    inherited btnCancelar: TBitBtn
-      AlignWithMargins = True
-      Left = 322
-      Top = 5
-      Height = 36
-      Align = alRight
+      Height = 50
       Enabled = False
+      LookAndFeel.SkinName = ''
       Visible = False
-      ExplicitLeft = 293
-      ExplicitTop = 6
-      ExplicitHeight = 36
+      ExplicitLeft = 381
+      ExplicitTop = 5
+      ExplicitHeight = 50
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       AlignWithMargins = True
-      Left = 450
+      Left = 492
       Top = 5
-      Height = 36
-      Align = alRight
+      Height = 50
       Enabled = False
+      LookAndFeel.SkinName = ''
       Visible = False
-      ExplicitLeft = 439
-      ExplicitTop = 8
-      ExplicitHeight = 36
+      ExplicitLeft = 488
+      ExplicitTop = 5
+      ExplicitHeight = 50
+    end
+    inherited btnFechar: TcxButton
+      AlignWithMargins = True
+      Left = 599
+      Top = 5
+      Height = 50
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 595
+      ExplicitTop = 5
+      ExplicitHeight = 50
+    end
+    inherited btn1: TBitBtn
+      TabOrder = 4
     end
     object btnEnviar: TBitBtn
       AlignWithMargins = True
-      Left = 194
+      Left = 257
       Top = 5
       Width = 122
-      Height = 36
+      Height = 50
       Hint = 'Enviar Inutiliza'#231#227'o Pendente'
       Align = alRight
       Caption = 'Enviar [F12]'
@@ -174,39 +176,35 @@ inherited FrmManNotaFiscalInutilizada: TFrmManNotaFiscalInutilizada
       ParentFont = False
       TabOrder = 3
       OnClick = btnEnviarClick
-      ExplicitLeft = 180
-      ExplicitTop = 4
-      ExplicitHeight = 30
+      ExplicitLeft = 253
     end
   end
   inherited pnlDados: TPanel
     Width = 705
-    Height = 440
-    ExplicitWidth = 699
-    ExplicitHeight = 440
+    Height = 426
+    ExplicitWidth = 701
+    ExplicitHeight = 425
     inherited pgcManutencao: TPageControl
       Width = 701
-      Height = 436
+      Height = 422
       ParentFont = False
-      ExplicitWidth = 695
-      ExplicitHeight = 436
+      ExplicitWidth = 697
+      ExplicitHeight = 421
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Notas Fiscais Inutilizadas'
         ParentFont = False
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 687
-        ExplicitHeight = 408
+        ExplicitWidth = 693
+        ExplicitHeight = 394
         inherited pnlDadosPrincipais: TPanel
           Width = 693
-          Height = 408
+          Height = 394
           Padding.Left = 3
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
           ParentFont = False
-          ExplicitWidth = 687
-          ExplicitHeight = 408
+          ExplicitWidth = 689
+          ExplicitHeight = 393
           object pnlNFeCabecalho: TPanel
             Tag = 50
             Left = 5
@@ -224,7 +222,7 @@ inherited FrmManNotaFiscalInutilizada: TFrmManNotaFiscalInutilizada
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 677
+            ExplicitWidth = 679
           end
           object pnlInutilizacao: TPanel
             Left = 5
@@ -241,7 +239,7 @@ inherited FrmManNotaFiscalInutilizada: TFrmManNotaFiscalInutilizada
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 677
+            ExplicitWidth = 679
             object lbl2: TLabel
               Left = 8
               Top = 5
@@ -461,7 +459,7 @@ inherited FrmManNotaFiscalInutilizada: TFrmManNotaFiscalInutilizada
             ParentFont = False
             ShowCaption = False
             TabOrder = 2
-            ExplicitWidth = 677
+            ExplicitWidth = 679
             DesignSize = (
               683
               55)
@@ -611,7 +609,6 @@ inherited FrmManNotaFiscalInutilizada: TFrmManNotaFiscalInutilizada
                 ParentFont = False
                 TabOrder = 0
                 OnClick = btnStatusClick
-                ExplicitLeft = 442
               end
             end
             object btnConfNFe: TBitBtn
@@ -690,7 +687,7 @@ inherited FrmManNotaFiscalInutilizada: TFrmManNotaFiscalInutilizada
             Left = 5
             Top = 186
             Width = 683
-            Height = 217
+            Height = 203
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -699,9 +696,11 @@ inherited FrmManNotaFiscalInutilizada: TFrmManNotaFiscalInutilizada
             Font.Style = []
             ParentFont = False
             TabOrder = 3
-            ExplicitWidth = 677
+            ExplicitWidth = 679
+            ExplicitHeight = 202
             object cxGridDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMNotaFiscalEmitida.dsLISTA_NOTA_FISCAL_NFE_INUT
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <

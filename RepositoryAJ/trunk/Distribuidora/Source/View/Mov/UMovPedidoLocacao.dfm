@@ -26,30 +26,35 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
         LookAndFeel.SkinName = ''
       end
       inherited btnExcluir: TcxButton
-        Left = 812
+        Left = 914
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 812
+        ExplicitLeft = 1015
       end
       inherited btnCancelar: TcxButton
-        Left = 510
+        Left = 611
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 510
+        ExplicitLeft = 712
       end
       inherited btnImprimir: TcxButton
-        Left = 409
         LookAndFeel.SkinName = ''
         TabOrder = 6
         OnClick = btnImprimirClick
-        ExplicitLeft = 409
+        ExplicitLeft = 611
       end
       inherited btnOpcoes: TcxButton
+        Left = 712
+        Width = 101
         TabOrder = 7
+        ExplicitLeft = 813
+        ExplicitWidth = 101
       end
       inherited btnSair: TcxButton
+        Left = 813
         LookAndFeel.SkinName = ''
         TabOrder = 8
+        ExplicitLeft = 914
       end
       inherited btn1: TBitBtn
         Left = 1162
@@ -58,16 +63,16 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
         ExplicitLeft = 1162
         ExplicitTop = 34
       end
-      object btnWhatsApp: TcxButton
+      object btnDuplicar: TcxButton
         Left = 308
         Top = 2
         Width = 101
         Height = 53
         Align = alLeft
-        Caption = 'Enviar [F7]'
+        Caption = 'Duplicar [Ctrl+D]'
         LookAndFeel.NativeStyle = True
         LookAndFeel.SkinName = ''
-        OptionsImage.ImageIndex = 77
+        OptionsImage.ImageIndex = 8
         OptionsImage.Images = DMBase.ilControles
         OptionsImage.Layout = blGlyphTop
         TabOrder = 9
@@ -77,12 +82,37 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
         Font.Name = 'Tahoma'
         Font.Style = [fsBold]
         ParentFont = False
-        OnClick = btnWhatsAppClick
+        OnClick = btnDuplicarClick
+      end
+      object btnFaturar: TcxButton
+        Left = 409
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Faturar [F9]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 59
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 10
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnFaturarClick
+        ExplicitLeft = 510
       end
     end
     inherited pnlFiltro: TPanel
       Width = 1224
       ExplicitWidth = 1220
+      DesignSize = (
+        1224
+        46)
       inherited lb1: TLabel
         Left = 19
         ExplicitLeft = 19
@@ -92,7 +122,7 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
         Width = 303
       end
       inherited chkTodaParte: TcxCheckBox
-        ExplicitLeft = 1030
+        Left = 1038
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
@@ -114,9 +144,9 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1224
-      Height = 377
+      Height = 374
       ExplicitWidth = 1220
-      ExplicitHeight = 376
+      ExplicitHeight = 373
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
@@ -143,36 +173,36 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
           DataBinding.FieldName = 'PEV_STATUS'
           PropertiesClassName = 'TcxImageComboBoxProperties'
           Properties.Alignment.Horz = taCenter
-          Properties.Images = DMBase.ilCirculosStatus
+          Properties.Images = DMBase.ilImagens
           Properties.Items = <
             item
               Description = 'ABERTO'
-              ImageIndex = 0
+              ImageIndex = 42
               Value = 'A'
             end
             item
               Description = 'FATURADO'
-              ImageIndex = 1
+              ImageIndex = 40
               Value = 'F'
             end
             item
               Description = 'CANCELADO'
-              ImageIndex = 2
+              ImageIndex = 31
               Value = 'C'
             end
             item
               Description = 'EM CARGA'
-              ImageIndex = 3
+              ImageIndex = 47
               Value = 'G'
             end
             item
               Description = 'OR'#199'AMENTO'
-              ImageIndex = 4
+              ImageIndex = 46
               Value = 'O'
             end
             item
               Description = 'BLOQUEADO'
-              ImageIndex = 7
+              ImageIndex = 17
               Value = 'B'
             end>
           Properties.ShowDescriptions = False
@@ -253,13 +283,18 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
       end
     end
     inherited pnlButoon: TPanel
-      Top = 428
+      Top = 425
       Width = 1224
-      ExplicitTop = 427
+      Height = 30
+      ExplicitTop = 424
       ExplicitWidth = 1220
+      ExplicitHeight = 30
       inherited acttb1: TActionToolBar
         Width = 1222
+        Height = 28
+        ActionManager = actnmngrLegenda
         ExplicitWidth = 1218
+        ExplicitHeight = 28
       end
     end
   end
@@ -373,7 +408,13 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository
+    Left = 320
+    Top = 304
     PixelsPerInch = 96
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Left = 400
+    Top = 288
   end
   inherited pmOpcoes: TPopupMenu
     inherited mntmImpressoporEmail1: TMenuItem
@@ -383,9 +424,14 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
       Caption = '-'
     end
     object DuplicarPedido1: TMenuItem
-      Caption = 'Duplicar Pedido'
+      Caption = 'Duplicar Loca'#231#227'o'
       ImageIndex = 7
       OnClick = DuplicarPedido1Click
+    end
+    object mntmEnviarLocaopeloWhatssApp1: TMenuItem
+      Caption = 'Enviar Loca'#231#227'o pelo WhatssApp'
+      ImageIndex = 78
+      OnClick = mntmEnviarLocaopeloWhatssApp1Click
     end
   end
   inherited dxComponentPrinter: TdxComponentPrinter
@@ -957,5 +1003,109 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
     OnTimer = tmrAtualizarTimer
     Left = 360
     Top = 96
+  end
+  object actnmngrLegenda: TActionManager
+    ActionBars = <
+      item
+      end
+      item
+        Items = <
+          item
+            Caption = '&Arquivo'
+          end
+          item
+            Caption = '&Exportar'
+          end
+          item
+            Caption = '&Legenda'
+          end>
+      end
+      item
+      end
+      item
+        Items = <
+          item
+            Caption = '&Arquivo'
+          end
+          item
+            Caption = '&Exportar'
+          end
+          item
+            Caption = '&Legenda'
+          end>
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+        Items = <
+          item
+            Action = actAberto
+            ImageIndex = 42
+          end
+          item
+            Action = actFaturado
+            Caption = '&Faturado'
+            ImageIndex = 40
+          end
+          item
+            Action = actCancelado
+            Caption = '&Cancelado'
+            ImageIndex = 31
+          end
+          item
+            Action = actBloqueado
+            Caption = '&Bloqueado'
+            ImageIndex = 17
+          end>
+        ActionBar = acttb1
+      end>
+    Images = DMBase.ilImagens
+    Left = 784
+    Top = 312
+    StyleName = 'Platform Default'
+    object actAberto: TAction
+      Caption = 'Or'#231'amento'
+      ImageIndex = 42
+      OnExecute = actAbertoExecute
+    end
+    object actFaturado: TAction
+      Caption = 'Faturado'
+      ImageIndex = 40
+      OnExecute = actFaturadoExecute
+    end
+    object actCancelado: TAction
+      Caption = 'Cancelado'
+      ImageIndex = 31
+      OnExecute = actCanceladoExecute
+    end
+    object actEmCarga: TAction
+      Caption = 'Em Carga'
+      ImageIndex = 47
+      OnExecute = actEmCargaExecute
+    end
+    object actOrcamento: TAction
+      Caption = 'Or'#231'amento'
+      ImageIndex = 46
+      OnExecute = actOrcamentoExecute
+    end
+    object actBloqueado: TAction
+      Caption = 'Bloqueado'
+      ImageIndex = 17
+      OnExecute = actBloqueadoExecute
+    end
   end
 end

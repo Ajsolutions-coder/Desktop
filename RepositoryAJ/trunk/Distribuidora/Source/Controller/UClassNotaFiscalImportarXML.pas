@@ -926,5 +926,6 @@ begin
   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_CONFIG.Open;
 end;
 
+
 end.
 

@@ -13,12 +13,10 @@ object FrmManUsuEscolherForm: TFrmManUsuEscolherForm
   Font.Name = 'Tahoma'
   Font.Style = []
   KeyPreview = True
-  OldCreateOrder = False
   Position = poScreenCenter
   OnClose = FormClose
   OnKeyDown = FormKeyDown
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object pnl1: TPanel
     Left = 0
@@ -36,6 +34,7 @@ object FrmManUsuEscolherForm: TFrmManUsuEscolherForm
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 0
+    ExplicitWidth = 548
     object btnDesmarcar: TBitBtn
       Left = 45
       Top = 10
@@ -111,9 +110,11 @@ object FrmManUsuEscolherForm: TFrmManUsuEscolherForm
     Font.Style = []
     ParentFont = False
     TabOrder = 1
-    ExplicitHeight = 338
+    ExplicitWidth = 548
+    ExplicitHeight = 343
     object GridEscolherAcoesDBTableView: TcxGridDBTableView
       Navigator.Buttons.CustomButtons = <>
+      ScrollbarAnnotations.CustomAnnotations = <>
       DataController.DataSource = DMUsuario.dsTB_FORMULARIO_HABILITADO
       DataController.Filter.Options = [fcoCaseInsensitive]
       DataController.Options = [dcoCaseInsensitive, dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding]
@@ -173,81 +174,55 @@ object FrmManUsuEscolherForm: TFrmManUsuEscolherForm
     ParentFont = False
     ShowCaption = False
     TabOrder = 2
-    ExplicitTop = 360
-    object btnCancelar: TBitBtn
-      Left = 435
+    ExplicitTop = 384
+    ExplicitWidth = 548
+    object btnCancelar: TcxButton
+      Left = 349
       Top = 1
-      Width = 116
+      Width = 101
       Height = 58
       Align = alRight
-      Cancel = True
       Caption = 'Cancelar [ESC]'
+      LookAndFeel.NativeStyle = True
+      LookAndFeel.SkinName = ''
+      OptionsImage.ImageIndex = 58
+      OptionsImage.Images = DMBase.ilControles
+      OptionsImage.Layout = blGlyphTop
+      TabOrder = 0
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -11
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
-      Glyph.Data = {
-        DE010000424DDE01000000000000760000002800000024000000120000000100
-        0400000000006801000000000000000000001000000000000000000000000000
-        80000080000000808000800000008000800080800000C0C0C000808080000000
-        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
-        333333333333333333333333000033338833333333333333333F333333333333
-        0000333911833333983333333388F333333F3333000033391118333911833333
-        38F38F333F88F33300003339111183911118333338F338F3F8338F3300003333
-        911118111118333338F3338F833338F3000033333911111111833333338F3338
-        3333F8330000333333911111183333333338F333333F83330000333333311111
-        8333333333338F3333383333000033333339111183333333333338F333833333
-        00003333339111118333333333333833338F3333000033333911181118333333
-        33338333338F333300003333911183911183333333383338F338F33300003333
-        9118333911183333338F33838F338F33000033333913333391113333338FF833
-        38F338F300003333333333333919333333388333338FFF830000333333333333
-        3333333333333333333888330000333333333333333333333333333333333333
-        0000}
-      NumGlyphs = 2
       ParentFont = False
-      TabOrder = 0
       OnClick = btnCancelarClick
-      ExplicitLeft = 296
-      ExplicitTop = 7
-      ExplicitHeight = 25
+      ExplicitLeft = 540
+      ExplicitTop = 2
+      ExplicitHeight = 56
     end
-    object btnConfirmar: TBitBtn
-      Left = 319
+    object btnConfirmar: TcxButton
+      Left = 450
       Top = 1
-      Width = 116
+      Width = 101
       Height = 58
       Align = alRight
-      Caption = 'Escolher [F12]'
+      Caption = 'Confirmar [F12]'
+      LookAndFeel.NativeStyle = True
+      LookAndFeel.SkinName = ''
+      OptionsImage.ImageIndex = 63
+      OptionsImage.Images = DMBase.ilControles
+      OptionsImage.Layout = blGlyphTop
+      TabOrder = 1
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -11
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
-      Glyph.Data = {
-        DE010000424DDE01000000000000760000002800000024000000120000000100
-        0400000000006801000000000000000000001000000000000000000000000000
-        80000080000000808000800000008000800080800000C0C0C000808080000000
-        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
-        3333333333333333333333330000333333333333333333333333F33333333333
-        00003333344333333333333333388F3333333333000033334224333333333333
-        338338F3333333330000333422224333333333333833338F3333333300003342
-        222224333333333383333338F3333333000034222A22224333333338F338F333
-        8F33333300003222A3A2224333333338F3838F338F33333300003A2A333A2224
-        33333338F83338F338F33333000033A33333A222433333338333338F338F3333
-        0000333333333A222433333333333338F338F33300003333333333A222433333
-        333333338F338F33000033333333333A222433333333333338F338F300003333
-        33333333A222433333333333338F338F00003333333333333A22433333333333
-        3338F38F000033333333333333A223333333333333338F830000333333333333
-        333A333333333333333338330000333333333333333333333333333333333333
-        0000}
-      NumGlyphs = 2
       ParentFont = False
-      TabOrder = 1
       OnClick = btnConfirmarClick
-      ExplicitLeft = 422
-      ExplicitTop = 7
-      ExplicitHeight = 25
+      ExplicitLeft = 641
+      ExplicitTop = 2
+      ExplicitHeight = 56
     end
   end
   object cxstylrpstryCores: TcxStyleRepository

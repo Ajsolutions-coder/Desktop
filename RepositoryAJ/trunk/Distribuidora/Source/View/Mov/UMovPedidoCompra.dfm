@@ -30,7 +30,7 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 711
+        ExplicitLeft = 1042
       end
       inherited btnCancelar: TcxButton
         Left = 308
@@ -41,7 +41,7 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
         Left = 840
         LookAndFeel.SkinName = ''
         TabOrder = 10
-        ExplicitLeft = 509
+        ExplicitLeft = 840
       end
       inherited btnOpcoes: TcxButton
         Left = 409
@@ -52,7 +52,7 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
         Left = 941
         LookAndFeel.SkinName = ''
         TabOrder = 8
-        ExplicitLeft = 610
+        ExplicitLeft = 941
       end
       inherited btn1: TBitBtn
         TabOrder = 7
@@ -186,9 +186,6 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
         Spacing = 2
         TabOrder = 5
         OnClick = btnEnviarClick
-        ExplicitLeft = 654
-        ExplicitTop = 5
-        ExplicitHeight = 50
       end
       object btnReceber: TBitBtn
         Left = 636
@@ -319,9 +316,6 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
         Spacing = 2
         TabOrder = 6
         OnClick = btnReceberClick
-        ExplicitLeft = 551
-        ExplicitTop = 5
-        ExplicitHeight = 50
       end
       object btnGerarPedidoNovaQtd: TBitBtn
         Left = 509
@@ -394,9 +388,6 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
         Spacing = 2
         TabOrder = 11
         OnClick = btnGerarPedidoNovaQtdClick
-        ExplicitLeft = 423
-        ExplicitTop = 5
-        ExplicitHeight = 50
       end
     end
     inherited pnlFiltro: TPanel
@@ -404,6 +395,7 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
       ExplicitWidth = 1175
       inherited lb1: TLabel
         Left = 17
+        ExplicitLeft = 17
       end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 250
@@ -412,7 +404,6 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
       inherited chkTodaParte: TcxCheckBox
         Left = 1076
         ExplicitLeft = 1072
-        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 399
@@ -667,6 +658,7 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository
+    Top = 488
     PixelsPerInch = 96
   end
   inherited pmOpcoes: TPopupMenu

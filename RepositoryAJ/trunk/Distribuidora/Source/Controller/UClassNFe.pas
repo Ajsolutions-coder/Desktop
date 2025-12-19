@@ -526,9 +526,9 @@ begin
     end
     else
     begin
-      DMNFe.ACBrNFeDANFCEFR.FastFile := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\DANFeNFCe5_00.fr3';
-      DMNFe.ACBrNFeDANFCEFR.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\EVENTOSNFCE.fr3';
-      DMNFe.ACBrNFeDANFCEFR.FastFileInutilizacao := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\INUTILIZACAONFCE.fr3';
+      DMNFe.ACBrNFeDANFCEFR.FastFile := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\DANFeNFCe5_00.fr3';
+      DMNFe.ACBrNFeDANFCEFR.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\EVENTOSNFCE.fr3';
+      DMNFe.ACBrNFeDANFCEFR.FastFileInutilizacao := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\INUTILIZACAONFCE.fr3';
     end;
 
     DMNFe.ACBrNFeDANFCEFR.MargemEsquerda := 0;
@@ -583,12 +583,12 @@ begin
       DMNFe.ACBrNFeNota.Configuracoes.Geral.SSLCryptLib := cryWinCrypt;
 
     if (TGlobal.GetInstance.EmpnCertificadoSSLHTTPLib > -1) then
-      DMNFe.ACBrNFeNota.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(TGlobal.GetInstance.EmpnCertificadoSSLHTTPLib)
+      DMNFe.ACBrNFeNota.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(TGlobal.GetInstance.EmpnCertificadoSSLHttpLib)
     else
       DMNFe.ACBrNFeNota.Configuracoes.Geral.SSLHttpLib := httpWinHttp;
 
-    if (TGlobal.GetInstance.EmpnCertificadoSSLXMLSignLib > -1) then
-      DMNFe.ACBrNFeNota.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(TGlobal.GetInstance.EmpnCertificadoSSLXMLSignLib)
+    if (TGlobal.GetInstance.EmpnCertificadoSSLXmlSignLib > -1) then
+      DMNFe.ACBrNFeNota.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(TGlobal.GetInstance.EmpnCertificadoSSLXmlSignLib)
     else
       DMNFe.ACBrNFeNota.Configuracoes.Geral.SSLXmlSignLib := xsMsXml;
 
@@ -623,33 +623,10 @@ begin
     DMNFe.ACBrNFeNota.Configuracoes.WebServices.ProxyPass      := TGlobal.GetInstance.EmpnWsProxySenha;
     DMNFe.ACBrNFeNota.Configuracoes.WebServices.Salvar         := True;
 
-//    if (TGlobal.GetInstance.EmpnWsSSLType > -1) then
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType      :=  TSSLType(TGlobal.GetInstance.EmpnWsSSLType)
-//    else
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType        := LT_TLSv1_2;
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_all')) then
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_all
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_SSHv2')) then
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSHv2
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_SSLv2')) then
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSLv2
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_SSLv3')) then
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_SSLv3
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1')) then
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1_1')) then
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1_1
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1_2')) then
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1_2
-    else
-    if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_TLSv1_3')) then
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType := LT_TLSv1_3;
+    //if (TGlobal.GetInstance.EmpnWsSSLType > -1) then
+    //  DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType      :=  TSSLType(TGlobal.GetInstance.EmpnWsSSLType)
+    //else
+      DMNFe.ACBrNFeNota.Configuracoes.WebServices.SSLType        := LT_TLSv1_2;
 
     with DMNFe.ACBrNFeNota.Configuracoes.Arquivos do
     begin
@@ -661,38 +638,21 @@ begin
       SalvarEvento       := True;
       SepararPorCNPJ     := False;
       SepararPorModelo   := True;
+      PathSalvar         := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\LOG';
+      PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema + '\NFE';
 //      PathSalvar         := TGlobal.GetInstance.EmpnCaminhoLOG;
 //      PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema;
       PathNFe            := TGlobal.GetInstance.EmpnCaminhoNFe;
       PathInu            := TGlobal.GetInstance.EmpnCaminhoInu;
       PathEvento         := TGlobal.GetInstance.EmpnCaminhoEVENTO;
       DownloadDFe.PathDownload  := TGlobal.GetInstance.EmpnCaminhoXMLRecebido;
-      PathSalvar         := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\LOG';
-      PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema + '\NFE';
-
-
     end;
 
-//    DMNFe.ACBrNFeNota.Configuracoes.WebServices.AjustaAguardaConsultaRet := (TGlobal.GetInstance.EmpnWsAjustarAguardar = 'S');
-//    if (TGlobal.GetInstance.EmpnWsAguardarCons > 0) then
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := TGlobal.GetInstance.EmpnWsAguardarCons
-//    else
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := 1000;
-
-//    if (TGlobal.GetInstance.EmpnWsIntervalo > 0) then
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.IntervaloTentativas := TGlobal.GetInstance.EmpnWsIntervalo
-//    else
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.IntervaloTentativas := 1000;
-
-//    if (TGlobal.GetInstance.EmpnWsTentativas > 0) then
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.Tentativas          := TGlobal.GetInstance.EmpnWsTentativas
-//    else
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.Tentativas          := 5;
-
-//    if (TGlobal.GetInstance.EmpnWsTimeOut > 0) then
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.TimeOut := TGlobal.GetInstance.EmpnWsTimeOut
-//    else
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.TimeOut := 5000;
+    DMNFe.ACBrNFeNota.Configuracoes.WebServices.AjustaAguardaConsultaRet := True; // (TGlobal.GetInstance.EmpnWsAjustarAguardar = 'S');
+    DMNFe.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := 1000;
+    DMNFe.ACBrNFeNota.Configuracoes.WebServices.IntervaloTentativas := 1000;
+    DMNFe.ACBrNFeNota.Configuracoes.WebServices.Tentativas          := 5;
+    DMNFe.ACBrNFeNota.Configuracoes.WebServices.TimeOut := 5000;
 
     // Danfe
     DMNFe.ACBrNFeNota.DANFE := DMNFe.ACBrNFeDANFEFast;
@@ -708,31 +668,26 @@ begin
     // Logo
     DMNFe.ACBrNFeDANFEFast.Logo    := TGlobal.GetInstance.EmpnGeralLogo;
     DMNFe.ACBrNFeDANFEFast.PathPDF := TGlobal.GetInstance.EmpnCaminhoPDF;
-    DMNFe.ACBrNFeDANFEFast.Sistema := 'AJ Solutions (32) 98712-1992';
+    DMNFe.ACBrNFeDANFEFast.Sistema        := 'Aj Solutions';
     DMNFe.ACBrNFeDANFEFast.Impressora := TGlobal.GetInstance.RetornarNomeImpressoraPadrao;
 
-//    if (TGlobal.GetInstance.EmpnGeralArquivoReport <> EmptyStr) then
-//    begin
-//      DMNFe.ACBrNFeDANFEFast.FastFile := TGlobal.GetInstance.EmpnGeralArquivoReport;
-//      DMNFe.ACBrNFeDANFEFast.FastFileEvento := ExtractFilePath(TGlobal.GetInstance.EmpnGeralArquivoReport) + '\EVENTOS.fr3';
-//      DMNFe.ACBrNFeDANFEFast.FastFileInutilizacao := ExtractFilePath(TGlobal.GetInstance.EmpnGeralArquivoReport) + '\INUTILIZACAO.fr3';
-//    end
-//    else
-//    begin
-      DMNFe.ACBrNFeDANFEFast.FastFile := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\DANFeRetratoNovo.fr3';
-      DMNFe.ACBrNFeDANFEFast.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\EVENTOS.fr3';
-      DMNFe.ACBrNFeDANFEFast.FastFileInutilizacao := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\INUTILIZACAO.fr3';
-//    end;
+    if (TGlobal.GetInstance.EmpnGeralArquivosResposta <> EmptyStr) then
+    begin
+      DMNFe.ACBrNFeDANFEFast.FastFile := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\NFe\DANFeRetratoNovo.fr3';
+      DMNFe.ACBrNFeDANFEFast.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\NFe\EVENTOS.fr3';
+      DMNFe.ACBrNFeDANFEFast.FastFileInutilizacao := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\Report\NFe\INUTILIZACAO.fr3';
+    end;
 
     DMNFe.ACBrNFeDANFEFast.MargemEsquerda := 0;
     DMNFe.ACBrNFeDANFEFast.MargemDireita := 0;
     DMNFe.ACBrNFeDANFEFast.MargemSuperior := 0;
     DMNFe.ACBrNFeDANFEFast.MargemInferior := 0;
 
-    //DMNFe.ACBrNFeDANFEFast.ExpandeLogoMarca := (TGlobal.GetInstance.EmpnGeralExpandirLogo = 'S');
+    DMNFe.ACBrNFeDANFEFast.ExpandeLogoMarca := True;
+
     if (not (DirectoryExists(TGlobal.GetInstance.EmpnCaminhoPDF))) then
       CreateDir(TGlobal.GetInstance.EmpnCaminhoPDF);
-//    end;
+
     Result := True;
   except
     on E: Exception do

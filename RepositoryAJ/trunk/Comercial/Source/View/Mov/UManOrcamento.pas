@@ -135,9 +135,6 @@ type
     cxdbmORC_OBSERVACAO: TcxDBMemo;
     pFooterItens: TPanel;
     Panel1: TPanel;
-    pnl2: TPanel;
-    btnInformarCPF: TBitBtn;
-    btnInformarCliente: TBitBtn;
     pnlDadosProduto: TPanel;
     pnl5: TPanel;
     pnl6: TPanel;
@@ -149,9 +146,6 @@ type
     jvshp4: TJvShape;
     lblFooterItensTitValorTotal: TLabel;
     lblFooterItensTitDesconto: TLabel;
-    jvshp5: TJvShape;
-    Label3: TLabel;
-    cxDBTextEdit1: TcxDBTextEdit;
     jvshp6: TJvShape;
     edtQtd: TcxTextEdit;
     jvshp7: TJvShape;
@@ -163,7 +157,29 @@ type
     cxDBLabel1: TcxDBLabel;
     cxDBLabel2: TcxDBLabel;
     cxDBLabel3: TcxDBLabel;
+    pnl2: TPanel;
+    jvshp5: TJvShape;
     edtRazaoSocial: TcxTextEdit;
+    btnCancelar1: TcxButton;
+    btnCancelar2: TcxButton;
+    btnCancelar3: TcxButton;
+    btnCancelar4: TcxButton;
+    cxButton1: TcxButton;
+    cxButton2: TcxButton;
+    btnOpcoes: TcxButton;
+    pmOpcoes: TPopupMenu;
+    mntmExcluirItem1: TMenuItem;
+    mntmExcluirporCodigo1: TMenuItem;
+    mntmSuprimento1: TMenuItem;
+    mntmSangria1: TMenuItem;
+    mntmDescontoItem1: TMenuItem;
+    mntmGravar1: TMenuItem;
+    mntmBuscarpesobalanca1: TMenuItem;
+    mntmIndentificarCliente1: TMenuItem;
+    mntmInformarCPF1: TMenuItem;
+    mntmPesquisarProduto1: TMenuItem;
+    cxButton3: TcxButton;
+    mntmAcrescimoItem1: TMenuItem;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure edtProdutoIDKeyDown(Sender: TObject; var Key: Word;
@@ -217,6 +233,18 @@ type
     procedure actExcluirBarrasExecute(Sender: TObject);
     procedure actFinanceiroExecute(Sender: TObject);
     procedure actCancelarExecute(Sender: TObject);
+    procedure mntmInformarCPF1Click(Sender: TObject);
+    procedure mntmExcluirItem1Click(Sender: TObject);
+    procedure mntmExcluirporCodigo1Click(Sender: TObject);
+    procedure mntmSuprimento1Click(Sender: TObject);
+    procedure mntmSangria1Click(Sender: TObject);
+    procedure mntmDescontoItem1Click(Sender: TObject);
+    procedure mntmAcrescimoItem1Click(Sender: TObject);
+    procedure mntmFinalizar1Click(Sender: TObject);
+    procedure mntmGravar1Click(Sender: TObject);
+    procedure mntmBuscarpesobalanca1Click(Sender: TObject);
+    procedure mntmIndentificarCliente1Click(Sender: TObject);
+    procedure mntmPesquisarProduto1Click(Sender: TObject);
   private
     { Private declarations }
     procedure AjustarControlesTela(pSituacao: string);
@@ -224,7 +252,7 @@ type
     procedure CarregarImagemProduto();
     procedure VenderProduto(pAcao, pCodigo: string; pApenasCodBarras: Boolean);
     procedure AlterarQuantidade();
-    procedure AbrirTelaPesquisaProduto;
+    procedure AbrirTelaPesquisaProduto(pText: string = '');
     procedure AbrirTelaFinalizarOrcamento();
     function LerPesoBalanca(): Boolean;
     procedure PrepararAjuda();
@@ -238,6 +266,9 @@ type
     procedure CarregarDadosTabelaPreco();
     procedure CarregarDadosCliente();
     procedure AbrirVendaComCliente();
+    procedure InformarCPF();
+
+    procedure BuscarProduto;
 
   public
     { Public declarations }
@@ -349,7 +380,7 @@ begin
   end;
 end;
 
-procedure TFrmManOrcamento.AbrirTelaPesquisaProduto;
+procedure TFrmManOrcamento.AbrirTelaPesquisaProduto(pText: string);
 var
   vSqlPadraoPesquisa: string;
 begin
@@ -359,6 +390,13 @@ begin
     UClassOrcamento.AbrirQueryPesquisaProduto;
     Application.CreateForm(TFrmOrcamentoPesquisaProduto, FrmOrcamentoPesquisaProduto);
     try
+
+      if not(Trim(edtProdutoID.Text) = EmptyStr) then
+      begin
+        FrmOrcamentoPesquisaProduto.vTexto := Trim(edtProdutoID.Text);
+        FrmOrcamentoPesquisaProduto.vTipoConsulta := 0;
+      end;
+
       if (FrmOrcamentoPesquisaProduto.ShowModal = mrOk) then
       begin
         // Vende o item pesquisado
@@ -932,6 +970,71 @@ begin
   end;
 end;
 
+procedure TFrmManOrcamento.BuscarProduto;
+var
+  vProVenda: TProduto;
+  vProdCodBarras: TProdutoCodBarras;
+  pDescProduto: String;
+begin
+  vProVenda := nil;
+  pDescProduto := EmptyStr;
+
+  try
+    // Procurando produto balança
+    if (Length(Trim(edtProdutoID.Text)) >= 13) and (Copy(Trim(edtProdutoID.Text), 01, 01) = DMOrcamento.fdqryTB_ECFECF_BAL_CODIGO.AsString) then
+    begin
+      Self.VenderProduto('ID', Trim(edtProdutoID.Text), False);
+      Exit;
+    end;
+
+    // Procurando produto pelo codigo de barras
+    vProdCodBarras := UClassProduto.RetonarProdutoCodBarras(Trim(edtProdutoID.Text));
+    try
+      if (vProdCodBarras.PrdcProduto > 0) then
+        vProVenda := UClassProduto.RetornarDadosProduto(vProdCodBarras.PrdcProduto);
+    finally
+      FreeAndNil(vProdCodBarras);
+    end;
+
+    // Procurando produto pelo codigo do produto
+    if not(Assigned(vProVenda)) or not(vProVenda.PrdID > 0) then
+      vProVenda := UClassProduto.RetornarDadosProduto(StrToIntDef(Trim(edtProdutoID.Text), 0));
+
+    if (vProVenda.PrdID > 0) then
+        Self.VenderProduto('ID', IntToStr(vProVenda.PrdID), False)
+    else
+    if TGlobal.GetInstance.StringTemLetras(Trim(edtProdutoID.Text)) then // Procurando produto pela descrição
+      AbrirTelaPesquisaProduto(Trim(edtProdutoID.Text))
+    else
+    begin
+      try
+        PlaySound('ProdutoNaoCadastrado.wav', 1, SND_ASYNC);
+      except
+        //Except Silencioso
+      end;
+
+      pDescProduto := UclassProduto.ConsultarGTIN(Trim(edtProdutoID.Text),
+                                                  False,
+                                                  False,
+                                                  True);
+
+      if not(pDescProduto = EmptyStr) then
+        MostrarMensagem('O produto ' +
+                        sLineBreak +
+                        pDescProduto +
+                        sLineBreak +
+                        ' não está cadastrado!')
+      else
+        MostrarMensagem('Produto não cadastrado!');
+
+      Exit;
+    end;
+  finally
+    if (Assigned(vProVenda)) then
+      FreeAndNil(vProVenda);
+  end;
+end;
+
 procedure TFrmManOrcamento.btnLimparFiltroClick(Sender: TObject);
 begin
   inherited;
@@ -963,13 +1066,19 @@ begin
     end;
 
     if (DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE_AVULSO.AsString = 'S') then
-      edtRazaoSocial.Text := DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE_NOME.AsString
+      edtRazaoSocial.Text := 'CLIENTE: ' + DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE_NOME.AsString
     else
     begin
-      edtRazaoSocial.Text := vCliente.CliRSocialNome;
+      edtRazaoSocial.Text := 'CLIENTE: ' + IntToStr(vCliente.CliId) + ' - ' +  vCliente.CliRSocialNome;
       if ((DMOrcamento.fdqryTB_ECFECF_BUSCAR_VEND_CADASTRO.AsString = 'S') and (vCliente.CliVendedor > 0)) then
           DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger := vCliente.CliVendedor;
     end;
+
+    if not(trim(DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE_CNPJ_CPF.AsString) = EmptyStr) then
+      edtRazaoSocial.Text := edtRazaoSocial.Text +
+                             ifthen(Length(DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE_CNPJ_CPF.AsString) = 11,
+                             ' - CPF: ' + DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE_CNPJ_CPF.AsString,
+                             ' - CNPJ: ' + DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE_CNPJ_CPF.AsString);
 
     vClientePreco := vCliente.CliPrecoVendaCusto;
 
@@ -1025,12 +1134,12 @@ procedure TFrmManOrcamento.CarregarImagemProduto;
 var
   vCaminhoLogo: string;
 begin
-  vCaminhoLogo := ExtractFilePath(Application.ExeName) + 'Imagens\parmasoft.png';
+  vCaminhoLogo := ExtractFilePath(Application.ExeName) + 'Imagens\SemFoto.png';
   if FilesExists(vCaminhoLogo) then
     imgProduto.Picture.LoadFromFile(vCaminhoLogo)
   else
   begin
-    vCaminhoLogo := ExtractFilePath(Application.ExeName) + 'Imagens\parmasoft.jpg';
+    vCaminhoLogo := ExtractFilePath(Application.ExeName) + 'Imagens\SemFoto.jpg';
     if FilesExists(vCaminhoLogo) then
     begin
       imgProduto.Picture.LoadFromFile(vCaminhoLogo);
@@ -1126,31 +1235,32 @@ begin
       if (StrToCurr(edtQtd.Text) > 0) and (edtProdutoID.Text <> EmptyStr) then
       begin
         try
-          UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 2); //0 - CONTÉM NA PALAVRA //1 - COMEÇA NA PALAVRA //2 - PESQUISA SÓ NUMERO
-
-          if (DMOrcamento.fdqryPESQUISA_PRODUTO.RecordCount > 1) then
-          begin
-            Application.CreateForm(TFrmOrcamentoPesquisaProduto, FrmOrcamentoPesquisaProduto);
-            try
-              FrmOrcamentoPesquisaProduto.vTipoConsulta := 2;
-              if (FrmOrcamentoPesquisaProduto.ShowModal = mrOk) then
-              begin
-                // Vende o item pesquisado
-                VenderProduto('ID', DMOrcamento.fdqryPESQUISA_PRODUTOPRD_ID.AsString, False)
-              end;
-            finally
-              //Fechar query pesquisa produto
-              UClassOrcamento.FecharQueryPesquisaProduto;
-              FreeAndNil(FrmOrcamentoPesquisaProduto);
-            end;
-          end
-          else
-          begin
-            if not(DMOrcamento.fdqryPESQUISA_PRODUTO.RecordCount > 1) then
-              VenderProduto('EAN', Trim(edtProdutoID.Text), False)
-            else
-              VenderProduto('ID', DMOrcamento.fdqryPESQUISA_PRODUTOPRD_ID.AsString, False);
-          end;
+//          UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 2); //0 - CONTÉM NA PALAVRA //1 - COMEÇA NA PALAVRA //2 - PESQUISA SÓ NUMERO
+//
+//          if (DMOrcamento.fdqryPESQUISA_PRODUTO.RecordCount > 1) then
+//          begin
+//            Application.CreateForm(TFrmOrcamentoPesquisaProduto, FrmOrcamentoPesquisaProduto);
+//            try
+//              FrmOrcamentoPesquisaProduto.vTipoConsulta := 2;
+//              if (FrmOrcamentoPesquisaProduto.ShowModal = mrOk) then
+//              begin
+//                // Vende o item pesquisado
+//                VenderProduto('ID', DMOrcamento.fdqryPESQUISA_PRODUTOPRD_ID.AsString, False)
+//              end;
+//            finally
+//              //Fechar query pesquisa produto
+//              UClassOrcamento.FecharQueryPesquisaProduto;
+//              FreeAndNil(FrmOrcamentoPesquisaProduto);
+//            end;
+//          end
+//          else
+//          begin
+//            if not(DMOrcamento.fdqryPESQUISA_PRODUTO.RecordCount > 1) then
+//              VenderProduto('EAN', Trim(edtProdutoID.Text), False)
+//            else
+//              VenderProduto('ID', DMOrcamento.fdqryPESQUISA_PRODUTOPRD_ID.AsString, False);
+//          end;
+          BuscarProduto;
 
         except
           on E : Exception do
@@ -1315,7 +1425,10 @@ begin
   end
   else
   if ((Shift = [ssCtrl]) and (Key = VK_F9)) then
-     cxdbmskdtORC_CLIENTE_CNPJ_CPF.SetFocus
+    InformarCPF
+  else
+  if ((Shift = [ssCtrl]) and (Key = Ord('A'))) then
+    btnOpcoes.Click
   else
   if ((Key = VK_F9) and (TGlobal.GetInstance.EmpTipoEmpresa = 'B')) then
   begin
@@ -1716,6 +1829,22 @@ begin
   end;
 end;
 
+procedure TFrmManOrcamento.InformarCPF;
+var
+  vValor: String;
+begin
+  vValor := UClassOrcamento.RetornarValorTecladoTouch('Informar CPF/CNPJ', false);
+  if (vValor = EmptyStr) then
+    exit
+  else
+  if (vValor = '-1') then
+    exit;
+
+  DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE_CNPJ_CPF.AsString := vValor;
+
+  CarregarDadosCliente;
+end;
+
 function TFrmManOrcamento.LerPesoBalanca(): Boolean;
 var
   vRetornoBal, vTimeOut: Integer;
@@ -1756,6 +1885,126 @@ begin
       Exit;
     end;
   end;
+end;
+
+procedure TFrmManOrcamento.mntmAcrescimoItem1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F11; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmBuscarpesobalanca1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F6; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmDescontoItem1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F7; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmExcluirItem1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F10; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmExcluirporCodigo1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F3; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmFinalizar1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F10; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmGravar1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F12; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmIndentificarCliente1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F8; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmInformarCPF1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F9; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, [ssCtrl]); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmPesquisarProduto1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F4; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmSangria1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := Ord('R');  // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, [ssCtrl]); // <--- Passe a variável aqui
+end;
+
+procedure TFrmManOrcamento.mntmSuprimento1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := Ord('S');  // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, [ssCtrl]); // <--- Passe a variável aqui
 end;
 
 procedure TFrmManOrcamento.MostrarDadosProduto(pObjProduto: Tproduto);
@@ -2204,6 +2453,7 @@ begin
     end;
   end;
 end;
+
 
 end.
 

@@ -25,7 +25,11 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue;
+  dxSkinXmas2008Blue, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
 
 type
   TFrmManManifestacaoDestinatarioConfirmacao = class(TFrmManPadrao)
@@ -77,6 +81,8 @@ type
     { Private declarations }
   public
     { Public declarations }
+    var
+      vTipoResposta: Integer;
   end;
 
 var
@@ -141,7 +147,9 @@ begin
         Self.Close;
       end
       else
+      begin
         raise Exception.Create('Erro ao Enviar Manifestação: ' + sLineBreak + mensagem);
+      end;
     finally
       FrmLoadingNFe.Close;
       FreeAndNil(FrmLoadingNFe);
@@ -166,6 +174,7 @@ procedure TFrmManManifestacaoDestinatarioConfirmacao.FormShow(Sender: TObject);
 begin
   inherited;
   btnConfirmar.Caption := 'Enviar [F12]';
+
   dbedtNFD_JUSTIFICATIVA.Enabled := DMManifestacaoDestinatario.fdqryLISTA_NOTA_DESTINADANFD_CONFIRMACAO.AsString = '3';
 
   if (Length(DMManifestacaoDestinatario.fdqryLISTA_NOTA_DESTINADANFD_CNPJ_CPF.AsString) = 14) then

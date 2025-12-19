@@ -10,8 +10,7 @@ uses
   cxContainer, cxEdit,
   cxDBLookupComboBox,
   cxDBEdit, cxTextEdit, JvDBControls, JvDBCombobox,
-  Vcl.Mask, JvBaseEdits,
-
+  Vcl.Mask, JvBaseEdits, Winapi.Messages,
   Data.DB, cxGridLevel,
   cxGridCustomTableView, cxGridDBTableView,
   cxGrid, UDMNotaFiscalRecebida, UClassGlobal, UClassNaturezaOperacao,
@@ -36,7 +35,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons;
+  cxButtons, JvExExtCtrls, JvShape, cxCalc;
 
 type
   TFrmManNotaFiscalRecebida = class(TFrmManPadrao)
@@ -73,25 +72,6 @@ type
     Label28: TLabel;
     Label27: TLabel;
     pnlTotais: TPanel;
-    grpTotalizadores: TGroupBox;
-    Label11: TLabel;
-    Label36: TLabel;
-    Label42: TLabel;
-    Label43: TLabel;
-    Label44: TLabel;
-    Label45: TLabel;
-    Label46: TLabel;
-    Label2: TLabel;
-    Label60: TLabel;
-    dbedtFC_BC_ST: TcxDBCurrencyEdit;
-    dbedtFC_VALOR_ST: TcxDBCurrencyEdit;
-    dbedtFC_TOTAL_NOTA: TcxDBCurrencyEdit;
-    dbedtFC_VALOR_IPI: TcxDBCurrencyEdit;
-    dbedtFC_TOTAL_PRODUTOS: TcxDBCurrencyEdit;
-    dbedtFC_TOTAL_DESC: TcxDBCurrencyEdit;
-    dbedtFC_TOTAL_ACREC: TcxDBCurrencyEdit;
-    dbedtFC_BC_ICMS: TcxDBCurrencyEdit;
-    dbedtFC_VALOR_ICMS: TcxDBCurrencyEdit;
     tsItens: TTabSheet;
     pnlItens: TPanel;
     cxgrdItensNotaFiscal: TcxGrid;
@@ -123,12 +103,10 @@ type
     tsFinanceiro: TTabSheet;
     pnlFinanceiro: TPanel;
     lblVlrConferencia: TLabel;
-    edtValorConferencia: TJvCalcEdit;
     dbedtNF_NUMERO: TJvDBCalcEdit;
     cxGridDBTableView1NFIV_CHASSI: TcxGridDBColumn;
     cxGridDBTableView1NFIV_NUMERO_MOTOR: TcxGridDBColumn;
     Label48: TLabel;
-    btnImportarXml: TBitBtn;
     lbl1: TLabel;
     tsAuditoria: TTabSheet;
     pnlAuditoria: TPanel;
@@ -208,7 +186,6 @@ type
     btnLancarCustos: TBitBtn;
     cxgrdbclmncxgrdbtblvw2PRDC_LUCRO_NOVO: TcxGridDBColumn;
     dbedtNF_CUSTO_ADICIONAL: TJvDBCalcEdit;
-    btnLancarCustos2: TBitBtn;
     cxgrdbclmnGridDBTableView1NFI_ICMS_ST_BC: TcxGridDBColumn;
     cxgrdbclmnGridDBTableView1NFI_ICMS_ST_VALOR: TcxGridDBColumn;
     cxgrdbclmnGridDBTableView1NFI_ICMS_ST_ALIQ: TcxGridDBColumn;
@@ -219,7 +196,6 @@ type
     cxStyle1: TcxStyle;
     btnPedidoCompra: TBitBtn;
     cxgrdbtblvw2PRDC_PRECO_CUSTO_TOTAL: TcxGridDBColumn;
-    btnRefazerCustos: TBitBtn;
     edtCodDebito: TcxTextEdit;
     dbedtNF_CONTA_CREDITO: TJvDBComboEdit;
     edtDescDebito: TcxTextEdit;
@@ -236,7 +212,6 @@ type
     Label10: TLabel;
     edtDescCredito: TcxTextEdit;
     edtCodigoCredito: TcxTextEdit;
-    btnLancarItens: TBitBtn;
     cxgrdbtblvwPagamentosDBTableView1PARCELA: TcxGridDBColumn;
     tsXML: TTabSheet;
     wbXML: TWebBrowser;
@@ -408,17 +383,12 @@ type
     edtRecTelefone: TcxTextEdit;
     grpObservacao2: TGroupBox;
     cxDBMemo1: TcxDBMemo;
-    btnAtualizaDados: TBitBtn;
     gridItensDBTableView1NCM_STATUS: TcxGridDBColumn;
     gridItensDBTableView1NCM_CODIGO: TcxGridDBColumn;
     gridItensDBTableView1NFI_ICMS_CSOSN: TcxGridDBColumn;
     gridItensDBTableView1NFI_CEST: TcxGridDBColumn;
     grp1: TGroupBox;
-    btnMarcar: TBitBtn;
-    btnDesmarcar: TBitBtn;
     GroupBox1: TGroupBox;
-    btnMarcarGon: TBitBtn;
-    btnDesmarcarGon: TBitBtn;
     grp2: TGroupBox;
     dbedt2: TcxDBTextEdit;
     dbedt3: TcxDBTextEdit;
@@ -428,6 +398,45 @@ type
     pnl4: TPanel;
     dbedtNF_NFE_REFERENCIADA: TcxDBTextEdit;
     lbl9: TLabel;
+    jvshp1: TJvShape;
+    Label11: TLabel;
+    Label36: TLabel;
+    Label42: TLabel;
+    Label43: TLabel;
+    Label44: TLabel;
+    Label45: TLabel;
+    Label46: TLabel;
+    Label2: TLabel;
+    Label60: TLabel;
+    dbedtFC_BC_ST: TcxDBCurrencyEdit;
+    dbedtFC_VALOR_ST: TcxDBCurrencyEdit;
+    dbedtFC_TOTAL_NOTA: TcxDBCurrencyEdit;
+    dbedtFC_VALOR_IPI: TcxDBCurrencyEdit;
+    dbedtFC_TOTAL_PRODUTOS: TcxDBCurrencyEdit;
+    dbedtFC_TOTAL_DESC: TcxDBCurrencyEdit;
+    dbedtFC_TOTAL_ACREC: TcxDBCurrencyEdit;
+    dbedtFC_BC_ICMS: TcxDBCurrencyEdit;
+    dbedtFC_VALOR_ICMS: TcxDBCurrencyEdit;
+    JvShape1: TJvShape;
+    JvShape2: TJvShape;
+    JvShape3: TJvShape;
+    jvshp2: TJvShape;
+    jvshp3: TJvShape;
+    jvshp4: TJvShape;
+    jvshp5: TJvShape;
+    jvshp6: TJvShape;
+    JvShape4: TJvShape;
+    btnLancarItens: TcxButton;
+    btnAtualizaDados: TcxButton;
+    btnImportarXml: TcxButton;
+    jvshp7: TJvShape;
+    JvShape5: TJvShape;
+    jvshp8: TJvShape;
+    btnLancarCustos1: TBitBtn;
+    chkAlterar: TcxCheckBox;
+    chkGondolaMarcar: TcxCheckBox;
+    btnRefazerCustos: TBitBtn;
+    edtValorConferencia: TcxCalcEdit;
     procedure FormShow(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
@@ -472,8 +481,6 @@ type
     procedure btnLancarCustosClick(Sender: TObject);
     procedure btnAlterarCustoClick(Sender: TObject);
     procedure dbedtNF_CUSTO_ADICIONALExit(Sender: TObject);
-    procedure btnMarcarClick(Sender: TObject);
-    procedure btnDesmarcarClick(Sender: TObject);
     procedure btnVisualizarCustoClick(Sender: TObject);
     procedure btnAlterarPagClick(Sender: TObject);
     procedure cxgrdbclmnPRDC_SELECIONADOPropertiesChange(Sender: TObject);
@@ -499,10 +506,10 @@ type
       Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
       AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
     procedure btnAtualizaDadosClick(Sender: TObject);
-    procedure btnMarcarGonClick(Sender: TObject);
-    procedure btnDesmarcarGonClick(Sender: TObject);
     procedure cxgrdbclmncxgrdbtblvw2PRDC_PRECO_VENDACustomDrawCell(Sender: TcxCustomGridTableView; ACanvas: TcxCanvas; AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
     procedure dbcbbNF_MODELOChange(Sender: TObject);
+    procedure chkAlterarPropertiesEditValueChanged(Sender: TObject);
+    procedure chkGondolaMarcarPropertiesEditValueChanged(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencaoItem();
@@ -636,7 +643,7 @@ begin
   dbedtNF_NUMERO.Enabled := False;
   dbedtNF_DATA_SAIDA.Enabled := ((Acao = 'I') or (Acao = 'A'));
   dbtmrNF_HORA_SAIDA.Enabled := ((Acao = 'I') or (Acao = 'A'));
-  dbedtNF_NATUREZA_OPERACAO.Enabled := False;
+  //dbedtNF_NATUREZA_OPERACAO.Enabled := False;
 
   // Itens
   btnIncluirItem.Enabled := ((Acao = 'I') or (Acao = 'A'));
@@ -691,6 +698,7 @@ begin
       if (vNaturezaOperacao.NopDestinatarioRemetente = 'F') then
         pgcDestinatario.ActivePage := tsFornecedor;
     end;
+
     pnlCliente.Enabled := (Acao = 'A');
     pnlFornecedor.Enabled := (Acao = 'A');
     grpVolume.Enabled := (Acao = 'A');
@@ -704,13 +712,25 @@ begin
     btnImportarXml.Visible := False;
 
     if (Acao = 'I') then
-      dbedtNF_NATUREZA_OPERACAO.SetFocus
+    begin
+      try
+        dbedtNF_NATUREZA_OPERACAO.SetFocus;
+      except
+        dbedtNF_DATA_SAIDA.SetFocus;
+      end;
+    end
     else
     if (Acao = 'A') then
       dbedtNF_DATA_SAIDA.SetFocus
     else
     if (Acao = 'NFE') then
       AjustarControlesTela('NFE');
+
+    if ((dbedtNF_DT_EMISSAO.Date = 0) and ((Acao = 'A') or (Acao = 'I'))) then
+      dbedtNF_DT_EMISSAO.Date := dbedtNF_DATA_SAIDA.Date;
+
+    if (Acao = 'I') and (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger > 0) then
+      edtValorConferencia.SetFocus;
   end
   else
   if (pSituacao = 'NAT.OP') then
@@ -726,7 +746,7 @@ begin
 
     CarregarDadosContaDebito();
     CarregarDadosContaCredito();
-    dbedtNF_NATUREZA_OPERACAO.Enabled := False;
+    //dbedtNF_NATUREZA_OPERACAO.Enabled := False;
     dbcbbNF_MODELO.Enabled    := True;
     dbedtNF_SERIE.Enabled    := True;
     dbedtNF_NUMERO.Enabled    := True;
@@ -738,7 +758,12 @@ begin
     grpValores.Enabled       := True;
     grpObservacao.Enabled    := True;
     btnImportarXml.Visible := (Acao = 'I');
-    dbedtNFE_CHAVE_ACESSO.SetFocus;
+
+    try
+      dbedtNFE_CHAVE_ACESSO.SetFocus;
+    except
+
+    end;
   end
   else
   if (pSituacao = 'ITENS') then
@@ -995,34 +1020,6 @@ begin
     on E : Exception do
     begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL), mtWarning, [mbOK], 0);
-    end;
-  end;
-end;
-
-procedure TFrmManNotaFiscalRecebida.btnDesmarcarClick(Sender: TObject);
-begin
-  inherited;
-  try
-    UClassNotaFiscalRecebida.MarcarDesmarcarCustos('N');
-    DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Refresh;
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-    end;
-  end;
-end;
-
-procedure TFrmManNotaFiscalRecebida.btnDesmarcarGonClick(Sender: TObject);
-begin
-  inherited;
-  try
-    UClassNotaFiscalRecebida.MarcarDesmarcarGondola('N');
-    DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Refresh;
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
 end;
@@ -1295,34 +1292,6 @@ begin
     on E : Exception do
     begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL), mtWarning, [mbOK], 0);
-    end;
-  end;
-end;
-
-procedure TFrmManNotaFiscalRecebida.btnMarcarClick(Sender: TObject);
-begin
-  inherited;
-  try
-    UClassNotaFiscalRecebida.MarcarDesmarcarCustos('S');
-    DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Refresh;
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-    end;
-  end;
-end;
-
-procedure TFrmManNotaFiscalRecebida.btnMarcarGonClick(Sender: TObject);
-begin
-  inherited;
-  try
-    UClassNotaFiscalRecebida.MarcarDesmarcarGondola('S');
-    DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Refresh;
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
 end;
@@ -1673,6 +1642,7 @@ begin
       end;
 
       vMultiplicador := vFornecedor.ForMultiplicador;
+      DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_DEST_CNPJ_CPF.AsString := vFornecedor.ForCnpjCpf;
     end;
   finally
     FreeAndNil(vFornecedor);
@@ -1825,6 +1795,45 @@ begin
   finally
     FreeAndNil(vPessoa);
   end;
+end;
+
+procedure TFrmManNotaFiscalRecebida.chkAlterarPropertiesEditValueChanged(
+  Sender: TObject);
+begin
+  inherited;
+  try
+    if chkAlterar.Checked then
+      UClassNotaFiscalRecebida.MarcarDesmarcarCustos('S')
+    else
+      UClassNotaFiscalRecebida.MarcarDesmarcarCustos('N');
+
+    DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Refresh;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmManNotaFiscalRecebida.chkGondolaMarcarPropertiesEditValueChanged(
+  Sender: TObject);
+begin
+  inherited;
+  try
+    if chkGondolaMarcar.Checked then
+      UClassNotaFiscalRecebida.MarcarDesmarcarGondola('S')
+    else
+      UClassNotaFiscalRecebida.MarcarDesmarcarGondola('N');
+
+    DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Refresh;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+
 end;
 
 procedure TFrmManNotaFiscalRecebida.cxgrdbclmncxgrdbtblvw2PRDC_LUCRO_NOVOCustomDrawCell(
@@ -2020,7 +2029,6 @@ begin
           begin
             DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger := vFornecedorChave.ForId;
             dbcbbNF_FORNECEDORExit(Self);
-            dbedtNF_DATA_SAIDA.SetFocus;
           end;
         finally
           FreeAndNil(vFornecedorChave);
@@ -2220,6 +2228,8 @@ begin
   inherited;
   if (pgcManutencao.ActivePage = tsDadosPrincipais) then
   begin
+    if (Key = VK_F8) and (edtValorConferencia.Enabled) then
+      edtValorConferencia.SetFocus;
     if (Key = VK_F9) and (btnLancarItens.Enabled) then
       btnLancarItens.Click;
     if (Key = VK_F1) and (btnImportarXml.Visible) then
@@ -2311,6 +2321,39 @@ begin
     vMultiplicador := 0;
     UClassNotaFiscalRecebida.IniciarCadastro(Acao, ParametroAbertura);
     ParametroAbertura.pInteger01 := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
+
+    // Se XML veio como parametro chamaa tela de importar xml
+    if (Acao = 'I') and (ParametroAbertura.pXML <> EmptyStr) then
+    begin
+      if not(Assigned(FrmManNotaFiscalRecebidaImportarXML)) then
+        Application.CreateForm(TFrmManNotaFiscalRecebidaImportarXML, FrmManNotaFiscalRecebidaImportarXML);
+      try
+        if (FrmManNotaFiscalRecebidaImportarXML.ShowModal = MrOk) then
+        begin
+          DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL_ITEM.Refresh;
+          DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.Refresh;
+          UclassNotaFiscalRecebida.CalcularValorNotaFiscal(Acao);
+          btnImportarXml.Visible := False;
+          // Fechar e Abrir Query Lookups
+          UClassNotaFiscalRecebida.AbrirQueryLookups;
+          CarregarDadosNatOp;
+          CarregarDadosFornecedor;
+        end
+        else
+        begin
+          UClassNotaFiscalRecebida.FinalizarCadastro('CAN', Acao);
+          podeFechar := True;
+          PostMessage(Self.Handle, WM_CLOSE, 0, 0);
+          exit;
+        end;
+        // Fechar e Abrir Query Lookups
+        UClassNotaFiscalRecebida.AbrirQueryLookups;
+        CarregarDadosFornecedor;
+      finally
+        //FreeAndNil(FrmManNotaFiscalRecebidaImportarXML);
+      end;
+    end;
+
     AjustarControlesTela('SHOW');
   except
     on E : Exception do

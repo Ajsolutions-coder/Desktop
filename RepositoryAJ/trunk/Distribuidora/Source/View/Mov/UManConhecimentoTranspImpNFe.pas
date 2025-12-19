@@ -25,7 +25,12 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, dxSkinscxPCPainter;
+  dxSkinXmas2008Blue, dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
+  cxButtons;
 
 type
   TFrmManConhecimentoTranspImpNF = class(TFrmManPadrao)
@@ -446,7 +451,7 @@ begin
   edtDataFinal.Date := getDate;
   DMConhecimentoTransp.fdmtbCTE_CAMPOS_PADRAOCTE_RNTRC.Asstring := TGlobal.GetInstance.EmpnRNTRCMDFe;
   DMConhecimentoTransp.fdmtbCTE_CAMPOS_PADRAOCTE_IND_TOMADOR.AsString := EmptyStr;
-  vNatPadrao := UClassNaturezaOperacao.RetornarNatOpPadrao;
+  vNatPadrao := UClassNaturezaOperacao.RetornarNatOpPadrao('E');
   try
     if (vNatPadrao.NopId > 0) then
     begin

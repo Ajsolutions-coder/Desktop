@@ -38,6 +38,8 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
     ShowCaption = False
     TabOrder = 0
     StyleElements = [seFont, seBorder]
+    ExplicitWidth = 1817
+    ExplicitHeight = 722
     object pnlPgtoMostra: TPanel
       Left = 0
       Top = 0
@@ -52,15 +54,13 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
       ParentBackground = False
       TabOrder = 0
       StyleElements = [seFont, seBorder]
-      ExplicitLeft = 2
-      ExplicitTop = 2
       ExplicitWidth = 1817
-      ExplicitHeight = 719
+      ExplicitHeight = 722
       object pnlFormaPagto: TPanel
         AlignWithMargins = True
-        Left = 647
+        Left = 583
         Top = 7
-        Width = 794
+        Width = 910
         Height = 709
         Align = alClient
         BevelOuter = bvNone
@@ -75,13 +75,13 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         Padding.Bottom = 3
         ParentFont = False
         TabOrder = 0
-        ExplicitWidth = 790
-        ExplicitHeight = 705
+        ExplicitWidth = 906
+        ExplicitHeight = 708
         object lbl1: TLabel
           AlignWithMargins = True
           Left = 6
           Top = 6
-          Width = 782
+          Width = 898
           Height = 22
           Align = alTop
           Caption = 'Formas de pagamentos dispon'#237'veis'
@@ -92,15 +92,13 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
           Font.Style = [fsBold]
           ParentFont = False
           Transparent = True
-          ExplicitLeft = 5
-          ExplicitTop = 5
           ExplicitWidth = 331
         end
         object cxgrdFormasPgto: TcxGrid
           AlignWithMargins = True
           Left = 6
           Top = 34
-          Width = 782
+          Width = 898
           Height = 669
           Align = alClient
           BorderStyle = cxcbsNone
@@ -114,15 +112,12 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
           LookAndFeel.Kind = lfUltraFlat
           LookAndFeel.NativeStyle = False
           LookAndFeel.SkinName = 'TheAsphaltWorld'
-          ExplicitLeft = 3
-          ExplicitTop = 25
-          ExplicitWidth = 784
-          ExplicitHeight = 677
+          ExplicitWidth = 894
+          ExplicitHeight = 668
           object cxgrdblytvwFormasPgto: TcxGridDBLayoutView
             OnKeyDown = cxgrdblytvwFormasPgtoKeyDown
             Navigator.Buttons.CustomButtons = <>
             ScrollbarAnnotations.CustomAnnotations = <>
-            OnCellClick = cxgrdblytvwFormasPgtoCellClick
             OnCellDblClick = cxgrdblytvwFormasPgtoCellDblClick
             OnEditKeyDown = cxgrdblytvwFormasPgtoEditKeyDown
             DataController.DataSource = DMOrcamento.dsLISTA_FORMA_PGTO
@@ -143,7 +138,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             OptionsSelection.InvertSelect = False
             OptionsSelection.UnselectFocusedRecordOnExit = False
             OptionsView.NavigatorOffset = 10
-            OptionsView.ScrollBars = ssVertical
+            OptionsView.ScrollBars = ssHorizontal
             OptionsView.CenterRecords = False
             OptionsView.ItemPadding.AssignedValues = [lpavBottom, lpavLeft, lpavRight, lpavTop]
             OptionsView.ItemPadding.Bottom = 1
@@ -152,11 +147,12 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             OptionsView.ItemPadding.Top = 1
             OptionsView.MinValueWidth = 8
             OptionsView.RecordBorderWidth = 1
+            OptionsView.RecordCaption.TextAlignmentHorz = taCenter
             OptionsView.RecordCaption.Visible = False
             OptionsView.RecordIndent = 0
             OptionsView.SeparatorWidth = 1
-            OptionsView.SingleRecordStretch = srsClient
-            OptionsView.ViewMode = lvvmMultiRow
+            OptionsView.SingleRecordStretch = srsHorizontal
+            OptionsView.ViewMode = lvvmMultiColumn
             object cxgrdblytvwtmGrupoFPG_IMAGEM: TcxGridDBLayoutViewItem
               DataBinding.FieldName = 'FPG_IMAGEM'
               PropertiesClassName = 'TcxImageProperties'
@@ -210,7 +206,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             end
             object cxgrdlytmFormasPgtoLayoutItem2: TcxGridLayoutItem
               Parent = dxlytgrp1
-              SizeOptions.Height = 54
+              SizeOptions.Height = 43
               SizeOptions.Width = 148
               CaptionOptions.Visible = False
               Index = 1
@@ -219,8 +215,8 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               Parent = dxlytgrp1
               AlignHorz = ahLeft
               AlignVert = avTop
-              SizeOptions.Height = 98
-              SizeOptions.Width = 181
+              SizeOptions.Height = 87
+              SizeOptions.Width = 206
               CaptionOptions.Visible = False
               Index = 0
             end
@@ -237,7 +233,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         AlignWithMargins = True
         Left = 7
         Top = 7
-        Width = 634
+        Width = 570
         Height = 709
         Align = alLeft
         BevelOuter = bvNone
@@ -250,11 +246,11 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         ParentFont = False
         ShowCaption = False
         TabOrder = 1
-        ExplicitHeight = 705
+        ExplicitHeight = 708
         object pFooterItens: TPanel
           Left = 0
           Top = 0
-          Width = 634
+          Width = 570
           Height = 709
           Align = alClient
           BevelOuter = bvNone
@@ -262,15 +258,15 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
           ParentBackground = False
           TabOrder = 0
           StyleElements = [seFont, seBorder]
-          ExplicitHeight = 705
+          ExplicitHeight = 708
           DesignSize = (
-            634
+            570
             709)
           object JvShape4: TJvShape
             AlignWithMargins = True
             Left = 3
             Top = 608
-            Width = 628
+            Width = 564
             Height = 98
             Align = alBottom
             Brush.Color = 14286809
@@ -282,7 +278,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             AlignWithMargins = True
             Left = 3
             Top = 504
-            Width = 628
+            Width = 564
             Height = 98
             Align = alBottom
             Shape = stRoundRect
@@ -294,7 +290,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             AlignWithMargins = True
             Left = 3
             Top = 400
-            Width = 628
+            Width = 564
             Height = 98
             Align = alBottom
             Shape = stRoundRect
@@ -306,7 +302,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             AlignWithMargins = True
             Left = 3
             Top = 296
-            Width = 628
+            Width = 564
             Height = 98
             Align = alBottom
             Shape = stRoundRect
@@ -314,12 +310,12 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             ExplicitWidth = 624
           end
           object lbl4: TLabel
-            Left = 13
-            Top = 321
-            Width = 304
-            Height = 45
+            Left = 6
+            Top = 329
+            Width = 258
+            Height = 37
             Anchors = [akLeft, akBottom]
-            Caption = 'Valor de Pagamento'
+            Caption = 'Valor Pagamento'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -32
@@ -332,7 +328,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             Left = 13
             Top = 529
             Width = 223
-            Height = 45
+            Height = 37
             Anchors = [akLeft, akBottom]
             Caption = 'Valor Restante'
             Font.Charset = DEFAULT_CHARSET
@@ -347,7 +343,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             Left = 13
             Top = 633
             Width = 87
-            Height = 45
+            Height = 37
             Anchors = [akLeft, akBottom]
             Caption = 'Troco'
             Font.Charset = DEFAULT_CHARSET
@@ -362,7 +358,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             Left = 13
             Top = 425
             Width = 164
-            Height = 45
+            Height = 37
             Anchors = [akLeft, akBottom]
             Caption = 'Valor Pago'
             Font.Charset = DEFAULT_CHARSET
@@ -374,7 +370,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             Transparent = True
           end
           object edtValorFPG: TJvCalcEdit
-            Left = 334
+            Left = 270
             Top = 314
             Width = 292
             Height = 62
@@ -402,10 +398,10 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             DecimalPlacesAlwaysShown = True
             OnExit = edtValorFPGExit
             OnKeyDown = edtValorFPGKeyDown
-            ExplicitTop = 310
+            ExplicitTop = 313
           end
           object dbedtFC_TOTAL_PAGO: TcxDBCurrencyEdit
-            Left = 334
+            Left = 270
             Top = 522
             Anchors = [akRight, akBottom]
             AutoSize = False
@@ -430,12 +426,12 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             StyleDisabled.Color = clWhite
             StyleDisabled.TextColor = clNavy
             TabOrder = 1
-            ExplicitTop = 518
+            ExplicitTop = 521
             Height = 62
             Width = 292
           end
           object dbedtFC_VALOR_FALTA: TcxDBCurrencyEdit
-            Left = 334
+            Left = 270
             Top = 418
             Anchors = [akRight, akBottom]
             AutoSize = False
@@ -458,12 +454,12 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             StyleDisabled.Color = clWhite
             StyleDisabled.TextColor = clNavy
             TabOrder = 2
-            ExplicitTop = 414
+            ExplicitTop = 417
             Height = 62
             Width = 292
           end
           object dbedtFC_VALOR_TROCO: TcxDBCurrencyEdit
-            Left = 334
+            Left = 270
             Top = 626
             Anchors = [akRight, akBottom]
             AutoSize = False
@@ -487,7 +483,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             StyleDisabled.Color = 14286809
             StyleDisabled.TextColor = clBlack
             TabOrder = 3
-            ExplicitTop = 622
+            ExplicitTop = 625
             Height = 62
             Width = 292
           end
@@ -495,8 +491,8 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             AlignWithMargins = True
             Left = 3
             Top = 3
-            Width = 628
-            Height = 273
+            Width = 564
+            Height = 262
             Align = alTop
             Caption = '| Totalizadores |'
             Font.Charset = DEFAULT_CHARSET
@@ -507,13 +503,13 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             ParentFont = False
             TabOrder = 4
             DesignSize = (
-              628
-              273)
+              564
+              262)
             object jvshp4: TJvShape
               AlignWithMargins = True
               Left = 5
               Top = 190
-              Width = 618
+              Width = 554
               Height = 65
               Align = alTop
               Shape = stRoundRect
@@ -524,7 +520,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               AlignWithMargins = True
               Left = 5
               Top = 136
-              Width = 618
+              Width = 554
               Height = 48
               Align = alTop
               Shape = stRoundRect
@@ -536,7 +532,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               AlignWithMargins = True
               Left = 5
               Top = 28
-              Width = 618
+              Width = 554
               Height = 48
               Align = alTop
               Shape = stRoundRect
@@ -547,7 +543,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               AlignWithMargins = True
               Left = 5
               Top = 82
-              Width = 618
+              Width = 554
               Height = 48
               Align = alTop
               Shape = stRoundRect
@@ -556,12 +552,12 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             end
             object lblFooterItensTitVolume: TLabel
               AlignWithMargins = True
-              Left = 14
+              Left = 10
               Top = 34
               Width = 126
               Height = 35
               Alignment = taCenter
-              Anchors = [akTop, akRight, akBottom]
+              Anchors = [akLeft, akRight, akBottom]
               AutoSize = False
               Caption = 'Volumes'
               Font.Charset = ANSI_CHARSET
@@ -570,14 +566,13 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              ExplicitLeft = 10
             end
             object lblFooterItensTitAcrescimo: TLabel
-              Left = 14
+              Left = 10
               Top = 142
               Width = 150
               Height = 35
-              Anchors = [akTop, akRight, akBottom]
+              Anchors = [akLeft, akRight, akBottom]
               Caption = 'Acr'#233'scimo'
               Font.Charset = ANSI_CHARSET
               Font.Color = 9016219
@@ -585,15 +580,14 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              ExplicitLeft = 10
             end
             object lblFooterItensTitValorTotal: TLabel
-              Left = 14
+              Left = 10
               Top = 200
               Width = 202
               Height = 45
               Alignment = taCenter
-              Anchors = [akTop, akRight, akBottom]
+              Anchors = [akLeft, akRight, akBottom]
               Caption = 'Valor Total'
               Font.Charset = ANSI_CHARSET
               Font.Color = clBlack
@@ -601,14 +595,13 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              ExplicitLeft = 10
             end
             object lblFooterItensTitDesconto: TLabel
-              Left = 14
+              Left = 10
               Top = 88
               Width = 136
               Height = 35
-              Anchors = [akTop, akRight, akBottom]
+              Anchors = [akLeft, akRight, akBottom]
               Caption = 'Desconto'
               Font.Charset = ANSI_CHARSET
               Font.Color = 9016219
@@ -616,10 +609,9 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
               ParentFont = False
-              ExplicitLeft = 10
             end
             object dblbl1: TcxDBLabel
-              Left = 399
+              Left = 335
               Top = 34
               Anchors = [akTop, akRight, akBottom]
               DataBinding.DataField = 'ORC_NR_ITENS'
@@ -636,7 +628,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               Width = 213
             end
             object cxDBLabel1: TcxDBLabel
-              Left = 399
+              Left = 335
               Top = 88
               Anchors = [akTop, akRight, akBottom]
               DataBinding.DataField = 'FC_TOTAL_DESCONTO'
@@ -653,7 +645,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               Width = 213
             end
             object cxDBLabel2: TcxDBLabel
-              Left = 399
+              Left = 335
               Top = 142
               Anchors = [akTop, akRight, akBottom]
               DataBinding.DataField = 'FC_TOTAL_ACRESC'
@@ -670,7 +662,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               Width = 213
             end
             object cxDBLabel3: TcxDBLabel
-              Left = 367
+              Left = 303
               Top = 200
               Anchors = [akTop, akRight, akBottom]
               DataBinding.DataField = 'ORC_VALOR_TOTAL'
@@ -690,9 +682,9 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         end
       end
       object pnlPagmento: TPanel
-        Left = 1444
+        Left = 1496
         Top = 4
-        Width = 373
+        Width = 321
         Height = 715
         Align = alRight
         BevelOuter = bvNone
@@ -712,13 +704,13 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
         ShowCaption = False
         TabOrder = 2
         StyleElements = [seFont, seBorder]
-        ExplicitLeft = 1440
-        ExplicitHeight = 711
+        ExplicitLeft = 1492
+        ExplicitHeight = 714
         object pnlAnimacao: TPanel
           AlignWithMargins = True
           Left = 6
           Top = 6
-          Width = 361
+          Width = 309
           Height = 703
           Align = alClient
           BevelOuter = bvNone
@@ -726,20 +718,17 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
           ParentBackground = False
           TabOrder = 0
           StyleElements = [seFont, seBorder]
-          ExplicitLeft = 3
-          ExplicitTop = 264
-          ExplicitWidth = 350
-          ExplicitHeight = 325
+          ExplicitHeight = 702
           object jvgfnmtrAnimacao: TJvGIFAnimator
             AlignWithMargins = True
             Left = 3
             Top = 3
-            Width = 355
+            Width = 303
             Height = 697
             AsyncDrawing = True
             Animate = True
             Center = True
-            FrameIndex = 16
+            FrameIndex = 11
             Image.Data = {
               99BB1400474946383961C001C001F71F000000002400004800006C0000900000
               B40000D80000FC00000024002424004824006C2400902400B42400D82400FC24
@@ -43214,20 +43203,17 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
           AlignWithMargins = True
           Left = 6
           Top = 6
-          Width = 361
+          Width = 309
           Height = 703
           Align = alClient
           BevelOuter = bvNone
           TabOrder = 1
-          ExplicitLeft = 40
-          ExplicitTop = 97
-          ExplicitWidth = 241
-          ExplicitHeight = 283
+          ExplicitHeight = 702
           object lblRecebimentos: TLabel
             AlignWithMargins = True
             Left = 3
             Top = 3
-            Width = 355
+            Width = 303
             Height = 22
             Align = alTop
             Caption = 'Recebimentos'
@@ -43244,7 +43230,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             AlignWithMargins = True
             Left = 3
             Top = 31
-            Width = 355
+            Width = 303
             Height = 669
             Align = alClient
             BorderStyle = cxcbsNone
@@ -43258,10 +43244,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             LookAndFeel.Kind = lfUltraFlat
             LookAndFeel.NativeStyle = False
             LookAndFeel.SkinName = 'TheAsphaltWorld'
-            ExplicitLeft = -5
-            ExplicitTop = 67
-            ExplicitWidth = 235
-            ExplicitHeight = 277
+            ExplicitHeight = 668
             object cxgrdblytvwPgtoEfetuados: TcxGridDBLayoutView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -43356,7 +43339,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
               object cxgrdlytmPgtoEfetuadosLayoutItem11: TcxGridLayoutItem
                 Parent = dxlytgrp2
                 SizeOptions.Height = 73
-                SizeOptions.Width = 343
+                SizeOptions.Width = 284
                 CaptionOptions.Visible = False
                 Index = 0
               end

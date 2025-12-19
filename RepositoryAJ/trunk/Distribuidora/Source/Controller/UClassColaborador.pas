@@ -219,7 +219,10 @@ begin
 
     // 3 - Buscar o ultimo sequencial e empresa
     DMColaborador.fdqryTB_COLABORADORCOL_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+
     DMColaborador.fdqryTB_COLABORADORCOL_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_COLABORADOR');
+
+    pAbertura.pInteger01 := DMColaborador.fdqryTB_COLABORADORCOL_ID.AsInteger;
 
     // 4 - Preecher os campos chave
     DMColaborador.fdqryTB_COLABORADORCOL_DT_CADASTRO.AsDateTime := getDate;

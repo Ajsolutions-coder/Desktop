@@ -3,19 +3,19 @@ inherited FrmManNotaFiscalImportarXMLFornecedor: TFrmManNotaFiscalImportarXMLFor
   ClientHeight = 677
   ClientWidth = 1352
   OnClose = FormClose
-  ExplicitWidth = 1368
-  ExplicitHeight = 716
+  ExplicitWidth = 1364
+  ExplicitHeight = 715
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 617
     Width = 1352
-    ExplicitTop = 632
-    ExplicitWidth = 1356
+    ExplicitTop = 616
+    ExplicitWidth = 1348
     object lbl2: TLabel [0]
       Left = 2
       Top = 2
       Width = 455
-      Height = 42
+      Height = 56
       Align = alLeft
       Alignment = taCenter
       AutoSize = False
@@ -30,61 +30,62 @@ inherited FrmManNotaFiscalImportarXMLFornecedor: TFrmManNotaFiscalImportarXMLFor
       ParentFont = False
       Layout = tlCenter
       WordWrap = True
+      ExplicitHeight = 42
     end
     inherited btnCancelar: TcxButton
       AlignWithMargins = True
-      Left = 973
+      Left = 1032
       Top = 5
-      Height = 36
+      Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 973
+      ExplicitLeft = 1028
       ExplicitTop = 5
-      ExplicitHeight = 36
+      ExplicitHeight = 50
     end
     inherited btnConfirmar: TcxButton
       AlignWithMargins = True
-      Left = 1101
+      Left = 1139
       Top = 5
-      Height = 36
+      Height = 50
       Caption = 'Importar [F12]'
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1101
+      ExplicitLeft = 1135
       ExplicitTop = 5
-      ExplicitHeight = 36
+      ExplicitHeight = 50
     end
     inherited btnFechar: TcxButton
       AlignWithMargins = True
-      Left = 1229
+      Left = 1246
       Top = 5
-      Height = 36
+      Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1229
+      ExplicitLeft = 1242
       ExplicitTop = 5
-      ExplicitHeight = 36
+      ExplicitHeight = 50
     end
   end
   inherited pnlDados: TPanel
     Width = 1352
     Height = 617
-    ExplicitWidth = 1356
-    ExplicitHeight = 632
+    ExplicitWidth = 1348
+    ExplicitHeight = 616
     inherited pgcManutencao: TPageControl
-      Width = 1352
-      Height = 614
-      ExplicitWidth = 1352
-      ExplicitHeight = 628
+      Width = 1348
+      Height = 613
+      ExplicitWidth = 1344
+      ExplicitHeight = 612
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 1344
-        ExplicitHeight = 586
+        ExplicitWidth = 1340
+        ExplicitHeight = 585
         inherited pnlDadosPrincipais: TPanel
-          Width = 1344
-          Height = 600
-          ExplicitWidth = 1344
-          ExplicitHeight = 600
+          Width = 1340
+          Height = 585
+          ExplicitWidth = 1336
+          ExplicitHeight = 584
           object Panel2: TPanel
             Left = 2
             Top = 2
-            Width = 1340
+            Width = 1336
             Height = 46
             Align = alTop
             BevelInner = bvRaised
@@ -98,6 +99,7 @@ inherited FrmManNotaFiscalImportarXMLFornecedor: TFrmManNotaFiscalImportarXMLFor
             ParentFont = False
             ShowCaption = False
             TabOrder = 0
+            ExplicitWidth = 1332
             object lbl1: TLabel
               Left = 54
               Top = 5
@@ -289,8 +291,8 @@ inherited FrmManNotaFiscalImportarXMLFornecedor: TFrmManNotaFiscalImportarXMLFor
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 1340
-            ExplicitHeight = 550
+            ExplicitWidth = 1332
+            ExplicitHeight = 534
             object cxgrdbtblvwXML: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>

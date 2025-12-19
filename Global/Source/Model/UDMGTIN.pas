@@ -10,7 +10,6 @@ type
     ACBrGTIN: TACBrGTIN;
   private
     { Private declarations }
-
   public
     { Public declarations }
   end;
@@ -23,7 +22,5 @@ implementation
 {%CLASSGROUP 'Vcl.Controls.TControl'}
 
 {$R *.dfm}
-
-{ TDMGTIN }
 
 end.

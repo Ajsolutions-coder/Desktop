@@ -373,12 +373,6 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
       Color = 12713860
     end
   end
-  object tmrPesquisa: TTimer
-    Enabled = False
-    OnTimer = tmrPesquisaTimer
-    Left = 528
-    Top = 208
-  end
   object pmOpcoes: TPopupMenu
     Images = DMBase.ilOpcoes
     Left = 688

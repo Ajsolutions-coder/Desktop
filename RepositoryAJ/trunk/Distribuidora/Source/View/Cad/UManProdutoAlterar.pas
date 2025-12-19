@@ -502,7 +502,7 @@ var
   vGrupoTrib: Integer;
 begin
   // Buscar tributação do ncm
-  vObjNatOpPadrao := UClassNaturezaOperacao.RetornarNatOpPadrao();
+  vObjNatOpPadrao := UClassNaturezaOperacao.RetornarNatOpPadrao('E');
   try
     // Buscar tributação do ncm
     if (vObjNatOpPadrao.NopCfopGrupo > 0) then

@@ -37,6 +37,16 @@ type
     fdqryLISTA_PAISPAI_SIGLA: TStringField;
     fdqryLISTA_PAISPAI_NOME: TStringField;
     fdqryLISTA_PAISPAI_CODIGO: TStringField;
+    fdqryPESQUISA_ESTADO: TFDQuery;
+    fdqryPESQUISA_ESTADOEST_ID: TIntegerField;
+    fdqryPESQUISA_ESTADOEST_NOME: TStringField;
+    fdqryPESQUISA_ESTADOEST_PAIS: TIntegerField;
+    fdqryPESQUISA_ESTADOEST_SIGLA: TStringField;
+    fdqryPESQUISA_ESTADOEST_REGIAO: TStringField;
+    fdqryPESQUISA_ESTADOEST_ICMS_ALIQ: TBCDField;
+    fdqryPESQUISA_ESTADOEST_ICMS_ALIQ_CONS_FINAL: TBCDField;
+    fdqryPESQUISA_ESTADOEST_FCP_ALIQ: TBCDField;
+    dsPESQUISA_ESTADO: TDataSource;
   private
     { Private declarations }
   public

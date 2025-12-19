@@ -66,10 +66,13 @@ Type
   procedure AbrirQuery(pAbertura: TParametro);
   function RetornarDadosNatOp(pNatOp: Integer; pCFOP: string = ''): TNaturezaOperacao;
   function RetornarQueryPesquisa(pEmitirReceber: string): TFDQuery;
-  procedure FecharQueryPesquisa();
-  function RetornarNatOpPadrao(): TNaturezaOperacao;
+
+  function RetornarNatOpPadrao(pTipo: string): TNaturezaOperacao;
   procedure AlterarNatOpPadrao(pNatOp: Integer; pPadrao: string);
-//  procedure LancarMovimentoPlanoContasFinanceiro(pAcao, pTipo, pOrigem: string; pNatOp, pIdOrigem: Integer; pData: TDate; pValor: Currency; pTransacao: TFDTransaction);
+
+  procedure AbrirQueryPesquisa(pAcao, pEmitirReceber: string; pSaidaEntrada: String = '');
+  procedure FecharQueryPesquisa();
+
 
   var
     // Querys para Lançar a Auditoria
@@ -308,7 +311,7 @@ begin
     DMNaturezaOperacao.fdtrnsNaturezaOperacao.Commit;
 end;
 
-function RetornarNatOpPadrao(): TNaturezaOperacao;
+function RetornarNatOpPadrao(pTipo: string): TNaturezaOperacao;
 var
   Query: TFDQuery;
 begin
@@ -318,12 +321,15 @@ begin
     Query.Transaction := DMNaturezaOperacao.fdtrnsNaturezaOperacao;
     Query.Close;
     Query.SQL.Clear;
-    Query.SQL.Add('select                                                    ');
-    Query.SQL.Add('      coalesce(tb_natureza_operacao.nop_id, 0) as nop_id  ');
-    Query.SQL.Add('  from tb_natureza_operacao                               ');
-    Query.SQL.Add('  where (tb_natureza_operacao.nop_empresa = :nop_empresa) ');
-    Query.SQL.Add('  and (tb_natureza_operacao.nop_padrao = ''S'') ');
+    Query.SQL.Add('select first 1                                                ');
+    Query.SQL.Add('      coalesce(tb_natureza_operacao.nop_id, 0) as nop_id      ');
+    Query.SQL.Add('  from tb_natureza_operacao                                   ');
+    Query.SQL.Add('  where (tb_natureza_operacao.nop_empresa = :nop_empresa)     ');
+    Query.SQL.Add('  and (tb_natureza_operacao.nop_emitir_receber = :nop_tipo)   ');
+    Query.SQL.Add('  and (tb_natureza_operacao.nop_padrao = ''S'')               ');
+
     Query.ParamByName('nop_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('nop_tipo').AsString := pTipo;
     Query.Open;
     Result :=  UClassNaturezaOperacao.RetornarDadosNatOp(Query.FieldByName('nop_id').AsInteger);
     Query.Close;
@@ -425,5 +431,40 @@ end;
 //    FreeAndnil(ObjMovConta);
 //  end;
 //end;
+
+procedure AbrirQueryPesquisa(pAcao, pEmitirReceber: string; pSaidaEntrada: String = '');
+var
+  vFiltro: string;
+begin
+  DMNaturezaOperacao.fdqryPESQUISA_NAT_OP.Close;
+  DMNaturezaOperacao.fdqryPESQUISA_NAT_OP.Open;
+  DMNaturezaOperacao.fdqryPESQUISA_NAT_OP.Filtered := False;
+  vFiltro := EmptyStr;
+
+  if (pAcao = 'A') or (pAcao = 'I') then
+  begin
+    vFiltro := 'nop_status = ''A''';
+
+    if (pEmitirReceber <> EmptyStr) then
+      vFiltro := vFiltro + ' and nop_emitir_receber = ' + QuotedStr(pEmitirReceber);
+
+    if (pSaidaEntrada <> EmptyStr) then
+    begin
+      vFiltro := vFiltro + ' and nop_tipo = ' + QuotedStr(pSaidaEntrada);
+    end;
+
+
+    if (vFiltro <> EmptyStr) then
+      vFiltro := vFiltro + ' and ((nop_empresa is null) or (nop_empresa = 0 ) or (nop_empresa = ' + IntToStr(tGlobal.GetInstance.EmpId)  + '))'
+    else
+      vFiltro := ' ((nop_empresa is null) or (nop_empresa = 0 ) or (nop_empresa = ' + IntToStr(tGlobal.GetInstance.EmpId)  + '))' ;
+  end;
+  if (vFiltro <> EmptyStr) then
+  begin
+    DMNaturezaOperacao.fdqryPESQUISA_NAT_OP.Filter := vFiltro;
+    DMNaturezaOperacao.fdqryPESQUISA_NAT_OP.Filtered := True;
+  end;
+end;
+
 
 end.

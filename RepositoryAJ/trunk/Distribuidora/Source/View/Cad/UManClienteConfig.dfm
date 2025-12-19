@@ -2,49 +2,48 @@ inherited frmManClienteConfig: TfrmManClienteConfig
   Caption = 'Configura'#231#227'o de Cliente'
   ClientHeight = 261
   ClientWidth = 596
-  ExplicitWidth = 602
-  ExplicitHeight = 290
-  PixelsPerInch = 96
+  ExplicitWidth = 608
+  ExplicitHeight = 299
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 201
     Width = 596
-    ExplicitTop = 188
-    ExplicitWidth = 596
+    ExplicitTop = 200
+    ExplicitWidth = 592
     inherited btnCancelar: TcxButton
       Left = 291
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 291
+      ExplicitLeft = 287
     end
     inherited btnConfirmar: TcxButton
       Left = 392
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 392
+      ExplicitLeft = 388
     end
     inherited btnFechar: TcxButton
       Left = 493
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 493
+      ExplicitLeft = 489
     end
   end
   inherited pnlDados: TPanel
     Width = 596
     Height = 201
-    ExplicitWidth = 596
-    ExplicitHeight = 188
+    ExplicitWidth = 592
+    ExplicitHeight = 200
     inherited pgcManutencao: TPageControl
       Width = 592
       Height = 197
-      ExplicitWidth = 592
-      ExplicitHeight = 184
+      ExplicitWidth = 588
+      ExplicitHeight = 196
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 584
-        ExplicitHeight = 156
+        ExplicitHeight = 169
         inherited pnlDadosPrincipais: TPanel
           Width = 584
           Height = 169
-          ExplicitWidth = 584
-          ExplicitHeight = 156
+          ExplicitWidth = 580
+          ExplicitHeight = 168
           object pnlConfig1: TPanel
             Left = 2
             Top = 2
@@ -56,6 +55,7 @@ inherited frmManClienteConfig: TfrmManClienteConfig
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
+            ExplicitWidth = 576
             object grpImpressaoConfig: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -226,6 +226,7 @@ inherited frmManClienteConfig: TfrmManClienteConfig
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
+              ExplicitLeft = 364
               object chckCLIC_IMP_CUPOM: TcxDBCheckBox
                 Left = 10
                 Top = 15
@@ -245,7 +246,6 @@ inherited frmManClienteConfig: TfrmManClienteConfig
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 0
-                Width = 90
               end
               object chckCLIC_IMP_ORCAMENTO: TcxDBCheckBox
                 Left = 10
@@ -266,7 +266,6 @@ inherited frmManClienteConfig: TfrmManClienteConfig
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 1
-                Width = 79
               end
               object chckCLIC_IMP_PEDIDO_VENDA: TcxDBCheckBox
                 Left = 10
@@ -287,7 +286,6 @@ inherited frmManClienteConfig: TfrmManClienteConfig
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 2
-                Width = 90
               end
             end
             object GroupBox1: TGroupBox
@@ -305,6 +303,7 @@ inherited frmManClienteConfig: TfrmManClienteConfig
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 3
+              ExplicitLeft = 491
               DesignSize = (
                 78
                 69)
@@ -363,6 +362,7 @@ inherited frmManClienteConfig: TfrmManClienteConfig
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
+            ExplicitWidth = 576
             object grpImpressao: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -378,6 +378,7 @@ inherited frmManClienteConfig: TfrmManClienteConfig
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 562
               DesignSize = (
                 566
                 69)
@@ -405,6 +406,7 @@ inherited frmManClienteConfig: TfrmManClienteConfig
                 StyleFocused.BorderColor = clWindowFrame
                 StyleFocused.BorderStyle = ebs3D
                 TabOrder = 0
+                ExplicitWidth = 516
                 Width = 520
               end
               object btnArquivo: TBitBtn
@@ -449,6 +451,7 @@ inherited frmManClienteConfig: TfrmManClienteConfig
                 Spacing = 2
                 TabOrder = 1
                 OnClick = btnArquivoClick
+                ExplicitWidth = 21
               end
             end
           end

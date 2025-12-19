@@ -2,49 +2,49 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
   Caption = 'Manuten'#231#227'o Ficha de Produ'#231#227'o'
   ClientHeight = 572
   ClientWidth = 983
-  ExplicitWidth = 989
-  ExplicitHeight = 601
-  PixelsPerInch = 96
+  ExplicitWidth = 995
+  ExplicitHeight = 610
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 526
+    Top = 512
     Width = 983
-    ExplicitTop = 526
-    ExplicitWidth = 983
-    inherited btnFechar: TBitBtn
-      Left = 851
-      ExplicitLeft = 851
+    ExplicitTop = 511
+    ExplicitWidth = 979
+    inherited btnCancelar: TcxButton
+      Left = 678
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 674
     end
-    inherited btnCancelar: TBitBtn
-      Left = 722
-      ExplicitLeft = 722
+    inherited btnConfirmar: TcxButton
+      Left = 779
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 775
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 850
-      ExplicitLeft = 850
+    inherited btnFechar: TcxButton
+      Left = 880
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 876
     end
   end
   inherited pnlDados: TPanel
     Width = 983
-    Height = 526
-    ExplicitWidth = 983
-    ExplicitHeight = 526
+    Height = 512
+    ExplicitWidth = 979
+    ExplicitHeight = 511
     inherited pgcManutencao: TPageControl
       Width = 979
-      Height = 522
+      Height = 508
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 979
-      ExplicitHeight = 522
+      ExplicitWidth = 975
+      ExplicitHeight = 507
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 971
-        ExplicitHeight = 494
+        ExplicitHeight = 480
         inherited pnlDadosPrincipais: TPanel
           Width = 971
-          Height = 494
-          ExplicitWidth = 971
-          ExplicitHeight = 494
+          Height = 480
+          ExplicitWidth = 967
+          ExplicitHeight = 479
           object grpCabecalho: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -60,6 +60,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 957
             object lbl12: TLabel
               Left = 95
               Top = 20
@@ -355,7 +356,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
             Left = 2
             Top = 70
             Width = 967
-            Height = 422
+            Height = 408
             Align = alClient
             BevelInner = bvRaised
             BevelOuter = bvLowered
@@ -368,8 +369,8 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
             ParentFont = False
             ShowCaption = False
             TabOrder = 1
-            ExplicitTop = 141
-            ExplicitHeight = 351
+            ExplicitWidth = 963
+            ExplicitHeight = 407
             object pnlTituloItens: TPanel
               Tag = 50
               Left = 2
@@ -387,6 +388,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 959
               object dbedtFPRDI_PRODUTO: TcxDBTextEdit
                 Left = 129
                 Top = 7
@@ -430,7 +432,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
               Left = 2
               Top = 35
               Width = 963
-              Height = 340
+              Height = 326
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -439,9 +441,11 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
               Font.Style = []
               ParentFont = False
               TabOrder = 0
-              ExplicitHeight = 269
+              ExplicitWidth = 959
+              ExplicitHeight = 325
               object cxgrdbtblvwItens: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMFichaProducao.dsLISTA_FICHA_PRODUCAO_ITEM
                 DataController.Summary.DefaultGroupSummaryItems = <>
                 DataController.Summary.FooterSummaryItems = <
@@ -525,6 +529,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
               end
               object cxgrdbtblvwItensProducaoDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMFichaProducao.dsLISTA_PRODUTO_COMPOSICAO
                 DataController.DetailKeyFieldNames = 'PRDC_PRODUTO'
                 DataController.Summary.DefaultGroupSummaryItems = <>
@@ -534,6 +539,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
               end
               object cxgrdbtblvwItensProducaoDBTableView2: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMFichaProducao.dsLISTA_PRODUTO_COMPOSICAO
                 DataController.DetailKeyFieldNames = 'FPRDI_SEQUENCIA'
                 DataController.KeyFieldNames = 'FPRDI_SEQUENCIA'
@@ -570,7 +576,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
             end
             object pnlControlesItens: TPanel
               Left = 2
-              Top = 375
+              Top = 361
               Width = 963
               Height = 45
               Align = alBottom
@@ -583,7 +589,8 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
               ParentFont = False
               ShowCaption = False
               TabOrder = 2
-              ExplicitTop = 304
+              ExplicitTop = 360
+              ExplicitWidth = 959
               DesignSize = (
                 963
                 45)
@@ -1169,6 +1176,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
                 Style.Shadow = False
                 Style.IsFontAssigned = True
                 TabOrder = 4
+                ExplicitLeft = 626
                 Width = 105
               end
               object dbedtFPRD_PESO_BRUTO: TcxDBCurrencyEdit
@@ -1192,6 +1200,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
                 Style.Shadow = False
                 Style.IsFontAssigned = True
                 TabOrder = 5
+                ExplicitLeft = 737
                 Width = 105
               end
               object dbedtFPRD_PESO_LIQUIDO: TcxDBCurrencyEdit
@@ -1215,6 +1224,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
                 Style.Shadow = False
                 Style.IsFontAssigned = True
                 TabOrder = 6
+                ExplicitLeft = 848
                 Width = 105
               end
               object BitBtn1: TBitBtn
@@ -1359,7 +1369,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
           Left = 0
           Top = 0
           Width = 971
-          Height = 494
+          Height = 480
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1372,7 +1382,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
             Left = 5
             Top = 5
             Width = 961
-            Height = 484
+            Height = 470
             Align = alClient
             Caption = '| Observa'#231#227'o (M'#225'ximo 2000 Caract'#233'res)|'
             Font.Charset = DEFAULT_CHARSET
@@ -1401,7 +1411,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 461
+              Height = 447
               Width = 951
             end
           end
@@ -1414,7 +1424,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
           Left = 0
           Top = 0
           Width = 971
-          Height = 494
+          Height = 480
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1433,7 +1443,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
           TabOrder = 0
           object pnlLegenda: TPanel
             Left = 5
-            Top = 433
+            Top = 419
             Width = 961
             Height = 56
             Align = alBottom
@@ -1707,7 +1717,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
             Left = 5
             Top = 5
             Width = 961
-            Height = 428
+            Height = 414
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1718,6 +1728,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
             TabOrder = 1
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -1791,6 +1802,7 @@ inherited FrmManFichaProducao: TFrmManFichaProducao
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'

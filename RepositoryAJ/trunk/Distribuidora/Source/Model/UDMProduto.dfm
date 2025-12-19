@@ -964,509 +964,12 @@ object DMProduto: TDMProduto
         DataType = ftInteger
         ParamType = ptInput
       end>
-    object fdqryTB_PRODUTOPRD_EMPRESA: TIntegerField
-      FieldName = 'PRD_EMPRESA'
-      Origin = 'PRD_EMPRESA'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryTB_PRODUTOPRD_ID: TIntegerField
-      DisplayLabel = 'C'#243'digo'
-      FieldName = 'PRD_ID'
-      Origin = 'PRD_ID'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryTB_PRODUTOPRD_COD_BARRAS: TStringField
-      DisplayLabel = 'C'#243'digo de Barras'
-      DisplayWidth = 14
-      FieldName = 'PRD_COD_BARRAS'
-      Origin = 'PRD_COD_BARRAS'
-    end
-    object fdqryTB_PRODUTOPRD_DESCRICAO: TStringField
-      DisplayLabel = 'Descri'#231#227'o'
-      DisplayWidth = 120
-      FieldName = 'PRD_DESCRICAO'
-      Origin = 'PRD_DESCRICAO'
-      Size = 120
-    end
-    object fdqryTB_PRODUTOPRD_GRUPO: TIntegerField
-      DisplayLabel = 'Grupo'
-      FieldName = 'PRD_GRUPO'
-      Origin = 'PRD_GRUPO'
-    end
-    object fdqryTB_PRODUTOPRD_SUBGRUPO: TIntegerField
-      DisplayLabel = 'Sub Grupo'
-      FieldName = 'PRD_SUBGRUPO'
-      Origin = 'PRD_SUBGRUPO'
-    end
-    object fdqryTB_PRODUTOPRD_MARCA: TIntegerField
-      DisplayLabel = 'Marca'
-      FieldName = 'PRD_MARCA'
-      Origin = 'PRD_MARCA'
-    end
-    object fdqryTB_PRODUTOPRD_UN_COMPRA: TStringField
-      DisplayLabel = 'Unidade Compra'
-      FieldName = 'PRD_UN_COMPRA'
-      Origin = 'PRD_UN_COMPRA'
-      Size = 3
-    end
-    object fdqryTB_PRODUTOPRD_PRECO_CUSTO: TBCDField
-      DisplayLabel = 'Pre'#231'o Custo'
-      FieldName = 'PRD_PRECO_CUSTO'
-      Origin = 'PRD_PRECO_CUSTO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_UN_VENDA: TStringField
-      DisplayLabel = 'Unidade de Venda'
-      FieldName = 'PRD_UN_VENDA'
-      Origin = 'PRD_UN_VENDA'
-      Size = 3
-    end
-    object fdqryTB_PRODUTOPRD_PRECO_VENDA: TBCDField
-      DisplayLabel = 'Pre'#231'o de Venda'
-      FieldName = 'PRD_PRECO_VENDA'
-      Origin = 'PRD_PRECO_VENDA'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_STATUS: TStringField
-      DisplayLabel = 'Status'
-      FieldName = 'PRD_STATUS'
-      Origin = 'PRD_STATUS'
-      Size = 1
-    end
-    object fdqryTB_PRODUTOPRD_FOTO: TStringField
-      DisplayLabel = 'Foto'
-      FieldName = 'PRD_FOTO'
-      Origin = 'PRD_FOTO'
-      Size = 500
-    end
-    object fdqryTB_PRODUTOPRD_NCM: TStringField
-      DisplayLabel = 'NCM'
-      FieldName = 'PRD_NCM'
-      Origin = 'PRD_NCM'
-      Size = 8
-    end
-    object fdqryTB_PRODUTOPRD_LIGACAO: TIntegerField
-      DisplayLabel = 'Liga'#231#227'o'
-      FieldName = 'PRD_LIGACAO'
-      Origin = 'PRD_LIGACAO'
-    end
-    object fdqryTB_PRODUTOPRD_PESO_LIQUIDO: TBCDField
-      DisplayLabel = 'Peso L'#237'quido'
-      FieldName = 'PRD_PESO_LIQUIDO'
-      Origin = 'PRD_PESO_LIQUIDO'
-      DisplayFormat = ',0.000'
-      EditFormat = ',0.000'
-      Precision = 18
-      Size = 3
-    end
-    object fdqryTB_PRODUTOPRD_PESO_BRUTO: TBCDField
-      DisplayLabel = 'Peso Bruto'
-      FieldName = 'PRD_PESO_BRUTO'
-      Origin = 'PRD_PESO_BRUTO'
-      DisplayFormat = ',0.000'
-      EditFormat = ',0.000'
-      Precision = 18
-      Size = 3
-    end
-    object fdqryTB_PRODUTOPRD_CONTROLA_ESTOQUE: TStringField
-      DisplayLabel = 'Controla Estoque'
-      FieldName = 'PRD_CONTROLA_ESTOQUE'
-      Origin = 'PRD_CONTROLA_ESTOQUE'
-      Size = 1
-    end
-    object fdqryTB_PRODUTOPRD_ESTOQUE_MINIMO: TIntegerField
-      DisplayLabel = 'Estoque M'#237'nimo'
-      FieldName = 'PRD_ESTOQUE_MINIMO'
-      Origin = 'PRD_ESTOQUE_MINIMO'
-      DisplayFormat = ',0.000'
-      EditFormat = ',0.000'
-    end
-    object fdqryTB_PRODUTOPRD_LUCRO: TBCDField
-      DisplayLabel = 'Lucro (%)'
-      FieldName = 'PRD_LUCRO'
-      Origin = 'PRD_LUCRO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTOPRD_TIPO_PRODUTO: TStringField
-      DisplayLabel = 'Tipo Produto'
-      FieldName = 'PRD_TIPO_PRODUTO'
-      Origin = 'PRD_TIPO_PRODUTO'
-      Size = 1
-    end
-    object fdqryTB_PRODUTOPRD_COMISSAO_PERC: TBCDField
-      FieldName = 'PRD_COMISSAO_PERC'
-      Origin = 'PRD_COMISSAO_PERC'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTOPRD_CALCULA_COMISSAO: TStringField
-      DisplayLabel = 'Calcula Comiss'#227'o'
-      FieldName = 'PRD_CALCULA_COMISSAO'
-      Origin = 'PRD_CALCULA_COMISSAO'
-      Size = 1
-    end
-    object fdqryTB_PRODUTOPRD_LOCAL: TStringField
-      DisplayLabel = 'Local'
-      FieldName = 'PRD_LOCAL'
-      Origin = 'PRD_LOCAL'
-      Size = 10
-    end
-    object fdqryTB_PRODUTOPRD_EDITADO: TStringField
-      DisplayLabel = 'Editado'
-      FieldName = 'PRD_EDITADO'
-      Origin = 'PRD_EDITADO'
-      Visible = False
-      Size = 1
-    end
-    object fdqryTB_PRODUTOPRD_DT_CADASTRO: TDateField
-      DisplayLabel = 'Data Cadastro'
-      FieldName = 'PRD_DT_CADASTRO'
-      Origin = 'PRD_DT_CADASTRO'
-    end
-    object fdqryTB_PRODUTOPRD_ESTOQUE_MINIMO_NF: TBCDField
-      DisplayLabel = 'Estoque M'#237'nimo Loja'
-      FieldName = 'PRD_ESTOQUE_MINIMO_NF'
-      Origin = 'PRD_ESTOQUE_MINIMO_NF'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTOPRD_APLICA_DESCONTO: TStringField
-      DisplayLabel = 'Aplica Desconto'
-      FieldName = 'PRD_APLICA_DESCONTO'
-      Origin = 'PRD_APLICA_DESCONTO'
-      Size = 10
-    end
-    object fdqryTB_PRODUTOPRD_CAIXA_MASTER: TBCDField
-      DisplayLabel = 'Cx. Master'
-      FieldName = 'PRD_CAIXA_MASTER'
-      Origin = 'PRD_CAIXA_MASTER'
-      DisplayFormat = ',0'
-      EditFormat = ',0'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTOPRD_QTDE_CAIXA: TBCDField
-      DisplayLabel = 'Qtde Caixa'
-      FieldName = 'PRD_QTDE_CAIXA'
-      Origin = 'PRD_QTDE_CAIXA'
-      DisplayFormat = ',0'
-      EditFormat = ',0'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTOPRD_EXPORTAR: TStringField
-      DisplayLabel = 'Exportar'
-      FieldName = 'PRD_EXPORTAR'
-      Origin = 'PRD_EXPORTAR'
-      Size = 1
-    end
-    object fdqryTB_PRODUTOPRD_REFERENCIA: TStringField
-      DisplayLabel = 'Referencia'
-      FieldName = 'PRD_REFERENCIA'
-      Origin = 'PRD_REFERENCIA'
-    end
-    object fdqryTB_PRODUTOPRD_OBSERVACAO: TBlobField
-      DisplayLabel = 'Observa'#231#227'o'
-      FieldName = 'PRD_OBSERVACAO'
-      Origin = 'PRD_OBSERVACAO'
-    end
-    object fdqryTB_PRODUTOPRD_CUSTO_CX_MASTER: TFMTBCDField
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Custo Cx. Master'
-      FieldName = 'PRD_CUSTO_CX_MASTER'
-      Origin = 'PRD_CUSTO_CX_MASTER'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 6
-    end
-    object fdqryTB_PRODUTOPRD_METRAGEM_CUBICA: TBCDField
-      DisplayLabel = 'Metragem C'#250'bica'
-      FieldName = 'PRD_METRAGEM_CUBICA'
-      Origin = 'PRD_METRAGEM_CUBICA'
-      DisplayFormat = ',0.0000'
-      EditFormat = ',0.0000'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_DT_INI_PROM: TDateField
-      DisplayLabel = 'Data Inicio Promo'#231#227'o'
-      FieldName = 'PRD_DT_INI_PROM'
-      Origin = 'PRD_DT_INI_PROM'
-    end
-    object fdqryTB_PRODUTOPRD_DT_FIM_PROM: TDateField
-      DisplayLabel = 'Data Fim Promo'#231#227'o'
-      FieldName = 'PRD_DT_FIM_PROM'
-      Origin = 'PRD_DT_FIM_PROM'
-    end
-    object fdqryTB_PRODUTOPRD_VALOR_PROM: TBCDField
-      DisplayLabel = 'Valor Promo'#231#227'o'
-      FieldName = 'PRD_VALOR_PROM'
-      Origin = 'PRD_VALOR_PROM'
-      DisplayFormat = ',0.0000'
-      EditFormat = ',0.0000'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_BALANCA_TECLA: TIntegerField
-      DisplayLabel = 'Balan'#231'a tecla'
-      FieldName = 'PRD_BALANCA_TECLA'
-      Origin = 'PRD_BALANCA_TECLA'
-    end
-    object fdqryTB_PRODUTOPRD_BALANCA_VALIDADE: TIntegerField
-      DisplayLabel = 'Balan'#231'a Validade'
-      FieldName = 'PRD_BALANCA_VALIDADE'
-      Origin = 'PRD_BALANCA_VALIDADE'
-    end
-    object fdqryTB_PRODUTOPRD_BALANCA_TIPO: TIntegerField
-      DisplayLabel = 'Balan'#231'a Tipo'
-      FieldName = 'PRD_BALANCA_TIPO'
-      Origin = 'PRD_BALANCA_TIPO'
-    end
-    object fdqryTB_PRODUTOPRD_BALANCA_CODIGO: TIntegerField
-      DisplayLabel = 'C'#243'digo Balan'#231'a'
-      FieldName = 'PRD_BALANCA_CODIGO'
-      Origin = 'PRD_BALANCA_CODIGO'
-    end
-    object fdqryTB_PRODUTOPRD_COD_ATACADO: TStringField
-      FieldName = 'PRD_COD_ATACADO'
-      Origin = 'PRD_COD_ATACADO'
-    end
-    object fdqryTB_PRODUTOPRD_COD_FILIAL: TStringField
-      FieldName = 'PRD_COD_FILIAL'
-      Origin = 'PRD_COD_FILIAL'
-    end
-    object fdqryTB_PRODUTOPRD_COD_BARRAS_CAIXA: TStringField
-      FieldName = 'PRD_COD_BARRAS_CAIXA'
-      Origin = 'PRD_COD_BARRAS_CAIXA'
-    end
-    object fdqryTB_PRODUTOPRD_PRECO_CUSTO_ARMOL: TBCDField
-      FieldName = 'PRD_PRECO_CUSTO_ARMOL'
-      Origin = 'PRD_PRECO_CUSTO_ARMOL'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_QTDE_ARMOL: TBCDField
-      FieldName = 'PRD_QTDE_ARMOL'
-      Origin = 'PRD_QTDE_ARMOL'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTOPRD_PRECO_CUSTO_LIQ: TBCDField
-      DisplayLabel = 'Custo L'#237'quido'
-      FieldName = 'PRD_PRECO_CUSTO_LIQ'
-      Origin = 'PRD_PRECO_CUSTO_LIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_ESTOQUE: TBCDField
-      DisplayLabel = 'Estoque'
-      FieldName = 'PRD_ESTOQUE'
-      Origin = 'PRD_ESTOQUE'
-      DisplayFormat = ',0.0000'
-      EditFormat = ',0.0000'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_ESTOQUE_NF: TBCDField
-      DisplayLabel = 'Estoque Loja'
-      FieldName = 'PRD_ESTOQUE_NF'
-      Origin = 'PRD_ESTOQUE_NF'
-      DisplayFormat = ',0.0000'
-      EditFormat = ',0.0000'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_FATOR_VOLUME: TStringField
-      DisplayLabel = 'Fator Volume'
-      FieldName = 'PRD_FATOR_VOLUME'
-      Origin = 'PRD_FATOR_VOLUME'
-      Size = 1
-    end
-    object fdqryTB_PRODUTOPRD_VOLUME: TIntegerField
-      DisplayLabel = 'Volume'
-      FieldName = 'PRD_VOLUME'
-      Origin = 'PRD_VOLUME'
-    end
-    object fdqryTB_PRODUTOPRD_LIMITE_DESCONTO: TBCDField
-      DisplayLabel = 'Limite Desconto'
-      FieldName = 'PRD_LIMITE_DESCONTO'
-      Origin = 'PRD_LIMITE_DESCONTO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTOESTOQUE_PRODUTO: TBCDField
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Estoque Produto'
-      FieldName = 'ESTOQUE_PRODUTO'
-      Origin = 'ESTOQUE_PRODUTO'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOESTOQUE_PRODUTO_NF: TBCDField
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Estoque Loja'
-      FieldName = 'ESTOQUE_PRODUTO_NF'
-      Origin = 'ESTOQUE_PRODUTO_NF'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOESTOQUE_RESERVADO: TBCDField
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Estoque Reservado'
-      FieldName = 'ESTOQUE_RESERVADO'
-      Origin = 'ESTOQUE_RESERVADO'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOCUSTO_MEDIO_NF: TBCDField
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Custo M'#233'dio NF'
-      FieldName = 'CUSTO_MEDIO_NF'
-      Origin = 'CUSTO_MEDIO_NF'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOCUSTO_MEDIO: TBCDField
-      AutoGenerateValue = arDefault
-      DisplayLabel = 'Custo M'#233'dio'
-      FieldName = 'CUSTO_MEDIO'
-      Origin = 'CUSTO_MEDIO'
-      ProviderFlags = []
-      ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOFC_VALOR_ESTOQUE_NF: TCurrencyField
-      DisplayLabel = 'Valor Estoque NF'
-      FieldKind = fkInternalCalc
-      FieldName = 'FC_VALOR_ESTOQUE_NF'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-    end
     object fdqryTB_PRODUTOFC_VALOR_ESTOQUE: TCurrencyField
       DisplayLabel = 'Valor Estoque'
       FieldKind = fkInternalCalc
       FieldName = 'FC_VALOR_ESTOQUE'
       DisplayFormat = ',0.00'
       EditFormat = ',0.00'
-    end
-    object fdqryTB_PRODUTOPRD_CODIGO_ANP: TIntegerField
-      Alignment = taCenter
-      FieldName = 'PRD_CODIGO_ANP'
-      Origin = 'PRD_CODIGO_ANP'
-    end
-    object fdqryTB_PRODUTOPRD_PERCENTUAL_GLP: TBCDField
-      FieldName = 'PRD_PERCENTUAL_GLP'
-      Origin = 'PRD_PERCENTUAL_GLP'
-      Precision = 18
-      Size = 3
-    end
-    object fdqryTB_PRODUTOPRD_PERCENTUAL_GAS_NACIONAL: TBCDField
-      FieldName = 'PRD_PERCENTUAL_GAS_NACIONAL'
-      Origin = 'PRD_PERCENTUAL_GAS_NACIONAL'
-      Precision = 18
-      Size = 3
-    end
-    object fdqryTB_PRODUTOPRD_PERCENTUAL_GAS_IMPORTADO: TBCDField
-      FieldName = 'PRD_PERCENTUAL_GAS_IMPORTADO'
-      Origin = 'PRD_PERCENTUAL_GAS_IMPORTADO'
-      Precision = 18
-      Size = 3
-    end
-    object fdqryTB_PRODUTOPRD_PRECO_KG_ICMS: TBCDField
-      FieldName = 'PRD_PRECO_KG_ICMS'
-      Origin = 'PRD_PRECO_KG_ICMS'
-      Precision = 18
-      Size = 3
-    end
-    object fdqryTB_PRODUTOPRD_KG_UNID_GLP: TBCDField
-      FieldName = 'PRD_KG_UNID_GLP'
-      Origin = 'PRD_KG_UNID_GLP'
-      Precision = 18
-      Size = 3
-    end
-    object fdqryTB_PRODUTOPRD_DESC_PROD_ANP: TStringField
-      FieldName = 'PRD_DESC_PROD_ANP'
-      Origin = 'PRD_DESC_PROD_ANP'
-      Size = 255
-    end
-    object fdqryTB_PRODUTOPRD_SELECIONADO: TStringField
-      FieldName = 'PRD_SELECIONADO'
-      Origin = 'PRD_SELECIONADO'
-      Size = 1
-    end
-    object fdqryTB_PRODUTOPRD_LOCAL_PREPARO: TIntegerField
-      FieldName = 'PRD_LOCAL_PREPARO'
-      Origin = 'PRD_LOCAL_PREPARO'
-    end
-    object fdqryTB_PRODUTOPRD_CONGELADOR: TIntegerField
-      FieldName = 'PRD_CONGELADOR'
-      Origin = 'PRD_CONGELADOR'
-    end
-    object fdqryTB_PRODUTOPRD_GELADEIRA: TIntegerField
-      FieldName = 'PRD_GELADEIRA'
-      Origin = 'PRD_GELADEIRA'
-    end
-    object fdqryTB_PRODUTOPRD_FORNECEDOR: TIntegerField
-      FieldName = 'PRD_FORNECEDOR'
-      Origin = 'PRD_FORNECEDOR'
-    end
-    object fdqryTB_PRODUTOPRD_CUSTO1: TBCDField
-      Alignment = taCenter
-      FieldName = 'PRD_CUSTO1'
-      Origin = 'PRD_CUSTO1'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_CUSTO2: TBCDField
-      Alignment = taCenter
-      FieldName = 'PRD_CUSTO2'
-      Origin = 'PRD_CUSTO2'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_CUSTO3: TBCDField
-      Alignment = taCenter
-      FieldName = 'PRD_CUSTO3'
-      Origin = 'PRD_CUSTO3'
-      Precision = 18
-    end
-    object fdqryTB_PRODUTOPRD_PERC1: TBCDField
-      Alignment = taCenter
-      FieldName = 'PRD_PERC1'
-      Origin = 'PRD_PERC1'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTOPRD_PERC2: TBCDField
-      Alignment = taCenter
-      FieldName = 'PRD_PERC2'
-      Origin = 'PRD_PERC2'
-      Precision = 18
-      Size = 2
     end
     object fdqryTB_PRODUTOFC_PRECO_ATACADO: TCurrencyField
       Alignment = taCenter
@@ -1507,50 +1010,263 @@ object DMProduto: TDMProduto
       DisplayFormat = ',0.00'
       EditFormat = ',0.00'
     end
+    object fdqryTB_PRODUTOFC_VALOR_ESTOQUE_NF: TCurrencyField
+      AutoGenerateValue = arDefault
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_VALOR_ESTOQUE_NF'
+      ProviderFlags = []
+    end
     object fdqryTB_PRODUTOFC_PERC_SHOPPING: TCurrencyField
       FieldKind = fkInternalCalc
       FieldName = 'FC_PERC_SHOPPING'
       DisplayFormat = ',0.00'
       EditFormat = ',0.00'
     end
-    object fdqryTB_PRODUTOPRD_ESPECIAL: TStringField
-      FieldName = 'PRD_ESPECIAL'
-      Origin = 'PRD_ESPECIAL'
+    object fdqryTB_PRODUTOPRD_EMPRESA: TIntegerField
+      FieldName = 'PRD_EMPRESA'
+      Origin = 'PRD_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_PRODUTOPRD_ID: TIntegerField
+      FieldName = 'PRD_ID'
+      Origin = 'PRD_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_PRODUTOPRD_STATUS: TStringField
+      FieldName = 'PRD_STATUS'
+      Origin = 'PRD_STATUS'
       Size = 1
     end
-    object fdqryTB_PRODUTOPRD_PRECO_VENDA_ATACADO: TBCDField
-      FieldName = 'PRD_PRECO_VENDA_ATACADO'
-      Origin = 'PRD_PRECO_VENDA_ATACADO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
+    object fdqryTB_PRODUTOPRD_COD_BARRAS: TStringField
+      FieldName = 'PRD_COD_BARRAS'
+      Origin = 'PRD_COD_BARRAS'
+    end
+    object fdqryTB_PRODUTOPRD_DESCRICAO: TStringField
+      FieldName = 'PRD_DESCRICAO'
+      Origin = 'PRD_DESCRICAO'
+      Size = 120
+    end
+    object fdqryTB_PRODUTOPRD_GRUPO: TIntegerField
+      FieldName = 'PRD_GRUPO'
+      Origin = 'PRD_GRUPO'
+    end
+    object fdqryTB_PRODUTOPRD_SUBGRUPO: TIntegerField
+      FieldName = 'PRD_SUBGRUPO'
+      Origin = 'PRD_SUBGRUPO'
+    end
+    object fdqryTB_PRODUTOPRD_MARCA: TIntegerField
+      FieldName = 'PRD_MARCA'
+      Origin = 'PRD_MARCA'
+    end
+    object fdqryTB_PRODUTOPRD_UN_COMPRA: TStringField
+      FieldName = 'PRD_UN_COMPRA'
+      Origin = 'PRD_UN_COMPRA'
+      Size = 4
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_CUSTO: TBCDField
+      FieldName = 'PRD_PRECO_CUSTO'
+      Origin = 'PRD_PRECO_CUSTO'
       Precision = 18
     end
-    object fdqryTB_PRODUTOPRD_PRECO_VENDA_VAREJO: TBCDField
-      FieldName = 'PRD_PRECO_VENDA_VAREJO'
-      Origin = 'PRD_PRECO_VENDA_VAREJO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
+    object fdqryTB_PRODUTOPRD_UN_VENDA: TStringField
+      FieldName = 'PRD_UN_VENDA'
+      Origin = 'PRD_UN_VENDA'
+      Size = 4
+    end
+    object fdqryTB_PRODUTOPRD_LUCRO: TBCDField
+      FieldName = 'PRD_LUCRO'
+      Origin = 'PRD_LUCRO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_VENDA: TBCDField
+      FieldName = 'PRD_PRECO_VENDA'
+      Origin = 'PRD_PRECO_VENDA'
       Precision = 18
     end
-    object fdqryTB_PRODUTOPRD_PRECO_VENDA_SHOPPING: TBCDField
-      FieldName = 'PRD_PRECO_VENDA_SHOPPING'
-      Origin = 'PRD_PRECO_VENDA_SHOPPING'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
+    object fdqryTB_PRODUTOPRD_FOTO: TStringField
+      FieldName = 'PRD_FOTO'
+      Origin = 'PRD_FOTO'
+      Size = 500
+    end
+    object fdqryTB_PRODUTOPRD_NCM: TStringField
+      FieldName = 'PRD_NCM'
+      Origin = 'PRD_NCM'
+      Size = 8
+    end
+    object fdqryTB_PRODUTOPRD_LIGACAO: TIntegerField
+      FieldName = 'PRD_LIGACAO'
+      Origin = 'PRD_LIGACAO'
+    end
+    object fdqryTB_PRODUTOPRD_PESO_LIQUIDO: TBCDField
+      FieldName = 'PRD_PESO_LIQUIDO'
+      Origin = 'PRD_PESO_LIQUIDO'
       Precision = 18
+      Size = 3
+    end
+    object fdqryTB_PRODUTOPRD_PESO_BRUTO: TBCDField
+      FieldName = 'PRD_PESO_BRUTO'
+      Origin = 'PRD_PESO_BRUTO'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryTB_PRODUTOPRD_CONTROLA_ESTOQUE: TStringField
+      FieldName = 'PRD_CONTROLA_ESTOQUE'
+      Origin = 'PRD_CONTROLA_ESTOQUE'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_ESTOQUE_MINIMO: TIntegerField
+      FieldName = 'PRD_ESTOQUE_MINIMO'
+      Origin = 'PRD_ESTOQUE_MINIMO'
+    end
+    object fdqryTB_PRODUTOPRD_TIPO_PRODUTO: TStringField
+      FieldName = 'PRD_TIPO_PRODUTO'
+      Origin = 'PRD_TIPO_PRODUTO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_LOCAL: TStringField
+      FieldName = 'PRD_LOCAL'
+      Origin = 'PRD_LOCAL'
+      Size = 30
+    end
+    object fdqryTB_PRODUTOPRD_COMISSAO_PERC: TBCDField
+      FieldName = 'PRD_COMISSAO_PERC'
+      Origin = 'PRD_COMISSAO_PERC'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTOPRD_CALCULA_COMISSAO: TStringField
+      FieldName = 'PRD_CALCULA_COMISSAO'
+      Origin = 'PRD_CALCULA_COMISSAO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_EDITADO: TStringField
+      FieldName = 'PRD_EDITADO'
+      Origin = 'PRD_EDITADO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_APLICA_DESCONTO: TStringField
+      FieldName = 'PRD_APLICA_DESCONTO'
+      Origin = 'PRD_APLICA_DESCONTO'
+      Size = 10
+    end
+    object fdqryTB_PRODUTOPRD_COD_FILIAL: TStringField
+      FieldName = 'PRD_COD_FILIAL'
+      Origin = 'PRD_COD_FILIAL'
+    end
+    object fdqryTB_PRODUTOPRD_COD_BARRAS_CAIXA: TStringField
+      FieldName = 'PRD_COD_BARRAS_CAIXA'
+      Origin = 'PRD_COD_BARRAS_CAIXA'
+    end
+    object fdqryTB_PRODUTOPRD_COD_ATACADO: TStringField
+      FieldName = 'PRD_COD_ATACADO'
+      Origin = 'PRD_COD_ATACADO'
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_CUSTO_ARMOL: TBCDField
+      FieldName = 'PRD_PRECO_CUSTO_ARMOL'
+      Origin = 'PRD_PRECO_CUSTO_ARMOL'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_CAIXA_MASTER: TBCDField
+      FieldName = 'PRD_CAIXA_MASTER'
+      Origin = 'PRD_CAIXA_MASTER'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTOPRD_QTDE_CAIXA: TBCDField
+      FieldName = 'PRD_QTDE_CAIXA'
+      Origin = 'PRD_QTDE_CAIXA'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTOPRD_EXPORTAR: TStringField
+      FieldName = 'PRD_EXPORTAR'
+      Origin = 'PRD_EXPORTAR'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_QTDE_ARMOL: TBCDField
+      FieldName = 'PRD_QTDE_ARMOL'
+      Origin = 'PRD_QTDE_ARMOL'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTOPRD_ESTOQUE_MINIMO_NF: TBCDField
+      FieldName = 'PRD_ESTOQUE_MINIMO_NF'
+      Origin = 'PRD_ESTOQUE_MINIMO_NF'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTOPRD_DT_CADASTRO: TDateField
+      FieldName = 'PRD_DT_CADASTRO'
+      Origin = 'PRD_DT_CADASTRO'
+    end
+    object fdqryTB_PRODUTOPRD_REFERENCIA: TStringField
+      FieldName = 'PRD_REFERENCIA'
+      Origin = 'PRD_REFERENCIA'
+      Size = 50
     end
     object fdqryTB_PRODUTOPRD_DT_ULTIMO_LANCAMENTO: TDateField
       FieldName = 'PRD_DT_ULTIMO_LANCAMENTO'
       Origin = 'PRD_DT_ULTIMO_LANCAMENTO'
     end
+    object fdqryTB_PRODUTOPRD_OBSERVACAO: TBlobField
+      FieldName = 'PRD_OBSERVACAO'
+      Origin = 'PRD_OBSERVACAO'
+    end
     object fdqryTB_PRODUTOPRD_CATALOGO: TIntegerField
       FieldName = 'PRD_CATALOGO'
       Origin = 'PRD_CATALOGO'
+    end
+    object fdqryTB_PRODUTOPRD_METRAGEM_CUBICA: TBCDField
+      FieldName = 'PRD_METRAGEM_CUBICA'
+      Origin = 'PRD_METRAGEM_CUBICA'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_DT_INI_PROM: TDateField
+      FieldName = 'PRD_DT_INI_PROM'
+      Origin = 'PRD_DT_INI_PROM'
+    end
+    object fdqryTB_PRODUTOPRD_DT_FIM_PROM: TDateField
+      FieldName = 'PRD_DT_FIM_PROM'
+      Origin = 'PRD_DT_FIM_PROM'
+    end
+    object fdqryTB_PRODUTOPRD_VALOR_PROM: TBCDField
+      FieldName = 'PRD_VALOR_PROM'
+      Origin = 'PRD_VALOR_PROM'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_BALANCA_TECLA: TIntegerField
+      FieldName = 'PRD_BALANCA_TECLA'
+      Origin = 'PRD_BALANCA_TECLA'
+    end
+    object fdqryTB_PRODUTOPRD_BALANCA_VALIDADE: TIntegerField
+      FieldName = 'PRD_BALANCA_VALIDADE'
+      Origin = 'PRD_BALANCA_VALIDADE'
+    end
+    object fdqryTB_PRODUTOPRD_BALANCA_TIPO: TIntegerField
+      FieldName = 'PRD_BALANCA_TIPO'
+      Origin = 'PRD_BALANCA_TIPO'
+    end
+    object fdqryTB_PRODUTOPRD_BALANCA_CODIGO: TIntegerField
+      FieldName = 'PRD_BALANCA_CODIGO'
+      Origin = 'PRD_BALANCA_CODIGO'
     end
     object fdqryTB_PRODUTOPRD_PRECO_TABLET: TBCDField
       FieldName = 'PRD_PRECO_TABLET'
       Origin = 'PRD_PRECO_TABLET'
       Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_CUSTO_LIQ: TBCDField
+      FieldName = 'PRD_PRECO_CUSTO_LIQ'
+      Origin = 'PRD_PRECO_CUSTO_LIQ'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_SELECIONADO: TStringField
+      FieldName = 'PRD_SELECIONADO'
+      Origin = 'PRD_SELECIONADO'
+      Size = 1
     end
     object fdqryTB_PRODUTOPRD_FRACIONADO: TStringField
       FieldName = 'PRD_FRACIONADO'
@@ -1600,6 +1316,20 @@ object DMProduto: TDMProduto
       Origin = 'PRD_APLICA_DESCONTO_TABLET'
       Size = 1
     end
+    object fdqryTB_PRODUTOPRD_LOCAL_PREPARO: TIntegerField
+      FieldName = 'PRD_LOCAL_PREPARO'
+      Origin = 'PRD_LOCAL_PREPARO'
+    end
+    object fdqryTB_PRODUTOPRD_ESTOQUE: TBCDField
+      FieldName = 'PRD_ESTOQUE'
+      Origin = 'PRD_ESTOQUE'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_ESTOQUE_NF: TBCDField
+      FieldName = 'PRD_ESTOQUE_NF'
+      Origin = 'PRD_ESTOQUE_NF'
+      Precision = 18
+    end
     object fdqryTB_PRODUTOPRD_SITE_UN_VENDA: TStringField
       FieldName = 'PRD_SITE_UN_VENDA'
       Origin = 'PRD_SITE_UN_VENDA'
@@ -1617,6 +1347,15 @@ object DMProduto: TDMProduto
       Precision = 18
       Size = 2
     end
+    object fdqryTB_PRODUTOPRD_FATOR_VOLUME: TStringField
+      FieldName = 'PRD_FATOR_VOLUME'
+      Origin = 'PRD_FATOR_VOLUME'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_VOLUME: TIntegerField
+      FieldName = 'PRD_VOLUME'
+      Origin = 'PRD_VOLUME'
+    end
     object fdqryTB_PRODUTOPRD_UTILIZAR_GRADE: TStringField
       FieldName = 'PRD_UTILIZAR_GRADE'
       Origin = 'PRD_UTILIZAR_GRADE'
@@ -1626,15 +1365,119 @@ object DMProduto: TDMProduto
       FieldName = 'PRD_CODIGO_CARDAPIO'
       Origin = 'PRD_CODIGO_CARDAPIO'
     end
+    object fdqryTB_PRODUTOPRD_LIMITE_DESCONTO: TBCDField
+      FieldName = 'PRD_LIMITE_DESCONTO'
+      Origin = 'PRD_LIMITE_DESCONTO'
+      Precision = 18
+      Size = 2
+    end
     object fdqryTB_PRODUTOPRD_CUSTO_PRATELEIRA: TBCDField
       FieldName = 'PRD_CUSTO_PRATELEIRA'
       Origin = 'PRD_CUSTO_PRATELEIRA'
       Precision = 18
     end
+    object fdqryTB_PRODUTOPRD_CODIGO_ANP: TIntegerField
+      FieldName = 'PRD_CODIGO_ANP'
+      Origin = 'PRD_CODIGO_ANP'
+    end
+    object fdqryTB_PRODUTOPRD_PERCENTUAL_GLP: TBCDField
+      FieldName = 'PRD_PERCENTUAL_GLP'
+      Origin = 'PRD_PERCENTUAL_GLP'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryTB_PRODUTOPRD_PERCENTUAL_GAS_NACIONAL: TBCDField
+      FieldName = 'PRD_PERCENTUAL_GAS_NACIONAL'
+      Origin = 'PRD_PERCENTUAL_GAS_NACIONAL'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryTB_PRODUTOPRD_PERCENTUAL_GAS_IMPORTADO: TBCDField
+      FieldName = 'PRD_PERCENTUAL_GAS_IMPORTADO'
+      Origin = 'PRD_PERCENTUAL_GAS_IMPORTADO'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_KG_ICMS: TBCDField
+      FieldName = 'PRD_PRECO_KG_ICMS'
+      Origin = 'PRD_PRECO_KG_ICMS'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryTB_PRODUTOPRD_KG_UNID_GLP: TBCDField
+      FieldName = 'PRD_KG_UNID_GLP'
+      Origin = 'PRD_KG_UNID_GLP'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryTB_PRODUTOPRD_DESC_PROD_ANP: TStringField
+      FieldName = 'PRD_DESC_PROD_ANP'
+      Origin = 'PRD_DESC_PROD_ANP'
+      Size = 255
+    end
+    object fdqryTB_PRODUTOPRD_CONGELADOR: TIntegerField
+      FieldName = 'PRD_CONGELADOR'
+      Origin = 'PRD_CONGELADOR'
+    end
+    object fdqryTB_PRODUTOPRD_GELADEIRA: TIntegerField
+      FieldName = 'PRD_GELADEIRA'
+      Origin = 'PRD_GELADEIRA'
+    end
+    object fdqryTB_PRODUTOPRD_FORNECEDOR: TIntegerField
+      FieldName = 'PRD_FORNECEDOR'
+      Origin = 'PRD_FORNECEDOR'
+    end
+    object fdqryTB_PRODUTOPRD_CUSTO1: TBCDField
+      FieldName = 'PRD_CUSTO1'
+      Origin = 'PRD_CUSTO1'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_CUSTO2: TBCDField
+      FieldName = 'PRD_CUSTO2'
+      Origin = 'PRD_CUSTO2'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_CUSTO3: TBCDField
+      FieldName = 'PRD_CUSTO3'
+      Origin = 'PRD_CUSTO3'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_PERC1: TBCDField
+      FieldName = 'PRD_PERC1'
+      Origin = 'PRD_PERC1'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTOPRD_PERC2: TBCDField
+      FieldName = 'PRD_PERC2'
+      Origin = 'PRD_PERC2'
+      Precision = 18
+      Size = 2
+    end
     object fdqryTB_PRODUTOPRD_STATUS_CIRCULACAO: TStringField
       FieldName = 'PRD_STATUS_CIRCULACAO'
       Origin = 'PRD_STATUS_CIRCULACAO'
       Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_ESPECIAL: TStringField
+      FieldName = 'PRD_ESPECIAL'
+      Origin = 'PRD_ESPECIAL'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_VENDA_ATACADO: TBCDField
+      FieldName = 'PRD_PRECO_VENDA_ATACADO'
+      Origin = 'PRD_PRECO_VENDA_ATACADO'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_VENDA_VAREJO: TBCDField
+      FieldName = 'PRD_PRECO_VENDA_VAREJO'
+      Origin = 'PRD_PRECO_VENDA_VAREJO'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_VENDA_SHOPPING: TBCDField
+      FieldName = 'PRD_PRECO_VENDA_SHOPPING'
+      Origin = 'PRD_PRECO_VENDA_SHOPPING'
+      Precision = 18
     end
     object fdqryTB_PRODUTOPRD_MEDICAMENTO: TStringField
       FieldName = 'PRD_MEDICAMENTO'
@@ -1701,6 +1544,376 @@ object DMProduto: TDMProduto
     object fdqryTB_PRODUTOPRD_CODIGO_IMENDES: TIntegerField
       FieldName = 'PRD_CODIGO_IMENDES'
       Origin = 'PRD_CODIGO_IMENDES'
+    end
+    object fdqryTB_PRODUTOPRD_IMAGEM: TBlobField
+      FieldName = 'PRD_IMAGEM'
+      Origin = 'PRD_IMAGEM'
+    end
+    object fdqryTB_PRODUTOPRD_CONTROLA_LOTE: TStringField
+      FieldName = 'PRD_CONTROLA_LOTE'
+      Origin = 'PRD_CONTROLA_LOTE'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_CODIGO: TStringField
+      FieldName = 'PRD_CODIGO'
+      Origin = 'PRD_CODIGO'
+    end
+    object fdqryTB_PRODUTOPRD_GERENCIAL: TStringField
+      FieldName = 'PRD_GERENCIAL'
+      Origin = 'PRD_GERENCIAL'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_INFORMAR_TOTAL: TStringField
+      FieldName = 'PRD_INFORMAR_TOTAL'
+      Origin = 'PRD_INFORMAR_TOTAL'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_SISTEMA: TStringField
+      FieldName = 'PRD_SISTEMA'
+      Origin = 'PRD_SISTEMA'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_SETOR: TIntegerField
+      FieldName = 'PRD_SETOR'
+      Origin = 'PRD_SETOR'
+    end
+    object fdqryTB_PRODUTOPRD_IMPRIMIR_RESTAURANTE: TStringField
+      FieldName = 'PRD_IMPRIMIR_RESTAURANTE'
+      Origin = 'PRD_IMPRIMIR_RESTAURANTE'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_STATUS_RESTAURANTE: TStringField
+      FieldName = 'PRD_STATUS_RESTAURANTE'
+      Origin = 'PRD_STATUS_RESTAURANTE'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_ATUAL_FORN: TStringField
+      FieldName = 'PRD_ATUAL_FORN'
+      Origin = 'PRD_ATUAL_FORN'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_OBS_RESUMIDA: TStringField
+      FieldName = 'PRD_OBS_RESUMIDA'
+      Origin = 'PRD_OBS_RESUMIDA'
+      Size = 200
+    end
+    object fdqryTB_PRODUTOPRD_ALTERAR_PRECO: TStringField
+      FieldName = 'PRD_ALTERAR_PRECO'
+      Origin = 'PRD_ALTERAR_PRECO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_OBRIGAR_VALIDADE_LOTE: TStringField
+      FieldName = 'PRD_OBRIGAR_VALIDADE_LOTE'
+      Origin = 'PRD_OBRIGAR_VALIDADE_LOTE'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_VALIDAR_QTDE_LOTE: TStringField
+      FieldName = 'PRD_VALIDAR_QTDE_LOTE'
+      Origin = 'PRD_VALIDAR_QTDE_LOTE'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_USAR_LIGACAO: TStringField
+      FieldName = 'PRD_USAR_LIGACAO'
+      Origin = 'PRD_USAR_LIGACAO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_PRODUTO_NF: TIntegerField
+      FieldName = 'PRD_PRODUTO_NF'
+      Origin = 'PRD_PRODUTO_NF'
+    end
+    object fdqryTB_PRODUTOPRD_VASILHAME: TIntegerField
+      FieldName = 'PRD_VASILHAME'
+      Origin = 'PRD_VASILHAME'
+    end
+    object fdqryTB_PRODUTOPRD_STATUS_VASILHAME: TStringField
+      FieldName = 'PRD_STATUS_VASILHAME'
+      Origin = 'PRD_STATUS_VASILHAME'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_MOEDA: TIntegerField
+      FieldName = 'PRD_MOEDA'
+      Origin = 'PRD_MOEDA'
+    end
+    object fdqryTB_PRODUTOPRD_IFOOD: TStringField
+      FieldName = 'PRD_IFOOD'
+      Origin = 'PRD_IFOOD'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_WORDPRESS: TStringField
+      FieldName = 'PRD_WORDPRESS'
+      Origin = 'PRD_WORDPRESS'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_MINIMO: TFMTBCDField
+      FieldName = 'PRD_PRECO_MINIMO'
+      Origin = 'PRD_PRECO_MINIMO'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOPRD_FAVORITO: TStringField
+      FieldName = 'PRD_FAVORITO'
+      Origin = 'PRD_FAVORITO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_TIPO_VALIDADE: TStringField
+      FieldName = 'PRD_TIPO_VALIDADE'
+      Origin = 'PRD_TIPO_VALIDADE'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_VALOR_VALIDADE: TIntegerField
+      FieldName = 'PRD_VALOR_VALIDADE'
+      Origin = 'PRD_VALOR_VALIDADE'
+    end
+    object fdqryTB_PRODUTOPRD_FORN_LOTE: TStringField
+      FieldName = 'PRD_FORN_LOTE'
+      Origin = 'PRD_FORN_LOTE'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_INFADPROD: TStringField
+      FieldName = 'PRD_INFADPROD'
+      Origin = 'PRD_INFADPROD'
+      Size = 500
+    end
+    object fdqryTB_PRODUTOPRD_TIPO_VALOR_PROM: TStringField
+      FieldName = 'PRD_TIPO_VALOR_PROM'
+      Origin = 'PRD_TIPO_VALOR_PROM'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_CASAS_DECIMAIS_PRECO: TIntegerField
+      FieldName = 'PRD_CASAS_DECIMAIS_PRECO'
+      Origin = 'PRD_CASAS_DECIMAIS_PRECO'
+    end
+    object fdqryTB_PRODUTOPRD_ID_IFOOD: TStringField
+      FieldName = 'PRD_ID_IFOOD'
+      Origin = 'PRD_ID_IFOOD'
+      Size = 100
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_MINIMO_PERC: TBCDField
+      FieldName = 'PRD_PRECO_MINIMO_PERC'
+      Origin = 'PRD_PRECO_MINIMO_PERC'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTOPRD_CODIGO_FISCAL: TStringField
+      FieldName = 'PRD_CODIGO_FISCAL'
+      Origin = 'PRD_CODIGO_FISCAL'
+      Size = 60
+    end
+    object fdqryTB_PRODUTOPRD_DT_CODIGO: TDateField
+      FieldName = 'PRD_DT_CODIGO'
+      Origin = 'PRD_DT_CODIGO'
+    end
+    object fdqryTB_PRODUTOPRD_CODIGO_FISCAL_ANT: TStringField
+      FieldName = 'PRD_CODIGO_FISCAL_ANT'
+      Origin = 'PRD_CODIGO_FISCAL_ANT'
+      Size = 60
+    end
+    object fdqryTB_PRODUTOPRD_DT_CODIGO_ANT: TDateField
+      FieldName = 'PRD_DT_CODIGO_ANT'
+      Origin = 'PRD_DT_CODIGO_ANT'
+    end
+    object fdqryTB_PRODUTOPRD_VENDER_AREA_VOLUME: TStringField
+      FieldName = 'PRD_VENDER_AREA_VOLUME'
+      Origin = 'PRD_VENDER_AREA_VOLUME'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_QUARENTENA_AO_PRODUZIR: TStringField
+      FieldName = 'PRD_QUARENTENA_AO_PRODUZIR'
+      Origin = 'PRD_QUARENTENA_AO_PRODUZIR'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_QUARENTENA_DIAS: TIntegerField
+      FieldName = 'PRD_QUARENTENA_DIAS'
+      Origin = 'PRD_QUARENTENA_DIAS'
+    end
+    object fdqryTB_PRODUTOPRD_TRAY: TStringField
+      FieldName = 'PRD_TRAY'
+      Origin = 'PRD_TRAY'
+      Size = 100
+    end
+    object fdqryTB_PRODUTOPRD_LARGURA: TFMTBCDField
+      FieldName = 'PRD_LARGURA'
+      Origin = 'PRD_LARGURA'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOPRD_ALTURA: TFMTBCDField
+      FieldName = 'PRD_ALTURA'
+      Origin = 'PRD_ALTURA'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOPRD_PROFUNDIDADE: TFMTBCDField
+      FieldName = 'PRD_PROFUNDIDADE'
+      Origin = 'PRD_PROFUNDIDADE'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOPRD_PIZZA: TStringField
+      FieldName = 'PRD_PIZZA'
+      Origin = 'PRD_PIZZA'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_NR_PEDACOS: TIntegerField
+      FieldName = 'PRD_NR_PEDACOS'
+      Origin = 'PRD_NR_PEDACOS'
+    end
+    object fdqryTB_PRODUTOPRD_MAX_SABORES: TIntegerField
+      FieldName = 'PRD_MAX_SABORES'
+      Origin = 'PRD_MAX_SABORES'
+    end
+    object fdqryTB_PRODUTOPRD_MONTAR_PRECO_SABORES: TStringField
+      FieldName = 'PRD_MONTAR_PRECO_SABORES'
+      Origin = 'PRD_MONTAR_PRECO_SABORES'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_TIPO_CASHBACK: TStringField
+      FieldName = 'PRD_TIPO_CASHBACK'
+      Origin = 'PRD_TIPO_CASHBACK'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_VALOR_CASHBACK: TBCDField
+      FieldName = 'PRD_VALOR_CASHBACK'
+      Origin = 'PRD_VALOR_CASHBACK'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTOPRD_SOLICITA_COD_DEV_VASILHAME: TStringField
+      FieldName = 'PRD_SOLICITA_COD_DEV_VASILHAME'
+      Origin = 'PRD_SOLICITA_COD_DEV_VASILHAME'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_AREA_CAIXA: TFMTBCDField
+      FieldName = 'PRD_AREA_CAIXA'
+      Origin = 'PRD_AREA_CAIXA'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOPRD_ID_WORDPRESS: TStringField
+      FieldName = 'PRD_ID_WORDPRESS'
+      Origin = 'PRD_ID_WORDPRESS'
+      Size = 100
+    end
+    object fdqryTB_PRODUTOPRD_URL_BBIMG: TStringField
+      FieldName = 'PRD_URL_BBIMG'
+      Origin = 'PRD_URL_BBIMG'
+      Size = 2000
+    end
+    object fdqryTB_PRODUTOPRD_APLICAR_TX_SERVICO: TStringField
+      FieldName = 'PRD_APLICAR_TX_SERVICO'
+      Origin = 'PRD_APLICAR_TX_SERVICO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_TIPO_VARIACAO: TIntegerField
+      FieldName = 'PRD_TIPO_VARIACAO'
+      Origin = 'PRD_TIPO_VARIACAO'
+    end
+    object fdqryTB_PRODUTOPRD_ID_MELI: TStringField
+      FieldName = 'PRD_ID_MELI'
+      Origin = 'PRD_ID_MELI'
+      Size = 50
+    end
+    object fdqryTB_PRODUTOPRD_SKU: TStringField
+      FieldName = 'PRD_SKU'
+      Origin = 'PRD_SKU'
+      Size = 100
+    end
+    object fdqryTB_PRODUTOPRD_ULTIMO_ENVIO_ECOMMERCE: TSQLTimeStampField
+      FieldName = 'PRD_ULTIMO_ENVIO_ECOMMERCE'
+      Origin = 'PRD_ULTIMO_ENVIO_ECOMMERCE'
+    end
+    object fdqryTB_PRODUTOPRD_IFOOD_SERVES: TStringField
+      FieldName = 'PRD_IFOOD_SERVES'
+      Origin = 'PRD_IFOOD_SERVES'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_QTD_MAX_SENHA: TFMTBCDField
+      FieldName = 'PRD_QTD_MAX_SENHA'
+      Origin = 'PRD_QTD_MAX_SENHA'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOPRD_PRECO_COMPRA: TFMTBCDField
+      FieldName = 'PRD_PRECO_COMPRA'
+      Origin = 'PRD_PRECO_COMPRA'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOPRD_CUSTO_AQUISICAO: TFMTBCDField
+      FieldName = 'PRD_CUSTO_AQUISICAO'
+      Origin = 'PRD_CUSTO_AQUISICAO'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOPRD_CUSTO_CONTABIL: TFMTBCDField
+      FieldName = 'PRD_CUSTO_CONTABIL'
+      Origin = 'PRD_CUSTO_CONTABIL'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOPRD_INF_ADC_C177: TStringField
+      FieldName = 'PRD_INF_ADC_C177'
+      Origin = 'PRD_INF_ADC_C177'
+      Size = 30
+    end
+    object fdqryTB_PRODUTOPRD_CESTA_BASICA: TStringField
+      FieldName = 'PRD_CESTA_BASICA'
+      Origin = 'PRD_CESTA_BASICA'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_REFEICAO: TStringField
+      FieldName = 'PRD_REFEICAO'
+      Origin = 'PRD_REFEICAO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTOPRD_CUSTO_CX_MASTER: TFMTBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRD_CUSTO_CX_MASTER'
+      Origin = 'PRD_CUSTO_CX_MASTER'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_PRODUTOCUSTO_MEDIO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'CUSTO_MEDIO'
+      Origin = 'CUSTO_MEDIO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOCUSTO_MEDIO_NF: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'CUSTO_MEDIO_NF'
+      Origin = 'CUSTO_MEDIO_NF'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOESTOQUE_RESERVADO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'ESTOQUE_RESERVADO'
+      Origin = 'ESTOQUE_RESERVADO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOESTOQUE_PRODUTO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'ESTOQUE_PRODUTO'
+      Origin = 'ESTOQUE_PRODUTO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+    end
+    object fdqryTB_PRODUTOESTOQUE_PRODUTO_NF: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'ESTOQUE_PRODUTO_NF'
+      Origin = 'ESTOQUE_PRODUTO_NF'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
     end
   end
   object fdqryLISTA_PRODUTO_MOV: TFDQuery
@@ -2204,185 +2417,136 @@ object DMProduto: TDMProduto
       Required = True
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_TIPO_PRODUTO: TStringField
-      DisplayLabel = 'Tipo Produto'
       FieldName = 'PRDT_TIPO_PRODUTO'
       Origin = 'PRDT_TIPO_PRODUTO'
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_CST: TStringField
-      DisplayLabel = 'ICMS CST'
       FieldName = 'PRDT_ICMS_CST'
       Origin = 'PRDT_ICMS_CST'
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ALIQ: TBCDField
-      DisplayLabel = 'ICMS Al'#237'quota'
       FieldName = 'PRDT_ICMS_ALIQ'
       Origin = 'PRDT_ICMS_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST: TStringField
-      DisplayLabel = 'IPI CST'
       FieldName = 'PRDT_IPI_CST'
       Origin = 'PRDT_IPI_CST'
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ALIQ: TBCDField
-      DisplayLabel = 'IPI Al'#237'quota'
       FieldName = 'PRDT_IPI_ALIQ'
       Origin = 'PRDT_IPI_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_SAI: TStringField
-      DisplayLabel = 'PIS CST Sa'#237'da'
       FieldName = 'PRDT_PIS_CST_SAI'
       Origin = 'PRDT_PIS_CST_SAI'
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_NAT: TStringField
-      DisplayLabel = 'Nat. PIS'
       FieldName = 'PRDT_PIS_NAT'
       Origin = 'PRDT_PIS_NAT'
       Size = 3
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_SAI: TBCDField
-      DisplayLabel = 'PIS Al'#237'quota Sa'#237'da'
       FieldName = 'PRDT_PIS_ALIQ_SAI'
       Origin = 'PRDT_PIS_ALIQ_SAI'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_ENT: TStringField
-      DisplayLabel = 'PIS CST Entrada'
       FieldName = 'PRDT_PIS_CST_ENT'
       Origin = 'PRDT_PIS_CST_ENT'
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_ENT: TBCDField
-      DisplayLabel = 'PIS Al'#237'quota Entrada'
       FieldName = 'PRDT_PIS_ALIQ_ENT'
       Origin = 'PRDT_PIS_ALIQ_ENT'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_SAI: TStringField
-      DisplayLabel = 'COFINS CST Sa'#237'da'
       FieldName = 'PRDT_CONFINS_CST_SAI'
       Origin = 'PRDT_CONFINS_CST_SAI'
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_NAT: TStringField
-      DisplayLabel = 'Nat. COFINS'
       FieldName = 'PRDT_CONFINS_NAT'
       Origin = 'PRDT_CONFINS_NAT'
       Size = 3
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_SAI: TBCDField
-      DisplayLabel = 'COFINS Al'#237'quota Sa'#237'da'
       FieldName = 'PRDT_CONFINS_ALIQ_SAI'
       Origin = 'PRDT_CONFINS_ALIQ_SAI'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_ENT: TStringField
-      DisplayLabel = 'COFINS CST Entrada'
       FieldName = 'PRDT_CONFINS_CST_ENT'
       Origin = 'PRDT_CONFINS_CST_ENT'
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT: TBCDField
-      DisplayLabel = 'COFINS Al'#237'quota Entrada'
       FieldName = 'PRDT_CONFINS_ALIQ_ENT'
       Origin = 'PRDT_CONFINS_ALIQ_ENT'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ORIGEM: TStringField
-      DisplayLabel = 'Origem'
       FieldName = 'PRDT_ICMS_ORIGEM'
       Origin = 'PRDT_ICMS_ORIGEM'
       Size = 1
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_CSOSN: TStringField
-      DisplayLabel = 'CSOSN'
       FieldName = 'PRDT_ICMS_CSOSN'
       Origin = 'PRDT_ICMS_CSOSN'
       Size = 4
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ALIQ_CRED: TBCDField
-      DisplayLabel = 'ICMS Al'#237'quota Cr'#233'dito'
       FieldName = 'PRDT_ICMS_ALIQ_CRED'
       Origin = 'PRDT_ICMS_ALIQ_CRED'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MVA: TBCDField
-      DisplayLabel = 'MVA'
       FieldName = 'PRDT_ICMS_MVA'
       Origin = 'PRDT_ICMS_MVA'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_TRIBUTACAO_ECF: TStringField
-      DisplayLabel = 'Tributa'#231#227'o ECF'
       FieldName = 'PRDT_TRIBUTACAO_ECF'
       Origin = 'PRDT_TRIBUTACAO_ECF'
       Size = 1
     end
-    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MOD_BC: TStringField
-      DisplayLabel = 'Mod. BC. ICMS'
-      FieldName = 'PRDT_ICMS_MOD_BC'
-      Origin = 'PRDT_ICMS_MOD_BC'
-      Size = 1
-    end
-    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_BC: TBCDField
-      DisplayLabel = 'Red. BC ICMS'
-      FieldName = 'PRDT_ICMS_RED_BC'
-      Origin = 'PRDT_ICMS_RED_BC'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_MOD_BC: TIntegerField
-      DisplayLabel = 'Mod. BC. ST'
       FieldName = 'PRDT_ICMS_ST_MOD_BC'
       Origin = 'PRDT_ICMS_ST_MOD_BC'
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_ALIQ: TBCDField
-      DisplayLabel = 'Aliq. ST'
       FieldName = 'PRDT_ICMS_ST_ALIQ'
       Origin = 'PRDT_ICMS_ST_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_RED_BC: TBCDField
-      DisplayLabel = 'Red. BC. ST'
       FieldName = 'PRDT_ICMS_ST_RED_BC'
       Origin = 'PRDT_ICMS_ST_RED_BC'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_BC: TBCDField
+      FieldName = 'PRDT_ICMS_RED_BC'
+      Origin = 'PRDT_ICMS_RED_BC'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_GRUPO_TRIB: TIntegerField
-      DisplayLabel = 'Grupo Tributa'#231#227'o'
       FieldName = 'PRDT_GRUPO_TRIB'
       Origin = 'PRDT_GRUPO_TRIB'
     end
@@ -2392,131 +2556,94 @@ object DMProduto: TDMProduto
       Size = 7
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CEST_NCM: TStringField
-      DisplayLabel = 'CEST NCM'
       FieldName = 'PRDT_CEST_NCM'
       Origin = 'PRDT_CEST_NCM'
       Size = 8
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CALCULA_FCI: TStringField
-      DisplayLabel = 'Calcula FCI'
       FieldName = 'PRDT_CALCULA_FCI'
       Origin = 'PRDT_CALCULA_FCI'
       Size = 1
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CODIGO_FCI: TStringField
-      DisplayLabel = 'C'#243'digo FCI'
       FieldName = 'PRDT_CODIGO_FCI'
       Origin = 'PRDT_CODIGO_FCI'
       Size = 50
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CONTEUDO_IMPORTACAO: TBCDField
-      DisplayLabel = 'CI (%)'
       FieldName = 'PRDT_CONTEUDO_IMPORTACAO'
       Origin = 'PRDT_CONTEUDO_IMPORTACAO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ULTIMO_FCI: TIntegerField
-      DisplayLabel = 'FCI'
       FieldName = 'PRDT_ULTIMO_FCI'
       Origin = 'PRDT_ULTIMO_FCI'
     end
-    object fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ST_ALIQ: TBCDField
-      DisplayLabel = 'FCP ST (%)'
-      FieldName = 'PRDT_FCP_ST_ALIQ'
-      Origin = 'PRDT_FCP_ST_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ALIQ: TBCDField
-      DisplayLabel = 'FCP (%)'
-      FieldName = 'PRDT_FCP_ALIQ'
-      Origin = 'PRDT_FCP_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_DT_FCI: TSQLTimeStampField
-      DisplayLabel = 'Data e hora FCI'
       FieldName = 'PRDT_DT_FCI'
       Origin = 'PRDT_DT_FCI'
     end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ALIQ: TBCDField
+      FieldName = 'PRDT_FCP_ALIQ'
+      Origin = 'PRDT_FCP_ALIQ'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ST_ALIQ: TBCDField
+      FieldName = 'PRDT_FCP_ST_ALIQ'
+      Origin = 'PRDT_FCP_ST_ALIQ'
+      Precision = 18
+      Size = 2
+    end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ST_BC_RET: TBCDField
-      DisplayLabel = 'Base FCP ST Retido'
       FieldName = 'PRDT_FCP_ST_BC_RET'
       Origin = 'PRDT_FCP_ST_BC_RET'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ST_VALOR_RET: TBCDField
-      DisplayLabel = 'Valor FCP ST Retido'
       FieldName = 'PRDT_FCP_ST_VALOR_RET'
       Origin = 'PRDT_FCP_ST_VALOR_RET'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ST_BC_RET: TBCDField
-      DisplayLabel = 'Base ST Retido'
       FieldName = 'PRDT_ST_BC_RET'
       Origin = 'PRDT_ST_BC_RET'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ST_VALOR_RET: TBCDField
-      DisplayLabel = 'Valor ST Retido'
       FieldName = 'PRDT_ST_VALOR_RET'
       Origin = 'PRDT_ST_VALOR_RET'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_VALOR_RET: TBCDField
-      DisplayLabel = 'Valor ICMS Substituto'
       FieldName = 'PRDT_ICMS_VALOR_RET'
       Origin = 'PRDT_ICMS_VALOR_RET'
-      DisplayFormat = ',0.00'
-      EditFormat = 'v'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ST_ALIQ_RET: TBCDField
+      FieldName = 'PRDT_FCP_ST_ALIQ_RET'
+      Origin = 'PRDT_FCP_ST_ALIQ_RET'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_MOT_DESON: TIntegerField
-      DisplayLabel = 'Motivo Desonera'#231#227'o'
       FieldName = 'PRDT_MOT_DESON'
       Origin = 'PRDT_MOT_DESON'
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_COD_BENEF: TStringField
-      DisplayLabel = 'C'#243'digo Benefici'#225'rio'
       FieldName = 'PRDT_COD_BENEF'
       Origin = 'PRDT_COD_BENEF'
       Size = 10
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_DIF_ALIQ: TBCDField
-      DisplayLabel = 'Diferimento Al'#237'quota'
       FieldName = 'PRDT_DIF_ALIQ'
       Origin = 'PRDT_DIF_ALIQ'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ST_ALIQ_RET: TBCDField
-      DisplayLabel = 'Al'#237'quota FCP ST Retido'
-      FieldName = 'PRDT_FCP_ST_ALIQ_RET'
-      Origin = 'PRDT_FCP_ST_ALIQ_RET'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -2545,6 +2672,71 @@ object DMProduto: TDMProduto
       FieldName = 'PRDT_IPI_ENQ'
       Origin = 'PRDT_IPI_ENQ'
       Size = 3
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_BC: TBCDField
+      FieldName = 'PRDT_ICMS_BC'
+      Origin = 'PRDT_ICMS_BC'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MONO: TBCDField
+      FieldName = 'PRDT_ICMS_MONO'
+      Origin = 'PRDT_ICMS_MONO'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MONO_RETEN: TBCDField
+      FieldName = 'PRDT_ICMS_MONO_RETEN'
+      Origin = 'PRDT_ICMS_MONO_RETEN'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_MONO: TBCDField
+      FieldName = 'PRDT_ICMS_RED_MONO'
+      Origin = 'PRDT_ICMS_RED_MONO'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MOT_RED_MONO: TStringField
+      FieldName = 'PRDT_ICMS_MOT_RED_MONO'
+      Origin = 'PRDT_ICMS_MOT_RED_MONO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MONO_RET: TBCDField
+      FieldName = 'PRDT_ICMS_MONO_RET'
+      Origin = 'PRDT_ICMS_MONO_RET'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_MONO_DIF_ALIQ: TBCDField
+      FieldName = 'PRDT_MONO_DIF_ALIQ'
+      Origin = 'PRDT_MONO_DIF_ALIQ'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_COD_CRED_PRESUMIDO: TStringField
+      FieldName = 'PRDT_COD_CRED_PRESUMIDO'
+      Origin = 'PRDT_COD_CRED_PRESUMIDO'
+      Size = 10
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_CRED_PRESUMIDO_ALIQ: TBCDField
+      FieldName = 'PRDT_CRED_PRESUMIDO_ALIQ'
+      Origin = 'PRDT_CRED_PRESUMIDO_ALIQ'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA: TIntegerField
+      FieldName = 'PRDT_REGRA_TRIBUTARIA'
+      Origin = 'PRDT_REGRA_TRIBUTARIA'
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_TIPO_CREDITO: TStringField
+      FieldName = 'PRDT_TIPO_CREDITO'
+      Origin = 'PRDT_TIPO_CREDITO'
+      Size = 3
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_CONTRIB_SOCIAL: TStringField
+      FieldName = 'PRDT_CONTRIB_SOCIAL'
+      Origin = 'PRDT_CONTRIB_SOCIAL'
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MOD_BC: TIntegerField
+      FieldName = 'PRDT_ICMS_MOD_BC'
+      Origin = 'PRDT_ICMS_MOD_BC'
     end
   end
   object dsTB_PRODUTO_TRIBUTO: TDataSource
@@ -5925,56 +6117,58 @@ object DMProduto: TDMProduto
     FetchOptions.AssignedValues = [evMode, evRecsSkip, evRecsMax, evRowsetSize, evAutoClose, evRecordCountMode, evUnidirectional, evCursorKind, evAutoFetchAll]
     FetchOptions.RecsSkip = 1
     SQL.Strings = (
-      'select '
-      '    tb_produto.prd_empresa,'
-      '    tb_produto.prd_id,'
-      '    tb_produto.prd_referencia,'
+      'select'
+      '  p.prd_empresa,'
+      '  p.prd_id,'
+      '  p.prd_referencia,'
+      '  cb.prd_cod_barras,'
+      '  p.prd_descricao,'
+      '  p.prd_limite_desconto,'
+      '  p.prd_grupo,'
+      '  p.prd_subgrupo,'
+      '  p.prd_marca,'
+      '  p.prd_un_compra,'
+      '  p.prd_preco_custo,'
+      '  p.prd_un_venda,'
+      '  p.prd_preco_venda,'
+      '  p.prd_tipo_produto,'
+      '  p.prd_status,'
+      '  p.prd_lucro,'
+      '  p.prd_estoque,'
+      '  p.prd_estoque_nf,'
+      '  p.prd_estoque_minimo,'
+      '  g.pgru_descricao,'
+      '  m.pmar_descricao,'
+      '  p.prd_ncm,'
+      '  coalesce(p.prd_especial, '#39'N'#39') as prd_especial,'
+      '  p.prd_preco_venda_atacado,'
+      '  p.prd_preco_venda_varejo,'
+      '  p.prd_preco_venda_shopping'
+      'from tb_produto p'
+      'left join tb_prod_grupo g'
       
-        '    (select first 1 tb_prod_codigo_barras.prdc_cod_barras from t' +
-        'b_prod_codigo_barras '
+        '  on (p.prd_grupo = g.pgru_id) and (p.prd_empresa = g.pgru_empre' +
+        'sa)'
+      'left join tb_prod_marca m'
       
-        '      where (tb_prod_codigo_barras.prdc_empresa = :prd_empresa) ' +
-        '                     '
+        '  on (p.prd_marca = m.pmar_id) and (p.prd_empresa = m.pmar_empre' +
+        'sa)'
+      'left join ('
       
-        '      and (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_i' +
-        'd)                   '
-      
-        '      and (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')         ' +
-        '                   '
-      
-        '     ) as prd_cod_barras,                                       ' +
-        '                    '
-      ''
-      '    tb_produto.prd_descricao,'
-      '    tb_produto.prd_grupo,'
-      '    tb_produto.prd_subgrupo,'
-      '    tb_produto.prd_marca,'
-      '    tb_produto.prd_un_compra,'
-      '    tb_produto.prd_preco_custo,'
-      '    tb_produto.prd_un_venda,'
-      '    tb_produto.prd_preco_venda,'
-      '    tb_produto.prd_tipo_produto,   '
-      '    tb_produto.prd_status,'
-      '    tb_produto.prd_lucro,'
-      '    tb_produto.prd_estoque,'
-      '    tb_produto.prd_estoque_nf,'
-      '    tb_produto.prd_estoque_minimo,'
-      '    tb_prod_grupo.pgru_descricao,'
-      '    tb_prod_marca.pmar_descricao,'
-      '    tb_produto.prd_ncm'
-      'from tb_produto'
-      
-        '  left outer join tb_prod_grupo on (tb_produto.prd_grupo = tb_pr' +
-        'od_grupo.pgru_id) and (tb_produto.prd_empresa = tb_prod_grupo.pg' +
-        'ru_empresa) '
-      
-        '  left outer join tb_prod_marca on (tb_produto.prd_marca = tb_pr' +
-        'od_marca.pmar_id) and (tb_produto.prd_empresa = tb_prod_marca.pm' +
-        'ar_empresa) '
+        '    -- derive table com o c'#243'digo de barras "principal" por produ' +
+        'to'
+      '    select prdc_produto,'
+      '           min(prdc_cod_barras) as prd_cod_barras'
+      '    from tb_prod_codigo_barras'
+      '    where prdc_empresa = :prd_empresa'
+      '      and prdc_principal = '#39'S'#39
+      '    group by prdc_produto'
+      ') cb on cb.prdc_produto = p.prd_id'
       'where'
-      '  (tb_produto.prd_empresa = :prd_empresa)'
-      ''
-      'order by tb_produto.prd_descricao')
+      '  p.prd_empresa = :prd_empresa'
+      '  and ( :incluir_inativos = '#39'I'#39' OR p.prd_status <> '#39'I'#39' )'
+      'order by p.prd_descricao'
+      '')
     Left = 1168
     Top = 121
     ParamData = <
@@ -5983,6 +6177,12 @@ object DMProduto: TDMProduto
         DataType = ftString
         ParamType = ptInput
         Value = '1'
+      end
+      item
+        Name = 'INCLUIR_INATIVOS'
+        DataType = ftFixedChar
+        ParamType = ptInput
+        Size = 1
       end>
     object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_STATUS: TStringField
       DisplayLabel = 'Status'
@@ -6112,6 +6312,53 @@ object DMProduto: TDMProduto
       DisplayFormat = ',0.0000'
       EditFormat = ',0.0000'
       Precision = 18
+    end
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_LIMITE_DESCONTO: TBCDField
+      FieldName = 'PRD_LIMITE_DESCONTO'
+      Origin = 'PRD_LIMITE_DESCONTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_GRUPO: TIntegerField
+      FieldName = 'PRD_GRUPO'
+      Origin = 'PRD_GRUPO'
+    end
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_SUBGRUPO: TIntegerField
+      FieldName = 'PRD_SUBGRUPO'
+      Origin = 'PRD_SUBGRUPO'
+    end
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_MARCA: TIntegerField
+      FieldName = 'PRD_MARCA'
+      Origin = 'PRD_MARCA'
+    end
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ESPECIAL: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'PRD_ESPECIAL'
+      Origin = 'PRD_ESPECIAL'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 1
+    end
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_PRECO_VENDA_ATACADO: TBCDField
+      FieldName = 'PRD_PRECO_VENDA_ATACADO'
+      Origin = 'PRD_PRECO_VENDA_ATACADO'
+      Precision = 18
+    end
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_PRECO_VENDA_VAREJO: TBCDField
+      FieldName = 'PRD_PRECO_VENDA_VAREJO'
+      Origin = 'PRD_PRECO_VENDA_VAREJO'
+      Precision = 18
+    end
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_PRECO_VENDA_SHOPPING: TBCDField
+      FieldName = 'PRD_PRECO_VENDA_SHOPPING'
+      Origin = 'PRD_PRECO_VENDA_SHOPPING'
+      Precision = 18
+    end
+    object fdqryPESQUISA_PRODUTO_ESTOQUEPRD_EMPRESA: TIntegerField
+      FieldName = 'PRD_EMPRESA'
+      Origin = 'PRD_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
     end
   end
   object fdqryLISTA_PRODUTO_CORES: TFDQuery
@@ -14292,5 +14539,362 @@ object DMProduto: TDMProduto
     DataSet = fdqryLISTA_PRODUTO_ANALISE
     Left = 995
     Top = 517
+  end
+  object fdqryTB_PRODUTO_SERVICO: TFDQuery
+    FieldOptions.UpdatePersistent = True
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsProduto
+    FormatOptions.AssignedValues = [fvMaxBcdPrecision]
+    FormatOptions.MaxBcdPrecision = 20
+    UpdateOptions.KeyFields = 'PRDS_PRODUTO;PRDS_EMPRESA'
+    SQL.Strings = (
+      'select '
+      '    tb_produto_servico.*'
+      'from tb_produto_servico'
+      'where '
+      '   ('
+      '      (tb_produto_servico.prds_empresa = :prds_empresa)'
+      '   and '
+      '      (tb_produto_servico.prds_produto = :prds_produto)'
+      '   )')
+    Left = 624
+    Top = 624
+    ParamData = <
+      item
+        Name = 'PRDS_EMPRESA'
+        ParamType = ptInput
+      end
+      item
+        Name = 'PRDS_PRODUTO'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object fdqryTB_PRODUTO_SERVICOPRDS_PRODUTO: TIntegerField
+      DisplayLabel = 'Produto'
+      FieldName = 'PRDS_PRODUTO'
+      Origin = 'PRDS_PRODUTO'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_EMPRESA: TIntegerField
+      FieldName = 'PRDS_EMPRESA'
+      Origin = 'PRDS_EMPRESA'
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_COD_NACIONAL: TStringField
+      DisplayLabel = 'LC116'
+      FieldName = 'PRDS_COD_NACIONAL'
+      Origin = 'PRDS_COD_NACIONAL'
+      Size = 10
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_COD_MUNICIPAL: TStringField
+      DisplayLabel = 'C'#243'digo Municipal'
+      FieldName = 'PRDS_COD_MUNICIPAL'
+      Origin = 'PRDS_COD_MUNICIPAL'
+      Size = 10
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_NBS: TStringField
+      DisplayLabel = 'NBS'
+      FieldName = 'PRDS_NBS'
+      Origin = 'PRDS_NBS'
+      Size = 10
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_CNAE: TStringField
+      DisplayLabel = 'CNAE'
+      FieldName = 'PRDS_CNAE'
+      Origin = 'PRDS_CNAE'
+      Size = 10
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_RESP_RETENCAO: TIntegerField
+      DisplayLabel = 'Respons'#225'vel Reten'#231#227'o'
+      FieldName = 'PRDS_RESP_RETENCAO'
+      Origin = 'PRDS_RESP_RETENCAO'
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_EXIGENCIA_ISS: TIntegerField
+      DisplayLabel = 'Exig'#234'ncia ISS'
+      FieldName = 'PRDS_EXIGENCIA_ISS'
+      Origin = 'PRDS_EXIGENCIA_ISS'
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_NR_PROCESSO: TStringField
+      DisplayLabel = 'Nr Processo'
+      FieldName = 'PRDS_NR_PROCESSO'
+      Origin = 'PRDS_NR_PROCESSO'
+      Size = 30
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_ISS_RETIDO: TStringField
+      DisplayLabel = 'Reter ISS'
+      FieldName = 'PRDS_ISS_RETIDO'
+      Origin = 'PRDS_ISS_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_ALIQ_PIS: TBCDField
+      DisplayLabel = 'Aliq. PIS'
+      FieldName = 'PRDS_ALIQ_PIS'
+      Origin = 'PRDS_ALIQ_PIS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_PIS_RETIDO: TStringField
+      DisplayLabel = 'Reter PIS'
+      FieldName = 'PRDS_PIS_RETIDO'
+      Origin = 'PRDS_PIS_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_ALIQ_COFINS: TBCDField
+      DisplayLabel = 'Aliq. COFINS'
+      FieldName = 'PRDS_ALIQ_COFINS'
+      Origin = 'PRDS_ALIQ_COFINS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_COFINS_RETIDO: TStringField
+      DisplayLabel = 'Reter COFINS'
+      FieldName = 'PRDS_COFINS_RETIDO'
+      Origin = 'PRDS_COFINS_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_ALIQ_CSLL: TBCDField
+      DisplayLabel = 'Aliq.CSLL'
+      FieldName = 'PRDS_ALIQ_CSLL'
+      Origin = 'PRDS_ALIQ_CSLL'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_CSLL_RETIDO: TStringField
+      DisplayLabel = 'Reter CSLL'
+      FieldName = 'PRDS_CSLL_RETIDO'
+      Origin = 'PRDS_CSLL_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_ALIQ_IR: TBCDField
+      DisplayLabel = 'Aliq. IR'
+      FieldName = 'PRDS_ALIQ_IR'
+      Origin = 'PRDS_ALIQ_IR'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_IR_RETIDO: TStringField
+      DisplayLabel = 'Reter IR'
+      FieldName = 'PRDS_IR_RETIDO'
+      Origin = 'PRDS_IR_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_ALIQ_INSS: TBCDField
+      DisplayLabel = 'Aliq. INSS'
+      FieldName = 'PRDS_ALIQ_INSS'
+      Origin = 'PRDS_ALIQ_INSS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_INSS_RETIDO: TStringField
+      DisplayLabel = 'Reter INSS '
+      FieldName = 'PRDS_INSS_RETIDO'
+      Origin = 'PRDS_INSS_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_INCENTIVADOR_CULTURAL: TStringField
+      DisplayLabel = 'Incentivador Cultural'
+      FieldName = 'PRDS_INCENTIVADOR_CULTURAL'
+      Origin = 'PRDS_INCENTIVADOR_CULTURAL'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_CST_PIS_COFINS: TStringField
+      DisplayLabel = 'CST Pis/Cofins servi'#231'o'
+      FieldName = 'PRDS_CST_PIS_COFINS'
+      Origin = 'PRDS_CST_PIS_COFINS'
+      Size = 2
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_COD_SIT_TRIB: TStringField
+      DisplayLabel = 'C'#243'digo Situa'#231#227'o Tribut'#225'ria'
+      FieldName = 'PRDS_COD_SIT_TRIB'
+      Origin = 'PRDS_COD_SIT_TRIB'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_ALIQ_DEDUCAO: TBCDField
+      DisplayLabel = 'Aliq. Dedu'#231#227'o'
+      FieldName = 'PRDS_ALIQ_DEDUCAO'
+      Origin = 'PRDS_ALIQ_DEDUCAO'
+      DisplayFormat = ',0.00##'
+      EditFormat = ',0.00##'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_TIPO_MARCADOR: TStringField
+      FieldName = 'PRDS_TIPO_MARCADOR'
+      Origin = 'PRDS_TIPO_MARCADOR'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_CALCULA_AUT_MARCADOR: TStringField
+      FieldName = 'PRDS_CALCULA_AUT_MARCADOR'
+      Origin = 'PRDS_CALCULA_AUT_MARCADOR'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_OBRIGA_CODIGO_MARCADOR: TStringField
+      FieldName = 'PRDS_OBRIGA_CODIGO_MARCADOR'
+      Origin = 'PRDS_OBRIGA_CODIGO_MARCADOR'
+      Size = 1
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_ALIQ_ISS: TBCDField
+      FieldName = 'PRDS_ALIQ_ISS'
+      Origin = 'PRDS_ALIQ_ISS'
+      Precision = 18
+    end
+  end
+  object dsTB_PRODUTO_SERVICO: TDataSource
+    DataSet = fdqryTB_PRODUTO_SERVICO
+    Left = 624
+    Top = 672
+  end
+  object fdqryPESQUISA_EMPRESA: TFDQuery
+    FieldOptions.UpdatePersistent = True
+    Connection = DMBase.fdconBase
+    FormatOptions.AssignedValues = [fvMaxBcdPrecision]
+    FormatOptions.MaxBcdPrecision = 20
+    SQL.Strings = (
+      'select '
+      '    tb_empresa.emp_id,'
+      '    tb_empresa.emp_fantasia,'
+      '    tb_empresa.emp_razao_social,'
+      '    tb_empresa.emp_cnpj,'
+      '    tb_empresa.emp_ie,'
+      '    tb_empresa.emp_endereco,'
+      '    tb_empresa.emp_complemento,'
+      '    tb_empresa.emp_numero,'
+      '    tb_empresa.emp_bairro,'
+      '    tb_empresa.emp_cidade,'
+      '    tb_empresa.emp_cep,'
+      '    tb_empresa.emp_telefone,'
+      '    tb_empresa.emp_fax,'
+      '    tb_empresa.emp_celular,'
+      '    tb_empresa.emp_email,'
+      '    tb_empresa.emp_contato,'
+      '    tb_empresa.emp_dt_instituicao,'
+      '    tb_empresa.emp_observacao'
+      'from tb_empresa'
+      'where'
+      '   tb_empresa.emp_status = '#39'A'#39
+      '   order by tb_empresa.emp_fantasia')
+    Left = 806
+    Top = 575
+    object fdqryPESQUISA_EMPRESAEMP_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'EMP_ID'
+      Origin = 'EMP_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryPESQUISA_EMPRESAEMP_FANTASIA: TStringField
+      DisplayLabel = 'nome Fantasia'
+      DisplayWidth = 40
+      FieldName = 'EMP_FANTASIA'
+      Origin = 'EMP_FANTASIA'
+      Size = 80
+    end
+    object fdqryPESQUISA_EMPRESAEMP_RAZAO_SOCIAL: TStringField
+      DisplayLabel = 'Raz'#227'o Social'
+      DisplayWidth = 40
+      FieldName = 'EMP_RAZAO_SOCIAL'
+      Origin = 'EMP_RAZAO_SOCIAL'
+      Size = 80
+    end
+    object fdqryPESQUISA_EMPRESAEMP_CNPJ: TStringField
+      DisplayLabel = 'CNPJ'
+      FieldName = 'EMP_CNPJ'
+      Origin = 'EMP_CNPJ'
+      Size = 18
+    end
+    object fdqryPESQUISA_EMPRESAEMP_IE: TStringField
+      DisplayLabel = 'Insc. Estadual'
+      FieldName = 'EMP_IE'
+      Origin = 'EMP_IE'
+      Size = 18
+    end
+    object fdqryPESQUISA_EMPRESAEMP_ENDERECO: TStringField
+      FieldName = 'EMP_ENDERECO'
+      Origin = 'EMP_ENDERECO'
+      Visible = False
+      Size = 80
+    end
+    object fdqryPESQUISA_EMPRESAEMP_COMPLEMENTO: TStringField
+      FieldName = 'EMP_COMPLEMENTO'
+      Origin = 'EMP_COMPLEMENTO'
+      Visible = False
+    end
+    object fdqryPESQUISA_EMPRESAEMP_NUMERO: TStringField
+      FieldName = 'EMP_NUMERO'
+      Origin = 'EMP_NUMERO'
+      Visible = False
+      Size = 10
+    end
+    object fdqryPESQUISA_EMPRESAEMP_BAIRRO: TStringField
+      FieldName = 'EMP_BAIRRO'
+      Origin = 'EMP_BAIRRO'
+      Visible = False
+      Size = 50
+    end
+    object fdqryPESQUISA_EMPRESAEMP_CIDADE: TIntegerField
+      FieldName = 'EMP_CIDADE'
+      Origin = 'EMP_CIDADE'
+      Visible = False
+    end
+    object fdqryPESQUISA_EMPRESAEMP_CEP: TStringField
+      FieldName = 'EMP_CEP'
+      Origin = 'EMP_CEP'
+      Visible = False
+      Size = 10
+    end
+    object fdqryPESQUISA_EMPRESAEMP_TELEFONE: TStringField
+      FieldName = 'EMP_TELEFONE'
+      Origin = 'EMP_TELEFONE'
+      Visible = False
+    end
+    object fdqryPESQUISA_EMPRESAEMP_FAX: TStringField
+      FieldName = 'EMP_FAX'
+      Origin = 'EMP_FAX'
+      Visible = False
+    end
+    object fdqryPESQUISA_EMPRESAEMP_CELULAR: TStringField
+      FieldName = 'EMP_CELULAR'
+      Origin = 'EMP_CELULAR'
+      Visible = False
+    end
+    object fdqryPESQUISA_EMPRESAEMP_EMAIL: TStringField
+      FieldName = 'EMP_EMAIL'
+      Origin = 'EMP_EMAIL'
+      Visible = False
+      Size = 50
+    end
+    object fdqryPESQUISA_EMPRESAEMP_CONTATO: TStringField
+      FieldName = 'EMP_CONTATO'
+      Origin = 'EMP_CONTATO'
+      Visible = False
+      Size = 50
+    end
+    object fdqryPESQUISA_EMPRESAEMP_DT_INSTITUICAO: TDateField
+      FieldName = 'EMP_DT_INSTITUICAO'
+      Origin = 'EMP_DT_INSTITUICAO'
+      Visible = False
+    end
+    object fdqryPESQUISA_EMPRESAEMP_OBSERVACAO: TStringField
+      FieldName = 'EMP_OBSERVACAO'
+      Origin = 'EMP_OBSERVACAO'
+      Visible = False
+      Size = 100
+    end
+  end
+  object dsPESQUISA_EMPRESA: TDataSource
+    AutoEdit = False
+    DataSet = fdqryPESQUISA_EMPRESA
+    Left = 806
+    Top = 631
   end
 end

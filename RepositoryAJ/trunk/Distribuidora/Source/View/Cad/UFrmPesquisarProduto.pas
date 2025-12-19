@@ -42,7 +42,6 @@ type
     cxstylCor1: TcxStyle;
     cxstylCor2: TcxStyle;
     cxstylCor3: TcxStyle;
-    tmrPesquisa: TTimer;
     cxStyle1: TcxStyle;
     cxgrdPesquisa: TcxGrid;
     cxgrdbtblvwGridDBPesquisa: TcxGridDBTableView;
@@ -72,7 +71,6 @@ type
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure edtFiltroPropertiesChange(Sender: TObject);
-    procedure tmrPesquisaTimer(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure cxgrdbtblvwGridDBPesquisaColumnHeaderClick(
@@ -160,9 +158,15 @@ end;
 
 procedure TFrmPesquisarProdutos.edtFiltroPropertiesChange(Sender: TObject);
 begin
-  cxgrdbtblvwGridDBPesquisa.DataController.FindCriteria.text := (edtFiltro.Text);
-  tmrPesquisa.Enabled := True;
-  vTempo := 0;
+  try
+    //TcxGridTableControllerAccess(cxgrdCadastroDBTableView1.Controller).ApplyFindFilterText(edtFiltro.Text);
+    cxgrdbtblvwGridDBPesquisa.DataController.FindCriteria.text := (edtFiltro.Text);
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
 end;
 
 procedure TFrmPesquisarProdutos.FormKeyDown(Sender: TObject; var Key: Word;
@@ -180,13 +184,13 @@ begin
   cxgrdbtblvwGridDBPesquisaPRD_PRECO_CUSTO.Visible                 := (TGlobal.GetInstance.UsuVerCusto <> 'N');
   cxgrdbtblvwGridDBPesquisaPRD_LUCRO.VisibleForCustomization       := (TGlobal.GetInstance.UsuVerCusto <> 'N');
   cxgrdbtblvwGridDBPesquisaPRD_LUCRO.Visible                       := (TGlobal.GetInstance.UsuVerCusto <> 'N');
-// Abrir layout Grade Salva
+
+  // Abrir layout Grade Salva
   if FileExists(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini') then
     cxgrdbtblvwGridDBPesquisa.RestoreFromIniFile(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini');
-//    .......................................................................................................................
 
   edtFiltro.SetFocus;
-  tmrPesquisa.Enabled := False;
+
 end;
 
 procedure TFrmPesquisarProdutos.RestaurarGradeDefault1Click(Sender: TObject);
@@ -209,28 +213,6 @@ begin
     cxgrdbtblvwGridDBPesquisa.StoreToIniFile(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini');
   finally
     FreeAndNil(vHint);
-  end;
-end;
-
-procedure TFrmPesquisarProdutos.tmrPesquisaTimer(Sender: TObject);
-begin
-  vTempo := vTempo + 1;
-  if (vTempo = 1) then
-  begin
-    try
-      DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.DisableControls;
-      // Pesquiso o produto
-      UClassProduto.FiltrarQueryPesquisaProduto(Trim(edtFiltro.Text));
-      DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.EnableControls;
-      tmrPesquisa.Enabled := False;
-      if (DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.RecordCount = 0) then
-        edtFiltro.SetFocus;
-    except
-      on E : Exception do
-      begin
-        MessageDlg(E.Message, mtWarning, [mbOK], 0);
-      end;
-    end;
   end;
 end;
 

@@ -4,7 +4,7 @@ interface
 
 uses
   System.SysUtils, System.Classes,
-  Vcl.Controls, Vcl.Forms, UMovPadrao, vcl.Dialogs,
+  Vcl.Controls, Vcl.Forms, UCadPadrao, vcl.Dialogs,
 
   Data.DB,
   Vcl.StdCtrls,
@@ -38,10 +38,15 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, System.Actions, Vcl.ActnList,
+  Vcl.PlatformDefaultStyleActnCtrls, Vcl.ActnMan, UMovPadrao, cxContainer,
+  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  Vcl.ToolWin, Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovAcertoEstoque = class(TFrmMovPadrao)
+  TFrmMovAcertoEstoque = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1ACE_ID: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1ACE_PRODUTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1ACE_ESTOQUE_NOVO: TcxGridDBColumn;
@@ -50,14 +55,13 @@ type
     cxgrdbclmnCadastroDBTableView1PRD_DESCRICAO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1GRA_DESCRICAO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1ACE_STATUS: TcxGridDBColumn;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
     ilAcertoEstoque: TImageList;
     cxgrdbclmnCadastroDBTableView1ACE_HISTORICO: TcxGridDBColumn;
-    cxgrdCadastroDBTableView1ACE_TIPO_ESTOQUE: TcxGridDBColumn;
     btnAcertarEstoque: TBitBtn;
+    actnmngrLegenda: TActionManager;
+    actTodos: TAction;
+    actAtivo: TAction;
+    actInativo: TAction;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);

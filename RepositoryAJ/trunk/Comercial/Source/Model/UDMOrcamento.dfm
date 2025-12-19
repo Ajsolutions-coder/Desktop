@@ -1935,6 +1935,7 @@ object DMOrcamento: TDMOrcamento
       '    tb_produto.prd_utilizar_grade,'
       '    tb_produto.prd_descricao,'
       '    tb_produto.prd_un_venda,'
+      '    tb_produto.prd_preco_custo,'
       
         '    (case when (:Tabela_preco = '#39'A'#39') then Cast(Round((tb_produto' +
         '.prd_preco_venda + (tb_produto.prd_preco_venda * (Cast(:Tabela_V' +
@@ -2072,6 +2073,14 @@ object DMOrcamento: TDMOrcamento
       Origin = 'PRD_UTILIZAR_GRADE'
       Visible = False
       Size = 1
+    end
+    object fdqryPESQUISA_PRODUTOPRD_PRECO_CUSTO: TBCDField
+      DisplayLabel = 'Pre'#231'o Custo'
+      FieldName = 'PRD_PRECO_CUSTO'
+      Origin = 'PRD_PRECO_CUSTO'
+      DisplayFormat = ',0.00##'
+      EditFormat = ',0.00##'
+      Precision = 18
     end
   end
   object dsPESQUISA_PRODUTO: TDataSource

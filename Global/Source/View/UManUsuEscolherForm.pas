@@ -25,7 +25,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter;
+  dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, Vcl.Menus,
+  cxButtons;
 
 type
   TFrmManUsuEscolherForm = class(TForm)
@@ -36,8 +41,6 @@ type
     GridEscolherAcoesDBTableView: TcxGridDBTableView;
     GridEscolherAcoesLevel: TcxGridLevel;
     Panel1: TPanel;
-    btnCancelar: TBitBtn;
-    btnConfirmar: TBitBtn;
     cxstylrpstryCores: TcxStyleRepository;
     cxstylCor1: TcxStyle;
     cxstylCor2: TcxStyle;
@@ -47,6 +50,8 @@ type
     GridEscolherAcoesDBTableViewFORM_DESCRICAO: TcxGridDBColumn;
     GridEscolherAcoesDBTableViewFORM_ESCOLHER: TcxGridDBColumn;
     cxstylCorSel: TcxStyle;
+    btnCancelar: TcxButton;
+    btnConfirmar: TcxButton;
     constructor Create(AOwner: TComponent; pAbertura: TParametro);
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);

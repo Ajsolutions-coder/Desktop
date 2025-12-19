@@ -77,7 +77,6 @@ type
     AlterarVrios1: TMenuItem;
     cxgrdbclmnCadastroDBTableView1CLI_REDE: TcxGridDBColumn;
     Exportarcadastrocompleto: TMenuItem;
-    ExportarDadosSite1: TMenuItem;
     cxgrdbclmnCLI_GERAR_BOLETOS: TcxGridDBColumn;
     btnReceber: TcxButton;
     cxgrdbclmnCadastroDBTableView1CLI_STATUS: TcxGridDBColumn;
@@ -85,6 +84,7 @@ type
     actTodos: TAction;
     actAtivo: TAction;
     actInativo: TAction;
+    mntmN1: TMenuItem;
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);

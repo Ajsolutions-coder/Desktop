@@ -163,6 +163,10 @@ type
     fdqryTB_COLABORADORCOL_CONTA_DIG: TStringField;
     fdqryTB_COLABORADORCOL_CC_AG_DIG: TStringField;
     fdqryTB_COLABORADORCOL_SEPARADOR: TStringField;
+    fdqryTB_COLABORADORCOL_SELECIONADO: TStringField;
+    fdqryTB_COLABORADORCOL_USUARIO: TStringField;
+    fdqryTB_COLABORADORCOL_SENHA: TStringField;
+    fdqryTB_COLABORADORCOL_FOTO: TBlobField;
   private
     { Private declarations }
   public

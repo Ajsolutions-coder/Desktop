@@ -35,7 +35,8 @@ uses
   FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
   FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet,
   FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
-  cxTextEdit, cxMaskEdit, cxDropDownEdit, cxCheckBox;
+  cxTextEdit, cxMaskEdit, cxDropDownEdit, cxCheckBox,
+  Vcl.PlatformDefaultStyleActnCtrls, System.Actions, Vcl.ActnList;
 
 type
   TFrmMovPedidoLocacao = class(TFrmCadPadrao)
@@ -64,7 +65,16 @@ type
     N1: TMenuItem;
     statPrincipal: TStatusBar;
     tmrAtualizar: TTimer;
-    btnWhatsApp: TcxButton;
+    actnmngrLegenda: TActionManager;
+    actAberto: TAction;
+    actFaturado: TAction;
+    actCancelado: TAction;
+    actEmCarga: TAction;
+    actOrcamento: TAction;
+    actBloqueado: TAction;
+    btnDuplicar: TcxButton;
+    btnFaturar: TcxButton;
+    mntmEnviarLocaopeloWhatssApp1: TMenuItem;
     procedure btnIncluirClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -91,7 +101,14 @@ type
     procedure mniAlterarpedidoparaConsignado1Click(Sender: TObject);
     procedure btnConfiguraClick(Sender: TObject);
     procedure mntmImpressoporEmail1Click(Sender: TObject);
-    procedure btnWhatsAppClick(Sender: TObject);
+    procedure actAbertoExecute(Sender: TObject);
+    procedure actFaturadoExecute(Sender: TObject);
+    procedure actCanceladoExecute(Sender: TObject);
+    procedure actEmCargaExecute(Sender: TObject);
+    procedure actOrcamentoExecute(Sender: TObject);
+    procedure actBloqueadoExecute(Sender: TObject);
+    procedure btnDuplicarClick(Sender: TObject);
+    procedure mntmEnviarLocaopeloWhatssApp1Click(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -113,7 +130,7 @@ implementation
 
 
 uses UDMPedidoVenda, UClassPedidoVenda,
-  UManPedidoVendaFat, UManPedidoVendaImprimir,
+  UManPedidoLocacaoFat, UManPedidoVendaImprimir,
   UClassNotaFiscalEmitida, UClassBoleto, UClassRegistroUtilizado, UDMBase,
   UManPedidoVendaConfig, URelPedidoVendaEtiquetas, UManImpressaoEtiquetaPedidoVenda, UManLiberacaoSenha, UManPedidoVendaImprimirOS, UManNotaFiscalEmitida, UClassCliente, UManPedidoLocacao,
   UFtrPedidoLocacao;
@@ -156,10 +173,10 @@ begin
       end;
 
       ParametroAbertura.pInteger01 := DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger;
-      FrmManPedidoVendaFat := TFrmManPedidoVendaFat.Create(Self, vAcaoManutencao, ParametroAbertura);
-      FrmManPedidoVendaFat.ShowModal;
+      FrmManPedidoLocacaoFat := TFrmManPedidoLocacaoFat.Create(Self, vAcaoManutencao, ParametroAbertura);
+      FrmManPedidoLocacaoFat.ShowModal;
     finally
-      FrmManPedidoVendaFat.Release;
+      FrmManPedidoLocacaoFat.Release;
       UClassRegistroUtilizado.ExcluirRegistroUtilizado('PEDIDO VENDA', DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsString);
     end;
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh;
@@ -216,6 +233,42 @@ begin
   finally
     FrmManNotaFiscalEmitida.Release;
   end;
+end;
+
+procedure TFrmMovPedidoLocacao.actAbertoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoLocacao.actBloqueadoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoLocacao.actCanceladoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoLocacao.actEmCargaExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoLocacao.actFaturadoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoLocacao.actOrcamentoExecute(Sender: TObject);
+begin
+  inherited;
+//
 end;
 
 procedure TFrmMovPedidoLocacao.btnAlterarClick(Sender: TObject);
@@ -336,7 +389,6 @@ begin
   try
     if (vStatusPedido = 'F') then
     begin
-//      raise Exception.Create('Não é possível Faturar Pedido de venda já faturado.');
       MessageDlg('Não é possível Faturar Pedido de venda já faturado.', mtWarning, [mbOK], 0);
       DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh;
       Exit;
@@ -344,7 +396,6 @@ begin
 
     if not(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_VALOR_TOTAL.AsCurrency > 0) then
     begin
-//      raise Exception.Create('Não é possível Faturar Pedido de venda com valor zerado - VERIFIQUE!.');
       MessageDlg('Não é possível Faturar Pedido de venda com valor zerado - VERIFIQUE!.', mtWarning, [mbOK], 0);
       DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh;
       Exit;
@@ -364,6 +415,12 @@ begin
   inherited;
   tmrAtualizar.Enabled := False;
   FrmFtrPedidoLocacao.ShowModal;
+end;
+
+procedure TFrmMovPedidoLocacao.btnDuplicarClick(Sender: TObject);
+begin
+  inherited;
+  DuplicarPedido1Click(Sender);
 end;
 
 procedure TFrmMovPedidoLocacao.btnImprimirClick(Sender: TObject);
@@ -439,15 +496,15 @@ begin
         end;
 
         ParametroAbertura.pInteger01 := DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger;
-        FrmManPedidoVendaFat := TFrmManPedidoVendaFat.Create(Self, 'N', ParametroAbertura);
+        FrmManPedidoLocacaoFat := TFrmManPedidoLocacaoFat.Create(Self, 'N', ParametroAbertura);
         UClassPedidoVenda.IniciarCadastro('N', ParametroAbertura);
           DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_AJUSTE.AsInteger := 100;
           DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_DT_SAIDA.AsDateTime := getNow;
           DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_GERADO_NF.AsString := 'D';
-          FrmManPedidoVendaFat.btnCalcularNF.Click;
+          FrmManPedidoLocacaoFat.btnCalcularNF.Click;
         UClassPedidoVenda.FinalizarCadastro('CON', 'N');
       finally
-        FrmManPedidoVendaFat.Release;
+        FrmManPedidoLocacaoFat.Release;
         UClassRegistroUtilizado.ExcluirRegistroUtilizado('PEDIDO VENDA', DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsString);
       end;
     end
@@ -469,23 +526,6 @@ procedure TFrmMovPedidoLocacao.btnVisualizarClick(Sender: TObject);
 begin
   inherited;
   AbrirFormularioManutencao;
-end;
-
-procedure TFrmMovPedidoLocacao.btnWhatsAppClick(Sender: TObject);
-var
-  vCliente: TCliente;
-begin
-  inherited;
-  try
-    vCliente := UClassCliente.RetornarDadosCliente(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_CLIENTE.AsInteger);
-    if vCliente.CliCelular <> '' then
-       EnviarWhastsAppImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, vCliente.CliCelular)
-     else
-       ShowMessage('Cliente sem celular cadastrado.');
-  finally
-    FreeAndNil(vCliente);
-  end;
-
 end;
 
 procedure TFrmMovPedidoLocacao.cxgrdCadastroDBTableView1CustomDrawCell(Sender: TcxCustomGridTableView; ACanvas: TcxCanvas; AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
@@ -528,7 +568,7 @@ begin
   try
     if not(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger > 0)then
       exit;
-    if (MessageDlg('Tem certeza que deseja duplicar o pedido: ' + sLineBreak + DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsString + '?', mtConfirmation, mbYesNo, 0) <> mrYes) then
+    if (MessageDlg('Tem certeza que deseja duplicar a Locação: ' + DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsString + '?', mtConfirmation, mbYesNo, 0) <> mrYes) then
       exit;
     vIdNovo := UClassPedidoVenda.DuplicarPedidoVenda(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger);
 
@@ -575,10 +615,16 @@ begin
     Key := 0;       // limpa o que vem acumulado.
   end;
 
-  if (Key = VK_F7) and (btnWhatsApp.Enabled) then
+//  if (Key = VK_F7) and (btnWhatsApp.Enabled) then
+//  begin
+//    btnWhatsApp.Click;
+//    Key := 0;       // limpa o que vem acumulado.
+//  end;
+
+  if ((Shift = [ssCtrl]) and (Key = Ord('D'))) then
   begin
-    btnWhatsApp.Click;
-    Key := 0;       // limpa o que vem acumulado.
+   DuplicarPedido1Click(Sender);
+   Key := 0;       // limpa o que vem acumulado.
   end;
 
   inherited;
@@ -642,6 +688,23 @@ begin
     MessageDlg('Pedido de Venda alterado com sucesso.', mtWarning, [mbOK], 0);
   finally
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh;
+  end;
+end;
+
+procedure TFrmMovPedidoLocacao.mntmEnviarLocaopeloWhatssApp1Click(
+  Sender: TObject);
+var
+  vCliente: TCliente;
+begin
+  inherited;
+  try
+    vCliente := UClassCliente.RetornarDadosCliente(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_CLIENTE.AsInteger);
+    if vCliente.CliCelular <> '' then
+       EnviarWhastsAppImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, vCliente.CliCelular)
+     else
+       ShowMessage('Cliente sem celular cadastrado.');
+  finally
+    FreeAndNil(vCliente);
   end;
 end;
 

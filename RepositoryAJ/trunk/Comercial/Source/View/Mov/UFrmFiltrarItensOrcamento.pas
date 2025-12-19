@@ -76,7 +76,7 @@ end;
 procedure TFrmFiltrarItensOrcamento.FormShow(Sender: TObject);
 begin
   if (vAcao = 'C') then
-    lblDescricao.Caption := 'Informe o código de barras para Cancelar';
+    lblDescricao.Caption := 'Por favor, digite o código do produto';
 end;
 
 end.

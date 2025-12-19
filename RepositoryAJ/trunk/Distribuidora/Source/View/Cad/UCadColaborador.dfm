@@ -3,12 +3,15 @@ inherited FrmCadColaborador: TFrmCadColaborador
   ClientWidth = 814
   OnClose = FormClose
   ExplicitWidth = 826
+  ExplicitHeight = 628
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 814
     ExplicitWidth = 810
+    ExplicitHeight = 548
     inherited pnlControles: TPanel
       Width = 804
+      ExplicitTop = 483
       ExplicitWidth = 800
       object bvl1: TBevel [0]
         Left = 150
@@ -43,6 +46,7 @@ inherited FrmCadColaborador: TFrmCadColaborador
       inherited btnOpcoes: TcxButton
         Left = 510
         ExplicitLeft = 510
+        ExplicitTop = 2
       end
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
@@ -51,6 +55,9 @@ inherited FrmCadColaborador: TFrmCadColaborador
     inherited pnlFiltro: TPanel
       Width = 804
       ExplicitWidth = 800
+      inherited lb1: TLabel
+        Left = 14
+      end
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'NOME'
@@ -58,13 +65,19 @@ inherited FrmCadColaborador: TFrmCadColaborador
           'C'#211'DIGO'
           'CPF')
         Text = 'NOME'
+        ExplicitWidth = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 784
         Width = 784
       end
+      inherited chkTodaParte: TcxCheckBox
+        ExplicitLeft = 1030
+        ExplicitWidth = 77
+      end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
+        ExplicitWidth = 357
       end
       inherited btnConfigura: TcxButton
         Left = 761
@@ -81,6 +94,7 @@ inherited FrmCadColaborador: TFrmCadColaborador
       Width = 804
       Images = ilColaborador
       ExplicitWidth = 800
+      ExplicitHeight = 405
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMColaborador.dtsLISTA_COLABORADOR
         object cxgrdCadastroDBTableView1COL_STATUS: TcxGridDBColumn
@@ -136,6 +150,7 @@ inherited FrmCadColaborador: TFrmCadColaborador
     end
     inherited pnlButoon: TPanel
       Width = 804
+      ExplicitTop = 456
       ExplicitWidth = 800
       inherited acttb1: TActionToolBar
         Width = 802

@@ -328,6 +328,7 @@ type
   procedure AbrirQueryListaSeparador();
 
   function VerificaPedidoFatCarga(pCodigo: Integer): Boolean;
+  procedure AtualizarDadosNovoPedido(pPedido: Integer);
 
   var
   // Querys para Lançar a Auditoria
@@ -1424,7 +1425,7 @@ begin
   UClassPedidoVenda.FecharQueryLocalizacaoGeografica;
 
   //Tive que apelar por causa da GramDecor 17/06/2024
-  if (Acao = 'I') then
+  //if (Acao = 'I') then
     UClassRegistroUtilizado.ExcluirRegistroUtilizado('PEDIDO VENDA', vAudID);
 
   // Comitar e fechar Transação
@@ -1626,6 +1627,8 @@ begin
                                         DMPedidoVenda.fdtrnsPedidoVenda);
       // Limpar dados liberação
       UClassPedidoVenda.LimparDadosLiberacao(vIDPedidoVenda);
+
+      UClassPedidoVenda.AtualizarDadosNovoPedido(vIDPedidoVenda);
 
       // Duplicar Itens Pedido
       DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA_ITEM.First;
@@ -7241,5 +7244,58 @@ begin
   end;
   Result := existe;
 end;
+
+procedure AtualizarDadosNovoPedido(pPedido: Integer);
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMPedidoVenda.fdtrnsPedidoVenda;
+    // Exclui todos os itens
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' update TB_PEDIDO_VENDA                                  ');
+    Query.SQL.Add(' set PEV_USUARIO_LIBERACAO = NULL,                       ');
+    Query.SQL.Add('    PEV_DT_LIBERACAO = NULL,                             ');
+    Query.SQL.Add('    PEV_SENHA_LIBERACAO = NULL,                          ');
+    Query.SQL.Add('    PEV_CARGA = NULL,                                    ');
+    Query.SQL.Add('    PEV_CARGA_ORDEM = NULL,                              ');
+    Query.SQL.Add('    PEV_PEDIDO_TABLET = NULL,                            ');
+    Query.SQL.Add('    PEV_DT_ENTREGA = NULL,                               ');
+    Query.SQL.Add('    PEV_MENSAGEM_ALERTA = NULL,                          ');
+    Query.SQL.Add('    PEV_LIMITE_CREDITO = NULL,                           ');
+    Query.SQL.Add('    PEV_LIMITE_DISPONIVEL = NULL,                        ');
+    Query.SQL.Add('    PEV_LIMITE_UTILIZADO = NULL,                         ');
+    Query.SQL.Add('    PEV_DT_SAIDA = NULL,                                 ');
+    Query.SQL.Add('    PEV_TOTAL_NOTA = NULL,                               ');
+    Query.SQL.Add('    PEV_NOTA_FISCAL = NULL,                              ');
+    Query.SQL.Add('    PEV_RECEPCAO_PEDIDO = NULL,                          ');
+    Query.SQL.Add('    PEV_DT_EMISSAO = :PEV_DT_EMISSAO,                    ');
+    Query.SQL.Add('    PEV_DT_FATURAMENTO = NULL,                           ');
+    Query.SQL.Add('    PEV_DESPESAS_FRETE = NULL,                           ');
+    Query.SQL.Add('    PEV_VALOR_DESP_FRETE = NULL,                         ');
+    Query.SQL.Add('    PEV_VALOR_IPI = 0,                                   ');
+    Query.SQL.Add('    PEV_VALOR_ST = 0,                                    ');
+    Query.SQL.Add('    PEV_VALOR_IMPOSTO = 0,                               ');
+    Query.SQL.Add('    PEV_STATUS = :PEV_STATUS,                            ');
+    Query.SQL.Add('    PEV_USUARIO = :PEV_USUARIO                           ');
+    Query.SQL.Add(' where (PEV_EMPRESA = :PEV_EMPRESA) and                  ');
+    Query.SQL.Add('      (PEV_ID = :PEV_ID)                                 ');
+
+    Query.ParamByName('pev_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('pev_id').AsInteger := pPedido;
+    Query.ParamByName('pev_dt_emissao').AsDate := getDate;
+    Query.ParamByName('pev_status').AsString := 'A';
+    Query.ParamByName('pev_usuario').AsInteger := TGlobal.GetInstance.UsuId;
+
+    Query.ExecSQL;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
 
 end.

@@ -1,5 +1,4 @@
 object DMImportacaoCompuFor: TDMImportacaoCompuFor
-  OldCreateOrder = False
   Height = 297
   Width = 549
   object fdqryEmpresa: TFDQuery

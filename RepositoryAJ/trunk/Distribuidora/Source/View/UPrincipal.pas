@@ -45,7 +45,6 @@ type
     CustomizeDlg: TCustomizeDlg;
     PopupMenu: TPopupMenu;
     Personalizar1: TMenuItem;
-    Imagens1: TImageList;
     Timer: TTimer;
     act_Cad_Cliente: TAction;
     act_Cad_Fornecedor: TAction;
@@ -134,7 +133,6 @@ type
     act_Cad_Plano_Contas: TAction;
     act_Mov_Movimento_Caixa: TAction;
     act_Cad_Caixa: TAction;
-    ImagensGrandes1: TImageList;
     act_Mov_Carga_Balanca: TAction;
     act_Cad_Gondola: TAction;
     act_Rel_Fechamento_Caixa: TAction;
@@ -272,14 +270,13 @@ type
     pnlGrafico: TPanel;
     btnGrafico: TToolButton;
     act_Rel_Notas_Frete: TAction;
-    ilImagens: TcxImageList;
-    ImagensGrandes: TcxImageList;
     act_Rel_Gerador: TAction;
     act_Mov_Cotacao: TAction;
     act_Sis_Impressoes: TAction;
     act_Cad_Produto_Locacao: TAction;
     act_Mov_Pedido_Locacao: TAction;
     act_Cad_Cliente_Locacao: TAction;
+    act_Cad_Programas_Radio: TAction;
 
     procedure Personalizar1Click(Sender: TObject);
     procedure act_Cad_ClienteExecute(Sender: TObject);
@@ -513,6 +510,8 @@ type
     procedure act_Cad_Produto_LocacaoExecute(Sender: TObject);
     procedure act_Mov_Pedido_LocacaoExecute(Sender: TObject);
     procedure act_Cad_Cliente_LocacaoExecute(Sender: TObject);
+    procedure act_Conf_Importacao_WgestorExecute(Sender: TObject);
+    procedure act_Cad_Programas_RadioExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirloginSistema();
@@ -544,7 +543,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UMovSintegra, UCadVendedor, UManSpedFiscal, UMovSpedFiscal, UMovSpedPisCofins,
   URelProdutoEstoque, UCadTecnico, URelComissaoTecnico,
   URelContasReceber, UMovAuditoria, URelFaturamentoCFOPCST, UMovCupomFiscal, UCadUnidadeMedida,
-  UManManifestacaoDestinatario, URelChequeRecebido, UCadColaborador,
+  URelChequeRecebido, UCadColaborador,
   UMovAcertoEstoque, UDMBase, UMovPedidoVenda, UCadGrade, UManRegistroUtilizado,
   UMovRecepcaoPedido, UMovPedidoCompra, UMovBoleto,
   UCadTabelaPreco, UMovCarga, URelPedidoVenda, URelProdutoEstoqueValor, URelTabelaPreco,
@@ -580,7 +579,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadMesa, UCadComplemento, UCadLocalPreparo, UCadComanda, UMovFechamentoCxHotel, UMovCaixaEmail, UManSkins, UCadAdmCartao,
   UMovNotaSerieD, UManAtualizarDadosProduto, URelOS, URelOSDetalhada, UManHerancaEmpresa, UMovGerenciadorPreVenda, URelResumoVendas, UCadTabelaPrecoApto, UCadGondolaNut, UCadSetorMov,
   UCadDelivery, URelComissaoParmasoft, UFrmAbertura, URelListagemFrigobarVendidosHotel, URelContasReceberME, URelMovimentacaoVendasPowerBi, URelContasPagarME,
-  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal, UCadProdutoLocacao, UMovPedidoLocacao, UCadClienteLocacao;
+  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal, UCadProdutoLocacao, UMovPedidoLocacao, UCadClienteLocacao, UManImportacaoWGestor, UCadProgramasRadio, UMovManifestacaoDestinatario;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -1254,6 +1253,16 @@ begin
   FTDI.MostrarFormulario(TFrmCadProdSubGrupo, False, act_Cad_Prod_Sub_Grupo.ImageIndex);
 end;
 
+procedure TFrmPrincipal.act_Cad_Programas_RadioExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Programas_Radio.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  FTDI.MostrarFormulario(TfrmCadProgramasRadio, False, act_Cad_Programas_Radio.ImageIndex);
+end;
+
 procedure TFrmPrincipal.act_Cad_RedeExecute(Sender: TObject);
 begin
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Rede.Name))) then
@@ -1464,6 +1473,21 @@ begin
     FrmConfFormulario.ShowModal;
   finally
     FreeAndNil(FrmConfFormulario);
+  end;
+end;
+
+procedure TFrmPrincipal.act_Conf_Importacao_WgestorExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Contrato.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  Application.CreateForm(TfrmImportacaoWgestor, frmImportacaoWgestor);
+  try
+    frmImportacaoWgestor.ShowModal
+  finally
+    FreeAndNil(frmImportacaoWgestor);
   end;
 end;
 
@@ -2512,15 +2536,8 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  Application.CreateForm(TFrmManManifestacaoDestinatario, FrmManManifestacaoDestinatario);
-  try
-    FrmManManifestacaoDestinatario.ShowModal
-  finally
-    FreeAndNil(FrmManManifestacaoDestinatario);
-  end;
-//  if (not Assigned(FrmManManifestacaoDestinatario)) then
-//    FrmManManifestacaoDestinatario := TFrmManManifestacaoDestinatario.Create(Self);
-//  FrmManManifestacaoDestinatario.Show;
+
+  FTDI.MostrarFormulario(TFrmMovManifestacaoDestinatario, False, act_Mov_Manifestacao_Destinatario.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Movimentacao_ProdutosExecute(Sender: TObject);
@@ -4003,7 +4020,7 @@ begin
 
   FTDI := TTDI.Create(Self, TFrmHome);
   FTDI.MostrarMenuPopup := True;
-  FTDI.PageControl.Images := ilImagens;
+  FTDI.PageControl.Images := DMBase.ilImagensPrincipal;
   FTDI.PageControl.Properties.CloseButtonMode := cbmActiveTab;
   FTDI.PageControl.Properties.AllowTabDragDrop := True;
   FTDI.PageControl.Options := [pcoAlwaysShowGoDialogButton,
@@ -4099,22 +4116,22 @@ procedure _giroHorario();
   begin
     case giroHorario of
       1 : begin
-            statPrincipal.Panels[0].Text := textoPanel + '   -';
+            statPrincipal.Panels[0].Text := textoPanel;
             giroHorario := 2;
             Exit;
           end;
       2 : begin
-            statPrincipal.Panels[0].Text := textoPanel + '   \';
+            statPrincipal.Panels[0].Text := textoPanel;
             giroHorario := 3;
             Exit;
           end;
       3 : begin
-            statPrincipal.Panels[0].Text := textoPanel + '   |';
+            statPrincipal.Panels[0].Text := textoPanel;
             giroHorario := 4;
             Exit;
           end;
       4 : begin
-            statPrincipal.Panels[0].Text := textoPanel + '   /';
+            statPrincipal.Panels[0].Text := textoPanel;
             giroHorario := 1;
             Exit;
           end;

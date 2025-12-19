@@ -1,89 +1,50 @@
 object DMManifestacaoDestinatario: TDMManifestacaoDestinatario
-  OldCreateOrder = False
   Height = 496
   Width = 780
   object fdtrnsManifestacaoDestinatario: TFDTransaction
+    Options.Isolation = xiReadCommitted
     Connection = DMBase.fdconBase
     Left = 96
     Top = 40
   end
-  object ACBrNFeNota: TACBrNFe
-    Configuracoes.Geral.SSLLib = libCustom
-    Configuracoes.Geral.SSLCryptLib = cryWinCrypt
-    Configuracoes.Geral.SSLHttpLib = httpWinHttp
-    Configuracoes.Geral.SSLXmlSignLib = xsNone
-    Configuracoes.Geral.FormatoAlerta = 'TAG:%TAGNIVEL% ID:%ID%/%TAG%(%DESCRICAO%) - %MSG%.'
-    Configuracoes.Geral.VersaoDF = ve200
-    Configuracoes.Geral.VersaoQRCode = veqr000
-    Configuracoes.Arquivos.OrdenacaoPath = <>
-    Configuracoes.WebServices.UF = 'MG'
-    Configuracoes.WebServices.AguardarConsultaRet = 15000
-    Configuracoes.WebServices.AjustaAguardaConsultaRet = True
-    Configuracoes.WebServices.QuebradeLinha = '|'
-    Configuracoes.RespTec.IdCSRT = 0
-    DANFE = ACBrNFeDANFEFast
-    Left = 264
-    Top = 56
-  end
-  object ACBrNFeDANFEFast: TACBrNFeDANFEFR
-    PathPDF = 'C:\Program Files (x86)\Embarcadero\RAD Studio\12.0\bin\'
-    Sistema = 'Projeto ACBr - www.projetoacbr.com.br'
-    MargemInferior = 0.800000000000000000
-    MargemSuperior = 0.800000000000000000
-    MargemEsquerda = 0.600000000000000000
-    MargemDireita = 0.510000000000000000
-    ExpandeLogoMarcaConfig.Altura = 0
-    ExpandeLogoMarcaConfig.Esquerda = 0
-    ExpandeLogoMarcaConfig.Topo = 0
-    ExpandeLogoMarcaConfig.Largura = 0
-    ExpandeLogoMarcaConfig.Dimensionar = False
-    ExpandeLogoMarcaConfig.Esticar = True
-    CasasDecimais.Formato = tdetInteger
-    CasasDecimais.qCom = 2
-    CasasDecimais.vUnCom = 2
-    CasasDecimais.MaskqCom = ',0.00'
-    CasasDecimais.MaskvUnCom = ',0.00'
-    CasasDecimais.Aliquota = 2
-    CasasDecimais.MaskAliquota = ',0.00'
-    ACBrNFe = ACBrNFeNota
-    EspessuraBorda = 1
-    BorderIcon = [biSystemMenu, biMinimize, biMaximize]
-    ThreadSafe = False
-    Left = 424
-    Top = 40
-  end
   object fdqryLISTA_NOTA_DESTINADA: TFDQuery
+    FieldOptions.UpdatePersistent = True
     Connection = DMBase.fdconBase
     Transaction = fdtrnsManifestacaoDestinatario
+    FormatOptions.AssignedValues = [fvMaxBcdPrecision]
+    FormatOptions.MaxBcdPrecision = 20
     SQL.Strings = (
-      'select '
-      '    tb_nota_fiscal_destinada.nfd_id,'
-      '    tb_nota_fiscal_destinada.nfd_empresa,'
-      '    tb_nota_fiscal_destinada.nfd_chave_acesso,'
-      '    tb_nota_fiscal_destinada.nfd_cnpj_cpf,'
-      '    tb_nota_fiscal_destinada.nfd_ie,'
-      '    tb_nota_fiscal_destinada.nfd_rsocial_nome,'
-      '    tb_nota_fiscal_destinada.nfd_dt_emissao,'
-      '    tb_nota_fiscal_destinada.nfd_tipo_nf,'
-      '    tb_nota_fiscal_destinada.nfd_valor,'
-      '    tb_nota_fiscal_destinada.nfd_dig_val,'
-      '    tb_nota_fiscal_destinada.nfd_dh_recebimento,'
-      '    tb_nota_fiscal_destinada.nfd_situacao_nf,'
-      '    tb_nota_fiscal_destinada.nfd_confirmacao,'
-      '    tb_nota_fiscal_destinada.nfd_ultimo_nsu,'
-      '    tb_nota_fiscal_destinada.nfd_nsu,'
-      '    tb_nota_fiscal_destinada.nfd_dh_resposta,'
-      '    tb_nota_fiscal_destinada.nfd_protocolo_confirmacao,'
-      '    tb_nota_fiscal_destinada.nfd_cod_retorno,'
-      '    tb_nota_fiscal_destinada.nfd_msg_retorno,'
-      '    tb_nota_fiscal_destinada.nfd_dh_confirmacao,'
-      '    tb_nota_fiscal_destinada.nfd_justificativa'
-      'from tb_nota_fiscal_destinada'
-      'where '
-      '   ('
-      '      (tb_nota_fiscal_destinada.nfd_empresa = :nfd_empresa)'
-      '   )'
-      'order by tb_nota_fiscal_destinada.nfd_id desc')
+      'SELECT'
+      '    nfd.*,'
+      '    nf.nf_id AS id_nf_sql'
+      'FROM'
+      '('
+      '    SELECT '
+      '        nfd.*,'
+      
+        '        CAST(SUBSTRING(nfd.nfd_chave_acesso FROM 21 FOR 2) AS IN' +
+        'TEGER) AS modelo,'
+      
+        '        CAST(SUBSTRING(nfd.nfd_chave_acesso FROM 23 FOR 3) AS IN' +
+        'TEGER) AS serie,'
+      
+        '        CAST(SUBSTRING(nfd.nfd_chave_acesso FROM 26 FOR 9) AS IN' +
+        'TEGER) AS numero'
+      '    FROM tb_nota_fiscal_destinada nfd'
+      '    WHERE '
+      '        nfd.nfd_empresa = :nfd_empresa'
+      '        AND nfd.nfd_confirmacao = '#39'0'#39
+      '        AND nfd.nfd_xml_completo = '#39'S'#39
+      ') nfd'
+      'LEFT JOIN tb_nota_fiscal nf'
+      '    ON nf.nf_empresa = nfd.nfd_empresa'
+      '    AND nf.nf_entrada_saida = '#39'E'#39
+      '    AND nf.nf_dest_cnpj_cpf = nfd.nfd_cnpj_cpf'
+      '    AND nf.nf_modelo = nfd.modelo'
+      '    AND nf.nf_serie  = nfd.serie'
+      '    AND nf.nf_numero = nfd.numero'
+      'ORDER BY nfd.nfd_id DESC;'
+      '')
     Left = 96
     Top = 104
     ParamData = <
@@ -110,7 +71,6 @@ object DMManifestacaoDestinatario: TDMManifestacaoDestinatario
       DisplayLabel = 'Chave Acesso'
       FieldName = 'NFD_CHAVE_ACESSO'
       Origin = 'NFD_CHAVE_ACESSO'
-      EditMask = '#### #### #### #### #### #### #### #### #### #### ####;0'
       Size = 44
     end
     object fdqryLISTA_NOTA_DESTINADANFD_CNPJ_CPF: TStringField
@@ -219,10 +179,82 @@ object DMManifestacaoDestinatario: TDMManifestacaoDestinatario
       Origin = 'NFD_JUSTIFICATIVA'
       Size = 255
     end
+    object fdqryLISTA_NOTA_DESTINADANFD_XML: TBlobField
+      DisplayLabel = 'XML'
+      FieldName = 'NFD_XML'
+      Origin = 'NFD_XML'
+    end
+    object fdqryLISTA_NOTA_DESTINADANFD_NOTA_FISCAL: TIntegerField
+      DisplayLabel = 'C'#243'd. NF Entrada'
+      FieldName = 'NFD_NOTA_FISCAL'
+      Origin = 'NFD_NOTA_FISCAL'
+    end
+    object fdqryLISTA_NOTA_DESTINADANUMERO: TIntegerField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'N'#250'mero'
+      FieldName = 'NUMERO'
+      Origin = 'NUMERO'
+      ProviderFlags = []
+      ReadOnly = True
+      DisplayFormat = ',0'
+      EditFormat = ',0'
+    end
+    object fdqryLISTA_NOTA_DESTINADAMODELO: TIntegerField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Modelo'
+      FieldName = 'MODELO'
+      Origin = 'MODELO'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_NOTA_DESTINADASERIE: TIntegerField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'S'#233'rie'
+      FieldName = 'SERIE'
+      Origin = 'SERIE'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_NOTA_DESTINADANFD_XML_COMPLETO: TStringField
+      DisplayLabel = 'XML Completo'
+      FieldName = 'NFD_XML_COMPLETO'
+      Origin = 'NFD_XML_COMPLETO'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_DESTINADAID_NF_SQL: TIntegerField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'ID NF Entrada Manual'
+      FieldName = 'ID_NF_SQL'
+      Origin = 'NF_ID'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_NOTA_DESTINADANFD_SELECIONADO: TStringField
+      FieldName = 'NFD_SELECIONADO'
+      Origin = 'NFD_SELECIONADO'
+      Size = 1
+    end
   end
   object dsLISTA_NOTA_DESTINADA: TDataSource
     DataSet = fdqryLISTA_NOTA_DESTINADA
     Left = 96
     Top = 160
+  end
+  object ACBrNFeNota: TACBrNFe
+    Configuracoes.Geral.SSLLib = libNone
+    Configuracoes.Geral.SSLCryptLib = cryNone
+    Configuracoes.Geral.SSLHttpLib = httpNone
+    Configuracoes.Geral.SSLXmlSignLib = xsNone
+    Configuracoes.Geral.FormatoAlerta = 'TAG:%TAGNIVEL% ID:%ID%/%TAG%(%DESCRICAO%) - %MSG%.'
+    Configuracoes.Geral.VersaoDF = ve200
+    Configuracoes.Geral.VersaoQRCode = veqr000
+    Configuracoes.Arquivos.OrdenacaoPath = <>
+    Configuracoes.WebServices.UF = 'MG'
+    Configuracoes.WebServices.AguardarConsultaRet = 15000
+    Configuracoes.WebServices.AjustaAguardaConsultaRet = True
+    Configuracoes.WebServices.QuebradeLinha = '|'
+    Configuracoes.RespTec.IdCSRT = 0
+    Left = 264
+    Top = 32
   end
 end

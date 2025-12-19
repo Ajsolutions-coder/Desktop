@@ -1,52 +1,52 @@
 inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
   Caption = 'Manuten'#231#227'o de Acerto de Estoque'
-  ClientHeight = 373
+  ClientHeight = 391
   ClientWidth = 530
-  ExplicitWidth = 536
-  ExplicitHeight = 402
-  PixelsPerInch = 96
+  ExplicitWidth = 542
+  ExplicitHeight = 429
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 327
+    Top = 331
     Width = 530
-    ExplicitTop = 327
-    ExplicitWidth = 530
-    inherited btnFechar: TBitBtn
-      Left = 398
-      ExplicitLeft = 398
+    ExplicitTop = 312
+    ExplicitWidth = 526
+    inherited btnCancelar: TcxButton
+      Left = 225
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 221
     end
-    inherited btnCancelar: TBitBtn
-      Left = 269
-      ExplicitLeft = 269
+    inherited btnConfirmar: TcxButton
+      Left = 326
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 322
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 397
-      ExplicitLeft = 397
+    inherited btnFechar: TcxButton
+      Left = 427
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 423
     end
   end
   inherited pnlDados: TPanel
     Width = 530
-    Height = 327
-    ExplicitWidth = 530
-    ExplicitHeight = 327
+    Height = 331
+    ExplicitWidth = 526
+    ExplicitHeight = 312
     inherited pgcManutencao: TPageControl
       Width = 526
-      Height = 323
-      ExplicitWidth = 526
-      ExplicitHeight = 323
+      Height = 327
+      ExplicitWidth = 522
+      ExplicitHeight = 308
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 518
-        ExplicitHeight = 295
+        ExplicitHeight = 299
         inherited pnlDadosPrincipais: TPanel
           Width = 518
-          Height = 295
-          ExplicitWidth = 518
-          ExplicitHeight = 295
+          Height = 299
+          ExplicitWidth = 514
+          ExplicitHeight = 280
           object lblCodigo: TLabel
             Left = 13
-            Top = 20
+            Top = 11
             Width = 33
             Height = 13
             Caption = 'C'#243'digo'
@@ -59,7 +59,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object lbl1: TLabel
             Left = 13
-            Top = 63
+            Top = 54
             Width = 38
             Height = 13
             Caption = 'Produto'
@@ -72,7 +72,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object btnIncluirProduto: TSpeedButton
             Left = 113
-            Top = 78
+            Top = 69
             Width = 25
             Height = 21
             Hint = 'Incluir Transportador'
@@ -139,7 +139,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object btnAlterarProduto: TSpeedButton
             Left = 139
-            Top = 78
+            Top = 69
             Width = 21
             Height = 21
             Hint = 'Editar Transportador'
@@ -206,7 +206,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object lbl2: TLabel
             Left = 166
-            Top = 62
+            Top = 53
             Width = 46
             Height = 13
             Caption = 'Descri'#231#227'o'
@@ -218,8 +218,8 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
             ParentFont = False
           end
           object lbl30: TLabel
-            Left = 262
-            Top = 20
+            Left = 362
+            Top = 12
             Width = 58
             Height = 13
             Caption = 'Data Acerto'
@@ -232,7 +232,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object lbl3: TLabel
             Left = 141
-            Top = 20
+            Top = 11
             Width = 31
             Height = 13
             Caption = 'Status'
@@ -245,7 +245,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object lbl23: TLabel
             Left = 13
-            Top = 147
+            Top = 138
             Width = 73
             Height = 13
             Caption = 'Estoque Antigo'
@@ -260,7 +260,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object lbl4: TLabel
             Left = 13
-            Top = 105
+            Top = 96
             Width = 29
             Height = 13
             Caption = 'Grade'
@@ -275,7 +275,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object btnPesquisarGrade: TSpeedButton
             Left = 478
-            Top = 120
+            Top = 111
             Width = 25
             Height = 21
             Hint = 'Pesquisar Cliente'
@@ -341,7 +341,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object lbl5: TLabel
             Left = 137
-            Top = 147
+            Top = 138
             Width = 67
             Height = 13
             Caption = 'Novo Estoque'
@@ -356,7 +356,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object lblhistorico: TLabel
             Left = 13
-            Top = 190
+            Top = 181
             Width = 41
             Height = 13
             Caption = 'Hist'#243'rico'
@@ -369,22 +369,9 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
             ParentColor = False
             ParentFont = False
           end
-          object Label1: TLabel
-            Left = 381
-            Top = 20
-            Width = 62
-            Height = 13
-            Caption = 'Tipo Estoque'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
           object Label2: TLabel
             Left = 476
-            Top = 61
+            Top = 52
             Width = 25
             Height = 13
             Caption = 'Unid.'
@@ -397,7 +384,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object Label3: TLabel
             Left = 261
-            Top = 147
+            Top = 138
             Width = 94
             Height = 13
             Caption = 'Pre'#231'o Venda Antigo'
@@ -412,7 +399,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object Label4: TLabel
             Left = 385
-            Top = 147
+            Top = 138
             Width = 88
             Height = 13
             Caption = 'Pre'#231'o Venda Novo'
@@ -427,7 +414,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object dbedtACE_ID: TcxDBTextEdit
             Left = 13
-            Top = 36
+            Top = 27
             DataBinding.DataField = 'ACE_ID'
             DataBinding.DataSource = DMAcertoEstoque.dsTB_ACERTO_ESTOQUE
             ParentFont = False
@@ -446,7 +433,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object dbedtACE_PRODUTO: TJvDBComboEdit
             Left = 13
-            Top = 78
+            Top = 69
             Width = 99
             Height = 21
             DataField = 'ACE_PRODUTO'
@@ -509,15 +496,15 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
               00FFFF00FFA2A2A2A3A3A39F9F9FFF00FFFF00FFFF00FFFF00FF}
             NumGlyphs = 2
             ParentFont = False
-            TabOrder = 4
+            TabOrder = 3
             OnButtonClick = dbedtACE_PRODUTOButtonClick
             OnExit = dbedtACE_PRODUTOExit
             OnKeyDown = dbedtACE_PRODUTOKeyDown
           end
           object dbedtACE_DT_EMISSAO: TJvDBDateEdit
-            Left = 262
-            Top = 36
-            Width = 113
+            Left = 362
+            Top = 28
+            Width = 139
             Height = 21
             DataField = 'ACE_DT_EMISSAO'
             DataSource = DMAcertoEstoque.dsTB_ACERTO_ESTOQUE
@@ -532,8 +519,8 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object dbcbbACE_STATUS: TJvDBComboBox
             Left = 141
-            Top = 36
-            Width = 115
+            Top = 27
+            Width = 215
             Height = 22
             Style = csOwnerDrawFixed
             DataField = 'ACE_STATUS'
@@ -561,7 +548,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object dbedtACE_ESTOQUE_ANTIGO: TJvDBCalcEdit
             Left = 13
-            Top = 163
+            Top = 154
             Width = 118
             Height = 21
             DecimalPlaces = 4
@@ -573,7 +560,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
             Font.Name = 'Tahoma'
             Font.Style = []
             ParentFont = False
-            TabOrder = 8
+            TabOrder = 7
             DisabledTextColor = clDefault
             DecimalPlacesAlwaysShown = True
             DataField = 'ACE_ESTOQUE_ANTIGO'
@@ -581,19 +568,19 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object edtDescricaoProduto: TcxTextEdit
             Left = 166
-            Top = 78
+            Top = 69
             Enabled = False
             ParentFont = False
             Properties.AutoSelect = False
             Properties.HideSelection = False
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
-            TabOrder = 6
+            TabOrder = 5
             Width = 304
           end
           object dbcbbACE_GRADE: TcxDBLookupComboBox
             Left = 13
-            Top = 120
+            Top = 111
             DataBinding.DataField = 'ACE_GRADE'
             DataBinding.DataSource = DMAcertoEstoque.dsTB_ACERTO_ESTOQUE
             Enabled = False
@@ -606,12 +593,12 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
               end>
             Properties.ListOptions.ShowHeader = False
             StyleDisabled.TextColor = clDefault
-            TabOrder = 7
+            TabOrder = 6
             Width = 465
           end
           object dbedtACE_ESTOQUE_NOVO: TJvDBCalcEdit
             Left = 137
-            Top = 163
+            Top = 154
             Width = 118
             Height = 21
             DecimalPlaces = 4
@@ -622,53 +609,23 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
             Font.Name = 'Tahoma'
             Font.Style = []
             ParentFont = False
-            TabOrder = 9
+            TabOrder = 8
             DecimalPlacesAlwaysShown = True
             DataField = 'ACE_ESTOQUE_NOVO'
             DataSource = DMAcertoEstoque.dsTB_ACERTO_ESTOQUE
           end
           object edtHISTORICO: TcxDBTextEdit
             Left = 13
-            Top = 206
+            Top = 197
             DataBinding.DataField = 'ACE_HISTORICO'
             DataBinding.DataSource = DMAcertoEstoque.dsTB_ACERTO_ESTOQUE
-            TabOrder = 12
+            TabOrder = 11
             Width = 490
-          end
-          object dbcbbACE_TIPO_ESTOQUE: TJvDBComboBox
-            Left = 381
-            Top = 36
-            Width = 122
-            Height = 22
-            Style = csOwnerDrawFixed
-            DataField = 'ACE_TIPO_ESTOQUE'
-            DataSource = DMAcertoEstoque.dsTB_ACERTO_ESTOQUE
-            Enabled = False
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            Items.Strings = (
-              'DEP'#211'SITO'
-              'LOJA')
-            ParentFont = False
-            TabOrder = 3
-            UpdateFieldImmediatelly = True
-            Values.Strings = (
-              'D'
-              'L')
-            ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-            ListSettings.OutfilteredValueFont.Color = clRed
-            ListSettings.OutfilteredValueFont.Height = -11
-            ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-            ListSettings.OutfilteredValueFont.Style = []
-            OnChange = dbcbbACE_TIPO_ESTOQUEChange
           end
           object grpSetorDestino: TGroupBox
             AlignWithMargins = True
             Left = 13
-            Top = 233
+            Top = 224
             Width = 490
             Height = 55
             Caption = '| Setor Destino |'
@@ -678,7 +635,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
             Font.Name = 'Tahoma'
             Font.Style = [fsBold]
             ParentFont = False
-            TabOrder = 13
+            TabOrder = 12
             object dbedtACE_SETOR_MOVIMENTO: TJvDBComboEdit
               Left = 10
               Top = 23
@@ -738,7 +695,7 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
           end
           object dbedtACE_REFERENCIA: TJvDBComboEdit
             Left = 13
-            Top = 78
+            Top = 69
             Width = 99
             Height = 21
             CharCase = ecUpperCase
@@ -802,31 +759,49 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
               00FFFF00FFA2A2A2A3A3A39F9F9FFF00FFFF00FFFF00FFFF00FF}
             NumGlyphs = 2
             ParentFont = False
-            TabOrder = 5
+            TabOrder = 4
             OnButtonClick = dbedtACE_REFERENCIAButtonClick
             OnExit = dbedtACE_REFERENCIAExit
             OnKeyDown = dbedtACE_REFERENCIAKeyDown
           end
           object edtUnidade: TcxTextEdit
             Left = 476
-            Top = 77
+            Top = 68
             Enabled = False
             ParentFont = False
             Properties.AutoSelect = False
             Properties.HideSelection = False
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
-            TabOrder = 14
+            TabOrder = 13
             Width = 27
           end
           object dbedtACE_PRECO_VENDA_ANTIGO: TJvDBCalcEdit
             Left = 261
-            Top = 163
+            Top = 154
             Width = 118
             Height = 21
             DecimalPlaces = 4
             DisplayFormat = ',0.0000'
             Enabled = False
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            TabOrder = 9
+            DecimalPlacesAlwaysShown = True
+            DataField = 'ACE_PRECO_VENDA_ANTIGO'
+            DataSource = DMAcertoEstoque.dsTB_ACERTO_ESTOQUE
+          end
+          object dbedtACE_PRECO_VENDA_NOVO: TJvDBCalcEdit
+            Left = 385
+            Top = 154
+            Width = 118
+            Height = 21
+            DecimalPlaces = 4
+            DisplayFormat = ',0.0000'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
@@ -834,24 +809,6 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
             Font.Style = []
             ParentFont = False
             TabOrder = 10
-            DecimalPlacesAlwaysShown = True
-            DataField = 'ACE_PRECO_VENDA_ANTIGO'
-            DataSource = DMAcertoEstoque.dsTB_ACERTO_ESTOQUE
-          end
-          object dbedtACE_PRECO_VENDA_NOVO: TJvDBCalcEdit
-            Left = 385
-            Top = 163
-            Width = 118
-            Height = 21
-            DecimalPlaces = 4
-            DisplayFormat = ',0.0000'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 11
             DecimalPlacesAlwaysShown = True
             DataField = 'ACE_PRECO_VENDA_NOVO'
             DataSource = DMAcertoEstoque.dsTB_ACERTO_ESTOQUE

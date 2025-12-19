@@ -3,49 +3,45 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
   ClientHeight = 558
   ClientWidth = 1099
   OnClose = FormClose
-  ExplicitWidth = 1105
-  ExplicitHeight = 587
-  PixelsPerInch = 96
+  ExplicitWidth = 1111
+  ExplicitHeight = 596
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 518
     Width = 1099
     Height = 40
-    ExplicitTop = 518
-    ExplicitWidth = 1099
+    ExplicitTop = 517
+    ExplicitWidth = 1095
     ExplicitHeight = 40
-    inherited btnFechar: TBitBtn
-      Left = 970
-      Top = 2
-      Width = 127
-      Height = 36
-      Align = alRight
-      ExplicitLeft = 970
-      ExplicitTop = 2
-      ExplicitWidth = 127
-      ExplicitHeight = 36
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 716
-      Top = 2
       Width = 127
       Height = 36
-      Align = alRight
-      ExplicitLeft = 716
-      ExplicitTop = 2
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 712
       ExplicitWidth = 127
       ExplicitHeight = 36
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 843
-      Top = 2
       Width = 127
       Height = 36
-      Align = alRight
-      ExplicitLeft = 843
-      ExplicitTop = 2
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 839
       ExplicitWidth = 127
       ExplicitHeight = 36
+    end
+    inherited btnFechar: TcxButton
+      Left = 970
+      Width = 127
+      Height = 36
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 966
+      ExplicitWidth = 127
+      ExplicitHeight = 36
+    end
+    inherited btn1: TBitBtn
+      TabOrder = 6
     end
     object btnLancarFinanceiro: TBitBtn
       Left = 589
@@ -114,6 +110,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
       ParentFont = False
       TabOrder = 3
       OnClick = btnLancarFinanceiroClick
+      ExplicitLeft = 585
     end
     object btnLancarItens: TBitBtn
       Left = 462
@@ -244,6 +241,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
       ParentFont = False
       TabOrder = 4
       OnClick = btnLancarItensClick
+      ExplicitLeft = 458
     end
     object btnPreVenda: TBitBtn
       Left = 312
@@ -555,24 +553,22 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
       Spacing = 0
       TabOrder = 5
       Visible = False
+      ExplicitLeft = 308
     end
   end
   inherited pnlDados: TPanel
     Width = 1099
     Height = 518
-    ExplicitWidth = 1099
-    ExplicitHeight = 518
+    ExplicitWidth = 1095
+    ExplicitHeight = 517
     inherited pgcManutencao: TPageControl
       Width = 1095
       Height = 443
-      ActivePage = tsFinanceiro
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 1095
-      ExplicitHeight = 443
+      ExplicitWidth = 1091
+      ExplicitHeight = 442
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 1087
         ExplicitHeight = 415
         inherited pnlDadosPrincipais: TPanel
@@ -1790,6 +1786,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
                     TabOrder = 0
                     object cxgrdbtblvw3: TcxGridDBTableView
                       Navigator.Buttons.CustomButtons = <>
+                      ScrollbarAnnotations.CustomAnnotations = <>
                       OnEditValueChanged = cxgrdRecebimentosDBTableView1EditValueChanged
                       DataController.DataSource = DMOrdemServico.dsLISTA_PRE_VENDA
                       DataController.Summary.DefaultGroupSummaryItems = <>
@@ -3788,6 +3785,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
             TabOrder = 1
             object cxgrdbtblvw2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMOrdemServico.dsLISTA_ORDEM_SERVICO_ITEM
               DataController.Summary.DefaultGroupSummaryItems = <
                 item
@@ -4198,6 +4196,8 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitWidth = 1083
+          ExplicitHeight = 414
           object grpAVista: TGroupBox
             AlignWithMargins = True
             Left = 656
@@ -4216,6 +4216,8 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitLeft = 652
+            ExplicitHeight = 357
             DesignSize = (
               426
               358)
@@ -4302,6 +4304,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
               ParentFont = False
               ShowCaption = False
               TabOrder = 0
+              ExplicitTop = 61
               object pnlTituloChequeRecebido: TPanel
                 Tag = 50
                 Left = 2
@@ -4335,6 +4338,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
                 TabOrder = 0
                 object cxGridDBTableView2: TcxGridDBTableView
                   Navigator.Buttons.CustomButtons = <>
+                  ScrollbarAnnotations.CustomAnnotations = <>
                   DataController.DataSource = DMOrdemServico.dsLISTA_CHEQUE_RECEBIDO
                   DataController.Summary.DefaultGroupSummaryItems = <>
                   DataController.Summary.FooterSummaryItems = <
@@ -5112,6 +5116,8 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitTop = 359
+            ExplicitWidth = 1073
             object Label68: TLabel
               Left = 351
               Top = 11
@@ -5227,6 +5233,8 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 386
+            ExplicitHeight = 357
             DesignSize = (
               390
               358)
@@ -5535,6 +5543,8 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
               ParentFont = False
               ShowCaption = False
               TabOrder = 2
+              ExplicitTop = 61
+              ExplicitWidth = 382
               object pnlControleRec: TPanel
                 Left = 2
                 Top = 2
@@ -5551,6 +5561,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
                 Font.Style = [fsBold]
                 ParentFont = False
                 TabOrder = 0
+                ExplicitWidth = 378
               end
               object cxgrdRecebimentos: TcxGrid
                 Left = 2
@@ -5565,8 +5576,10 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
                 Font.Style = []
                 ParentFont = False
                 TabOrder = 1
+                ExplicitWidth = 378
                 object cxgrdRecebimentosDBTableView1: TcxGridDBTableView
                   Navigator.Buttons.CustomButtons = <>
+                  ScrollbarAnnotations.CustomAnnotations = <>
                   OnEditValueChanged = cxgrdRecebimentosDBTableView1EditValueChanged
                   DataController.DataSource = DMOrdemServico.dsLISTA_RECEBIMENTO
                   DataController.Summary.DefaultGroupSummaryItems = <>
@@ -5680,6 +5693,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 2
+                ExplicitWidth = 378
                 object btnFaturar: TBitBtn
                   Left = 115
                   Top = 2
@@ -6019,6 +6033,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 1
+              ExplicitWidth = 227
               Width = 231
             end
           end
@@ -6040,6 +6055,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
+            ExplicitHeight = 357
             object pnlTituloSetor: TPanel
               Left = 2
               Top = 15
@@ -6136,9 +6152,11 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
               Font.Style = []
               ParentFont = False
               TabOrder = 1
+              ExplicitHeight = 307
               object cxgrdbtblvwSetorFat: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataModeController.SmartRefresh = True
                 DataController.DataSource = DMOrdemServico.dsLISTA_SETOR_FAT
                 DataController.Filter.Options = [fcoCaseInsensitive]
@@ -6199,6 +6217,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
                 FindPanel.ShowCloseButton = False
                 FindPanel.ShowFindButton = False
                 FindPanel.UseDelayedFind = False
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMOrcamento.dsLISTA_PARCELAS_ORCAMENTO
                 DataController.DetailKeyFieldNames = 'ORCP_EMPRESA; ORCP_ORCAMENTO'
                 DataController.KeyFieldNames = 'ORCP_EMPRESA; ORCP_ORCAMENTO'
@@ -6233,6 +6252,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever
                 FindPanel.ClearFindFilterTextOnClose = False
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMOrcamento.dsLISTA_PARCELAS_ORCAMENTO
                 DataController.DetailKeyFieldNames = 'ORCP_ORCAMENTO'
                 DataController.KeyFieldNames = 'ORCP_ORCAMENTO'
@@ -6583,6 +6603,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
             TabOrder = 1
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -6656,6 +6677,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'
@@ -6712,6 +6734,8 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
+      ExplicitTop = 444
+      ExplicitWidth = 1091
       object grpTotalizadores: TGroupBox
         AlignWithMargins = True
         Left = 217
@@ -6728,6 +6752,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 0
+        ExplicitWidth = 869
         object Label42: TLabel
           Left = 777
           Top = 17
@@ -7142,7 +7167,7 @@ inherited FrmManOrdemServico: TFrmManOrdemServico
     Left = 168
     Top = 504
     Bitmap = {
-      494C01010C001800180210001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010C001800040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000004000000001002000000000000040
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

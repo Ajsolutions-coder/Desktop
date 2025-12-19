@@ -95,8 +95,6 @@ object FrmPrincipal: TFrmPrincipal
       item
         Width = 60
       end>
-    ExplicitTop = 482
-    ExplicitWidth = 1076
   end
   object pgcControle: TPageControl
     Left = 0
@@ -851,6 +849,11 @@ object FrmPrincipal: TFrmPrincipal
       Caption = 'Gr'#225'fico de Movimenta'#231#227'o de Carn'#234
       ImageIndex = 132
       OnExecute = act_Grafico_Movimentacao_CarneExecute
+    end
+    object act_Rel_Novos_Cadastros: TAction
+      Category = 'Relat'#243'rios'
+      Caption = 'Novos Cadastros'
+      OnExecute = act_Rel_Novos_CadastrosExecute
     end
   end
   object CustomizeDlg: TCustomizeDlg

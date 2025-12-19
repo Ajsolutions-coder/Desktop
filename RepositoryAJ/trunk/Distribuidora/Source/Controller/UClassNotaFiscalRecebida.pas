@@ -6,6 +6,59 @@ uses UClassGlobal, UDMNotaFiscalRecebida, UClassProduto, FireDAC.Comp.Client, DB
     UClassCliente, UClassFornecedor, UClassNaturezaOperacao, UClassProdCor, UDMBase, pcnConversao, pcnConversaoNFe,
     FileCtrl, windows, Vcl.Dialogs, Forms, SHDocVw, ACBrUtil, pcteConversaoCTe, Vcl.Controls;
 
+Type
+  TNotaFiscalRecebida = Class
+  class var
+      QryAnterior, QryNovo: TFDQuery;
+      QryAnteriorConf, QryNovoConf: TFDQuery;
+      vMovimentarEstoque: Boolean;
+      vAcaoManutencao, vAcaoConf: string;
+      memTable: TFDMemTable;
+  Protected
+    FAcao               : string;
+    FNfEmpresa          : Integer;
+    FNfId               : Integer;
+    FNfNatOp            : TNaturezaOperacao;
+    FNfNaturezaOperacao : Integer;
+    FNfModelo           : string;
+    FNfStatus           : string;
+    FNfMovEstoque       : string;
+    FNfMovEstGerencial  : string;
+    FNfSerie            : Integer;
+    FNfNumero           : Integer;
+    FNfDtEmissao        : TDate;
+    FNfPessoa           : Integer;
+    FNfValorTotal       : Currency;
+    FNfEmitirReceber    : String;
+    FNfeChaveAcesso     : String;
+    FNfTipoData         : string;
+    FNFDtInicial        : TDate;
+    FNFDtFinal          : TDate;
+  Published
+    property Acao               : string   read FAcao        write FAcao       ;
+    property NfEmpresa          : Integer  read FNfEmpresa       write FNfEmpresa      ;
+    property NfId               : Integer  read FNfId            write FNfId           ;
+    property NfNatOp            : TNaturezaOperacao  read FNfNatOp            write FNfNatOp           ;
+    property NfModelo           : string   read FNfModelo        write FNfModelo       ;
+    property NfStatus           : string   read FNfStatus        write FNfStatus       ;
+    property NfMovEstoque       : string   read FNfMovEstoque        write FNfMovEstoque       ;
+    property NfMovEstGerencial  : string   read FNfMovEstGerencial        write FNfMovEstGerencial       ;
+    property NfSerie            : Integer  read FNfSerie         write FNfSerie        ;
+    property NfNumero           : Integer  read FNfNumero        write FNfNumero       ;
+    property NfPessoa           : Integer  read FNfPessoa        write FNfPessoa       ;
+    property NfDtEmissao        : TDate    read FNfDtEmissao     write FNfDtEmissao    ;
+    property NfValorTotal       : Currency read FNfValorTotal    write FNfValorTotal   ;
+    property NfeChaveAcesso     : String   read FNfeChaveAcesso  write FNfeChaveAcesso ;
+    property NfNaturezaOperacao : Integer  read FNfNaturezaOperacao        write FNfNaturezaOperacao       ;
+    property NfTipoData           : string   read FNfTipoData        write FNfTipoData       ;
+    property NFDtInicial        : TDate    read FNFDtInicial     write FNFDtInicial    ;
+    property NFDtFinal          : TDate    read FNFDtFinal       write FNFDtFinal    ;
+    property NfEmitirReceber    : string   read FNfEmitirReceber write FNfEmitirReceber;
+
+
+    class function AbrirManutencaoNotaFiscalRecebida(pAcao: String; pAbertura: TParametro): integer;
+  End;
+
   procedure AbrirQueryLista;
   procedure FecharQueryLista();
   procedure FiltrarQueryNotaFiscal(pStatus, pNumero, pNatOp, pDestinatario, pCliente, pFornecedor, pTipoProd, pChassi :string; pDataInicial, pDataFinal: TDate);
@@ -130,6 +183,8 @@ uses UClassGlobal, UDMNotaFiscalRecebida, UClassProduto, FireDAC.Comp.Client, DB
   procedure FinalizarCadastroProdutoXMLImportacao(Botao, Acao: string);
   procedure AbrirQueryProdutoXMLImportacao(pAbertura: TParametro);
 
+  procedure CarregarXMLNovo(pCaminhoXML: string; pXML: String = '');
+
   var
   // Querys para Lançar a Auditoria
     QryAnterior, QryNovo: TFDQuery;
@@ -144,7 +199,7 @@ implementation
 uses UClassCFOP, UClassAuditoria, UClassPagamento,
   UClassUnidadeMedida, UClassGondola, UClassMovimentoConta,
   UManNotaFiscalRecebidaImpCTe, UClassConhecimentoTranspPessoa,
-  UDMConhecimentoTranspPessoa, UClassCidade, UClassIntermediador;
+  UDMConhecimentoTranspPessoa, UClassCidade, UClassIntermediador, UManNotaFiscalRecebida, UClassRegistroUtilizado, UntPesquisar, UDMNaturezaOperacao;
 
 procedure AbrirQueryLista;
 begin
@@ -485,6 +540,8 @@ begin
 end;
 
 procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
+var
+  vNatOper: TNaturezaOperacao;
 begin
   DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.StartTransaction;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.Close;
@@ -533,6 +590,44 @@ begin
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CARTAO.AsFloat := 0;
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_RECEBIDO_CHEQUE.AsFloat := 0;
 
+    // Se tiver passado o xml como parametro grava o xml
+    if (pAbertura.pXML <> EmptyStr) then
+    begin
+      vNatOper := UClassNaturezaOperacao.RetornarNatOpPadrao('R');
+      try
+        if not(vNatOper.NopId > 0) then
+        begin
+          UClassNaturezaOperacao.RetornarQueryPesquisa('R');
+
+          FrmPesquisar := TFrmPesquisar.Create(nil, DMNaturezaOperacao.fdqryPESQUISA_NAT_OP, 600, 400);
+
+          try
+            FrmPesquisar.Caption := 'Pesquisa Natureza Operação';
+            if (FrmPesquisar.ShowModal = mrOk) then
+              DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := DMNaturezaOperacao.fdqryPESQUISA_NAT_OPNOP_ID.AsInteger;
+
+          finally
+            FreeAndNil(FrmPesquisar);
+            UClassNaturezaOperacao.FecharQueryPesquisa;
+          end;
+        end
+        else
+          DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := vNatOper.NopId;
+      finally
+        FreeAndNil(vNatOper);
+      end;
+    end
+    else
+    begin
+      vNatOper := UClassNaturezaOperacao.RetornarNatOpPadrao('R');
+      try
+        if (vNatOper.NopId > 0) then
+          DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := vNatOper.NopId;
+      finally
+        FreeAndNil(vNatOper);
+      end;
+    end;
+
     // 5 - Aplicar um commit não cíclico
     if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
       DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.Post;
@@ -554,9 +649,14 @@ begin
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_NOTAFISCAL.AsInteger := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_USUARIO.AsInteger := TGlobal.GetInstance.UsuId;
 
+    // Se tiver passado o xml como parametro grava o xml
+    if (pAbertura.pXML <> EmptyStr) then
+      DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString := pAbertura.pXML;
+
     // 5 - Aplicar um commit não cíclico
     if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFE.State in [dsEdit, dsInsert]) then
       DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFE.Post;
+
     if (DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active) then
       DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.CommitRetaining;
 
@@ -1685,7 +1785,6 @@ begin
     DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_FORNECEDOR.AsInteger := BuscarFornecedor(DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CNPJ_CPF.AsString);
 
   DMNotaFiscalRecebida.fdmtbXML_EMITENTE.Post;
-
 end;
 
 procedure CarregarDadosDestinatarioXML();
@@ -1884,11 +1983,10 @@ end;
 
 
 procedure ImportarCabecalhoXML();
-
 var
-
   objFornecedor: TFornecedor;
-
+  vObjNatOp: TNaturezaOperacao;
+  vNatOper: Integer;
 begin
 
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_MODELO.AsInteger           := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_MODELO.AsInteger;
@@ -1910,6 +2008,20 @@ begin
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NFE_REFERENCIADA.AsString  := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_CHAVE_REF.AsString;
 
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_INTERMEDIADOR.AsInteger    := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_INTERMEDIADOR.AsInteger;
+
+  vNatOper := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger;
+
+  if not(vNatOper > 0) then
+  begin
+    vNatOper := DMNotaFiscalRecebida.fdmtbNF_CAMPOS_PADRAONF_NAT_OP.AsInteger;
+
+    vObjNatOp := UClassNaturezaOperacao.RetornarDadosNatOp(vNatOper);
+    try
+      DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := vObjNatOp.NopId;
+    finally
+      FreeAndNil(vObjNatOp);
+    end;
+  end;
 
   if (UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopDestinatarioRemetente = 'C') then
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger := DMNotaFiscalRecebida.fdmtbXML_EMITENTEEMI_CLIENTE.AsInteger
@@ -2184,6 +2296,7 @@ begin
       try
         if not(vObjCodBarras.PrdcProduto > 0) and (DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString <> EmptyStr) then
         begin
+          vAberturaProduto.pTransacao := DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida;
           vAberturaProduto.pInteger01 := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger;
           UClassProduto.IniciarCadastro('A', vAberturaProduto);
           try
@@ -2191,6 +2304,10 @@ begin
           finally
             UClassProduto.FinalizarCadastro('CON', 'A');
           end;
+
+          if (DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active) then
+            DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Commit;
+
         end;
       finally
         FreeAndNil(vObjCodBarras);
@@ -2260,21 +2377,14 @@ begin
 
 end;
 
-
 procedure LimparDadosXML;
-
 begin
 
   // Limpar Notas Fiscais
-
   DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Clear;
-
   // Limpar CTes
-
   DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.Clear;
-
   // Limpar Cabeçalho
-
   DMNotaFiscalRecebida.fdmtbXML_CABECALHO.Open;
   DMNotaFiscalRecebida.fdmtbXML_CABECALHO.EmptyDataSet;
   // Limpar Emitente
@@ -2501,17 +2611,13 @@ end;
 
 
 procedure FecharQueryListaCusto();
-
 begin
-
   DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Close;
 end;
 
 
 procedure AbrirQueryCusto(pAbertura: TParametro);
-
 begin
-
   DMNotaFiscalRecebida.fdqryTB_PRODUTO_CUSTO.Close;
   DMNotaFiscalRecebida.fdqryTB_PRODUTO_CUSTO.ParamByName('prdc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMNotaFiscalRecebida.fdqryTB_PRODUTO_CUSTO.ParamByName('prdc_produto').AsInteger := pAbertura.pInteger01;
@@ -2523,11 +2629,8 @@ end;
 // Lançar Custo
 
 procedure IncluirCustoProdutos();
-
 var
-
   objProdutCusto: TProdutoCusto;
-
 begin
 
   UClassNotaFiscalRecebida.ExcluirCustoProduto(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_ID.AsInteger);
@@ -2581,11 +2684,8 @@ begin
   end;
 end;
 
-
 procedure ExcluirCustoProduto(pNotaFiscal: integer);
-
 var
-
   Query: TFDQuery;
 begin
   Query := TFDQuery.Create(nil);
@@ -2623,28 +2723,18 @@ end;
 
 
 procedure FinalizarCadastroCusto(Botao, Acao: string);
-
 var
-
   mensagem: string;
   vNotaID, vNotaItem: string; // Variavel para armazenar ID e Nome para Auditoria
 begin
   if (Botao = 'CON') then
   begin
-//    vNotaID   := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_ID.AsString;
-//    vNotaItem := 'Item: ' + DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsString + ' - ' + DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEMNFI_DESCRICAO.AsString;
     if (Acao = 'V') or (Acao = 'A') then
     begin
       // Gravar Nota Item
       if (DMNotaFiscalRecebida.fdqryTB_PRODUTO_CUSTO.State in [dsEdit, dsInsert]) then
        DMNotaFiscalRecebida.fdqryTB_PRODUTO_CUSTO.Post;
     end;
-    // Auditar se Estiver Alterando OS e Ação do Item for diferente de Visualizar
-//    if (vAcaoManutencao = 'A') and (Acao <> 'V') then
-//    begin
-//      QryItemNovo := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_ITEM;
-//      UClassAuditoria.AuditarQuery('TB_NOTA_FISCAL', 'NOTA FISCAL RECEBIDA ITEM', vNotaID, vNotaItem, Acao, getNow, QryItemAnterior, QryItemNovo, DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida, TGlobal.GetInstance.UsuId);
-//    end;
   end;
   if (Botao = 'CAN') then
   begin
@@ -4451,6 +4541,111 @@ begin
   DMNotaFiscalRecebida.fdqryTB_PROD_XML_IMP.Open;
 end;
 
+
+{ TNotaFiscalRecebida }
+
+class function TNotaFiscalRecebida.AbrirManutencaoNotaFiscalRecebida(
+  pAcao: String; pAbertura: TParametro): integer;
+var
+  Permissao: TPermissao;
+begin
+  Result := 0;
+  if (pAcao <> 'I') and not(pAbertura.pInteger01 >= 1) then
+    exit;
+  Permissao := TGlobal.GetInstance.HabilitarFuncoesForm('act_Mov_Nota_Fiscal_Recebida');
+  if (pAcao = 'I') and not(Permissao.pIncluir = 'S') then
+    raise Exception.Create('Usuário não tem permissão para incluir Nota Fiscal.');
+  if (pAcao = 'A') and not(Permissao.pAlterar = 'S') then
+    raise Exception.Create('Usuário não tem permissão para alterar Nota Fiscal.');
+  if (pAcao = 'E') and not(Permissao.pExcluir = 'S') then
+    raise Exception.Create('Usuário não tem permissão para excluir Nota Fiscal.');
+
+  if not(UClassRegistroUtilizado.VerificarRegistro('NOTA FISCAL', IntToStr(pAbertura.pInteger01), pAcao)) then
+    exit;
+
+  if not(Assigned(FrmManNotaFiscalRecebida)) then
+    begin
+       FrmManNotaFiscalRecebida := TFrmManNotaFiscalRecebida.Create(nil, pAcao, pAbertura);
+    end
+    else
+    begin
+      try
+        FrmManNotaFiscalRecebida.ParametroAbertura := pAbertura;
+        FrmManNotaFiscalRecebida.Acao := pAcao;
+      except
+        FrmManNotaFiscalRecebida := TFrmManNotaFiscalRecebida.Create(nil, pAcao, pAbertura);
+      end;
+    end;
+
+  if (FrmManNotaFiscalRecebida.ShowModal = mrOk) then
+      Result := FrmManNotaFiscalRecebida.ParametroAbertura.pInteger01
+  else
+      Result := 0;
+end;
+
+procedure CarregarXMLNovo(pCaminhoXML: string; pXML: String = '');
+var
+CNPJ_DEST: String;
+begin
+  // Limpar Dados dos Memory Table e do componente AcbrNFe
+  UClassNotaFiscalRecebida.LimparDadosXML;
+  // Carregar Arquivo
+  if pCaminhoXML <> EmptyStr then
+    DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.LoadFromFile(pCaminhoXML)
+  else
+    DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.LoadFromString(pXML);
+  // Se For nota Fiscal
+  if (DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Count > 0) then
+  begin
+    // Carregar Dados Nota Fiscal
+    UClassNotaFiscalRecebida.CarregarDadosCabecalhoXML(pCaminhoXML);
+    // Carregar Dados Emitente
+    UClassNotaFiscalRecebida.CarregarDadosEmitenteXML;
+    // Carregar Dados Destinatário
+    UClassNotaFiscalRecebida.CarregarDadosDestinatarioXML;
+
+    // bloquear dar entrada em nota com cnpj diferente da empresa logada
+    // fechar a tela caso a importação for de CNPJ diferente
+    CNPJ_DEST := DMNotaFiscalRecebida.fdmtbXML_DESTINATARIODEST_CNPJ_CPF.AsString;
+    if (TGlobal.GetInstance.EmpCnpj <> DMNotaFiscalRecebida.fdmtbXML_DESTINATARIODEST_CNPJ_CPF.AsString) then
+     begin
+       UClassNotaFiscalRecebida.LimparDadosXML;
+       raise Exception.Create('CNPJ do Destinatário (' + CNPJ_DEST + ') não é igual o da empresa logada! (' + TGlobal.GetInstance.EmpCnpj + ') ' + sLineBreak + 'Não é possivel importar XML - VERIFIQUE');
+     end;
+    // Carregar Itens
+    UClassNotaFiscalRecebida.CarregarItensXML;
+    // Carregar Dados Financeiro
+    UClassNotaFiscalRecebida.CarregarFinanceiro;
+  end
+  else // Se Não for verifica se é CTe
+  begin
+    if pCaminhoXML <> EmptyStr then
+      DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.LoadFromFile(pCaminhoXML)
+    else
+      DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.LoadFromString(pXML);
+    if (DMNotaFiscalRecebida.ACBrCTe.Conhecimentos.Count > 0) then
+    begin
+      // Carregar Dados Nota Fiscal
+      UClassNotaFiscalRecebida.CarregarDadosCabecalhoXMLCTe(pCaminhoXML);
+      // Carregar Dados Emitente
+      UClassNotaFiscalRecebida.CarregarDadosEmitenteXMLCTe;
+      // Carregar Dados Tomador
+      UClassNotaFiscalRecebida.CarregarDadosTomadorXMLCTe();
+      // Carregar Dados Destinatário
+      UClassNotaFiscalRecebida.CarregarDadosDestinatarioXMLCTe;
+      // Carregar Dados Remetente
+      UClassNotaFiscalRecebida.CarregarDadosRemetenteXMLCTe;
+      // Carregar Dados Recebedor
+      UClassNotaFiscalRecebida.CarregarDadosRecebedorXMLCTe;
+      // Carregar Dados Expedidor
+      UClassNotaFiscalRecebida.CarregarDadosExpedidorXMLCTe;
+      // Carregar Itens
+      UClassNotaFiscalRecebida.CarregarItemCTe;
+    end
+    else
+      raise Exception.Create('XML não pertence a uma NF-e ou um CT-e válido - VERIFIQUE');
+  end;
+end;
 
 end.
 

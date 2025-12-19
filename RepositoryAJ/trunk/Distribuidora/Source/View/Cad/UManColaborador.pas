@@ -29,7 +29,12 @@ uses
   dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus,
   dxSkinSilver, dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008,
   dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
-  dxSkinWhiteprint, dxSkinXmas2008Blue, ACBrCEP;
+  dxSkinWhiteprint, dxSkinXmas2008Blue, ACBrCEP, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
+  cxButtons, cxImage;
 
 type
   TfrmManColaborador = class(TFrmManPadrao)
@@ -204,7 +209,9 @@ type
     dbedtCOL_BANCO: TJvDBComboEdit;
     dbmskCOL_CPF: TcxDBMaskEdit;
     dbmskCOL_CEP: TcxDBMaskEdit;
-    grpSeparador: TGroupBox;
+    pnlImagem: TPanel;
+    lblImagem: TLabel;
+    imgPRD_IMAGEM: TcxDBImage;
     chckCOL_SEPARADOR: TcxDBCheckBox;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);

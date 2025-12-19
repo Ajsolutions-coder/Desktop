@@ -1,6 +1,5 @@
 object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
-  OldCreateOrder = False
-  Height = 543
+  Height = 586
   Width = 1230
   object fdtrnsNotaFiscalRecebida: TFDTransaction
     Connection = DMBase.fdconBase
@@ -1347,6 +1346,11 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
       FieldName = 'NF_NFCE_NAO_EXPORTAR'
       Origin = 'NF_NFCE_NAO_EXPORTAR'
       Size = 1
+    end
+    object fdqryTB_NOTA_FISCALNF_DEST_CNPJ_CPF: TStringField
+      FieldName = 'NF_DEST_CNPJ_CPF'
+      Origin = 'NF_DEST_CNPJ_CPF'
+      Size = 14
     end
   end
   object dsLISTA_NOTA_FISCAL: TDataSource
@@ -3245,6 +3249,11 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
     object fdmtbXML_EMITENTEEMI_CLIENTE: TIntegerField
       FieldName = 'EMI_CLIENTE'
     end
+    object fdmtbXML_EMITENTEEMI_FANTASIA: TStringField
+      FieldKind = fkInternalCalc
+      FieldName = 'EMI_FANTASIA'
+      Size = 255
+    end
   end
   object fdmtbXML_DESTINATARIO: TFDMemTable
     FetchOptions.AssignedValues = [evMode]
@@ -3700,6 +3709,11 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
       FieldName = 'ITEM_TRIB_TIPO_PROD'
       Size = 2
     end
+    object fdmtbXML_ITENSITEM_COD_FORN: TStringField
+      FieldKind = fkInternalCalc
+      FieldName = 'ITEM_COD_FORN'
+      Size = 100
+    end
   end
   object dsXML_ITENS: TDataSource
     DataSet = fdmtbXML_ITENS
@@ -3801,6 +3815,18 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
     object fdmtbXML_CABECALHOXML_INTERMEDIADOR: TIntegerField
       FieldKind = fkInternalCalc
       FieldName = 'XML_INTERMEDIADOR'
+    end
+    object fdmtbXML_CABECALHOXML_DT_EMISSAO: TDateField
+      FieldKind = fkInternalCalc
+      FieldName = 'XML_DT_EMISSAO'
+    end
+    object fdmtbXML_CABECALHOXML_ICMS_DESON: TCurrencyField
+      FieldKind = fkInternalCalc
+      FieldName = 'XML_ICMS_DESON'
+    end
+    object fdmtbXML_CABECALHOXML_VALOR_FCP_ST: TCurrencyField
+      FieldKind = fkInternalCalc
+      FieldName = 'XML_VALOR_FCP_ST'
     end
   end
   object dsXML_CABECALHO: TDataSource
@@ -5792,11 +5818,12 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
       'NFI_QUANTIDADE=NFI_QUANTIDADE')
     DataSet = fdqryREL_CONF_ENT_NFE
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 1102
     Top = 168
   end
   object frxrprtREL_CONF_ENT_NFE: TfrxReport
-    Version = '5.3.16'
+    Version = '2022.1.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -5864,6 +5891,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -5873,6 +5901,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -5882,6 +5911,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -5891,6 +5921,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -5899,6 +5930,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -5907,6 +5939,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -5922,8 +5955,15 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
       RightMargin = 6.500000000000000000
       TopMargin = 5.000000000000000000
       BottomMargin = 5.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.236230239999990000
         Top = 257.008040000000000000
         Width = 1071.496755000000000000
@@ -5933,6 +5973,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1071.496755000000000000
           Height = 20.236230239999990000
           DataSet = DMCliente.frxdbdtstCliente
@@ -5953,9 +5994,11 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Highlight.FillType = ftGradient
           Highlight.Fill.EndColor = clWhite
           Highlight.Fill.GradientStyle = gsHorizontal
+          Highlight.Frame.Typ = []
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEPRD_ID: TfrxMemoView
+          AllowVectorExport = True
           Top = 2.779530000000022000
           Width = 75.590546300000000000
           Height = 15.118120000000000000
@@ -5967,12 +6010,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."PRD_ID"]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEPRD_DESCRICAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 156.669450000000000000
           Top = 2.779530000000022000
           Width = 343.937230000000000000
@@ -5985,11 +6030,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."PRD_DESCRICAO"]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEPRD_COD_ATACADO: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.149660000000000000
           Top = 2.779530000000022000
           Width = 75.590546300000000000
@@ -6002,12 +6049,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."PRD_COD_ATACADO"]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEPRD_PRECO_CUSTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 735.520100000000000000
           Top = 2.779530000000022000
           Width = 68.031496059999990000
@@ -6021,12 +6070,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[<frxDBDatasetREL_CONF_ENT_NFE."PRD_PRECO_CUSTO">]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEPRD_PRECO_CUSTO_ARMOL: TfrxMemoView
+          AllowVectorExport = True
           Left = 806.449290000000000000
           Top = 2.779530000000022000
           Width = 68.031496059999990000
@@ -6040,12 +6091,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[<frxDBDatasetREL_CONF_ENT_NFE."PRD_PRECO_CUSTO_ARMOL">]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEPRD_PRECO_VENDA: TfrxMemoView
+          AllowVectorExport = True
           Left = 875.543910000000000000
           Top = 2.779530000000022000
           Width = 68.031496059999990000
@@ -6059,12 +6112,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."PRD_PRECO_VENDA"]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEPRD_REFERENCIA: TfrxMemoView
+          AllowVectorExport = True
           Left = 503.134200000000000000
           Top = 2.779530000000022000
           Width = 102.047234330000000000
@@ -6077,12 +6132,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."PRD_REFERENCIA"]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEPRD_NCM: TfrxMemoView
+          AllowVectorExport = True
           Left = 607.433070870000100000
           Top = 2.779530000000022000
           Width = 71.811070000000000000
@@ -6094,12 +6151,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."PRD_NCM"]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEPRD_LUCRO: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.244590000000000000
           Top = 2.779530000000022000
           Width = 52.913420000000000000
@@ -6113,12 +6172,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."PRD_LUCRO"]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFENFI_QTDE_ESTOQUE: TfrxMemoView
+          AllowVectorExport = True
           Left = 1011.023582990000000000
           Top = 2.779530000000022000
           Width = 60.472480000000000000
@@ -6130,12 +6191,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."NFI_QTDE_ESTOQUE"]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFENFI_QUANTIDADE: TfrxMemoView
+          AllowVectorExport = True
           Left = 946.662030000000000000
           Top = 2.779530000000022000
           Width = 60.472440940000000000
@@ -6148,6 +6211,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."NFI_QUANTIDADE"]')
@@ -6156,11 +6220,17 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 26.456710000000000000
         Top = 381.732530000000000000
         Width = 1071.496755000000000000
         object Memo3: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1071.496755000000000000
           Height = 26.456710000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6172,19 +6242,23 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 2.000000000000000000
           Width = 294.803340000000000000
           Height = 22.677180000000000000
           AutoWidth = True
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 995.906154999999900000
           Top = 2.000000000000000000
           Width = 75.590600000000000000
           Height = 18.897650000000000000
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -6192,10 +6266,16 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 177.826891260000000000
         Top = 18.897650000000000000
         Width = 1071.496755000000000000
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Top = 161.196970000000000000
           Width = 1071.496808700000000000
           Height = 16.629921260000000000
@@ -6208,6 +6288,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Top = 85.826840000000000000
           Width = 1071.496062990000000000
           Height = 71.811070000000000000
@@ -6220,6 +6301,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 686.629935910000000000
           Top = 35.015745590000000000
           Width = 381.732530000000000000
@@ -6229,11 +6311,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa1]')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 686.629935910000000000
           Top = 64.251966060000000000
           Width = 381.732530000000000000
@@ -6243,11 +6327,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa2]')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 7.559059999999999000
           Width = 653.858690000000000000
@@ -6257,11 +6343,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 38.015770000000000000
           Width = 374.173470000000000000
@@ -6271,12 +6359,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 68.031540000000010000
           Width = 60.472480000000000000
@@ -6287,12 +6377,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 153.519790000000000000
           Top = 68.031583940000000000
           Width = 37.795300000000000000
@@ -6303,12 +6395,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 66.590600000000000000
           Top = 68.031583940000000000
           Width = 79.370130000000000000
@@ -6319,20 +6413,24 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 686.630167800000000000
           Top = 7.779530000000001000
           Width = 381.732298110000000000
           Height = 18.897637800000000000
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vNomeEmpresa]')
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 68.031540000000010000
           Width = 94.488250000000000000
@@ -6343,12 +6441,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 90.047310000000000000
           Width = 94.488250000000000000
@@ -6358,11 +6458,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'N'#250'mero NF-e:')
           ParentFont = False
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 113.063080000000000000
           Width = 94.488250000000000000
@@ -6372,11 +6474,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Fornecedor ..:')
           ParentFont = False
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 135.078850000000000000
           Width = 94.488250000000000000
@@ -6386,11 +6490,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Dt. Entrada ..:')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFENF_NUMERO: TfrxMemoView
+          AllowVectorExport = True
           Left = 98.267780000000000000
           Top = 90.708720000000000000
           Width = 166.299320000000000000
@@ -6403,11 +6509,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."NF_NUMERO"]')
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFEFOR_ID: TfrxMemoView
+          AllowVectorExport = True
           Left = 98.267780000000000000
           Top = 113.063080000000000000
           Width = 653.858690000000000000
@@ -6419,6 +6527,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[<frxDBDatasetREL_CONF_ENT_NFE."FOR_ID">] - [<frxDBDatasetREL_CO' +
@@ -6426,6 +6535,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           ParentFont = False
         end
         object frxDBDatasetREL_CONF_ENT_NFENF_DT_EMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 98.267780000000000000
           Top = 135.078850000000000000
           Width = 166.299320000000000000
@@ -6438,11 +6548,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_CONF_ENT_NFE."NF_DT_EMISSAO"]')
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Top = 160.629921260000000000
           Width = 75.590546300000000000
           Height = 15.118120000000000000
@@ -6453,12 +6565,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Produto')
           ParentFont = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 156.669450000000000000
           Top = 160.629921260000000000
           Width = 343.937230000000100000
@@ -6470,11 +6584,13 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Descri'#231#227'o do Produto')
           ParentFont = False
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.149660000000000000
           Top = 160.629921260000000000
           Width = 75.590546300000000000
@@ -6486,12 +6602,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Atacado')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 735.520100000000000000
           Top = 160.629921260000000000
           Width = 68.031496059999990000
@@ -6503,12 +6621,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Custo Real')
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 806.449290000000000000
           Top = 160.629921260000000000
           Width = 68.031496059999990000
@@ -6520,12 +6640,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Custo Armol')
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 875.543910000000000000
           Top = 160.629921260000000000
           Width = 68.031496059999990000
@@ -6537,12 +6659,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Prc. Venda')
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Left = 503.134200000000000000
           Top = 160.629921260000000000
           Width = 102.047234330000000000
@@ -6554,12 +6678,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Refer'#234'ncia')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Left = 607.433070870000100000
           Top = 160.629921260000000000
           Width = 71.811070000000000000
@@ -6571,12 +6697,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'NCM SH')
           ParentFont = False
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.244590000000000000
           Top = 160.629921260000000000
           Width = 52.913420000000000000
@@ -6588,12 +6716,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Markup')
           ParentFont = False
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 1011.023582990000000000
           Top = 160.629921260000000000
           Width = 60.472480000000000000
@@ -6605,12 +6735,14 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Qtde Mov.')
           ParentFont = False
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 946.662030000000000000
           Top = 160.629921260000000000
           Width = 60.472440940000000000
@@ -6620,6 +6752,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Qtde NF-e')
@@ -6628,10 +6761,16 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 336.378170000000000000
         Width = 1071.496755000000000000
         object mmValorReal: TfrxMemoView
+          AllowVectorExport = True
           Left = 735.520100000000000000
           Top = 3.779530000000022000
           Width = 68.031496059999990000
@@ -6645,6 +6784,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -6653,6 +6793,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           ParentFont = False
         end
         object mmValorArmol: TfrxMemoView
+          AllowVectorExport = True
           Left = 806.449290000000000000
           Top = 3.779530000000022000
           Width = 68.031496059999990000
@@ -6666,6 +6807,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -6674,6 +6816,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           ParentFont = False
         end
         object mmValorVenda: TfrxMemoView
+          AllowVectorExport = True
           Left = 875.543910000000000000
           Top = 3.779530000000022000
           Width = 68.031496059999990000
@@ -6687,6 +6830,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -6695,6 +6839,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           ParentFont = False
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Left = 639.669760000000000000
           Top = 3.779530000000022000
           Width = 94.488249999999990000
@@ -6704,6 +6849,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valores Totais:')

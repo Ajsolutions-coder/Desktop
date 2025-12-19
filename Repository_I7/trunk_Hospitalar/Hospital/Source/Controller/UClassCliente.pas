@@ -277,6 +277,8 @@ Type
   function VerificarExistenciaIDCliente(pId: Integer): Boolean;
   function VerificarExistenciaIDCarteirinha(pId: Integer): Boolean;
 
+  procedure RelatorioNovosClientes(pTipo: String; pDataInicial, pDataFinal: TDate);
+
   var
     QryProdPrecoLicitacaoAnterior, QryProdPrecoLicitacaoNovo : TFDQuery;
     QryAnterior, QryNovo, QryAnteriorConf, QryNovoConf: TFDQuery;
@@ -288,7 +290,7 @@ Type
 implementation
 
 uses UClassAuditoria, UClassEmpresa, UDMEmpresa,
-  UClassCaixa, UDMBorderoRecebimento, UClassBorderoRecebimento, UManCliente, UClassRegistroUtilizado, UClassBoleto, UDMBoleto, UDMRecebimento, UClassSequencial;
+  UClassCaixa, UDMBorderoRecebimento, UClassBorderoRecebimento, UManCliente, UClassRegistroUtilizado, UClassBoleto, UDMBoleto, UDMRecebimento, UClassSequencial, UDMClienteRelatorios;
 
 procedure AbrirQueryLista(pTipoPessoa: string);
 begin
@@ -3759,5 +3761,15 @@ begin
   end;
 end;
 
+procedure RelatorioNovosClientes(pTipo: String; pDataInicial, pDataFinal: TDate);
+begin
+  //Filtro os itens comprados
+  DMClienteRelatorios.fdqryRelatorioNovosClientes.Close;
+  DMClienteRelatorios.fdqryRelatorioNovosClientes.ParamByName('cli_empresa').AsInteger  := TGlobal.GetInstance.EmpId;
+  DMClienteRelatorios.fdqryRelatorioNovosClientes.ParamByName('pTipo').AsString := pTipo;
+  DMClienteRelatorios.fdqryRelatorioNovosClientes.ParamByName('data1').AsDate := pDataInicial;
+  DMClienteRelatorios.fdqryRelatorioNovosClientes.ParamByName('data2').AsDate   := pDataFinal;
+  DMClienteRelatorios.fdqryRelatorioNovosClientes.Open;
+end;
 
 end.

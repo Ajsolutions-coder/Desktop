@@ -1,5 +1,4 @@
 object DMEstado: TDMEstado
-  OldCreateOrder = False
   Height = 466
   Width = 838
   object fdtrnsEstado: TFDTransaction
@@ -198,5 +197,82 @@ object DMEstado: TDMEstado
     DataSet = fdqryLISTA_PAIS
     Left = 80
     Top = 260
+  end
+  object fdqryPESQUISA_ESTADO: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsEstado
+    SQL.Strings = (
+      'select '
+      '    tb_estado.est_id,'
+      '    tb_estado.est_nome,'
+      '    tb_estado.est_pais,'
+      '    tb_estado.est_sigla,'
+      '    tb_estado.est_regiao,'
+      '    tb_estado.est_icms_aliq,'
+      '    tb_estado.est_icms_aliq_cons_final,'
+      '    tb_estado.est_fcp_aliq'
+      'from tb_estado'
+      'order by tb_estado.est_nome')
+    Left = 328
+    Top = 112
+    object fdqryPESQUISA_ESTADOEST_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'EST_ID'
+      Origin = 'EST_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryPESQUISA_ESTADOEST_NOME: TStringField
+      DisplayLabel = 'Nome'
+      FieldName = 'EST_NOME'
+      Origin = 'EST_NOME'
+      Size = 50
+    end
+    object fdqryPESQUISA_ESTADOEST_PAIS: TIntegerField
+      DisplayLabel = 'Pa'#237's'
+      FieldName = 'EST_PAIS'
+      Origin = 'EST_PAIS'
+    end
+    object fdqryPESQUISA_ESTADOEST_SIGLA: TStringField
+      DisplayLabel = 'Sigla'
+      FieldName = 'EST_SIGLA'
+      Origin = 'EST_SIGLA'
+      Size = 2
+    end
+    object fdqryPESQUISA_ESTADOEST_REGIAO: TStringField
+      DisplayLabel = 'Regi'#227'o'
+      FieldName = 'EST_REGIAO'
+      Origin = 'EST_REGIAO'
+    end
+    object fdqryPESQUISA_ESTADOEST_ICMS_ALIQ: TBCDField
+      DisplayLabel = 'Al'#237'quota'
+      FieldName = 'EST_ICMS_ALIQ'
+      Origin = 'EST_ICMS_ALIQ'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryPESQUISA_ESTADOEST_ICMS_ALIQ_CONS_FINAL: TBCDField
+      DisplayLabel = 'Al'#237'q. Destino'
+      FieldName = 'EST_ICMS_ALIQ_CONS_FINAL'
+      Origin = 'EST_ICMS_ALIQ_CONS_FINAL'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryPESQUISA_ESTADOEST_FCP_ALIQ: TBCDField
+      DisplayLabel = 'FCP(%)'
+      FieldName = 'EST_FCP_ALIQ'
+      Origin = 'EST_FCP_ALIQ'
+      DisplayFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+  end
+  object dsPESQUISA_ESTADO: TDataSource
+    AutoEdit = False
+    DataSet = fdqryPESQUISA_ESTADO
+    Left = 328
+    Top = 161
   end
 end

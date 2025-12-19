@@ -30,13 +30,12 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, Vcl.Menus,
+  cxButtons;
 
 type
   TFrmPesquisar = class(TForm)
     pnlControles: TPanel;
-    btnConfirmar: TBitBtn;
-    btnCancelar: TBitBtn;
     dsPesquisa: TDataSource;
     ACBrEnterTab: TACBrEnterTab;
     pnlResultado: TPanel;
@@ -54,6 +53,8 @@ type
     cxgrdPesquisa: TcxGrid;
     cxgrdbtblvwGridDBPesquisa: TcxGridDBTableView;
     cxgrdlvlGridLevelPesquisa: TcxGridLevel;
+    btnCancelar: TcxButton;
+    btnConfirmar: TcxButton;
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -69,6 +70,10 @@ type
       Sender: TcxGridTableView; AColumn: TcxGridColumn);
     procedure edtFiltroKeyUp(Sender: TObject; var Key: Word;
       Shift: TShiftState);
+    procedure cxgrdbtblvwGridDBPesquisaCellDblClick(
+      Sender: TcxCustomGridTableView;
+      ACellViewInfo: TcxGridTableDataCellViewInfo; AButton: TMouseButton;
+      AShift: TShiftState; var AHandled: Boolean);
 
   private
     { Private declarations }
@@ -156,6 +161,13 @@ begin
   Self.Height := altura;
   Self.Width :=  largura;
   AlimentarComboboxFiltro();
+end;
+
+procedure TFrmPesquisar.cxgrdbtblvwGridDBPesquisaCellDblClick(
+  Sender: TcxCustomGridTableView; ACellViewInfo: TcxGridTableDataCellViewInfo;
+  AButton: TMouseButton; AShift: TShiftState; var AHandled: Boolean);
+begin
+  btnConfirmar.Click;
 end;
 
 procedure TFrmPesquisar.cxgrdbtblvwGridDBPesquisaColumnHeaderClick(

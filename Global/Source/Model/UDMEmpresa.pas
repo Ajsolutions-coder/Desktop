@@ -345,14 +345,14 @@ type
     fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_PORTA: TStringField;
     fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_TIPO: TStringField;
     fdqryTB_EMP_CONF_NFEEMPN_NFCE_IMPRIMIR_GRAVAR: TStringField;
-    fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY: TStringField;
-    fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY_NOME: TIntegerField;
     fdqryTB_EMPRESAEMP_LOGO: TBlobField;
     fdqryTB_EMPRESAEMP_MENSAGEM_DANFE: TStringField;
     fdqryTB_EMP_CONF_NFEEMPN_LOTE_NFE: TIntegerField;
     fdqryTB_EMP_CONF_NFEEMPN_VERSAO_QRCODE: TStringField;
     fdqryTB_EMP_CONF_NFEEMPN_VERSAO_NFCE: TStringField;
     fdqryTB_EMP_CONF_NFEEMPN_VERSAO_NFE: TStringField;
+    fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY: TStringField;
+    fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY_NOME: TStringField;
   private
     { Private declarations }
   public

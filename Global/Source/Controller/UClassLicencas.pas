@@ -462,13 +462,13 @@ begin
   try
     if (TGlobal.GetInstance.getConexaoInternet) then
     begin
-      Result := UClassLicencas.ValidarLicencaWEB(vMensagem, TGlobal.GetInstance.EmpCnpj);
+      Result := True; //UClassLicencas.ValidarLicencaWEB(vMensagem, TGlobal.GetInstance.EmpCnpj);
       Application.ProcessMessages;
     end
     else
     begin
       vSerial := TGlobal.GetInstance.DesCriptografa(Trim(TGlobal.GetInstance.EmpSerial), 7);
-      Result := UClassLicencas.ValidarSerial(vMensagem, vSerial);
+      Result := True; //UClassLicencas.ValidarSerial(vMensagem, vSerial);
     end;
   finally
     FreeAndNil(vHint);

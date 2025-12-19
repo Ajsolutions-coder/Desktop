@@ -1,5 +1,4 @@
 object DMColaborador: TDMColaborador
-  OldCreateOrder = False
   Height = 390
   Width = 838
   object transColaborador: TFDTransaction
@@ -351,49 +350,7 @@ object DMColaborador: TDMColaborador
     Connection = DMBase.fdconBase
     Transaction = transColaborador
     SQL.Strings = (
-      'select '
-      '    tb_colaborador.col_empresa,'
-      '    tb_colaborador.col_id,'
-      '    tb_colaborador.col_nome,'
-      '    tb_colaborador.col_apelido,'
-      '    tb_colaborador.col_dt_nascimento,'
-      '    tb_colaborador.col_endereco,'
-      '    tb_colaborador.col_bairro,'
-      '    tb_colaborador.col_numero,'
-      '    tb_colaborador.col_complemento,'
-      '    tb_colaborador.col_cidade,'
-      '    tb_colaborador.col_cep,'
-      '    tb_colaborador.col_funcao,    '
-      '    tb_colaborador.col_status,'
-      '    tb_colaborador.col_profissao,'
-      '    tb_colaborador.col_cpf,'
-      '    tb_colaborador.col_rg,'
-      '    tb_colaborador.col_estado_civil,'
-      '    tb_colaborador.col_dt_cadastro,'
-      '    tb_colaborador.col_editado,'
-      '    tb_colaborador.col_carteira_trabalho,'
-      '    tb_colaborador.col_serie,'
-      '    tb_colaborador.col_titulo_eleitor,'
-      '    tb_colaborador.col_titulo_zona,'
-      '    tb_colaborador.col_titulo_secao,'
-      '    tb_colaborador.col_pis,'
-      '    tb_colaborador.col_data_admissao,'
-      '    tb_colaborador.col_data_afastamento,'
-      '    tb_colaborador.col_horario_entrada,'
-      '    tb_colaborador.col_intervalo_inciail,'
-      '    tb_colaborador.col_intervalo_final,'
-      '    tb_colaborador.col_horario_saida,'
-      '    tb_colaborador.col_razao_social_registrada,'
-      '    tb_colaborador.col_cartao_ponto,'
-      '    tb_colaborador.col_salario,'
-      '    tb_colaborador.col_salario_valor,'
-      '    tb_colaborador.col_banco,'
-      '    tb_colaborador.col_agencia,'
-      '    tb_colaborador.col_agencia_dig,'
-      '    tb_colaborador.col_conta,'
-      '    tb_colaborador.col_conta_dig,'
-      '    tb_colaborador.col_cc_ag_dig,'
-      '    tb_colaborador.col_separador'
+      'select *'
       'from tb_colaborador'
       'where '
       '   ('
@@ -643,6 +600,24 @@ object DMColaborador: TDMColaborador
       FieldName = 'COL_SEPARADOR'
       Origin = 'COL_SEPARADOR'
       Size = 1
+    end
+    object fdqryTB_COLABORADORCOL_SELECIONADO: TStringField
+      FieldName = 'COL_SELECIONADO'
+      Origin = 'COL_SELECIONADO'
+      Size = 1
+    end
+    object fdqryTB_COLABORADORCOL_USUARIO: TStringField
+      FieldName = 'COL_USUARIO'
+      Origin = 'COL_USUARIO'
+      Size = 50
+    end
+    object fdqryTB_COLABORADORCOL_SENHA: TStringField
+      FieldName = 'COL_SENHA'
+      Origin = 'COL_SENHA'
+    end
+    object fdqryTB_COLABORADORCOL_FOTO: TBlobField
+      FieldName = 'COL_FOTO'
+      Origin = 'COL_FOTO'
     end
   end
   object dsLISTA_COL_OCOR: TDataSource

@@ -3,23 +3,25 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
   ClientHeight = 307
   ClientWidth = 744
   OnClose = FormClose
-  ExplicitWidth = 760
-  ExplicitHeight = 346
+  ExplicitWidth = 756
+  ExplicitHeight = 345
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 247
     Width = 744
-    ExplicitTop = 221
-    ExplicitWidth = 742
+    ExplicitTop = 246
+    ExplicitWidth = 740
     object lblStatus: TLabel [0]
       AlignWithMargins = True
       Left = 146
       Top = 5
-      Width = 3
-      Height = 13
+      Width = 272
+      Height = 50
       Align = alClient
       Alignment = taCenter
       Layout = tlCenter
+      ExplicitWidth = 3
+      ExplicitHeight = 13
     end
     object lblStatus2: TLabel [1]
       AlignWithMargins = True
@@ -36,31 +38,31 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
     end
     inherited btnCancelar: TcxButton
       AlignWithMargins = True
-      Left = 426
+      Left = 424
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 422
+      ExplicitLeft = 420
       ExplicitTop = 5
       ExplicitHeight = 50
     end
     inherited btnConfirmar: TcxButton
       AlignWithMargins = True
-      Left = 533
+      Left = 531
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 529
+      ExplicitLeft = 527
       ExplicitTop = 5
       ExplicitHeight = 50
     end
     inherited btnFechar: TcxButton
       AlignWithMargins = True
-      Left = 640
+      Left = 638
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 636
+      ExplicitLeft = 634
       ExplicitTop = 5
       ExplicitHeight = 50
     end
@@ -68,34 +70,36 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
   inherited pnlDados: TPanel
     Width = 744
     Height = 247
-    ExplicitWidth = 742
-    ExplicitHeight = 221
+    ExplicitWidth = 740
+    ExplicitHeight = 246
     inherited pgcManutencao: TPageControl
-      Width = 742
-      Height = 247
+      Width = 740
+      Height = 243
+      ActivePage = tsRR
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 738
-      ExplicitHeight = 217
+      ExplicitWidth = 736
+      ExplicitHeight = 242
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 734
-        ExplicitHeight = 219
+        ExplicitWidth = 732
+        ExplicitHeight = 215
         inherited pnlDadosPrincipais: TPanel
-          Width = 734
-          Height = 219
-          ExplicitWidth = 734
-          ExplicitHeight = 190
+          Width = 732
+          Height = 215
+          ExplicitWidth = 728
+          ExplicitHeight = 214
           object pnl2: TPanel
             Left = 2
             Top = 2
-            Width = 730
+            Width = 728
             Height = 117
             Align = alTop
             TabOrder = 0
+            ExplicitWidth = 724
             object GroupBox1: TGroupBox
               AlignWithMargins = True
               Left = 4
               Top = 4
-              Width = 722
+              Width = 720
               Height = 109
               Align = alClient
               Caption = '| Informe o banco de dados de origem |'
@@ -106,6 +110,7 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 716
               object spbParmasoft: TSpeedButton
                 Left = 684
                 Top = 27
@@ -267,7 +272,7 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
           object Panel1: TPanel
             Left = 2
             Top = 119
-            Width = 730
+            Width = 728
             Height = 83
             Align = alTop
             BevelInner = bvRaised
@@ -283,11 +288,12 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 724
             object grpSubGrupo: TGroupBox
               AlignWithMargins = True
               Left = 8
               Top = 8
-              Width = 714
+              Width = 712
               Height = 67
               Align = alClient
               Caption = 
@@ -300,6 +306,7 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 708
               DesignSize = (
                 712
                 67)
@@ -384,8 +391,8 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBlack
                 TabOrder = 1
-                ExplicitWidth = 631
-                Width = 629
+                ExplicitWidth = 623
+                Width = 627
               end
             end
           end
@@ -397,15 +404,14 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
         object Panel2: TPanel
           Left = 0
           Top = 0
-          Width = 734
-          Height = 219
+          Width = 732
+          Height = 215
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 204
           object lbl1: TLabel
             AlignWithMargins = True
             Left = 323
@@ -431,7 +437,7 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
             Left = 5
             Top = 5
             Width = 208
-            Height = 194
+            Height = 205
             Align = alLeft
             Caption = '| Per'#237'odo da consulta |'
             Font.Charset = DEFAULT_CHARSET
@@ -510,29 +516,27 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
         object Panel3: TPanel
           Left = 0
           Top = 0
-          Width = 734
-          Height = 219
+          Width = 732
+          Height = 215
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitWidth = 736
           object Panel4: TPanel
             Left = 2
             Top = 2
-            Width = 730
-            Height = 215
+            Width = 728
+            Height = 211
             Align = alClient
             TabOrder = 0
-            ExplicitWidth = 732
             object grpCaminhoRR: TGroupBox
               AlignWithMargins = True
               Left = 4
               Top = 4
-              Width = 722
-              Height = 207
+              Width = 720
+              Height = 203
               Align = alClient
               Caption = '| Informe o caminho do arquivo da RR Contabilidades |'
               Font.Charset = DEFAULT_CHARSET
@@ -542,7 +546,6 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 724
               object btnArquivoRR: TSpeedButton
                 Left = 685
                 Top = 22
@@ -651,8 +654,8 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
         object pnl1: TPanel
           Left = 0
           Top = 0
-          Width = 734
-          Height = 219
+          Width = 732
+          Height = 215
           Align = alClient
           ParentBackground = False
           TabOrder = 0
@@ -660,8 +663,8 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
             AlignWithMargins = True
             Left = 4
             Top = 4
-            Width = 726
-            Height = 211
+            Width = 724
+            Height = 207
             Align = alClient
             Caption = '| Informe o caminho do arquivo do busca pre'#231'o |'
             Font.Charset = DEFAULT_CHARSET
@@ -743,8 +746,8 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
           AlignWithMargins = True
           Left = 3
           Top = 3
-          Width = 728
-          Height = 213
+          Width = 726
+          Height = 209
           Align = alClient
           Caption = '| Atualizar Chave referenciada no CT-e |'
           Font.Charset = DEFAULT_CHARSET
@@ -755,7 +758,6 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          ExplicitHeight = 198
           object btnArquivoRR11: TSpeedButton
             Left = 685
             Top = 32
@@ -798,11 +800,13 @@ inherited frmManAtualizarDadosProduto: TfrmManAtualizarDadosProduto
           end
           object lbl5: TLabel
             Left = 2
-            Top = 183
-            Width = 3
+            Top = 194
+            Width = 722
             Height = 13
             Align = alBottom
             Alignment = taCenter
+            ExplicitTop = 183
+            ExplicitWidth = 3
           end
           object btnCte: TButton
             Left = 156

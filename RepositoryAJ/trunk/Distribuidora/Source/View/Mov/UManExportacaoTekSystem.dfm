@@ -1,35 +1,39 @@
 inherited frmManExportacaoTekSystem: TfrmManExportacaoTekSystem
   Caption = 'Manuten'#231#227'o Exporta'#231#227'o Arquivos Notas Fiscais'
-  ClientHeight = 230
-  ExplicitWidth = 639
-  ExplicitHeight = 259
-  PixelsPerInch = 96
+  ClientHeight = 241
+  ClientWidth = 632
+  ExplicitWidth = 644
+  ExplicitHeight = 279
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 184
-    ExplicitTop = 184
-    inherited btnFechar: TBitBtn
-      Left = 477
+    Top = 181
+    Width = 632
+    ExplicitTop = 169
+    ExplicitWidth = 621
+    inherited btnCancelar: TcxButton
+      Left = 334
       Width = 148
-      TabOrder = 3
-      ExplicitLeft = 477
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 323
       ExplicitWidth = 148
     end
-    inherited btnCancelar: TBitBtn
-      Left = 477
-      Width = 148
-      ExplicitLeft = 477
-      ExplicitWidth = 148
-    end
-    inherited btnConfirmar: TBitBtn
-      Left = 174
-      Top = 4
+    inherited btnConfirmar: TcxButton
+      Left = 233
+      LookAndFeel.SkinName = ''
+      TabOrder = 2
       Visible = False
-      ExplicitLeft = 174
-      ExplicitTop = 4
+      ExplicitLeft = 222
+    end
+    inherited btnFechar: TcxButton
+      Left = 482
+      Width = 148
+      LookAndFeel.SkinName = ''
+      TabOrder = 4
+      ExplicitLeft = 471
+      ExplicitWidth = 148
     end
     object btnGerarArquivo: TBitBtn
-      Left = 326
+      Left = 329
       Top = 8
       Width = 148
       Height = 30
@@ -85,22 +89,27 @@ inherited frmManExportacaoTekSystem: TfrmManExportacaoTekSystem
       ParentFont = False
       TabOrder = 0
       OnClick = btnGerarArquivoClick
+      ExplicitLeft = 318
     end
   end
   inherited pnlDados: TPanel
-    Height = 184
-    ExplicitHeight = 184
+    Width = 632
+    Height = 181
+    ExplicitWidth = 621
+    ExplicitHeight = 169
     inherited pgcManutencao: TPageControl
-      Height = 180
-      ExplicitHeight = 180
+      Width = 628
+      Height = 177
+      ExplicitWidth = 617
+      ExplicitHeight = 165
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 152
+        ExplicitWidth = 620
+        ExplicitHeight = 149
         inherited pnlDadosPrincipais: TPanel
-          Height = 152
-          ExplicitHeight = 152
+          Width = 620
+          Height = 149
+          ExplicitWidth = 609
+          ExplicitHeight = 137
           object lbl1: TLabel
             Left = 10
             Top = 18

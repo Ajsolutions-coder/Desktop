@@ -797,15 +797,6 @@ object DMEmpresa: TDMEmpresa
       Origin = 'EMPN_NFCE_IMPRIMIR_GRAVAR'
       Size = 1
     end
-    object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY: TStringField
-      FieldName = 'EMPN_EMAIL_REPLAY'
-      Origin = 'EMPN_EMAIL_REPLAY'
-      Size = 100
-    end
-    object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY_NOME: TIntegerField
-      FieldName = 'EMPN_EMAIL_REPLAY_NOME'
-      Origin = 'EMPN_EMAIL_REPLAY_NOME'
-    end
     object fdqryTB_EMP_CONF_NFEEMPN_LOTE_NFE: TIntegerField
       FieldName = 'EMPN_LOTE_NFE'
       Origin = 'EMPN_LOTE_NFE'
@@ -824,6 +815,16 @@ object DMEmpresa: TDMEmpresa
       FieldName = 'EMPN_VERSAO_NFE'
       Origin = 'EMPN_VERSAO_NFE'
       Size = 10
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY: TStringField
+      FieldName = 'EMPN_EMAIL_REPLAY'
+      Origin = 'EMPN_EMAIL_REPLAY'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY_NOME: TStringField
+      FieldName = 'EMPN_EMAIL_REPLAY_NOME'
+      Origin = 'EMPN_EMAIL_REPLAY_NOME'
+      Size = 100
     end
   end
   object dsTB_EMP_CONF_NFE: TDataSource

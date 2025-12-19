@@ -854,6 +854,12 @@ type
     fdqryITENS_MANUALITEM_SEQ: TIntegerField;
     fdqryITENS_MANUALITEM_COD_PROD: TStringField;
     fdqryTB_NOTA_FISCAL_CONFIGNFC_PRODUTO_JOGAR_REFERENCIA: TStringField;
+    fdmtbXML_CABECALHOXML_DT_EMISSAO: TDateField;
+    fdmtbXML_CABECALHOXML_ICMS_DESON: TCurrencyField;
+    fdmtbXML_CABECALHOXML_VALOR_FCP_ST: TCurrencyField;
+    fdmtbXML_EMITENTEEMI_FANTASIA: TStringField;
+    fdmtbXML_ITENSITEM_COD_FORN: TStringField;
+    fdqryTB_NOTA_FISCALNF_DEST_CNPJ_CPF: TStringField;
     procedure fdqryTB_NOTA_FISCALCalcFields(DataSet: TDataSet);
   private
     { Private declarations }

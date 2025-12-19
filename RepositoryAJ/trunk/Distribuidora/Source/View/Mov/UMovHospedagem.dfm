@@ -454,6 +454,7 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
     inherited cxgrdCadastro: TcxGrid
       Width = 1034
       Height = 282
+      ExplicitTop = 5
       ExplicitWidth = 1030
       ExplicitHeight = 281
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -2227,8 +2228,6 @@ inherited FrmMovHospedagem: TFrmMovHospedagem
     Height = 37
     Caption = ''
     Visible = True
-    ExplicitLeft = 0
-    ExplicitTop = 0
     ExplicitWidth = 1421
     ExplicitHeight = 37
     object lbl1: TLabel

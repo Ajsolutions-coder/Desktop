@@ -17,7 +17,11 @@ uses
   dxSkinGlassOceans, dxSkinHighContrast, dxSkiniMaginary, dxSkinLilian, dxSkinLiquidSky, dxSkinLondonLiquidSky, dxSkinMcSkin, dxSkinMetropolis, dxSkinMetropolisDark, dxSkinMoneyTwins,
   dxSkinOffice2007Black, dxSkinOffice2007Blue, dxSkinOffice2007Green, dxSkinOffice2007Pink, dxSkinOffice2007Silver, dxSkinOffice2010Black, dxSkinOffice2010Blue, dxSkinOffice2010Silver,
   dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime,
-  dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue;
+  dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
 
 type
   TFrmManAcertoEstoque = class(TFrmManPadrao)
@@ -42,8 +46,6 @@ type
     dbedtACE_ESTOQUE_NOVO: TJvDBCalcEdit;
     edtHISTORICO: TcxDBTextEdit;
     lblhistorico: TLabel;
-    dbcbbACE_TIPO_ESTOQUE: TJvDBComboBox;
-    Label1: TLabel;
     grpSetorDestino: TGroupBox;
     dbedtACE_SETOR_MOVIMENTO: TJvDBComboEdit;
     edtNomeSetor: TcxTextEdit;
@@ -407,7 +409,7 @@ begin
     if not(TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
     begin
       grpSetorDestino.Visible := False;
-      Self.Height := 341;
+      Self.Height := 367;
     end;
 
     UClassAcertoEstoque.IniciarCadastro(Acao, ParametroAbertura);

@@ -24,7 +24,11 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, Vcl.Menus, cxButtons;
+  dxSkinXmas2008Blue, Vcl.Menus, cxButtons, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light;
 
 type
   TFrmManNaturezaOperacao = class(TFrmManPadrao)
@@ -815,7 +819,7 @@ procedure TFrmManNaturezaOperacao.DefinirNatOpPadrao;
 var
   vNatOp: TNaturezaOperacao;
 begin
-  vNatOp := UClassNaturezaOperacao.RetornarNatOpPadrao;
+  vNatOp := UClassNaturezaOperacao.RetornarNatOpPadrao(DMNaturezaOperacao.fdqryTB_NAT_OPNOP_EMITIR_RECEBER.AsString);
   try
     // Se encontrou uma natureza padrao e ela não for a que esta sendo editada altera a natureza encontrada
     if (vNatOp.NopId > 0) and (vNatOp.NopId <> DMNaturezaOperacao.fdqryTB_NAT_OPNOP_ID.AsInteger)then

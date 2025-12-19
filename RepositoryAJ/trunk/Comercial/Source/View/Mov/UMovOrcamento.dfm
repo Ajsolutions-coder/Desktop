@@ -10,9 +10,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
   inherited pnlDados: TPanel
     Width = 1434
     Height = 604
-    ExplicitTop = 35
-    ExplicitWidth = 1434
-    ExplicitHeight = 604
+    ExplicitWidth = 1430
+    ExplicitHeight = 603
     inherited pnlControles: TPanel
       Top = 532
       Width = 1424
@@ -21,6 +20,29 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       ExplicitTop = 531
       ExplicitWidth = 1420
       ExplicitHeight = 67
+      object jvshp1: TJvShape [0]
+        AlignWithMargins = True
+        Left = 1152
+        Top = 5
+        Width = 264
+        Height = 54
+        Anchors = [akTop, akRight]
+        Shape = stRoundRect
+      end
+      object lbl1: TLabel [1]
+        Left = 1168
+        Top = 10
+        Width = 36
+        Height = 16
+        Anchors = [akTop, akRight]
+        Caption = 'Troco'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
       inherited btnIncluir: TcxButton
         Left = 149
         Width = 100
@@ -58,23 +80,23 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ExplicitHeight = 60
       end
       inherited btnCancelar: TcxButton
-        Left = 650
+        Left = 750
         Width = 100
         Height = 60
         LookAndFeel.SkinName = ''
         TabOrder = 5
-        ExplicitLeft = 650
+        ExplicitLeft = 750
         ExplicitWidth = 100
         ExplicitHeight = 60
       end
       inherited btnImprimir: TcxButton
-        Left = 750
+        Left = 650
         Width = 100
         Height = 60
         LookAndFeel.SkinName = ''
         TabOrder = 4
         OnClick = btnImprimirClick
-        ExplicitLeft = 750
+        ExplicitLeft = 650
         ExplicitWidth = 100
         ExplicitHeight = 60
       end
@@ -98,43 +120,6 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       inherited btn1: TBitBtn
         TabOrder = 7
       end
-      object grpTroco: TGroupBox
-        Left = 1208
-        Top = 2
-        Width = 211
-        Height = 60
-        Align = alRight
-        Caption = '| Troco |'
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = [fsBold]
-        ParentFont = False
-        TabOrder = 9
-        ExplicitLeft = 1204
-        object dblblORC_VALOR_TROCO: TcxDBLabel
-          Left = 2
-          Top = 15
-          Align = alClient
-          DataBinding.DataField = 'ORC_VALOR_TROCO'
-          DataBinding.DataSource = DMOrcamento.dsLISTA_ORCAMENTO
-          ParentFont = False
-          Properties.Alignment.Horz = taCenter
-          Properties.Alignment.Vert = taVCenter
-          Style.Font.Charset = DEFAULT_CHARSET
-          Style.Font.Color = clRed
-          Style.Font.Height = -27
-          Style.Font.Name = 'Tahoma'
-          Style.Font.Style = []
-          Style.IsFontAssigned = True
-          Transparent = True
-          Height = 43
-          Width = 207
-          AnchorX = 106
-          AnchorY = 37
-        end
-      end
       object btnConsultarPreco: TcxButton
         Left = 349
         Top = 2
@@ -147,7 +132,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         OptionsImage.ImageIndex = 33
         OptionsImage.Images = DMBase.ilControles
         OptionsImage.Layout = blGlyphTop
-        TabOrder = 10
+        TabOrder = 9
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -11
@@ -256,7 +241,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           FF00FFFFFF00}
         OptionsImage.Images = DMBase.ilControles
         OptionsImage.Layout = blGlyphTop
-        TabOrder = 11
+        TabOrder = 10
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -11
@@ -280,7 +265,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Font.Name = 'Tahoma'
         Font.Style = [fsBold]
         ParentFont = False
-        TabOrder = 12
+        TabOrder = 11
         object chkSelecionarXml: TcxCheckBox
           Left = 10
           Top = 15
@@ -302,12 +287,34 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           TabOrder = 0
         end
       end
+      object dblblORC_VALOR_TROCO: TcxDBLabel
+        Left = 1164
+        Top = 27
+        Anchors = [akTop, akRight]
+        DataBinding.DataField = 'ORC_VALOR_TROCO'
+        DataBinding.DataSource = DMOrcamento.dsLISTA_ORCAMENTO
+        ParentFont = False
+        Properties.Alignment.Horz = taCenter
+        Properties.Alignment.Vert = taVCenter
+        Style.Font.Charset = DEFAULT_CHARSET
+        Style.Font.Color = clRed
+        Style.Font.Height = -24
+        Style.Font.Name = 'Tahoma'
+        Style.Font.Style = [fsBold]
+        Style.TextColor = clGreen
+        Style.IsFontAssigned = True
+        Transparent = True
+        ExplicitLeft = 1160
+        Height = 27
+        Width = 236
+        AnchorX = 1282
+        AnchorY = 41
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 1424
       Height = 58
-      ExplicitTop = 6
-      ExplicitWidth = 1424
+      ExplicitWidth = 1420
       ExplicitHeight = 58
       DesignSize = (
         1424
@@ -336,7 +343,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Height = 52
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 3
+        ExplicitLeft = 1337
         ExplicitHeight = 52
       end
       inherited btnFiltrar: TcxButton
@@ -345,7 +352,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         LookAndFeel.SkinName = ''
         TabOrder = 7
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1337
+        ExplicitLeft = 1377
         ExplicitHeight = 52
       end
       object grpNumPreVenda: TGroupBox
@@ -363,9 +370,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ParentFont = False
         TabOrder = 5
         Visible = False
-        ExplicitLeft = 788
-        ExplicitTop = 6
-        ExplicitHeight = 46
+        ExplicitLeft = 970
         object edtNumeroVenda: TJvCalcEdit
           Left = 10
           Top = 22
@@ -392,6 +397,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ParentFont = False
         TabOrder = 6
         Visible = False
+        ExplicitLeft = 1266
         object imgVerde: TImage
           Left = 2
           Top = 15
@@ -532,8 +538,6 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           ParentFont = False
           TabOrder = 0
           OnClick = btnStatusClick
-          ExplicitLeft = 208
-          ExplicitTop = 17
         end
       end
       object dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE: TDBRadioGroup
@@ -556,8 +560,10 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           'OFF-LINE')
         ParentFont = False
         TabOrder = 8
-        ExplicitLeft = 1002
-        ExplicitTop = 4
+        Values.Strings = (
+          '1'
+          '9')
+        ExplicitLeft = 1104
       end
     end
     inherited cxgrdCadastro: TcxGrid
@@ -1009,6 +1015,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Width = 450
       end>
     Visible = False
+    ExplicitTop = 644
+    ExplicitWidth = 1430
   end
   inherited pnlTitulo: TPanel
     Width = 1434

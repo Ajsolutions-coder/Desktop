@@ -3,19 +3,19 @@ inherited FrmCadProduto: TFrmCadProduto
   ClientHeight = 559
   ClientWidth = 1076
   OnDestroy = FormDestroy
-  ExplicitWidth = 1092
-  ExplicitHeight = 598
+  ExplicitWidth = 1088
+  ExplicitHeight = 597
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1076
     Height = 518
-    ExplicitWidth = 1076
-    ExplicitHeight = 518
+    ExplicitWidth = 1072
+    ExplicitHeight = 517
     inherited pnlControles: TPanel
       Top = 453
       Width = 1066
-      ExplicitTop = 453
-      ExplicitWidth = 1066
+      ExplicitTop = 452
+      ExplicitWidth = 1062
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -73,10 +73,14 @@ inherited FrmCadProduto: TFrmCadProduto
     end
     inherited pnlFiltro: TPanel
       Width = 1066
-      ExplicitWidth = 1066
+      ExplicitWidth = 1062
       DesignSize = (
         1066
         46)
+      inherited lb2: TLabel
+        Top = 3
+        ExplicitTop = 3
+      end
       inherited cbbFiltro: TcxComboBox
         Top = 69
         Properties.Items.Strings = (
@@ -86,18 +90,16 @@ inherited FrmCadProduto: TFrmCadProduto
           'REFER'#202'NCIA')
         Text = 'DESCRI'#199#195'O'
         ExplicitTop = 69
-        ExplicitWidth = 123
+        ExplicitWidth = 119
         Width = 123
       end
       inherited edtFiltro: TcxTextEdit
-        Top = 22
-        ExplicitTop = 22
         ExplicitWidth = 591
         Width = 591
       end
       object chkMostrarInativos: TcxCheckBox [6]
         Left = 607
-        Top = 22
+        Top = 19
         Caption = 'Listar Inativos'
         ParentBackground = False
         ParentFont = False
@@ -138,23 +140,24 @@ inherited FrmCadProduto: TFrmCadProduto
         StyleHot.TextStyle = []
         TabOrder = 7
         Visible = False
+        ExplicitWidth = 117
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
         TabOrder = 6
-        ExplicitWidth = 369
+        ExplicitWidth = 365
         Width = 369
       end
       inherited btnConfigura: TcxButton
         Left = 1023
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 1023
+        ExplicitLeft = 1019
       end
       inherited btnFiltrar: TcxButton
         Left = 983
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 983
+        ExplicitLeft = 979
       end
     end
     inherited cxgrdCadastro: TcxGrid
@@ -162,8 +165,8 @@ inherited FrmCadProduto: TFrmCadProduto
       Width = 1066
       Height = 324
       ExplicitTop = 102
-      ExplicitWidth = 1066
-      ExplicitHeight = 324
+      ExplicitWidth = 1062
+      ExplicitHeight = 323
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         FindPanel.DisplayMode = fpdmManual
         FindPanel.ShowClearButton = False
@@ -664,6 +667,7 @@ inherited FrmCadProduto: TFrmCadProduto
       BevelOuter = bvLowered
       TabOrder = 3
       Visible = False
+      ExplicitWidth = 1062
       object lblTabela: TLabel
         Left = 15
         Top = 6
@@ -818,19 +822,19 @@ inherited FrmCadProduto: TFrmCadProduto
       Top = 426
       Width = 1066
       TabOrder = 4
-      ExplicitTop = 426
-      ExplicitWidth = 1066
+      ExplicitTop = 425
+      ExplicitWidth = 1062
       inherited acttb1: TActionToolBar
         Width = 1064
         ActionManager = actmgrLegenda
-        ExplicitWidth = 1064
+        ExplicitWidth = 1060
       end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1076
     Caption = 'Cadastro de Produtos'
-    ExplicitWidth = 1076
+    ExplicitWidth = 1072
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 40
@@ -877,6 +881,7 @@ inherited FrmCadProduto: TFrmCadProduto
     end
     object AtualizarGrupoRepasseICMS1: TMenuItem [5]
       Caption = 'Atualizar Grupo Repasse ICMS'
+      ImageIndex = 31
       OnClick = AtualizarGrupoRepasseICMS1Click
     end
     object N1: TMenuItem [6]

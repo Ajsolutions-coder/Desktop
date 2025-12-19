@@ -17,6 +17,10 @@ interface
   procedure IncluirProdutoGrupo(Empresa : Integer; objProdutoGrupo : TProdGrupo; pTransacao: TFDTransaction);
   procedure IncluirProdutoMarca(Empresa : Integer; objProdutoMarca : TProdMarca; pTransacao: TFDTransaction);
 
+  function IncluirProdutoSimpleSoft(objProduto : TProduto; objProdutoTributo : TProdutoTributo) : boolean;
+  function IncluirProdutoSimpleSoftUnidade(objProduto : TProduto) : boolean;
+  function IncluirProdutoSimpleSoftPreco(objProduto : TProduto) : boolean;
+
 implementation
 
 uses UDMBase, UDMImportacaoGDOR, UClassGlobal;
@@ -42,12 +46,12 @@ begin
         SQL.Add('                                 PRD_PRECO_VENDA, PRD_NCM, PRD_PESO_LIQUIDO, PRD_PESO_BRUTO,                   ');
         SQL.Add('                                 PRD_CONTROLA_ESTOQUE, PRD_ESTOQUE_MINIMO, PRD_TIPO_PRODUTO,                   ');
         SQL.Add('                                 PRD_COMISSAO_PERC, PRD_CALCULA_COMISSAO, PRD_EDITADO, PRD_APLICA_DESCONTO,    ');
-        SQL.Add('                                 PRD_ESTOQUE_MINIMO_NF, PRD_DT_CADASTRO, PRD_CAIXA_MASTER)                     ');
+        SQL.Add('                                 PRD_ESTOQUE_MINIMO_NF, PRD_DT_CADASTRO, PRD_CAIXA_MASTER, PRD_BALANCA_CODIGO) ');
         SQL.Add('values (:PRD_EMPRESA, :PRD_ID, :PRD_STATUS,  :PRD_DESCRICAO, :PRD_GRUPO, :PRD_REFERENCIA, :PRD_MARCA,          ');
         SQL.Add('        :PRD_UN_COMPRA, :PRD_PRECO_CUSTO, :PRD_UN_VENDA, :PRD_LUCRO, :PRD_PRECO_VENDA, :PRD_NCM,               ');
         SQL.Add('        :PRD_PESO_LIQUIDO, :PRD_PESO_BRUTO, :PRD_CONTROLA_ESTOQUE, :PRD_ESTOQUE_MINIMO, :PRD_TIPO_PRODUTO,     ');
         SQL.Add('        :PRD_COMISSAO_PERC, :PRD_CALCULA_COMISSAO, :PRD_EDITADO, :PRD_APLICA_DESCONTO,                         ');
-        SQL.Add('        :PRD_ESTOQUE_MINIMO_NF, :PRD_DT_CADASTRO, :PRD_CAIXA_MASTER)                                           ');
+        SQL.Add('        :PRD_ESTOQUE_MINIMO_NF, :PRD_DT_CADASTRO, :PRD_CAIXA_MASTER, :PRD_BALANCA_CODIGO)                      ');
         SQL.Add('matching (PRD_EMPRESA, PRD_ID)'                                                                                 );
         ParamByName('PRD_EMPRESA').AsInteger            := UClassGlobal.TGlobal.GetInstance.EmpId;
         ParamByName('PRD_ID').AsInteger                 := objProduto.PrdID;
@@ -76,6 +80,7 @@ begin
         ParamByName('PRD_EDITADO').AsString             := 'S';
         ParamByName('PRD_APLICA_DESCONTO').AsString     := 'S';
         ParamByName('PRD_ESTOQUE_MINIMO_NF').AsCurrency := 1;
+        ParamByName('PRD_BALANCA_CODIGO').AsInteger     := objProduto.PrdCodBalanca;
         ParamByName('PRD_DT_CADASTRO').AsDateTime       := now;
 
         ExecSQL;
@@ -90,15 +95,182 @@ begin
       //  {Inclusão da tributação}
         UClassImportacaoProduto.IncluirTributacaoProduto(UClassGlobal.TGlobal.GetInstance.EmpId, objProdutoTributo, DMBase.fdtrnsBase);
 
-      //  {Inclusão do estoque REAL}
-      //  UClassImportacaoProduto.IncluirMovimentacaoImportacaoProduto(UClassGlobal.TGlobal.GetInstance.EmpId,
-      //                                                objProduto.PrdID, objProduto.PrdEstoque,
-      //                                                'IMPORTAÇÃO DE DADOS COM INCLUSÃO DE LINHA DE INVENTÁRIO', DMBase.fdtrnsBase);
-
       //  {Inclusão do estoque FISCAL}
         UClassImportacaoProduto.IncluirMovimentacaoImportacaoProdutoNF(UClassGlobal.TGlobal.GetInstance.EmpId,
                                                        objProduto.PrdID, objProduto.PrdEstoque,
                                                        'IMPORTAÇÃO DE DADOS COM INCLUSÃO DE LINHA DE INVENTÁRIO', DMBase.fdtrnsBase);
+
+      except
+        on E : Exception do
+        begin
+          MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, Query), mtWarning, [mbOK], 0);
+          Result := False;
+          Exit;
+        end;
+      end;
+
+      if DMBase.fdtrnsBase.Active then
+        dmbase.fdtrnsBase.CommitRetaining;
+
+      Result := True;
+    end;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+function IncluirProdutoSimpleSoft(objProduto : TProduto; objProdutoTributo : TProdutoTributo) : boolean;
+var
+  Query : TFDQuery;
+begin
+  Result := False;
+
+  Query := TFDQuery.Create(nil);
+  Query.Connection := DMBase.fdconBase;
+  Query.Transaction := DMBase.fdtrnsBase;
+
+  try
+    with Query do
+    begin
+      try
+        Close;
+        SQL.Clear;
+        SQL.Add('update or insert into tb_produto(PRD_EMPRESA, PRD_ID, PRD_STATUS, PRD_DESCRICAO, PRD_GRUPO,                                    ');
+        SQL.Add('                                 PRD_NCM, PRD_CONTROLA_ESTOQUE, PRD_ESTOQUE_MINIMO, PRD_TIPO_PRODUTO,                          ');
+        SQL.Add('                                 PRD_EDITADO, PRD_APLICA_DESCONTO, PRD_ESTOQUE_MINIMO_NF, PRD_DT_CADASTRO, PRD_BALANCA_CODIGO) ');
+        SQL.Add('values (:PRD_EMPRESA, :PRD_ID, :PRD_STATUS, :PRD_DESCRICAO, :PRD_GRUPO,                                                        ');
+        SQL.Add('        :PRD_NCM, :PRD_CONTROLA_ESTOQUE, :PRD_ESTOQUE_MINIMO, :PRD_TIPO_PRODUTO,                                               ');
+        SQL.Add('        :PRD_EDITADO, :PRD_APLICA_DESCONTO, :PRD_ESTOQUE_MINIMO_NF, :PRD_DT_CADASTRO, :PRD_BALANCA_CODIGO)                     ');
+        SQL.Add('matching (PRD_EMPRESA, PRD_ID)'                                                                                                 );
+        ParamByName('PRD_EMPRESA').AsInteger            := UClassGlobal.TGlobal.GetInstance.EmpId;
+        ParamByName('PRD_ID').AsInteger                 := objProduto.PrdID;
+        ParamByName('PRD_STATUS').AsString              := objProduto.PrdStatus;
+        ParamByName('PRD_DESCRICAO').AsString           := objProduto.PrdDescricao;
+        ParamByName('PRD_GRUPO').AsInteger              := objProduto.PrdGrupo;
+        ParamByName('PRD_CONTROLA_ESTOQUE').AsString    := objProduto.PrdControlaEstoque;
+        ParamByName('PRD_ESTOQUE_MINIMO').AsCurrency    := objProduto.PrdEstoqueMinimo;
+        ParamByName('PRD_TIPO_PRODUTO').AsString        := objProduto.PrdTipoProduto;
+        ParamByName('PRD_EDITADO').AsString             := 'S';
+        ParamByName('PRD_APLICA_DESCONTO').AsString     := 'S';
+        ParamByName('PRD_ESTOQUE_MINIMO_NF').AsCurrency := 1;
+        ParamByName('PRD_DT_CADASTRO').AsDateTime       := now;
+        ParamByName('PRD_BALANCA_CODIGO').AsInteger     := objProduto.PrdCodBalanca;
+
+        ExecSQL;
+
+        if DMBase.fdtrnsBase.Active then
+          dmbase.fdtrnsBase.CommitRetaining;
+
+        UClassImportacaoProduto.IncluirTributacaoProduto(UClassGlobal.TGlobal.GetInstance.EmpId, objProdutoTributo, DMBase.fdtrnsBase);
+
+        UClassImportacaoProduto.IncluirMovimentacaoImportacaoProdutoNF(UClassGlobal.TGlobal.GetInstance.EmpId,
+                                                                       objProduto.PrdID, objProduto.PrdEstoque,
+                                                                      'IMPORTAÇÃO DE DADOS COM INCLUSÃO DE LINHA DE INVENTÁRIO', DMBase.fdtrnsBase);
+
+        if (objProduto.PrdTipoProduto = 'B') then
+         UClassImportacaoProduto.IncluirProdutoNutricional(1, objProduto.PrdID, objProduto.PrdDescricao, DMBase.fdtrnsBase);
+
+      except
+        on E : Exception do
+        begin
+          MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, Query), mtWarning, [mbOK], 0);
+          Result := False;
+          Exit;
+        end;
+      end;
+
+      if DMBase.fdtrnsBase.Active then
+        dmbase.fdtrnsBase.CommitRetaining;
+
+      Result := True;
+    end;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+function IncluirProdutoSimpleSoftUnidade(objProduto : TProduto) : boolean;
+var
+  Query : TFDQuery;
+begin
+  Result := False;
+
+  Query := TFDQuery.Create(nil);
+  Query.Connection := DMBase.fdconBase;
+  Query.Transaction := DMBase.fdtrnsBase;
+
+  try
+    with Query do
+    begin
+      try
+        Close;
+        SQL.Clear;
+        SQL.Add('update or insert into tb_produto(PRD_EMPRESA, PRD_ID, PRD_UN_COMPRA, PRD_PRECO_CUSTO, PRD_UN_VENDA, PRD_CAIXA_MASTER) ');
+        SQL.Add('values (:PRD_EMPRESA, :PRD_ID, :PRD_UN_COMPRA, :PRD_PRECO_CUSTO, :PRD_UN_VENDA, :PRD_CAIXA_MASTER)                    ');
+        SQL.Add('matching (PRD_EMPRESA, PRD_ID)'                                                                                        );
+        ParamByName('PRD_EMPRESA').AsInteger            := UClassGlobal.TGlobal.GetInstance.EmpId;
+        ParamByName('PRD_ID').AsInteger                 := objProduto.PrdID;
+
+        //ParamByName('PRD_COD_BARRAS').AsInteger         := objProduto.PrdCodBarras;
+
+
+
+        ParamByName('PRD_UN_COMPRA').AsString           := objProduto.PrdUNCompra;
+        ParamByName('PRD_PRECO_CUSTO').AsCurrency       := objProduto.PrdPrecoCusto;
+        ParamByName('PRD_UN_VENDA').AsString            := objProduto.PrdUNVenda;
+        ParamByName('PRD_CAIXA_MASTER').AsCurrency      := objProduto.PrdCaixaMaster;
+        ExecSQL;
+
+        if DMBase.fdtrnsBase.Active then
+          dmbase.fdtrnsBase.CommitRetaining;
+
+      except
+        on E : Exception do
+        begin
+          MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, Query), mtWarning, [mbOK], 0);
+          Result := False;
+          Exit;
+        end;
+      end;
+
+      if DMBase.fdtrnsBase.Active then
+        dmbase.fdtrnsBase.CommitRetaining;
+
+      Result := True;
+    end;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+function IncluirProdutoSimpleSoftPreco(objProduto : TProduto) : boolean;
+var
+  Query : TFDQuery;
+begin
+  Result := False;
+
+  Query := TFDQuery.Create(nil);
+  Query.Connection := DMBase.fdconBase;
+  Query.Transaction := DMBase.fdtrnsBase;
+
+  try
+    with Query do
+    begin
+      try
+        Close;
+        SQL.Clear;
+        SQL.Add('update or insert into tb_produto(PRD_EMPRESA, PRD_ID, PRD_PRECO_CUSTO, PRD_PRECO_VENDA)          ');
+        SQL.Add('values (PRD_EMPRESA, PRD_ID, PRD_PRECO_CUSTO, PRD_PRECO_VENDA)                                   ');
+        SQL.Add('matching (PRD_EMPRESA, PRD_ID)'                                                                  );
+        ParamByName('PRD_EMPRESA').AsInteger            := UClassGlobal.TGlobal.GetInstance.EmpId;
+        ParamByName('PRD_ID').AsInteger                 := objProduto.PrdID;
+        ParamByName('PRD_PRECO_CUSTO').AsCurrency       := objProduto.PrdPrecoCusto;
+        ParamByName('PRD_PRECO_VENDA').AsCurrency       := objProduto.PrdPrecoVenda;
+
+        ExecSQL;
+
+        if DMBase.fdtrnsBase.Active then
+          dmbase.fdtrnsBase.CommitRetaining;
 
       except
         on E : Exception do
@@ -146,7 +318,7 @@ begin
   end;
 end;
 
-  procedure IncluirDadosDiversos(Empresa: Integer; CodBarras, vFornec: string; vBruto, vOuro : Currency; pTransacao: TFDTransaction);
+procedure IncluirDadosDiversos(Empresa: Integer; CodBarras, vFornec: string; vBruto, vOuro : Currency; pTransacao: TFDTransaction);
 var
   Query: TFDQuery;
 begin
