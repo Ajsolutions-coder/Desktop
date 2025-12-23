@@ -24,7 +24,7 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
     ExplicitTop = 493
     ExplicitWidth = 1130
     object btnConfirmar: TcxButton
-      Left = 931
+      Left = 1032
       Top = 1
       Width = 101
       Height = 58
@@ -46,7 +46,7 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
       ExplicitLeft = 927
     end
     object btnCancelar: TcxButton
-      Left = 1032
+      Left = 931
       Top = 1
       Width = 101
       Height = 58
@@ -65,7 +65,8 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnCancelarClick
-      ExplicitLeft = 1028
+      ExplicitLeft = 848
+      ExplicitTop = 6
     end
   end
   object pnlResultado: TPanel

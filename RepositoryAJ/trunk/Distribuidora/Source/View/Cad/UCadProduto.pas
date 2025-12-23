@@ -86,7 +86,6 @@ type
     cxgrdCadastroDBTableView1PRD_METRAGEM_CUBICA: TcxGridDBColumn;
     N1: TMenuItem;
     cxgrdCadastroDBTableView1PRD_REFERENCIA: TcxGridDBColumn;
-    chkMostrarInativos: TcxCheckBox;
     cxgrdCadastroDBTableView1PRD_CONTROLA_ESTOQUE: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PRDT_PIS_NAT: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PRDT_CONFINS_NAT: TcxGridDBColumn;
@@ -104,7 +103,6 @@ type
     cxgrdCadastroDBTableView1PRDT_ICMS_VALOR_RET: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PRDT_FCP_ST_ALIQ_RET: TcxGridDBColumn;
     AtualizarGrupoRepasseICMS1: TMenuItem;
-    ExportaProdutosSite1: TMenuItem;
     cxgrdCadastroDBTableView1NCM_STATUS: TcxGridDBColumn;
     gridItensDBTableView1PRD_CAIXA_MASTER: TcxGridDBColumn;
     chkTabelaPreco: TcxCheckBox;
@@ -137,6 +135,8 @@ type
     actTodos: TAction;
     btniMendes: TcxButton;
     cxgrdbclmnCadastroDBTableView1PRD_CODIGO_IMENDES: TcxGridDBColumn;
+    cbbInativo: TcxComboBox;
+    Label4: TLabel;
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
@@ -151,7 +151,6 @@ type
     procedure GondolaClick(Sender: TObject);
     procedure DuplicarProdutoClick(Sender: TObject);
     procedure AlterarVariosClick(Sender: TObject);
-    procedure chkMostrarInativosPropertiesChange(Sender: TObject);
     procedure AjustarEstoque1Click(Sender: TObject);
     procedure AtualizarGrupoRepasseICMS1Click(Sender: TObject);
     procedure ExportaProdutosSite1Click(Sender: TObject);
@@ -170,6 +169,7 @@ type
     procedure FormDestroy(Sender: TObject);
     procedure btniMendesClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure cbbInativoPropertiesChange(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -276,7 +276,7 @@ begin
   UClassProduto.FiltrarQuery(emptystr,
                              'I',
                              True,
-                             chkMostrarInativos.Checked,
+                             cbbInativo.ItemIndex = 1,
                              chkTabelaPreco.Checked,
                              edtCodigoTabela.Text);
 
@@ -288,7 +288,7 @@ begin
   UClassProduto.FiltrarQuery(emptystr,
                              'A',
                              True,
-                             chkMostrarInativos.Checked,
+                             cbbInativo.ItemIndex = 1,
                              chkTabelaPreco.Checked,
                              edtCodigoTabela.Text);
 
@@ -300,7 +300,7 @@ begin
   UClassProduto.FiltrarQuery(emptystr,
                              'L',
                              True,
-                             chkMostrarInativos.Checked,
+                             cbbInativo.ItemIndex = 1,
                              chkTabelaPreco.Checked,
                              edtCodigoTabela.Text);
 
@@ -312,7 +312,7 @@ begin
   UClassProduto.FiltrarQuery(emptystr,
                              'P',
                              True,
-                             chkMostrarInativos.Checked,
+                             cbbInativo.ItemIndex = 1,
                              chkTabelaPreco.Checked,
                              edtCodigoTabela.Text);
 
@@ -324,7 +324,7 @@ begin
   UClassProduto.FiltrarQuery(emptystr,
                              emptystr,
                              True,
-                             chkMostrarInativos.Checked,
+                             cbbInativo.ItemIndex = 1,
                              chkTabelaPreco.Checked,
                              edtCodigoTabela.Text);
 
@@ -443,15 +443,16 @@ begin
   edtPorcentagem.Text := FormatFloat('##0.00', vTabelaPreco.TbpValor);
 end;
 
-procedure TFrmCadProduto.chkMostrarInativosPropertiesChange(Sender: TObject);
+procedure TFrmCadProduto.cbbInativoPropertiesChange(Sender: TObject);
 begin
   inherited;
   UClassProduto.FiltrarQuery(emptystr,
                              emptystr,
                              True,
-                             chkMostrarInativos.Checked,
+                             cbbInativo.ItemIndex = 1,
                              chkTabelaPreco.Checked,
                              edtCodigoTabela.Text);
+
 end;
 
 procedure TFrmCadProduto.chkTabelaPrecoPropertiesChange(Sender: TObject);
@@ -567,7 +568,7 @@ begin
     UClassProduto.FiltrarQuery(emptystr,
                                emptystr,
                                True,
-                               chkMostrarInativos.Checked,
+                               cbbInativo.ItemIndex = 1,
                                chkTabelaPreco.Checked,
                                edtCodigoTabela.Text);
   except

@@ -78,8 +78,23 @@ inherited FrmCadProduto: TFrmCadProduto
         1066
         46)
       inherited lb2: TLabel
+        Left = 68
         Top = 3
+        ExplicitLeft = 68
         ExplicitTop = 3
+      end
+      object Label4: TLabel [3]
+        Left = 10
+        Top = 3
+        Width = 39
+        Height = 13
+        Caption = 'Inativos'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
       end
       inherited cbbFiltro: TcxComboBox
         Top = 69
@@ -94,29 +109,14 @@ inherited FrmCadProduto: TFrmCadProduto
         Width = 123
       end
       inherited edtFiltro: TcxTextEdit
+        Left = 68
+        ExplicitLeft = 68
         ExplicitWidth = 591
         Width = 591
       end
-      object chkMostrarInativos: TcxCheckBox [6]
-        Left = 607
-        Top = 19
-        Caption = 'Listar Inativos'
-        ParentBackground = False
-        ParentFont = False
-        Properties.Alignment = taLeftJustify
-        Properties.FullFocusRect = True
-        Properties.OnChange = chkMostrarInativosPropertiesChange
-        Style.Font.Charset = DEFAULT_CHARSET
-        Style.Font.Color = clWindowText
-        Style.Font.Height = -11
-        Style.Font.Name = 'Tahoma'
-        Style.Font.Style = []
-        Style.IsFontAssigned = True
-        StyleFocused.BorderColor = clWindowFrame
-        StyleFocused.Color = clBtnFace
-        StyleFocused.TextStyle = []
-        StyleHot.TextStyle = []
-        TabOrder = 0
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1038
+        ExplicitWidth = 77
       end
       object chkTabelaPreco: TcxCheckBox [7]
         Left = 747
@@ -158,6 +158,18 @@ inherited FrmCadProduto: TFrmCadProduto
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
         ExplicitLeft = 979
+      end
+      object cbbInativo: TcxComboBox
+        Left = 10
+        Top = 19
+        Properties.DropDownListStyle = lsEditFixedList
+        Properties.Items.Strings = (
+          'N'#195'O'
+          'SIM')
+        Properties.OnChange = cbbInativoPropertiesChange
+        TabOrder = 0
+        Text = 'N'#195'O'
+        Width = 52
       end
     end
     inherited cxgrdCadastro: TcxGrid
@@ -886,10 +898,6 @@ inherited FrmCadProduto: TFrmCadProduto
     end
     object N1: TMenuItem [6]
       Caption = '-'
-    end
-    object ExportaProdutosSite1: TMenuItem
-      Caption = 'Exporta Produtos Site'
-      OnClick = ExportaProdutosSite1Click
     end
   end
   inherited dxComponentPrinter: TdxComponentPrinter

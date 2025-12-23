@@ -348,8 +348,36 @@ end;
 
 procedure TFrmFinalizarOrcamento.cxgrdblytvwFormasPgtoKeyDown(Sender: TObject;
   var Key: Word; Shift: TShiftState);
+var
+  AView: TcxGridDBLayoutView;
 begin
   SelecionarFormaPgto(Key, Shift);
+
+  AView := cxgrdFormasPgto.FocusedView as TcxGridDBLayoutView;
+
+  if AView = nil then
+    Exit;
+
+  if AView.Controller.FocusedItemIndex < 0 then
+    Exit;
+
+  case Key of
+    VK_RIGHT:
+      begin
+        if AView.Controller.FocusedItemIndex < AView.ItemCount - 1 then
+          AView.Controller.FocusedItemIndex :=
+            AView.Controller.FocusedItemIndex + 1;
+        //Key := 0;
+      end;
+
+    VK_LEFT:
+      begin
+        if AView.Controller.FocusedItemIndex > 0 then
+          AView.Controller.FocusedItemIndex :=
+            AView.Controller.FocusedItemIndex - 1;
+        //Key := 0;
+      end;
+  end;
 end;
 
 procedure TFrmFinalizarOrcamento.cxgrdbtblvw1CellDblClick(Sender: TcxCustomGridTableView; ACellViewInfo: TcxGridTableDataCellViewInfo; AButton: TMouseButton; AShift: TShiftState;

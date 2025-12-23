@@ -1692,12 +1692,16 @@ begin
   vXML := TGlobal.GetInstance.EmpnCaminhoLOGMDFe;
   if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.AsString <> EmptyStr) then
     edtCaminhoXML.Text := TGlobal.GetInstance.EmpnCaminhoLOGMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.AsString;
+
   if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString <> EmptyStr) then
     edtCaminhoNFe.Text := TGlobal.GetInstance.EmpnCaminhoMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString;
+
   if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_PDF.AsString <> EmptyStr) then
     edtCaminhoPDF.Text := TGlobal.GetInstance.EmpnCaminhoPDFMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_PDF.AsString;
+
   if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_USUARIO.AsInteger > 0) then
     edtNomeUsuario.Text := UClassUsuario.RetornarDadosUsuario(DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_USUARIO.AsInteger).UsuNome;
+
   // CANCELAMENTO
   if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_MOTIVO_CANCELAMENTO.AsString <> EmptyStr) then
     mmoMotivoCancelamento.Text := DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_MOTIVO_CANCELAMENTO.AsString;

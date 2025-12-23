@@ -526,7 +526,7 @@ begin
     end
     else
     begin
-      DMNFe.ACBrNFeDANFCEFR.FastFile := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\DANFeNFCe5_00.fr3';
+      DMNFe.ACBrNFeDANFCEFR.FastFile := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\DANFeNFCe.fr3';
       DMNFe.ACBrNFeDANFCEFR.FastFileEvento := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\EVENTOSNFCE.fr3';
       DMNFe.ACBrNFeDANFCEFR.FastFileInutilizacao := TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe + '\Report\NFCe\INUTILIZACAONFCE.fr3';
     end;

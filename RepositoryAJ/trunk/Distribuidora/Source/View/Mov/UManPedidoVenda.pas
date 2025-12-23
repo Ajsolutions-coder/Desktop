@@ -3552,7 +3552,7 @@ begin
 
     if not(TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
     begin
-      Self.Height := 646;
+      Self.Height := 680;
       lblSetor.Visible := False;
       dbedtPEV_SETOR_MOV.Visible := False;
       btnIncluirSetorMov.Visible := False;

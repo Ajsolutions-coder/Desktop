@@ -3773,7 +3773,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
             end
           end
           object btnImportarDados: TBitBtn
-            Left = 682
+            Left = 678
             Top = 68
             Width = 127
             Height = 50
@@ -6387,6 +6387,8 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
+                ExplicitWidth = 852
+                ExplicitHeight = 248
                 object Label47: TLabel
                   Left = 176
                   Top = 13
@@ -6508,6 +6510,7 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                   ParentFont = False
                   ShowCaption = False
                   TabOrder = 0
+                  ExplicitHeight = 240
                   object btnGerar: TBitBtn
                     Left = 2
                     Top = 2
@@ -7310,8 +7313,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitWidth = 852
-                ExplicitHeight = 248
                 object grpDadosConsulta: TGroupBox
                   Left = 172
                   Top = 4
@@ -7329,8 +7330,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                   Padding.Bottom = 3
                   ParentFont = False
                   TabOrder = 0
-                  ExplicitWidth = 676
-                  ExplicitHeight = 240
                   object mmoConsultaSituacaoSefaz: TcxMemo
                     Left = 5
                     Top = 15
@@ -7353,8 +7352,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                     StyleHot.LookAndFeel.NativeStyle = True
                     StyleHot.LookAndFeel.SkinName = 'UserSkin'
                     TabOrder = 0
-                    ExplicitWidth = 666
-                    ExplicitHeight = 220
                     Height = 221
                     Width = 670
                   end
@@ -7370,7 +7367,6 @@ inherited FrmManNotaFiscalEmitida: TFrmManNotaFiscalEmitida
                   Caption = 'pnlControlesConsultarNFe'
                   ShowCaption = False
                   TabOrder = 1
-                  ExplicitHeight = 240
                   object btnConsultarNFe: TBitBtn
                     Left = 2
                     Top = 2

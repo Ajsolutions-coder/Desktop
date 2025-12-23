@@ -2,7 +2,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
   Caption = 'Manuten'#231#227'o de Pedido de Venda - FATURAMENTO'
   ClientHeight = 657
   ClientWidth = 1119
-  ExplicitTop = 1
   ExplicitWidth = 1131
   ExplicitHeight = 695
   TextHeight = 13
@@ -12,7 +11,7 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
     ExplicitTop = 596
     ExplicitWidth = 1115
     object lblAlertaEstoque: TLabel [0]
-      Left = 6
+      Left = 2
       Top = 8
       Width = 398
       Height = 23
@@ -61,7 +60,7 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnFinanceiroClick
-      ExplicitLeft = 810
+      ExplicitLeft = 709
     end
   end
   inherited pnlDados: TPanel
@@ -1147,6 +1146,8 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
                 Width = 72
                 Height = 32
                 BeepOnError = False
+                DecimalPlaces = 0
+                DisplayFormat = '0'
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
                 Font.Height = -20
@@ -2615,8 +2616,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
               Font.Style = [fsBold]
               ParentFont = False
               OnClick = btnFinanceiroClick
-              ExplicitLeft = 556
-              ExplicitHeight = 56
             end
             object btnFaturar: TcxButton
               Left = 103
@@ -2638,7 +2637,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
               Font.Style = [fsBold]
               ParentFont = False
               OnClick = btnFaturarClick
-              ExplicitLeft = 388
             end
             object btnBoleto: TcxButton
               Left = 204
@@ -2660,8 +2658,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
               Font.Style = [fsBold]
               ParentFont = False
               OnClick = btnBoletoClick
-              ExplicitLeft = 810
-              ExplicitHeight = 56
             end
           end
         end
@@ -2683,7 +2679,8 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
-      ExplicitTop = 524
+      ExplicitTop = 525
+      ExplicitWidth = 1111
       object grpTotalizadores: TGroupBox
         AlignWithMargins = True
         Left = 3

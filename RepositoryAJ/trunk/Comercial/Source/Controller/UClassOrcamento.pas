@@ -1,4 +1,4 @@
-unit UClassOrcamento;
+Ôªøunit UClassOrcamento;
 
 interface
 
@@ -154,7 +154,7 @@ procedure FecharQueryValorAbertoCliente;
 procedure LeConfiguracaoOrcamento;
 procedure ImprimirTicketOrcamento(pOrcamento: Integer; pPerguntar: Boolean; pPessoas: Integer = 0; pCliente: Integer = 0);
 procedure GerarTicket(pOrcamento: Integer; pPerguntar: Boolean; pCliente: Integer = 0);
-procedure GerarReimpress„oPromissoria(pOrcamento: Integer);
+procedure GerarReimpress√£oPromissoria(pOrcamento: Integer);
 procedure ImprimirPromissorias(pOrcamento: Integer);
 
 procedure AbrirGaveta;
@@ -307,7 +307,7 @@ procedure ImportarComanda(pVenda: integer);
 function RetornarValorTecladoTouch(pCaption: string; pMostrarVirgula: Boolean = False): String;
 
 var
-  // Querys para LanÁar a Auditoria
+  // Querys para Lan√ßar a Auditoria
   QryAnterior, QryNovo: TFDQuery;
   vLinha, vTotPag, vPagina, vPuloPagina: Integer;
   vImpOrdem, vImpPreview, vImpImpressora, vImpArquivo, vImpPromissoria, vImpTipo, vImpAoGravar, vImpSanSup, vImpNomeEmpresa: string;
@@ -542,7 +542,7 @@ begin
   // Abrir query Parcelas
   //UClassOrcamento.AbrirQueryListaParcelas(pAbertura.pInteger01);
 
-  // Abrir Query para manutenÁ„o de Cupom Fiscal
+  // Abrir Query para manuten√ß√£o de Cupom Fiscal
   DMOrcamento.fdqryTB_ORCAMENTO.Close;
   DMOrcamento.fdqryTB_ORCAMENTO.ParamByName('orc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMOrcamento.fdqryTB_ORCAMENTO.ParamByName('orc_id').AsInteger := pAbertura.pInteger01;
@@ -802,7 +802,7 @@ begin
     pAbertura.pInteger01 := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
 
     // 4 - Preecher os campos chave
-    DMOrcamento.fdqryTB_ORCAMENTOORC_TIPO_MOVIMENTO.AsString    := pAbertura.pString01; // Se OrÁamento ou Venda.
+    DMOrcamento.fdqryTB_ORCAMENTOORC_TIPO_MOVIMENTO.AsString    := pAbertura.pString01; // Se Or√ßamento ou Venda.
     DMOrcamento.fdqryTB_ORCAMENTOORC_ECF.AsInteger              := DMOrcamento.fdqryTB_ECFECF_ID.AsInteger;
     DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.AsInteger          := DMOrcamento.fdqryTB_ECFECF_CODIGO_CONSUMIDOR.AsInteger;
 
@@ -827,7 +827,7 @@ begin
     DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_PARCELADO.AsCurrency := 0;
     DMOrcamento.fdqryTB_ORCAMENTOORC_PEDIDO_DIA.AsInteger       := ProximaOrdemPreparo(getDate);
 
-    // 5 - Aplicar um commit n„o cÌclico
+    // 5 - Aplicar um commit n√£o c√≠clico
     if (DMOrcamento.fdqryTB_ORCAMENTO.State in [dsEdit, dsInsert]) then
       DMOrcamento.fdqryTB_ORCAMENTO.Post;
 
@@ -835,7 +835,7 @@ begin
       DMOrcamento.fdtrnsOrcamento.CommitRetaining;
 
     UClassRegistroUtilizado.IncluirRegistroUtilizado('ORCAMENTO', DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsString, Acao);
-    // 6 - Colocar o dataset em modo de ediÁ„o
+    // 6 - Colocar o dataset em modo de edi√ß√£o
 
     UClassOrcamento.AbrirQuery(pAbertura);
     DMOrcamento.fdqryTB_ORCAMENTO.Edit;
@@ -884,7 +884,7 @@ begin
     DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_ORCAMENTO');
     pAbertura.pInteger01 := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
     // 4 - Preecher os campos chave
-    DMOrcamento.fdqryTB_ORCAMENTOORC_TIPO_MOVIMENTO.AsString    := 'V'; // Se OrÁamento ou Venda.
+    DMOrcamento.fdqryTB_ORCAMENTOORC_TIPO_MOVIMENTO.AsString    := 'V'; // Se Or√ßamento ou Venda.
     DMOrcamento.fdqryTB_ORCAMENTOORC_ECF.AsInteger              := DMOrcamento.fdqryTB_ECFECF_ID.AsInteger;
     DMOrcamento.fdqryTB_ORCAMENTOORC_DT_EMISSAO.AsDateTime      := getDate;
     DMOrcamento.fdqryTB_ORCAMENTOORC_DT_LANCAMENTO.AsDateTime   := getNow;
@@ -926,14 +926,14 @@ begin
       DMOrcamento.fdqryTB_ORCAMENTOORC_TAXA_ENTREGA.AsInteger      := DMOrcamento.fdqryTB_ECFECF_CODIGO_TX_ENTREGA.AsInteger;
     end;
 
-    // 5 - Aplicar um commit n„o cÌclico
+    // 5 - Aplicar um commit n√£o c√≠clico
     if (DMOrcamento.fdqryTB_ORCAMENTO.State in [dsEdit, dsInsert]) then
       DMOrcamento.fdqryTB_ORCAMENTO.Post;
     if (DMOrcamento.fdtrnsOrcamento.Active) then
       DMOrcamento.fdtrnsOrcamento.CommitRetaining;
 
     UClassRegistroUtilizado.IncluirRegistroUtilizado('ORCAMENTO', DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsString, Acao);
-    // 6 - Colocar o dataset em modo de ediÁ„o
+    // 6 - Colocar o dataset em modo de edi√ß√£o
 
     UClassOrcamento.AbrirQueryTouch(pAbertura);
     DMOrcamento.fdqryTB_ORCAMENTO.Edit;
@@ -983,7 +983,7 @@ begin
 
     if (Acao = 'I') or (Acao = 'V') or (Acao = 'A') or (Acao = 'T') then
     begin
-      // Mudar OrÁamento para caixa que est· fechando
+      // Mudar Or√ßamento para caixa que est√° fechando
       if (Acao = 'A') and (DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString = 'F') then
       begin
         if not(DMOrcamento.fdqryTB_ORCAMENTO.State in [dsInsert, dsEdit]) then
@@ -992,7 +992,7 @@ begin
         DMOrcamento.fdqryTB_ORCAMENTOORC_ECF.AsInteger := DMOrcamento.fdqryTB_ECFECF_ID.AsInteger;
       end;
 
-      //buscar se o orÁamento n„o possui itens
+      //buscar se o or√ßamento n√£o possui itens
       if (Acao <> 'T') then
       begin
         if not(DMOrcamento.fdqryTB_ECFECF_ORCAMENTO_VENDA_CONTINUA.AsString = 'C') then
@@ -1024,7 +1024,7 @@ begin
         end;
       end;
 
-      //Calcular comiss„o
+      //Calcular comiss√£o
       if (Acao = 'I') or (Acao = 'A') then
         UClassOrcamento.CalculaComissao(vIdOrcamento);
 
@@ -1434,11 +1434,11 @@ end;
 
 procedure CarregarConfiguracaoBalanca();
 begin
-  {Se houver conex„o aberta, Fecha a conex„o}
+  {Se houver conex√£o aberta, Fecha a conex√£o}
   if (DMOrcamento.ECFBuscaPeso.Ativo) then
     DMOrcamento.ECFBuscaPeso.Desativar;
   {Configura porta
-   de comunicaÁ„o}
+   de comunica√ß√£o}
   if (DMOrcamento.fdqryTB_ECFECF_BAL_MODELO.AsInteger > 0) then
   begin
     DMOrcamento.ECFBuscaPeso.Modelo           := TACBrBALModelo(DMOrcamento.fdqryTB_ECFECF_BAL_MODELO.AsInteger);
@@ -1468,11 +1468,11 @@ begin
     DMOrcamento.fdqryTB_ORCAMENTO.Edit;
 
   DMOrcamento.fdqryTB_ORCAMENTOORC_STATUS.AsString := pStatus;
-  // 5 - Aplicar um commit n„o cÌclico
+  // 5 - Aplicar um commit n√£o c√≠clico
   DMOrcamento.fdqryTB_ORCAMENTO.Post;
   if (DMOrcamento.fdtrnsOrcamento.Active) then
     DMOrcamento.fdtrnsOrcamento.CommitRetaining;
-  // Voltar query para EdiÁ„o
+  // Voltar query para Edi√ß√£o
   DMOrcamento.fdqryTB_ORCAMENTO.Edit;
 end;
 
@@ -1497,7 +1497,7 @@ begin
     Query.SQL.Add('    and                                                                                     ');
     Query.SQL.Add('    (                                                                                       ');
     Query.SQL.Add('       (tb_orcamento_item.orci_status = ''A'')                                              ');
-    // PRE«O ALTERADO TB APLICA DESCONTO
+    // PRE√áO ALTERADO TB APLICA DESCONTO
     Query.SQL.Add('      or (tb_orcamento_item.orci_status = ''L'')                                            ');
 
     Query.SQL.Add('    )                                                                                       ');
@@ -1549,7 +1549,7 @@ procedure CalcularDescontoTotalOrcamento(pTipo: string; pValor: Currency);
 var
   vPorcentagem: Currency; // guarda desconto em porcentagem para aplicar nos itens
   vValorDesconto: Currency; // Armazenar Valor total de desconto que deve ser aplicado;
-  vValorDiferencaDesconto: Currency; //Vai receber a diferenÁa entre o desconto digitado e o que o sistema calculou
+  vValorDiferencaDesconto: Currency; //Vai receber a diferen√ßa entre o desconto digitado e o que o sistema calculou
 
   procedure AplicarDiferencaDesconto(pValorDesc: Currency);
   var
@@ -1576,7 +1576,7 @@ var
       Query.SQL.Add('                                                  (MAIOR_ITEM.ORCI_ORCAMENTO = :ORCI_ORCAMENTO) and                            ');
       Query.SQL.Add('                                                  (                                                                            ');
       Query.SQL.Add('                                                   (MAIOR_ITEM.ORCI_STATUS = ''A'')                                            ');
-      // PRE«O ALTERADO TB APLICA DESCONTO
+      // PRE√áO ALTERADO TB APLICA DESCONTO
       Query.SQL.Add('                                                   OR (MAIOR_ITEM.ORCI_STATUS = ''L'')                                      ');
 
       Query.SQL.Add('                                                  )                                                                            ');
@@ -1603,33 +1603,33 @@ begin
   if (pTipo = '%') then
   begin
     vPorcentagem := pValor;
-    // Calcular Valor de desconto = Valor Total do orÁamento - Desconto dos itens - Valor que deve ser gravado
+    // Calcular Valor de desconto = Valor Total do or√ßamento - Desconto dos itens - Valor que deve ser gravado
     vValorDesconto := TGlobal.GetInstance.Arredondar(((RetornarValorAplicarDesc(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger)) * pValor) / 100, 2);
   end
   else
   if (pTipo = 'T') then
   begin
-    // Calcular Valor de desconto = Valor Total do orÁamento - Desconto dos itens - Valor que deve ser gravado
+    // Calcular Valor de desconto = Valor Total do or√ßamento - Desconto dos itens - Valor que deve ser gravado
     vValorDesconto := DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency  - pValor;
     // Encontrar porcentagem equivalente ao valor de desconto informado
     // pValor       esta para  PorcentagemDescnonto  assim como
-    // TotalOrÁamento  esta para  100%
+    // TotalOr√ßamento  esta para  100%
      vPorcentagem := ((vValorDesconto * 100) / (RetornarValorAplicarDesc(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger)));
   end;
 
-  // Calcular Total OrÁamento
+  // Calcular Total Or√ßamento
   UClassOrcamento.RateiaDescontoItem(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger, vPorcentagem);
   DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Refresh;
   UClassOrcamento.CalcularOrcamento;
 
   vValorDiferencaDesconto := 0;
-  // Se desconto em valor e n„o deu o valor esperado calcula a diferenÁa e coloca no item de maior valor
+  // Se desconto em valor e n√£o deu o valor esperado calcula a diferen√ßa e coloca no item de maior valor
   if (pTipo = '$') or (pTipo = '%') then
   begin
-    // Diferenca È Desconto Desej·vel do Desconto total que foi calculado pelo sistema
+    // Diferenca √© Desconto Desej√°vel do Desconto total que foi calculado pelo sistema
     vValorDiferencaDesconto := (vValorDesconto - DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_DESC_RAT.AsCurrency);
   end;
-  // Se a diferenÁa for maior que zero soma no desconto do maior item
+  // Se a diferen√ßa for maior que zero soma no desconto do maior item
   if (vValorDiferencaDesconto <> 0) then
   begin
     AplicarDiferencaDesconto(vValorDiferencaDesconto);
@@ -1668,7 +1668,7 @@ var
       Query.SQL.Add('                                                  (MAIOR_ITEM.ORCI_ORCAMENTO = :ORCI_ORCAMENTO) and                            ');
       Query.SQL.Add('                                                  (                                                                            ');
       Query.SQL.Add('                                                   (MAIOR_ITEM.ORCI_STATUS = ''A'')                                           ');
-      // PRE«O ALTERADO TB APLICA DESCONTO
+      // PRE√áO ALTERADO TB APLICA DESCONTO
       Query.SQL.Add('                                                   OR (MAIOR_ITEM.ORCI_STATUS = ''L'')                                      ');
 
       Query.SQL.Add('                                                  )                                                                            ');
@@ -1702,19 +1702,19 @@ begin
     vValorAcrescimo := pValor - DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency;
     vPorcentagem := ((vValorAcrescimo * 100) / DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency);
   end;
-  // Calcular Total OrÁamento
+  // Calcular Total Or√ßamento
   UClassOrcamento.RateiaAcrescimoItem(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger, vPorcentagem);
   DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Refresh;
   UClassOrcamento.CalcularOrcamento;
 
   vValorDiferenca := 0;
-  // Se desconto em valor e n„o deu o valor esperado calcula a diferenÁa e coloca no item de maior valor
+  // Se desconto em valor e n√£o deu o valor esperado calcula a diferen√ßa e coloca no item de maior valor
   if (pTipo = '$') or (pTipo = '%') then
   begin
-    // Diferenca È Desconto Desej·vel do Desconto total que foi calculado pelo sistema
+    // Diferenca √© Desconto Desej√°vel do Desconto total que foi calculado pelo sistema
     vValorDiferenca := (vValorAcrescimo - DMOrcamento.fdqryTB_ORCAMENTOFC_VALOR_ACRES_RAT.AsCurrency);
   end;
-  // Se a diferenÁa for maior que zero soma no desconto do maior item
+  // Se a diferen√ßa for maior que zero soma no desconto do maior item
   if (vValorDiferenca <> 0) then
   begin
     AplicarDiferencaAcrescimo(vValorDiferenca);
@@ -1744,7 +1744,7 @@ begin
     QueryRateio.SQL.Add('  and                                                                                                                                                                                                        ');
     QueryRateio.SQL.Add('  (                                                                                                                                                                                                          ');
     QueryRateio.SQL.Add('    (tb_orcamento_item.orci_status = ''A'')                                                                                                                                                                  ');
-    // PRE«O ALTERADO TB APLICA DESCONTO
+    // PRE√áO ALTERADO TB APLICA DESCONTO
     QueryRateio.SQL.Add('   or (tb_orcamento_item.orci_status = ''L'')                                                                                                                                                              ');
 
     QueryRateio.SQL.Add('  )                                                                                                                                                                                                          ');
@@ -1782,7 +1782,7 @@ begin
 //    QueryRateio.SQL.Add('  and                                                                                                                                                                                                        ');
 //    QueryRateio.SQL.Add('  (                                                                                                                                                                                                          ');
 //    QueryRateio.SQL.Add('    (tb_orcamento_item.orci_status = ''A'')                                                                                                                                                                  ');
-//    // PRE«O ALTERADO TB APLICA DESCONTO
+//    // PRE√áO ALTERADO TB APLICA DESCONTO
 //    QueryRateio.SQL.Add('   or (tb_orcamento_item.orci_status = ''L'')                                                                                                                                                              ');
 //
 //    QueryRateio.SQL.Add('  )                                                                                                                                                                                                          ');
@@ -2272,7 +2272,7 @@ end;
 // Item
 procedure AbrirQueryListaItem(pAbertura: TParametro);
 begin
-  // Abrir Query para manutenÁ„o de Cupom Fiscal
+  // Abrir Query para manuten√ß√£o de Cupom Fiscal
   DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Filtered := False;
   DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Close;
   DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.ParamByName('orci_empresa').AsInteger := TGlobal.GetInstance.EmpId;
@@ -2282,256 +2282,191 @@ end;
 
 procedure FecharQueryListaItem();
 begin
-  // Abrir Query para manutenÁ„o de Orcamento
+  // Abrir Query para manuten√ß√£o de Orcamento
   DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Close;
 end;
 
 function SequencialOrcamentoItem(pOrcamento: Integer): Integer;
 var
   Query: TFDQuery;
-  sequencial: Integer;
 begin
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMOrcamento.fdtrnsOrcamento;
-    Query.Close;
-    Query.SQL.Clear;
-    Query.SQL.Add('select coalesce(max(tb_orcamento_item.orci_sequencial), 0) + 1 sequencial ');
-    Query.SQL.Add('from tb_orcamento_item                                                    ');
-    Query.SQL.Add('where                                                                     ');
-    Query.SQL.Add('  (tb_orcamento_item.orci_empresa = :orci_empresa) and                    ');
-    Query.SQL.Add('  (tb_orcamento_item.orci_orcamento = :orci_orcamento) ');
-    Query.ParamByName('orci_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-    Query.ParamByName('orci_orcamento').AsInteger := pOrcamento;
+
+    Query.SQL.Text :=
+      'select next value for GEN_ORCAMENTO_ITEM as sequencial ' +
+      'from rdb$database';
+
     Query.Open;
-    sequencial := Query.FieldByName('sequencial').AsInteger;
-    Query.Close;
+    Result := Query.FieldByName('sequencial').AsInteger;
   finally
-    FreeAndNil(Query);
+    Query.Free;
   end;
-  Result := sequencial;
 end;
 
-procedure IncluirOrcamentoItem(pObjProduto: TProduto; pQtde: Currency; pProdutoDigitado: string; pLocalVenda: string; pTemGrade: string);
+procedure IncluirOrcamentoItem(
+  pObjProduto: TProduto;
+  pQtde: Currency;
+  pProdutoDigitado: string;
+  pLocalVenda: string;
+  pTemGrade: string
+);
 var
-  Query, QueryD: TFDQuery;
+  Query: TFDQuery;
   vSeqItem: Integer;
-  vAbertura: TParametro;
   vNovaAcao: string;
+  vSubTotal, vTotal: Currency;
 begin
+  // üîπ Calcula valores fora de transa√ß√£o
+  if pTemGrade = EmptyStr then
+  begin
+    vSubTotal :=
+      TGlobal.GetInstance.Arredondar(
+        pQtde * TGlobal.GetInstance.Arredondar(pObjProduto.PrdPrecoVenda, 4), 2
+      );
+    vTotal := vSubTotal;
+  end
+  else
+  begin
+    vSubTotal := pObjProduto.PrdPrecoVenda;
+    vTotal := pObjProduto.PrdPrecoVenda;
+  end;
+
+  // üîπ Sequencial (curto)
+  vSeqItem :=
+    UClassOrcamento.SequencialOrcamentoItem(
+      DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger
+    );
+
   Query := TFDQuery.Create(nil);
   try
-    Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMOrcamento.fdtrnsOrcamento;
-    Query.Close;
-    Query.SQL.Clear;
-    Query.SQL.Add('insert into TB_ORCAMENTO_ITEM (ORCI_EMPRESA,                ');
-    Query.SQL.Add('                               ORCI_ORCAMENTO,              ');
-    Query.SQL.Add('                               ORCI_SEQUENCIAL,             ');
-    Query.SQL.Add('                               ORCI_PRODUTO,                ');
-    Query.SQL.Add('                               ORCI_OBS_ITEM,               ');
-    Query.SQL.Add('                               ORCI_UNIDADE,                ');
-    Query.SQL.Add('                               ORCI_QUANTIDADE,             ');
-    Query.SQL.Add('                               ORCI_VOLUMES,                ');
-    Query.SQL.Add('                               ORCI_VALOR_UNITARIO,         ');
-    Query.SQL.Add('                               ORCI_VALOR_UNITARIO_PRODUTO, ');
-    Query.SQL.Add('                               ORCI_STATUS,                 ');
-    Query.SQL.Add('                               ORCI_SUB_TOTAL,              ');
-    Query.SQL.Add('                               ORCI_VALOR_TOTAL,            ');
-    Query.SQL.Add('                               ORCI_VALOR_DESCONTO,         ');
-    Query.SQL.Add('                               ORCI_VALOR_ACRESCIMO,        ');
-    Query.SQL.Add('                               ORCI_TRIBUTACAO,             ');
-    Query.SQL.Add('                               ORCI_ALIQUOTA,               ');
-    Query.SQL.Add('                               ORCI_FATOR_CONVERSAO,        ');
-    Query.SQL.Add('                               ORCI_QTDE_CONVERSAO,         ');
-    Query.SQL.Add('                               ORCI_QTDE_ESTOQUE,           ');
-    Query.SQL.Add('                               ORCI_PRODUTO_DIGITADO,       ');
-    Query.SQL.Add('                               ORCI_LOCAL_PREPARO,          ');
-    Query.SQL.Add('                               ORCI_LOCAL_VENDA,            ');
-    Query.SQL.Add('                               ORCI_VENDEDOR,               ');
-    Query.SQL.Add('                               ORCI_GRADE,                  ');
-    Query.SQL.Add('                               ORCI_GRADE_IDENT,            ');
-    Query.SQL.Add('                               ORCI_GRADE_IDENT_DEPENDENTE, ');
-    Query.SQL.Add('                               ORCI_IMPORTAR,               ');
-    Query.SQL.Add('                               ORCI_SELECIONADO,            ');
-    Query.SQL.Add('                               ORCI_IDENTIFICACAO,          ');
-    Query.SQL.Add('                               ORCI_COMISSAO)               ');
-    Query.SQL.Add('                      values (:ORCI_EMPRESA,                ');
-    Query.SQL.Add('                              :ORCI_ORCAMENTO,              ');
-    Query.SQL.Add('                              :ORCI_SEQUENCIAL,             ');
-    Query.SQL.Add('                              :ORCI_PRODUTO,                ');
-    Query.SQL.Add('                              :ORCI_OBS_ITEM,               ');
-    Query.SQL.Add('                              :ORCI_UNIDADE,                ');
-    Query.SQL.Add('                              :ORCI_QUANTIDADE,             ');
-    Query.SQL.Add('                              :ORCI_VOLUMES,                ');
-    Query.SQL.Add('                              :ORCI_VALOR_UNITARIO,         ');
-    Query.SQL.Add('                              :ORCI_VALOR_UNITARIO_PRODUTO, ');
-    Query.SQL.Add('                              :ORCI_STATUS,                 ');
-    Query.SQL.Add('                              :ORCI_SUB_TOTAL,              ');
-    Query.SQL.Add('                              :ORCI_VALOR_TOTAL,            ');
-    Query.SQL.Add('                              :ORCI_VALOR_DESCONTO,         ');
-    Query.SQL.Add('                              :ORCI_VALOR_ACRESCIMO,        ');
-    Query.SQL.Add('                              :ORCI_TRIBUTACAO,             ');
-    Query.SQL.Add('                              :ORCI_ALIQUOTA,               ');
-    Query.SQL.Add('                              :ORCI_FATOR_CONVERSAO,        ');
-    Query.SQL.Add('                              :ORCI_QTDE_CONVERSAO,         ');
-    Query.SQL.Add('                              :ORCI_QTDE_ESTOQUE,           ');
-    Query.SQL.Add('                              :ORCI_PRODUTO_DIGITADO,       ');
-    Query.SQL.Add('                              :ORCI_LOCAL_PREPARO,          ');
-    Query.SQL.Add('                              :ORCI_LOCAL_VENDA,            ');
-    Query.SQL.Add('                              :ORCI_VENDEDOR,               ');
-    Query.SQL.Add('                              :ORCI_GRADE,                  ');
-    Query.SQL.Add('                              :ORCI_GRADE_IDENT,            ');
-    Query.SQL.Add('                              :ORCI_GRADE_IDENT_DEPENDENTE, ');
-    Query.SQL.Add('                              :ORCI_IMPORTAR,               ');
-    Query.SQL.Add('                              :ORCI_SELECIONADO,            ');
-    Query.SQL.Add('                              :ORCI_IDENTIFICACAO,          ');
-    Query.SQL.Add('                              :ORCI_COMISSAO)               ');
+    Query.Connection  := DMBase.fdconBase;
+    Query.Transaction := DMOrcamento.fdtrnsOrcamento; // üî• ESSENCIAL
 
-    //Sequencial do item
-    vSeqItem     := UClassOrcamento.SequencialOrcamentoItem(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger);
+    Query.SQL.Text :=
+      'insert into TB_ORCAMENTO_ITEM ( ' +
+      ' ORCI_EMPRESA, ORCI_ORCAMENTO, ORCI_SEQUENCIAL, ORCI_PRODUTO, ' +
+      ' ORCI_OBS_ITEM, ORCI_UNIDADE, ORCI_QUANTIDADE, ORCI_VOLUMES, ' +
+      ' ORCI_VALOR_UNITARIO, ORCI_VALOR_UNITARIO_PRODUTO, ORCI_STATUS, ' +
+      ' ORCI_SUB_TOTAL, ORCI_VALOR_TOTAL, ORCI_VALOR_DESCONTO, ORCI_VALOR_ACRESCIMO, ' +
+      ' ORCI_FATOR_CONVERSAO, ORCI_QTDE_CONVERSAO, ORCI_QTDE_ESTOQUE, ' +
+      ' ORCI_PRODUTO_DIGITADO, ORCI_LOCAL_PREPARO, ORCI_LOCAL_VENDA, ' +
+      ' ORCI_VENDEDOR, ORCI_GRADE, ORCI_GRADE_IDENT, ORCI_GRADE_IDENT_DEPENDENTE, ' +
+      ' ORCI_IMPORTAR, ORCI_SELECIONADO, ORCI_IDENTIFICACAO, ORCI_COMISSAO ) ' +
+      'values ( ' +
+      ' :EMP, :ORC, :SEQ, :PROD, :OBS, :UND, :QTD, :VOL, :VLR, :VLRP, :STS, ' +
+      ' :SUB, :TOT, 0, 0, :FAT, :QTC, :QTE, :PDIG, :LPREP, :LVEN, :VEND, ' +
+      ' :GRD, :GRDI, :GRDD, ''S'', ''S'', :IDENT, 0 )';
 
-    Query.ParamByName('ORCI_EMPRESA').AsInteger                     := TGlobal.GetInstance.EmpId;
-    Query.ParamByName('ORCI_ORCAMENTO').AsInteger                   := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
-    Query.ParamByName('ORCI_SEQUENCIAL').AsInteger                  := vSeqItem;
-    Query.ParamByName('ORCI_PRODUTO').AsInteger                     := pObjProduto.PrdID;
-    Query.ParamByName('ORCI_OBS_ITEM').AsString                     := pObjProduto.PrdObsItem;
-    Query.ParamByName('ORCI_UNIDADE').AsString                      := pObjProduto.PrdUNVenda;
-    Query.ParamByName('ORCI_QUANTIDADE').AsCurrency                 := pQtde;
-    Query.ParamByName('ORCI_VOLUMES').AsInteger                     := Trunc(pQtde);
-    Query.ParamByName('ORCI_VALOR_UNITARIO').AsCurrency             := TGlobal.GetInstance.Arredondar(pObjProduto.PrdPrecoVenda, 4);
-    Query.ParamByName('ORCI_VALOR_UNITARIO_PRODUTO').AsCurrency     := TGlobal.GetInstance.Arredondar(pObjProduto.PrdPrecoVenda, 4);
-    Query.ParamByName('ORCI_STATUS').AsString                       := pObjProduto.PrdStatus;
+    Query.ParamByName('EMP').AsInteger   := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('ORC').AsInteger   := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
+    Query.ParamByName('SEQ').AsInteger   := vSeqItem;
+    Query.ParamByName('PROD').AsInteger  := pObjProduto.PrdID;
+    Query.ParamByName('OBS').AsString    := pObjProduto.PrdObsItem;
+    Query.ParamByName('UND').AsString    := pObjProduto.PrdUNVenda;
+    Query.ParamByName('QTD').AsCurrency  := pQtde;
+    Query.ParamByName('VOL').AsInteger   := Trunc(pQtde);
+    Query.ParamByName('VLR').AsCurrency  := TGlobal.GetInstance.Arredondar(pObjProduto.PrdPrecoVenda, 4);
+    Query.ParamByName('VLRP').AsCurrency := TGlobal.GetInstance.Arredondar(pObjProduto.PrdPrecoVenda, 4);
+    Query.ParamByName('STS').AsString    := pObjProduto.PrdStatus;
+    Query.ParamByName('SUB').AsCurrency  := vSubTotal;
+    Query.ParamByName('TOT').AsCurrency  := vTotal;
+    Query.ParamByName('FAT').AsString    := pObjProduto.PrdFatorConv;
+    Query.ParamByName('QTC').AsCurrency  := pObjProduto.PrdQtdeConversao;
+    Query.ParamByName('QTE').AsCurrency  := pObjProduto.PrdQtdeEstoque;
+    Query.ParamByName('PDIG').AsString   := pProdutoDigitado;
+    Query.ParamByName('LPREP').AsInteger := pObjProduto.PrdLocalPreparo;
+    Query.ParamByName('LVEN').AsString   := pLocalVenda;
+    Query.ParamByName('VEND').AsInteger  := DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger;
+    Query.ParamByName('GRD').AsInteger   := pObjProduto.PrdGrade;
+    Query.ParamByName('GRDI').AsInteger  := pObjProduto.PrdGradeIdent;
+    Query.ParamByName('GRDD').AsString   := pObjProduto.PrdGradeIdentDep;
+    Query.ParamByName('IDENT').AsInteger := pObjProduto.PrdSeqPrcLicitacao;
 
-    if (pTemGrade = EmptyStr) then
-    begin
-      Query.ParamByName('ORCI_SUB_TOTAL').AsCurrency                  := TGlobal.GetInstance.Arredondar(pQtde * TGlobal.GetInstance.Arredondar(pObjProduto.PrdPrecoVenda, 4), 2);
-      Query.ParamByName('ORCI_VALOR_TOTAL').AsCurrency                := TGlobal.GetInstance.Arredondar(pQtde * TGlobal.GetInstance.Arredondar(pObjProduto.PrdPrecoVenda, 4), 2);
-    end
-    else
-    begin
-      Query.ParamByName('ORCI_SUB_TOTAL').AsCurrency                  := pObjProduto.PrdPrecoVenda;
-      Query.ParamByName('ORCI_VALOR_TOTAL').AsCurrency                := pObjProduto.PrdPrecoVenda;
-    end;
-
-    Query.ParamByName('ORCI_VALOR_DESCONTO').AsCurrency             := 0;
-    Query.ParamByName('ORCI_VALOR_ACRESCIMO').AsCurrency            := 0;
-    Query.ParamByName('ORCI_PRODUTO_DIGITADO').AsString             := pProdutoDigitado;
-    Query.ParamByName('ORCI_COMISSAO').AsCurrency                   := 0;
-
-    Query.ParamByName('ORCI_FATOR_CONVERSAO').AsString              := pObjProduto.PrdFatorConv;
-    Query.ParamByName('ORCI_QTDE_CONVERSAO').AsCurrency             := pObjProduto.PrdQtdeConversao;
-    Query.ParamByName('ORCI_QTDE_ESTOQUE').AsCurrency               := pObjProduto.PrdQtdeEstoque;
-    Query.ParamByName('ORCI_LOCAL_PREPARO').AsInteger               := pObjProduto.PrdLocalPreparo;
-    Query.ParamByName('ORCI_LOCAL_VENDA').AsString                  := pLocalVenda;
-    Query.ParamByName('ORCI_VENDEDOR').AsInteger                    := DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger;
-    Query.ParamByName('ORCI_GRADE').AsInteger                       := pObjProduto.PrdGrade;
-    Query.ParamByName('ORCI_GRADE_IDENT').AsInteger                 := pObjProduto.PrdGradeIdent;
-    Query.ParamByName('ORCI_GRADE_IDENT_DEPENDENTE').AsString       := pObjProduto.PrdGradeIdentDep;
-    Query.ParamByName('ORCI_IMPORTAR').AsString                     := 'S';
-    Query.ParamByName('ORCI_SELECIONADO').AsString                  := 'S';
-    Query.ParamByName('ORCI_IDENTIFICACAO').AsInteger               := pObjProduto.PrdSeqPrcLicitacao;
-
-    if (FrmLoadingNFe = nil) then
-    begin
-      //Se estiver configurado para gerar item
-      if (DMOrcamento.fdqryTB_ECFECF_GERAR_MOVIMENTACAO_ITEM.AsString <> 'S') then
-      begin
-        vNovaAcao := 'I';
-
-        //Se estiver devolvendo
-        if (pObjProduto.PrdStatus = 'R') then
-          vNovaAcao := 'R';
-
-        // Movimentar Estoque: Movimenta no item se for venda, movimenta no momento do faturamento se for orÁamento.
-        if (DMOrcamento.fdqryTB_ORCAMENTOORC_TIPO_MOVIMENTO.AsString = 'V') then
-        begin
-          if (DMOrcamento.fdqryTB_ECFECF_QUAL_ESTOQUE_BAIXAR.AsString = 'P') then
-          begin
-            UClassOrcamento.MovimentarEstoqueItem(vNovaAcao,
-                                                  DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger,
-                                                  Query.ParamByName('ORCI_SEQUENCIAL').AsInteger,
-                                                  pObjProduto.PrdID,
-                                                  0,
-                                                  pObjProduto.PrdQtdeEstoque,
-                                                  pObjProduto.PrdPrecoCusto);
-          end
-          else
-          if (DMOrcamento.fdqryTB_ECFECF_QUAL_ESTOQUE_BAIXAR.AsString = 'L') then
-          begin
-            UClassOrcamento.MovimentarEstoqueItemNF(vNovaAcao,
-                                                    DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger,
-                                                    Query.ParamByName('ORCI_SEQUENCIAL').AsInteger,
-                                                    pObjProduto.PrdID,
-                                                    0,
-                                                    pObjProduto.PrdQtdeEstoque,
-                                                    pObjProduto.PrdPrecoCusto);
-          end;
-          // Commitar pra evitar erro de Sequencial na movimentaÁ„o de produtos
-          if (DMOrcamento.fdtrnsOrcamento.Active) then
-            DMOrcamento.fdtrnsOrcamento.CommitRetaining;
-        end;
-      end;
-    end;
-
-    // Incluir Item do orÁamento ApÛs Inclus„o da MovimentaÁ„o
-    Query.ExecSQL;
+    Query.ExecSQL; // üî• agora grava de verdade
 
   finally
-    FreeAndNil(Query);
-    // Commitar pra evitar erro de Sequencial na movimentaÁ„o de produtos
-    if (DMOrcamento.fdtrnsOrcamento.Active) then
-      DMOrcamento.fdtrnsOrcamento.CommitRetaining;
+    Query.Free;
+  end;
+
+  // üîπ Movimenta√ß√£o de estoque (continua igual)
+  if (FrmLoadingNFe = nil) and
+     (DMOrcamento.fdqryTB_ECFECF_GERAR_MOVIMENTACAO_ITEM.AsString <> 'S') and
+     (DMOrcamento.fdqryTB_ORCAMENTOORC_TIPO_MOVIMENTO.AsString = 'V')
+  then
+  begin
+    vNovaAcao := 'I';
+    if pObjProduto.PrdStatus = 'R' then
+      vNovaAcao := 'R';
+
+    if DMOrcamento.fdqryTB_ECFECF_QUAL_ESTOQUE_BAIXAR.AsString = 'P' then
+      UClassOrcamento.MovimentarEstoqueItem(
+        vNovaAcao,
+        DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger,
+        vSeqItem,
+        pObjProduto.PrdID,
+        0,
+        pObjProduto.PrdQtdeEstoque,
+        pObjProduto.PrdPrecoCusto
+      )
+    else
+      UClassOrcamento.MovimentarEstoqueItemNF(
+        vNovaAcao,
+        DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger,
+        vSeqItem,
+        pObjProduto.PrdID,
+        0,
+        pObjProduto.PrdQtdeEstoque,
+        pObjProduto.PrdPrecoCusto
+      );
   end;
 end;
 
-procedure BaixaEstoqueOrcamento(pOrcamento : Integer);
+procedure BaixaEstoqueOrcamento(pOrcamento: Integer);
 var
   Query: TFDQuery;
 begin
   Query := TFDQuery.Create(nil);
   try
+    // üîπ QUERY SOMENTE DE LEITURA (SEM TRANSA√á√ÉO)
     Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMOrcamento.fdtrnsOrcamento;
-    Query.Close;
-    Query.SQL.Clear;
-    Query.SQL.Add('select                                                     ');
-    Query.SQL.Add('    tb_orcamento_item.orci_sequencial,                     ');
-    Query.SQL.Add('    tb_orcamento_item.orci_produto,                        ');
-    Query.SQL.Add('    tb_orcamento_item.orci_quantidade                      ');
-    Query.SQL.Add('from tb_orcamento_item                                     ');
-    Query.SQL.Add('where                                                      ');
-    Query.SQL.Add('   (                                                       ');
-    Query.SQL.Add('      (tb_orcamento_item.orci_empresa = :orci_empresa)     ');
-    Query.SQL.Add('   and                                                     ');
-    Query.SQL.Add('      (tb_orcamento_item.orci_orcamento = :orci_orcamento) ');
-    Query.SQL.Add('   )                                                       ');
-    Query.SQL.Add('order by tb_orcamento_item.orci_sequencial desc            ');
-    Query.ParamByName('orci_empresa').AsInteger   := TGlobal.GetInstance.EmpId;
-    Query.ParamByName('orci_orcamento').AsInteger := pOrcamento;
+
+    Query.SQL.Text :=
+      'select ' +
+      '  oi.orci_sequencial, ' +
+      '  oi.orci_produto, ' +
+      '  oi.orci_quantidade ' +
+      'from tb_orcamento_item oi ' +
+      'where oi.orci_empresa = :EMP ' +
+      '  and oi.orci_orcamento = :ORC ' +
+      'order by oi.orci_sequencial desc';
+
+    Query.ParamByName('EMP').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('ORC').AsInteger := pOrcamento;
+
     Query.Open;
-    if (Query.RecordCount > 0) then
+
+    // üîπ MOVIMENTA√á√ÉO DE ESTOQUE FORA DO DATASET
+    while not Query.Eof do
     begin
-      // Movimentar Estoque: Movimenta no item se for venda, movimenta no momento do faturamento se for orÁamento.
-      Query.First;
-      while not(Query.Eof) do
-      begin
-        UClassOrcamento.MovimentarEstoqueItem('I',
-                                            pOrcamento,
-                                            Query.FieldByName('orci_sequencial').AsInteger,
-                                            Query.FieldByName('orci_produto').AsInteger,
-                                            0,
-                                            Query.FieldByName('orci_quantidade').AsCurrency);
-        Query.Next;
-      end;
-      if (DMOrcamento.fdtrnsOrcamento.Active) then
-        DMOrcamento.fdtrnsOrcamento.CommitRetaining;
+      UClassOrcamento.MovimentarEstoqueItem(
+        'I',
+        pOrcamento,
+        Query.FieldByName('orci_sequencial').AsInteger,
+        Query.FieldByName('orci_produto').AsInteger,
+        0,
+        Query.FieldByName('orci_quantidade').AsCurrency
+      );
+
+      Query.Next;
     end;
+
   finally
-    FreeAndNil(Query);
+    Query.Free;
   end;
 end;
+
 
 procedure AbrirQueryNotasVencidas(pCliente: integer);
 begin
@@ -2551,7 +2486,7 @@ begin
 
   if (DMOrcamento.fdtrnsOrcamento.Active) then
     DMOrcamento.fdtrnsOrcamento.CommitRetaining;
-  // Voltar query para EdiÁ„o
+  // Voltar query para Edi√ß√£o
   DMOrcamento.fdqryTB_ORCAMENTO.Edit;
 
   Query := TFDQuery.Create(nil);
@@ -2603,7 +2538,7 @@ begin
     QueryUpdate.ParamByName('ORCI_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
     QueryUpdate.ParamByName('ORCI_ORCAMENTO').AsInteger := pOrcamento;
 
-    //Verifico se h· comiss„o no produto e se h· incidÍncia de comiss„o sobre ele, caso haja mas comiss„o seja 0, busco o percentual do vendedor.
+    //Verifico se h√° comiss√£o no produto e se h√° incid√™ncia de comiss√£o sobre ele, caso haja mas comiss√£o seja 0, busco o percentual do vendedor.
     Query.First;
     while not(Query.Eof) do
     begin
@@ -2639,7 +2574,7 @@ begin
       DMOrcamento.fdtrnsOrcamento.CommitRetaining;
 
     //CalculaComissaoOrcamento(pOrcamento);
-    {AP”S CALCULAR A COMISS√O DOS ITENS, CALCULAR A COMISS√O NA CAPA DO OR«AMENTO}
+    {AP√ìS CALCULAR A COMISS√ÉO DOS ITENS, CALCULAR A COMISS√ÉO NA CAPA DO OR√áAMENTO}
     try
       Query.Close;
       Query.SQL.Clear;
@@ -2710,7 +2645,7 @@ begin
 
     if (DMOrcamento.fdtrnsOrcamento.Active) then
       DMOrcamento.fdtrnsOrcamento.CommitRetaining;
-  // Voltar query para EdiÁ„o
+  // Voltar query para Edi√ß√£o
     DMOrcamento.fdqryTB_ORCAMENTO.Refresh;
     DMOrcamento.fdqryTB_ORCAMENTO.Edit;
     FreeAndNil(Query);
@@ -2932,7 +2867,7 @@ procedure MovimentarEstoqueItem(pAcao : string; pOrcamento, pSegItem, pProduto, 
 var
   objProdutoMov: TProdutoItem;
 begin
-  // Alimentar Objeto ProdutoItem para inclus„o do registro de MovimentaÁ„o
+  // Alimentar Objeto ProdutoItem para inclus√£o do registro de Movimenta√ß√£o
   objProdutoMov := TProdutoItem.Create;
   try
     objProdutoMov.PrdmProduto          := pProduto;
@@ -2954,30 +2889,30 @@ begin
       objProdutoMov.PrdmDtMovimento      := getNow;
       objProdutoMov.PrdmTipo             := 'SAI';
 
-      objProdutoMov.PrdmHistorico        := 'SAÕDA REFERENTE A PRE-VENDA: '+ IntToStr(pOrcamento);
+      objProdutoMov.PrdmHistorico        := 'SA√çDA REFERENTE A PRE-VENDA: '+ IntToStr(pOrcamento);
     end
     else
     // Se for Cancelamento
     if (pAcao = 'C') then
     begin
       objProdutoMov.PrdmDtMovimento      := Date;
-      // Se for Cancelamento de uma nota de SaÌda lanÁa movimentaÁ„o de Entrada
+      // Se for Cancelamento de uma nota de Sa√≠da lan√ßa movimenta√ß√£o de Entrada
       objProdutoMov.PrdmTipo           := 'ENT';
 
       objProdutoMov.PrdmHistorico      := 'ENTRADA REFERENTE AO CANCELAMENTO DA PRE-VENDA: '+ IntToStr(pOrcamento);
     end
     else
-    // Se for DevoluÁ„o
+    // Se for Devolu√ß√£o
     if (pAcao = 'R') then
     begin
       objProdutoMov.PrdmDtMovimento      := Date;
-      // Se for Cancelamento de uma nota de SaÌda lanÁa movimentaÁ„o de Entrada
+      // Se for Cancelamento de uma nota de Sa√≠da lan√ßa movimenta√ß√£o de Entrada
       objProdutoMov.PrdmTipo           := 'ENT';
 
-      objProdutoMov.PrdmHistorico      := 'ENTRADA REFERENTE A DEVOLU«√O DA PRE-VENDA: '+ IntToStr(pOrcamento);
+      objProdutoMov.PrdmHistorico      := 'ENTRADA REFERENTE A DEVOLU√á√ÉO DA PRE-VENDA: '+ IntToStr(pOrcamento);
     end;
 
-    // Incluir MovimentaÁ„o para o Produto
+    // Incluir Movimenta√ß√£o para o Produto
     UClassProduto.IncluirMovimentacaoProduto(objProdutoMov, DMOrcamento.fdtrnsOrcamento);
   finally
     FreeAndNil(objProdutoMov);
@@ -2988,7 +2923,7 @@ procedure MovimentarEstoqueItemNF(pAcao : string; pOrcamento, pSegItem, pProduto
 var
   objProdutoMov: TProdutoItem;
 begin
-  // Alimentar Objeto ProdutoItem para inclus„o do registro de MovimentaÁ„o
+  // Alimentar Objeto ProdutoItem para inclus√£o do registro de Movimenta√ß√£o
   objProdutoMov := TProdutoItem.Create;
   try
     objProdutoMov.PrdmProduto          := pProduto;
@@ -3007,30 +2942,30 @@ begin
       objProdutoMov.PrdmDtMovimento      := getNow;
       objProdutoMov.PrdmTipo             := 'SAI';
 
-      objProdutoMov.PrdmHistorico        := 'SAÕDA REFERENTE A PRE-VENDA: '+ IntToStr(pOrcamento);
+      objProdutoMov.PrdmHistorico        := 'SA√çDA REFERENTE A PRE-VENDA: '+ IntToStr(pOrcamento);
     end
     else
     // Se for Cancelamento
     if (pAcao = 'C') then
     begin
       objProdutoMov.PrdmDtMovimento      := Date;
-      // Se for Cancelamento de uma nota de SaÌda lanÁa movimentaÁ„o de Entrada
+      // Se for Cancelamento de uma nota de Sa√≠da lan√ßa movimenta√ß√£o de Entrada
       objProdutoMov.PrdmTipo           := 'ENT';
 
       objProdutoMov.PrdmHistorico      := 'ENTRADA REFERENTE AO CANCELAMENTO DA PRE-VENDA: '+ IntToStr(pOrcamento);
     end
     else
-    // Se for DevoluÁ„o
+    // Se for Devolu√ß√£o
     if (pAcao = 'R') then
     begin
       objProdutoMov.PrdmDtMovimento      := Date;
-      // Se for Cancelamento de uma nota de SaÌda lanÁa movimentaÁ„o de Entrada
+      // Se for Cancelamento de uma nota de Sa√≠da lan√ßa movimenta√ß√£o de Entrada
       objProdutoMov.PrdmTipo           := 'ENT';
 
-      objProdutoMov.PrdmHistorico      := 'ENTRADA REFERENTE A DEVOLU«√O DA PRE-VENDA: '+ IntToStr(pOrcamento);
+      objProdutoMov.PrdmHistorico      := 'ENTRADA REFERENTE A DEVOLU√á√ÉO DA PRE-VENDA: '+ IntToStr(pOrcamento);
     end;
 
-    // Incluir MovimentaÁ„o para o Produto
+    // Incluir Movimenta√ß√£o para o Produto
     UClassProduto.IncluirMovimentacaoProdutoNF(objProdutoMov, DMOrcamento.fdtrnsOrcamento);
   finally
     FreeAndNil(objProdutoMov);
@@ -3083,7 +3018,7 @@ begin
       FreeAndNil(vobjProdCodBarras);
     end;
 
-    // Se n„o encontrar pelo cod barras busca pelo ID
+    // Se n√£o encontrar pelo cod barras busca pelo ID
     if (vProdutoId = 0) then
       vProdutoId := StrToIntDef(pValor, 0);
 
@@ -3200,7 +3135,7 @@ begin
     DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELAORCP_VALOR.AsCurrency          := TGlobal.GetInstance.Arredondar(pValor, 2);
     DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELAORCP_FORMA_PAGTO.AsInteger     := pIDFormaPgto;
   end;
-   // 5 - Aplicar um commit n„o cÌclico
+   // 5 - Aplicar um commit n√£o c√≠clico
   DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.Post;
   if (DMOrcamento.fdtrnsOrcamento.Active) then
     DMOrcamento.fdtrnsOrcamento.CommitRetaining;
@@ -3242,7 +3177,7 @@ begin
     objRecebimento.RecUsuario          := TGlobal.GetInstance.UsuId;
     objRecebimento.RecOrigem           := 'ORCAMENTO';
     objRecebimento.RecIdOrigem         := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
-    objRecebimento.RecObservacao       := 'INCLUS√O DO RECEBIMENTO PELO ORCAMENTO: ' + DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsString;
+    objRecebimento.RecObservacao       := 'INCLUS√ÉO DO RECEBIMENTO PELO ORCAMENTO: ' + DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsString;
     objRecebimento.RecSistema          := 'N';
     objRecebimento.RecPagoCartao       := 'N';
     objRecebimento.RecVendedor         := DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger;
@@ -3255,7 +3190,7 @@ begin
   DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.DisableControls;
   Query := TFDQuery.Create(nil);
   try
-    // Buscar ID do Recebimento que ser· baixado
+    // Buscar ID do Recebimento que ser√° baixado
     Query.Connection := DMBase.fdconBase;
     Query.Transaction := DMOrcamento.fdtrnsOrcamento;
     Query.SQL.Add(' select first 1 tb_recebimento.rec_id from tb_recebimento ');
@@ -3298,7 +3233,7 @@ begin
           objRecebimentoItem.RitAcao            := 'RC';
           objRecebimentoItem.RitDtAcao          := getDate;
           objRecebimentoItem.RitValor           := vValorRecebimento;
-          objRecebimentoItem.RitHistorico       := 'BAIXA REFERENTE A RECEBIMENTO ¿ VISTA';
+          objRecebimentoItem.RitHistorico       := 'BAIXA REFERENTE A RECEBIMENTO √Ä VISTA';
           objRecebimentoItem.RitDtLancamento    := getNow;
           objRecebimentoItem.RitOrigemMovimento := 'ORCAMENTO';
           objRecebimentoItem.RitOrigemNumero    := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
@@ -3307,14 +3242,14 @@ begin
           UClassRecebimento.LancarBaixaRecebimento(objRecebimentoItem, DMOrcamento.fdtrnsOrcamento);
         end
         else
-          raise Exception.Create('Erro ao lanÁar Entrada do Recebimento.');
+          raise Exception.Create('Erro ao lan√ßar Entrada do Recebimento.');
       finally
         FreeAndNil(objRecebimentoItem);
       end;
       DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.Next;
     end;
 
-    //Se existir valor de troco lnÁa negativo como Dinheiro
+    //Se existir valor de troco ln√ßa negativo como Dinheiro
     if (DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TROCO.AsCurrency > 0) then
     begin
       objRecebimentoItem := TRecebimentoItem.Create;
@@ -3471,7 +3406,7 @@ begin
       objRecebimento.RecUsuario       :=  TGlobal.GetInstance.UsuId;
       objRecebimento.RecOrigem        := 'ORCAMENTO';
       objRecebimento.RecIdOrigem      := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
-      objRecebimento.RecObservacao    := 'INCLUS√O DO RECEBIMENTO PELO ORCAMENTO: ' + DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsString;
+      objRecebimento.RecObservacao    := 'INCLUS√ÉO DO RECEBIMENTO PELO ORCAMENTO: ' + DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsString;
       objRecebimento.RecSistema       := 'N';
       objRecebimento.RecPagoCartao    := 'N';
       objRecebimento.RecVendedor      := DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger;
@@ -3530,7 +3465,7 @@ begin
       objRecebimento.RecUsuario       :=  TGlobal.GetInstance.UsuId;
       objRecebimento.RecOrigem        := 'ORCAMENTO';
       objRecebimento.RecIdOrigem      := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
-      objRecebimento.RecObservacao    := 'INCLUS√O DO RECEBIMENTO PELO ORCAMENTO: ' + DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsString;
+      objRecebimento.RecObservacao    := 'INCLUS√ÉO DO RECEBIMENTO PELO ORCAMENTO: ' + DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsString;
       objRecebimento.RecSistema       := 'N';
       objRecebimento.RecPagoCartao    := 'S';
       objRecebimento.RecVendedor      := DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger;
@@ -3559,7 +3494,7 @@ end;
 // Permissoes ECF
 procedure AbrirQueryPermissoes(pSenha: String);
 begin
-  // Abrir Query para manutenÁ„o de Cupom Fiscal
+  // Abrir Query para manuten√ß√£o de Cupom Fiscal
   DMOrcamento.fdqryTB_PERMISSOES_ECF.Close;
   DMOrcamento.fdqryTB_PERMISSOES_ECF.ParamByName('per_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMOrcamento.fdqryTB_PERMISSOES_ECF.ParamByName('per_senha').AsString    := pSenha;
@@ -3596,7 +3531,7 @@ begin
   DMOrcamento.fdqryIMP_PROMISSORIAS.ParamByName('rec_id_origem').AsInteger := pOrcamento;
   DMOrcamento.fdqryIMP_PROMISSORIAS.Open();
 
-  // Abrir Query impress„o orÁamento
+  // Abrir Query impress√£o or√ßamento
   DMOrcamento.fdqryIMP_ORCAMENTO.Close;
   DMOrcamento.fdqryIMP_ORCAMENTO.SQL.Clear;
   DMOrcamento.fdqryIMP_ORCAMENTO.SQL.Add(' select                                                           ');
@@ -3717,7 +3652,7 @@ procedure AbrirQueryImpressaoItens(pOrcamento: Integer);
 var
   SqlPadrao: string;
 begin
-  // Abrir Query para manutenÁ„o de Cupom Fiscal
+  // Abrir Query para manuten√ß√£o de Cupom Fiscal
   DMOrcamento.fdqryIMP_ORCAMENTO_ITEM.Close;
   DMOrcamento.fdqryIMP_ORCAMENTO_ITEM.SQL.Clear;
   DMOrcamento.fdqryIMP_ORCAMENTO_ITEM.SQL.Add(' select                                                                                                                                                ');
@@ -3809,7 +3744,7 @@ procedure AbrirQueryImpressaoItensFast(pOrcamento: Integer; pOrdem: string);
 var
   SqlPadrao: string;
 begin
-  // Abrir Query para manutenÁ„o de Cupom Fiscal
+  // Abrir Query para manuten√ß√£o de Cupom Fiscal
   DMOrcamento.fdqryIMP_ORCAMENTO_ITEM_FAST.Close;
   DMOrcamento.fdqryIMP_ORCAMENTO_ITEM_FAST.SQL.Clear;
 
@@ -4001,7 +3936,7 @@ begin
 //      if (Length(DMOrcamento.fdqryIMP_ORCAMENTO_ITEMPRD_DESCRICAO.AsString) <= 15) then
 //      begin
 //        DMOrcamento.rdprtTICKET.ImpVal(vLinha, 01, '0000000', DMOrcamento.fdqryIMP_ORCAMENTO_ITEMORCI_PRODUTO.AsInteger, []);
-//        DMOrcamento.rdprtTICKET.Imp(vLinha, 09, copy(DMOrcamento.fdqryIMP_ORCAMENTO_ITEMPRD_DESCRICAO.AsString, 1, 15)); // aqui ser· a reduzida.
+//        DMOrcamento.rdprtTICKET.Imp(vLinha, 09, copy(DMOrcamento.fdqryIMP_ORCAMENTO_ITEMPRD_DESCRICAO.AsString, 1, 15)); // aqui ser√° a reduzida.
 //        DMOrcamento.rdprtTICKET.ImpVal(vLinha, 24, '##0.00', DMOrcamento.fdqryIMP_ORCAMENTO_ITEMORCI_QUANTIDADE.AsCurrency, []);
 //        DMOrcamento.rdprtTICKET.ImpVal(vLinha, 31, '#,##0.00', (DMOrcamento.fdqryIMP_ORCAMENTO_ITEMORCI_VALOR_TOTAL.AsCurrency / DMOrcamento.fdqryIMP_ORCAMENTO_ITEMORCI_QUANTIDADE.AsCurrency), []);
 //        DMOrcamento.rdprtTICKET.ImpVal(vLinha, 37, '#,##0.00', DMOrcamento.fdqryIMP_ORCAMENTO_ITEMORCI_VALOR_DESCONTO.AsCurrency + DMOrcamento.fdqryIMP_ORCAMENTO_ITEMORCI_DESCONTO_RATEADO.AsCurrency, []);
@@ -4116,10 +4051,10 @@ var
   vSeq: integer;
   vTelefone: string;
 begin
-  //Preparo o relatÛrio
+  //Preparo o relat√≥rio
   vImpRel := TStringList.Create;
   vSeq := 0;
-  //Filtro o orÁamento desejado
+  //Filtro o or√ßamento desejado
   UClassOrcamento.AbrirQueryImpressao(pOrcamento);
   //Imprimo os itens
   if (DMOrcamento.fdqryIMP_ORCAMENTO.RecordCount > 0) then
@@ -4325,7 +4260,7 @@ begin
                         StringOfChar(' ', 22) +
                         TGlobal.GetInstance.PreencherEspacoEsquerda(CalculaPermanenciaMesa(DMOrcamento.fdqryIMP_ORCAMENTOORC_DT_LANCAMENTO.AsDateTime), ' ', 10));
 
-            vImpRel.Add('(˜)QTDE PESSOAS ' +
+            vImpRel.Add('(√∑)QTDE PESSOAS ' +
                         StringOfChar(' ', 22) +
                         TGlobal.GetInstance.PreencherEspacoEsquerda(FormatFloat('###,##0', pPessoas), ' ', 10));
 
@@ -4467,7 +4402,7 @@ begin
         begin
           with ACBrPrinter do
           begin
-            //Preparo o relatÛrio
+            //Preparo o relat√≥rio
             vImpRel := TStringList.Create;
 
             vImpRel.Add('</zera>');
@@ -5323,7 +5258,7 @@ begin
     end;
   end;
 
-  //Senha do cart„o
+  //Senha do cart√£o
   if (pEspecial = 'G') then
   begin
     if (Assigned(FrmManLiberacaoSenha)) then
@@ -5342,7 +5277,7 @@ begin
     exit;
   end;
 
-  //Senha normal pra liberar o prÈ-venda
+  //Senha normal pra liberar o pr√©-venda
   Application.CreateForm(TFrmOrcamentoLiberaAcao, FrmOrcamentoLiberaAcao);
   try
     vTipoAcao.pString01 := pPermissao;
@@ -5360,7 +5295,7 @@ end;
 procedure IniciarExportar(pAbertura: TParametro);
 begin
   UClassOrcamento.AbrirQueryExportarItens(pAbertura.pInteger01);
-  // Abrir Query para manutenÁ„o de Cupom Fiscal
+  // Abrir Query para manuten√ß√£o de Cupom Fiscal
   DMOrcamento.fdqryTB_ORCAMENTO.Close;
   DMOrcamento.fdqryTB_ORCAMENTO.ParamByName('orc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMOrcamento.fdqryTB_ORCAMENTO.ParamByName('orc_id').AsInteger := pAbertura.pInteger01;
@@ -5419,7 +5354,7 @@ var
   vRegistro: TBookmark;
 begin
   // '-' -> Marcar apenas os que possui estoque sufuciente
-  // '=' -> Marcar apenas os que o estoque loja È maior ou igual ao depÛsito
+  // '=' -> Marcar apenas os que o estoque loja √© maior ou igual ao dep√≥sito
   DMOrcamento.fdqryEXPORTAR_ORCAMENTO_ITEM.DisableControls;
   vRegistro := DMOrcamento.fdqryEXPORTAR_ORCAMENTO_ITEM.Bookmark;
   try
@@ -5490,9 +5425,9 @@ begin
 
   ArquivoINI := TIniFile.Create(ArqINI);
   try
-    vImpressoraPadrao := ArquivoINI.ReadString('ECF', 'Impressora Padr„o', vImpressoraPadrao);
+    vImpressoraPadrao := ArquivoINI.ReadString('ECF', 'Impressora Padr√£o', vImpressoraPadrao);
 
-    vImpPadraoSangria := ArquivoINI.ReadString('ECF', 'Impressora Padr„o Sangria', vImpPadraoSangria);
+    vImpPadraoSangria := ArquivoINI.ReadString('ECF', 'Impressora Padr√£o Sangria', vImpPadraoSangria);
 
     if (vImpPadraoSangria = EmptyStr) then
       vImpPadraoSangria := vImpressoraPadrao;
@@ -5508,7 +5443,7 @@ begin
 
       if FileExists(vImpSanSup) then
       begin
-        // Abro o arquivo para impress„o
+        // Abro o arquivo para impress√£o
         DMOrcamento.frxSangriaSuprimento.Clear;
         DMOrcamento.frxSangriaSuprimento.LoadFromFile(vImpSanSup);
 
@@ -5527,7 +5462,7 @@ begin
        if not(vImpPadraoSangria = EmptyStr) then
          DMOrcamento.frxSangriaSuprimento.PrintOptions.Printer := vImpPadraoSangria;
 
-        // Mostrar opÁ„o para escolher a impressora
+        // Mostrar op√ß√£o para escolher a impressora
         if (vImpImpressora = 'N') then
           DMOrcamento.frxSangriaSuprimento.PrintOptions.ShowDialog := False
         else
@@ -5544,12 +5479,12 @@ begin
       end
       else
       begin
-        MessageDlg('Impress„o n„o configurada. Faltando o arquivo (.fr3).',  mtError, [mbOK], 0);
+        MessageDlg('Impress√£o n√£o configurada. Faltando o arquivo (.fr3).',  mtError, [mbOK], 0);
       end;
     end
     else
     begin
-      //Preparo o relatÛrio
+      //Preparo o relat√≥rio
       vImpRel := TStringList.Create;
       with DMOrcamento.ACBrPrinter do
       begin
@@ -5664,7 +5599,7 @@ Function VerificaSeProdutoFracionado(pECF: Integer; pUnidade: string): Integer;
 var
   Query: TFDQuery;
 begin
-  //Busco o cÛdigo do produto
+  //Busco o c√≥digo do produto
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
@@ -5798,7 +5733,7 @@ begin
 
           if ((DMOrcamento.fdqryIMP_PROMISSORIAS.RecordCount > 0) and FileExists(vImpPromissoria)) then
           begin
-            if (MessageDlg('Deseja Imprimir as PromissÛrias do Cliente?', mtConfirmation, mbYesNo, 0) = mrNo) then
+            if (MessageDlg('Deseja Imprimir as Promiss√≥rias do Cliente?', mtConfirmation, mbYesNo, 0) = mrNo) then
             begin
               UClassOrcamento.FecharQueryImpressao;
               Exit;
@@ -5809,14 +5744,14 @@ begin
               DMOrcamento.fdqryIMP_PROMISSORIAS.First;
               while not(DMOrcamento.fdqryIMP_PROMISSORIAS.Eof) do
               begin
-                // Abrir Query de promissÛrias
+                // Abrir Query de promiss√≥rias
                 UClassOrcamento.AbrirQueryImpressaoPromissoriasFast(DMOrcamento.fdqryIMP_PROMISSORIASREC_ID.AsInteger, 0);
-                // Abrir o arquivo para impress„o
+                // Abrir o arquivo para impress√£o
                 DMOrcamento.frxPromissorias.Clear;
                 DMOrcamento.frxPromissorias.LoadFromFile(vImpPromissoria);
                 DMOrcamento.frxPromissorias.variables['vNomeEmpresa']:= QuotedStr(TGlobal.GetInstance.EmpFantasia);
 
-                // Mostrar opÁ„o para escolher a impressora
+                // Mostrar op√ß√£o para escolher a impressora
                 if (vImpImpressora = 'N') then
                   DMOrcamento.frxPromissorias.PrintOptions.ShowDialog := False
                 else
@@ -5837,7 +5772,7 @@ begin
             end
             else
             begin
-              // Abrir o arquivo para impress„o
+              // Abrir o arquivo para impress√£o
               UClassOrcamento.AbrirQueryImpressaoPromissoriasA4(pOrcamento);
               UClassOrcamento.AbrirQueryImpressaoPromissoriasFast(0, DMOrcamento.fdqryIMP_PROMISSORIASREC_ID_ORIGEM.AsInteger);
 
@@ -5845,7 +5780,7 @@ begin
               DMOrcamento.frxPromissorias.LoadFromFile(vImpPromissoria);
               DMOrcamento.frxPromissorias.variables['vNomeEmpresa']:= QuotedStr(TGlobal.GetInstance.EmpFantasia);
 
-              // Mostrar opÁ„o para escolher a impressora
+              // Mostrar op√ß√£o para escolher a impressora
               if (vImpImpressora = 'N') then
                 DMOrcamento.frxPromissorias.PrintOptions.ShowDialog := False
               else
@@ -5914,9 +5849,9 @@ begin
 
   ArquivoINI := TIniFile.Create(ArqINI);
   try
-    vImpressoraPadrao := ArquivoINI.ReadString('ECF', 'Impressora Padr„o', vImpressoraPadrao);
+    vImpressoraPadrao := ArquivoINI.ReadString('ECF', 'Impressora Padr√£o', vImpressoraPadrao);
 
-    vImpressoraPadraoPromissoria := ArquivoINI.ReadString('ECF', 'Impressora Padr„o Promissoria', vImpressoraPadraoPromissoria);
+    vImpressoraPadraoPromissoria := ArquivoINI.ReadString('ECF', 'Impressora Padr√£o Promissoria', vImpressoraPadraoPromissoria);
 
     if (vImpressoraPadraoPromissoria = EmptyStr) then
       vImpressoraPadraoPromissoria := vImpressoraPadrao;
@@ -5936,7 +5871,7 @@ begin
 
       with DMOrcamento.frxCupom do
       begin
-        // Abro o arquivo para impress„o
+        // Abro o arquivo para impress√£o
         Clear;
         LoadFromFile(vImpArquivo);
         PrintOptions.PrintMode := pmDefault;
@@ -5992,7 +5927,7 @@ begin
        if not(vImpressoraPadrao = EmptyStr) then
          PrintOptions.Printer := vImpressoraPadrao;
 
-        // Mostrar opÁ„o para escolher a impressora
+        // Mostrar op√ß√£o para escolher a impressora
         if (vImpImpressora = 'N') then
           PrintOptions.ShowDialog := False
         else
@@ -6013,7 +5948,7 @@ begin
     begin
       if (pPerguntar = True) then
       begin
-        if (MessageDlg('Deseja Imprimir as PromissÛrias do Cliente?', mtConfirmation, mbYesNo, 0) = mrNo) then
+        if (MessageDlg('Deseja Imprimir as Promiss√≥rias do Cliente?', mtConfirmation, mbYesNo, 0) = mrNo) then
         begin
           UClassOrcamento.FecharQueryImpressao;
           Exit;
@@ -6025,9 +5960,9 @@ begin
         DMOrcamento.fdqryIMP_PROMISSORIAS.First;
         while not(DMOrcamento.fdqryIMP_PROMISSORIAS.Eof) do
         begin
-          // Abrir Query de promissÛrias
+          // Abrir Query de promiss√≥rias
           UClassOrcamento.AbrirQueryImpressaoPromissoriasFast(DMOrcamento.fdqryIMP_PROMISSORIASREC_ID.AsInteger, 0);
-          // Abrir o arquivo para impress„o
+          // Abrir o arquivo para impress√£o
           DMOrcamento.frxPromissorias.Clear;
           DMOrcamento.frxPromissorias.LoadFromFile(vImpPromissoria);
 
@@ -6045,7 +5980,7 @@ begin
           DMOrcamento.frxPromissorias.variables['vNomeEmpresa']:= QuotedStr(TGlobal.GetInstance.EmpFantasia);
           DMOrcamento.frxPromissorias.variables['vImpDebito']:= QuotedStr(DMOrcamento.fdqryTB_ECFECF_IMPRIMIR_DEBITO.AsString);
 
-          // Mostrar opÁ„o para escolher a impressora
+          // Mostrar op√ß√£o para escolher a impressora
           if (vImpImpressora = 'N') then
             DMOrcamento.frxPromissorias.PrintOptions.ShowDialog := False
           else
@@ -6070,7 +6005,7 @@ begin
       end
       else
       begin
-        // Abrir o arquivo para impress„o
+        // Abrir o arquivo para impress√£o
         DMOrcamento.frxPromissorias.Clear;
         DMOrcamento.frxPromissorias.LoadFromFile(vImpPromissoria);
 
@@ -6092,7 +6027,7 @@ begin
         if not(vImpressoraPadraoPromissoria = EmptyStr) then
           DMOrcamento.frxPromissorias.PrintOptions.Printer := vImpressoraPadraoPromissoria;
 
-        // Mostrar opÁ„o para escolher a impressora
+        // Mostrar op√ß√£o para escolher a impressora
         if (vImpImpressora = 'N') then
           DMOrcamento.frxPromissorias.PrintOptions.ShowDialog := False
         else
@@ -6114,7 +6049,7 @@ begin
   end;
 end;
 
-procedure GerarReimpress„oPromissoria(pOrcamento: Integer);
+procedure GerarReimpress√£oPromissoria(pOrcamento: Integer);
 begin
   try
     UClassOrcamento.LeConfiguracaoOrcamento;
@@ -6131,15 +6066,15 @@ begin
           DMOrcamento.fdqryIMP_PROMISSORIAS.First;
           while not(DMOrcamento.fdqryIMP_PROMISSORIAS.Eof) do
           begin
-            // Abrir Query de promissÛrias
+            // Abrir Query de promiss√≥rias
             UClassOrcamento.AbrirQueryImpressaoPromissoriasFast(DMOrcamento.fdqryIMP_PROMISSORIASREC_ID.AsInteger, 0);
-            // Abrir o arquivo para impress„o
+            // Abrir o arquivo para impress√£o
             DMOrcamento.frxPromissorias.Clear;
             DMOrcamento.frxPromissorias.LoadFromFile(vImpPromissoria);
             DMOrcamento.frxPromissorias.variables['vNomeEmpresa']:= QuotedStr(TGlobal.GetInstance.EmpFantasia);
             DMOrcamento.frxPromissorias.variables['vImpDebito']:= QuotedStr(DMOrcamento.fdqryTB_ECFECF_IMPRIMIR_DEBITO.AsString);
 
-            // Mostrar opÁ„o para escolher a impressora
+            // Mostrar op√ß√£o para escolher a impressora
             if (vImpImpressora = 'N') then
               DMOrcamento.frxPromissorias.PrintOptions.ShowDialog := False
             else
@@ -6162,13 +6097,13 @@ begin
         end
         else
         begin
-          // Abrir o arquivo para impress„o
+          // Abrir o arquivo para impress√£o
           DMOrcamento.frxPromissorias.Clear;
           DMOrcamento.frxPromissorias.LoadFromFile(vImpPromissoria);
           DMOrcamento.frxPromissorias.variables['vNomeEmpresa']:= QuotedStr(TGlobal.GetInstance.EmpFantasia);
           DMOrcamento.frxPromissorias.variables['vImpDebito']:= QuotedStr(DMOrcamento.fdqryTB_ECFECF_IMPRIMIR_DEBITO.AsString);
 
-          // Mostrar opÁ„o para escolher a impressora
+          // Mostrar op√ß√£o para escolher a impressora
           if (vImpImpressora = 'N') then
             DMOrcamento.frxPromissorias.PrintOptions.ShowDialog := False
           else
@@ -6234,7 +6169,7 @@ begin
   // Abrir Query Plataforma
   UClassOrcamento.AbrirQueryListaPlataforma();
 
-  // Abrir Query para manutenÁ„o de Cupom Fiscal
+  // Abrir Query para manuten√ß√£o de Cupom Fiscal
   DMOrcamento.fdqryTB_ORCAMENTO.Close;
   DMOrcamento.fdqryTB_ORCAMENTO.ParamByName('orc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMOrcamento.fdqryTB_ORCAMENTO.ParamByName('orc_id').AsInteger := pAbertura.pInteger01;
@@ -6867,9 +6802,9 @@ begin
 
     ArquivoINI := TIniFile.Create(ArqINI);
     try
-      vImpressoraPadrao := ArquivoINI.ReadString('ECF', 'Impressora Padr„o', vImpressoraPadrao);
+      vImpressoraPadrao := ArquivoINI.ReadString('ECF', 'Impressora Padr√£o', vImpressoraPadrao);
 
-      vImpressoraPadraoCozinha := ArquivoINI.ReadString('ECF', 'Impressora Padr„o Cozinha', vImpressoraPadraoCozinha);
+      vImpressoraPadraoCozinha := ArquivoINI.ReadString('ECF', 'Impressora Padr√£o Cozinha', vImpressoraPadraoCozinha);
 
       if (vImpressoraPadraoCozinha = EmptyStr) then
         vImpressoraPadraoCozinha := vImpressoraPadrao;
@@ -6951,7 +6886,7 @@ begin
 
                 fdqryCozinhaItensCOZ_ITEM_OBS.AsString := fdqryIMP_ORC_TOUCHORCI_OBS_ITEM.AsString;
 
-                //Atualizo Status da impress„o do item
+                //Atualizo Status da impress√£o do item
                 UClassOrcamento.AlterarStatusLocalPreparo('S',
                                                           pOrcamento,
                                                           fdqryIMP_ORC_TOUCHORCI_SEQUENCIAL.AsInteger);
@@ -6975,7 +6910,7 @@ begin
             begin
               with frxTicketCozinha do
               begin
-                // Abro o arquivo para impress„o
+                // Abro o arquivo para impress√£o
                 Clear;
                 LoadFromFile(fdqryTB_ECFECF_ARQUIVO_IMPRESSAO_COZINHA.AsString);
                 PrintOptions.PrintMode := pmDefault;
@@ -6993,7 +6928,7 @@ begin
                 if not(vImpressoraPadraoCozinha = EmptyStr) then
                   PrintOptions.Printer := vImpressoraPadraoCozinha;
 
-                 // Mostrar opÁ„o para escolher a impressora
+                 // Mostrar op√ß√£o para escolher a impressora
                  if (vImpImpressora = 'N') then
                    PrintOptions.ShowDialog := False
                  else
@@ -7014,7 +6949,7 @@ begin
       end
       else
       begin
-        //Preparo o relatÛrio
+        //Preparo o relat√≥rio
         vImpRel := TStringList.Create;
         vImpRel.Add('</zera>');
         vImpRel.Add('<e>' + Copy('SETOR: ' + DMOrcamento.fdqryLOCAL_PREPAROLOC_DESCRICAO.AsString, 1, 28) + '</e>');
@@ -7157,7 +7092,7 @@ begin
 
               vImpRel.Add('------------------------------------------------');
 
-              //Atualizo Status da impress„o do item
+              //Atualizo Status da impress√£o do item
               UClassOrcamento.AlterarStatusLocalPreparo('S',
                                                         pOrcamento,
                                                         fdqryIMP_ORC_TOUCHORCI_SEQUENCIAL.AsInteger);
@@ -7226,7 +7161,7 @@ begin
     FreeAndNil(Query);
   end;
 
-  //Gravo o ˙ltimo valor do pedido
+  //Gravo o √∫ltimo valor do pedido
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
@@ -7257,7 +7192,7 @@ procedure AlterarStatusLocalPreparo(pStatus: string; pOrcamento, pSeq: Integer);
 var
   Query: TFDQuery;
 begin
-  //Gravo o ˙ltimo valor do pedido
+  //Gravo o √∫ltimo valor do pedido
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
@@ -7321,7 +7256,7 @@ begin
   finally
     FreeAndNil(Query);
   end;
-  //Excluo movimentaÁ„o estoque
+  //Excluo movimenta√ß√£o estoque
   UClassProduto.ExcluirMovimentacaoEstoque('ORCAMENTO', pOrcamento, pSequencia, DMOrcamento.fdtrnsOrcamento);
 end;
 
@@ -7382,7 +7317,7 @@ begin
       else
       begin
         vNumOrc := TGlobal.GetInstance.proximoID('TB_ORCAMENTO');
-        //Query orÁamento
+        //Query or√ßamento
         QueryOrc := TFDQuery.Create(nil);
         QueryOrc.Connection := DMBase.fdconBase;
         QueryOrc.Transaction := DMOrcamento.fdtrnsOrcamento;
@@ -7605,7 +7540,7 @@ var
 begin
   Query := TFDQuery.Create(nil);
   try
-    //Query aÁ„o
+    //Query a√ß√£o
     Query.Connection := DMBase.fdconBase;
     Query.Transaction := DMOrcamento.fdtrnsOrcamento;
     //Query Itens
@@ -7722,7 +7657,7 @@ begin
         Query.ParamByName('ORCI_COMISSAO').AsCurrency                   := QueryItens.FieldByName('ORCI_COMISSAO').AsCurrency;
         Query.ExecSQL;
 
-        //Cancela Baixar Estoque orÁamento anterior
+        //Cancela Baixar Estoque or√ßamento anterior
         UClassOrcamento.MovimentarEstoqueItem('C',
                                               pOrcamentoOrigem,
                                               Query.ParamByName('ORCI_SEQUENCIAL').AsInteger,
@@ -7730,7 +7665,7 @@ begin
                                               0,
                                               QueryItens.FieldByName('ORCI_QUANTIDADE').AsCurrency);
 
-        //Baixar Estoque orÁamento novo
+        //Baixar Estoque or√ßamento novo
         UClassOrcamento.MovimentarEstoqueItem('I',
                                               pOrcamentoDestino,
                                               vSeqItem,
@@ -7808,7 +7743,7 @@ var
 begin
   Query := TFDQuery.Create(nil);
   try
-    //Query aÁ„o
+    //Query a√ß√£o
     Query.Connection := DMBase.fdconBase;
     Query.Transaction := DMOrcamento.fdtrnsOrcamento;
     //Query Item
@@ -7927,7 +7862,7 @@ begin
 
     Query.ExecSQL;
 
-    //Cancela Baixar Estoque orÁamento anterior
+    //Cancela Baixar Estoque or√ßamento anterior
     UClassOrcamento.MovimentarEstoqueItem('C',
                                           pOrcamentoOrigem,
                                           DMOrcamento.fdqryJUNTAR_COMANDAORCI_SEQUENCIAL.AsInteger,
@@ -7935,7 +7870,7 @@ begin
                                           0,
                                           DMOrcamento.fdqryJUNTAR_COMANDAORCI_QUANTIDADE.AsCurrency);
 
-    //Baixar Estoque orÁamento novo
+    //Baixar Estoque or√ßamento novo
     UClassOrcamento.MovimentarEstoqueItem('I',
                                           pOrcamentoDestino,
                                           vSeqItem,
@@ -8604,7 +8539,7 @@ procedure AlterarSelecaoItensNFCe(pOrcamento: Integer);
 var
   Query: TFDQuery;
 begin
-  //Gravo o ˙ltimo valor do pedido
+  //Gravo o √∫ltimo valor do pedido
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
@@ -8740,7 +8675,7 @@ begin
     ObjMovCaixa.MovEspecieMoeda  := pMoeda;
     ObjMovCaixa.MovIdOrigem      := pIdOrigem;
 
-    // LanÁar movimentaÁ„o conta banc·ria
+    // Lan√ßar movimenta√ß√£o conta banc√°ria
     UClassMovimentoCaixa.IncluirMovimentacaoCaixa(ObjMovCaixa, DMOrcamento.fdtrnsOrcamento);
   finally
     FreeAndnil(ObjMovCaixa);
@@ -8828,9 +8763,9 @@ begin
     Query.Close;
 
     //Crio um arquivo para auxiliar a abertura do dia
-    //pois, pode haver v·rios caixas
-    //e sempre que fechar o caixa, preciso zerar o n˙mero do pedido
-    // pap„o que pediu essa alteraÁ„o
+    //pois, pode haver v√°rios caixas
+    //e sempre que fechar o caixa, preciso zerar o n√∫mero do pedido
+    // pap√£o que pediu essa altera√ß√£o
     UClassOrcamento.CriarArquivoInicioDia(vDiaId);
   finally
     FreeAndNil(Query);
@@ -8886,7 +8821,7 @@ begin
   except
     on E:Exception do
     begin
-   	  raise Exception.Create('Erro ao confgurar inÌcio do dia: ' + e.Message);
+   	  raise Exception.Create('Erro ao confgurar in√≠cio do dia: ' + e.Message);
     end;
   end;
 end;
@@ -9006,7 +8941,7 @@ begin
     vAberturaPre.pInteger01 := pId;
     UClassOrcamento.AbrirQuery(vAberturaPre);
 
-    // Incluir cabeÁalho Nota fiscal
+    // Incluir cabe√ßalho Nota fiscal
     vAberturaNF.pString01 := 'NFCE';
     vAberturaNF.pInteger01 := pNFCe;
     vAberturaNF.pInteger03 := pSerie;
@@ -9029,7 +8964,7 @@ begin
       vNatOp := UClassNaturezaOperacao.RetornarDadosNatOp(TGlobal.GetInstance.EmpnCodNatOperNFCe);
       try
         if (vNatOp.NopId <= 0) then
-          raise Exception.Create('N„o foi encontrado Natureza de OperaaÁ„o Padr„o - VERIFIQUE!');
+          raise Exception.Create('N√£o foi encontrado Natureza de Operaa√ß√£o Padr√£o - VERIFIQUE!');
 
         DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := vNatOp.NopId;
         DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString      := vNatOp.NopTipo;
@@ -9079,8 +9014,8 @@ begin
     UClassNotaFiscalEmitida.AtualizarQueryListaItens(vAberturaNF);
     UClassNotaFiscalEmitida.CalcularValorNotaFiscal('I');
 
-    //Tirei dia 25/04/2024 pq o Ruan falou que n„o tem necessidade de validar
-    //Avisei que ia dar merda, e ele falou que nas outras versıes funcionava
+    //Tirei dia 25/04/2024 pq o Ruan falou que n√£o tem necessidade de validar
+    //Avisei que ia dar merda, e ele falou que nas outras vers√µes funcionava
 
     DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsInteger := UClassNotaFiscalEmitida.RetornaProximoNumeroNF(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString,
                                                                                                                 DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsInteger);
@@ -9092,13 +9027,13 @@ begin
 
     UClassNotaFiscalEmitida.FinalizarCadastro('CON', 'I', 'PRE-VENDA');
 
-    //Gravo o n˙mero da nota
+    //Gravo o n√∫mero da nota
     DMOrcamento.fdqryTB_ORCAMENTO.Edit;
       DMOrcamento.fdqryTB_ORCAMENTOORC_NOTA_FISCAL.AsInteger := vAberturaNF.pInteger01;
     DMOrcamento.fdqryTB_ORCAMENTO.Post;
 //    UClassNotaFiscalEmitida.FinalizarCadastro('CON', 'E', 'PRE-VENDA');
 
-    // Comitar e fechar TransaÁ„o
+    // Comitar e fechar Transa√ß√£o
     if (DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Active) then
       DMNotaFiscalEmitida.fdtrnsNotaFiscalEmitida.Commit;
 end;
@@ -9108,7 +9043,7 @@ var
   vAbertura: TParametro;
 begin
   vAbertura.pInteger01 := pNotaFiscal;
-  // Incluir cabeÁalho Nota fiscal
+  // Incluir cabe√ßalho Nota fiscal
   UClassNotaFiscalEmitida.IniciarCadastro('E', vAbertura);
   if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString <> 'D') and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_STATUS.AsString <> 'G') then
     Exit;
@@ -9116,7 +9051,7 @@ begin
   DMOrcamento.fdqryTB_ORCAMENTO.Edit;
   DMOrcamento.fdqryTB_ORCAMENTOORC_NOTA_FISCAL.Clear;
   DMOrcamento.fdqryTB_ORCAMENTO.Post;
-  // Coloca novamente em ediÁ„o
+  // Coloca novamente em edi√ß√£o
   DMOrcamento.fdqryTB_ORCAMENTO.Edit;
 end;
 
@@ -9131,7 +9066,7 @@ var
   vTemNumero: Integer;
 begin
   vTemNumero := 0;
-  // Limpar itens j· lanÁados na nota atual
+  // Limpar itens j√° lan√ßados na nota atual
   UClassNotaFiscalEmitida.ExcluirNotaFiscalItem(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger);
   //   Abrir Query Nota Fiscal Item
   pAbertura.pInteger01 := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
@@ -9313,7 +9248,7 @@ begin
         // Testando NCM
         if (Query.FieldByName('prdt_icms_csosn').AsString = EmptyStr) and (tglobal.GetInstance.EmpCrt = 1) then
           raise Exception.Create('Produto: ' + Query.FieldByName('orci_produto').AsString + ' - ' + Query.FieldByName('prd_descricao').AsString + sLineBreak +
-                                 'n„o possui CSOSN cadastrada.');
+                                 'n√£o possui CSOSN cadastrada.');
 
         if (DMOrcamento.fdqryTB_ECFECF_HABILITAR_VENDA_AGRUPADA.AsString = 'S') then  //agrupado
         begin
@@ -9363,7 +9298,7 @@ begin
             if (Query.FieldByName('prd_ncm').AsString <> EmptyStr) then
               DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NCM.AsString           := Query.FieldByName('prd_ncm').AsString;
 
-            // TributaÁ„o Produto
+            // Tributa√ß√£o Produto
             UClassNotaFiscalEmitida.CarregarTributacao('I', vProduto);
 
             UClassNotaFiscalEmitida.CalcularValorNotaFiscalItem('I');
@@ -9381,7 +9316,7 @@ begin
       begin
         if not(vTemNumero > 0) Then
           ExcluirNotaFiscal(pAbertura.pInteger01);
-        raise Exception.Create('Erro ao carregar TributaÁ„o produto: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsString + sLineBreak + e.Message);
+        raise Exception.Create('Erro ao carregar Tributa√ß√£o produto: ' + DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsString + sLineBreak + e.Message);
       end;
     end;
   finally
@@ -9789,7 +9724,7 @@ begin
   end;
 end;
 
-//ImportaÁ„o pre-venda
+//Importa√ß√£o pre-venda
 procedure AbrirQueryPesquisaOrcamento(pOrcamento: Integer);
 begin
   DMOrcamento.fdqryPESQUISA_ORCAMENTO.Close;
@@ -10028,7 +9963,7 @@ begin
 
 end;
 
-//Preco licitaÁ„o
+//Preco licita√ß√£o
 procedure AbrirQueryListaPrecoLicitacao(pAbertura: TParametro);
 begin
   DMOrcamento.fdqryLISTA_PRC_LICITACAO.Close;
@@ -10041,7 +9976,7 @@ end;
 //REceber no fechamento
 procedure AbrirQueryBorderoRecebimento();
 begin
-  // Abrir Query para manutenÁ„o do Recebimento
+  // Abrir Query para manuten√ß√£o do Recebimento
   DMOrcamento.fdqryTB_BORDERO_REC.Close;
   DMOrcamento.fdqryTB_BORDERO_REC.ParamByName('bdr_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMOrcamento.fdqryTB_BORDERO_REC.Open;
@@ -10059,7 +9994,7 @@ begin
     // 2 - Incluir o novo registro
     DMOrcamento.fdqryTB_BORDERO_REC.Insert;
 
-    // Pego o n˙mero do bordero para chama-lo depois
+    // Pego o n√∫mero do bordero para chama-lo depois
     vIdRec := TGlobal.GetInstance.proximoID('TB_BORDERO_RECEBIMENTO');
     Result := vIdRec;
 
@@ -10085,7 +10020,7 @@ begin
     DMOrcamento.fdqryTB_BORDERO_RECBDR_VALOR_RECEBIDO_TOTAL.AsFloat := 0;
     DMOrcamento.fdqryTB_BORDERO_RECBDR_USUARIO.AsInteger := TGlobal.GetInstance.UsuId;
 
-    // Buscar Caxa Padr„o
+    // Buscar Caxa Padr√£o
     if (TGlobal.GetInstance.EmpcCaixaPadrao > 0) then
       DMOrcamento.fdqryTB_BORDERO_RECBDR_CAIXA.AsInteger := TGlobal.GetInstance.EmpcCaixaPadrao;
 
@@ -10104,12 +10039,12 @@ begin
       FreeAndNil(vobjCaixa);
     end;
 
-    // 5 - Aplicar um commit n„o cÌclico
+    // 5 - Aplicar um commit n√£o c√≠clico
     DMOrcamento.fdqryTB_BORDERO_REC.Post;
     if (DMOrcamento.fdtrnsOrcamento.Active) then
       DMOrcamento.fdtrnsOrcamento.CommitRetaining;
 
-    // 6 - Colocar o dataset em modo de ediÁ„o
+    // 6 - Colocar o dataset em modo de edi√ß√£o
     DMOrcamento.fdqryTB_BORDERO_REC.Edit;
 
     //Incluir recebimentos selecionado na tela do cliente
@@ -10117,7 +10052,7 @@ begin
 
     DMOrcamento.fdqryTB_BORDERO_REC.Post;
 
-    // 5 - Aplicar um commit n„o cÌclico
+    // 5 - Aplicar um commit n√£o c√≠clico
     if (DMOrcamento.fdtrnsOrcamento.Active) then
       DMOrcamento.fdtrnsOrcamento.CommitRetaining;
   except
@@ -10132,7 +10067,7 @@ procedure IncluirBorderoRecebimentoItem(vIdRec: integer);
 var
   Query: TFDQuery;
 begin
-  // Incluir Recebimento no BorderÙ
+  // Incluir Recebimento no Border√¥
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DmBase.fdconBase;
@@ -10405,139 +10340,196 @@ end;
 function RetornarValorGrupoPodeExportar(pOrcamento: Integer): Currency;
 var
   Query: TFDQuery;
+  Sql: TStringBuilder;
+  FiltrarExportar: Boolean;
 begin
+  Result := 0;
+
+  // Regra avaliada fora do SQL (evita reparse pesado)
+  FiltrarExportar :=
+    not (UClassOrcamento.VerificarSeOrcamentoSeVaiEmitirFinaliza(pOrcamento) > 0);
+
   Query := TFDQuery.Create(nil);
+  Sql := TStringBuilder.Create;
   try
     Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMOrcamento.fdtrnsOrcamento;
-    Query.Close;
-    Query.SQL.Clear;
-    Query.SQL.Add(' select                                                                            ');
-    Query.SQL.Add('     coalesce(sum(tb_orcamento_item.orci_valor_total), 0) as valor_total           ');
-    Query.SQL.Add('  from tb_orcamento_item                                                           ');
-    Query.SQL.Add('     left outer join tb_produto on (tb_orcamento_item.orci_empresa = tb_produto.prd_empresa) and (tb_orcamento_item.orci_produto = tb_produto.prd_id) ');
-    Query.SQL.Add('    left outer join tb_prod_grupo on (tb_prod_grupo.pgru_empresa = tb_produto.prd_empresa) and (tb_prod_grupo.pgru_id = tb_produto.prd_grupo)         ');
-    Query.SQL.Add('  where                                                                            ');
-    Query.SQL.Add('     (                                                                             ');
-    Query.SQL.Add('        (tb_orcamento_item.orci_empresa = :orci_empresa)                           ');
-    Query.SQL.Add('     and                                                                           ');
-    Query.SQL.Add('        (tb_orcamento_item.orci_orcamento = :orci_orcamento)                       ');
 
-    if not(UClassOrcamento.VerificarSeOrcamentoSeVaiEmitirFinaliza(pOrcamento) > 0) then
-    begin
-      Query.SQL.Add('     and                                                                           ');
-      Query.SQL.Add('        (coalesce(tb_prod_grupo.pgru_exportar, ''S'') = ''S'')                     ');
-    end;
+    // Montagem de SQL enxuta e parametrizada
+    Sql.AppendLine('select');
+    Sql.AppendLine('  coalesce(sum(oi.orci_valor_total), 0) as valor_total');
+    Sql.AppendLine('from tb_orcamento_item oi');
+    Sql.AppendLine('left join tb_produto p');
+    Sql.AppendLine('  on p.prd_empresa = oi.orci_empresa');
+    Sql.AppendLine(' and p.prd_id = oi.orci_produto');
+    Sql.AppendLine('left join tb_prod_grupo g');
+    Sql.AppendLine('  on g.pgru_empresa = p.prd_empresa');
+    Sql.AppendLine(' and g.pgru_id = p.prd_grupo');
+    Sql.AppendLine('where oi.orci_empresa = :EMPRESA');
+    Sql.AppendLine('  and oi.orci_orcamento = :ORCAMENTO');
 
-    Query.SQL.Add('     )                                                                             ');
-    Query.ParamByName('orci_empresa').AsInteger   := TGlobal.GetInstance.EmpId;
-    Query.ParamByName('orci_orcamento').AsInteger := pOrcamento;
+    if FiltrarExportar then
+      Sql.AppendLine('  and coalesce(g.pgru_exportar, ''S'') = ''S''');
+
+    Query.SQL.Text := Sql.ToString;
+
+    // Par√¢metros
+    Query.ParamByName('EMPRESA').AsInteger   := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('ORCAMENTO').AsInteger := pOrcamento;
+
+    // Leitura otimizada
+    Query.ResourceOptions.SilentMode := True;
+
     Query.Open;
-    Result :=  TGlobal.GetInstance.Arredondar(Query.FieldByName('valor_total').AsCurrency, 2);
-    Query.Close;
+    Result :=
+      TGlobal.GetInstance.Arredondar(
+        Query.FieldByName('valor_total').AsCurrency, 2
+      );
   finally
-    FreeAndNil(Query);
+    Sql.Free;
+    Query.Free;
   end;
 end;
 
-procedure FiltrarQuerySelecionarOrcamento(pNota, pCliente: Integer; pDataInicial, pDataFinal: TDate);
+
+procedure FiltrarQuerySelecionarOrcamento(
+  pNota, pCliente: Integer;
+  pDataInicial, pDataFinal: TDate
+);
 var
-  SqlPadrao: String;
+  SqlPadrao: string;
 begin
-  DMOrcamento.fdqryORCAMENTO_SEL.Close;
-  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql
-    (DMOrcamento.fdqryORCAMENTO_SEL);
-  DMOrcamento.fdqryORCAMENTO_SEL.SQL.Clear;
-  DMOrcamento.fdqryORCAMENTO_SEL.SQL.Add(SqlPadrao);
-  DMOrcamento.fdqryORCAMENTO_SEL.SQL.Add(' where  (tb_orcamento.orc_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ') ');
+  with DMOrcamento.fdqryORCAMENTO_SEL do
+  begin
+    Close;
 
-  if (pCliente > 0) then
-    DMOrcamento.fdqryORCAMENTO_SEL.SQL.Add('    and (tb_orcamento.orc_cliente = ' + IntToStr(pCliente) + ') ');
+    // SQL base (sem WHERE din√¢mico fixo)
+    SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(
+      DMOrcamento.fdqryORCAMENTO_SEL
+    );
 
-  DMOrcamento.fdqryORCAMENTO_SEL.SQL.Add('    and ((tb_orcamento.orc_status <> ''C'') and (tb_orcamento.orc_status <> ''I'')) ');
+    SQL.Clear;
+    SQL.Add(SqlPadrao);
+    SQL.Add(' where tb_orcamento.orc_empresa = :EMPRESA ');
+    SQL.Add('   and tb_orcamento.orc_status not in (''C'', ''I'') ');
 
-  if (pDataFinal >= pDataInicial) and (pDataFinal > 0) then
-    DMOrcamento.fdqryORCAMENTO_SEL.SQL.Add(' and ( tb_orcamento.orc_dt_Emissao between ' + TGlobal.GetInstance.DataSQL(pDataInicial) + ' and ' + TGlobal.GetInstance.DataSQL(pDataFinal) + ')');
+    // Filtro por cliente (opcional)
+    if pCliente > 0 then
+      SQL.Add('   and tb_orcamento.orc_cliente = :CLIENTE ');
 
-  DMOrcamento.fdqryORCAMENTO_SEL.SQL.Add('   order by tb_orcamento.orc_dt_emissao  ');
+    // Filtro por data (opcional)
+    if (pDataFinal >= pDataInicial) and (pDataFinal > 0) then
+      SQL.Add('   and tb_orcamento.orc_dt_emissao between :DTINI and :DTFIM ');
 
-  DMOrcamento.fdqryORCAMENTO_SEL.Open();
+    SQL.Add(' order by tb_orcamento.orc_dt_emissao ');
+
+    // Par√¢metros
+    ParamByName('EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
+
+    if pCliente > 0 then
+      ParamByName('CLIENTE').AsInteger := pCliente;
+
+    if (pDataFinal >= pDataInicial) and (pDataFinal > 0) then
+    begin
+      ParamByName('DTINI').AsDate := pDataInicial;
+      ParamByName('DTFIM').AsDate := pDataFinal;
+    end;
+
+    // Otimiza√ß√µes de leitura
+    ResourceOptions.SilentMode := True;
+
+    Open;
+  end;
 end;
 
-procedure ImportarComanda(pVenda: integer);
+
+procedure ImportarComanda(pVenda: Integer);
 var
   vSeq: Integer;
-  Query, QueryNova: TFDQuery;
-  SqlPadrao: String;
+  Query, QueryUpdate: TFDQuery;
+  SqlPadrao: string;
 begin
-  //Pego a Sql para filtrar
-  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM, True);
+  // SQL base (somente leitura)
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(
+    DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM, True
+  );
+
+  Query := TFDQuery.Create(nil);
+  QueryUpdate := TFDQuery.Create(nil);
   try
-    Query := TFDQuery.Create(nil);
-    QueryNova := TFDQuery.Create(nil);
-    try
-      Query.Connection := DMBase.fdconBase;
-      Query.Transaction := DMOrcamento.fdtrnsOrcamento;
+    // üîπ QUERY DE LEITURA (SEM TRANSA√á√ÉO)
+    Query.Connection := DMBase.fdconBase;
+    Query.SQL.Text := SqlPadrao;
+    Query.ParamByName('orci_empresa').AsInteger   := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('orci_orcamento').AsInteger := pVenda;
+    Query.Open;
 
-      QueryNova.Connection := DMBase.fdconBase;
-      QueryNova.Transaction := DMOrcamento.fdtrnsOrcamento;
-
-      Query.Close;
-      Query.SQL.Clear;
-      Query.SQL.Add(SqlPadrao);
-      Query.ParamByName('orci_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-      Query.ParamByName('orci_orcamento').AsInteger := pVenda;
-//      Query.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sqlcomanda.txt');
-      Query.Open;
-      if (Query.RecordCount > 0) then
-      begin
-        Query.First;
-        while not(Query.Eof) do
-        begin
-          vSeq := UClassOrcamento.SequencialOrcamentoItem(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger);
-
-          QueryNova.Close;
-          QueryNova.SQL.Clear;
-          QueryNova.SQL.Add(' update TB_ORCAMENTO_ITEM                          ');
-          QueryNova.SQL.Add(' set   ORCI_ORCAMENTO = :ORCI_ORCAMENTO_NOVO,      ');
-          QueryNova.SQL.Add('       ORCI_SEQUENCIAL = :ORCI_SEQUENCIAL_NOVO     ');
-          QueryNova.SQL.Add(' where (ORCI_EMPRESA = :ORCI_EMPRESA) and          ');
-          QueryNova.SQL.Add('       (ORCI_ORCAMENTO = :ORCI_ORCAMENTO) and      ');
-          QueryNova.SQL.Add('       (ORCI_SEQUENCIAL = :ORCI_SEQUENCIAL)        ');
-
-          QueryNova.ParamByName('ORCI_EMPRESA').AsInteger   := TGlobal.GetInstance.EmpId;
-          QueryNova.ParamByName('ORCI_ORCAMENTO').AsInteger := Query.FieldByName('orci_orcamento').AsInteger;
-          QueryNova.ParamByName('ORCI_SEQUENCIAL').AsInteger := Query.FieldByName('orci_sequencial').AsInteger;
-          QueryNova.ParamByName('ORCI_ORCAMENTO_NOVO').AsInteger := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
-          QueryNova.ParamByName('ORCI_SEQUENCIAL_NOVO').AsInteger := vSeq;
-          QueryNova.ExecSQL;
-
-          Query.Next;
-        end;
-
-        QueryNova.Close;
-        QueryNova.SQL.Clear;
-        QueryNova.SQL.Add(' update TB_ORCAMENTO                             ');
-        QueryNova.SQL.Add(' set   ORC_STATUS = ''C''                        ');
-        QueryNova.SQL.Add(' where (ORC_EMPRESA = :ORC_EMPRESA) and          ');
-        QueryNova.SQL.Add('       (ORC_ID = :ORC_ID)                 ');
-
-        QueryNova.ParamByName('ORC_EMPRESA').AsInteger   := TGlobal.GetInstance.EmpId;
-        QueryNova.ParamByName('ORC_ID').AsInteger := pVenda;
-        QueryNova.ExecSQL;
-
-      end;
-    finally
-      FreeAndNil(Query);
-    end;
-
-  except
-    on E: Exception do
+    while not Query.Eof do
     begin
-      raise Exception.Create(E.Message);
+      // Sequencial calculado fora de transa√ß√£o longa
+      vSeq := UClassOrcamento.SequencialOrcamentoItem(
+        DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger
+      );
+
+      // üîí UPDATE COM TRANSA√á√ÉO CURTA
+      QueryUpdate.Connection := DMBase.fdconBase;
+      QueryUpdate.Close;
+      QueryUpdate.SQL.Clear;
+      QueryUpdate.SQL.Add(
+        'update TB_ORCAMENTO_ITEM ' +
+        'set ORCI_ORCAMENTO = :ORC_NOVO, ' +
+        '    ORCI_SEQUENCIAL = :SEQ_NOVO ' +
+        'where ORCI_EMPRESA = :EMP ' +
+        '  and ORCI_ORCAMENTO = :ORC_OLD ' +
+        '  and ORCI_SEQUENCIAL = :SEQ_OLD'
+      );
+
+      QueryUpdate.ParamByName('EMP').AsInteger      := TGlobal.GetInstance.EmpId;
+      QueryUpdate.ParamByName('ORC_OLD').AsInteger  := Query.FieldByName('orci_orcamento').AsInteger;
+      QueryUpdate.ParamByName('SEQ_OLD').AsInteger  := Query.FieldByName('orci_sequencial').AsInteger;
+      QueryUpdate.ParamByName('ORC_NOVO').AsInteger := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
+      QueryUpdate.ParamByName('SEQ_NOVO').AsInteger := vSeq;
+
+      DMBase.fdconBase.StartTransaction;
+      try
+        QueryUpdate.ExecSQL;
+        DMBase.fdconBase.Commit;
+      except
+        DMBase.fdconBase.Rollback;
+        raise;
+      end;
+
+      Query.Next;
     end;
+
+    // üîí Atualiza status da comanda original (TRANSA√á√ÉO CURTA)
+    QueryUpdate.Close;
+    QueryUpdate.SQL.Clear;
+    QueryUpdate.SQL.Add(
+      'update TB_ORCAMENTO ' +
+      'set ORC_STATUS = ''C'' ' +
+      'where ORC_EMPRESA = :EMP ' +
+      '  and ORC_ID = :ID'
+    );
+
+    QueryUpdate.ParamByName('EMP').AsInteger := TGlobal.GetInstance.EmpId;
+    QueryUpdate.ParamByName('ID').AsInteger  := pVenda;
+
+    DMBase.fdconBase.StartTransaction;
+    try
+      QueryUpdate.ExecSQL;
+      DMBase.fdconBase.Commit;
+    except
+      DMBase.fdconBase.Rollback;
+      raise;
+    end;
+
+  finally
+    Query.Free;
+    QueryUpdate.Free;
   end;
 end;
+
+
 
 function RetornarValorTecladoTouch(pCaption: string; pMostrarVirgula: Boolean = False): String;
 var

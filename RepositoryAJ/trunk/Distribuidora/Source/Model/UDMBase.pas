@@ -3,20 +3,29 @@ unit UDMBase;
 interface
 
 uses
-  System.SysUtils, System.Classes,
+  System.SysUtils, System.Classes, System.IniFiles,
+  Vcl.Forms, Vcl.Dialogs, Data.DB,
 
+  FireDAC.Comp.Client,
+  FireDAC.Comp.UI,
   FireDAC.Phys,
-  FireDAC.Comp.UI, FireDAC.Phys.FB, FireDAC.Comp.Client,
-  IniFiles, Forms, Dialogs, ACBrValidador, FireDAC.Stan.Intf,
-  FireDAC.Stan.Option, FireDAC.Stan.Error, FireDAC.UI.Intf,
-  FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.VCLUI.Wait,
-  ACBrBase, FireDAC.Phys.IBBase, Data.DB, Vcl.ImgList, Vcl.Controls, System.UITypes,
-  IdBaseComponent, IdComponent, IdTCPConnection, IdTCPClient,
-  IdExplicitTLSClientServerBase, IdFTP, System.ImageList, FireDAC.Stan.Param, FireDAC.DatS,
-  FireDAC.DApt, FireDAC.Phys.Intf, FireDAC.Phys.FBDef, ACBrDFe, ACBrNFe,
-  cxGraphics, ACBrMail, frxClass, frxExportPDF, ACBrSocket, ACBrCEP, cxImageList,
-  DTImendes, Datasnap.DSClientRest, IdHTTP, IdIOHandler, IdIOHandlerSocket,
-  IdIOHandlerStack, IdSSL, IdSSLOpenSSL, frxExportMail, dxSkinsCore,
+  FireDAC.Phys.FB,
+  FireDAC.Phys.FBDef,
+  FireDAC.Phys.IBBase,
+  FireDAC.Stan.Intf,
+  FireDAC.Stan.Option,
+  FireDAC.Stan.Def,
+  FireDAC.Stan.Error,
+  FireDAC.Stan.Pool,
+  FireDAC.Stan.Async,
+  FireDAC.UI.Intf,
+  FireDAC.VCLUI.Wait,
+
+  ACBrBase, ACBrValidador, ACBrMail, ACBrCEP,
+  IdFTP, IdHTTP, IdSSL, IdSSLOpenSSL,
+  Datasnap.DSClientRest,
+
+  cxGraphics, cxImageList, dxSkinsCore, dxSkinsForm, dxCore, FireDAC.Phys.Intf,
   dxSkinBasic, dxSkinBlack, dxSkinBlue, dxSkinBlueprint, dxSkinCaramel,
   dxSkinCoffee, dxSkinDarkroom, dxSkinDarkSide, dxSkinDevExpressDarkStyle,
   dxSkinDevExpressStyle, dxSkinFoggy, dxSkinGlassOceans, dxSkinHighContrast,
@@ -33,49 +42,49 @@ uses
   dxSkinTheBezier, dxSkinsDefaultPainters, dxSkinValentine,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, dxCore, cxClasses, cxLookAndFeels, dxSkinsForm ;
+  dxSkinXmas2008Blue, cxClasses, cxLookAndFeels, IdIOHandler, IdIOHandlerSocket,
+  IdIOHandlerStack, frxClass, frxExportMail, DTImendes, System.ImageList,
+  Vcl.ImgList, Vcl.Controls, ACBrSocket, IdBaseComponent, IdComponent,
+  IdTCPConnection, IdTCPClient, IdExplicitTLSClientServerBase;
 
 type
   TDMBase = class(TDataModule)
+    fdconBase: TFDConnection;
+    fdtrnsBase: TFDTransaction;
+    fdlnkBase: TFDPhysFBDriverLink;
     fdwcrsrBase: TFDGUIxWaitCursor;
+
     acbrvldrValidar: TACBrValidador;
-    FTPUpdate: TIdFTP;
     ACBrMail: TACBrMail;
     ACBrCEP: TACBrCEP;
+    FTPUpdate: TIdFTP;
+    IdHTTP1: TIdHTTP;
+    IdSSLIOHandlerSocketOpenSSL1: TIdSSLIOHandlerSocketOpenSSL;
+    conWhatsUp: TDSRestConnection;
+    DTImendesApi: TDTImendes;
+    dxskncntrlr1: TdxSkinController;
     dlgPntEscolher: TPrintDialog;
-    fdlnkBase: TFDPhysFBDriverLink;
-    cxmglstBancos: TcxImageList;
     cxmglstBancos24: TcxImageList;
     ilControles32: TcxImageList;
     ilControle48: TcxImageList;
     ilImagens: TcxImageList;
     ilControles: TcxImageList;
-    fdtrnsBase: TFDTransaction;
-    fdconBase: TFDConnection;
-    DTImendesApi: TDTImendes;
-    conWhatsUp: TDSRestConnection;
     frxMailExport: TfrxMailExport;
-    IdSSLIOHandlerSocketOpenSSL1: TIdSSLIOHandlerSocketOpenSSL;
-    IdHTTP1: TIdHTTP;
-    dxskncntrlr1: TdxSkinController;
     ilCirculosStatus: TcxImageList;
     ilOpcoes: TcxImageList;
     ilBotoesFlat: TcxImageList;
     ilImagensGrandesPrincipal: TcxImageList;
     ilImagensPrincipal: TcxImageList;
+
     procedure DataModuleCreate(Sender: TObject);
-    procedure fdconBaseError(ASender: TObject; const AInitiator: IFDStanObject;
-      var AException: Exception);
+    procedure fdconBaseError(ASender: TObject;
+      const AInitiator: IFDStanObject; var AException: Exception);
   private
-    { Private declarations }
-    procedure ConectarBancoDados();
-    procedure AbrirConfEstacao();
-    function ByteArquivo(Arquivo: string): Integer;
+    procedure AbrirConfEstacao;
+    procedure ConectarBancoDados;
   public
-    { Public declarations }
-    var
-      caminhoINI: string;
-      WhatsUpIp, WhatsUpPorta, WhatsUpPasta, WhatsUPTipo, LinkNews: String;
+    caminhoINI: string;
+    WhatsUpIp, WhatsUpPorta, WhatsUpPasta, WhatsUPTipo, LinkNews: string;
   end;
 
 var
@@ -83,19 +92,25 @@ var
 
 implementation
 
-{%CLASSGROUP 'Vcl.Controls.TControl'}
+{$R *.dfm}
 
 uses UConfEstacao;
 
-{$R *.dfm}
+procedure TDMBase.DataModuleCreate(Sender: TObject);
+begin
+  caminhoINI := ExtractFilePath(Application.ExeName) + 'Conf.ini';
 
-{ TDtmBase }
+  if not FileExists(caminhoINI) then
+    AbrirConfEstacao
+  else
+    ConectarBancoDados;
+end;
 
 procedure TDMBase.AbrirConfEstacao;
 begin
   Application.CreateForm(TFrmConfEstacao, FrmConfEstacao);
   try
-    if (FrmConfEstacao.ShowModal = mrCancel) then
+    if FrmConfEstacao.ShowModal <> mrOk then
       Application.Terminate
     else
       ConectarBancoDados;
@@ -104,101 +119,71 @@ begin
   end;
 end;
 
-function TDMBase.ByteArquivo(Arquivo: string): Integer;
-var
-  f: file of Byte;
-  T: Longint;
-begin
-  AssignFile(f, Arquivo);
-  Reset(f);
-  try
-    t := FileSize(f);
-    Result := t;
-  finally
-    CloseFile(f);
-  end;
-end;
-
 procedure TDMBase.ConectarBancoDados;
 var
-  ArquivoINI: TIniFile;
-  servidor, banco, vendorLib, CharSet, vPorta: String;
+  Ini: TIniFile;
+  Servidor, Banco, VendorLib, Porta: string;
 begin
-  with fdconBase.FormatOptions do
-  begin
-    OwnMapRules := True;
-    DefaultParamDataType := ftVariant;
+  if fdconBase.Connected then
+    fdconBase.Connected := False;
 
-    MapRules.Clear;
-    with MapRules.Add do
-    begin
-      SourceDataType := dtInt64;
-      TargetDataType := dtInt32;
-    end;
-
-    with MapRules.Add do
-    begin
-      SourceDataType := dtFmtBCD;
-      TargetDataType := dtBCD;
-    end;
-
-    if CharSet <> 'WIN1252' then
-    with MapRules.Add do
-    begin
-      SourceDataType := dtWideString;
-      TargetDataType := dtAnsiString;
-    end;
-
-  end;
-
-  if (fdconBase.Connected = true) then
-  begin
-    MessageDlg('Conexão com o banco de dados está ativa.  Verifique!!!', mtError, [mbOK], 0);
-    Application.Terminate;
-  end;
-
-  caminhoINI  := ExtractFilePath(Application.ExeName) + 'Conf.INI';
-  ArquivoINI := TIniFile.Create(caminhoINI);
+  Ini := TIniFile.Create(caminhoINI);
   try
-    servidor := ArquivoINI.ReadString('BASE', 'SRV', servidor);
-    banco := ArquivoINI.ReadString('BASE', 'BNC', banco);
-    vendorLib := ArquivoINI.ReadString('BASE', 'LIB', vendorLib);
-    vPorta := ArquivoINI.ReadString('BASE', 'PORTA', vPorta);
+    Servidor  := Ini.ReadString('BASE', 'SRV', '');
+    Banco     := Ini.ReadString('BASE', 'BNC', '');
+    VendorLib := Ini.ReadString('BASE', 'LIB', '');
+    Porta     := Ini.ReadString('BASE', 'PORTA', '');
 
-    WhatsUpIp    := ArquivoINI.ReadString('WHATSAPP', 'IP', '');
-    WhatsUpPorta := ArquivoINI.ReadString('WHATSAPP', 'PORTA', '');
-    WhatsUpPasta := ArquivoINI.ReadString('WHATSAPP', 'PASTA', '');
-    WhatsUPTipo  := ArquivoINI.ReadString('WHATSAPP', 'TIPO', '');
+    WhatsUpIp    := Ini.ReadString('WHATSAPP', 'IP', '');
+    WhatsUpPorta := Ini.ReadString('WHATSAPP', 'PORTA', '');
+    WhatsUpPasta := Ini.ReadString('WHATSAPP', 'PASTA', '');
+    WhatsUPTipo  := Ini.ReadString('WHATSAPP', 'TIPO', '');
   finally
-    ArquivoINI.Free;
+    Ini.Free;
   end;
-  fdconBase.Params.Values['Database'] := Trim(banco);//Trim(banco);
-  //fdconBase.Params.Values['Server'] := Trim(servidor);
-  fdconBase.Params.Values['Server'] := Trim(servidor) + '/' + Trim(vPorta);
-  fdlnkBase.VendorLib := Trim(vendorLib);
-  try
-    fdconBase.Connected := false;
-    fdconBase.Connected := true;
-  except
-    on E:Exception do
-    begin
-      raise Exception.Create('Erro ao conectar no Servidor.' + e.message);
-    end;
-  end;
-end;
 
-procedure TDMBase.DataModuleCreate(Sender: TObject);
-begin
+  fdlnkBase.VendorLib := VendorLib;
+
+  fdconBase.Params.Clear;
+  fdconBase.Params.DriverID := 'FB';
+  fdconBase.Params.Database := Banco;
+  fdconBase.Params.UserName := 'SYSDBA';
+  fdconBase.Params.Password := 'masterkey';
+  fdconBase.Params.Add('Server=' + Servidor + '/' + Porta);
+  fdconBase.Params.Add('CharacterSet=WIN1252');
+  fdconBase.Params.Add('LockTimeout=3000'); // CONTROLE DE LOCK
+  fdconBase.Params.Add('PageSize=16384');
+
+  fdconBase.FormatOptions.OwnMapRules := True;
+  fdconBase.FormatOptions.MapRules.Clear;
+
+  with fdconBase.FormatOptions.MapRules.Add do
+  begin
+    SourceDataType := dtInt64;
+    TargetDataType := dtInt32;
+  end;
+
+  with fdconBase.FormatOptions.MapRules.Add do
+  begin
+    SourceDataType := dtFmtBCD;
+    TargetDataType := dtBCD;
+  end;
+
+  fdtrnsBase.Options.Isolation := xiReadCommitted;
+  fdtrnsBase.Options.ReadOnly := False;
+  fdtrnsBase.Options.AutoStop := False;
+
+  fdconBase.Transaction := fdtrnsBase;
+
   try
-    caminhoINI  := ExtractFilePath(Application.ExeName) + 'Conf.INI';
-    if not(FileExists(caminhoINI)) then
-      AbrirConfEstacao
-    else
-      ConectarBancoDados();
+    fdconBase.Connected := True;
   except
-    on E:Exception do
+    on E: Exception do
     begin
-      MessageDlg('Erro ao conectar no Servidor.' + e.message, mtError, [mbOK], 0);
+      MessageDlg(
+        'Erro ao conectar ao banco de dados.' + sLineBreak + E.Message,
+        mtError, [mbOK], 0
+      );
       AbrirConfEstacao;
     end;
   end;
@@ -207,22 +192,25 @@ end;
 procedure TDMBase.fdconBaseError(ASender: TObject;
   const AInitiator: IFDStanObject; var AException: Exception);
 begin
-  if not(fdconBase.Connected) then
+  // Tratamento genérico e COMPATÍVEL com qualquer FireDAC
+  if AException is EFDDBEngineException then
   begin
-    MessageDlg('NÃO FOI POSSÍVEL ESTABELECER UMA CONEXÃO COM O BANCO DE DADOS.'
-      + #13#10#13#10 + 'POR FAVOR, VERIFIQUE: ' + #13#10#13#10 +
-      '     - CONEXÕES DE REDE: CABOS NÃO CONECTADOS, ROTEADORES DESLIGADOS, PLACAS DE REDE, SINAL WI-FI.'
-      + #13#13#10 + '     - SERVIDOR: VERIFIQUE SE O MESMO ENCONTRA-SE CONECTADO E OPERANTE.'
-      + #13#13#10 +
-      '     - FIREWALL: CERTIFIQUE-SE DE QUE O FIREWALL ESTEJA CONFIGURADO CORRETAMENTE.'
-      + #13#13#10 +
-      '     - ANTI-VIRUS: CERTIFIQUE-SE QUE SEU ANTI-VIRUS NÃO ESTEJA BARRANDO CONEXÕES EXTERNAS.'
-      + #13#13#10 +
-      '     - SOFTWARES DE TERCEIROS: CERTIFIQUE-SE DE QUE NÃO HÁ NENHUM SOFTWARE DE TERCEIROS INTERFERINDO NAS CONEXÕES DE REDE.'
-      + #13#10#13#10 +
-      'CASO APÓS A VERIFICAÇÃO DOS REFERIDOS ITENS O PROBLEMA PERSISTA, ENTRE EM CONTATO COM O SUPORTE TÉCNICO.',
-       mtError, [mbOK], 0);
+    AException := Exception.Create(
+      'O registro está sendo utilizado por outro usuário.' + sLineBreak +
+      'Tente novamente em instantes.'
+    );
+    Exit;
+  end;
+
+  if not fdconBase.Connected then
+  begin
+    MessageDlg(
+      'Não foi possível conectar ao banco de dados.' + sLineBreak +
+      'Verifique rede, servidor, firewall ou antivírus.',
+      mtError, [mbOK], 0
+    );
   end;
 end;
 
 end.
+

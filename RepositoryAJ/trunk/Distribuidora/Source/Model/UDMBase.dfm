@@ -13661,7 +13661,8 @@ object DMBase: TDMBase
       'IBAdvanced=lock_timeout=10'
       'Server=localhost'
       'Protocol=TCPIP'
-      'DriverID=FB')
+      'DriverID=FB'
+      'PageSize=16384')
     FormatOptions.AssignedValues = [fvMapRules, fvMaxBcdPrecision]
     FormatOptions.OwnMapRules = True
     FormatOptions.MapRules = <
@@ -13680,14 +13681,6 @@ object DMBase: TDMBase
     Transaction = fdtrnsBase
     Left = 80
     Top = 32
-  end
-  object DTImendesApi: TDTImendes
-    Ambiente = Homologacao
-    RegimeTributario = SimplesNacional
-    GravaLog = True
-    CaminhoLog = 'C:\UpRepository\CodigoUp\UpDistribuidora\Bin\Log_iMendes\'
-    Left = 596
-    Top = 274
   end
   object conWhatsUp: TDSRestConnection
     Port = 0
@@ -45269,5 +45262,12 @@ object DMBase: TDMBase
           2A4E9ECB5EF8DBCE7F33F95F4CA1C11448533E6C4A3065984A6C72377F30E43F
           F885AD1AFC146000AD5CE0D27473EAEE0000000049454E44AE426082}
       end>
+  end
+  object DTImendesApi: TDTImendes
+    Ambiente = Homologacao
+    RegimeTributario = SimplesNacional
+    GravaLog = False
+    Left = 96
+    Top = 248
   end
 end

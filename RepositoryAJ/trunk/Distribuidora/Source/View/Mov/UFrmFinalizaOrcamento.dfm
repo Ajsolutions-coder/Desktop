@@ -117,6 +117,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
           object cxgrdblytvwFormasPgto: TcxGridDBLayoutView
             OnKeyDown = cxgrdblytvwFormasPgtoKeyDown
             Navigator.Buttons.CustomButtons = <>
+            ScrollbarAnnotations.Active = True
             ScrollbarAnnotations.CustomAnnotations = <>
             OnCellDblClick = cxgrdblytvwFormasPgtoCellDblClick
             OnEditKeyDown = cxgrdblytvwFormasPgtoEditKeyDown
@@ -138,7 +139,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             OptionsSelection.InvertSelect = False
             OptionsSelection.UnselectFocusedRecordOnExit = False
             OptionsView.NavigatorOffset = 10
-            OptionsView.ScrollBars = ssHorizontal
+            OptionsView.ScrollBars = ssVertical
             OptionsView.CenterRecords = False
             OptionsView.ItemPadding.AssignedValues = [lpavBottom, lpavLeft, lpavRight, lpavTop]
             OptionsView.ItemPadding.Bottom = 1
@@ -151,7 +152,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             OptionsView.RecordCaption.Visible = False
             OptionsView.RecordIndent = 0
             OptionsView.SeparatorWidth = 1
-            OptionsView.SingleRecordStretch = srsHorizontal
+            OptionsView.SingleRecordStretch = srsVertical
             OptionsView.ViewMode = lvvmMultiColumn
             object cxgrdblytvwtmGrupoFPG_IMAGEM: TcxGridDBLayoutViewItem
               DataBinding.FieldName = 'FPG_IMAGEM'
@@ -728,7 +729,7 @@ object FrmFinalizarOrcamento: TFrmFinalizarOrcamento
             AsyncDrawing = True
             Animate = True
             Center = True
-            FrameIndex = 11
+            FrameIndex = 39
             Image.Data = {
               99BB1400474946383961C001C001F71F000000002400004800006C0000900000
               B40000D80000FC00000024002424004824006C2400902400B42400D82400FC24

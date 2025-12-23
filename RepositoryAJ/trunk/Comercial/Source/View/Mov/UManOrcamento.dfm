@@ -954,7 +954,6 @@ inherited FrmManOrcamento: TFrmManOrcamento
     inherited pgcManutencao: TPageControl
       Width = 1656
       Height = 798
-      ActivePage = nil
       ParentFont = False
       ExplicitWidth = 1652
       ExplicitHeight = 797

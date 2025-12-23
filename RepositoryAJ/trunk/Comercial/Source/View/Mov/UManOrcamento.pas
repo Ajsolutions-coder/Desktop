@@ -1,4 +1,4 @@
-unit UManOrcamento;
+Ôªøunit UManOrcamento;
 
 interface
 
@@ -305,19 +305,19 @@ uses UDMOrcamento, UClassOrcamento, UClassGlobal, UFrmOrcamentoPesquisaProduto,
 procedure TFrmManOrcamento.AbrirTelaAcrescimoDesconto(pAcao: string);
 begin
   try
-    lblMensagem.Caption := ifthen(pAcao = 'D', 'Aplicando Desconto no Item', 'Aplicando AcrÈscimo no Item');
+    lblMensagem.Caption := ifthen(pAcao = 'D', 'Aplicando Desconto no Item', 'Aplicando Acr√©scimo no Item');
     Application.CreateForm(TFrmManOrcamentoDescontoAcrescimo, FrmManOrcamentoDescontoAcrescimo);
     try
-      FrmManOrcamentoDescontoAcrescimo.lblDescricao.Caption := ifthen(pAcao = 'D', 'Desconto no Item', 'AcrÈscimo no Item');
+      FrmManOrcamentoDescontoAcrescimo.lblDescricao.Caption := ifthen(pAcao = 'D', 'Desconto no Item', 'Acr√©scimo no Item');
       if (FrmManOrcamentoDescontoAcrescimo.ShowModal = mrOk) then
       begin
         if (pAcao = 'D') then
         begin
           if (FrmManOrcamentoDescontoAcrescimo.vIndicador = '%') and (FrmManOrcamentoDescontoAcrescimo.vValor >= 100) then
-            raise Exception.Create('N„o È possÌvel aplicar 100% de desconto.')
+            raise Exception.Create('N√£o √© poss√≠vel aplicar 100% de desconto.')
           else
           if (FrmManOrcamentoDescontoAcrescimo.vIndicador = '$') and (FrmManOrcamentoDescontoAcrescimo.vValor >= DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SUB_TOTAL.AsCurrency) then
-            raise Exception.Create('N„o È possÌvel aplicar desconto maior Valor Total.')
+            raise Exception.Create('N√£o √© poss√≠vel aplicar desconto maior Valor Total.')
         end;
 
         // Aplicar Desconto
@@ -407,7 +407,7 @@ begin
       UClassOrcamento.FecharQueryPesquisaProduto;
       DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Text := vSqlPadraoPesquisa;
       FreeAndNil(FrmOrcamentoPesquisaProduto);
-      // ForÁar atualizar itens e recalcular orÁamento independente do que aconteceu
+      // For√ßar atualizar itens e recalcular or√ßamento independente do que aconteceu
       UClassOrcamento.AbrirQueryListaItem(ParametroAbertura);
       // Calcular Total
       UClassOrcamento.CalcularOrcamento;
@@ -473,7 +473,7 @@ end;
 procedure TFrmManOrcamento.AcrescimoItem(pValorItem: Currency);
 begin
   try
-    ParametroAbertura.pString01 := 'AcrÈscimo no Item';
+    ParametroAbertura.pString01 := 'Acr√©scimo no Item';
     ParametroAbertura.pString02 := FormatCurr('###0.00', pValorItem);
     ParametroAbertura.pString03 := 'Item';
     frmManOrcamentoDescontoAcrescimo := TfrmManOrcamentoDescontoAcrescimo.Create(Self, '', ParametroAbertura);
@@ -695,7 +695,7 @@ begin
     btnLimparFiltro.Visible := True;
     btnLimparFiltro.BringToFront;
     btnExcluirItemSel.BringToFront;
-    lblMensagem.Caption := 'Filtro aplicado! Tecle F5 para retornar ‡ venda!';
+    lblMensagem.Caption := 'Filtro aplicado! Tecle F5 para retornar √† venda!';
     btnExcluiCodBarras.Enabled := False;
     btnConfirmar.Enabled := False;
     btnFechar.Enabled := False;
@@ -735,9 +735,9 @@ begin
     else
     begin
       if (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Filtered = True) then
-        lblMensagem.Caption := 'AcrÈscimo Aplicado com sucesso! Filtro aplicado!'
+        lblMensagem.Caption := 'Acr√©scimo Aplicado com sucesso! Filtro aplicado!'
       else
-        lblMensagem.Caption := 'AcrÈscimo Aplicado com sucesso! Aguardando itens!';
+        lblMensagem.Caption := 'Acr√©scimo Aplicado com sucesso! Aguardando itens!';
     end;
     if (pnlDadosProduto.Visible) and (edtProdutoID.Enabled) then
       edtProdutoID.SetFocus;
@@ -773,7 +773,7 @@ end;
 procedure TFrmManOrcamento.btnConfirmarClick(Sender: TObject);
 begin
   inherited;
-  // Tecla F12 - se for venda continua n„o faz nada
+  // Tecla F12 - se for venda continua n√£o faz nada
 //  if (DMOrcamento.fdqryTB_ECFECF_ORCAMENTO_VENDA_CONTINUA.AsString = 'C') then
 //  begin
 //    UClassOrcamento.FinalizarCadastro('CON', Acao);
@@ -831,9 +831,9 @@ begin
   inherited;
   vDevolvendo := True;
   lblProduto.Font.Color := clRed;
-  lblProduto.Caption := 'DevoluÁ„o! Aguardando itens ...';
+  lblProduto.Caption := 'Devolu√ß√£o! Aguardando itens ...';
   edtProdutoID.SetFocus;
-  //Passo para devolulÁ„o
+  //Passo para devolul√ß√£o
   DMOrcamento.fdqryTB_ORCAMENTOORC_TIPO_VENDA.AsString := 'R';
 end;
 
@@ -858,7 +858,7 @@ begin
         else
         begin
           vCancelando := True;
-          MessageDlg('Existe mais de um item para este cÛdigo.' + #13#10 + #13#10 + 'Selecione qual deseja cancelar!',  mtInformation, [mbOK], 0);
+          MessageDlg('Existe mais de um item para este c√≥digo.' + #13#10 + #13#10 + 'Selecione qual deseja cancelar!',  mtInformation, [mbOK], 0);
           AjustarControlesTela('FILTRA ITEM');
         end;
       end
@@ -980,7 +980,7 @@ begin
   pDescProduto := EmptyStr;
 
   try
-    // Procurando produto balanÁa
+    // Procurando produto balan√ßa
     if (Length(Trim(edtProdutoID.Text)) >= 13) and (Copy(Trim(edtProdutoID.Text), 01, 01) = DMOrcamento.fdqryTB_ECFECF_BAL_CODIGO.AsString) then
     begin
       Self.VenderProduto('ID', Trim(edtProdutoID.Text), False);
@@ -1003,7 +1003,7 @@ begin
     if (vProVenda.PrdID > 0) then
         Self.VenderProduto('ID', IntToStr(vProVenda.PrdID), False)
     else
-    if TGlobal.GetInstance.StringTemLetras(Trim(edtProdutoID.Text)) then // Procurando produto pela descriÁ„o
+    if TGlobal.GetInstance.StringTemLetras(Trim(edtProdutoID.Text)) then // Procurando produto pela descri√ß√£o
       AbrirTelaPesquisaProduto(Trim(edtProdutoID.Text))
     else
     begin
@@ -1023,9 +1023,9 @@ begin
                         sLineBreak +
                         pDescProduto +
                         sLineBreak +
-                        ' n„o est· cadastrado!')
+                        ' n√£o est√° cadastrado!')
       else
-        MostrarMensagem('Produto n„o cadastrado!');
+        MostrarMensagem('Produto n√£o cadastrado!');
 
       Exit;
     end;
@@ -1056,13 +1056,13 @@ begin
     if (vCliente.CliId = 0) then
     begin
       DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.Clear;
-      raise Exception.Create('Cliente informado n„o Existe');
+      raise Exception.Create('Cliente informado n√£o Existe');
     end;
 
     if (vCliente.CliStatus = 'I') then
     begin
       DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.Clear;
-      raise Exception.Create('Cliente INATIVO n„o pode ser informado no Recebimento.');
+      raise Exception.Create('Cliente INATIVO n√£o pode ser informado no Recebimento.');
     end;
 
     if (DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE_AVULSO.AsString = 'S') then
@@ -1101,13 +1101,13 @@ end;
 
 procedure TFrmManOrcamento.CarregarDadosTabelaPreco;
 begin
-  // Carrego os dados da Tabela de PreÁo
+  // Carrego os dados da Tabela de Pre√ßo
   if (DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO.AsInteger > 0) then
   begin
     try
       vTabelaPreco := UClassTabelaPreco.RetornaDadosTabelaPreco(DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO.AsInteger);
 //      lblTabelaPreco.Visible := True;
-//      lblTabelaPreco.Caption := 'Usando a Tabela de PreÁo: ' + vTabelaPreco.TbpDescricao;
+//      lblTabelaPreco.Caption := 'Usando a Tabela de Pre√ßo: ' + vTabelaPreco.TbpDescricao;
       vDescontoExcedente := vTabelaPreco.TbpExcedente;
 
       if ((Acao = 'A') or (Acao = 'I')) then
@@ -1235,7 +1235,7 @@ begin
       if (StrToCurr(edtQtd.Text) > 0) and (edtProdutoID.Text <> EmptyStr) then
       begin
         try
-//          UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 2); //0 - CONT…M NA PALAVRA //1 - COME«A NA PALAVRA //2 - PESQUISA S” NUMERO
+//          UClassOrcamento.PesquisarProduto(Trim(edtProdutoID.Text), 2); //0 - CONT√âM NA PALAVRA //1 - COME√áA NA PALAVRA //2 - PESQUISA S√ì NUMERO
 //
 //          if (DMOrcamento.fdqryPESQUISA_PRODUTO.RecordCount > 1) then
 //          begin
@@ -1312,7 +1312,7 @@ begin
       If not(DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.RecordCount > 0) then
         AbrirVendaComCliente
       else
-        MostrarMensagem('Venda em andamento. ImpossÌvel informar o cliente!');
+        MostrarMensagem('Venda em andamento. Imposs√≠vel informar o cliente!');
     end
     else
       AbrirVendaComCliente;
@@ -1368,7 +1368,7 @@ end;
 
 procedure TFrmManOrcamento.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
 begin
-  // Tecla F12 - se for venda continua n„o faz nada
+  // Tecla F12 - se for venda continua n√£o faz nada
   if (Key = VK_F12) and (DMOrcamento.fdqryTB_ECFECF_ORCAMENTO_VENDA_CONTINUA.AsString = 'C') then
     exit;
 
@@ -1397,14 +1397,14 @@ begin
     begin
       if (vDescontoExcedente > 0) then
       begin
-        MessageDlg('PrÈ-Venda possui Tabela de preÁo que n„o permite desconto.', mtInformation, [mbOk], 0);
+        MessageDlg('Pr√©-Venda possui Tabela de pre√ßo que n√£o permite desconto.', mtInformation, [mbOk], 0);
         Exit;
       end
     end;
 
     if (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_DESCONTO_RATEADO.AsCurrency > 0) then
     begin
-      MessageDlg('PrÈ-Venda possui desconto final.', mtInformation, [mbOk], 0);
+      MessageDlg('Pr√©-Venda possui desconto final.', mtInformation, [mbOk], 0);
       Exit;
     end;
 
@@ -1415,7 +1415,7 @@ begin
           (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_STATUS.AsString = 'Q'))
       then
       begin
-        MessageDlg('N„o È possÌvel aplicar desconto nesse Produto.', mtInformation, [mbOk], 0);
+        MessageDlg('N√£o √© poss√≠vel aplicar desconto nesse Produto.', mtInformation, [mbOk], 0);
         Exit;
       end;
 
@@ -1445,7 +1445,7 @@ begin
     end;
   end
   else
-  //Tecla F6 - Busca Peso BalanÁa
+  //Tecla F6 - Busca Peso Balan√ßa
   if (Key = VK_F6) and ((Acao = 'I') or (Acao = 'A')) then
   begin
     if (edtProdutoID.Enabled) then
@@ -1553,7 +1553,7 @@ begin
       ImprimirSuprimentoSangria('R');
   end
   else
-  //Tecla [CTRL+P] - AlteraÁ„o de PreÁo de Venda do Item.
+  //Tecla [CTRL+P] - Altera√ß√£o de Pre√ßo de Venda do Item.
   if ((Shift = [ssCtrl]) and (Key = Ord('P'))) and ((Acao = 'I') or (Acao = 'A')) then
   begin
     //if not(DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO.AsInteger > 0) then
@@ -1565,7 +1565,7 @@ begin
           Application.CreateForm(TFrmManOrcamentoAjustaPrecoVendaItem, FrmManOrcamentoAjustaPrecoVendaItem);
           if (FrmManOrcamentoAjustaPrecoVendaItem.ShowModal = mrOk) then
           begin
-            // Aplicar o novo preÁo de venda.
+            // Aplicar o novo pre√ßo de venda.
             UClassOrcamento.AlteraValorProdutoOrcamentoItem(FrmManOrcamentoAjustaPrecoVendaItem.vValor);
             // Atualizar
             DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Refresh;
@@ -1585,7 +1585,7 @@ begin
         Application.CreateForm(TFrmManOrcamentoAjustaPrecoVendaItem, FrmManOrcamentoAjustaPrecoVendaItem);
         if (FrmManOrcamentoAjustaPrecoVendaItem.ShowModal = mrOk) then
         begin
-          // Aplicar o novo preÁo de venda.
+          // Aplicar o novo pre√ßo de venda.
           UClassOrcamento.AlteraValorProdutoOrcamentoItem(FrmManOrcamentoAjustaPrecoVendaItem.vValor);
           // Atualizar
           DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Refresh;
@@ -1596,13 +1596,13 @@ begin
       end
       else
       begin
-        MessageDlg('OperaÁ„o inv·lida. Venda possui Tabela de preÁo.', mtInformation, [mbOk], 0);
+        MessageDlg('Opera√ß√£o inv√°lida. Venda possui Tabela de pre√ßo.', mtInformation, [mbOk], 0);
         Exit;
       end;
     end;
   end
   else
-  //Tecla [CTRL+T] - Tabela de preÁo
+  //Tecla [CTRL+T] - Tabela de pre√ßo
   if ((Shift = [ssCtrl]) and (Key = Ord('T'))) and ((Acao = 'I') or (Acao = 'A'))then
   begin
     if (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.RecordCount = 0) then
@@ -1610,7 +1610,7 @@ begin
       try
         FrmPesquisar := TFrmPesquisar.Create(Self, UClassTabelaPreco.RetornarQueryPesquisa, 890, 600);
         try
-          FrmPesquisar.Caption := FrmPesquisar.Caption + 'Tabela de PreÁo';
+          FrmPesquisar.Caption := FrmPesquisar.Caption + 'Tabela de Pre√ßo';
           if (FrmPesquisar.ShowModal = mrOk) then
           begin
             DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO.AsInteger := DMTabelaPreco.fdqryPESQUISA_TABELA_PRECOTBP_ID.AsInteger;
@@ -1631,7 +1631,7 @@ begin
     end
     else
     begin
-      MessageDlg('OrÁamento j· contÍm itens.', mtInformation, [mbOk], 0);
+      MessageDlg('Or√ßamento j√° cont√™m itens.', mtInformation, [mbOk], 0);
     end;
   end;
 end;
@@ -1661,7 +1661,7 @@ begin
       end
       else
       begin
-        MostrarMensagem('CÛdigo de Barras n„o encontrado!');
+        MostrarMensagem('C√≥digo de Barras n√£o encontrado!');
         Exit;
       end;
     finally
@@ -1681,7 +1681,7 @@ begin
     //Self.Width := 1030;
     Self.WindowState := wsMaximized;
 
-    // Carregar ConfiguraÁ„o do grid
+    // Carregar Configura√ß√£o do grid
     if FileExists(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini') then
       gridItensDBTableView1.RestoreFromIniFile(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini');
 
@@ -1851,10 +1851,10 @@ var
   cRetorno : String;
   Peso: Double;
 begin
-  //Se houver conex„o aberta, Fecha a conex„o
+  //Se houver conex√£o aberta, Fecha a conex√£o
   if DMOrcamento.ECFBuscaPeso.Ativo then
     DMOrcamento.ECFBuscaPeso.Desativar;
-  {Conecta com a balanÁa}
+  {Conecta com a balan√ßa}
   try
     Result := False;
     DMOrcamento.ECFBuscaPeso.Ativar;
@@ -1863,7 +1863,7 @@ begin
     cRetorno := FormatFloat('##0.000', Peso);
     vRetornoBal := Trunc(DMOrcamento.ECFBuscaPeso.UltimoPesoLido);
     case vRetornoBal of
-      -1 : lblMensagem.Caption := 'Peso Inst·vel! Tente Nova Leitura' ;
+      -1 : lblMensagem.Caption := 'Peso Inst√°vel! Tente Nova Leitura' ;
       -2 : lblMensagem.Caption := 'Peso Negativo!' ;
      -10 : lblMensagem.Caption := 'Sobrepeso!' ;
     end;
@@ -1881,7 +1881,7 @@ begin
   except
     on E : Exception do
     begin
-      MessageBox(Handle, PWideChar('Erro ao ler peso' + #13 + E.Message), 'AtenÁ„o', MB_ICONEXCLAMATION + MB_OK);
+      MessageBox(Handle, PWideChar('Erro ao ler peso' + #13 + E.Message), 'Aten√ß√£o', MB_ICONEXCLAMATION + MB_OK);
       Exit;
     end;
   end;
@@ -1889,122 +1889,122 @@ end;
 
 procedure TFrmManOrcamento.mntmAcrescimoItem1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F11; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F11; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmBuscarpesobalanca1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F6; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F6; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmDescontoItem1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F7; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F7; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmExcluirItem1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F10; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F10; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmExcluirporCodigo1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F3; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F3; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmFinalizar1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F10; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F10; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmGravar1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F12; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F12; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmIndentificarCliente1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F8; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F8; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmInformarCPF1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F9; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, [ssCtrl]); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F9; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, [ssCtrl]); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmPesquisarProduto1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := VK_F4; // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_F4; // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmSangria1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := Ord('R');  // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, [ssCtrl]); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := Ord('R');  // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, [ssCtrl]); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.mntmSuprimento1Click(Sender: TObject);
 var
-  KeyCode: Word; // <--- Declare uma vari·vel local
+  KeyCode: Word; // <--- Declare uma vari√°vel local
 begin
   inherited;
-  // Se o objetivo È apenas simular a tecla F3 no FormKeyDown:
-  KeyCode := Ord('S');  // <--- Atribua a constante ‡ vari·vel
-  FormKeyDown(Self, KeyCode, [ssCtrl]); // <--- Passe a vari·vel aqui
+  // Se o objetivo √© apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := Ord('S');  // <--- Atribua a constante √† vari√°vel
+  FormKeyDown(Self, KeyCode, [ssCtrl]); // <--- Passe a vari√°vel aqui
 end;
 
 procedure TFrmManOrcamento.MostrarDadosProduto(pObjProduto: Tproduto);
@@ -2012,7 +2012,7 @@ begin
   if (vDevolvendo = True) then
   begin
     lblProduto.Font.Color       := clRed;
-    lblProduto.Caption          := 'DEVOLU«√O DO PRODUTO: ' + sLineBreak + pObjProduto.PrdDescricao;
+    lblProduto.Caption          := 'DEVOLU√á√ÉO DO PRODUTO: ' + sLineBreak + pObjProduto.PrdDescricao;
     //lblDescricaoProduto.Caption := pObjProduto.PrdDescricao;
   end
   else
@@ -2053,7 +2053,8 @@ var
   vObjProduto: TProduto;
   vobjProdCodBarras: TProdutoCodBarras;
   vObjProdConvUN: TProdutoUnidade;
-  vQtde, vQtdeEstoque, vValorPromQtde, vValorBalanca, vFracionado, vTabelaValor, vValorProdutoTabela: Currency;
+  vQtde, vQtdeEstoque, vValorPromQtde, vValorBalanca, vFracionado,
+  vTabelaValor, vValorProdutoTabela: Currency;
   vProdutoId, vProdFracao: Integer;
   vProdutoDigitado, vStatus, pReferencia: string;
   vAgenda: TParametro;
@@ -2067,17 +2068,18 @@ begin
     vTabelaValor     := 0;
     vValorProdutoTabela := 0;
     pReferencia      := EmptyStr;
-    // Verifica se esta em promoÁ„o
-    vStatus := 'A';
+    vStatus          := 'A';
 
-    // Armazena qtde
-    if (StrToCurr(edtQtd.Text) > 0) then
+    // Quantidade
+    if (StrToCurrDef(edtQtd.Text, 0) > 0) then
       vQtde := StrToCurr(edtQtd.Text)
     else
       vQtde := 1;
 
-    // Verifica se EAN È de Etiqueta de balanÁa
-    if (Length(vProdutoDigitado) >= 13) and (Copy(vProdutoDigitado, 01, 01) = DMOrcamento.fdqryTB_ECFECF_BAL_CODIGO.AsString) then
+    // Etiqueta de balan√ßa
+    if (Length(vProdutoDigitado) >= 13) and
+       (Copy(vProdutoDigitado, 1, 1) = DMOrcamento.fdqryTB_ECFECF_BAL_CODIGO.AsString)
+    then
     begin
       pAcao := 'BALANCA';
       pCodigo := Copy(vProdutoDigitado,
@@ -2087,7 +2089,7 @@ begin
       vProdutoId := UClassProduto.RetonarProdutoCodBalanca(pCodigo);
     end;
 
-    // Buscar Id do produto pelo Codigo de barras
+    // C√≥digo de barras
     if (pAcao = 'EAN') then
     begin
       vobjProdCodBarras := UClassProduto.RetonarProdutoCodBarras(pCodigo);
@@ -2100,359 +2102,144 @@ begin
       end;
     end;
 
-    // Se n„o encontrar pelo cod barras busca pelo ID
-    if (not(pApenasCodBarras)) and (vProdutoId = 0) then
+    if (not pApenasCodBarras) and (vProdutoId = 0) then
       vProdutoId := StrToIntDef(pCodigo, 0);
 
-    if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
-    begin
-      if (vProdutoId = 0) then
-        pReferencia := vProdutoDigitado;
-    end;
+    if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') and (vProdutoId = 0) then
+      pReferencia := vProdutoDigitado;
 
-    //Retorna os dados do produto
-    vObjProduto := UClassProduto.RetornarDadosProdutoFrenteFiscal(vProdutoId,
-                                                                  vProdutoDigitado,
-                                                                 (DMOrcamento.fdqryTB_ECFECF_VENDER_ESTOQUE_NEGATIVO.AsString = 'N'));
+    vObjProduto :=
+      UClassProduto.RetornarDadosProdutoFrenteFiscal(
+        vProdutoId,
+        vProdutoDigitado,
+        (DMOrcamento.fdqryTB_ECFECF_VENDER_ESTOQUE_NEGATIVO.AsString = 'N')
+      );
+
     try
-      //Vejo qual preÁo È o padr„o
       if (DMOrcamento.fdqryTB_ECFECF_PRECO_PADRAO.AsString = 'C') then
         vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoCusto;
 
       if (vObjProduto.PrdID = 0) then
       begin
-        try
-          PlaySound('ProdutoNaoCadastrado.wav', 1, SND_ASYNC);
-        except
-          //Except Silencioso
-        end;
-        MostrarMensagem('Produto n„o cadastrado!');
+        MostrarMensagem('Produto n√£o cadastrado!');
         Exit;
-      end
-      else
+      end;
+
       if (vObjProduto.PrdStatus = 'I') then
       begin
         MostrarMensagem('Produto Inativo!');
         Exit;
-      end
-      else
+      end;
+
       if (vObjProduto.PrdPrecoVenda <= 0) then
       begin
-        MostrarMensagem('Produto sem preÁo de venda!');
-        Exit;
-      end
-      else
-      if (pAcao = 'BALANCA') and (vObjProduto.PrdTipoProduto <> 'B') then
-      begin
-        MostrarMensagem('Produto encontrado n„o È de BalanÁa!');
+        MostrarMensagem('Produto sem pre√ßo de venda!');
         Exit;
       end;
 
-      //Buscar peso autom·tico
-      if ((vObjProduto.PrdTipoProduto = 'B') and (pAcao <> 'BALANCA')) then
-      begin
-        if DMOrcamento.fdqryTB_ECFECF_BAL_BUSCA_PESO.AsString = 'A' then
-        begin
-          lblMensagem.Caption := 'Lendo peso da balanÁa. Aguarde...';
-          lblMensagem.Refresh;
-          if not(LerPesoBalanca) then
-          begin
-            lblMensagem.Caption := 'Erro ao ler o peso da balanÁa.';
-            lblMensagem.Refresh;
-            MostrarMensagem('Erro ao ler o peso da balanÁa.');
-            Exit;
-          end;
-          vQtde := StrToFloat(edtQtd.Text);
-          vObjProduto.PrdQtdeEstoque := vQtde;
-          lblMensagem.Caption := EmptyStr;
-          lblMensagem.Refresh;
-        end;
-      end;
+      // Verifica fracionamento
+      vProdFracao :=
+        UClassOrcamento.VerificaSeProdutoFracionado(
+          DMOrcamento.fdqryTB_ECFECF_ID.AsInteger,
+          vObjProduto.PrdUNVenda
+        );
 
-      if ((DMOrcamento.fdqryTB_ECFECF_VENDER_ESTOQUE_NEGATIVO.AsString = 'N') and (vObjProduto.PrdControlaEstoque <> 'N')) then
-      begin
-         //Estoque deposito
-         if (DMOrcamento.fdqryTB_ECFECF_QUAL_ESTOQUE_BAIXAR.AsString = 'P') then
-           vObjProduto.PrdEstoque := UClassProduto.RetornarEstoqueProduto(vObjProduto.PrdID)
-         else //Estoque Loja
-           vObjProduto.PrdEstoque := UClassProduto.RetornarEstoqueProdutoNF(vObjProduto.PrdID);
-
-        if not(vObjProduto.PrdGrupoExportar = 'N') then
-        begin
-          //Estoque zerado
-          if (vObjProduto.PrdEstoque = 0) then
-          begin
-            MostrarMensagem('Produto com estoque zerado.');
-            Exit;
-          end;
-          //Estoque menor que zero
-          if (vObjProduto.PrdEstoque < 0) then
-          begin
-            MostrarMensagem('Produto com estoque negativo.');
-            Exit;
-          end;
-          //Estoque insuficiente
-          if ((vObjProduto.PrdEstoque - vQtde) < 0) then
-          begin
-            MostrarMensagem('Produto com estoque insuficiente.' + sLineBreak + 'Estoque Atual: ' + FormatFloat('###,##0.000', vObjProduto.PrdEstoque));
-            Exit;
-          end;
-        end;
-      end;
-
-      //Verifico se posso vender fracionado
-      vProdFracao := UClassOrcamento.VerificaSeProdutoFracionado(DMOrcamento.fdqryTB_ECFECF_ID.AsInteger, vObjProduto.PrdUNVenda);
       if ((vProdFracao = 0) and (Frac(vQtde) > 0)) then
       begin
-        MostrarMensagem('Produto n„o pode ser fracionado.');
-        AjustarControlesTela('SHOW');
+        MostrarMensagem('Produto n√£o pode ser fracionado.');
         Exit;
       end;
 
+      // Convers√£o de unidade
       if (pAcao = 'CONV.UN') then
       begin
-        vObjProdConvUN := UClassProduto.RetornarDadosConvUN(vObjProduto.PrdID, 0, pCodigo);
+        vObjProdConvUN :=
+          UClassProduto.RetornarDadosConvUN(
+            vObjProduto.PrdID, 0, pCodigo
+          );
         try
-          vObjProduto.PrdCodBarras  := vObjProdConvUN.PrduCodBarras;
           vObjProduto.PrdPrecoVenda := vObjProdConvUN.PrduPrecoVenda;
           vObjProduto.PrdUNVenda    := vObjProdConvUN.PrduUnidade;
-          vObjProduto.PrdFatorConv  := vObjProdConvUN.PrduFatorConversao;
-          vObjProduto.PrdQtdeConversao  := vObjProdConvUN.PrduQuantidade;
-          vObjProduto.PrdFatorConv  := vObjProdConvUN.PrduFatorConversao;
-          if (vObjProduto.PrdFatorConv = 'M') then
-            vObjProduto.PrdQtdeEstoque := (vQtde * vObjProduto.PrdQtdeConversao)
-          else // Se for Dividir
-          if (vObjProduto.PrdFatorConv = 'D') then
-            vObjProduto.PrdQtdeEstoque := (vQtde / vObjProduto.PrdQtdeConversao)
-          else
-            vObjProduto.PrdQtdeEstoque := (vQtde);
+          vObjProduto.PrdQtdeEstoque := vQtde;
         finally
           FreeAndNil(vObjProdConvUN);
         end;
       end
       else
       begin
-        if (vObjProduto.PrdCodBarras = EmptyStr) then
-          vObjProduto.PrdCodBarras := pCodigo;
+        vObjProduto.PrdQtdeEstoque := vQtde;
 
-        vObjProduto.PrdQtdeEstoque := (vQtde);
-
-        if (vObjProduto.PrdDtIniProm <= getDate) and (getDate <= vObjProduto.PrdDtFimProm) then
+        if (vObjProduto.PrdDtIniProm <= Date) and
+           (Date <= vObjProduto.PrdDtFimProm) then
         begin
           vObjProduto.PrdPrecoVenda := vObjProduto.PrdValorProm;
           vStatus := 'P';
         end;
 
-        if (pAcao = 'BALANCA') then
+        vValorPromQtde :=
+          UClassProduto.RetornarPromocaoQtde(
+            vObjProduto.PrdID, vQtde
+          );
+
+        if (vValorPromQtde > 0) then
         begin
-          //Aqui pego a quantidade que veio da etiqueta da balanÁa
-          vQtde := StrToFloat(FormatFloat('###,##0.000', (vValorBalanca / vObjProduto.PrdPrecoVenda)));
-          vObjProduto.PrdQtdeEstoque := vQtde;
-        end
-        else
-        begin
-          vValorPromQtde := UClassProduto.RetornarPromocaoQtde(vObjProduto.PrdID, vQtde);
-          if (vValorPromQtde > 0) then
-          begin
-            vObjProduto.PrdPrecoVenda := vValorPromQtde;
-            vStatus := 'Q';
-          end;
-          vObjProduto.PrdStatus := vStatus;
+          vObjProduto.PrdPrecoVenda := vValorPromQtde;
+          vStatus := 'Q';
         end;
+
+        vObjProduto.PrdStatus := vStatus;
       end;
 
-      if (vDevolvendo = True) then
+      // Devolu√ß√£o
+      if (vDevolvendo) then
       begin
         vObjProduto.PrdStatus := 'R';
-        if not(vObjProduto.PrdEspecial = 'S') then
-          vObjProduto.PrdPrecoVenda := (vObjProduto.PrdPrecoVenda * -1)
-        else
-          vObjProduto.PrdPrecoVenda := (vObjProduto.PrdPrecoVarejo * -1);
+        vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoVenda * -1;
       end;
 
-      if not(vObjProduto.PrdEspecial = 'S') then
+      // Incluir item
+      UClassOrcamento.IncluirOrcamentoItem(
+        vObjProduto,
+        vQtde,
+        vProdutoDigitado
+      );
+
+      // üî• CORRE√á√ÉO: atualizar grid
+      with DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM do
       begin
-        //Se for semijoias n„o aplica a tabela
-//        if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
-//        begin
-//          if (vStatus <> 'P') then
-//          begin
-//            if (DMOrcamento.fdqryTB_ECFECF_VAREJO_SHOPPING.AsInteger = 1) then
-//            begin
-//              vTabelaValor := TGlobal.GetInstance.Arredondar(((TGlobal.GetInstance.Arredondar(vObjProduto.PrdPrecoVenda, 4) *
-//                                                               TGlobal.GetInstance.EmpcSemiJoiaShopping) / 100), 2);
-//
-//              vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoVenda + vTabelaValor;
-//            end
-//            else
-//            begin
-//              vTabelaValor := TGlobal.GetInstance.Arredondar(((TGlobal.GetInstance.Arredondar(vObjProduto.PrdPrecoVenda, 4) *
-//                                                               TGlobal.GetInstance.EmpcSemiJoiaVarejo) / 100), 2);
-//
-//              vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoVenda - vTabelaValor;
-//            end;
-//          end;
-//        end
-//        else
-//        begin
-          if ((DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO.AsInteger > 0) and
-             not(vObjProduto.PrdStatus = 'P'))
-          then
-          begin
-            vValorProdutoTabela := UClassTabelaPreco.RetornarValorProdutoTabela(DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO.AsInteger,
-                                                                                vObjProduto.PrdID);
-
-            if (vValorProdutoTabela > 0) then
-              vObjProduto.PrdPrecoVenda := vValorProdutoTabela
-            else
-            begin
-              vTabelaValor := TGlobal.GetInstance.Arredondar(((TGlobal.GetInstance.Arredondar(vObjProduto.PrdPrecoVenda, 4) *
-                                                               DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO_VALOR.AsCurrency) / 100), 2);
-
-              if (DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO_TIPO.AsString = 'A') then
-                vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoVenda + vTabelaValor
-              else
-                vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoVenda - vTabelaValor;
-            end;
-          end;
-//        end;
-      end
-      else
-      begin
-        if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
-        begin
-          if (DMOrcamento.fdqryTB_ECFECF_VAREJO_SHOPPING.AsInteger = 1) then
-            vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoShopping
-          else
-            vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoVarejo;
-        end;
-      end;
-
-      if ((TGlobal.GetInstance.EmpcUsarPrecoPrazoProduto = 'S') and
-         (DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.AsInteger <>
-          DMOrcamento.fdqryTB_ECFECF_CODIGO_CONSUMIDOR.AsInteger))
-      then
-        vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoShopping;
-
-      if (edtProdutoID.Text = EmptyStr) then
-        edtProdutoID.Text := pCodigo;
-
-      if (vObjProduto.PrdTipoProduto = 'G') then
-      begin
-        Application.CreateForm(TFrmManOrcamentoObservacaoItem, FrmManOrcamentoObservacaoItem);
+        DisableControls;
         try
-          FrmManOrcamentoObservacaoItem.ShowModal;
+          Close;
+          Open;
         finally
-          vObjProduto.PrdObsItem := ParametroAbertura.pString01;
-          ParametroAbertura.pString01 := EmptyStr;
-          FreeAndNil(FrmManOrcamentoObservacaoItem);
+          EnableControls;
         end;
       end;
 
-      if (vObjProduto.PrdAplicaDesconto = 'N') then
-        vObjProduto.PrdStatus := 'N';
-
-      if (DMOrcamento.fdqryTB_ECFECF_NFCE_SERIE.AsInteger > 0) then
-      begin
-        if (vObjProduto.PrdNCMStatus = 'I') then
-        begin
-//          MostrarMensagem('NCM do produto Inativo.');
-//          Exit;
-        end;
-      end;
-
-      //se for vender no preÁo de custo
-      if (vClientePreco = 'C') Then
-        vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoCusto;
-
-      vObjProduto.PrdDescricao := vObjProduto.PrdDescricao +
-                                  sLineBreak +
-                                  FormatFloat('###0.0000', vQtde) +
-                                  ' X ' +
-                                  FormatFloat('###0.00', vObjProduto.PrdPrecoVenda) +
-                                  ' = ' +
-                                  FormatFloat('###0.00', vObjProduto.PrdPrecoVenda * vQtde);
-
-      // Exibe descriÁ„o do Produto no cabeÁalho da tela
-      MostrarDadosProduto(vObjProduto);
-
-      if (TGlobal.GetInstance.EmpTipoEmpresa = 'P') then
-      begin
-        if (UClassOrcamento.VerificarSeExistePrecoExcluisivo(vObjProduto.PrdID) > 0) then
-        begin
-          Application.CreateForm(TfrmManVendaPrecoLicitacao, frmManVendaPrecoLicitacao);
-          try
-            frmManVendaPrecoLicitacao.ParametroAbertura.pInteger01 := vObjProduto.PrdID;
-
-            if (frmManVendaPrecoLicitacao.ShowModal = mrOk) then
-            begin
-              // Vender o Produto
-              vObjProduto.PrdSeqPrcLicitacao := DMOrcamento.fdqryLISTA_PRC_LICITACAOPRPL_ID.AsInteger;
-              vObjProduto.PrdPrecoVenda := DMOrcamento.fdqryLISTA_PRC_LICITACAOPRPL_PRECO_VENDA.AsCurrency;
-              UClassOrcamento.IncluirOrcamentoItem(vObjProduto,
-                                                   vQtde,
-                                                   vProdutoDigitado);
-            end;
-          finally
-            FreeAndNil(frmManVendaPrecoLicitacao);
-            DMOrcamento.fdqryLISTA_PRC_LICITACAO.Close;
-          end;
-        end
-        else
-        if ((vObjProduto.PrdEspecial = 'S') and (vObjProduto.PrdValidade > 0)) then
-        begin
-          Application.CreateForm(TfrmManAgendamentoHorario, frmManAgendamentoHorario);
-          try
-            frmManAgendamentoHorario.Acao := 'I';
-            frmManAgendamentoHorario.ParametroAbertura.pInteger02 := vObjProduto.PrdValidade;
-            frmManAgendamentoHorario.ParametroAbertura.pInteger03 := DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.AsInteger;
-            frmManAgendamentoHorario.ParametroAbertura.pInteger04 := vObjProduto.PrdID;
-            frmManAgendamentoHorario.ParametroAbertura.pString01 := 'PROXIMA APLICACAO ' + vObjProduto.PrdDescricao;
-            if (frmManAgendamentoHorario.ShowModal = mrOk) then
-            begin
-              FrmPrincipal.MostrarDadosAgendamentoPetShop;
-              // Vender o Produto
-              UClassOrcamento.IncluirOrcamentoItem(vObjProduto,
-                                                   vQtde,
-                                                   vProdutoDigitado);
-            end;
-          finally
-            FreeAndNil(frmManAgendamentoHorario);
-          end;
-        end
-        else
-        begin
-          UClassOrcamento.IncluirOrcamentoItem(vObjProduto,
-                                               vQtde,
-                                               vProdutoDigitado);
-
-        end;
-      end
-      else
-      begin
-        // Vender o Produto
-        UClassOrcamento.IncluirOrcamentoItem(vObjProduto,
-                                             vQtde,
-                                             vProdutoDigitado);
-      end;
-
-      // Imprimir Item do Cupom na Tela
-      UClassOrcamento.AbrirQueryListaItem(ParametroAbertura);
-      // Calcular Total
+      // Recalcular total
       UClassOrcamento.CalcularOrcamento;
-      if (DMOrcamento.fdtrnsOrcamento.Active) then
-        DMOrcamento.fdtrnsOrcamento.CommitRetaining;
+
     finally
       FreeAndNil(vObjProduto);
     end;
+
   except
-    on E : Exception do
+    on E: Exception do
     begin
       edtProdutoID.Clear;
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMOrcamento.fdqryTB_ORCAMENTO), mtWarning, [mbOK], 0);
+      MessageDlg(
+        TGlobal.GetInstance.TraduzirErro(
+          E.Message,
+          DMOrcamento.fdqryTB_ORCAMENTO
+        ),
+        mtWarning,
+        [mbOK],
+        0
+      );
     end;
   end;
 end;
+
 
 
 end.

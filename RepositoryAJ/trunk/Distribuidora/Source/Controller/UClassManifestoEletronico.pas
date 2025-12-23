@@ -2220,7 +2220,7 @@ begin
       // Salvar PDF
       DMManifestoEletronico.ACBrMDFe.Manifestos.LoadFromFile(TGlobal.GetInstance.EmpnCaminhoLOGMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.AsString);
       DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_PDF.AsString := DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.MDFeChave + '-mdfe.PDF';
-      DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString := FormatDateTime('yyyymm', DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.DhRecbto)+'\'+ DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.MDFeChave + '.XML';
+      DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString := FormatDateTime('yyyymm', DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.DhRecbto) + '\' + DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.MDFeChave + '.XML';
 
     end
     else

@@ -2588,7 +2588,7 @@ begin
     // Manda Transmitir apenas se for Emissão NORMAL ou SCAN ou SVAN
     if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString <> '65') then
     begin
-      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger in [1, 3, 6]) then
+      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_FORMA_EMISSAO.AsInteger in [1, 3, 6, 9]) then
         btnTransmitirClick(Sender)
       else // Contigência(FS) ou FS-DA ou DPEC
       begin
@@ -2606,7 +2606,7 @@ begin
     end
     else
     begin
-      if (TGlobal.GetInstance.EmpnGeralFormaEmissaoNFCe in [1, 3, 6]) then
+      if (TGlobal.GetInstance.EmpnGeralFormaEmissaoNFCe in [1, 3, 6, 9]) then
       begin
         btnTransmitirClick(Sender);
         Exit;
