@@ -82,21 +82,12 @@ inherited FrmCadCliente: TFrmCadCliente
       DesignSize = (
         1134
         46)
-      inherited lb1: TLabel
-        Left = 12
-        ExplicitLeft = 12
+      inherited lb2: TLabel
+        Left = 10
+        ExplicitLeft = 10
       end
       inherited cbbFiltro: TcxComboBox
-        Left = 12
-        Properties.Items.Strings = (
-          'RAZ'#195'O SOCIAL / NOME'
-          'NOME FANTASIA / APELIDO'
-          'C'#211'DIGO'
-          'CNPJ / CPF')
-        Text = 'RAZ'#195'O SOCIAL / NOME'
-        ExplicitLeft = 12
-        ExplicitWidth = 154
-        Width = 158
+        ExplicitWidth = 75
       end
       inherited edtFiltro: TcxTextEdit
         Anchors = [akLeft, akTop, akRight]

@@ -2,14 +2,14 @@ inherited FrmMovNotaFiscalRecebida: TFrmMovNotaFiscalRecebida
   Caption = 'Notas de Compra'
   ClientWidth = 1452
   OnClose = FormClose
-  ExplicitWidth = 1468
+  ExplicitWidth = 1464
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1452
-    ExplicitWidth = 1452
+    ExplicitWidth = 1448
     inherited pnlControles: TPanel
       Width = 1442
-      ExplicitWidth = 1442
+      ExplicitWidth = 1438
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -29,8 +29,7 @@ inherited FrmMovNotaFiscalRecebida: TFrmMovNotaFiscalRecebida
         LookAndFeel.SkinName = ''
         TabOrder = 7
         Visible = False
-        ExplicitLeft = 1191
-        ExplicitTop = 5
+        ExplicitLeft = 711
         ExplicitWidth = 49
       end
       inherited btnImprimir: TcxButton
@@ -52,38 +51,31 @@ inherited FrmMovNotaFiscalRecebida: TFrmMovNotaFiscalRecebida
     end
     inherited pnlFiltro: TPanel
       Width = 1442
-      ExplicitWidth = 1442
-      inherited lb1: TLabel
-        Left = 30
-        ExplicitLeft = 30
-      end
+      ExplicitWidth = 1438
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 525
+        ExplicitWidth = 521
         Width = 525
       end
-      inherited chkTodaParte: TcxCheckBox
-        ExplicitWidth = 77
-      end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 674
+        ExplicitWidth = 670
         Width = 674
       end
       inherited btnConfigura: TcxButton
         Left = 1399
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1399
+        ExplicitLeft = 1395
       end
       inherited btnFiltrar: TcxButton
         Left = 1359
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1359
+        ExplicitLeft = 1355
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1442
-      ExplicitWidth = 1442
+      ExplicitWidth = 1438
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMNotaFiscalRecebida.dsLISTA_NOTA_FISCAL
         DataController.Summary.FooterSummaryItems = <
@@ -208,17 +200,17 @@ inherited FrmMovNotaFiscalRecebida: TFrmMovNotaFiscalRecebida
     end
     inherited pnlButoon: TPanel
       Width = 1442
-      ExplicitWidth = 1442
+      ExplicitWidth = 1438
       inherited acttb1: TActionToolBar
         Width = 1440
-        ExplicitWidth = 1440
+        ExplicitWidth = 1436
       end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1452
     Caption = 'Movimenta'#231#227'o Notas de Compra'
-    ExplicitWidth = 1452
+    ExplicitWidth = 1448
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

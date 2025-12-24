@@ -2153,41 +2153,55 @@ begin
       // Conversão de unidade
       if (pAcao = 'CONV.UN') then
       begin
-        vObjProdConvUN :=
-          UClassProduto.RetornarDadosConvUN(
-            vObjProduto.PrdID, 0, pCodigo
-          );
+        vObjProdConvUN := UClassProduto.RetornarDadosConvUN(vObjProduto.PrdID, 0, pCodigo);
         try
+          vObjProduto.PrdCodBarras  := vObjProdConvUN.PrduCodBarras;
           vObjProduto.PrdPrecoVenda := vObjProdConvUN.PrduPrecoVenda;
           vObjProduto.PrdUNVenda    := vObjProdConvUN.PrduUnidade;
-          vObjProduto.PrdQtdeEstoque := vQtde;
+          vObjProduto.PrdFatorConv  := vObjProdConvUN.PrduFatorConversao;
+          vObjProduto.PrdQtdeConversao  := vObjProdConvUN.PrduQuantidade;
+          vObjProduto.PrdFatorConv  := vObjProdConvUN.PrduFatorConversao;
+
+          if (vObjProduto.PrdFatorConv = 'M') then
+            vObjProduto.PrdQtdeEstoque := (vQtde * vObjProduto.PrdQtdeConversao)
+          else // Se for Dividir
+          if (vObjProduto.PrdFatorConv = 'D') then
+            vObjProduto.PrdQtdeEstoque := (vQtde / vObjProduto.PrdQtdeConversao)
+          else
+            vObjProduto.PrdQtdeEstoque := (vQtde);
         finally
           FreeAndNil(vObjProdConvUN);
         end;
       end
       else
       begin
-        vObjProduto.PrdQtdeEstoque := vQtde;
+        if (vObjProduto.PrdCodBarras = EmptyStr) then
+          vObjProduto.PrdCodBarras := pCodigo;
 
-        if (vObjProduto.PrdDtIniProm <= Date) and
-           (Date <= vObjProduto.PrdDtFimProm) then
+        vObjProduto.PrdQtdeEstoque := (vQtde);
+
+        if (vObjProduto.PrdDtIniProm <= getDate) and (getDate <= vObjProduto.PrdDtFimProm) then
         begin
           vObjProduto.PrdPrecoVenda := vObjProduto.PrdValorProm;
           vStatus := 'P';
         end;
 
-        vValorPromQtde :=
-          UClassProduto.RetornarPromocaoQtde(
-            vObjProduto.PrdID, vQtde
-          );
-
-        if (vValorPromQtde > 0) then
+        if (pAcao = 'BALANCA') then
         begin
-          vObjProduto.PrdPrecoVenda := vValorPromQtde;
-          vStatus := 'Q';
+          //Aqui pego a quantidade que veio da etiqueta da balança
+          vQtde := StrToFloat(FormatFloat('###,##0.000', (vValorBalanca / vObjProduto.PrdPrecoVenda)));
+          vObjProduto.PrdQtdeEstoque := vQtde;
+        end
+        else
+        begin
+          vValorPromQtde := UClassProduto.RetornarPromocaoQtde(vObjProduto.PrdID, vQtde);
+          if (vValorPromQtde > 0) then
+          begin
+            vObjProduto.PrdPrecoVenda := vValorPromQtde;
+            vStatus := 'Q';
+          end;
+          vObjProduto.PrdStatus := vStatus;
         end;
-
-        vObjProduto.PrdStatus := vStatus;
       end;
 
       // Devolução
@@ -2204,17 +2218,20 @@ begin
         vProdutoDigitado
       );
 
-      // 🔥 CORREÇÃO: atualizar grid
       with DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM do
       begin
         DisableControls;
         try
-          Close;
+          if Active then
+            Close;
+
+          Transaction := DMOrcamento.fdtrnsOrcamento; // 🔴 ESSENCIAL
           Open;
         finally
           EnableControls;
         end;
       end;
+
 
       // Recalcular total
       UClassOrcamento.CalcularOrcamento;

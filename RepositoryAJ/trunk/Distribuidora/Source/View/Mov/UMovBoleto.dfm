@@ -1,16 +1,17 @@
 inherited FrmMovBoleto: TFrmMovBoleto
   Caption = 'Boleto'
-  ClientHeight = 591
+  ClientHeight = 592
   ClientWidth = 1490
   OnClose = FormClose
   ExplicitWidth = 1502
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1490
-    Height = 550
-    ExplicitWidth = 1486
+    Height = 551
+    ExplicitWidth = 1490
+    ExplicitHeight = 551
     inherited pnlControles: TPanel
-      Top = 458
+      Top = 459
       Width = 1480
       ExplicitTop = 457
       ExplicitWidth = 1476
@@ -237,25 +238,20 @@ inherited FrmMovBoleto: TFrmMovBoleto
     end
     inherited pnlFiltro: TPanel
       Width = 1480
-      ExplicitWidth = 1476
+      ExplicitWidth = 1480
       DesignSize = (
         1480
         46)
-      inherited lb1: TLabel
-        Left = 32
-        ExplicitLeft = 32
-      end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 547
+        ExplicitWidth = 551
         Width = 551
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1373
         ExplicitLeft = 1369
-        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 696
+        ExplicitWidth = 700
         Width = 700
       end
       inherited btnConfigura: TcxButton
@@ -273,8 +269,9 @@ inherited FrmMovBoleto: TFrmMovBoleto
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1480
-      Height = 407
+      Height = 408
       ExplicitWidth = 1476
+      ExplicitHeight = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMBoleto.dsLISTA_BOLETO
         DataController.Summary.FooterSummaryItems = <
@@ -412,7 +409,7 @@ inherited FrmMovBoleto: TFrmMovBoleto
       end
     end
     inherited pnlButoon: TPanel
-      Top = 518
+      Top = 519
       Width = 1480
       ExplicitTop = 517
       ExplicitWidth = 1476

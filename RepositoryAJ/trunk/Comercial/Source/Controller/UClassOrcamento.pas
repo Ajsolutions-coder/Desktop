@@ -2309,16 +2309,15 @@ procedure IncluirOrcamentoItem(
   pObjProduto: TProduto;
   pQtde: Currency;
   pProdutoDigitado: string;
-  pLocalVenda: string;
-  pTemGrade: string
+  pLocalVenda: string = '';
+  pTemGrade: string = ''
 );
 var
   Query: TFDQuery;
-  vSeqItem: Integer;
-  vNovaAcao: string;
   vSubTotal, vTotal: Currency;
+  vNovaAcao: string;
 begin
-  // 🔹 Calcula valores fora de transação
+  // 🔹 Cálculo de valores
   if pTemGrade = EmptyStr then
   begin
     vSubTotal :=
@@ -2330,45 +2329,42 @@ begin
   else
   begin
     vSubTotal := pObjProduto.PrdPrecoVenda;
-    vTotal := pObjProduto.PrdPrecoVenda;
+    vTotal    := pObjProduto.PrdPrecoVenda;
   end;
-
-  // 🔹 Sequencial (curto)
-  vSeqItem :=
-    UClassOrcamento.SequencialOrcamentoItem(
-      DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger
-    );
 
   Query := TFDQuery.Create(nil);
   try
     Query.Connection  := DMBase.fdconBase;
-    Query.Transaction := DMOrcamento.fdtrnsOrcamento; // 🔥 ESSENCIAL
+    Query.Transaction := DMOrcamento.fdtrnsOrcamento;
+
+    if not DMOrcamento.fdtrnsOrcamento.Active then
+      DMOrcamento.fdtrnsOrcamento.StartTransaction;
 
     Query.SQL.Text :=
       'insert into TB_ORCAMENTO_ITEM ( ' +
-      ' ORCI_EMPRESA, ORCI_ORCAMENTO, ORCI_SEQUENCIAL, ORCI_PRODUTO, ' +
+      ' ORCI_SEQUENCIAL, ORCI_EMPRESA, ORCI_ORCAMENTO, ORCI_PRODUTO, ' +
       ' ORCI_OBS_ITEM, ORCI_UNIDADE, ORCI_QUANTIDADE, ORCI_VOLUMES, ' +
       ' ORCI_VALOR_UNITARIO, ORCI_VALOR_UNITARIO_PRODUTO, ORCI_STATUS, ' +
       ' ORCI_SUB_TOTAL, ORCI_VALOR_TOTAL, ORCI_VALOR_DESCONTO, ORCI_VALOR_ACRESCIMO, ' +
       ' ORCI_FATOR_CONVERSAO, ORCI_QTDE_CONVERSAO, ORCI_QTDE_ESTOQUE, ' +
-      ' ORCI_PRODUTO_DIGITADO, ORCI_LOCAL_PREPARO, ORCI_LOCAL_VENDA, ' +
-      ' ORCI_VENDEDOR, ORCI_GRADE, ORCI_GRADE_IDENT, ORCI_GRADE_IDENT_DEPENDENTE, ' +
+      ' ORCI_PRODUTO_DIGITADO, ORCI_LOCAL_VENDA, ORCI_VENDEDOR, ' +
+      ' ORCI_GRADE, ORCI_GRADE_IDENT, ORCI_GRADE_IDENT_DEPENDENTE, ' +
       ' ORCI_IMPORTAR, ORCI_SELECIONADO, ORCI_IDENTIFICACAO, ORCI_COMISSAO ) ' +
       'values ( ' +
-      ' :EMP, :ORC, :SEQ, :PROD, :OBS, :UND, :QTD, :VOL, :VLR, :VLRP, :STS, ' +
-      ' :SUB, :TOT, 0, 0, :FAT, :QTC, :QTE, :PDIG, :LPREP, :LVEN, :VEND, ' +
+      ' next value for GEN_ORCAMENTO_ITEM, :EMP, :ORC, :PROD, ' +
+      ' :OBS, :UND, :QTD, :VOL, :VLR, :VLRP, :STS, ' +
+      ' :SUB, :TOT, 0, 0, :FAT, :QTC, :QTE, :PDIG, :LVEN, :VEND, ' +
       ' :GRD, :GRDI, :GRDD, ''S'', ''S'', :IDENT, 0 )';
 
     Query.ParamByName('EMP').AsInteger   := TGlobal.GetInstance.EmpId;
     Query.ParamByName('ORC').AsInteger   := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
-    Query.ParamByName('SEQ').AsInteger   := vSeqItem;
     Query.ParamByName('PROD').AsInteger  := pObjProduto.PrdID;
     Query.ParamByName('OBS').AsString    := pObjProduto.PrdObsItem;
     Query.ParamByName('UND').AsString    := pObjProduto.PrdUNVenda;
     Query.ParamByName('QTD').AsCurrency  := pQtde;
     Query.ParamByName('VOL').AsInteger   := Trunc(pQtde);
-    Query.ParamByName('VLR').AsCurrency  := TGlobal.GetInstance.Arredondar(pObjProduto.PrdPrecoVenda, 4);
-    Query.ParamByName('VLRP').AsCurrency := TGlobal.GetInstance.Arredondar(pObjProduto.PrdPrecoVenda, 4);
+    Query.ParamByName('VLR').AsCurrency  := pObjProduto.PrdPrecoVenda;
+    Query.ParamByName('VLRP').AsCurrency := pObjProduto.PrdPrecoVenda;
     Query.ParamByName('STS').AsString    := pObjProduto.PrdStatus;
     Query.ParamByName('SUB').AsCurrency  := vSubTotal;
     Query.ParamByName('TOT').AsCurrency  := vTotal;
@@ -2376,7 +2372,6 @@ begin
     Query.ParamByName('QTC').AsCurrency  := pObjProduto.PrdQtdeConversao;
     Query.ParamByName('QTE').AsCurrency  := pObjProduto.PrdQtdeEstoque;
     Query.ParamByName('PDIG').AsString   := pProdutoDigitado;
-    Query.ParamByName('LPREP').AsInteger := pObjProduto.PrdLocalPreparo;
     Query.ParamByName('LVEN').AsString   := pLocalVenda;
     Query.ParamByName('VEND').AsInteger  := DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger;
     Query.ParamByName('GRD').AsInteger   := pObjProduto.PrdGrade;
@@ -2384,42 +2379,30 @@ begin
     Query.ParamByName('GRDD').AsString   := pObjProduto.PrdGradeIdentDep;
     Query.ParamByName('IDENT').AsInteger := pObjProduto.PrdSeqPrcLicitacao;
 
-    Query.ExecSQL; // 🔥 agora grava de verdade
+    Query.ExecSQL;
+
+    DMOrcamento.fdtrnsOrcamento.CommitRetaining;
 
   finally
     Query.Free;
   end;
 
-  // 🔹 Movimentação de estoque (continua igual)
-  if (FrmLoadingNFe = nil) and
-     (DMOrcamento.fdqryTB_ECFECF_GERAR_MOVIMENTACAO_ITEM.AsString <> 'S') and
-     (DMOrcamento.fdqryTB_ORCAMENTOORC_TIPO_MOVIMENTO.AsString = 'V')
-  then
+  // 🔹 Movimentação de estoque
+  if DMOrcamento.fdqryTB_ORCAMENTOORC_TIPO_MOVIMENTO.AsString = 'V' then
   begin
     vNovaAcao := 'I';
     if pObjProduto.PrdStatus = 'R' then
       vNovaAcao := 'R';
 
-    if DMOrcamento.fdqryTB_ECFECF_QUAL_ESTOQUE_BAIXAR.AsString = 'P' then
-      UClassOrcamento.MovimentarEstoqueItem(
-        vNovaAcao,
-        DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger,
-        vSeqItem,
-        pObjProduto.PrdID,
-        0,
-        pObjProduto.PrdQtdeEstoque,
-        pObjProduto.PrdPrecoCusto
-      )
-    else
-      UClassOrcamento.MovimentarEstoqueItemNF(
-        vNovaAcao,
-        DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger,
-        vSeqItem,
-        pObjProduto.PrdID,
-        0,
-        pObjProduto.PrdQtdeEstoque,
-        pObjProduto.PrdPrecoCusto
-      );
+    UClassOrcamento.MovimentarEstoqueItem(
+      vNovaAcao,
+      DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger,
+      0, // item visual é resolvido na grid
+      pObjProduto.PrdID,
+      0,
+      pObjProduto.PrdQtdeEstoque,
+      pObjProduto.PrdPrecoCusto
+    );
   end;
 end;
 
@@ -2697,17 +2680,31 @@ begin
   end;
 end;
 
-procedure CancelarItem();
+procedure CancelarItem;
+var
+  vIdOrc   : Integer;
+  vSeqItem : Integer;
 begin
-  if (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger > 0) then
-  begin
-    // Excluir Pedido de venda
-    UClassOrcamento.ExcluirorcamentoItem(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger,
-                                         DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger);
-    if (DMOrcamento.fdtrnsOrcamento.Active) then
-      DMOrcamento.fdtrnsOrcamento.CommitRetaining;
+  vSeqItem := DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM.AsInteger;
+  vIdOrc   := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
+
+  if vSeqItem <= 0 then
+    Exit;
+
+  if not DMOrcamento.fdtrnsOrcamento.Active then
+    DMOrcamento.fdtrnsOrcamento.StartTransaction;
+
+  try
+    UClassOrcamento.ExcluirOrcamentoItem(vIdOrc, vSeqItem);
+
+    DMOrcamento.fdtrnsOrcamento.Commit;  // commit “normal”
+  except
+    if DMOrcamento.fdtrnsOrcamento.Active then
+      DMOrcamento.fdtrnsOrcamento.Rollback;
+    raise;
   end;
 end;
+
 
 procedure AcrescimoDescontoOrcamentoItem(pAcresDesc, pIndicador: string; pValor: Currency);
 var
@@ -2746,7 +2743,7 @@ begin
 
     Query.ParamByName('orci_empresa').AsInteger := TGlobal.GetInstance.EmpId;
     Query.ParamByName('orci_orcamento').AsInteger := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
-    Query.ParamByName('orci_sequencial').AsInteger := DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger;
+    Query.ParamByName('orci_sequencial').AsInteger := DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM.AsInteger;
     Query.ParamByName('indicador').AsString := pIndicador;
 
     if (pIndicador = '%') then
@@ -2811,7 +2808,7 @@ begin
     Query.SQL.Add('       (ORCI_SEQUENCIAL = :ORCI_SEQUENCIAL)     ');
     Query.ParamByName('orci_empresa').AsInteger := TGlobal.GetInstance.EmpId;
     Query.ParamByName('orci_orcamento').AsInteger := DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger;
-    Query.ParamByName('orci_sequencial').AsInteger := DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger;
+    Query.ParamByName('orci_sequencial').AsInteger := DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM.AsInteger;
 
     if not(TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
     begin
@@ -2982,7 +2979,7 @@ begin
     begin
       UClassOrcamento.MovimentarEstoqueItem('C',
                                             DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_ORCAMENTO.AsInteger,
-                                            DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger,
+                                            DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM.AsInteger,
                                             DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_PRODUTO.AsInteger,
                                             DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_GRADE.AsInteger,
                                             DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_QTDE_ESTOQUE.AsCurrency);
@@ -2992,7 +2989,7 @@ begin
     begin
       UClassOrcamento.MovimentarEstoqueItemNF('C',
                                               DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_ORCAMENTO.AsInteger,
-                                              DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger,
+                                              DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM.AsInteger,
                                               DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_PRODUTO.AsInteger,
                                               DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_GRADE.AsInteger,
                                               DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_QTDE_ESTOQUE.AsCurrency);
@@ -6161,7 +6158,7 @@ begin
   // AbrirQury complementos
   UClassOrcamento.AbrirQueryListaProdutoComplementoVendidoTouch(pAbertura.pInteger01,
                                                                 pAbertura.pInteger04,
-                                                                DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger);
+                                                                DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM.AsInteger);
 
   // Abrir Query Modo de Preparo
   UClassOrcamento.AbrirQueryListaProdutoModoPreparo(pAbertura.pInteger04);
@@ -6310,7 +6307,7 @@ begin
     // Altero o estoque
     UClassOrcamento.MovimentarEstoqueItem('A',
                                         DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger,
-                                        DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger,
+                                        DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM.AsInteger,
                                         DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_PRODUTO.AsInteger,
                                         0,
                                         pQtde);
@@ -6511,14 +6508,14 @@ begin
 
     // Calcular complemento
     UClassOrcamento.AlteraValorTotalProdutoOrcamentoItemTouch(DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM_COMPLOCOM_ORCAMENTO.AsInteger,
-                                                              DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger,
+                                                              DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM.AsInteger,
                                                               CalcularOrcamentoItemComplemento(DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM_COMPLOCOM_ORCAMENTO.AsInteger,
                                                                                                DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM_COMPLOCOM_PRODUTO.AsInteger,
                                                                                                vComSeq));
     // Atualizo complementos comprados
     UClassOrcamento.AbrirQueryListaProdutoComplementoVendidoTouch(DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM_COMPLOCOM_ORCAMENTO.AsInteger,
                                                                   DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM_COMPLOCOM_PRODUTO.AsInteger,
-                                                                  DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_SEQUENCIAL.AsInteger);
+                                                                  DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM.AsInteger);
 
   finally
     FreeAndNil(Query);

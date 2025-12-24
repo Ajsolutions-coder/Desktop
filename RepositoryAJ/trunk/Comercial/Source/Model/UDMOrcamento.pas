@@ -1466,6 +1466,7 @@ type
     fdqryLISTA_FORMA_PGTOFPG_IMAGEM: TBlobField;
     fdqryLISTA_ORCAMENTO_PARCELAFPG_IMAGEM: TBlobField;
     fdqryPESQUISA_PRODUTOPRD_PRECO_CUSTO: TBCDField;
+    fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM: TIntegerField;
     procedure fdqryTB_ORCAMENTOCalcFields(DataSet: TDataSet);
     procedure rdprtTICKETNewPage(Sender: TObject; Pagina: Integer);
     procedure rdprtA4NewPage(Sender: TObject; Pagina: Integer);

@@ -2025,6 +2025,7 @@ begin
   grpStatusSefaz.Left := 500;
   dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE.Left := 500;
   grpNumPreVenda.Left := 500;
+  edtFiltro.SetFocus;
 end;
 
 procedure TFrmMovOrcamento.tmrAtualizarTimer(Sender: TObject);

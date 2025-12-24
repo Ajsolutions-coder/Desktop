@@ -1922,57 +1922,64 @@ object DMProduto: TDMProduto
     FetchOptions.AssignedValues = [evRowsetSize]
     FetchOptions.RowsetSize = 30
     SQL.Strings = (
-      'select '
-      '    tb_produto_movimento.prdm_empresa,'
-      '    tb_produto_movimento.prdm_produto,'
-      '    tb_produto_movimento.prdm_sequencia,'
-      '    tb_produto_movimento.prdm_tipo,'
-      '    tb_produto_movimento.prdm_dt_movimento,'
-      '    tb_produto_movimento.prdm_quantidade,'
-      '    tb_produto_movimento.prdm_origem_numero,'
-      '    tb_produto_movimento.prdm_origem_movimento,'
-      '    tb_produto_movimento.prdm_dt_lancamento,'
-      '    tb_produto_movimento.prdm_custo_un,'
-      '    tb_produto_movimento.prdm_custo,'
-      '    tb_produto_movimento.prdm_usuario,'
-      '    tb_produto_movimento.prdm_grade,'
-      '    tb_produto_movimento.prdm_historico,'
-      '    tb_produto_movimento.prdm_custo_dia,'
-      '    tb_produto_movimento.prdm_custo_dia_total,'
-      
-        '    (select coalesce (produto_estoque, 0) from sp_produto_grade_' +
-        'estoque_mov (tb_produto_movimento.prdm_empresa, tb_produto_movim' +
-        'ento.prdm_produto, tb_produto_movimento.prdm_grade, tb_produto_m' +
-        'ovimento.prdm_dt_movimento, tb_produto_movimento.prdm_sequencia)' +
-        ' ) as estoque_grade_atual,'
-      
-        '    (select coalesce (produto_estoque, 0) from sp_produto_estoqu' +
-        'e_mov (tb_produto_movimento.prdm_empresa, tb_produto_movimento.p' +
-        'rdm_produto, tb_produto_movimento.prdm_dt_movimento, tb_produto_' +
-        'movimento.prdm_sequencia) ) as estoque_atual,'
-      '    tb_usuario.usu_nome,'
-      '    tb_grade.gra_descricao'
-      'from tb_produto_movimento'
-      
-        '   left outer join tb_usuario on (tb_produto_movimento.prdm_usua' +
-        'rio = tb_usuario.usu_id)'
-      
-        '   left outer join tb_grade on (tb_produto_movimento.prdm_empres' +
-        'a = tb_grade.gra_empresa) and (tb_produto_movimento.prdm_grade =' +
-        ' tb_grade.gra_id)'
-      'where '
-      '   ('
-      '      (tb_produto_movimento.prdm_empresa = :prdm_empresa)'
-      '   and '
-      '      (tb_produto_movimento.prdm_produto = :prdm_produto)'
-      '   and'
-      
-        '      (tb_produto_movimento.prdm_dt_movimento between :dt_inicia' +
-        'l and :dt_final)'
-      '   )'
-      
-        'order by tb_produto_movimento.prdm_dt_movimento desc, tb_produto' +
-        '_movimento.prdm_sequencia desc')
+      'SELECT'
+      '    m.prdm_empresa,'
+      '    m.prdm_produto,'
+      '    m.prdm_sequencia,'
+      '    m.prdm_tipo,'
+      '    m.prdm_dt_movimento,'
+      '    m.prdm_quantidade,'
+      '    m.prdm_origem_numero,'
+      '    m.prdm_origem_movimento,'
+      '    m.prdm_dt_lancamento,'
+      '    m.prdm_custo_un,'
+      '    m.prdm_custo,'
+      '    m.prdm_usuario,'
+      '    m.prdm_grade,'
+      '    m.prdm_historico,'
+      '    m.prdm_custo_dia,'
+      '    m.prdm_custo_dia_total,'
+      ''
+      '    COALESCE('
+      '      (SELECT produto_estoque'
+      '         FROM sp_produto_grade_estoque_mov('
+      '                m.prdm_empresa,'
+      '                m.prdm_produto,'
+      '                m.prdm_grade,'
+      '                m.prdm_dt_movimento,'
+      '                m.prdm_sequencia)'
+      '      ), 0'
+      '    ) AS estoque_grade_atual,'
+      ''
+      '    COALESCE('
+      '      (SELECT produto_estoque'
+      '         FROM sp_produto_estoque_mov('
+      '                m.prdm_empresa,'
+      '                m.prdm_produto,'
+      '                m.prdm_dt_movimento,'
+      '                m.prdm_sequencia)'
+      '      ), 0'
+      '    ) AS estoque_atual,'
+      ''
+      '    u.usu_nome,'
+      '    g.gra_descricao'
+      ''
+      'FROM tb_produto_movimento m'
+      'LEFT JOIN tb_usuario u'
+      '       ON u.usu_id = m.prdm_usuario'
+      'LEFT JOIN tb_grade g'
+      '       ON g.gra_empresa = m.prdm_empresa'
+      '      AND g.gra_id      = m.prdm_grade'
+      ''
+      'WHERE'
+      '      m.prdm_empresa   = :prdm_empresa'
+      '  AND m.prdm_produto   = :prdm_produto'
+      '  AND m.prdm_dt_movimento BETWEEN :dt_inicial AND :dt_final'
+      ''
+      'ORDER BY'
+      '    m.prdm_dt_movimento DESC,'
+      '    m.prdm_sequencia    DESC;'
+      '')
     Left = 808
     Top = 24
     ParamData = <
@@ -3819,52 +3826,52 @@ object DMProduto: TDMProduto
     FetchOptions.AssignedValues = [evRowsetSize]
     FetchOptions.RowsetSize = 30
     SQL.Strings = (
-      'select '
-      '    tb_produto_movimento_nf.pmnf_empresa,'
-      '    tb_produto_movimento_nf.pmnf_produto,'
-      '    tb_produto_movimento_nf.pmnf_sequencia,'
-      '    tb_produto_movimento_nf.pmnf_tipo,'
-      '    tb_produto_movimento_nf.pmnf_dt_movimento,'
-      '    tb_produto_movimento_nf.pmnf_quantidade,'
-      '    tb_produto_movimento_nf.pmnf_origem_numero,'
-      '    tb_produto_movimento_nf.pmnf_origem_movimento,'
-      '    tb_produto_movimento_nf.pmnf_dt_lancamento,'
-      '    tb_produto_movimento_nf.pmnf_usuario,'
-      '    tb_produto_movimento_nf.pmnf_historico,'
-      '    tb_produto_movimento_nf.pmnf_prod_cor,'
-      '    tb_produto_movimento_nf.pmnf_origem_item,'
-      '    tb_produto_movimento_nf.pmnf_custo,'
-      '    tb_produto_movimento_nf.pmnf_custo_un,'
-      '    tb_produto_movimento_nf.pmnf_custo_dia,'
-      '    tb_produto_movimento_nf.pmnf_custo_dia_total,'
-      
-        '    (select coalesce (produto_estoque, 0) from sp_produto_estoqu' +
-        'e_mov_nf(tb_produto_movimento_nf.pmnf_empresa, tb_produto_movime' +
-        'nto_nf.pmnf_produto, tb_produto_movimento_nf.pmnf_dt_movimento, ' +
-        'tb_produto_movimento_nf.pmnf_sequencia)) as estoque_atual,'
-      '    tb_usuario.usu_nome,'
-      '    tb_prod_cor.pcor_descricao'
-      'from tb_produto_movimento_nf'
-      
-        '   left outer join tb_usuario on (tb_produto_movimento_nf.pmnf_u' +
-        'suario = tb_usuario.usu_id)'
-      
-        '   left outer join tb_prod_cor on (tb_produto_movimento_nf.pmnf_' +
-        'empresa = tb_prod_cor.pcor_empresa) and (tb_produto_movimento_nf' +
-        '.pmnf_prod_cor = tb_prod_cor.pcor_id)'
-      'where '
-      '   ('
-      '      (tb_produto_movimento_nf.pmnf_empresa = :pmnf_empresa)'
-      '   and '
-      '      (tb_produto_movimento_nf.pmnf_produto = :pmnf_produto)'
-      '   and'
-      
-        '      (tb_produto_movimento_nf.pmnf_dt_movimento between :dt_ini' +
-        'cial and :dt_final)'
-      '   )'
-      
-        'order by tb_produto_movimento_nf.pmnf_dt_movimento desc, tb_prod' +
-        'uto_movimento_nf.pmnf_sequencia desc')
+      'SELECT'
+      '    m.pmnf_empresa,'
+      '    m.pmnf_produto,'
+      '    m.pmnf_sequencia,'
+      '    m.pmnf_tipo,'
+      '    m.pmnf_dt_movimento,'
+      '    m.pmnf_quantidade,'
+      '    m.pmnf_origem_numero,'
+      '    m.pmnf_origem_movimento,'
+      '    m.pmnf_dt_lancamento,'
+      '    m.pmnf_usuario,'
+      '    m.pmnf_historico,'
+      '    m.pmnf_prod_cor,'
+      '    m.pmnf_origem_item,'
+      '    m.pmnf_custo,'
+      '    m.pmnf_custo_un,'
+      '    m.pmnf_custo_dia,'
+      '    m.pmnf_custo_dia_total,'
+      ''
+      '    COALESCE('
+      '      (SELECT produto_estoque'
+      '         FROM sp_produto_estoque_mov_nf('
+      '                m.pmnf_empresa,'
+      '                m.pmnf_produto,'
+      '                m.pmnf_dt_movimento,'
+      '                m.pmnf_sequencia)'
+      '      ), 0'
+      '    ) AS estoque_atual,'
+      ''
+      '    u.usu_nome,'
+      '    c.pcor_descricao'
+      ''
+      'FROM tb_produto_movimento_nf m'
+      'LEFT JOIN tb_usuario   u ON u.usu_id       = m.pmnf_usuario'
+      'LEFT JOIN tb_prod_cor  c ON c.pcor_empresa = m.pmnf_empresa'
+      '                         AND c.pcor_id     = m.pmnf_prod_cor'
+      ''
+      'WHERE'
+      '      m.pmnf_empresa    = :pmnf_empresa'
+      '  AND m.pmnf_produto    = :pmnf_produto'
+      '  AND m.pmnf_dt_movimento BETWEEN :dt_inicial AND :dt_final'
+      ''
+      'ORDER BY'
+      '    m.pmnf_dt_movimento DESC,'
+      '    m.pmnf_sequencia    DESC;'
+      '')
     Left = 624
     Top = 24
     ParamData = <

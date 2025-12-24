@@ -2307,7 +2307,6 @@ object FrmPrincipal: TFrmPrincipal
     Top = 0
     Width = 1374
     Height = 25
-    UseSystemFont = False
     ActionManager = Acoes
     Caption = 'ActionMainMenuBar'
     Color = clMenuBar
@@ -2317,7 +2316,7 @@ object FrmPrincipal: TFrmPrincipal
     ColorMap.UnusedColor = clWhite
     EdgeInner = esNone
     Font.Charset = DEFAULT_CHARSET
-    Font.Color = clBlack
+    Font.Color = clWindowText
     Font.Height = -12
     Font.Name = 'Segoe UI'
     Font.Style = []
@@ -3759,7 +3758,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Carga_Balanca: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Cargas Balan'#231'a'
-      ImageIndex = 25
+      ImageIndex = 174
       OnExecute = act_Mov_Carga_BalancaExecute
     end
     object act_Cad_Gondola: TAction
@@ -3782,16 +3781,6 @@ object FrmPrincipal: TFrmPrincipal
       Caption = 'G'#244'ndola Nutricional'
       ImageIndex = 65
       OnExecute = act_Cad_Gondola_NutExecute
-    end
-    object act_Cad_Terminal_PDV: TAction
-      Category = 'Cadastro'
-      Caption = 'Terminais PDV'
-      OnExecute = act_Cad_Terminal_PDVExecute
-    end
-    object act_Sincronizacao_PDV: TAction
-      Category = 'Movimenta'#231#245'es'
-      Caption = 'Sincroniza'#231#227'o PDV'
-      OnExecute = act_Sincronizacao_PDVExecute
     end
     object act_Rel_Venda_Caixa: TAction
       Category = 'Relat'#243'rios'
@@ -3871,6 +3860,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Fechamento_PDV: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Fechamento de Caixa PDV'
+      ImageIndex = 175
       OnExecute = act_Fechamento_PDVExecute
     end
     object act_Mov_Ordem_Producao: TAction
@@ -3910,7 +3900,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Cad_Ocorrencias: TAction
       Category = 'Cadastro'
       Caption = 'Ocorr'#234'ncias'
-      ImageIndex = 92
+      ImageIndex = 176
       OnExecute = act_Cad_OcorrenciasExecute
     end
     object act_Mov_Bordero_Boleto: TAction
@@ -4144,11 +4134,6 @@ object FrmPrincipal: TFrmPrincipal
       ImageIndex = 58
       OnExecute = act_Rel_Saldo_Contas_DiarioExecute
     end
-    object act_Man_Exporta_Cliente_TXT: TAction
-      Category = 'Movimenta'#231#245'es'
-      Caption = 'Exportar Clientes para TXT'
-      OnExecute = act_Man_Exporta_Cliente_TXTExecute
-    end
     object act_Cad_Rede: TAction
       Category = 'Cadastro'
       Caption = 'Redes'
@@ -4208,18 +4193,6 @@ object FrmPrincipal: TFrmPrincipal
       Caption = 'Exporta'#231#227'o Busca Pre'#231'o'
       ImageIndex = 172
       OnExecute = act_Exportacao_Busca_PrecoExecute
-    end
-    object act_Mov_OS_Balanca: TAction
-      Category = 'Movimenta'#231#245'es'
-      Caption = 'Ordem Servi'#231'o Balan'#231'a'
-      ImageIndex = 110
-      OnExecute = act_Mov_OS_BalancaExecute
-    end
-    object act_Mov_Conferir_Pedido_Tablet: TAction
-      Category = 'Movimenta'#231#245'es'
-      Caption = 'Conferir Pedido Venda Tablet'
-      ImageIndex = 94
-      OnExecute = act_Mov_Conferir_Pedido_TabletExecute
     end
     object act_Mov_NFCe: TAction
       Category = 'Documentos Fiscais'
@@ -4361,11 +4334,6 @@ object FrmPrincipal: TFrmPrincipal
       Category = 'Relat'#243'rios'
       Caption = 'Outras Movimenta'#231#245'es'
       OnExecute = act_Rel_Movimentacao_ProdutoExecute
-    end
-    object act_Mov_Nota_Fiscal_Serie_D: TAction
-      Category = 'Documentos Fiscais'
-      Caption = 'Nota Fiscal S'#233'rie D'
-      OnExecute = act1Execute
     end
     object act_Atualizar_Dados_Fiscais: TAction
       Category = 'Tek_System'

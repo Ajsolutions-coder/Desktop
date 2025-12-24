@@ -259,23 +259,6 @@ object FrmCadPadrao: TFrmCadPadrao
       DesignSize = (
         1141
         46)
-      object lb1: TLabel
-        Left = 15
-        Top = 70
-        Width = 79
-        Height = 13
-        Anchors = [akTop]
-        Caption = 'Escolha o campo'
-        Enabled = False
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = []
-        ParentFont = False
-        Visible = False
-        ExplicitLeft = 10
-      end
       object lb2: TLabel
         Left = 10
         Top = 1
@@ -289,21 +272,6 @@ object FrmCadPadrao: TFrmCadPadrao
         Font.Style = []
         ParentFont = False
       end
-      object Label3: TLabel
-        Left = 1002
-        Top = -9
-        Width = 78
-        Height = 13
-        Caption = 'Pesquisa R'#225'pida'
-        Enabled = False
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clWindowText
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = []
-        ParentFont = False
-        Visible = False
-      end
       object cbbFiltro: TcxComboBox
         Left = 10
         Top = 87
@@ -311,15 +279,19 @@ object FrmCadPadrao: TFrmCadPadrao
         AutoSize = False
         Enabled = False
         Properties.DropDownListStyle = lsEditFixedList
-        TabOrder = 1
+        Properties.Items.Strings = (
+          'CONTEM'
+          'COMECA'
+          'TERMINA')
+        TabOrder = 0
+        Text = 'CONTEM'
         Visible = False
-        ExplicitWidth = 212
         Height = 21
-        Width = 216
+        Width = 79
       end
       object edtFiltro: TcxTextEdit
         Left = 10
-        Top = 19
+        Top = 17
         AutoSize = False
         Properties.CharCase = ecUpperCase
         Properties.OnChange = edtFiltroPropertiesChange
@@ -360,7 +332,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Enabled = False
         Properties.CharCase = ecUpperCase
         Properties.OnChange = edtPesquisaRapidaPropertiesChange
-        TabOrder = 0
+        TabOrder = 1
         Visible = False
         ExplicitWidth = 361
         Height = 21
@@ -792,7 +764,7 @@ object FrmCadPadrao: TFrmCadPadrao
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 46002.576211643520000000
+      ReportDocument.CreationDate = 46014.623798437500000000
       TimeFormat = 0
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2

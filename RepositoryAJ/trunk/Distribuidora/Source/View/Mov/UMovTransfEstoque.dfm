@@ -1,19 +1,18 @@
 inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
   Caption = 'Sistema de Gest'#227'o - Comercial'
-  ClientHeight = 591
+  ClientHeight = 592
   ClientWidth = 964
   OnClose = FormClose
   ExplicitWidth = 976
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 964
-    Height = 550
+    Height = 551
     ExplicitWidth = 964
-    ExplicitHeight = 550
+    ExplicitHeight = 551
     inherited pnlControles: TPanel
-      Top = 485
+      Top = 486
       Width = 954
-      ExplicitTop = 484
       ExplicitWidth = 954
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -55,10 +54,6 @@ inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
     inherited pnlFiltro: TPanel
       Width = 954
       ExplicitWidth = 954
-      inherited lb1: TLabel
-        Left = 6
-        ExplicitLeft = 6
-      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 29
         Width = 29
@@ -66,7 +61,6 @@ inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
       inherited chkTodaParte: TcxCheckBox
         Left = 851
         ExplicitLeft = 847
-        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 178
@@ -86,7 +80,7 @@ inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 954
-      Height = 407
+      Height = 408
       ExplicitWidth = 950
       ExplicitHeight = 405
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -164,7 +158,7 @@ inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
       end
     end
     inherited pnlButoon: TPanel
-      Top = 458
+      Top = 459
       Width = 954
       ExplicitTop = 516
       ExplicitWidth = 950

@@ -1489,220 +1489,145 @@ end;
 procedure IniciarCadastro(Acao: string; pAbertura: TParametro; pIdProduto: Integer = 0);
 var
   objProdutoMov : TProdutoItem;
-  vCodigoProduto: integer;
+  vCodigoProduto: Integer;
+  TransacaoDona : Boolean;
 begin
+  // 🔒 Controle de ownership da transação
+  TransacaoDona := not DMProduto.fdtrnsProduto.Active;
 
-  if not(Assigned(pAbertura.pTransacao)) then
+  if TransacaoDona then
     DMProduto.fdtrnsProduto.StartTransaction;
 
-  DMProduto.fdqryTB_PRODUTO.Close;
-  if (Acao = 'I') then
-  begin
-    // 1 - Abrir o dataset
-    if not(pIdProduto > 0) then
+  try
+    DMProduto.fdqryTB_PRODUTO.Close;
+
+    if (Acao = 'I') then
     begin
-      if not(TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
-        pAbertura.pInteger01 := 0;
+      // 1 - Preparação
+      if not (pIdProduto > 0) then
+      begin
+        if not (TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
+          pAbertura.pInteger01 := 0;
+      end;
+
+      UClassProduto.AbrirQuery(pAbertura);
+
+      // 2 - Inserir produto
+      DMProduto.fdqryTB_PRODUTO.Insert;
+
+      DMProduto.fdqryTB_PRODUTOPRD_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+
+      if (pIdProduto > 0) then
+        DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := pIdProduto
+      else
+      if (TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
+        DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := pAbertura.pInteger01
+      else
+        DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger :=
+          TGlobal.GetInstance.proximoID('TB_PRODUTO');
+
+      vCodigoProduto := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
+
+      // 3 - Campos padrão
+      DMProduto.fdqryTB_PRODUTOPRD_STATUS.AsString           := 'A';
+      DMProduto.fdqryTB_PRODUTOPRD_CONTROLA_ESTOQUE.AsString := 'S';
+      DMProduto.fdqryTB_PRODUTOPRD_CALCULA_COMISSAO.AsString := 'S';
+      DMProduto.fdqryTB_PRODUTOPRD_APLICA_DESCONTO.AsString  := 'S';
+      DMProduto.fdqryTB_PRODUTOPRD_EXPORTAR.AsString         := 'S';
+      DMProduto.fdqryTB_PRODUTOPRD_ESTOQUE_MINIMO.AsFloat    := 0;
+      DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsFloat       := 0;
+      DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString        := 'UN';
+      DMProduto.fdqryTB_PRODUTOPRD_UN_VENDA.AsString         := 'UN';
+      DMProduto.fdqryTB_PRODUTOPRD_PESO_LIQUIDO.AsFloat      := 0;
+      DMProduto.fdqryTB_PRODUTOPRD_PESO_BRUTO.AsFloat        := 0;
+      DMProduto.fdqryTB_PRODUTOPRD_METRAGEM_CUBICA.AsFloat   := 0;
+      DMProduto.fdqryTB_PRODUTOPRD_PRECO_CUSTO.AsFloat       := 0;
+      DMProduto.fdqryTB_PRODUTOPRD_LUCRO.AsFloat             := 0;
+      DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString     := 'N';
+      DMProduto.fdqryTB_PRODUTOPRD_FATOR_VOLUME.AsString     := 'M';
+      DMProduto.fdqryTB_PRODUTOPRD_VOLUME.AsInteger          := 1;
+
+      if (pAbertura.pString01 <> '') then
+        DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString := pAbertura.pString01;
+
+      if (pAbertura.pString02 <> '') then
+        DMProduto.fdqryTB_PRODUTOPRD_NCM.AsString := pAbertura.pString02;
+
+      if (pAbertura.pString03 <> '') then
+        DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString := pAbertura.pString03;
+
+      if (pAbertura.pCurrency01 > 0) then
+        DMProduto.fdqryTB_PRODUTOPRD_PRECO_CUSTO.AsCurrency := pAbertura.pCurrency01;
+
+      // 4 - Gravar produto
+      if (DMProduto.fdqryTB_PRODUTO.State in [dsInsert, dsEdit]) then
+        DMProduto.fdqryTB_PRODUTO.Post;
+
+      // 5 - Código de barras
+      if (pAbertura.pString04 <> '') then
+        UClassProduto.IncluirCodigoBarras(pAbertura.pString04);
+
+      // 6 - Tributos
+      DMProduto.fdqryTB_PRODUTO_TRIBUTO.Insert;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger := vCodigoProduto;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ORIGEM.AsString := '0';
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_TIPO_PRODUTO.AsString := '00';
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ALIQ.AsCurrency := 0;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MVA.AsCurrency := 0;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_BC.AsCurrency := 0;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_ALIQ.AsCurrency := 0;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_RED_BC.AsCurrency := 0;
+
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST.AsString        := TGlobal.GetInstance.EmpcIpiCst;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ALIQ.AsCurrency     := TGlobal.GetInstance.EmpcIpiAliq;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_SAI.AsString    := TGlobal.GetInstance.EmpcPisCstSai;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_SAI.AsCurrency := TGlobal.GetInstance.EmpcPisAliqSai;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_ENT.AsString    := TGlobal.GetInstance.EmpcPisCstEnt;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_ENT.AsCurrency := TGlobal.GetInstance.EmpcPisAliqEnt;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_SAI.AsString := TGlobal.GetInstance.EmpcCofinsCstSai;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_SAI.AsCurrency := TGlobal.GetInstance.EmpcCofinsAliqSai;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_ENT.AsString := TGlobal.GetInstance.EmpcCofinsCstEnt;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT.AsCurrency := TGlobal.GetInstance.EmpcCofinsAliqEnt;
+
+      if (pAbertura.pString05 <> '') then
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CEST.AsString := pAbertura.pString05;
+
+      if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.State in [dsInsert, dsEdit]) then
+        DMProduto.fdqryTB_PRODUTO_TRIBUTO.Post;
+
+      // 🔓 Commit definitivo – libera locks
+      if TransacaoDona and DMProduto.fdtrnsProduto.Active then
+        DMProduto.fdtrnsProduto.Commit;
+
+      // 🔄 Reabrir dados já fora da transação
+      DMProduto.fdqryTB_PRODUTO.Refresh;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTO.Refresh;
+
+      UClassProduto.AbrirQueryMov(vCodigoProduto, StartOfTheMonth(Date), EndOfTheMonth(Date));
+      UClassProduto.AbrirQueryCodBarras(vCodigoProduto);
+      UClassProduto.AbrirQueryListaPromocao(vCodigoProduto);
+      UClassProduto.AbrirQueryListaUnidades(vCodigoProduto);
+      UClassProduto.AbrirQueryListaGrade(vCodigoProduto);
     end;
 
-    UClassProduto.AbrirQuery(pAbertura);
-
-    // 2 - Incluir o novo registro
-    DMProduto.fdqryTB_PRODUTO.Insert;
-
-    // 3 - Buscar o ultimo sequencial
-    DMProduto.fdqryTB_PRODUTOPRD_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
-    if (pIdProduto > 0) then
+    if (Acao = 'A') then
     begin
-      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := pIdProduto;
-    end
-    else
-    if (TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
-      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger :=  pAbertura.pInteger01
-    else
-      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_PRODUTO');
-
-    //Guardo para herança
-    vCodigoProduto := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
-
-    // 4 - Preecher os campos chave
-    DMProduto.fdqryTB_PRODUTOPRD_STATUS.AsString           := 'A';
-    DMProduto.fdqryTB_PRODUTOPRD_CONTROLA_ESTOQUE.AsString := 'S';
-    DMProduto.fdqryTB_PRODUTOPRD_CALCULA_COMISSAO.AsString := 'S';
-    DMProduto.fdqryTB_PRODUTOPRD_APLICA_DESCONTO.AsString  := 'S';
-    DMProduto.fdqryTB_PRODUTOPRD_EXPORTAR.AsString         := 'S';
-    DMProduto.fdqryTB_PRODUTOPRD_ESTOQUE_MINIMO.AsFloat    := 0;
-    DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsFloat       := 0;
-    DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString        := 'UN';
-    DMProduto.fdqryTB_PRODUTOPRD_UN_VENDA.AsString         := 'UN';
-    DMProduto.fdqryTB_PRODUTOPRD_PESO_LIQUIDO.AsFloat      := 0;
-    DMProduto.fdqryTB_PRODUTOPRD_PESO_BRUTO.AsFloat        := 0;
-    DMProduto.fdqryTB_PRODUTOPRD_METRAGEM_CUBICA.AsFloat   := 0;
-    DMProduto.fdqryTB_PRODUTOPRD_PRECO_CUSTO.AsFloat       := 0;
-    DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsFloat       := 0;
-    DMProduto.fdqryTB_PRODUTOPRD_LUCRO.AsFloat             := 0;
-    DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString     := 'N';
-    DMProduto.fdqryTB_PRODUTOPRD_FATOR_VOLUME.AsString     := 'M';
-    DMProduto.fdqryTB_PRODUTOPRD_VOLUME.AsInteger          := 1;
-
-    // Descrição
-    if (pAbertura.pString01 <> EmptyStr) then
-      DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString := pAbertura.pString01;
-
-    // NCM
-    if (pAbertura.pString02 <> EmptyStr) then
-      DMProduto.fdqryTB_PRODUTOPRD_NCM.AsString := pAbertura.pString02;
-
-    // UN Medida
-    if (pAbertura.pString03 <> EmptyStr) then
-      DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString := pAbertura.pString03;
-
-    // Custo do produto
-    if (pAbertura.pCurrency01 > 0) then
-      DMProduto.fdqryTB_PRODUTOPRD_PRECO_CUSTO.AsCurrency := pAbertura.pCurrency01;
-
-    // Comitar Produto para gravar no banco (pode ser chave estrangeira para cores, veiculo entre outras tabelas)
-    if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
-      DMProduto.fdqryTB_PRODUTO.Post;
-
-    // Código barras
-    if (pAbertura.pString04 <> EmptyStr) then
-      UClassProduto.IncluirCodigoBarras(pAbertura.pString04);
-
-    // Comitar Produto para gravar no banco (pode ser chave estrangeira para cores, veiculo entre outras tabelas)
-    if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
-      DMProduto.fdqryTB_PRODUTO.Post;
-
-    //Abro a tabela com os dados
-    //UClassProduto.AbrirQueryProdutoHeranca(vCodigoProduto);
-    // Gravar cabeçalho do produto nas outras empresas
-    //UClassProduto.ExportarProdutoEmpresasHeranca();
-
-    // Incluir registro Produto Tributos
-    DMProduto.fdqryTB_PRODUTO_TRIBUTO.Insert;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ORIGEM.AsString := '0';
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_TIPO_PRODUTO.AsString := '00';
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ALIQ.AsCurrency := 0;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MVA.AsCurrency := 0;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_BC.AsCurrency := 0;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_ALIQ.AsCurrency := 0;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_RED_BC.AsCurrency := 0;
-
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST.AsString            := TGlobal.GetInstance.EmpcIpiCst;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ALIQ.AsCurrency         := TGlobal.GetInstance.EmpcIpiAliq;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_SAI.AsString        := TGlobal.GetInstance.EmpcPisCstSai;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_SAI.AsCurrency     := TGlobal.GetInstance.EmpcPisAliqSai;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_ENT.AsString        := TGlobal.GetInstance.EmpcPisCstEnt;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_ENT.AsCurrency     := TGlobal.GetInstance.EmpcPisAliqEnt;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_SAI.AsString    := TGlobal.GetInstance.EmpcCofinsCstSai;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_SAI.AsCurrency := TGlobal.GetInstance.EmpcCofinsAliqSai;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_ENT.AsString    := TGlobal.GetInstance.EmpcCofinsCstEnt;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT.AsCurrency := TGlobal.GetInstance.EmpcCofinsAliqEnt;
-
-    // CEST
-    if (pAbertura.pString05 <> EmptyStr) then
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CEST.AsString := pAbertura.pString05;
-
-    // Comitar Produto Tributo para gravar no banco
-    if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.State in [dsEdit, dsInsert]) then
-      DMProduto.fdqryTB_PRODUTO_TRIBUTO.Post;
-
-    if (DMProduto.fdtrnsProduto.Active) then
-      DMProduto.fdtrnsProduto.CommitRetaining;
-    // Colocar Query em edição
-    DMProduto.fdqryTB_PRODUTO.Edit;
-    DMProduto.fdqryTB_PRODUTO_TRIBUTO.Edit;
-
-//    // Incluir Movimentação de inclusão
-//    // Alimentar Objeto RecebimentoItem para inclusão do registro de Movimentação
-//    objProdutoMov := TProdutoItem.Create;
-//    try
-//      objProdutoMov.PrdmProduto          := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
-//      objProdutoMov.PrdmTipo             := 'IN';
-//      objProdutoMov.PrdmDtMovimento      := getDate;
-//      objProdutoMov.PrdmQuantidade       := 0;
-//      objProdutoMov.PrdmHistorico        := 'INCLUSAO DO PRODUTO';
-//      objProdutoMov.PrdmDtLancamento     := getNow();
-//      objProdutoMov.PrdmOrigemMovimento  := 'CADASTRO';
-//      objProdutoMov.PrdmOrigemNumero     := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
-//      objProdutoMov.PrdmUsuario          := TGlobal.GetInstance.UsuId;
-//      // Incluir Movimentação para o Recebimento
-//      UClassProduto.IncluirMovimentacaoProduto(objProdutoMov, DMProduto.fdtrnsProduto);
-//      UClassProduto.IncluirMovimentacaoProdutoNF(objProdutoMov, DMProduto.fdtrnsProduto);
-//    finally
-//      FreeAndNil(objProdutoMov);
-//    end;
-
-    UclassProduto.AbrirQueryMov(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger, StartOfTheMonth(getDate), EndOfTheMonth(getDate));
-
-    // Abrir Query Código Baras
-    UclassProduto.AbrirQueryCodBarras(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-
-    // Abrir Query Promocao
-    UclassProduto.AbrirQueryListaPromocao(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-//
-//    // Abrir Query Tributos Produtos
-//    UclassProduto.AbrirQueryTributo (DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-
-    // Abrir Query Unidades
-    UclassProduto.AbrirQueryListaUnidades(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-
-    // Abrir Query Grades
-    UclassProduto.AbrirQueryListaGrade(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-  end;
-  if (Acao = 'A') then
-  begin
-    // 1 - Abrir o dataset
-    AbrirQuery(pAbertura);
-    // 2 - Colocar o dataset em modo de edição
-    DMProduto.fdqryTB_PRODUTO.Edit;
-    // 3 - Colocar o dataset em modo de edição
-    DMProduto.fdqryTB_PRODUTO_TRIBUTO.Edit;
-    // 4 - Colocar o dataset em modo de edição
-    if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B') then
-      DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Edit;
-
-    // Copiar Query para Auditar
-    QryAnterior := TFDQuery.Create(nil);
-    QryAnterior.Connection := DMBase.fdconBase;
-    QryAnterior.Transaction := DMProduto.fdtrnsProduto;
-    QryAnterior.Close;
-    QryAnterior.SQL.Clear;
-    QryAnterior.SQL.Text := DMProduto.fdqryTB_PRODUTO.SQL.Text;
-    QryAnterior.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-    QryAnterior.ParamByName('prd_id').AsInteger := pAbertura.pInteger01;
-    QryAnterior.Open;
-
-    // Copiar Query Tributos para Auditar
-    QryTributosAnterior := TFDQuery.Create(nil);
-    QryTributosAnterior.Connection := DMBase.fdconBase;
-    QryTributosAnterior.Transaction := DMProduto.fdtrnsProduto;
-    QryTributosAnterior.Close;
-    QryTributosAnterior.SQL.Clear;
-    QryTributosAnterior.SQL.Text := DMProduto.fdqryTB_PRODUTO_TRIBUTO.SQL.Text;
-    QryTributosAnterior.ParamByName('prdt_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-    QryTributosAnterior.ParamByName('prdt_produto').AsInteger := pAbertura.pInteger01;
-    QryTributosAnterior.Open;
-
-    if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B') then
-    begin
-      QryVeiculoAnterior := TFDQuery.Create(nil);
-      QryVeiculoAnterior.Connection := DMBase.fdconBase;
-      QryVeiculoAnterior.Transaction := DMProduto.fdtrnsProduto;
-      QryVeiculoAnterior.Close;
-      QryVeiculoAnterior.SQL.Clear;
-      QryVeiculoAnterior.SQL.Text := DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.SQL.Text;
-      QryVeiculoAnterior.ParamByName('prdn_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-      QryVeiculoAnterior.ParamByName('prdn_produto').AsInteger := pAbertura.pInteger01;
-      QryVeiculoAnterior.Open;
+      AbrirQuery(pAbertura);
+      DMProduto.fdqryTB_PRODUTO.Edit;
+      DMProduto.fdqryTB_PRODUTO_TRIBUTO.Edit;
     end;
-  end;
-  if (Acao = 'E') or (Acao = 'V') then
-  begin
-    // 1 - Abrir o dataset
-    AbrirQuery(pAbertura);
+
+    if (Acao = 'E') or (Acao = 'V') then
+      AbrirQuery(pAbertura);
+
+  except
+    on E: Exception do
+    begin
+      if TransacaoDona and DMProduto.fdtrnsProduto.Active then
+        DMProduto.fdtrnsProduto.Rollback;
+      raise;
+    end;
   end;
 end;
 
@@ -3269,79 +3194,96 @@ begin
   end;
 end;
 
-procedure ExcluirMovimentacaoEstoqueNF(pOrigem: string; pNumeroOrigem, pItemOrigem: integer; pTransacao: TFDTransaction);
+procedure ExcluirMovimentacaoEstoqueNF(pOrigem: string;
+  pNumeroOrigem, pItemOrigem: Integer; pTransacao: TFDTransaction);
 var
-  Query: TFDQuery;
-  QueryEstoque: TFDQuery;
+  QSel, QDel: TFDQuery;
+  TxLocal: TFDTransaction;
+  UsarTxExterna: Boolean;
 begin
-  QueryEstoque := TFDQuery.Create(nil);
+  UsarTxExterna := Assigned(pTransacao);
+
+  if not UsarTxExterna then
+  begin
+    TxLocal := TFDTransaction.Create(nil);
+    TxLocal.Connection := DMBase.fdconBase;
+  end
+  else
+    TxLocal := pTransacao;
   try
-    QueryEstoque.Connection := DMBase.fdconBase;
-    QueryEstoque.Transaction := pTransacao;
-    // Alimenta query com produtos que precisarão atualizar o estoque
-    QueryEstoque.Close;
-    QueryEstoque.SQL.Clear;
-    QueryEstoque.SQL.Add(' select                                                    ');
-    QueryEstoque.SQL.Add('     tb_produto_movimento_nf.pmnf_produto                     ');
-    QueryEstoque.SQL.Add(' from tb_produto_movimento_nf                                 ');
-    QueryEstoque.SQL.Add(' where (pmnf_empresa = :pmnf_empresa) and                   ');
-    QueryEstoque.SQL.Add('       (pmnf_origem_movimento = :pmnf_origem_movimento) and ');
-    QueryEstoque.SQL.Add('       (pmnf_origem_numero = :pmnf_origem_numero)           ');
-
-    if (pItemOrigem > 0) then
-      QueryEstoque.SQL.Add('      and (pmnf_origem_item = :pmnf_origem_item)           ');
-
-    QueryEstoque.ParamByName('pmnf_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-    QueryEstoque.ParamByName('pmnf_origem_movimento').AsString := pOrigem;
-    QueryEstoque.ParamByName('pmnf_origem_numero').AsInteger := pNumeroOrigem;
-
-    if (pItemOrigem > 0) then
-      QueryEstoque.ParamByName('pmnf_origem_item').AsInteger := pItemOrigem;
-
-    QueryEstoque.open;
-
-    // Excluir Movimentações
-    Query := TFDQuery.Create(nil);
+    QSel := TFDQuery.Create(nil);
+    QDel := TFDQuery.Create(nil);
     try
-      Query.Connection := DMBase.fdconBase;
-      Query.Transaction := pTransacao;
+      QSel.Connection := DMBase.fdconBase;
+      QDel.Connection := DMBase.fdconBase;
 
-      Query.Close;
-      Query.SQL.Clear;
-      Query.SQL.Add(' delete from tb_produto_movimento_nf                           ');
-      Query.SQL.Add(' where (pmnf_empresa = :pmnf_empresa) and                   ');
-      Query.SQL.Add('       (pmnf_origem_movimento = :pmnf_origem_movimento) and ');
-      Query.SQL.Add('       (pmnf_origem_numero = :pmnf_origem_numero)           ');
+      QSel.Transaction := TxLocal;
+      QDel.Transaction := TxLocal;
 
-      if (pItemOrigem > 0) then
-        Query.SQL.Add('      and (pmnf_origem_item = :pmnf_origem_item)           ');
+      if not TxLocal.Active then
+        TxLocal.StartTransaction;
 
-      Query.ParamByName('pmnf_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-      Query.ParamByName('pmnf_origem_movimento').AsString := pOrigem;
-      Query.ParamByName('pmnf_origem_numero').AsInteger := pNumeroOrigem;
+      { 1) Seleciona produtos }
+      QSel.SQL.Text :=
+        'select pmnf_produto '+
+        '  from tb_produto_movimento_nf '+
+        ' where pmnf_empresa = :pmnf_empresa '+
+        '   and pmnf_origem_movimento = :pmnf_origem_movimento '+
+        '   and pmnf_origem_numero    = :pmnf_origem_numero ';
 
-      if (pItemOrigem > 0) then
-        Query.ParamByName('pmnf_origem_item').AsInteger := pItemOrigem;
+      if pItemOrigem > 0 then
+        QSel.SQL.Add('   and pmnf_origem_item      = :pmnf_origem_item ');
 
-      Query.ExecSQL;
-      if (pTransacao.Active) then
-        pTransacao.CommitRetaining;
-    finally
-      FreeAndNil(Query);
+      QSel.ParamByName('pmnf_empresa').AsInteger        := TGlobal.GetInstance.EmpId;
+      QSel.ParamByName('pmnf_origem_movimento').AsString := pOrigem;
+      QSel.ParamByName('pmnf_origem_numero').AsInteger  := pNumeroOrigem;
+      if pItemOrigem > 0 then
+        QSel.ParamByName('pmnf_origem_item').AsInteger  := pItemOrigem;
+
+      QSel.Open;
+
+      { 2) Delete }
+      QDel.SQL.Text :=
+        'delete from tb_produto_movimento_nf '+
+        ' where pmnf_empresa = :pmnf_empresa '+
+        '   and pmnf_origem_movimento = :pmnf_origem_movimento '+
+        '   and pmnf_origem_numero    = :pmnf_origem_numero ';
+
+      if pItemOrigem > 0 then
+        QDel.SQL.Add('   and pmnf_origem_item      = :pmnf_origem_item ');
+
+      QDel.ParamByName('pmnf_empresa').AsInteger        := TGlobal.GetInstance.EmpId;
+      QDel.ParamByName('pmnf_origem_movimento').AsString := pOrigem;
+      QDel.ParamByName('pmnf_origem_numero').AsInteger  := pNumeroOrigem;
+      if pItemOrigem > 0 then
+        QDel.ParamByName('pmnf_origem_item').AsInteger  := pItemOrigem;
+
+      QDel.ExecSQL;
+
+      { 3) Recalcula estoque }
+      QSel.First;
+      while not QSel.Eof do
+      begin
+        UClassProduto.RecalcularEstoqueNF(
+          QSel.FieldByName('pmnf_produto').AsInteger,
+          TxLocal
+        );
+        QSel.Next;
+      end;
+
+      { 4) Commit único }
+      if not UsarTxExterna then
+        TxLocal.Commit;
+    except
+      if TxLocal.Active then
+        TxLocal.Rollback;
+      raise;
     end;
-
-    // Atualizar o estoque
-    QueryEstoque.First;
-    while not(QueryEstoque.Eof) do
-    begin
-      UClassProduto.RecalcularEstoqueNF(QueryEstoque.FieldByName('pmnf_produto').AsInteger, pTransacao);
-      QueryEstoque.Next;
-    end;
-    if (pTransacao.Active) then
-      pTransacao.CommitRetaining;
-    QueryEstoque.Close;
   finally
-    FreeAndNil(QueryEstoque);
+    QSel.Free;
+    QDel.Free;
+    if not UsarTxExterna then
+      TxLocal.Free;
   end;
 end;
 
@@ -3390,84 +3332,87 @@ begin
   DMProduto.fdqryLISTA_PRODUTO_MOV.Close;
 end;
 
-procedure RecalcularEstoqueProduto(pProduto: integer; pTransacao: TFDTransaction);
+procedure RecalcularEstoqueProduto(
+  pProduto: Integer;
+  pTransacao: TFDTransaction
+);
 var
   Query: TFDQuery;
+  vQuantidade: Currency;
 begin
+  if not Assigned(pTransacao) then
+    raise Exception.Create(
+      'Recalcular Estoque do Produto exige transação ativa'
+    );
+
+  // 🔹 Calcula estoque dentro da MESMA transação
+  vQuantidade :=
+    UClassProduto.RetornarEstoqueProduto(
+      pProduto,
+      pTransacao
+    );
+
   Query := TFDQuery.Create(nil);
   try
-    Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMBase.fdtrnsBase;
-    try
-      Query.Close;
-      Query.SQL.Clear;
-      Query.SQL.Add('update tb_produto set ');
-      Query.SQL.Add('  tb_produto.prd_estoque =  :quantidade ');
-      Query.SQL.Add('where                                                              ');
-      Query.SQL.Add('  (tb_produto.prd_empresa = :prd_empresa) and                     ');
-      Query.SQL.Add('  (tb_produto.prd_id = :prd_id)                                    ');
-      Query.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-      Query.ParamByName('prd_id').AsInteger := pProduto;
-      Query.ParamByName('quantidade').AsCurrency := UClassProduto.RetornarEstoqueProduto(pProduto, pTransacao);
-      Query.ExecSQL;
-      if (DMBase.fdtrnsBase.Active) then
-        DMBase.fdtrnsBase.Commit;
-    except
-      on E : Exception do
-      begin
-        if (DMBase.fdtrnsBase.Active) then
-          DMBase.fdtrnsBase.Rollback;
-        raise Exception.Create(E.Message);
-      end;
-    end;
+    Query.Connection  := DMBase.fdconBase;
+    Query.Transaction := pTransacao;
+
+    Query.SQL.Clear;
+    Query.SQL.Add('update tb_produto set ');
+    Query.SQL.Add('  prd_estoque = :quantidade ');
+    Query.SQL.Add('where prd_empresa = :prd_empresa ');
+    Query.SQL.Add('  and prd_id      = :prd_id      ');
+
+    Query.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('prd_id').AsInteger      := pProduto;
+    Query.ParamByName('quantidade').AsCurrency := vQuantidade;
+
+    Query.ExecSQL;
   finally
-    Query.Close;
-    FreeAndNil(Query);
+    Query.Free;
   end;
 end;
 
-procedure AtualizarEstoqueProduto(pTipoMov: string; pProduto: integer; pQuantidade: currency; pTransacao: TFDTransaction);
+procedure AtualizarEstoqueProduto(
+  pTipoMov: string;
+  pProduto: Integer;
+  pQuantidade: Currency;
+  pTransacao: TFDTransaction
+);
 var
   Query: TFDQuery;
 begin
+  if not Assigned(pTransacao) then
+    raise Exception.Create(
+      'Atualizar Estoque do Produto exige transação ativa'
+    );
+
   Query := TFDQuery.Create(nil);
   try
-    Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMBase.fdtrnsBase;
-    try
-      Query.Close;
-      Query.SQL.Clear;
-      Query.SQL.Add('update tb_produto set ');
+    Query.Connection  := DMBase.fdconBase;
+    Query.Transaction := pTransacao;
 
-      if (pTipoMov = 'ENT') then
-        Query.SQL.Add('  tb_produto.prd_estoque =  (tb_produto.prd_estoque + :quantidade) ')
-      else
-      if (pTipoMov = 'SAI') then
-        Query.SQL.Add('  tb_produto.prd_estoque =  (tb_produto.prd_estoque - :quantidade) ')
-      else
-        Query.SQL.Add('  tb_produto.prd_estoque =  :quantidade ');
+    Query.SQL.Clear;
+    Query.SQL.Add('update tb_produto set ');
 
-      Query.SQL.Add('where                                                              ');
-      Query.SQL.Add('  (tb_produto.prd_empresa = :prd_empresa) and                     ');
-      Query.SQL.Add('  (tb_produto.prd_id = :prd_id)                                    ');
-      Query.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-      Query.ParamByName('prd_id').AsInteger := pProduto;
-      Query.ParamByName('quantidade').AsCurrency := pQuantidade;
-      Query.ExecSQL;
+    if pTipoMov = 'ENT' then
+      Query.SQL.Add('  prd_estoque = prd_estoque + :quantidade ')
+    else
+    if pTipoMov = 'SAI' then
+      Query.SQL.Add('  prd_estoque = prd_estoque - :quantidade ')
+    else
+      Query.SQL.Add('  prd_estoque = :quantidade ');
 
-      if (DMBase.fdtrnsBase.Active) then
-        DMBase.fdtrnsBase.Commit;
-    except
-      on E : Exception do
-      begin
-        if (DMBase.fdtrnsBase.Active) then
-          DMBase.fdtrnsBase.Rollback;
-        raise Exception.Create(E.Message);
-      end;
-    end;
+    Query.SQL.Add('where prd_empresa = :prd_empresa ');
+    Query.SQL.Add('  and prd_id      = :prd_id      ');
+
+    Query.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('prd_id').AsInteger      := pProduto;
+    Query.ParamByName('quantidade').AsCurrency := pQuantidade;
+
+    Query.ExecSQL;
   finally
-    Query.Close;
-    FreeAndNil(Query);
+    Query.Free;
   end;
 end;
 
@@ -3485,10 +3430,11 @@ var
     ATipo: string
   );
   begin
+    // 🔒 Sequencial protegido pela mesma transação
     vSeq :=
       UClassProduto.SequencialProdutoMov(
         pProdutoMov.PrdmProduto,
-        nil
+        pTransacao
       );
 
     Query.SQL.Text :=
@@ -3503,20 +3449,22 @@ var
       ' :CUSTODIA, :CUSTODIATOT, :ORIGNUM, :ORIGITEM, :ORIGMOV, ' +
       ' :DTLAN, :USR, :COR, :GRADE, :SETOR, :HIST )';
 
-    Query.ParamByName('EMP').AsInteger      := AEmpresa;
-    Query.ParamByName('PROD').AsInteger     := pProdutoMov.PrdmProduto;
-    Query.ParamByName('SEQ').AsInteger      := vSeq;
-    Query.ParamByName('TIPO').AsString      := ATipo;
-    Query.ParamByName('DTMOV').AsDate       := pProdutoMov.PrdmDtMovimento;
-    Query.ParamByName('QTD').AsFloat        := pProdutoMov.PrdmQuantidade;
-    Query.ParamByName('CUSTODIA').AsFloat   := pProdutoMov.PrdmCustoDia;
-    Query.ParamByName('CUSTODIATOT').AsFloat:= pProdutoMov.PrdmQuantidade * pProdutoMov.PrdmCustoDia;
-    Query.ParamByName('ORIGNUM').AsInteger  := pProdutoMov.PrdmOrigemNumero;
-    Query.ParamByName('ORIGMOV').AsString   := pProdutoMov.PrdmOrigemMovimento;
-    Query.ParamByName('DTLAN').AsDateTime   := pProdutoMov.PrdmDtLancamento;
-    Query.ParamByName('USR').AsInteger      := pProdutoMov.PrdmUsuario;
-    Query.ParamByName('SETOR').AsInteger    := pProdutoMov.PrdmSetor;
-    Query.ParamByName('HIST').AsString      := pProdutoMov.PrdmHistorico;
+    Query.ParamByName('EMP').AsInteger    := AEmpresa;
+    Query.ParamByName('PROD').AsInteger   := pProdutoMov.PrdmProduto;
+    Query.ParamByName('SEQ').AsInteger    := vSeq;
+    Query.ParamByName('TIPO').AsString    := ATipo;
+    Query.ParamByName('DTMOV').AsDate     := pProdutoMov.PrdmDtMovimento;
+    Query.ParamByName('QTD').AsFloat      := pProdutoMov.PrdmQuantidade;
+    Query.ParamByName('CUSTODIA').AsFloat := pProdutoMov.PrdmCustoDia;
+    Query.ParamByName('CUSTODIATOT').AsFloat :=
+      pProdutoMov.PrdmQuantidade * pProdutoMov.PrdmCustoDia;
+
+    Query.ParamByName('ORIGNUM').AsInteger := pProdutoMov.PrdmOrigemNumero;
+    Query.ParamByName('ORIGMOV').AsString  := pProdutoMov.PrdmOrigemMovimento;
+    Query.ParamByName('DTLAN').AsDateTime  := pProdutoMov.PrdmDtLancamento;
+    Query.ParamByName('USR').AsInteger     := pProdutoMov.PrdmUsuario;
+    Query.ParamByName('SETOR').AsInteger   := pProdutoMov.PrdmSetor;
+    Query.ParamByName('HIST').AsString     := pProdutoMov.PrdmHistorico;
 
     if pProdutoMov.PrdmOrigemItem > 0 then
       Query.ParamByName('ORIGITEM').AsInteger := pProdutoMov.PrdmOrigemItem
@@ -3533,7 +3481,7 @@ var
     else
       Query.ParamByName('GRADE').Clear;
 
-    // Custo médio
+    // 🔹 Custo médio
     if pProdutoMov.PrdmCustoUN <= 0 then
       pProdutoMov.PrdmCustoUN :=
         UClassProduto.RetornarCustoMedio(
@@ -3546,20 +3494,17 @@ var
     Query.ParamByName('CUSTO').AsFloat :=
       pProdutoMov.PrdmQuantidade * pProdutoMov.PrdmCustoUN;
 
-    DMBase.fdconBase.StartTransaction;
-    try
-      Query.ExecSQL;
-      DMBase.fdconBase.Commit;
-    except
-      DMBase.fdconBase.Rollback;
-      raise;
-    end;
+    Query.ExecSQL;
   end;
 
 begin
+  if not Assigned(pTransacao) then
+    raise Exception.Create('Transação obrigatória em Incluir Movimentação do Produto');
+
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
+    Query.Transaction := pTransacao;
 
     // 🔹 Movimento principal
     InserirMovimento(
@@ -3567,15 +3512,15 @@ begin
       pProdutoMov.PrdmTipo
     );
 
-    // 🔹 Atualiza estoque
+    // 🔹 Atualiza estoque (MESMA transação)
     UClassProduto.AtualizarEstoqueProduto(
       pProdutoMov.PrdmTipo,
       pProdutoMov.PrdmProduto,
       pProdutoMov.PrdmQuantidade,
-      nil
+      pTransacao
     );
 
-    // 🔹 Empresa cópia (se existir)
+    // 🔹 Empresa cópia
     if TGlobal.GetInstance.EmpTipoEmpresa = 'B' then
     begin
       vSetorMov :=
@@ -3594,7 +3539,7 @@ begin
             pProdutoMov.PrdmTipo,
             pProdutoMov.PrdmProduto,
             pProdutoMov.PrdmQuantidade,
-            nil
+            pTransacao
           );
         end;
       finally
@@ -3614,18 +3559,22 @@ function SequencialProdutoMov(
 var
   Query: TFDQuery;
 begin
-  Result := 1;
+  if not Assigned(pTransacao) then
+    raise Exception.Create(
+      'Sequencial do Produto exige transação ativa'
+    );
 
   Query := TFDQuery.Create(nil);
   try
-    Query.Connection := DMBase.fdconBase;
-    // ❌ NÃO usa pTransacao (intencional)
+    Query.Connection  := DMBase.fdconBase;
+    Query.Transaction := pTransacao;
 
     Query.SQL.Text :=
       'select coalesce(max(pm.prdm_sequencia), 0) + 1 as sequencial ' +
       'from tb_produto_movimento pm ' +
       'where pm.prdm_empresa = :EMP ' +
-      '  and pm.prdm_produto = :PROD';
+      '  and pm.prdm_produto = :PROD ' +
+      'for update';
 
     Query.ParamByName('EMP').AsInteger  := TGlobal.GetInstance.EmpId;
     Query.ParamByName('PROD').AsInteger := pProduto;
@@ -3669,83 +3618,94 @@ begin
   end;
 end;
 
-
-procedure ExcluirMovimentacaoEstoque(pOrigem: string; pNumeroOrigem, pItemOrigem: integer; pTransacao: TFDTransaction);
+procedure ExcluirMovimentacaoEstoque(
+  pOrigem: string;
+  pNumeroOrigem, pItemOrigem: Integer;
+  pTransacao: TFDTransaction
+);
 var
   Query: TFDQuery;
   QueryEstoque: TFDQuery;
 begin
+  if not Assigned(pTransacao) then
+    raise Exception.Create(
+      'ExcluirMovimentacaoEstoque exige transação ativa'
+    );
+
   QueryEstoque := TFDQuery.Create(nil);
   try
-    QueryEstoque.Connection := DMBase.fdconBase;
+    QueryEstoque.Connection  := DMBase.fdconBase;
     QueryEstoque.Transaction := pTransacao;
-    // Alimenta query com produtos que precisarão atualizar o estoque
-    QueryEstoque.Close;
+
     QueryEstoque.SQL.Clear;
-    QueryEstoque.SQL.Add(' select                                                    ');
-    QueryEstoque.SQL.Add('     tb_produto_movimento.prdm_produto                     ');
-    QueryEstoque.SQL.Add(' from tb_produto_movimento                                 ');
-    QueryEstoque.SQL.Add(' where (prdm_empresa = :prdm_empresa) and                   ');
-    QueryEstoque.SQL.Add('       (prdm_origem_movimento = :prdm_origem_movimento) and ');
-    QueryEstoque.SQL.Add('       (prdm_origem_numero = :prdm_origem_numero)           ');
+    QueryEstoque.SQL.Add(
+      'select distinct prdm_produto ' +
+      'from tb_produto_movimento ' +
+      'where prdm_empresa = :empresa ' +
+      '  and prdm_origem_movimento = :origem ' +
+      '  and prdm_origem_numero = :numero '
+    );
 
-    if (pItemOrigem > 0) then
-      QueryEstoque.SQL.Add('      and (prdm_origem_item = :prdm_origem_item)           ');
+    if pItemOrigem > 0 then
+      QueryEstoque.SQL.Add(
+        '  and prdm_origem_item = :item '
+      );
 
-    QueryEstoque.ParamByName('prdm_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-    QueryEstoque.ParamByName('prdm_origem_movimento').AsString := pOrigem;
-    QueryEstoque.ParamByName('prdm_origem_numero').AsInteger := pNumeroOrigem;
+    QueryEstoque.ParamByName('empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    QueryEstoque.ParamByName('origem').AsString   := pOrigem;
+    QueryEstoque.ParamByName('numero').AsInteger  := pNumeroOrigem;
 
-    if (pItemOrigem > 0) then
-      QueryEstoque.ParamByName('prdm_origem_item').AsInteger := pItemOrigem;
+    if pItemOrigem > 0 then
+      QueryEstoque.ParamByName('item').AsInteger := pItemOrigem;
 
-    QueryEstoque.open;
+    QueryEstoque.Open;
 
-    // Excluir Movimentações
     Query := TFDQuery.Create(nil);
     try
-      Query.Connection := DMBase.fdconBase;
+      Query.Connection  := DMBase.fdconBase;
       Query.Transaction := pTransacao;
 
-      Query.Close;
       Query.SQL.Clear;
-      Query.SQL.Add(' delete from tb_produto_movimento                           ');
-      Query.SQL.Add(' where (prdm_empresa = :prdm_empresa) and                   ');
-      Query.SQL.Add('       (prdm_origem_movimento = :prdm_origem_movimento) and ');
-      Query.SQL.Add('       (prdm_origem_numero = :prdm_origem_numero)           ');
+      Query.SQL.Add(
+        'delete from tb_produto_movimento ' +
+        'where prdm_empresa = :empresa ' +
+        '  and prdm_origem_movimento = :origem ' +
+        '  and prdm_origem_numero = :numero '
+      );
 
-      if (pItemOrigem > 0) then
-        Query.SQL.Add('      and (prdm_origem_item = :prdm_origem_item)           ');
+      if pItemOrigem > 0 then
+        Query.SQL.Add(
+          '  and prdm_origem_item = :item '
+        );
 
-      Query.ParamByName('prdm_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-      Query.ParamByName('prdm_origem_movimento').AsString := pOrigem;
-      Query.ParamByName('prdm_origem_numero').AsInteger := pNumeroOrigem;
+      Query.ParamByName('empresa').AsInteger := TGlobal.GetInstance.EmpId;
+      Query.ParamByName('origem').AsString   := pOrigem;
+      Query.ParamByName('numero').AsInteger  := pNumeroOrigem;
 
-      if (pItemOrigem > 0) then
-        Query.ParamByName('prdm_origem_item').AsInteger := pItemOrigem;
+      if pItemOrigem > 0 then
+        Query.ParamByName('item').AsInteger := pItemOrigem;
 
       Query.ExecSQL;
-
-      if (pTransacao.Active) then
-        pTransacao.CommitRetaining;
     finally
-      FreeAndNil(Query);
+      Query.Free;
     end;
 
-    // Atualizar o estoque
+    // 🔹 Recalcular estoque DOS PRODUTOS afetados
     QueryEstoque.First;
-    while not(QueryEstoque.Eof) do
+    while not QueryEstoque.Eof do
     begin
-      UClassProduto.RecalcularEstoqueProduto(QueryEstoque.FieldByName('prdm_produto').AsInteger, pTransacao);
+      UClassProduto.RecalcularEstoqueProduto(
+        QueryEstoque.FieldByName('prdm_produto').AsInteger,
+        pTransacao
+      );
       QueryEstoque.Next;
     end;
-    if (pTransacao.Active) then
-      pTransacao.CommitRetaining;
-    QueryEstoque.Close;
+
   finally
-    FreeAndNil(QueryEstoque);
+    QueryEstoque.Free;
   end;
 end;
+
 
 function RetornarEstoqueInicial(pProduto, pProdutoCor: Integer): Currency;
 var

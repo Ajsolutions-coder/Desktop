@@ -1,21 +1,21 @@
 inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
   Caption = 'Notas de Venda'
-  ClientHeight = 632
-  ClientWidth = 1390
+  ClientHeight = 631
+  ClientWidth = 1386
   OnClose = FormClose
   ExplicitWidth = 1402
   ExplicitHeight = 670
   TextHeight = 13
   inherited pnlDados: TPanel
     Top = 54
-    Width = 1390
-    Height = 578
+    Width = 1386
+    Height = 577
     ExplicitTop = 54
     ExplicitWidth = 1386
     ExplicitHeight = 577
     inherited pnlControles: TPanel
-      Top = 513
-      Width = 1380
+      Top = 512
+      Width = 1376
       ExplicitTop = 512
       ExplicitWidth = 1376
       inherited btnIncluir: TcxButton
@@ -315,15 +315,11 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1380
+      Width = 1376
       ExplicitWidth = 1376
       DesignSize = (
-        1380
+        1376
         46)
-      inherited lb1: TLabel
-        Left = 25
-        ExplicitLeft = 11
-      end
       inherited lb2: TLabel
         Left = 90
         Top = 3
@@ -332,7 +328,7 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
       end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 453
-        Width = 457
+        Width = 453
       end
       inherited edtFiltro: TcxTextEdit
         Left = 90
@@ -340,21 +336,21 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
         ExplicitLeft = 90
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1038
-        ExplicitWidth = 77
+        Left = 1034
+        ExplicitLeft = 1038
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 602
-        Width = 606
+        Width = 602
       end
       inherited btnConfigura: TcxButton
-        Left = 1337
+        Left = 1333
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
         ExplicitLeft = 1333
       end
       inherited btnFiltrar: TcxButton
-        Left = 1297
+        Left = 1293
         LookAndFeel.SkinName = ''
         TabOrder = 6
         OnClick = btnFiltrarClick
@@ -486,8 +482,8 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1380
-      Height = 435
+      Width = 1376
+      Height = 434
       ExplicitWidth = 1376
       ExplicitHeight = 434
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -786,8 +782,8 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
       end
     end
     inherited pnlButoon: TPanel
-      Top = 486
-      Width = 1380
+      Top = 485
+      Width = 1376
       ExplicitTop = 485
       ExplicitWidth = 1376
       inherited acttb1: TActionToolBar
@@ -797,7 +793,7 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1390
+    Width = 1386
     Height = 54
     Caption = 'Movimenta'#231#227'o Notas de Venda'
     ExplicitWidth = 1386

@@ -1,19 +1,19 @@
 inherited frmCadClienteGrupo: TfrmCadClienteGrupo
   Caption = 'Grupo de Clientes'
-  ClientHeight = 439
-  ClientWidth = 706
+  ClientHeight = 438
+  ClientWidth = 702
   OnClose = FormClose
   ExplicitWidth = 718
   ExplicitHeight = 477
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 706
-    Height = 398
+    Width = 702
+    Height = 397
     ExplicitWidth = 702
     ExplicitHeight = 397
     inherited pnlControles: TPanel
-      Top = 333
-      Width = 696
+      Top = 332
+      Width = 692
       ExplicitTop = 332
       ExplicitWidth = 692
       inherited btnIncluir: TcxButton
@@ -49,12 +49,8 @@ inherited frmCadClienteGrupo: TfrmCadClienteGrupo
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 696
+      Width = 692
       ExplicitWidth = 692
-      inherited lb1: TLabel
-        Left = 10
-        ExplicitLeft = 13
-      end
       inherited cbbFiltro: TcxComboBox
         Left = 13
         Properties.Items.Strings = (
@@ -68,26 +64,26 @@ inherited frmCadClienteGrupo: TfrmCadClienteGrupo
         Width = 684
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1030
+        Left = 1026
         ExplicitLeft = 1026
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
       end
       inherited btnConfigura: TcxButton
-        Left = 653
+        Left = 649
         LookAndFeel.SkinName = ''
         ExplicitLeft = 649
       end
       inherited btnFiltrar: TcxButton
-        Left = 613
+        Left = 609
         LookAndFeel.SkinName = ''
         ExplicitLeft = 609
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 696
-      Height = 255
+      Width = 692
+      Height = 254
       ExplicitWidth = 692
       ExplicitHeight = 254
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -101,8 +97,8 @@ inherited frmCadClienteGrupo: TfrmCadClienteGrupo
       end
     end
     inherited pnlButoon: TPanel
-      Top = 306
-      Width = 696
+      Top = 305
+      Width = 692
       ExplicitTop = 305
       ExplicitWidth = 692
       inherited acttb1: TActionToolBar
@@ -112,7 +108,7 @@ inherited frmCadClienteGrupo: TfrmCadClienteGrupo
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 706
+    Width = 702
     Caption = 'Cadastro de Grupo de Clientes'
     ExplicitWidth = 702
   end

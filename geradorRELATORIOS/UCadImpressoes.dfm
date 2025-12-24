@@ -1,18 +1,20 @@
 inherited FrmCadImpressoes: TFrmCadImpressoes
   Caption = 'Impress'#245'es'
-  ClientHeight = 552
-  ClientWidth = 895
-  ExplicitWidth = 909
-  ExplicitHeight = 587
+  ClientHeight = 551
+  ClientWidth = 891
+  ExplicitWidth = 907
+  ExplicitHeight = 590
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 895
-    Height = 511
-    ExplicitHeight = 419
+    Width = 891
+    Height = 510
+    ExplicitWidth = 891
+    ExplicitHeight = 510
     inherited pnlControles: TPanel
-      Top = 446
-      Width = 885
+      Top = 445
+      Width = 881
       ExplicitTop = 354
+      ExplicitWidth = 885
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -51,35 +53,36 @@ inherited FrmCadImpressoes: TFrmCadImpressoes
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 885
-      inherited lb1: TLabel
-        Left = 3
-      end
+      Width = 881
+      ExplicitWidth = 881
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 218
+        ExplicitWidth = 0
         Width = 0
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 786
+        Left = 782
         ExplicitLeft = 1040
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 367
-        Width = 113
+        ExplicitWidth = 109
+        Width = 109
       end
       inherited btnConfigura: TcxButton
-        Left = 842
+        Left = 838
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 842
       end
       inherited btnFiltrar: TcxButton
-        Left = 802
+        Left = 798
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 802
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 885
-      Height = 368
+      Width = 881
+      Height = 367
+      ExplicitWidth = 885
       ExplicitHeight = 276
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMImpressoes.dsLISTA_IMPRESSAO
@@ -142,16 +145,19 @@ inherited FrmCadImpressoes: TFrmCadImpressoes
       end
     end
     inherited pnlButoon: TPanel
-      Top = 419
-      Width = 885
+      Top = 418
+      Width = 881
       ExplicitTop = 327
+      ExplicitWidth = 885
       inherited acttb1: TActionToolBar
         Width = 883
+        ExplicitWidth = 883
       end
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 895
+    Width = 891
+    ExplicitWidth = 895
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

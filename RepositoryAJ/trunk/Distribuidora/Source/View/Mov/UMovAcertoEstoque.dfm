@@ -1,15 +1,19 @@
 inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
   Caption = 'Sistema de Gest'#227'o - Movimenta'#231#227'o'
+  ClientHeight = 592
   ClientWidth = 1197
   OnClose = FormClose
   ExplicitWidth = 1209
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1197
-    ExplicitWidth = 1193
+    Height = 551
+    ExplicitWidth = 1197
+    ExplicitHeight = 551
     inherited pnlControles: TPanel
+      Top = 486
       Width = 1187
-      ExplicitWidth = 1183
+      ExplicitWidth = 1187
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -131,24 +135,24 @@ inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
     end
     inherited pnlFiltro: TPanel
       Width = 1187
-      ExplicitWidth = 1183
-      inherited lb1: TLabel
-        Left = 17
-      end
+      ExplicitWidth = 1187
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 258
+        ExplicitWidth = 262
         Width = 262
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1084
+        ExplicitLeft = 1084
+        ExplicitWidth = 121
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 407
+        ExplicitWidth = 411
         Width = 411
       end
       inherited btnConfigura: TcxButton
         Left = 1144
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 1144
       end
       inherited btnFiltrar: TcxButton
         Left = 1104
@@ -159,6 +163,7 @@ inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1187
+      Height = 408
       ExplicitWidth = 1183
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMAcertoEstoque.dsLISTA_ACERTO_ESTOQUE
@@ -217,9 +222,12 @@ inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
       end
     end
     inherited pnlButoon: TPanel
+      Top = 459
       Width = 1187
+      ExplicitWidth = 1187
       inherited acttb1: TActionToolBar
         Width = 1185
+        ExplicitWidth = 1185
       end
     end
   end

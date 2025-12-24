@@ -435,6 +435,7 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
       Left = 5
       Width = 1188
       Height = 441
+      ActivePage = tsItens
       ParentFont = False
       TabOrder = 1
       OnChange = pgcManutencaoChange

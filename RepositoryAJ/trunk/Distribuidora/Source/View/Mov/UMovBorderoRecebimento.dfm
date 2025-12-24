@@ -1,19 +1,19 @@
 inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
   Caption = 'Border'#244' de Recebimentos'
-  ClientHeight = 609
-  ClientWidth = 1173
+  ClientHeight = 608
+  ClientWidth = 1169
   OnClose = FormClose
-  ExplicitWidth = 1189
-  ExplicitHeight = 648
+  ExplicitWidth = 1185
+  ExplicitHeight = 647
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1173
-    Height = 568
-    ExplicitWidth = 1173
-    ExplicitHeight = 568
+    Width = 1169
+    Height = 567
+    ExplicitWidth = 1169
+    ExplicitHeight = 567
     inherited pnlControles: TPanel
-      Top = 503
-      Width = 1163
+      Top = 502
+      Width = 1159
       ExplicitTop = 503
       ExplicitWidth = 1163
       inherited btnAlterar: TcxButton [0]
@@ -107,38 +107,36 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1163
-      ExplicitWidth = 1163
-      inherited lb1: TLabel
-        Left = 16
-        ExplicitLeft = 16
-      end
+      Width = 1159
+      ExplicitWidth = 1159
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 242
-        Width = 242
+        ExplicitWidth = 238
+        Width = 238
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1030
+        Left = 1026
+        ExplicitLeft = 1030
+        ExplicitWidth = 121
       end
-      inherited btnConfigura: TcxButton [6]
-        Left = 1120
+      inherited btnConfigura: TcxButton [4]
+        Left = 1116
         LookAndFeel.SkinName = ''
         ExplicitLeft = 1081
       end
-      inherited btnFiltrar: TcxButton [7]
-        Left = 1080
+      inherited btnFiltrar: TcxButton [5]
+        Left = 1076
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
         ExplicitLeft = 999
       end
-      inherited edtPesquisaRapida: TcxTextEdit [8]
-        ExplicitWidth = 391
-        Width = 391
+      inherited edtPesquisaRapida: TcxTextEdit [6]
+        ExplicitWidth = 387
+        Width = 387
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1163
-      Height = 425
+      Width = 1159
+      Height = 424
       ExplicitWidth = 1163
       ExplicitHeight = 395
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -304,8 +302,8 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
       end
     end
     inherited pnlButoon: TPanel
-      Top = 476
-      Width = 1163
+      Top = 475
+      Width = 1159
       ExplicitTop = 476
       ExplicitWidth = 1163
       inherited acttb1: TActionToolBar
@@ -315,7 +313,7 @@ inherited FrmMovBorderoRecebimento: TFrmMovBorderoRecebimento
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1173
+    Width = 1169
     Caption = 'Movimenta'#231#227'o de Border'#244' de Recebimentos'
     ExplicitWidth = 1173
     object btnConfiguracao: TBitBtn

@@ -1,13 +1,17 @@
 inherited FrmMovSintegra: TFrmMovSintegra
   Caption = 'Sintegra'
+  ClientHeight = 592
   ClientWidth = 946
   OnClose = FormClose
   ExplicitWidth = 958
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 946
+    Height = 551
     ExplicitWidth = 946
+    ExplicitHeight = 551
     inherited pnlControles: TPanel
+      Top = 486
       Width = 936
       ExplicitWidth = 936
       inherited btnIncluir: TcxButton
@@ -40,10 +44,12 @@ inherited FrmMovSintegra: TFrmMovSintegra
       end
       inherited btnOpcoes: TcxButton
         Left = 815
+        ExplicitLeft = 815
       end
       inherited btnSair: TcxButton
         Left = 915
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 915
       end
       object btnGerar: TBitBtn
         Left = 611
@@ -216,10 +222,6 @@ inherited FrmMovSintegra: TFrmMovSintegra
     inherited pnlFiltro: TPanel
       Width = 936
       ExplicitWidth = 936
-      inherited lb1: TLabel
-        Left = 5
-        ExplicitLeft = 5
-      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 13
         Width = 13
@@ -227,6 +229,7 @@ inherited FrmMovSintegra: TFrmMovSintegra
       inherited chkTodaParte: TcxCheckBox
         Left = 835
         ExplicitLeft = 835
+        ExplicitWidth = 121
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 162
@@ -248,6 +251,7 @@ inherited FrmMovSintegra: TFrmMovSintegra
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 936
+      Height = 408
       ExplicitWidth = 936
       ExplicitHeight = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -342,6 +346,7 @@ inherited FrmMovSintegra: TFrmMovSintegra
       end
     end
     inherited pnlButoon: TPanel
+      Top = 459
       Width = 936
       ExplicitWidth = 936
       inherited acttb1: TActionToolBar

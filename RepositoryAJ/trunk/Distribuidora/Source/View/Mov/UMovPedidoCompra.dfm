@@ -1,19 +1,19 @@
 inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
   Caption = 'Sistema de Gest'#227'o - Comercial'
-  ClientHeight = 505
-  ClientWidth = 1189
+  ClientHeight = 504
+  ClientWidth = 1185
   OnClose = FormClose
   ExplicitWidth = 1201
   ExplicitHeight = 543
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1189
-    Height = 464
+    Width = 1185
+    Height = 463
     ExplicitWidth = 1185
     ExplicitHeight = 463
     inherited pnlControles: TPanel
-      Top = 399
-      Width = 1179
+      Top = 398
+      Width = 1175
       ExplicitTop = 398
       ExplicitWidth = 1175
       inherited btnIncluir: TcxButton
@@ -391,39 +391,36 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1179
+      Width = 1175
       ExplicitWidth = 1175
-      inherited lb1: TLabel
-        Left = 17
-        ExplicitLeft = 17
-      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 250
-        Width = 254
+        Width = 250
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1076
+        Left = 1072
         ExplicitLeft = 1072
+        ExplicitWidth = 121
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 399
-        Width = 403
+        Width = 399
       end
       inherited btnConfigura: TcxButton
-        Left = 1136
+        Left = 1132
         LookAndFeel.SkinName = ''
         ExplicitLeft = 1132
       end
       inherited btnFiltrar: TcxButton
-        Left = 1096
+        Left = 1092
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
         ExplicitLeft = 1092
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1179
-      Height = 321
+      Width = 1175
+      Height = 320
       ExplicitWidth = 1175
       ExplicitHeight = 320
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -550,8 +547,8 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
       end
     end
     inherited pnlButoon: TPanel
-      Top = 372
-      Width = 1179
+      Top = 371
+      Width = 1175
       ExplicitTop = 371
       ExplicitWidth = 1175
       inherited acttb1: TActionToolBar
@@ -561,7 +558,7 @@ inherited FrmMovPedidoCompra: TFrmMovPedidoCompra
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1189
+    Width = 1185
     Caption = 'Movimenta'#231#227'o de Pedido de Compra'
     ExplicitWidth = 1185
     object btnConfiguracao: TBitBtn

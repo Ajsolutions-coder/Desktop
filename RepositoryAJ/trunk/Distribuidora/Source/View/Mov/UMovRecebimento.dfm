@@ -1,18 +1,19 @@
 inherited FrmMovRecebimento: TFrmMovRecebimento
   Caption = 'Recebimentos'
+  ClientHeight = 592
   ClientWidth = 1234
   OnClose = FormClose
   ExplicitWidth = 1246
-  ExplicitHeight = 628
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1234
-    ExplicitWidth = 1230
-    ExplicitHeight = 548
+    Height = 551
+    ExplicitWidth = 1234
+    ExplicitHeight = 551
     inherited pnlControles: TPanel
+      Top = 486
       Width = 1224
-      ExplicitLeft = 0
-      ExplicitTop = 529
+      ExplicitTop = 485
       ExplicitWidth = 1224
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -205,21 +206,16 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
     end
     inherited pnlFiltro: TPanel
       Width = 1224
-      ExplicitWidth = 1220
-      inherited lb1: TLabel
-        Left = 19
-        ExplicitLeft = 19
-      end
+      ExplicitWidth = 1224
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 299
+        ExplicitWidth = 303
         Width = 303
       end
       inherited chkTodaParte: TcxCheckBox
         ExplicitLeft = 1030
-        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 448
+        ExplicitWidth = 452
         Width = 452
       end
       inherited btnConfigura: TcxButton
@@ -236,6 +232,7 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1224
+      Height = 408
       ExplicitWidth = 1220
       ExplicitHeight = 405
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -528,6 +525,7 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
       end
     end
     inherited pnlButoon: TPanel
+      Top = 459
       Width = 1224
       ExplicitTop = 516
       ExplicitWidth = 1220

@@ -1,19 +1,18 @@
 inherited FrmCadProdCor: TFrmCadProdCor
-  ClientHeight = 470
-  ClientWidth = 736
+  ClientHeight = 469
+  ClientWidth = 732
   OnClose = FormClose
   ExplicitWidth = 748
   ExplicitHeight = 508
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 736
-    Height = 429
-    ExplicitTop = 8
-    ExplicitWidth = 736
-    ExplicitHeight = 429
+    Width = 732
+    Height = 428
+    ExplicitWidth = 732
+    ExplicitHeight = 428
     inherited pnlControles: TPanel
-      Top = 364
-      Width = 726
+      Top = 363
+      Width = 722
       ExplicitLeft = 2
       ExplicitTop = 369
       ExplicitWidth = 726
@@ -68,12 +67,8 @@ inherited FrmCadProdCor: TFrmCadProdCor
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 726
+      Width = 722
       ExplicitWidth = 722
-      inherited lb1: TLabel
-        Left = 6
-        ExplicitLeft = 7
-      end
       inherited lb2: TLabel
         Left = 131
         ExplicitLeft = 131
@@ -88,7 +83,7 @@ inherited FrmCadProdCor: TFrmCadProdCor
         ExplicitLeft = 8
         ExplicitTop = 24
         ExplicitWidth = 204
-        Width = 208
+        Width = 204
       end
       inherited edtFiltro: TcxTextEdit
         Left = 131
@@ -97,27 +92,27 @@ inherited FrmCadProdCor: TFrmCadProdCor
         Width = 502
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1030
+        Left = 1026
         ExplicitLeft = 1026
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 353
-        Width = 357
+        Width = 353
       end
       inherited btnConfigura: TcxButton
-        Left = 683
+        Left = 679
         LookAndFeel.SkinName = ''
         ExplicitLeft = 679
       end
       inherited btnFiltrar: TcxButton
-        Left = 643
+        Left = 639
         LookAndFeel.SkinName = ''
         ExplicitLeft = 639
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 726
-      Height = 286
+      Width = 722
+      Height = 285
       ExplicitWidth = 722
       ExplicitHeight = 285
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -159,8 +154,8 @@ inherited FrmCadProdCor: TFrmCadProdCor
       end
     end
     inherited pnlButoon: TPanel
-      Top = 337
-      Width = 726
+      Top = 336
+      Width = 722
       ExplicitTop = 396
       ExplicitWidth = 722
       inherited acttb1: TActionToolBar
@@ -170,7 +165,7 @@ inherited FrmCadProdCor: TFrmCadProdCor
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 736
+    Width = 732
     Caption = 'Cadastro de Cores de Produto'
     ExplicitWidth = 732
   end

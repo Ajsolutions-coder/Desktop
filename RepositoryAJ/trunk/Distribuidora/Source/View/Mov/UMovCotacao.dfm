@@ -1,15 +1,18 @@
 inherited FrmMovCotacao: TFrmMovCotacao
   Caption = 'Cota'#231#245'es'
-  ClientHeight = 595
-  ClientWidth = 1136
+  ClientHeight = 594
+  ClientWidth = 1132
   ExplicitWidth = 1148
+  ExplicitHeight = 633
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1136
-    Height = 554
-    ExplicitWidth = 1136
+    Width = 1132
+    Height = 553
+    ExplicitWidth = 1132
+    ExplicitHeight = 553
     inherited pnlControles: TPanel
-      Width = 1126
+      Top = 488
+      Width = 1122
       ExplicitWidth = 1122
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -39,37 +42,38 @@ inherited FrmMovCotacao: TFrmMovCotacao
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1126
+      Width = 1122
       ExplicitWidth = 1122
       DesignSize = (
-        1126
+        1122
         46)
-      inherited lb1: TLabel
-        Left = 14
-        ExplicitLeft = 14
-      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 201
-        Width = 205
+        Width = 201
+      end
+      inherited chkTodaParte: TcxCheckBox
+        Left = 1034
+        ExplicitWidth = 121
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 350
-        Width = 354
+        Width = 350
       end
       inherited btnConfigura: TcxButton
-        Left = 1083
+        Left = 1079
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
         ExplicitLeft = 1079
       end
       inherited btnFiltrar: TcxButton
-        Left = 1043
+        Left = 1039
         LookAndFeel.SkinName = ''
         ExplicitLeft = 1039
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1126
+      Width = 1122
+      Height = 410
       ExplicitWidth = 1122
       ExplicitHeight = 409
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -136,18 +140,19 @@ inherited FrmMovCotacao: TFrmMovCotacao
       end
     end
     inherited pnlButoon: TPanel
-      Width = 1126
-      ExplicitTop = 460
+      Top = 461
+      Width = 1122
+      ExplicitTop = 461
       ExplicitWidth = 1122
       inherited acttb1: TActionToolBar
-        Width = 1124
+        Width = 1120
         ActionManager = ActionManager1
         ExplicitWidth = 1120
       end
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1136
+    Width = 1132
     ExplicitWidth = 1132
   end
   inherited cxstylrpstryCores: TcxStyleRepository

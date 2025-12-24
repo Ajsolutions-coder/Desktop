@@ -1,19 +1,19 @@
 inherited FrmCadClienteLocacao: TFrmCadClienteLocacao
   Caption = 'Clientes'
-  ClientHeight = 599
-  ClientWidth = 1144
+  ClientHeight = 598
+  ClientWidth = 1140
   OnDestroy = FormDestroy
   ExplicitWidth = 1156
   ExplicitHeight = 637
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1144
-    Height = 558
+    Width = 1140
+    Height = 557
     ExplicitWidth = 1140
     ExplicitHeight = 557
     inherited pnlControles: TPanel
-      Top = 493
-      Width = 1134
+      Top = 492
+      Width = 1130
       ExplicitTop = 492
       ExplicitWidth = 1130
       inherited btnIncluir: TcxButton
@@ -43,15 +43,11 @@ inherited FrmCadClienteLocacao: TFrmCadClienteLocacao
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1134
+      Width = 1130
       ExplicitWidth = 1130
       DesignSize = (
-        1134
+        1130
         46)
-      inherited lb1: TLabel
-        Left = 12
-        ExplicitLeft = 12
-      end
       inherited cbbFiltro: TcxComboBox
         Left = 12
         Properties.Items.Strings = (
@@ -62,37 +58,37 @@ inherited FrmCadClienteLocacao: TFrmCadClienteLocacao
         Text = 'RAZ'#195'O SOCIAL / NOME'
         ExplicitLeft = 12
         ExplicitWidth = 154
-        Width = 158
+        Width = 154
       end
       inherited edtFiltro: TcxTextEdit
         Anchors = [akLeft, akTop, akRight]
         ExplicitWidth = 537
-        Width = 541
+        Width = 537
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1038
+        ExplicitLeft = 1038
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 155
-        Width = 159
+        Width = 155
       end
       inherited btnConfigura: TcxButton
-        Left = 1091
+        Left = 1087
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
         ExplicitLeft = 1087
       end
       inherited btnFiltrar: TcxButton
-        Left = 1051
+        Left = 1047
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
         ExplicitLeft = 1047
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1134
-      Height = 415
+      Width = 1130
+      Height = 414
       ExplicitWidth = 1130
       ExplicitHeight = 414
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -262,19 +258,19 @@ inherited FrmCadClienteLocacao: TFrmCadClienteLocacao
       end
     end
     inherited pnlButoon: TPanel
-      Top = 466
-      Width = 1134
+      Top = 465
+      Width = 1130
       ExplicitTop = 465
       ExplicitWidth = 1130
       inherited acttb1: TActionToolBar
-        Width = 1132
+        Width = 1128
         ActionManager = actmgrLegenda
         ExplicitWidth = 1128
       end
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1144
+    Width = 1140
     Caption = 'Cadastro de Clientes'
     ExplicitWidth = 1140
   end

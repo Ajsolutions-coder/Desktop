@@ -9,7 +9,7 @@ inherited FrmManProduto: TFrmManProduto
   inherited pnlControles: TPanel
     Top = 631
     Width = 988
-    ExplicitTop = 619
+    ExplicitTop = 630
     ExplicitWidth = 984
     inherited btnCancelar: TcxButton
       Left = 683
@@ -103,15 +103,15 @@ inherited FrmManProduto: TFrmManProduto
     Height = 631
     ParentFont = False
     ExplicitWidth = 984
-    ExplicitHeight = 619
+    ExplicitHeight = 630
     inherited pgcManutencao: TPageControl
       Width = 984
       Height = 627
-      ActivePage = tsDadosFiscais
+      ActivePage = tsMovimentacao
       ParentFont = False
       OnChange = pgcManutencaoChange
       ExplicitWidth = 980
-      ExplicitHeight = 615
+      ExplicitHeight = 626
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 976
         ExplicitHeight = 599
@@ -123,7 +123,7 @@ inherited FrmManProduto: TFrmManProduto
           Padding.Bottom = 3
           ParentFont = False
           ExplicitWidth = 976
-          ExplicitHeight = 588
+          ExplicitHeight = 599
           object lblStatus: TLabel
             AlignWithMargins = True
             Left = 25
@@ -154,7 +154,6 @@ inherited FrmManProduto: TFrmManProduto
             Caption = 'pnlClient'
             ShowCaption = False
             TabOrder = 2
-            ExplicitHeight = 196
             object pgcRodape: TPageControl
               Left = 653
               Top = 0
@@ -163,7 +162,6 @@ inherited FrmManProduto: TFrmManProduto
               ActivePage = tsObservacao
               Align = alClient
               TabOrder = 0
-              ExplicitHeight = 196
               object tsObservacao: TTabSheet
                 Caption = 'Observa'#231#227'o'
                 object cxdbmPRD_OBSERVACAO: TcxDBMemo
@@ -182,7 +180,6 @@ inherited FrmManProduto: TFrmManProduto
                   Style.Font.Style = []
                   Style.IsFontAssigned = True
                   TabOrder = 0
-                  ExplicitHeight = 168
                   Height = 179
                   Width = 303
                 end
@@ -197,7 +194,6 @@ inherited FrmManProduto: TFrmManProduto
               Align = alLeft
               TabOrder = 1
               StyleElements = [seFont, seBorder]
-              ExplicitHeight = 196
               object tsCombustivel: TTabSheet
                 Caption = 'G'#225's/Combust'#237'vel'
                 object pnlCombustivel: TPanel
@@ -499,7 +495,6 @@ inherited FrmManProduto: TFrmManProduto
                   ActivePage = tsDados
                   Align = alClient
                   TabOrder = 1
-                  ExplicitHeight = 168
                   object tsDados: TTabSheet
                     Caption = 'Dados'
                     object pnlDadosComb: TPanel
@@ -1351,7 +1346,6 @@ inherited FrmManProduto: TFrmManProduto
                       Color = clWindow
                       ParentBackground = False
                       TabOrder = 0
-                      ExplicitHeight = 140
                       object cxgrd1: TcxGrid
                         Left = 127
                         Top = 2
@@ -1434,7 +1428,6 @@ inherited FrmManProduto: TFrmManProduto
                         ParentBackground = False
                         ShowCaption = False
                         TabOrder = 1
-                        ExplicitHeight = 136
                         object lbl116: TLabel
                           Left = 5
                           Top = 4
@@ -1975,6 +1968,7 @@ inherited FrmManProduto: TFrmManProduto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
+              ExplicitWidth = 524
               object lbl23: TLabel
                 Left = 109
                 Top = 20
@@ -2957,7 +2951,7 @@ inherited FrmManProduto: TFrmManProduto
                 object lbl39: TLabel
                   Left = 326
                   Top = 104
-                  Width = 274
+                  Width = 50
                   Height = 13
                   Caption = 'Sub Grupo'
                   Font.Charset = DEFAULT_CHARSET
@@ -3297,7 +3291,7 @@ inherited FrmManProduto: TFrmManProduto
                 object lbl35: TLabel
                   Left = 326
                   Top = 146
-                  Width = 274
+                  Width = 36
                   Height = 13
                   Caption = 'Liga'#231#227'o'
                   Font.Charset = DEFAULT_CHARSET
@@ -4281,7 +4275,7 @@ inherited FrmManProduto: TFrmManProduto
           ParentFont = False
           TabOrder = 0
           ExplicitWidth = 972
-          ExplicitHeight = 587
+          ExplicitHeight = 598
           object pnlTributacaolTop: TPanel
             Left = 5
             Top = 52
@@ -4324,7 +4318,7 @@ inherited FrmManProduto: TFrmManProduto
               ParentFont = False
             end
             object lbl34: TLabel
-              Left = 662
+              Left = 658
               Top = 5
               Width = 22
               Height = 13
@@ -4336,9 +4330,10 @@ inherited FrmManProduto: TFrmManProduto
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
+              ExplicitLeft = 662
             end
             object btnAlterarNCM: TSpeedButton
-              Left = 783
+              Left = 779
               Top = 21
               Width = 25
               Height = 21
@@ -4403,9 +4398,10 @@ inherited FrmManProduto: TFrmManProduto
               NumGlyphs = 2
               ParentFont = False
               OnClick = btnAlterarNCMClick
+              ExplicitLeft = 783
             end
             object btnIncluirNCM: TSpeedButton
-              Left = 757
+              Left = 753
               Top = 21
               Width = 25
               Height = 21
@@ -4447,6 +4443,7 @@ inherited FrmManProduto: TFrmManProduto
                 000000000001000000022019122C6C543E89A47E5FCCC59770F1C19570EEA47E
                 60CD6C543F8B16110D2200000003000000010000000000000000}
               OnClick = btnIncluirNCMClick
+              ExplicitLeft = 757
             end
             object lbl30: TLabel
               Left = 253
@@ -4567,7 +4564,7 @@ inherited FrmManProduto: TFrmManProduto
               ParentFont = False
             end
             object lbl57: TLabel
-              Left = 814
+              Left = 810
               Top = 6
               Width = 25
               Height = 13
@@ -4579,9 +4576,10 @@ inherited FrmManProduto: TFrmManProduto
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
+              ExplicitLeft = 814
             end
             object btnAlterarCest: TSpeedButton
-              Left = 931
+              Left = 927
               Top = 21
               Width = 25
               Height = 21
@@ -4629,9 +4627,10 @@ inherited FrmManProduto: TFrmManProduto
                 A2FFD9B2A2FFD8B2A2FFA08377C2000000060000000000000000}
               ParentFont = False
               OnClick = btnAlterarCestClick
+              ExplicitLeft = 931
             end
             object btnIncluirCest: TSpeedButton
-              Left = 905
+              Left = 901
               Top = 21
               Width = 25
               Height = 21
@@ -4679,6 +4678,7 @@ inherited FrmManProduto: TFrmManProduto
                 60CD6C543F8B16110D2200000003000000010000000000000000}
               ParentFont = False
               OnClick = btnIncluirCestClick
+              ExplicitLeft = 905
             end
             object dbcbbPRDT_TIPO_PRODUTO: TJvDBComboBox
               Left = 11
@@ -4732,7 +4732,7 @@ inherited FrmManProduto: TFrmManProduto
             object dbcbbPRDT_ICMS_ORIGEM: TJvDBComboBox
               Left = 11
               Top = 63
-              Width = 945
+              Width = 941
               Height = 21
               Style = csOwnerDrawVariable
               DataField = 'PRDT_ICMS_ORIGEM'
@@ -4788,9 +4788,10 @@ inherited FrmManProduto: TFrmManProduto
               ListSettings.OutfilteredValueFont.Height = -11
               ListSettings.OutfilteredValueFont.Name = 'Tahoma'
               ListSettings.OutfilteredValueFont.Style = []
+              ExplicitWidth = 937
             end
             object dbedtPRD_NCM: TJvDBComboEdit
-              Left = 662
+              Left = 658
               Top = 21
               Width = 93
               Height = 21
@@ -4859,6 +4860,7 @@ inherited FrmManProduto: TFrmManProduto
               OnButtonClick = dbedtPRD_NCMButtonClick
               OnExit = dbedtPRD_NCMExit
               OnKeyDown = dbedtPRD_NCMKeyDown
+              ExplicitLeft = 654
             end
             object dbedtPRDT_GRUPO_TRIB: TJvDBComboEdit
               Left = 253
@@ -4956,10 +4958,11 @@ inherited FrmManProduto: TFrmManProduto
               Style.IsFontAssigned = True
               TabOrder = 2
               OnExit = dbedtPRDT_GRUPO_TRIBExit
-              Width = 287
+              ExplicitWidth = 279
+              Width = 283
             end
             object dbedtPRDT_CEST: TJvDBComboEdit
-              Left = 814
+              Left = 810
               Top = 21
               Width = 89
               Height = 21
@@ -5027,6 +5030,7 @@ inherited FrmManProduto: TFrmManProduto
               TabOrder = 4
               OnButtonClick = dbedtPRDT_CESTButtonClick
               OnExit = dbedtPRDT_CESTExit
+              ExplicitLeft = 806
             end
             object pnlCSOSN: TPanel
               Left = 1
@@ -5058,7 +5062,7 @@ inherited FrmManProduto: TFrmManProduto
               object dbcbbPRDT_ICMS_CSOSN: TJvDBComboBox
                 Left = 9
                 Top = 17
-                Width = 945
+                Width = 941
                 Height = 21
                 Style = csOwnerDrawFixed
                 DataField = 'PRDT_ICMS_CSOSN'
@@ -5129,6 +5133,7 @@ inherited FrmManProduto: TFrmManProduto
                 ListSettings.OutfilteredValueFont.Name = 'Tahoma'
                 ListSettings.OutfilteredValueFont.Style = []
                 OnExit = dbcbbPRDT_ICMS_CSOSNExit
+                ExplicitWidth = 937
               end
             end
             object pnlCST: TPanel
@@ -5161,7 +5166,7 @@ inherited FrmManProduto: TFrmManProduto
               object dbcbbPRDT_ICMS_CST: TJvDBComboBox
                 Left = 9
                 Top = 16
-                Width = 945
+                Width = 941
                 Height = 21
                 Style = csOwnerDrawVariable
                 DataField = 'PRDT_ICMS_CST'
@@ -5224,6 +5229,7 @@ inherited FrmManProduto: TFrmManProduto
                 ListSettings.OutfilteredValueFont.Name = 'Tahoma'
                 ListSettings.OutfilteredValueFont.Style = []
                 OnExit = dbcbbPRDT_ICMS_CSTExit
+                ExplicitWidth = 937
               end
             end
           end
@@ -5236,7 +5242,7 @@ inherited FrmManProduto: TFrmManProduto
             Align = alClient
             TabOrder = 1
             ExplicitWidth = 962
-            ExplicitHeight = 354
+            ExplicitHeight = 365
             object tsICMS: TTabSheet
               Caption = 'Impostos'
               object pnlICMS: TPanel
@@ -5251,7 +5257,8 @@ inherited FrmManProduto: TFrmManProduto
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 327
+                ExplicitWidth = 954
+                ExplicitHeight = 337
                 object pnl2: TPanel
                   Left = 2
                   Top = 2
@@ -5263,6 +5270,7 @@ inherited FrmManProduto: TFrmManProduto
                   ParentBackground = False
                   ShowCaption = False
                   TabOrder = 0
+                  ExplicitWidth = 950
                   object grpMonofasico: TGroupBox
                     AlignWithMargins = True
                     Left = 3
@@ -5908,6 +5916,7 @@ inherited FrmManProduto: TFrmManProduto
                     ParentColor = False
                     ParentFont = False
                     TabOrder = 1
+                    ExplicitWidth = 360
                     object lbl71: TLabel
                       Left = 10
                       Top = 60
@@ -6100,6 +6109,7 @@ inherited FrmManProduto: TFrmManProduto
                   ParentBackground = False
                   ShowCaption = False
                   TabOrder = 1
+                  ExplicitWidth = 950
                   object grpRetencao: TGroupBox
                     AlignWithMargins = True
                     Left = 587
@@ -6117,6 +6127,7 @@ inherited FrmManProduto: TFrmManProduto
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 1
+                    ExplicitWidth = 360
                     object lbl75: TLabel
                       Left = 10
                       Top = 18
@@ -6536,11 +6547,12 @@ inherited FrmManProduto: TFrmManProduto
                   Font.Style = [fsBold]
                   ParentFont = False
                   TabOrder = 3
+                  ExplicitWidth = 944
                   DesignSize = (
                     948
                     62)
                   object lbl86: TLabel
-                    Left = 762
+                    Left = 758
                     Top = 18
                     Width = 38
                     Height = 13
@@ -6554,6 +6566,7 @@ inherited FrmManProduto: TFrmManProduto
                     Font.Style = []
                     ParentColor = False
                     ParentFont = False
+                    ExplicitLeft = 762
                   end
                   object lbl87: TLabel
                     Left = 10
@@ -6569,7 +6582,7 @@ inherited FrmManProduto: TFrmManProduto
                     ParentFont = False
                   end
                   object lbl88: TLabel
-                    Left = 855
+                    Left = 851
                     Top = 18
                     Width = 60
                     Height = 13
@@ -6583,9 +6596,10 @@ inherited FrmManProduto: TFrmManProduto
                     Font.Style = []
                     ParentColor = False
                     ParentFont = False
+                    ExplicitLeft = 855
                   end
                   object lbl89: TLabel
-                    Left = 667
+                    Left = 663
                     Top = 19
                     Width = 58
                     Height = 13
@@ -6597,9 +6611,10 @@ inherited FrmManProduto: TFrmManProduto
                     Font.Name = 'Tahoma'
                     Font.Style = []
                     ParentFont = False
+                    ExplicitLeft = 667
                   end
                   object dbedtPRDT_PIS_ALIQ_ENT: TJvDBCalcEdit
-                    Left = 762
+                    Left = 758
                     Top = 34
                     Width = 87
                     Height = 21
@@ -6615,11 +6630,12 @@ inherited FrmManProduto: TFrmManProduto
                     DecimalPlacesAlwaysShown = True
                     DataField = 'PRDT_PIS_ALIQ_ENT'
                     DataSource = DMProduto.dsTB_PRODUTO_TRIBUTO
+                    ExplicitLeft = 754
                   end
                   object dbcbbPRDT_PIS_CST_ENT: TJvDBComboBox
                     Left = 10
                     Top = 34
-                    Width = 651
+                    Width = 647
                     Height = 21
                     Style = csOwnerDrawVariable
                     DataField = 'PRDT_PIS_CST_ENT'
@@ -6715,9 +6731,10 @@ inherited FrmManProduto: TFrmManProduto
                     ListSettings.OutfilteredValueFont.Height = -11
                     ListSettings.OutfilteredValueFont.Name = 'Tahoma'
                     ListSettings.OutfilteredValueFont.Style = []
+                    ExplicitWidth = 643
                   end
                   object dbedtPRDT_COFINS_ALIQ_ENT: TJvDBCalcEdit
-                    Left = 855
+                    Left = 851
                     Top = 34
                     Width = 87
                     Height = 21
@@ -6733,9 +6750,10 @@ inherited FrmManProduto: TFrmManProduto
                     DecimalPlacesAlwaysShown = True
                     DataField = 'PRDT_CONFINS_ALIQ_ENT'
                     DataSource = DMProduto.dsTB_PRODUTO_TRIBUTO
+                    ExplicitLeft = 847
                   end
                   object dbedtPRDT_TIPO_CREDITO: TJvDBComboEdit
-                    Left = 667
+                    Left = 663
                     Top = 34
                     Width = 89
                     Height = 21
@@ -6801,6 +6819,7 @@ inherited FrmManProduto: TFrmManProduto
                     NumGlyphs = 2
                     ParentFont = False
                     TabOrder = 1
+                    ExplicitLeft = 659
                   end
                 end
                 object grpCONFINS: TGroupBox
@@ -6820,11 +6839,12 @@ inherited FrmManProduto: TFrmManProduto
                   Font.Style = [fsBold]
                   ParentFont = False
                   TabOrder = 2
+                  ExplicitWidth = 944
                   DesignSize = (
                     948
                     62)
                   object lbl90: TLabel
-                    Left = 762
+                    Left = 758
                     Top = 18
                     Width = 41
                     Height = 13
@@ -6838,6 +6858,7 @@ inherited FrmManProduto: TFrmManProduto
                     Font.Style = []
                     ParentColor = False
                     ParentFont = False
+                    ExplicitLeft = 762
                   end
                   object lbl91: TLabel
                     Left = 10
@@ -6853,7 +6874,7 @@ inherited FrmManProduto: TFrmManProduto
                     ParentFont = False
                   end
                   object lbl92: TLabel
-                    Left = 855
+                    Left = 851
                     Top = 18
                     Width = 38
                     Height = 13
@@ -6867,9 +6888,10 @@ inherited FrmManProduto: TFrmManProduto
                     Font.Style = []
                     ParentColor = False
                     ParentFont = False
+                    ExplicitLeft = 855
                   end
                   object lbl93: TLabel
-                    Left = 667
+                    Left = 663
                     Top = 18
                     Width = 57
                     Height = 13
@@ -6883,9 +6905,10 @@ inherited FrmManProduto: TFrmManProduto
                     Font.Style = []
                     ParentColor = False
                     ParentFont = False
+                    ExplicitLeft = 667
                   end
                   object lbl94: TLabel
-                    Left = 572
+                    Left = 568
                     Top = 18
                     Width = 69
                     Height = 13
@@ -6899,9 +6922,10 @@ inherited FrmManProduto: TFrmManProduto
                     Font.Style = []
                     ParentColor = False
                     ParentFont = False
+                    ExplicitLeft = 572
                   end
                   object dbedtPRDT_PIS_ALIQ_SAI: TJvDBCalcEdit
-                    Left = 762
+                    Left = 758
                     Top = 34
                     Width = 87
                     Height = 21
@@ -6917,11 +6941,12 @@ inherited FrmManProduto: TFrmManProduto
                     DecimalPlacesAlwaysShown = True
                     DataField = 'PRDT_PIS_ALIQ_SAI'
                     DataSource = DMProduto.dsTB_PRODUTO_TRIBUTO
+                    ExplicitLeft = 754
                   end
                   object dbcbbPRDT_PIS_CST_SAI: TJvDBComboBox
                     Left = 10
                     Top = 34
-                    Width = 556
+                    Width = 552
                     Height = 21
                     Style = csOwnerDrawVariable
                     DataField = 'PRDT_PIS_CST_SAI'
@@ -6966,9 +6991,10 @@ inherited FrmManProduto: TFrmManProduto
                     ListSettings.OutfilteredValueFont.Height = -11
                     ListSettings.OutfilteredValueFont.Name = 'Tahoma'
                     ListSettings.OutfilteredValueFont.Style = []
+                    ExplicitWidth = 548
                   end
                   object dbedtPRDT_CONFINS_ALIQ_SAI: TJvDBCalcEdit
-                    Left = 855
+                    Left = 851
                     Top = 34
                     Width = 87
                     Height = 21
@@ -6984,9 +7010,10 @@ inherited FrmManProduto: TFrmManProduto
                     DecimalPlacesAlwaysShown = True
                     DataField = 'PRDT_CONFINS_ALIQ_SAI'
                     DataSource = DMProduto.dsTB_PRODUTO_TRIBUTO
+                    ExplicitLeft = 847
                   end
                   object dbedtPRDT_PIS_NAT: TJvDBComboEdit
-                    Left = 667
+                    Left = 663
                     Top = 34
                     Width = 89
                     Height = 21
@@ -7052,9 +7079,10 @@ inherited FrmManProduto: TFrmManProduto
                     NumGlyphs = 2
                     ParentFont = False
                     TabOrder = 2
+                    ExplicitLeft = 659
                   end
                   object dbedtPRDT_CONTRIB_SOCIAL: TJvDBComboEdit
-                    Left = 572
+                    Left = 568
                     Top = 34
                     Width = 89
                     Height = 21
@@ -7120,6 +7148,7 @@ inherited FrmManProduto: TFrmManProduto
                     NumGlyphs = 2
                     ParentFont = False
                     TabOrder = 1
+                    ExplicitLeft = 564
                   end
                 end
               end
@@ -7139,8 +7168,6 @@ inherited FrmManProduto: TFrmManProduto
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitWidth = 954
-                ExplicitHeight = 326
                 object pnlReformaTop: TPanel
                   Left = 1
                   Top = 1
@@ -7152,7 +7179,6 @@ inherited FrmManProduto: TFrmManProduto
                   ParentBackground = False
                   ShowCaption = False
                   TabOrder = 0
-                  ExplicitWidth = 952
                   DesignSize = (
                     956
                     47)
@@ -7299,7 +7325,6 @@ inherited FrmManProduto: TFrmManProduto
                     StyleDisabled.TextColor = clBtnText
                     TabOrder = 0
                     Transparent = True
-                    ExplicitLeft = 238
                     Height = 25
                     Width = 138
                   end
@@ -7416,7 +7441,6 @@ inherited FrmManProduto: TFrmManProduto
                     StyleDisabled.TextColor = clBtnText
                     TabOrder = 3
                     Transparent = True
-                    ExplicitLeft = 386
                     Height = 25
                     Width = 82
                   end
@@ -7436,8 +7460,6 @@ inherited FrmManProduto: TFrmManProduto
                   Font.Style = [fsBold]
                   ParentFont = False
                   TabOrder = 1
-                  ExplicitTop = 159
-                  ExplicitWidth = 946
                   object edtDescricaoClassTrib: TcxMemo
                     AlignWithMargins = True
                     Left = 5
@@ -7446,7 +7468,6 @@ inherited FrmManProduto: TFrmManProduto
                     Properties.ReadOnly = True
                     Properties.ScrollBars = ssVertical
                     TabOrder = 1
-                    ExplicitWidth = 936
                     Height = 99
                     Width = 940
                   end
@@ -7460,7 +7481,6 @@ inherited FrmManProduto: TFrmManProduto
                     Caption = 'pnlCST'
                     ShowCaption = False
                     TabOrder = 0
-                    ExplicitWidth = 942
                     DesignSize = (
                       946
                       41)
@@ -7625,7 +7645,6 @@ inherited FrmManProduto: TFrmManProduto
                       Style.HotTrack = False
                       Style.IsFontAssigned = True
                       TabOrder = 1
-                      ExplicitWidth = 524
                       Width = 528
                     end
                     object dbedtRTB_CLASS_TRIB: TJvDBComboEdit
@@ -7748,8 +7767,6 @@ inherited FrmManProduto: TFrmManProduto
                   Style.Font.Style = [fsBold]
                   Style.IsFontAssigned = True
                   TabOrder = 2
-                  ExplicitWidth = 946
-                  ExplicitHeight = 102
                   Height = 114
                   Width = 950
                 end
@@ -7774,7 +7791,6 @@ inherited FrmManProduto: TFrmManProduto
                 ParentBackground = False
                 ParentFont = False
                 TabOrder = 0
-                ExplicitHeight = 321
                 object mmo1: TMemo
                   AlignWithMargins = True
                   Left = 5
@@ -7787,7 +7803,6 @@ inherited FrmManProduto: TFrmManProduto
                     '')
                   ScrollBars = ssVertical
                   TabOrder = 0
-                  ExplicitHeight = 298
                 end
                 object mmo2: TMemo
                   AlignWithMargins = True
@@ -7807,7 +7822,6 @@ inherited FrmManProduto: TFrmManProduto
                   ParentFont = False
                   ScrollBars = ssVertical
                   TabOrder = 1
-                  ExplicitHeight = 298
                 end
               end
               object grp6: TGroupBox
@@ -7819,7 +7833,6 @@ inherited FrmManProduto: TFrmManProduto
                 Align = alClient
                 Caption = '| Retorno |'
                 TabOrder = 1
-                ExplicitHeight = 321
                 object mmo3: TMemo
                   AlignWithMargins = True
                   Left = 5
@@ -7832,7 +7845,6 @@ inherited FrmManProduto: TFrmManProduto
                     '')
                   ScrollBars = ssVertical
                   TabOrder = 0
-                  ExplicitHeight = 298
                 end
               end
             end
@@ -7946,7 +7958,6 @@ inherited FrmManProduto: TFrmManProduto
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 588
           object pnlInformacoesNutriionais: TPanel
             Left = 2
             Top = 49
@@ -7965,7 +7976,6 @@ inherited FrmManProduto: TFrmManProduto
             ParentFont = False
             TabOrder = 0
             VerticalAlignment = taAlignTop
-            ExplicitHeight = 537
             object Label11: TLabel
               Left = 12
               Top = 30
@@ -9102,7 +9112,6 @@ inherited FrmManProduto: TFrmManProduto
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          ExplicitHeight = 588
           object pnl14: TPanel
             Left = 2
             Top = 551
@@ -9121,7 +9130,6 @@ inherited FrmManProduto: TFrmManProduto
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 0
-            ExplicitTop = 540
             DesignSize = (
               972
               46)
@@ -9598,7 +9606,6 @@ inherited FrmManProduto: TFrmManProduto
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          ExplicitHeight = 588
           object Panel22: TPanel
             Left = 2
             Top = 551
@@ -9617,7 +9624,6 @@ inherited FrmManProduto: TFrmManProduto
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 0
-            ExplicitTop = 540
             DesignSize = (
               972
               46)
@@ -10149,7 +10155,8 @@ inherited FrmManProduto: TFrmManProduto
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 1
-              Width = 350
+              ExplicitWidth = 350
+              Width = 346
             end
             object edtImpressoraLocalPraparo: TcxTextEdit
               Left = 453
@@ -10162,7 +10169,8 @@ inherited FrmManProduto: TFrmManProduto
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 2
-              Width = 431
+              ExplicitWidth = 431
+              Width = 427
             end
             object dbcbbPRD_ESPECIAL1: TJvDBComboBox
               Left = 848
@@ -10632,7 +10640,6 @@ inherited FrmManProduto: TFrmManProduto
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          ExplicitHeight = 588
           object cxgrdGrade: TcxGrid
             Left = 2
             Top = 49
@@ -10719,7 +10726,6 @@ inherited FrmManProduto: TFrmManProduto
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
-            ExplicitTop = 540
             DesignSize = (
               972
               46)
@@ -11069,7 +11075,6 @@ inherited FrmManProduto: TFrmManProduto
           Caption = 'pnlChassi'
           ParentBackground = False
           TabOrder = 0
-          ExplicitHeight = 588
           object cxgrdConvUnidade: TcxGrid
             Left = 2
             Top = 49
@@ -11167,7 +11172,6 @@ inherited FrmManProduto: TFrmManProduto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitTop = 540
             DesignSize = (
               972
               46)
@@ -11573,7 +11577,6 @@ inherited FrmManProduto: TFrmManProduto
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 588
           object grpCoresVeiculo: TGroupBox
             Left = 5
             Top = 2
@@ -11715,7 +11718,6 @@ inherited FrmManProduto: TFrmManProduto
             ParentColor = False
             ParentFont = False
             TabOrder = 2
-            ExplicitTop = 317
             object pnlChassi: TPanel
               Left = 5
               Top = 15
@@ -12429,7 +12431,6 @@ inherited FrmManProduto: TFrmManProduto
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 315
             object Label41: TLabel
               Left = 16
               Top = 105
@@ -12821,7 +12822,7 @@ inherited FrmManProduto: TFrmManProduto
           Align = alClient
           ParentBackground = False
           TabOrder = 0
-          ExplicitHeight = 588
+          ExplicitWidth = 980
           object pnlDadosBijouteria: TPanel
             Left = 1
             Top = 1
@@ -12837,6 +12838,7 @@ inherited FrmManProduto: TFrmManProduto
             Padding.Bottom = 3
             ShowCaption = False
             TabOrder = 0
+            ExplicitWidth = 978
             object grpRegiao: TGroupBox
               AlignWithMargins = True
               Left = 8
@@ -13220,6 +13222,7 @@ inherited FrmManProduto: TFrmManProduto
               Align = alTop
               BevelOuter = bvNone
               TabOrder = 2
+              ExplicitWidth = 968
               object grp3: TGroupBox
                 AlignWithMargins = True
                 Left = 3
@@ -13290,6 +13293,7 @@ inherited FrmManProduto: TFrmManProduto
                 Font.Style = [fsBold]
                 ParentFont = False
                 TabOrder = 1
+                ExplicitLeft = 395
                 object Label92: TLabel
                   Left = 92
                   Top = 17
@@ -14323,7 +14327,6 @@ inherited FrmManProduto: TFrmManProduto
           Align = alClient
           ParentBackground = False
           TabOrder = 0
-          ExplicitHeight = 588
           object pnlAgenda: TPanel
             Left = 1
             Top = 1
@@ -14707,7 +14710,6 @@ inherited FrmManProduto: TFrmManProduto
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 588
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
@@ -14975,7 +14977,6 @@ inherited FrmManProduto: TFrmManProduto
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 531
             object cxgrdbtblvwMovProduto: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -15506,7 +15507,6 @@ inherited FrmManProduto: TFrmManProduto
           ParentBackground = False
           ParentFont = False
           TabOrder = 0
-          ExplicitHeight = 588
           object pnl11: TPanel
             Left = 2
             Top = 551
@@ -15525,7 +15525,6 @@ inherited FrmManProduto: TFrmManProduto
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 0
-            ExplicitTop = 540
             DesignSize = (
               972
               46)
@@ -17718,7 +17717,7 @@ inherited FrmManProduto: TFrmManProduto
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 46009.434040254630000000
+      ReportDocument.CreationDate = 46014.415719861110000000
       TimeFormat = 0
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2

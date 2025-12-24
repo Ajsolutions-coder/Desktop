@@ -7,12 +7,11 @@ inherited FrmCadColaborador: TFrmCadColaborador
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 814
-    ExplicitWidth = 810
-    ExplicitHeight = 548
+    ExplicitWidth = 814
+    ExplicitHeight = 550
     inherited pnlControles: TPanel
       Width = 804
-      ExplicitTop = 483
-      ExplicitWidth = 800
+      ExplicitWidth = 804
       object bvl1: TBevel [0]
         Left = 150
         Top = 1
@@ -46,7 +45,6 @@ inherited FrmCadColaborador: TFrmCadColaborador
       inherited btnOpcoes: TcxButton
         Left = 510
         ExplicitLeft = 510
-        ExplicitTop = 2
       end
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
@@ -54,10 +52,7 @@ inherited FrmCadColaborador: TFrmCadColaborador
     end
     inherited pnlFiltro: TPanel
       Width = 804
-      ExplicitWidth = 800
-      inherited lb1: TLabel
-        Left = 14
-      end
+      ExplicitWidth = 804
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'NOME'
@@ -65,7 +60,6 @@ inherited FrmCadColaborador: TFrmCadColaborador
           'C'#211'DIGO'
           'CPF')
         Text = 'NOME'
-        ExplicitWidth = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 784
@@ -77,7 +71,6 @@ inherited FrmCadColaborador: TFrmCadColaborador
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 357
       end
       inherited btnConfigura: TcxButton
         Left = 761

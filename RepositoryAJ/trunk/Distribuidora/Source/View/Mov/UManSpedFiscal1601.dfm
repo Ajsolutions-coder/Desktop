@@ -2,49 +2,48 @@ inherited frmManSpedFiscal1601: TfrmManSpedFiscal1601
   Caption = 'Registro 1601'
   ClientHeight = 292
   ClientWidth = 575
-  ExplicitWidth = 581
-  ExplicitHeight = 321
-  PixelsPerInch = 96
+  ExplicitWidth = 587
+  ExplicitHeight = 330
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 232
     Width = 575
-    ExplicitTop = 220
-    ExplicitWidth = 575
+    ExplicitTop = 231
+    ExplicitWidth = 571
     inherited btnCancelar: TcxButton
       Left = 270
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 270
+      ExplicitLeft = 266
     end
     inherited btnConfirmar: TcxButton
       Left = 371
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 371
+      ExplicitLeft = 367
     end
     inherited btnFechar: TcxButton
       Left = 472
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 472
+      ExplicitLeft = 468
     end
   end
   inherited pnlDados: TPanel
     Width = 575
     Height = 232
-    ExplicitWidth = 575
-    ExplicitHeight = 220
+    ExplicitWidth = 571
+    ExplicitHeight = 231
     inherited pgcManutencao: TPageControl
       Width = 571
       Height = 228
-      ExplicitWidth = 571
-      ExplicitHeight = 216
+      ExplicitWidth = 567
+      ExplicitHeight = 227
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 563
-        ExplicitHeight = 188
+        ExplicitHeight = 200
         inherited pnlDadosPrincipais: TPanel
           Width = 563
           Height = 200
-          ExplicitWidth = 563
-          ExplicitHeight = 188
+          ExplicitWidth = 559
+          ExplicitHeight = 199
           object grpEfetuou: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -60,6 +59,7 @@ inherited frmManSpedFiscal1601: TfrmManSpedFiscal1601
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 549
             object btnAlterarPagador: TSpeedButton
               Left = 519
               Top = 30
@@ -295,6 +295,7 @@ inherited frmManSpedFiscal1601: TfrmManSpedFiscal1601
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 549
             object btnAlterarIntermediador: TSpeedButton
               Left = 519
               Top = 30
@@ -530,7 +531,7 @@ inherited frmManSpedFiscal1601: TfrmManSpedFiscal1601
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitHeight = 46
+            ExplicitHeight = 57
             object dbedtSFD_TOT_VS: TJvDBCalcEdit
               Left = 10
               Top = 30
@@ -568,7 +569,7 @@ inherited frmManSpedFiscal1601: TfrmManSpedFiscal1601
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
-            ExplicitHeight = 46
+            ExplicitHeight = 57
             object dbedtSFD_TOT_ISS: TJvDBCalcEdit
               Left = 10
               Top = 30
@@ -606,7 +607,7 @@ inherited frmManSpedFiscal1601: TfrmManSpedFiscal1601
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 4
-            ExplicitHeight = 46
+            ExplicitHeight = 57
             object dbedtSFD_TOT_OUTROS: TJvDBCalcEdit
               Left = 10
               Top = 30

@@ -1,19 +1,19 @@
 inherited FrmMovSpedFiscal: TFrmMovSpedFiscal
   Caption = 'SPED ICMS IPI (Fiscal)'
-  ClientHeight = 561
-  ClientWidth = 889
+  ClientHeight = 560
+  ClientWidth = 885
   OnClose = FormClose
   ExplicitWidth = 901
   ExplicitHeight = 599
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 889
-    Height = 520
+    Width = 885
+    Height = 519
     ExplicitWidth = 885
     ExplicitHeight = 519
     inherited pnlControles: TPanel
-      Top = 455
-      Width = 879
+      Top = 454
+      Width = 875
       ExplicitTop = 454
       ExplicitWidth = 875
       inherited btnIncluir: TcxButton
@@ -49,6 +49,7 @@ inherited FrmMovSpedFiscal: TFrmMovSpedFiscal
       inherited btnSair: TcxButton
         Left = 915
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 915
       end
       object btnGerar: TBitBtn
         Left = 409
@@ -213,32 +214,29 @@ inherited FrmMovSpedFiscal: TFrmMovSpedFiscal
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 879
+      Width = 875
       ExplicitWidth = 875
-      inherited lb1: TLabel
-        Left = 2
-        ExplicitLeft = 2
-      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 0
-        Width = 4
+        Width = 0
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 778
+        Left = 774
         ExplicitLeft = 774
+        ExplicitWidth = 121
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 101
-        Width = 105
+        Width = 101
       end
       inherited btnConfigura: TcxButton
-        Left = 836
+        Left = 832
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
         ExplicitLeft = 832
       end
       inherited btnFiltrar: TcxButton
-        Left = 796
+        Left = 792
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
@@ -246,8 +244,8 @@ inherited FrmMovSpedFiscal: TFrmMovSpedFiscal
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 879
-      Height = 377
+      Width = 875
+      Height = 376
       ExplicitWidth = 875
       ExplicitHeight = 376
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -349,8 +347,8 @@ inherited FrmMovSpedFiscal: TFrmMovSpedFiscal
       end
     end
     inherited pnlButoon: TPanel
-      Top = 428
-      Width = 879
+      Top = 427
+      Width = 875
       ExplicitTop = 427
       ExplicitWidth = 875
       inherited acttb1: TActionToolBar
@@ -360,7 +358,7 @@ inherited FrmMovSpedFiscal: TFrmMovSpedFiscal
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 889
+    Width = 885
     Caption = 'Movimenta'#231#227'o de Sped Fiscal'
     ExplicitWidth = 885
     object btnConfNFe: TBitBtn

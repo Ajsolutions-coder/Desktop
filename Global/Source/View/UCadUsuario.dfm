@@ -1,19 +1,19 @@
 inherited FrmCadUsuario: TFrmCadUsuario
   Caption = 'Usu'#225'rios'
-  ClientHeight = 472
-  ClientWidth = 724
+  ClientHeight = 471
+  ClientWidth = 720
   OnDestroy = FormDestroy
   ExplicitWidth = 736
   ExplicitHeight = 510
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 724
-    Height = 431
+    Width = 720
+    Height = 430
     ExplicitWidth = 720
     ExplicitHeight = 430
     inherited pnlControles: TPanel
-      Top = 366
-      Width = 714
+      Top = 365
+      Width = 710
       ExplicitTop = 365
       ExplicitWidth = 710
       inherited btnIncluir: TcxButton
@@ -59,11 +59,8 @@ inherited FrmCadUsuario: TFrmCadUsuario
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 714
+      Width = 710
       ExplicitWidth = 710
-      inherited lb1: TLabel
-        Left = 14
-      end
       inherited cbbFiltro: TcxComboBox
         ParentFont = False
         Properties.Items.Strings = (
@@ -71,7 +68,8 @@ inherited FrmCadUsuario: TFrmCadUsuario
           'PERFIL'
           'C'#211'DIGO')
         Text = 'NOME'
-        ExplicitWidth = 208
+        ExplicitWidth = 71
+        Width = 71
       end
       inherited edtFiltro: TcxTextEdit
         OnKeyPress = edtFiltroKeyPress
@@ -79,28 +77,29 @@ inherited FrmCadUsuario: TFrmCadUsuario
         Width = 469
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 617
+        Left = 613
         Properties.OnChange = chkTodaPartePropertiesChange
         ExplicitLeft = 613
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 357
+        Width = 357
       end
       inherited btnConfigura: TcxButton
-        Left = 671
+        Left = 667
         LookAndFeel.SkinName = ''
         ExplicitLeft = 667
       end
       inherited btnFiltrar: TcxButton
-        Left = 631
+        Left = 627
         LookAndFeel.SkinName = ''
         ExplicitLeft = 627
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 714
-      Height = 288
+      Width = 710
+      Height = 287
       ExplicitWidth = 710
       ExplicitHeight = 287
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -144,19 +143,19 @@ inherited FrmCadUsuario: TFrmCadUsuario
       end
     end
     inherited pnlButoon: TPanel
-      Top = 339
-      Width = 714
+      Top = 338
+      Width = 710
       ExplicitTop = 338
       ExplicitWidth = 710
       inherited acttb1: TActionToolBar
-        Width = 712
+        Width = 708
         ActionManager = actmgrLegenda
         ExplicitWidth = 708
       end
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 724
+    Width = 720
     Caption = 'Cadastro de Usu'#225'rios'
     ExplicitWidth = 720
   end

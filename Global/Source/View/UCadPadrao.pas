@@ -1,4 +1,4 @@
-unit UCadPadrao;
+Ôªøunit UCadPadrao;
 
 interface
 
@@ -55,7 +55,6 @@ type
     pnlFiltro: TPanel;
     cbbFiltro: TcxComboBox;
     edtFiltro: TcxTextEdit;
-    lb1: TLabel;
     lb2: TLabel;
     cxstylrpstryCores: TcxStyleRepository;
     cxstylCor1: TcxStyle;
@@ -82,7 +81,6 @@ type
     ilOpcoes: TcxImageList;
     cxstylCorSel: TcxStyle;
     edtPesquisaRapida: TcxTextEdit;
-    Label3: TLabel;
     tmrPesquisa: TTimer;
     fdqryTB_FILTROS: TFDQuery;
     fdqryTB_FILTROSFTR_ID: TIntegerField;
@@ -181,7 +179,7 @@ begin
     UClassImpressoes.AbrirQueryPesquisa(Self.Name);
     try
       if not(DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 0) then
-        raise Exception.Create('N„o existe impress„o configurada para esse usu·rio.');
+        raise Exception.Create('N√£o existe impress√£o configurada para esse usu√°rio.');
 
       if (DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 1) then
       begin
@@ -356,7 +354,7 @@ begin
   if FileExists(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini') then
     cxgrdCadastroDBTableView1.RestoreFromIniFile(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini');
 
-  // dimens„o padr„o
+  // dimens√£o padr√£o
 //  Self.Height := 600;
 //  Self.Width := 800;
   if (not(TGlobal.GetInstance.UsuarioSistema) and not(TGlobal.GetInstance.Demo)) then
@@ -377,12 +375,12 @@ procedure TFrmCadPadrao.EnviarEmailImpressao(pRegistro: integer; pEmail,
 begin
   try
     if Trim(TGlobal.GetInstance.EmpnEmailUsuario) = EmptyStr then
-      raise Exception.Create('N„o existe e-mail cadastrado.' + sLineBreak + 'Configure o envio do e-mail no cadastro de empresa.');
+      raise Exception.Create('N√£o existe e-mail cadastrado.' + sLineBreak + 'Configure o envio do e-mail no cadastro de empresa.');
 
     UClassImpressoes.AbrirQueryPesquisa(Self.Name);
     try
       if not(DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 0) then
-        raise Exception.Create('N„o existe impress„o configurada para esse usu·rio.');
+        raise Exception.Create('N√£o existe impress√£o configurada para esse usu√°rio.');
 
       if (DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 1) then
       begin
@@ -405,14 +403,14 @@ begin
         FrmManEnviaEmail.vTabelaDescricao := vDescricaoTabela;
         if (FrmManEnviaEmail.ShowModal = mrOk) then
         begin
-          ConstruiSplash('Enviando Impress„o por e-mail', 'E');
+          ConstruiSplash('Enviando Impress√£o por e-mail', 'E');
           try
             UGeradorRelatorio.EnviarImpressaoEmail(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger,
                                                    pRegistro,
                                                    '',
                                                    '',
                                                    FrmManEnviaEmail.cbbAssunto.Text,
-                                                   FrmManEnviaEmail.mmoMensagem.Text + iif(pNome <> EmptyStr, sLineBreak + sLineBreak + 'Destinat·rio: ' + pNome, ''),
+                                                   FrmManEnviaEmail.mmoMensagem.Text + iif(pNome <> EmptyStr, sLineBreak + sLineBreak + 'Destinat√°rio: ' + pNome, ''),
                                                    FrmManEnviaEmail.vListaDestinatarios,
                                                    FrmManEnviaEmail.vListaAnexos);
 
@@ -445,11 +443,11 @@ var
 begin
   try
     if Trim(TGlobal.GetInstance.EmpnEmailUsuario) = EmptyStr then
-      raise Exception.Create('N„o existe e-mail cadastrado.' + sLineBreak + 'Configure o envio do e-mail no cadastro de empresa.');
+      raise Exception.Create('N√£o existe e-mail cadastrado.' + sLineBreak + 'Configure o envio do e-mail no cadastro de empresa.');
     UClassImpressoes.AbrirQueryPesquisa(Self.Name);
     try
       if not(DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 0) then
-        raise Exception.Create('N„o existe impress„o configurada para esse usu·rio.');
+        raise Exception.Create('N√£o existe impress√£o configurada para esse usu√°rio.');
 
       if (DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 1) then
       begin
@@ -477,7 +475,7 @@ begin
         FrmManEnviaEmail.vTabelaDescricao := vDescricaoTabela;
         if (FrmManEnviaEmail.ShowModal = mrOk) then
         begin
-          FrmLoadingNFe := TFrmLoadingNFe.Create(nil, 'Enviando Impress„o por e-mail', 'G');
+          FrmLoadingNFe := TFrmLoadingNFe.Create(nil, 'Enviando Impress√£o por e-mail', 'G');
           try
             if (FrmManEnviaEmail.ParametroAbertura.pInteger01 = 0) then
             begin
@@ -489,7 +487,7 @@ begin
                                                    pListaEmails[I].Ids,
                                                    pListaEmails[I].Emails,
                                                    FrmManEnviaEmail.cbbAssunto.Text,
-                                                   FrmManEnviaEmail.mmoMensagem.Text + iif(pListaEmails[i].Nome <> EmptyStr, sLineBreak + sLineBreak + 'Destinat·rio: ' + pListaEmails[i].Nome, ''),
+                                                   FrmManEnviaEmail.mmoMensagem.Text + iif(pListaEmails[i].Nome <> EmptyStr, sLineBreak + sLineBreak + 'Destinat√°rio: ' + pListaEmails[i].Nome, ''),
                                                    nil,
                                                    FrmManEnviaEmail.vListaAnexos);
               end;
@@ -542,7 +540,7 @@ begin
     UClassImpressoes.AbrirQueryPesquisa(Self.Name);
     try
       if not(DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 0) then
-        raise Exception.Create('N„o existe impress„o configurada para esse usu·rio.');
+        raise Exception.Create('N√£o existe impress√£o configurada para esse usu√°rio.');
 
       if (DMImpressoes.fdqryPESQUISA_IMPRESSAO.RecordCount > 1) then
       begin
@@ -568,7 +566,7 @@ begin
       begin
           try
             begin
-              ConstruiSplash('Enviando Impress„o por WhatsApp', 'E');
+              ConstruiSplash('Enviando Impress√£o por WhatsApp', 'E');
               try
               Tipo := 'PDF';
               if FrmManEnviaEmail.cbJPG.Checked then
@@ -668,7 +666,7 @@ begin
             (cxgrdCadastroDBTableView1.Columns[I].DataBinding.ValueType = 'SQLTimeStamp') or
             not(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.FieldKind = fkData) or
             (cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.Tag <> 0) or
-            (cxgrdCadastroDBTableView1.Columns[I].Tag <> 0) then    // IMPORTANTE para a coluna n„o participar do filtro È sÛ mudar a Tag do Field para 1
+            (cxgrdCadastroDBTableView1.Columns[I].Tag <> 0) then    // IMPORTANTE para a coluna n√£o participar do filtro √© s√≥ mudar a Tag do Field para 1
           Continue;
         if (vFiltro <> EmptyStr) then
           vFiltro := vFiltro + ' or ';
@@ -700,7 +698,7 @@ begin
       if (cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field = nil) or
          not(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.FieldKind = fkData) or
          (cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.Tag <> 0) or
-         (cxgrdCadastroDBTableView1.Columns[I].Tag <> 0) then    // IMPORTANTE para a coluna n„o participar do filtro È sÛ mudar a Tag do Field para 1
+         (cxgrdCadastroDBTableView1.Columns[I].Tag <> 0) then    // IMPORTANTE para a coluna n√£o participar do filtro √© s√≥ mudar a Tag do Field para 1
         Continue;
       if (cxgrdCadastroDBTableView1.Columns[I].SortOrder = soAscending) then
       begin
@@ -729,7 +727,7 @@ end;
 procedure TFrmCadPadrao.RestaurarGradeDefault1Click(Sender: TObject);
 begin
   try
-    vHint := TGlobal.GetInstance.MensagemAviso('ARQUIVO DE CONFIGURA«√O DELETADO', 2000);
+    vHint := TGlobal.GetInstance.MensagemAviso('ARQUIVO DE CONFIGURA√á√ÉO DELETADO', 2000);
     DeleteFile(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini');
   finally
     FreeAndNil(vHint);

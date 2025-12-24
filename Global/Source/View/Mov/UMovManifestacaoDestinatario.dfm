@@ -1,19 +1,19 @@
 inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
   Caption = 'Manifesta'#231#227'o do Destinat'#225'rio'
-  ClientHeight = 635
-  ClientWidth = 1313
+  ClientHeight = 634
+  ClientWidth = 1309
   OnDestroy = FormDestroy
   ExplicitWidth = 1325
   ExplicitHeight = 673
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1313
-    Height = 594
+    Width = 1309
+    Height = 593
     ExplicitWidth = 1309
     ExplicitHeight = 593
     inherited pnlControles: TPanel
-      Top = 529
-      Width = 1303
+      Top = 528
+      Width = 1299
       ExplicitTop = 528
       ExplicitWidth = 1299
       inherited btnIncluir: TcxButton
@@ -304,7 +304,6 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
         LookAndFeel.SkinName = ''
         TabOrder = 10
         ExplicitLeft = 683
-        ExplicitTop = 2
         ExplicitWidth = 110
       end
       inherited btnSair: TcxButton
@@ -497,43 +496,38 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1303
+      Width = 1299
       ExplicitWidth = 1299
       DesignSize = (
-        1303
+        1299
         46)
-      inherited lb1: TLabel
-        Left = 23
-        ExplicitLeft = 23
-      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 374
-        Width = 378
+        Width = 374
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1200
+        Left = 1196
         ExplicitLeft = 1196
-        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 523
-        Width = 527
+        Width = 523
       end
       inherited btnConfigura: TcxButton
-        Left = 1260
+        Left = 1256
         LookAndFeel.SkinName = ''
         ExplicitLeft = 1256
       end
       inherited btnFiltrar: TcxButton
-        Left = 1220
+        Left = 1216
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
         ExplicitLeft = 1216
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1303
-      Height = 448
+      Width = 1299
+      Height = 447
       ExplicitWidth = 1299
       ExplicitHeight = 447
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -712,14 +706,14 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
       end
     end
     inherited pnlButoon: TPanel
-      Top = 499
-      Width = 1303
+      Top = 498
+      Width = 1299
       Height = 30
       ExplicitTop = 498
       ExplicitWidth = 1299
       ExplicitHeight = 30
       inherited acttb1: TActionToolBar
-        Width = 1301
+        Width = 1297
         Height = 28
         ExplicitWidth = 1297
         ExplicitHeight = 28
@@ -727,7 +721,7 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
       object ActionToolBar1: TActionToolBar
         Left = 1
         Top = 1
-        Width = 1301
+        Width = 1297
         Height = 28
         ActionManager = ActionManager1
         Align = alClient
@@ -744,12 +738,11 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
         Font.Style = []
         ParentFont = False
         Spacing = 0
-        ExplicitWidth = 1297
       end
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1313
+    Width = 1309
     ExplicitWidth = 1309
   end
   inherited cxstylrpstryCores: TcxStyleRepository
@@ -917,6 +910,7 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
         Items = <
           item
             Action = actTodos
+            Caption = '&Todos'
             ImageIndex = 46
           end
           item

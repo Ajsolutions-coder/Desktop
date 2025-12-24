@@ -1,18 +1,18 @@
 inherited FrmCadGrade: TFrmCadGrade
   Caption = 'Grade'
-  ClientHeight = 598
-  ClientWidth = 640
-  ExplicitWidth = 656
-  ExplicitHeight = 637
+  ClientHeight = 597
+  ClientWidth = 636
+  ExplicitWidth = 652
+  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 640
-    Height = 557
-    ExplicitWidth = 640
-    ExplicitHeight = 557
+    Width = 636
+    Height = 556
+    ExplicitWidth = 636
+    ExplicitHeight = 556
     inherited pnlControles: TPanel
-      Top = 492
-      Width = 630
+      Top = 491
+      Width = 626
       ExplicitTop = 493
       ExplicitWidth = 634
       inherited btnIncluir: TcxButton
@@ -43,12 +43,8 @@ inherited FrmCadGrade: TFrmCadGrade
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 630
-      ExplicitWidth = 630
-      inherited lb1: TLabel
-        Left = 4
-        ExplicitLeft = 5
-      end
+      Width = 626
+      ExplicitWidth = 626
       inherited cbbFiltro: TcxComboBox
         Left = 5
         Properties.Items.Strings = (
@@ -56,35 +52,36 @@ inherited FrmCadGrade: TFrmCadGrade
           'C'#211'DIGO')
         Text = 'DESCRI'#199#195'O'
         ExplicitLeft = 5
-        ExplicitWidth = 127
-        Width = 127
+        ExplicitWidth = 123
+        Width = 123
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 409
         Width = 409
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1030
+        Left = 1026
+        ExplicitLeft = 1030
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
-        ExplicitWidth = 357
-        Width = 357
+        ExplicitWidth = 353
+        Width = 353
       end
       inherited btnConfigura: TcxButton
-        Left = 587
+        Left = 583
         LookAndFeel.SkinName = ''
         ExplicitLeft = 552
       end
       inherited btnFiltrar: TcxButton
-        Left = 547
+        Left = 543
         LookAndFeel.SkinName = ''
         ExplicitLeft = 308
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 630
-      Height = 414
+      Width = 626
+      Height = 413
       ExplicitWidth = 634
       ExplicitHeight = 388
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -99,8 +96,8 @@ inherited FrmCadGrade: TFrmCadGrade
       end
     end
     inherited pnlButoon: TPanel
-      Top = 465
-      Width = 630
+      Top = 464
+      Width = 626
       ExplicitTop = 466
       ExplicitWidth = 634
       inherited acttb1: TActionToolBar
@@ -110,7 +107,7 @@ inherited FrmCadGrade: TFrmCadGrade
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 640
+    Width = 636
     Caption = 'Cadastro de Grade'
     ExplicitWidth = 644
   end

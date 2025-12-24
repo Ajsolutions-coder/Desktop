@@ -1247,139 +1247,113 @@ object DMOrcamento: TDMOrcamento
     Connection = DMBase.fdconBase
     Transaction = fdtrnsOrcamento
     SQL.Strings = (
-      'select '
-      '    tb_orcamento_item.orci_empresa,'
-      '    tb_orcamento_item.orci_orcamento,'
-      '    tb_orcamento_item.orci_sequencial,'
-      '    tb_orcamento_item.orci_produto,'
-      '    tb_orcamento_item.orci_obs_item,'
-      '    tb_orcamento_item.orci_unidade,'
-      '    tb_orcamento_item.orci_quantidade,'
-      '    tb_orcamento_item.orci_volumes,'
-      '    tb_orcamento_item.orci_valor_unitario,'
-      '    tb_orcamento_item.orci_valor_unitario_produto,'
-      '    tb_orcamento_item.orci_status,'
-      '    tb_orcamento_item.orci_sub_total,'
-      '    tb_orcamento_item.orci_valor_total,'
-      '    tb_orcamento_item.orci_indicador_desconto,'
-      '    tb_orcamento_item.orci_indicador_acrescimo,'
-      '    tb_orcamento_item.orci_valor_desconto,'
-      '    tb_orcamento_item.orci_valor_acrescimo,'
-      '    (tb_produto_tributo.prdt_icms_cst) as orci_tributacao,'
-      '    (tb_produto_tributo.prdt_icms_aliq) as orci_aliquota,'
-      '    tb_orcamento_item.orci_produto_digitado,'
-      '    tb_orcamento_item.orci_grade,'
-      '    tb_orcamento_item.orci_importar,'
-      '    tb_orcamento_item.orci_desconto_rateado,'
-      '    tb_orcamento_item.orci_acrescimo_rateado,'
-      '    tb_orcamento_item.orci_comissao,'
-      '    tb_orcamento_item.orci_fator_conversao,'
-      '    tb_orcamento_item.orci_qtde_conversao,'
-      '    tb_orcamento_item.orci_impresso,'
-      '    tb_orcamento_item.orci_vendedor,'
-      '    tb_orcamento_item.orci_status_controle,'
-      
-        '    coalesce(tb_orcamento_item.orci_qtde_estoque, tb_orcamento_i' +
-        'tem.orci_quantidade) as orci_qtde_estoque,'
-      
-        '    case when tb_orcamento_item.orci_identificacao > 0 then (tb_' +
-        'produto.prd_descricao || '#39' '#39' || tb_ppl.prpl_identificacao)'
-      
-        '                                                       else  tb_' +
-        'produto.prd_descricao'
-      '    end as prd_descricao,'
-      '    tb_produto.prd_comissao_perc,'
-      '    case tb_produto.prd_calcula_comissao '
-      '         when '#39'S'#39' then '#39'SIM'#39
-      '         when '#39'N'#39' then '#39'N'#195'O'#39
-      '    end as prd_calcula_comissao,'
-      '    tb_produto.prd_aplica_desconto,'
-      '    tb_produto.prd_foto,    '
-      '    tb_produto.prd_tipo_produto,'
-      '    tb_produto.prd_utilizar_grade,'
-      '    tb_produto_tributo.prdt_icms_csosn,'
-      '    tb_grade.gra_descricao,'
-      '    tb_pgi.prdgi_descricao,'
-      '    tb_modo_preparado.mdp_descricao,'
-      '    tb_ncm.ncm_status,'
-      
-        '    (select first 1 tb_prod_codigo_barras.prdc_cod_barras from t' +
-        'b_prod_codigo_barras'
-      
-        '        where (tb_prod_codigo_barras.prdc_empresa = :orci_empres' +
-        'a)'
-      
-        '           and (tb_prod_codigo_barras.prdc_produto = tb_orcament' +
-        'o_item.orci_produto)'
-      '           and (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')'
-      '     ) as prd_cod_barras'
-      'from tb_orcamento_item'
-      
-        '   left outer join tb_orcamento on (tb_orcamento_item.orci_empre' +
-        'sa = tb_orcamento.orc_empresa) and (tb_orcamento_item.orci_orcam' +
-        'ento = tb_orcamento.orc_id)'
-      
-        '   left outer join tb_produto on (tb_orcamento_item.orci_empresa' +
-        ' = tb_produto.prd_empresa) and (tb_orcamento_item.orci_produto =' +
-        ' tb_produto.prd_id)'
-      
-        '   left outer join tb_produto_tributo on (tb_produto.prd_empresa' +
-        ' = tb_produto_tributo.prdt_empresa) and (tb_produto.prd_id = tb_' +
-        'produto_tributo.prdt_produto)'
-      
-        '   left outer join tb_grade on (tb_orcamento_item.orci_empresa =' +
-        ' tb_grade.gra_empresa) and (tb_orcamento_item.orci_grade = tb_gr' +
-        'ade.gra_id)'
-      
-        '   left outer join tb_produto_grade_identificacao tb_pgi on (tb_' +
-        'orcamento_item.orci_empresa = tb_pgi.prdgi_empresa) and'
-      
-        '                                                            (tb_' +
-        'orcamento_item.orci_produto = tb_pgi.prdgi_produto) and'
-      
-        '                                                            (tb_' +
-        'orcamento_item.orci_grade = tb_pgi.prdgi_grade) and'
-      
-        '                                                            (tb_' +
-        'orcamento_item.orci_grade_ident = tb_pgi.prdgi_sequencia)'
-      
-        '   left outer join tb_produto_modo_preparo tb_pmp on (tb_orcamen' +
-        'to_item.orci_empresa = tb_pmp.prmp_empresa) and'
-      
-        '                                                     (tb_orcamen' +
-        'to_item.orci_produto = tb_pmp.prmp_produto) and'
-      
-        '                                                     (tb_orcamen' +
-        'to_item.orci_modo_preparo = tb_pmp.prmp_modo_preparo)'
-      
-        '   left outer join tb_modo_preparado on (tb_orcamento_item.orci_' +
-        'empresa = tb_modo_preparado.mdp_empresa) and'
-      
-        '                                        (tb_pmp.prmp_modo_prepar' +
-        'o = tb_modo_preparado.mdp_id)'
+      'select'
+      '    row_number() over ('
+      '    partition by oi.orci_orcamento'
+      '    order by oi.orci_sequencial'
+      '    ) as orci_sequencial,'
       ''
+      '    oi.orci_empresa,'
+      '    oi.orci_orcamento,'
+      '    oi.orci_sequencial as orc_seq_item,'
+      '    oi.orci_produto,'
+      '    oi.orci_obs_item,'
+      '    oi.orci_unidade,'
+      '    oi.orci_quantidade,'
+      '    oi.orci_volumes,'
+      '    oi.orci_valor_unitario,'
+      '    oi.orci_valor_unitario_produto,'
+      '    oi.orci_status,'
+      '    oi.orci_sub_total,'
+      '    oi.orci_valor_total,'
+      '    oi.orci_indicador_desconto,'
+      '    oi.orci_indicador_acrescimo,'
+      '    oi.orci_valor_desconto,'
+      '    oi.orci_valor_acrescimo,'
+      '    pt.prdt_icms_cst as orci_tributacao,'
+      '    pt.prdt_icms_aliq as orci_aliquota,'
+      '    oi.orci_produto_digitado,'
+      '    oi.orci_grade,'
+      '    oi.orci_importar,'
+      '    oi.orci_desconto_rateado,'
+      '    oi.orci_acrescimo_rateado,'
+      '    oi.orci_comissao,'
+      '    oi.orci_fator_conversao,'
+      '    oi.orci_qtde_conversao,'
+      '    oi.orci_impresso,'
+      '    oi.orci_vendedor,'
+      '    oi.orci_status_controle,'
       
-        '   left outer join tb_ncm on (tb_produto.prd_ncm = tb_ncm.ncm_co' +
-        'digo)'
-      
-        '   left outer join tb_prod_preco_licitacao tb_ppl on (tb_orcamen' +
-        'to_item.orci_empresa = tb_ppl.prpl_empresa) and'
-      
-        '                                                     (tb_orcamen' +
-        'to.orc_cliente = tb_ppl.prpl_cliente) and'
-      
-        '                                                     (tb_orcamen' +
-        'to_item.orci_produto = tb_ppl.prpl_produto) and'
-      
-        '                                                     (tb_orcamen' +
-        'to_item.orci_identificacao = tb_ppl.prpl_id)'
-      'where '
-      '   ('
-      '      (tb_orcamento_item.orci_empresa = :orci_empresa)'
-      '   and '
-      '      (tb_orcamento_item.orci_orcamento = :orci_orcamento)'
-      '   )'
-      'order by tb_orcamento_item.orci_sequencial desc')
+        '    coalesce(oi.orci_qtde_estoque, oi.orci_quantidade) as orci_q' +
+        'tde_estoque,'
+      ''
+      '    case'
+      '        when oi.orci_identificacao > 0'
+      '        then (p.prd_descricao || '#39' '#39' || ppl.prpl_identificacao)'
+      '        else p.prd_descricao'
+      '    end as prd_descricao,'
+      ''
+      '    p.prd_comissao_perc,'
+      '    case p.prd_calcula_comissao'
+      '        when '#39'S'#39' then '#39'SIM'#39
+      '        when '#39'N'#39' then '#39'N'#195'O'#39
+      '    end as prd_calcula_comissao,'
+      ''
+      '    p.prd_aplica_desconto,'
+      '    p.prd_foto,'
+      '    p.prd_tipo_produto,'
+      '    p.prd_utilizar_grade,'
+      '    pt.prdt_icms_csosn,'
+      '    g.gra_descricao,'
+      '    pgi.prdgi_descricao,'
+      '    mp.mdp_descricao,'
+      '    n.ncm_status,'
+      ''
+      '    ('
+      '        select first 1 pcb.prdc_cod_barras'
+      '        from tb_prod_codigo_barras pcb'
+      '        where pcb.prdc_empresa = :orci_empresa'
+      '          and pcb.prdc_produto = oi.orci_produto'
+      '          and pcb.prdc_principal = '#39'S'#39
+      '    ) as prd_cod_barras'
+      ''
+      'from tb_orcamento_item oi'
+      'left join tb_orcamento o'
+      '       on o.orc_empresa = oi.orci_empresa'
+      '      and o.orc_id      = oi.orci_orcamento'
+      'left join tb_produto p'
+      '       on p.prd_empresa = oi.orci_empresa'
+      '      and p.prd_id      = oi.orci_produto'
+      'left join tb_produto_tributo pt'
+      '       on pt.prdt_empresa = p.prd_empresa'
+      '      and pt.prdt_produto = p.prd_id'
+      'left join tb_grade g'
+      '       on g.gra_empresa = oi.orci_empresa'
+      '      and g.gra_id      = oi.orci_grade'
+      'left join tb_produto_grade_identificacao pgi'
+      '       on pgi.prdgi_empresa   = oi.orci_empresa'
+      '      and pgi.prdgi_produto   = oi.orci_produto'
+      '      and pgi.prdgi_grade     = oi.orci_grade'
+      '      and pgi.prdgi_sequencia = oi.orci_grade_ident'
+      'left join tb_produto_modo_preparo pmp'
+      '       on pmp.prmp_empresa = oi.orci_empresa'
+      '      and pmp.prmp_produto = oi.orci_produto'
+      '      and pmp.prmp_modo_preparo = oi.orci_modo_preparo'
+      'left join tb_modo_preparado mp'
+      '       on mp.mdp_empresa = oi.orci_empresa'
+      '      and mp.mdp_id      = pmp.prmp_modo_preparo'
+      'left join tb_ncm n'
+      '       on n.ncm_codigo = p.prd_ncm'
+      'left join tb_prod_preco_licitacao ppl'
+      '       on ppl.prpl_empresa = oi.orci_empresa'
+      '      and ppl.prpl_cliente = o.orc_cliente'
+      '      and ppl.prpl_produto = oi.orci_produto'
+      '      and ppl.prpl_id      = oi.orci_identificacao'
+      'where'
+      '    oi.orci_empresa   = :orci_empresa'
+      'and oi.orci_orcamento = :orci_orcamento'
+      'order by oi.orci_sequencial desc;'
+      '')
     Left = 379
     Top = 264
     ParamData = <
@@ -1715,6 +1689,11 @@ object DMOrcamento: TDMOrcamento
       ProviderFlags = []
       ReadOnly = True
     end
+    object fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM: TIntegerField
+      FieldName = 'ORC_SEQ_ITEM'
+      Origin = 'ORCI_SEQUENCIAL'
+      Required = True
+    end
   end
   object fdqryPESQUISA_CUPOM_ITEM: TFDQuery
     Connection = DMBase.fdconBase
@@ -1927,57 +1906,112 @@ object DMOrcamento: TDMOrcamento
     Transaction = fdtrnsOrcamento
     FetchOptions.AssignedValues = [evRowsetSize, evRecordCountMode]
     SQL.Strings = (
-      'select first 1000 '
-      '    tb_produto.prd_empresa,'
-      '    tb_produto.prd_status,'
-      '    tb_produto.prd_id,'
-      '    tb_produto.prd_grupo,'
-      '    tb_produto.prd_utilizar_grade,'
-      '    tb_produto.prd_descricao,'
-      '    tb_produto.prd_un_venda,'
-      '    tb_produto.prd_preco_custo,'
+      '--select first 1000 '
+      '--    tb_produto.prd_empresa,'
+      '--    tb_produto.prd_status,'
+      '--    tb_produto.prd_id,'
+      '--    tb_produto.prd_grupo,'
+      '--    tb_produto.prd_utilizar_grade,'
+      '--    tb_produto.prd_descricao,'
+      '--    tb_produto.prd_un_venda,'
+      '--    tb_produto.prd_preco_custo,'
       
-        '    (case when (:Tabela_preco = '#39'A'#39') then Cast(Round((tb_produto' +
-        '.prd_preco_venda + (tb_produto.prd_preco_venda * (Cast(:Tabela_V' +
-        'alor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))'
+        '--    (case when (:Tabela_preco = '#39'A'#39') then Cast(Round((tb_produ' +
+        'to.prd_preco_venda + (tb_produto.prd_preco_venda * (Cast(:Tabela' +
+        '_Valor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))'
       
-        '          when (:Tabela_preco = '#39'D'#39') then Cast(Round((tb_produto' +
-        '.prd_preco_venda - (tb_produto.prd_preco_venda * (Cast(:Tabela_V' +
-        'alor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))'
+        '--          when (:Tabela_preco = '#39'D'#39') then Cast(Round((tb_produ' +
+        'to.prd_preco_venda - (tb_produto.prd_preco_venda * (Cast(:Tabela' +
+        '_Valor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))'
       
-        '          when ((:Tabela_preco = '#39'A'#39') or (:Tabela_preco = '#39'D'#39') a' +
-        'nd (tb_produto.prd_especial = '#39'S'#39')) then tb_produto.prd_preco_ve' +
-        'nda_varejo'
-      '          else Cast(tb_produto.prd_preco_venda as Numeric(15,4))'
-      '    end) as prd_preco_venda,'
-      '    case tb_produto.prd_controla_estoque when '#39'N'#39' then 0    '
+        '--          when ((:Tabela_preco = '#39'A'#39') or (:Tabela_preco = '#39'D'#39')' +
+        ' and (tb_produto.prd_especial = '#39'S'#39')) then tb_produto.prd_preco_' +
+        'venda_varejo'
       
-        '                                         else coalesce(tb_produt' +
-        'o.prd_estoque, 0)'
-      '    end as estoque_produto,                          '
-      '    case tb_produto.prd_controla_estoque when '#39'N'#39' then 0    '
+        '--          else Cast(tb_produto.prd_preco_venda as Numeric(15,4' +
+        '))'
+      '--    end) as prd_preco_venda,'
+      '--    case tb_produto.prd_controla_estoque when '#39'N'#39' then 0    '
       
-        '                                         else coalesce(tb_produt' +
-        'o.prd_estoque_nf, 0)'
-      '    end as estoque_produto_nf,'
-      '    (select first 1 tb_prod_codigo_barras.prdc_cod_barras '
-      '     from tb_prod_codigo_barras   '
-      '     where '
+        '--                                         else coalesce(tb_prod' +
+        'uto.prd_estoque, 0)'
+      '--    end as estoque_produto,                          '
+      '--    case tb_produto.prd_controla_estoque when '#39'N'#39' then 0    '
       
-        '     (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)        ' +
-        '          '
-      '     and '
-      '     (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)'
-      '     and '
+        '--                                         else coalesce(tb_prod' +
+        'uto.prd_estoque_nf, 0)'
+      '--    end as estoque_produto_nf,'
+      '--    (select first 1 tb_prod_codigo_barras.prdc_cod_barras '
+      '--     from tb_prod_codigo_barras   '
+      '--     where '
       
-        '    (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')) as prd_cod_ba' +
-        'rras'
-      'from tb_produto'
-      'where'
-      '  (tb_produto.prd_empresa = :prd_empresa)'
-      ' and '
-      '  (tb_produto.prd_status <> '#39'I'#39')  '
-      'order by tb_produto.prd_descricao')
+        '--     (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)      ' +
+        '            '
+      '--     and '
+      '--     (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)'
+      '--     and '
+      
+        '--    (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')) as prd_cod_' +
+        'barras'
+      '--from tb_produto'
+      '--where'
+      '--  (tb_produto.prd_empresa = :prd_empresa)'
+      '-- and '
+      '--  (tb_produto.prd_status <> '#39'I'#39')  '
+      '--order by tb_produto.prd_descricao'
+      ''
+      'SELECT FIRST 1000'
+      '    p.prd_empresa,'
+      '    p.prd_status,'
+      '    p.prd_id,'
+      '    p.prd_grupo,'
+      '    p.prd_utilizar_grade,'
+      '    p.prd_descricao,'
+      '    p.prd_un_venda,'
+      '    p.prd_preco_custo,'
+      ''
+      '    CASE'
+      '      WHEN :Tabela_preco = '#39'A'#39' THEN'
+      
+        '        CAST(ROUND(p.prd_preco_venda + (p.prd_preco_venda * CAST' +
+        '(:Tabela_Valor AS NUMERIC(15,2)) / 100), 4) AS NUMERIC(15,4))'
+      '      WHEN :Tabela_preco = '#39'D'#39' THEN'
+      
+        '        CAST(ROUND(p.prd_preco_venda - (p.prd_preco_venda * CAST' +
+        '(:Tabela_Valor AS NUMERIC(15,2)) / 100), 4) AS NUMERIC(15,4))'
+      
+        '      WHEN (:Tabela_preco IN ('#39'A'#39','#39'D'#39')) AND (p.prd_especial = '#39'S' +
+        #39') THEN'
+      '        p.prd_preco_venda_varejo'
+      '      ELSE'
+      '        CAST(p.prd_preco_venda AS NUMERIC(15,4))'
+      '    END AS prd_preco_venda,'
+      ''
+      '    CASE p.prd_controla_estoque'
+      '      WHEN '#39'N'#39' THEN 0'
+      '      ELSE COALESCE(p.prd_estoque, 0)'
+      '    END AS estoque_produto,'
+      ''
+      '    CASE p.prd_controla_estoque'
+      '      WHEN '#39'N'#39' THEN 0'
+      '      ELSE COALESCE(p.prd_estoque_nf, 0)'
+      '    END AS estoque_produto_nf,'
+      ''
+      '    cb.prdc_cod_barras AS prd_cod_barras'
+      ''
+      'FROM tb_produto p'
+      'LEFT JOIN tb_prod_codigo_barras cb'
+      '       ON cb.prdc_empresa  = p.prd_empresa'
+      '      AND cb.prdc_produto  = p.prd_id'
+      '      AND cb.prdc_principal = '#39'S'#39
+      ''
+      'WHERE'
+      '      p.prd_empresa = :prd_empresa'
+      '  AND p.prd_status <> '#39'I'#39
+      ''
+      'ORDER BY'
+      '    p.prd_descricao;'
+      '')
     Left = 529
     Top = 167
     ParamData = <

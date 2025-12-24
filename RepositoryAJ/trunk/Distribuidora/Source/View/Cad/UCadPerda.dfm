@@ -1,17 +1,17 @@
 inherited FrmCadPerdas: TFrmCadPerdas
-  ClientHeight = 598
-  ClientWidth = 983
-  ExplicitWidth = 999
-  ExplicitHeight = 637
+  ClientHeight = 597
+  ClientWidth = 979
+  ExplicitWidth = 995
+  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 983
-    Height = 557
-    ExplicitWidth = 983
-    ExplicitHeight = 557
+    Width = 979
+    Height = 556
+    ExplicitWidth = 979
+    ExplicitHeight = 556
     inherited pnlControles: TPanel
-      Top = 492
-      Width = 973
+      Top = 491
+      Width = 969
       ExplicitTop = 493
       ExplicitWidth = 977
       inherited btnIncluir: TcxButton
@@ -45,12 +45,8 @@ inherited FrmCadPerdas: TFrmCadPerdas
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 973
-      ExplicitWidth = 973
-      inherited lb1: TLabel
-        Left = 13
-        ExplicitLeft = 13
-      end
+      Width = 969
+      ExplicitWidth = 969
       inherited lb2: TLabel
         Left = 184
         ExplicitLeft = 184
@@ -63,8 +59,8 @@ inherited FrmCadPerdas: TFrmCadPerdas
           'N'#218'MERO')
         Text = 'DESCRI'#199#195'O'
         ExplicitLeft = 13
-        ExplicitWidth = 161
-        Width = 161
+        ExplicitWidth = 157
+        Width = 157
       end
       inherited edtFiltro: TcxTextEdit
         Left = 184
@@ -73,26 +69,27 @@ inherited FrmCadPerdas: TFrmCadPerdas
         Width = 694
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1030
+        Left = 1026
+        ExplicitLeft = 1030
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 357
-        Width = 357
+        ExplicitWidth = 353
+        Width = 353
       end
       inherited btnConfigura: TcxButton
-        Left = 930
+        Left = 926
         LookAndFeel.SkinName = ''
         ExplicitLeft = 895
       end
       inherited btnFiltrar: TcxButton
-        Left = 890
+        Left = 886
         LookAndFeel.SkinName = ''
         ExplicitLeft = 193
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 973
-      Height = 414
+      Width = 969
+      Height = 413
       ExplicitWidth = 977
       ExplicitHeight = 388
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -140,14 +137,14 @@ inherited FrmCadPerdas: TFrmCadPerdas
       end
     end
     inherited pnlButoon: TPanel
-      Top = 465
-      Width = 973
+      Top = 464
+      Width = 969
       ExplicitTop = 466
       ExplicitWidth = 977
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 983
+    Width = 979
     Caption = 'Movimenta'#231#227'o de Perdas (Quebra/Uso Consumo)'
     ExplicitWidth = 987
   end

@@ -1,19 +1,19 @@
 inherited FrmMovSpedPisCofins: TFrmMovSpedPisCofins
   Caption = 'SPED Contribui'#231'oes (PIS/COFINS)'
-  ClientHeight = 561
-  ClientWidth = 964
+  ClientHeight = 560
+  ClientWidth = 960
   OnClose = FormClose
   ExplicitWidth = 976
   ExplicitHeight = 599
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 964
-    Height = 520
+    Width = 960
+    Height = 519
     ExplicitWidth = 960
     ExplicitHeight = 519
     inherited pnlControles: TPanel
-      Top = 455
-      Width = 954
+      Top = 454
+      Width = 950
       ExplicitTop = 454
       ExplicitWidth = 950
       inherited btnIncluir: TcxButton
@@ -47,32 +47,29 @@ inherited FrmMovSpedPisCofins: TFrmMovSpedPisCofins
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 954
+      Width = 950
       ExplicitWidth = 950
-      inherited lb1: TLabel
-        Left = 6
-        ExplicitLeft = 6
-      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 27
-        Width = 31
+        Width = 27
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 853
+        Left = 849
         ExplicitLeft = 849
+        ExplicitWidth = 121
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 176
-        Width = 180
+        Width = 176
       end
       inherited btnConfigura: TcxButton
-        Left = 911
+        Left = 907
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
         ExplicitLeft = 907
       end
       inherited btnFiltrar: TcxButton
-        Left = 871
+        Left = 867
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
@@ -80,8 +77,8 @@ inherited FrmMovSpedPisCofins: TFrmMovSpedPisCofins
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 954
-      Height = 377
+      Width = 950
+      Height = 376
       ExplicitWidth = 950
       ExplicitHeight = 376
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -181,8 +178,8 @@ inherited FrmMovSpedPisCofins: TFrmMovSpedPisCofins
       end
     end
     inherited pnlButoon: TPanel
-      Top = 428
-      Width = 954
+      Top = 427
+      Width = 950
       ExplicitTop = 427
       ExplicitWidth = 950
       inherited acttb1: TActionToolBar
@@ -192,7 +189,7 @@ inherited FrmMovSpedPisCofins: TFrmMovSpedPisCofins
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 964
+    Width = 960
     Caption = 'Movimenta'#231#227'o Sped PIS COFINS'
     ExplicitWidth = 960
     object btnConfSped: TBitBtn

@@ -137,8 +137,6 @@ type
     act_Cad_Gondola: TAction;
     act_Rel_Fechamento_Caixa: TAction;
     act_Mov_Fechamento_Caixa: TAction;
-    act_Cad_Terminal_PDV: TAction;
-    act_Sincronizacao_PDV: TAction;
     act_Rel_Venda_Caixa: TAction;
     act_Rel_Valores_Recebidos: TAction;
     act_Rel_Plano_Contas: TAction;
@@ -204,7 +202,6 @@ type
     act_Mov_Bordero_comissao: TAction;
     act_Rel_Saldo_Contas: TAction;
     act_Rel_Saldo_Contas_Diario: TAction;
-    act_Man_Exporta_Cliente_TXT: TAction;
     act_Cad_Rede: TAction;
     act_Cad_Revenda: TAction;
     act_Cad_Msg_Sistema: TAction;
@@ -217,9 +214,7 @@ type
     tlb1: TToolBar;
     act_Alterar_Preco_Venda: TAction;
     act_Exportacao_Busca_Preco: TAction;
-    act_Mov_OS_Balanca: TAction;
     act_Mov_Nota_Fiscal_Inutilizada_NFCe: TAction;
-    act_Mov_Conferir_Pedido_Tablet: TAction;
     act_Mov_NFCe: TAction;
     act_Cad_Permissao_Usuario: TAction;
     act_Rel_Historico_Preco_Produto: TAction;
@@ -243,7 +238,6 @@ type
     act_Skin: TAction;
     act_Cad_Adm_Cartao: TAction;
     act_Rel_Movimentacao_Produto: TAction;
-    act_Mov_Nota_Fiscal_Serie_D: TAction;
     act_Atualizar_Dados_Fiscais: TAction;
     act_Rel_OS_Detalhada: TAction;
     act_Mov_Gerenciador_Pre_Venda: TAction;

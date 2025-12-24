@@ -292,64 +292,72 @@ var
 begin
   inherited;
   try
-    vBarrasXML := TGlobal.GetInstance.RemovePalavra(Trim(DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString), 'SEM GTIN');
-    vProdutoCodBarras := UClassProduto.RetonarProdutoCodBarras(vBarrasXML, True);
+    vBarrasXML := TGlobal.GetInstance.RemovePalavra(
+                    Trim(DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString),
+                    'SEM GTIN');
 
+    vProdutoCodBarras := UClassProduto.RetonarProdutoCodBarras(vBarrasXML, True);
     try
-      if ((vProdutoCodBarras.PrdcProduto > 0) and (vProdutoCodBarras.PrdcStatus <> 'I')) then
-        raise Exception.Create('Código de barras já existe no produto código: ' + IntToStr(vProdutoCodBarras.PrdcProduto));
+      if (vProdutoCodBarras.PrdcProduto > 0) and (vProdutoCodBarras.PrdcStatus <> 'I') then
+        raise Exception.Create('Código de barras já existe no produto código: ' +
+                               IntToStr(vProdutoCodBarras.PrdcProduto));
     finally
       FreeAndNil(vProdutoCodBarras);
     end;
 
+    FillChar(vAberturaProduto, SizeOf(vAberturaProduto), 0);
     vAberturaProduto.pInteger01 := 0;
-    vAberturaProduto.pString01  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_DESCRICAO.AsString;   //DESCRICAO
-    vAberturaProduto.pString02  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_NCM.AsString;         //NCM
-    vAberturaProduto.pString03  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_UN.AsString;          //UNIAADE
+    vAberturaProduto.pString01  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_DESCRICAO.AsString;
+    vAberturaProduto.pString02  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_NCM.AsString;
+    vAberturaProduto.pString03  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_UN.AsString;
 
-    if (DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CEST.AsString <> EmptyStr) then
-      vAberturaProduto.pString05  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CEST.AsString;      //CEST
+    if DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CEST.AsString <> '' then
+      vAberturaProduto.pString05 := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CEST.AsString;
 
-    if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_CONFIGNFC_PRODUTO_COM_IMPOSTO.AsString = 'S') then
-    begin
-      vAberturaProduto.pCurrency01  := TGlobal.GetInstance.Arredondar((DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_TOTAL.AsCurrency
-                                        - DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_DESC.AsCurrency
-                                        + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_ACRES.AsCurrency
-                                        + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_FRETE.AsCurrency
-                                        + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_SEGURO.AsCurrency
-                                        + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_ICMS_ST_VALOR.AsCurrency
-                                        + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_FCP_ST_VALOR.AsCurrency
-                                        + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_IPI_VALOR.AsCurrency)
-                                        / DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_QTDE.AsCurrency, 2); //CUSTO LIQUIDO
-    end
+    if DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_CONFIGNFC_PRODUTO_COM_IMPOSTO.AsString = 'S' then
+      vAberturaProduto.pCurrency01 :=
+        TGlobal.GetInstance.Arredondar(
+          (DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_TOTAL.AsCurrency
+           - DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_DESC.AsCurrency
+           + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_ACRES.AsCurrency
+           + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_FRETE.AsCurrency
+           + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_SEGURO.AsCurrency
+           + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_ICMS_ST_VALOR.AsCurrency
+           + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_FCP_ST_VALOR.AsCurrency
+           + DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_IPI_VALOR.AsCurrency)
+          / DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_QTDE.AsCurrency, 2)
     else
-      vAberturaProduto.pCurrency01  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_UNITARIO.AsCurrency; //CUSTO LIQUIDO
+      vAberturaProduto.pCurrency01 :=
+        DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_VALOR_UNITARIO.AsCurrency;
 
-    if (DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString <> 'SEM GTIN') then
-      vAberturaProduto.pString04  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString;  //CODIGO DE BARRAS
+    if DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString <> 'SEM GTIN' then
+      vAberturaProduto.pString04 :=
+        DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString;
 
-    vAberturaProduto.pTransacao := DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida;
+    // NÃO compartilhar a transação da NF com o cadastro de produto
+    vAberturaProduto.pTransacao := nil;
 
+    FrmManProduto := TFrmManProduto.Create(Self, 'I', vAberturaProduto);
     try
-      FrmManProduto := TFrmManProduto.Create(Self, 'I', vAberturaProduto);
-      if (FrmManProduto.ShowModal = mrOk) then
+      if FrmManProduto.ShowModal = mrOk then
       begin
         DMNotaFiscalRecebida.fdmtbXML_ITENS.Edit;
-        DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_PROD_ID.AsInteger := FrmManProduto.ParametroAbertura.pInteger01;
+        DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_PROD_ID.AsInteger :=
+          FrmManProduto.ParametroAbertura.pInteger01;
         DMNotaFiscalRecebida.fdmtbXML_ITENS.Post;
-        CarregarDadosProdutoXML();
+        CarregarDadosProdutoXML;
       end;
-
     finally
       FrmManProduto.Release;
+      FrmManProduto := nil;
     end;
+
   except
-    on E : Exception do
-    begin
+    on E: Exception do
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-    end;
   end;
 end;
+
 
 procedure TFrmManNotaFiscalRecebidaImportarXML.actPesquisarProdutoExecute(
   Sender: TObject);

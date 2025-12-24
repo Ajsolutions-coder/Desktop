@@ -1,19 +1,19 @@
 inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
   Caption = 'Pedidos de Loca'#231#245'es'
-  ClientHeight = 582
-  ClientWidth = 1234
+  ClientHeight = 581
+  ClientWidth = 1230
   OnClose = FormClose
   ExplicitWidth = 1246
   ExplicitHeight = 620
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1234
-    Height = 520
+    Width = 1230
+    Height = 519
     ExplicitWidth = 1230
     ExplicitHeight = 519
     inherited pnlControles: TPanel
-      Top = 455
-      Width = 1224
+      Top = 454
+      Width = 1220
       ExplicitTop = 454
       ExplicitWidth = 1220
       inherited btnIncluir: TcxButton
@@ -108,43 +108,39 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1224
+      Width = 1220
       ExplicitWidth = 1220
       DesignSize = (
-        1224
+        1220
         46)
-      inherited lb1: TLabel
-        Left = 19
-        ExplicitLeft = 19
-      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 299
-        Width = 303
+        Width = 299
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1038
-        ExplicitWidth = 77
+        Left = 1034
+        ExplicitLeft = 1038
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 448
-        Width = 452
+        Width = 448
       end
       inherited btnConfigura: TcxButton
-        Left = 1181
+        Left = 1177
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
         ExplicitLeft = 1177
       end
       inherited btnFiltrar: TcxButton
-        Left = 1141
+        Left = 1137
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
         ExplicitLeft = 1137
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1224
-      Height = 374
+      Width = 1220
+      Height = 373
       ExplicitWidth = 1220
       ExplicitHeight = 373
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -283,14 +279,14 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
       end
     end
     inherited pnlButoon: TPanel
-      Top = 425
-      Width = 1224
+      Top = 424
+      Width = 1220
       Height = 30
       ExplicitTop = 424
       ExplicitWidth = 1220
       ExplicitHeight = 30
       inherited acttb1: TActionToolBar
-        Width = 1222
+        Width = 1218
         Height = 28
         ActionManager = actnmngrLegenda
         ExplicitWidth = 1218
@@ -300,19 +296,17 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
   end
   object statPrincipal: TStatusBar [1]
     Left = 0
-    Top = 561
-    Width = 1234
+    Top = 560
+    Width = 1230
     Height = 21
     Panels = <
       item
         Width = 450
       end>
     Visible = False
-    ExplicitTop = 560
-    ExplicitWidth = 1230
   end
   inherited pnlTitulo: TPanel
-    Width = 1234
+    Width = 1230
     Caption = 'Movimenta'#231#227'o de Pedidos de Loca'#231#227'o'
     ExplicitWidth = 1230
     object btnConfiguracao: TBitBtn
@@ -1054,6 +1048,7 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
         Items = <
           item
             Action = actAberto
+            Caption = '&Or'#231'amento'
             ImageIndex = 42
           end
           item

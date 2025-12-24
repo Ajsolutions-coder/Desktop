@@ -1,19 +1,19 @@
 inherited frmCadOrcamentoConfig: TfrmCadOrcamentoConfig
   Caption = 'Configura'#231#227'o Pr'#233'-Venda'
-  ClientHeight = 531
-  ClientWidth = 1049
+  ClientHeight = 530
+  ClientWidth = 1045
   OnDestroy = FormDestroy
   ExplicitWidth = 1061
   ExplicitHeight = 569
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1049
-    Height = 490
+    Width = 1045
+    Height = 489
     ExplicitWidth = 1045
     ExplicitHeight = 489
     inherited pnlControles: TPanel
-      Top = 425
-      Width = 1039
+      Top = 424
+      Width = 1035
       ExplicitTop = 424
       ExplicitWidth = 1035
       inherited btnIncluir: TcxButton
@@ -55,38 +55,35 @@ inherited frmCadOrcamentoConfig: TfrmCadOrcamentoConfig
       end
     end
     inherited pnlFiltro: TPanel
-      Width = 1039
+      Width = 1035
       ExplicitWidth = 1035
-      inherited lb1: TLabel
-        Left = 10
-      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 110
-        Width = 114
+        Width = 110
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 936
+        Left = 932
         ExplicitLeft = 932
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 259
-        Width = 263
+        Width = 259
       end
       inherited btnConfigura: TcxButton
-        Left = 996
+        Left = 992
         LookAndFeel.SkinName = ''
         ExplicitLeft = 992
       end
       inherited btnFiltrar: TcxButton
-        Left = 956
+        Left = 952
         LookAndFeel.SkinName = ''
         ExplicitLeft = 952
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1039
-      Height = 347
+      Width = 1035
+      Height = 346
       ExplicitWidth = 1035
       ExplicitHeight = 346
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -128,8 +125,8 @@ inherited frmCadOrcamentoConfig: TfrmCadOrcamentoConfig
       end
     end
     inherited pnlButoon: TPanel
-      Top = 398
-      Width = 1039
+      Top = 397
+      Width = 1035
       ExplicitTop = 397
       ExplicitWidth = 1035
       inherited acttb1: TActionToolBar
@@ -139,7 +136,7 @@ inherited frmCadOrcamentoConfig: TfrmCadOrcamentoConfig
     end
   end
   inherited pnlTitulo: TPanel
-    Width = 1049
+    Width = 1045
     Caption = 'Cadastro de Configura'#231#245'es Pr'#233'-Venda'
     ExplicitWidth = 1045
   end

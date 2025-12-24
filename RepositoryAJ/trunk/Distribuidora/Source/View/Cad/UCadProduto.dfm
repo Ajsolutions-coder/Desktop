@@ -78,12 +78,12 @@ inherited FrmCadProduto: TFrmCadProduto
         1066
         46)
       inherited lb2: TLabel
-        Left = 68
+        Left = 63
         Top = 3
-        ExplicitLeft = 68
+        ExplicitLeft = 63
         ExplicitTop = 3
       end
-      object Label4: TLabel [3]
+      object Label4: TLabel [1]
         Left = 10
         Top = 3
         Width = 39
@@ -97,26 +97,28 @@ inherited FrmCadProduto: TFrmCadProduto
         ParentFont = False
       end
       inherited cbbFiltro: TcxComboBox
-        Top = 69
-        Properties.Items.Strings = (
-          'DESCRI'#199#195'O'
-          'C'#211'DIGO'
-          'C'#211'DIGO DE BARRAS'
-          'REFER'#202'NCIA')
-        Text = 'DESCRI'#199#195'O'
-        ExplicitTop = 69
-        ExplicitWidth = 119
-        Width = 123
+        TabOrder = 1
+        ExplicitWidth = 71
+        Width = 75
       end
       inherited edtFiltro: TcxTextEdit
-        Left = 68
-        ExplicitLeft = 68
+        Left = 63
+        ExplicitLeft = 63
         ExplicitWidth = 591
         Width = 591
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1038
-        ExplicitWidth = 77
+        Left = 1034
+        ExplicitLeft = 1030
+      end
+      inherited edtPesquisaRapida: TcxTextEdit
+        Properties.OnChange = nil
+        TabOrder = 6
+      end
+      inherited btnConfigura: TcxButton
+        Left = 1023
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 1019
       end
       object chkTabelaPreco: TcxCheckBox [7]
         Left = 747
@@ -142,17 +144,6 @@ inherited FrmCadProduto: TFrmCadProduto
         Visible = False
         ExplicitWidth = 117
       end
-      inherited edtPesquisaRapida: TcxTextEdit
-        Properties.OnChange = nil
-        TabOrder = 6
-        ExplicitWidth = 365
-        Width = 369
-      end
-      inherited btnConfigura: TcxButton
-        Left = 1023
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 1019
-      end
       inherited btnFiltrar: TcxButton
         Left = 983
         LookAndFeel.SkinName = ''
@@ -160,8 +151,8 @@ inherited FrmCadProduto: TFrmCadProduto
         ExplicitLeft = 979
       end
       object cbbInativo: TcxComboBox
-        Left = 10
-        Top = 19
+        Left = 5
+        Top = 17
         Properties.DropDownListStyle = lsEditFixedList
         Properties.Items.Strings = (
           'N'#195'O'

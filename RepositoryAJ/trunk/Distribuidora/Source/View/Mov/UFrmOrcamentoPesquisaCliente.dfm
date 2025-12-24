@@ -12,12 +12,10 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   Position = poScreenCenter
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object pnlPesquisa: TPanel
     Left = 0
@@ -36,6 +34,8 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
+    ExplicitWidth = 1089
+    ExplicitHeight = 770
     object edtFiltro: TEdit
       Left = 2
       Top = 2
@@ -55,6 +55,7 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
       TabOrder = 0
       OnChange = edtFiltroChange
       OnKeyDown = edtFiltroKeyDown
+      ExplicitWidth = 1085
     end
     object pnlControles: TPanel
       Left = 2
@@ -72,6 +73,8 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
+      ExplicitTop = 719
+      ExplicitWidth = 1085
       object Label6: TLabel
         AlignWithMargins = True
         Left = 263
@@ -235,6 +238,7 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
         Spacing = 2
         TabOrder = 0
         OnClick = btnSairClick
+        ExplicitLeft = 983
       end
       object btnIncluirCliente: TBitBtn
         Left = 874
@@ -282,6 +286,7 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
         Spacing = 2
         TabOrder = 1
         OnClick = btnIncluirClienteClick
+        ExplicitLeft = 870
       end
     end
     object pnlPesquisaCliente: TPanel
@@ -297,6 +302,8 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
       Font.Style = []
       ParentFont = False
       TabOrder = 2
+      ExplicitWidth = 1085
+      ExplicitHeight = 304
       object cxgrdClientes: TcxGrid
         Left = 1
         Top = 1
@@ -311,9 +318,12 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
         ParentFont = False
         TabOrder = 0
         OnEnter = cxgrdClientesEnter
+        ExplicitWidth = 1083
+        ExplicitHeight = 302
         object cxgrdbtblvwGrid1DBTableView1: TcxGridDBTableView
           OnKeyDown = cxgrdbtblvwGrid1DBTableView1KeyDown
           Navigator.Buttons.CustomButtons = <>
+          ScrollbarAnnotations.CustomAnnotations = <>
           OnCustomDrawCell = cxgrdbtblvwGrid1DBTableView1CustomDrawCell
           OnFocusedRecordChanged = cxgrdbtblvwGrid1DBTableView1FocusedRecordChanged
           DataController.DataSource = DMOrcamento.dsPESQUISA_CLIENTE
@@ -330,8 +340,8 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
           Styles.Content = cxStyle3
           Styles.ContentEven = cxStyle4
           Styles.Inactive = cxStyle1
-          Styles.Selection = cxStyle2
           Styles.Preview = cxStyle2
+          Styles.Selection = cxStyle2
           object cxgrdbclmnGrid1DBTableView1CLI_ID: TcxGridDBColumn
             DataBinding.FieldName = 'CLI_ID'
             Width = 70
@@ -370,7 +380,6 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
             Visible = False
           end
           object cxgrdbclmnGrid1DBTableView1VEI_PLACA: TcxGridDBColumn
-            Caption = 'Placa'
             DataBinding.FieldName = 'VEI_PLACA'
             Width = 95
           end
@@ -387,6 +396,8 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
       Height = 360
       Align = alBottom
       TabOrder = 3
+      ExplicitTop = 359
+      ExplicitWidth = 1085
       object grpDadosCliente: TGroupBox
         Left = 1
         Top = 1
@@ -402,7 +413,7 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 0
-        ExplicitTop = -2
+        ExplicitWidth = 1083
         object lbl25: TLabel
           Left = 10
           Top = 14
@@ -986,6 +997,7 @@ object FrmOrcamentoPesquisaCliente: TFrmOrcamentoPesquisaCliente
   end
   object dxskncntrlr1: TdxSkinController
     Kind = lfOffice11
+    NativeStyle = False
     SkinName = 'UserSkin'
     UseSkins = False
     Left = 64
