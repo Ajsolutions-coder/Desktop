@@ -3,16 +3,15 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
   ClientHeight = 575
   ClientWidth = 849
   OnClose = FormClose
-  ExplicitWidth = 855
-  ExplicitHeight = 604
-  PixelsPerInch = 96
+  ExplicitWidth = 861
+  ExplicitHeight = 613
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 535
     Width = 849
     Height = 40
-    ExplicitTop = 535
-    ExplicitWidth = 849
+    ExplicitTop = 534
+    ExplicitWidth = 845
     ExplicitHeight = 40
     object lblTipoEmissaoConf: TLabel [0]
       Left = 10
@@ -27,33 +26,42 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
       Font.Style = [fsBold]
       ParentFont = False
     end
-    inherited btnFechar: TBitBtn
+    inherited btnCancelar: TcxButton
       AlignWithMargins = True
-      Left = 338
+      Left = 636
       Top = 5
-      Align = alRight
-      ExplicitLeft = 338
+      Height = 30
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 632
       ExplicitTop = 5
+      ExplicitHeight = 30
     end
-    inherited btnCancelar: TBitBtn
+    inherited btnConfirmar: TcxButton
       AlignWithMargins = True
-      Left = 594
+      Left = 743
       Top = 5
-      Align = alRight
-      ExplicitLeft = 594
+      Height = 30
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 739
       ExplicitTop = 5
+      ExplicitHeight = 30
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnFechar: TcxButton
       AlignWithMargins = True
-      Left = 722
+      Left = 401
       Top = 5
-      Align = alRight
-      ExplicitLeft = 722
+      Height = 30
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 397
       ExplicitTop = 5
+      ExplicitHeight = 30
+    end
+    inherited btn1: TBitBtn
+      TabOrder = 4
     end
     object btnImportar: TBitBtn
       AlignWithMargins = True
-      Left = 466
+      Left = 508
       Top = 5
       Width = 122
       Height = 30
@@ -120,25 +128,23 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
       ParentFont = False
       TabOrder = 3
       OnClick = btnImportarClick
+      ExplicitLeft = 504
     end
   end
   inherited pnlDados: TPanel
     Width = 849
     Height = 535
     ParentFont = False
-    ExplicitWidth = 849
-    ExplicitHeight = 535
+    ExplicitWidth = 845
+    ExplicitHeight = 534
     inherited pgcManutencao: TPageControl
       Width = 845
       Height = 531
-      ActivePage = tsMDFe
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 845
-      ExplicitHeight = 531
+      ExplicitWidth = 841
+      ExplicitHeight = 530
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 837
         ExplicitHeight = 503
         inherited pnlDadosPrincipais: TPanel
@@ -163,10 +169,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             OnChange = pgcDadosChange
             object tsDados: TTabSheet
               Caption = 'Carregamentos e Descarregamentos'
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlDadosMDFe: TPanel
                 Left = 0
                 Top = 0
@@ -215,6 +217,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                     TabOrder = 0
                     object cxgrdbtblvwItens: TcxGridDBTableView
                       Navigator.Buttons.CustomButtons = <>
+                      ScrollbarAnnotations.CustomAnnotations = <>
                       DataController.DataSource = DMManifestoEletronico.dsLISTA_PERCURSO
                       DataController.Summary.DefaultGroupSummaryItems = <>
                       DataController.Summary.FooterSummaryItems = <
@@ -609,6 +612,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                     TabOrder = 0
                     object cxGridDBTableView1: TcxGridDBTableView
                       Navigator.Buttons.CustomButtons = <>
+                      ScrollbarAnnotations.CustomAnnotations = <>
                       DataController.DataSource = DMManifestoEletronico.dsLISTA_MANIFESTO_DESCARGA
                       DataController.Summary.DefaultGroupSummaryItems = <>
                       DataController.Summary.FooterSummaryItems = <
@@ -648,6 +652,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                     end
                     object cxGrid1DBTableView1: TcxGridDBTableView
                       Navigator.Buttons.CustomButtons = <>
+                      ScrollbarAnnotations.CustomAnnotations = <>
                       DataController.DataSource = DMManifestoEletronico.dsLISTA_MANIFESTO_DOC
                       DataController.DetailKeyFieldNames = 'MED_DESCARGA'
                       DataController.KeyFieldNames = 'MED_DESCARGA'
@@ -1138,6 +1143,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                     TabOrder = 0
                     object cxGridDBTableView2: TcxGridDBTableView
                       Navigator.Buttons.CustomButtons = <>
+                      ScrollbarAnnotations.CustomAnnotations = <>
                       DataController.DataSource = DMManifestoEletronico.dsLISTA_MANIFESTO_CARREGAMENTO
                       DataController.Summary.DefaultGroupSummaryItems = <>
                       DataController.Summary.FooterSummaryItems = <
@@ -1465,10 +1471,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             object tsModalRodo: TTabSheet
               Caption = 'Rodovi'#225'rio'
               ImageIndex = 1
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Panel2: TPanel
                 Left = 0
                 Top = 0
@@ -1545,22 +1547,18 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   TabOrder = 2
                   Properties.ActivePage = tsContratantes
                   Properties.CustomButtons.Buttons = <>
-                  ClientRectBottom = 292
-                  ClientRectLeft = 4
-                  ClientRectRight = 817
-                  ClientRectTop = 24
+                  ClientRectBottom = 294
+                  ClientRectLeft = 2
+                  ClientRectRight = 819
+                  ClientRectTop = 22
                   object tsVeiculo: TcxTabSheet
                     Caption = 'Ve'#237'culo'
                     ImageIndex = 0
-                    ExplicitLeft = 0
-                    ExplicitTop = 0
-                    ExplicitWidth = 0
-                    ExplicitHeight = 0
                     object pnlVeiculo: TPanel
                       Left = 0
                       Top = 0
-                      Width = 813
-                      Height = 268
+                      Width = 817
+                      Height = 272
                       Align = alClient
                       BevelInner = bvRaised
                       BevelOuter = bvLowered
@@ -1577,7 +1575,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                         AlignWithMargins = True
                         Left = 5
                         Top = 5
-                        Width = 803
+                        Width = 807
                         Height = 102
                         Align = alTop
                         Caption = '| Ve'#237'culos Tra'#231#227'o |'
@@ -1942,7 +1940,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                           Width = 86
                           Height = 21
                           DecimalPlaces = 0
-                          DisplayFormat = ',0'
+                          DisplayFormat = '0'
                           Font.Charset = DEFAULT_CHARSET
                           Font.Color = clWindowText
                           Font.Height = -11
@@ -1961,7 +1959,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                           Width = 86
                           Height = 21
                           DecimalPlaces = 0
-                          DisplayFormat = ',0'
+                          DisplayFormat = '0'
                           Font.Charset = DEFAULT_CHARSET
                           Font.Color = clWindowText
                           Font.Height = -11
@@ -1980,7 +1978,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                           Width = 86
                           Height = 21
                           DecimalPlaces = 0
-                          DisplayFormat = ',0'
+                          DisplayFormat = '0'
                           Font.Charset = DEFAULT_CHARSET
                           Font.Color = clWindowText
                           Font.Height = -11
@@ -2153,7 +2151,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                         AlignWithMargins = True
                         Left = 5
                         Top = 113
-                        Width = 803
+                        Width = 807
                         Height = 60
                         Align = alTop
                         Caption = '| Propriet'#225'rio |'
@@ -2406,15 +2404,11 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   object tsCondutores: TcxTabSheet
                     Caption = 'Condutores'
                     ImageIndex = 1
-                    ExplicitLeft = 0
-                    ExplicitTop = 0
-                    ExplicitWidth = 0
-                    ExplicitHeight = 0
                     object pnlCondutores: TPanel
                       Left = 0
                       Top = 0
-                      Width = 813
-                      Height = 268
+                      Width = 817
+                      Height = 272
                       Align = alClient
                       BevelInner = bvRaised
                       BevelOuter = bvLowered
@@ -2430,8 +2424,8 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                       object cxGrid3: TcxGrid
                         Left = 2
                         Top = 47
-                        Width = 809
-                        Height = 219
+                        Width = 813
+                        Height = 223
                         Align = alClient
                         Font.Charset = DEFAULT_CHARSET
                         Font.Color = clWindowText
@@ -2442,6 +2436,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                         TabOrder = 0
                         object cxGridDBTableView3: TcxGridDBTableView
                           Navigator.Buttons.CustomButtons = <>
+                          ScrollbarAnnotations.CustomAnnotations = <>
                           DataController.DataSource = DMManifestoEletronico.dsLISTA_MANIFESTO_TRANSPORTADOR
                           DataController.Summary.DefaultGroupSummaryItems = <>
                           DataController.Summary.FooterSummaryItems = <
@@ -2479,7 +2474,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                       object Panel4: TPanel
                         Left = 2
                         Top = 2
-                        Width = 809
+                        Width = 813
                         Height = 45
                         Align = alTop
                         BevelInner = bvRaised
@@ -2681,7 +2676,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                           Width = 280
                         end
                         object btnIncluirCondutor: TBitBtn
-                          Left = 584
+                          Left = 588
                           Top = 5
                           Width = 110
                           Height = 35
@@ -2810,7 +2805,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                           OnClick = btnIncluirCondutorClick
                         end
                         object btnExcluirCondutor: TBitBtn
-                          Left = 694
+                          Left = 698
                           Top = 5
                           Width = 110
                           Height = 35
@@ -2998,15 +2993,11 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   object tsReboque: TcxTabSheet
                     Caption = 'Reboque'
                     ImageIndex = 2
-                    ExplicitLeft = 0
-                    ExplicitTop = 0
-                    ExplicitWidth = 0
-                    ExplicitHeight = 0
                     object Panel5: TPanel
                       Left = 0
                       Top = 0
-                      Width = 813
-                      Height = 268
+                      Width = 817
+                      Height = 272
                       Align = alClient
                       BevelInner = bvRaised
                       BevelOuter = bvLowered
@@ -3023,7 +3014,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                         AlignWithMargins = True
                         Left = 5
                         Top = 5
-                        Width = 803
+                        Width = 807
                         Height = 108
                         Align = alTop
                         Caption = '| Ve'#237'culos Tra'#231#227'o |'
@@ -3583,7 +3574,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                         AlignWithMargins = True
                         Left = 5
                         Top = 119
-                        Width = 803
+                        Width = 807
                         Height = 74
                         Align = alTop
                         Caption = '| Propriet'#225'rio |'
@@ -3833,23 +3824,15 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   object tsValePedagio: TcxTabSheet
                     Caption = 'Vale Ped'#225'gio'
                     ImageIndex = 3
-                    ExplicitLeft = 0
-                    ExplicitTop = 0
-                    ExplicitWidth = 0
-                    ExplicitHeight = 0
                   end
                   object tsContratantes: TcxTabSheet
                     Caption = 'Contratantes'
                     ImageIndex = 4
-                    ExplicitLeft = 0
-                    ExplicitTop = 0
-                    ExplicitWidth = 0
-                    ExplicitHeight = 0
                     object pnlContratante: TPanel
                       Left = 0
                       Top = 0
-                      Width = 813
-                      Height = 268
+                      Width = 817
+                      Height = 272
                       Align = alClient
                       BevelInner = bvRaised
                       BevelOuter = bvLowered
@@ -3865,8 +3848,8 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                       object cxgrdContratantes: TcxGrid
                         Left = 2
                         Top = 47
-                        Width = 809
-                        Height = 219
+                        Width = 813
+                        Height = 223
                         Align = alClient
                         Font.Charset = DEFAULT_CHARSET
                         Font.Color = clWindowText
@@ -3877,6 +3860,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                         TabOrder = 0
                         object cxgrdbtblvwContratantes: TcxGridDBTableView
                           Navigator.Buttons.CustomButtons = <>
+                          ScrollbarAnnotations.CustomAnnotations = <>
                           DataController.DataSource = DMManifestoEletronico.dsLISTA_MANIFESTO_ELET_CONTRATANTES
                           DataController.Summary.DefaultGroupSummaryItems = <>
                           DataController.Summary.FooterSummaryItems = <
@@ -3916,7 +3900,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                       object Panel6: TPanel
                         Left = 2
                         Top = 2
-                        Width = 809
+                        Width = 813
                         Height = 45
                         Align = alTop
                         BevelInner = bvRaised
@@ -4118,7 +4102,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                           Width = 280
                         end
                         object btnIncluirContratantes: TBitBtn
-                          Left = 584
+                          Left = 588
                           Top = 5
                           Width = 110
                           Height = 35
@@ -4247,7 +4231,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                           OnClick = btnIncluirContratantesClick
                         end
                         object btnExcluirContratantes: TBitBtn
-                          Left = 694
+                          Left = 698
                           Top = 5
                           Width = 110
                           Height = 35
@@ -4471,6 +4455,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   TabOrder = 0
                   object cxgrdbtblvw2: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMManifestoEletronico.dsLISTA_MANIFESTO_DOC
                     DataController.Summary.DefaultGroupSummaryItems = <>
                     DataController.Summary.FooterSummaryItems = <
@@ -4709,10 +4694,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             object tsSeguradora: TTabSheet
               Caption = 'Seguradora'
               ImageIndex = 3
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlSeguradora: TPanel
                 Left = 0
                 Top = 0
@@ -5431,6 +5412,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                     TabOrder = 0
                     object cxgrdbtblvwAverbacao: TcxGridDBTableView
                       Navigator.Buttons.CustomButtons = <>
+                      ScrollbarAnnotations.CustomAnnotations = <>
                       DataController.DataSource = DMManifestoEletronico.dsLISTA_MANIFESTO_ELET_AVERB
                       DataController.Summary.DefaultGroupSummaryItems = <>
                       DataController.Summary.FooterSummaryItems = <
@@ -5469,10 +5451,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             object tsObservacao: TTabSheet
               Caption = 'Observa'#231#227'o'
               ImageIndex = 4
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Panel7: TPanel
                 Left = 0
                 Top = 0
@@ -6009,10 +5987,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
       object tsMDFe: TTabSheet
         Caption = 'MDF-e'
         ImageIndex = 1
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlNFe: TPanel
           Left = 0
           Top = 0
@@ -6031,6 +6005,8 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitWidth = 833
+          ExplicitHeight = 502
           object pnlNFeCabecalho: TPanel
             Tag = 50
             Left = 2
@@ -6048,6 +6024,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 829
           end
           object pgcMDFe: TPageControl
             Left = 2
@@ -6064,12 +6041,10 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             ParentFont = False
             TabOrder = 1
             OnChange = pgcMDFeChange
+            ExplicitWidth = 829
+            ExplicitHeight = 361
             object tsEmissaoMDFe: TTabSheet
               Caption = 'Emiss'#227'o MDF-e'
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlEmissaoNFe: TPanel
                 Left = 0
                 Top = 0
@@ -6092,6 +6067,8 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
+                ExplicitWidth = 821
+                ExplicitHeight = 333
                 DesignSize = (
                   825
                   334)
@@ -6203,6 +6180,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   ParentFont = False
                   ShowCaption = False
                   TabOrder = 0
+                  ExplicitHeight = 325
                   object btnGerar: TBitBtn
                     Left = 2
                     Top = 2
@@ -6661,6 +6639,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   Style.Font.Style = []
                   Style.IsFontAssigned = True
                   TabOrder = 5
+                  ExplicitWidth = 528
                   Width = 532
                 end
                 object edtCaminhoXML: TcxTextEdit
@@ -6684,6 +6663,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   StyleDisabled.TextColor = clBackground
                   StyleDisabled.TextStyle = [fsBold]
                   TabOrder = 1
+                  ExplicitWidth = 631
                   Height = 21
                   Width = 635
                 end
@@ -6708,6 +6688,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   StyleDisabled.TextColor = clBackground
                   StyleDisabled.TextStyle = [fsBold]
                   TabOrder = 7
+                  ExplicitWidth = 528
                   Height = 21
                   Width = 532
                 end
@@ -6732,6 +6713,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   StyleDisabled.TextColor = clBackground
                   StyleDisabled.TextStyle = [fsBold]
                   TabOrder = 2
+                  ExplicitWidth = 631
                   Height = 21
                   Width = 635
                 end
@@ -6756,6 +6738,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   StyleDisabled.TextColor = clBackground
                   StyleDisabled.TextStyle = [fsBold]
                   TabOrder = 3
+                  ExplicitWidth = 631
                   Height = 21
                   Width = 635
                 end
@@ -6770,10 +6753,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
               Font.Style = []
               ImageIndex = 1
               ParentFont = False
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlConsultarNFe: TPanel
                 Left = 0
                 Top = 0
@@ -7000,10 +6979,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
               Font.Style = []
               ImageIndex = 2
               ParentFont = False
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnlCancelarNFe: TPanel
                 Left = 0
                 Top = 0
@@ -7113,7 +7088,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                   object lblAvisoMotivo: TLabel
                     Left = 5
                     Top = 87
-                    Width = 200
+                    Width = 594
                     Height = 13
                     Align = alBottom
                     Alignment = taCenter
@@ -7124,6 +7099,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                     Font.Name = 'Tahoma'
                     Font.Style = []
                     ParentFont = False
+                    ExplicitWidth = 200
                   end
                   object mmoMotivoCancelamento: TcxMemo
                     Left = 5
@@ -7515,10 +7491,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             object tsEncerrarMDFe: TTabSheet
               Caption = 'Encerrar MDF-e'
               ImageIndex = 3
-              ExplicitLeft = 0
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnl1: TPanel
                 Left = 0
                 Top = 0
@@ -8081,6 +8053,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             ParentFont = False
             ShowCaption = False
             TabOrder = 2
+            ExplicitWidth = 829
             DesignSize = (
               833
               105)
@@ -8615,10 +8588,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
       object tsAuditoria: TTabSheet
         Caption = 'Audit'#243'ria'
         ImageIndex = 2
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
@@ -8927,6 +8896,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             TabOrder = 1
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -9000,6 +8970,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'

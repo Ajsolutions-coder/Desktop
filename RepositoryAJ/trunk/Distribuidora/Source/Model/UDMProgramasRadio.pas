@@ -45,6 +45,13 @@ type
     fdqryLISTA_PROGRAMAS_RADIOGRR_SABADO: TIntegerField;
     fdqryLISTA_PROGRAMAS_RADIOGRR_DOMINGO: TIntegerField;
     fdqryLISTA_PROGRAMAS_RADIOCOL_NOME: TStringField;
+    fdqryPESQUISA_PROGRAMAS: TFDQuery;
+    dsPESQUISA_PROGRAMAS: TDataSource;
+    fdqryPESQUISA_PROGRAMASGRR_ID: TIntegerField;
+    fdqryPESQUISA_PROGRAMASGRR_DESCRICAO: TStringField;
+    fdqryPESQUISA_PROGRAMASGRR_HOR_INI: TTimeField;
+    fdqryPESQUISA_PROGRAMASGRR_HOR_FIN: TTimeField;
+    fdqryPESQUISA_PROGRAMASGRR_RESPONSAVEL: TIntegerField;
   private
     { Private declarations }
   public

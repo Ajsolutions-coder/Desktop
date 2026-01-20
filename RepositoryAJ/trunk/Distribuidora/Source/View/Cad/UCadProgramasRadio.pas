@@ -60,6 +60,7 @@ type
     cxgrdbclmnCadastroDBTableView1GRR_SEXTA_FEIRA: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1GRR_SABADO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1GRR_DOMINGO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1GRR_JINGLE: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);

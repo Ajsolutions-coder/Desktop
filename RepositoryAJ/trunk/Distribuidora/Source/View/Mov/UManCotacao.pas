@@ -1335,6 +1335,7 @@ begin
     ParametroAbertura.pInteger01 := DMCotacao.fdqryTB_COTACAOCOT_ID.AsInteger;
     UClassRegistroUtilizado.IncluirRegistroUtilizado('COTACAO', IntToStr(ParametroAbertura.pInteger01), Acao);
     AjustarControleTela('SHOW');
+    Self.WindowState := wsMaximized;
   except
     on E : Exception do
     begin

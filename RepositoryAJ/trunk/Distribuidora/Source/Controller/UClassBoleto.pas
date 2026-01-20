@@ -4,7 +4,7 @@ interface
 
 uses UDMBoleto, ACBrBoleto, System.SysUtils, DB, UClassGlobal, Forms, FireDAC.Comp.Client,
   UDMBase, IniFiles, Winapi.Windows, Vcl.Controls, System.DateUtils, System.Variants, UClassRecebimento, UClassContaBancaria,
-  UClassMovimentoConta, ACBrBoletoConversao, ACBrBancoBancoob;
+  UClassMovimentoConta, ACBrBoletoConversao;
 
 Type
   TBoleto = Class

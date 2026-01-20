@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxControls,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics, cxControls,
   cxLookAndFeels, cxLookAndFeelPainters, cxStyles, cxCustomData, cxFilter,
   cxData, cxDataStorage, cxEdit, cxNavigator, Data.DB, cxDBData, cxClasses,
   ACBrBase, ACBrEnterTab, Vcl.AppEvnts, Vcl.StdCtrls, cxGridLevel,
@@ -34,10 +34,16 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, UMovPadrao,
+  cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit,
+  cxDropDownEdit, System.Actions, Vcl.ActnList,
+  Vcl.PlatformDefaultStyleActnCtrls;
 
 type
-  TFrmMovFechamentoCaixa = class(TFrmMovPadrao)
+  TFrmMovFechamentoCaixa = class(TFrmCadPadrao)
     cxgrdCadastroDBTableView1FHC_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1FHC_ECF: TcxGridDBColumn;
     cxgrdCadastroDBTableView1FHC_USUARIO: TcxGridDBColumn;
@@ -48,14 +54,16 @@ type
     cxgrdCadastroDBTableView1FHC_QTDE_VENDA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1USU_NOME: TcxGridDBColumn;
     cxgrdCadastroDBTableView1ECF_DESCRICAO: TcxGridDBColumn;
-    Label3: TLabel;
-    Label2: TLabel;
-    img5: TImage;
-    img7: TImage;
     cxgrdCadastroDBTableView1FHC_VALOR_TOTAL: TcxGridDBColumn;
     cxgrdCadastroDBTableView1FHC_VALOR_GAVETA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1FHC_VALOR_DIFERENCA: TcxGridDBColumn;
     btnConfiguracao: TBitBtn;
+    Panel1: TPanel;
+    ActionToolBar1: TActionToolBar;
+    actnmngrLegenda: TActionManager;
+    actTodos: TAction;
+    actAtivo: TAction;
+    actInativo: TAction;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
@@ -65,7 +73,10 @@ type
       Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
       AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
     procedure btnImprimirClick(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
+    procedure actTodosExecute(Sender: TObject);
+    procedure actAtivoExecute(Sender: TObject);
+    procedure actInativoExecute(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -103,13 +114,31 @@ begin
   end;
 end;
 
+procedure TFrmMovFechamentoCaixa.actAtivoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmMovFechamentoCaixa.actInativoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmMovFechamentoCaixa.actTodosExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
 procedure TFrmMovFechamentoCaixa.btnCancelarClick(Sender: TObject);
 begin
   inherited;
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovFechamentoCaixa.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovFechamentoCaixa.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TfrmManFechamentoCaixaConfig, frmManFechamentoCaixaConfig);
@@ -162,8 +191,6 @@ begin
   UClassFechamentoCaixa.FecharQueryLista();
   DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXA.SQL.Text := SqlPadrao;
   FreeAndNil(FrmFtrFechamentoCaixa);
-  FrmMovFechamentoCaixa.Release;
-  FrmMovFechamentoCaixa := nil;
   UClassFechamentoCaixa.FecharQueryConf;
 end;
 
@@ -171,8 +198,6 @@ procedure TFrmMovFechamentoCaixa.FormShow(Sender: TObject);
 begin
   vAction:='act_Mov_Fechamento_Caixa';
   inherited;
-  Self.Height := 650;
-  Self.Width := 1165;
 
 //  // Guarda Sql Query
   SqlPadrao := DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXA.SQL.Text;

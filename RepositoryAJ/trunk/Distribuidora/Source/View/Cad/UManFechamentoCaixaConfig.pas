@@ -21,16 +21,17 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  cxCheckBox, Vcl.Mask, JvExMask, JvToolEdit, JvDBControls;
+  cxCheckBox, Vcl.Mask, JvExMask, JvToolEdit, JvDBControls, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
 
 type
   TfrmManFechamentoCaixaConfig = class(TFrmManPadrao)
     grpImpressao: TGroupBox;
     lbl5: TLabel;
-    lbl6: TLabel;
     dbcbbFCG_TIPO_IMPRESSAO: TJvDBComboBox;
-    dbedtFCG_ARQUIVO_IMPRESSAO: TcxDBTextEdit;
-    btnArquivo: TBitBtn;
     lbl11: TLabel;
     dbcbbFCG_MOSTRAR_PREVIEW: TJvDBComboBox;
     dbcbbFCG_MOSTRAR_IMP: TJvDBComboBox;

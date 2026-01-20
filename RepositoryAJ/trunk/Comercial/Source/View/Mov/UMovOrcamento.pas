@@ -41,7 +41,7 @@ uses
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
   dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar, cxLabel,
   cxDBLabel, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls,
-  Vcl.DBCtrls, JvExExtCtrls, JvShape;
+  Vcl.DBCtrls, JvExExtCtrls, JvShape, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovOrcamento = class(TFrmCadPadrao)

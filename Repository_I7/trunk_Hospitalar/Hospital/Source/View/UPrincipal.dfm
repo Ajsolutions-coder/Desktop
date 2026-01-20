@@ -22,7 +22,7 @@ object FrmPrincipal: TFrmPrincipal
   object BarraPadrao: TActionToolBar
     Left = 0
     Top = 25
-    Width = 1080
+    Width = 1076
     Height = 62
     ActionManager = Acoes
     Caption = 'BarraPadrao'
@@ -44,13 +44,13 @@ object FrmPrincipal: TFrmPrincipal
     PopupMenu = PopupMenu
     ShowHint = True
     Spacing = 0
-    ExplicitWidth = 1076
   end
   object ActionMainMenuBar: TActionMainMenuBar
     Left = 0
     Top = 0
-    Width = 1080
+    Width = 1076
     Height = 25
+    UseSystemFont = False
     ActionManager = Acoes
     Caption = 'ActionMainMenuBar'
     Color = clMenuBar
@@ -59,19 +59,18 @@ object FrmPrincipal: TFrmPrincipal
     ColorMap.BtnSelectedFont = clBlack
     ColorMap.UnusedColor = clWhite
     Font.Charset = DEFAULT_CHARSET
-    Font.Color = clWindowText
+    Font.Color = clBlack
     Font.Height = -12
     Font.Name = 'Segoe UI'
     Font.Style = []
     ParentShowHint = False
     ShowHint = True
     Spacing = 0
-    ExplicitWidth = 1076
   end
   object statPrincipal: TStatusBar
     Left = 0
-    Top = 483
-    Width = 1080
+    Top = 482
+    Width = 1076
     Height = 19
     Panels = <
       item
@@ -99,26 +98,22 @@ object FrmPrincipal: TFrmPrincipal
   object pgcControle: TPageControl
     Left = 0
     Top = 87
-    Width = 1080
-    Height = 396
+    Width = 1076
+    Height = 395
     ActivePage = tsDashBoard
     Align = alClient
     TabOrder = 3
-    ExplicitWidth = 1076
-    ExplicitHeight = 395
     object tsDashBoard: TTabSheet
       Caption = 'DashBoard'
       ImageIndex = 1
       object pnlGrafico: TPanel
         Left = 0
         Top = 0
-        Width = 1072
-        Height = 368
+        Width = 1068
+        Height = 367
         Align = alClient
         ParentBackground = False
         TabOrder = 0
-        ExplicitWidth = 1068
-        ExplicitHeight = 367
       end
     end
   end

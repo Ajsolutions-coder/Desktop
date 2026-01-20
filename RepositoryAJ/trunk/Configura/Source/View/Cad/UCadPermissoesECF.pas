@@ -29,13 +29,15 @@ uses
   dxPSPrVwRibbon, dxPScxPageControlProducer, dxPScxGridLnk,
   dxPScxGridLayoutViewLnk, dxPScxEditorProducers, dxPScxExtEditorProducers,
   dxSkinsdxBarPainter, dxSkinsdxRibbonPainter, System.ImageList, dxPSCore,
-  dxPScxCommon, cxGridCustomPopupMenu, cxGridPopupMenu, cxButtons, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
-  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
-  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
-  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
-  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxPScxCommon, cxGridCustomPopupMenu, cxGridPopupMenu, cxButtons, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
+  dxBarBuiltInMenu, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  cxImageList, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls;
 
 type
   TfrmCadPermissoesECF = class(TFrmCadPadrao)
@@ -56,8 +58,12 @@ type
     cxgrdbclmnCadastroDBTableView1PER_SAIR_SISTEMA: TcxGridDBColumn;
     ilPermissoes: TImageList;
     gridItensDBTableView1PER_LIBERAR_LIMITE: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1PER_FILTRAR_VENDA: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1PER_ALTERAR_PRECO: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    procedure edtFiltroPropertiesChange(Sender: TObject);
+    procedure chkTodaPartePropertiesChange(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
@@ -139,6 +145,29 @@ procedure TfrmCadPermissoesECF.btnVisualizarClick(Sender: TObject);
 begin
   inherited;
   AbrirFormularioManutencao;
+end;
+
+procedure TfrmCadPermissoesECF.chkTodaPartePropertiesChange(Sender: TObject);
+begin
+  inherited;
+  edtFiltroPropertiesChange(self);
+end;
+
+procedure TfrmCadPermissoesECF.edtFiltroPropertiesChange(Sender: TObject);
+var
+  vCampo, vValor: String;
+  vTodaParte: Boolean;
+begin
+  inherited;
+  if (cbbFiltro.ItemIndex = -1) then
+    Exit;
+  case cbbFiltro.ItemIndex of
+    0: vCampo := 'per_id';
+    1: vCampo := 'usu_nome';
+  end;
+  vValor := edtFiltro.Text;
+  vTodaParte := chkTodaParte.Checked;
+  UClassPermissoesECF.FiltrarQuery(vCampo, vValor, vTodaParte);
 end;
 
 procedure TfrmCadPermissoesECF.FormClose(Sender: TObject;

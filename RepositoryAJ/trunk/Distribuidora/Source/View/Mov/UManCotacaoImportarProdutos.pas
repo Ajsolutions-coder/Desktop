@@ -39,10 +39,8 @@ uses
 type
   TFrmManCotacaoImportarProduto = class(TFrmManPadrao)
     grpGrupo: TGroupBox;
-    btnPesquisarGrupo: TSpeedButton;
     cbbGrupo: TcxLookupComboBox;
     grpMarca: TGroupBox;
-    btnPesquisarMarca: TSpeedButton;
     cbbMarca: TcxLookupComboBox;
     grpAcimaMinimo: TGroupBox;
     lbl1: TLabel;

@@ -57,6 +57,10 @@ type
     fdqryCARTAO_SENHAPER_SENHA: TStringField;
     fdqryTB_PERMISSOES_ECFPER_LIBERAR_LIMITE: TStringField;
     fdqryLISTA_PERMISSOES_ECFPER_LIBERAR_LIMITE: TStringField;
+    fdqryLISTA_PERMISSOES_ECFPER_FILTRAR_VENDA: TStringField;
+    fdqryLISTA_PERMISSOES_ECFPER_ALTERAR_PRECO: TStringField;
+    fdqryTB_PERMISSOES_ECFPER_ALTERAR_PRECO: TStringField;
+    fdqryTB_PERMISSOES_ECFPER_FILTRAR_VENDA: TStringField;
   private
     { Private declarations }
   public

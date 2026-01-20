@@ -45,7 +45,7 @@ uses
   dxSkinXmas2008Blue, cxClasses, cxLookAndFeels, IdIOHandler, IdIOHandlerSocket,
   IdIOHandlerStack, frxClass, frxExportMail, DTImendes, System.ImageList,
   Vcl.ImgList, Vcl.Controls, ACBrSocket, IdBaseComponent, IdComponent,
-  IdTCPConnection, IdTCPClient, IdExplicitTLSClientServerBase;
+  IdTCPConnection, IdTCPClient, IdExplicitTLSClientServerBase, dxSkinWXI;
 
 type
   TDMBase = class(TDataModule)

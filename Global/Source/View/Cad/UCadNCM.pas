@@ -34,7 +34,13 @@ uses
   dxPSCompsProvider, dxPSPDFExportCore, dxPSPDFExport, System.ImageList,
   Vcl.ImgList, cxGridPopupMenu, ACBrBase, ACBrEnterTab, cxGridLevel,
   Vcl.StdCtrls, cxButtons, cxImageComboBox, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async,
-  FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls;
+  FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, dxDateRanges, dxScrollbarAnnotations, dxBarBuiltInMenu,
+  cxImageList, cxProgressBar;
 
 type
   TFrmCadNCM = class(TFrmCadPadrao)
@@ -42,12 +48,12 @@ type
     cxgrdCadastroDBTableView1NCM_DESCRICAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NCM_ALIQ_NAC: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NCM_ALIQ_IMP: TcxGridDBColumn;
-    btnAtualizarNCM: TBitBtn;
     cxgrdCadastroDBTableView1NCM_ALIQ_EST: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NCM_ALIQ_MUN: TcxGridDBColumn;
     gridItensDBTableViewInventarioDBTableView1CadastroDBTableView1Column1: TcxGridDBColumn;
     N1: TMenuItem;
     NCMsendousadonosProdutos1: TMenuItem;
+    btnAtualizarNCM: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure edtFiltroPropertiesChange(Sender: TObject);
@@ -156,8 +162,6 @@ begin
   inherited;
   UClassNCM.FecharQueryLista();
   DMNCM.fdqryLISTA_NCM.SQL.Text := SqlPadrao;
-  FrmCadNCM.Release;
-  FrmCadNCM := nil;
 end;
 
 procedure TFrmCadNCM.FormKeyDown(Sender: TObject; var Key: Word;
@@ -175,8 +179,6 @@ procedure TFrmCadNCM.FormShow(Sender: TObject);
 begin
   vAction:='act_Cad_NCM';
   inherited;
-  Self.Height := 600;
-  Self.Width := 820;
   // Guarda Sql Query
   SqlPadrao := DMNCM.fdqryLISTA_NCM.SQL.Text;
   // Abrir a Query que apresenta os dados no GRID

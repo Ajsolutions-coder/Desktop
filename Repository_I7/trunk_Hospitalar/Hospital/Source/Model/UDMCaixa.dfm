@@ -1,5 +1,4 @@
 object DMCaixa: TDMCaixa
-  OldCreateOrder = False
   Height = 561
   Width = 887
   object fdtrnsctnCaixa: TFDTransaction

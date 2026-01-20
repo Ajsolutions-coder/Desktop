@@ -2,8 +2,8 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
   Left = 0
   Top = 0
   Caption = 'Pesquisa de Produtos'
-  ClientHeight = 554
-  ClientWidth = 1134
+  ClientHeight = 553
+  ClientWidth = 1130
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -16,15 +16,13 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
   TextHeight = 13
   object pnlControles: TPanel
     Left = 0
-    Top = 494
-    Width = 1134
+    Top = 493
+    Width = 1130
     Height = 60
     Align = alBottom
     TabOrder = 0
-    ExplicitTop = 493
-    ExplicitWidth = 1130
     object btnConfirmar: TcxButton
-      Left = 1032
+      Left = 1028
       Top = 1
       Width = 101
       Height = 58
@@ -43,10 +41,9 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnConfirmarClick
-      ExplicitLeft = 927
     end
     object btnCancelar: TcxButton
-      Left = 931
+      Left = 927
       Top = 1
       Width = 101
       Height = 58
@@ -65,15 +62,13 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnCancelarClick
-      ExplicitLeft = 848
-      ExplicitTop = 6
     end
   end
   object pnlResultado: TPanel
     Left = 0
     Top = 0
-    Width = 1134
-    Height = 494
+    Width = 1130
+    Height = 493
     Align = alClient
     BevelInner = bvRaised
     BevelOuter = bvLowered
@@ -89,13 +84,11 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
     Padding.Bottom = 3
     ParentFont = False
     TabOrder = 1
-    ExplicitWidth = 1130
-    ExplicitHeight = 493
     object grpResultado: TGroupBox
       Left = 5
       Top = 79
-      Width = 1124
-      Height = 410
+      Width = 1120
+      Height = 409
       Align = alClient
       BiDiMode = bdLeftToRight
       Caption = '| Resultados da Busca|'
@@ -113,13 +106,11 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
       ParentColor = False
       ParentFont = False
       TabOrder = 1
-      ExplicitWidth = 1120
-      ExplicitHeight = 409
       object cxgrdPesquisa: TcxGrid
         Left = 5
         Top = 21
-        Width = 1114
-        Height = 384
+        Width = 1110
+        Height = 383
         Align = alClient
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -128,8 +119,6 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
         Font.Style = []
         ParentFont = False
         TabOrder = 0
-        ExplicitWidth = 1110
-        ExplicitHeight = 383
         object cxgrdbtblvwGridDBPesquisa: TcxGridDBTableView
           PopupMenu = pmOpcoes
           Navigator.Buttons.CustomButtons = <>
@@ -296,7 +285,7 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
     object grpFiltro: TGroupBox
       Left = 5
       Top = 5
-      Width = 1124
+      Width = 1120
       Height = 74
       Align = alTop
       Caption = '| Filtros |'
@@ -307,9 +296,8 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
       Font.Style = [fsBold]
       ParentFont = False
       TabOrder = 0
-      ExplicitWidth = 1120
       DesignSize = (
-        1124
+        1120
         74)
       object lbllb2: TLabel
         Left = 12
@@ -338,8 +326,8 @@ object FrmPesquisarProdutos: TFrmPesquisarProdutos
         Style.Font.Style = []
         Style.IsFontAssigned = True
         TabOrder = 0
-        ExplicitWidth = 1095
-        Width = 1099
+        OnExit = edtFiltroExit
+        Width = 1095
       end
     end
   end

@@ -258,8 +258,6 @@ type
     grpSaida: TGroupBox;
     lbl4: TLabel;
     lbl10: TLabel;
-    dbedtMAN_DATA_SAIDA: TJvDBDateEdit;
-    dbedtMAN_HORA_SAIDA: TcxDBTimeEdit;
     grpProprietario: TGroupBox;
     Label34: TLabel;
     Label35: TLabel;
@@ -429,6 +427,8 @@ type
     Label51: TLabel;
     Label83: TLabel;
     btnConsultarAberto: TBitBtn;
+    dbedtMAN_DATA_SAIDA: TJvDBDateEdit;
+    dbedtMAN_HORA_SAIDA: TcxDBTimeEdit;
     procedure btnStatusClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure dbcbbMAN_NUMEROButtonClick(Sender: TObject);
@@ -606,7 +606,7 @@ begin
     grpIncluirAverb.Visible := ((Acao = 'I') or (Acao = 'A'));
     dbedtMAN_MODELO.Enabled := False;
     dbedtMAN_SERIE.Enabled  := False;
-    grpSaida.Enabled := (Acao = 'A');
+    //grpSaida.Enabled := (Acao = 'A');
     pnlDadosMDFe.Enabled := ((Acao = 'I') or (Acao = 'A'));
     dbmmoMAN_OBSERVACAO.Properties.ReadOnly := not((Acao = 'I') or (Acao = 'A'));
 

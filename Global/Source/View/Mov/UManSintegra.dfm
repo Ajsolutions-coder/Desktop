@@ -2,13 +2,14 @@ inherited FrmManSintegra: TFrmManSintegra
   Caption = 'Manuten'#231#227'o de Sintegra'
   ClientHeight = 528
   ClientWidth = 1046
-  ExplicitWidth = 1052
-  ExplicitHeight = 557
-  PixelsPerInch = 96
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 1062
+  ExplicitHeight = 567
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 468
     Width = 1046
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitTop = 468
     ExplicitWidth = 1046
     object lbl11: TLabel [0]
@@ -42,10 +43,14 @@ inherited FrmManSintegra: TFrmManSintegra
       LookAndFeel.SkinName = ''
       ExplicitLeft = 943
     end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
     Width = 1046
     Height = 468
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 1046
     ExplicitHeight = 468
     inherited pgcManutencao: TPageControl
@@ -54,8 +59,6 @@ inherited FrmManSintegra: TFrmManSintegra
       ExplicitWidth = 1042
       ExplicitHeight = 464
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 1034
         ExplicitHeight = 436
         inherited pnlDadosPrincipais: TPanel
@@ -64,6 +67,7 @@ inherited FrmManSintegra: TFrmManSintegra
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
+          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 1034
           ExplicitHeight = 436
           object pnlInformacoes: TPanel
@@ -807,7 +811,7 @@ inherited FrmManSintegra: TFrmManSintegra
               end
             end
             object btnGerarSintegra: TBitBtn
-              Left = 847
+              Left = 846
               Top = 9
               Width = 173
               Height = 71

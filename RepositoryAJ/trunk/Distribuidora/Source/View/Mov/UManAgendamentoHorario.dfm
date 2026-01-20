@@ -1,60 +1,61 @@
 inherited frmManAgendamentoHorario: TfrmManAgendamentoHorario
   Caption = 'Manuten'#231#227'o de Agendamento'
-  ClientHeight = 345
+  ClientHeight = 362
   ClientWidth = 650
   Font.Style = [fsBold]
-  ExplicitWidth = 666
-  ExplicitHeight = 384
+  ExplicitWidth = 662
+  ExplicitHeight = 400
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 285
+    Top = 302
     Width = 650
-    ExplicitTop = 300
-    ExplicitWidth = 654
+    ExplicitTop = 284
+    ExplicitWidth = 646
     inherited btnCancelar: TcxButton
-      Left = 396
+      Left = 345
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 396
+      ExplicitLeft = 341
     end
     inherited btnConfirmar: TcxButton
-      Left = 521
+      Left = 446
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 521
+      ExplicitLeft = 442
     end
     inherited btnFechar: TcxButton
-      Left = 521
+      Left = 547
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 521
+      ExplicitLeft = 543
     end
   end
   inherited pnlDados: TPanel
     Width = 650
-    Height = 285
-    ExplicitWidth = 654
-    ExplicitHeight = 300
+    Height = 302
+    ExplicitWidth = 646
+    ExplicitHeight = 284
     inherited pgcManutencao: TPageControl
-      Width = 650
-      Height = 282
-      ExplicitWidth = 650
-      ExplicitHeight = 296
+      Width = 646
+      Height = 298
+      ExplicitWidth = 642
+      ExplicitHeight = 280
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 642
-        ExplicitHeight = 254
+        ExplicitWidth = 638
+        ExplicitHeight = 270
         inherited pnlDadosPrincipais: TPanel
-          Width = 642
-          Height = 254
-          ExplicitWidth = 642
-          ExplicitHeight = 268
+          Width = 638
+          Height = 270
+          ExplicitWidth = 634
+          ExplicitHeight = 252
           object grp1: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 632
-            Height = 244
+            Width = 628
+            Height = 260
             Align = alClient
             Caption = '| Dados |'
             TabOrder = 0
-            ExplicitHeight = 258
+            ExplicitWidth = 624
+            ExplicitHeight = 242
             object lbl2: TLabel
               Left = 10
               Top = 63
@@ -268,7 +269,7 @@ inherited frmManAgendamentoHorario: TfrmManAgendamentoHorario
               ParentFont = False
             end
             object dbedtAGD_CLIENTE: TJvDBComboEdit
-              Left = 10
+              Left = 5
               Top = 79
               Width = 105
               Height = 21

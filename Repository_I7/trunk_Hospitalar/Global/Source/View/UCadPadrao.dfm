@@ -223,7 +223,6 @@ object FrmCadPadrao: TFrmCadPadrao
         Font.Style = [fsBold]
         ParentFont = False
         OnClick = btnSairClick
-        ExplicitTop = 5
       end
       object btn1: TBitBtn
         Left = 1002
@@ -420,7 +419,7 @@ object FrmCadPadrao: TFrmCadPadrao
       ParentFont = False
       TabOrder = 1
       ExplicitWidth = 1141
-      ExplicitHeight = 387
+      ExplicitHeight = 384
       object cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnMouseUp = cxgrdCadastroDBTableView1MouseUp
         Navigator.Buttons.CustomButtons = <>
@@ -513,7 +512,7 @@ object FrmCadPadrao: TFrmCadPadrao
       StyleHot.LookAndFeel.NativeStyle = True
       TabOrder = 4
       Visible = False
-      ExplicitTop = 444
+      ExplicitTop = 441
       ExplicitWidth = 1141
       Width = 1145
     end
@@ -758,7 +757,7 @@ object FrmCadPadrao: TFrmCadPadrao
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 45943.639969143520000000
+      ReportDocument.CreationDate = 46034.905972384260000000
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2
       OptionsCards.InterCardsSpaceVert = 2

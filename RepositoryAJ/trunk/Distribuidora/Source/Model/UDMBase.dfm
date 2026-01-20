@@ -52,7 +52,7 @@ object DMBase: TDMBase
   end
   object fdlnkBase: TFDPhysFBDriverLink
     DriverID = 'FB'
-    VendorLib = 'C:\Program Files (x86)\Firebird\Firebird_3_0\fbclient.dll'
+    VendorLib = 'E:\Projetos_Aj\RepositoryAJ\trunk\Distribuidora\Bin\fbclient.dll'
     Left = 72
     Top = 96
   end
@@ -13654,13 +13654,14 @@ object DMBase: TDMBase
     Params.Strings = (
       
         'Database=E:\Projetos_Aj\RepositoryAJ\trunk\DADOS\DESENVOLVIMENTO' +
-        '\DADOS.FDB'
+        '\DADOS30.FDB'
       'User_Name=SYSDBA'
       'Password=masterkey'
       'CharacterSet=WIN1252'
       'IBAdvanced=lock_timeout=10'
       'Server=localhost'
       'Protocol=TCPIP'
+      'Port=3030'
       'DriverID=FB')
     FormatOptions.AssignedValues = [fvMapRules, fvMaxBcdPrecision]
     FormatOptions.OwnMapRules = True
@@ -13676,6 +13677,8 @@ object DMBase: TDMBase
     FormatOptions.MaxBcdPrecision = 20
     UpdateOptions.AssignedValues = [uvLockMode, uvLockPoint, uvLockWait]
     TxOptions.Isolation = xiReadCommitted
+    ConnectedStoredUsage = [auDesignTime]
+    Connected = True
     LoginPrompt = False
     Transaction = fdtrnsBase
     Left = 80

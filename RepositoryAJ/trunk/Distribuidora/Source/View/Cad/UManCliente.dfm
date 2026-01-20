@@ -2117,31 +2117,34 @@ inherited FrmManCliente: TFrmManCliente
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
+  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
-  ExplicitWidth = 861
-  ExplicitHeight = 606
+  ExplicitWidth = 865
+  ExplicitHeight = 607
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 508
     Width = 849
-    ExplicitTop = 507
-    ExplicitWidth = 845
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 508
+    ExplicitWidth = 849
     inherited btnCancelar: TcxButton
       Left = 544
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 540
+      ExplicitLeft = 544
     end
     inherited btnConfirmar: TcxButton
       Left = 645
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 641
+      ExplicitLeft = 645
     end
     inherited btnFechar: TcxButton
       Left = 746
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 742
+      ExplicitLeft = 746
     end
     inherited btn1: TBitBtn
+      DoubleBuffered = True
       TabOrder = 4
     end
     object btnExportar: TBitBtn
@@ -2274,30 +2277,31 @@ inherited FrmManCliente: TFrmManCliente
       TabOrder = 3
       Visible = False
       OnClick = btnExportarClick
-      ExplicitLeft = 418
     end
   end
   inherited pnlDados: TPanel
     Width = 849
     Height = 508
-    ExplicitWidth = 845
-    ExplicitHeight = 507
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 849
+    ExplicitHeight = 508
     inherited pgcManutencao: TPageControl
       Width = 845
       Height = 504
       MultiLine = True
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 841
-      ExplicitHeight = 503
+      ExplicitWidth = 845
+      ExplicitHeight = 504
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 837
         ExplicitHeight = 476
         inherited pnlDadosPrincipais: TPanel
           Width = 837
           Height = 476
-          ExplicitWidth = 833
-          ExplicitHeight = 475
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 837
+          ExplicitHeight = 476
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -2315,7 +2319,6 @@ inherited FrmManCliente: TFrmManCliente
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 823
             object Label1: TLabel
               Left = 15
               Top = 18
@@ -2769,8 +2772,6 @@ inherited FrmManCliente: TFrmManCliente
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 823
-            ExplicitHeight = 100
             object Label13: TLabel
               Left = 15
               Top = 62
@@ -2900,7 +2901,6 @@ inherited FrmManCliente: TFrmManCliente
             ActivePage = tsEndereco
             Align = alTop
             TabOrder = 1
-            ExplicitWidth = 829
             object tsEndereco: TTabSheet
               Caption = 'Endere'#231'o'
               object pnlEndereco: TPanel
@@ -2915,7 +2915,6 @@ inherited FrmManCliente: TFrmManCliente
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitWidth = 821
                 object Label7: TLabel
                   Left = 117
                   Top = 5
@@ -12869,26 +12868,32 @@ inherited FrmManCliente: TFrmManCliente
               Styles.ContentEven = cxstylCor2
               object cxGridDBTableView4PEVI_PRODUTO: TcxGridDBColumn
                 DataBinding.FieldName = 'PEVI_PRODUTO'
+                DataBinding.IsNullValueType = True
                 Width = 71
               end
               object cxGridDBTableView4PRD_DESCRICAO: TcxGridDBColumn
                 DataBinding.FieldName = 'PRD_DESCRICAO'
+                DataBinding.IsNullValueType = True
                 Width = 316
               end
               object cxGridDBTableView4PEVI_QUANTIDADE: TcxGridDBColumn
                 DataBinding.FieldName = 'PEVI_QUANTIDADE'
+                DataBinding.IsNullValueType = True
                 Width = 73
               end
               object cxGridDBTableView4PEVI_CUSTO_TOTAL: TcxGridDBColumn
                 DataBinding.FieldName = 'PEVI_CUSTO_TOTAL'
+                DataBinding.IsNullValueType = True
                 Width = 79
               end
               object cxGridDBTableView4PEVI_VALOR_TOTAL: TcxGridDBColumn
                 DataBinding.FieldName = 'PEVI_VALOR_TOTAL'
+                DataBinding.IsNullValueType = True
                 Width = 75
               end
               object cxGridDBTableView4PEVI_MARGEM: TcxGridDBColumn
                 DataBinding.FieldName = 'PEVI_MARGEM'
+                DataBinding.IsNullValueType = True
                 Width = 73
               end
             end

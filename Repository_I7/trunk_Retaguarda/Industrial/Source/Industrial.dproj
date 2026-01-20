@@ -2237,9 +2237,6 @@
         <DCCReference Include="..\..\..\..\Global\Source\View\Cad\UCadMsgSistema.pas">
             <Form>frmCadMsgSistema</Form>
         </DCCReference>
-        <DCCReference Include="..\..\ParmaComercial\Source\View\Mov\UManAlteracaoNCM.pas">
-            <Form>frmManAlteracaoNCM</Form>
-        </DCCReference>
         <DCCReference Include="View\Mov\UManProdutoEnvasamento.pas">
             <Form>FrmManProdutoEnvasamento</Form>
             <FormType>dfm</FormType>
@@ -2409,9 +2406,6 @@
         <DCCReference Include="..\..\..\..\Global\Source\View\UFrmSplashAbertura.pas">
             <Form>FrmSplashAbertura</Form>
         </DCCReference>
-        <DCCReference Include="..\..\Comercial\Source\View\Mov\UManAlteracaoNCM.pas">
-            <Form>frmManAlteracaoN</Form>
-        </DCCReference>
         <DCCReference Include="..\..\..\..\Global\Source\Controller\TDI.pas"/>
         <DCCReference Include="..\..\..\..\UpRepository\UpRepository\UpSystem\NOVO PROJETO\Global\Source\Controller\VisualizaImagensDasGuiasAbertas.pas"/>
         <DCCReference Include="..\Global\Source\View\Frm_SelecionarCertificado.pas">
@@ -2424,6 +2418,11 @@
         </DCCReference>
         <DCCReference Include="..\..\..\..\RepositoryAJ\trunk\Comercial\Source\View\Mov\UMovNCMUsados.pas">
             <Form>frmMovNCMUsados</Form>
+            <FormType>dfm</FormType>
+        </DCCReference>
+        <DCCReference Include="C:\Componentes_Alexandria\Integracao_IMendes\DTImendes.pas"/>
+        <DCCReference Include="..\..\Comercial\Source\View\Mov\UManAlteracaoNCM.pas">
+            <Form>frmManAlteracaoNCM</Form>
             <FormType>dfm</FormType>
         </DCCReference>
         <BuildConfiguration Include="Base">

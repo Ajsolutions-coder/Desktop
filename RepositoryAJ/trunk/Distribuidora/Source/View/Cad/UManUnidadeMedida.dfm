@@ -1,50 +1,50 @@
 inherited FrmManUnidadeMedida: TFrmManUnidadeMedida
   Caption = 'Manuten'#231#227'o de Unidades de Medida'
-  ClientHeight = 204
+  ClientHeight = 222
   ClientWidth = 323
-  ExplicitWidth = 329
-  ExplicitHeight = 233
-  PixelsPerInch = 96
+  ExplicitWidth = 335
+  ExplicitHeight = 260
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 158
+    Top = 162
     Width = 323
-    ExplicitTop = 158
-    ExplicitWidth = 323
-    inherited btnFechar: TBitBtn
-      Left = 191
-      ExplicitLeft = 191
+    ExplicitTop = 143
+    ExplicitWidth = 319
+    inherited btnCancelar: TcxButton
+      Left = 18
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 14
     end
-    inherited btnCancelar: TBitBtn
-      Left = 62
-      ExplicitLeft = 62
+    inherited btnConfirmar: TcxButton
+      Left = 119
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 115
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 190
-      ExplicitLeft = 190
+    inherited btnFechar: TcxButton
+      Left = 220
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 216
     end
   end
   inherited pnlDados: TPanel
     Width = 323
-    Height = 158
-    ExplicitWidth = 323
-    ExplicitHeight = 158
+    Height = 162
+    ExplicitWidth = 319
+    ExplicitHeight = 143
     inherited pgcManutencao: TPageControl
       Width = 319
-      Height = 154
-      ExplicitWidth = 319
-      ExplicitHeight = 154
+      Height = 158
+      ExplicitWidth = 315
+      ExplicitHeight = 139
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 311
-        ExplicitHeight = 126
+        ExplicitHeight = 130
         inherited pnlDadosPrincipais: TPanel
           Width = 311
-          Height = 126
+          Height = 130
           ParentFont = False
-          ExplicitWidth = 311
-          ExplicitHeight = 126
+          ExplicitWidth = 307
+          ExplicitHeight = 111
           object lbl2: TLabel
             Left = 17
             Top = 60
@@ -80,7 +80,7 @@ inherited FrmManUnidadeMedida: TFrmManUnidadeMedida
             DataBinding.DataSource = DMUnidadeMedida.dsTB_UNIDADE_MEDIDA
             Properties.CharCase = ecUpperCase
             Properties.ReadOnly = False
-            TabOrder = 2
+            TabOrder = 1
             Width = 280
           end
           object dbedtUN_SIGLA: TcxDBTextEdit
@@ -101,8 +101,8 @@ inherited FrmManUnidadeMedida: TFrmManUnidadeMedida
             Width = 46
           end
           object chckUN_FRACIONADO: TcxDBCheckBox
-            Left = 69
-            Top = 33
+            Left = 17
+            Top = 102
             Caption = 'Produto pode ser fracionado'
             DataBinding.DataField = 'UN_FRACIONADO'
             DataBinding.DataSource = DMUnidadeMedida.dsTB_UNIDADE_MEDIDA
@@ -118,8 +118,30 @@ inherited FrmManUnidadeMedida: TFrmManUnidadeMedida
             Style.IsFontAssigned = True
             StyleDisabled.BorderColor = clWindowText
             StyleDisabled.TextColor = clBtnText
-            TabOrder = 1
-            Width = 216
+            TabOrder = 2
+            Transparent = True
+          end
+          object chckUN_FRACIONADO1: TcxDBCheckBox
+            Left = 240
+            Top = 104
+            Caption = 'Pes'#225'vel'
+            DataBinding.DataField = 'UN_PESAVEL'
+            DataBinding.DataSource = DMUnidadeMedida.dsTB_UNIDADE_MEDIDA
+            ParentFont = False
+            Properties.NullStyle = nssUnchecked
+            Properties.ValueChecked = 'S'
+            Properties.ValueUnchecked = 'N'
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clNavy
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.TransparentBorder = False
+            Style.IsFontAssigned = True
+            StyleDisabled.BorderColor = clWindowText
+            StyleDisabled.TextColor = clBtnText
+            TabOrder = 3
+            Transparent = True
           end
         end
       end

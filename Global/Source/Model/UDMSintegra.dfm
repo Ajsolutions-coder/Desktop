@@ -1,6 +1,5 @@
 object DMSintegra: TDMSintegra
-  OldCreateOrder = False
-  Height = 427
+  Height = 488
   Width = 1127
   object fdtrnsSintegra: TFDTransaction
     Connection = DMBase.fdconBase
@@ -978,166 +977,68 @@ object DMSintegra: TDMSintegra
     Connection = DMBase.fdconBase
     Transaction = fdtrnsSintegra
     SQL.Strings = (
-      'select distinct'
-      '    tb_produto.prd_empresa,'
-      '    tb_produto.prd_id,'
-      '    tb_produto.prd_descricao,'
-      '    tb_produto.prd_un_venda,'
-      '    tb_prod_codigo_barras.prdc_cod_barras,'
-      '    tb_ncm.ncm_codigo'
-      'from tb_produto'
-      
-        '  left outer join tb_prod_codigo_barras on (tb_produto.prd_empre' +
-        'sa = tb_prod_codigo_barras.prdc_empresa) and (tb_produto.prd_id ' +
-        '= tb_prod_codigo_barras.prdc_produto)'
-      
-        '  left outer join tb_produto_tributo on (tb_produto.prd_empresa ' +
-        '= tb_produto_tributo.prdt_empresa) and (tb_produto.prd_id = tb_p' +
-        'roduto_tributo.prdt_produto)'
-      
-        '  left outer join tb_ncm on (tb_produto.prd_ncm = tb_ncm.ncm_cod' +
-        'igo)'
+      'select'
+      '    p.prd_empresa,'
+      '    p.prd_id,'
+      '    p.prd_descricao,'
+      '    p.prd_un_venda,'
+      '    pcb.prdc_cod_barras,'
+      '    n.ncm_codigo'
+      'from tb_produto p'
+      'left join tb_prod_codigo_barras pcb'
+      '       on pcb.prdc_empresa = p.prd_empresa'
+      '      and pcb.prdc_produto = p.prd_id'
+      'left join tb_produto_tributo pt'
+      '       on pt.prdt_empresa = p.prd_empresa'
+      '      and pt.prdt_produto = p.prd_id'
+      'left join tb_ncm n'
+      '       on n.ncm_codigo = p.prd_ncm'
       'where'
-      '    (tb_produto.prd_empresa = :prd_empresa)'
+      '    p.prd_empresa = :prd_empresa'
       'and'
-      '    (tb_produto.prd_id in ('
-      
-        '                            select distinct (tb_nota_fiscal_item' +
-        '.nfi_produto)'
-      '                            from tb_nota_fiscal_item'
-      
-        '                            left outer join tb_nota_fiscal on (t' +
-        'b_nota_fiscal_item.nfi_empresa = tb_nota_fiscal.nf_empresa) and ' +
-        '(tb_nota_fiscal_item.nfi_nota_fiscal = tb_nota_fiscal.nf_id)'
-      
-        '                            left outer join tb_natureza_operacao' +
-        ' on (tb_nota_fiscal_item.nfi_empresa = tb_natureza_operacao.nop_' +
-        'empresa) and (tb_nota_fiscal_item.nfi_cfop = tb_natureza_operaca' +
-        'o.nop_cfop)'
-      
-        '                            +left outer join tb_nota_fiscal_nfe ' +
-        'on (tb_nota_fiscal.nf_empresa = tb_nota_fiscal_nfe.nfe_empresa) ' +
-        'and (tb_nota_fiscal.nf_id = tb_nota_fiscal_nfe.nfe_notafiscal)'
-      '                            where'
-      
-        '                              (tb_nota_fiscal_item.nfi_empresa =' +
-        ' tb_produto.prd_empresa)'
-      '                            and'
-      
-        '                              (tb_nota_fiscal.nf_dt_emissao betw' +
-        'een :datainicial and :datafinal)'
-      '                            and '
-      
-        '                              ((tb_nota_fiscal.nf_modelo = '#39'55'#39')' +
-        ' or (tb_nota_fiscal.nf_modelo = '#39'01'#39') or (tb_nota_fiscal.nf_mode' +
-        'lo = '#39'06'#39') or (tb_nota_fiscal.nf_modelo = '#39'22'#39') or (tb_nota_fisc' +
-        'al.nf_modelo = '#39'29'#39') or (tb_nota_fiscal.nf_modelo = '#39'65'#39'))'
-      '                            and'
-      '                              (tb_nota_fiscal.nf_status <> '#39'C'#39')'
-      '                            and '
-      '                              ( '
-      
-        '                                 (tb_natureza_operacao.nop_emiti' +
-        'r_receber = '#39'E'#39') and ((tb_nota_fiscal.nf_status = '#39'T'#39') or (tb_no' +
-        'ta_fiscal.nf_status = '#39'C'#39') or (tb_nota_fiscal.nf_status = '#39'E'#39')) '
-      '                               or'
-      
-        '                                 (tb_natureza_operacao.nop_emiti' +
-        'r_receber = '#39'R'#39')'
-      '                               )'
-      
-        '                            order by tb_nota_fiscal.nf_dt_emissa' +
-        'o, tb_nota_fiscal_item.nfi_nota_fiscal, tb_nota_fiscal_item.nfi_' +
-        'sequencia'
-      '                          )'
+      '('
+      '    /* NF-e / NF */'
+      '    exists ('
+      '        select 1'
+      '        from tb_nota_fiscal_item nfi'
+      '        join tb_nota_fiscal nf'
+      '             on nf.nf_empresa = nfi.nfi_empresa'
+      '            and nf.nf_id = nfi.nfi_nota_fiscal'
+      '        left join tb_natureza_operacao nop'
+      '             on nop.nop_empresa = nf.nf_empresa'
+      '            and nop.nop_id = nf.nf_natureza_operacao'
+      '        left join tb_nota_fiscal_nfe nfe'
+      '             on nfe.nfe_empresa = nf.nf_empresa'
+      '            and nfe.nfe_notafiscal = nf.nf_id'
+      '        where'
+      '            nfi.nfi_empresa = p.prd_empresa'
+      '        and nfi.nfi_produto = p.prd_id'
+      '        and nf.nf_dt_emissao between :datainicial and :datafinal'
+      '        and nf.nf_status <> '#39'C'#39
+      '        and nf.nf_modelo in ('#39'55'#39','#39'01'#39','#39'04'#39','#39'06'#39','#39'22'#39','#39'29'#39','#39'65'#39')'
+      '        and ('
+      '                (nop.nop_emitir_receber = '#39'E'#39
+      '                 and nf.nf_status in ('#39'T'#39','#39'E'#39','#39'C'#39'))'
+      '             or (nop.nop_emitir_receber = '#39'R'#39')'
+      '             or (nfe.nfe_forma_emissao = 9)'
+      '            )'
+      '    )'
       ''
-      'or'
-      '    (tb_produto.prd_id in ('
-      
-        '                            select distinct (tb_cupom_fiscal_ite' +
-        'm.cfii_produto)'
-      '                            from tb_cupom_fiscal_item'
-      
-        '                              left outer join tb_cupom_fiscal on' +
-        ' (tb_cupom_fiscal_item.cfii_empresa = tb_cupom_fiscal.cfi_empres' +
-        'a) and (tb_cupom_fiscal_item.cfii_cupom_fiscal = tb_cupom_fiscal' +
-        '.cfi_id)'
-      '                            where'
-      
-        '                              tb_cupom_fiscal_item.cfii_empresa ' +
-        '= tb_produto.prd_empresa'
-      '                            and'
-      
-        '                              (tb_cupom_fiscal.cfi_dt_emissao be' +
-        'tween :datainicial and :datafinal)'
-      '                            and'
-      
-        '                              (tb_cupom_fiscal.cfi_situacao <> '#39 +
-        'C'#39')'
-      '                            and'
-      
-        '                              (tb_cupom_fiscal_item.cfii_situaca' +
-        'o <> '#39'C'#39')'
-      '                            and'
-      '                              (tb_cupom_fiscal.cfi_ecf in(Select'
-      
-        '                                                              tb' +
-        '_ecf_reducao_z.rdz_ecf'
-      
-        '                                                          from t' +
-        'b_ecf_reducao_z'
-      '                                                          where'
-      '                                                             ('
-      
-        '                                                               (' +
-        'tb_ecf_reducao_z.rdz_empresa = tb_cupom_fiscal.cfi_empresa)'
-      '                                                             and'
-      
-        '                                                               (' +
-        'tb_ecf_reducao_z.rdz_ecf = tb_cupom_fiscal.cfi_ecf)'
-      '                                                             and'
-      
-        '                                                               (' +
-        'tb_ecf_reducao_z.rdz_data_movimento = tb_cupom_fiscal.cfi_dt_emi' +
-        'ssao)'
-      '                                                             )'
-      '                                                         )'
-      '                              )'
-      
-        '                            order by tb_cupom_fiscal.cfi_dt_emis' +
-        'sao, tb_cupom_fiscal_item.cfii_cupom_fiscal, tb_cupom_fiscal_ite' +
-        'm.cfii_sequencial'
-      '                          )'
-      'or'
-      '    (tb_produto.prd_id in ('
-      
-        '                            select distinct (tb_inventario_item.' +
-        'invi_produto)'
-      '                            from tb_inventario_item'
-      
-        '                              left outer join tb_inventario on (' +
-        'tb_inventario_item.invi_empresa = tb_inventario.inv_empresa) and' +
-        ' (tb_inventario_item.invi_inventario = tb_inventario.inv_id)'
-      '                            where'
-      
-        '                              ((tb_inventario_item.invi_empresa ' +
-        '= tb_produto.prd_empresa)'
-      '                              and'
-      
-        '                              (tb_inventario_item.invi_inventari' +
-        'o = :invi_inventario)'
-      
-        '                              and                               ' +
-        '               '
-      
-        '                              (tb_inventario_item.invi_qtde_calc' +
-        'ulado > 0))  '
-      '                          )'
-      ''
-      '               )'
-      '   )'
+      '    /* NFC-e */'
+      '    or exists ('
+      '        select 1'
+      '        from tb_nota_fiscal_consumidor_item nfci'
+      '        join tb_nota_fiscal_consumidor nfc'
+      '             on nfc.nfc_empresa = nfci.nfci_empresa'
+      '            and nfc.nfc_id = nfci.nfci_numero_nota'
+      '        where'
+      '            nfci.nfci_empresa = p.prd_empresa'
+      '        and nfci.nfci_produto = p.prd_id'
+      '        and nfc.nfc_dt_venda between :datainicial and :datafinal'
+      '    )'
       ')'
-      'order by tb_produto.prd_id')
+      'order by p.prd_id;'
+      '')
     Left = 540
     Top = 32
     ParamData = <
@@ -1155,11 +1056,6 @@ object DMSintegra: TDMSintegra
       item
         Name = 'DATAFINAL'
         DataType = ftDate
-        ParamType = ptInput
-      end
-      item
-        Name = 'INVI_INVENTARIO'
-        DataType = ftInteger
         ParamType = ptInput
       end>
     object fdqryLISTA_PRODUTOPRD_EMPRESA: TIntegerField
@@ -4198,6 +4094,7 @@ object DMSintegra: TDMSintegra
       'AGRUPAR=AGRUPAR')
     DataSet = fdqryREL_SINTEGRA_NF
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 959
     Top = 184
   end
@@ -4216,11 +4113,12 @@ object DMSintegra: TDMSintegra
       'NFI_IPI_VALOR=NFI_IPI_VALOR')
     DataSet = fdqryREL_SINTEGRA_CFOP
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 959
     Top = 288
   end
   object frxrprtREL_SINTEGRA: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -4312,6 +4210,7 @@ object DMSintegra: TDMSintegra
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -4321,6 +4220,7 @@ object DMSintegra: TDMSintegra
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -4330,6 +4230,7 @@ object DMSintegra: TDMSintegra
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -4339,6 +4240,7 @@ object DMSintegra: TDMSintegra
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -4347,6 +4249,7 @@ object DMSintegra: TDMSintegra
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -4355,6 +4258,7 @@ object DMSintegra: TDMSintegra
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -4370,27 +4274,38 @@ object DMSintegra: TDMSintegra
       RightMargin = 10.000000000000000000
       TopMargin = 5.000000000000000000
       BottomMargin = 5.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       TitleBeforeHeader = False
       OnAfterPrint = 'RelSintegraOnAfterPrint'
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 672.756340000000000000
         Width = 1046.929810000000000000
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.000000000000000000
           Width = 619.842920000000000000
           Height = 18.897650000000000000
           AutoWidth = True
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 971.339210000000000000
           Top = 1.000000000000000000
           Width = 75.590600000000000000
           Height = 18.897650000000000000
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -4398,6 +4313,11 @@ object DMSintegra: TDMSintegra
       end
       object MasterData_NOTAS: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 234.330860000000000000
         Width = 1046.929810000000000000
@@ -4408,6 +4328,7 @@ object DMSintegra: TDMSintegra
         RowCount = 0
         object mmLinhaNOTAS: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4419,6 +4340,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object frxDBDatasetREL_SINTEGRA_NFNF_DT_EMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.511811023622040000
           Width = 79.370130000000000000
           Height = 15.118110240000000000
@@ -4430,12 +4352,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."NF_DT_EMISSAO"]')
           ParentFont = False
         end
         object frxDBDatasetREL_SINTEGRA_NFNF_NUMERO: TfrxMemoView
+          AllowVectorExport = True
           Left = 81.000000000000000000
           Top = 1.511811023622040000
           Width = 71.811070000000000000
@@ -4448,12 +4372,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."NF_NUMERO"]')
           ParentFont = False
         end
         object frxDBDatasetREL_SINTEGRA_NFNF_MODELO: TfrxMemoView
+          AllowVectorExport = True
           Left = 156.000000000000000000
           Top = 1.511811023622040000
           Width = 30.236240000000000000
@@ -4466,12 +4392,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."NF_MODELO"]')
           ParentFont = False
         end
         object frxDBDatasetREL_SINTEGRA_NFNF_SERIE: TfrxMemoView
+          AllowVectorExport = True
           Left = 189.000000000000000000
           Top = 1.511811023622040000
           Width = 30.236240000000000000
@@ -4484,12 +4412,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."NF_SERIE"]')
           ParentFont = False
         end
         object frxDBDatasetREL_SINTEGRA_NFNFI_CFOP: TfrxMemoView
+          AllowVectorExport = True
           Left = 625.566532210000000000
           Top = 1.511811020000010000
           Width = 34.015770000000000000
@@ -4502,12 +4432,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."NFI_CFOP"]')
           ParentFont = False
         end
         object frxDBDatasetREL_SINTEGRA_NFDEST_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 221.000000000000000000
           Top = 1.511811020000010000
           Width = 400.629921260000000000
@@ -4520,11 +4452,13 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."DEST_NOME"]')
           ParentFont = False
         end
         object frxDBDatasetREL_SINTEGRA_CFOPNFI_VALOR_TOTAL1: TfrxMemoView
+          AllowVectorExport = True
           Left = 662.000000000000000000
           Top = 1.511811023622040000
           Width = 86.929190000000000000
@@ -4538,12 +4472,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."VALOR_TOTAL"]')
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 751.000000000000000000
           Top = 1.511811023622040000
           Width = 71.811070000000000000
@@ -4557,12 +4493,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."VALOR_BC_ICMS"]')
           ParentFont = False
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Left = 826.000000000000000000
           Top = 1.511811023622040000
           Width = 71.811023620000000000
@@ -4576,12 +4514,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."VALOR_ICMS"]')
           ParentFont = False
         end
         object frxDBDatasetREL_SINTEGRA_NFVALOR_ST: TfrxMemoView
+          AllowVectorExport = True
           Left = 901.000000000000000000
           Top = 1.511811023622040000
           Width = 71.811023620000000000
@@ -4595,12 +4535,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."VALOR_ST"]')
           ParentFont = False
         end
         object frxDBDatasetREL_SINTEGRA_NFVALOR_IPI: TfrxMemoView
+          AllowVectorExport = True
           Left = 975.000000000000000000
           Top = 1.511811023622040000
           Width = 71.811023620000000000
@@ -4615,6 +4557,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_NF."VALOR_IPI"]')
@@ -4623,10 +4566,16 @@ object DMSintegra: TDMSintegra
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 85.054465840000000000
         Top = 18.897650000000000000
         Width = 1046.929810000000000000
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 683.629723540000000000
           Top = 35.015745590000000000
           Width = 362.834880000000000000
@@ -4636,11 +4585,13 @@ object DMSintegra: TDMSintegra
           Font.Height = -12
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa1]')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 683.629723540000000000
           Top = 64.251966060000000000
           Width = 362.834880000000000000
@@ -4650,11 +4601,13 @@ object DMSintegra: TDMSintegra
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEndEmpresa2]')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 3.779530000000000000
           Width = 676.173470000000000000
@@ -4664,11 +4617,13 @@ object DMSintegra: TDMSintegra
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 34.015770000000000000
           Width = 627.338900000000000000
@@ -4678,11 +4633,13 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 68.031540000000000000
           Width = 60.472480000000000000
@@ -4693,12 +4650,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 153.519790000000000000
           Top = 68.031583940000000000
           Width = 37.795300000000000000
@@ -4709,12 +4668,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 66.590600000000000000
           Top = 68.031583940000000000
           Width = 79.370130000000000000
@@ -4725,20 +4686,24 @@ object DMSintegra: TDMSintegra
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 683.630167800000000000
           Top = 7.779530000000000000
           Width = 362.834648110000000000
           Height = 18.897637800000000000
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vNomeEmpresa]')
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 68.031540000000000000
           Width = 94.488250000000000000
@@ -4749,6 +4714,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
@@ -4757,6 +4723,11 @@ object DMSintegra: TDMSintegra
       end
       object MasterData_CFOP: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 544.252320000000000000
         Width = 1046.929810000000000000
@@ -4766,6 +4737,7 @@ object DMSintegra: TDMSintegra
         RowCount = 0
         object mmLinhaCFOP: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4773,10 +4745,12 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           ParentFont = False
         end
         object Memo44: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.133858267716510000
           Width = 68.031540000000000000
           Height = 18.897640240000000000
@@ -4788,12 +4762,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -16
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_CFOP."NFI_CFOP"]')
           ParentFont = False
         end
         object Memo45: TfrxMemoView
+          AllowVectorExport = True
           Left = 71.000000000000000000
           Top = 1.133858270000020000
           Width = 136.063080000000000000
@@ -4808,6 +4784,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -16
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_CFOP."NFI_VALOR_TOTAL"]')
@@ -4816,10 +4793,16 @@ object DMSintegra: TDMSintegra
       end
       object Footer_NOTAS: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 275.905690000000000000
         Width = 1046.929810000000000000
         object Memo46: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.829622379999990000
           Width = 94.488250000000000000
           Height = 15.118120000000000000
@@ -4828,11 +4811,13 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde Reg.: [COUNT(MasterData_NOTAS)]')
           ParentFont = False
         end
         object Memo47: TfrxMemoView
+          AllowVectorExport = True
           Left = 661.000000000000000000
           Top = 1.829622380000000000
           Width = 86.929190000000000000
@@ -4846,6 +4831,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -4854,6 +4840,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object Memo48: TfrxMemoView
+          AllowVectorExport = True
           Left = 751.000000000000000000
           Top = 1.829622379999990000
           Width = 71.811070000000000000
@@ -4867,6 +4854,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -4875,6 +4863,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object Memo49: TfrxMemoView
+          AllowVectorExport = True
           Left = 826.000000000000000000
           Top = 1.829622379999990000
           Width = 71.811023620000000000
@@ -4888,6 +4877,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -4896,6 +4886,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object Memo50: TfrxMemoView
+          AllowVectorExport = True
           Left = 901.000000000000000000
           Top = 1.829622379999990000
           Width = 71.811023620000000000
@@ -4909,12 +4900,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetREL_SINTEGRA_NF."VALOR_ST">,MasterData_NOTAS)]')
           ParentFont = False
         end
         object Memo51: TfrxMemoView
+          AllowVectorExport = True
           Left = 975.000000000000000000
           Top = 1.829622379999990000
           Width = 71.811023620000000000
@@ -4928,6 +4921,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -4936,6 +4930,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object Memo52: TfrxMemoView
+          AllowVectorExport = True
           Left = 565.000000000000000000
           Top = 1.829622379999990000
           Width = 94.488250000000000000
@@ -4945,6 +4940,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -4953,11 +4949,17 @@ object DMSintegra: TDMSintegra
       end
       object Header_CFOP: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 44.598425200000000000
         Top = 476.220780000000000000
         Width = 1046.929810000000000000
         object Memo3: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 44.598425200000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4970,6 +4972,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo6: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 29.480314960000000000
           Width = 68.031540000000000000
           Height = 15.118110240000000000
@@ -4980,6 +4983,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'CFOP')
@@ -4987,6 +4991,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo27: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 71.000000000000000000
           Top = 29.480314960000000000
           Width = 136.063080000000000000
@@ -5000,12 +5005,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Total')
           ParentFont = False
         end
         object Memo30: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 2.369510950000010000
           Width = 676.173470000000000000
@@ -5016,6 +5023,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Resumo CFOP')
           ParentFont = False
@@ -5023,10 +5031,16 @@ object DMSintegra: TDMSintegra
       end
       object Footer_CFOP: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 589.606680000000000000
         Width = 1046.929810000000000000
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5039,6 +5053,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Left = 71.000000000000000000
           Top = 1.135126190000050000
           Width = 136.063080000000000000
@@ -5052,6 +5067,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -16
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -5060,6 +5076,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.952380950000000000
           Top = 1.135126190000050000
           Width = 68.031540000000000000
@@ -5071,6 +5088,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -16
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'TOTAL')
@@ -5079,11 +5097,17 @@ object DMSintegra: TDMSintegra
       end
       object Header_NOTAS: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 44.598425196850400000
         Top = 166.299320000000000000
         Width = 1046.929810000000000000
         object Memo31: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 44.598425196850400000
           Font.Charset = DEFAULT_CHARSET
@@ -5096,6 +5120,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo1: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 44.598425196850400000
           Font.Charset = DEFAULT_CHARSET
@@ -5108,6 +5133,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo2: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 0.952380950000000000
           Top = 29.480314956850400000
           Width = 79.370130000000000000
@@ -5119,6 +5145,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data Emiss'#227'o')
@@ -5126,6 +5153,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo7: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 81.952380950000000000
           Top = 29.480314956850400000
           Width = 71.811070000000000000
@@ -5137,6 +5165,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'N'#250'mero NF')
@@ -5144,6 +5173,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo8: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 156.952380950000000000
           Top = 29.480314956850400000
           Width = 30.236240000000000000
@@ -5155,6 +5185,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Mod.')
@@ -5162,6 +5193,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo9: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 189.952380950000000000
           Top = 29.480314956850400000
           Width = 30.236240000000000000
@@ -5173,6 +5205,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Ser.')
@@ -5180,6 +5213,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo19: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 625.566532210000000000
           Top = 29.480314956850400000
           Width = 34.015770000000000000
@@ -5191,6 +5225,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'CFOP')
@@ -5198,6 +5233,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo20: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 221.952380950000000000
           Top = 29.480314956850400000
           Width = 400.629921260000000000
@@ -5209,12 +5245,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Raz'#227'o Social')
           ParentFont = False
         end
         object Memo22: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 662.952380950000000000
           Top = 29.480305196850400000
           Width = 86.929190000000000000
@@ -5228,6 +5266,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Total')
@@ -5235,6 +5274,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo23: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 751.952380950000000000
           Top = 29.480305196850400000
           Width = 71.811070000000000000
@@ -5248,6 +5288,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Base ICMS')
@@ -5255,6 +5296,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo24: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 826.952380950000000000
           Top = 29.480305196850400000
           Width = 71.811023620000000000
@@ -5268,6 +5310,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor ICMS')
@@ -5275,6 +5318,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo26: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 901.952380950000000000
           Top = 29.480305196850400000
           Width = 71.811023620000000000
@@ -5288,6 +5332,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor ST')
@@ -5295,6 +5340,7 @@ object DMSintegra: TDMSintegra
         end
         object Memo29: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 975.952380950000000000
           Top = 29.480305196850400000
           Width = 71.811023620000000000
@@ -5308,12 +5354,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor IPI')
           ParentFont = False
         end
         object Memo58: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Width = 676.173470000000000000
           Height = 26.456710000000000000
@@ -5323,6 +5371,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Resumo Notas Fiscais')
           ParentFont = False
@@ -5330,11 +5379,17 @@ object DMSintegra: TDMSintegra
       end
       object Header_REDUCAO: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 44.598425200000000000
         Top = 321.260050000000000000
         Width = 1046.929810000000000000
         object Memo34: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 44.598425200000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5346,6 +5401,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Width = 480.000310000000000000
           Height = 29.480305200000000000
           AutoWidth = True
@@ -5354,11 +5410,13 @@ object DMSintegra: TDMSintegra
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Resumo Cupons')
           ParentFont = False
         end
         object Memo35: TfrxMemoView
+          AllowVectorExport = True
           Left = 81.952380950000000000
           Top = 28.480314960000000000
           Width = 152.418987150000000000
@@ -5370,11 +5428,13 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'N'#250'mero S'#233'rie ECF')
           ParentFont = False
         end
         object Memo36: TfrxMemoView
+          AllowVectorExport = True
           Left = 282.142857130000000000
           Top = 28.480314960000000000
           Width = 43.930119050000000000
@@ -5388,12 +5448,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'CFOP')
           ParentFont = False
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.952380950000000000
           Top = 28.480314960000000000
           Width = 79.370130000000000000
@@ -5403,12 +5465,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data Emiss'#227'o')
           ParentFont = False
         end
         object Memo39: TfrxMemoView
+          AllowVectorExport = True
           Left = 236.000000000000000000
           Top = 28.480314960000000000
           Width = 43.930119050000000000
@@ -5422,12 +5486,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'CRZ')
           ParentFont = False
         end
         object Memo40: TfrxMemoView
+          AllowVectorExport = True
           Left = 327.619047620000000000
           Top = 28.480314960000000000
           Width = 86.929190000000000000
@@ -5441,6 +5507,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Total')
@@ -5449,6 +5516,11 @@ object DMSintegra: TDMSintegra
       end
       object MasterData_REDUCAO: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637795275600000
         Top = 389.291590000000000000
         Width = 1046.929810000000000000
@@ -5458,6 +5530,7 @@ object DMSintegra: TDMSintegra
         RowCount = 0
         object mmLinhaReducao: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 1046.929810000000000000
           Height = 18.897637795275600000
           Font.Charset = DEFAULT_CHARSET
@@ -5469,6 +5542,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object Memo41: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.952380950000000000
           Top = 2.133858270000020000
           Width = 79.370130000000000000
@@ -5481,12 +5555,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_RED_Z."RDZ_DATA_MOVIMENTO"]')
           ParentFont = False
         end
         object Memo42: TfrxMemoView
+          AllowVectorExport = True
           Left = 81.952380950000000000
           Top = 2.133858270000020000
           Width = 152.418987150000000000
@@ -5499,12 +5575,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_RED_Z."ECF_NUMERO_SERIE"]')
           ParentFont = False
         end
         object Memo43: TfrxMemoView
+          AllowVectorExport = True
           Left = 236.000000000000000000
           Top = 2.133858270000020000
           Width = 43.930119050000000000
@@ -5517,12 +5595,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_RED_Z."RDZ_CRZ"]')
           ParentFont = False
         end
         object Memo53: TfrxMemoView
+          AllowVectorExport = True
           Left = 282.142857130000000000
           Top = 2.133858270000020000
           Width = 43.930119050000000000
@@ -5535,12 +5615,14 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_RED_Z."RDZI_CFOP"]')
           ParentFont = False
         end
         object Memo54: TfrxMemoView
+          AllowVectorExport = True
           Left = 327.619047620000000000
           Top = 2.133858270000020000
           Width = 86.929190000000000000
@@ -5554,6 +5636,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_SINTEGRA_RED_Z."RDZI_TOTAL"]')
@@ -5562,10 +5645,16 @@ object DMSintegra: TDMSintegra
       end
       object Footer1: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 430.866420000000000000
         Width = 1046.929810000000000000
         object Memo55: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.304575710000000000
           Width = 94.488250000000000000
           Height = 15.118120000000000000
@@ -5574,11 +5663,13 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde Reg.: [COUNT(MasterData_REDUCAO)]')
           ParentFont = False
         end
         object Memo56: TfrxMemoView
+          AllowVectorExport = True
           Left = 327.619047620000000000
           Top = 1.304575710000000000
           Width = 86.929190000000000000
@@ -5592,6 +5683,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -5600,6 +5692,7 @@ object DMSintegra: TDMSintegra
           ParentFont = False
         end
         object Memo57: TfrxMemoView
+          AllowVectorExport = True
           Left = 231.584726180000000000
           Top = 1.304575710000000000
           Width = 94.488250000000000000
@@ -5609,6 +5702,7 @@ object DMSintegra: TDMSintegra
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -5718,6 +5812,7 @@ object DMSintegra: TDMSintegra
       'RDZI_TOTAL=RDZI_TOTAL')
     DataSet = fdqryREL_REDUCAO_Z
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 959
     Top = 240
   end

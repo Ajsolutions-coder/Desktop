@@ -70,7 +70,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
     inherited pgcManutencao: TPageControl
       Width = 728
       Height = 538
-      ActivePage = tsConfNFe
       Images = DMBase.ilOpcoes
       MultiLine = True
       ParentFont = False
@@ -1695,9 +1694,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
               object tsProxy: TcxTabSheet
                 Caption = 'Proxy'
                 ImageIndex = 0
-                ExplicitTop = 0
-                ExplicitWidth = 0
-                ExplicitHeight = 0
                 object pnl2: TPanel
                   Left = 0
                   Top = 0
@@ -2306,9 +2302,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             object tsMDFe: TcxTabSheet
               Caption = 'MDF-e'
               ImageIndex = 1
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object pnl1: TPanel
                 Left = 0
                 Top = 0
@@ -2702,9 +2695,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             object tsCTe: TcxTabSheet
               Caption = 'CT-e'
               ImageIndex = 2
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Panel2: TPanel
                 Left = 0
                 Top = 0
@@ -3741,9 +3731,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             object tsConfEmail: TcxTabSheet
               Caption = 'Configura'#231#245'es e-mail'
               ImageIndex = 3
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Panel3: TPanel
                 Left = 0
                 Top = 0
@@ -3999,9 +3986,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             object tsRespTecnico: TcxTabSheet
               Caption = 'Respons'#225'vel T'#233'cnico'
               ImageIndex = 5
-              ExplicitTop = 0
-              ExplicitWidth = 0
-              ExplicitHeight = 0
               object Panel7: TPanel
                 Left = 0
                 Top = 0
@@ -4301,8 +4285,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
           ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitWidth = 716
-          ExplicitHeight = 489
           object GroupBox1: TGroupBox
             Left = 5
             Top = 2
@@ -4319,7 +4301,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 706
             object Label36: TLabel
               Left = 11
               Top = 22
@@ -4456,7 +4437,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 706
             object Label42: TLabel
               Left = 11
               Top = 20
@@ -4693,7 +4673,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 706
             object Label52: TLabel
               Left = 369
               Top = 19
@@ -4780,7 +4759,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
-            ExplicitWidth = 706
             object lbl3: TLabel
               Left = 11
               Top = 21
@@ -9107,7 +9085,7 @@ inherited FrmManEmpresa: TFrmManEmpresa
           object dbedtEMPC_WHATSUP_PASTA: TJvDBComboEdit
             Left = 10
             Top = 70
-            Width = 665
+            Width = 661
             Height = 21
             CharCase = ecUpperCase
             DataField = 'EMPC_WHATSUP_PASTA'
@@ -9121,7 +9099,6 @@ inherited FrmManEmpresa: TFrmManEmpresa
             Anchors = [akLeft, akTop, akRight]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 669
           end
           object dbcbbEMPC_WHATSUP_TIPO: TJvDBComboBox
             Left = 26

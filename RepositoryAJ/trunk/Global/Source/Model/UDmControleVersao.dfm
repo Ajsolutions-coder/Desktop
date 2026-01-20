@@ -106,6 +106,14 @@ object DMControleVersao: TDMControleVersao
   object actlstScripts: TActionList
     Left = 304
     Top = 32
+    object actVersao1012: TAction
+      Caption = 'actVersao1012'
+      OnExecute = actVersao1012Execute
+    end
+    object actVersao1011: TAction
+      Caption = 'actVersao1011'
+      OnExecute = actVersao1011Execute
+    end
     object actVersao1010: TAction
       Caption = 'actVersao1010'
       OnExecute = actVersao1010Execute

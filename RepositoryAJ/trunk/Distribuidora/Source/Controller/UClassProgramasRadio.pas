@@ -4,12 +4,27 @@ interface
 
 uses UClassGlobal, DB, FireDAC.Comp.Client, UDMBase, SysUtils;
 
+Type
+TProgramasRadio = Class
+  Protected
+    FPrgEmpresa      : Integer;
+    FPrglId          : Integer;
+    FPrgDescricao    : String;
+  Published
+    property PrgEmpresa     : integer  read FPrgEmpresa      write FPrgEmpresa;
+    property PrglId         : integer  read FPrglId          write FPrglId;
+    property PrgDescricao   : String   read FPrgDescricao    write FPrgDescricao;
+  End;
+
   procedure AbrirQueryLista();
   procedure FecharQueryLista();
   procedure FinalizarCadastro(Botao, Acao: string);
   procedure FiltrarQuery(pCampo, pValor: String; pTodaParte: Boolean);
   procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
   procedure AbrirQuery(pAbertura: TParametro);
+  function RetornaQueryPesquisa : TFDQuery;
+  procedure FecharQueryPesquisa;
+  function RetornarDadosPrograma(pId: Integer): TProgramasRadio;
 
   var
     // Querys para Lançar a Auditoria
@@ -146,6 +161,53 @@ begin
     // 1 - Abrir o dataset
     AbrirQuery(pAbertura);
   end;
+end;
+
+function RetornaQueryPesquisa : TFDQuery;
+begin
+  DMProgramasRadio.fdqryPESQUISA_PROGRAMAS.ParamByName('grr_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  Result := DMProgramasRadio.fdqryPESQUISA_PROGRAMAS;
+end;
+
+procedure FecharQueryPesquisa;
+begin
+  DMProgramasRadio.fdqryPESQUISA_PROGRAMAS.Close;
+end;
+
+function RetornarDadosPrograma(pId: Integer): TProgramasRadio;
+var
+  Query: TFDQuery;
+  vProgramas: TProgramasRadio;
+begin
+  vProgramas := TProgramasRadio.Create;
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.SQL.Text := ' select tb_grade_radio.*                            ' +
+                      ' from tb_grade_radio                                ' +
+                      ' where                                              ' +
+                      '    (                                               ' +
+                      '       (tb_grade_radio.grr_empresa = :grr_empresa)  ' +
+                      '    and                                             ' +
+                      '       (tb_grade_radio.grr_id = :grr_id)            ' +
+                      '    )                                               ';
+    Query.ParamByName('grr_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('grr_id').AsInteger := pId;
+    Query.Open;
+    Query.First;
+    if (Query.RecordCount > 0) then
+    begin
+      vProgramas.PrglId       := Query.FieldByName('grr_id').AsInteger;
+      vProgramas.PrgDescricao := Trim(Query.FieldByName('grr_descricao').AsString);
+    end
+    else
+      vProgramas.PrglId := 0;
+
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+  Result := vProgramas;
 end;
 
 end.

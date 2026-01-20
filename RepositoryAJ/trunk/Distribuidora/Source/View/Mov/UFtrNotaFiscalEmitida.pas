@@ -31,7 +31,12 @@ uses
   cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridCustomView,
   cxGrid, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
   FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
-  FireDAC.Comp.DataSet, FireDAC.Comp.Client, System.Variants, Vcl.Menus, cxButtons;
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client, System.Variants, Vcl.Menus, cxButtons,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
+  dxScrollbarAnnotations, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmFtrNotaFiscalEmitida = class(TFrmManPadrao)

@@ -21,7 +21,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManAcertoEstoque = class(TFrmManPadrao)
@@ -77,11 +78,15 @@ type
     procedure CarregarDadosReferencia;
   public
     { Public declarations }
+    var
+      vEstoqueNovo: Currency;
   end;
 
 var
   FrmManAcertoEstoque: TFrmManAcertoEstoque;
   vPerUsuario: TPermissao;
+  vPodeAtualizar: boolean;
+
 
 implementation
 
@@ -101,7 +106,8 @@ begin
         Exit;
 
     UClassAcertoEstoque.FinalizarCadastro('CAN', Acao);
-    Self.Close;
+    ModalResult := mrCancel;
+    //Self.Close;
   except
     on E : Exception do
     begin
@@ -118,8 +124,11 @@ begin
       raise Exception.Create(mensagem);
     if ((Acao = 'C')and (MessageDlg('Deseja cancelar Acerto de Estoque?', mtConfirmation, mbYesNo, 0) = mrNo)) then
         Exit;
-    UClassAcertoEstoque.FinalizarCadastro('CON', Acao);
-    Self.Close;
+
+    vEstoqueNovo := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_ESTOQUE_NOVO.AsCurrency;
+    UClassAcertoEstoque.FinalizarCadastro('CON', Acao, vPodeAtualizar);
+    ModalResult := mrOk;
+    //Self.Close;
   except
     on E : Exception do
     begin
@@ -404,6 +413,8 @@ begin
   //Verifico se tem permissão de alterar o preço de venda
   vPerUsuario := TGlobal.GetInstance.HabilitarFuncoesForm('act_Cad_Produto');
   dbedtACE_PRECO_VENDA_NOVO.Enabled := (vPerUsuario.pAlterar = 'S');
+  vEstoqueNovo := 0;
+  vPodeAtualizar := True;
 
   try
     if not(TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
@@ -413,6 +424,15 @@ begin
     end;
 
     UClassAcertoEstoque.IniciarCadastro(Acao, ParametroAbertura);
+
+    if not(TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
+    begin
+      dbedtACE_PRODUTO.Enabled := not(ParametroAbertura.pInteger02 > 0);
+      dbedtACE_PRECO_VENDA_NOVO.Enabled := not(ParametroAbertura.pInteger02 > 0);
+      DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRODUTO.AsInteger := ParametroAbertura.pInteger02;
+      DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_HISTORICO.AsString := 'ACERTO DE ESTOQUE';
+    end;
+
     CarregarDadosProduto;
 
     if (Acao = 'I') then
@@ -427,7 +447,13 @@ begin
       begin
         dbedtACE_REFERENCIA.Visible := False;
         dbedtACE_PRODUTO.Visible := True;
-        dbedtACE_PRODUTO.SetFocus;
+        if not(ParametroAbertura.pInteger02 > 0) then
+          dbedtACE_PRODUTO.SetFocus
+        else
+        begin
+          dbedtACE_ESTOQUE_NOVO.SetFocus;
+          vPodeAtualizar := False;
+        end;
       end;
     end;
   except

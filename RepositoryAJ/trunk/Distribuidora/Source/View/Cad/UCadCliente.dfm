@@ -82,17 +82,17 @@ inherited FrmCadCliente: TFrmCadCliente
       DesignSize = (
         1134
         46)
-      inherited lb2: TLabel
-        Left = 10
-        ExplicitLeft = 10
-      end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 75
+        ExplicitWidth = 71
       end
       inherited edtFiltro: TcxTextEdit
         Anchors = [akLeft, akTop, akRight]
         ExplicitWidth = 537
         Width = 541
+      end
+      inherited chkTodaParte: TcxCheckBox
+        ExplicitLeft = 1030
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 155
@@ -290,7 +290,9 @@ inherited FrmCadCliente: TFrmCadCliente
       inherited acttb1: TActionToolBar
         Width = 1132
         ActionManager = actmgrLegenda
-        ExplicitWidth = 1128
+        ExplicitLeft = 0
+        ExplicitTop = -2
+        ExplicitWidth = 1132
       end
     end
   end

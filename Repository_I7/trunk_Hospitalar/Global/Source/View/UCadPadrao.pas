@@ -235,8 +235,6 @@ begin
         pgbStatus.Position := 100;
         pgbStatus.Refresh;
         cxgrdCadastroDBTableView1.DataController.FindCriteria.text := (edtFiltro.Text);
-//        TcxGridTableControllerAccess(cxgrdCadastroDBTableView1.Controller).ApplyFindFilterText(edtFiltro.Text);
-
       except
         on E : Exception do
         begin

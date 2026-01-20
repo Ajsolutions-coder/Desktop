@@ -23,8 +23,8 @@ object FrmPrincipal: TFrmPrincipal
   object imgri: TImage
     Left = 0
     Top = 95
-    Width = 1374
-    Height = 516
+    Width = 1370
+    Height = 515
     Align = alClient
     AutoSize = True
     Center = True
@@ -2277,7 +2277,7 @@ object FrmPrincipal: TFrmPrincipal
   object BarraPadrao: TActionToolBar
     Left = 0
     Top = 25
-    Width = 1374
+    Width = 1370
     Height = 44
     ActionManager = Acoes
     Caption = 'BarraPadrao'
@@ -2300,13 +2300,13 @@ object FrmPrincipal: TFrmPrincipal
     ShowHint = True
     Spacing = 0
     StyleName = 'Cyan Dusk'
-    ExplicitWidth = 1370
   end
   object ActionMainMenuBar: TActionMainMenuBar
     Left = 0
     Top = 0
-    Width = 1374
+    Width = 1370
     Height = 25
+    UseSystemFont = False
     ActionManager = Acoes
     Caption = 'ActionMainMenuBar'
     Color = clMenuBar
@@ -2316,7 +2316,7 @@ object FrmPrincipal: TFrmPrincipal
     ColorMap.UnusedColor = clWhite
     EdgeInner = esNone
     Font.Charset = DEFAULT_CHARSET
-    Font.Color = clWindowText
+    Font.Color = clBlack
     Font.Height = -12
     Font.Name = 'Segoe UI'
     Font.Style = []
@@ -2324,12 +2324,11 @@ object FrmPrincipal: TFrmPrincipal
     ShowHint = True
     StyleName = 'Cyan Dusk'
     Spacing = 0
-    ExplicitWidth = 1370
   end
   object statPrincipal: TStatusBar
     Left = 0
-    Top = 611
-    Width = 1374
+    Top = 610
+    Width = 1370
     Height = 19
     Panels = <
       item
@@ -2353,13 +2352,11 @@ object FrmPrincipal: TFrmPrincipal
       item
         Width = 60
       end>
-    ExplicitTop = 610
-    ExplicitWidth = 1370
   end
   object tlb1: TToolBar
     Left = 0
     Top = 69
-    Width = 1374
+    Width = 1370
     Height = 26
     ButtonHeight = 26
     ButtonWidth = 31
@@ -2381,7 +2378,6 @@ object FrmPrincipal: TFrmPrincipal
     ShowHint = True
     TabOrder = 2
     Transparent = False
-    ExplicitWidth = 1370
     object btnGrafico: TToolButton
       Left = 0
       Top = 0
@@ -2394,36 +2390,30 @@ object FrmPrincipal: TFrmPrincipal
   object pnlAgendamento: TPanel
     Left = 0
     Top = 95
-    Width = 1374
-    Height = 516
+    Width = 1370
+    Height = 515
     Align = alClient
     ParentBackground = False
     TabOrder = 4
-    ExplicitWidth = 1370
-    ExplicitHeight = 515
     object pgcControle: TPageControl
       Left = 1
       Top = 1
-      Width = 1372
-      Height = 514
+      Width = 1368
+      Height = 513
       ActivePage = tsDashBoard
       Align = alClient
       TabOrder = 0
-      ExplicitWidth = 1368
-      ExplicitHeight = 513
       object tsDashBoard: TTabSheet
         Caption = 'DashBoard'
         ImageIndex = 1
         object pnlGrafico: TPanel
           Left = 0
           Top = 0
-          Width = 1364
-          Height = 486
+          Width = 1360
+          Height = 485
           Align = alClient
           ParentBackground = False
           TabOrder = 0
-          ExplicitWidth = 1360
-          ExplicitHeight = 485
         end
       end
     end
@@ -3859,7 +3849,7 @@ object FrmPrincipal: TFrmPrincipal
     end
     object act_Fechamento_PDV: TAction
       Category = 'Movimenta'#231#245'es'
-      Caption = 'Fechamento de Caixa PDV'
+      Caption = 'Fechamento de Caixa Pr'#233'-Venda'
       ImageIndex = 175
       OnExecute = act_Fechamento_PDVExecute
     end
@@ -4062,7 +4052,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Conhecimento_Transporte: TAction
       Category = 'Documentos Fiscais'
       Caption = 'Conhecimentos de Transporte - CT-e'
-      ImageIndex = 107
+      ImageIndex = 89
       OnExecute = act_Mov_Conhecimento_TransporteExecute
     end
     object act_Gerar_Inventario: TAction
@@ -4458,6 +4448,11 @@ object FrmPrincipal: TFrmPrincipal
       Caption = 'Programa'#231#227'o'
       ImageIndex = 170
       OnExecute = act_Cad_Programas_RadioExecute
+    end
+    object act_Gerar_Incursao: TAction
+      Category = 'R'#225'dio'
+      Caption = 'Gerar Incurs'#245'es'
+      OnExecute = act_Gerar_IncursaoExecute
     end
   end
   object CustomizeDlg: TCustomizeDlg

@@ -35,7 +35,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxCore, cxImageList,
-  dxRibbonSkins, dxRibbonCustomizationForm, dxRibbon, dxBar;
+  dxRibbonSkins, dxRibbonCustomizationForm, dxRibbon, dxBar, dxSkinWXI;
 
 type
   TFrmPrincipal = class(TForm)
@@ -271,6 +271,7 @@ type
     act_Mov_Pedido_Locacao: TAction;
     act_Cad_Cliente_Locacao: TAction;
     act_Cad_Programas_Radio: TAction;
+    act_Gerar_Incursao: TAction;
 
     procedure Personalizar1Click(Sender: TObject);
     procedure act_Cad_ClienteExecute(Sender: TObject);
@@ -370,8 +371,6 @@ type
     procedure act_Cad_GondolaExecute(Sender: TObject);
     procedure act_Mov_OrcamentoExecute(Sender: TObject);
     procedure act_Rel_Fechamento_CaixaExecute(Sender: TObject);
-    procedure act_Cad_Terminal_PDVExecute(Sender: TObject);
-    procedure act_Sincronizacao_PDVExecute(Sender: TObject);
     procedure act_Rel_Venda_CaixaExecute(Sender: TObject);
     procedure act_Rel_Valores_RecebidosExecute(Sender: TObject);
     procedure act_Rel_Plano_ContasExecute(Sender: TObject);
@@ -438,7 +437,6 @@ type
     procedure act_Mov_Bordero_comissaoExecute(Sender: TObject);
     procedure act_Rel_Saldo_ContasExecute(Sender: TObject);
     procedure act_Rel_Saldo_Contas_DiarioExecute(Sender: TObject);
-    procedure act_Man_Exporta_Cliente_TXTExecute(Sender: TObject);
     procedure act_Cad_RedeExecute(Sender: TObject);
     procedure act_Cad_RevendaExecute(Sender: TObject);
     procedure act_Cad_Msg_SistemaExecute(Sender: TObject);
@@ -449,9 +447,7 @@ type
     procedure act_PDV_Comida_KGExecute(Sender: TObject);
     procedure act_Mov_DeliveryExecute(Sender: TObject);
     procedure act_Alterar_Preco_VendaExecute(Sender: TObject);
-    procedure act_Mov_OS_BalancaExecute(Sender: TObject);
     procedure act_Mov_Nota_Fiscal_Inutilizada_NFCeExecute(Sender: TObject);
-    procedure act_Mov_Conferir_Pedido_TabletExecute(Sender: TObject);
     procedure act_Mov_NFCeExecute(Sender: TObject);
     procedure act_Cad_Permissao_UsuarioExecute(Sender: TObject);
     procedure act_Rel_Historico_Preco_ProdutoExecute(Sender: TObject);
@@ -473,7 +469,6 @@ type
     procedure act_SkinExecute(Sender: TObject);
     procedure act_Cad_Adm_CartaoExecute(Sender: TObject);
     procedure act_Rel_Movimentacao_ProdutoExecute(Sender: TObject);
-    procedure act1Execute(Sender: TObject);
     procedure act_Atualizar_Dados_FiscaisExecute(Sender: TObject);
     procedure act_Rel_OS_DetalhadaExecute(Sender: TObject);
     procedure act_Exportar_HerancaExecute(Sender: TObject);
@@ -506,6 +501,7 @@ type
     procedure act_Cad_Cliente_LocacaoExecute(Sender: TObject);
     procedure act_Conf_Importacao_WgestorExecute(Sender: TObject);
     procedure act_Cad_Programas_RadioExecute(Sender: TObject);
+    procedure act_Gerar_IncursaoExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirloginSistema();
@@ -573,7 +569,7 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadMesa, UCadComplemento, UCadLocalPreparo, UCadComanda, UMovFechamentoCxHotel, UMovCaixaEmail, UManSkins, UCadAdmCartao,
   UMovNotaSerieD, UManAtualizarDadosProduto, URelOS, URelOSDetalhada, UManHerancaEmpresa, UMovGerenciadorPreVenda, URelResumoVendas, UCadTabelaPrecoApto, UCadGondolaNut, UCadSetorMov,
   UCadDelivery, URelComissaoParmasoft, UFrmAbertura, URelListagemFrigobarVendidosHotel, URelContasReceberME, URelMovimentacaoVendasPowerBi, URelContasPagarME,
-  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal, UCadProdutoLocacao, UMovPedidoLocacao, UCadClienteLocacao, UManImportacaoWGestor, UCadProgramasRadio, UMovManifestacaoDestinatario;
+  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal, UCadProdutoLocacao, UMovPedidoLocacao, UCadClienteLocacao, UManImportacaoWGestor, UCadProgramasRadio, UMovManifestacaoDestinatario, UManMontagemGradeRadio;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -675,25 +671,6 @@ begin
   end;
 end;
 
-procedure TFrmPrincipal.act_Mov_OS_BalancaExecute(Sender: TObject);
-begin
-  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_OS_Balanca.Name))) then
-  begin
-    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
-    Exit;
-  end;
-//  Application.CreateForm(TFrmMovPagamento, FrmMovPagamento);
-//  try
-//    FrmMovPagamento.ShowModal
-//  finally
-//    FreeAndNil(FrmMovPagamento);
-//  end;
-  if (not Assigned(FrmMovOSBalanca)) then
-    FrmMovOSBalanca := TFrmMovOSBalanca.Create(Self);
-  FrmMovOSBalanca.Show;
-  FrmMovOSBalanca.WindowState := wsNormal;
-end;
-
 procedure TFrmPrincipal.act_Mov_Nota_Fiscal_Inutilizada_NFCeExecute(Sender: TObject);
 var
   vAbertura: TParametro;
@@ -778,19 +755,6 @@ begin
   finally
     FreeAndNil(frmCadAdmCartao);
   end;
-end;
-
-procedure TFrmPrincipal.act1Execute(Sender: TObject);
-begin
-  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Nota_Fiscal_Serie_D.Name))) then
-  begin
-    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
-    Exit;
-  end;
-  if (not Assigned(frmMovNotaSerieD)) then
-    frmMovNotaSerieD := TfrmMovNotaSerieD.Create(Self);
-  frmMovNotaSerieD.Show;
-  frmMovNotaSerieD.WindowState := wsNormal;
 end;
 
 procedure TFrmPrincipal.act_Alterar_Preco_VendaExecute(Sender: TObject);
@@ -1353,21 +1317,6 @@ begin
   FTDI.MostrarFormulario(TFrmCadTecnico, False, act_Cad_Tecnico.ImageIndex);
 end;
 
-procedure TFrmPrincipal.act_Cad_Terminal_PDVExecute(Sender: TObject);
-begin
- if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Terminal_PDV.Name))) then
-  begin
-    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
-    Exit;
-  end;
-  Application.CreateForm(TFrmCadTerminalPDV, FrmCadTerminalPDV);
-  try
-    FrmCadTerminalPDV.ShowModal
-  finally
-    FreeAndNil(FrmCadTerminalPDV);
-  end;
-end;
-
 procedure TFrmPrincipal.act_Cad_TransportadorExecute(Sender: TObject);
 begin
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Transportador.Name))) then
@@ -1584,10 +1533,8 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  if (not Assigned(FrmMovFechamentoCaixa)) then
-    FrmMovFechamentoCaixa := TFrmMovFechamentoCaixa.Create(Self);
-  FrmMovFechamentoCaixa.Show;
-  FrmMovFechamentoCaixa.WindowState := wsNormal;
+
+  FTDI.MostrarFormulario(TFrmMovFechamentoCaixa, False, act_Mov_Fechamento_Caixa.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Gerar_Arquivo_Tek_SystemExecute(Sender: TObject);
@@ -1905,21 +1852,6 @@ begin
   end;
 end;
 
-procedure TFrmPrincipal.act_Man_Exporta_Cliente_TXTExecute(Sender: TObject);
-begin
-  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Man_Exporta_Cliente_TXT.Name))) then
-  begin
-    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
-    Exit;
-  end;
-  Application.CreateForm(TFrmManExportaClienteTXT, FrmManExportaClienteTXT);
-  try
-    FrmManExportaClienteTXT.ShowModal
-  finally
-    FreeAndNil(FrmManExportaClienteTXT);
-  end;
-end;
-
 procedure TFrmPrincipal.act_Mapa_Comanda_TouchExecute(Sender: TObject);
 begin
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mapa_Comanda_Touch.Name))) then
@@ -2227,19 +2159,6 @@ begin
   frmMovColaboradorOcorrencia.WindowState := wsNormal;
 end;
 
-procedure TFrmPrincipal.act_Mov_Conferir_Pedido_TabletExecute(Sender: TObject);
-begin
-  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Conferir_Pedido_Tablet.Name))) then
-  begin
-    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
-    Exit;
-  end;
-  if (not Assigned(frmMovConferePedidoTablet)) then
-    frmMovConferePedidoTablet := TfrmMovConferePedidoTablet.Create(Self);
-  frmMovConferePedidoTablet.Show;
-  frmMovConferePedidoTablet.WindowState := wsNormal;
-end;
-
 procedure TFrmPrincipal.act_Mov_Conhecimento_TransporteExecute(Sender: TObject);
 begin
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Conhecimento_Transporte.Name))) then
@@ -2507,6 +2426,24 @@ begin
   if (not Assigned(FrmMovHospedagemPeriodo)) then
     FrmMovHospedagemPeriodo := TFrmMovHospedagemPeriodo.Create(Self);
   FrmMovHospedagemPeriodo.Show;
+end;
+
+procedure TFrmPrincipal.act_Gerar_IncursaoExecute(Sender: TObject);
+var
+  ParametroAbertura: TParametro;
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Gerar_Incursao.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+
+  try
+    frmManMontagemGradeRadio := TfrmManMontagemGradeRadio.Create(Self, 'I', ParametroAbertura);
+    frmManMontagemGradeRadio.ShowModal;
+  finally
+    frmManMontagemGradeRadio.Release;
+  end;
 end;
 
 procedure TFrmPrincipal.act_Gerar_InventarioExecute(Sender: TObject);
@@ -3677,22 +3614,6 @@ begin
   end;
 end;
 
-procedure TFrmPrincipal.act_Sincronizacao_PDVExecute(Sender: TObject);
-begin
-//act_Sincronizacao_PDV
-  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Sincronizacao_PDV.Name))) then
-  begin
-    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
-    Exit;
-  end;
-  Application.CreateForm(TfrmManComunicaPDV, frmManComunicaPDV);
-  try
-    frmManComunicaPDV.ShowModal
-  finally
-    FreeAndNil(frmManComunicaPDV);
-  end;
-end;
-
 procedure TFrmPrincipal.act_Sis_Auditoria_TabletExecute(Sender: TObject);
 begin
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Sis_Auditoria_Tablet.Name))) then
@@ -3756,7 +3677,7 @@ end;
 
 procedure TFrmPrincipal.act_Sis_SairExecute(Sender: TObject);
 begin
-  if (MessageDlg('Tem certeza que deseja Sair do Sistema?', mtInformation, [mbYes, mbNo], 0) = mrYes) then
+  if (MessageDlg('Tem certeza que deseja sair do Sistema?', mtInformation, [mbYes, mbNo], 0) = mrYes) then
   begin
     Application.Terminate;
   end;
@@ -3927,7 +3848,7 @@ Var ArqINI : String ;
     INI : TIniFile ;
 begin
   CanClose := False;
-  if (MessageDlg('Tem certeza que deseja Sair do Sistema?', mtInformation, [mbYes, mbNo], 0) = mrYes) then
+  if (MessageDlg('Tem certeza que deseja sair do Sistema?', mtInformation, [mbYes, mbNo], 0) = mrYes) then
   begin
     CanClose := True;
     // Finalizar Login do Usuário
@@ -4034,7 +3955,7 @@ end;
 procedure TFrmPrincipal.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
-  if (Key = VK_ESCAPE) and( MessageDlg('Tem certeza que deseja Sair do Sistema?', mtInformation, [mbYes, mbNo], 0) = mrYes) then
+  if (Key = VK_ESCAPE) and( MessageDlg('Tem certeza que deseja sair do Sistema?', mtInformation, [mbYes, mbNo], 0) = mrYes) then
   begin
     Application.Terminate;
   end

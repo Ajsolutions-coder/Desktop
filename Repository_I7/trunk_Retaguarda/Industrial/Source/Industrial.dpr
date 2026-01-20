@@ -15,8 +15,7 @@ uses
   UClassCidade in '..\..\..\..\Global\Source\Controller\UClassCidade.pas',
   UClassEmpresa in '..\..\..\..\Global\Source\Controller\UClassEmpresa.pas',
   UClassFormulario in '..\..\..\..\Global\Source\Controller\UClassFormulario.pas',
-  {$R}
-  UClassGlobal in '..\..\..\..\Global\Source\Controller\UClassGlobal.pas' {$R *.res},
+  UClassGlobal in '..\..\..\..\Global\Source\Controller\UClassGlobal.pas' ,
   UClassLogin in '..\..\..\..\Global\Source\Controller\UClassLogin.pas',
   UClassUsuario in '..\..\..\..\Global\Source\Controller\UClassUsuario.pas',
   UClassUsuPerfil in '..\..\..\..\Global\Source\Controller\UClassUsuPerfil.pas',
@@ -733,7 +732,6 @@ uses
   UCadRevenda in '..\..\..\..\Global\Source\View\UCadRevenda.pas' {frmCadRevenda},
   UManMsgSistema in '..\..\..\..\Global\Source\View\UManMsgSistema.pas' {frmManMsgSistema},
   UCadMsgSistema in '..\..\..\..\Global\Source\View\Cad\UCadMsgSistema.pas' {frmCadMsgSistema},
-  UManAlteracaoNCM in '..\..\ParmaComercial\Source\View\Mov\UManAlteracaoNCM.pas' {frmManAlteracaoNCM},
   UManProdutoEnvasamento in 'View\Mov\UManProdutoEnvasamento.pas' {FrmManProdutoEnvasamento},
   UFrmManOrdemProducaoEnvasamento in 'View\Mov\UFrmManOrdemProducaoEnvasamento.pas' {FrmManOrdemProducaoEnvasamento},
   UFrmManOrdemProducaoEnvasamentoItem in 'View\Mov\UFrmManOrdemProducaoEnvasamentoItem.pas' {frmFrmManOrdemProducaoEnvasamentoItem},
@@ -796,12 +794,13 @@ uses
   UManPesquisaRelatorio in '..\..\..\..\geradorRELATORIOS\UManPesquisaRelatorio.pas' {FrmManPesquisaRelatorio},
   UManImpressoesTela in '..\..\..\..\geradorRELATORIOS\UManImpressoesTela.pas' {FrmManImpressoesTela},
   UFrmSplashAbertura in '..\..\..\..\Global\Source\View\UFrmSplashAbertura.pas' {FrmSplashAbertura},
-  UManAlteracaoNCM in '..\..\Comercial\Source\View\Mov\UManAlteracaoNCM.pas' {frmManAlteracaoN},
   TDI in '..\..\..\..\Global\Source\Controller\TDI.pas',
   VisualizaImagensDasGuiasAbertas in '..\..\..\..\UpRepository\UpRepository\UpSystem\NOVO PROJETO\Global\Source\Controller\VisualizaImagensDasGuiasAbertas.pas',
   Frm_SelecionarCertificado in '..\Global\Source\View\Frm_SelecionarCertificado.pas' {frmSelecionarCertificado},
   UDMBase in 'Model\UDMBase.pas' {DMBase: TDataModule},
-  UMovNCMUsados in '..\..\..\..\RepositoryAJ\trunk\Comercial\Source\View\Mov\UMovNCMUsados.pas' {frmMovNCMUsados};
+  UMovNCMUsados in '..\..\..\..\RepositoryAJ\trunk\Comercial\Source\View\Mov\UMovNCMUsados.pas' {frmMovNCMUsados},
+  DTImendes in 'C:\Componentes_Alexandria\Integracao_IMendes\DTImendes.pas',
+  UManAlteracaoNCM in '..\..\Comercial\Source\View\Mov\UManAlteracaoNCM.pas' {frmManAlteracaoNCM};
 
 {$R *.res}
 
@@ -954,10 +953,10 @@ begin
   Application.CreateForm(TDMSetorMov, DMSetorMov);
   Application.CreateForm(TDMHistoricoCliente, DMHistoricoCliente);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
-  Application.CreateForm(TfrmManGerarNFeInventario, frmManGerarNFeInventario);
   Application.CreateForm(TDMSetorMov, DMSetorMov);
   Application.CreateForm(TfrmSelecionarCertificado, frmSelecionarCertificado);
   Application.CreateForm(TDMBase, DMBase);
   Application.CreateForm(TfrmMovNCMUsados, frmMovNCMUsados);
+  Application.CreateForm(TfrmManAlteracaoNCM, frmManAlteracaoNCM);
   Application.Run;
 end.

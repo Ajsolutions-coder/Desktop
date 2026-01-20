@@ -1,5 +1,4 @@
 object DMUnidadeMedida: TDMUnidadeMedida
-  OldCreateOrder = False
   Height = 408
   Width = 534
   object fdtrnsUnidadeMedida: TFDTransaction
@@ -16,7 +15,8 @@ object DMUnidadeMedida: TDMUnidadeMedida
       '    tb_unidade_medida.un_descricao,'
       
         '    coalesce(tb_unidade_medida.un_fracionado, '#39'N'#39') as un_fracion' +
-        'ado'
+        'ado,'
+      '    coalesce(tb_unidade_medida.un_pesavel, '#39'N'#39') as un_pesavel'
       'from tb_unidade_medida'
       'order by tb_unidade_medida.un_sigla desc')
     Left = 80
@@ -40,15 +40,20 @@ object DMUnidadeMedida: TDMUnidadeMedida
       Origin = 'UN_FRACIONADO'
       Size = 1
     end
+    object fdqryLISTA_UNIDADE_MEDIDAUN_PESAVEL: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'UN_PESAVEL'
+      Origin = 'UN_PESAVEL'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 1
+    end
   end
   object fdqryTB_UNIDADE_MEDIDA: TFDQuery
     Connection = DMBase.fdconBase
     Transaction = fdtrnsUnidadeMedida
     SQL.Strings = (
-      'select '
-      '    tb_unidade_medida.un_sigla,'
-      '    tb_unidade_medida.un_descricao,'
-      '    tb_unidade_medida.un_fracionado'
+      'select *'
       'from tb_unidade_medida'
       'where'
       '(tb_unidade_medida.un_sigla = :un_sigla)')
@@ -77,6 +82,11 @@ object DMUnidadeMedida: TDMUnidadeMedida
     object fdqryTB_UNIDADE_MEDIDAUN_FRACIONADO: TStringField
       FieldName = 'UN_FRACIONADO'
       Origin = 'UN_FRACIONADO'
+      Size = 1
+    end
+    object fdqryTB_UNIDADE_MEDIDAUN_PESAVEL: TStringField
+      FieldName = 'UN_PESAVEL'
+      Origin = 'UN_PESAVEL'
       Size = 1
     end
   end

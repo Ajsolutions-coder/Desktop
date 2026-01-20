@@ -223,7 +223,6 @@ uses
   UDMProdMarca in 'Model\UDMProdMarca.pas' {DMProdMarca: TDataModule},
   UDMProdPrecoLigacao in 'Model\UDMProdPrecoLigacao.pas' {DMProdPrecoLicitacao: TDataModule},
   UDMProdSubGrupo in 'Model\UDMProdSubGrupo.pas' {DMProdSubGrupo: TDataModule},
-  UDMProduto in 'Model\UDMProduto.pas' {DMProduto: TDataModule},
   UDMRecebimento in 'Model\UDMRecebimento.pas' {DMRecebimento: TDataModule},
   UDMRecepcaoPedido in 'Model\UDMRecepcaoPedido.pas' {DMRecepcaoPedido: TDataModule},
   UDMRecepcaoPedidoCompra in 'Model\UDMRecepcaoPedidoCompra.pas' {DMRecepcaoPedidoCompra: TDataModule},
@@ -327,7 +326,6 @@ uses
   UManProdPrecoLicitacao in 'View\Cad\UManProdPrecoLicitacao.pas' {FrmManProdPrecoLicitacao},
   UManProdSubGrupo in 'View\Cad\UManProdSubGrupo.pas' {FrmManProdSubGrupo},
   UManProdTabelaServ in 'View\Cad\UManProdTabelaServ.pas' {FrmManProdTabelaServ},
-  UManProduto in 'View\Cad\UManProduto.pas' {FrmManProduto},
   UManProdutoAlterar in 'View\Cad\UManProdutoAlterar.pas' {FrmManProdutoAlterar},
   UManProdutoAlterarVarios in 'View\Cad\UManProdutoAlterarVarios.pas' {FrmManPodutoAlterarVarios},
   UManProdutoComposicao in 'View\Cad\UManProdutoComposicao.pas' {FrmManProdutoComposicao},
@@ -1118,7 +1116,14 @@ uses
   UDMProdutoMed in '..\..\..\..\Global\Source\Model\UDMProdutoMed.pas' {DMProdutoMed: TDataModule},
   UClassProdutoServico in '..\..\..\..\Global\Source\Controller\UClassProdutoServico.pas',
   UDMGTIN in '..\..\..\..\Global\Source\Model\UDMGTIN.pas' {DMGTIN: TDataModule},
-  UClassGTIN in '..\..\..\..\Global\Source\Controller\UClassGTIN.pas';
+  UClassGTIN in '..\..\..\..\Global\Source\Controller\UClassGTIN.pas',
+  UManGradeRadio in 'View\Mov\UManGradeRadio.pas' {frmManGradeRadio},
+  UManMontagemGradeRadio in 'View\Mov\UManMontagemGradeRadio.pas' {frmManMontagemGradeRadio},
+  UDMMontagemGradeRadio in 'Model\UDMMontagemGradeRadio.pas' {DataModule1: TDataModule},
+  UManProduto in 'View\Cad\UManProduto.pas' {FrmManProduto},
+  UDMProduto in 'Model\UDMProduto.pas' {DMProduto: TDataModule},
+  UDMSequencia in '..\..\..\..\Global\Source\Model\UDMSequencia.pas' {DMSequencia: TDataModule},
+  UClassSequencia in '..\..\..\..\Global\Source\Controller\UClassSequencia.pas';
 
 {$R *.res}
 
@@ -1251,7 +1256,6 @@ begin
   Application.CreateForm(TDMProdMarca, DMProdMarca);
   Application.CreateForm(TDMProdPrecoLicitacao, DMProdPrecoLicitacao);
   Application.CreateForm(TDMProdSubGrupo, DMProdSubGrupo);
-  Application.CreateForm(TDMProduto, DMProduto);
   Application.CreateForm(TDMRecebimento, DMRecebimento);
   Application.CreateForm(TDMRecepcaoPedido, DMRecepcaoPedido);
   Application.CreateForm(TDMRecepcaoPedidoCompra, DMRecepcaoPedidoCompra);
@@ -1340,8 +1344,11 @@ begin
   Application.CreateForm(TDMCST, DMCST);
   Application.CreateForm(TDMProdutoMed, DMProdutoMed);
   Application.CreateForm(TDMCEST, DMCEST);
+  Application.CreateForm(TDMGTIN, DMGTIN);
+  Application.CreateForm(TDataModule1, DataModule1);
+  Application.CreateForm(TDMProduto, DMProduto);
+  Application.CreateForm(TDMSequencia, DMSequencia);
   Application.CreateForm(TDMProdutoComb, DMProdutoComb);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
-  Application.CreateForm(TDMGTIN, DMGTIN);
   Application.Run;
 end.

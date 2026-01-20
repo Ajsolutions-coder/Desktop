@@ -24,8 +24,6 @@
     ActivePage = tsVersao
     Align = alClient
     TabOrder = 0
-    ExplicitWidth = 1090
-    ExplicitHeight = 510
     object tsVersao: TTabSheet
       Caption = 'Vers'#245'es'
       object pnlDados: TPanel
@@ -45,8 +43,6 @@
         ParentFont = False
         ShowCaption = False
         TabOrder = 0
-        ExplicitWidth = 1082
-        ExplicitHeight = 482
         object grpVersões: TGroupBox
           AlignWithMargins = True
           Left = 5
@@ -63,7 +59,6 @@
           Font.Style = [fsBold]
           ParentFont = False
           TabOrder = 0
-          ExplicitHeight = 475
           object cxgrdCadastro: TcxGrid
             Left = 2
             Top = 15
@@ -78,7 +73,6 @@
             ParentFont = False
             TabOrder = 0
             LookAndFeel.NativeStyle = True
-            ExplicitHeight = 432
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
@@ -169,7 +163,7 @@
             Align = alBottom
             Caption = 'ActionToolBar1'
             Color = clMenuBar
-            ColorMap.DisabledFontColor = 7171437
+            ColorMap.DisabledFontColor = 10461087
             ColorMap.HighlightColor = clWhite
             ColorMap.BtnSelectedFont = clBlack
             ColorMap.UnusedColor = clWhite
@@ -180,7 +174,6 @@
             Font.Style = []
             ParentFont = False
             Spacing = 0
-            ExplicitTop = 447
           end
         end
         object pnlMensagens: TPanel
@@ -199,8 +192,6 @@
           ParentFont = False
           ShowCaption = False
           TabOrder = 1
-          ExplicitWidth = 632
-          ExplicitHeight = 478
           object grpProgresso: TGroupBox
             AlignWithMargins = True
             Left = 3
@@ -217,8 +208,6 @@
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitTop = 250
-            ExplicitWidth = 626
             object dbmmoCTR_LOG: TcxDBMemo
               Left = 2
               Top = 15
@@ -235,7 +224,6 @@
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              ExplicitWidth = 622
               Height = 98
               Width = 626
             end
@@ -256,8 +244,6 @@
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitTop = 368
-            ExplicitWidth = 626
             object dbmmoCTR_ERROS: TcxDBMemo
               Left = 2
               Top = 15
@@ -274,7 +260,6 @@
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              ExplicitWidth = 622
               Height = 90
               Width = 626
             end
@@ -295,8 +280,6 @@
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 626
-            ExplicitHeight = 247
             object dbmmoCTR_SCRIPT: TcxDBMemo
               Left = 2
               Top = 15
@@ -313,8 +296,6 @@
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              ExplicitWidth = 622
-              ExplicitHeight = 230
               Height = 231
               Width = 626
             end
@@ -339,8 +320,6 @@
     ParentFont = False
     ShowCaption = False
     TabOrder = 1
-    ExplicitTop = 510
-    ExplicitWidth = 1090
     object btnAtualizar: TcxButton
       Left = 2
       Top = 2
@@ -585,7 +564,6 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnSairClick
-      ExplicitLeft = 905
     end
   end
   object actmgrLegenda: TActionManager

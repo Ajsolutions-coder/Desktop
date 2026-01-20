@@ -1,59 +1,59 @@
 inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
   Caption = 'Configura'#231#227'o de Fechamento de Caixa'
-  ClientHeight = 393
+  ClientHeight = 367
   ClientWidth = 655
-  ExplicitWidth = 661
-  ExplicitHeight = 422
-  PixelsPerInch = 96
+  ExplicitWidth = 667
+  ExplicitHeight = 405
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 347
+    Top = 307
     Width = 655
-    ExplicitTop = 347
-    ExplicitWidth = 655
-    inherited btnFechar: TBitBtn
-      Left = 523
-      ExplicitLeft = 523
+    ExplicitTop = 332
+    ExplicitWidth = 651
+    inherited btnCancelar: TcxButton
+      Left = 350
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 346
     end
-    inherited btnCancelar: TBitBtn
-      Left = 398
-      ExplicitLeft = 398
+    inherited btnConfirmar: TcxButton
+      Left = 451
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 447
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 522
-      ExplicitLeft = 522
+    inherited btnFechar: TcxButton
+      Left = 552
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 548
     end
   end
   inherited pnlDados: TPanel
     Width = 655
-    Height = 347
-    ExplicitWidth = 655
-    ExplicitHeight = 347
+    Height = 307
+    ExplicitWidth = 651
+    ExplicitHeight = 332
     inherited pgcManutencao: TPageControl
       Width = 651
-      Height = 343
-      ExplicitWidth = 651
-      ExplicitHeight = 343
+      Height = 303
+      ExplicitWidth = 647
+      ExplicitHeight = 328
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 643
-        ExplicitHeight = 315
+        ExplicitHeight = 275
         inherited pnlDadosPrincipais: TPanel
           Width = 643
-          Height = 315
+          Height = 275
           Padding.Left = 3
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ExplicitWidth = 643
-          ExplicitHeight = 315
+          ExplicitWidth = 639
+          ExplicitHeight = 300
           object grpImpressao: TGroupBox
             AlignWithMargins = True
             Left = 8
             Top = 8
             Width = 627
-            Height = 299
+            Height = 259
             Align = alClient
             Caption = '| Impress'#227'o |'
             Font.Charset = DEFAULT_CHARSET
@@ -63,28 +63,17 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 623
+            ExplicitHeight = 284
             DesignSize = (
               627
-              299)
+              259)
             object lbl5: TLabel
               Left = 9
               Top = 21
               Width = 20
               Height = 13
               Caption = 'Tipo'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl6: TLabel
-              Left = 9
-              Top = 64
-              Width = 96
-              Height = 13
-              Caption = 'Caminho do Arquivo'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clNavy
               Font.Height = -11
@@ -120,7 +109,7 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
             end
             object Label1: TLabel
               Left = 9
-              Top = 107
+              Top = 64
               Width = 82
               Height = 13
               Caption = 'Tipo Fechamento'
@@ -133,7 +122,7 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
             end
             object lbl2: TLabel
               Left = 227
-              Top = 155
+              Top = 114
               Width = 121
               Height = 13
               Caption = 'Caixa Padr'#227'o Suprimento'
@@ -147,7 +136,7 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
             end
             object Label3: TLabel
               Left = 245
-              Top = 178
+              Top = 137
               Width = 103
               Height = 13
               Caption = 'Caixa Padr'#227'o Sangria'
@@ -186,60 +175,6 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
               ListSettings.OutfilteredValueFont.Height = -11
               ListSettings.OutfilteredValueFont.Name = 'Tahoma'
               ListSettings.OutfilteredValueFont.Style = []
-            end
-            object dbedtFCG_ARQUIVO_IMPRESSAO: TcxDBTextEdit
-              Left = 9
-              Top = 80
-              DataBinding.DataField = 'FCG_ARQUIVO_IMPRESSAO'
-              DataBinding.DataSource = DMFechamentoCaixa.dsTB_FX_CX_CONFIG
-              ParentFont = False
-              Properties.CharCase = ecUpperCase
-              StyleFocused.BorderColor = clWindowFrame
-              StyleFocused.BorderStyle = ebs3D
-              TabOrder = 3
-              Width = 583
-            end
-            object btnArquivo: TBitBtn
-              Left = 592
-              Top = 78
-              Width = 25
-              Height = 25
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              Glyph.Data = {
-                36030000424D3603000000000000360000002800000010000000100000000100
-                18000000000000030000120B0000120B00000000000000000000FF00FF078DBE
-                078DBE078DBE078DBE078DBE078DBE078DBE078DBE078DBE078DBE078DBE078D
-                BE078DBEFF00FFFF00FF078DBE25A1D172C7E785D7FA66CDF965CDF965CDF965
-                CDF965CDF865CDF965CDF866CEF939ADD8078DBEFF00FFFF00FF078DBE4CBCE7
-                39A8D1A0E2FB6FD4FA6FD4F96ED4FA6FD4F96FD4FA6FD4FA6FD4FA6ED4F93EB1
-                D984D7EB078DBEFF00FF078DBE72D6FA078DBEAEEAFC79DCFB79DCFB79DCFB79
-                DCFB79DCFB7ADCFB79DCFA79DCFA44B5D9AEF1F9078DBEFF00FF078DBE79DDFB
-                1899C79ADFF392E7FB84E4FB83E4FC83E4FC84E4FC83E4FC83E4FB84E5FC48B9
-                DAB3F4F9078DBEFF00FF078DBE82E3FC43B7DC65C3E0ACF0FD8DEBFC8DEBFC8D
-                EBFD8DEBFD8DEBFC8DEBFD0C85184CBBDAB6F7F96DCAE0078DBE078DBE8AEAFC
-                77DCF3229CC6FDFFFFC8F7FEC9F7FEC9F7FEC9F7FEC8F7FE0C85183CBC5D0C85
-                18DEF9FBD6F6F9078DBE078DBE93F0FE93F0FD1697C5078DBE078DBE078DBE07
-                8DBE078DBE0C851852D97F62ED9741C4650C8518078DBE078DBE078DBE9BF5FE
-                9AF6FE9AF6FE9BF5FD9BF6FE9AF6FE9BF5FE0C851846CE6C59E48858E18861EB
-                9440C1650C8518FF00FF078DBEFEFEFEA0FBFFA0FBFEA0FBFEA1FAFEA1FBFE0C
-                85180C85180C85180C851856E18447CD6E0C85180C85180C8518FF00FF078DBE
-                FEFEFEA5FEFFA5FEFFA5FEFF078CB643B7DC43B7DC43B7DC0C85184EDD7936BA
-                540C8518FF00FFFF00FFFF00FFFF00FF078DBE078DBE078DBE078DBEFF00FFFF
-                00FFFF00FFFF00FF0C851840D0650C8518FF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0C85182AB7432DBA490C85
-                18FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FF0C851821B5380C8518FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FF0C85180C85180C85180C8518FF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0C85180C85180C
-                85180C8518FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
-              ParentFont = False
-              Spacing = 2
-              TabOrder = 5
-              OnClick = btnArquivoClick
             end
             object dbcbbFCG_MOSTRAR_PREVIEW: TJvDBComboBox
               Left = 176
@@ -299,7 +234,7 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
             end
             object dbcbbFCG_TIPO_CX: TJvDBComboBox
               Left = 9
-              Top = 123
+              Top = 80
               Width = 608
               Height = 22
               Style = csOwnerDrawFixed
@@ -322,7 +257,7 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
                   'NTA CAIXA S'#211' RECEBIMENTOS'
                 'SOMENTE AS VENDAS DO CAIXA')
               ParentFont = False
-              TabOrder = 4
+              TabOrder = 3
               UpdateFieldImmediatelly = True
               Values.Strings = (
                 'T'
@@ -337,7 +272,7 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
             end
             object chckFCG_INFORMAR_CX_SUPRIMENTO: TcxDBCheckBox
               Left = 9
-              Top = 151
+              Top = 110
               Caption = 'Informar Caixa no Suprimento?'
               DataBinding.DataField = 'FCG_INFORMAR_CX_SUPRIMENTO'
               DataBinding.DataSource = DMFechamentoCaixa.dsTB_FX_CX_CONFIG
@@ -353,12 +288,11 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 6
-              Width = 207
+              TabOrder = 4
             end
             object chckFCG_MOVIMENTAR_CAIXA: TcxDBCheckBox
               Left = 9
-              Top = 199
+              Top = 158
               Hint = 
                 'Informar se o fechamento de caixa ir'#225' gerar um registro no Movim' +
                 'ento de Conta Caixa.'
@@ -377,12 +311,11 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 8
-              Width = 207
+              TabOrder = 6
             end
             object chckFCG_INFORMAR_CX_SANGRIA: TcxDBCheckBox
               Left = 9
-              Top = 175
+              Top = 134
               Caption = 'Informar Caixa na Sangria?'
               DataBinding.DataField = 'FCG_INFORMAR_CX_SANGRIA'
               DataBinding.DataSource = DMFechamentoCaixa.dsTB_FX_CX_CONFIG
@@ -398,12 +331,11 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 7
-              Width = 207
+              TabOrder = 5
             end
             object dbedtFCG_CX_PADRAO_SANGRIA: TJvDBComboEdit
               Left = 354
-              Top = 174
+              Top = 133
               Width = 66
               Height = 21
               DataField = 'FCG_CX_PADRAO_SANGRIA'
@@ -441,13 +373,13 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
                 86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
                 00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
               ParentFont = False
-              TabOrder = 12
+              TabOrder = 10
               OnButtonClick = dbedtFCG_CX_PADRAO_SANGRIAButtonClick
               OnExit = dbedtFCG_CX_PADRAO_SANGRIAExit
             end
             object edtNomeCxSan: TcxTextEdit
               Left = 426
-              Top = 174
+              Top = 133
               Anchors = [akLeft, akTop, akRight]
               Enabled = False
               ParentFont = False
@@ -455,12 +387,12 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
               Properties.HideSelection = False
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
-              TabOrder = 13
-              Width = 191
+              TabOrder = 11
+              Width = 187
             end
             object chckFCG_CONTROLAR_SALDO_INICIAL: TcxDBCheckBox
               Left = 9
-              Top = 223
+              Top = 182
               Hint = 
                 'Informar se o fechamento de caixa ir'#225' gerar um registro no Movim' +
                 'ento de Conta Caixa.'
@@ -479,12 +411,11 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 9
-              Width = 207
+              TabOrder = 7
             end
             object dbedtFCG_CX_PADRAO_SUPRIMENTO: TJvDBComboEdit
               Left = 354
-              Top = 151
+              Top = 110
               Width = 66
               Height = 21
               DataField = 'FCG_CX_PADRAO_SUPRIMENTO'
@@ -522,13 +453,13 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
                 86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
                 00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
               ParentFont = False
-              TabOrder = 10
+              TabOrder = 8
               OnButtonClick = dbedtFCG_CX_PADRAO_SUPRIMENTOButtonClick
               OnExit = dbedtFCG_CX_PADRAO_SUPRIMENTOExit
             end
             object edtNomeCxSup: TcxTextEdit
               Left = 426
-              Top = 152
+              Top = 111
               Anchors = [akLeft, akTop, akRight]
               Enabled = False
               ParentFont = False
@@ -536,12 +467,12 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
               Properties.HideSelection = False
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
-              TabOrder = 11
-              Width = 191
+              TabOrder = 9
+              Width = 187
             end
             object chckFCG_SOMAR_PRE_VENDA: TcxDBCheckBox
               Left = 9
-              Top = 247
+              Top = 206
               Hint = 
                 'Informar se o fechamento de caixa ir'#225' gerar um registro no Movim' +
                 'ento de Conta Caixa.'
@@ -560,12 +491,11 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 14
-              Width = 207
+              TabOrder = 12
             end
             object chckFCG_SOMAR_OS: TcxDBCheckBox
               Left = 9
-              Top = 271
+              Top = 230
               Hint = 
                 'Informar se o fechamento de caixa ir'#225' gerar um registro no Movim' +
                 'ento de Conta Caixa.'
@@ -584,8 +514,7 @@ inherited frmManFechamentoCaixaConfig: TfrmManFechamentoCaixaConfig
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
-              TabOrder = 15
-              Width = 207
+              TabOrder = 13
             end
           end
         end

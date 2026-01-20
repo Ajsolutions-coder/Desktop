@@ -70,6 +70,8 @@ type
     dbedtPER_SENHA: TcxDBTextEdit;
     Label1: TLabel;
     chckPER_LIBERAR_LIMITE: TcxDBCheckBox;
+    chckPER_FILTRAR_VENDA: TcxDBCheckBox;
+    chckPER_ALTERAR_PRECO: TcxDBCheckBox;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);

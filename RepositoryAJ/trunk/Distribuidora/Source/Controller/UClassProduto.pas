@@ -1420,8 +1420,13 @@ begin
       // Excluir Movimentações Produto
       UClassProduto.ExcluirProdutoMov(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
       UClassProduto.ExcluirProdutoMovNF(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+
       // Deletar Tributos
-      DMProduto.fdqryTB_PRODUTO_TRIBUTO.Delete;
+      try
+        DMProduto.fdqryTB_PRODUTO_TRIBUTO.Delete;
+      except
+      end;
+
       DMProduto.fdqryTB_PRODUTO.Delete;
 
       UClassProduto.FecharQuery();
@@ -1489,145 +1494,204 @@ end;
 procedure IniciarCadastro(Acao: string; pAbertura: TParametro; pIdProduto: Integer = 0);
 var
   objProdutoMov : TProdutoItem;
-  vCodigoProduto: Integer;
-  TransacaoDona : Boolean;
+  vCodigoProduto: integer;
 begin
-  // 🔒 Controle de ownership da transação
-  TransacaoDona := not DMProduto.fdtrnsProduto.Active;
+  while (DMProduto.fdtrnsProduto.Active) do
+    DMProduto.fdtrnsProduto.Commit;
 
-  if TransacaoDona then
-    DMProduto.fdtrnsProduto.StartTransaction;
+  DMProduto.fdtrnsProduto.StartTransaction;
+  DMProduto.fdqryTB_PRODUTO.Close;
 
-  try
-    DMProduto.fdqryTB_PRODUTO.Close;
-
-    if (Acao = 'I') then
+  if (Acao = 'I') then
+  begin
+    // 1 - Abrir o dataset
+    if not(pIdProduto > 0) then
     begin
-      // 1 - Preparação
-      if not (pIdProduto > 0) then
-      begin
-        if not (TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
-          pAbertura.pInteger01 := 0;
-      end;
-
-      UClassProduto.AbrirQuery(pAbertura);
-
-      // 2 - Inserir produto
-      DMProduto.fdqryTB_PRODUTO.Insert;
-
-      DMProduto.fdqryTB_PRODUTOPRD_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
-
-      if (pIdProduto > 0) then
-        DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := pIdProduto
-      else
-      if (TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
-        DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := pAbertura.pInteger01
-      else
-        DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger :=
-          TGlobal.GetInstance.proximoID('TB_PRODUTO');
-
-      vCodigoProduto := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
-
-      // 3 - Campos padrão
-      DMProduto.fdqryTB_PRODUTOPRD_STATUS.AsString           := 'A';
-      DMProduto.fdqryTB_PRODUTOPRD_CONTROLA_ESTOQUE.AsString := 'S';
-      DMProduto.fdqryTB_PRODUTOPRD_CALCULA_COMISSAO.AsString := 'S';
-      DMProduto.fdqryTB_PRODUTOPRD_APLICA_DESCONTO.AsString  := 'S';
-      DMProduto.fdqryTB_PRODUTOPRD_EXPORTAR.AsString         := 'S';
-      DMProduto.fdqryTB_PRODUTOPRD_ESTOQUE_MINIMO.AsFloat    := 0;
-      DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsFloat       := 0;
-      DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString        := 'UN';
-      DMProduto.fdqryTB_PRODUTOPRD_UN_VENDA.AsString         := 'UN';
-      DMProduto.fdqryTB_PRODUTOPRD_PESO_LIQUIDO.AsFloat      := 0;
-      DMProduto.fdqryTB_PRODUTOPRD_PESO_BRUTO.AsFloat        := 0;
-      DMProduto.fdqryTB_PRODUTOPRD_METRAGEM_CUBICA.AsFloat   := 0;
-      DMProduto.fdqryTB_PRODUTOPRD_PRECO_CUSTO.AsFloat       := 0;
-      DMProduto.fdqryTB_PRODUTOPRD_LUCRO.AsFloat             := 0;
-      DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString     := 'N';
-      DMProduto.fdqryTB_PRODUTOPRD_FATOR_VOLUME.AsString     := 'M';
-      DMProduto.fdqryTB_PRODUTOPRD_VOLUME.AsInteger          := 1;
-
-      if (pAbertura.pString01 <> '') then
-        DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString := pAbertura.pString01;
-
-      if (pAbertura.pString02 <> '') then
-        DMProduto.fdqryTB_PRODUTOPRD_NCM.AsString := pAbertura.pString02;
-
-      if (pAbertura.pString03 <> '') then
-        DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString := pAbertura.pString03;
-
-      if (pAbertura.pCurrency01 > 0) then
-        DMProduto.fdqryTB_PRODUTOPRD_PRECO_CUSTO.AsCurrency := pAbertura.pCurrency01;
-
-      // 4 - Gravar produto
-      if (DMProduto.fdqryTB_PRODUTO.State in [dsInsert, dsEdit]) then
-        DMProduto.fdqryTB_PRODUTO.Post;
-
-      // 5 - Código de barras
-      if (pAbertura.pString04 <> '') then
-        UClassProduto.IncluirCodigoBarras(pAbertura.pString04);
-
-      // 6 - Tributos
-      DMProduto.fdqryTB_PRODUTO_TRIBUTO.Insert;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger := vCodigoProduto;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ORIGEM.AsString := '0';
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_TIPO_PRODUTO.AsString := '00';
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ALIQ.AsCurrency := 0;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MVA.AsCurrency := 0;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_BC.AsCurrency := 0;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_ALIQ.AsCurrency := 0;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_RED_BC.AsCurrency := 0;
-
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST.AsString        := TGlobal.GetInstance.EmpcIpiCst;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ALIQ.AsCurrency     := TGlobal.GetInstance.EmpcIpiAliq;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_SAI.AsString    := TGlobal.GetInstance.EmpcPisCstSai;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_SAI.AsCurrency := TGlobal.GetInstance.EmpcPisAliqSai;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_ENT.AsString    := TGlobal.GetInstance.EmpcPisCstEnt;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_ENT.AsCurrency := TGlobal.GetInstance.EmpcPisAliqEnt;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_SAI.AsString := TGlobal.GetInstance.EmpcCofinsCstSai;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_SAI.AsCurrency := TGlobal.GetInstance.EmpcCofinsAliqSai;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_ENT.AsString := TGlobal.GetInstance.EmpcCofinsCstEnt;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT.AsCurrency := TGlobal.GetInstance.EmpcCofinsAliqEnt;
-
-      if (pAbertura.pString05 <> '') then
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CEST.AsString := pAbertura.pString05;
-
-      if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.State in [dsInsert, dsEdit]) then
-        DMProduto.fdqryTB_PRODUTO_TRIBUTO.Post;
-
-      // 🔓 Commit definitivo – libera locks
-      if TransacaoDona and DMProduto.fdtrnsProduto.Active then
-        DMProduto.fdtrnsProduto.Commit;
-
-      // 🔄 Reabrir dados já fora da transação
-      DMProduto.fdqryTB_PRODUTO.Refresh;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTO.Refresh;
-
-      UClassProduto.AbrirQueryMov(vCodigoProduto, StartOfTheMonth(Date), EndOfTheMonth(Date));
-      UClassProduto.AbrirQueryCodBarras(vCodigoProduto);
-      UClassProduto.AbrirQueryListaPromocao(vCodigoProduto);
-      UClassProduto.AbrirQueryListaUnidades(vCodigoProduto);
-      UClassProduto.AbrirQueryListaGrade(vCodigoProduto);
+      if not(TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
+        pAbertura.pInteger01 := 0;
     end;
 
-    if (Acao = 'A') then
+    UClassProduto.AbrirQuery(pAbertura);
+
+    // 2 - Incluir o novo registro
+    DMProduto.fdqryTB_PRODUTO.Insert;
+
+    // 3 - Buscar o ultimo sequencial
+    DMProduto.fdqryTB_PRODUTOPRD_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+    if (pIdProduto > 0) then
     begin
-      AbrirQuery(pAbertura);
-      DMProduto.fdqryTB_PRODUTO.Edit;
-      DMProduto.fdqryTB_PRODUTO_TRIBUTO.Edit;
+      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := pIdProduto;
+    end
+    else
+    if (TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
+      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger :=  pAbertura.pInteger01
+    else
+      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_PRODUTO');
+
+    //Guardo para herança
+    vCodigoProduto := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
+
+    // 4 - Preecher os campos chave
+    DMProduto.fdqryTB_PRODUTOPRD_STATUS.AsString           := 'A';
+    DMProduto.fdqryTB_PRODUTOPRD_CONTROLA_ESTOQUE.AsString := 'S';
+    DMProduto.fdqryTB_PRODUTOPRD_CALCULA_COMISSAO.AsString := 'S';
+    DMProduto.fdqryTB_PRODUTOPRD_APLICA_DESCONTO.AsString  := 'S';
+    DMProduto.fdqryTB_PRODUTOPRD_EXPORTAR.AsString         := 'S';
+    DMProduto.fdqryTB_PRODUTOPRD_ESTOQUE_MINIMO.AsFloat    := 0;
+    DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsFloat       := 0;
+    DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString        := 'UN';
+    DMProduto.fdqryTB_PRODUTOPRD_UN_VENDA.AsString         := 'UN';
+    DMProduto.fdqryTB_PRODUTOPRD_PESO_LIQUIDO.AsFloat      := 0;
+    DMProduto.fdqryTB_PRODUTOPRD_PESO_BRUTO.AsFloat        := 0;
+    DMProduto.fdqryTB_PRODUTOPRD_METRAGEM_CUBICA.AsFloat   := 0;
+    DMProduto.fdqryTB_PRODUTOPRD_PRECO_CUSTO.AsFloat       := 0;
+    DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsFloat       := 0;
+    DMProduto.fdqryTB_PRODUTOPRD_LUCRO.AsFloat             := 0;
+    DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString     := 'N';
+    DMProduto.fdqryTB_PRODUTOPRD_FATOR_VOLUME.AsString     := 'M';
+    DMProduto.fdqryTB_PRODUTOPRD_VOLUME.AsInteger          := 1;
+
+    // Descrição
+    if (pAbertura.pString01 <> EmptyStr) then
+      DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString := pAbertura.pString01;
+
+    // NCM
+    if (pAbertura.pString02 <> EmptyStr) then
+      DMProduto.fdqryTB_PRODUTOPRD_NCM.AsString := pAbertura.pString02;
+
+    // UN Medida
+    if (pAbertura.pString03 <> EmptyStr) then
+      DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString := pAbertura.pString03;
+
+    // Custo do produto
+    if (pAbertura.pCurrency01 > 0) then
+      DMProduto.fdqryTB_PRODUTOPRD_PRECO_CUSTO.AsCurrency := pAbertura.pCurrency01;
+
+    // Comitar Produto para gravar no banco (pode ser chave estrangeira para cores, veiculo entre outras tabelas)
+    if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
+      DMProduto.fdqryTB_PRODUTO.Post;
+
+    // Código barras
+    if (pAbertura.pString04 <> EmptyStr) then
+      UClassProduto.IncluirCodigoBarras(pAbertura.pString04);
+
+    // Comitar Produto para gravar no banco (pode ser chave estrangeira para cores, veiculo entre outras tabelas)
+    if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
+      DMProduto.fdqryTB_PRODUTO.Post;
+
+    try
+      //Abro a tabela com os dados
+      UClassProduto.AbrirQueryProdutoHeranca(vCodigoProduto);
+      // Gravar cabeçalho do produto nas outras empresas
+      UClassProduto.ExportarProdutoEmpresasHeranca();
+    except
+      //Tava dando erro na importação de xml, como não preciso no momento da importação resolvi tratar o erro
     end;
 
-    if (Acao = 'E') or (Acao = 'V') then
-      AbrirQuery(pAbertura);
+    // Incluir registro Produto Tributos
+    DMProduto.fdqryTB_PRODUTO_TRIBUTO.Insert;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ORIGEM.AsString := '0';
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_TIPO_PRODUTO.AsString := '00';
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ALIQ.AsCurrency := 0;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MVA.AsCurrency := 0;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_BC.AsCurrency := 0;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_ALIQ.AsCurrency := 0;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_RED_BC.AsCurrency := 0;
 
-  except
-    on E: Exception do
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST.AsString            := TGlobal.GetInstance.EmpcIpiCst;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ALIQ.AsCurrency         := TGlobal.GetInstance.EmpcIpiAliq;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_SAI.AsString        := TGlobal.GetInstance.EmpcPisCstSai;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_SAI.AsCurrency     := TGlobal.GetInstance.EmpcPisAliqSai;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_ENT.AsString        := TGlobal.GetInstance.EmpcPisCstEnt;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_ENT.AsCurrency     := TGlobal.GetInstance.EmpcPisAliqEnt;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_SAI.AsString    := TGlobal.GetInstance.EmpcCofinsCstSai;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_SAI.AsCurrency := TGlobal.GetInstance.EmpcCofinsAliqSai;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_ENT.AsString    := TGlobal.GetInstance.EmpcCofinsCstEnt;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT.AsCurrency := TGlobal.GetInstance.EmpcCofinsAliqEnt;
+
+    // CEST
+    if (pAbertura.pString05 <> EmptyStr) then
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CEST.AsString := pAbertura.pString05;
+
+    // Comitar Produto Tributo para gravar no banco
+    if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.State in [dsEdit, dsInsert]) then
+      DMProduto.fdqryTB_PRODUTO_TRIBUTO.Post;
+
+    if (DMProduto.fdtrnsProduto.Active) then
+      DMProduto.fdtrnsProduto.CommitRetaining;
+
+    // Colocar Query em edição
+    DMProduto.fdqryTB_PRODUTO.Edit;
+    DMProduto.fdqryTB_PRODUTO_TRIBUTO.Edit;
+
+
+    UclassProduto.AbrirQueryMov(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger, StartOfTheMonth(getDate), EndOfTheMonth(getDate));
+
+    // Abrir Query Código Baras
+    UclassProduto.AbrirQueryCodBarras(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+
+    // Abrir Query Promocao
+    UclassProduto.AbrirQueryListaPromocao(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+
+    // Abrir Query Unidades
+    UclassProduto.AbrirQueryListaUnidades(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+
+    // Abrir Query Grades
+    UclassProduto.AbrirQueryListaGrade(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+  end;
+  if (Acao = 'A') then
+  begin
+    // 1 - Abrir o dataset
+    AbrirQuery(pAbertura);
+    // 2 - Colocar o dataset em modo de edição
+    DMProduto.fdqryTB_PRODUTO.Edit;
+    // 3 - Colocar o dataset em modo de edição
+    DMProduto.fdqryTB_PRODUTO_TRIBUTO.Edit;
+    // 4 - Colocar o dataset em modo de edição
+    if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B') then
+      DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Edit;
+
+    // Copiar Query para Auditar
+    QryAnterior := TFDQuery.Create(nil);
+    QryAnterior.Connection := DMBase.fdconBase;
+    QryAnterior.Transaction := DMProduto.fdtrnsProduto;
+    QryAnterior.Close;
+    QryAnterior.SQL.Clear;
+    QryAnterior.SQL.Text := DMProduto.fdqryTB_PRODUTO.SQL.Text;
+    QryAnterior.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    QryAnterior.ParamByName('prd_id').AsInteger := pAbertura.pInteger01;
+    QryAnterior.Open;
+
+    // Copiar Query Tributos para Auditar
+    QryTributosAnterior := TFDQuery.Create(nil);
+    QryTributosAnterior.Connection := DMBase.fdconBase;
+    QryTributosAnterior.Transaction := DMProduto.fdtrnsProduto;
+    QryTributosAnterior.Close;
+    QryTributosAnterior.SQL.Clear;
+    QryTributosAnterior.SQL.Text := DMProduto.fdqryTB_PRODUTO_TRIBUTO.SQL.Text;
+    QryTributosAnterior.ParamByName('prdt_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    QryTributosAnterior.ParamByName('prdt_produto').AsInteger := pAbertura.pInteger01;
+    QryTributosAnterior.Open;
+
+    if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B') then
     begin
-      if TransacaoDona and DMProduto.fdtrnsProduto.Active then
-        DMProduto.fdtrnsProduto.Rollback;
-      raise;
+      QryVeiculoAnterior := TFDQuery.Create(nil);
+      QryVeiculoAnterior.Connection := DMBase.fdconBase;
+      QryVeiculoAnterior.Transaction := DMProduto.fdtrnsProduto;
+      QryVeiculoAnterior.Close;
+      QryVeiculoAnterior.SQL.Clear;
+      QryVeiculoAnterior.SQL.Text := DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.SQL.Text;
+      QryVeiculoAnterior.ParamByName('prdn_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+      QryVeiculoAnterior.ParamByName('prdn_produto').AsInteger := pAbertura.pInteger01;
+      QryVeiculoAnterior.Open;
     end;
+  end;
+  if (Acao = 'E') or (Acao = 'V') then
+  begin
+    // 1 - Abrir o dataset
+    AbrirQuery(pAbertura);
   end;
 end;
 

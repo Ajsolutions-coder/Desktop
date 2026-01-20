@@ -2,48 +2,48 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
   Caption = 'Filtros de Boletos'
   ClientHeight = 331
   ClientWidth = 391
-  ExplicitWidth = 397
-  ExplicitHeight = 360
-  PixelsPerInch = 96
+  ExplicitWidth = 403
+  ExplicitHeight = 369
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 285
+    Top = 271
     Width = 391
-    ExplicitTop = 202
-    ExplicitWidth = 524
-    inherited btnFechar: TBitBtn
-      Left = 259
-      ExplicitLeft = 392
+    ExplicitTop = 270
+    ExplicitWidth = 387
+    inherited btnCancelar: TcxButton
+      Left = 86
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 82
     end
-    inherited btnCancelar: TBitBtn
-      Left = 130
-      ExplicitLeft = 263
+    inherited btnConfirmar: TcxButton
+      Left = 187
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 183
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 258
-      ExplicitLeft = 391
+    inherited btnFechar: TcxButton
+      Left = 288
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 284
     end
   end
   inherited pnlDados: TPanel
     Width = 391
-    Height = 285
-    ExplicitWidth = 524
-    ExplicitHeight = 202
+    Height = 271
+    ExplicitWidth = 387
+    ExplicitHeight = 270
     inherited pgcManutencao: TPageControl
       Width = 387
-      Height = 281
-      ExplicitWidth = 520
-      ExplicitHeight = 198
+      Height = 267
+      ExplicitWidth = 383
+      ExplicitHeight = 266
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 512
-        ExplicitHeight = 170
+        ExplicitWidth = 379
+        ExplicitHeight = 239
         inherited pnlDadosPrincipais: TPanel
           Width = 379
-          Height = 253
-          ExplicitWidth = 512
-          ExplicitHeight = 170
+          Height = 239
+          ExplicitWidth = 375
+          ExplicitHeight = 238
           object pnlDados1: TPanel
             Left = 2
             Top = 2
@@ -55,7 +55,7 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 508
+            ExplicitWidth = 371
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -71,8 +71,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitLeft = 31
-              ExplicitTop = 8
               object cbbStatus: TJvComboBox
                 Left = 10
                 Top = 31
@@ -144,7 +142,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 138
               object edtRecebimento: TcxTextEdit
                 Left = 10
                 Top = 31
@@ -173,8 +170,7 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitTop = 85
-            ExplicitWidth = 508
+            ExplicitWidth = 371
             object grpData: TGroupBox
               AlignWithMargins = True
               Left = 123
@@ -190,8 +186,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 254
-              ExplicitTop = 6
               object lbl3: TLabel
                 Left = 10
                 Top = 20
@@ -264,7 +258,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitLeft = 138
               object cbbTipoData: TJvComboBox
                 Left = 10
                 Top = 31
@@ -299,8 +292,7 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitLeft = 9
-            ExplicitTop = 84
+            ExplicitWidth = 371
             object grpOrigem: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -316,9 +308,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitLeft = 4
-              ExplicitTop = 4
-              ExplicitHeight = 75
               object cbbOrigem: TJvComboBox
                 Left = 10
                 Top = 31
@@ -356,9 +345,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 139
-              ExplicitTop = 4
-              ExplicitHeight = 75
               object edtOrigemID: TcxTextEdit
                 Left = 10
                 Top = 31
@@ -390,9 +376,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 255
-              ExplicitTop = 4
-              ExplicitHeight = 75
               object edtRemessa: TcxTextEdit
                 Left = 10
                 Top = 31

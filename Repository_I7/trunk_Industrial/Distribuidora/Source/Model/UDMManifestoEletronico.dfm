@@ -1076,7 +1076,6 @@ object DMManifestoEletronico: TDMManifestoEletronico
     ACBrMDFe = ACBrMDFe
     ImprimeHoraSaida = False
     TipoDAMDFe = tiSemGeracao
-    TamanhoPapel = tpA4
     Cancelada = False
     Encerrado = False
     ImprimeDadosExtras = [deValorTotal, deRelacaoDFe]

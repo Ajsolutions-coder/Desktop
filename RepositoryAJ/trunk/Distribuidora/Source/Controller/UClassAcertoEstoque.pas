@@ -8,7 +8,7 @@ uses UDMAcertoEstoque, UClassGlobal, DB, FireDAC.Comp.Client, System.SysUtils, U
   procedure FecharQueryLista();
   procedure AbrirQuery(pAbertura: TParametro);
   procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
-  procedure FinalizarCadastro(Botao, Acao: string);
+  procedure FinalizarCadastro(Botao, Acao: string; pAtualizar: boolean = True);
   procedure MovimentarEstoque();
   //Filtro
   procedure FiltrarQueryAcerto(pStatus, pCodigoAcerto, pCodigoProduto, pHistorico: string; pDataInicial, pDataFinal: TDate);
@@ -16,13 +16,15 @@ uses UDMAcertoEstoque, UClassGlobal, DB, FireDAC.Comp.Client, System.SysUtils, U
   procedure FiltrarQueryRelatorio(pStatus, pCodigoProduto: string; pDataInicial, pDataFinal: TDate);
   procedure FecharQueryRelatorio();
 
+  function VerificarExistenciaID(pId: Integer): Boolean;
+
   var
     // Querys para Lançar a Auditoria
     QryAnterior, QryNovo: TFDQuery;
 
 implementation
 
-uses UClassProduto, UDMProduto;
+uses UClassProduto, UDMProduto, UClassSequencia;
 
 procedure AbrirQueryLista();
 begin
@@ -63,6 +65,14 @@ begin
     DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
     DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_ACERTO_ESTOQUE');
 
+    while VerificarExistenciaID(DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_ID.AsInteger) do
+    begin
+      DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_ID.AsInteger := UClassSequencia.RetornarID('TB_ACERTO_ESTOQUE', 0) + 1;
+      TGlobal.GetInstance.AtualizarSequencia('TB_ACERTO_ESTOQUE', DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_ID.AsInteger, false);
+    end;
+
+    pAbertura.pInteger01 := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_ID.AsInteger;
+
     // 4 - Preecher os campos chave
     DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_STATUS.AsString          := 'A';
     DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_TIPO_ESTOQUE.AsString    := 'D';
@@ -98,7 +108,7 @@ begin
   end;
 end;
 
-procedure FinalizarCadastro(Botao, Acao: string);
+procedure FinalizarCadastro(Botao, Acao: string; pAtualizar: boolean);
 var
   vAudID, vAudDesc: string; // Variavel para armazenar ID e Nome para Auditoria
   ParametroAbertura: TParametro;
@@ -113,12 +123,17 @@ begin
       begin
         UClassAcertoEstoque.MovimentarEstoque();
 
-        if (DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRECO_VENDA_NOVO.AsCurrency > 0) then
+        if pAtualizar then
         begin
-          ParametroAbertura.pInteger01 := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRODUTO.AsInteger;
-          UClassProduto.IniciarCadastro('A', ParametroAbertura);
-            DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsCurrency := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRECO_VENDA_NOVO.AsCurrency;
-          UClassProduto.FinalizarCadastro('CON', 'A');
+          if (DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRECO_VENDA_NOVO.AsCurrency > 0) then
+          begin
+            ParametroAbertura.pInteger01 := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRODUTO.AsInteger;
+
+            UClassProduto.IniciarCadastro('A', ParametroAbertura);
+              DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsCurrency := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRECO_VENDA_NOVO.AsCurrency;
+
+            UClassProduto.FinalizarCadastro('CON', 'A');
+          end;
         end;
       end;
 
@@ -167,6 +182,7 @@ begin
   begin
     if (DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUE.State in [dsEdit, dsInsert]) then
       DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUE.Cancel;
+
     if (DMAcertoEstoque.fdtrnsAcertoEstoque.Active) then
       DMAcertoEstoque.fdtrnsAcertoEstoque.Rollback;
   end;
@@ -261,6 +277,34 @@ begin
   DMAcertoEstoque.fdqryREL_ACERTO_ESTOQUE.Close;
   if (DMAcertoEstoque.fdtrnsAcertoEstoque.Active) then
     DMAcertoEstoque.fdtrnsAcertoEstoque.Commit;
+end;
+
+function VerificarExistenciaID(pId: Integer): Boolean;
+var
+  Query: TFDQuery;
+  existe: Boolean;
+begin
+  Query := TFDQuery.Create(nil);
+  existe := False;
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMAcertoEstoque.fdtrnsAcertoEstoque;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                           ');
+    Query.SQL.Add('     tb_acerto_estoque.ace_id                     ');
+    Query.SQL.Add(' from tb_acerto_estoque                           ');
+    Query.SQL.Add(' where                                            ');
+    Query.SQL.Add('  (tb_acerto_estoque.ace_empresa = :ace_empresa)  ');
+    Query.SQL.Add('  and (tb_acerto_estoque.ace_id = :ace_id)        ');
+    Query.ParamByName('ace_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('ace_id').AsInteger := pId;
+    Query.Open;
+    Result := (Query.RecordCount > 0);
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
 end;
 
 end.

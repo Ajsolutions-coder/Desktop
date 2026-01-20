@@ -27,8 +27,13 @@ uses
   FireDAC.Comp.DataSet, FireDAC.Comp.Client, cxContainer, cxEdit, cxTextEdit, FileCtrl,
   Vcl.Menus, cxButtons, cxProgressBar, Winapi.ShellAPI, Vcl.ComCtrls,
   cxRadioGroup, cxSpinEdit, cxSpinButton, cxMaskEdit, cxDropDownEdit, cxCalc,
-  Vcl.Mask, JvExMask, JvToolEdit, JvBaseEdits, JvExExtCtrls, JvRadioGroup,
-  ACBrBase, ACBrEnterTab, StrUtils, Vcl.AppEvnts;
+  Vcl.Mask,
+  ACBrBase, ACBrEnterTab, StrUtils, Vcl.AppEvnts, dxUIAClasses, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, JvExMask, JvToolEdit, JvBaseEdits,
+  JvExExtCtrls, JvRadioGroup;
 
 type
   TfrmPrincipal = class(TForm)

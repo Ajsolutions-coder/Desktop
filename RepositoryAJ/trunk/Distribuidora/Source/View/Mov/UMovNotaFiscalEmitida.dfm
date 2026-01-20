@@ -2,6 +2,7 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
   Caption = 'Notas de Venda'
   ClientHeight = 631
   ClientWidth = 1386
+  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
   ExplicitWidth = 1402
   ExplicitHeight = 670
@@ -10,12 +11,14 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     Top = 54
     Width = 1386
     Height = 577
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitTop = 54
     ExplicitWidth = 1386
     ExplicitHeight = 577
     inherited pnlControles: TPanel
       Top = 512
       Width = 1376
+      StyleElements = [seFont, seClient, seBorder]
       ExplicitTop = 512
       ExplicitWidth = 1376
       inherited btnIncluir: TcxButton
@@ -74,6 +77,7 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
         ExplicitWidth = 100
       end
       inherited btn1: TBitBtn
+        DoubleBuffered = True
         TabOrder = 5
       end
       object btnNFe: TcxButton
@@ -316,6 +320,7 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     end
     inherited pnlFiltro: TPanel
       Width = 1376
+      StyleElements = [seFont, seClient, seBorder]
       ExplicitWidth = 1376
       DesignSize = (
         1376
@@ -323,6 +328,7 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
       inherited lb2: TLabel
         Left = 90
         Top = 3
+        StyleElements = [seFont, seClient, seBorder]
         ExplicitLeft = 90
         ExplicitTop = 3
       end
@@ -337,7 +343,6 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1034
-        ExplicitLeft = 1038
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 602
@@ -373,8 +378,6 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
         Font.Style = []
         ParentFont = False
         TabOrder = 5
-        ExplicitLeft = 727
-        ExplicitTop = -2
         object btnDesmarcar: TBitBtn
           Left = 40
           Top = 15
@@ -483,9 +486,9 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1376
-      Height = 434
+      Height = 410
       ExplicitWidth = 1376
-      ExplicitHeight = 434
+      ExplicitHeight = 410
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMNotaFiscalEmitida.dsLISTA_NOTA_FISCAL
         DataController.Summary.FooterSummaryItems = <
@@ -638,6 +641,7 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
         end
         object cxgrdCadastroDBTableView1NF_ENTRADA_SAIDA: TcxGridDBColumn
           DataBinding.FieldName = 'Tipo NF'
+          DataBinding.IsNullValueType = True
           Visible = False
           Options.Editing = False
         end
@@ -784,18 +788,24 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     inherited pnlButoon: TPanel
       Top = 485
       Width = 1376
+      StyleElements = [seFont, seClient, seBorder]
       ExplicitTop = 485
       ExplicitWidth = 1376
       inherited acttb1: TActionToolBar
-        Width = 1378
+        Width = 1374
         ExplicitWidth = 1374
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 461
+      Width = 1376
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1386
     Height = 54
     Caption = 'Movimenta'#231#227'o Notas de Venda'
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 1386
     ExplicitHeight = 54
   end

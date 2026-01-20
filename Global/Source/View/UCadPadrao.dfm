@@ -286,6 +286,7 @@ object FrmCadPadrao: TFrmCadPadrao
         TabOrder = 0
         Text = 'CONTEM'
         Visible = False
+        ExplicitWidth = 75
         Height = 21
         Width = 79
       end
@@ -297,6 +298,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Properties.OnChange = edtFiltroPropertiesChange
         TabOrder = 2
         TextHint = 'Digite aqui para procurar'
+        OnKeyDown = edtFiltroKeyDown
         Height = 21
         Width = 501
       end
@@ -443,7 +445,7 @@ object FrmCadPadrao: TFrmCadPadrao
       Left = 5
       Top = 51
       Width = 1141
-      Height = 407
+      Height = 383
       Align = alClient
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -516,6 +518,38 @@ object FrmCadPadrao: TFrmCadPadrao
         Spacing = 0
         ExplicitWidth = 1135
       end
+    end
+    object pgbStatus: TcxProgressBar
+      Left = 5
+      Top = 434
+      Align = alBottom
+      ParentFont = False
+      Position = 100.000000000000000000
+      Properties.AnimationSpeed = 2
+      Properties.BarStyle = cxbsAnimation
+      Properties.BeginColor = 6750054
+      Properties.EndColor = clHighlight
+      Properties.OverloadBeginColor = clHighlight
+      Properties.OverloadEndColor = clHighlight
+      Properties.PeakColor = clHighlight
+      Properties.PeakValue = 100.000000000000000000
+      Properties.ShowTextStyle = cxtsText
+      Properties.SolidTextColor = True
+      Properties.Text = 'Aguarde... Pesquisando registros. Isso pode demorar um pouco.'
+      Style.Font.Charset = DEFAULT_CHARSET
+      Style.Font.Color = clBlack
+      Style.Font.Height = -13
+      Style.Font.Name = 'Tahoma'
+      Style.Font.Style = [fsBold]
+      Style.LookAndFeel.NativeStyle = True
+      Style.IsFontAssigned = True
+      StyleDisabled.LookAndFeel.NativeStyle = True
+      StyleFocused.LookAndFeel.NativeStyle = True
+      StyleHot.LookAndFeel.NativeStyle = True
+      TabOrder = 4
+      Visible = False
+      ExplicitTop = 437
+      Width = 1141
     end
   end
   object pnlTitulo: TPanel
@@ -764,7 +798,7 @@ object FrmCadPadrao: TFrmCadPadrao
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 46014.623798437500000000
+      ReportDocument.CreationDate = 46034.681171261570000000
       TimeFormat = 0
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2
@@ -1289,7 +1323,6 @@ object FrmCadPadrao: TFrmCadPadrao
   end
   object tmrPesquisa: TTimer
     Enabled = False
-    Interval = 500
     OnTimer = tmrPesquisaTimer
     Left = 496
     Top = 272

@@ -1,14 +1,18 @@
 inherited FrmCadCFOP: TFrmCadCFOP
   Caption = 'CFOP'
   ClientWidth = 994
+  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
-  ExplicitWidth = 1006
+  ExplicitWidth = 1010
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 994
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 994
     inherited pnlControles: TPanel
       Width = 984
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 485
       ExplicitWidth = 984
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -45,10 +49,17 @@ inherited FrmCadCFOP: TFrmCadCFOP
         LookAndFeel.SkinName = ''
         ExplicitLeft = 509
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 984
-      ExplicitWidth = 980
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitWidth = 984
+      inherited lb2: TLabel
+        StyleElements = [seFont, seClient, seBorder]
+      end
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
@@ -56,8 +67,12 @@ inherited FrmCadCFOP: TFrmCadCFOP
         Text = 'DESCRI'#199#195'O'
       end
       inherited edtFiltro: TcxTextEdit
-        ExplicitWidth = 964
-        Width = 964
+        ExplicitWidth = 655
+        Width = 655
+      end
+      inherited chkTodaParte: TcxCheckBox
+        ExplicitLeft = 1038
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
@@ -65,18 +80,19 @@ inherited FrmCadCFOP: TFrmCadCFOP
       inherited btnConfigura: TcxButton
         Left = 941
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 898
+        ExplicitLeft = 941
       end
       inherited btnFiltrar: TcxButton
         Left = 901
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 816
+        ExplicitLeft = 901
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 984
+      Height = 383
       ExplicitWidth = 984
-      ExplicitHeight = 407
+      ExplicitHeight = 383
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMCFOP.dsLISTA_CFOP
         DataController.Summary.FooterSummaryItems = <
@@ -122,23 +138,27 @@ inherited FrmCadCFOP: TFrmCadCFOP
     end
     inherited pnlButoon: TPanel
       Width = 984
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 458
       ExplicitWidth = 984
       inherited acttb1: TActionToolBar
         Width = 982
-        ExplicitWidth = 978
+        ExplicitWidth = 982
       end
     end
-    object pgbStatus: TcxProgressBar
-      Left = 0
-      Top = 441
-      TabOrder = 4
+    inherited pgbStatus: TcxProgressBar
+      Top = 434
+      ExplicitTop = 434
+      ExplicitWidth = 984
+      ExplicitHeight = 24
       Width = 984
     end
   end
   inherited pnlTitulo: TPanel
     Width = 994
     Caption = 'Cadastro de CFOP'
-    ExplicitWidth = 990
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 994
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

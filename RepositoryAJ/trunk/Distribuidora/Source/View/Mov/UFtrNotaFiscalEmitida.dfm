@@ -1,15 +1,16 @@
 ﻿inherited FrmFtrNotaFiscalEmitida: TFrmFtrNotaFiscalEmitida
   Caption = 'Filtros Nota de Venda'
-  ClientHeight = 497
+  ClientHeight = 512
   ClientWidth = 600
+  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
-  ExplicitWidth = 606
-  ExplicitHeight = 526
-  PixelsPerInch = 96
+  ExplicitWidth = 616
+  ExplicitHeight = 551
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 437
+    Top = 452
     Width = 600
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitTop = 437
     ExplicitWidth = 600
     inherited btnCancelar: TcxButton
@@ -27,26 +28,31 @@
       LookAndFeel.SkinName = ''
       ExplicitLeft = 497
     end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
     Width = 600
-    Height = 437
+    Height = 452
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 600
     ExplicitHeight = 437
     inherited pgcManutencao: TPageControl
       Width = 596
-      Height = 433
+      Height = 448
       OnChange = pgcManutencaoChange
       ExplicitWidth = 596
       ExplicitHeight = 433
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Filtros'
         ExplicitWidth = 588
-        ExplicitHeight = 405
+        ExplicitHeight = 420
         inherited pnlDadosPrincipais: TPanel
           Width = 588
-          Height = 405
+          Height = 420
           ParentFont = False
+          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 588
           ExplicitHeight = 405
           object pnl1: TPanel
@@ -803,16 +809,12 @@
       object tsProdutos: TTabSheet
         Caption = 'Produtos'
         ImageIndex = 1
-        ExplicitLeft = 0
-        ExplicitTop = 0
-        ExplicitWidth = 0
-        ExplicitHeight = 0
         object grpSelecao: TGroupBox
           AlignWithMargins = True
           Left = 3
           Top = 3
           Width = 582
-          Height = 413
+          Height = 399
           Align = alClient
           DoubleBuffered = False
           Font.Charset = DEFAULT_CHARSET
@@ -915,7 +917,7 @@
           object cxgrdCadastro: TcxGrid
             AlignWithMargins = True
             Left = 5
-            Top = 48
+            Top = 34
             Width = 572
             Height = 360
             Align = alBottom
@@ -929,6 +931,7 @@
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = dsSelecao
               DataController.Filter.Options = [fcoCaseInsensitive]

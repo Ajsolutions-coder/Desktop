@@ -28,6 +28,8 @@ type
     fdqryPESQUISA_UNIDADE_MEDIDAUN_DESCRICAO: TStringField;
     fdqryLISTA_UNIDADE_MEDIDAUN_FRACIONADO: TStringField;
     fdqryTB_UNIDADE_MEDIDAUN_FRACIONADO: TStringField;
+    fdqryTB_UNIDADE_MEDIDAUN_PESAVEL: TStringField;
+    fdqryLISTA_UNIDADE_MEDIDAUN_PESAVEL: TStringField;
   private
     { Private declarations }
   public

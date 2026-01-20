@@ -1,12 +1,12 @@
 inherited FrmManProdGrupo: TFrmManProdGrupo
   Caption = 'Manuten'#231#227'o de Grupo de Produtos '
-  ClientHeight = 186
+  ClientHeight = 198
   ClientWidth = 776
   ExplicitWidth = 788
-  ExplicitHeight = 224
+  ExplicitHeight = 236
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 126
+    Top = 138
     Width = 776
     ExplicitTop = 125
     ExplicitWidth = 772
@@ -28,20 +28,20 @@ inherited FrmManProdGrupo: TFrmManProdGrupo
   end
   inherited pnlDados: TPanel
     Width = 776
-    Height = 126
+    Height = 138
     ExplicitWidth = 772
     ExplicitHeight = 125
     inherited pgcManutencao: TPageControl
       Width = 772
-      Height = 122
+      Height = 134
       ExplicitWidth = 768
       ExplicitHeight = 121
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 764
-        ExplicitHeight = 94
+        ExplicitHeight = 106
         inherited pnlDadosPrincipais: TPanel
           Width = 764
-          Height = 94
+          Height = 106
           ExplicitWidth = 760
           ExplicitHeight = 93
           object Label1: TLabel

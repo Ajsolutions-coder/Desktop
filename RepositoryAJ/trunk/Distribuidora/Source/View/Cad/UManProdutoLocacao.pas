@@ -37,7 +37,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, System.JSON;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, System.JSON, dxSkinWXI,
+  dxUIAClasses;
 
 type
   TFrmManProdutoLocacao = class(TFrmManPadrao)
@@ -111,6 +112,14 @@ type
     dbedtPRD_MARCA: TJvDBComboEdit;
     Label2: TLabel;
     cxTextEdit1: TcxTextEdit;
+    grpEstoque: TGroupBox;
+    lbl27: TLabel;
+    lbl56: TLabel;
+    dbedtESTOQUE_RESERVADO: TcxDBTextEdit;
+    edtEstoqueLoja: TJvCalcEdit;
+    edtEstoqueDeposito: TJvCalcEdit;
+    dbedtESTOQUE_PRODUTO1: TcxDBTextEdit;
+    btnAlterarEstoque: TSpeedButton;
 //    Label4: TLabel;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -130,6 +139,7 @@ type
     procedure dbedtPRD_DESCRICAOExit(Sender: TObject);
     procedure dbedtPRD_MARCAButtonClick(Sender: TObject);
     procedure dbedtPRD_GRUPOButtonClick(Sender: TObject);
+    procedure btnAlterarEstoqueClick(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -147,7 +157,7 @@ implementation
 {$R *.dfm}
 
 uses UDMProduto, UClassProduto, UClassGlobal, UClassAuditoria, UDMAuditoria,
-  UManProdGrupo,  UDMBase, UClassExportaProdutoTXT;
+  UManProdGrupo,  UDMBase, UClassExportaProdutoTXT, UManAcertoEstoque;
 
 procedure TFrmManProdutoLocacao.AjustarControlesTela;
 begin
@@ -170,6 +180,27 @@ begin
 
   if (Acao = 'A') then
     dbedtPRD_PRECO_VENDA.SetFocus;
+end;
+
+procedure TFrmManProdutoLocacao.btnAlterarEstoqueClick(Sender: TObject);
+var
+  ParametroAberturaRel: TParametro;
+begin
+  try
+    try
+      ParametroAberturaRel.pInteger02 := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
+      FrmManAcertoEstoque := TFrmManAcertoEstoque.Create(Self, 'I', ParametroAberturaRel);
+      if (FrmManAcertoEstoque.ShowModal = mrOk) then;
+        dbedtESTOQUE_PRODUTO1.Text := CurrToStr(FrmManAcertoEstoque.vEstoqueNovo);
+    finally
+      FreeAndNil(FrmManAcertoEstoque);
+    end;
+  except
+    on E: Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMProduto.fdqryTB_PRODUTO), mtWarning, [mbOK], 0);
+    end;
+  end;
 end;
 
 procedure TFrmManProdutoLocacao.btnAlterarGrupoClick(Sender: TObject);

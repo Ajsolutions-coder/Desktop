@@ -5,9 +5,7 @@ interface
 uses
   System.SysUtils, System.Classes, Windows,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao,
-  cxContainer,
-  Data.DB, Vcl.Graphics,
-  cxGridDBTableView,
+  cxContainer, Data.DB, Vcl.Graphics, cxGridDBTableView,
   cxCheckBox, cxTextEdit, cxDropDownEdit, Vcl.StdCtrls,
   Vcl.ExtCtrls, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters,
   cxEdit, cxStyles, cxCustomData, cxFilter, cxData, cxDataStorage, cxNavigator,
@@ -36,7 +34,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TFrmCadProduto = class(TFrmCadPadrao)
@@ -137,6 +136,10 @@ type
     cxgrdbclmnCadastroDBTableView1PRD_CODIGO_IMENDES: TcxGridDBColumn;
     cbbInativo: TcxComboBox;
     Label4: TLabel;
+    cbbCampos: TcxComboBox;
+    Label3: TLabel;
+    cbbTipo: TcxComboBox;
+    Label5: TLabel;
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
@@ -170,6 +173,9 @@ type
     procedure btniMendesClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure cbbInativoPropertiesChange(Sender: TObject);
+    procedure edtFiltroPropertiesChange(Sender: TObject);
+    procedure tmrPesquisaTimer(Sender: TObject);
+    procedure cbbCamposPropertiesChange(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -177,12 +183,16 @@ type
     procedure LerConfigConsulta();
     procedure AbrirTelaManutencaoIMendes();
 
+    procedure BuscarNaGrid();
+    procedure GravarConfigConsulta;
+
   public
     { Public declarations }
   end;
 
 var
   FrmCadProduto: TFrmCadProduto;
+  vPodeLimpar, vPodeFiltrar: Boolean;
 
 implementation
 
@@ -443,16 +453,22 @@ begin
   edtPorcentagem.Text := FormatFloat('##0.00', vTabelaPreco.TbpValor);
 end;
 
+procedure TFrmCadProduto.cbbCamposPropertiesChange(Sender: TObject);
+begin
+  inherited;
+  cbbTipo.Enabled := not(cbbCampos.ItemIndex = 0);
+end;
+
 procedure TFrmCadProduto.cbbInativoPropertiesChange(Sender: TObject);
 begin
   inherited;
-  UClassProduto.FiltrarQuery(emptystr,
-                             emptystr,
-                             True,
-                             cbbInativo.ItemIndex = 1,
-                             chkTabelaPreco.Checked,
-                             edtCodigoTabela.Text);
-
+  if vPodeFiltrar then
+    UClassProduto.FiltrarQuery(emptystr,
+                               emptystr,
+                               True,
+                               cbbInativo.ItemIndex = 1,
+                               chkTabelaPreco.Checked,
+                               edtCodigoTabela.Text);
 end;
 
 procedure TFrmCadProduto.chkTabelaPrecoPropertiesChange(Sender: TObject);
@@ -592,6 +608,26 @@ begin
   end;
 end;
 
+procedure TFrmCadProduto.edtFiltroPropertiesChange(Sender: TObject);
+begin
+  if (cbbCampos.ItemIndex = 0) then
+  begin
+    if vPodeLimpar then
+    begin
+      DMProduto.fdqryLISTA_PRODUTO.Filtered := False;
+      DMProduto.fdqryLISTA_PRODUTO.Filter   := '';
+      vPodeLimpar := False;
+    end;
+
+    inherited
+  end
+  else
+  begin
+    BuscarNaGrid;
+    vPodeLimpar := True;
+  end;
+end;
+
 procedure TFrmCadProduto.ExportaProdutosSite1Click(Sender: TObject);
 begin
   inherited;
@@ -611,6 +647,7 @@ begin
   UClassProduto.FecharQueryLista;
   DMProduto.fdqryLISTA_PRODUTO.SQL.Text := SqlPadrao;
   FreeAndNil(FrmFtrProduto);
+  GravarConfigConsulta;
 end;
 
 procedure TFrmCadProduto.FormKeyDown(Sender: TObject; var Key: Word;
@@ -630,65 +667,77 @@ begin
   vAction:='act_Cad_Produto';
   cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := True;
   inherited;
-  AlterarVarios.Visible := btnAlterar.Enabled;
-  DuplicarProduto.Visible := btnIncluir.Enabled;
 
-  //Leio o Ini
-  LerConfigConsulta;
+  vPodeFiltrar := False;
 
-  //fetch remote server products
-  //Configurar servidor remoto
-  ParametroAbertura.pInteger01 := TGlobal.GetInstance.EmpId;
+  ConstruiSplash('Aguarde. Preparando os dados...', 'V');
 
-  UClassEmpresa.AbrirQueryConfServidorRemoto(ParametroAbertura);
+  Try
+    AlterarVarios.Visible := btnAlterar.Enabled;
+    DuplicarProduto.Visible := btnIncluir.Enabled;
 
-  if(DMEmpresa.fdqryTB_EMP_SERVIDOR_REMOTOEMSR_SINC_DADOS_PRODUTO.AsString = 'S')then
-  begin
-    try
-      vHint := TGlobal.GetInstance.MensagemAviso('CARREGANDO DADOS DO SERVIDOR REMOTO. AGUARDE...', 2000);
-      UClassProduto.GetProdutoApi();
-    finally
-      FreeAndNil(vHint);
+    //Leio o Ini
+    LerConfigConsulta;
+
+    //fetch remote server products
+    //Configurar servidor remoto
+    ParametroAbertura.pInteger01 := TGlobal.GetInstance.EmpId;
+
+  //  //UClassEmpresa.AbrirQueryConfServidorRemoto(ParametroAbertura);
+  //
+  //  if(DMEmpresa.fdqryTB_EMP_SERVIDOR_REMOTOEMSR_SINC_DADOS_PRODUTO.AsString = 'S')then
+  //  begin
+  //    try
+  //      vHint := TGlobal.GetInstance.MensagemAviso('CARREGANDO DADOS DO SERVIDOR REMOTO. AGUARDE...', 2000);
+  //      UClassProduto.GetProdutoApi();
+  //    finally
+  //      FreeAndNil(vHint);
+  //    end;
+  //  end;
+  //
+  //  UClassEmpresa.FecharQueryConfServidorRemoto();
+
+    // se Empresa herda de outra empresa então não pode Alterar nem Incluir nem Excluir
+    if (TGlobal.GetInstance.EmpcHerda = 'S') and (TGlobal.GetInstance.EmpcHerdaProduto = 'S') then
+    begin
+      btnIncluir.Enabled := False;
+      btnAlterar.Enabled := False;
+      btnExcluir.Enabled := False;
     end;
+
+    cxgrdCadastroDBTableView1PRD_PRECO_CUSTO.VisibleForCustomization := (TGlobal.GetInstance.UsuVerCusto <> 'N');
+    cxgrdCadastroDBTableView1PRD_PRECO_CUSTO.Visible                 := (TGlobal.GetInstance.UsuVerCusto <> 'N');
+    cxgrdCadastroDBTableView1PRD_LUCRO.VisibleForCustomization       := (TGlobal.GetInstance.UsuVerCusto <> 'N');
+    cxgrdCadastroDBTableView1PRD_LUCRO.Visible                       := (TGlobal.GetInstance.UsuVerCusto <> 'N');
+
+    if (TGlobal.GetInstance.EmpcUsarPrecoPrazoProduto = 'S') then
+    begin
+      cxgrdbclmnPRD_PRECO_VENDA_SHOPPING1.Visible := True
+    end
+    else
+    begin
+      cxgrdbclmnPRD_PRECO_VENDA_SHOPPING1.Visible := False;
+    end;
+
+    // Guarda Sql Query
+    SqlPadrao := DMProduto.fdqryLISTA_PRODUTO.SQL.Text;
+
+    // Criar tela de filtro
+    Application.CreateForm(TFrmFtrProduto, FrmFtrProduto);
+
+    // Abrir a Query que apresenta os dados no GRID
+    UClassProduto.FecharQueryLista;
+    UClassProduto.AbrirQueryLista();
+    edtCodigoTabela.Clear;
+    gridItensDBTableView1PRD_PRECO_TABELA.Visible := False;
+    gridItensDBTableView1PRD_MARKUP_TABELA.Visible := False;
+    edtFiltro.SetFocus;
+    vPodeFiltrar := True;
+    cbbInativoPropertiesChange(Self);
+    //cbbCamposPropertiesChange(Self);
+  finally
+    DestruirSplash;
   end;
-
-  UClassEmpresa.FecharQueryConfServidorRemoto();
-
-  // se Empresa herda de outra empresa então não pode Alterar nem Incluir nem Excluir
-  if (TGlobal.GetInstance.EmpcHerda = 'S') and (TGlobal.GetInstance.EmpcHerdaProduto = 'S') then
-  begin
-    btnIncluir.Enabled := False;
-    btnAlterar.Enabled := False;
-    btnExcluir.Enabled := False;
-  end;
-
-  cxgrdCadastroDBTableView1PRD_PRECO_CUSTO.VisibleForCustomization := (TGlobal.GetInstance.UsuVerCusto <> 'N');
-  cxgrdCadastroDBTableView1PRD_PRECO_CUSTO.Visible                 := (TGlobal.GetInstance.UsuVerCusto <> 'N');
-  cxgrdCadastroDBTableView1PRD_LUCRO.VisibleForCustomization       := (TGlobal.GetInstance.UsuVerCusto <> 'N');
-  cxgrdCadastroDBTableView1PRD_LUCRO.Visible                       := (TGlobal.GetInstance.UsuVerCusto <> 'N');
-
-  if (TGlobal.GetInstance.EmpcUsarPrecoPrazoProduto = 'S') then
-  begin
-    cxgrdbclmnPRD_PRECO_VENDA_SHOPPING1.Visible := True
-  end
-  else
-  begin
-    cxgrdbclmnPRD_PRECO_VENDA_SHOPPING1.Visible := False;
-  end;
-
-  // Guarda Sql Query
-  SqlPadrao := DMProduto.fdqryLISTA_PRODUTO.SQL.Text;
-
-  // Criar tela de filtro
-  Application.CreateForm(TFrmFtrProduto, FrmFtrProduto);
-
-  // Abrir a Query que apresenta os dados no GRID
-  UClassProduto.FecharQueryLista;
-  UClassProduto.AbrirQueryLista();
-  edtCodigoTabela.Clear;
-  gridItensDBTableView1PRD_PRECO_TABELA.Visible := False;
-  gridItensDBTableView1PRD_MARKUP_TABELA.Visible := False;
-  edtFiltro.SetFocus;
 end;
 
 procedure TFrmCadProduto.GondolaClick(Sender: TObject);
@@ -705,6 +754,28 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmCadProduto.GravarConfigConsulta;
+Var
+  ArqINI, vCaminho: String ;
+  INI : TIniFile ;
+begin
+  vCaminho := ExtractFilePath(Application.ExeName) + 'Consulta\';
+
+  if not DirectoryExists(vCaminho) then
+    MkDir(vCaminho);
+
+  ArqINI := vCaminho + Self.Name + '.Ini';
+
+  INI := TIniFile.Create(ArqINI);
+  try
+     INI.WriteInteger('PRODUTOS','INATIVOS', cbbInativo.ItemIndex);
+     INI.WriteInteger('PRODUTOS','CAMPOS', cbbCampos.ItemIndex);
+     INI.WriteInteger('PRODUTOS','PADRAO', cbbTipo.ItemIndex);
+  finally
+     INI.Free ;
+  end ;
 end;
 
 procedure TFrmCadProduto.gridItensDBTableView1PRD_MARKUP_TABELACustomDrawCell(
@@ -739,7 +810,28 @@ begin
 end;
 
 procedure TFrmCadProduto.LerConfigConsulta;
+var
+  vArquivoINI: TIniFile;
+  vCaminhoINI: string;
+  vInativo, vCampos, vTipo: integer;
 begin
+  vCaminhoINI := ExtractFilePath(Application.ExeName) + 'Consulta\' + Self.Name + '.Ini';
+
+  vInativo := 0;
+  vCampos := 0;
+  vTipo := 0;
+
+  if not FileExists(vCaminhoINI) then
+    exit;
+
+  vArquivoINI := TIniFile.Create(vCaminhoINI);
+  try
+    cbbInativo.ItemIndex := vArquivoINI.ReadInteger ('PRODUTOS','INATIVOS', 0);
+    cbbCampos.ItemIndex := vArquivoINI.ReadInteger ('PRODUTOS','CAMPOS', 0);
+    cbbTipo.ItemIndex := vArquivoINI.ReadInteger ('PRODUTOS','PADRAO', 0);
+  finally
+    FreeAndNil(vArquivoINI);
+  end;
 end;
 
 procedure TFrmCadProduto.mniEnviartodososprodutosparaGndola1Click(Sender: TObject);
@@ -790,6 +882,45 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmCadProduto.BuscarNaGrid;
+var
+  Campo, Padrao: string;
+begin
+  if Trim(edtFiltro.Text) = '' then
+  begin
+    DMProduto.fdqryLISTA_PRODUTO.Filtered := False;
+    DMProduto.fdqryLISTA_PRODUTO.Filter   := '';
+    Exit;
+  end;
+
+  // Escolhe o campo
+  case cbbCampos.ItemIndex of
+    1: Campo := 'PRD_ID';
+    2: Campo := 'PRD_DESCRICAO';
+    3: Campo := 'PRD_BALANCA_CODIGO';
+    4: Campo := 'PGRU_DESCRICAO';
+    5: Campo := 'PMAR_DESCRICAO';
+  end;
+
+  // Escolhe o padrão
+  case cbbTipo.ItemIndex of
+    0: Padrao := Format('%%%s%%', [edtFiltro.Text]); // em toda parte
+    1: Padrao := Format('%s%%',   [edtFiltro.Text]); // começa com
+  else
+    Padrao := Format('%s%%', [edtFiltro.Text]);
+  end;
+
+  DMProduto.fdqryLISTA_PRODUTO.Filter := Format('%s LIKE ''%s''', [Campo, Padrao]);
+  DMProduto.fdqryLISTA_PRODUTO.Filtered := True;
+end;
+
+procedure TFrmCadProduto.tmrPesquisaTimer(Sender: TObject);
+begin
+  inherited;
+
+  tmrPesquisa.Enabled := False;
 end;
 
 end.

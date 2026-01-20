@@ -11,13 +11,11 @@ object frmPrincipal: TfrmPrincipal
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   Position = poScreenCenter
   WindowState = wsMinimized
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnKeyDown = FormKeyDown
-  PixelsPerInch = 96
   TextHeight = 13
   object pnlTopo: TPanel
     Left = 0
@@ -152,6 +150,10 @@ object frmPrincipal: TfrmPrincipal
       object tsBackup: TcxTabSheet
         Caption = 'Backup'
         ImageIndex = 0
+        ExplicitLeft = 0
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         object pnlBackup: TPanel
           Left = 0
           Top = 0
@@ -227,8 +229,8 @@ object frmPrincipal: TfrmPrincipal
               object lblTMBanco: TLabel
                 Left = 2
                 Top = 15
-                Width = 357
-                Height = 50
+                Width = 5
+                Height = 19
                 Align = alClient
                 Alignment = taCenter
                 Font.Charset = DEFAULT_CHARSET
@@ -238,8 +240,6 @@ object frmPrincipal: TfrmPrincipal
                 Font.Style = [fsBold]
                 ParentFont = False
                 Layout = tlCenter
-                ExplicitWidth = 5
-                ExplicitHeight = 19
               end
             end
             object chtDestino: TDBChart
@@ -263,6 +263,8 @@ object frmPrincipal: TfrmPrincipal
               DefaultCanvas = 'TGDIPlusCanvas'
               ColorPaletteIndex = 13
               object graPizza: TPieSeries
+                HoverElement = []
+                Marks.Tail.Margin = 2
                 DataSource = fdmGrafico
                 XLabelsSource = 'GRA_LABELS'
                 XValues.Order = loAscending
@@ -294,6 +296,10 @@ object frmPrincipal: TfrmPrincipal
       object tsRestore: TcxTabSheet
         Caption = 'Restore'
         ImageIndex = 1
+        ExplicitLeft = 0
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         object pnlRestore: TPanel
           Left = 0
           Top = 0
@@ -485,6 +491,10 @@ object frmPrincipal: TfrmPrincipal
       object tsAgendamento: TcxTabSheet
         Caption = 'Agendamento'
         ImageIndex = 2
+        ExplicitLeft = 0
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         object pnlAgendamento: TPanel
           Left = 0
           Top = 0
@@ -635,8 +645,6 @@ object frmPrincipal: TfrmPrincipal
       object tsArquivos: TcxTabSheet
         Caption = 'Arquivos'
         ImageIndex = 3
-        ExplicitLeft = 5
-        ExplicitTop = 25
       end
     end
     object pnlArquivos: TPanel
@@ -5537,7 +5545,7 @@ object frmPrincipal: TfrmPrincipal
     Left = 256
     Top = 328
     Bitmap = {
-      494C01010200C00A100010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010200C00A040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000001000000001002000000000000010
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000996565FF653232FF00000000000000000000

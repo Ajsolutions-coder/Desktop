@@ -1,55 +1,54 @@
 inherited FrmManProdutoUnidade: TFrmManProdutoUnidade
   Caption = 'Manuten'#231#227'o de Unidades do Produto'
-  ClientHeight = 408
+  ClientHeight = 412
   ClientWidth = 452
-  ExplicitWidth = 458
-  ExplicitHeight = 437
-  PixelsPerInch = 96
+  ExplicitWidth = 464
+  ExplicitHeight = 450
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 348
+    Top = 352
     Width = 452
-    ExplicitTop = 341
-    ExplicitWidth = 452
+    ExplicitTop = 347
+    ExplicitWidth = 448
     inherited btnCancelar: TcxButton
       Left = 147
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 147
+      ExplicitLeft = 143
     end
     inherited btnConfirmar: TcxButton
       Left = 248
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 248
+      ExplicitLeft = 244
     end
     inherited btnFechar: TcxButton
       Left = 349
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 349
+      ExplicitLeft = 345
     end
   end
   inherited pnlDados: TPanel
     Width = 452
-    Height = 348
-    ExplicitWidth = 452
-    ExplicitHeight = 341
+    Height = 352
+    ExplicitWidth = 448
+    ExplicitHeight = 347
     inherited pgcManutencao: TPageControl
       Width = 448
-      Height = 344
-      ExplicitWidth = 448
-      ExplicitHeight = 337
+      Height = 348
+      ExplicitWidth = 444
+      ExplicitHeight = 343
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 440
-        ExplicitHeight = 309
+        ExplicitHeight = 320
         inherited pnlDadosPrincipais: TPanel
           Width = 440
-          Height = 316
+          Height = 320
           Padding.Left = 3
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
           ParentFont = False
-          ExplicitWidth = 440
-          ExplicitHeight = 309
+          ExplicitWidth = 436
+          ExplicitHeight = 315
           object grpProduto: TGroupBox
             AlignWithMargins = True
             Left = 8
@@ -65,6 +64,7 @@ inherited FrmManProdutoUnidade: TFrmManProdutoUnidade
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 420
             object lbl1: TLabel
               Left = 10
               Top = 19
@@ -128,7 +128,7 @@ inherited FrmManProdutoUnidade: TFrmManProdutoUnidade
             Left = 8
             Top = 153
             Width = 424
-            Height = 155
+            Height = 159
             Align = alClient
             Caption = '| Dados Convers'#227'o |'
             Font.Charset = DEFAULT_CHARSET
@@ -138,7 +138,8 @@ inherited FrmManProdutoUnidade: TFrmManProdutoUnidade
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitHeight = 148
+            ExplicitWidth = 420
+            ExplicitHeight = 154
             object lbl3: TLabel
               Left = 10
               Top = 24
@@ -509,6 +510,7 @@ inherited FrmManProdutoUnidade: TFrmManProdutoUnidade
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 420
             object lbl9: TLabel
               Left = 10
               Top = 19

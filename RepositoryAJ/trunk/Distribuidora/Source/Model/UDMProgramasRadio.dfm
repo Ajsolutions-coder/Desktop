@@ -217,4 +217,64 @@ object DMProgramasRadio: TDMProgramasRadio
     Left = 272
     Top = 176
   end
+  object fdqryPESQUISA_PROGRAMAS: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsProgamasRadio
+    SQL.Strings = (
+      'select '
+      '    tb_grade_radio.grr_id,'
+      '    tb_grade_radio.grr_descricao,'
+      '    tb_grade_radio.grr_hor_ini,'
+      '    tb_grade_radio.grr_hor_fin,'
+      '    tb_grade_radio.grr_responsavel'
+      'from tb_grade_radio'
+      'where '
+      '   ('
+      '      (tb_grade_radio.grr_empresa = :grr_empresa)'
+      '   and'
+      '      (tb_grade_radio.grr_status = '#39'A'#39' )'
+      '   )'
+      'order by tb_grade_radio.grr_descricao')
+    Left = 452
+    Top = 115
+    ParamData = <
+      item
+        Name = 'GRR_EMPRESA'
+        DataType = ftLargeint
+        ParamType = ptInput
+      end>
+    object fdqryPESQUISA_PROGRAMASGRR_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'GRR_ID'
+      Origin = 'GRR_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryPESQUISA_PROGRAMASGRR_DESCRICAO: TStringField
+      DisplayLabel = 'Nome Programa'
+      FieldName = 'GRR_DESCRICAO'
+      Origin = 'GRR_DESCRICAO'
+      Size = 100
+    end
+    object fdqryPESQUISA_PROGRAMASGRR_HOR_INI: TTimeField
+      DisplayLabel = 'Inicio'
+      FieldName = 'GRR_HOR_INI'
+      Origin = 'GRR_HOR_INI'
+    end
+    object fdqryPESQUISA_PROGRAMASGRR_HOR_FIN: TTimeField
+      DisplayLabel = 'Fim'
+      FieldName = 'GRR_HOR_FIN'
+      Origin = 'GRR_HOR_FIN'
+    end
+    object fdqryPESQUISA_PROGRAMASGRR_RESPONSAVEL: TIntegerField
+      DisplayLabel = 'Apresentador'
+      FieldName = 'GRR_RESPONSAVEL'
+      Origin = 'GRR_RESPONSAVEL'
+    end
+  end
+  object dsPESQUISA_PROGRAMAS: TDataSource
+    DataSet = fdqryPESQUISA_PROGRAMAS
+    Left = 452
+    Top = 168
+  end
 end

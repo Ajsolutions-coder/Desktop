@@ -1,15 +1,15 @@
 inherited frmCadProgramasRadio: TfrmCadProgramasRadio
   Caption = 'Programa'#231#227'o da R'#225'dio'
+  ClientHeight = 591
+  ClientWidth = 1151
   OnClose = FormClose
-  ExplicitWidth = 1159
-  ExplicitHeight = 628
   TextHeight = 13
   inherited pnlDados: TPanel
-    ExplicitWidth = 1143
-    ExplicitHeight = 548
+    Width = 1151
+    Height = 550
     inherited pnlControles: TPanel
-      ExplicitTop = 483
-      ExplicitWidth = 1133
+      Top = 485
+      Width = 1141
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -32,16 +32,12 @@ inherited frmCadProgramasRadio: TfrmCadProgramasRadio
       inherited btnImprimir: TcxButton
         LookAndFeel.SkinName = ''
       end
-      inherited btnOpcoes: TcxButton
-        ExplicitLeft = 611
-        ExplicitTop = 2
-      end
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
       end
     end
     inherited pnlFiltro: TPanel
-      ExplicitWidth = 1133
+      Width = 1141
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 204
         Width = 208
@@ -56,17 +52,17 @@ inherited frmCadProgramasRadio: TfrmCadProgramasRadio
         Width = 357
       end
       inherited btnConfigura: TcxButton
+        Left = 1098
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 1090
       end
       inherited btnFiltrar: TcxButton
+        Left = 1058
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 1050
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      ExplicitWidth = 1133
-      ExplicitHeight = 405
+      Width = 1141
+      Height = 407
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMProgramasRadio.dsLISTA_PROGRAMAS_RADIO
         object cxgrdbclmnCadastroDBTableView1GRR_STATUS: TcxGridDBColumn
@@ -100,6 +96,10 @@ inherited frmCadProgramasRadio: TfrmCadProgramasRadio
         object cxgrdbclmnCadastroDBTableView1GRR_HOR_FIN: TcxGridDBColumn
           DataBinding.FieldName = 'GRR_HOR_FIN'
           Width = 64
+        end
+        object cxgrdbclmnCadastroDBTableView1GRR_JINGLE: TcxGridDBColumn
+          DataBinding.FieldName = 'GRR_JINGLE'
+          Width = 45
         end
         object cxgrdbclmnCadastroDBTableView1GRR_RESPONSAVEL: TcxGridDBColumn
           DataBinding.FieldName = 'COL_NOME'
@@ -171,17 +171,15 @@ inherited frmCadProgramasRadio: TfrmCadProgramasRadio
       end
     end
     inherited pnlButoon: TPanel
-      ExplicitTop = 456
-      ExplicitWidth = 1133
+      Top = 458
+      Width = 1141
       inherited acttb1: TActionToolBar
-        Width = 1135
         ActionManager = actnmngrLegenda
-        ExplicitWidth = 1131
       end
     end
   end
   inherited pnlTitulo: TPanel
-    ExplicitWidth = 1143
+    Width = 1151
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

@@ -4,8 +4,8 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics, IniFiles,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.Mask, JvExMask,
-  JvToolEdit, JvDBControls, Vcl.ExtCtrls, cxGraphics, cxControls,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, Vcl.StdCtrls, Vcl.Mask,
+  Vcl.ExtCtrls, cxGraphics, cxControls,
   cxLookAndFeels, cxLookAndFeelPainters, cxContainer, cxEdit, cxTextEdit,
   cxDBEdit, Vcl.Buttons, dxSkinsCore, dxSkinBlack, dxSkinBlue, dxSkinBlueprint,
   dxSkinCaramel, dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide,
@@ -23,7 +23,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light,
+  JvExMask, dxUIAClasses, dxSkinWXI, JvToolEdit;
 
 type
   TFrmConfEstacao = class(TForm)
@@ -37,11 +38,11 @@ type
     btnFechar: TBitBtn;
     btnConfirmar: TBitBtn;
     edtServidor: TcxTextEdit;
-    edtBancoDados: TJvComboEdit;
-    edtDll: TJvComboEdit;
     btnTestar: TBitBtn;
     edtPorta: TcxTextEdit;
     Label3: TLabel;
+    edtDll: TJvComboEdit;
+    edtBancoDados: TJvComboEdit;
     procedure edtBancoDadosButtonClick(Sender: TObject);
     procedure edtDllButtonClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);

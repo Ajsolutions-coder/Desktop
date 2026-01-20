@@ -46,7 +46,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxScrollbarAnnotations, ClipBrd , Vcl.HtmlHelpViewer,
-  cxImageList, Vcl.ToolWin, Vcl.ActnCtrls, cxCheckBox;
+  cxImageList, Vcl.ToolWin, Vcl.ActnCtrls, cxCheckBox, cxProgressBar;
 
 type
   TFrmCadPadrao = class(TForm)
@@ -111,6 +111,7 @@ type
     ACBrEnterTab: TACBrEnterTab;
     mntmControledeImpresso1: TMenuItem;
     mntmImpressoporEmail1: TMenuItem;
+    pgbStatus: TcxProgressBar;
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
@@ -138,6 +139,8 @@ type
     procedure btnCancelarClick(Sender: TObject);
     procedure edtFiltroPropertiesChange(Sender: TObject);
     procedure mntmControledeImpresso1Click(Sender: TObject);
+    procedure edtFiltroKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
   private
     { Private declarations }
  protected
@@ -284,17 +287,45 @@ begin
    Clipboard.asText := (TFDQuery(cxgrdCadastroDBTableView1.DataController.DataSet).SQL.text);
 end;
 
-procedure TFrmCadPadrao.edtFiltroPropertiesChange(Sender: TObject);
+procedure TFrmCadPadrao.edtFiltroKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
 begin
-  try
-    //TcxGridTableControllerAccess(cxgrdCadastroDBTableView1.Controller).ApplyFindFilterText(edtFiltro.Text);
-    cxgrdCadastroDBTableView1.DataController.FindCriteria.text := (edtFiltro.Text);
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+  if ((Key = VK_RETURN) or (Key = VK_TAB)) then
+  begin
+    try
+      try
+        pgbStatus.Visible := True;
+        pgbStatus.Position := 100;
+        pgbStatus.Refresh;
+        cxgrdCadastroDBTableView1.DataController.FindCriteria.text := (edtFiltro.Text);
+      except
+        on E : Exception do
+        begin
+          MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+        end;
+      end;
+    finally
+      pgbStatus.Visible := False;
+      FreeAndNil(vHint);
     end;
   end;
+end;
+
+procedure TFrmCadPadrao.edtFiltroPropertiesChange(Sender: TObject);
+begin
+//  try
+//    //TcxGridTableControllerAccess(cxgrdCadastroDBTableView1.Controller).ApplyFindFilterText(edtFiltro.Text);
+//    pgbStatus.Visible := True;
+//    pgbStatus.Position := 100;
+//    pgbStatus.Refresh;
+//
+//    cxgrdCadastroDBTableView1.DataController.FindCriteria.text := (edtFiltro.Text);
+//  except
+//    on E : Exception do
+//    begin
+//      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+//    end;
+//  end;
 end;
 
 procedure TFrmCadPadrao.edtPesquisaRapidaPropertiesChange(Sender: TObject);

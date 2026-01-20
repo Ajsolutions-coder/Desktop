@@ -2,48 +2,48 @@ inherited FrmManProdMarca: TFrmManProdMarca
   Caption = 'Manuten'#231#227'o de Marca de Produtos'
   ClientHeight = 203
   ClientWidth = 576
-  ExplicitWidth = 582
-  ExplicitHeight = 232
-  PixelsPerInch = 96
+  ExplicitWidth = 588
+  ExplicitHeight = 241
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 157
+    Top = 143
     Width = 576
-    ExplicitTop = 157
-    ExplicitWidth = 576
-    inherited btnFechar: TBitBtn
-      Left = 444
-      ExplicitLeft = 444
+    ExplicitTop = 142
+    ExplicitWidth = 572
+    inherited btnCancelar: TcxButton
+      Left = 271
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 267
     end
-    inherited btnCancelar: TBitBtn
-      Left = 320
-      ExplicitLeft = 320
+    inherited btnConfirmar: TcxButton
+      Left = 372
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 368
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 443
-      ExplicitLeft = 443
+    inherited btnFechar: TcxButton
+      Left = 473
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 469
     end
   end
   inherited pnlDados: TPanel
     Width = 576
-    Height = 157
-    ExplicitWidth = 576
-    ExplicitHeight = 157
+    Height = 143
+    ExplicitWidth = 572
+    ExplicitHeight = 142
     inherited pgcManutencao: TPageControl
       Width = 572
-      Height = 153
-      ExplicitWidth = 572
-      ExplicitHeight = 153
+      Height = 139
+      ExplicitWidth = 568
+      ExplicitHeight = 138
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 564
-        ExplicitHeight = 125
+        ExplicitHeight = 111
         inherited pnlDadosPrincipais: TPanel
           Width = 564
-          Height = 125
-          ExplicitWidth = 564
-          ExplicitHeight = 125
+          Height = 111
+          ExplicitWidth = 560
+          ExplicitHeight = 110
           object Label1: TLabel
             Left = 17
             Top = 15
@@ -108,7 +108,6 @@ inherited FrmManProdMarca: TFrmManProdMarca
             Properties.ValueChecked = 'S'
             Properties.ValueUnchecked = 'N'
             TabOrder = 1
-            Width = 121
           end
         end
       end

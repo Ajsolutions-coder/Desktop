@@ -78,9 +78,9 @@ type
     procedure cxgrdbtblvwGridDBPesquisaPRD_LUCROCustomDrawCell(
       Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
       AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
-    procedure cbbFiltroExit(Sender: TObject);
     procedure SalvarGrade1Click(Sender: TObject);
     procedure RestaurarGradeDefault1Click(Sender: TObject);
+    procedure edtFiltroExit(Sender: TObject);
   private
     { Private declarations }
   public
@@ -112,12 +112,6 @@ begin
   vIDProduto := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
   vTipoProduto := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_TIPO_PRODUTO.AsString;
   Self.ModalResult := mrok;
-end;
-
-procedure TFrmPesquisarProdutos.cbbFiltroExit(Sender: TObject);
-begin
-  UClassProduto.FiltrarQueryPesquisaProduto(EmptyStr);
-  edtFiltroPropertiesChange(sender);
 end;
 
 procedure TFrmPesquisarProdutos.cxgrdbtblvwGridDBPesquisaColumnHeaderClick(
@@ -156,6 +150,12 @@ begin
   end;
 end;
 
+procedure TFrmPesquisarProdutos.edtFiltroExit(Sender: TObject);
+begin
+  UClassProduto.FiltrarQueryPesquisaProduto(EmptyStr);
+  edtFiltroPropertiesChange(sender);
+end;
+
 procedure TFrmPesquisarProdutos.edtFiltroPropertiesChange(Sender: TObject);
 begin
   try
@@ -189,8 +189,9 @@ begin
   if FileExists(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini') then
     cxgrdbtblvwGridDBPesquisa.RestoreFromIniFile(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini');
 
-  edtFiltro.SetFocus;
+  UClassProduto.FiltrarQueryPesquisaProduto(EmptyStr);
 
+  edtFiltro.SetFocus;
 end;
 
 procedure TFrmPesquisarProdutos.RestaurarGradeDefault1Click(Sender: TObject);

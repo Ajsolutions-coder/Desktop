@@ -1,54 +1,61 @@
 inherited frmManProgramasRadio: TfrmManProgramasRadio
   Caption = 'Manuten'#231#227'o de Programa'#231#227'o da R'#225'dio'
   ClientHeight = 332
-  ClientWidth = 702
-  ExplicitWidth = 714
-  ExplicitHeight = 370
+  ClientWidth = 692
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 708
+  ExplicitHeight = 371
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 272
-    Width = 702
-    ExplicitTop = 197
-    ExplicitWidth = 621
+    Width = 692
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 272
+    ExplicitWidth = 692
     inherited btnCancelar: TcxButton
-      Left = 498
+      Left = 488
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 417
+      ExplicitLeft = 488
     end
     inherited btnConfirmar: TcxButton
-      Left = 397
+      Left = 387
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 316
+      ExplicitLeft = 387
     end
     inherited btnFechar: TcxButton
-      Left = 599
+      Left = 589
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 518
+      ExplicitLeft = 589
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
-    Width = 702
+    Width = 692
     Height = 272
-    ExplicitWidth = 621
-    ExplicitHeight = 197
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 692
+    ExplicitHeight = 272
     inherited pgcManutencao: TPageControl
-      Width = 698
+      Width = 688
       Height = 268
-      ExplicitTop = 0
-      ExplicitHeight = 194
+      ExplicitWidth = 688
+      ExplicitHeight = 268
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 690
+        ExplicitWidth = 680
         ExplicitHeight = 240
         inherited pnlDadosPrincipais: TPanel
-          Width = 690
+          Width = 680
           Height = 240
-          ExplicitWidth = 609
-          ExplicitHeight = 165
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 680
+          ExplicitHeight = 240
           object grpDados: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 680
+            Width = 670
             Height = 230
             Align = alClient
             Caption = '| Dados da Programa'#231#227'o |'
@@ -59,10 +66,6 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitLeft = 0
-            ExplicitTop = 10
-            ExplicitWidth = 735
-            ExplicitHeight = 263
             object lbl41: TLabel
               Left = 10
               Top = 20
@@ -106,7 +109,7 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
               ParentFont = False
             end
             object lblHoraFinal: TLabel
-              Left = 355
+              Left = 335
               Top = 20
               Width = 79
               Height = 13
@@ -285,7 +288,7 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
               Properties.CharCase = ecUpperCase
               Properties.ReadOnly = False
               TabOrder = 4
-              Width = 447
+              Width = 437
             end
             object dbtmrGRR_HOR_INI: TcxDBTimeEdit
               Left = 247
@@ -302,10 +305,10 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 2
-              Width = 102
+              Width = 97
             end
             object dbtmrGRR_HOR_FIN: TcxDBTimeEdit
-              Left = 355
+              Left = 350
               Top = 36
               DataBinding.DataField = 'GRR_HOR_FIN'
               DataBinding.DataSource = DMProgramasRadio.dsTB_PROGRAMAS_GRADE
@@ -319,7 +322,7 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 3
-              Width = 102
+              Width = 97
             end
             object dbedtGRR_RESPONSAVEL: TJvDBComboEdit
               Left = 12
@@ -400,7 +403,7 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 6
-              Width = 307
+              Width = 297
             end
             object dbcbbGRR_STATUS: TJvDBComboBox
               Left = 103
@@ -433,9 +436,9 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
             end
             object grp1: TGroupBox
               AlignWithMargins = True
-              Left = 15
+              Left = 10
               Top = 152
-              Width = 442
+              Width = 437
               Height = 73
               Margins.Left = 10
               Margins.Right = 8
@@ -605,7 +608,7 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
             end
             object pnlImagem: TPanel
               AlignWithMargins = True
-              Left = 464
+              Left = 454
               Top = 18
               Width = 211
               Height = 207
@@ -617,8 +620,6 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
               ParentBackground = False
               ShowCaption = False
               TabOrder = 8
-              ExplicitTop = 15
-              ExplicitHeight = 246
               object lblImagem: TLabel
                 Left = 2
                 Top = 192
@@ -638,7 +639,6 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
                 Transparent = False
                 Layout = tlCenter
                 WordWrap = True
-                ExplicitTop = 231
                 ExplicitWidth = 123
               end
               object imgPRD_IMAGEM: TcxDBImage
@@ -655,8 +655,6 @@ inherited frmManProgramasRadio: TfrmManProgramasRadio
                 TabOrder = 0
                 Transparent = True
                 ZoomingOptions.ShowZoomTrackBar = True
-                ExplicitWidth = 131
-                ExplicitHeight = 229
                 Height = 190
                 Width = 207
               end

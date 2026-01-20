@@ -1,60 +1,60 @@
 inherited frmManPermissoesECF: TfrmManPermissoesECF
-  Caption = 'Manunte'#231#227'o de Permiss'#245'es'
-  ClientHeight = 303
-  ClientWidth = 559
+  Caption = 'Manunte'#231#227'o de Permiss'#245'es Pr'#233'-Venda'
+  ClientHeight = 299
+  ClientWidth = 569
   OnClose = FormClose
-  ExplicitWidth = 571
-  ExplicitHeight = 341
+  ExplicitWidth = 581
+  ExplicitHeight = 337
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 243
-    Width = 559
+    Top = 239
+    Width = 569
     ExplicitTop = 229
-    ExplicitWidth = 555
+    ExplicitWidth = 565
     inherited btnCancelar: TcxButton
-      Left = 254
+      Left = 264
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 250
+      ExplicitLeft = 260
     end
     inherited btnConfirmar: TcxButton
-      Left = 355
+      Left = 365
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 351
+      ExplicitLeft = 361
     end
     inherited btnFechar: TcxButton
-      Left = 456
+      Left = 466
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 452
+      ExplicitLeft = 462
     end
   end
   inherited pnlDados: TPanel
-    Width = 559
-    Height = 243
-    ExplicitWidth = 555
+    Width = 569
+    Height = 239
+    ExplicitWidth = 565
     ExplicitHeight = 229
     inherited pgcManutencao: TPageControl
-      Width = 555
-      Height = 239
-      ExplicitWidth = 551
+      Width = 565
+      Height = 235
+      ExplicitWidth = 561
       ExplicitHeight = 225
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 547
-        ExplicitHeight = 211
+        ExplicitWidth = 557
+        ExplicitHeight = 207
         inherited pnlDadosPrincipais: TPanel
-          Width = 547
-          Height = 211
+          Width = 557
+          Height = 207
           Padding.Left = 3
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ExplicitWidth = 543
+          ExplicitWidth = 553
           ExplicitHeight = 197
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 8
             Top = 8
-            Width = 531
-            Height = 195
+            Width = 541
+            Height = 191
             Align = alClient
             Caption = '| Dados |'
             DoubleBuffered = False
@@ -66,7 +66,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 527
+            ExplicitWidth = 537
             ExplicitHeight = 181
             object Label3: TLabel
               Left = 199
@@ -114,7 +114,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
               ParentFont = False
             end
             object Label1: TLabel
-              Left = 415
+              Left = 426
               Top = 20
               Width = 30
               Height = 13
@@ -190,15 +190,19 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
               Properties.ListOptions.ShowHeader = False
               Properties.ListSource = DMUsuario.dsLISTA_USUARIO
               TabOrder = 2
-              Width = 210
+              Width = 221
             end
             object grpPermissoes: TGroupBox
-              Left = 10
-              Top = 63
-              Width = 510
+              AlignWithMargins = True
+              Left = 5
+              Top = 61
+              Width = 531
               Height = 125
+              Align = alBottom
               Caption = '| Permiss'#245'es |'
               TabOrder = 4
+              ExplicitTop = 51
+              ExplicitWidth = 527
               object cxdbchckbxPER_ABRIR_GAVETA: TcxDBCheckBox
                 Left = 12
                 Top = 24
@@ -220,8 +224,8 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 TabOrder = 0
               end
               object cxdbchckbxPER_CANCELAR_CUPOM: TcxDBCheckBox
-                Left = 10
-                Top = 48
+                Left = 12
+                Top = 72
                 Caption = 'Cancelar Cupom'
                 DataBinding.DataField = 'PER_CANCELAR_CUPOM'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -237,11 +241,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 1
+                TabOrder = 2
               end
               object cxdbchckbxPER_CANCELAR_ITEM: TcxDBCheckBox
-                Left = 10
-                Top = 72
+                Left = 12
+                Top = 96
                 Caption = 'Cancelar Item'
                 DataBinding.DataField = 'PER_CANCELAR_ITEM'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -257,11 +261,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 2
+                TabOrder = 3
               end
               object cxdbchckbxPER_DESCONTO_CUPOM: TcxDBCheckBox
-                Left = 10
-                Top = 96
+                Left = 141
+                Top = 24
                 Caption = 'Desconto Cupom'
                 DataBinding.DataField = 'PER_DESCONTO_CUPOM'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -277,11 +281,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 3
+                TabOrder = 4
               end
               object cxdbchckbxPER_DESCONTO_ITEM: TcxDBCheckBox
                 Left = 141
-                Top = 24
+                Top = 48
                 Caption = 'Desconto Item'
                 DataBinding.DataField = 'PER_DESCONTO_ITEM'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -297,11 +301,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 4
+                TabOrder = 5
               end
               object cxdbchckbxPER_FECHAMENTO_CAIXA: TcxDBCheckBox
                 Left = 141
-                Top = 48
+                Top = 72
                 Caption = 'Fechamento Caixa'
                 DataBinding.DataField = 'PER_FECHAMENTO_CAIXA'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -317,11 +321,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 5
+                TabOrder = 6
               end
               object cxdbchckbxPER_LEITURA_X: TcxDBCheckBox
-                Left = 141
-                Top = 72
+                Left = 278
+                Top = 21
                 Caption = 'Leitura X'
                 DataBinding.DataField = 'PER_LEITURA_X'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -337,11 +341,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 6
+                TabOrder = 8
               end
               object cxdbchckbxPER_LIBERAR_VENDA: TcxDBCheckBox
-                Left = 141
-                Top = 96
+                Left = 278
+                Top = 48
                 Caption = 'Liberar Venda'
                 DataBinding.DataField = 'PER_LIBERAR_VENDA'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -357,11 +361,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 7
+                TabOrder = 9
               end
               object cxdbchckbxPER_SAIR_SISTEMA: TcxDBCheckBox
                 Left = 278
-                Top = 48
+                Top = 96
                 Caption = 'Sair Sistema'
                 DataBinding.DataField = 'PER_SAIR_SISTEMA'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -377,11 +381,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 9
+                TabOrder = 11
               end
               object cxdbchckbxPER_SANGRIA: TcxDBCheckBox
-                Left = 278
-                Top = 72
+                Left = 407
+                Top = 21
                 Caption = 'Sangria'
                 DataBinding.DataField = 'PER_SANGRIA'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -397,11 +401,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 10
+                TabOrder = 12
               end
               object cxdbchckbxPER_SUPRIMENTO: TcxDBCheckBox
-                Left = 278
-                Top = 96
+                Left = 407
+                Top = 48
                 Caption = 'Suprimento'
                 DataBinding.DataField = 'PER_SUPRIMENTO'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -417,11 +421,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 11
+                TabOrder = 13
               end
               object cxdbchckbxPER_REDUCAO_Z: TcxDBCheckBox
                 Left = 407
-                Top = 24
+                Top = 72
                 Caption = 'Redu'#231#227'o Z'
                 DataBinding.DataField = 'PER_REDUCAO_Z'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -437,11 +441,11 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 12
+                TabOrder = 14
               end
               object chckPER_LIBERAR_LIMITE: TcxDBCheckBox
                 Left = 278
-                Top = 24
+                Top = 72
                 Caption = 'Limite de Cr'#233'dito'
                 DataBinding.DataField = 'PER_LIBERAR_LIMITE'
                 DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -457,11 +461,51 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 Style.IsFontAssigned = True
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
-                TabOrder = 8
+                TabOrder = 10
+              end
+              object chckPER_FILTRAR_VENDA: TcxDBCheckBox
+                Left = 141
+                Top = 96
+                Caption = 'Filtrar Venda'
+                DataBinding.DataField = 'PER_FILTRAR_VENDA'
+                DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
+                ParentFont = False
+                Properties.NullStyle = nssUnchecked
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 7
+              end
+              object chckPER_ALTERAR_PRECO: TcxDBCheckBox
+                Left = 12
+                Top = 48
+                Caption = 'Alterar Pre'#231'o Venda'
+                DataBinding.DataField = 'PER_ALTERAR_PRECO'
+                DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
+                ParentFont = False
+                Properties.NullStyle = nssUnchecked
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 1
               end
             end
             object dbedtPER_SENHA: TcxDBTextEdit
-              Left = 415
+              Left = 426
               Top = 36
               DataBinding.DataField = 'PER_SENHA'
               DataBinding.DataSource = DMPermissoesECF.dsTB_PERMISSOES_ECF
@@ -482,7 +526,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 547
+          Width = 557
           Height = 212
           Align = alClient
           BevelInner = bvRaised
@@ -500,7 +544,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 244
+          ExplicitWidth = 547
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
@@ -514,7 +558,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 234
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -621,7 +664,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
             end
           end
           object pnlLegenda: TPanel
-            Left = 436
+            Left = 446
             Top = 5
             Width = 106
             Height = 202
@@ -639,7 +682,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
             ParentBackground = False
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 234
+            ExplicitLeft = 436
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
@@ -657,7 +700,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
               ParentColor = False
               ParentFont = False
               TabOrder = 0
-              ExplicitHeight = 227
               object img2: TImage
                 Left = 37
                 Top = 42

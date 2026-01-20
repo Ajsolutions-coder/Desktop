@@ -1,5 +1,4 @@
 object DMPermissoesECF: TDMPermissoesECF
-  OldCreateOrder = False
   Height = 361
   Width = 922
   object fdtrnsPermissoesECF: TFDTransaction
@@ -16,20 +15,52 @@ object DMPermissoesECF: TDMPermissoesECF
       '    tb_ecf_permissoes.per_id,'
       '    tb_ecf_permissoes.per_status,'
       '    tb_ecf_permissoes.per_data_cadastro,'
-      '    tb_ecf_permissoes.per_abrir_gaveta,'
-      '    tb_ecf_permissoes.per_cancelar_item,'
-      '    tb_ecf_permissoes.per_cancelar_cupom,'
-      '    tb_ecf_permissoes.per_desconto_item,'
-      '    tb_ecf_permissoes.per_desconto_cupom,'
-      '    tb_ecf_permissoes.per_fechamento_caixa,'
-      '    tb_ecf_permissoes.per_leitura_x,'
-      '    tb_ecf_permissoes.per_memoria_fiscal,'
-      '    tb_ecf_permissoes.per_reducao_z,'
-      '    tb_ecf_permissoes.per_sangria,'
-      '    tb_ecf_permissoes.per_suprimento,'
-      '    tb_ecf_permissoes.per_sair_sistema,'
-      '    tb_ecf_permissoes.per_liberar_venda,'
-      '    tb_ecf_permissoes.per_liberar_limite, '
+      
+        '    coalesce(tb_ecf_permissoes.per_abrir_gaveta, '#39'N'#39') as per_abr' +
+        'ir_gaveta,'
+      
+        '    coalesce(tb_ecf_permissoes.per_cancelar_item, '#39'N'#39') as per_ca' +
+        'ncelar_item,'
+      
+        '    coalesce(tb_ecf_permissoes.per_cancelar_cupom, '#39'N'#39') as per_c' +
+        'ancelar_cupom,'
+      
+        '    coalesce(tb_ecf_permissoes.per_desconto_item, '#39'N'#39') as per_de' +
+        'sconto_item,'
+      
+        '    coalesce(tb_ecf_permissoes.per_desconto_cupom, '#39'N'#39') as per_d' +
+        'esconto_cupom,'
+      
+        '    coalesce(tb_ecf_permissoes.per_fechamento_caixa, '#39'N'#39') as per' +
+        '_fechamento_caixa,'
+      
+        '    coalesce(tb_ecf_permissoes.per_leitura_x, '#39'N'#39') as per_leitur' +
+        'a_x,'
+      
+        '    coalesce(tb_ecf_permissoes.per_memoria_fiscal, '#39'N'#39') as per_m' +
+        'emoria_fiscal,'
+      
+        '    coalesce(tb_ecf_permissoes.per_reducao_z, '#39'N'#39') as per_reduca' +
+        'o_z,'
+      '    coalesce(tb_ecf_permissoes.per_sangria, '#39'N'#39') as per_sangria,'
+      
+        '    coalesce(tb_ecf_permissoes.per_suprimento, '#39'N'#39') as per_supri' +
+        'mento,'
+      
+        '    coalesce(tb_ecf_permissoes.per_sair_sistema, '#39'N'#39') as per_sai' +
+        'r_sistema,'
+      
+        '    coalesce(tb_ecf_permissoes.per_liberar_venda, '#39'N'#39') as per_li' +
+        'berar_venda,'
+      
+        '    coalesce(tb_ecf_permissoes.per_liberar_limite, '#39'N'#39') as per_l' +
+        'iberar_limite,'
+      
+        '    coalesce(tb_ecf_permissoes.per_filtrar_venda, '#39'N'#39') as per_fi' +
+        'ltrar_venda,'
+      
+        '    coalesce(tb_ecf_permissoes.per_alterar_preco, '#39'N'#39') as per_al' +
+        'terar_preco,'
       '    tb_usuario.usu_nome'
       'from tb_ecf_permissoes'
       
@@ -39,7 +70,8 @@ object DMPermissoesECF: TDMPermissoesECF
       '   ('
       '      (tb_ecf_permissoes.per_empresa = :per_empresa)'
       '   )'
-      'order by tb_usuario.usu_nome')
+      'order by tb_usuario.usu_nome'
+      '')
     Left = 80
     Top = 88
     ParamData = <
@@ -157,6 +189,24 @@ object DMPermissoesECF: TDMPermissoesECF
       DisplayLabel = 'Limite'
       FieldName = 'PER_LIBERAR_LIMITE'
       Origin = 'PER_LIBERAR_LIMITE'
+      Size = 1
+    end
+    object fdqryLISTA_PERMISSOES_ECFPER_FILTRAR_VENDA: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Filtrar Venda'
+      FieldName = 'PER_FILTRAR_VENDA'
+      Origin = 'PER_FILTRAR_VENDA'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 1
+    end
+    object fdqryLISTA_PERMISSOES_ECFPER_ALTERAR_PRECO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Alt. Pre'#231'o'
+      FieldName = 'PER_ALTERAR_PRECO'
+      Origin = 'PER_ALTERAR_PRECO'
+      ProviderFlags = []
+      ReadOnly = True
       Size = 1
     end
   end
@@ -294,6 +344,16 @@ object DMPermissoesECF: TDMPermissoesECF
       Origin = 'PER_LIBERAR_LIMITE'
       Size = 1
     end
+    object fdqryTB_PERMISSOES_ECFPER_ALTERAR_PRECO: TStringField
+      FieldName = 'PER_ALTERAR_PRECO'
+      Origin = 'PER_ALTERAR_PRECO'
+      Size = 1
+    end
+    object fdqryTB_PERMISSOES_ECFPER_FILTRAR_VENDA: TStringField
+      FieldName = 'PER_FILTRAR_VENDA'
+      Origin = 'PER_FILTRAR_VENDA'
+      Size = 1
+    end
   end
   object fdqryCARTAO_SENHA: TFDQuery
     Connection = DMBase.fdconBase
@@ -345,11 +405,12 @@ object DMPermissoesECF: TDMPermissoesECF
       'PER_SENHA=PER_SENHA')
     DataSet = fdqryCARTAO_SENHA
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 400
     Top = 136
   end
   object frxrprtCARTAO_SENHA: TfrxReport
-    Version = '5.3.16'
+    Version = '2022.1.3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -384,7 +445,10 @@ object DMPermissoesECF: TDMPermissoesECF
       RightMargin = 10.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object Memo1: TfrxMemoView
+        AllowVectorExport = True
         Left = 379.464859840000000000
         Top = 0.220470000000000000
         Width = 340.157480310000000000
@@ -398,6 +462,7 @@ object DMPermissoesECF: TDMPermissoesECF
         ParentFont = False
       end
       object Picture1: TfrxPictureView
+        AllowVectorExport = True
         Left = 3.779530000000000000
         Top = 0.220470000000000000
         Width = 340.157480310000000000
@@ -2826,6 +2891,7 @@ object DMPermissoesECF: TDMPermissoesECF
         TransparentColor = clWhite
       end
       object Memo3: TfrxMemoView
+        AllowVectorExport = True
         Left = 340.157700000000000000
         Top = 207.874150000000000000
         Width = 45.354360000000000000
@@ -2838,6 +2904,7 @@ object DMPermissoesECF: TDMPermissoesECF
         ParentFont = False
       end
       object Memo2: TfrxMemoView
+        AllowVectorExport = True
         Left = 336.378170000000000000
         Width = 45.354360000000000000
         Font.Charset = DEFAULT_CHARSET
@@ -2849,6 +2916,7 @@ object DMPermissoesECF: TDMPermissoesECF
         ParentFont = False
       end
       object Memo4: TfrxMemoView
+        AllowVectorExport = True
         Left = 340.157700000000000000
         Width = 37.795300000000000000
         Height = 207.874015750000000000
@@ -2857,6 +2925,7 @@ object DMPermissoesECF: TDMPermissoesECF
         Font.Height = -7
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         HAlign = haCenter
         Memo.UTF8W = (
           '|'
@@ -2888,6 +2957,7 @@ object DMPermissoesECF: TDMPermissoesECF
         ParentFont = False
       end
       object BarCode1: TfrxBarCodeView
+        AllowVectorExport = True
         ShiftMode = smDontShift
         Left = 475.000310000000000000
         Top = 68.015770000000000000
@@ -2895,9 +2965,11 @@ object DMPermissoesECF: TDMPermissoesECF
         Height = 124.724490000000000000
         BarType = bcCode39
         Expression = '<frxDBCARTAO_SENHA."PER_SENHA">'
+        Frame.Typ = []
         HAlign = haCenter
         Rotation = 0
         ShowText = False
+        TestLine = False
         Text = '12345678'
         WideBarRatio = 2.000000000000000000
         Zoom = 1.000000000000000000
@@ -2906,8 +2978,10 @@ object DMPermissoesECF: TDMPermissoesECF
         Font.Height = -12
         Font.Name = 'Arial'
         Font.Style = []
+        ColorBar = clBlack
       end
       object Memo10: TfrxMemoView
+        AllowVectorExport = True
         Left = 367.016080000000000000
         Top = 10.779530000000000000
         Width = 336.378133390000000000
@@ -2917,6 +2991,7 @@ object DMPermissoesECF: TDMPermissoesECF
         Font.Height = -21
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Memo.UTF8W = (
           'USU'#193'RIO: [frxDBCARTAO_SENHA."USU_NOME"]')
         ParentFont = False

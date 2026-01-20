@@ -2,48 +2,55 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
   Caption = 'Manuten'#231#227'o de Acerto de Estoque'
   ClientHeight = 391
   ClientWidth = 530
-  ExplicitWidth = 542
-  ExplicitHeight = 429
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 546
+  ExplicitHeight = 430
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 331
     Width = 530
-    ExplicitTop = 312
-    ExplicitWidth = 526
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 331
+    ExplicitWidth = 530
     inherited btnCancelar: TcxButton
       Left = 225
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 221
+      ExplicitLeft = 225
     end
     inherited btnConfirmar: TcxButton
       Left = 326
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 322
+      ExplicitLeft = 326
     end
     inherited btnFechar: TcxButton
       Left = 427
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 423
+      ExplicitLeft = 427
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 530
     Height = 331
-    ExplicitWidth = 526
-    ExplicitHeight = 312
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 530
+    ExplicitHeight = 331
     inherited pgcManutencao: TPageControl
       Width = 526
       Height = 327
-      ExplicitWidth = 522
-      ExplicitHeight = 308
+      ExplicitWidth = 526
+      ExplicitHeight = 327
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 518
         ExplicitHeight = 299
         inherited pnlDadosPrincipais: TPanel
           Width = 518
           Height = 299
-          ExplicitWidth = 514
-          ExplicitHeight = 280
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 518
+          ExplicitHeight = 299
           object lblCodigo: TLabel
             Left = 13
             Top = 11

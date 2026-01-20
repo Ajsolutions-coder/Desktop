@@ -27,7 +27,7 @@ uses
   cxContainer, cxEdit, cxTextEdit, cxDBEdit, cxMaskEdit, cxSpinEdit, cxTimeEdit,
   Vcl.Mask, JvExMask, JvToolEdit, JvDBControls, cxImage, UClassProgramasRadio,
   UDMProgramasRadio, UDMBase, UClassGlobal, JvExStdCtrls, JvCombobox,
-  JvDBCombobox, cxCheckBox;
+  JvDBCombobox, cxCheckBox, cxDropDownEdit, cxCalc, dxSkinWXI, dxUIAClasses;
 
 type
   TfrmManProgramasRadio = class(TFrmManPadrao)

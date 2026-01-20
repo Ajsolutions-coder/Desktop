@@ -2,50 +2,57 @@ inherited FrmManConsultaProduto: TFrmManConsultaProduto
   Caption = 'Consulta de Produtos.'
   ClientHeight = 336
   ClientWidth = 906
-  ExplicitWidth = 912
-  ExplicitHeight = 365
-  PixelsPerInch = 96
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 922
+  ExplicitHeight = 375
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 290
+    Top = 276
     Width = 906
-    ExplicitTop = 290
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 276
     ExplicitWidth = 906
-    inherited btnFechar: TBitBtn
-      Left = 774
-      ExplicitLeft = 774
-    end
-    inherited btnCancelar: TBitBtn
-      Left = 645
+    inherited btnCancelar: TcxButton
+      Left = 601
       Enabled = False
+      LookAndFeel.SkinName = ''
       Visible = False
-      ExplicitLeft = 645
+      ExplicitLeft = 601
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 773
-      ExplicitLeft = 773
+    inherited btnConfirmar: TcxButton
+      Left = 702
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 702
+    end
+    inherited btnFechar: TcxButton
+      Left = 803
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 803
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 906
-    Height = 290
+    Height = 276
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 906
-    ExplicitHeight = 290
+    ExplicitHeight = 276
     inherited pgcManutencao: TPageControl
       Width = 902
-      Height = 286
+      Height = 272
       ExplicitWidth = 902
-      ExplicitHeight = 286
+      ExplicitHeight = 272
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 894
-        ExplicitHeight = 258
+        ExplicitHeight = 244
         inherited pnlDadosPrincipais: TPanel
           Width = 894
-          Height = 258
+          Height = 244
+          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 894
-          ExplicitHeight = 258
+          ExplicitHeight = 244
           object Label7: TLabel
             Left = 14
             Top = 8

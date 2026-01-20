@@ -131,7 +131,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
     inherited pgcManutencao: TPageControl
       Width = 845
       Height = 531
-      ActivePage = tsMDFe
       ParentFont = False
       OnChange = pgcManutencaoChange
       ExplicitWidth = 845
@@ -6041,7 +6040,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
               end
               object dbedtMAN_DT_EMISSAO: TJvDBDateEdit
                 Left = 10
-                Top = 79
+                Top = 82
                 Width = 105
                 Height = 21
                 DataField = 'MAN_DT_EMISSAO'
@@ -6362,6 +6361,7 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                 ParentFont = False
                 ShowNullDate = False
                 TabOrder = 0
+                DisabledTextColor = clWindowText
               end
               object dbedtMAN_HORA_SAIDA: TcxDBTimeEdit
                 Left = 10
@@ -6369,8 +6369,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                 DataBinding.DataField = 'MAN_HORA_SAIDA'
                 DataBinding.DataSource = DMManifestoEletronico.dsTB_MANIFESTO
                 ParentFont = False
-                Properties.TimeFormat = tfHourMin
-                Properties.ValidateOnEnter = False
                 Style.Font.Charset = DEFAULT_CHARSET
                 Style.Font.Color = clWindowText
                 Style.Font.Height = -11
@@ -6641,7 +6639,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                     ParentFont = False
                     TabOrder = 0
                     OnClick = btnGerarClick
-                    ExplicitTop = -4
                   end
                   object btnValidar: TBitBtn
                     Left = 2
@@ -8205,7 +8202,6 @@ inherited frmManManifestoEletronico: TfrmManManifestoEletronico
                     ParentFont = False
                     TabOrder = 0
                     OnClick = btnEncerrarClick
-                    ExplicitTop = -4
                   end
                   object btnImprimirEnc: TBitBtn
                     Left = 2

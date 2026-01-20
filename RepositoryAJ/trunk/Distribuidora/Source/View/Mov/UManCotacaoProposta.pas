@@ -61,7 +61,6 @@ type
     btnIncluirCliente: TSpeedButton;
     Label4: TLabel;
     dbedtCOTP_FORNECEDOR: TJvDBComboEdit;
-    dbcbbCOTP_FORNECEDOR: TcxDBLookupComboBox;
     Label6: TLabel;
     dbedtCOTP_UN: TcxDBTextEdit;
     lbl10: TLabel;
@@ -82,6 +81,7 @@ type
     edtQtdeItem: TJvCalcEdit;
     edtValorItem: TJvCalcEdit;
     edtDtLimite: TJvDateEdit;
+    edtNomeFornecedor: TcxTextEdit;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -237,6 +237,7 @@ begin
         dbedtCOTP_FORNECEDOR.SetFocus;
         raise Exception.Create('Fornecedor INATIVO não pode ser informado.');
       end;
+      edtNomeFornecedor.Text := vFornecedor.ForRSocialNome;
     end;
   finally
     FreeAndNil(vFornecedor);
