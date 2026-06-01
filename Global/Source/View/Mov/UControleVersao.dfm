@@ -4,8 +4,8 @@
   BorderIcons = []
   BorderStyle = bsSingle
   Caption = 'Controle de Vers'#227'o'
-  ClientHeight = 545
-  ClientWidth = 1094
+  ClientHeight = 597
+  ClientWidth = 490
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -14,13 +14,14 @@
   Font.Style = []
   Position = poMainFormCenter
   OnClose = FormClose
+  OnKeyDown = FormKeyDown
   OnShow = FormShow
   TextHeight = 13
   object pgcControle: TPageControl
     Left = 0
     Top = 0
-    Width = 1094
-    Height = 511
+    Width = 490
+    Height = 563
     ActivePage = tsVersao
     Align = alClient
     TabOrder = 0
@@ -29,8 +30,8 @@
       object pnlDados: TPanel
         Left = 0
         Top = 0
-        Width = 1086
-        Height = 483
+        Width = 482
+        Height = 535
         Align = alClient
         BevelInner = bvRaised
         BevelOuter = bvLowered
@@ -43,144 +44,11 @@
         ParentFont = False
         ShowCaption = False
         TabOrder = 0
-        object grpVersões: TGroupBox
-          AlignWithMargins = True
-          Left = 5
-          Top = 2
-          Width = 440
-          Height = 476
-          Margins.Top = 0
-          Align = alLeft
-          Caption = 'Vers'#245'es'
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWindowText
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = [fsBold]
-          ParentFont = False
-          TabOrder = 0
-          object cxgrdCadastro: TcxGrid
-            Left = 2
-            Top = 15
-            Width = 436
-            Height = 433
-            Align = alClient
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 0
-            LookAndFeel.NativeStyle = True
-            object cxgrdCadastroDBTableView1: TcxGridDBTableView
-              Navigator.Buttons.CustomButtons = <>
-              FilterBox.Visible = fvNever
-              FindPanel.InfoText = 'Pesquisa R'#225'pida'
-              FindPanel.Position = fppBottom
-              FindPanel.ShowClearButton = False
-              FindPanel.ShowCloseButton = False
-              FindPanel.ShowFindButton = False
-              ScrollbarAnnotations.CustomAnnotations = <>
-              DataController.DataSource = DMControleVersao.dsLISTA_CONTROLE_VERSAO
-              DataController.Filter.Options = [fcoCaseInsensitive]
-              DataController.Summary.DefaultGroupSummaryItems = <>
-              DataController.Summary.FooterSummaryItems = <
-                item
-                  Format = ',0'
-                  Kind = skCount
-                  FieldName = 'CTR_ID'
-                  Column = cxgrdCadastroDBTableView1CTR_STATUS
-                end>
-              DataController.Summary.SummaryGroups = <>
-              FilterRow.Visible = True
-              FilterRow.ApplyChanges = fracImmediately
-              OptionsCustomize.ColumnsQuickCustomization = True
-              OptionsData.CancelOnExit = False
-              OptionsData.Deleting = False
-              OptionsData.DeletingConfirmation = False
-              OptionsData.Inserting = False
-              OptionsView.Footer = True
-              OptionsView.GroupByBox = False
-              OptionsView.Indicator = True
-              Preview.Visible = True
-              object cxgrdCadastroDBTableView1CTR_STATUS: TcxGridDBColumn
-                DataBinding.FieldName = 'CTR_STATUS'
-                PropertiesClassName = 'TcxImageComboBoxProperties'
-                Properties.Images = DMBase.ilCirculosStatus
-                Properties.ImmediatePost = True
-                Properties.Items = <
-                  item
-                    Description = 'PENDENTE'
-                    ImageIndex = 0
-                    Value = 'P'
-                  end
-                  item
-                    Description = 'ATUALIZADO'
-                    ImageIndex = 1
-                    Value = 'A'
-                  end
-                  item
-                    Description = 'ATUALIZADO COM ERROS'
-                    ImageIndex = 2
-                    Value = 'E'
-                  end>
-                Properties.ShowDescriptions = False
-                Width = 44
-              end
-              object cxgrdCadastroDBTableView1CTR_ID: TcxGridDBColumn
-                DataBinding.FieldName = 'CTR_ID'
-                Options.Editing = False
-                Width = 58
-              end
-              object cxgrdCadastroDBTableView1CTR_VERSAO: TcxGridDBColumn
-                DataBinding.FieldName = 'CTR_VERSAO'
-                Options.Editing = False
-                Styles.Content = cxstylCor3
-                Width = 95
-              end
-              object cxgrdCadastroDBTableView1CTR_ACAO: TcxGridDBColumn
-                DataBinding.FieldName = 'CTR_ACAO'
-                Options.Editing = False
-                Width = 78
-              end
-              object cxgrdCadastroDBTableView1CTR_DT_ATUALIZACAO: TcxGridDBColumn
-                DataBinding.FieldName = 'CTR_DT_ATUALIZACAO'
-                Options.Editing = False
-                Width = 128
-              end
-            end
-            object cxgrdCadastroLevel1: TcxGridLevel
-              GridView = cxgrdCadastroDBTableView1
-            end
-          end
-          object ActionToolBar1: TActionToolBar
-            Left = 2
-            Top = 448
-            Width = 436
-            Height = 26
-            ActionManager = actmgrLegenda
-            Align = alBottom
-            Caption = 'ActionToolBar1'
-            Color = clMenuBar
-            ColorMap.DisabledFontColor = 10461087
-            ColorMap.HighlightColor = clWhite
-            ColorMap.BtnSelectedFont = clBlack
-            ColorMap.UnusedColor = clWhite
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clBlack
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            Spacing = 0
-          end
-        end
         object pnlMensagens: TPanel
-          Left = 448
+          Left = 2
           Top = 2
-          Width = 636
-          Height = 479
+          Width = 478
+          Height = 531
           Align = alClient
           BevelOuter = bvNone
           Font.Charset = DEFAULT_CHARSET
@@ -191,7 +59,7 @@
           ParentBackground = False
           ParentFont = False
           ShowCaption = False
-          TabOrder = 1
+          TabOrder = 0
           object grpProgresso: TGroupBox
             AlignWithMargins = True
             Left = 3
@@ -199,7 +67,6 @@
             Width = 630
             Height = 115
             Margins.Top = 0
-            Align = alBottom
             Caption = 'Progresso'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -208,6 +75,7 @@
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            Visible = False
             object dbmmoCTR_LOG: TcxDBMemo
               Left = 2
               Top = 15
@@ -235,7 +103,6 @@
             Width = 630
             Height = 107
             Margins.Top = 0
-            Align = alBottom
             Caption = 'Erros'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -244,6 +111,7 @@
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            Visible = False
             object dbmmoCTR_ERROS: TcxDBMemo
               Left = 2
               Top = 15
@@ -267,9 +135,9 @@
           object grpScript: TGroupBox
             AlignWithMargins = True
             Left = 3
-            Top = 0
-            Width = 630
-            Height = 248
+            Top = 300
+            Width = 472
+            Height = 228
             Margins.Top = 0
             Align = alClient
             Caption = 'Script'
@@ -281,8 +149,9 @@
             ParentFont = False
             TabOrder = 2
             object dbmmoCTR_SCRIPT: TcxDBMemo
-              Left = 2
-              Top = 15
+              AlignWithMargins = True
+              Left = 5
+              Top = 18
               Align = alClient
               DataBinding.DataField = 'CTR_SCRIPT'
               DataBinding.DataSource = DMControleVersao.dsLISTA_CONTROLE_VERSAO
@@ -296,8 +165,142 @@
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 231
-              Width = 626
+              Height = 205
+              Width = 462
+            end
+          end
+          object grpVersões: TGroupBox
+            AlignWithMargins = True
+            Left = 3
+            Top = 0
+            Width = 472
+            Height = 297
+            Margins.Top = 0
+            Align = alTop
+            Caption = 'Vers'#245'es'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 3
+            object cxgrdCadastro: TcxGrid
+              AlignWithMargins = True
+              Left = 5
+              Top = 18
+              Width = 462
+              Height = 248
+              Align = alClient
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 0
+              LookAndFeel.NativeStyle = True
+              object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
+                Navigator.Buttons.CustomButtons = <>
+                FilterBox.Visible = fvNever
+                FindPanel.InfoText = 'Pesquisa R'#225'pida'
+                FindPanel.Position = fppBottom
+                FindPanel.ShowClearButton = False
+                FindPanel.ShowCloseButton = False
+                FindPanel.ShowFindButton = False
+                ScrollbarAnnotations.CustomAnnotations = <>
+                DataController.DataSource = DMControleVersao.dsLISTA_CONTROLE_VERSAO
+                DataController.Filter.Options = [fcoCaseInsensitive]
+                DataController.Summary.DefaultGroupSummaryItems = <>
+                DataController.Summary.FooterSummaryItems = <
+                  item
+                    Format = ',0'
+                    Kind = skCount
+                    FieldName = 'CTR_ID'
+                    Column = cxgrdbclmnCadastroDBTableView1CTR_STATUS
+                  end>
+                DataController.Summary.SummaryGroups = <>
+                FilterRow.Visible = True
+                FilterRow.ApplyChanges = fracImmediately
+                OptionsCustomize.ColumnsQuickCustomization = True
+                OptionsData.CancelOnExit = False
+                OptionsData.Deleting = False
+                OptionsData.DeletingConfirmation = False
+                OptionsData.Inserting = False
+                OptionsView.Footer = True
+                OptionsView.GroupByBox = False
+                OptionsView.Indicator = True
+                Preview.Visible = True
+                object cxgrdbclmnCadastroDBTableView1CTR_STATUS: TcxGridDBColumn
+                  DataBinding.FieldName = 'CTR_STATUS'
+                  PropertiesClassName = 'TcxImageComboBoxProperties'
+                  Properties.Images = DMBase.ilCirculosStatus
+                  Properties.ImmediatePost = True
+                  Properties.Items = <
+                    item
+                      Description = 'PENDENTE'
+                      ImageIndex = 0
+                      Value = 'P'
+                    end
+                    item
+                      Description = 'ATUALIZADO'
+                      ImageIndex = 1
+                      Value = 'A'
+                    end
+                    item
+                      Description = 'ATUALIZADO COM ERROS'
+                      ImageIndex = 2
+                      Value = 'E'
+                    end>
+                  Properties.ShowDescriptions = False
+                  Width = 44
+                end
+                object cxgrdbclmnCadastroDBTableView1CTR_ID: TcxGridDBColumn
+                  DataBinding.FieldName = 'CTR_ID'
+                  Options.Editing = False
+                  Width = 58
+                end
+                object cxgrdbclmnCadastroDBTableView1CTR_VERSAO: TcxGridDBColumn
+                  DataBinding.FieldName = 'CTR_VERSAO'
+                  Options.Editing = False
+                  Styles.Content = cxstylCor3
+                  Width = 95
+                end
+                object cxgrdbclmnCadastroDBTableView1CTR_ACAO: TcxGridDBColumn
+                  DataBinding.FieldName = 'CTR_ACAO'
+                  Options.Editing = False
+                  Width = 78
+                end
+                object cxgrdbclmnCadastroDBTableView1CTR_DT_ATUALIZACAO: TcxGridDBColumn
+                  DataBinding.FieldName = 'CTR_DT_ATUALIZACAO'
+                  Options.Editing = False
+                  Width = 128
+                end
+              end
+              object cxgrdlvlCadastroLevel1: TcxGridLevel
+                GridView = cxgrdbtblvwCadastroDBTableView1
+              end
+            end
+            object actntlbr: TActionToolBar
+              Left = 2
+              Top = 269
+              Width = 468
+              Height = 26
+              ActionManager = actmgrLegenda
+              Align = alBottom
+              Caption = 'actntlbr'
+              Color = clMenuBar
+              ColorMap.DisabledFontColor = 10461087
+              ColorMap.HighlightColor = clWhite
+              ColorMap.BtnSelectedFont = clBlack
+              ColorMap.UnusedColor = clWhite
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlack
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              Spacing = 0
             end
           end
         end
@@ -306,8 +309,8 @@
   end
   object pnlControles: TPanel
     Left = 0
-    Top = 511
-    Width = 1094
+    Top = 563
+    Width = 490
     Height = 34
     Align = alBottom
     BevelInner = bvRaised
@@ -326,7 +329,7 @@
       Width = 167
       Height = 30
       Align = alLeft
-      Caption = 'Atualizar [F4]'
+      Caption = 'Atualizar'
       LookAndFeel.NativeStyle = True
       LookAndFeel.SkinName = 'UserSkin'
       OptionsImage.Glyph.SourceDPI = 96
@@ -469,14 +472,15 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAtualizarClick
+      ExplicitLeft = 4
     end
     object btnSair: TcxButton
-      Left = 909
+      Left = 305
       Top = 2
       Width = 183
       Height = 30
       Align = alRight
-      Caption = 'Sair [ESC]'
+      Caption = 'Sair'
       LookAndFeel.NativeStyle = True
       LookAndFeel.SkinName = 'UserSkin'
       OptionsImage.Glyph.SourceDPI = 96
@@ -672,11 +676,10 @@
             Caption = 'A&tualizado com erros'
             ImageIndex = 2
           end>
-        ActionBar = ActionToolBar1
       end>
     Images = DMBase.ilCirculosStatus
-    Left = 200
-    Top = 288
+    Left = 320
+    Top = 280
     StyleName = 'Platform Default'
     object actAtualizado: TAction
       Category = 'Legenda'

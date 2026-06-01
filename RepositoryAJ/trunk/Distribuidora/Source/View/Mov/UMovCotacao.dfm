@@ -2,17 +2,21 @@ inherited FrmMovCotacao: TFrmMovCotacao
   Caption = 'Cota'#231#245'es'
   ClientHeight = 594
   ClientWidth = 1132
+  StyleElements = [seFont, seClient, seBorder]
   ExplicitWidth = 1148
   ExplicitHeight = 633
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1132
     Height = 553
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 1132
     ExplicitHeight = 553
     inherited pnlControles: TPanel
       Top = 488
       Width = 1122
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 488
       ExplicitWidth = 1122
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -40,20 +44,26 @@ inherited FrmMovCotacao: TFrmMovCotacao
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 1122
+      StyleElements = [seFont, seClient, seBorder]
       ExplicitWidth = 1122
       DesignSize = (
         1122
         46)
+      inherited lb2: TLabel
+        StyleElements = [seFont, seClient, seBorder]
+      end
       inherited cbbFiltro: TcxComboBox
         ExplicitWidth = 201
         Width = 201
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1034
-        ExplicitWidth = 121
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 350
@@ -73,9 +83,8 @@ inherited FrmMovCotacao: TFrmMovCotacao
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1122
-      Height = 410
       ExplicitWidth = 1122
-      ExplicitHeight = 409
+      ExplicitHeight = 386
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMCotacao.dsLISTA_COTACAO
         object cxgrdCadastroDBTableView1COT_STATUS: TcxGridDBColumn
@@ -142,6 +151,7 @@ inherited FrmMovCotacao: TFrmMovCotacao
     inherited pnlButoon: TPanel
       Top = 461
       Width = 1122
+      StyleElements = [seFont, seClient, seBorder]
       ExplicitTop = 461
       ExplicitWidth = 1122
       inherited acttb1: TActionToolBar
@@ -150,9 +160,13 @@ inherited FrmMovCotacao: TFrmMovCotacao
         ExplicitWidth = 1120
       end
     end
+    inherited pgbStatus: TcxProgressBar
+      Width = 1122
+    end
   end
   inherited pnlTitulo: TPanel
     Width = 1132
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 1132
   end
   inherited cxstylrpstryCores: TcxStyleRepository

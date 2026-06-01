@@ -1,10 +1,12 @@
-unit UClassRecebimento;
+Ôªøunit UClassRecebimento;
 
 interface
 
 uses
   UClassGlobal, UDMRecebimento, DB, FireDAC.Comp.Client, UDMBase, SysUtils,
-  Forms, Vcl.Dialogs, Vcl.Controls, frxClass, ACBrBoletoConversao, ACBrBoleto;
+  Forms, Vcl.Dialogs, Vcl.Controls, frxClass, ACBrBoletoConversao, ACBrBoleto,
+  cxGridLevel, cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridCustomView,
+  cxGrid, Winapi.Windows;
 
 type
   TRecebimento = class
@@ -174,7 +176,7 @@ function RetornaDadosRecebimento(pRecebimento: Integer; pData: TDate): TRecebime
 procedure AlterarStatusRecebimentoAntigo(pRecebimento: Integer; pTransacao: TFDTransaction; pDataPgto: TDate);
 
   // Retorna o total de recebimentos do cliente dependendo dos parametros informados
-  // Total de crÈdito ou dÈbito ou juros aberto ou baixado
+  // Total de cr√©dito ou d√©bito ou juros aberto ou baixado
 function TotalRecebimentosCliente(pCliente: integer; pAberto, pTipo: string; pTransacao: TFDTransaction): Currency;
 
   // Recebimento Item
@@ -204,7 +206,7 @@ function RetornaStatusRecebimento(pRecebimento: Integer; pData: TDate; pTransaca
 procedure CancelarRecebimentoCriado(pOrigem: string; pIdOrigem: Integer; pTransacao: TFDTransaction);
 //  procedure LancarMovimentacaoPlanoContas(pObjRecebimentoItem: TRecebimentoItem; pTransacao: TFDTransaction);
 
-  //Calcular comiss„o Recebimentos
+  //Calcular comiss√£o Recebimentos
 
 function CalculaValorComissaoRecebimento(pPercComissao, pValorRecebimento: Currency): Currency;
 
@@ -285,7 +287,7 @@ procedure AbrirQueryRelCxAnaliticoFormaPgtoNovo(pDataInicial, pDataFinal: TDate;
 
 procedure FecharQueryRelCxAnaliticoFormaPgto;
 
-  // RelatÛrios Comiss„o
+  // Relat√≥rios Comiss√£o
 procedure AbrirQueryRelComissaoSintetico(pVendedor: Integer; pDataInicial, pDataFinal: TDate);
 
 procedure FecharQueryRelComissaoSintetico;
@@ -335,7 +337,7 @@ procedure GerarBoletosAvulso(pBoletoConf, pIdCobranca: integer; pImprimirBoleto:
 
 function VerificarDuplicidadeRecebimento(pAcao, pDocumento: string; pCliente: Integer): Integer;
 
-  // ConfiguraÁ„o da impress„o dos itens de borderÙ
+  // Configura√ß√£o da impress√£o dos itens de border√¥
 procedure AbrirQueryConf();
 
 procedure IniciarCadastroConf();
@@ -344,16 +346,20 @@ procedure FinalizarCadastroConf(Botao: string);
 
 procedure ExcluirPedidosSelecionados(pIdOrigem: Integer; pTransacao: TFDTransaction);
 
+procedure VerificarSelecao(pSituacao: String; pRegistros: TCxGridDBTableView);
+procedure IncluirBorderoRecebimentoNovo(pRegistros: TCxGridDBTableView);
+
 var
-    // Querys para LanÁar a Auditoria
+  // Querys para Lan√ßar a Auditoria
   QryAnterior, QryNovo: TFDQuery;
-  vHint: THintWindow;
+  QryAnteriorConf, QryNovoConf: TFDQuery;
+  vAcaoConf, vDescRecebimento: string;
 
 implementation
 
 uses
   UClassCliente, UClassFormaPagto, UClassAuditoria, UClassBoleto, UCadBoletoConf,
-  UDMBoleto, UClassMovimentoConta;
+  UDMBoleto, UClassMovimentoConta, UManBorderoRecebimento, UClassBorderoRecebimento, UDMBorderoRecebimento;
 
 procedure AbrirQueryLista;
 begin
@@ -490,12 +496,12 @@ procedure AbrirQuery(pAbertura: TParametro);
 begin
   // Abrir Query para Lookup com Cliente
   UClassCliente.AbrirQueryPesquisa;
-  // Abrir Query para manutenÁ„o do Recebimento
+  // Abrir Query para manuten√ß√£o do Recebimento
   DMRecebimento.fdqryTB_RECEBIMENTO.Close;
   DMRecebimento.fdqryTB_RECEBIMENTO.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMRecebimento.fdqryTB_RECEBIMENTO.ParamByName('rec_id').AsInteger := pAbertura.pInteger01;
   DMRecebimento.fdqryTB_RECEBIMENTO.Open;
-  // Abrir Query MovimentaÁ„o Recebimentos
+  // Abrir Query Movimenta√ß√£o Recebimentos
   UclassRecebimento.AbrirQueryItem(DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger);
 end;
 
@@ -534,7 +540,7 @@ begin
 
       if (Acao = 'I') then
       begin
-        // Alimentar Objeto RecebimentoItem para inclus„o do registro de MovimentaÁ„o
+        // Alimentar Objeto RecebimentoItem para inclus√£o do registro de Movimenta√ß√£o
         ClassRecebimentoItem := TRecebimentoItem.Create;
         try
           ClassRecebimentoItem.RitRecebimento := DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger;
@@ -546,28 +552,28 @@ begin
           ClassRecebimentoItem.RitOrigemMovimento := 'MANUAL';
           ClassRecebimentoItem.RitOrigemNumero := DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger;
           ClassRecebimentoItem.RitUsuario := TGlobal.GetInstance.UsuId;
-          // Incluir MovimentaÁ„o para o Recebimento
+          // Incluir Movimenta√ß√£o para o Recebimento
           UClassRecebimento.IncluirMovimentacaoRecebimento(ClassRecebimentoItem, DMRecebimento.fdtrnsRecebimento);
         finally
           FreeAndNil(ClassRecebimentoItem);
         end;
       end;
-      // SÛ lanÁa Plano de contas de for Manual (Se n„o for a origem j· lanÁou)
+      // S√≥ lan√ßa Plano de contas de for Manual (Se n√£o for a origem j√° lan√ßou)
       if (Acao <> 'V') and (DMRecebimento.fdqryTB_RECEBIMENTOREC_ORIGEM.AsString = 'MANUAL') then
         UClassRecebimento.LancarMovimentacaoPlanoContas();
     end
     else if (Acao = 'E') then
     begin
-      // Excluir MovimentaÁıes Recebimento
+      // Excluir Movimenta√ß√µes Recebimento
       UClassRecebimento.ExcluirRecebimentoItem(DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger, 0, DMRecebimento.fdtrnsRecebimento);
-      // Cancelar MovimentaÁ„o de Plano de Contas
+      // Cancelar Movimenta√ß√£o de Plano de Contas
       UClassMovimentoConta.ExcluirMovimentacaoConta('REC', DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger, DMRecebimento.fdtrnsRecebimento);
       // Excluir Recebimento
       DMRecebimento.fdqryTB_RECEBIMENTO.Delete;
     end
     else if (Acao = 'C') then
     begin
-       // Alimentar Objeto RecebimentoItem para inclus„o do registro de MovimentaÁ„o
+       // Alimentar Objeto RecebimentoItem para inclus√£o do registro de Movimenta√ß√£o
       ClassRecebimentoItem := TRecebimentoItem.Create;
       try
         ClassRecebimentoItem.RitRecebimento := DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger;
@@ -579,15 +585,15 @@ begin
         ClassRecebimentoItem.RitOrigemMovimento := 'MANUAL';
         ClassRecebimentoItem.RitOrigemNumero := DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger;
         ClassRecebimentoItem.RitUsuario := TGlobal.GetInstance.UsuId;
-        // Incluir MovimentaÁ„o para o Recebimento
+        // Incluir Movimenta√ß√£o para o Recebimento
         UClassRecebimento.IncluirMovimentacaoRecebimento(ClassRecebimentoItem, DMRecebimento.fdtrnsRecebimento);
       finally
         FreeAndNil(ClassRecebimentoItem);
       end;
-      // Cancelar MovimentaÁ„o de Plano de Contas
+      // Cancelar Movimenta√ß√£o de Plano de Contas
       UClassMovimentoConta.CancelarMovimentacaoConta('REC', DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsInteger, DMRecebimento.fdtrnsRecebimento);
 
-      // Coloca Query em EdiÁ„o e muda Status para CANCELADO
+      // Coloca Query em Edi√ß√£o e muda Status para CANCELADO
       DMRecebimento.fdqryTB_RECEBIMENTO.Edit;
       DMRecebimento.fdqryTB_RECEBIMENTOREC_STATUS.AsString := 'CN';
       DMRecebimento.fdqryTB_RECEBIMENTOREC_ABERTO.AsString := 'N';
@@ -600,7 +606,7 @@ begin
       QryNovo := DMRecebimento.fdqryTB_RECEBIMENTO;
       UClassAuditoria.AuditarQuery('TB_RECEBIMENTO', 'RECEBIMENTOS', vRecID, vRecDoc, Acao, getNow, QryAnterior, QryNovo, DMRecebimento.fdtrnsRecebimento, TGlobal.GetInstance.UsuId);
     end;
-    // Comitar e fechar TransaÁ„o
+    // Comitar e fechar Transa√ß√£o
     if (DMRecebimento.fdtrnsRecebimento.Active) then
       DMRecebimento.fdtrnsRecebimento.Commit;
   end;
@@ -620,11 +626,11 @@ begin
       DMRecebimento.fdtrnsRecebimento.Rollback;
 //    end;
   end;
-  // Fechar Query ManutenÁ„o Recebimento
+  // Fechar Query Manuten√ß√£o Recebimento
   DMRecebimento.fdqryTB_RECEBIMENTO.Close;
   // Fechar Query Lookup Cliente
   UClassCliente.FecharQueryPesquisa;
-  // Fechar Query MovimentaÁ„o Recebimento
+  // Fechar Query Movimenta√ß√£o Recebimento
   UClassRecebimento.FecharQueryItem;
   // Fehar Query que mostra auditoria do registro
   UClassAuditoria.FecharQueryAuditoriaRegistro;
@@ -672,7 +678,7 @@ begin
   begin
     // 1 - Abrir o dataset
     AbrirQuery(pAbertura);
-    // 2 - Colocar o dataset em modo de ediÁ„o
+    // 2 - Colocar o dataset em modo de edi√ß√£o
     DMRecebimento.fdqryTB_RECEBIMENTO.Edit;
 
     // Copiar Query para Auditar
@@ -882,14 +888,16 @@ begin
     Query.ParamByName('REC_EDITADO').AsString := 'N';
 
     Query.ExecSQL;
-//    if (pTransacao.Active) then
-//      pTransacao.CommitRetaining;
+
+    if (pTransacao.Active) then
+      pTransacao.Commit;
+
     Query.Close;
   finally
     FreeAndNil(Query);
   end;
 
-  // Incluir MovimentaÁ„o Recebimento
+  // Incluir Movimenta√ß√£o Recebimento
   objRecebimentoItem := TRecebimentoItem.Create;
   try
     objRecebimentoItem.RitRecebimento := vRecebimentoId;
@@ -1015,6 +1023,7 @@ begin
     Query.SQL.Add('     tb_recebimento.rec_vendedor,                                      ');
     Query.SQL.Add('     tb_recebimento.rec_cobrar_juros,                                  ');
     Query.SQL.Add('     tb_recebimento.rec_dias_atraso,                                   ');
+    Query.SQL.Add('     tb_recebimento.rec_aberto,                                        ');
     Query.SQL.Add('     tb_cliente.cli_rsocial_nome                                       ');
     Query.SQL.Add(' from tb_recebimento                                                   ');
     Query.SQL.Add('    left outer join tb_cliente on (tb_recebimento.rec_empresa = tb_cliente.cli_empresa) and (tb_recebimento.rec_cliente = tb_cliente.cli_id) ');
@@ -1030,20 +1039,23 @@ begin
     Query.Open;
     if (Query.RecordCount > 0) then
     begin
-      vObjRecebimento.RecStatus := Query.FieldByName('rec_status').AsString;
-      vObjRecebimento.RecValor := Query.FieldByName('rec_valor').AsCurrency;
-      vObjRecebimento.RecValorDesconto := Query.FieldByName('rec_valor_desconto').AsCurrency;
-      vObjRecebimento.RecValorAcrescimo := Query.FieldByName('rec_valor_acrescimo').AsCurrency;
-      vObjRecebimento.RecDtEmissao := Query.FieldByName('rec_dt_emissao').AsDateTime;
-      vObjRecebimento.RecDtVencimento := Query.FieldByName('rec_dt_vencimento').AsDateTime;
-      vObjRecebimento.RecCobrarJuros := Query.FieldByName('rec_cobrar_juros').AsString;
-      vObjRecebimento.RecBoleto := Query.FieldByName('rec_boleto').AsString;
+      vObjRecebimento.RecId               := Query.FieldByName('rec_id').AsInteger;
+      vObjRecebimento.RecStatus           := Query.FieldByName('rec_status').AsString;
+      vObjRecebimento.RecValor            := Query.FieldByName('rec_valor').AsCurrency;
+      vObjRecebimento.RecValorDesconto    := Query.FieldByName('rec_valor_desconto').AsCurrency;
+      vObjRecebimento.RecValorAcrescimo   := Query.FieldByName('rec_valor_acrescimo').AsCurrency;
+      vObjRecebimento.RecDtEmissao        := Query.FieldByName('rec_dt_emissao').AsDateTime;
+      vObjRecebimento.RecDtVencimento     := Query.FieldByName('rec_dt_vencimento').AsDateTime;
+      vObjRecebimento.RecCobrarJuros      := Query.FieldByName('rec_cobrar_juros').AsString;
+      vObjRecebimento.RecBoleto           := Query.FieldByName('rec_boleto').AsString;
       vObjRecebimento.RecBoletoAntecipado := Query.FieldByName('rec_boleto_antecipado').AsString;
-      vObjRecebimento.RecValorJuros := Query.FieldByName('valor_juros').AsCurrency;
-      vObjRecebimento.RecValorMulta := Query.FieldByName('rec_valor_multa').AsCurrency;
-      vObjRecebimento.RecValorAberto := Query.FieldByName('valor_aberto').AsCurrency;
-      vObjRecebimento.RecCodCliente := Query.FieldByName('rec_cliente').AsInteger;
-      vObjRecebimento.RecNomeCliente := Query.FieldByName('cli_rsocial_nome').AsString;
+      vObjRecebimento.RecValorJuros       := Query.FieldByName('valor_juros').AsCurrency;
+      vObjRecebimento.RecValorMulta       := Query.FieldByName('rec_valor_multa').AsCurrency;
+      vObjRecebimento.RecValorAberto      := Query.FieldByName('valor_aberto').AsCurrency;
+      vObjRecebimento.RecCodCliente       := Query.FieldByName('rec_cliente').AsInteger;
+      vObjRecebimento.RecNomeCliente      := Query.FieldByName('cli_rsocial_nome').AsString;
+      vObjRecebimento.RecAberto           := Query.FieldByName('rec_aberto').AsString;
+      vObjRecebimento.RecTipo             := Query.FieldByName('rec_tipo').AsString;
 
       if (vObjRecebimento.RecDtVencimento < pData) and (vObjRecebimento.RecCobrarJuros = 'S') then
         vObjRecebimento.RecValorTotal := Query.FieldByName('valor_documento').AsCurrency + Query.FieldByName('rec_valor_multa').AsCurrency + Query.FieldByName('valor_juros').AsCurrency
@@ -1060,7 +1072,7 @@ begin
 end;
 
 // Retorna o total de recebimentos do cliente dependendo dos parametros informados
-// Total de crÈdito ou dÈbito ou juros aberto ou baixado
+// Total de cr√©dito ou d√©bito ou juros aberto ou baixado
 function TotalRecebimentosCliente(pCliente: integer; pAberto, pTipo: string; pTransacao: TFDTransaction): Currency;
 var
   Query: TFDQuery;
@@ -1285,9 +1297,9 @@ var
   Query: TFDQuery;
   situacao: string;
 begin
-  // Inserir Recebimento Õtem
+  // Inserir Recebimento √çtem
   UClassRecebimento.IncluirMovimentacaoRecebimento(pObjRecebimentoItem, pTransacao);
-  // Buscar situaÁ„o atual do documento apÛs lancada a baixa
+  // Buscar situa√ß√£o atual do documento ap√≥s lancada a baixa
   situacao := UClassRecebimento.RetornaStatusRecebimento(pObjRecebimentoItem.RitRecebimento, pObjRecebimentoItem.FRitDtAcao, pTransacao);
   UClassRecebimento.AlterarStatusRecebimento(pObjRecebimentoItem.RitRecebimento, situacao, pTransacao, pObjRecebimentoItem.RitDtAcao);
 //  Query := TFDQuery.Create(nil);
@@ -1368,7 +1380,7 @@ begin
         objRecebimentoItem.RitOrigemMovimento := pOrigem;
         objRecebimentoItem.RitOrigemNumero := pOrigem_id;
         objRecebimentoItem.RitUsuario := TGlobal.GetInstance.UsuId;
-        // LanÁar Baixa no Recebimento
+        // Lan√ßar Baixa no Recebimento
         UClassRecebimento.LancarBaixaRecebimento(objRecebimentoItem, pTransacao);
         vValorRestante := vValorRestante - vValorBaixado;
       finally
@@ -1596,23 +1608,23 @@ begin
           Query.Transaction := pTransacao;
           while not (QueryDocumentos.Eof) do
           begin
-            // Alimentar Objeto RecebimentoItem para inclus„o do registro de MovimentaÁ„o
+            // Alimentar Objeto RecebimentoItem para inclus√£o do registro de Movimenta√ß√£o
             objRecebimentoItem := TRecebimentoItem.Create;
             try
               objRecebimentoItem.RitRecebimento := QueryDocumentos.FieldByName('rec_id').AsInteger;
               objRecebimentoItem.RitAcao := 'CN';
               objRecebimentoItem.RitDtAcao := getDate;
               objRecebimentoItem.RitValor := QueryDocumentos.FieldByName('rec_valor_documento').AsFloat;
-              objRecebimentoItem.RitHistorico := 'CANCELAMENTO DO RECEBIMENTO PELO ' + pOrigem + ' N⁄MERO: ' + IntToStr(pIdOrigem);
+              objRecebimentoItem.RitHistorico := 'CANCELAMENTO DO RECEBIMENTO PELO ' + pOrigem + ' N√öMERO: ' + IntToStr(pIdOrigem);
               objRecebimentoItem.RitDtLancamento := getNow();
               objRecebimentoItem.RitOrigemMovimento := pOrigem;
               objRecebimentoItem.RitOrigemNumero := pIdOrigem;
               objRecebimentoItem.RitUsuario := TGlobal.GetInstance.UsuId;
-              // Se recebimento for do tipo CR…DITO precisar buscar a Especie que foi incluÌdo para cancelar
+              // Se recebimento for do tipo CR√âDITO precisar buscar a Especie que foi inclu√≠do para cancelar
               if (QueryDocumentos.FieldByName('rec_tipo').AsString = 'CR') then
                 objRecebimentoItem.RitEspecieMoeda := RetornarEspecieMoedaCredito(QueryDocumentos.FieldByName('rec_id').AsInteger);
 
-              // Incluir MovimentaÁ„o para o Recebimento
+              // Incluir Movimenta√ß√£o para o Recebimento
               UClassRecebimento.IncluirMovimentacaoRecebimento(objRecebimentoItem, DMRecebimento.fdtrnsRecebimento);
             finally
               FreeAndNil(objRecebimentoItem);
@@ -1675,7 +1687,7 @@ end;
 //    ObjMovConta.MovOrigem        := pObjRecebimentoItem.RitOrigemMovimento;
 //    ObjMovConta.MovIdOrigem      := pObjRecebimentoItem.RitOrigemNumero;
 //
-//    // LanÁar movimentaÁ„o conta banc·ria
+//    // Lan√ßar movimenta√ß√£o conta banc√°ria
 //      UClassMovimentoConta.IncluirMovimentacaoConta(ObjMovConta, pTransacao);
 //
 //
@@ -1685,7 +1697,7 @@ end;
 //
 //end;
 
-//FunÁ„o que retorna o valor da comiss„o por recebimento ‡ partir do valor do recebimento e percentual de comiss„o.
+//Fun√ß√£o que retorna o valor da comiss√£o por recebimento √† partir do valor do recebimento e percentual de comiss√£o.
 function CalculaValorComissaoRecebimento(pPercComissao, pValorRecebimento: Currency): Currency;
 begin
   Result := 0;
@@ -1695,23 +1707,23 @@ begin
     on E: Exception do
     begin
       Result := 0;
-      raise Exception.Create('Erro ao calcular comiss„o do recebimento: ' + E.Message);
+      raise Exception.Create('Erro ao calcular comiss√£o do recebimento: ' + E.Message);
     end;
   end;
 end;
 
 // Para Gerar Financeiro passar como Parametro
 // pFormaPagto         = Id Forma Pagamento
-// pIdOrigem           = Id da MovimentaÁ„o que est· Gerando Financeiro
+// pIdOrigem           = Id da Movimenta√ß√£o que est√° Gerando Financeiro
 // pCliente            = Cliente pra quem vai gerar Recebimentos
-// pOrigem             = MovimentaÁ„o que est· gerando financeiro (Nota Fiscal, Pedido, Cupom)
+// pOrigem             = Movimenta√ß√£o que est√° gerando financeiro (Nota Fiscal, Pedido, Cupom)
 // pDocumento          = Base para Documento do Recebimento (Numero da Nota, Numero Cupom)
-// pObservaÁ„o         = ObservaÁ„o do Recebimento
-// pVendedor           = CÛdigo vendedor
-// pValorTotal         = Valor Total do Financeiro que ser· gerado
-// pValorEntrada       = Valor da Entrada (Valor ‡ Vista)
-// pPercentualComissao = Percentual de comissao para se calcular o valor correto da comiss„o por cada recebimento
-// pTransacao          = TransaÁ„o da MovimentaÁ„o que est· Gerando Financeiro
+// pObserva√ß√£o         = Observa√ß√£o do Recebimento
+// pVendedor           = C√≥digo vendedor
+// pValorTotal         = Valor Total do Financeiro que ser√° gerado
+// pValorEntrada       = Valor da Entrada (Valor √† Vista)
+// pPercentualComissao = Percentual de comissao para se calcular o valor correto da comiss√£o por cada recebimento
+// pTransacao          = Transa√ß√£o da Movimenta√ß√£o que est√° Gerando Financeiro
 
 procedure GerarRecebimentos(pFormaPagto, pIdOrigem, pNota, pCliente, pVendedor, pSupervisor, pTecnico: integer; pOrigem, pDocumento, pObservacao, pSistema: string; pObjEspecieMoeda: array of TEspecieMoeda; pValorTotal, pValorEntrada, pPercComissao, pPercComissaoSup: Currency; pDataBase: TDate; pTransacao: TFDTransaction; pContaDebito: Integer = 0; pContaCredito: Integer = 0; pPagFacil: string = '');
 var
@@ -1728,7 +1740,7 @@ var
   begin
     Query := TFDQuery.Create(nil);
     try
-      // Buscar ID do Recebimento que ser· baixado
+      // Buscar ID do Recebimento que ser√° baixado
       Query.Connection := DMBase.fdconBase;
       Query.Transaction := pTransacao;
       Query.SQL.Add(' select first 1 tb_recebimento.rec_id from tb_recebimento ');
@@ -1761,7 +1773,7 @@ var
             objRecebimentoItem.RitAcao := 'RC';
             objRecebimentoItem.RitDtAcao := getDate;
             objRecebimentoItem.RitValor := pObjEspecieMoeda[vIndiceEspecieMoeda].EspValor;
-            objRecebimentoItem.RitHistorico := 'BAIXA REFERENTE A RECEBIMENTO ¿ VISTA';
+            objRecebimentoItem.RitHistorico := 'BAIXA REFERENTE A RECEBIMENTO √Ä VISTA';
             objRecebimentoItem.RitDtLancamento := getNow;
             objRecebimentoItem.RitOrigemMovimento := pOrigem;
             objRecebimentoItem.RitOrigemNumero := pIdOrigem;
@@ -1770,7 +1782,7 @@ var
             UClassRecebimento.LancarBaixaRecebimento(objRecebimentoItem, pTransacao);
           end
           else
-            raise Exception.Create('Erro ao lanÁar Entrada do Recebimento.');
+            raise Exception.Create('Erro ao lan√ßar Entrada do Recebimento.');
         finally
           FreeAndNil(objRecebimentoItem);
         end;
@@ -1786,7 +1798,7 @@ var
   begin
     Query := TFDQuery.Create(nil);
     try
-      // Buscar ID do Recebimento que ser· baixado
+      // Buscar ID do Recebimento que ser√° baixado
       Query.Connection := DMBase.fdconBase;
       Query.Transaction := pTransacao;
       Query.SQL.Add(' select first 1 tb_recebimento.rec_id from tb_recebimento ');
@@ -1816,7 +1828,7 @@ var
           objRecebimentoItem.RitAcao := 'RC';
           objRecebimentoItem.RitDtAcao := getDate;
           objRecebimentoItem.RitValor := vValorParcela;
-          objRecebimentoItem.RitHistorico := 'BAIXA REFERENTE A RECEBIMENTO ¿ VISTA';
+          objRecebimentoItem.RitHistorico := 'BAIXA REFERENTE A RECEBIMENTO √Ä VISTA';
           objRecebimentoItem.RitDtLancamento := getNow;
           objRecebimentoItem.RitOrigemMovimento := pOrigem;
           objRecebimentoItem.RitOrigemNumero := pIdOrigem;
@@ -1825,7 +1837,7 @@ var
           UClassRecebimento.LancarBaixaRecebimento(objRecebimentoItem, pTransacao);
         end
         else
-          raise Exception.Create('Erro ao lanÁar Entrada do Recebimento.');
+          raise Exception.Create('Erro ao lan√ßar Entrada do Recebimento.');
       finally
         FreeAndNil(objRecebimentoItem);
       end;
@@ -1837,15 +1849,15 @@ var
 begin
   vValorComissao := 0;
   vValorComissaoSup := 0;
-  // 1∫ - ABRIR FORMA PAGAMENTO
+  // 1¬∫ - ABRIR FORMA PAGAMENTO
   vFormaPagto := UClassFormaPagto.RetornarDadosFormaPagto(pFormaPagto);
   try
-    // 2∫ - LAN«AR ENTRADA
+    // 2¬∫ - LAN√áAR ENTRADA
     // if (vFormaPagto.FpgEntrada = 'S') and (pValorEntrada > 0) then
     if (pValorEntrada > 0) then
     begin
       if (pValorEntrada <= 0) then
-        raise Exception.Create('Erro Forma de Pagamento com Entrada e Valor da Entrada n„o informado. VERIFIQUE!');
+        raise Exception.Create('Erro Forma de Pagamento com Entrada e Valor da Entrada n√£o informado. VERIFIQUE!');
 
       vValorComissao := CalculaValorComissaoRecebimento(pPercComissao, pValorEntrada);
       vValorComissaoSup := CalculaValorComissaoRecebimento(pPercComissaoSup, pValorEntrada);
@@ -1893,7 +1905,7 @@ begin
       pValorTotal := pValorTotal - pValorEntrada;
     end;
 
-    // 3∫ - BUSCAR PARCELAS DA FORMA DE PAGAMENTO
+    // 3¬∫ - BUSCAR PARCELAS DA FORMA DE PAGAMENTO
     try
       QueryParcelas := TFDQuery.Create(nil);
       try
@@ -1922,7 +1934,7 @@ begin
         if (QueryParcelas.RecordCount <= 0) then
           raise Exception.Create('Forma de Pagamento sem Parcelas.');
         QueryParcelas.First;
-        // Se Forma de Pagamento com Entrada Numero de Parcelas recebe menos 1 pois a entrada j· foi lanÁada
+        // Se Forma de Pagamento com Entrada Numero de Parcelas recebe menos 1 pois a entrada j√° foi lan√ßada
         if (vFormaPagto.FpgEntrada = 'N') then
           vNrParcelas := QueryParcelas.RecordCount
         else if (vFormaPagto.FpgEntrada = 'S') then
@@ -1932,9 +1944,9 @@ begin
         end;
         // Se Numero de Parcelas = 0 e Valor a ser Parcelado > 0 disparo erro
         if (vNrParcelas = 0) and (pValorTotal > 0) then
-          raise Exception.Create('Forma de Pagamento n„o pode parcelar o Valor ‡ Prazo. VERIFIQUE!');
+          raise Exception.Create('Forma de Pagamento n√£o pode parcelar o Valor √† Prazo. VERIFIQUE!');
 
-        //4∫ -  SE EXISTIREM PARCELAS LAN«AR RECEBIMENTOS PARCELADOS
+        //4¬∫ -  SE EXISTIREM PARCELAS LAN√áAR RECEBIMENTOS PARCELADOS
         if ((vNrParcelas > 0) and (pValorTotal > 0)) then
         begin
           vValorTotalParcelado := 0;
@@ -1946,17 +1958,17 @@ begin
           // Calcular valor da parcela
           vValorParcela := TGlobal.GetInstance.Arredondar((pValorTotal / vNrParcelas), 2);
 
-          // Calcular valor da comiss„o da parcela
+          // Calcular valor da comiss√£o da parcela
           vValorComissao := CalculaValorComissaoRecebimento(pPercComissao, vValorParcela);
           vValorComissaoSup := CalculaValorComissaoRecebimento(pPercComissaoSup, vValorParcela);
 
-          // Calcular Valor descontado pela operadora do cart„o, se pagamento no Cart„o
+          // Calcular Valor descontado pela operadora do cart√£o, se pagamento no Cart√£o
           if (QueryParcelas.FieldByName('fpgp_especie_moeda').AsString = 'CC') then
             vValorDescCartao := (vValorParcela * vFormaPagto.FpgTaxaCartao) / 100;
 
           while not (QueryParcelas.Eof) do
           begin
-            // Se for a ultima parcela Valor da Parcela ser· Valor total - Total Parcelado
+            // Se for a ultima parcela Valor da Parcela ser√° Valor total - Total Parcelado
             if (vIndiceParcelas = vNrParcelas) then
             begin
               vValorParcela := pValorTotal - vValorTotalParcelado;
@@ -1975,7 +1987,8 @@ begin
               //objRecebimento.RecStatus          := TGlobal.GetInstance.iif(QueryParcelas.FieldByName('fpgp_especie_moeda').AsString = 'CC', 'PC', 'AB');;
               if (QueryParcelas.FieldByName('fpgp_especie_moeda').AsString = 'CC') then
                 objRecebimento.RecStatus := 'PC'
-              else if ((QueryParcelas.FieldByName('fpgp_especie_moeda').AsString = 'DN') and not (QueryParcelas.FieldByName('fpgp_prazo_dias').AsInteger > 0)) then
+              else
+              if ((QueryParcelas.FieldByName('fpgp_especie_moeda').AsString = 'DN') and not (QueryParcelas.FieldByName('fpgp_prazo_dias').AsInteger > 0)) then
                 objRecebimento.RecStatus := 'BX'
               else
                 objRecebimento.RecStatus := 'AB';
@@ -2023,7 +2036,7 @@ begin
 
               UClassRecebimento.IncluirRecebimento(objRecebimento, pTransacao);
 
-              //Quando a especie de pagamento for dinheiro j· dar baixa de uma vez
+              //Quando a especie de pagamento for dinheiro j√° dar baixa de uma vez
               if ((QueryParcelas.FieldByName('fpgp_especie_moeda').AsString = 'DN') and not (QueryParcelas.FieldByName('fpgp_prazo_dias').AsInteger > 0)) then
                 BaixarRecebimentoDinheiro();
 
@@ -2057,7 +2070,7 @@ begin
     Query.Connection := DMBase.fdconBase;
     Query.Transaction := pTransacao;
 
-    // Excluir MovimentaÁıes dos Recebimentos
+    // Excluir Movimenta√ß√µes dos Recebimentos
     Query.Close;
     Query.SQL.Clear;
     Query.SQL.Add(' select tb_recebimento.rec_id from tb_recebimento    ');
@@ -2369,8 +2382,8 @@ begin
   DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('                                                      else ''NAO INFORMADO''                                                                            ');
   DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('   end as vdr_fantasia_apelido,                                                                                                                         ');
   DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('     tb_recebimento.rec_id,                                                         ');
-  DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('     case tb_recebimento.rec_tipo when ''DP'' then ''D…BITO''                       ');
-  DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('                                  when ''CR'' then ''CR…DITO''                      ');
+  DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('     case tb_recebimento.rec_tipo when ''DP'' then ''D√âBITO''                       ');
+  DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('                                  when ''CR'' then ''CR√âDITO''                      ');
   DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('                                  when ''JR'' then ''JUROS''                        ');
   DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('                                  end as rec_tipo,                                  ');
   DMRecebimento.fdqryRel_Contas_Receber_Analitico.SQL.Add('     case tb_recebimento.rec_status when ''AB'' then ''ABERTO''                     ');
@@ -2523,7 +2536,7 @@ begin
   DMRecebimento.fdqryRel_Contas_Receber_Analitico.Close;
 end;
 
-//RelatÛrios fechamento de caixa
+//Relat√≥rios fechamento de caixa
 procedure AbrirQueryRelCxSintetico(pDataInicial, pDataFinal: TDate; pUsuario: Integer; pOrigem: string = '');
 var
   SqlPadrao: string;
@@ -2936,7 +2949,7 @@ begin
   end;
 end;
 
-// Retornar ID Recebimento pelo Nosso Numero de Dados Importados pag f·cil
+// Retornar ID Recebimento pelo Nosso Numero de Dados Importados pag f√°cil
 function RetornarIdRecebimentoNossoNumeroBoleto(pNossoNumero: Integer; pTransacao: TFDTransaction): Integer;
 var
   Query: TFDQuery;
@@ -2976,7 +2989,7 @@ begin
 
     if (vBoletoConf = 0) then
     begin
-      if (MessageDlg('ConfiguraÁ„o padr„o de boletos n„o informada, deseja configura-lo?', mtConfirmation, mbYesNo, 0) = mrYes) then
+      if (MessageDlg('Configura√ß√£o padr√£o de boletos n√£o informada, deseja configura-lo?', mtConfirmation, mbYesNo, 0) = mrYes) then
       begin
         Application.CreateForm(TFrmCadBoletoConf, FrmCadBoletoConf);
         try
@@ -3014,7 +3027,7 @@ var
   vAberturaConf: TParametro;
   vOrigem: string;
 begin
-  // N√O EXCLUIR BOLETOS ass: Diego
+  // N√ÉO EXCLUIR BOLETOS ass: Diego
   vParcela := 0;
   vTM := 0;
   vOrigem := EmptyStr;
@@ -3064,7 +3077,7 @@ begin
       end
       else
       begin
-        //Na GramDecor como o id est· maior que 1.000.000 tive que fazer essa rotina para funcionar
+        //Na GramDecor como o id est√° maior que 1.000.000 tive que fazer essa rotina para funcionar
         //pois, o boleto do santander estava dando problema
         if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_PREFIXO_PAG_FACIL.AsInteger > 0) then
           vBoleto.BolNossoNumero := IntToStr(DMRecebimento.fdqryLISTA_RECEBIMENTOREC_ID.AsInteger -
@@ -3158,8 +3171,8 @@ begin
         vBoleto.BolDtProtesto := (DMRecebimento.fdqryLISTA_RECEBIMENTOREC_DT_VENCIMENTO.AsDateTime + DMBoleto.fdqryTB_BOLETO_CONFBOLC_PROTESTO_DIAS.AsInteger);
       end;
 
-      vBoleto.BolLocalPag := DMBoleto.fdqryTB_BOLETO_CONFBOLC_LOCAL_PAG.AsString; //'PAGAV…L EM QUALQUER BANCO AT… O VENCIMENTO.';
-      vBoleto.BolMensagem := DMBoleto.fdqryTB_BOLETO_CONFBOLC_MENSAGEM.AsString; //'MORA DE 0,57 AO DIA, A PARTIR DE ' + DMPedidoVenda.fdqryLISTA_RECEBIMENTOREC_DT_VENCIMENTO.AsString + '. SE N√O PAGO ENVIAR PARA CART”RIO 5 DIAS CORRIDOS AP”S O VENCIMENTO.';
+      vBoleto.BolLocalPag := DMBoleto.fdqryTB_BOLETO_CONFBOLC_LOCAL_PAG.AsString; //'PAGAV√âL EM QUALQUER BANCO AT√â O VENCIMENTO.';
+      vBoleto.BolMensagem := DMBoleto.fdqryTB_BOLETO_CONFBOLC_MENSAGEM.AsString; //'MORA DE 0,57 AO DIA, A PARTIR DE ' + DMPedidoVenda.fdqryLISTA_RECEBIMENTOREC_DT_VENCIMENTO.AsString + '. SE N√ÉO PAGO ENVIAR PARA CART√ìRIO 5 DIAS CORRIDOS AP√ìS O VENCIMENTO.';
       vBoleto.BolRecebimento := DMRecebimento.fdqryLISTA_RECEBIMENTOREC_ID.AsInteger;
       vBoleto.BolOrigem := 'MANUAL';
       vBoleto.BolIdOrigem := DMRecebimento.fdqryLISTA_RECEBIMENTOREC_ID.AsInteger;
@@ -3432,21 +3445,21 @@ begin
 
       DMRecebimento.fdmPromissorias.Refresh;
 
-      if FileExists(DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_CAMINHO_REIMPRESSAO.AsString) then
-      begin
-
-        with DMRecebimento.frxImprimir_Promissoria do
-        begin
-          // Abro o arquivo para impress„o
-          Clear;
-          LoadFromFile(DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_CAMINHO_REIMPRESSAO.AsString);
-          PrintOptions.PrintMode := pmDefault;
-          variables['vNomeEmpresa'] := QuotedStr(TGlobal.GetInstance.EmpFantasia);
-          ShowReport();
-        end;
-      end
-      else
-        DMRecebimento.frxImprimir_Promissoria.ShowReport();
+//      if FileExists(DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_CAMINHO_REIMPRESSAO.AsString) then
+//      begin
+//
+//        with DMRecebimento.frxImprimir_Promissoria do
+//        begin
+//          // Abro o arquivo para impress√£o
+//          Clear;
+//          LoadFromFile(DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_CAMINHO_REIMPRESSAO.AsString);
+//          PrintOptions.PrintMode := pmDefault;
+//          variables['vNomeEmpresa'] := QuotedStr(TGlobal.GetInstance.EmpFantasia);
+//          ShowReport();
+//        end;
+//      end
+//      else
+//        DMRecebimento.frxImprimir_Promissoria.ShowReport();
     end;
   finally
     UClassRecebimento.FecharQueryImpPromissoria();
@@ -3669,7 +3682,7 @@ begin
         objRecebimento.RecUsuario := TGlobal.GetInstance.UsuId;
         objRecebimento.RecOrigem := 'COBRANCA';
         objRecebimento.RecIdOrigem := pIdCobranca;
-        objRecebimento.RecObservacao := 'INCLUS√O DO RECEBIMENTO PELA COBRANCA: ' + IntToStr(pIdCobranca);
+        objRecebimento.RecObservacao := 'INCLUS√ÉO DO RECEBIMENTO PELA COBRANCA: ' + IntToStr(pIdCobranca);
         objRecebimento.RecSistema := 'S';
         objRecebimento.RecPagoCartao := 'N';
 
@@ -3684,11 +3697,11 @@ begin
         DMRecebimento.fdmtbBOLETO_AVULSO.FreeBookmark(registro);
       end;
       DMRecebimento.fdmtbBOLETO_AVULSO.EnableControls;
-      // Refresh Query dos Ìtens
+      // Refresh Query dos √≠tens
       DMRecebimento.fdmtbBOLETO_AVULSO.Refresh;
       // Posiciona no primeiro registro
       DMRecebimento.fdmtbBOLETO_AVULSO.First;
-      // Libera a vari·vel
+      // Libera a vari√°vel
       FreeAndNil(objRecebimento);
     end;
   except
@@ -3712,7 +3725,7 @@ begin
 
   if (vBoletoConf = 0) then
   begin
-    if (MessageDlg('ConfiguraÁ„o padr„o de boletos n„o informada, deseja configura-lo?', mtConfirmation, mbYesNo, 0) = mrYes) then
+    if (MessageDlg('Configura√ß√£o padr√£o de boletos n√£o informada, deseja configura-lo?', mtConfirmation, mbYesNo, 0) = mrYes) then
     begin
       Application.CreateForm(TFrmCadBoletoConf, FrmCadBoletoConf);
       try
@@ -3726,7 +3739,7 @@ begin
   end;
 
   try
-    //Limpa lista para n„o acumular varios boletos
+    //Limpa lista para n√£o acumular varios boletos
     DMBoleto.ACBrBoleto.ListadeBoletos.Clear;
     //Variavel para verificar se deu tudo certo
     vTemBoleto := True;
@@ -3848,7 +3861,7 @@ begin
           vBoleto.BolDtProtesto := (DMRecebimento.fdqryLISTA_BOLETO_AVULSOREC_DT_VENCIMENTO.AsDateTime + DMBoleto.fdqryTB_BOLETO_CONFBOLC_PROTESTO_DIAS.AsInteger);
         end;
 
-        vBoleto.BolLocalPag := DMBoleto.fdqryTB_BOLETO_CONFBOLC_LOCAL_PAG.AsString; //'PAGAV…L EM QUALQUER BANCO AT… O VENCIMENTO.';
+        vBoleto.BolLocalPag := DMBoleto.fdqryTB_BOLETO_CONFBOLC_LOCAL_PAG.AsString; //'PAGAV√âL EM QUALQUER BANCO AT√â O VENCIMENTO.';
         vBoleto.BolRecebimento := DMRecebimento.fdqryLISTA_BOLETO_AVULSOREC_ID.AsInteger;
         vBoleto.BolOrigem := 'COBRANCA';
         vBoleto.BolIdOrigem := DMRecebimento.fdqryLISTA_BOLETO_AVULSOREC_ID_ORIGEM.AsInteger;
@@ -3956,10 +3969,10 @@ begin
   end;
 end;
 
-// ConfiguraÁ„o da impress„o dos itens de recebimento no borderÙ.
+// Configura√ß√£o da impress√£o dos itens de recebimento no border√¥.
 procedure AbrirQueryConf();
 begin
-  // Abrir Query para manutenÁ„o das configuraÁıes de impress„o.
+  // Abrir Query para manuten√ß√£o das configura√ß√µes de impress√£o.
   DMRecebimento.fdqryRECEBIMENTO_CONFIG.Close;
   DMRecebimento.fdqryRECEBIMENTO_CONFIG.ParamByName('rco_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMRecebimento.fdqryRECEBIMENTO_CONFIG.Open;
@@ -3967,16 +3980,16 @@ end;
 
 procedure IniciarCadastroConf();
 begin
-  // Abrir Query ConfiguraÁ„o
+  // Abrir Query Configura√ß√£o
   UClassRecebimento.AbrirQueryConf;
-  // Se n„o encontrar registro inclui um registro de configuraÁ„o
+  // Se n√£o encontrar registro inclui um registro de configura√ß√£o
   if (DMRecebimento.fdqryRECEBIMENTO_CONFIG.RecordCount = 0) then
   begin
     vAcaoConf := 'I';
     DMRecebimento.fdqryRECEBIMENTO_CONFIG.Insert;
     DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
   end
-  else // Se encontrar coloca em ediÁ„o
+  else // Se encontrar coloca em edi√ß√£o
   begin
     DMRecebimento.fdqryRECEBIMENTO_CONFIG.Edit;
     vAcaoConf := 'A';
@@ -3999,10 +4012,10 @@ begin
     // Gravar Auditoria
     QryNovoConf := DMRecebimento.fdqryRECEBIMENTO_CONFIG;
     UClassAuditoria.AuditarQuery('TB_RECEBIMENTO_CONFIG', 'RECEBIMENTO CONFIG', DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_EMPRESA.AsString, 'CONFIGURACAO RECEBIMENTO', vAcaoConf, getNow, QryAnteriorConf, QryNovoConf, DMRecebimento.fdtrnsRecebimento, TGlobal.GetInstance.UsuId);
-    // Gravar configuraÁ„o
+    // Gravar configura√ß√£o
     if (DMRecebimento.fdqryRECEBIMENTO_CONFIG.State in [dsEdit, dsInsert]) then
       DMRecebimento.fdqryRECEBIMENTO_CONFIG.Post;
-    // Comitar e fechar TransaÁ„o
+    // Comitar e fechar Transa√ß√£o
     if (DMRecebimento.fdtrnsRecebimento.Active) then
       DMRecebimento.fdtrnsRecebimento.Commit;
   end
@@ -4040,6 +4053,164 @@ begin
     Query.Close;
   finally
     FreeAndNil(Query);
+  end;
+end;
+
+procedure VerificarSelecao(pSituacao: String; pRegistros: TCxGridDBTableView);
+var
+  registro, vPessoaControle, vContaControle, I, vPSPControle: Integer;
+  vValue: Variant;
+  vClienteDiferente: Boolean;
+  objRecebimento: TRecebimento;
+  vDescricaoTipo: String;
+begin
+  if not(pRegistros.Controller.SelectedRecordCount > 0) then
+    raise Exception.Create('Nenhum recebimento foi selecionado');
+
+  try
+    if (pSituacao <> EmptyStr) then
+    begin
+      for I := 0 to pRegistros.Controller.SelectedRecordCount - 1 do
+      begin
+        vValue    := pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('REC_ID').Index];
+        objRecebimento := UClassRecebimento.RetornaDadosRecebimento(vValue, Date);
+
+        if (I = 0) then
+          vPessoaControle := objRecebimento.RecCliente;
+
+        // Se for receber
+        // Se for receber
+        if (pSituacao = 'RECEBER') then
+        begin
+
+          // Precisa estar em Aberto
+          if (objRecebimento.RecAberto <> 'S') then
+          begin
+            try
+              raise Exception.Create(
+                'Recebimentos devem estar em Aberto!' + sLineBreak +
+                'Recebimento: ' + IntToStr(objRecebimento.RecId)
+              );
+            except
+              on E: Exception do
+                Application.MessageBox(
+                  PChar(E.Message),
+                  'ATEN√á√ÉO', // üëà t√≠tulo aqui
+                  MB_ICONERROR
+                );
+            end;
+          end;
+
+          // Vencimento > do que a emissao
+          if (objRecebimento.RecDtVencimento < objRecebimento.RecDtEmissao) then
+          begin
+            try
+              raise Exception.Create(
+                'Recebimentos com data de Vencimento Maior do que a de Emiss√£o!' + sLineBreak +
+                'Recebimento: ' + IntToStr(objRecebimento.RecId)
+              );
+            except
+              on E: Exception do
+                Application.MessageBox(
+                  PChar(E.Message),
+                  'ATEN√á√ÉO', // üëà t√≠tulo aqui
+                  MB_ICONERROR
+                );
+            end;
+          end;
+
+          // nao baixar tipo boleto
+          if (objRecebimento.RecTIPO = 'BL') or (objRecebimento.RecStatus = 'BL') then
+          begin
+            try
+              raise Exception.Create(
+                'Recebimento tipo Boleto Banc√°rio n√£o pode ser baixado!' + sLineBreak +
+                'Recebimento: ' + IntToStr(objRecebimento.RecId)
+              );
+            except
+              on E: Exception do
+                Application.MessageBox(
+                  PChar(E.Message),
+                  'ATEN√á√ÉO', // üëà t√≠tulo aqui
+                  MB_ICONERROR
+                );
+            end;
+
+            break;
+          end;
+
+          // nao baixar tipo PIX
+          if (objRecebimento.RecTIPO = 'PX') then
+          begin
+            raise Exception.Create('Recebimento tipo Pix n√£o pode ser baixado! Cancele ou Baixe pelo controle de Cobran√ßas Pix!'+ sLineBreak +
+                                   'Recebimento: ' + IntToStr(objRecebimento.RecId));
+            break;
+          end;
+
+        end;
+      end;
+    end;
+
+  finally
+    FreeAndNil(objRecebimento);
+  end;
+end;
+
+// Incluir Bordero Recebimento e add recebimentos selecionados
+procedure IncluirBorderoRecebimentoNovo(pRegistros: TCxGridDBTableView);
+var
+  AberturaBordero: TParametro;
+  registro, I, vDias: Integer;
+  vValue: Variant;
+  vCobrarJuros: Boolean;
+begin
+  if not(pRegistros.Controller.SelectedRecordCount > 0) then
+    raise Exception.Create('Nenhum recebimento foi selecionado');
+
+  registro :=  DMRecebimento.fdqryLISTA_RECEBIMENTOREC_ID.AsInteger;
+  DMRecebimento.fdqryLISTA_RECEBIMENTO.DisableControls;
+  try
+    AberturaBordero.pInteger01 := 0;
+    UClassBorderoRecebimento.IniciarCadastro('I', AberturaBordero);
+    try
+      AberturaBordero.pInteger01 := DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsInteger;
+
+      for I := 0 to pRegistros.Controller.SelectedRecordCount - 1 do
+      begin
+        vValue    := pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('REC_ID').Index];
+        DMRecebimento.fdqryLISTA_RECEBIMENTO.Locate('rec_id', vValue);
+        if (I = 0) then
+          DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_CLIENTE.AsInteger := DMRecebimento.fdqryLISTA_RECEBIMENTOREC_CLIENTE.AsInteger;
+
+        vCobrarJuros := DMRecebimento.fdqryLISTA_RECEBIMENTOREC_COBRAR_JUROS.AsString = 'S';
+        vDias := DMRecebimento.fdqryLISTA_RECEBIMENTOFC_DIAS_ATRASO.AsInteger;
+
+        if (vDias <= TGlobal.GetInstance.EmpcRecCarenciaDias) then
+          vCobrarJuros := False;
+
+        if (vCobrarJuros) Then
+          UClassBorderoRecebimento.IncluirBorderoRecebimentoItemNovo(DMRecebimento.fdqryLISTA_RECEBIMENTOREC_ID.AsInteger,
+                                                               DMRecebimento.fdqryLISTA_RECEBIMENTOVALOR_ABERTO.AsCurrency,
+                                                               iif(vDias > 0, DMRecebimento.fdqryLISTA_RECEBIMENTOREC_VALOR_MULTA.AsFloat, 0),
+                                                               DMRecebimento.fdqryLISTA_RECEBIMENTOJUROS_ABERTO.AsCurrency)
+        else
+          UClassBorderoRecebimento.IncluirBorderoRecebimentoItemNovo(DMRecebimento.fdqryLISTA_RECEBIMENTOREC_ID.AsInteger,
+                                                               DMRecebimento.fdqryLISTA_RECEBIMENTOVALOR_ABERTO.AsCurrency,
+                                                               0,0);
+      end;
+    finally
+      UClassBorderoRecebimento.FinalizarCadastro('CON', 'I');
+    end;
+
+    FrmManBorderoRecebimento := TFrmManBorderoRecebimento.Create(nil, 'A', AberturaBordero);
+    try
+      FrmManBorderoRecebimento.ShowModal;
+    finally
+      FreeAndNil(FrmManBorderoRecebimento);
+    end;
+  finally
+    DMRecebimento.fdqryLISTA_RECEBIMENTO.Locate('rec_id', registro);
+    DMRecebimento.fdqryLISTA_RECEBIMENTO.EnableControls;
   end;
 end;
 

@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxControls,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics, cxControls,
   cxLookAndFeels, cxLookAndFeelPainters, cxStyles, cxCustomData, cxFilter,
   cxData, cxDataStorage, cxEdit, cxNavigator, Data.DB, cxDBData, dxPSGlbl,
   dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
@@ -27,10 +27,15 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses, UMovPadrao,
+  cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox,
+  cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovMovimentoConta = class(TFrmMovPadrao)
+  TFrmMovMovimentoConta = class(TFrmCadPadrao)
     cxgrdCadastroDBTableView1MOV_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1MOV_DT_EMISSAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1MOV_VALOR: TcxGridDBColumn;
@@ -49,12 +54,6 @@ type
     cxgrdCadastroDBTableView1PLC_DESCRICAO_DB: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PLC_CODIGO_CR: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PLC_DESCRICAO_CR: TcxGridDBColumn;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
-    lblAberto: TLabel;
-    img4: TImage;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnIncluirClick(Sender: TObject);
@@ -158,17 +157,12 @@ begin
   inherited;
   UClassMovimentoConta.FecharQueryLista();
   DMMovimentoConta.fdqryLISTA_MOVIMENTO_CONTA.SQL.Text := SqlPadrao;
-  FreeAndNil(FrmFtrMovimentoConta);
-  FrmMovMovimentoConta.Release;
-  FrmMovMovimentoConta := nil;
 end;
 
 procedure TFrmMovMovimentoConta.FormShow(Sender: TObject);
 begin
   vAction:='act_Mov_Movimento_Conta';
   inherited;
-  Self.Height := 600;
-  Self.Width := 1100;
   // Guarda Sql Query
   SqlPadrao := DMMovimentoConta.fdqryLISTA_MOVIMENTO_CONTA.SQL.Text;
   // Criar tela de filtro

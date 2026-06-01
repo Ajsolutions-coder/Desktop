@@ -24,7 +24,12 @@ uses
   dxSkinGlassOceans, dxSkinHighContrast, dxSkiniMaginary, dxSkinLilian, dxSkinLiquidSky, dxSkinLondonLiquidSky, dxSkinMcSkin, dxSkinMoneyTwins, dxSkinOffice2007Black, dxSkinOffice2007Blue,
   dxSkinOffice2007Green, dxSkinOffice2007Pink, dxSkinOffice2007Silver, dxSkinOffice2010Black, dxSkinOffice2010Blue, dxSkinOffice2010Silver, dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven,
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
-  dxSkinWhiteprint, dxSkinXmas2008Blue, ACBrCEP;
+  dxSkinWhiteprint, dxSkinXmas2008Blue, ACBrCEP, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TFrmManTecnico = class(TFrmManPadrao)
@@ -405,7 +410,7 @@ end;
 procedure TFrmManTecnico.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_TECNICO', DMTecnico.fdqryTB_TECNICOTEC_ID.AsString, DMTecnico.fdtrnsTecnico);

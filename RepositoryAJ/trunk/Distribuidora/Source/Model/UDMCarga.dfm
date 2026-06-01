@@ -1,6 +1,6 @@
 object DMCarga: TDMCarga
-  Height = 555
-  Width = 1215
+  Height = 700
+  Width = 1302
   object fdtrnsCarga: TFDTransaction
     Connection = DMBase.fdconBase
     Left = 72
@@ -198,7 +198,7 @@ object DMCarga: TDMCarga
     Connection = DMBase.fdconBase
     Transaction = fdtrnsCarga
     SQL.Strings = (
-      'select '
+      'select'
       '    tb_carga.carg_empresa,'
       '    tb_carga.carg_id,'
       '    tb_carga.carg_descricao,'
@@ -219,7 +219,7 @@ object DMCarga: TDMCarga
       '    tb_carga.carg_peso_liquido,'
       '    tb_carga.carg_placa,'
       '    tb_carga.carg_uf,'
-      '    tb_carga.carg_rntrc, '
+      '    tb_carga.carg_rntrc,'
       '    tb_carga.carg_tipo_frete,'
       '    tb_carga.carg_ajudante,'
       '    tb_carga.carg_observacao,'
@@ -232,28 +232,39 @@ object DMCarga: TDMCarga
       '    tb_carga.carg_valor_prev,'
       '    tb_carga.carg_valor_gasto,'
       
-        '    coalesce((tb_carga.carg_valor_prev - tb_carga.carg_valor_gas' +
-        'to), 0) as carg_valor_restante,'
+        '    coalesce(tb_carga.carg_valor_prev - tb_carga.carg_valor_gast' +
+        'o, 0) as carg_valor_restante,'
       '    tb_carga.carg_rec_dinheiro,'
       '    tb_carga.carg_rec_cheque,'
       '    tb_carga.carg_rec_cartao,'
       
-        '    coalesce((tb_carga.carg_rec_dinheiro + tb_carga.carg_rec_che' +
-        'que + tb_carga.carg_rec_cartao), 0) as carg_total_recebido,'
+        '    coalesce(tb_carga.carg_rec_dinheiro + tb_carga.carg_rec_cheq' +
+        'ue + tb_carga.carg_rec_cartao, 0) as carg_total_recebido,'
       '    tb_carga.carg_litros_gasto,'
       
-        '    coalesce((tb_carga.carg_valor_total - tb_carga.carg_valor_ga' +
-        'sto), 0) as carg_valor_liquido,'
+        '    coalesce(tb_carga.carg_valor_total - tb_carga.carg_valor_gas' +
+        'to, 0) as carg_valor_liquido,'
       '    tb_carga.carg_informacoes_acerto,'
       '    tb_carga.carg_usuario_conferencia,'
-      '    tb_carga.carg_dt_conferencia'
+      '    tb_carga.carg_dt_conferencia,'
+      ''
+      '    tb_empresa.emp_endereco as emp_endereco,'
+      '    tb_empresa.emp_numero as emp_numero,'
+      '    tb_empresa.emp_bairro as emp_bairro,'
+      '    tb_empresa.emp_complemento as emp_complemento,'
+      '    tb_empresa.emp_cep as emp_cep,'
+      '    tb_cidade.cid_nome as emp_cidade,'
+      '    tb_estado.est_sigla as emp_uf'
+      ''
       'from tb_carga'
-      'where '
-      '   ('
-      '      (tb_carga.carg_empresa = :carg_empresa)'
-      '   and'
-      '      (tb_carga.carg_id = :carg_id)'
-      '   )'
+      'left join tb_empresa'
+      '       on tb_empresa.emp_id = tb_carga.carg_empresa'
+      'left join tb_cidade'
+      '       on tb_cidade.cid_id = tb_empresa.emp_cidade'
+      'left join tb_estado'
+      '       on tb_estado.est_id = tb_cidade.cid_estado'
+      'where tb_carga.carg_empresa = :carg_empresa'
+      '  and tb_carga.carg_id = :carg_id'
       'order by tb_carga.carg_id desc')
     Left = 237
     Top = 66
@@ -602,6 +613,55 @@ object DMCarga: TDMCarga
       DisplayLabel = 'Usu'#225'rio Confer'#234'ncia'
       FieldName = 'CARG_USUARIO_CONFERENCIA'
       Origin = 'CARG_USUARIO_CONFERENCIA'
+    end
+    object fdqryTB_CARGAEMP_ENDERECO: TStringField
+      FieldName = 'EMP_ENDERECO'
+      Origin = 'EMP_ENDERECO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryTB_CARGAEMP_NUMERO: TStringField
+      FieldName = 'EMP_NUMERO'
+      Origin = 'EMP_NUMERO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 15
+    end
+    object fdqryTB_CARGAEMP_BAIRRO: TStringField
+      FieldName = 'EMP_BAIRRO'
+      Origin = 'EMP_BAIRRO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 60
+    end
+    object fdqryTB_CARGAEMP_COMPLEMENTO: TStringField
+      FieldName = 'EMP_COMPLEMENTO'
+      Origin = 'EMP_COMPLEMENTO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 60
+    end
+    object fdqryTB_CARGAEMP_CEP: TStringField
+      FieldName = 'EMP_CEP'
+      Origin = 'EMP_CEP'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 10
+    end
+    object fdqryTB_CARGAEMP_CIDADE: TStringField
+      FieldName = 'EMP_CIDADE'
+      Origin = 'EMP_CIDADE'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 60
+    end
+    object fdqryTB_CARGAEMP_UF: TStringField
+      FieldName = 'EMP_UF'
+      Origin = 'EMP_UF'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 2
     end
   end
   object dsLISTA_CARGA: TDataSource
@@ -3445,7 +3505,7 @@ object DMCarga: TDMCarga
     Top = 306
   end
   object frxCarga: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -7087,7 +7147,7 @@ object DMCarga: TDMCarga
     Top = 306
   end
   object frxREL_ACERTO_CARGA: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]

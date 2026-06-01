@@ -1,39 +1,35 @@
 inherited frmManOrcamentoDadosFiscais: TfrmManOrcamentoDadosFiscais
   Caption = ''
   ClientWidth = 916
-  ExplicitWidth = 922
-  ExplicitHeight = 469
-  PixelsPerInch = 96
+  ExplicitWidth = 932
   TextHeight = 13
   inherited pnlControles: TPanel
     Width = 916
-    inherited btnFechar: TBitBtn
-      Left = 792
-      Top = 2
-      Height = 42
-      Align = alRight
+    ExplicitWidth = 916
+    inherited btnCancelar: TcxButton
+      Left = 611
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 611
     end
-    inherited btnCancelar: TBitBtn
-      Left = 548
-      Top = 2
-      Height = 42
-      Align = alRight
-      ExplicitLeft = 538
-      ExplicitTop = 17
+    inherited btnConfirmar: TcxButton
+      Left = 712
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 712
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 670
-      Top = 2
-      Height = 42
-      Align = alRight
-      ExplicitLeft = 711
-      ExplicitTop = 6
+    inherited btnFechar: TcxButton
+      Left = 813
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 813
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+      TabOrder = 4
     end
     object btnAlterar: TBitBtn
-      Left = 428
+      Left = 491
       Top = 2
       Width = 120
-      Height = 42
+      Height = 56
       Align = alRight
       Caption = 'Alterar [F3]'
       Font.Charset = DEFAULT_CHARSET
@@ -157,32 +153,33 @@ inherited frmManOrcamentoDadosFiscais: TfrmManOrcamentoDadosFiscais
       Spacing = 2
       TabOrder = 3
       OnClick = btnAlterarClick
-      ExplicitLeft = 10
-      ExplicitTop = 4
     end
   end
   inherited pnlDados: TPanel
     Top = 41
     Width = 916
-    Height = 353
+    Height = 338
+    ExplicitTop = 41
+    ExplicitWidth = 916
+    ExplicitHeight = 338
     inherited pgcManutencao: TPageControl
       Width = 912
-      Height = 349
-      ExplicitTop = 0
+      Height = 334
       ExplicitWidth = 912
+      ExplicitHeight = 334
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 362
+        ExplicitWidth = 904
+        ExplicitHeight = 306
         inherited pnlDadosPrincipais: TPanel
           Width = 904
-          Height = 321
+          Height = 306
+          ExplicitWidth = 904
+          ExplicitHeight = 306
           object cxgrdNotasInutilizadas: TcxGrid
             Left = 2
             Top = 2
             Width = 900
-            Height = 317
+            Height = 302
             Align = alClient
             Font.Charset = ANSI_CHARSET
             Font.Color = clWindowText
@@ -191,11 +188,9 @@ inherited frmManOrcamentoDadosFiscais: TfrmManOrcamentoDadosFiscais
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitLeft = -22
-            ExplicitTop = 4
-            ExplicitHeight = 358
             object cxGridDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMOrcamento.dsLISTA_DADOS_FISCAIS
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -296,9 +291,6 @@ inherited frmManOrcamentoDadosFiscais: TfrmManOrcamentoDadosFiscais
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 2
-    ExplicitLeft = 8
-    ExplicitTop = 8
-    ExplicitWidth = 904
   end
   inherited ACBrEnterTab: TACBrEnterTab
     Left = 256

@@ -45,7 +45,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu;
+  dxBarBuiltInMenu, dxSkinWXI, dxUIAClasses, cxPC;
 
 type
   TFrmManPedidoLocacao = class(TFrmManPadrao)
@@ -558,9 +558,9 @@ begin
       btnLancarItens.Left := btnAplicarDesconto.Left;
     end;
 
-    if not(DMPedidoVenda.fdqryLISTA_PERMISSAO_USUUSU_PEDIDO_ALTERAR_VEND.AsString = 'S') then
-      dbedtPEV_VENDEDOR.Enabled := ((Acao = 'I') or (Acao = 'A')) and (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA_ITEM.RecordCount = 0)
-    else
+//    if not(DMPedidoVenda.fdqryLISTA_PERMISSAO_USUUSU_PEDIDO_ALTERAR_VEND.AsString = 'S') then
+//      dbedtPEV_VENDEDOR.Enabled := ((Acao = 'I') or (Acao = 'A')) and (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA_ITEM.RecordCount = 0)
+//    else
       dbedtPEV_VENDEDOR.Enabled := ((Acao = 'I') or (Acao = 'A'));
 
     if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_DESCONTO_CAPA_ITEM.AsString <> 'S') then
@@ -576,7 +576,7 @@ begin
   if (pSituacao = 'ITENS') then
   begin
     tsItens.TabVisible := True;
-    pgcManutencao.ActivePage := tsItens;
+    pgcManutencao.ActivePageIndex := tsItens.PageIndex;
     btnIncluirItem.Enabled := ((Acao = 'I') or (Acao = 'A')) and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString <> 'F');
     btnAlterarItem.Enabled := ((Acao = 'I') or (Acao = 'A'));
     btnExcluirItem.Enabled := ((Acao = 'I') or (Acao = 'A')) and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_STATUS.AsString <> 'F');
@@ -585,10 +585,7 @@ begin
     btnConfirmar.Enabled := True;
     btnLancarItens.Visible := ((Acao = 'I') or (Acao = 'A'));
 
-    if not(DMPedidoVenda.fdqryLISTA_PERMISSAO_USUUSU_PEDIDO_ALTERAR_VEND.AsString = 'S') then
-      dbedtPEV_VENDEDOR.Enabled := ((Acao = 'I') or (Acao = 'A')) and (DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA_ITEM.RecordCount = 0)
-    else
-      dbedtPEV_VENDEDOR.Enabled := ((Acao = 'I') or (Acao = 'A'));
+    dbedtPEV_VENDEDOR.Enabled := ((Acao = 'I') or (Acao = 'A'));
 
     if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_DESCONTO_CAPA_ITEM.AsString <> 'S') then
     begin
@@ -903,7 +900,7 @@ begin
       FreeAndNil(objFormaPagto);
     end;
 
-    if (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_TIPO_FRETE.AsString = EmptyStr) then
+    if (((Acao = 'I') or (Acao = 'A')) and (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_TIPO_FRETE.AsString = EmptyStr)) then
       DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_TIPO_FRETE.AsString := DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_TIPO_FRETE.AsString;
 
     if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem, 'GRAVAR'))) then
@@ -1296,7 +1293,7 @@ begin
       if (objCliente.CliVendedor > 0) and not(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_VENDEDOR.AsInteger > 0) then
       begin
         DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_VENDEDOR.AsInteger    := objCliente.CliVendedor;
-        dbedtPEV_VENDEDOR.Enabled := not(objCliente.CliVendedor > 0);
+        //dbedtPEV_VENDEDOR.Enabled := not(objCliente.CliVendedor > 0);
       end;
 
       //Pego o supervisor do cliente
@@ -1481,8 +1478,8 @@ begin
   btnIncluirVendedor.Enabled := (vPerUsuario.pIncluir = 'S');
   btnAlterarVendedor.Enabled := (vPerUsuario.pAlterar = 'S');
 
-  if (Acao = 'A') then
-    dbedtPEV_VENDEDOR.Enabled := (DMPedidoVenda.fdqryLISTA_PERMISSAO_USUUSU_PEDIDO_ALTERAR_VEND.AsString = 'S');
+//  if (Acao = 'A') then
+//    dbedtPEV_VENDEDOR.Enabled := (DMPedidoVenda.fdqryLISTA_PERMISSAO_USUUSU_PEDIDO_ALTERAR_VEND.AsString = 'S');
 
   if not(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_VENDEDOR.AsInteger > 0) then
     Exit;
@@ -1847,13 +1844,13 @@ begin
   if (key = vk_f4) and (ssAlt in Shift) then
     Key:=0;
 
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     if (Key = VK_F9) and (btnLancarItens.Visible) then
       btnLancarItens.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsItens) then
+  if (pgcManutencao.ActivePage.Name = 'tsItens') then
   begin
     if (Key = VK_F2) and (btnIncluirItem.Enabled) and (btnIncluirItem.Visible)  then
       btnIncluirItem.Click
@@ -1909,13 +1906,13 @@ end;
 procedure TFrmManPedidoLocacao.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
     AjustarControlesTela('')
   else
-  if (pgcManutencao.ActivePage = tsItens) then
+  if (pgcManutencao.ActivePage.Name = 'tsItens') then
     btnLancarItensClick(Self)
   else
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_PEDIDO_VENDA', DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsString, DMPedidoVenda.fdtrnsPedidoVenda);
 end;
 

@@ -1,15 +1,14 @@
 inherited FrmMovNotaFiscalRecebida: TFrmMovNotaFiscalRecebida
   Caption = 'Notas de Compra'
   ClientWidth = 1452
-  OnClose = FormClose
-  ExplicitWidth = 1464
+  ExplicitWidth = 1468
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1452
-    ExplicitWidth = 1448
+    ExplicitWidth = 1452
     inherited pnlControles: TPanel
       Width = 1442
-      ExplicitWidth = 1438
+      ExplicitWidth = 1442
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -46,36 +45,41 @@ inherited FrmMovNotaFiscalRecebida: TFrmMovNotaFiscalRecebida
         Left = 610
         LookAndFeel.SkinName = ''
         TabOrder = 5
-        ExplicitLeft = 610
+        ExplicitLeft = 604
+        ExplicitTop = 5
+      end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
       end
     end
     inherited pnlFiltro: TPanel
       Width = 1442
-      ExplicitWidth = 1438
+      ExplicitWidth = 1442
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 521
+        ExplicitWidth = 525
         Width = 525
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 670
+        ExplicitWidth = 674
         Width = 674
       end
       inherited btnConfigura: TcxButton
         Left = 1399
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1395
+        ExplicitLeft = 1399
       end
       inherited btnFiltrar: TcxButton
         Left = 1359
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1355
+        ExplicitLeft = 1359
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1442
-      ExplicitWidth = 1438
+      Height = 383
+      ExplicitWidth = 1442
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMNotaFiscalRecebida.dsLISTA_NOTA_FISCAL
         DataController.Summary.FooterSummaryItems = <
@@ -200,17 +204,22 @@ inherited FrmMovNotaFiscalRecebida: TFrmMovNotaFiscalRecebida
     end
     inherited pnlButoon: TPanel
       Width = 1442
-      ExplicitWidth = 1438
+      ExplicitWidth = 1442
       inherited acttb1: TActionToolBar
         Width = 1440
-        ExplicitWidth = 1436
+        ExplicitWidth = 1440
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 434
+      ExplicitWidth = 1442
+      Width = 1442
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1452
     Caption = 'Movimenta'#231#227'o Notas de Compra'
-    ExplicitWidth = 1448
+    ExplicitWidth = 1452
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

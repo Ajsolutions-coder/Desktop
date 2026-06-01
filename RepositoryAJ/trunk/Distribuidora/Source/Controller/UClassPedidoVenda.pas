@@ -4,7 +4,7 @@ interface
 
 uses UClassGlobal, UDMPedidoVenda, System.SysUtils, FireDAC.Comp.Client, UDMBase, DB, UClassAuditoria, Vcl.Controls, UClassProduto,
      UClassCliente, UClassRecebimento, UClassNaturezaOperacao, UDMNotaFiscalEmitida, UClassNotaFiscalEmitida, UClassBoleto, UDMConferePedidoTablet,
-     Vcl.Dialogs, UClassGrade, UDMProduto, System.Math, System.IniFiles, Vcl.Forms, ACBrDFeUtil, frxClass;
+     Vcl.Dialogs, UClassGrade, UDMProduto, System.Math, System.IniFiles, Vcl.Forms, ACBrDFeUtil, frxClass, System.DateUtils;
 
 type
     TProdutoPedidoVenda = Class
@@ -95,7 +95,7 @@ type
     property ConfVendedor       : integer read FConfVendedor   write FConfVendedor;
   End;
 
-  procedure AbrirQueryLista(pConsignado : string = 'N');
+  procedure AbrirQueryLista(pConsignado : string = 'N'; pLocacao: integer = 0);
   procedure FecharQueryLista();
   procedure AbrirQuery(pAbertura: TParametro);
   procedure FiltrarQueryPedidoVenda(pStatus, pTipoData, pPedidoCliente, pPedidoVendedor, pCodigoPedido, pCliente, pVendedor, pNatOp, pFormaPagto, pTipoFrete, pTransportador, pProduto: string; pDataInicial, pDataFinal: TDate; pConsignado: string = 'N');
@@ -154,7 +154,7 @@ type
   procedure FinalizarCadastroItemEntrega(Botao, Acao: string);
   function SequencialPedidoItens(pPedido: Integer): Integer;
   function SequencialPedidoItensEntrega(pPedido, pSeqProduto: Integer): Integer;
-  procedure CalcularValorPedidoItem(Acao, Origem: string; pRecalculando: string = 'N');
+  procedure CalcularValorPedidoItem(Acao, Origem: string; pRecalculando: string = 'N'; pLocacao: Boolean = False);
   procedure CalcularValorPedidoItemExportacaoRecepcao(Acao: string);
   procedure CalcularSaldoFlexItem(Acao: string);
   procedure CalcularSaldoFlexItemNovo(Acao: string);
@@ -178,7 +178,7 @@ type
   // Faturamento
   procedure AlterarSelecaoItens(pPDV: Integer; pSelecionar: string);
   procedure CalcularValorNotaFiscal(pPedido: Integer; pAjuste: Currency; pDestacaDescAcresc: string);
-  procedure MovimentarEstoque(pAcao : string);
+  procedure MovimentarEstoque(pAcao : string; pLocacao: Boolean = False);
 
   // Lançar Movimentação Plano de Contas
   procedure LancarMovimentacaoPlanoContas();
@@ -329,6 +329,9 @@ type
 
   function VerificaPedidoFatCarga(pCodigo: Integer): Boolean;
   procedure AtualizarDadosNovoPedido(pPedido: Integer);
+  procedure AtualizaStatusPedido(pId: integer; pStatus: string; pTransacao : TFDTransaction);
+
+  function QtdeDiasPeriodo(const ADataInicial, ADataFinal: TDateTime): Integer;
 
   var
   // Querys para Lançar a Auditoria
@@ -384,8 +387,17 @@ begin
 end;
 
 procedure IniciarCadastroConf();
+var
+  vAbertaUsuario: TParametro;
 begin
   // Abrir Query Configuração
+
+  vAbertaUsuario.pInteger01 := TGlobal.GetInstance.UsuId;
+  UClassUsuario.AbrirQuery(vAbertaUsuario);
+
+  if (DMUsuario.fdqryTB_USUARIOUSU_ID.AsInteger > 0) then
+    DMUsuario.fdqryTB_USUARIO.Edit;
+
   UClassPedidoVenda.AbrirQueryConf;
   // Se não encontrar registro inclui um registro de configuração
   if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.RecordCount = 0) then
@@ -429,7 +441,11 @@ begin
                                  TGlobal.GetInstance.UsuId);
     // Gravar configuração
     if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.State in [dsEdit, dsInsert]) then
-    DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.Post;
+      DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.Post;
+
+    if (DMUsuario.fdqryTB_USUARIO.State in [dsEdit, dsInsert]) then
+      DMUsuario.fdqryTB_USUARIO.Post;
+
     // Comitar e fechar Transação
     if (DMPedidoVenda.fdtrnsPedidoVenda.Active) then
       DMPedidoVenda.fdtrnsPedidoVenda.Commit;
@@ -439,6 +455,10 @@ begin
   begin
     if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.State in [dsEdit]) then
       DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIG.Cancel;
+
+    if (DMUsuario.fdqryTB_USUARIO.State in [dsEdit, dsInsert]) then
+      DMUsuario.fdqryTB_USUARIO.Cancel;
+
     if (DMPedidoVenda.fdtrnsPedidoVenda.Active) then
       DMPedidoVenda.fdtrnsPedidoVenda.Rollback;
   end;
@@ -446,7 +466,7 @@ begin
   UClassAuditoria.FecharQueryAuditoriaRegistro;
 end;
 
-procedure AbrirQueryLista(pConsignado : string = 'N');
+procedure AbrirQueryLista(pConsignado : string; pLocacao: integer);
 var
   SqlPadrao: String;
   vVendedor: TVendedor;
@@ -597,8 +617,17 @@ begin
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('where                                                                ');
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('   (                                                                 ');
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('      (tb_pedido_venda.pev_empresa = :pev_empresa)                   ');
-    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('   and                                                               ');
-    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('      (tb_pedido_venda.pev_status in (''A'', ''O'', ''B''))          ');
+
+    if (pLocacao = 1) then
+      DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add(' and (tb_pedido_venda.pev_dt_emissao = current_date)               ');
+
+
+    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('   and (                                                                ');
+    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('       (:p_status = 0 and tb_pedido_venda.pev_status in (''A'', ''O'', ''B''))      ');
+    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('    or (:p_status = 1 and tb_pedido_venda.pev_status in (''A'', ''O'', ''G'', ''C'', ''F'', ''E''))  ');
+    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('       )                                                                ');
+    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.ParamByName('p_status').AsInteger := pLocacao;
+
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('   and                                                               ');
     DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.SQL.Add('      (coalesce(tb_pedido_venda.pev_origem, ''NFE'') <> ''NFCE'')    ');
 
@@ -2824,145 +2853,164 @@ begin
   UClassPedidoVenda.CalcularValorPedidoVenda('A');
 end;
 
-procedure CalcularValorPedidoItem(Acao, Origem: string; pRecalculando: string = 'N');
+procedure CalcularValorPedidoItem(Acao, Origem: string; pRecalculando: string; pLocacao: Boolean);
+var
+  vDias: integer;
 begin
   if ((Acao = 'I') or (Acao = 'A')) then
   begin
     //Aqui faço os calculos da tabela de preço
     // CALCULAR UNITÁRIO PELO CALCULO DOLLAR NET
     // Valor Unitári em reais
-    if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DOLLAR_UN.AsCurrency > 0) then
+    if (not(pLocacao) and not(Origem = 'L')) then
     begin
-      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency := (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DOLLAR_UN.AsCurrency /
-                                                                               DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TX_IMP.AsCurrency *
-                                                                               DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DOLLAR_ATUAL.AsCurrency);
-
-      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DOLLAR.AsCurrency := (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DOLLAR_UN.AsCurrency * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsCurrency);
-    end;
-
-    // Calcular Valor Produtos ou SubTotal (Qtde * Unitário)
-    DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
-                                                                                                      * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat), 4);
-    // Calcular desconto do item
-    if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat > 0) Then
-    begin
-
-      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString = 'V') then
+      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DOLLAR_UN.AsCurrency > 0) then
       begin
-        if(Origem = 'M')then
+        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency := (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DOLLAR_UN.AsCurrency /
+                                                                                 DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TX_IMP.AsCurrency *
+                                                                                 DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DOLLAR_ATUAL.AsCurrency);
+
+        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DOLLAR.AsCurrency := (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DOLLAR_UN.AsCurrency * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsCurrency);
+      end;
+
+      // Calcular Valor Produtos ou SubTotal (Qtde * Unitário)
+      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
+                                                                                                        * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat), 4);
+      // Calcular desconto do item
+      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat > 0) Then
+      begin
+
+        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString = 'V') then
         begin
-          if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_VERSAO_TABLET.AsString = 'N') then
-            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat), 4)
+          if(Origem = 'M')then
+          begin
+            if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_VERSAO_TABLET.AsString = 'N') then
+              DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat), 4)
+            else
+              DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
+                                                                                                                      (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency -
+                                                                                                                       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat)), 4);
+          end
           else
             DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
-                                                                                                                    (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency -
-                                                                                                                     DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat)), 4);
+                                                                                                                     DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat), 2);
         end
         else
-          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
-                                                                                                                   DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat), 2);
-      end
-      else
-      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString = 'P') then
-      begin
-        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_RECALCULAR_DESC.AsString = 'S') then
-          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
-                                                                                                                  * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat) * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat) / 100, 2)
-        else
-          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO_FORMA_PAG.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
-                                                                                                                      * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat) * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat) / 100, 2);
-      end
-      else
-      begin
-        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString = 'T') then
+        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString = 'P') then
         begin
           if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_RECALCULAR_DESC.AsString = 'S') then
-            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency -
-                                                                                                                   DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat), 2);
-        end;
-      end;
-    end
-    else
-      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency :=  0;
-
-    // Calcular desconto da forma de pagamento
-    if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_VERSAO_TABLET.AsString = 'N') then
-    begin
-      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO_FORMA_PAG.AsFloat > 0) Then
-        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO_FORMA.AsCurrency :=  TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
-                                                                                                                        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO_FORMA_PAG.AsFloat), 2);
-    end;
-
-    // Calcular Acrescimo do item
-    if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat > 0) Then
-    begin
-      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString = 'V') then
-      begin
-        if(Origem = 'M')then
-        begin
-          if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_VERSAO_TABLET.AsString = 'N') then
-            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat), 4)
+            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
+                                                                                                                    * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat) * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat) / 100, 2)
           else
-            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
-                                                                                                                     (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat -
-                                                                                                                      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency)), 4)
+            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO_FORMA_PAG.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
+                                                                                                                        * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat) * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat) / 100, 2);
         end
         else
-          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
-                                                                                    DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat), 2)
+        begin
+          if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString = 'T') then
+          begin
+            if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_RECALCULAR_DESC.AsString = 'S') then
+              DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency -
+                                                                                                                     DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsFloat), 2);
+          end;
+        end;
       end
       else
-      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString = 'P') then
+        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency :=  0;
+
+      // Calcular desconto da forma de pagamento
+      if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_VERSAO_TABLET.AsString = 'N') then
       begin
-        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_RECALCULAR_ACRE.AsString = 'S') then
-          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
-                                                                                                                   * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat) * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat) / 100, 2)
+        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO_FORMA_PAG.AsFloat > 0) Then
+          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO_FORMA.AsCurrency :=  TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
+                                                                                                                          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO_FORMA_PAG.AsFloat), 2);
+      end;
+
+      // Calcular Acrescimo do item
+      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat > 0) Then
+      begin
+        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString = 'V') then
+        begin
+          if(Origem = 'M')then
+          begin
+            if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_VERSAO_TABLET.AsString = 'N') then
+              DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat), 4)
+            else
+              DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
+                                                                                                                       (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat -
+                                                                                                                        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency)), 4)
+          end
+          else
+            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
+                                                                                      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat), 2)
+        end
         else
-          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO_FORMA_PAG.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
-                                                                                                                   * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat) * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat) / 100, 2);
-      end
-      else
-      begin
-        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString = 'T') then
+        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString = 'P') then
         begin
           if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_RECALCULAR_ACRE.AsString = 'S') then
-            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat -
-                                                                                                                   DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency), 2);
+            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
+                                                                                                                     * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat) * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat) / 100, 2)
+          else
+            DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO_FORMA_PAG.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat
+                                                                                                                     * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsFloat) * DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat) / 100, 2);
+        end
+        else
+        begin
+          if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_ACRESCIMO.AsString = 'T') then
+          begin
+            if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_RECALCULAR_ACRE.AsString = 'S') then
+              DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsFloat -
+                                                                                                                     DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency), 2);
+          end;
         end;
+      end
+      else
+        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := 0;
+      // Total Item (SubItem - Desconto + Acrescimo)
+
+      // Calcular desconto da forma de pagamento
+      if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_VERSAO_TABLET.AsString = 'N') then
+      begin
+        if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO_FORMA_PAG.AsFloat > 0) Then
+          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO_FORMA.AsCurrency :=  TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
+                                                                                                                          DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO_FORMA_PAG.AsFloat), 2);
       end;
+
+      if(Origem = 'M')then
+      begin
+        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar(DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency
+                                                                                                             - (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency
+                                                                                                             + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO_FORMA.AsCurrency)
+                                                                                                             - DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESC_RATEADO.AsCurrency
+                                                                                                             + (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency
+                                                                                                             + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO_FORMA.AsCurrency)
+                                                                                                             + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESC_RATEADO.AsCurrency, 4);
+
+      end
+      else
+      begin
+        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar(DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency
+                                                                                                             - DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency
+                                                                                                             - DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO_FORMA.AsCurrency
+                                                                                                             - DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESC_RATEADO.AsCurrency
+                                                                                                             + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency
+                                                                                                             + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO_FORMA.AsCurrency
+                                                                                                             + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESC_RATEADO.AsCurrency, 2);
+      end;
+
     end
     else
-      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := 0;
-    // Total Item (SubItem - Desconto + Acrescimo)
-
-    // Calcular desconto da forma de pagamento
-    if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_VERSAO_TABLET.AsString = 'N') then
     begin
-      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO_FORMA_PAG.AsFloat > 0) Then
-        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO_FORMA.AsCurrency :=  TGlobal.GetInstance.Arredondar((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat *
-                                                                                                                        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO_FORMA_PAG.AsFloat), 2);
-    end;
+      vDias := UClassPedidoVenda.QtdeDiasPeriodo(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_DT_EMISSAO.AsDateTime,
+                                                 DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_DT_ENTREGA.AsDateTime);
 
-    if(Origem = 'M')then
-    begin
-      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar(DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency
-                                                                                                           - (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency
-                                                                                                           + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO_FORMA.AsCurrency)
-                                                                                                           - DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESC_RATEADO.AsCurrency
-                                                                                                           + (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency
-                                                                                                           + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO_FORMA.AsCurrency)
-                                                                                                           + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESC_RATEADO.AsCurrency, 4);
+      if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat > 0) then
+        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency / vDias)
+                                                                                                                / DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsFloat), 4);
 
-    end
-    else
-    begin
-      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar(DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency
-                                                                                                           - DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency
-                                                                                                           - DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO_FORMA.AsCurrency
-                                                                                                           - DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESC_RATEADO.AsCurrency
-                                                                                                           + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency
-                                                                                                           + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO_FORMA.AsCurrency
-                                                                                                           + DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESC_RATEADO.AsCurrency, 2);
+      // Calcular Valor Produtos ou SubTotal (Qtde * Unitário)
+      DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar(DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency, 4);
+
     end;
 
     // Calcular Comissão do item
@@ -3281,7 +3329,7 @@ begin
   end;
 end;
 
-procedure MovimentarEstoque(pAcao : string);
+procedure MovimentarEstoque(pAcao : string; pLocacao: Boolean);
 var
   objProdutoMov: TProdutoItem;
   objProdutoChassi: TProdutoVeicChassi;
@@ -3335,11 +3383,14 @@ begin
               objProdutoMov.PrdmHistorico        := 'SAÍDA REFERENTE A VENDA: '+ DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsString;
             end;
             // Se for Cancelamento
-            if (pAcao = 'C') then
+            if (pAcao = 'C') or (pAcao = 'K') then
             begin
               objProdutoMov.PrdmDtMovimento      := getDate;
               objProdutoMov.PrdmTipo           := 'ENT';
-              objProdutoMov.PrdmHistorico      := 'ENTRADA REFERENTE AO CANCELAMENTO DO FATURAMENTO: '+ DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsString;
+              if (pAcao = 'C') then
+                objProdutoMov.PrdmHistorico := 'ENTRADA REFERENTE AO CANCELAMENTO DO FATURAMENTO: '+ DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsString
+              else
+                objProdutoMov.PrdmHistorico := 'ENTRADA REFERENTE A DEVOLUCAO DE LOCACAO: '+ DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsString
             end;
             // Incluir Movimentação para o Produto
             UClassProduto.IncluirMovimentacaoProduto(objProdutoMov, DMPedidoVenda.fdtrnsPedidoVenda);
@@ -3538,7 +3589,8 @@ begin
     if not(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_GERADO_NF.AsString = 'D') then
     begin
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsInteger := UClassNotaFiscalEmitida.RetornaProximoNumeroNF(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_MODELO.AsString,
-                                                                                                                   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsInteger);
+                                                                                                                   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_SERIE.AsInteger,
+                                                                                                                   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger);
 
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_NFENFE_CNF.AsInteger := GerarCodigoDFe(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NUMERO.AsInteger);
     end;
@@ -6914,6 +6966,7 @@ begin
     FreeAndNil(Query);
   end;
 end;
+
 function RetornarValorDesconto(pPedido: integer; pTipo: string): Currency;
 var
   Query: TFDQuery;
@@ -7297,5 +7350,40 @@ begin
   end;
 end;
 
+procedure AtualizaStatusPedido(pId: integer; pStatus: string; pTransacao : TFDTransaction);
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := pTransacao; //DMPedidoVenda.fdtrnsPedidoVenda;
+    // Exclui todos os itens
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' update TB_PEDIDO_VENDA                                  ');
+    Query.SQL.Add(' set PEV_STATUS = :PEV_STATUS                            ');
+    Query.SQL.Add(' where (PEV_EMPRESA = :PEV_EMPRESA) and                  ');
+    Query.SQL.Add('      (PEV_ID = :PEV_ID)                                 ');
+
+    Query.ParamByName('pev_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('pev_id').AsInteger := pId;
+    Query.ParamByName('pev_status').AsString := pStatus;
+
+    Query.ExecSQL;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+function QtdeDiasPeriodo(const ADataInicial, ADataFinal: TDateTime): Integer;
+begin
+  Result := DaysBetween(DateOf(ADataFinal), DateOf(ADataInicial)) + 1;
+
+  // opcional: evitar negativo
+  if Result < 1 then
+    Result := 1;
+end;
 
 end.

@@ -2422,7 +2422,12 @@ object DMOrdemServico: TDMOrdemServico
     SQL.Strings = (
       'select '
       '    tb_ordem_servico.os_empresa,'
-      '    tb_ordem_servico.os_status,'
+      '    case tb_ordem_servico.os_status when '#39'A'#39' then '#39'ABERTO'#39
+      '                                    when '#39'O'#39' then '#39'OR'#199'AMENTO'#39
+      '                                    when '#39'E'#39' then '#39'ENTREGUE'#39
+      '                                    when '#39'F'#39' then '#39'FATURADO'#39
+      '                                    when '#39'C'#39' then '#39'CANCELADO'#39' '
+      '    end as os_status,  '
       '    tb_ordem_servico.os_id,'
       '    tb_ordem_servico.os_cliente,'
       '    tb_ordem_servico.os_tecnico,'
@@ -3023,9 +3028,13 @@ object DMOrdemServico: TDMOrdemServico
       Size = 10
     end
     object fdqryIMPRIMIR_OSOS_STATUS: TStringField
+      AutoGenerateValue = arDefault
       FieldName = 'OS_STATUS'
       Origin = 'OS_STATUS'
-      Size = 1
+      ProviderFlags = []
+      ReadOnly = True
+      FixedChar = True
+      Size = 9
     end
   end
   object frxdbdtstIMPRIMIR_OS_ITEM: TfrxDBDataset
@@ -3162,7 +3171,7 @@ object DMOrdemServico: TDMOrdemServico
     Top = 301
   end
   object frxrprtIMPRIMIR_OS: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -4803,7 +4812,7 @@ object DMOrdemServico: TDMOrdemServico
     Top = 153
   end
   object frxREL_OS: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     ParentReport = 'Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
@@ -6252,7 +6261,7 @@ object DMOrdemServico: TDMOrdemServico
     Top = 153
   end
   object frxREL_OS_DETALHADO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     ParentReport = 'Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'

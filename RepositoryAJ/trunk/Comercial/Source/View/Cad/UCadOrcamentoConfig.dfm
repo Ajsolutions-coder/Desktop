@@ -2,7 +2,6 @@ inherited frmCadOrcamentoConfig: TfrmCadOrcamentoConfig
   Caption = 'Configura'#231#227'o Pr'#233'-Venda'
   ClientHeight = 530
   ClientWidth = 1045
-  OnDestroy = FormDestroy
   ExplicitWidth = 1061
   ExplicitHeight = 569
   TextHeight = 13
@@ -47,10 +46,9 @@ inherited frmCadOrcamentoConfig: TfrmCadOrcamentoConfig
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
         TabOrder = 8
-        ExplicitLeft = 717
-        ExplicitTop = 5
       end
       inherited btn1: TBitBtn
+        DoubleBuffered = True
         TabOrder = 7
       end
     end
@@ -64,7 +62,7 @@ inherited frmCadOrcamentoConfig: TfrmCadOrcamentoConfig
       inherited chkTodaParte: TcxCheckBox
         Left = 932
         ExplicitLeft = 932
-        ExplicitWidth = 77
+        ExplicitWidth = 76
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 259
@@ -83,9 +81,9 @@ inherited frmCadOrcamentoConfig: TfrmCadOrcamentoConfig
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1035
-      Height = 346
+      Height = 322
       ExplicitWidth = 1035
-      ExplicitHeight = 346
+      ExplicitHeight = 322
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMOrcamentoConfig.dsLISTA_ECF
         object cxgrdCadastroDBTableView1ECFS_STATUS: TcxGridDBColumn
@@ -125,14 +123,18 @@ inherited frmCadOrcamentoConfig: TfrmCadOrcamentoConfig
       end
     end
     inherited pnlButoon: TPanel
-      Top = 397
+      Top = 373
       Width = 1035
-      ExplicitTop = 397
+      ExplicitTop = 373
       ExplicitWidth = 1035
       inherited acttb1: TActionToolBar
-        Width = 1037
+        Width = 1033
         ExplicitWidth = 1033
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 400
+      Width = 1035
     end
   end
   inherited pnlTitulo: TPanel

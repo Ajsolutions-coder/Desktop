@@ -1,12 +1,17 @@
 inherited FrmCadProdMarca: TFrmCadProdMarca
+  Caption = 'Marca'
   ClientWidth = 628
-  ExplicitWidth = 640
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 644
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 628
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 628
     inherited pnlControles: TPanel
       Width = 618
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 485
       ExplicitWidth = 618
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -43,42 +48,51 @@ inherited FrmCadProdMarca: TFrmCadProdMarca
         LookAndFeel.SkinName = ''
         ExplicitLeft = 610
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 618
-      ExplicitWidth = 614
-      inherited edtFiltro: TcxTextEdit [3]
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitWidth = 618
+      inherited lb2: TLabel
+        StyleElements = [seFont, seClient, seBorder]
+      end
+      inherited edtFiltro: TcxTextEdit [1]
         Left = 142
         ExplicitLeft = 142
         ExplicitWidth = 374
         Width = 374
       end
-      inherited edtPesquisaRapida: TcxTextEdit [4]
+      inherited edtPesquisaRapida: TcxTextEdit [2]
       end
-      inherited cbbFiltro: TcxComboBox [5]
+      inherited btnConfigura: TcxButton [3]
+        Left = 575
+        LookAndFeel.SkinName = ''
+        ExplicitLeft = 575
+      end
+      inherited cbbFiltro: TcxComboBox [4]
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
           'C'#211'DIGO')
         Text = 'DESCRI'#199#195'O'
       end
-      inherited chkTodaParte: TcxCheckBox [6]
-      end
-      inherited btnConfigura: TcxButton
-        Left = 575
-        LookAndFeel.SkinName = ''
-        ExplicitLeft = 536
-      end
-      inherited btnFiltrar: TcxButton
+      inherited btnFiltrar: TcxButton [5]
         Left = 535
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 657
-        ExplicitTop = 6
+        ExplicitLeft = 535
+      end
+      inherited chkTodaParte: TcxCheckBox [6]
+        ExplicitLeft = 1038
+        ExplicitWidth = 77
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 618
+      Height = 383
       ExplicitWidth = 618
-      ExplicitHeight = 407
+      ExplicitHeight = 386
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMProdMarca.dsLISTA_MARCA
         DataController.Summary.FooterSummaryItems = <
@@ -100,12 +114,25 @@ inherited FrmCadProdMarca: TFrmCadProdMarca
     end
     inherited pnlButoon: TPanel
       Width = 618
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 458
       ExplicitWidth = 618
+      inherited acttb1: TActionToolBar
+        Width = 616
+        ExplicitWidth = 616
+      end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 434
+      ExplicitWidth = 618
+      ExplicitHeight = 24
+      Width = 618
     end
   end
   inherited pnlTitulo: TPanel
     Width = 628
     Caption = 'Cadastro de Marcas de Produtos'
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 628
   end
   inherited cxstylrpstryCores: TcxStyleRepository

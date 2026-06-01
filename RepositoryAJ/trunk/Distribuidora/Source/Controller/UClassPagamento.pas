@@ -2,7 +2,10 @@ unit UClassPagamento;
 
 interface
 
-uses UClassGlobal, UDMPagamento, DB, FireDAC.Comp.Client, UDMBase, SysUtils, System.StrUtils, Vcl.Forms;
+uses UClassGlobal, UDMPagamento, DB, FireDAC.Comp.Client, UDMBase, SysUtils, System.StrUtils, Vcl.Forms,
+     cxGridLevel, cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridCustomView,
+     cxGrid;
+
 
 Type
   TPagamento = Class
@@ -140,8 +143,8 @@ Type
   procedure AbrirQueryRelPgtoAnaliticoME(pStatus, psistema, pFornecedor, pTipoData, pQuebra, pEmpresa, pStatusEmpresa: string; pDataInicial, pDataFinal: TDate);
 
   // Replicar Pagamentos
-  procedure ReplicarPagamentos();
-  procedure LancarPlanoContasReplicas();
+  procedure ReplicarPagamentos(pTransacao: TFDTransaction);
+  procedure LancarPlanoContasReplicas(pTransacao: TFDTransaction);
 
   //Pagamento Item
   procedure AbrirQueryReplicados();
@@ -149,13 +152,29 @@ Type
 
   function VerificarDuplicidadePagamento(pAcao, pDocumento, pParcela: string; pFornecedor: Integer): Integer;
 
+  procedure IncluirBorderoPagamento(pRegistros: TCxGridDBTableView);
+  function StatusAtualPagamento(pPagamento: Integer; pTransacao: TFDTransaction): String;
+
+  // Configuração da impressão dos itens de borderô
+  procedure AbrirQueryConf();
+  procedure IniciarCadastroConf();
+  procedure FinalizarCadastroConf(Botao: string);
+
+  procedure GerarVariosPagamentos(pTransacao: TFDTransaction);
+  function VerificarExisteFinanceiroPagoPedido(pPedido: Integer; pTransacao: TFDTransaction; pStatus: string = ''): Boolean;
+
   var
     // Querys para Lançar a Auditoria
     QryAnterior, QryNovo: TFDQuery;
+    QryAnteriorConf, QryNovoConf: TFDQuery;
+    vAcaoConf, vDescRecebimento: string;
+    SqlPadrao: String;
+    vTransacaoPagamentoAtual: TFDTransaction = nil;
+    vUsaTransacaoExternaPagamento: Boolean = False;
 
 implementation
 
-uses UClassFornecedor, UClassAuditoria, UClassFormaPagto, UClassMovimentoConta;
+uses UClassFornecedor, UClassAuditoria, UClassFormaPagto, UClassMovimentoConta, UDMBorderoPagamento, UClassBorderoPagamento, UManBorderoPagamento;
 
 procedure AbrirQueryLista;
 begin
@@ -172,59 +191,15 @@ begin
 end;
 
 procedure FiltrarQuery(pObjPagamento: TPagamento; pObjPagamentoItem: TPagamentoItem);
-var
-  SqlPadrao: String;
 begin
-  DMPagamento.fdqryLISTA_PAGAMENTO.Close;
-//  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMPagamento.fdqryLISTA_PAGAMENTO);
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Clear;
-//  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add(SqlPadrao);
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('   select                                                                                         ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_id,                                                                         ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_empresa,                                                                    ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_tipo,                                                                       ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_status,                                                                     ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_fornecedor,                                                                 ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_dt_emissao,                                                                 ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_dt_vencimento,                                                              ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_dt_lancamento,                                                              ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_documento,                                                                  ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     (tb_pagamento.pag_parcela || ''/'' || tb_pagamento.pag_nr_parcelas) as PARCELA,               ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_valor,                                                                      ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_valor_desconto,                                                             ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_valor_acrescimo,                                                            ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     ( coalesce(tb_pagamento.pag_valor, 0) - coalesce(tb_pagamento.pag_valor_desconto, 0) + coalesce(tb_pagamento.pag_valor_acrescimo, 0) ) as VALOR_DOCUMENTO, ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     (select coalesce(valor_aberto, 0) from sp_pagamento_aberto(tb_pagamento.pag_empresa, tb_pagamento.pag_id, current_date)) as VALOR_ABERTO,                  ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     ( coalesce(tb_pagamento.pag_valor, 0) - coalesce(tb_pagamento.pag_valor_desconto, 0) + coalesce(tb_pagamento.pag_valor_acrescimo, 0) ) -                   ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     (select coalesce(valor_aberto, 0) from sp_pagamento_aberto(tb_pagamento.pag_empresa, tb_pagamento.pag_id, current_date)) as VALOR_PAGO,                    ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_usuario,                                                                                                                                  ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_aberto,                                                                                                                                   ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_selecionado,                                                                                                                              ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_observacao,                                                                                                                               ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_origem,                                                                                                                                   ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     coalesce(tb_pagamento.pag_status_duplicata, ''N'') as pag_status_duplicata,                                                                                ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_plano_contas,                                                                                                                             ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_conta_debito,                                                                                                                             ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_conta_credito,                                                                                                                            ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_pagamento.pag_id_origem,                                                                                                                                ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     (select first 1 tb_pagamento_item.pit_dt_acao                                                                                                              ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     from tb_pagamento_item                                                                                                                                     ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     where                                                                                                                                                      ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('           (tb_pagamento_item.pit_empresa = tb_pagamento.pag_empresa)                                                                                           ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('        and                                                                                                                                                     ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('           (tb_pagamento_item.pit_pagamento = tb_pagamento.pag_id)                                                                                              ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('        and                                                                                                                                                     ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('           (tb_pagamento_item.pit_acao = ''PG'')                                                                                                                ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('      order by tb_pagamento_item.pit_sequencial desc) as Data_Ult_Pag,                                                                                          ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_fornecedor.for_rsocial_nome,                                                                                                                            ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_fornecedor.for_cnpj_cpf,                                                                                                                                ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_plano_conta.plc_codigo,                                                                                                                                 ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('     tb_plano_conta.plc_descricao                                                                                                                               ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add(' from tb_pagamento                                                                                                                                              ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('    left outer join tb_plano_conta on (tb_pagamento.pag_empresa = tb_plano_conta.plc_empresa) and (tb_pagamento.pag_plano_contas = tb_plano_conta.plc_id) ');
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add('    left outer join tb_fornecedor on (tb_pagamento.pag_empresa = tb_fornecedor.for_empresa) and (tb_pagamento.pag_fornecedor = tb_fornecedor.for_id)      ');
+  if (SqlPadrao = EmptyStr) then
+    SqlPadrao := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMPagamento.fdqryLISTA_PAGAMENTO);
 
-  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add(' where ( tb_pagamento.pag_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ' )');
+  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Clear;
+  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add(SqlPadrao);
+
+
+  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add(' where ( tb_pagamento.pag_empresa = :pag_empresa) ');
 
   if (pObjPagamento.PagDocumento <> EmptyStr) then
     DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add(' and ( tb_pagamento.pag_documento = ''' + pObjPagamento.PagDocumento + ''')' );
@@ -270,89 +245,107 @@ begin
 
   DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Add(' order by tb_pagamento.pag_id desc');
 
-  //raise Exception.Create(DMPagamento.fdqryLISTA_PAGAMENTO.SQL.Text);
+  DMPagamento.fdqryLISTA_PAGAMENTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
+  DMPagamento.fdqryLISTA_PAGAMENTO.ParamByName('pag_empresa').AsInteger := TGlobal.GetInstance.EmpId;
 
   DMPagamento.fdqryLISTA_PAGAMENTO.Open();
 end;
 
 procedure AbrirQuery(pAbertura: TParametro);
+var
+  vTransacao: TFDTransaction;
 begin
-  // Abrir Query para manutenção do Pagamento
+  if Assigned(vTransacaoPagamentoAtual) then
+    vTransacao := vTransacaoPagamentoAtual
+  else
+    vTransacao := DMPagamento.fdtrnsPagamento;
+
+  DMPagamento.fdqryTB_PAGAMENTO.Transaction := vTransacao;
+  DMPagamento.fdqryLISTA_PAG_ITEM.Transaction := vTransacao;
+  DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Transaction := vTransacao;
+
   DMPagamento.fdqryTB_PAGAMENTO.Close;
   DMPagamento.fdqryTB_PAGAMENTO.ParamByName('pag_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMPagamento.fdqryTB_PAGAMENTO.ParamByName('pag_id').AsInteger := pAbertura.pInteger01;
   DMPagamento.fdqryTB_PAGAMENTO.Open;
-  // Abrir Query Movimentação Pagamentos
-  Uclasspagamento.AbrirQueryItem(DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger);
-  // Abrir Query Replicados
-  Uclasspagamento.AbrirQueryReplicados();
+
+  UClassPagamento.AbrirQueryItem(DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger);
+  UClassPagamento.AbrirQueryReplicados();
 end;
 
 procedure FinalizarCadastro(Botao, Acao: string);
 var
   ObjPagamentoItem: TPagamentoItem;
-  vPagID, vPagDoc: string; // Variavel para armazenar ID e Nome para Auditoria
+  vPagID, vPagDoc: string;
+  vTransacao: TFDTransaction;
 begin
+  if Assigned(vTransacaoPagamentoAtual) then
+    vTransacao := vTransacaoPagamentoAtual
+  else
+    vTransacao := DMPagamento.fdtrnsPagamento;
+
   if (Botao = 'CON') then
   begin
     vPagID   := DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsString;
     vPagDoc := 'DOC: ' + DMPagamento.fdqryTB_PAGAMENTOPAG_DOCUMENTO.AsString;
+
     if (Acao = 'I') or (Acao = 'A') or (Acao = 'V') then
     begin
-      // Gravar Pagamento
       if (DMPagamento.fdqryTB_PAGAMENTO.State in [dsEdit, dsInsert]) then
         DMPagamento.fdqryTB_PAGAMENTO.Post;
 
-      // Gravar Pagamento
       if (DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.State in [dsEdit, dsInsert]) then
         DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Post;
 
-      if (DMPagamento.fdtrnsPagamento.Active) then
-        DMPagamento.fdtrnsPagamento.CommitRetaining;
+      // Se NÃO veio de outra tela, pode confirmar aqui.
+      // Se veio do Pedido de Compra, não comita aqui.
+      if (not vUsaTransacaoExternaPagamento) and vTransacao.Active then
+        vTransacao.CommitRetaining;
 
       if (Acao = 'I') then
       begin
-        // Alimentar Objeto PagamentoItem para inclusão do registro de Movimentação
         ObjPagamentoItem := TPagamentoItem.Create;
         try
-          ObjPagamentoItem.PitPagamento     := DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger;
+          ObjPagamentoItem.PitPagamento       := DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger;
           ObjPagamentoItem.PitAcao            := 'IN';
           ObjPagamentoItem.PitDtAcao          := getDate;
           ObjPagamentoItem.PitValor           := DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR.AsFloat;
           ObjPagamentoItem.PitHistorico       := 'INCLUSAO MANUAL DO PAGAMENTO';
           ObjPagamentoItem.PitDtLancamento    := getNow();
-          ObjPagamentoItem.PitOrigemMovimento := 'MANUAL';
-          ObjPagamentoItem.PitOrigemNumero    := DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger;
-          ObjPagamentoItem.PitUsuario         := TGlobal.GetInstance.UsuId;
-          // Incluir Movimentação para o Pagamento
-          UClassPagamento.IncluirMovimentacaoPagamento(ObjPagamentoItem, DMPagamento.fdtrnsPagamento);
+          ObjPagamentoItem.PitOrigemMovimento := DMPagamento.fdqryTB_PAGAMENTOPAG_ORIGEM.AsString;
+
+          if DMPagamento.fdqryTB_PAGAMENTOPAG_ID_ORIGEM.AsInteger > 0 then
+            ObjPagamentoItem.PitOrigemNumero := DMPagamento.fdqryTB_PAGAMENTOPAG_ID_ORIGEM.AsInteger
+          else
+            ObjPagamentoItem.PitOrigemNumero := DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger;
+
+          ObjPagamentoItem.PitUsuario := TGlobal.GetInstance.UsuId;
+          ObjPagamentoItem.PitEspecieMoeda := '';
+
+          // Usa a MESMA transação do pagamento
+          UClassPagamento.IncluirMovimentacaoPagamento(ObjPagamentoItem, vTransacao);
         finally
           FreeAndNil(ObjPagamentoItem);
         end;
       end;
-      // Só lança Plano de contas de for Manual (Se não for a origem já lançou)
+
       if (Acao <> 'V') and (DMPagamento.fdqryTB_PAGAMENTOPAG_ORIGEM.AsString = 'MANUAL') then
       begin
         UClassPagamento.LancarMovimentacaoPlanoContas();
-        UClassPagamento.LancarPlanoContasReplicas();
+        UClassPagamento.LancarPlanoContasReplicas(vTransacao);
       end;
     end
-    else
-    if (Acao = 'E') then
+    else if (Acao = 'E') then
     begin
-      // Excluir Movimentações Pagamento
-      UClassPagamento.ExcluirPagamentoItem(DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger, DMPagamento.fdtrnsPagamento);
-      UClassMovimentoConta.ExcluirMovimentacaoConta('PAG', DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger, DMPagamento.fdtrnsPagamento);
-      // Excluir Pagamento
+      UClassPagamento.ExcluirPagamentoItem(DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger, vTransacao);
+      UClassMovimentoConta.ExcluirMovimentacaoConta('PAG', DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger, vTransacao);
       DMPagamento.fdqryTB_PAGAMENTO.Delete;
     end
-    else
-    if (Acao = 'C') then
+    else if (Acao = 'C') then
     begin
-       // Alimentar Objeto PagamentoItem para inclusão do registro de Movimentação
       ObjPagamentoItem := TPagamentoItem.Create;
       try
-        ObjPagamentoItem.PitPagamento     := DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger;
+        ObjPagamentoItem.PitPagamento       := DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger;
         ObjPagamentoItem.PitAcao            := 'CN';
         ObjPagamentoItem.PitDtAcao          := getDate;
         ObjPagamentoItem.PitValor           := 0;
@@ -361,76 +354,115 @@ begin
         ObjPagamentoItem.PitOrigemMovimento := 'MANUAL';
         ObjPagamentoItem.PitOrigemNumero    := DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger;
         ObjPagamentoItem.PitUsuario         := TGlobal.GetInstance.UsuId;
-        // Incluir Movimetação para o Pagamento
-        UClassPagamento.IncluirMovimentacaoPagamento(ObjPagamentoItem, DMPagamento.fdtrnsPagamento);
+        ObjPagamentoItem.PitEspecieMoeda    := '';
+
+        UClassPagamento.IncluirMovimentacaoPagamento(ObjPagamentoItem, vTransacao);
       finally
         FreeAndNil(ObjPagamentoItem);
       end;
-      // Coloca Query em Edição e muda Status para CANCELADO
+
       DMPagamento.fdqryTB_PAGAMENTO.Edit;
       DMPagamento.fdqryTB_PAGAMENTOPAG_STATUS.AsString := 'CN';
       DMPagamento.fdqryTB_PAGAMENTOPAG_ABERTO.AsString := 'N';
+
       if (DMPagamento.fdqryTB_PAGAMENTO.State in [dsEdit, dsInsert]) then
         DMPagamento.fdqryTB_PAGAMENTO.Post;
     end;
-    // Auditar se for diferente de Visualizar
+
     if (Acao <> 'V') then
     begin
       QryNovo := DMPagamento.fdqryTB_PAGAMENTO;
-      UClassAuditoria.AuditarQuery('TB_PAGAMENTO', 'PAGAMENTOS', vPagID, vPagDoc, Acao, getNow, QryAnterior, QryNovo, DMPagamento.fdtrnsPagamento, TGlobal.GetInstance.UsuId);
+
+      UClassAuditoria.AuditarQuery(
+        'TB_PAGAMENTO',
+        'PAGAMENTOS',
+        vPagID,
+        vPagDoc,
+        Acao,
+        getNow,
+        QryAnterior,
+        QryNovo,
+        vTransacao,
+        TGlobal.GetInstance.UsuId
+      );
     end;
-    // Comitar e fechar Transação
-    if (DMPagamento.fdtrnsPagamento.Active) then
-      DMPagamento.fdtrnsPagamento.Commit;
+
+    if (not vUsaTransacaoExternaPagamento) and vTransacao.Active then
+      vTransacao.Commit;
   end;
+
   if (Botao = 'CAN') then
   begin
-    if (DMPagamento.fdqryTB_PAGAMENTO.State in [dsEdit]) then
+    if (DMPagamento.fdqryTB_PAGAMENTO.State in [dsEdit, dsInsert]) then
       DMPagamento.fdqryTB_PAGAMENTO.Cancel;
-    if (DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.State in [dsEdit]) then
+
+    if (DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.State in [dsEdit, dsInsert]) then
       DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Cancel;
-    if (DMPagamento.fdtrnsPagamento.Active) then
-      DMPagamento.fdtrnsPagamento.Rollback;
+
+    if (not vUsaTransacaoExternaPagamento) and vTransacao.Active then
+      vTransacao.Rollback;
   end;
-  // Fechar Query Manutenção Pagamento
+
   DMPagamento.fdqryTB_PAGAMENTO.Close;
-  // Fechar Query Movimentação Pagamento
   UClassPagamento.FecharQueryItem;
-  // Fechar Query Replicar Pagamento
   UClassPagamento.FecharQueryReplicados;
-  // Fehar Query que mostra auditoria do registro
   UClassAuditoria.FecharQueryAuditoriaRegistro;
+  DMPagamento.fdqryPAGAMENTO_CONFIG.Close;
+
+  vTransacaoPagamentoAtual := nil;
+  vUsaTransacaoExternaPagamento := False;
 end;
 
 procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
+var
+  vTransacao: TFDTransaction;
 begin
-  DMPagamento.fdtrnsPagamento.StartTransaction;
+  if Assigned(pAbertura.pTransacao) then
+  begin
+    vTransacao := pAbertura.pTransacao;
+    vUsaTransacaoExternaPagamento := True;
+  end
+  else
+  begin
+    vTransacao := DMPagamento.fdtrnsPagamento;
+    vUsaTransacaoExternaPagamento := False;
+  end;
+
+  vTransacaoPagamentoAtual := vTransacao;
+
+  DMPagamento.fdqryTB_PAGAMENTO.Transaction := vTransacao;
+  DMPagamento.fdqryLISTA_PAG_ITEM.Transaction := vTransacao;
+  DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Transaction := vTransacao;
+
+  if not vTransacao.Active then
+    vTransacao.StartTransaction;
+
   DMPagamento.fdqryTB_PAGAMENTO.Close;
+
   if (Acao = 'I') then
   begin
-    // 1 - Abrir o dataset
     pAbertura.pInteger01 := 0;
     AbrirQuery(pAbertura);
 
-    // 2 - Incluir o novo registro
+    DMPagamento.fdqryTB_PAGAMENTO.Transaction := vTransacao;
+    DMPagamento.fdqryLISTA_PAG_ITEM.Transaction := vTransacao;
+    DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Transaction := vTransacao;
+
     DMPagamento.fdqryTB_PAGAMENTO.Insert;
 
-    // 3 - Buscar o ultimo sequencial
     DMPagamento.fdqryTB_PAGAMENTOPAG_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
     DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_PAGAMENTO');
 
-    // 4 - Preecher os campos chave
     DMPagamento.fdqryTB_PAGAMENTOPAG_TIPO.AsString := 'DP';
 
-    // Se pInteger02 maior que 0 é pq o fornecedor foi passado como parametro
     if (pAbertura.pInteger02 > 0) then
       DMPagamento.fdqryTB_PAGAMENTOPAG_FORNECEDOR.AsInteger := pAbertura.pInteger02;
 
-    // Verificar se ORIGEM foi passada por parametro
     if (pAbertura.pString01 <> EmptyStr) then
     begin
       if (pAbertura.pString01 = 'NF.REC') then
         DMPagamento.fdqryTB_PAGAMENTOPAG_SISTEMA.AsString := 'S';
+
       DMPagamento.fdqryTB_PAGAMENTOPAG_ORIGEM.AsString := pAbertura.pString01;
       DMPagamento.fdqryTB_PAGAMENTOPAG_ID_ORIGEM.AsInteger := pAbertura.pInteger03;
     end
@@ -438,7 +470,7 @@ begin
     begin
       DMPagamento.fdqryTB_PAGAMENTOPAG_ORIGEM.AsString := 'MANUAL';
       DMPagamento.fdqryTB_PAGAMENTOPAG_NR_PARCELAS.AsInteger := 1;
-      DMPagamento.fdqryTB_PAGAMENTOPAG_PARCELA.AsInteger     := 1;
+      DMPagamento.fdqryTB_PAGAMENTOPAG_PARCELA.AsInteger := 1;
     end;
 
     DMPagamento.fdqryTB_PAGAMENTOPAG_STATUS.AsString := 'AB';
@@ -451,28 +483,29 @@ begin
     DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_ACRESCIMO.AsFloat := 0;
 
     if (TGlobal.GetInstance.EmpcPagCaixa > 0) then
-      DMPagamento.fdqryTB_PAGAMENTOPAG_CAIXA.AsInteger  := TGlobal.GetInstance.EmpcPagCaixa;
-//
-//    if (TGlobal.GetInstance.EmpcPagPlanoContas > 0) then
-//      DMPagamento.fdqryTB_PAGAMENTOPAG_PLANO_CONTAS.AsInteger := TGlobal.GetInstance.EmpcPagPlanoContas;
+      DMPagamento.fdqryTB_PAGAMENTOPAG_CAIXA.AsInteger := TGlobal.GetInstance.EmpcPagCaixa;
 
     if (pAbertura.pInteger04 > 0) then
-      DMPagamento.fdqryTB_PAGAMENTOPAG_CONTA_DEBITO.AsInteger  := pAbertura.pInteger04;
+      DMPagamento.fdqryTB_PAGAMENTOPAG_CONTA_DEBITO.AsInteger := pAbertura.pInteger04;
 
     if (pAbertura.pInteger05 > 0) then
-      DMPagamento.fdqryTB_PAGAMENTOPAG_CONTA_CREDITO.AsInteger  := pAbertura.pInteger05;
+      DMPagamento.fdqryTB_PAGAMENTOPAG_CONTA_CREDITO.AsInteger := pAbertura.pInteger05;
+
+    if (pAbertura.pCurrency01 > 0) then
+      DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR.AsFloat := pAbertura.pCurrency01;
+
   end;
+
   if (Acao = 'A') then
   begin
-    // 1 - Abrir o dataset
     AbrirQuery(pAbertura);
-    // 2 - Colocar o dataset em modo de edição
+
+    DMPagamento.fdqryTB_PAGAMENTO.Transaction := vTransacao;
     DMPagamento.fdqryTB_PAGAMENTO.Edit;
 
-    // Copiar Query para Auditar
     QryAnterior := TFDQuery.Create(nil);
     QryAnterior.Connection := DMBase.fdconBase;
-    QryAnterior.Transaction := DMPagamento.fdtrnsPagamento;
+    QryAnterior.Transaction := vTransacao;
     QryAnterior.Close;
     QryAnterior.SQL.Clear;
     QryAnterior.SQL.Text := DMPagamento.fdqryTB_PAGAMENTO.SQL.Text;
@@ -480,10 +513,14 @@ begin
     QryAnterior.ParamByName('pag_id').AsInteger := pAbertura.pInteger01;
     QryAnterior.Open;
   end;
-  if (Acao = 'E') or (Acao = 'V') or (Acao = 'C')  then
+
+  if (Acao = 'E') or (Acao = 'V') or (Acao = 'C') then
   begin
-    // 1 - Abrir o dataset
     AbrirQuery(pAbertura);
+
+    DMPagamento.fdqryTB_PAGAMENTO.Transaction := vTransacao;
+    DMPagamento.fdqryLISTA_PAG_ITEM.Transaction := vTransacao;
+    DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Transaction := vTransacao;
   end;
 end;
 
@@ -613,12 +650,20 @@ end;
 
 procedure CalcularValorPagamento(pAcao: string);
 begin
-  if (pAcao = 'A') then
+  DMPagamento.fdqryTB_PAGAMENTOCalcFields(DMPagamento.fdqryTB_PAGAMENTO);
+
+  if (pAcao = 'A') or (pAcao = 'I') then
   begin
-    DMPagamento.fdqryTB_PAGAMENTOCalcFields(DMPagamento.fdqryTB_PAGAMENTO);
+    DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_MULTA.AsCurrency := DMPagamento.fdqryTB_PAGAMENTOFC_VALOR_MULTA.AsCurrency;
+    if (pAcao = 'A') then
     DMPagamento.fdqryTB_PAGAMENTO.Refresh;
-    DMPagamento.fdqryTB_PAGAMENTO.Edit;
   end;
+
+  DMPagamento.fdqryTB_PAGAMENTO.Edit;
+
+//  DMPagamento.fdqryTB_PAGAMENTOFC_VALOR_TOTAL_CONTAS.AsCurrency :=
+//    UClassPagamento.RetornarTotalPlanoContas(DMPagamento.fdqryTB_PAGAMENTOPAG_EMPRESA.AsInteger,
+//                                             DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsInteger);
 end;
 
 // Pagamento Item
@@ -629,11 +674,13 @@ begin
   DMPagamento.fdqryLISTA_PAG_ITEM.ParamByName('pit_pagamento').AsInteger := pPagamento;
   DMPagamento.fdqryLISTA_PAG_ITEM.Open();
 end;
+
 procedure FecharQueryItem();
 begin
   DMPagamento.fdqryLISTA_PAG_ITEM.Close;
-  if (DMPagamento.fdtrnsPagamento.Active) then
-    DMPagamento.fdtrnsPagamento.Commit;
+
+  // Não comitar aqui.
+  // Quem controla a transação é o FinalizarCadastro ou a tela de origem.
 end;
 
 procedure IncluirMovimentacaoPagamento(pPagamentoItem: TPagamentoItem; pTransacao: TFDTransaction);
@@ -1457,7 +1504,7 @@ begin
 end;
 
 // Replicar Pagamentos
-procedure ReplicarPagamentos();
+procedure ReplicarPagamentos(pTransacao: TFDTransaction);
 var
   vObjPag: TPagamento;
   I: Integer;
@@ -1504,14 +1551,14 @@ begin
       vObjPag.PagContaDebito    := DMPagamento.fdqryTB_PAGAMENTOPAG_CONTA_DEBITO.AsInteger;
       vObjPag.PagContaCredito   := DMPagamento.fdqryTB_PAGAMENTOPAG_CONTA_CREDITO.AsInteger;
 
-      UClassPagamento.IncluirPagamento(vObjPag, DMPagamento.fdtrnsPagamento);
+      UClassPagamento.IncluirPagamento(vObjPag, pTransacao);
     finally
       FreeAndNil(vObjPag);
     end;
   end;
 end;
 
-procedure LancarPlanoContasReplicas();
+procedure LancarPlanoContasReplicas(pTransacao: TFDTransaction);
 var
   ObjMovConta : TMovimentoConta;
 begin
@@ -1538,12 +1585,12 @@ begin
       ObjMovConta.MovOrigem        := 'PAG';
       ObjMovConta.MovIdOrigem      := DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOSPAG_ID.AsInteger;
 
-      ObjMovConta.MovId := UClassMovimentoConta.RetornarIdMovimentoConta('PAG', DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOSPAG_ID.AsInteger, DMPagamento.fdtrnsPagamento);
+      ObjMovConta.MovId := UClassMovimentoConta.RetornarIdMovimentoConta('PAG', DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOSPAG_ID.AsInteger, pTransacao);
 
       if (ObjMovConta.MovId > 0) then
-        UClassMovimentoConta.AtualizarMovimentacaoConta(ObjMovConta, DMPagamento.fdtrnsPagamento)
+        UClassMovimentoConta.AtualizarMovimentacaoConta(ObjMovConta, pTransacao)
       else
-        UClassMovimentoConta.IncluirMovimentacaoConta(ObjMovConta, DMPagamento.fdtrnsPagamento);
+        UClassMovimentoConta.IncluirMovimentacaoConta(ObjMovConta, pTransacao);
 
     finally
       FreeAndnil(ObjMovConta);
@@ -1825,5 +1872,260 @@ begin
 
   DMPagamento.fdqryRELATORIO_PGTO_ANALITICO.Open();
 end;
+
+
+// Incluir Bordero Recebimento e add recebimentos selecionados
+procedure IncluirBorderoPagamento(pRegistros: TCxGridDBTableView);
+var
+  AberturaBordero: TParametro;
+  registro, I, vDias: Integer;
+  vValue: Variant;
+  vCobrarJuros: Boolean;
+begin
+  if not(pRegistros.Controller.SelectedRecordCount > 0) then
+    raise Exception.Create('Nenhum recebimento foi selecionado');
+
+  registro := DMPagamento.fdqryLISTA_PAGAMENTOPAG_ID.AsInteger;
+  DMPagamento.fdqryLISTA_PAGAMENTO.DisableControls;
+  try
+    AberturaBordero.pInteger01 := 0;
+    UClassBorderoPagamento.IniciarCadastro('I', AberturaBordero);
+    try
+      AberturaBordero.pInteger01 := DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_ID.AsInteger;
+
+      for I := 0 to pRegistros.Controller.SelectedRecordCount - 1 do
+      begin
+        vValue    := pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex,
+                                                      pRegistros.GetColumnByFieldName('PAG_ID').Index];
+                                                      DMPagamento.fdqryLISTA_PAGAMENTO.Locate('pag_id', vValue);
+        if (I = 0) then
+          DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_FORNECEDOR.AsInteger := DMPagamento.fdqryLISTA_PAGAMENTOPAG_FORNECEDOR.AsInteger;
+
+        vCobrarJuros := DMPagamento.fdqryLISTA_PAGAMENTOPAG_COBRAR_JUROS.AsString = 'S';
+        vDias := DMPagamento.fdqryLISTA_PAGAMENTOFC_DIAS_ATRASO.AsInteger;
+
+        if (vDias <= TGlobal.GetInstance.EmpcRecCarenciaDias) then
+          vCobrarJuros := False;
+
+        if (vCobrarJuros) Then
+          UClassBorderoPagamento.IncluirBorderoPagamentoItemNovo(DMPagamento.fdqryLISTA_PAGAMENTOPAG_ID.AsInteger,
+                                                             DMPagamento.fdqryLISTA_PAGAMENTOVALOR_ABERTO.AsCurrency,
+                                                             iif(vDias > 0, DMPagamento.fdqryLISTA_PAGAMENTOPAG_VALOR_MULTA.AsFloat, 0),
+                                                             DMPagamento.fdqryLISTA_PAGAMENTOJUROS_ABERTO.AsCurrency)
+        else
+          UClassBorderoPagamento.IncluirBorderoPagamentoItemNovo(DMPagamento.fdqryLISTA_PAGAMENTOPAG_ID.AsInteger,
+                                                             DMPagamento.fdqryLISTA_PAGAMENTOVALOR_ABERTO.AsCurrency,
+                                                             0,
+                                                             0);
+      end;
+    finally
+
+      UClassBorderoPagamento.FinalizarCadastro('CON', 'I');
+    end;
+
+    FrmManBorderoPagamento := TFrmManBorderoPagamento.Create(nil, 'A', AberturaBordero);
+    try
+      FrmManBorderoPagamento.ShowModal;
+    finally
+      FreeAndNil(FrmManBorderoPagamento);
+    end;
+  finally
+    DMPagamento.fdqryLISTA_PAGAMENTO.Locate('pag_id', registro);
+    DMPagamento.fdqryLISTA_PAGAMENTO.EnableControls;
+  end;
+
+end;
+
+function StatusAtualPagamento(pPagamento: Integer; pTransacao: TFDTransaction): String;
+var
+  vAberturaItem: TParametro;
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := pTransacao;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('  select PAG_STATUS from                                   ');
+    Query.SQL.Add('    TB_PAGAMENTO                  ');
+    Query.SQL.Add('  where                                                       ');
+    Query.SQL.Add('       (TB_PAGAMENTO.PAG_EMPRESA = :pag_empresa) and       ');
+    Query.SQL.Add('       (TB_PAGAMENTO.PAG_ID = :pag_id)                     ');
+
+    Query.ParamByName('pag_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('pag_id').AsInteger      := pPagamento;
+    Query.open;
+    Result := Query.FieldByName('PAG_STATUS').AsString;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+// Configuração da impressão dos itens de recebimento no borderô.
+procedure AbrirQueryConf();
+begin
+  // Abrir Query para manutenção das configurações de impressão.
+  DMPagamento.fdqryPAGAMENTO_CONFIG.Close;
+  DMPagamento.fdqryPAGAMENTO_CONFIG.ParamByName('pgc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMPagamento.fdqryPAGAMENTO_CONFIG.Open;
+end;
+
+procedure IniciarCadastroConf();
+begin
+  // Abrir Query Configuração
+  UClassPagamento.AbrirQueryConf;
+  // Se não encontrar registro inclui um registro de configuração
+  if (DMPagamento.fdqryPAGAMENTO_CONFIG.RecordCount = 0) then
+  begin
+    vAcaoConf := 'I';
+    DMPagamento.fdqryPAGAMENTO_CONFIG.Insert;
+    DMPagamento.fdqryPAGAMENTO_CONFIGPGC_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+  end
+  else // Se encontrar coloca em edição
+  begin
+    DMPagamento.fdqryPAGAMENTO_CONFIG.Edit;
+    vAcaoConf := 'A';
+    // Copiar Query para Auditar
+    QryAnteriorConf := TFDQuery.Create(nil);
+    QryAnteriorConf.Connection := DMBase.fdconBase;
+    QryAnteriorConf.Transaction := DMPagamento.fdtrnsPagamento;
+    QryAnteriorConf.Close;
+    QryAnteriorConf.SQL.Clear;
+    QryAnteriorConf.SQL.Text := DMPagamento.fdqryPAGAMENTO_CONFIG.SQL.Text;
+    QryAnteriorConf.ParamByName('pgc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    QryAnteriorConf.Open;
+  end;
+end;
+
+procedure FinalizarCadastroConf(Botao: string);
+begin
+  if (Botao = 'CON') then
+  begin
+    // Gravar Auditoria
+    QryNovoConf := DMPagamento.fdqryPAGAMENTO_CONFIG;
+    UClassAuditoria.AuditarQuery('TB_PGAMENTO_CONFIG',
+                                 'PAGAMENTO CONFIG',
+                                 DMPagamento.fdqryPAGAMENTO_CONFIGPGC_EMPRESA.AsString,
+                                 'CONFIGURACAO PAGAMENTO',
+                                 vAcaoConf,
+                                 getNow,
+                                 QryAnteriorConf,
+                                 QryNovoConf,
+                                 DMPagamento.fdtrnsPagamento,
+                                 TGlobal.GetInstance.UsuId);
+    // Gravar configuração
+    if (DMPagamento.fdqryPAGAMENTO_CONFIG.State in [dsEdit, dsInsert]) then
+      DMPagamento.fdqryPAGAMENTO_CONFIG.Post;
+    // Comitar e fechar Transação
+    if (DMPagamento.fdtrnsPagamento.Active) then
+      DMPagamento.fdtrnsPagamento.Commit;
+  end
+  else if (Botao = 'CAN') then
+  begin
+    if (DMPagamento.fdqryPAGAMENTO_CONFIG.State in [dsEdit]) then
+      DMPagamento.fdqryPAGAMENTO_CONFIG.Cancel;
+    if (DMPagamento.fdtrnsPagamento.Active) then
+      DMPagamento.fdtrnsPagamento.Rollback;
+  end;
+  DMPagamento.fdqryPAGAMENTO_CONFIG.Close;
+  UClassAuditoria.FecharQueryAuditoriaRegistro;
+end;
+
+procedure GerarVariosPagamentos(pTransacao: TFDTransaction);
+var
+  objPagamento: TPagamento;
+  vPessoa: TFornecedor;
+begin
+//  DMPagamento.fdmtbPARCELAS.DisableControls;
+//  try
+//    DMPagamento.fdmtbPARCELAS.First;
+//    while not(DMPagamento.fdmtbPARCELAS.Eof) do
+//    begin
+//      objPagamento := TPagamento.Create;
+//      try
+//        objPagamento.PagTipo            := 'DP';
+//        objPagamento.PagStatus          := 'AB';
+//        objPagamento.PagEspecieMoeda    := DMPagamento.fdmtbPAGAMENTOPAG_ESPECIE_MOEDA.AsInteger;
+//        objPagamento.PagPessoa          := DMPagamento.fdmtbPAGAMENTOPAG_PESSOA.AsInteger;
+//        objPagamento.PagFornecedor      := DMPagamento.fdmtbPAGAMENTOPAG_PESSOA.AsInteger;
+//        objPagamento.PagDtEmissao       := DMPagamento.fdmtbPAGAMENTOPAG_DT_EMISSAO.AsDateTime;
+//        objPagamento.PagDtVencimento    := DMPagamento.fdmtbPARCELASPAG_DT_VENCIMENTO.AsDateTime;
+//        objPagamento.PagDtLancamento    := getNow();
+//        objPagamento.PagDocumento       := DMPagamento.fdmtbPARCELASPAG_DOCUMENTO.AsString;
+//        objPagamento.PagParcela         := DMPagamento.fdmtbPARCELASPAG_PARCELA.AsInteger;
+//        objPagamento.PagNrParcela       := DMPagamento.fdmtbPARCELASPAG_NR_PARCELAS.AsInteger;
+//        objPagamento.PagValor           := DMPagamento.fdmtbPARCELASPAG_VALOR.AsCurrency;;
+//        objPagamento.PagAberto          := 'S';
+//        objPagamento.PagUsuario         := TGlobal.GetInstance.UsuId;
+//        objPagamento.PagOrigem          := DMPagamento.fdmtbPAGAMENTOPAG_ORIGEM.AsString;;
+//        objPagamento.PagIdOrigem        := DMPagamento.fdmtbPAGAMENTOPAG_ID_ORIGEM.AsInteger;
+//        objPagamento.PagOrigemItem      := DMPagamento.fdmtbPAGAMENTOPAG_ORIGEM_ITEM.AsInteger;
+//        objPagamento.PagObservacao      := DMPagamento.fdmtbPAGAMENTOPAG_OBSERVACAO.AsString;
+//        objPagamento.PagSistema         := DMPagamento.fdmtbPAGAMENTOPAG_SISTEMA.AsString;
+//        objPagamento.PagPlanoContas     := DMPagamento.fdmtbPAGAMENTOPAG_PLANO_CONTAS.AsInteger;
+//        objPagamento.PagCentroCusto     := DMPagamento.fdmtbPAGAMENTOPAG_CENTRO_CUSTO.AsInteger;
+//        objPagamento.PagContaDebito     := DMPagamento.fdmtbPAGAMENTOPAG_PLANO_CONTAS.AsInteger;
+//        vPessoa := UClassPessoa.RetornarDadosPessoa(DMPagamento.fdmtbPAGAMENTOPAG_PESSOA.AsInteger);
+//        try
+//          objPagamento.PagContaCredito := vPessoa.PesContaPagar;
+//        finally
+//          FreeAndNil(vPessoa);
+//        end;
+//        objPagamento.PagId := UClassPagamento.IncluirPagamento(objPagamento, pTransacao);
+//        UClassPagamento.LancarMovimentacaoPlanoContasObjPagamento(objPagamento, pTransacao);
+//      finally
+//        FreeAndNil(objPagamento);
+//      end;
+//      DMPagamento.fdmtbPARCELAS.Next;
+//    end;
+//  finally
+//    DMPagamento.fdmtbPARCELAS.EnableControls;
+//  end;
+end;
+
+function VerificarExisteFinanceiroPagoPedido(pPedido: Integer; pTransacao: TFDTransaction; pStatus: string = ''): Boolean;
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := pTransacao;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('select                                            ');
+    Query.SQL.Add('    count(tb_pagamento.pag_id) as qtde          ');
+    Query.SQL.Add('from tb_pagamento                                    ');
+    Query.SQL.Add('where                                             ');
+    Query.SQL.Add('      (tb_pagamento.pag_empresa = :pag_empresa)      ');
+    Query.SQL.Add('   and                                            ');
+    Query.SQL.Add('      (tb_pagamento.pag_origem = :pag_origem)        ');
+    Query.SQL.Add('   and                                            ');
+    Query.SQL.Add('      (tb_pagamento.pag_id_origem = :pag_id_origem)  ');
+    Query.SQL.Add('   and                                            ');
+    Query.SQL.Add('      (tb_pagamento.pag_status <> ''CN'')             ');
+    Query.SQL.Add('   and                                            ');
+    Query.SQL.Add('      (tb_pagamento.pag_status <> ''AB'')             ');
+    if (pStatus <> '') then
+      Query.SQL.Add('   and (tb_pagamento.pag_status = :pag_status)     ');
+
+    Query.ParamByName('pag_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('pag_origem').AsString := 'COMPRA';
+    Query.ParamByName('pag_id_origem').AsInteger := pPedido;
+    if (pStatus <> '') then
+      Query.ParamByName('pag_status').AsString := pStatus;
+
+    Query.Open;
+    if (Query.FieldByName('Qtde').AsInteger > 0) then
+      Result := True
+    else
+      Result := False;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
 
 end.

@@ -34,7 +34,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons;
+  cxButtons, dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TfrmManTransportador = class(TFrmManPadrao)
@@ -532,14 +532,14 @@ end;
 procedure TfrmManTransportador.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_TRANSPORTADOR', DMTransportador.fdqryTB_TRANSPORTADORTRANSP_ID.AsString, DMTransportador.fdtransTransportador);
     exit;
   end;
 
-  if (pgcManutencao.ActivePage = tsObservacao) then
+  if (pgcManutencao.ActivePage.Name = 'tsObservacao') then
   begin
     dbmmoTRANSP_OBSERVACAO.SetFocus;
     Exit;

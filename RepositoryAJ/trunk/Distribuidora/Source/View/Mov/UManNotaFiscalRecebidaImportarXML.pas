@@ -35,7 +35,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
-  dxDateRanges, dxScrollbarAnnotations, cxButtons;
+  dxDateRanges, dxScrollbarAnnotations, cxButtons, dxSkinWXI, dxUIAClasses,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManNotaFiscalRecebidaImportarXML = class(TFrmManPadrao)
@@ -78,7 +79,7 @@ type
     dbedtEMI_CIDADE: TcxDBTextEdit;
     dbedtEMI_UF: TcxDBTextEdit;
     dbedtEMI_CEP: TcxDBTextEdit;
-    tsItens: TTabSheet;
+    tsItens: TcxTabSheet;
     Label11: TLabel;
     dbedtEMI_COMPL: TcxDBTextEdit;
     Label12: TLabel;
@@ -152,9 +153,9 @@ type
     dbedtEMI_TELEFONE: TcxDBTextEdit;
     lbl16: TLabel;
     dbedtDEST_TELEFONE: TcxDBTextEdit;
-    pgcEmitente: TPageControl;
-    tsCliente: TTabSheet;
-    tsFornecedor: TTabSheet;
+    pgcEmitente: TcxPageControl;
+    tsCliente: TcxTabSheet;
+    tsFornecedor: TcxTabSheet;
     pnlCliente: TPanel;
     pnlFornecedor: TPanel;
     btnAlterarFornecedor: TSpeedButton;
@@ -167,7 +168,7 @@ type
     lbl11: TLabel;
     dbedtEMI_CLIENTE: TcxDBTextEdit;
     lblClienteNaoEncontrado: TLabel;
-    tsFinceiro: TTabSheet;
+    tsFinceiro: TcxTabSheet;
     pnlFinanceiro: TPanel;
     pnl1: TPanel;
     cxgrdDuplicatas: TcxGrid;
@@ -253,7 +254,7 @@ uses UDMNotaFiscalRecebida, UDMProduto, UClassProduto, UntPesquisar,
   UClassGlobal, UManFornecedor, UClassNotaFiscalRecebida, UManProduto,
   UClassCidade, UClassProdCor, UClassNaturezaOperacao, UManCliente,
   UClassCliente, UClassCFOP, UCadProduto, UFrmPesquisarProduto,
-  UManNotaFiscalRecebidaListarXMLs, UClassNotaFiscalImportarXML, UManProdXMLImportacao;
+  UManNotaFiscalRecebidaListarXMLs, UClassNotaFiscalImportarXML, UManProdXMLImportacao, UDMBase;
 
 procedure TFrmManNotaFiscalRecebidaImportarXML.actAlterarProdutoExecute(Sender: TObject);
 var
@@ -265,6 +266,7 @@ begin
     if (DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_PROD_ID.AsString = EmptyStr) then
       raise Exception.Create('CÓDIGO PRODUTO está vazio. Verfique!!!');
 
+    vAberturaProduto.pTransacao := DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida;
     vAberturaProduto.pInteger01  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_PROD_ID.AsInteger;
 
     try
@@ -283,8 +285,7 @@ begin
   end;
 end;
 
-procedure TFrmManNotaFiscalRecebidaImportarXML.actIncluirProdutoExecute(
-  Sender: TObject);
+procedure TFrmManNotaFiscalRecebidaImportarXML.actIncluirProdutoExecute(Sender: TObject);
 var
   vAberturaProduto: TParametro;
   vProdutoCodBarras: TProdutoCodBarras;
@@ -306,12 +307,14 @@ begin
     end;
 
     FillChar(vAberturaProduto, SizeOf(vAberturaProduto), 0);
+
+    vAberturaProduto.pTransacao := DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida;
     vAberturaProduto.pInteger01 := 0;
     vAberturaProduto.pString01  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_DESCRICAO.AsString;
     vAberturaProduto.pString02  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_NCM.AsString;
     vAberturaProduto.pString03  := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_UN.AsString;
 
-    if DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CEST.AsString <> '' then
+    if DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CEST.AsString <> EmptyStr then
       vAberturaProduto.pString05 := DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_CEST.AsString;
 
     if DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_CONFIGNFC_PRODUTO_COM_IMPOSTO.AsString = 'S' then
@@ -334,17 +337,26 @@ begin
       vAberturaProduto.pString04 :=
         DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_COD_BARRAS.AsString;
 
-    // NÃO compartilhar a transação da NF com o cadastro de produto
-    vAberturaProduto.pTransacao := nil;
-
     FrmManProduto := TFrmManProduto.Create(Self, 'I', vAberturaProduto);
     try
       if FrmManProduto.ShowModal = mrOk then
       begin
+        // IMPORTANTE:
+        // Como o produto foi incluído usando a transação da nota,
+        // precisa confirmar a transação para a pesquisa enxergar o produto.
+        if DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active then
+          DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.CommitRetaining;
+
+        // Atualiza o item do XML com o produto criado
         DMNotaFiscalRecebida.fdmtbXML_ITENS.Edit;
         DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_PROD_ID.AsInteger :=
           FrmManProduto.ParametroAbertura.pInteger01;
         DMNotaFiscalRecebida.fdmtbXML_ITENS.Post;
+
+        // Fecha a pesquisa antiga para não ficar cacheada
+        UClassProduto.FecharQueryPesquisa;
+
+        // Recarrega os dados do produto no XML
         CarregarDadosProdutoXML;
       end;
     finally
@@ -374,7 +386,7 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'F';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_PROD_ID.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMNotaFiscalRecebida.fdmtbXML_ITENSITEM_PROD_ID.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         UClassNotaFiscalRecebida.CarregarDadosProduto;
       end;
     finally
@@ -934,7 +946,7 @@ begin
   if (Key = VK_F1) then
     btnAbrirXMLClick(Sender)
   else
-  if (Key = VK_F2) and (pgcManutencao.ActivePage = tsItens) then
+  if (Key = VK_F2) and (pgcManutencao.ActivePage.Name = 'tsItens') then
     btnAbrirProdutosClick(Sender);
 end;
 
@@ -946,7 +958,7 @@ begin
   vTipoEmitente := UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopDestinatarioRemetente;
   vGeraFinanceiro := UClassNaturezaOperacao.RetornarDadosNatOp(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger).NopGeraFinanceiro;
   btnConfirmar.Caption := 'Importar [F12]';
-  pgcManutencao.ActivePage := tsDadosPrincipais;
+  pgcManutencao.ActivePageIndex := tsDadosPrincipais.PageIndex;
 
   if (ParametroAbertura.pXML <> EmptyStr) then
     btnAbrirXML.Click
@@ -972,7 +984,7 @@ procedure TFrmManNotaFiscalRecebidaImportarXML.pgcManutencaoChange(
   Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsItens) then
+  if (pgcManutencao.ActivePage.Name = 'tsItens') then
   begin
     btnAbrirProdutos.Visible := True;
     btnAtualizaAssociacao.Visible := True;

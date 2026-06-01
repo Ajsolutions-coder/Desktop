@@ -36,7 +36,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, UMovPadrao;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, UMovPadrao, dxSkinWXI,
+  dxUIAClasses, cxProgressBar;
 
 type
   TfrmCadOrcamentoConfig = class(TFrmCadPadrao)
@@ -135,7 +136,7 @@ end;
 
 procedure TfrmCadOrcamentoConfig.FormShow(Sender: TObject);
 begin
-  vAction:='act_Cad_Ecf';
+  vAction:='act_Cad_ECF';
   inherited;
   Self.Height := 560;
   Self.Width := 785;

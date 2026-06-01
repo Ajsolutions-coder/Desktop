@@ -1,28 +1,39 @@
 inherited FrmFtrFolhaPagto: TFrmFtrFolhaPagto
   Caption = 'Filtros de Folhas de Pagamento'
-  ClientHeight = 266
-  ExplicitWidth = 639
-  ExplicitHeight = 295
-  PixelsPerInch = 96
+  ClientHeight = 259
+  ExplicitHeight = 298
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 220
+    Top = 199
+    ExplicitTop = 206
+    inherited btnCancelar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnConfirmar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnFechar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
-    Height = 220
+    Height = 199
+    ExplicitHeight = 206
     inherited pgcManutencao: TPageControl
-      Height = 216
+      Height = 195
+      ExplicitHeight = 202
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 362
+        ExplicitHeight = 167
         inherited pnlDadosPrincipais: TPanel
-          Height = 188
+          Height = 167
+          ExplicitHeight = 174
           object pnl3: TPanel
             Left = 2
             Top = 81
-            Width = 617
+            Width = 613
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -30,13 +41,11 @@ inherited FrmFtrFolhaPagto: TFrmFtrFolhaPagto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitLeft = 4
-            ExplicitTop = 10
             object grpFornecedor: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 603
+              Width = 599
               Height = 69
               Align = alClient
               Caption = '| Colaborador |'
@@ -112,7 +121,7 @@ inherited FrmFtrFolhaPagto: TFrmFtrFolhaPagto
           object pnl1: TPanel
             Left = 2
             Top = 2
-            Width = 617
+            Width = 613
             Height = 79
             Align = alTop
             Padding.Left = 3
@@ -120,8 +129,6 @@ inherited FrmFtrFolhaPagto: TFrmFtrFolhaPagto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitLeft = 4
-            ExplicitTop = 10
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -137,7 +144,6 @@ inherited FrmFtrFolhaPagto: TFrmFtrFolhaPagto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitHeight = 69
               object cbbStatus: TJvComboBox
                 Left = 10
                 Top = 32
@@ -165,7 +171,7 @@ inherited FrmFtrFolhaPagto: TFrmFtrFolhaPagto
               AlignWithMargins = True
               Left = 175
               Top = 7
-              Width = 435
+              Width = 431
               Height = 65
               Align = alClient
               Caption = '| Per'#237'odo |'
@@ -176,9 +182,6 @@ inherited FrmFtrFolhaPagto: TFrmFtrFolhaPagto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 51
-              ExplicitTop = -97
-              ExplicitHeight = 225
               object lbl1: TLabel
                 Left = 141
                 Top = 16

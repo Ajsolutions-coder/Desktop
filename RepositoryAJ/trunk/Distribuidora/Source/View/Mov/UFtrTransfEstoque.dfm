@@ -1,50 +1,53 @@
 inherited FrmFtrTransfEstoque: TFrmFtrTransfEstoque
   Caption = 'Filtro de Transfer'#234'ncias de Estoque'
-  ClientHeight = 253
+  ClientHeight = 263
   ClientWidth = 540
   OnClose = FormClose
-  ExplicitWidth = 546
-  ExplicitHeight = 282
-  PixelsPerInch = 96
+  ExplicitWidth = 556
+  ExplicitHeight = 302
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 207
+    Top = 203
     Width = 540
-    ExplicitTop = 207
-    ExplicitWidth = 542
-    inherited btnFechar: TBitBtn
-      Left = 408
-      ExplicitLeft = 410
+    ExplicitTop = 193
+    ExplicitWidth = 540
+    inherited btnCancelar: TcxButton
+      Left = 235
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 235
     end
-    inherited btnCancelar: TBitBtn
-      Left = 279
-      ExplicitLeft = 281
+    inherited btnConfirmar: TcxButton
+      Left = 336
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 336
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 407
-      ExplicitLeft = 409
+    inherited btnFechar: TcxButton
+      Left = 437
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 437
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 540
-    Height = 207
-    ExplicitWidth = 542
-    ExplicitHeight = 207
+    Height = 203
+    ExplicitWidth = 540
+    ExplicitHeight = 193
     inherited pgcManutencao: TPageControl
       Width = 536
-      Height = 203
-      ExplicitWidth = 538
-      ExplicitHeight = 203
+      Height = 199
+      ExplicitWidth = 536
+      ExplicitHeight = 189
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 530
-        ExplicitHeight = 175
+        ExplicitWidth = 528
+        ExplicitHeight = 171
         inherited pnlDadosPrincipais: TPanel
           Width = 528
-          Height = 175
-          ExplicitWidth = 530
-          ExplicitHeight = 175
+          Height = 171
+          ExplicitWidth = 528
+          ExplicitHeight = 161
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -56,7 +59,6 @@ inherited FrmFtrTransfEstoque: TFrmFtrTransfEstoque
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 526
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 126
@@ -141,8 +143,6 @@ inherited FrmFtrTransfEstoque: TFrmFtrTransfEstoque
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 273
-              ExplicitWidth = 246
               object lbl1: TLabel
                 Left = 11
                 Top = 17
@@ -212,7 +212,6 @@ inherited FrmFtrTransfEstoque: TFrmFtrTransfEstoque
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 526
             object grpProduto: TGroupBox
               AlignWithMargins = True
               Left = 253
@@ -228,8 +227,6 @@ inherited FrmFtrTransfEstoque: TFrmFtrTransfEstoque
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 239
-              ExplicitWidth = 279
               object edtProduto: TJvComboEdit
                 Left = 10
                 Top = 32

@@ -20,7 +20,11 @@ uses
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
   dxSkinXmas2008Blue, cxTextEdit, Vcl.StdCtrls, Vcl.Mask, JvExMask, JvToolEdit,
   JvDBControls, cxDBEdit, Vcl.Buttons, cxStyles, cxClasses, Vcl.AppEvnts,
-  ACBrBase, ACBrEnterTab, Vcl.ComCtrls, Vcl.ExtCtrls, JvBaseEdits;
+  ACBrBase, ACBrEnterTab, Vcl.ComCtrls, Vcl.ExtCtrls, JvBaseEdits, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus, cxButtons;
 
 type
   TfrmManHospedagemValores = class(TFrmManPadrao)

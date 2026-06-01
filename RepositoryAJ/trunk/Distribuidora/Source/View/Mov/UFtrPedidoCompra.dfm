@@ -3,53 +3,58 @@ inherited FrmFtrPedidoCompra: TFrmFtrPedidoCompra
   ClientHeight = 330
   ClientWidth = 651
   OnClose = FormClose
-  ExplicitWidth = 657
-  ExplicitHeight = 359
-  PixelsPerInch = 96
+  ExplicitWidth = 667
+  ExplicitHeight = 369
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 284
+    Top = 270
     Width = 651
-    ExplicitTop = 284
+    ExplicitTop = 270
     ExplicitWidth = 651
-    inherited btnFechar: TBitBtn
-      Left = 519
-      ExplicitLeft = 519
+    inherited btnCancelar: TcxButton
+      Left = 346
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 346
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 518
-      ExplicitLeft = 518
+    inherited btnConfirmar: TcxButton
+      Left = 447
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 447
     end
-    inherited btnCancelar: TBitBtn
-      Left = 393
-      ExplicitLeft = 393
+    inherited btnFechar: TcxButton
+      Left = 548
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 548
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 651
-    Height = 284
+    Height = 270
     ExplicitWidth = 651
-    ExplicitHeight = 284
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 270
+    inherited pgcManutencao: TcxPageControl
       Width = 647
-      Height = 280
+      Height = 266
       ExplicitWidth = 647
-      ExplicitHeight = 280
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ExplicitHeight = 266
+      ClientRectBottom = 266
+      ClientRectRight = 647
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 639
-        ExplicitHeight = 252
+        ExplicitWidth = 647
+        ExplicitHeight = 242
         inherited pnlDadosPrincipais: TPanel
-          Width = 639
-          Height = 252
-          ParentFont = False
-          ExplicitWidth = 639
-          ExplicitHeight = 252
+          Width = 647
+          Height = 242
+          ExplicitWidth = 647
+          ExplicitHeight = 242
           object pnlDatas: TPanel
             Left = 2
             Top = 168
-            Width = 635
+            Width = 643
             Height = 83
             Align = alTop
             Caption = 'pnlDatas'
@@ -69,7 +74,7 @@ inherited FrmFtrPedidoCompra: TFrmFtrPedidoCompra
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 621
+              Width = 629
               Height = 69
               Align = alClient
               Caption = '| Produto |'
@@ -147,7 +152,7 @@ inherited FrmFtrPedidoCompra: TFrmFtrPedidoCompra
           object pnl1: TPanel
             Left = 2
             Top = 2
-            Width = 635
+            Width = 643
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -230,7 +235,7 @@ inherited FrmFtrPedidoCompra: TFrmFtrPedidoCompra
               AlignWithMargins = True
               Left = 300
               Top = 7
-              Width = 328
+              Width = 336
               Height = 69
               Align = alClient
               Caption = '| Informe o Per'#237'odo da Consulta |'
@@ -336,7 +341,7 @@ inherited FrmFtrPedidoCompra: TFrmFtrPedidoCompra
           object pnl2: TPanel
             Left = 2
             Top = 85
-            Width = 635
+            Width = 643
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -348,7 +353,7 @@ inherited FrmFtrPedidoCompra: TFrmFtrPedidoCompra
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 621
+              Width = 629
               Height = 69
               Align = alClient
               Caption = '| Fornecedor |'

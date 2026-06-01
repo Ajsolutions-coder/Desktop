@@ -5,19 +5,19 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
   ClientWidth = 1198
   WindowState = wsMaximized
   OnClose = FormClose
-  ExplicitWidth = 1210
-  ExplicitHeight = 609
+  ExplicitWidth = 1214
+  ExplicitHeight = 610
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 511
     Width = 1198
-    ExplicitTop = 510
-    ExplicitWidth = 1194
+    ExplicitTop = 511
+    ExplicitWidth = 1198
     inherited btnCancelar: TcxButton
       Left = 878
       Width = 106
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 874
+      ExplicitLeft = 878
       ExplicitWidth = 106
     end
     inherited btnConfirmar: TcxButton
@@ -27,7 +27,7 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
       LookAndFeel.SkinName = ''
       OptionsImage.ImageIndex = 73
       TabOrder = 2
-      ExplicitLeft = 1086
+      ExplicitLeft = 1090
       ExplicitWidth = 106
     end
     inherited btnFechar: TcxButton
@@ -35,10 +35,11 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
       Width = 106
       LookAndFeel.SkinName = ''
       TabOrder = 3
-      ExplicitLeft = 980
+      ExplicitLeft = 984
       ExplicitWidth = 106
     end
     inherited btn1: TBitBtn
+      DoubleBuffered = True
       TabOrder = 0
     end
     object btnAbrirXML: TcxButton
@@ -61,7 +62,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAbrirXMLClick
-      ExplicitLeft = 768
     end
     object btnAbrirProdutos: TcxButton
       Left = 666
@@ -83,7 +83,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAbrirProdutosClick
-      ExplicitLeft = 662
     end
     object btnAtualizaDados: TcxButton
       Left = 454
@@ -105,7 +104,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAtualizaDadosClick
-      ExplicitLeft = 450
     end
     object btnAtualizaAssociacao: TcxButton
       Left = 560
@@ -127,7 +125,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAtualizaAssociacaoClick
-      ExplicitLeft = 556
     end
   end
   inherited pnlDados: TPanel
@@ -136,8 +133,8 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
     Padding.Left = 3
     Padding.Right = 3
     Padding.Bottom = 3
-    ExplicitWidth = 1194
-    ExplicitHeight = 510
+    ExplicitWidth = 1198
+    ExplicitHeight = 511
     object grpTotalizadores: TGroupBox [0]
       Left = 5
       Top = 443
@@ -153,8 +150,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
       Font.Style = [fsBold]
       ParentFont = False
       TabOrder = 0
-      ExplicitTop = 442
-      ExplicitWidth = 1184
       object lbl1: TLabel
         Left = 192
         Top = 18
@@ -431,33 +426,36 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
         Width = 84
       end
     end
-    inherited pgcManutencao: TPageControl
+    inherited pgcManutencao: TcxPageControl
       Left = 5
       Width = 1188
       Height = 441
-      ActivePage = tsItens
       ParentFont = False
       TabOrder = 1
       OnChange = pgcManutencaoChange
       ExplicitLeft = 5
-      ExplicitWidth = 1184
-      ExplicitHeight = 440
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 1180
-        ExplicitHeight = 413
+      ExplicitTop = 2
+      ExplicitWidth = 1188
+      ExplicitHeight = 441
+      ClientRectBottom = 441
+      ClientRectRight = 1188
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 1188
+        ExplicitHeight = 417
         inherited pnlDadosPrincipais: TPanel
-          Width = 1180
-          Height = 413
+          Width = 1188
+          Height = 417
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentFont = False
-          ExplicitWidth = 1176
-          ExplicitHeight = 412
+          ExplicitTop = 0
+          ExplicitWidth = 1188
+          ExplicitHeight = 417
           object grpDestinatario: TGroupBox
             Left = 5
             Top = 219
-            Width = 1170
+            Width = 1178
             Height = 126
             Align = alTop
             Caption = '| Dados do Destinat'#225'rio |'
@@ -473,7 +471,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 1166
             object Label30: TLabel
               Left = 9
               Top = 20
@@ -866,7 +863,7 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
           object grpEmitente: TGroupBox
             Left = 5
             Top = 68
-            Width = 1170
+            Width = 1178
             Height = 151
             Align = alTop
             Caption = '| Dados do Emitente |'
@@ -882,7 +879,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 1166
             object Label1: TLabel
               Left = 9
               Top = 18
@@ -1255,31 +1251,32 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
               TabOrder = 11
               Width = 121
             end
-            object pgcEmitente: TPageControl
+            object pgcEmitente: TcxPageControl
               Left = 2
               Top = 103
-              Width = 1166
+              Width = 1174
               Height = 46
-              ActivePage = tsCliente
               Align = alBottom
               TabOrder = 12
-              ExplicitWidth = 1162
-              object tsCliente: TTabSheet
+              Properties.ActivePage = tsFornecedor
+              Properties.CustomButtons.Buttons = <>
+              ClientRectBottom = 46
+              ClientRectRight = 1174
+              ClientRectTop = 0
+              object tsCliente: TcxTabSheet
                 Caption = 'tsCliente'
                 TabVisible = False
                 object pnlCliente: TPanel
                   Left = 0
                   Top = 0
-                  Width = 1158
-                  Height = 36
+                  Width = 1174
+                  Height = 46
                   Align = alClient
                   BevelInner = bvRaised
                   BevelOuter = bvLowered
                   Caption = 'pnlCliente'
-                  ParentBackground = False
                   ShowCaption = False
                   TabOrder = 0
-                  ExplicitWidth = 1154
                   object btnAlterarCliente: TSpeedButton
                     Left = 229
                     Top = 8
@@ -1459,20 +1456,19 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
                   end
                 end
               end
-              object tsFornecedor: TTabSheet
+              object tsFornecedor: TcxTabSheet
                 Caption = 'tsFornecedor'
                 ImageIndex = 1
                 TabVisible = False
                 object pnlFornecedor: TPanel
                   Left = 0
                   Top = 0
-                  Width = 1158
-                  Height = 36
+                  Width = 1174
+                  Height = 46
                   Align = alClient
                   BevelInner = bvRaised
                   BevelOuter = bvLowered
                   Caption = 'pnlCliente'
-                  ParentBackground = False
                   ShowCaption = False
                   TabOrder = 0
                   object btnAlterarFornecedor: TSpeedButton
@@ -1660,7 +1656,7 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
             Left = 5
             Top = 345
             Width = 307
-            Height = 63
+            Height = 67
             Align = alLeft
             Caption = '| Frete |'
             DoubleBuffered = False
@@ -1672,7 +1668,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 3
-            ExplicitHeight = 62
             object lbl14: TLabel
               Left = 9
               Top = 21
@@ -1784,8 +1779,8 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
           object grpObservacao: TGroupBox
             Left = 312
             Top = 345
-            Width = 863
-            Height = 63
+            Width = 871
+            Height = 67
             Align = alClient
             Caption = '| Observa'#231#227'o |'
             Font.Charset = DEFAULT_CHARSET
@@ -1799,8 +1794,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 4
-            ExplicitWidth = 859
-            ExplicitHeight = 62
             object dbmmoXML_DADOS_ADIC: TcxDBMemo
               Left = 5
               Top = 18
@@ -1810,16 +1803,14 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
               ParentFont = False
               Properties.CharCase = ecUpperCase
               TabOrder = 0
-              ExplicitWidth = 849
-              ExplicitHeight = 39
-              Height = 40
-              Width = 853
+              Height = 44
+              Width = 861
             end
           end
           object grpCabecalho: TGroupBox
             Left = 5
             Top = 2
-            Width = 1170
+            Width = 1178
             Height = 66
             Align = alTop
             Caption = '| Cabe'#231'alho |'
@@ -1830,7 +1821,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 1166
             object lbl19: TLabel
               Left = 9
               Top = 21
@@ -2049,14 +2039,14 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
           end
         end
       end
-      object tsItens: TTabSheet
+      object tsItens: TcxTabSheet
         Caption = 'Itens Nota Fiscal'
         ImageIndex = 1
         object pnlItensXML: TPanel
           Left = 0
           Top = 0
-          Width = 1180
-          Height = 413
+          Width = 1188
+          Height = 417
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2066,15 +2056,14 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object cxgrdItensNotaFiscal: TcxGrid
             Left = 2
             Top = 35
-            Width = 1176
-            Height = 376
+            Width = 1184
+            Height = 380
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -2345,7 +2334,7 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
             Tag = 50
             Left = 2
             Top = 2
-            Width = 1176
+            Width = 1184
             Height = 33
             Align = alTop
             Alignment = taLeftJustify
@@ -2399,14 +2388,14 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
           end
         end
       end
-      object tsFinceiro: TTabSheet
+      object tsFinceiro: TcxTabSheet
         Caption = 'Financeiro'
         ImageIndex = 2
         object pnlFinanceiro: TPanel
           Left = 0
           Top = 0
-          Width = 1180
-          Height = 413
+          Width = 1188
+          Height = 417
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2419,7 +2408,6 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
@@ -2427,7 +2415,7 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
             Tag = 50
             Left = 5
             Top = 2
-            Width = 1170
+            Width = 1178
             Height = 52
             Align = alTop
             BevelInner = bvRaised
@@ -2444,8 +2432,8 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
           object cxgrdDuplicatas: TcxGrid
             Left = 5
             Top = 54
-            Width = 1170
-            Height = 354
+            Width = 1178
+            Height = 358
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -2517,18 +2505,22 @@ inherited FrmManNotaFiscalRecebidaImportarXML: TFrmManNotaFiscalRecebidaImportar
     Top = 272
   end
   object actlstProduto: TActionList
+    Images = DMBase.ilOpcoes
     Left = 664
     Top = 136
     object actPesquisarProduto: TAction
       Caption = 'actPesquisarProduto'
+      ImageIndex = 100
       OnExecute = actPesquisarProdutoExecute
     end
     object actIncluirProduto: TAction
       Caption = 'actIncluirProduto'
+      ImageIndex = 42
       OnExecute = actIncluirProdutoExecute
     end
     object actAlterarProduto: TAction
       Caption = 'actAlterarProduto'
+      ImageIndex = 30
       OnExecute = actAlterarProdutoExecute
     end
   end

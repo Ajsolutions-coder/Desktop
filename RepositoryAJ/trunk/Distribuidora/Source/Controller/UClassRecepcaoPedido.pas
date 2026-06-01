@@ -241,6 +241,39 @@ var
   objVendedor : TVendedor;
   objCliente : TCliente;
   objFormaPagto: TFormaPagto;
+  vIdPedidoVenda: Integer;
+  vSubTotal, vAcrescimo, vDesconto, vTotalVenda: Currency;
+
+  // Atualiza os totalizadores diretamente na tabela do pedido de venda
+  procedure AtualizarTotalizadoresPedido(pPedidoID: Integer);
+  var
+    qryUpdate: TFDQuery;
+  begin
+    qryUpdate := TFDQuery.Create(nil);
+    try
+      qryUpdate.Connection := dmbase.fdconBase;
+      qryUpdate.Transaction := DMRecepcaoPedido.fdtrnsRecepcaoPedido; // usar a mesma transação
+      qryUpdate.SQL.Text :=
+        'UPDATE TB_PEDIDO_VENDA SET ' +
+        '  PEV_SUB_TOTAL = :pSub, ' +
+        '  PEV_VALOR_ACRESCIMO = :pAcres, ' +
+        '  PEV_VALOR_DESCONTO = :pDesc, ' +
+        '  PEV_VALOR_TOTAL = :pTotal, ' +
+        '  PEV_VALOR_IMPOSTO = 0, ' +
+        '  PEV_DESP_ACESSORIA = 0, ' +
+        '  PEV_SALDO_FLEX = 0 ' +
+        'WHERE PEV_ID = :pID';
+      qryUpdate.ParamByName('pSub').AsCurrency   := vSubTotal;
+      qryUpdate.ParamByName('pAcres').AsCurrency := vAcrescimo;
+      qryUpdate.ParamByName('pDesc').AsCurrency  := vDesconto;
+      qryUpdate.ParamByName('pTotal').AsCurrency := vTotalVenda;
+      qryUpdate.ParamByName('pID').AsInteger      := pPedidoID;
+      qryUpdate.ExecSQL;
+    finally
+      FreeAndNil(qryUpdate);
+    end;
+  end;
+
 begin
   try
     qryRecepcao := TFDQuery.Create(nil);
@@ -281,7 +314,6 @@ begin
       SQL.Add('    tb_recepcao_pedido.recp_usuario_impressao,            ');
       SQL.Add('    tb_recepcao_pedido.recp_dt_impressao,                 ');
       SQL.Add('    tb_recepcao_pedido.recp_natureza_operacao,            ');
-//      SQL.Add('    tb_recepcao_pedido.recp_saldo_flex,                   ');
       SQL.Add('    tb_recepcao_pedido.recp_tabela_preco                  ');
       SQL.Add('from tb_recepcao_pedido                                   ');
       SQL.Add('where                                                     ');
@@ -298,6 +330,12 @@ begin
       Open();
     end;
 
+    // Armazena os totais que precisaremos para o UPDATE final
+    vSubTotal   := qryRecepcao.FieldByName('recp_sub_total').AsCurrency;
+    vAcrescimo  := qryRecepcao.FieldByName('recp_acrescimo').AsCurrency;
+    vDesconto   := qryRecepcao.FieldByName('recp_desconto').AsCurrency;
+    vTotalVenda := qryRecepcao.FieldByName('recp_total_venda').AsCurrency;
+
     objNaturezaOperacao := RetornarDadosNatOp(qryRecepcao.FieldByName('recp_natureza_operacao').Asinteger);
     objVendedor := RetornarDadosVendedor(qryRecepcao.FieldByName('recp_vendedor').AsInteger);
     objCliente := RetornarDadosCliente(qryRecepcao.FieldByName('recp_cliente').AsInteger);
@@ -308,14 +346,14 @@ begin
     UClassPedidoVenda.IniciarCadastro('I', pAbertura);
 
     try
-      {Preenchendo os campos da capa do pedido que não foram prenchidos no Inciar Cadastro.}
+      {Preenchendo os campos da capa do pedido que não foram preenchidos no Iniciar Cadastro.}
       with DMPedidoVenda do
       begin
         if (qryRecepcao.FieldByName('recp_cliente').AsInteger > 0) then
           fdqryTB_PEDIDO_VENDAPEV_CLIENTE.AsInteger           := qryRecepcao.FieldByName('recp_cliente').AsInteger;
 
         if (qryRecepcao.FieldByName('recp_tabela_preco').AsInteger > 0) then
-          fdqryTB_PEDIDO_VENDAPEV_TABELA_PRECO.AsInteger           := qryRecepcao.FieldByName('recp_tabela_preco').AsInteger;
+          fdqryTB_PEDIDO_VENDAPEV_TABELA_PRECO.AsInteger      := qryRecepcao.FieldByName('recp_tabela_preco').AsInteger;
 
         if (qryRecepcao.FieldByName('recp_vendedor').AsInteger > 0) then
           fdqryTB_PEDIDO_VENDAPEV_VENDEDOR.AsInteger          := qryRecepcao.FieldByName('recp_vendedor').AsInteger;
@@ -323,7 +361,7 @@ begin
         fdqryTB_PEDIDO_VENDAPEV_OBSERVACAO.AsString           := qryRecepcao.FieldByName('recp_observacao').AsString;
         fdqryTB_PEDIDO_VENDAPEV_DT_EMISSAO.AsDateTime         := qryRecepcao.FieldByName('recp_dt_emissao').AsDateTime;
         if (qryRecepcao.FieldByName('recp_dt_entrega').AsDateTime > 0) then
-          fdqryTB_PEDIDO_VENDAPEV_DT_ENTREGA.AsDateTime         := qryRecepcao.FieldByName('recp_dt_entrega').AsDateTime
+          fdqryTB_PEDIDO_VENDAPEV_DT_ENTREGA.AsDateTime        := qryRecepcao.FieldByName('recp_dt_entrega').AsDateTime
         else
           fdqryTB_PEDIDO_VENDAPEV_DT_ENTREGA.Clear;
         if (qryRecepcao.FieldByName('recp_forma_pagto').Asinteger > 0) then
@@ -335,15 +373,16 @@ begin
               fdqryTB_PEDIDO_VENDAPEV_AJUSTE.AsCurrency := objFormaPagto.FpgAjuste;
 
             if (objFormaPagto.FpgAplicarDespesa = 'S') and (qryRecepcao.FieldByName('recp_total_venda').AsCurrency <= objFormaPagto.FpgValorPedidoDespesa) then
-              fdqryTB_PEDIDO_VENDAPEV_DESP_ACESSORIA.AsCurrency := objFormaPagto.FpgValorDespesa;
-
+              fdqryTB_PEDIDO_VENDAPEV_DESP_ACESSORIA.AsCurrency := objFormaPagto.FpgValorDespesa
+            else
+              fdqryTB_PEDIDO_VENDAPEV_DESP_ACESSORIA.AsCurrency := 0;
           finally
             FreeAndNil(objFormaPagto);
           end;
         end;
         fdqryTB_PEDIDO_VENDAPEV_COD_PED_VENDEDOR.AsInteger    := qryRecepcao.FieldByName('recp_id').AsInteger;
-        fdqryTB_PEDIDO_VENDAPEV_LIMITE_CREDITO.AsCurrency     := objCliente.CliLimiteCredito; //qryRecepcao.FieldByName('recp_limite_total').AsCurrency;
-        fdqryTB_PEDIDO_VENDAPEV_LIMITE_DISPONIVEL.AsCurrency  := objCliente.CliLimiteDisponivel; //qryRecepcao.FieldByName('recp_limite_disponivel').AsCurrency;
+        fdqryTB_PEDIDO_VENDAPEV_LIMITE_CREDITO.AsCurrency     := objCliente.CliLimiteCredito;
+        fdqryTB_PEDIDO_VENDAPEV_LIMITE_DISPONIVEL.AsCurrency  := objCliente.CliLimiteDisponivel;
 
         if (qryRecepcao.FieldByName('recp_id').AsInteger > 0) then
           fdqryTB_PEDIDO_VENDAPEV_RECEPCAO_PEDIDO.AsInteger   := qryRecepcao.FieldByName('recp_id').AsInteger;
@@ -358,9 +397,16 @@ begin
         else
           fdqryTB_PEDIDO_VENDAPEV_COMISSAO.AsCurrency := 0;
 
-//        fdqryTB_PEDIDO_VENDAPEV_SALDO_FLEX.AsCurrency := qryRecepcao.FieldByName('recp_saldo_flex').AsCurrency;
+        // Apenas para garantir campos não nulos; os valores finais serão corrigidos no UPDATE
+        fdqryTB_PEDIDO_VENDAPEV_SUB_TOTAL.AsCurrency      := vSubTotal;
+        fdqryTB_PEDIDO_VENDAPEV_VALOR_ACRESCIMO.AsCurrency := vAcrescimo;
+        fdqryTB_PEDIDO_VENDAPEV_VALOR_DESCONTO.AsCurrency  := vDesconto;
+        fdqryTB_PEDIDO_VENDAPEV_VALOR_TOTAL.AsCurrency     := vTotalVenda;
+        fdqryTB_PEDIDO_VENDAPEV_VALOR_IMPOSTO.AsCurrency   := 0;
+        fdqryTB_PEDIDO_VENDAPEV_SALDO_FLEX.AsCurrency      := 0;
 
         fdqryTB_PEDIDO_VENDA.Post;
+        vIdPedidoVenda := fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger; // guarda o ID gerado
         fdqryTB_PEDIDO_VENDA.Edit;
       end;
     except
@@ -369,18 +415,21 @@ begin
     end;
 
     //Exportar os detalhes do pedido.
-    ExportaRecepcaoDetalhe(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger,
+    ExportaRecepcaoDetalhe(vIdPedidoVenda,
                            pIDPedido,
                            pIdVendedor,
                            DMRecepcaoPedido.fdtrnsRecepcaoPedido,
                            pSeparacao);
 
     {Para garantir que o pedido será calculado corretamente}
-    pAbertura.pInteger01 := DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_ID.AsInteger;
+    pAbertura.pInteger01 := vIdPedidoVenda;
     UClassPedidoVenda.AbrirQueryListaItens(pAbertura);
 
     {Finalizando a inclusão do pedido de venda.}
     UClassPedidoVenda.FinalizarCadastro('CON', 'I');
+
+    // AGORA FORÇAMOS OS TOTAIS CORRETOS, ignorando qualquer cálculo feito pelo FinalizarCadastro
+    AtualizarTotalizadoresPedido(vIdPedidoVenda);
 
     {Atualiza status do pedido na recepção exportado.}
     AtualizaStatusRecepcaoPedido(pIDPedido, pIdVendedor, DMRecepcaoPedido.fdtrnsRecepcaoPedido);
@@ -428,13 +477,7 @@ begin
       SQL.Add('    tb_recepcao_pedido_item.repi_vendedor,                                   ');
       SQL.Add('    tb_recepcao_pedido_item.repi_status,                                     ');
       SQL.Add('    tb_recepcao_pedido_item.repi_qtde_vendida,                               ');
-//      SQL.Add('    tb_recepcao_pedido_item.repi_preco_cadastro,                             ');
-//      SQL.Add('    tb_recepcao_pedido_item.repi_desconto_flex,                              ');
-//      SQL.Add('    tb_recepcao_pedido_item.repi_acrescimo_flex,                             ');
-//      SQL.Add('    tb_recepcao_pedido_item.repi_saldo_flex,                                 ');
       SQL.Add('    tb_recepcao_pedido_item.repi_un_venda                                    ');
-//      SQL.Add('    tb_recepcao_pedido_item.repi_desconto_forma_pag,                         ');
-//      SQL.Add('    tb_recepcao_pedido_item.repi_acrescimo_forma_pag                         ');
       SQL.Add('from tb_recepcao_pedido_item                                                 ');
       SQL.Add('where                                                                        ');
       SQL.Add('   (                                                                         ');
@@ -471,7 +514,6 @@ begin
       begin
         fdqryTB_PEDIDO_VENDA_ITEMPEVI_EMPRESA.AsInteger         := tglobal.GetInstance.EmpId;
         fdqryTB_PEDIDO_VENDA_ITEMPEVI_PRODUTO.AsInteger         := qryRecepcaoDetalhe.FieldByName('repi_produto').AsInteger;
-//        fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_preco_cadastro').AsCurrency;
         fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_valor_unitario').AsCurrency;
 
         fdqryTB_PEDIDO_VENDA_ITEMPEVI_TIPO_DESCONTO.AsString    := 'V';
@@ -487,48 +529,25 @@ begin
         if (qryRecepcaoDetalhe.FieldByName('repi_valor_acrescimo').AsCurrency > 0) then
           fdqryTB_PEDIDO_VENDA_ITEMPEVI_RECALCULAR_ACRE.AsString := 'N';
 
-//        if (DMRecepcaoPedido.fdqryPEDIDO_VENDA_CONFIGPVC_VERSAO_TABLET.AsString = 'N') then
-//        begin
-//          fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsCurrency  := qryRecepcaoDetalhe.FieldByName('repi_valor_desconto').AsCurrency
-//                                                                * qryRecepcaoDetalhe.FieldByName('repi_quantidade').AsCurrency;
-//
-//          fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_valor_acrescimo').AsCurrency
-//                                                                * qryRecepcaoDetalhe.FieldByName('repi_quantidade').AsCurrency;
-//
-//          fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO_FORMA_PAG.AsCurrency  := qryRecepcaoDetalhe.FieldByName('repi_desconto_forma_pag').AsCurrency;
-//          fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO_FORMA_PAG.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_acrescimo_forma_pag').AsCurrency;
-//        end
-//        else
-//        begin
+        if (DMRecepcaoPedido.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString = 'M') then
+        begin
+          if (qryRecepcaoDetalhe.FieldByName('repi_valor_desconto').AsCurrency > 0) then
+            fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsCurrency  := qryRecepcaoDetalhe.FieldByName('repi_valor_unitario').AsCurrency -
+                                                                  qryRecepcaoDetalhe.FieldByName('repi_valor_desconto').AsCurrency;
 
-          if (DMRecepcaoPedido.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString = 'M') then
-          begin
-            if (qryRecepcaoDetalhe.FieldByName('repi_valor_desconto').AsCurrency > 0) then
-              fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsCurrency  := qryRecepcaoDetalhe.FieldByName('repi_valor_unitario').AsCurrency -
-                                                                    qryRecepcaoDetalhe.FieldByName('repi_valor_desconto').AsCurrency;
-
-            if (qryRecepcaoDetalhe.FieldByName('repi_valor_acrescimo').AsCurrency > 0) then
-              fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_valor_unitario').AsCurrency +
-                                                                    qryRecepcaoDetalhe.FieldByName('repi_valor_acrescimo').AsCurrency;
-          end
-          else
-          begin
-            fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsCurrency  := qryRecepcaoDetalhe.FieldByName('repi_valor_desconto').AsCurrency;
-            fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_valor_acrescimo').AsCurrency;
-          end;
-
-//          fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO_FORMA_PAG.AsCurrency  := qryRecepcaoDetalhe.FieldByName('repi_desconto_forma_pag').AsCurrency;
-//          fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO_FORMA_PAG.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_acrescimo_forma_pag').AsCurrency;
-//        end;
+          if (qryRecepcaoDetalhe.FieldByName('repi_valor_acrescimo').AsCurrency > 0) then
+            fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_valor_unitario').AsCurrency +
+                                                                  qryRecepcaoDetalhe.FieldByName('repi_valor_acrescimo').AsCurrency;
+        end
+        else
+        begin
+          fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsCurrency  := qryRecepcaoDetalhe.FieldByName('repi_valor_desconto').AsCurrency;
+          fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_valor_acrescimo').AsCurrency;
+        end;
 
         fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsCurrency  := qryRecepcaoDetalhe.FieldByName('repi_quantidade').AsCurrency;
         fdqryTB_PEDIDO_VENDA_ITEMPEVI_SUB_TOTAL.AsCurrency   := qryRecepcaoDetalhe.FieldByName('repi_sub_total').AsCurrency;
         fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_valor_total').AsCurrency;
-
-//        //item.valorTotal = ((produto.preco - valorDesconto + valorAcrescimo) * quantidade);
-//        fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_TOTAL.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_sub_total').AsCurrency
-//                                                                - qryRecepcaoDetalhe.FieldByName('repi_valor_desconto').AsCurrency
-//                                                                + qryRecepcaoDetalhe.FieldByName('repi_valor_acrescimo').AsCurrency;
 
         if (pSeparado = 'S') then
           fdqryTB_PEDIDO_VENDA_ITEMPEVI_QUANTIDADE.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_qtde_vendida').AsCurrency;
@@ -553,14 +572,7 @@ begin
           fdqryTB_PEDIDO_VENDA_ITEMPEVI_QTDE_CONVERSAO.AsFloat := objPrdUnidade.PrduQuantidade;
           fdqryTB_PEDIDO_VENDA_ITEMPEVI_FATOR_CONVERSAO.AsString := objPrdUnidade.PrduFatorConversao;
         end;
-
-        //Saldo Flex
-//        fdqryTB_PEDIDO_VENDA_ITEMPEVI_SALDO_FLEX.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_saldo_flex').AsCurrency;
-//        fdqryTB_PEDIDO_VENDA_ITEMPEVI_TOTAL_FLEX.AsCurrency := qryRecepcaoDetalhe.FieldByName('repi_saldo_flex').AsCurrency;
       end;
-
-//      if (pSeparado = 'S') then
-//        UClassPedidoVenda.CalcularValorPedidoItemExportacaoRecepcao('I');
 
       UClassPedidoVenda.FinalizarCadastroItem('CON', 'I', 'M');
       //Próximo pedido na recepção detalhe.

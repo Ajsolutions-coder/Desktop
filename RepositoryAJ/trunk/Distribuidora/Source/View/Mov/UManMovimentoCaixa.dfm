@@ -1,51 +1,54 @@
 inherited FrmManMovimentoCaixa: TFrmManMovimentoCaixa
   Caption = 'Manuten'#231#227'o Movimento de Caixa'
-  ClientHeight = 429
+  ClientHeight = 448
   ClientWidth = 557
   OnClose = FormClose
-  ExplicitWidth = 563
-  ExplicitHeight = 458
-  PixelsPerInch = 96
+  ExplicitWidth = 573
+  ExplicitHeight = 487
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 383
+    Top = 388
     Width = 557
-    ExplicitTop = 383
+    ExplicitTop = 369
     ExplicitWidth = 557
-    inherited btnFechar: TBitBtn
-      Left = 425
-      ExplicitLeft = 425
+    inherited btnCancelar: TcxButton
+      Left = 252
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 252
     end
-    inherited btnCancelar: TBitBtn
-      Left = 296
-      ExplicitLeft = 296
+    inherited btnConfirmar: TcxButton
+      Left = 353
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 353
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 425
-      ExplicitLeft = 425
+    inherited btnFechar: TcxButton
+      Left = 454
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 454
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 557
-    Height = 383
+    Height = 388
     ExplicitWidth = 557
-    ExplicitHeight = 383
+    ExplicitHeight = 369
     inherited pgcManutencao: TPageControl
       Width = 553
-      Height = 379
+      Height = 384
       ExplicitWidth = 553
-      ExplicitHeight = 379
+      ExplicitHeight = 365
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 545
-        ExplicitHeight = 351
+        ExplicitHeight = 356
         inherited pnlDadosPrincipais: TPanel
           Width = 545
-          Height = 351
+          Height = 356
           ParentFont = False
           ExplicitWidth = 545
-          ExplicitHeight = 351
+          ExplicitHeight = 337
           object lbl1: TLabel
             Left = 10
             Top = 15
@@ -748,7 +751,7 @@ inherited FrmManMovimentoCaixa: TFrmManMovimentoCaixa
           object grpObservacao: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 236
+            Top = 241
             Width = 535
             Height = 110
             Align = alBottom
@@ -760,6 +763,7 @@ inherited FrmManMovimentoCaixa: TFrmManMovimentoCaixa
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 12
+            ExplicitTop = 222
             object dbmmoMOV_OBSERVACAO: TcxDBMemo
               AlignWithMargins = True
               Left = 5

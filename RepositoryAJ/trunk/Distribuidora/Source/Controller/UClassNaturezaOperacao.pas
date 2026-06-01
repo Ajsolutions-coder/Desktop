@@ -2,7 +2,8 @@ unit UClassNaturezaOperacao;
 
 interface
 
-uses UClassGlobal, UDMNaturezaOperacao, DB, FireDAC.Comp.Client, UDMBase, SysUtils;
+uses UClassGlobal, UDMNaturezaOperacao, DB, FireDAC.Comp.Client, UDMBase, SysUtils,
+  UClassMsgFiscal, UClassProduto, System.Classes, vcl.Controls, UntPesquisar;
 
 Type
   TNaturezaOperacao = Class
@@ -30,6 +31,7 @@ Type
     FNopContaDebitoAVista       : Integer;
     FNopContaDebitoAPrazo       : Integer;
     FNopContaDebitoCartao       : Integer;
+    FNopRegraTributaria         : Integer;
 
   Published
     property NopId                    : Integer read FNopId                     write FNopId                    ;
@@ -56,6 +58,10 @@ Type
     property NopContaDebitoAVista: Integer  read  FNopContaDebitoAVista     write  FNopContaDebitoAVista   ;
     property NopContaDebitoAPrazo: Integer  read  FNopContaDebitoAPrazo     write  FNopContaDebitoAPrazo   ;
     property NopContaDebitoCartao: Integer  read  FNopContaDebitoCartao     write  FNopContaDebitoCartao   ;
+
+    property NopRegraTributaria         : Integer read FNopRegraTributaria    write FNopRegraTributaria;
+
+    class function AbrirTelaPesquisa(Owner: TComponent): Integer;
   End;
 
   procedure AbrirQueryLista();
@@ -73,6 +79,7 @@ Type
   procedure AbrirQueryPesquisa(pAcao, pEmitirReceber: string; pSaidaEntrada: String = '');
   procedure FecharQueryPesquisa();
 
+  function AbrirManutencaoNatOp(AOwner: TComponent; pAcao: String; pAbertura: TParametro): integer;
 
   var
     // Querys para Lançar a Auditoria
@@ -80,7 +87,7 @@ Type
 
 implementation
 
-uses UClassAuditoria;
+uses UClassAuditoria, UManNaturezaOperacao;
 
 procedure AbrirQueryLista;
 begin
@@ -231,6 +238,7 @@ begin
     Query.SQL.Add('      tb_natureza_operacao.nop_pedir_liberacao,           ');
     Query.SQL.Add('      tb_natureza_operacao.nop_cfop_grupo,                ');
     Query.SQL.Add('      tb_natureza_operacao.nop_calculo_dollar_net,        ');
+    Query.SQL.Add('      tb_natureza_operacao.nop_regra_tributaria,          ');
     Query.SQL.Add('      coalesce(tb_natureza_operacao.nop_aliq_credito_icms, 0) as nop_aliq_credito_icms,       ');
     Query.SQL.Add('      coalesce(tb_natureza_operacao.nop_conta_credito_avista, 0) as nop_conta_credito_avista, ');
     Query.SQL.Add('      coalesce(tb_natureza_operacao.nop_conta_credito_aprazo, 0) as nop_conta_credito_aprazo, ');
@@ -281,6 +289,8 @@ begin
       vNatOp.NopContaDebitoAVista     :=   Query.FieldByName('nop_conta_debito_avista').AsInteger;
       vNatOp.NopContaDebitoAPrazo     :=   Query.FieldByName('nop_conta_debito_aprazo').AsInteger;
       vNatOp.NopContaDebitoCartao     :=   Query.FieldByName('nop_conta_debito_cartao').AsInteger;
+
+      vNatOp.NopRegraTributaria       :=   Query.FieldByName('nop_regra_tributaria').AsInteger;
     end
     else
       vNatOp.NopId := 0;
@@ -466,5 +476,45 @@ begin
   end;
 end;
 
+function AbrirManutencaoNatOp(AOwner: TComponent; pAcao: String; pAbertura: TParametro): integer;
+var
+  Permissao: TPermissao;
+begin
+  result := 0;
+  Permissao := TGlobal.GetInstance.HabilitarFuncoesForm('act_Cad_Natureza_Operacao');
+  if (pAcao = 'I') and not(Permissao.pIncluir = 'S')  then
+    raise Exception.Create('Usuário não tem permissão para incluir');
+  if (pAcao = 'A') and not(Permissao.pAlterar = 'S')  then
+    raise Exception.Create('Usuário não tem permissão para alterar');
+  if (pAcao = 'E') and not(Permissao.pExcluir = 'S')  then
+    raise Exception.Create('Usuário não tem permissão para excluir');
+  try
+    FrmManNaturezaOperacao := TFrmManNaturezaOperacao.Create(AOwner, pAcao, pAbertura);
+    if (FrmManNaturezaOperacao.ShowModal = mrOk) then
+      result := FrmManNaturezaOperacao.ParametroAbertura.pInteger01
+    else
+      result := 0;
+  finally
+    FreeAndNil(FrmManNaturezaOperacao);
+  end;
+end;
+
+
+{ TNaturezaOperacao }
+
+class function TNaturezaOperacao.AbrirTelaPesquisa(Owner: TComponent): Integer;
+begin
+  Result := 0;
+  FrmPesquisar := TFrmPesquisar.Create(Owner, DMNaturezaOperacao.fdqryPESQUISA_NAT_OP, 1200, 400);
+  FrmPesquisar.Caption := FrmPesquisar.Caption + 'Natureza Operação';
+  try
+    if (FrmPesquisar.ShowModal = mrOk) then
+    begin
+      Result := DMNaturezaOperacao.fdqryPESQUISA_NAT_OPNOP_ID.AsInteger;
+    end;
+  finally
+    FreeAndNil(FrmPesquisar);
+  end;
+end;
 
 end.

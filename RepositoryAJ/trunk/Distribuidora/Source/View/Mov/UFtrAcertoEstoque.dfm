@@ -1,49 +1,52 @@
 inherited FrmFtrAcertoEstoque: TFrmFtrAcertoEstoque
   Caption = 'Filtro de Acerto de Estoque'
-  ClientHeight = 330
+  ClientHeight = 345
   ClientWidth = 469
-  ExplicitWidth = 481
-  ExplicitHeight = 368
+  ExplicitWidth = 485
+  ExplicitHeight = 384
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 270
+    Top = 285
     Width = 469
-    ExplicitTop = 269
-    ExplicitWidth = 465
+    ExplicitTop = 270
+    ExplicitWidth = 469
     inherited btnCancelar: TcxButton
       Left = 164
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 160
+      ExplicitLeft = 164
     end
     inherited btnConfirmar: TcxButton
       Left = 265
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 261
+      ExplicitLeft = 265
     end
     inherited btnFechar: TcxButton
       Left = 366
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 362
+      ExplicitLeft = 366
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 469
-    Height = 270
-    ExplicitWidth = 465
-    ExplicitHeight = 269
+    Height = 285
+    ExplicitWidth = 469
+    ExplicitHeight = 270
     inherited pgcManutencao: TPageControl
       Width = 465
-      Height = 266
-      ExplicitWidth = 461
-      ExplicitHeight = 265
+      Height = 281
+      ExplicitWidth = 465
+      ExplicitHeight = 266
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 457
-        ExplicitHeight = 238
+        ExplicitHeight = 253
         inherited pnlDadosPrincipais: TPanel
           Width = 457
-          Height = 238
-          ExplicitWidth = 453
-          ExplicitHeight = 237
+          Height = 253
+          ExplicitWidth = 457
+          ExplicitHeight = 238
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -55,7 +58,6 @@ inherited FrmFtrAcertoEstoque: TFrmFtrAcertoEstoque
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 449
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -140,7 +142,6 @@ inherited FrmFtrAcertoEstoque: TFrmFtrAcertoEstoque
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 239
               object lbl1: TLabel
                 Left = 10
                 Top = 23
@@ -210,7 +211,6 @@ inherited FrmFtrAcertoEstoque: TFrmFtrAcertoEstoque
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 449
             object grpProduto: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -226,7 +226,6 @@ inherited FrmFtrAcertoEstoque: TFrmFtrAcertoEstoque
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 435
               object edtCodigoProduto: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -321,7 +320,6 @@ inherited FrmFtrAcertoEstoque: TFrmFtrAcertoEstoque
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 449
             object grpHistorico: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -337,7 +335,6 @@ inherited FrmFtrAcertoEstoque: TFrmFtrAcertoEstoque
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 435
               object edtHistorico: TcxTextEdit
                 Left = 10
                 Top = 32

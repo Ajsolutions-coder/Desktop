@@ -1,13 +1,11 @@
-unit UMovRecebimento;
+﻿unit UMovRecebimento;
 
 interface
 
 uses
   System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics,
-
-  Data.DB,
-  cxGridCustomTableView,
+  Data.DB, System.UITypes, cxGridCustomTableView,
   cxGridDBTableView, Vcl.StdCtrls, Vcl.ExtCtrls, cxControls, cxLookAndFeels,
   cxLookAndFeelPainters, cxStyles, cxCustomData, cxFilter, cxData,
   cxDataStorage, cxEdit, cxNavigator, cxDBData, cxImageComboBox, Vcl.ImgList,
@@ -41,7 +39,8 @@ uses
   FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
   FireDAC.Comp.DataSet, FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin,
-  Vcl.ActnMan, Vcl.ActnCtrls, cxTextEdit, cxMaskEdit, cxDropDownEdit, cxCheckBox;
+  Vcl.ActnMan, Vcl.ActnCtrls, cxTextEdit, cxMaskEdit, cxDropDownEdit, cxCheckBox,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovRecebimento = class(TFrmCadPadrao)
@@ -86,6 +85,23 @@ type
     ilRecebimento: TImageList;
     gridItensDBTableView1DADOS_BOLETO: TcxGridDBColumn;
     btnBoleto: TcxButton;
+    btnReceber: TcxButton;
+    grpSelecionados: TGroupBox;
+    Label9: TLabel;
+    lblQtCred_Selecionado: TLabel;
+    Label11: TLabel;
+    lblTotalCred_Selecionado: TLabel;
+    Label13: TLabel;
+    Label15: TLabel;
+    lblQtRecebimento_Selecionado: TLabel;
+    lblTotalRecebimento_Selecionado: TLabel;
+    Label6: TLabel;
+    Label8: TLabel;
+    lblQtdeJuros_Selecionado: TLabel;
+    lblTotalJuros_Selecionado: TLabel;
+    grpMarcar: TGroupBox;
+    btnDesmarcar: TBitBtn;
+    btnMarcar: TBitBtn;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
@@ -106,12 +122,26 @@ type
     procedure DescartarJurosResduo1Click(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure mniF8BoletoAvulso1Click(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
+    procedure btnReceberClick(Sender: TObject);
+    procedure cxgrdCadastroDBTableView1SelectionChanged(
+      Sender: TcxCustomGridTableView);
+    procedure FormActivate(Sender: TObject);
+    procedure btnMarcarClick(Sender: TObject);
+    procedure btnDesmarcarClick(Sender: TObject);
+    procedure cxgrdCadastroDBTableView1CustomDrawGroupCell(
+      Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+      AViewInfo: TcxGridTableCellViewInfo; var ADone: Boolean);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
     procedure AbrirFormularioBoletoAvulso();
     procedure AbrirFormularioBoletoConfig();
+    procedure TotalizarSelecao;
+
+    procedure ConfigurarGrid;
+    procedure SetarPrimeiraLinhaGrid;
   public
     { Public declarations }
   end;
@@ -124,7 +154,7 @@ implementation
 {$R *.dfm}
 
 uses UDMRecebimento, UClassRecebimento, UManRecebimento, UFtrRecebimento,
-  UClassGlobal, UManLiberacaoSenha, UManDescartaValorRecebimento, UManGerarBoletosAvulso, UManConfigBoletoPadrao, UClassBoleto, UDMBoleto, UManRecebimentoConf, UDMBase;
+  UClassGlobal, UManLiberacaoSenha, UManDescartaValorRecebimento, UManGerarBoletosAvulso, UManConfigBoletoPadrao, UClassBoleto, UDMBoleto, UManRecebimentoConf, UDMBase, UClassCliente;
 
 procedure TFrmMovRecebimento.AbrirFormularioBoletoAvulso;
 begin
@@ -163,6 +193,7 @@ begin
   end;
   DMRecebimento.fdqryLISTA_RECEBIMENTO.Refresh;
   cxgrdCadastro.SetFocus;
+  TotalizarSelecao;
 end;
 
 procedure TFrmMovRecebimento.btnAlterarClick(Sender: TObject);
@@ -170,18 +201,18 @@ begin
   inherited;
 //  if (DMRecebimento.fdqryLISTA_RECEBIMENTOREC_STATUS.AsString = 'BL') then
 //  begin
-//    MessageDlg('N�o � poss�vel alterar recebimento vinculado a boleto banc�rio.', mtInformation, [mbYes], 0);
+//    MessageDlg('Não é possível alterar recebimento vinculado a boleto bancário.', mtInformation, [mbYes], 0);
 //    Exit;
 //  end;
   if (DMRecebimento.fdqryLISTA_RECEBIMENTOREC_STATUS.AsString = 'BX') then
   begin
-    MessageDlg('N�o � poss�vel alterar recebimento BAIXADO.', mtInformation, [mbYes], 0);
+    MessageDlg('Não é possível alterar recebimento BAIXADO.', mtInformation, [mbYes], 0);
     Exit;
   end;
 
   if (DMRecebimento.fdqryLISTA_RECEBIMENTOREC_STATUS.AsString = 'CN') then
   begin
-    MessageDlg('N�o � poss�vel alterar recebimento CANCELADO.', mtInformation, [mbYes], 0);
+    MessageDlg('Não é possível alterar recebimento CANCELADO.', mtInformation, [mbYes], 0);
     Exit;
   end;
 
@@ -219,13 +250,13 @@ begin
   inherited;
   if (DMRecebimento.fdqryLISTA_RECEBIMENTOREC_STATUS.AsString <> 'AB') then
   begin
-    MessageDlg('S� � possivel cancelar Recebimento com  Status ABERTO', mtInformation, [mbYes], 0);
+    MessageDlg('Só é possivel cancelar Recebimento com  Status ABERTO', mtInformation, [mbYes], 0);
     Exit;
   end;
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovRecebimento.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovRecebimento.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TfrmManRecebimentoConf, frmManRecebimentoConf);
@@ -236,10 +267,22 @@ begin
   end;
   UClassRecebimento.AbrirQueryConf;
 
-  if (Trim(DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_CAMINHO_REIMPRESSAO.AsString) <> EmptyStr) then
-    btnPromissoria.Caption := 'Reimprimir [F9]'
-  else
-    btnPromissoria.Caption := 'Promiss�ria [F9]';
+  ConfigurarGrid;
+  DMRecebimento.fdqryLISTA_RECEBIMENTO.Refresh;
+end;
+
+procedure TFrmMovRecebimento.btnDesmarcarClick(Sender: TObject);
+begin
+  inherited;
+  try
+    cxgrdCadastroDBTableView1.Controller.ClearSelection;
+    TotalizarSelecao;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
 end;
 
 procedure TFrmMovRecebimento.btnExcluirClick(Sender: TObject);
@@ -259,6 +302,8 @@ procedure TFrmMovRecebimento.btnFiltrarClick(Sender: TObject);
 begin
   inherited;
   FrmFtrRecebimento.ShowModal;
+
+  SetarPrimeiraLinhaGrid;
 end;
 
 procedure TFrmMovRecebimento.btnIncluirClick(Sender: TObject);
@@ -275,16 +320,104 @@ begin
   end;
 end;
 
+procedure TFrmMovRecebimento.btnMarcarClick(Sender: TObject);
+begin
+  inherited;
+  try
+    cxgrdCadastroDBTableView1.DataController.SelectAll;
+    TotalizarSelecao;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
 procedure TFrmMovRecebimento.btnPromissoriaClick(Sender: TObject);
 begin
   inherited;
   UClassRecebimento.ImprimirPromissoriasRazao(DMRecebimento.fdqryLISTA_RECEBIMENTOREC_ID.AsInteger);
 end;
 
+procedure TFrmMovRecebimento.btnReceberClick(Sender: TObject);
+var
+  vCliente: TCliente;
+begin
+  inherited;
+
+  try
+    vCliente := UClassCliente.RetornarDadosCliente(DMRecebimento.fdqryLISTA_RECEBIMENTOREC_CLIENTE.AsInteger);
+    if vCliente.CliStatus = 'I' then
+    begin
+       MessageDlg(' Cliente Inativo primeiro ATIVE para receber.', mtInformation, [mbOk], 0);
+       Exit;
+    end;
+  finally
+    FreeAndNIl(vCliente);
+  end;
+
+  try
+    UClassRecebimento.VerificarSelecao('RECEBER', cxgrdCadastroDBTableView1);
+    UClassRecebimento.IncluirBorderoRecebimentoNovo(cxgrdCadastroDBTableView1);
+    DMRecebimento.fdqryLISTA_RECEBIMENTO.Refresh;
+    cxgrdCadastroDBTableView1.Controller.ClearSelection;
+    TotalizarSelecao;
+  except
+    on E: Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
+    end;
+  end;
+end;
+
 procedure TFrmMovRecebimento.btnVisualizarClick(Sender: TObject);
 begin
   inherited;
   AbrirFormularioManutencao;
+end;
+
+procedure TFrmMovRecebimento.ConfigurarGrid;
+begin
+  cxgrdCadastroDBTableView1.BeginUpdate;
+  try
+    // Limpa ordenações anteriores e mantém grupos
+    cxgrdCadastroDBTableView1.DataController.ClearSorting(True);
+
+    cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME.GroupIndex := -1;
+    cxgrdCadastroDBTableView1REC_DT_EMISSAO.GroupIndex := -1;
+    cxgrdCadastroDBTableView1REC_DT_VENCIMENTO.GroupIndex := -1;
+
+    case DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_QUEBRAR.AsInteger of
+      0: begin
+           cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME.GroupIndex := -1;
+           cxgrdCadastroDBTableView1REC_DT_EMISSAO.GroupIndex := -1;
+           cxgrdCadastroDBTableView1REC_DT_VENCIMENTO.GroupIndex := -1;
+         end;
+      1: begin
+           cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME.SortOrder := TcxDataSortOrder.soAscending;
+           cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME.GroupIndex := 0;
+         end;
+      2: begin
+           cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME.SortOrder := TcxDataSortOrder.soAscending;
+           cxgrdCadastroDBTableView1REC_DT_EMISSAO.GroupIndex := 0;
+         end;
+      3: begin
+           cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME.SortOrder := TcxDataSortOrder.soAscending;
+           cxgrdCadastroDBTableView1REC_DT_VENCIMENTO.GroupIndex := 0;
+         end;
+    end;
+
+    // Expandir ou recolher conforme configuração
+    if (DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_EXPANDIR.AsString = 'S') then
+      cxgrdCadastroDBTableView1.DataController.Groups.FullExpand
+    else
+      cxgrdCadastroDBTableView1.DataController.Groups.FullCollapse;
+
+  finally
+    cxgrdCadastroDBTableView1.EndUpdate;
+    SetarPrimeiraLinhaGrid;
+  end;
 end;
 
 procedure TFrmMovRecebimento.cxgrdCadastroDBTableView1CustomDrawCell(
@@ -298,7 +431,14 @@ begin
     and (AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1REC_DT_VENCIMENTO.Index] < Date))
   then
   begin
-    ACanvas.Canvas.Font.Color := $000000B9;
+    try
+      if not(StringToColor(DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_FONTE_DESTAQUE_COR.AsString) = clNone) then
+        ACanvas.Canvas.Font.Color := StringToColor(DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_FONTE_DESTAQUE_COR.AsString)
+      else
+        ACanvas.Canvas.Font.Color := $000000B9;
+    except
+     ACanvas.Canvas.Font.Color := $000000B9;
+    end;
   end;
 
   if ((DMRecebimento.fdqryLISTA_RECEBIMENTOREC_STATUS.AsString = 'AB')
@@ -309,6 +449,54 @@ begin
     btnPromissoria.Enabled := False;
 end;
 
+procedure TFrmMovRecebimento.cxgrdCadastroDBTableView1CustomDrawGroupCell(
+  Sender: TcxCustomGridTableView;
+  ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableCellViewInfo;
+  var ADone: Boolean);
+var
+  R: TRect;
+  sCorFundo, sCorFonte: string;
+begin
+  // NEGRITO só na quebra
+  ACanvas.Font.Style := [fsBold];
+
+  sCorFundo := DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_FUNDO_QUEBRA_COR.AsString;
+  sCorFonte := DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_FONTE_QUEBRA_COR.AsString;
+
+  try
+    // 1. Definição da Cor do Fundo
+    if (sCorFundo <> '') and (UpperCase(sCorFundo) <> '536870911') and (sCorFundo <> '-1') then
+      ACanvas.Brush.Color := StringToColor(sCorFundo)
+    else
+      ACanvas.Brush.Color := clBtnFace; // Cinza padrão do Windows
+
+    ACanvas.Brush.Style := bsSolid;
+    ACanvas.FillRect(AViewInfo.Bounds);
+
+    // 2. Área com margem para o texto (evita encostar na borda)
+    R := AViewInfo.Bounds;
+    InflateRect(R, -20, 0);
+
+    // 3. Definição da Cor do Texto
+    if (sCorFonte <> '') and (UpperCase(sCorFonte) <> '536870911') and (sCorFonte <> '-1') then
+      ACanvas.Font.Color := StringToColor(sCorFonte)
+    else
+      ACanvas.Font.Color := clBlack; // Garante leitura se não houver config
+
+    // 4. Desenho do Texto (Centralizado verticalmente)
+    DrawText(ACanvas.Handle,
+             PChar(AViewInfo.Text),
+             Length(AViewInfo.Text),
+             R,
+             DT_LEFT or DT_VCENTER or DT_SINGLELINE);
+
+    ADone := True; // Avisa ao cxGrid que o desenho manual foi concluído
+  except
+    ADone := False; // Caso algo falhe, a grid usa o desenho padrão
+  end;
+end;
+
 procedure TFrmMovRecebimento.cxgrdCadastroDBTableView1FocusedRecordChanged(
   Sender: TcxCustomGridTableView; APrevFocusedRecord,
   AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
@@ -317,6 +505,13 @@ begin
   btnBoleto.Enabled := ((DMRecebimento.fdqryLISTA_RECEBIMENTOREC_STATUS.AsString = 'AB') and (DMRecebimento.fdqryLISTA_RECEBIMENTOREC_TIPO.AsString <> 'CR')) or
                        ((DMRecebimento.fdqryLISTA_RECEBIMENTOREC_STATUS.AsString = 'BL') and (DMRecebimento.fdqryLISTA_RECEBIMENTOREC_TIPO.AsString <> 'CR')) or
                        ((DMRecebimento.fdqryLISTA_RECEBIMENTOREC_STATUS.AsString = 'PB') and (DMRecebimento.fdqryLISTA_RECEBIMENTOREC_TIPO.AsString <> 'CR'));
+end;
+
+procedure TFrmMovRecebimento.cxgrdCadastroDBTableView1SelectionChanged(
+  Sender: TcxCustomGridTableView);
+begin
+  inherited;
+  TotalizarSelecao;
 end;
 
 procedure TFrmMovRecebimento.DescartarJurosResduo1Click(Sender: TObject);
@@ -346,6 +541,17 @@ begin
   end;
 end;
 
+procedure TFrmMovRecebimento.FormActivate(Sender: TObject);
+begin
+  inherited;
+  if (cxgrdCadastroDBTableView1.DataController.DataSource.DataSet.Active) and (Self.HelpContext = 999) then
+  begin
+    cxgrdCadastroDBTableView1.DataController.DataSource.DataSet.Refresh;
+    TotalizarSelecao;
+    Self.HelpContext := 0;
+  end;
+end;
+
 procedure TFrmMovRecebimento.FormClose(Sender: TObject;
   var Action: TCloseAction);
 begin
@@ -353,6 +559,12 @@ begin
   UClassRecebimento.FecharQueryLista();
   UClassBoleto.FecharQueryConf;
   DMRecebimento.fdqryRECEBIMENTO_CONFIG.Close;
+  DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Text := SqlPadrao;
+end;
+
+procedure TFrmMovRecebimento.FormDestroy(Sender: TObject);
+begin
+  inherited;
   DMRecebimento.fdqryLISTA_RECEBIMENTO.SQL.Text := SqlPadrao;
 end;
 
@@ -367,7 +579,8 @@ begin
   end;
   if (key = VK_F9) then
   begin
-    btnPromissoriaClick(Self);
+    //btnPromissoriaClick(Self);
+    btnReceber.Click;
     Exit;
   end;
   if (key = VK_F12) then
@@ -393,18 +606,129 @@ begin
   UClassBoleto.AbrirQueryConf;
   cxgrdcadastro.SetFocus;
 
-  if (Trim(DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_CAMINHO_REIMPRESSAO.AsString) <> EmptyStr) then
-    btnPromissoria.Caption := 'Reimprimir [F9]'
-  else
-    btnPromissoria.Caption := 'Promiss�ria [F9]';
+  btnFiltrar.Enabled := (TGlobal.GetInstance.UsuFiltrarFinanceiro = 'S');
 
-  btnFiltrar.Enabled := (TGlobal.GetInstance.UsuFiltrarFinanceiro = 'S')
+  ConfigurarGrid;
 end;
 
 procedure TFrmMovRecebimento.mniF8BoletoAvulso1Click(Sender: TObject);
 begin
   inherited;
   AbrirFormularioBoletoAvulso;
+end;
+
+procedure TFrmMovRecebimento.SetarPrimeiraLinhaGrid;
+begin
+  cxgrdCadastroDBTableView1.BeginUpdate;
+
+  try
+    // Expandir ou recolher conforme configuração
+    if (DMRecebimento.fdqryRECEBIMENTO_CONFIGRCO_EXPANDIR.AsString = 'S') then
+      cxgrdCadastroDBTableView1.DataController.Groups.FullExpand
+    else
+      cxgrdCadastroDBTableView1.DataController.Groups.FullCollapse;
+
+  finally
+    cxgrdCadastroDBTableView1.EndUpdate;
+
+    // 🔥 COLOCA EXATAMENTE AQUI (fora do BeginUpdate)
+    with cxgrdCadastroDBTableView1 do
+    begin
+      DataController.GotoFirst;
+      Controller.TopRowIndex := 0;
+      Controller.FocusedRowIndex := 0;
+    end;
+  end;
+end;
+
+procedure TFrmMovRecebimento.TotalizarSelecao;
+var
+  qtCredSelecionado, qtRecSelecionado, qtJurosSelecionado, qtSel, I: Integer;
+  vlCredSelecionado, vlRecSelecionado, vlJurosSelecionado: Real;
+  vValue, vTipo, vJuros, vValorJuros, vMulta, vDias: Variant;
+begin
+  // Atualizar dados rodapé
+  qtCredSelecionado := 0;
+  qtRecSelecionado := 0;
+  qtJurosSelecionado := 0;
+  qtSel := 0;
+  vlCredSelecionado := 0;
+  vlRecSelecionado := 0;
+  vlJurosSelecionado := 0;
+
+  if not(cxgrdCadastroDBTableView1.Controller.SelectedRecordCount > 1) then
+  begin
+    grpSelecionados.Visible := False;
+    Exit;
+  end;
+
+  grpSelecionados.Visible := True;
+  for I := 0 to cxgrdCadastroDBTableView1.Controller.SelectedRecordCount - 1 do
+  begin
+    vValue := cxgrdCadastroDBTableView1.DataController.Values[cxgrdCadastroDBTableView1.Controller.SelectedRecords[I].RecordIndex,
+      cxgrdCadastroDBTableView1.GetColumnByFieldName('FC_VALOR_ABERTO').Index];
+    vTipo := cxgrdCadastroDBTableView1.DataController.Values[cxgrdCadastroDBTableView1.Controller.SelectedRecords[I].RecordIndex,
+      cxgrdCadastroDBTableView1.GetColumnByFieldName('REC_TIPO').Index];
+    vJuros := cxgrdCadastroDBTableView1.DataController.Values[cxgrdCadastroDBTableView1.Controller.SelectedRecords[I].RecordIndex,
+      cxgrdCadastroDBTableView1.GetColumnByFieldName('REC_COBRAR_JUROS').Index];
+    vValorJuros := cxgrdCadastroDBTableView1.DataController.Values[cxgrdCadastroDBTableView1.Controller.SelectedRecords[I].RecordIndex,
+      cxgrdCadastroDBTableView1.GetColumnByFieldName('JUROS_ABERTO').Index];
+    vMulta := cxgrdCadastroDBTableView1.DataController.Values[cxgrdCadastroDBTableView1.Controller.SelectedRecords[I].RecordIndex,
+      cxgrdCadastroDBTableView1.GetColumnByFieldName('REC_VALOR_MULTA').Index];
+    vDias := cxgrdCadastroDBTableView1.DataController.Values[cxgrdCadastroDBTableView1.Controller.SelectedRecords[I].RecordIndex,
+      cxgrdCadastroDBTableView1.GetColumnByFieldName('FC_DIAS_ATRASO').Index];
+
+    if (vDias <= TGlobal.Getinstance.EmpcRecCarenciaDias) then
+       vJuros := 'N';
+
+    // Verificar se o titulo está selecionado
+    if ((VarToStrDef(vTipo, '')) = 'CR') then
+    begin
+      inc(qtCredSelecionado);
+      vlCredSelecionado := vlCredSelecionado + Currency(vValue);
+    end
+    else if ((VarToStrDef(vTipo, '')) = 'JR') then
+    begin
+      inc(qtJurosSelecionado);
+      vlJurosSelecionado := vlJurosSelecionado + Currency(vValue);
+    end
+    else
+    // if (DMBorderoRecebimento.fdqrySEL_RECEBIMENTOSREC_TIPO.AsString = 'DP') then
+    begin
+      if (Currency(vValue) > (Currency(vValorJuros) + iif(Integer(vDias) > 0, Currency(vMulta), 0))) then
+      begin
+        inc(qtRecSelecionado);
+        if (VarToStrDef(vJuros, 'N') = 'S') then
+          vlRecSelecionado := vlRecSelecionado + Currency(vValue) - Currency(vValorJuros) - iif(Integer(vDias) > 0, Currency(vMulta), 0)
+        else
+          vlRecSelecionado := vlRecSelecionado + Currency(vValue);
+
+        if (VarToStrDef(vJuros, 'N') = 'S') and (Currency(vValorJuros) + iif(Integer(vDias) > 0, Currency(vMulta), 0) > 0) then
+        begin
+          inc(qtJurosSelecionado);
+          vlJurosSelecionado := vlJurosSelecionado + Currency(vValorJuros) + iif(Integer(vDias) > 0, Currency(vMulta), 0);
+        end
+      end
+      else
+      begin
+        inc(qtJurosSelecionado);
+        vlJurosSelecionado := vlJurosSelecionado + Currency(vValue);
+      end;
+    end;
+
+    inc(qtSel);
+  end;
+
+  // Atualizar Labels
+  grpSelecionados.Caption := 'TOTAL SELECIONADOS - QUANTIDADE:  ' + IntToStr(qtSel) + '     -     VALOR:   ' +
+    FormatFloat('#,###,##0.00', vlRecSelecionado + vlJurosSelecionado + vlCredSelecionado);
+  lblQtCred_Selecionado.Caption := IntToStr(qtCredSelecionado);
+  lblQtdeJuros_Selecionado.Caption := IntToStr(qtJurosSelecionado);
+  lblQtRecebimento_Selecionado.Caption := IntToStr(qtRecSelecionado);
+  lblTotalCred_Selecionado.Caption := FormatFloat('#,###,##0.00', vlCredSelecionado);
+  lblTotalJuros_Selecionado.Caption := FormatFloat('#,###,##0.00', vlJurosSelecionado);
+  lblTotalRecebimento_Selecionado.Caption := FormatFloat('#,###,##0.00', vlRecSelecionado);
+
 end;
 
 end.

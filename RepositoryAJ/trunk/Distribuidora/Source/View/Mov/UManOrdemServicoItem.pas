@@ -27,7 +27,12 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, cxMaskEdit, cxDropDownEdit, cxLookupEdit, cxDBLookupEdit, cxDBLookupComboBox;
+  dxSkinXmas2008Blue, cxMaskEdit, cxDropDownEdit, cxLookupEdit, cxDBLookupEdit, cxDBLookupComboBox,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, cxButtons, cxPC, dxBarBuiltInMenu;
 
 type
   TFrmManOrdemServicoItem = class(TFrmManPadrao)
@@ -60,7 +65,6 @@ type
     grpObservacao: TGroupBox;
     dbmmoOSI_OBSERVACAO: TcxDBMemo;
     edtNomeTecnico: TcxTextEdit;
-    btn1: TBitBtn;
     Label6: TLabel;
     Label7: TLabel;
     btnAlterarTipoServ: TSpeedButton;
@@ -95,7 +99,6 @@ type
     Label13: TLabel;
     dbedtOSI_MEDIDAS_SETOR: TcxDBTextEdit;
     btnEditarMedidas: TSpeedButton;
-    lblLimpa: TLabel;
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -170,7 +173,7 @@ procedure TFrmManOrdemServicoItem.AjustarcontrolesTela(pSituacao: string);
 begin
   pnlDados.Enabled := True;
   pnlDadosPrincipais.Enabled := (Acao = 'I') or (Acao = 'A');
-  lblLimpa.Visible := ((Acao = 'I') and (DMOrdemServico.fdqryTB_ORDEM_SERVICO_CONFOSC_FATURAR_POR_SETOR.AsString = 'S'));
+  //lblLimpa.Visible := ((Acao = 'I') and (DMOrdemServico.fdqryTB_ORDEM_SERVICO_CONFOSC_FATURAR_POR_SETOR.AsString = 'S'));
 
   if (pSituacao = 'SHOW') then
   begin
@@ -701,7 +704,7 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'R';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMOrdemServico.fdqryTB_ORDEM_SERVICO_ITEMOSI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMOrdemServico.fdqryTB_ORDEM_SERVICO_ITEMOSI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         CarregarDadosProduto;
       end
       else

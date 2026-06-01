@@ -1,5 +1,5 @@
 inherited FrmMovFechamentoCxFin: TFrmMovFechamentoCxFin
-  Caption = 'Sistema de Gest'#227'o - Financeiro'
+  Caption = 'Fechamento de Caixa'
   ClientHeight = 611
   ClientWidth = 1034
   OnClose = FormClose
@@ -18,20 +18,24 @@ inherited FrmMovFechamentoCxFin: TFrmMovFechamentoCxFin
       ExplicitWidth = 1024
       inherited btnFiltrar: TBitBtn
         Left = 153
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 153
       end
       inherited btnVisualizar: TBitBtn
         Left = 256
+        DoubleBuffered = True
         ExplicitLeft = 256
       end
       inherited btnIncluir: TBitBtn
         Left = 359
+        DoubleBuffered = True
         ExplicitLeft = 359
       end
       inherited btnAlterar: TBitBtn
         Left = 917
         Top = 80
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 917
@@ -40,6 +44,7 @@ inherited FrmMovFechamentoCxFin: TFrmMovFechamentoCxFin
       inherited btnExcluir: TBitBtn
         Left = 809
         Top = 80
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 809
@@ -47,14 +52,17 @@ inherited FrmMovFechamentoCxFin: TFrmMovFechamentoCxFin
       end
       inherited btnCancelar: TBitBtn
         Left = 462
+        DoubleBuffered = True
         ExplicitLeft = 462
       end
       inherited btnImprimir: TBitBtn
         Left = 565
+        DoubleBuffered = True
         ExplicitLeft = 565
       end
       inherited btnSair: TBitBtn
         Left = 769
+        DoubleBuffered = True
         ExplicitLeft = 769
       end
       inherited btnOpcoes: TcxButton
@@ -65,6 +73,7 @@ inherited FrmMovFechamentoCxFin: TFrmMovFechamentoCxFin
     inherited cxgrdCadastro: TcxGrid
       Width = 1024
       Height = 444
+      ExplicitTop = 5
       ExplicitWidth = 1024
       ExplicitHeight = 444
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

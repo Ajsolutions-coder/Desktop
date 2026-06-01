@@ -8,42 +8,43 @@ inherited frmRelBoletos: TfrmRelBoletos
   inherited pnlControles: TPanel
     Top = 187
     Width = 535
-    ExplicitTop = 202
-    ExplicitWidth = 539
+    ExplicitTop = 187
+    ExplicitWidth = 535
     inherited btnCancelar: TBitBtn
-      Left = 281
-      ExplicitLeft = 281
+      Left = 289
+      DoubleBuffered = True
+      ExplicitLeft = 289
     end
     inherited btnConfirmar: TBitBtn
-      Left = 409
-      Top = 6
+      Left = 411
+      DoubleBuffered = True
       OnClick = btnConfirmarClick
-      ExplicitLeft = 409
-      ExplicitTop = 6
+      ExplicitLeft = 411
+      ExplicitTop = 2
     end
   end
   inherited pnlDados: TPanel
     Width = 535
     Height = 187
-    ExplicitWidth = 539
-    ExplicitHeight = 202
+    ExplicitWidth = 535
+    ExplicitHeight = 187
     inherited pgcManutencao: TPageControl
-      Width = 535
-      Height = 184
-      ExplicitWidth = 535
-      ExplicitHeight = 198
+      Width = 531
+      Height = 183
+      ExplicitWidth = 531
+      ExplicitHeight = 183
       inherited tsFiltros: TTabSheet
-        ExplicitWidth = 527
-        ExplicitHeight = 156
+        ExplicitWidth = 523
+        ExplicitHeight = 155
         inherited pnlFiltros: TPanel
-          Width = 527
-          Height = 156
-          ExplicitWidth = 527
-          ExplicitHeight = 170
+          Width = 523
+          Height = 155
+          ExplicitWidth = 523
+          ExplicitHeight = 155
           object pnl2: TPanel
             Left = 2
             Top = 2
-            Width = 523
+            Width = 519
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -106,7 +107,6 @@ inherited frmRelBoletos: TfrmRelBoletos
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 285
               object lbl3: TLabel
                 Left = 10
                 Top = 22
@@ -210,12 +210,11 @@ inherited frmRelBoletos: TfrmRelBoletos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 523
             object grpVendedor: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 509
+              Width = 505
               Height = 69
               Align = alClient
               Caption = '| Informe o Vendedor |'

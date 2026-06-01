@@ -21,7 +21,11 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue;
+  dxSkinXmas2008Blue, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus, cxButtons;
 
 type
   TFrmManOrdemProducaoItem = class(TFrmManPadrao)
@@ -196,7 +200,7 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'R';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMOrdemProducao.fdqryTB_ORDEM_PRODUCAO_ITEMOPI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMOrdemProducao.fdqryTB_ORDEM_PRODUCAO_ITEMOPI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         CarregarDadosProduto;
         dbedtOPI_QUANTIDADE.SetFocus;
       end

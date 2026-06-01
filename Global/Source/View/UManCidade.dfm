@@ -1,49 +1,52 @@
 inherited FrmManCidade: TFrmManCidade
   Caption = 'Manuten'#231#227'o de Cidade'
-  ClientHeight = 253
+  ClientHeight = 307
   ClientWidth = 616
-  ExplicitWidth = 622
-  ExplicitHeight = 282
-  PixelsPerInch = 96
+  ExplicitWidth = 632
+  ExplicitHeight = 346
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 207
+    Top = 247
     Width = 616
-    ExplicitTop = 207
+    ExplicitTop = 193
     ExplicitWidth = 616
-    inherited btnFechar: TBitBtn
-      Left = 484
-      ExplicitLeft = 484
+    inherited btnCancelar: TcxButton
+      Left = 311
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 311
     end
-    inherited btnCancelar: TBitBtn
-      Left = 355
-      ExplicitLeft = 355
+    inherited btnConfirmar: TcxButton
+      Left = 412
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 412
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 483
-      ExplicitLeft = 483
+    inherited btnFechar: TcxButton
+      Left = 513
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 513
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 616
-    Height = 207
+    Height = 247
     ExplicitWidth = 616
-    ExplicitHeight = 207
+    ExplicitHeight = 193
     inherited pgcManutencao: TPageControl
       Width = 612
-      Height = 203
+      Height = 243
       ExplicitWidth = 612
-      ExplicitHeight = 203
+      ExplicitHeight = 189
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 604
-        ExplicitHeight = 175
+        ExplicitHeight = 215
         inherited pnlDadosPrincipais: TPanel
           Width = 604
-          Height = 175
+          Height = 215
           ExplicitWidth = 604
-          ExplicitHeight = 175
+          ExplicitHeight = 161
           object lbl1: TLabel
             Left = 10
             Top = 20
@@ -145,8 +148,8 @@ inherited FrmManCidade: TFrmManCidade
             Layout = tlCenter
           end
           object lbl7: TLabel
-            Left = 424
-            Top = 105
+            Left = 402
+            Top = 104
             Width = 55
             Height = 13
             Caption = 'Regi'#227'o Pa'#237's'
@@ -158,9 +161,9 @@ inherited FrmManCidade: TFrmManCidade
             ParentFont = False
           end
           object lblRegiao: TLabel
-            Left = 424
-            Top = 121
-            Width = 161
+            Left = 402
+            Top = 120
+            Width = 65
             Height = 21
             AutoSize = False
             Caption = 'UF'
@@ -191,7 +194,7 @@ inherited FrmManCidade: TFrmManCidade
           object lblPais: TLabel
             Left = 259
             Top = 121
-            Width = 159
+            Width = 137
             Height = 21
             AutoSize = False
             Caption = 'Pais'
@@ -366,6 +369,20 @@ inherited FrmManCidade: TFrmManCidade
             Font.Style = []
             ParentFont = False
           end
+          object Label1: TLabel
+            Left = 473
+            Top = 104
+            Width = 111
+            Height = 13
+            Caption = 'C'#243'digo Municipio NFS-e'
+            FocusControl = cxDBTextEdit1
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
           object dbedtCID_NOME: TcxDBTextEdit
             Left = 128
             Top = 36
@@ -515,6 +532,103 @@ inherited FrmManCidade: TFrmManCidade
             StyleDisabled.TextColor = clBackground
             TabOrder = 6
             Width = 235
+          end
+          object GroupBox2: TGroupBox
+            AlignWithMargins = True
+            Left = 5
+            Top = 148
+            Width = 594
+            Height = 62
+            Margins.Top = 0
+            Align = alBottom
+            Caption = 'Reforma Tribut'#225'ria'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 7
+            ExplicitTop = 137
+            object Label5: TLabel
+              Left = 10
+              Top = 18
+              Width = 54
+              Height = 13
+              Caption = 'IBS UF (%)'
+              Color = clBtnFace
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentColor = False
+              ParentFont = False
+            end
+            object Label6: TLabel
+              Left = 130
+              Top = 18
+              Width = 119
+              Height = 13
+              Caption = 'Redutor Org'#227'o Gov (%) '
+              Color = clBtnFace
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentColor = False
+              ParentFont = False
+            end
+            object dbedtCID_IBS: TJvDBCalcEdit
+              Left = 10
+              Top = 34
+              Width = 114
+              Height = 21
+              DisplayFormat = ',0.00'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 0
+              DisabledTextColor = clDefault
+              DisabledColor = clCream
+              DecimalPlacesAlwaysShown = True
+              DataField = 'CID_IBS'
+              DataSource = DMCidade.dsTB_CIDADE
+            end
+            object dbedtCID_GOV_REDUTOR: TJvDBCalcEdit
+              Left = 130
+              Top = 34
+              Width = 114
+              Height = 21
+              DisplayFormat = ',0.00'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 1
+              DisabledTextColor = clDefault
+              DisabledColor = clCream
+              DecimalPlacesAlwaysShown = True
+              DataField = 'CID_GOV_REDUTOR'
+              DataSource = DMCidade.dsTB_CIDADE
+            end
+          end
+          object cxDBTextEdit1: TcxDBTextEdit
+            Left = 473
+            Top = 120
+            DataBinding.DataField = 'CID_COD_NFSE'
+            DataBinding.DataSource = DMCidade.dsTB_CIDADE
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            TabOrder = 8
+            OnKeyPress = dbedtCID_CODIGO_MUNICIPIOKeyPress
+            Width = 112
           end
         end
       end

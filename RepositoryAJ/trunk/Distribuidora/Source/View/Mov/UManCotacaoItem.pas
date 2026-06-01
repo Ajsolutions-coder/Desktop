@@ -34,7 +34,8 @@ uses
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinTheBezier, dxSkinValentine,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, dxScrollbarAnnotations;
+  dxSkinXmas2008Blue, dxScrollbarAnnotations, dxSkinWXI, dxUIAClasses,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManCotacaoItem = class(TFrmManPadrao)

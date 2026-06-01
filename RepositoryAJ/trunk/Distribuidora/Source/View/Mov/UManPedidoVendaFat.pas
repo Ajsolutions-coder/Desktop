@@ -34,7 +34,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons;
+  cxButtons, dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManPedidoVendaFat = class(TFrmManPadrao)
@@ -319,7 +319,7 @@ begin
   if (pSituacao = 'FINANCEIRO') then
   begin
     tsFinanceiro.TabVisible := True;
-    pgcManutencao.ActivePage := tsFinanceiro;
+    pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
     dbedtPEV_VALOR_RECEBIDO_DINHEIRO.Enabled := (Acao = 'F') ;
     dbedtPEV_VALOR_RECEBIDO_CARTAO.Enabled   := (Acao = 'F') ;
     btnFaturar.Enabled := (Acao = 'F') and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO.RecordCount = 0) and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO_2.RecordCount = 0);
@@ -338,7 +338,7 @@ begin
   else
   if (pSituacao = 'FATURAR') then
   begin
-    pgcManutencao.ActivePage := tsFinanceiro;
+    pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
     tsFinanceiro.TabVisible  := True;
     CarregarDadosFormaPagto;
     btnFaturar.Enabled := (Acao = 'F') and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO.RecordCount = 0) and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO_2.RecordCount = 0);
@@ -496,8 +496,18 @@ var
 begin
   inherited;
   try
-    if (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_DT_SAIDA.AsDateTime < Date) then
-      raise Exception.Create('Data de saída não pode ser menor que a data atual');
+
+    if (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_DT_SAIDA.AsDateTime < getNow) then
+    begin
+      if (MessageDlg('DATA SAIDA está menor que a DATA ATUAL.' +
+                     sLineBreak +
+                     'Deseja continuar o faturamento do pedido?', mtConfirmation, mbYesNo, 0) = mrNo)
+      then
+      begin
+        dbedtPEV_DT_SAIDA.SetFocus;
+        exit;
+      end;
+    end;
 
     if not(FrmLoadingNFe = nil) then
       FrmLoadingNFe.mmoResposta.Lines.Add('Calculando valor NFC-e')
@@ -1398,7 +1408,7 @@ begin
   if (key = vk_f4) and (ssAlt in Shift) then
     Key:=0;
 
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     if (Key = VK_F2) and (btnCalcularNF.Enabled) then
       btnCalcularNF.Click
@@ -1407,7 +1417,7 @@ begin
       btnFinanceiro.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsFinanceiro) then
+  if (pgcManutencao.ActivePage.Name = 'tsFinanceiro') then
   begin
     if (Key = VK_F7) and (btnLimparFinanceiro.Enabled) then
       btnLimparFinanceiro.Click
@@ -1447,7 +1457,7 @@ begin
        ((DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_VALOR_RECEBIDO_DINHEIRO.AsCurrency > 0) or (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_VALOR_RECEBIDO_CARTAO.AsCurrency > 0)) then
     begin
       mensagem := 'Antes de Gravar informe o Caixa!';
-      pgcManutencao.ActivePage := tsFinanceiro;
+      pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
       dbedtPEV_CAIXA.SetFocus;
       Result := False;
       Exit;

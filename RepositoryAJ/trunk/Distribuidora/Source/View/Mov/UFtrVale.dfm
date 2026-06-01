@@ -1,39 +1,52 @@
 inherited frmFtrVale: TfrmFtrVale
   Caption = 'Filtros de Vales'
-  ClientHeight = 248
+  ClientHeight = 260
   ClientWidth = 470
-  ExplicitWidth = 476
-  ExplicitHeight = 277
-  PixelsPerInch = 96
+  ExplicitWidth = 486
+  ExplicitHeight = 299
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 202
+    Top = 200
     Width = 470
-    inherited btnFechar: TBitBtn
-      Left = 338
+    ExplicitTop = 188
+    ExplicitWidth = 470
+    inherited btnCancelar: TcxButton
+      Left = 165
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 165
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 337
+    inherited btnConfirmar: TcxButton
+      Left = 266
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 266
     end
-    inherited btnCancelar: TBitBtn
-      Left = 213
-      ExplicitLeft = 213
+    inherited btnFechar: TcxButton
+      Left = 367
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 367
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 470
-    Height = 202
+    Height = 200
+    ExplicitWidth = 470
+    ExplicitHeight = 188
     inherited pgcManutencao: TPageControl
       Width = 466
-      Height = 198
+      Height = 196
+      ExplicitWidth = 466
+      ExplicitHeight = 184
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 362
+        ExplicitWidth = 458
+        ExplicitHeight = 168
         inherited pnlDadosPrincipais: TPanel
           Width = 458
-          Height = 170
+          Height = 168
+          ExplicitWidth = 458
+          ExplicitHeight = 156
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -45,9 +58,6 @@ inherited frmFtrVale: TfrmFtrVale
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitLeft = 4
-            ExplicitTop = 10
-            ExplicitWidth = 583
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -133,7 +143,6 @@ inherited frmFtrVale: TfrmFtrVale
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 375
               object lbl4: TLabel
                 Left = 10
                 Top = 23
@@ -204,8 +213,6 @@ inherited frmFtrVale: TfrmFtrVale
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitTop = 168
-            ExplicitWidth = 583
             object grpFornecedor: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -221,7 +228,6 @@ inherited frmFtrVale: TfrmFtrVale
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 569
               object edtCodigoColaborador: TJvComboEdit
                 Left = 10
                 Top = 32

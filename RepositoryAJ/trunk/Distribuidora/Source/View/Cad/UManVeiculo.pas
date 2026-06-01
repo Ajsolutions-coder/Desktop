@@ -19,7 +19,12 @@ uses
   cxImageComboBox, cxGridLevel, cxGridCustomTableView, cxGridTableView,
   cxGridDBTableView, cxGridCustomView, cxGrid, dxGDIPlusClasses,
   dxSkinMetropolis, dxSkinMetropolisDark, dxSkinOffice2013DarkGray,
-  dxSkinOffice2013LightGray, dxSkinscxPCPainter;
+  dxSkinOffice2013LightGray, dxSkinscxPCPainter, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TfrmManVeiculo = class(TFrmManPadrao)
@@ -57,7 +62,7 @@ type
     dbcbbVEI_STATUS: TJvDBComboBox;
     grpObservacao: TGroupBox;
     dbmmoVEI_OBSERVACAO: TcxDBMemo;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -85,14 +90,14 @@ type
     cxgrdlvlCadastroLevel2: TcxGridLevel;
     Label14: TLabel;
     dbedtVEI_KM_LITRO: TJvDBCalcEdit;
-    tsManutencao: TTabSheet;
+    tsManutencao: TcxTabSheet;
     Panel1: TPanel;
     Panel2: TPanel;
     btnIncluirItem: TBitBtn;
     btnAlterarItem: TBitBtn;
     btnExcluirItem: TBitBtn;
     btnVisualizarItem: TBitBtn;
-    tsViagens: TTabSheet;
+    tsViagens: TcxTabSheet;
     cxgrdChequesRecBaixados: TcxGrid;
     cxGridDBTableView2: TcxGridDBTableView;
     cxGridLevel1: TcxGridLevel;
@@ -281,19 +286,19 @@ end;
 procedure TfrmManVeiculo.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_VEICULO', DMVeiculo.fdqryTB_VEICULOVEI_ID.AsString, DMVeiculo.fdtrnsVeiculo);
   end
   else
-  if (pgcManutencao.ActivePage = tsManutencao) then
+  if (pgcManutencao.ActivePage.Name = 'tsManutencao') then
   begin
     // Abrir Query Lista Manutenção
     UClassVeiculo.AbrirQueryListaManutencao(DMVeiculo.fdqryTB_VEICULOVEI_ID.AsInteger);
   end
   else
-  if (pgcManutencao.ActivePage = tsViagens) then
+  if (pgcManutencao.ActivePage.Name = 'tsViagens') then
   begin
     UClassVeiculo.AbrirQueryListaCarga(DMVeiculo.fdqryTB_VEICULOVEI_ID.AsInteger);
   end;

@@ -40,7 +40,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, dxSkinWXI,
+  dxUIAClasses, cxProgressBar;
 
 type
   TFrmCadEmpresa = class(TFrmCadPadrao)
@@ -62,7 +63,8 @@ type
     cxgrdCadastroDBTableView1EMP_CONTATO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1EMP_DT_INSTITUICAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1EMP_DEMO: TcxGridDBColumn;
-    cxgrdbclmnCadastroDBTableView1Column1: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1EMP_STATUS: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1CID_NOME: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);

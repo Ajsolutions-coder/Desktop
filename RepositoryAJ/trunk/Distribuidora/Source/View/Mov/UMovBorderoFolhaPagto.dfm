@@ -1,21 +1,46 @@
 inherited FrmMovBorderoFolhaPgto: TFrmMovBorderoFolhaPgto
-  Caption = 'Sistema de Gest'#227'o - Departamento Pessoal'
+  Caption = 'Border'#244' de Folha de Pagamento'
   ClientWidth = 1034
   OnClose = FormClose
-  ExplicitWidth = 1046
+  ExplicitWidth = 1050
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1034
     ExplicitWidth = 1034
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
       Width = 1024
+      ExplicitTop = 399
       ExplicitWidth = 1024
       inherited btnFiltrar: TBitBtn
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
+      end
+      inherited btnVisualizar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnIncluir: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnAlterar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnExcluir: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnCancelar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnImprimir: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnSair: TBitBtn
+        DoubleBuffered = True
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1024
+      ExplicitTop = 5
       ExplicitWidth = 1024
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMBorderoFolhaPagto.dsLISTA_BORDERO_FOLHA_PGTO
@@ -81,6 +106,7 @@ inherited FrmMovBorderoFolhaPgto: TFrmMovBorderoFolhaPgto
     end
     inherited pnlLegenda: TPanel
       Width = 1024
+      ExplicitTop = 343
       ExplicitWidth = 1024
       inherited grpLegenda: TGroupBox
         Width = 1014

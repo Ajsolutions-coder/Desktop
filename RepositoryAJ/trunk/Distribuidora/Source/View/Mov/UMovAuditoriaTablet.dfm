@@ -1,17 +1,23 @@
 inherited FrmMovAuditoriaTablet: TFrmMovAuditoriaTablet
-  Caption = 'Sistema de Gest'#227'o - Auditoria'
+  Caption = 'Auditoria Tablet'
   TextHeight = 13
   inherited pnlDados: TPanel
+    ExplicitWidth = 950
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
+      ExplicitTop = 399
+      ExplicitWidth = 940
       inherited btnFiltrar: TBitBtn
         Left = 307
         Top = 6
+        DoubleBuffered = True
         ExplicitLeft = 307
         ExplicitTop = 6
       end
       inherited btnVisualizar: TBitBtn
         Left = 733
         Top = 1
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 733
@@ -20,6 +26,7 @@ inherited FrmMovAuditoriaTablet: TFrmMovAuditoriaTablet
       inherited btnIncluir: TBitBtn
         Left = 661
         Top = -3
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 661
@@ -28,6 +35,7 @@ inherited FrmMovAuditoriaTablet: TFrmMovAuditoriaTablet
       inherited btnAlterar: TBitBtn
         Left = 733
         Top = -11
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 733
@@ -35,21 +43,25 @@ inherited FrmMovAuditoriaTablet: TFrmMovAuditoriaTablet
       end
       inherited btnExcluir: TBitBtn
         Left = 614
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 614
       end
       inherited btnCancelar: TBitBtn
+        DoubleBuffered = True
         Enabled = False
         Visible = False
       end
       inherited btnImprimir: TBitBtn
+        DoubleBuffered = True
         Enabled = False
         Visible = False
       end
       inherited btnSair: TBitBtn
         Left = 511
         Top = 6
+        DoubleBuffered = True
         ExplicitLeft = 511
         ExplicitTop = 6
       end
@@ -61,6 +73,7 @@ inherited FrmMovAuditoriaTablet: TFrmMovAuditoriaTablet
       end
     end
     inherited cxgrdCadastro: TcxGrid
+      ExplicitTop = 5
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMAuditoriaTablet.dsLISTA_AUDITORIA_TABLET
         object cxgrdCadastroDBTableView1AUT_STATUS: TcxGridDBColumn
@@ -86,9 +99,17 @@ inherited FrmMovAuditoriaTablet: TFrmMovAuditoriaTablet
         end
       end
     end
+    inherited pnlLegenda: TPanel
+      ExplicitTop = 343
+      ExplicitWidth = 940
+      inherited grpLegenda: TGroupBox
+        ExplicitWidth = 930
+      end
+    end
   end
   inherited pnlTitulo: TPanel
     Caption = 'Auditoria Atualiza'#231#227'o Tablet'
+    ExplicitWidth = 950
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

@@ -29,7 +29,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
-  dxDateRanges, dxScrollbarAnnotations, cxButtons;
+  dxDateRanges, dxScrollbarAnnotations, cxButtons, dxSkinWXI, dxUIAClasses,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManContaBancaria = class(TFrmManPadrao)
@@ -451,14 +452,14 @@ begin
       if (vPlanoContas.pId = 0) then
       begin
         MessageDlg('Contas não encontrada, verifique!', mtWarning, [mbOk], 0);
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_ATIVO.Clear;
         Exit;
       end;
       if (vPlanoContas.pTipoConta <> 'A') then
       begin
         MessageDlg('Contas deve ser do Tipo ATIVO, verifique!', mtWarning, [mbOk], 0);
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_ATIVO.Clear;
         Exit;
       end;
@@ -467,7 +468,7 @@ begin
         MessageDlg('O Plano de Contas informado possui Filhos, verifique!', mtWarning, [mbOk], 0);
         if (Acao = 'I') or (Acao = 'A') then
           DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_ATIVO.Clear;
-          pgcManutencao.ActivePage := tsPlanoContas;
+          pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
           dbedtCBC_CONTA_ATIVO.SetFocus;
         Exit;
       end;
@@ -497,7 +498,7 @@ begin
       begin
         MessageDlg('Contas não encontrada, verifique!', mtWarning, [mbOk], 0);
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_BOLETOS.Clear;
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         dbedtCBC_CONTA_BOLETOS.SetFocus;
         Exit;
       end;
@@ -505,7 +506,7 @@ begin
       begin
         MessageDlg('Contas deve ser do Tipo ATIVO, verifique!', mtWarning, [mbOk], 0);
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_DESCONTO.Clear;
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         dbedtCBC_CONTA_BOLETOS.SetFocus;
         Exit;
       end;
@@ -513,7 +514,7 @@ begin
       begin
         MessageDlg('O Plano de Contas informado possui Filhos, verifique!', mtWarning, [mbOk], 0);
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_DESCONTO.Clear;
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         dbedtCBC_CONTA_BOLETOS.SetFocus;
         Exit;
       end;
@@ -543,7 +544,7 @@ begin
       begin
         MessageDlg('Contas não encontrada, verifique!', mtWarning, [mbOk], 0);
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_DESCONTO.Clear;
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         dbedtCBC_CONTA_DESCONTO.SetFocus;
         Exit;
       end;
@@ -551,7 +552,7 @@ begin
       begin
         MessageDlg('Contas deve ser do Tipo PASSIVO, verifique!', mtWarning, [mbOk], 0);
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_DESCONTO.Clear;
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         dbedtCBC_CONTA_DESCONTO.SetFocus;
         Exit;
       end;
@@ -559,7 +560,7 @@ begin
       begin
         MessageDlg('O Plano de Contas informado possui Filhos, verifique!', mtWarning, [mbOk], 0);
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_DESCONTO.Clear;
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         dbedtCBC_CONTA_DESCONTO.SetFocus;
         Exit;
       end;
@@ -589,7 +590,7 @@ begin
       begin
         MessageDlg('Contas não encontrada, verifique!', mtWarning, [mbOk], 0);
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_DESPESAS.Clear;
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         dbedtCBC_CONTA_DESPESAS.SetFocus;
         Exit;
       end;
@@ -597,7 +598,7 @@ begin
       begin
         MessageDlg('Contas deve ser do Tipo ATIVO, verifique!', mtWarning, [mbOk], 0);
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_DESPESAS.Clear;
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         dbedtCBC_CONTA_DESPESAS.SetFocus;
         Exit;
       end;
@@ -605,7 +606,7 @@ begin
       begin
         MessageDlg('O Plano de Contas informado possui Filhos, verifique!', mtWarning, [mbOk], 0);
         DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_CONTA_DESPESAS.Clear;
-        pgcManutencao.ActivePage := tsPlanoContas;
+        pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
         dbedtCBC_CONTA_DESPESAS.SetFocus;
         Exit;
       end;
@@ -873,7 +874,7 @@ end;
 procedure TFrmManContaBancaria.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_CONTA_BANCARIA', DMContaBancaria.fdqryTB_CONTA_BANCARIACBC_NUMERO_CONTA.AsString, DMContaBancaria.fdtrnsContaBancaria);

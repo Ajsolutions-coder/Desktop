@@ -1238,7 +1238,6 @@ object DMOrcamento: TDMOrcamento
     Top = 217
   end
   object dsLISTA_ORCAMENTO_ITEM: TDataSource
-    AutoEdit = False
     DataSet = fdqryLISTA_ORCAMENTO_ITEM
     Left = 379
     Top = 312
@@ -1246,16 +1245,17 @@ object DMOrcamento: TDMOrcamento
   object fdqryLISTA_ORCAMENTO_ITEM: TFDQuery
     Connection = DMBase.fdconBase
     Transaction = fdtrnsOrcamento
+    UpdateOptions.KeyFields = 'ORCI_EMPRESA;ORCI_ORCAMENTO;ORCI_SEQUENCIAL'
     SQL.Strings = (
       'select'
       '    row_number() over ('
-      '    partition by oi.orci_orcamento'
-      '    order by oi.orci_sequencial'
-      '    ) as orci_sequencial,'
+      '        partition by oi.orci_orcamento'
+      '        order by oi.orci_sequencial'
+      '    ) as orci_linha,'
       ''
       '    oi.orci_empresa,'
       '    oi.orci_orcamento,'
-      '    oi.orci_sequencial as orc_seq_item,'
+      '    oi.orci_sequencial,'
       '    oi.orci_produto,'
       '    oi.orci_obs_item,'
       '    oi.orci_unidade,'
@@ -1294,6 +1294,7 @@ object DMOrcamento: TDMOrcamento
       '    end as prd_descricao,'
       ''
       '    p.prd_comissao_perc,'
+      ''
       '    case p.prd_calcula_comissao'
       '        when '#39'S'#39' then '#39'SIM'#39
       '        when '#39'N'#39' then '#39'N'#195'O'#39
@@ -1318,42 +1319,53 @@ object DMOrcamento: TDMOrcamento
       '    ) as prd_cod_barras'
       ''
       'from tb_orcamento_item oi'
+      ''
       'left join tb_orcamento o'
       '       on o.orc_empresa = oi.orci_empresa'
       '      and o.orc_id      = oi.orci_orcamento'
+      ''
       'left join tb_produto p'
       '       on p.prd_empresa = oi.orci_empresa'
       '      and p.prd_id      = oi.orci_produto'
+      ''
       'left join tb_produto_tributo pt'
       '       on pt.prdt_empresa = p.prd_empresa'
       '      and pt.prdt_produto = p.prd_id'
+      ''
       'left join tb_grade g'
       '       on g.gra_empresa = oi.orci_empresa'
       '      and g.gra_id      = oi.orci_grade'
+      ''
       'left join tb_produto_grade_identificacao pgi'
       '       on pgi.prdgi_empresa   = oi.orci_empresa'
       '      and pgi.prdgi_produto   = oi.orci_produto'
       '      and pgi.prdgi_grade     = oi.orci_grade'
       '      and pgi.prdgi_sequencia = oi.orci_grade_ident'
+      ''
       'left join tb_produto_modo_preparo pmp'
-      '       on pmp.prmp_empresa = oi.orci_empresa'
-      '      and pmp.prmp_produto = oi.orci_produto'
+      '       on pmp.prmp_empresa      = oi.orci_empresa'
+      '      and pmp.prmp_produto      = oi.orci_produto'
       '      and pmp.prmp_modo_preparo = oi.orci_modo_preparo'
+      ''
       'left join tb_modo_preparado mp'
       '       on mp.mdp_empresa = oi.orci_empresa'
       '      and mp.mdp_id      = pmp.prmp_modo_preparo'
+      ''
       'left join tb_ncm n'
       '       on n.ncm_codigo = p.prd_ncm'
+      ''
       'left join tb_prod_preco_licitacao ppl'
       '       on ppl.prpl_empresa = oi.orci_empresa'
       '      and ppl.prpl_cliente = o.orc_cliente'
       '      and ppl.prpl_produto = oi.orci_produto'
       '      and ppl.prpl_id      = oi.orci_identificacao'
+      ''
       'where'
       '    oi.orci_empresa   = :orci_empresa'
       'and oi.orci_orcamento = :orci_orcamento'
-      'order by oi.orci_sequencial desc;'
-      '')
+      ''
+      'order by'
+      '    oi.orci_sequencial desc;')
     Left = 379
     Top = 264
     ParamData = <
@@ -1689,10 +1701,12 @@ object DMOrcamento: TDMOrcamento
       ProviderFlags = []
       ReadOnly = True
     end
-    object fdqryLISTA_ORCAMENTO_ITEMORC_SEQ_ITEM: TIntegerField
-      FieldName = 'ORC_SEQ_ITEM'
-      Origin = 'ORCI_SEQUENCIAL'
-      Required = True
+    object fdqryLISTA_ORCAMENTO_ITEMORCI_LINHA: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'ORCI_LINHA'
+      Origin = 'ORCI_LINHA'
+      ProviderFlags = []
+      ReadOnly = True
     end
   end
   object fdqryPESQUISA_CUPOM_ITEM: TFDQuery
@@ -1906,60 +1920,6 @@ object DMOrcamento: TDMOrcamento
     Transaction = fdtrnsOrcamento
     FetchOptions.AssignedValues = [evRowsetSize, evRecordCountMode]
     SQL.Strings = (
-      '--select first 1000 '
-      '--    tb_produto.prd_empresa,'
-      '--    tb_produto.prd_status,'
-      '--    tb_produto.prd_id,'
-      '--    tb_produto.prd_grupo,'
-      '--    tb_produto.prd_utilizar_grade,'
-      '--    tb_produto.prd_descricao,'
-      '--    tb_produto.prd_un_venda,'
-      '--    tb_produto.prd_preco_custo,'
-      
-        '--    (case when (:Tabela_preco = '#39'A'#39') then Cast(Round((tb_produ' +
-        'to.prd_preco_venda + (tb_produto.prd_preco_venda * (Cast(:Tabela' +
-        '_Valor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))'
-      
-        '--          when (:Tabela_preco = '#39'D'#39') then Cast(Round((tb_produ' +
-        'to.prd_preco_venda - (tb_produto.prd_preco_venda * (Cast(:Tabela' +
-        '_Valor as Numeric(15,2)) / 100))), 4) as Numeric(15,4))'
-      
-        '--          when ((:Tabela_preco = '#39'A'#39') or (:Tabela_preco = '#39'D'#39')' +
-        ' and (tb_produto.prd_especial = '#39'S'#39')) then tb_produto.prd_preco_' +
-        'venda_varejo'
-      
-        '--          else Cast(tb_produto.prd_preco_venda as Numeric(15,4' +
-        '))'
-      '--    end) as prd_preco_venda,'
-      '--    case tb_produto.prd_controla_estoque when '#39'N'#39' then 0    '
-      
-        '--                                         else coalesce(tb_prod' +
-        'uto.prd_estoque, 0)'
-      '--    end as estoque_produto,                          '
-      '--    case tb_produto.prd_controla_estoque when '#39'N'#39' then 0    '
-      
-        '--                                         else coalesce(tb_prod' +
-        'uto.prd_estoque_nf, 0)'
-      '--    end as estoque_produto_nf,'
-      '--    (select first 1 tb_prod_codigo_barras.prdc_cod_barras '
-      '--     from tb_prod_codigo_barras   '
-      '--     where '
-      
-        '--     (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)      ' +
-        '            '
-      '--     and '
-      '--     (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)'
-      '--     and '
-      
-        '--    (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')) as prd_cod_' +
-        'barras'
-      '--from tb_produto'
-      '--where'
-      '--  (tb_produto.prd_empresa = :prd_empresa)'
-      '-- and '
-      '--  (tb_produto.prd_status <> '#39'I'#39')  '
-      '--order by tb_produto.prd_descricao'
-      ''
       'SELECT FIRST 1000'
       '    p.prd_empresa,'
       '    p.prd_status,'
@@ -1967,8 +1927,9 @@ object DMOrcamento: TDMOrcamento
       '    p.prd_grupo,'
       '    p.prd_utilizar_grade,'
       '    p.prd_descricao,'
+      '    p.prd_referencia,'
       '    p.prd_un_venda,'
-      '    p.prd_preco_custo,'
+      '    p.prd_preco_venda_shopping,'
       ''
       '    CASE'
       '      WHEN :Tabela_preco = '#39'A'#39' THEN'
@@ -2116,6 +2077,20 @@ object DMOrcamento: TDMOrcamento
       EditFormat = ',0.00##'
       Precision = 18
     end
+    object fdqryPESQUISA_PRODUTOPRD_PRECO_VENDA_SHOPPING: TBCDField
+      DisplayLabel = 'Pre'#231'o Prazo'
+      FieldName = 'PRD_PRECO_VENDA_SHOPPING'
+      Origin = 'PRD_PRECO_VENDA_SHOPPING'
+      DisplayFormat = ',0.00##'
+      EditFormat = ',0.00##'
+      Precision = 18
+    end
+    object fdqryPESQUISA_PRODUTOPRD_REFERENCIA: TStringField
+      DisplayLabel = 'Refer'#234'ncia'
+      FieldName = 'PRD_REFERENCIA'
+      Origin = 'PRD_REFERENCIA'
+      Size = 50
+    end
   end
   object dsPESQUISA_PRODUTO: TDataSource
     DataSet = fdqryPESQUISA_PRODUTO
@@ -2132,138 +2107,99 @@ object DMOrcamento: TDMOrcamento
     Connection = DMBase.fdconBase
     Transaction = fdtrnsOrcamento
     SQL.Strings = (
-      
-        ' select                                                         ' +
-        '                           '
-      
-        '    tb_cliente.cli_empresa,                                     ' +
-        '                           '
-      
-        '    tb_cliente.cli_id,                                          ' +
-        '                           '
-      
-        '    tb_cliente.cli_tipo_pessoa,                                 ' +
-        '                           '
-      
-        '    tb_cliente.cli_rsocial_nome,                                ' +
-        '                           '
-      
-        '    tb_cliente.cli_fantasia_apelido,                            ' +
-        '                           '
-      
-        '    tb_cliente.cli_cnpj_cpf,                                    ' +
-        '                           '
-      
-        '    tb_cliente.cli_ie_rg,                                       ' +
-        '                           '
-      
-        '    tb_cliente.cli_endereco,                                    ' +
-        '                           '
-      
-        '    tb_cliente.cli_complemento,                                 ' +
-        '                           '
-      
-        '    tb_cliente.cli_numero,                                      ' +
-        '                           '
-      
-        '    tb_cliente.cli_bairro,                                      ' +
-        '                           '
-      
-        '    tb_cliente.cli_cidade,                                      ' +
-        '                           '
-      
-        '    tb_cidade.cid_nome,                                         ' +
-        '                           '
-      
-        '    tb_cliente.cli_cep,                                         ' +
-        '                           '
-      
-        '    tb_estado.est_sigla,                                        ' +
-        '                           '
-      
-        '    tb_cliente.cli_telefone,                                    ' +
-        '                           '
-      
-        '    tb_cliente.cli_celular,                                     ' +
-        '                           '
-      
-        '    tb_cliente.cli_observacao,                                  ' +
-        '                           '
-      
-        '    tb_cliente.cli_comprador_autorizado_1,                      ' +
-        '                           '
-      
-        '    tb_cliente.cli_comprador_autorizado_2,                      ' +
-        '                           '
-      
-        '    tb_cliente.cli_tel_comp_autorizado_1,                       ' +
-        '                           '
-      
-        '    tb_cliente.cli_tel_comp_autorizado_2,                       ' +
-        '                           '
-      
-        '    tb_cliente.cli_limite_credito,                              ' +
-        '                           '
-      
-        '    tb_cliente.cli_status,                                      ' +
-        '                           '
-      
-        '    tb_cliente.cli_vendedor,                                    ' +
-        '                           '
-      
-        '    tb_cliente.cli_supervisor,                                  ' +
-        '                           '
-      
-        '    tb_cliente.cli_tabela_preco,                                ' +
-        '                           '
-      
-        '    coalesce(tb_vendedor.vdr_fantasia_apelido, tb_vendedor.vdr_f' +
-        'antasia_apelido) as vdr_fantasia_apelido,     '
-      '    tb_veiculo.vei_placa'
-      
-        ' from tb_cliente                                                ' +
-        '                           '
-      
-        '   left outer join tb_vendedor on (tb_cliente.cli_empresa = tb_v' +
-        'endedor.vdr_empresa) and (tb_cliente.cli_vendedor = tb_vendedor.' +
-        'vdr_id) '
-      
-        '   left outer join tb_cidade on (tb_cliente.cli_cidade = tb_cida' +
-        'de.cid_id) '
-      
-        '   left outer join tb_estado on (tb_cidade.cid_estado = tb_estad' +
-        'o.est_id) '
-      
-        '   left outer join tb_cliente_veiculo on (tb_cliente.cli_empresa' +
-        ' = tb_cliente_veiculo.cliv_empresa) and (tb_cliente.cli_id = tb_' +
-        'cliente_veiculo.cliv_cliente)'
-      
-        '   left outer join tb_veiculo on (tb_cliente_veiculo.cliv_empres' +
-        'a = tb_veiculo.vei_empresa) and (tb_cliente_veiculo.cliv_veiculo' +
-        ' = tb_veiculo.vei_id)'
-      
-        ' where                                                          ' +
-        '                            '
-      
-        '   (                                                            ' +
-        '                            '
-      
-        '      (tb_cliente.cli_empresa = :cli_empresa)                   ' +
-        '                            '
-      
-        '   and                                                          ' +
-        '                            '
-      
-        '      (tb_cliente.cli_status = '#39'A'#39' )                            ' +
-        '                          '
+      'select'
+      '    c.cli_empresa,'
+      '    c.cli_id,'
+      '    c.cli_tipo_pessoa,'
+      '    c.cli_rsocial_nome,'
+      '    c.cli_fantasia_apelido,'
+      '    c.cli_cnpj_cpf,'
+      '    c.cli_ie_rg,'
+      '    c.cli_endereco,'
+      '    c.cli_complemento,'
+      '    c.cli_numero,'
+      '    c.cli_bairro,'
+      '    c.cli_cidade,'
+      '    cid.cid_nome,'
+      '    c.cli_cep,'
+      '    est.est_sigla,'
+      '    c.cli_telefone,'
+      '    c.cli_celular,'
+      '    c.cli_observacao,'
+      '    c.cli_comprador_autorizado_1,'
+      '    c.cli_comprador_autorizado_2,'
+      '    c.cli_tel_comp_autorizado_1,'
+      '    c.cli_tel_comp_autorizado_2,'
+      '    c.cli_limite_credito,'
+      '    c.cli_status,'
+      '    c.cli_vendedor,'
+      '    c.cli_supervisor,'
+      '    c.cli_tabela_preco,'
       ''
+      '    ('
+      '      select first 1'
+      '          v.vei_placa'
+      '      from tb_cliente_veiculo cv'
+      '      join tb_veiculo v'
+      '        on v.vei_empresa = cv.cliv_empresa'
+      '       and v.vei_id = cv.cliv_veiculo'
+      '      where cv.cliv_empresa = c.cli_empresa'
+      '        and cv.cliv_cliente = c.cli_id'
+      '      order by v.vei_id'
+      '    ) as vei_placa,'
+      ''
+      '    vd.vdr_fantasia_apelido,'
+      ''
+      '    coalesce(r.valor_vencido, 0) as valor_vencido,'
+      '    coalesce(r.debito_cliente, 0) as debito_cliente'
+      ''
+      'from tb_cliente c'
+      ''
+      'left join tb_vendedor vd'
+      '  on vd.vdr_empresa = c.cli_empresa'
+      ' and vd.vdr_id = c.cli_vendedor'
+      ''
+      'left join tb_cidade cid'
+      '  on cid.cid_id = c.cli_cidade'
+      ''
+      'left join tb_estado est'
+      '  on est.est_id = cid.cid_estado'
+      ''
+      'left join ('
+      '    select'
+      '        rec.rec_empresa,'
+      '        rec.rec_cliente,'
+      ''
+      '        sum('
+      '            case'
       
-        '   )                                                            ' +
-        '                            '
-      
-        ' order by tb_cliente.cli_rsocial_nome                           ' +
-        '                             '
-      '')
+        '              when rec.rec_dt_vencimento < current_date then rec' +
+        '.rec_valor'
+      '              else 0'
+      '            end'
+      '        ) as valor_vencido,'
+      ''
+      '        sum(rec.rec_valor) as debito_cliente'
+      ''
+      '    from tb_recebimento rec'
+      '    where rec.rec_status in ('#39'AB'#39', '#39'PB'#39', '#39'BL'#39')'
+      '      and rec.rec_tipo <> '#39'CR'#39
+      '    group by'
+      '        rec.rec_empresa,'
+      '        rec.rec_cliente'
+      ') r'
+      '  on r.rec_empresa = c.cli_empresa'
+      ' and r.rec_cliente = c.cli_id'
+      ''
+      'where c.cli_empresa = :cli_empresa'
+      '  and c.cli_status = '#39'A'#39
+      '  and ('
+      '        (:pode_consultar = '#39'S'#39')'
+      '        or'
+      '        (:pode_consultar = '#39'N'#39' and c.cli_id = -1)'
+      '      )'
+      ''
+      'order by c.cli_rsocial_nome')
     Left = 529
     Top = 264
     ParamData = <
@@ -2272,6 +2208,12 @@ object DMOrcamento: TDMOrcamento
         DataType = ftInteger
         ParamType = ptInput
         Value = Null
+      end
+      item
+        Name = 'PODE_CONSULTAR'
+        DataType = ftFixedChar
+        ParamType = ptInput
+        Size = 1
       end>
     object fdqryPESQUISA_CLIENTECLI_EMPRESA: TIntegerField
       DisplayLabel = 'Empresa'
@@ -3355,6 +3297,14 @@ object DMOrcamento: TDMOrcamento
       Origin = 'ECF_PDV_NOVO'
       Size = 1
     end
+    object fdqryTB_ECFECF_PGTO_TOUCH_LINHA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_LINHA'
+      Origin = 'ECF_PGTO_TOUCH_LINHA'
+    end
+    object fdqryTB_ECFECF_PGTO_TOUCH_COLUNA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_COLUNA'
+      Origin = 'ECF_PGTO_TOUCH_COLUNA'
+    end
   end
   object fdqryLISTA_ORCAMENTO_PARCELA: TFDQuery
     Connection = DMBase.fdconBase
@@ -3592,6 +3542,12 @@ object DMOrcamento: TDMOrcamento
       '    tb_orcamento.orc_cliente_cnpj_cpf,'
       '    tb_orcamento.orc_cliente_numero,'
       '    tb_orcamento.orc_pedido_dia,'
+      '    case when tb_orcamento.orc_status = '#39'F'#39' then '#39'FATURADO'#39
+      '         when tb_orcamento.orc_status = '#39'D'#39' then '#39'DIGITADO'#39
+      '         when tb_orcamento.orc_status = '#39'C'#39' then '#39'CANCELADO'#39
+      '         when tb_orcamento.orc_status = '#39'I'#39' then '#39'FATURADO'#39
+      '         when tb_orcamento.orc_status = '#39'O'#39' then '#39'ORCAMENTO'#39
+      '    end as orc_status_desc,    '
       '    (select'
       
         '       sum ((select coalesce(valor_aberto, 0) from sp_recebiment' +
@@ -3676,6 +3632,30 @@ object DMOrcamento: TDMOrcamento
       Origin = 'ORC_ID'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
       Required = True
+    end
+    object fdqryIMP_ORCAMENTOORC_NUMERO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'ORC_NUMERO'
+      Origin = 'ORC_NUMERO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 6
+    end
+    object fdqryIMP_ORCAMENTOORC_COMANDA: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'ORC_COMANDA'
+      Origin = 'ORC_COMANDA'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 6
+    end
+    object fdqryIMP_ORCAMENTOORC_MESA: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'ORC_MESA'
+      Origin = 'ORC_MESA'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 6
     end
     object fdqryIMP_ORCAMENTOORC_NR_ITENS: TBCDField
       FieldName = 'ORC_NR_ITENS'
@@ -3771,6 +3751,26 @@ object DMOrcamento: TDMOrcamento
       FieldName = 'ORC_USUARIO'
       Origin = 'ORC_USUARIO'
     end
+    object fdqryIMP_ORCAMENTOORC_TIPO_VENDA: TStringField
+      FieldName = 'ORC_TIPO_VENDA'
+      Origin = 'ORC_TIPO_VENDA'
+      Size = 1
+    end
+    object fdqryIMP_ORCAMENTOORC_VLR_TAXA_ENTRGA: TBCDField
+      FieldName = 'ORC_VLR_TAXA_ENTRGA'
+      Origin = 'ORC_VLR_TAXA_ENTRGA'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryIMP_ORCAMENTOORC_PGTO_DELIVERY: TStringField
+      FieldName = 'ORC_PGTO_DELIVERY'
+      Origin = 'ORC_PGTO_DELIVERY'
+      Size = 30
+    end
+    object fdqryIMP_ORCAMENTOORC_ORDEM_DELIVERY: TIntegerField
+      FieldName = 'ORC_ORDEM_DELIVERY'
+      Origin = 'ORC_ORDEM_DELIVERY'
+    end
     object fdqryIMP_ORCAMENTOORC_CLIENTE: TIntegerField
       FieldName = 'ORC_CLIENTE'
       Origin = 'ORC_CLIENTE'
@@ -3791,6 +3791,30 @@ object DMOrcamento: TDMOrcamento
       ReadOnly = True
       Size = 100
     end
+    object fdqryIMP_ORCAMENTOCLI_TIPO_PESSOA: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_TIPO_PESSOA'
+      Origin = 'CLI_TIPO_PESSOA'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 1
+    end
+    object fdqryIMP_ORCAMENTOCLI_CNPJ_CPF: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_CNPJ_CPF'
+      Origin = 'CLI_CNPJ_CPF'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 14
+    end
+    object fdqryIMP_ORCAMENTOCLI_IE_RG: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_IE_RG'
+      Origin = 'CLI_IE_RG'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 18
+    end
     object fdqryIMP_ORCAMENTOCLI_ENDERECO: TStringField
       AutoGenerateValue = arDefault
       FieldName = 'CLI_ENDERECO'
@@ -3798,6 +3822,14 @@ object DMOrcamento: TDMOrcamento
       ProviderFlags = []
       ReadOnly = True
       Size = 100
+    end
+    object fdqryIMP_ORCAMENTOCLI_COMPLEMENTO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_COMPLEMENTO'
+      Origin = 'CLI_COMPLEMENTO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 80
     end
     object fdqryIMP_ORCAMENTOCLI_NUMERO: TStringField
       AutoGenerateValue = arDefault
@@ -3823,6 +3855,20 @@ object DMOrcamento: TDMOrcamento
       ReadOnly = True
       Size = 10
     end
+    object fdqryIMP_ORCAMENTOCLI_TELEFONE: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_TELEFONE'
+      Origin = 'CLI_TELEFONE'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryIMP_ORCAMENTOCLI_CELULAR: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'CLI_CELULAR'
+      Origin = 'CLI_CELULAR'
+      ProviderFlags = []
+      ReadOnly = True
+    end
     object fdqryIMP_ORCAMENTOCID_NOME: TStringField
       AutoGenerateValue = arDefault
       FieldName = 'CID_NOME'
@@ -3838,52 +3884,6 @@ object DMOrcamento: TDMOrcamento
       ProviderFlags = []
       ReadOnly = True
       Size = 2
-    end
-    object fdqryIMP_ORCAMENTOCLI_TELEFONE: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'CLI_TELEFONE'
-      Origin = 'CLI_TELEFONE'
-      ProviderFlags = []
-      ReadOnly = True
-    end
-    object fdqryIMP_ORCAMENTOCLI_CELULAR: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'CLI_CELULAR'
-      Origin = 'CLI_CELULAR'
-      ProviderFlags = []
-      ReadOnly = True
-    end
-    object fdqryIMP_ORCAMENTOORC_NUMERO: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'ORC_NUMERO'
-      Origin = 'ORC_NUMERO'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 6
-    end
-    object fdqryIMP_ORCAMENTOCLI_TIPO_PESSOA: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'CLI_TIPO_PESSOA'
-      Origin = 'CLI_TIPO_PESSOA'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 1
-    end
-    object fdqryIMP_ORCAMENTOCLI_CNPJ_CPF: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'CLI_CNPJ_CPF'
-      Origin = 'CLI_CNPJ_CPF'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 14
-    end
-    object fdqryIMP_ORCAMENTOCLI_IE_RG: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'CLI_IE_RG'
-      Origin = 'CLI_IE_RG'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 18
     end
     object fdqryIMP_ORCAMENTOVDR_FANTASIA_APELIDO: TStringField
       AutoGenerateValue = arDefault
@@ -3941,22 +3941,14 @@ object DMOrcamento: TDMOrcamento
       FieldName = 'ORC_CLIENTE_CNPJ_CPF'
       Origin = 'ORC_CLIENTE_CNPJ_CPF'
     end
-    object fdqryIMP_ORCAMENTOORC_COMANDA: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'ORC_COMANDA'
-      Origin = 'ORC_COMANDA'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 6
+    object fdqryIMP_ORCAMENTOORC_CLIENTE_NUMERO: TStringField
+      FieldName = 'ORC_CLIENTE_NUMERO'
+      Origin = 'ORC_CLIENTE_NUMERO'
+      Size = 10
     end
-    object fdqryIMP_ORCAMENTOCLI_COMPLEMENTO: TStringField
-      AutoGenerateValue = arDefault
-      DisplayWidth = 80
-      FieldName = 'CLI_COMPLEMENTO'
-      Origin = 'CLI_COMPLEMENTO'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 80
+    object fdqryIMP_ORCAMENTOORC_PEDIDO_DIA: TIntegerField
+      FieldName = 'ORC_PEDIDO_DIA'
+      Origin = 'ORC_PEDIDO_DIA'
     end
     object fdqryIMP_ORCAMENTOORC_VALOR_ABERTO: TBCDField
       AutoGenerateValue = arDefault
@@ -3967,34 +3959,6 @@ object DMOrcamento: TDMOrcamento
       Precision = 18
       Size = 2
     end
-    object fdqryIMP_ORCAMENTOORC_TIPO_VENDA: TStringField
-      FieldName = 'ORC_TIPO_VENDA'
-      Origin = 'ORC_TIPO_VENDA'
-      Size = 1
-    end
-    object fdqryIMP_ORCAMENTOORC_VLR_TAXA_ENTRGA: TBCDField
-      FieldName = 'ORC_VLR_TAXA_ENTRGA'
-      Origin = 'ORC_VLR_TAXA_ENTRGA'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryIMP_ORCAMENTOORC_PGTO_DELIVERY: TStringField
-      FieldName = 'ORC_PGTO_DELIVERY'
-      Origin = 'ORC_PGTO_DELIVERY'
-      Size = 30
-    end
-    object fdqryIMP_ORCAMENTOORC_ORDEM_DELIVERY: TIntegerField
-      FieldName = 'ORC_ORDEM_DELIVERY'
-      Origin = 'ORC_ORDEM_DELIVERY'
-    end
-    object fdqryIMP_ORCAMENTOORC_MESA: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'ORC_MESA'
-      Origin = 'ORC_MESA'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 6
-    end
     object fdqryIMP_ORCAMENTOORC_VALOR_CREDITO: TBCDField
       AutoGenerateValue = arDefault
       FieldName = 'ORC_VALOR_CREDITO'
@@ -4004,14 +3968,14 @@ object DMOrcamento: TDMOrcamento
       Precision = 18
       Size = 2
     end
-    object fdqryIMP_ORCAMENTOORC_CLIENTE_NUMERO: TStringField
-      FieldName = 'ORC_CLIENTE_NUMERO'
-      Origin = 'ORC_CLIENTE_NUMERO'
-      Size = 10
-    end
-    object fdqryIMP_ORCAMENTOORC_PEDIDO_DIA: TIntegerField
-      FieldName = 'ORC_PEDIDO_DIA'
-      Origin = 'ORC_PEDIDO_DIA'
+    object fdqryIMP_ORCAMENTOORC_STATUS_DESC: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'ORC_STATUS_DESC'
+      Origin = 'ORC_STATUS_DESC'
+      ProviderFlags = []
+      ReadOnly = True
+      FixedChar = True
+      Size = 9
     end
   end
   object fdqryIMP_ORCAMENTO_ITEM: TFDQuery
@@ -5464,7 +5428,7 @@ object DMOrcamento: TDMOrcamento
   end
   object frxCupom: TfrxReport
     Tag = 1
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     EngineOptions.PrintIfEmpty = False
     IniFile = '\Software\Fast Reports'
@@ -6576,6 +6540,9 @@ object DMOrcamento: TDMOrcamento
     FieldAliases.Strings = (
       'ORC_EMPRESA=ORC_EMPRESA'
       'ORC_ID=ORC_ID'
+      'ORC_NUMERO=ORC_NUMERO'
+      'ORC_COMANDA=ORC_COMANDA'
+      'ORC_MESA=ORC_MESA'
       'ORC_NR_ITENS=ORC_NR_ITENS'
       'ORC_STATUS=ORC_STATUS'
       'ORC_DESCONTO_VALOR=ORC_DESCONTO_VALOR'
@@ -6594,21 +6561,25 @@ object DMOrcamento: TDMOrcamento
       'ORC_VALOR_TROCO=ORC_VALOR_TROCO'
       'ORC_VALOR_PAGO=ORC_VALOR_PAGO'
       'ORC_USUARIO=ORC_USUARIO'
+      'ORC_TIPO_VENDA=ORC_TIPO_VENDA'
+      'ORC_VLR_TAXA_ENTRGA=ORC_VLR_TAXA_ENTRGA'
+      'ORC_PGTO_DELIVERY=ORC_PGTO_DELIVERY'
+      'ORC_ORDEM_DELIVERY=ORC_ORDEM_DELIVERY'
       'ORC_CLIENTE=ORC_CLIENTE'
       'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME'
       'CLI_FANTASIA_APELIDO=CLI_FANTASIA_APELIDO'
-      'CLI_ENDERECO=CLI_ENDERECO'
-      'CLI_NUMERO=CLI_NUMERO'
-      'CLI_BAIRRO=CLI_BAIRRO'
-      'CLI_CEP=CLI_CEP'
-      'CID_NOME=CID_NOME'
-      'EST_SIGLA=EST_SIGLA'
-      'CLI_TELEFONE=CLI_TELEFONE'
-      'CLI_CELULAR=CLI_CELULAR'
-      'ORC_NUMERO=ORC_NUMERO'
       'CLI_TIPO_PESSOA=CLI_TIPO_PESSOA'
       'CLI_CNPJ_CPF=CLI_CNPJ_CPF'
       'CLI_IE_RG=CLI_IE_RG'
+      'CLI_ENDERECO=CLI_ENDERECO'
+      'CLI_COMPLEMENTO=CLI_COMPLEMENTO'
+      'CLI_NUMERO=CLI_NUMERO'
+      'CLI_BAIRRO=CLI_BAIRRO'
+      'CLI_CEP=CLI_CEP'
+      'CLI_TELEFONE=CLI_TELEFONE'
+      'CLI_CELULAR=CLI_CELULAR'
+      'CID_NOME=CID_NOME'
+      'EST_SIGLA=EST_SIGLA'
       'VDR_FANTASIA_APELIDO=VDR_FANTASIA_APELIDO'
       'ORC_CLIENTE_AVULSO=ORC_CLIENTE_AVULSO'
       'ORC_CLIENTE_NOME=ORC_CLIENTE_NOME'
@@ -6620,17 +6591,11 @@ object DMOrcamento: TDMOrcamento
       'ORC_CLIENTE_TEL=ORC_CLIENTE_TEL'
       'ORC_CLIENTE_IE_CI=ORC_CLIENTE_IE_CI'
       'ORC_CLIENTE_CNPJ_CPF=ORC_CLIENTE_CNPJ_CPF'
-      'ORC_COMANDA=ORC_COMANDA'
-      'CLI_COMPLEMENTO=CLI_COMPLEMENTO'
-      'ORC_VALOR_ABERTO=ORC_VALOR_ABERTO'
-      'ORC_TIPO_VENDA=ORC_TIPO_VENDA'
-      'ORC_VLR_TAXA_ENTRGA=ORC_VLR_TAXA_ENTRGA'
-      'ORC_PGTO_DELIVERY=ORC_PGTO_DELIVERY'
-      'ORC_ORDEM_DELIVERY=ORC_ORDEM_DELIVERY'
-      'ORC_MESA=ORC_MESA'
-      'ORC_VALOR_CREDITO=ORC_VALOR_CREDITO'
       'ORC_CLIENTE_NUMERO=ORC_CLIENTE_NUMERO'
-      'ORC_PEDIDO_DIA=ORC_PEDIDO_DIA')
+      'ORC_PEDIDO_DIA=ORC_PEDIDO_DIA'
+      'ORC_VALOR_ABERTO=ORC_VALOR_ABERTO'
+      'ORC_VALOR_CREDITO=ORC_VALOR_CREDITO'
+      'ORC_STATUS_DESC=ORC_STATUS_DESC')
     DataSet = fdqryIMP_ORCAMENTO
     BCDToCurrency = False
     DataSetOptions = []
@@ -7218,18 +7183,18 @@ object DMOrcamento: TDMOrcamento
   end
   object frxPromissorias: TfrxReport
     Tag = 1
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
     PreviewOptions.Zoom = 1.000000000000000000
-    PrintOptions.Printer = 'Daruma DR800'
-    PrintOptions.PrintMode = pmSplit
+    PrintOptions.Printer = 'Padr'#227'o'
     PrintOptions.PrintOnSheet = 0
-    ReportOptions.CreateDate = 42425.726429004600000000
-    ReportOptions.LastChange = 42605.423572731500000000
+    ReportOptions.CreateDate = 41976.595750300900000000
+    ReportOptions.LastChange = 46097.439610509260000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
+      ''
       ''
       'begin'
       ''
@@ -7239,177 +7204,109 @@ object DMOrcamento: TDMOrcamento
     Top = 217
     Datasets = <
       item
-        DataSet = frxdbdtstParcelas
-        DataSetName = 'frxDBDatasetParcelas'
-      end
-      item
         DataSet = frxdbdtstPromissorias
         DataSetName = 'frxDBDatasetPromissorias'
-      end
-      item
-        DataSet = frxDBDtsCupom
-        DataSetName = 'frxDBDtsCupom'
       end>
     Variables = <
       item
-        Name = ' Variaveis Externas'
+        Name = ' Variav'#233'is Externas'
         Value = Null
       end
       item
-        Name = 'vNomeEmpresa'
+        Name = 'vEmpresa'
         Value = Null
       end
       item
-        Name = 'vValorDocumento'
+        Name = 'vDadosEmpresa'
+        Value = Null
+      end
+      item
+        Name = 'vRazaoSocial'
+        Value = Null
+      end
+      item
+        Name = 'vCNPJ'
         Value = Null
       end>
-    Style = <>
+    Style = <
+      item
+        Name = 'Title'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -16
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWhite
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+        Fill.BackColor = clBlack
+      end
+      item
+        Name = 'Group header'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+        Fill.BackColor = 52479
+      end
+      item
+        Name = 'Data'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Typ = []
+      end
+      item
+        Name = 'Group footer'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = [fsBold]
+        Frame.Typ = []
+      end
+      item
+        Name = 'Header line'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Arial'
+        Font.Style = []
+        Frame.Typ = []
+        Frame.Width = 2.000000000000000000
+      end>
     object Data: TfrxDataPage
       Height = 1000.000000000000000000
       Width = 1000.000000000000000000
     end
-    object ImpressaoTicketOrcamento: TfrxReportPage
-      PaperWidth = 77.000000000000000000
-      PaperHeight = 4161.000000000000000000
-      PaperSize = 186
-      LeftMargin = 2.000000000000000000
-      RightMargin = 2.000000000000000000
-      TopMargin = 5.000000000000000000
+    object RelPromissorias: TfrxReportPage
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clBlack
+      Font.Height = -11
+      Font.Name = 'Arial'
+      Font.Style = []
+      PaperWidth = 210.000000000000000000
+      PaperHeight = 148.500000000000000000
+      PaperSize = 256
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
-      Bin = 257
-      BinOtherPages = 257
+      Duplex = dmSimplex
       Frame.Typ = []
-      EndlessHeight = True
       MirrorMode = []
-      ResetPageNumbers = True
-      object PageFooter1: TfrxPageFooter
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Height = 177.915275240000000000
-        Top = 272.000000000000000000
-        Width = 275.905690000000000000
-        object Memo20: TfrxMemoView
-          Align = baClient
-          AllowVectorExport = True
-          Width = 275.905690000000000000
-          Height = 177.915275240000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = [ftTop]
-          ParentFont = False
-        end
-        object Memo2: TfrxMemoView
-          AllowVectorExport = True
-          Left = 1.904761900000000000
-          Top = 3.974643809999975000
-          Width = 270.236220470000000000
-          Height = 28.818800000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '          RECONHECO A DIVIDA REPRESENTADA '
-            'PELA VENDA DE NUMERO')
-          ParentFont = False
-          Formats = <
-            item
-            end
-            item
-            end
-            item
-            end>
-        end
-        object Memo1: TfrxMemoView
-          AllowVectorExport = True
-          Left = 1.904761900000000000
-          Top = 69.076993809999970000
-          Width = 270.236220470000000000
-          Height = 79.519285260000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'ASS.: _______________________________________ '
-            ''
-            ''
-            ''
-            ''
-            '.')
-          ParentFont = False
-          Formats = <
-            item
-            end
-            item
-            end
-            item
-            end>
-        end
-        object Memo15: TfrxMemoView
-          AllowVectorExport = True
-          Left = 1.904761900000000000
-          Top = 30.234888549999990000
-          Width = 164.409380470000000000
-          Height = 17.007874020000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'NO VALOR TOTAL A PRAZO DE')
-          ParentFont = False
-        end
-        object frxDBDtsCupomORC_ID: TfrxMemoView
-          AllowVectorExport = True
-          Left = 140.380952380000000000
-          Top = 15.785569790000010000
-          Width = 128.504020000000000000
-          Height = 17.007874020000000000
-          DataSet = frxDBDtsCupom
-          DataSetName = 'frxDBDtsCupom'
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDtsCupom."ORC_ID"]')
-          ParentFont = False
-        end
-        object Memo14: TfrxMemoView
-          AllowVectorExport = True
-          Left = 166.380952380000000000
-          Top = 30.234888549999990000
-          Width = 104.132034760000000000
-          Height = 17.007874020000000000
-          DisplayFormat.FormatStr = '%2.2m'
-          DisplayFormat.Kind = fkNumeric
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[SUM(<frxDBDatasetParcelas."VALOR_DOCUMENTO">,MasterData1)]')
-          ParentFont = False
-        end
-      end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
         FillGap.Top = 0
@@ -7417,18 +7314,40 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Height = 18.897650000000000000
-        Top = 232.000000000000000000
-        Width = 275.905690000000000000
-        DataSet = frxdbdtstParcelas
-        DataSetName = 'frxDBDatasetParcelas'
+        Height = 542.362204720000000000
+        Top = 18.897650000000000000
+        Width = 755.906000000000000000
+        OnBeforePrint = 'MasterData1OnBeforePrint'
+        DataSet = frxdbdtstPromissorias
+        DataSetName = 'frxDBDatasetPromissorias'
         RowCount = 0
-        object Memo21: TfrxMemoView
+        object Memo2: TfrxMemoView
           AllowVectorExport = True
-          Left = 1.904761900000000000
-          Top = 1.889763780000010000
-          Width = 85.039370080000000000
-          Height = 15.118120000000000000
+          Left = 1.000000000000000000
+          Top = 3.039270000000000000
+          Width = 451.653660470000000000
+          Height = 26.456710000000000000
+          DataField = 'PRO_EMPRESA'
+          DataSet = frxdbdtstPromissorias
+          DataSetName = 'frxDBDatasetPromissorias'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -16
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_EMPRESA"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object mmDadosEmpresa: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.000000000000000000
+          Top = 29.544682410000000000
+          Width = 451.653660470000000000
+          Height = 45.354360000000000000
+          DataField = 'PRO_EMPRESA_DADOS'
           DataSet = frxdbdtstPromissorias
           DataSetName = 'frxDBDatasetPromissorias'
           Font.Charset = ANSI_CHARSET
@@ -7437,178 +7356,267 @@ object DMOrcamento: TDMOrcamento
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
           Frame.Typ = []
-          HAlign = haRight
           Memo.UTF8W = (
-            '[frxDBDatasetParcelas."REC_DOCUMENTO"]')
+            '[frxDBDatasetPromissorias."PRO_EMPRESA_DADOS"]')
           ParentFont = False
         end
-        object Memo22: TfrxMemoView
+        object frxDBDatasetPromissoriasREC_DT_VENCIMENTO: TfrxMemoView
           AllowVectorExport = True
-          Left = 87.095238100000000000
-          Top = 1.889763780000010000
-          Width = 90.708720000000000000
-          Height = 15.118120000000000000
+          Left = 520.000000000000000000
+          Top = 3.039270000000000000
+          Width = 177.637910000000000000
+          Height = 34.015770000000000000
           DataSet = frxdbdtstPromissorias
           DataSetName = 'frxDBDatasetPromissorias'
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -27
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
+          Font.Style = [fsBold]
           Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
-            '[frxDBDatasetParcelas."REC_DT_VENCIMENTO"]')
+            '[frxDBDatasetPromissorias."PRO_DT_VENCIMENTO"]')
           ParentFont = False
         end
-        object Memo23: TfrxMemoView
+        object frxDBDatasetPromissoriasVALOR_DOCUMENTO: TfrxMemoView
           AllowVectorExport = True
-          Left = 177.652732370000000000
-          Top = 1.889763780000010000
-          Width = 94.488250000000000000
-          Height = 15.118120000000000000
+          Left = 520.000000000000000000
+          Top = 40.883294380000000000
+          Width = 177.637910000000000000
+          Height = 34.015748030000000000
           DataSet = frxdbdtstPromissorias
           DataSetName = 'frxDBDatasetPromissorias'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -27
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            'R$[frxDBDatasetPromissorias."PRO_VALOR"]')
+          ParentFont = False
+        end
+        object Memo1: TfrxMemoView
+          AllowVectorExport = True
+          Top = 72.119512410000000000
+          Width = 718.110700000000000000
+          Height = 3.779530000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -27
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          ParentFont = False
+        end
+        object frxDBDatasetPromissoriasREC_DOCUMENTO: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.000000000000000000
+          Top = 79.102350000000000000
+          Width = 75.590600000000000000
+          Height = 18.897650000000000000
+          DataSet = frxdbdtstPromissorias
+          DataSetName = 'frxDBDatasetPromissorias'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'Documento:')
+          ParentFont = False
+        end
+        object frxDBDatasetPromissoriasREC_DOCUMENTO1: TfrxMemoView
+          AllowVectorExport = True
+          Left = 77.000000000000000000
+          Top = 79.102350000000000000
+          Width = 109.606370000000000000
+          Height = 18.897650000000000000
+          DataField = 'PRO_DOCUMENTO'
+          DataSet = frxdbdtstPromissorias
+          DataSetName = 'frxDBDatasetPromissorias'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_DOCUMENTO"]')
+          ParentFont = False
+        end
+        object Memo3: TfrxMemoView
+          AllowVectorExport = True
+          Left = 293.157700000000000000
+          Top = 78.779530000000000000
+          Width = 45.354360000000000000
+          Height = 18.897650000000000000
+          DataSet = frxdbdtstPromissorias
+          DataSetName = 'frxDBDatasetPromissorias'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            '[frxDBDatasetParcelas."VALOR_DOCUMENTO"]')
-          ParentFont = False
-        end
-      end
-      object ReportTitle1: TfrxReportTitle
-        FillType = ftBrush
-        FillGap.Top = 0
-        FillGap.Left = 0
-        FillGap.Bottom = 0
-        FillGap.Right = 0
-        Frame.Typ = []
-        Height = 195.456710000000000000
-        Top = 16.000000000000000000
-        Width = 275.905690000000000000
-        object Memo3: TfrxMemoView
-          AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 4.102350000000001000
-          Width = 270.236220470000000000
-          Height = 170.078740160000000000
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Arial'
-          Font.Style = []
-          Frame.Typ = [ftTop]
+            'Venda:')
           ParentFont = False
         end
         object Memo4: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 5.307050000000000000
-          Width = 270.236220470000000000
+          Left = 339.480520000000000000
+          Top = 78.779530000000000000
+          Width = 105.826840000000000000
           Height = 18.897650000000000000
-          Font.Charset = DEFAULT_CHARSET
+          DataField = 'PRO_NUMERO_VENDA'
+          DataSet = frxdbdtstPromissorias
+          DataSetName = 'frxDBDatasetPromissorias'
+          Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
           Font.Height = -13
-          Font.Name = 'Arial'
+          Font.Name = 'Microsoft Sans Serif'
           Font.Style = [fsBold]
           Frame.Typ = []
           Memo.UTF8W = (
-            '[vNomeEmpresa]')
+            '[frxDBDatasetPromissorias."PRO_NUMERO_VENDA"]')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 24.412313160000000000
-          Width = 270.236220470000000000
-          Height = 16.170751580000000000
+          Left = 561.000000000000000000
+          Top = 79.102350000000000000
+          Width = 60.472480000000000000
+          Height = 18.897650000000000000
+          DataSet = frxdbdtstPromissorias
+          DataSetName = 'frxDBDatasetPromissorias'
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
           Frame.Typ = []
+          HAlign = haRight
           Memo.UTF8W = (
-            'NUMERO: [frxDBDtsCupom."ORC_NUMERO"]')
+            'Emiss'#227'o:')
           ParentFont = False
         end
         object Memo6: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 41.201786840000000000
-          Width = 270.236220470000000000
-          Height = 15.118120000000000000
+          Left = 621.000000000000000000
+          Top = 79.102350000000000000
+          Width = 98.267780000000000000
+          Height = 18.897650000000000000
+          DataField = 'PRO_DT_EMISSAO'
+          DataSet = frxdbdtstPromissorias
+          DataSetName = 'frxDBDatasetPromissorias'
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
+          Font.Style = [fsBold]
           Frame.Typ = []
           Memo.UTF8W = (
-            '[frxDBDtsCupom."ORC_DT_LANCAMENTO"]')
+            '[frxDBDatasetPromissorias."PRO_DT_EMISSAO"]')
           ParentFont = False
         end
         object Memo7: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 55.938628949999990000
-          Width = 270.236220470000000000
-          Height = 26.456710000000000000
+          Left = 57.000000000000000000
+          Top = 130.102350000000000000
+          Width = 45.354360000000000000
+          Height = 18.897650000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -16
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'No dia')
+          ParentFont = False
+        end
+        object frxDBDatasetPromissoriasPRO_DT_VENCIMENTO: TfrxMemoView
+          AllowVectorExport = True
+          Left = 102.000000000000000000
+          Top = 130.102350000000000000
+          Width = 75.590600000000000000
+          Height = 18.897650000000000000
+          DataSet = frxdbdtstPromissorias
+          DataSetName = 'frxDBDatasetPromissorias'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = [fsBold]
-          Frame.Typ = [ftTop, ftBottom]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
-            'PROMISS'#211'RIA')
+            '[frxDBDatasetPromissorias."PRO_DT_VENCIMENTO"]')
           ParentFont = False
-          VAlign = vaCenter
         end
         object Memo8: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 82.359681580000000000
-          Width = 270.236220470000000000
-          Height = 15.118120000000000000
-          DataSet = frxDBDtsCupom
-          DataSetName = 'frxDBDtsCupom'
+          Left = 178.000000000000000000
+          Top = 130.102350000000000000
+          Width = 468.661720000000000000
+          Height = 18.897650000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             
-              'CLIENTE: [frxDBDatasetParcelas."REC_CLIENTE"] - [frxDBDtsCupom."' +
-              'CLI_RSOCIAL_NOME"]')
+              'pagarei por esta '#250'nica via de NOTA PROMISS'#211'RIA emitida por compu' +
+              'tador a')
           ParentFont = False
+        end
+        object vRazaoSocial: TfrxMemoView
+          AllowVectorExport = True
+          Left = 19.000000000000000000
+          Top = 151.102350000000000000
+          Width = 680.315075350000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_EMPRESA_RAZAO"]')
+          ParentFont = False
+          Formats = <
+            item
+            end
+            item
+            end>
         end
         object Memo9: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 97.563682100000000000
-          Width = 270.236220470000000000
-          Height = 15.118120000000000000
-          DataSet = frxDBDtsCupom
-          DataSetName = 'frxDBDtsCupom'
+          Left = 19.000000000000000000
+          Top = 189.102350000000000000
+          Width = 680.315075350000000000
+          Height = 18.897650000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
           Frame.Typ = []
+          HAlign = haCenter
           Memo.UTF8W = (
-            '[frxDBDtsCupom."CLI_ENDERECO"] [frxDBDtsCupom."CLI_NUMERO"]')
+            'ou a sua ordem, a quantia de')
           ParentFont = False
           Formats = <
             item
@@ -7618,26 +7626,21 @@ object DMOrcamento: TDMOrcamento
         end
         object Memo10: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 112.353155790000000000
-          Width = 270.236220470000000000
-          Height = 15.118120000000000000
-          DataSet = frxDBDtsCupom
-          DataSetName = 'frxDBDtsCupom'
+          Left = 19.000000000000000000
+          Top = 208.102350000000000000
+          Width = 680.315075350000000000
+          Height = 37.795275590000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
+          Font.Style = [fsBold]
           Frame.Typ = []
+          HAlign = haCenter
           Memo.UTF8W = (
-            '[frxDBDtsCupom."CLI_BAIRRO"] - [frxDBDtsCupom."CID_NOME"]')
+            '[frxDBDatasetPromissorias."PRO_EXTENSO"]')
           ParentFont = False
           Formats = <
-            item
-            end
-            item
-            end
             item
             end
             item
@@ -7645,133 +7648,460 @@ object DMOrcamento: TDMOrcamento
         end
         object Memo11: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 127.195261050000000000
-          Width = 270.236220470000000000
-          Height = 15.118120000000000000
-          DataSet = frxDBDtsCupom
-          DataSetName = 'frxDBDtsCupom'
+          Left = 1.000000000000000000
+          Top = 269.102350000000000000
+          Width = 68.031540000000000000
+          Height = 18.897650000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
           Frame.Typ = []
+          HAlign = haRight
           Memo.UTF8W = (
-            
-              '[frxDBDtsCupom."EST_SIGLA"] - [frxDBDtsCupom."CLI_CEP"] - TEL: [' +
-              'frxDBDtsCupom."CLI_TELEFONE"]')
+            'Sacado:')
           ParentFont = False
-          Formats = <
-            item
-            end
-            item
-            end
-            item
-            end
-            item
-            end>
         end
         object Memo12: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 142.412313160000000000
-          Width = 270.236220470000000000
-          Height = 15.118120000000000000
-          DataSet = frxDBDtsCupom
-          DataSetName = 'frxDBDtsCupom'
+          Left = 1.000000000000000000
+          Top = 288.102350000000000000
+          Width = 68.031540000000000000
+          Height = 18.897650000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
           Frame.Typ = []
+          HAlign = haRight
           Memo.UTF8W = (
-            'CNPJ/CPF: [frxDBDtsCupom."CLI_CNPJ_CPF"]')
+            'Cnpj/Cpf:')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
           AllowVectorExport = True
-          Left = 2.000000000000000000
-          Top = 157.938628950000000000
-          Width = 270.236220470000000000
-          Height = 15.118120000000000000
-          DataSet = frxDBDtsCupom
-          DataSetName = 'frxDBDtsCupom'
+          Left = 1.000000000000000000
+          Top = 307.102350000000000000
+          Width = 68.031540000000000000
+          Height = 18.897650000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Endere'#231'o:')
+          ParentFont = False
+        end
+        object Memo14: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.000000000000000000
+          Top = 345.102350000000000000
+          Width = 68.031540000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Cidade:')
+          ParentFont = False
+        end
+        object Memo15: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.000000000000000000
+          Top = 364.102350000000000000
+          Width = 68.031540000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Telefone:')
+          ParentFont = False
+        end
+        object Memo16: TfrxMemoView
+          AllowVectorExport = True
+          Left = 515.000000000000000000
+          Top = 363.834880000000000000
+          Width = 45.354360000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Ven:')
+          ParentFont = False
+        end
+        object Memo17: TfrxMemoView
+          AllowVectorExport = True
+          Left = 22.000000000000000000
+          Top = 422.102350000000000000
+          Width = 166.299320000000000000
+          Height = 35.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '_____/_____/__________'
+            'Data do Aceite')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo18: TfrxMemoView
+          AllowVectorExport = True
+          Left = 191.000000000000000000
+          Top = 422.102350000000000000
+          Width = 506.457020000000000000
+          Height = 35.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haCenter
+          Memo.UTF8W = (
+            
+              '________________________________________________________________' +
+              '____'
+            'Assinatura do Sacado')
+          ParentFont = False
+          VAlign = vaBottom
+        end
+        object Memo19: TfrxMemoView
+          AllowVectorExport = True
+          Left = 69.000000000000000000
+          Top = 269.102350000000000000
+          Width = 631.181510000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_SACADO"]')
+          ParentFont = False
+        end
+        object Memo20: TfrxMemoView
+          AllowVectorExport = True
+          Left = 69.000000000000000000
+          Top = 288.102350000000000000
+          Width = 158.740260000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_CNPJ_CPF_SACADO"]')
+          ParentFont = False
+        end
+        object Memo21: TfrxMemoView
+          AllowVectorExport = True
+          Left = 69.000000000000000000
+          Top = 307.102350000000000000
+          Width = 439.929190000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_END_SACADO"]')
+          ParentFont = False
+        end
+        object Memo22: TfrxMemoView
+          AllowVectorExport = True
+          Left = 515.000000000000000000
+          Top = 307.102350000000000000
+          Width = 45.354360000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Bairro:')
+          ParentFont = False
+        end
+        object Memo23: TfrxMemoView
+          AllowVectorExport = True
+          Left = 560.000000000000000000
+          Top = 307.102350000000000000
+          Width = 139.842610000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_BAI_SACADO"]')
+          ParentFont = False
+        end
+        object Memo24: TfrxMemoView
+          AllowVectorExport = True
+          Left = 69.000000000000000000
+          Top = 345.102350000000000000
+          Width = 233.031540000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_CID_SACADO"]')
+          ParentFont = False
+        end
+        object Memo25: TfrxMemoView
+          AllowVectorExport = True
+          Left = 307.000000000000000000
+          Top = 345.102350000000000000
+          Width = 26.456710000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'UF:')
+          ParentFont = False
+        end
+        object Memo26: TfrxMemoView
+          AllowVectorExport = True
+          Left = 333.000000000000000000
+          Top = 345.102350000000000000
+          Width = 34.015770000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_EST_SACADO"]')
+          ParentFont = False
+        end
+        object Memo27: TfrxMemoView
+          AllowVectorExport = True
+          Left = 373.000000000000000000
+          Top = 345.102350000000000000
+          Width = 34.015770000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
-            'I.E./C.I.: [frxDBDtsCupom."CLI_IE_RG"]')
+            'Cep:')
           ParentFont = False
         end
-        object Memo16: TfrxMemoView
-          Align = baBottom
+        object Memo28: TfrxMemoView
           AllowVectorExport = True
-          Left = 1.904761900000000000
-          Top = 176.559060000000000000
-          Width = 85.039370080000000000
+          Left = 407.000000000000000000
+          Top = 345.102350000000000000
+          Width = 105.826840000000000000
           Height = 18.897650000000000000
-          DataSet = frxdbdtstPromissorias
-          DataSetName = 'frxDBDatasetPromissorias'
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = [fsBold]
-          Frame.Typ = [ftTop, ftBottom]
-          HAlign = haRight
+          Frame.Typ = []
           Memo.UTF8W = (
-            'DOCUMENTO')
+            '[frxDBDatasetPromissorias."PRO_CEP_SACADO"]')
           ParentFont = False
-          VAlign = vaCenter
         end
-        object Memo17: TfrxMemoView
-          Align = baBottom
+        object Memo29: TfrxMemoView
           AllowVectorExport = True
-          Left = 87.095238100000000000
-          Top = 176.559060000000000000
-          Width = 90.708720000000000000
+          Left = 69.000000000000000000
+          Top = 364.102350000000000000
+          Width = 105.826771650000000000
           Height = 18.897650000000000000
-          DataSet = frxdbdtstPromissorias
-          DataSetName = 'frxDBDatasetPromissorias'
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = [fsBold]
-          Frame.Typ = [ftTop, ftBottom]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_TEL_SACADO"]')
+          ParentFont = False
+        end
+        object Memo30: TfrxMemoView
+          AllowVectorExport = True
+          Left = 556.559370000000000000
+          Top = 363.834880000000000000
+          Width = 144.448670000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_VENDEDOR"]')
+          ParentFont = False
+        end
+        object Memo31: TfrxMemoView
+          AllowVectorExport = True
+          Left = 19.000000000000000000
+          Top = 170.102350000000000000
+          Width = 680.315075350000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
-            'VENCIMENTO')
+            'CNPJ: [frxDBDatasetPromissorias."PRO_EMPRESA_CNPJ"]')
           ParentFont = False
-          VAlign = vaCenter
         end
-        object Memo18: TfrxMemoView
-          Align = baBottom
+        object Memo32: TfrxMemoView
           AllowVectorExport = True
-          Left = 177.652732370000000000
-          Top = 176.559060000000000000
-          Width = 94.488250000000000000
+          Left = 186.346630000000000000
+          Top = 363.834880000000000000
+          Width = 45.354330710000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Cel:')
+          ParentFont = False
+        end
+        object Memo33: TfrxMemoView
+          AllowVectorExport = True
+          Left = 232.346630000000000000
+          Top = 363.834880000000000000
+          Width = 98.267711650000000000
+          Height = 18.897650000000000000
+          DataField = 'PRO_CEL_SACADO'
+          DataSet = frxdbdtstPromissorias
+          DataSetName = 'frxDBDatasetPromissorias'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_CEL_SACADO"]')
+          ParentFont = False
+        end
+        object Memo53: TfrxMemoView
+          AllowVectorExport = True
+          Left = 357.575140000000000000
+          Top = 363.834880000000000000
+          Width = 45.354360000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'Cel 2:')
+          ParentFont = False
+        end
+        object Memo54: TfrxMemoView
+          AllowVectorExport = True
+          Left = 403.102418350000000000
+          Top = 363.834880000000000000
+          Width = 105.826771650000000000
           Height = 18.897650000000000000
           DataSet = frxdbdtstPromissorias
           DataSetName = 'frxDBDatasetPromissorias'
-          DisplayFormat.FormatStr = '%2.2n'
-          DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = [fsBold]
-          Frame.Typ = [ftTop, ftBottom]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_FAX_SACADO"]')
+          ParentFont = False
+        end
+        object Memo55: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.559060000000000000
+          Top = 326.362400000000000000
+          Width = 68.031540000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            'VALOR (R$)')
+            'Compl:')
           ParentFont = False
-          VAlign = vaCenter
+        end
+        object Memo56: TfrxMemoView
+          AllowVectorExport = True
+          Left = 69.000000000000000000
+          Top = 326.362400000000000000
+          Width = 438.425480000000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -13
+          Font.Name = 'Microsoft Sans Serif'
+          Font.Style = [fsBold]
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetPromissorias."PRO_COM_SACADO"]')
+          ParentFont = False
         end
       end
     end
@@ -7909,7 +8239,7 @@ object DMOrcamento: TDMOrcamento
     end
   end
   object frxSangriaSuprimento: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -8239,7 +8569,7 @@ object DMOrcamento: TDMOrcamento
     Top = 504
   end
   object frxImprimir_Promissoria: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -8247,7 +8577,7 @@ object DMOrcamento: TDMOrcamento
     PrintOptions.Printer = 'Padr'#227'o'
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 41976.595750300900000000
-    ReportOptions.LastChange = 44788.692348935180000000
+    ReportOptions.LastChange = 46097.430563368060000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       ''
@@ -8259,6 +8589,10 @@ object DMOrcamento: TDMOrcamento
     Left = 64
     Top = 312
     Datasets = <
+      item
+        DataSet = frxdbdtstPromissorias
+        DataSetName = 'frxDBDatasetPromissorias'
+      end
       item
         DataSet = frxdbdtstPromissorias
         DataSetName = 'frxDBDatasetPromissorias'
@@ -8353,14 +8687,13 @@ object DMOrcamento: TDMOrcamento
       Font.Height = -11
       Font.Name = 'Arial'
       Font.Style = []
-      Orientation = poLandscape
       PaperWidth = 210.000000000000000000
       PaperHeight = 148.500000000000000000
       PaperSize = 256
-      LeftMargin = 10.000000000000000000
-      RightMargin = 10.000000000000000000
-      TopMargin = 5.000000000000000000
-      BottomMargin = 5.000000000000000000
+      LeftMargin = 5.000000000000000000
+      RightMargin = 5.000000000000000000
+      TopMargin = 10.000000000000000000
+      BottomMargin = 10.000000000000000000
       Duplex = dmSimplex
       Frame.Typ = []
       MirrorMode = []
@@ -8371,9 +8704,9 @@ object DMOrcamento: TDMOrcamento
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Height = 504.566904719999900000
+        Height = 504.566904720000000000
         Top = 18.897650000000000000
-        Width = 718.110700000000000000
+        Width = 755.906000000000000000
         OnBeforePrint = 'MasterData1OnBeforePrint'
         DataSet = frxdbdtstPromissorias
         DataSetName = 'frxDBDatasetPromissorias'
@@ -8439,7 +8772,7 @@ object DMOrcamento: TDMOrcamento
         object frxDBDatasetPromissoriasVALOR_DOCUMENTO: TfrxMemoView
           AllowVectorExport = True
           Left = 520.000000000000000000
-          Top = 55.883294379999990000
+          Top = 55.883294380000000000
           Width = 177.637910000000000000
           Height = 34.015748030000000000
           DataSet = frxdbdtstPromissorias
@@ -8807,8 +9140,8 @@ object DMOrcamento: TDMOrcamento
         end
         object Memo17: TfrxMemoView
           AllowVectorExport = True
-          Left = 22.000000000000000000
-          Top = 463.102350000000000000
+          Left = 25.779530000000000000
+          Top = 413.968460000000000000
           Width = 166.299320000000000000
           Height = 35.118120000000000000
           Font.Charset = ANSI_CHARSET
@@ -8826,8 +9159,8 @@ object DMOrcamento: TDMOrcamento
         end
         object Memo18: TfrxMemoView
           AllowVectorExport = True
-          Left = 191.000000000000000000
-          Top = 463.102350000000000000
+          Left = 194.779530000000000000
+          Top = 413.968460000000000000
           Width = 506.457020000000000000
           Height = 35.118120000000000000
           Font.Charset = ANSI_CHARSET
@@ -9093,320 +9426,6 @@ object DMOrcamento: TDMOrcamento
             '[frxDBDatasetPromissorias."PRO_CEL_SACADO"]')
           ParentFont = False
         end
-        object Memo34: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.000000000000000000
-          Top = 366.614410000000000000
-          Width = 151.181200000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'LOCAL DE TRABALHO:')
-          ParentFont = False
-        end
-        object Memo35: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 385.512060000000000000
-          Width = 60.472480000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Empresa:')
-          ParentFont = False
-        end
-        object Memo36: TfrxMemoView
-          AllowVectorExport = True
-          Left = 68.031540000000000000
-          Top = 385.512060000000000000
-          Width = 325.866110000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetPromissorias."PRO_TRAB_RAZAO"]')
-          ParentFont = False
-        end
-        object Memo37: TfrxMemoView
-          AllowVectorExport = True
-          Left = 411.968770000000000000
-          Top = 385.512060000000000000
-          Width = 86.929190000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Complemento:')
-          ParentFont = False
-        end
-        object Memo38: TfrxMemoView
-          AllowVectorExport = True
-          Left = 506.220780000000000000
-          Top = 385.512060000000000000
-          Width = 201.141620000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetPromissorias."PRO_TRAB_COMPLEMENTO"]')
-          ParentFont = False
-        end
-        object Memo39: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 402.409710000000000000
-          Width = 60.472480000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Endere'#231'o:')
-          ParentFont = False
-        end
-        object Memo40: TfrxMemoView
-          AllowVectorExport = True
-          Left = 68.031540000000000000
-          Top = 402.409710000000000000
-          Width = 435.472480000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetPromissorias."PRO_TRAB_ENDERECO"]')
-          ParentFont = False
-        end
-        object Memo41: TfrxMemoView
-          AllowVectorExport = True
-          Left = 434.645950000000000000
-          Top = 402.409710000000000000
-          Width = 60.472480000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'N'#250'mero:')
-          ParentFont = False
-        end
-        object Memo42: TfrxMemoView
-          AllowVectorExport = True
-          Left = 498.897960000000000000
-          Top = 402.409710000000000000
-          Width = 170.905380000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetPromissorias."PRO_TRAB_NUMERO"]')
-          ParentFont = False
-        end
-        object Memo43: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 420.086890000000000000
-          Width = 60.472480000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Bairro:')
-          ParentFont = False
-        end
-        object Memo44: TfrxMemoView
-          AllowVectorExport = True
-          Left = 68.031540000000000000
-          Top = 420.086890000000000000
-          Width = 325.866110000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetPromissorias."PRO_TRAB_BAIRRO"]')
-          ParentFont = False
-        end
-        object Memo45: TfrxMemoView
-          AllowVectorExport = True
-          Left = 3.779530000000000000
-          Top = 438.425480000000000000
-          Width = 60.472480000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Cidade:')
-          ParentFont = False
-        end
-        object Memo46: TfrxMemoView
-          AllowVectorExport = True
-          Left = 68.031540000000000000
-          Top = 438.425480000000000000
-          Width = 325.866110000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetPromissorias."PRO_TRAB_CIDADE"]')
-          ParentFont = False
-        end
-        object Memo47: TfrxMemoView
-          AllowVectorExport = True
-          Left = 400.630180000000000000
-          Top = 438.425480000000000000
-          Width = 60.472480000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'UF:')
-          ParentFont = False
-        end
-        object Memo48: TfrxMemoView
-          AllowVectorExport = True
-          Left = 464.882190000000000000
-          Top = 438.425480000000000000
-          Width = 31.062770000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetPromissorias."PRO_TRAB_UF"]')
-          ParentFont = False
-        end
-        object Memo49: TfrxMemoView
-          AllowVectorExport = True
-          Left = 506.457020000000000000
-          Top = 438.425480000000000000
-          Width = 60.472480000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'CEP:')
-          ParentFont = False
-        end
-        object Memo50: TfrxMemoView
-          AllowVectorExport = True
-          Left = 570.709030000000000000
-          Top = 438.425480000000000000
-          Width = 110.432900000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetPromissorias."PRO_TRAB_CEP"]')
-          ParentFont = False
-        end
-        object Memo51: TfrxMemoView
-          AllowVectorExport = True
-          Left = 434.645950000000000000
-          Top = 420.086890000000000000
-          Width = 60.472480000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = []
-          Frame.Typ = []
-          HAlign = haRight
-          Memo.UTF8W = (
-            'Telefone:')
-          ParentFont = False
-        end
-        object Memo52: TfrxMemoView
-          AllowVectorExport = True
-          Left = 498.897960000000000000
-          Top = 420.086890000000000000
-          Width = 170.905380000000000000
-          Height = 18.897650000000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -13
-          Font.Name = 'Microsoft Sans Serif'
-          Font.Style = [fsBold]
-          Frame.Typ = []
-          Memo.UTF8W = (
-            '[frxDBDatasetPromissorias."PRO_TRAB_TELEFONE"]')
-          ParentFont = False
-        end
         object Memo55: TfrxMemoView
           AllowVectorExport = True
           Left = 0.559060000000000000
@@ -9444,9 +9463,171 @@ object DMOrcamento: TDMOrcamento
     end
   end
   object fdmPromissorias: TFDMemTable
-    FieldDefs = <>
+    Active = True
+    FieldDefs = <
+      item
+        Name = 'PRO_EMPRESA'
+        DataType = ftString
+        Size = 255
+      end
+      item
+        Name = 'PRO_EMPRESA_DADOS'
+        DataType = ftMemo
+      end
+      item
+        Name = 'PRO_EMPRESA_CNPJ'
+        DataType = ftString
+        Size = 20
+      end
+      item
+        Name = 'PRO_EMPRESA_RAZAO'
+        DataType = ftString
+        Size = 255
+      end
+      item
+        Name = 'PRO_ORDEM'
+        DataType = ftInteger
+      end
+      item
+        Name = 'PRO_DOCUMENTO'
+        DataType = ftString
+        Size = 20
+      end
+      item
+        Name = 'PRO_NUMERO_VENDA'
+        DataType = ftString
+        Size = 20
+      end
+      item
+        Name = 'PRO_DT_EMISSAO'
+        DataType = ftDate
+      end
+      item
+        Name = 'PRO_DT_VENCIMENTO'
+        DataType = ftDate
+      end
+      item
+        Name = 'PRO_VALOR'
+        DataType = ftCurrency
+        Precision = 19
+      end
+      item
+        Name = 'PRO_EXTENSO'
+        DataType = ftMemo
+      end
+      item
+        Name = 'PRO_SACADO'
+        DataType = ftString
+        Size = 255
+      end
+      item
+        Name = 'PRO_CNPJ_CPF_SACADO'
+        DataType = ftString
+        Size = 20
+      end
+      item
+        Name = 'PRO_END_SACADO'
+        DataType = ftString
+        Size = 255
+      end
+      item
+        Name = 'PRO_BAI_SACADO'
+        DataType = ftString
+        Size = 50
+      end
+      item
+        Name = 'PRO_COM_SACADO'
+        DataType = ftString
+        Size = 100
+      end
+      item
+        Name = 'PRO_CID_SACADO'
+        DataType = ftString
+        Size = 50
+      end
+      item
+        Name = 'PRO_EST_SACADO'
+        DataType = ftString
+        Size = 2
+      end
+      item
+        Name = 'PRO_CEP_SACADO'
+        DataType = ftString
+        Size = 10
+      end
+      item
+        Name = 'PRO_TEL_SACADO'
+        DataType = ftString
+        Size = 20
+      end
+      item
+        Name = 'PRO_VENDEDOR'
+        DataType = ftString
+        Size = 50
+      end
+      item
+        Name = 'PRO_CEL_SACADO'
+        DataType = ftString
+        Size = 20
+      end
+      item
+        Name = 'PRO_TRAB_RAZAO'
+        DataType = ftString
+        Size = 100
+      end
+      item
+        Name = 'PRO_TRAB_COMPLEMENTO'
+        DataType = ftString
+        Size = 80
+      end
+      item
+        Name = 'PRO_TRAB_ENDERECO'
+        DataType = ftString
+        Size = 100
+      end
+      item
+        Name = 'PRO_TRAB_NUMERO'
+        DataType = ftString
+        Size = 20
+      end
+      item
+        Name = 'PRO_TRAB_BAIRRO'
+        DataType = ftString
+        Size = 50
+      end
+      item
+        Name = 'PRO_TRAB_CIDADE'
+        DataType = ftString
+        Size = 50
+      end
+      item
+        Name = 'PRO_TRAB_UF'
+        DataType = ftString
+        Size = 2
+      end
+      item
+        Name = 'PRO_TRAB_CEP'
+        DataType = ftString
+        Size = 10
+      end
+      item
+        Name = 'PRO_TRAB_TELEFONE'
+        DataType = ftString
+        Size = 20
+      end
+      item
+        Name = 'PRO_FAX_SACADO'
+        DataType = ftString
+        Size = 20
+      end>
     IndexDefs = <
       item
+        Name = 'fdmPromissoriasIndex1'
+        Fields = 'PRO_ORDEM'
+      end>
+    Indexes = <
+      item
+        Active = True
         Name = 'fdmPromissoriasIndex1'
         Fields = 'PRO_ORDEM'
       end>
@@ -9684,7 +9865,7 @@ object DMOrcamento: TDMOrcamento
   end
   object frxCupomOrcamento: TfrxReport
     Tag = 1
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -13020,7 +13201,7 @@ object DMOrcamento: TDMOrcamento
     Top = 792
   end
   object frxREL_ABRIR_GAVETA: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -13881,6 +14062,57 @@ object DMOrcamento: TDMOrcamento
     object fdqryTB_NFCEECF_CODIGO_NFCE_VENDA_AGRUPADA: TIntegerField
       FieldName = 'ECF_CODIGO_NFCE_VENDA_AGRUPADA'
       Origin = 'ECF_CODIGO_NFCE_VENDA_AGRUPADA'
+    end
+    object fdqryTB_NFCEECF_ARQUIVO_IMPRESSAO_COZINHA: TStringField
+      FieldName = 'ECF_ARQUIVO_IMPRESSAO_COZINHA'
+      Origin = 'ECF_ARQUIVO_IMPRESSAO_COZINHA'
+      Size = 255
+    end
+    object fdqryTB_NFCEECF_BUSCAR_VEND_CADASTRO: TStringField
+      FieldName = 'ECF_BUSCAR_VEND_CADASTRO'
+      Origin = 'ECF_BUSCAR_VEND_CADASTRO'
+      Size = 1
+    end
+    object fdqryTB_NFCEECF_BAIXAR_COMPOSICAO: TStringField
+      FieldName = 'ECF_BAIXAR_COMPOSICAO'
+      Origin = 'ECF_BAIXAR_COMPOSICAO'
+      Size = 1
+    end
+    object fdqryTB_NFCEECF_PERGUNTAR_LOCAL_VENDA: TStringField
+      FieldName = 'ECF_PERGUNTAR_LOCAL_VENDA'
+      Origin = 'ECF_PERGUNTAR_LOCAL_VENDA'
+      Size = 1
+    end
+    object fdqryTB_NFCEECF_ITEM_KG: TIntegerField
+      FieldName = 'ECF_ITEM_KG'
+      Origin = 'ECF_ITEM_KG'
+    end
+    object fdqryTB_NFCEECF_COPIAS_COZINHA: TIntegerField
+      FieldName = 'ECF_COPIAS_COZINHA'
+      Origin = 'ECF_COPIAS_COZINHA'
+    end
+    object fdqryTB_NFCEECF_ARQUIVO_PAINEL_SENHA: TStringField
+      FieldName = 'ECF_ARQUIVO_PAINEL_SENHA'
+      Origin = 'ECF_ARQUIVO_PAINEL_SENHA'
+      Size = 255
+    end
+    object fdqryTB_NFCEECF_MOSTRAR_ABAIXO_MINIMO: TStringField
+      FieldName = 'ECF_MOSTRAR_ABAIXO_MINIMO'
+      Origin = 'ECF_MOSTRAR_ABAIXO_MINIMO'
+      Size = 1
+    end
+    object fdqryTB_NFCEECF_PDV_NOVO: TStringField
+      FieldName = 'ECF_PDV_NOVO'
+      Origin = 'ECF_PDV_NOVO'
+      Size = 1
+    end
+    object fdqryTB_NFCEECF_PGTO_TOUCH_LINHA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_LINHA'
+      Origin = 'ECF_PGTO_TOUCH_LINHA'
+    end
+    object fdqryTB_NFCEECF_PGTO_TOUCH_COLUNA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_COLUNA'
+      Origin = 'ECF_PGTO_TOUCH_COLUNA'
     end
   end
   object fdqryNFCE_DUPLICADO: TFDQuery
@@ -15500,7 +15732,7 @@ object DMOrcamento: TDMOrcamento
   end
   object frxTicketCozinha: TfrxReport
     Tag = 1
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]

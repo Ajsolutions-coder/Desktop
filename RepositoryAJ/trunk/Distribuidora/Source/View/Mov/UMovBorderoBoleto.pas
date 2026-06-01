@@ -33,7 +33,7 @@ uses
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinVS2010,
   dxSkinWhiteprint, dxSkinXmas2008Blue, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovBorderoBoleto = class(TFrmMovPadrao)

@@ -3,40 +3,43 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
   ClientHeight = 299
   ClientWidth = 569
   OnClose = FormClose
-  ExplicitWidth = 581
-  ExplicitHeight = 337
+  ExplicitWidth = 585
+  ExplicitHeight = 338
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 239
     Width = 569
-    ExplicitTop = 229
-    ExplicitWidth = 565
+    ExplicitTop = 239
+    ExplicitWidth = 569
     inherited btnCancelar: TcxButton
       Left = 264
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 260
+      ExplicitLeft = 264
     end
     inherited btnConfirmar: TcxButton
       Left = 365
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 361
+      ExplicitLeft = 365
     end
     inherited btnFechar: TcxButton
       Left = 466
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 462
+      ExplicitLeft = 466
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 569
     Height = 239
-    ExplicitWidth = 565
-    ExplicitHeight = 229
+    ExplicitWidth = 569
+    ExplicitHeight = 239
     inherited pgcManutencao: TPageControl
       Width = 565
       Height = 235
-      ExplicitWidth = 561
-      ExplicitHeight = 225
+      ExplicitWidth = 565
+      ExplicitHeight = 235
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 557
         ExplicitHeight = 207
@@ -47,8 +50,8 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ExplicitWidth = 553
-          ExplicitHeight = 197
+          ExplicitWidth = 557
+          ExplicitHeight = 207
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 8
@@ -66,8 +69,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 537
-            ExplicitHeight = 181
             object Label3: TLabel
               Left = 199
               Top = 20
@@ -201,8 +202,6 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
               Align = alBottom
               Caption = '| Permiss'#245'es |'
               TabOrder = 4
-              ExplicitTop = 51
-              ExplicitWidth = 527
               object cxdbchckbxPER_ABRIR_GAVETA: TcxDBCheckBox
                 Left = 12
                 Top = 24
@@ -222,6 +221,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 0
+                Transparent = True
               end
               object cxdbchckbxPER_CANCELAR_CUPOM: TcxDBCheckBox
                 Left = 12
@@ -242,6 +242,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 2
+                Transparent = True
               end
               object cxdbchckbxPER_CANCELAR_ITEM: TcxDBCheckBox
                 Left = 12
@@ -262,6 +263,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 3
+                Transparent = True
               end
               object cxdbchckbxPER_DESCONTO_CUPOM: TcxDBCheckBox
                 Left = 141
@@ -282,6 +284,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 4
+                Transparent = True
               end
               object cxdbchckbxPER_DESCONTO_ITEM: TcxDBCheckBox
                 Left = 141
@@ -302,6 +305,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 5
+                Transparent = True
               end
               object cxdbchckbxPER_FECHAMENTO_CAIXA: TcxDBCheckBox
                 Left = 141
@@ -322,6 +326,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 6
+                Transparent = True
               end
               object cxdbchckbxPER_LEITURA_X: TcxDBCheckBox
                 Left = 278
@@ -342,6 +347,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 8
+                Transparent = True
               end
               object cxdbchckbxPER_LIBERAR_VENDA: TcxDBCheckBox
                 Left = 278
@@ -362,6 +368,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 9
+                Transparent = True
               end
               object cxdbchckbxPER_SAIR_SISTEMA: TcxDBCheckBox
                 Left = 278
@@ -382,6 +389,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 11
+                Transparent = True
               end
               object cxdbchckbxPER_SANGRIA: TcxDBCheckBox
                 Left = 407
@@ -402,6 +410,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 12
+                Transparent = True
               end
               object cxdbchckbxPER_SUPRIMENTO: TcxDBCheckBox
                 Left = 407
@@ -422,6 +431,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 13
+                Transparent = True
               end
               object cxdbchckbxPER_REDUCAO_Z: TcxDBCheckBox
                 Left = 407
@@ -442,6 +452,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 14
+                Transparent = True
               end
               object chckPER_LIBERAR_LIMITE: TcxDBCheckBox
                 Left = 278
@@ -462,6 +473,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 10
+                Transparent = True
               end
               object chckPER_FILTRAR_VENDA: TcxDBCheckBox
                 Left = 141
@@ -482,6 +494,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 7
+                Transparent = True
               end
               object chckPER_ALTERAR_PRECO: TcxDBCheckBox
                 Left = 12
@@ -502,6 +515,7 @@ inherited frmManPermissoesECF: TfrmManPermissoesECF
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 1
+                Transparent = True
               end
             end
             object dbedtPER_SENHA: TcxDBTextEdit

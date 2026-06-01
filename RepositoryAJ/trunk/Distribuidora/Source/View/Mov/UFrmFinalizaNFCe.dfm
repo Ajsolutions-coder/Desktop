@@ -13,14 +13,12 @@ object FrmFinalizarNFCe: TFrmFinalizarNFCe
   Font.Name = 'Tahoma'
   Font.Style = []
   KeyPreview = True
-  OldCreateOrder = False
   Position = poScreenCenter
   WindowState = wsMaximized
   OnClose = FormClose
   OnCloseQuery = FormCloseQuery
   OnKeyDown = FormKeyDown
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object pnlFinalizarCupom: TPanel
     Left = 0
@@ -368,6 +366,7 @@ object FrmFinalizarNFCe: TFrmFinalizarNFCe
           object cxgrdbtblvw1: TcxGridDBTableView
             OnKeyDown = cxgrdbtblvwFormasPagamentoDBTableView1KeyDown
             Navigator.Buttons.CustomButtons = <>
+            ScrollbarAnnotations.CustomAnnotations = <>
             DataController.DataModeController.DetailInSQLMode = True
             DataController.DataModeController.GridMode = True
             DataController.DataModeController.SmartRefresh = True
@@ -403,8 +402,8 @@ object FrmFinalizarNFCe: TFrmFinalizarNFCe
             Styles.Content = cxStyle3
             Styles.ContentEven = cxStyle4
             Styles.Inactive = cxStyle1
-            Styles.Selection = cxStyle2
             Styles.Preview = cxStyle2
+            Styles.Selection = cxStyle2
             object gridItensDBTableViewInventarioDBTableView1GridDBTableView2FPG_EMPRESA: TcxGridDBColumn
               DataBinding.FieldName = 'FPG_EMPRESA'
               Visible = False
@@ -722,6 +721,7 @@ object FrmFinalizarNFCe: TFrmFinalizarNFCe
               object cxgrdParcelasDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMNFCe.dsLISTA_NOTA_NFCE_PG
                 DataController.Filter.Options = [fcoCaseInsensitive]
                 DataController.Summary.DefaultGroupSummaryItems = <>
@@ -748,10 +748,10 @@ object FrmFinalizarNFCe: TFrmFinalizarNFCe
                 OptionsView.Indicator = True
                 Styles.Content = cxStyle3
                 Styles.ContentEven = cxStyle4
-                Styles.Inactive = cxStyle1
-                Styles.Selection = cxStyle2
                 Styles.Header = cxStyle5
+                Styles.Inactive = cxStyle1
                 Styles.Preview = cxStyle2
+                Styles.Selection = cxStyle2
                 object gridItensDBTableView1ParcelasDBTableView1NFPG_SEQ_PGTO: TcxGridDBColumn
                   DataBinding.FieldName = 'NFPG_SEQ_PGTO'
                   Width = 53

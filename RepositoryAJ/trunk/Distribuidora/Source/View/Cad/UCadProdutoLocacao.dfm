@@ -2,20 +2,23 @@ inherited FrmCadProdutoLocacao: TFrmCadProdutoLocacao
   Caption = 'Produtos'
   ClientHeight = 559
   ClientWidth = 1076
+  StyleElements = [seFont, seClient, seBorder]
   OnDestroy = FormDestroy
-  ExplicitWidth = 1088
-  ExplicitHeight = 597
+  ExplicitWidth = 1092
+  ExplicitHeight = 598
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1076
     Height = 518
-    ExplicitWidth = 1072
-    ExplicitHeight = 517
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 1076
+    ExplicitHeight = 518
     inherited pnlControles: TPanel
       Top = 453
       Width = 1066
-      ExplicitTop = 452
-      ExplicitWidth = 1062
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 453
+      ExplicitWidth = 1066
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -43,13 +46,20 @@ inherited FrmCadProdutoLocacao: TFrmCadProdutoLocacao
         LookAndFeel.SkinName = ''
         ExplicitLeft = 712
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 1066
-      ExplicitWidth = 1062
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitWidth = 1066
       DesignSize = (
         1066
         46)
+      inherited lb2: TLabel
+        StyleElements = [seFont, seClient, seBorder]
+      end
       inherited cbbFiltro: TcxComboBox
         Top = 69
         Properties.Items.Strings = (
@@ -57,10 +67,9 @@ inherited FrmCadProdutoLocacao: TFrmCadProdutoLocacao
           'C'#211'DIGO'
           'C'#211'DIGO DE BARRAS'
           'REFER'#202'NCIA')
-        TabOrder = 0
         Text = 'DESCRI'#199#195'O'
         ExplicitTop = 69
-        ExplicitWidth = 119
+        ExplicitWidth = 123
         Width = 123
       end
       inherited edtFiltro: TcxTextEdit
@@ -71,35 +80,35 @@ inherited FrmCadProdutoLocacao: TFrmCadProdutoLocacao
         Width = 591
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 1038
         TabOrder = 2
+        ExplicitLeft = 1038
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
         TabOrder = 5
-        ExplicitWidth = 365
+        ExplicitWidth = 369
         Width = 369
       end
       inherited btnConfigura: TcxButton
         Left = 1023
         LookAndFeel.SkinName = ''
         TabOrder = 3
-        ExplicitLeft = 1019
+        ExplicitLeft = 1023
       end
       inherited btnFiltrar: TcxButton
         Left = 983
         LookAndFeel.SkinName = ''
         TabOrder = 4
         OnClick = btnFiltrarClick
-        ExplicitLeft = 979
+        ExplicitLeft = 983
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1066
-      Height = 375
-      ExplicitWidth = 1062
-      ExplicitHeight = 374
+      Height = 351
+      ExplicitWidth = 1066
+      ExplicitHeight = 351
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         FindPanel.DisplayMode = fpdmManual
         FindPanel.ShowClearButton = False
@@ -185,24 +194,40 @@ inherited FrmCadProdutoLocacao: TFrmCadProdutoLocacao
           Options.Editing = False
           Width = 153
         end
+        object cxgrdbclmnCadastroDBTableView1PRD_ESTOQUE: TcxGridDBColumn
+          DataBinding.FieldName = 'PRD_ESTOQUE'
+        end
+        object cxgrdbclmnCadastroDBTableView1Column2: TcxGridDBColumn
+          Caption = 'Estoque Locado'
+          DataBinding.FieldName = 'ESTOQUE_RESERVADO'
+        end
       end
     end
     inherited pnlButoon: TPanel
-      Top = 426
+      Top = 402
       Width = 1066
-      ExplicitTop = 425
-      ExplicitWidth = 1062
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 402
+      ExplicitWidth = 1066
       inherited acttb1: TActionToolBar
         Width = 1064
         ActionManager = actmgrLegenda
-        ExplicitWidth = 1060
+        ExplicitWidth = 1064
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 429
+      ExplicitTop = 429
+      ExplicitWidth = 1066
+      ExplicitHeight = 24
+      Width = 1066
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1076
     Caption = 'Cadastro de Produtos'
-    ExplicitWidth = 1072
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 1076
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 40
@@ -222,41 +247,23 @@ inherited FrmCadProdutoLocacao: TFrmCadProdutoLocacao
     Top = 280
   end
   inherited pmOpcoes: TPopupMenu
-    object AlterarVarios: TMenuItem [0]
-      Caption = 'Alterar V'#225'rios'
-      ImageIndex = 8
-      OnClick = AlterarVariosClick
-    end
-    object DuplicarProduto: TMenuItem [1]
+    object DuplicarProduto: TMenuItem [0]
       Caption = 'Duplicar Produto'
       ImageIndex = 7
       OnClick = DuplicarProdutoClick
     end
-    object Gondola: TMenuItem [2]
-      Caption = 'Enviar para G'#244'ndola'
-      ImageIndex = 11
-      OnClick = GondolaClick
-    end
-    object mniEnviartodososprodutosparaGndola1: TMenuItem [3]
-      Caption = 'Enviar todos os produtos para G'#244'ndola'
-      ImageIndex = 11
-      OnClick = mniEnviartodososprodutosparaGndola1Click
-    end
-    object AjustarEstoque1: TMenuItem [4]
+    object AjustarEstoque1: TMenuItem [1]
       Caption = 'Ajustar Estoque'
-      ImageIndex = 8
+      ImageIndex = 30
       OnClick = AjustarEstoque1Click
     end
-    object AtualizarGrupoRepasseICMS1: TMenuItem [5]
-      Caption = 'Atualizar Grupo Repasse ICMS'
-      OnClick = AtualizarGrupoRepasseICMS1Click
+    object RecalcularEstoque1: TMenuItem [2]
+      Caption = 'Recalcular Estoque'
+      ImageIndex = 17
+      OnClick = RecalcularEstoque1Click
     end
-    object N1: TMenuItem [6]
+    object N1: TMenuItem [3]
       Caption = '-'
-    end
-    object ExportaProdutosSite1: TMenuItem
-      Caption = 'Exporta Produtos Site'
-      OnClick = ExportaProdutosSite1Click
     end
   end
   inherited dxComponentPrinter: TdxComponentPrinter

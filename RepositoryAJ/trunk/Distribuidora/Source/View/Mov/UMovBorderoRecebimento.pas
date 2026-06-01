@@ -40,7 +40,7 @@ uses
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
   FireDAC.Comp.DataSet, FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin,
   Vcl.ActnMan, Vcl.ActnCtrls, cxTextEdit, cxMaskEdit, cxDropDownEdit, UClassGlobal,
-  cxCheckBox;
+  cxCheckBox, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovBorderoRecebimento = class(TFrmCadPadrao)
@@ -76,7 +76,6 @@ type
     procedure btnIncluirClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnFiltrarClick(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
     procedure btnImprimirReciboClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure btnImprimirClick(Sender: TObject);
@@ -85,6 +84,7 @@ type
       AFocusedRecord: TcxCustomGridRecord;
       ANewItemRecordFocusingChanged: Boolean);
     procedure btnImprimirItensComprasClick(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -138,7 +138,7 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovBorderoRecebimento.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovBorderoRecebimento.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TfrmManBorderoRecebimentoConf, frmManBorderoRecebimentoConf);

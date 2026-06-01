@@ -6,7 +6,7 @@ uses
   Winapi.Windows, System.SysUtils, System.Classes, vcl.Dialogs, System.UITypes,
   Vcl.Controls, Vcl.Forms, Vcl.ExtCtrls, vcl.Graphics, Variants,
   cxStyles, DateUtils,
-  Vcl.StdCtrls,
+  Vcl.StdCtrls, cxPC,
   Vcl.Buttons, cxGridLevel, cxGridCustomTableView,
   cxGridDBTableView, cxGrid, cxTextEdit,
   UClassGlobal, Vcl.AppEvnts, ACBrEnterTab,
@@ -46,7 +46,11 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxScrollbarAnnotations, ClipBrd , Vcl.HtmlHelpViewer,
-  cxImageList, Vcl.ToolWin, Vcl.ActnCtrls, cxCheckBox, cxProgressBar;
+  cxImageList, Vcl.ToolWin, Vcl.ActnCtrls, cxCheckBox, cxProgressBar, dxSkinWXI,
+  dxUIAClasses;
+
+// Garantia explicita de short-circuit em expressoes booleanas
+{$BOOLEVAL OFF}
 
 type
   TFrmCadPadrao = class(TForm)
@@ -132,7 +136,6 @@ type
     procedure FecharGrupos1Click(Sender: TObject);
     procedure SalvarGrade1Click(Sender: TObject);
     procedure RestaurarGradeDefault1Click(Sender: TObject);
-    procedure edtPesquisaRapidaPropertiesChange(Sender: TObject);
     procedure tmrPesquisaTimer(Sender: TObject);
     procedure cxgrdCadastroDBTableView1ColumnHeaderClick(Sender: TcxGridTableView; AColumn: TcxGridColumn);
     procedure cxgrdCadastroDBTableView1MouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
@@ -141,8 +144,19 @@ type
     procedure mntmControledeImpresso1Click(Sender: TObject);
     procedure edtFiltroKeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
+    procedure FormDestroy(Sender: TObject);
+    procedure cxgrdCadastroDBTableView1CustomDrawCell(
+      Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+      AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
   private
     { Private declarations }
+    FQueryControle: TFDQuery;
+    FSqlOriginal: string;
+    FTextoHighlight: string;
+  protected
+    function CampoPermiteHighlight(const ACampo: string): Boolean; virtual;
+    procedure DrawHighlightedTextAll(ACanvas: TcxCanvas; const ARect: TRect;  const AText, AHighlight: string; ASelected: Boolean);
+    function PosExInsensitive(const ASubText, AText: string; AOffset: Integer = 1): Integer;
  protected
     function MontarFiltroGrid(): string;
     function MontarOrderBy(): string;
@@ -150,7 +164,6 @@ type
     procedure EnviarEmailImpressao(pRegistro: integer; pEmail: string = ''; pNome: string = ''; pListaEmails: TStringList = nil);
     procedure EnviarWhastsAppImpressao(pRegistro: integer; pTelefone: string = ''; pNome: string = '';pVariosIds: String = '');
     procedure EnviarVariosWhatsAppImpressao(pListaEmails: TListaEmails);
-
 
   public
     { Public declarations }
@@ -162,6 +175,9 @@ type
     vHint: THintWindow;
     vTempo: Integer;
     Permissao: TPermissao;
+
+    procedure DefinirQueryPadrao(AQuery: TFDQuery);
+    procedure RestaurarQueryPadrao;
   end;
 
   TcxGridTableControllerAccess = class (TcxGridTableController);
@@ -240,9 +256,10 @@ end;
 
 procedure TFrmCadPadrao.btnSairClick(Sender: TObject);
 begin
-//  Self.Close;
+  // BUG #7 corrigido: usa 'is' em vez de comparar ClassName por string,
+  // alem de verificar se Parent esta atribuido.
   try
-    if (Self.Parent.ClassName = 'TcxTabSheet') then
+    if Assigned(Self.Parent) and (Self.Parent is TcxTabSheet) then
     begin
       keybd_event(27, 0, KEYEVENTF_EXTENDEDKEY, 0);
       keybd_event(27, 0, KEYEVENTF_KEYUP, 0);
@@ -259,6 +276,11 @@ begin
   vAcaoManutencao := 'V';
 end;
 
+function TFrmCadPadrao.CampoPermiteHighlight(const ACampo: string): Boolean;
+begin
+  Result := True;
+end;
+
 procedure TFrmCadPadrao.cxgrdCadastroDBTableView1CellDblClick(
   Sender: TcxCustomGridTableView; ACellViewInfo: TcxGridTableDataCellViewInfo;
   AButton: TMouseButton; AShift: TShiftState; var AHandled: Boolean);
@@ -271,14 +293,24 @@ end;
 
 procedure TFrmCadPadrao.cxgrdCadastroDBTableView1ColumnHeaderClick(Sender: TcxGridTableView; AColumn: TcxGridColumn);
 begin
+  // Apenas dispara o timer com o intervalo padrao - as atribuicoes
+  // intermediarias de vTempo e Interval que existiam antes nao surtiam efeito
+  // porque o codigo eh sincrono e o timer so dispara depois.
   if (fdqryTB_FILTROSFTR_PAGINAR.AsString = 'S') and (fdqryTB_FILTROSFTR_MAX_REG.AsInteger > 0) then
   begin
-    vTempo := 1;
-    tmrPesquisa.Interval := 10;
-    tmrPesquisa.Enabled := True;
-    tmrPesquisa.Interval := 500;
     vTempo := 0;
+    tmrPesquisa.Interval := 500;
+    tmrPesquisa.Enabled := True;
   end;
+end;
+
+procedure TFrmCadPadrao.cxgrdCadastroDBTableView1CustomDrawCell(
+  Sender: TcxCustomGridTableView;
+  ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableDataCellViewInfo;
+  var ADone: Boolean);
+begin
+  ADone := False;
 end;
 
 procedure TFrmCadPadrao.cxgrdCadastroDBTableView1MouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
@@ -287,52 +319,137 @@ begin
    Clipboard.asText := (TFDQuery(cxgrdCadastroDBTableView1.DataController.DataSet).SQL.text);
 end;
 
-procedure TFrmCadPadrao.edtFiltroKeyDown(Sender: TObject; var Key: Word;
-  Shift: TShiftState);
+procedure TFrmCadPadrao.DefinirQueryPadrao(AQuery: TFDQuery);
 begin
-  if ((Key = VK_RETURN) or (Key = VK_TAB)) then
+  FQueryControle := AQuery;
+
+  if Assigned(FQueryControle) then
+    FSqlOriginal := FQueryControle.SQL.Text
+  else
+    FSqlOriginal := '';
+end;
+
+
+procedure TFrmCadPadrao.DrawHighlightedTextAll(ACanvas: TcxCanvas; const ARect: TRect;
+  const AText, AHighlight: string; ASelected: Boolean);
+var
+  vBusca: string;
+  vPos, vInicio, vX: Integer;
+  vParte: string;
+  vRect: TRect;
+  vBackColor: TColor;
+  vTextColor: TColor;
+begin
+  if ASelected then
   begin
-    try
-      try
-        pgbStatus.Visible := True;
-        pgbStatus.Position := 100;
-        pgbStatus.Refresh;
-        cxgrdCadastroDBTableView1.DataController.FindCriteria.text := (edtFiltro.Text);
-      except
-        on E : Exception do
-        begin
-          MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-        end;
+    vBackColor := clHighlight;
+    vTextColor := clHighlightText;
+  end
+  else
+  begin
+    vBackColor := clWindow;
+    vTextColor := clWindowText;
+  end;
+
+  ACanvas.Brush.Color := vBackColor;
+  ACanvas.Font.Color := vTextColor;
+  ACanvas.FillRect(ARect);
+
+  if (AText = '') or (Trim(AHighlight) = '') then
+  begin
+    ACanvas.DrawText(AText, ARect, cxAlignLeft or cxAlignVCenter or cxSingleLine);
+    Exit;
+  end;
+
+  vBusca := AHighlight;
+  vInicio := 1;
+  vX := ARect.Left + 2;
+
+  while vInicio <= Length(AText) do
+  begin
+    vPos := PosExInsensitive(vBusca, AText, vInicio);
+
+    if vPos = 0 then
+    begin
+      vParte := Copy(AText, vInicio, MaxInt);
+      if vParte <> '' then
+      begin
+        vRect := Rect(vX, ARect.Top, ARect.Right, ARect.Bottom);
+        ACanvas.Brush.Style := bsClear;
+        ACanvas.DrawText(vParte, vRect, cxAlignLeft or cxAlignVCenter or cxSingleLine);
+        ACanvas.Brush.Style := bsSolid;
       end;
+      Break;
+    end;
+
+    vParte := Copy(AText, vInicio, vPos - vInicio);
+    if vParte <> '' then
+    begin
+      vRect := Rect(vX, ARect.Top, ARect.Right, ARect.Bottom);
+      ACanvas.Brush.Style := bsClear;
+      ACanvas.DrawText(vParte, vRect, cxAlignLeft or cxAlignVCenter or cxSingleLine);
+      ACanvas.Brush.Style := bsSolid;
+      Inc(vX, ACanvas.TextWidth(vParte));
+    end;
+
+    vParte := Copy(AText, vPos, Length(vBusca));
+    if vParte <> '' then
+    begin
+      vRect := Rect(vX, ARect.Top, vX + ACanvas.TextWidth(vParte) + 4, ARect.Bottom);
+
+      ACanvas.Brush.Color := clYellow;
+      ACanvas.Font.Color := clBlack;
+      ACanvas.FillRect(vRect);
+
+      ACanvas.Brush.Style := bsClear;
+      ACanvas.DrawText(vParte, vRect, cxAlignLeft or cxAlignVCenter or cxSingleLine);
+      ACanvas.Brush.Style := bsSolid;
+
+      ACanvas.Brush.Color := vBackColor;
+      ACanvas.Font.Color := vTextColor;
+
+      Inc(vX, ACanvas.TextWidth(vParte));
+    end;
+
+    vInicio := vPos + Length(vBusca);
+  end;
+end;
+
+procedure TFrmCadPadrao.edtFiltroKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+var
+  vTexto: string;
+begin
+  if Key in [VK_RETURN, VK_TAB] then
+  begin
+    Key := 0;
+
+    pgbStatus.Visible := True;
+    try
+      pgbStatus.Position := 100;
+      pgbStatus.Refresh;
+
+      vTexto := Trim(edtFiltro.Text);
+
+      // volta ao comportamento visual nativo
+      cxgrdCadastroDBTableView1.FindPanel.HighlightSearchResults := True;
+      cxgrdCadastroDBTableView1.FindPanel.UseExtendedSyntax := False;
+
+      if vTexto = '' then
+        cxgrdCadastroDBTableView1.DataController.FindCriteria.Text := ''
+      else
+        cxgrdCadastroDBTableView1.DataController.FindCriteria.Text := vTexto;
+
     finally
       pgbStatus.Visible := False;
-      FreeAndNil(vHint);
     end;
   end;
 end;
 
 procedure TFrmCadPadrao.edtFiltroPropertiesChange(Sender: TObject);
 begin
-//  try
-//    //TcxGridTableControllerAccess(cxgrdCadastroDBTableView1.Controller).ApplyFindFilterText(edtFiltro.Text);
-//    pgbStatus.Visible := True;
-//    pgbStatus.Position := 100;
-//    pgbStatus.Refresh;
-//
-//    cxgrdCadastroDBTableView1.DataController.FindCriteria.text := (edtFiltro.Text);
-//  except
-//    on E : Exception do
-//    begin
-//      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-//    end;
-//  end;
-end;
-
-procedure TFrmCadPadrao.edtPesquisaRapidaPropertiesChange(Sender: TObject);
-begin
-  vTempo := 0;
-  tmrPesquisa.Interval := 500;
-  tmrPesquisa.Enabled := True;
+//  vTempo := 0;
+//  tmrPesquisa.Interval := 500;
+//  tmrPesquisa.Enabled := True;
 end;
 
 procedure TFrmCadPadrao.FecharGrupos1Click(Sender: TObject);
@@ -343,6 +460,16 @@ end;
 procedure TFrmCadPadrao.FormActivate(Sender: TObject);
 begin
   Self.WindowState := wsNormal;
+end;
+
+procedure TFrmCadPadrao.FormDestroy(Sender: TObject);
+begin
+  RestaurarQueryPadrao;
+  if Assigned(FQueryControle) then
+  begin
+    if FQueryControle.Active then
+      FQueryControle.Close;
+  end
 end;
 
 procedure TFrmCadPadrao.FormKeyDown(Sender: TObject; var Key: Word;
@@ -386,8 +513,6 @@ begin
     cxgrdCadastroDBTableView1.RestoreFromIniFile(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini');
 
   // dimensão padrão
-//  Self.Height := 600;
-//  Self.Width := 800;
   if (not(TGlobal.GetInstance.UsuarioSistema) and not(TGlobal.GetInstance.Demo)) then
   begin
     Permissao := TGlobal.GetInstance.HabilitarFuncoesForm(vAction);
@@ -426,10 +551,11 @@ begin
 
       Application.CreateForm(TFrmManEnviaEmail, FrmManEnviaEmail);
       try
+        // BUG #9 corrigido: indentacao do else
         if Assigned(pListaEmails) then
           FrmManEnviaEmail.ParametroAbertura.pString01 := pListaEmails.Text
         else
-        FrmManEnviaEmail.ParametroAbertura.pString01 := pEmail;
+          FrmManEnviaEmail.ParametroAbertura.pString01 := pEmail;
         FrmManEnviaEmail.vTabela := vNomeTabela;
         FrmManEnviaEmail.vTabelaDescricao := vDescricaoTabela;
         if (FrmManEnviaEmail.ShowModal = mrOk) then
@@ -470,8 +596,10 @@ var
   vLista: TStringList;
   I: Integer;
   Ids: String;
-  vErros: String;
 begin
+  // BUG #5 corrigido: vLista agora eh criada dentro de try..finally para
+  // garantir liberacao mesmo se Application.CreateForm falhar ou o usuario
+  // cancelar o modal de impressoes.
   try
     if Trim(TGlobal.GetInstance.EmpnEmailUsuario) = EmptyStr then
       raise Exception.Create('Não existe e-mail cadastrado.' + sLineBreak + 'Configure o envio do e-mail no cadastro de empresa.');
@@ -492,63 +620,62 @@ begin
       end;
 
       vLista := TStringList.Create;
-      for I := Low(pListaEmails) to High(pListaEmails) do
-      begin
-        vLista.Add(pListaEmails[I].Emails);
-      end;
-
-      Application.CreateForm(TFrmManEnviaEmail, FrmManEnviaEmail);
       try
-        if Assigned(pListaEmails) then
-          FrmManEnviaEmail.ParametroAbertura.pString01 := vLista.Text;
+        for I := Low(pListaEmails) to High(pListaEmails) do
+          vLista.Add(pListaEmails[I].Emails);
 
-        FrmManEnviaEmail.vTabela := vNomeTabela;
-        FrmManEnviaEmail.vTabelaDescricao := vDescricaoTabela;
-        if (FrmManEnviaEmail.ShowModal = mrOk) then
-        begin
-          FrmLoadingNFe := TFrmLoadingNFe.Create(nil, 'Enviando Impressão por e-mail', 'G');
-          try
-            if (FrmManEnviaEmail.ParametroAbertura.pInteger01 = 0) then
-            begin
-              for I := Low(pListaEmails) to High(pListaEmails) do
+        Application.CreateForm(TFrmManEnviaEmail, FrmManEnviaEmail);
+        try
+          if Assigned(pListaEmails) then
+            FrmManEnviaEmail.ParametroAbertura.pString01 := vLista.Text;
+
+          FrmManEnviaEmail.vTabela := vNomeTabela;
+          FrmManEnviaEmail.vTabelaDescricao := vDescricaoTabela;
+          if (FrmManEnviaEmail.ShowModal = mrOk) then
+          begin
+            FrmLoadingNFe := TFrmLoadingNFe.Create(nil, 'Enviando Impressão por e-mail', 'G');
+            try
+              if (FrmManEnviaEmail.ParametroAbertura.pInteger01 = 0) then
               begin
-                FrmLoadingNFe.mmoResposta.Lines.Add('Enviando e-mail para ' + pListaEmails[I].Emails);
+                for I := Low(pListaEmails) to High(pListaEmails) do
+                begin
+                  FrmLoadingNFe.mmoResposta.Lines.Add('Enviando e-mail para ' + pListaEmails[I].Emails);
+                  UGeradorRelatorio.EnviarImpressaoEmail(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger,
+                                                     0,
+                                                     pListaEmails[I].Ids,
+                                                     pListaEmails[I].Emails,
+                                                     FrmManEnviaEmail.cbbAssunto.Text,
+                                                     FrmManEnviaEmail.mmoMensagem.Text + iif(pListaEmails[i].Nome <> EmptyStr, sLineBreak + sLineBreak + 'Destinatário: ' + pListaEmails[i].Nome, ''),
+                                                     nil,
+                                                     FrmManEnviaEmail.vListaAnexos);
+                end;
+              end
+              else
+              begin
+                Ids := '';
+                for I := Low(pListaEmails) to High(pListaEmails) do
+                begin
+                  Ids := iif(Ids = '', '', ', ') + pListaEmails[I].Ids;
+                end;
+                FrmLoadingNFe.mmoResposta.Lines.Add('Enviando e-mail para ' + FrmManEnviaEmail.vListaDestinatarios.Text);
                 UGeradorRelatorio.EnviarImpressaoEmail(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger,
-                                                   0,
-                                                   pListaEmails[I].Ids,
-                                                   pListaEmails[I].Emails,
-                                                   FrmManEnviaEmail.cbbAssunto.Text,
-                                                   FrmManEnviaEmail.mmoMensagem.Text + iif(pListaEmails[i].Nome <> EmptyStr, sLineBreak + sLineBreak + 'Destinatário: ' + pListaEmails[i].Nome, ''),
-                                                   nil,
-                                                   FrmManEnviaEmail.vListaAnexos);
+                                                     0,
+                                                     Ids,
+                                                     '',
+                                                     FrmManEnviaEmail.cbbAssunto.Text,
+                                                     FrmManEnviaEmail.mmoMensagem.Text,
+                                                     FrmManEnviaEmail.vListaDestinatarios,
+                                                     FrmManEnviaEmail.vListaAnexos);
               end;
-            end
-            else
-            begin
-              Ids := '';
-              for I := Low(pListaEmails) to High(pListaEmails) do
-              begin
-                Ids := iif(Ids = '', '', ', ') + pListaEmails[I].Ids;
-              end;
-              FrmLoadingNFe.mmoResposta.Lines.Add('Enviando e-mail para ' + FrmManEnviaEmail.vListaDestinatarios.Text);
-              UGeradorRelatorio.EnviarImpressaoEmail(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger,
-                                                   0,
-                                                   Ids,
-                                                   '',
-                                                   FrmManEnviaEmail.cbbAssunto.Text,
-                                                   FrmManEnviaEmail.mmoMensagem.Text,
-                                                   FrmManEnviaEmail.vListaDestinatarios,
-                                                   FrmManEnviaEmail.vListaAnexos);
+            finally
+              FreeAndNil(FrmLoadingNFe);
             end;
-          finally
-            FreeAndNil(FrmLoadingNFe);
           end;
+        finally
+          FreeAndNil(FrmManEnviaEmail);
         end;
       finally
-        FreeAndNil(FrmManEnviaEmail);
-
-        if Assigned(vLista) then
-          FreeAndNil(vLista);
+        FreeAndNil(vLista);
       end;
     finally
       UClassImpressoes.FecharQueryPesquisa;
@@ -565,7 +692,7 @@ procedure TFrmCadPadrao.EnviarWhastsAppImpressao(pRegistro: integer; pTelefone,
   pNome, pVariosIds: String);
 var
   Tipo: String;
-  i:Integer;
+  i: Integer;
 begin
   try
     UClassImpressoes.AbrirQueryPesquisa(Self.Name);
@@ -583,48 +710,49 @@ begin
           FreeAndNil(FrmManImpressoesTela);
         end;
       end;
+
+      // BUG #6 corrigido: o try..finally agora engloba o CreateForm,
+      // garantindo liberacao do FrmManEnviaEmail mesmo se o usuario cancelar
+      // o modal (antes vazava memoria nesse caso).
       Application.CreateForm(TFrmManEnviaEmail, FrmManEnviaEmail);
+      try
+        FrmManEnviaEmail.ParametroAbertura.pString01 := pTelefone;
+        FrmManEnviaEmail.ParametroAbertura.pString02 := 'Celular';
+        FrmManEnviaEmail.ParametroAbertura.pString03 := pNome;
 
-      FrmManEnviaEmail.ParametroAbertura.pString01 := pTelefone;
-      FrmManEnviaEmail.ParametroAbertura.pString02 := 'Celular';
-      FrmManEnviaEmail.ParametroAbertura.pString03 := pNome;
+        FrmManEnviaEmail.vTabela := vNomeTabela;
+        FrmManEnviaEmail.vTabelaDescricao := vDescricaoTabela;
+        FrmManEnviaEmail.cbJPG.Visible := true;
 
-      FrmManEnviaEmail.vTabela := vNomeTabela;
-      FrmManEnviaEmail.vTabelaDescricao := vDescricaoTabela;
-      FrmManEnviaEmail.cbJPG.Visible := true;
-
-      if (FrmManEnviaEmail.ShowModal = mrOk) then
-      begin
+        if (FrmManEnviaEmail.ShowModal = mrOk) then
+        begin
+          ConstruiSplash('Enviando Impressão por WhatsApp', 'E');
           try
-            begin
-              ConstruiSplash('Enviando Impressão por WhatsApp', 'E');
-              try
-              Tipo := 'PDF';
-              if FrmManEnviaEmail.cbJPG.Checked then
+            Tipo := 'PDF';
+            if FrmManEnviaEmail.cbJPG.Checked then
               Tipo := 'JPG';
 
-              for I := 0 to FrmManEnviaEmail.mmoListaDestinatarios.Lines.Count -1 do
-              begin
-                if pVariosIds <> '' then
-                   UGeradorRelatorio.EnviarImpressaoWhatsApp(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger,
-                                                         pRegistro,
-                                                         FrmManEnviaEmail.mmoListaDestinatarios.lines.strings[i],
-                                                         FrmManEnviaEmail.cbbAssunto.Text,
-                                                         FrmManEnviaEmail.mmoMensagem.Text, pVariosIds, Tipo)
-                else
-                   UGeradorRelatorio.EnviarImpressaoWhatsApp(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger,
-                                                         pRegistro,
-                                                         FrmManEnviaEmail.mmoListaDestinatarios.lines.strings[i],
-                                                         FrmManEnviaEmail.cbbAssunto.Text,
-                                                         FrmManEnviaEmail.mmoMensagem.Text, '', Tipo);
-              end;
-              finally
-                DestruirSplash();
-              end;
+            for I := 0 to FrmManEnviaEmail.mmoListaDestinatarios.Lines.Count - 1 do
+            begin
+              if pVariosIds <> '' then
+                UGeradorRelatorio.EnviarImpressaoWhatsApp(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger,
+                                                       pRegistro,
+                                                       FrmManEnviaEmail.mmoListaDestinatarios.lines.strings[i],
+                                                       FrmManEnviaEmail.cbbAssunto.Text,
+                                                       FrmManEnviaEmail.mmoMensagem.Text, pVariosIds, Tipo)
+              else
+                UGeradorRelatorio.EnviarImpressaoWhatsApp(DMImpressoes.fdqryPESQUISA_IMPRESSAOIMP_ARQUIVO.AsInteger,
+                                                       pRegistro,
+                                                       FrmManEnviaEmail.mmoListaDestinatarios.lines.strings[i],
+                                                       FrmManEnviaEmail.cbbAssunto.Text,
+                                                       FrmManEnviaEmail.mmoMensagem.Text, '', Tipo);
             end;
           finally
-            FreeAndNil(FrmManEnviaEmail);
+            DestruirSplash();
           end;
+        end;
+      finally
+        FreeAndNil(FrmManEnviaEmail);
       end;
     finally
       UClassImpressoes.FecharQueryPesquisa;
@@ -661,9 +789,8 @@ begin
 end;
 
 procedure TFrmCadPadrao.mntmControledeImpresso1Click(Sender: TObject);
-var
-  pAberturaLayout: TParametro;
 begin
+  // BUG #10 corrigido: variavel local pAberturaLayout era declarada e nunca usada.
   FrmCadImpressoes := TFrmCadImpressoes.Create(Self);
   FrmCadImpressoes.vTela := Self.name;
   FrmCadImpressoes.vDescricaoTela := Self.Caption;
@@ -679,36 +806,40 @@ var
   I, OutInt: Integer;
   OutFloat: Double;
   vFiltro: string;
+  vCol: TcxGridDBColumn;
 begin
   vFiltro := EmptyStr;
   if (fdqryTB_FILTROSFTR_PAGINAR.AsString = 'S') and (fdqryTB_FILTROSFTR_MAX_REG.AsInteger > 0) and (edtFiltro.Text <> EmptyStr) then
   begin
     for I := 0 to cxgrdCadastroDBTableView1.ColumnCount - 1 do
     begin
+      // Variavel local melhora legibilidade e desempenho (evita resolver
+      // a cadeia de propriedades 6 vezes para a mesma coluna).
+      vCol := TcxGridDBColumn(cxgrdCadastroDBTableView1.Columns[I]);
       try
-         if (cxgrdCadastroDBTableView1.Columns[I].DataBinding.FieldName = EmptyStr) or
-            not(cxgrdCadastroDBTableView1.Columns[I].Visible) or
-            not(cxgrdCadastroDBTableView1.Columns[I].PropertiesClassName = '') or
-            (cxgrdCadastroDBTableView1.Columns[I].DataBinding.ValueType = 'DateTime') or
-            ((cxgrdCadastroDBTableView1.Columns[I].DataBinding.ValueType = 'Integer')
-              and not(TryStrToInt(edtFiltro.Text,OutInt))) or
-            ((cxgrdCadastroDBTableView1.Columns[I].DataBinding.ValueType = 'FMTBcd')
-              and not(TryStrToFloat(edtFiltro.Text,OutFloat))) or
-            (cxgrdCadastroDBTableView1.Columns[I].DataBinding.ValueType = 'SQLTimeStamp') or
-            not(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.FieldKind = fkData) or
-            (cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.Tag <> 0) or
-            (cxgrdCadastroDBTableView1.Columns[I].Tag <> 0) then    // IMPORTANTE para a coluna não participar do filtro é só mudar a Tag do Field para 1
+        // BUG #4 corrigido: verifica Field = nil ANTES de acessar membros do Field.
+        if (vCol.DataBinding.FieldName = EmptyStr) or
+           not(vCol.Visible) or
+           not(vCol.PropertiesClassName = '') or
+           (vCol.DataBinding.ValueType = 'DateTime') or
+           ((vCol.DataBinding.ValueType = 'Integer') and not(TryStrToInt(edtFiltro.Text, OutInt))) or
+           ((vCol.DataBinding.ValueType = 'FMTBcd') and not(TryStrToFloat(edtFiltro.Text, OutFloat))) or
+           (vCol.DataBinding.ValueType = 'SQLTimeStamp') or
+           (vCol.DataBinding.Field = nil) or
+           not(vCol.DataBinding.Field.FieldKind = fkData) or
+           (vCol.DataBinding.Field.Tag <> 0) or
+           (vCol.Tag <> 0) then    // IMPORTANTE para a coluna não participar do filtro é só mudar a Tag do Field para 1
           Continue;
         if (vFiltro <> EmptyStr) then
           vFiltro := vFiltro + ' or ';
-        if (trim(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.ConstraintErrorMessage) <> EmptyStr) then
-          vFiltro := vFiltro + '(' + trim(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.ConstraintErrorMessage) + ' like ' + QuotedStr('%' + edtFiltro.Text + '%') + ')'
+        if (trim(vCol.DataBinding.Field.ConstraintErrorMessage) <> EmptyStr) then
+          vFiltro := vFiltro + '(' + trim(vCol.DataBinding.Field.ConstraintErrorMessage) + ' like ' + QuotedStr('%' + edtFiltro.Text + '%') + ')'
         else
-          vFiltro := vFiltro + '(' + cxgrdCadastroDBTableView1.Columns[I].DataBinding.FieldName + ' like ' + QuotedStr('%' + edtFiltro.Text + '%') + ')';
+          vFiltro := vFiltro + '(' + vCol.DataBinding.FieldName + ' like ' + QuotedStr('%' + edtFiltro.Text + '%') + ')';
       except
         on E : Exception do
         begin
-          MessageDlg(TGlobal.GetInstance.TraduzirErro('Campo: ' + cxgrdCadastroDBTableView1.Columns[I].DataBinding.FieldName + slineBreak + E.Message, nil), mtWarning, [mbOK], 0);
+          MessageDlg(TGlobal.GetInstance.TraduzirErro('Campo: ' + vCol.DataBinding.FieldName + slineBreak + E.Message, nil), mtWarning, [mbOK], 0);
         end;
       end;
     end;
@@ -720,39 +851,65 @@ function TFrmCadPadrao.MontarOrderBy: string;
 var
   I: Integer;
   vOrder: string;
+  vCol: TcxGridDBColumn;
 begin
   vOrder := EmptyStr;
   if (fdqryTB_FILTROSFTR_PAGINAR.AsString = 'S') and (fdqryTB_FILTROSFTR_MAX_REG.AsInteger > 0) then
   begin
     for I := 0 to cxgrdCadastroDBTableView1.ColumnCount - 1 do
     begin
-      if (cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field = nil) or
-         not(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.FieldKind = fkData) or
-         (cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.Tag <> 0) or
-         (cxgrdCadastroDBTableView1.Columns[I].Tag <> 0) then    // IMPORTANTE para a coluna não participar do filtro é só mudar a Tag do Field para 1
+      vCol := TcxGridDBColumn(cxgrdCadastroDBTableView1.Columns[I]);
+
+      // BUG #4 corrigido: Field = nil testado primeiro garante curto-circuito
+      // mesmo se {$BOOLEVAL ON} estiver setado em algum lugar.
+      if (vCol.DataBinding.Field = nil) then
         Continue;
-      if (cxgrdCadastroDBTableView1.Columns[I].SortOrder = soAscending) then
+
+      if not(vCol.DataBinding.Field.FieldKind = fkData) or
+         (vCol.DataBinding.Field.Tag <> 0) or
+         (vCol.Tag <> 0) then    // IMPORTANTE para a coluna não participar do filtro é só mudar a Tag do Field para 1
+        Continue;
+
+      if (vCol.SortOrder = soAscending) then
       begin
         if (vOrder = EmptyStr) then
-          vOrder := vOrder + ' order by ' else vOrder := vOrder + ', ';
-        if (trim(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.ConstraintErrorMessage) <> EmptyStr) then
-          vOrder := vOrder  + (trim(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.ConstraintErrorMessage))
+          vOrder := vOrder + ' order by '
         else
-          vOrder := vOrder  + cxgrdCadastroDBTableView1.Columns[I].DataBinding.FieldName;
+          vOrder := vOrder + ', ';
+        if (trim(vCol.DataBinding.Field.ConstraintErrorMessage) <> EmptyStr) then
+          vOrder := vOrder + (trim(vCol.DataBinding.Field.ConstraintErrorMessage))
+        else
+          vOrder := vOrder + vCol.DataBinding.FieldName;
       end
       else
-      if (cxgrdCadastroDBTableView1.Columns[I].SortOrder = soDescending) then
+      if (vCol.SortOrder = soDescending) then
       begin
         if (vOrder = EmptyStr) then
-          vOrder := vOrder + ' order by ' else vOrder := vOrder +', ';
-        if (trim(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.ConstraintErrorMessage) <> EmptyStr) then
-          vOrder := vOrder  + (trim(cxgrdCadastroDBTableView1.Columns[I].DataBinding.Field.ConstraintErrorMessage) + ' desc')
+          vOrder := vOrder + ' order by '
         else
-          vOrder := vOrder  + cxgrdCadastroDBTableView1.Columns[I].DataBinding.FieldName + ' desc' ;
+          vOrder := vOrder + ', ';
+        if (trim(vCol.DataBinding.Field.ConstraintErrorMessage) <> EmptyStr) then
+          vOrder := vOrder + (trim(vCol.DataBinding.Field.ConstraintErrorMessage) + ' desc')
+        else
+          vOrder := vOrder + vCol.DataBinding.FieldName + ' desc';
       end;
     end;
   end;
   Result := vOrder;
+end;
+
+
+function TFrmCadPadrao.PosExInsensitive(const ASubText, AText: string;
+  AOffset: Integer): Integer;
+var
+  vTexto, vSub: string;
+begin
+  vTexto := AnsiUpperCase(AText);
+  vSub   := AnsiUpperCase(ASubText);
+
+  Result := Pos(vSub, Copy(vTexto, AOffset, MaxInt));
+  if Result > 0 then
+    Result := Result + AOffset - 1;
 end;
 
 procedure TFrmCadPadrao.RestaurarGradeDefault1Click(Sender: TObject);
@@ -762,6 +919,17 @@ begin
     DeleteFile(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini');
   finally
     FreeAndNil(vHint);
+  end;
+end;
+
+procedure TFrmCadPadrao.RestaurarQueryPadrao;
+begin
+  if Assigned(FQueryControle) then
+  begin
+    if FQueryControle.Active then
+      FQueryControle.Close;
+
+    FQueryControle.SQL.Text := FSqlOriginal;
   end;
 end;
 
@@ -779,10 +947,9 @@ begin
 end;
 
 procedure TFrmCadPadrao.tmrPesquisaTimer(Sender: TObject);
-
 begin
- vTempo := vTempo + 1;
- if (fdqryTB_FILTROSFTR_PAGINAR.AsString = 'S') and (fdqryTB_FILTROSFTR_MAX_REG.AsInteger > 0) then
+  vTempo := vTempo + 1;
+  if (fdqryTB_FILTROSFTR_PAGINAR.AsString = 'S') and (fdqryTB_FILTROSFTR_MAX_REG.AsInteger > 0) then
   begin
     if vTempo = 2 then
     begin
@@ -792,18 +959,18 @@ begin
   end
   else
   begin
-   if vTempo = 2 then
-   begin
-    cxgrdCadastroDBTableView1.DataController.Filter.BeginUpdate;
-    try
-      cxgrdCadastroDBTableView1.DataController.Filter.Root.Clear;
-      cxgrdCadastroDBTableView1.DataController.Filter.Root.AddItem(cxgrdCadastro,  foLike, '%' + edtPesquisaRapida.Text + '%', edtPesquisaRapida.Text);
-    finally
-      cxgrdCadastroDBTableView1.DataController.Filter.EndUpdate;
+    if vTempo = 2 then
+    begin
+      cxgrdCadastroDBTableView1.DataController.Filter.BeginUpdate;
+      try
+        cxgrdCadastroDBTableView1.DataController.Filter.Root.Clear;
+        cxgrdCadastroDBTableView1.DataController.Filter.Root.AddItem(cxgrdCadastro, foLike, '%' + edtPesquisaRapida.Text + '%', edtPesquisaRapida.Text);
+      finally
+        cxgrdCadastroDBTableView1.DataController.Filter.EndUpdate;
+      end;
+      cxgrdCadastroDBTableView1.DataController.Filter.Active := True;
+      tmrPesquisa.Enabled := False;
     end;
-    cxgrdCadastroDBTableView1.DataController.Filter.Active := True;
-    tmrPesquisa.Enabled := False;
-   end;
   end;
 end;
 
@@ -820,5 +987,3 @@ begin
 end;
 
 end.
-
-

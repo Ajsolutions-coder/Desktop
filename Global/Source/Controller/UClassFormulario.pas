@@ -2,7 +2,7 @@ unit UClassFormulario;
 
 interface
 
-uses ActnMan, ActnList, FireDAC.Comp.Client, UDMBase, UDMFormulario, SysUtils, DB;
+uses ActnMan, ActnList, FireDAC.Comp.Client, UDMBase, UDMFormulario, SysUtils, DB, Classes, Forms;
 
 Type
   TFormulario = Class
@@ -18,6 +18,8 @@ Type
   End;
 
   procedure PreencherTabelaAcoes(PAcoes: TActionManager);//Atualiza Ações no BD
+  procedure PreencherTabelaAcoesNovo(PAcoes: TActionManager);//Atualiza Ações no BD
+
   function ExisteAcao(NomeAcao: String): Boolean;
   procedure CadastraAcao(NomeAcao, DescricaoAcao: String; pHabilitar: String = 'S');
   function UltimoCodigoAcao: Integer;
@@ -28,6 +30,7 @@ Type
   procedure MarcarDesmarcarFormularios(pSituacao: string);
   function RetornaDadosFormulario(pForm: Integer): TFormulario;
   procedure AtualizarAcaoRelatorio(NomeAcao, pNovoNome, DescricaoAcao: String);
+  procedure DeletarAcoes(pListaAcoes: String);
 
 implementation
 
@@ -37,13 +40,233 @@ uses
 procedure PreencherTabelaAcoes(PAcoes: TActionManager);//Atualiza Ações no BD
 var
   i: Integer;
+  Query: TFDQuery;
+  vResult: TComponent;
+  vStrAcoes: String;
+  procedure MontarStrAcoes(pAcao: String);
+  begin
+    if (vStrAcoes <> EmptyStr) then
+      vStrAcoes := vStrAcoes + ', ';
+
+    vStrAcoes := vStrAcoes + QuotedStr(pAcao);
+  end;
 begin
+  vStrAcoes := EmptyStr;
   for i := 0 to Pred(PAcoes.ActionCount) do
   begin
-    if (PAcoes.Actions[i].Category = 'Configurações') or (PAcoes.Actions[i].Name = 'act_Sis_Sair') or (PAcoes.Actions[i].Name = 'act_Sis_Logoff') then
+    MontarStrAcoes(PAcoes.Actions[i].Name);
+
+    if (PAcoes.Actions[i].Category = 'Configurações') or (PAcoes.Actions[i].Name = 'act_Sis_Sair') or (PAcoes.Actions[i].Name = 'act_Sis_Logoff') or (PAcoes.Actions[i].Name = 'act_Cad_Outros') then
       Continue;
+
     if not(ExisteAcao(TAction(PAcoes.Actions[i]).Name)) then
       CadastraAcao(TAction(PAcoes.Actions[i]).Name, TAction(PAcoes.Actions[i]).Category + ' - ' + TAction(PAcoes.Actions[i]).Caption);
+  end;
+
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMFormulario.fdtrnsFormulario;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                    ');
+    Query.SQL.Add('     relatorioarquivo.cdarquivo,           ');
+    Query.SQL.Add('     relatorioarquivo.nome,                ');
+    Query.SQL.Add('     relatoriopasta.nome as pasta          ');
+    Query.SQL.Add(' from relatorioarquivo                     ');
+    Query.SQL.Add('    left outer join relatoriopasta on (relatorioarquivo.cdpastamae = relatoriopasta.cdpasta) ');
+    Query.SQL.Add(' where                                     ');
+    Query.SQL.Add('    (coalesce(relatoriopasta.invisivel, ''N'') <> ''S'')    ');
+    Query.Open;
+    if (Query.RecordCount > 0) then
+    begin
+      while not(Query.eof) do
+      begin
+        MontarStrAcoes(Query.FieldByName('cdarquivo').AsString);
+        if not(ExisteAcao(Query.FieldByName('cdarquivo').AsString)) then
+          CadastraAcao(Query.FieldByName('cdarquivo').AsString, 'Relatório - ' + Query.FieldByName('pasta').AsString + ' - ' + Query.FieldByName('nome').AsString, 'S');
+        Query.Next;
+      end;
+    end;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMFormulario.fdtrnsFormulario;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                    ');
+    Query.SQL.Add('     sqlarquivo.cdarquivo,           ');
+    Query.SQL.Add('     sqlarquivo.nome,                ');
+    Query.SQL.Add('     sqlpasta.nome as pasta          ');
+    Query.SQL.Add(' from sqlarquivo                     ');
+    Query.SQL.Add('    left outer join sqlpasta on (sqlarquivo.cdpastamae = sqlpasta.cdpasta) ');
+    Query.SQL.Add(' where                                     ');
+    Query.SQL.Add('    (coalesce(sqlpasta.invisivel, ''N'') <> ''S'')    ');
+    Query.Open;
+    if (Query.RecordCount > 0) then
+    begin
+      while not(Query.eof) do
+      begin
+        MontarStrAcoes(Query.FieldByName('cdarquivo').AsString);
+        if not(ExisteAcao(Query.FieldByName('cdarquivo').AsString)) then
+          CadastraAcao(Query.FieldByName('cdarquivo').AsString, 'Tela - ' + Query.FieldByName('pasta').AsString + ' - ' + Query.FieldByName('nome').AsString, 'S');
+        Query.Next;
+      end;
+    end;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+
+  // Excluir formularios que não existam no ActionManager
+  DeletarAcoes(vStrAcoes);
+end;
+
+procedure PreencherTabelaAcoesNovo(PAcoes: TActionManager);//Atualiza Ações no BD
+var
+  i: Integer;
+  Query: TFDQuery;
+  vResult: TComponent;
+  vStrAcoes: String;
+  procedure MontarStrAcoes(pAcao: String);
+  begin
+    if (vStrAcoes <> EmptyStr) then
+      vStrAcoes := vStrAcoes + ', ';
+
+    vStrAcoes := vStrAcoes + QuotedStr(pAcao);
+  end;
+begin
+  vStrAcoes := EmptyStr;
+  for i := 0 to Pred(PAcoes.ActionCount) do
+  begin
+    MontarStrAcoes(PAcoes.Actions[i].Name);
+
+    if (PAcoes.Actions[i].Category = 'Configurações') or (PAcoes.Actions[i].Name = 'act_Sis_Sair') or (PAcoes.Actions[i].Name = 'act_Sis_Logoff') or (PAcoes.Actions[i].Name = 'act_Cad_Outros') then
+      Continue;
+
+    if not(ExisteAcao(TAction(PAcoes.Actions[i]).Name)) then
+      CadastraAcao(TAction(PAcoes.Actions[i]).Name, TAction(PAcoes.Actions[i]).Category + ' - ' + TAction(PAcoes.Actions[i]).Caption);
+  end;
+
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMFormulario.fdtrnsFormulario;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                    ');
+    Query.SQL.Add('     relatorioarquivo.cdarquivo,           ');
+    Query.SQL.Add('     relatorioarquivo.nome,                ');
+    Query.SQL.Add('     relatoriopasta.nome as pasta          ');
+    Query.SQL.Add(' from relatorioarquivo                     ');
+    Query.SQL.Add('    left outer join relatoriopasta on (relatorioarquivo.cdpastamae = relatoriopasta.cdpasta) ');
+    Query.SQL.Add(' where                                     ');
+    Query.SQL.Add('    (coalesce(relatoriopasta.invisivel, ''N'') <> ''S'')    ');
+    Query.Open;
+    if (Query.RecordCount > 0) then
+    begin
+      while not(Query.eof) do
+      begin
+        MontarStrAcoes(Query.FieldByName('cdarquivo').AsString);
+        if not(ExisteAcao(Query.FieldByName('cdarquivo').AsString)) then
+          CadastraAcao(Query.FieldByName('cdarquivo').AsString, 'Relatório - ' + Query.FieldByName('pasta').AsString + ' - ' + Query.FieldByName('nome').AsString, 'S');
+        Query.Next;
+      end;
+    end;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMFormulario.fdtrnsFormulario;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                    ');
+    Query.SQL.Add('     sqlarquivo.cdarquivo,           ');
+    Query.SQL.Add('     sqlarquivo.nome,                ');
+    Query.SQL.Add('     sqlpasta.nome as pasta          ');
+    Query.SQL.Add(' from sqlarquivo                     ');
+    Query.SQL.Add('    left outer join sqlpasta on (sqlarquivo.cdpastamae = sqlpasta.cdpasta) ');
+    Query.SQL.Add(' where                                     ');
+    Query.SQL.Add('    (coalesce(sqlpasta.invisivel, ''N'') <> ''S'')    ');
+    Query.Open;
+    if (Query.RecordCount > 0) then
+    begin
+      while not(Query.eof) do
+      begin
+        MontarStrAcoes(Query.FieldByName('cdarquivo').AsString);
+        if not(ExisteAcao(Query.FieldByName('cdarquivo').AsString)) then
+          CadastraAcao(Query.FieldByName('cdarquivo').AsString, 'Tela - ' + Query.FieldByName('pasta').AsString + ' - ' + Query.FieldByName('nome').AsString, 'S');
+        Query.Next;
+      end;
+    end;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+
+  // Excluir formularios que não existam no ActionManager
+  DeletarAcoes(vStrAcoes);
+end;
+
+procedure DeletarAcoes(pListaAcoes: String);
+var
+  Query: TFDQuery;
+  vSql: String;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMFormulario.fdtrnsFormulario;
+    Query.Close;
+    Query.SQL.Clear;
+    vSql := ' delete from TB_USU_PERMISSOES                             ' +
+            ' where (UPER_FORMULARIO in                              ' +
+            '           (select FORM_ID from TB_FORMULARIO              ' +
+            '             where not(FORM_ACAO in (' + pListaAcoes + ')) ' +
+            '            )                                              ' +
+            '           )                                               ';
+    Query.SQL.Text := vSql;
+    Query.ExecSQL;
+    if (DMFormulario.fdtrnsFormulario.Active) then
+      DMFormulario.fdtrnsFormulario.CommitRetaining;
+
+    Query.Close;
+    Query.SQL.Clear;
+    vSql := ' delete from TB_USU_PERFIL_FORM                           ' +
+            ' where (UPLF_FORMULARIO in                             ' +
+            '           (select FORM_ID from TB_FORMULARIO             ' +
+            '             where not(FORM_ACAO in (' + pListaAcoes + '))' +
+            '            )                                             ' +
+            '           )                                              ';
+
+
+    Query.SQL.Text := vSql;
+    Query.ExecSQL;
+    if (DMFormulario.fdtrnsFormulario.Active) then
+      DMFormulario.fdtrnsFormulario.CommitRetaining;
+
+    Query.Close;
+    Query.SQL.Clear;
+    vSql := ' delete from TB_FORMULARIO                       ' +
+            ' where not(FORM_ACAO in (' + pListaAcoes + '))   ';
+    Query.SQL.Text := vSql;
+    Query.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + 'sqlteste.text');
+    Query.ExecSQL;
+
+    if (DMFormulario.fdtrnsFormulario.Active) then
+      DMFormulario.fdtrnsFormulario.Commit;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
   end;
 end;
 

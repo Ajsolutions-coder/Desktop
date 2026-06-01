@@ -41,7 +41,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses, cxProgressBar;
 
 type
   TFrmCadUsuario = class(TFrmCadPadrao)
@@ -163,7 +163,6 @@ procedure TFrmCadUsuario.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassUsuario.FecharQueryLista();
-  DMUsuario.fdqryLISTA_USUARIO.SQL.Text := SqlPadrao;
 end;
 
 procedure TFrmCadUsuario.FormShow(Sender: TObject);
@@ -171,7 +170,7 @@ begin
   vAction:='act_Cad_Usuario';
   inherited;
   // Guarda Sql Query
-  SqlPadrao := DMUsuario.fdqryLISTA_USUARIO.SQL.Text;
+  DefinirQueryPadrao(DMUsuario.fdqryLISTA_USUARIO);
   // Abrir a Query que apresenta os dados no GRID
   UClassUsuario.FecharQueryLista;
   UClassUsuario.AbrirQueryLista();

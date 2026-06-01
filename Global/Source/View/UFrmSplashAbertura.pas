@@ -25,19 +25,19 @@ uses
   dxSkinSpringtime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinTheBezier, dxSkinValentine, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinVS2010,
-  dxSkinWhiteprint, dxSkinXmas2008Blue;
+  dxSkinWhiteprint, dxSkinXmas2008Blue, dxUIAClasses, dxSkinWXI,
+  JvAnimatedImage, JvGIFCtrl, cxImage, cxDBEdit, ACBrUtil;
 
 type
     TFrmSplashAbertura = class(TForm)
-    imgRevenda: TImage;
     JvGradient1: TJvGradient;
     lblMsg: TLabel;
-    pbProgresso: TcxProgressBar;
     fdmtbDADOS: TFDMemTable;
     fdmtbDADOSID: TIntegerField;
     fdmtbDADOSNOME: TStringField;
     fdmtbDADOSCONF: TStringField;
     fdmtbDADOSPRINCIPAL: TStringField;
+    imgRevenda: TImage;
     procedure FormShow(Sender: TObject);
     procedure FormCreate(Sender: TObject);
   private
@@ -105,6 +105,7 @@ procedure TFrmSplashAbertura.FormShow(Sender: TObject);
 var
   ArquivoINI: TIniFile;
   Fundo: String;
+  vCaminhoLogo: string;
 begin
   try
     JvGradient1.BringToFront;
@@ -122,23 +123,28 @@ begin
       ArquivoINI.Free;
     end;
 
-    if FileExists(ExtractFilePath(Application.exename) + 'carregando.png') then
-    begin
-      imgRevenda.Picture.LoadFromFile(ExtractFilePath(Application.exename) + 'carregando.png');
-    end
+    vCaminhoLogo := ExtractFilePath(Application.ExeName) + 'Imagens\logo\Login';
+
+    if FilesExists(vCaminhoLogo + '.png') then
+      vCaminhoLogo := vCaminhoLogo + '.png'
     else
-    if FileExists(caminhoImagem) then
-    begin
-      imgRevenda.Picture.LoadFromFile(caminhoImagem);
-    end
+    if FilesExists(vCaminhoLogo + '.jpg') then
+      vCaminhoLogo := vCaminhoLogo + '.jpg'
     else
-    if FileExists(ExtractFilePath(Application.exename) + 'logo.png') then
+    if FilesExists(vCaminhoLogo + '.jpeg') then
+      vCaminhoLogo := vCaminhoLogo + '.jpeg'
+    else
+    if FilesExists(vCaminhoLogo + '.bmp') then
+      vCaminhoLogo := vCaminhoLogo + '.bmp';
+
+    if FilesExists(vCaminhoLogo) then
     begin
-      imgRevenda.Picture.LoadFromFile(ExtractFilePath(Application.exename) + 'logo.png');
+      imgRevenda.Picture := nil;
+      imgRevenda.Picture.LoadFromFile(vCaminhoLogo);
+      imgRevenda.Stretch := True;
+      imgRevenda.Refresh;
     end;
-    imgRevenda.Visible := True;
-    imgRevenda.BringToFront;
-    imgRevenda.Align := alClient;
+
     lblMsg.BringToFront;
     Application.ProcessMessages;
   finally

@@ -50,7 +50,6 @@ object FrmPrincipal: TFrmPrincipal
     Top = 0
     Width = 1076
     Height = 25
-    UseSystemFont = False
     ActionManager = Acoes
     Caption = 'ActionMainMenuBar'
     Color = clMenuBar
@@ -59,7 +58,7 @@ object FrmPrincipal: TFrmPrincipal
     ColorMap.BtnSelectedFont = clBlack
     ColorMap.UnusedColor = clWhite
     Font.Charset = DEFAULT_CHARSET
-    Font.Color = clBlack
+    Font.Color = clWindowText
     Font.Height = -12
     Font.Name = 'Segoe UI'
     Font.Style = []

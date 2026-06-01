@@ -29,7 +29,12 @@ uses
   dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter,
   dxSkinsdxBarPainter, dxSkinsdxRibbonPainter, cxCheckBox,
-  UManPedidoCompraSelProdutos, cxButtons, cxMemo;
+  UManPedidoCompraSelProdutos, cxButtons, cxMemo, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManPedidoCompra = class(TFrmManPadrao)
@@ -67,7 +72,7 @@ type
     dbedtPDC_DT_RECEBIMENTO: TJvDBDateEdit;
     cxgrdbclmncxgrdbtblvw1ItensPDCI_VALOR_UNITARIO: TcxGridDBColumn;
     cxgrdbclmncxgrdbtblvw1ItensPDCI_VALOR_TOTAL: TcxGridDBColumn;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -105,7 +110,6 @@ type
     cxgrdbclmncxgrdbtblvw1ItensPDCI_CAIXA_MASTER: TcxGridDBColumn;
     cxgrdbclmncxgrdbtblvw1PDCI_STATUS: TcxGridDBColumn;
     cxgrdbclmncxgrdbtblvw1PDCI_QTDE_RECEBIDA: TcxGridDBColumn;
-    cxdbcrncydt4: TcxDBCurrencyEdit;
     lbl7: TLabel;
     lbl9: TLabel;
     lbl11: TLabel;
@@ -130,7 +134,7 @@ type
     cxGridPopupMenu1: TcxGridPopupMenu;
     dxComponentPrinter: TdxComponentPrinter;
     dxComponentPrinterLink1: TdxGridReportLink;
-    tsFinanceiro: TTabSheet;
+    tsFinanceiro: TcxTabSheet;
     pnlFinanceiro: TPanel;
     pnlNFeCabecalho: TPanel;
     cxgrdPagamentos: TcxGrid;
@@ -151,7 +155,7 @@ type
     btnExcluirPag: TBitBtn;
     btnVisualizarPag: TBitBtn;
     dbedtFC_TOTAL_PAGAR: TcxDBCurrencyEdit;
-    tsCusto: TTabSheet;
+    tsCusto: TcxTabSheet;
     pnl1: TPanel;
     cxgrdCustoProdutos: TcxGrid;
     cxgrdbtblvw2: TcxGridDBTableView;
@@ -188,7 +192,7 @@ type
     dbedtPDC_TOTAL_CUSTO_RECEBIDO: TcxDBCurrencyEdit;
     Label8: TLabel;
     cxgrdbtblvwItensPDCI_VALOR_UNIT_RECEBIDO: TcxGridDBColumn;
-    cxgrdbtblvwItensPDCI_VALOR_TOTAL_RECEBIDO: TcxGridDBColumn;
+    cxgrdbtblvwItensPDCI_VALOR_RECEBIDO: TcxGridDBColumn;
     btnLancarCustos2: TBitBtn;
     Label9: TLabel;
     dbedtPDC_VALOR_RECEBIDO: TcxDBCurrencyEdit;
@@ -206,9 +210,10 @@ type
     dbedtPDC_SETOR_MOV: TJvDBComboEdit;
     edtNomeSetorMov: TcxTextEdit;
     cxgrdbclmnPRD_COD_BARRAS: TcxGridDBColumn;
-    tsObservacao: TTabSheet;
+    tsObservacao: TcxTabSheet;
     pnlObservacao: TPanel;
     dbedtPDC_OBSERVACAO: TcxDBMemo;
+    aj: TcxDBCurrencyEdit;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -335,22 +340,36 @@ var
 begin
   if (DMPedidoCompra.fdqryLISTA_PAGAMENTO.RecordCount = 0) and (pAcaoPag <> 'I') then
     Exit;
-  try
-    ParametroPagamento.pInteger01 := DMPedidoCompra.fdqryLISTA_PAGAMENTOPAG_ID.AsInteger;
-    ParametroPagamento.pInteger02 := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_FORNECEDOR.AsInteger;
-    ParametroPagamento.pString01 := 'COMPRA';
-    ParametroPagamento.pInteger03 := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger;
-    FrmManPagamento := TFrmManPagamento.Create(Self, pAcaoPag, ParametroPagamento);
-    FrmManPagamento.ShowModal;
-  finally
-    FreeAndNil(FrmManPagamento);
-  end;
-  // Atualizar Querys de Pagamentos
-  UClassPedidoCompra.AtualizarQueryListaPagamentos(ParametroAbertura);
-  // Calcular valor da NF
-  UClassPedidoCompra.CalcularValorPedidoCompra(Acao);
 
-  cxgrdPagamentos.SetFocus;
+  InitParametro(ParametroPagamento);
+
+  try
+    ParametroPagamento.pTransacao  := DMPedidoCompra.fdtrnsPedidoCompra;
+    ParametroPagamento.pInteger01  := DMPedidoCompra.fdqryLISTA_PAGAMENTOPAG_ID.AsInteger;
+    ParametroPagamento.pInteger02  := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_FORNECEDOR.AsInteger;
+    ParametroPagamento.pString01   := 'COMPRA';
+    ParametroPagamento.pInteger03  := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger;
+    ParametroPagamento.pCurrency01 := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_RECEBIDO.AsCurrency;
+
+    FrmManPagamento := TFrmManPagamento.Create(Self, pAcaoPag, ParametroPagamento);
+    try
+      FrmManPagamento.ShowModal;
+    finally
+      FreeAndNil(FrmManPagamento);
+    end;
+
+    // Atualiza a lista de pagamentos do pedido
+    DMPedidoCompra.fdqryLISTA_PAGAMENTO.Refresh;
+
+    // Calcular valor do pedido
+    UClassPedidoCompra.CalcularValorPedidoCompra(Acao);
+
+    cxgrdPagamentos.SetFocus;
+
+  except
+    on E: Exception do
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+  end;
 end;
 
 procedure TFrmManPedidoCompra.AjustarControlesTela(pSituacao: String);
@@ -358,6 +377,7 @@ begin
   pnlDados.Enabled := True;
   pnlDadosPrincipais.Enabled := True;
   pnlObservacao.Enabled := (Acao = 'I') or (Acao = 'A');
+
   if (pSituacao = 'SHOW') then
   begin
     //tsDadosPrincipais
@@ -417,9 +437,6 @@ begin
     if (Acao = 'I') then
       dbedtPDC_FORNECEDOR.SetFocus
     else
-    if (Acao = 'A') then
-      cxgrdItens.SetFocus
-    else
     if (Acao = 'R') or (Acao = 'N') then
     begin
       //tsDadosPrincipais
@@ -439,7 +456,7 @@ begin
   else
   if (pSituacao = 'FINANCEIRO') then
   begin
-    pgcManutencao.ActivePage := tsFinanceiro;
+    pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
     tsFinanceiro.TabVisible  := True;
 
     pnlDadosPrincipais.Enabled := False;
@@ -452,7 +469,7 @@ begin
   if (pSituacao = 'CUSTOS') then
   begin
     tsCusto.TabVisible := (Acao = 'R');
-    pgcManutencao.ActivePage := tsCusto;
+    pgcManutencao.ActivePageIndex := tsCusto.PageIndex;
     btnConfirmar.Enabled := True;
   end;
 end;
@@ -721,10 +738,29 @@ end;
 procedure TFrmManPedidoCompra.btnLancarCustos2Click(Sender: TObject);
 begin
   inherited;
-  UClassPedidoCompra.IncluirCustoProdutos();
-  DMPedidoCompra.fdqryLISTA_PRODUTO_CUSTO.Refresh;
-  UClassPedidoCompra.CalcularValorPedidoCompra(Acao);
-  AjustarControlesTela('CUSTOS');
+  try
+    // Lançar os custos na tabela TB_PRODUTO_CUSTO
+    UClassPedidoCompra.AbrirQueryListaCusto(DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger);
+
+    if not(DMPedidoCompra.fdqryLISTA_PRODUTO_CUSTO.RecordCount > 0) then
+    begin
+      ConstruiSplash('INCLUÍNDO CUSTOS...', 'V');
+      try
+        UClassPedidoCompra.IncluirCustoProdutos();
+        DMPedidoCompra.fdqryLISTA_PRODUTO_CUSTO.Refresh;
+      finally
+        DestruirSplash;
+      end;
+    end;
+    // Habilittar aba custos
+    AjustarControlesTela('CUSTOS');
+  except
+    on E : Exception do
+    begin
+      DestruirSplash;
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMPedidoCompra.fdqryTB_PEDIDO_COMPRA), mtWarning, [mbOK], 0);
+    end;
+  end;
 end;
 
 procedure TFrmManPedidoCompra.btnLancarFinanceiroClick(Sender: TObject);
@@ -1113,7 +1149,7 @@ procedure TFrmManPedidoCompra.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     if (Key = VK_F1) and (btnImportar.Enabled) then
       btnImportar.Click
@@ -1140,7 +1176,7 @@ begin
       btnExcluirItem.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsCusto) then
+  if (pgcManutencao.ActivePage.Name = 'tsCusto') then
   begin
     if (Key = VK_F3) and (btnAlterarCusto.Enabled)then
       btnAlterarCusto.Click
@@ -1158,7 +1194,7 @@ begin
       btnAtualizarCustos.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsFinanceiro) then
+  if (pgcManutencao.ActivePage.Name = 'tsFinanceiro') then
   begin
     if (Key = VK_F2) and (btnIncluirPag.Enabled)then
       btnIncluirPag.Click
@@ -1234,13 +1270,13 @@ procedure TFrmManPedidoCompra.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
   try
-    if (pgcManutencao.ActivePage = tsAuditoria) then
+    if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
     begin
       // Abrir Query Auditoria
       UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_PEDIDO_COMPRA', DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsString, DMPedidoCompra.fdtrnsPedidoCompra);
     end
     else
-    if (pgcManutencao.ActivePage = tsObservacao) then
+    if (pgcManutencao.ActivePage.Name = 'tsObservacao') then
     begin
       if ((Acao = 'I') or (Acao = 'A')) then
         dbedtPDC_OBSERVACAO.SetFocus

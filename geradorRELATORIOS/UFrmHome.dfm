@@ -14,7 +14,6 @@ object FrmHome: TFrmHome
   Font.Style = []
   KeyPreview = True
   OnClose = FormClose
-  OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnResize = FormResize
   OnShow = FormShow
@@ -23,9 +22,9 @@ object FrmHome: TFrmHome
     723)
   TextHeight = 13
   object imgRevenda: TImage
-    Left = 22
+    Left = 443
     Top = 0
-    Width = 1352
+    Width = 931
     Height = 702
     Align = alClient
     AutoSize = True
@@ -3201,7 +3200,6 @@ object FrmHome: TFrmHome
     Font.Style = [fsBold]
     ParentFont = False
     OnClick = btnAbrirDashBoardClick
-    ExplicitLeft = -3
   end
   object pnlDados: TPanel
     Left = 1289
@@ -5638,21 +5636,25 @@ object FrmHome: TFrmHome
           Styles.Footer = cxstylfooter
           object cxGridDBColumn1: TcxGridDBColumn
             DataBinding.FieldName = 'ESP_SEQUENCIA'
+            DataBinding.IsNullValueType = True
             Visible = False
           end
           object cxGridDBColumn2: TcxGridDBColumn
             Caption = 'C'#243'digo '
             DataBinding.FieldName = 'ESP_ID'
+            DataBinding.IsNullValueType = True
             Visible = False
             Width = 50
           end
           object cxGridDBColumn3: TcxGridDBColumn
             AlternateCaption = '165'
             DataBinding.FieldName = 'ESP_DESCRICAO'
+            DataBinding.IsNullValueType = True
             Width = 110
           end
           object cxGridDBColumn4: TcxGridDBColumn
             DataBinding.FieldName = 'VALOR_ABERTO'
+            DataBinding.IsNullValueType = True
             Styles.Content = cxstylCor3
             Width = 90
           end
@@ -5909,21 +5911,25 @@ object FrmHome: TFrmHome
           Styles.Footer = cxstylfooter
           object cxgrdbtblvwReceberTipoESP_SEQUENCIA: TcxGridDBColumn
             DataBinding.FieldName = 'ESP_SEQUENCIA'
+            DataBinding.IsNullValueType = True
             Visible = False
           end
           object cxgrdbtblvwReceberTipoESP_ID: TcxGridDBColumn
             Caption = 'C'#243'digo '
             DataBinding.FieldName = 'ESP_ID'
+            DataBinding.IsNullValueType = True
             Visible = False
             Width = 50
           end
           object cxgrdbtblvwReceberTipoESP_DESCRICAO: TcxGridDBColumn
             AlternateCaption = '165'
             DataBinding.FieldName = 'ESP_DESCRICAO'
+            DataBinding.IsNullValueType = True
             Width = 110
           end
           object cxgrdbtblvwReceberTipoVALOR_ABERTO: TcxGridDBColumn
             DataBinding.FieldName = 'VALOR_ABERTO'
+            DataBinding.IsNullValueType = True
             Styles.Content = cxstylCor3
             Width = 90
           end
@@ -6864,13 +6870,11 @@ object FrmHome: TFrmHome
           'pge).'
         Width = 450
       end>
-    ExplicitTop = 701
-    ExplicitWidth = 1370
   end
-  object pnlArvoreRelatorio: TJvRollOut
+  object pnlArvoreAniversariantes: TJvRollOut
     Left = 0
     Top = 0
-    Width = 22
+    Width = 443
     Height = 702
     Align = alLeft
     ButtonFont.Charset = DEFAULT_CHARSET
@@ -6878,7 +6882,7 @@ object FrmHome: TFrmHome
     ButtonFont.Height = -13
     ButtonFont.Name = 'Tahoma'
     ButtonFont.Style = []
-    Caption = 'Relat'#243'rios'
+    Caption = 'Aniversariantes'
     Placement = plLeft
     Collapsed = True
     Font.Charset = DEFAULT_CHARSET
@@ -6891,14 +6895,16 @@ object FrmHome: TFrmHome
     ParentFont = False
     TabOrder = 3
     ToggleAnywhere = False
+    Visible = False
+    ExplicitLeft = 22
     FAWidth = 401
     FAHeight = 557
-    FCWidth = 22
+    FCWidth = 443
     FCHeight = 557
-    object tlb1: TToolBar
+    object ToolBar1: TToolBar
       Left = 21
       Top = 1
-      Width = 0
+      Width = 421
       Height = 26
       ButtonHeight = 26
       ButtonWidth = 31
@@ -6921,75 +6927,282 @@ object FrmHome: TFrmHome
       ShowHint = True
       TabOrder = 0
       Transparent = False
-      ExplicitWidth = 379
-      object btnRecolher: TToolButton
+      object ToolButton1: TToolButton
         Left = 0
         Top = 0
         Hint = 'Fechar todos os n'#243's'
         AutoSize = True
         ImageIndex = 2
-        Wrap = True
-        OnClick = btnRecolherClick
       end
-      object btnExpandir: TToolButton
-        Left = 0
-        Top = 26
+      object ToolButton2: TToolButton
+        Left = 31
+        Top = 0
         Hint = 'Abrir todos os n'#243's'
         AutoSize = True
         ImageIndex = 1
-        Wrap = True
-        OnClick = btnExpandirClick
-      end
-      object btnBuscar: TToolButton
-        Left = 0
-        Top = 52
-        Caption = 'btnBuscar'
-        ImageIndex = 4
-        Wrap = True
-        OnClick = btnBuscarClick
-      end
-      object btnLimpar: TToolButton
-        Left = 0
-        Top = 78
-        Caption = 'btnLimpar'
-        ImageIndex = 5
-        Wrap = True
-        OnClick = btnLimparClick
-      end
-      object btnRefresh: TToolButton
-        Left = 0
-        Top = 104
-        Caption = 'btnRefresh'
-        ImageIndex = 7
-        OnClick = btnRefreshClick
       end
     end
-    object pnl_treerelpasta: TPanel
+    object Panel1: TPanel
       Left = 21
       Top = 27
-      Width = 0
+      Width = 421
       Height = 674
       Align = alClient
       BevelOuter = bvNone
       TabOrder = 1
-      ExplicitWidth = 379
-      ExplicitHeight = 673
-      object lbRelatorios: TLabel
-        AlignWithMargins = True
-        Left = 3
-        Top = 649
-        Width = -6
-        Height = 22
-        Align = alBottom
-        Caption = 'Relat'#243'rios'
+      object pnl_treerelpasta1: TPanel
+        Left = 0
+        Top = 0
+        Width = 421
+        Height = 77
+        Align = alTop
+        TabOrder = 0
+        object rdgrpAniversariante: TRadioGroup
+          AlignWithMargins = True
+          Left = 4
+          Top = 4
+          Width = 80
+          Height = 69
+          Align = alLeft
+          ItemIndex = 0
+          Items.Strings = (
+            'Dia'
+            'Semana'
+            'M'#234's')
+          TabOrder = 0
+        end
+        object grpFiltro: TGroupBox
+          Left = 173
+          Top = 1
+          Width = 247
+          Height = 75
+          Align = alClient
+          TabOrder = 1
+          object lbl3: TLabel
+            Left = 8
+            Top = 20
+            Width = 27
+            Height = 13
+            Caption = 'Inicial'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl4: TLabel
+            Left = 97
+            Top = 20
+            Width = 22
+            Height = 13
+            Caption = 'Final'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object edtDataFinal: TJvDateEdit
+            Left = 97
+            Top = 36
+            Width = 87
+            Height = 21
+            CheckOnExit = True
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowNullDate = False
+            TabOrder = 0
+          end
+          object edtDataInicial: TJvDateEdit
+            Left = 8
+            Top = 36
+            Width = 87
+            Height = 21
+            CheckOnExit = True
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            ShowNullDate = False
+            TabOrder = 1
+          end
+          object pnlBotoes: TPanel
+            Left = 190
+            Top = 15
+            Width = 55
+            Height = 58
+            Align = alRight
+            BevelOuter = bvNone
+            TabOrder = 2
+            object btnFiltrar: TcxButton
+              Left = 0
+              Top = 0
+              Width = 55
+              Height = 29
+              Align = alTop
+              OptionsImage.ImageIndex = 26
+              OptionsImage.Images = DMBase.ilOpcoes
+              TabOrder = 0
+            end
+            object btnWhatsApp: TcxButton
+              Left = 0
+              Top = 29
+              Width = 55
+              Height = 29
+              Align = alTop
+              OptionsImage.ImageIndex = 78
+              OptionsImage.Images = DMBase.ilOpcoes
+              TabOrder = 1
+            end
+          end
+        end
+        object rdgrpTipo: TRadioGroup
+          AlignWithMargins = True
+          Left = 90
+          Top = 4
+          Width = 80
+          Height = 69
+          Align = alLeft
+          ItemIndex = 1
+          Items.Strings = (
+            'Todos'
+            'F'#237'sica'
+            'Jur'#237'dica')
+          TabOrder = 2
+        end
+      end
+      object cxgrdAniversario: TcxGrid
+        Left = 0
+        Top = 77
+        Width = 421
+        Height = 597
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alClient
         Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -19
-        Font.Name = 'Times New Roman'
-        Font.Style = [fsBold]
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
         ParentFont = False
-        Transparent = True
-        ExplicitWidth = 85
+        TabOrder = 1
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.ScrollbarMode = sbmHybrid
+        LookAndFeel.SkinName = 'UserSkin'
+        object cxgrdbtblvwAniversarioDBTableView1: TcxGridDBTableView
+          Navigator.Buttons.CustomButtons = <>
+          FindPanel.InfoText = 'Pesquisa R'#225'pida'
+          ScrollbarAnnotations.CustomAnnotations = <>
+          DataController.DataModeController.GridModeBufferCount = 50
+          DataController.DataSource = DMImendesNovo.dsLISTA_CONSULTA_IMENDES
+          DataController.Summary.DefaultGroupSummaryItems = <>
+          DataController.Summary.FooterSummaryItems = <
+            item
+              Format = ',0'
+              Kind = skCount
+              FieldName = 'PRD_ID'
+              Sorted = True
+            end>
+          DataController.Summary.SummaryGroups = <>
+          FilterRow.InfoText = 'Digite para pesquisar'
+          FilterRow.Visible = True
+          FilterRow.ApplyChanges = fracDelayed
+          OptionsCustomize.ColumnsQuickCustomization = True
+          OptionsData.CancelOnExit = False
+          OptionsData.Deleting = False
+          OptionsData.DeletingConfirmation = False
+          OptionsData.Inserting = False
+          OptionsSelection.MultiSelect = True
+          OptionsSelection.CheckBoxPosition = cbpIndicator
+          OptionsSelection.CheckBoxVisibility = [cbvDataRow, cbvGroupRow, cbvColumnHeader]
+          OptionsSelection.ShowCheckBoxesDynamically = True
+          OptionsView.NoDataToDisplayInfoText = 'N'#227'o existem dados a serem exibidos.'
+          OptionsView.Footer = True
+          OptionsView.GroupByBox = False
+          OptionsView.GroupFooters = gfAlwaysVisible
+          OptionsView.GroupRowStyle = grsOffice11
+          OptionsView.Indicator = True
+          Preview.Visible = True
+          Styles.Content = cxstylCor1
+          Styles.ContentEven = cxstylCor2
+          object cxgrdbclmnAniversarioDBTableView1PRD_ID: TcxGridDBColumn
+            DataBinding.FieldName = 'PRD_ID'
+            Visible = False
+          end
+          object cxgrdbclmnAniversarioDBTableView1PRD_DESCRICAO: TcxGridDBColumn
+            Caption = 'Raz'#227'o Social/Nome'
+            DataBinding.FieldName = 'PRD_DESCRICAO'
+            Width = 270
+          end
+          object cxgrdbclmnAniversarioDBTableView1Column1: TcxGridDBColumn
+            Caption = 'Anivers'#225'rio'
+            DataBinding.IsNullValueType = True
+          end
+          object cxgrdbclmnAniversarioDBTableView1PRD_CODIGO_IMENDES: TcxGridDBColumn
+            DataBinding.FieldName = 'PRD_CODIGO_IMENDES'
+            PropertiesClassName = 'TcxButtonEditProperties'
+            Properties.Buttons = <
+              item
+                Action = actEnviarMsg
+                Default = True
+                ImageIndex = 78
+                Glyph.SourceDPI = 96
+                Glyph.Data = {
+                  424D360400000000000036000000280000001000000010000000010020000000
+                  000000000000C40E0000C40E00000000000000000000FF00FF004A667CFFBE95
+                  96FFFF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF006B9CC3FF1E89E8FF4B7A
+                  A3FFC89693FFFF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF004BB4FEFF51B5FFFF2089
+                  E9FF4B7AA2FFC69592FFFF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF0051B7FEFF51B3
+                  FFFF1D87E6FF4E7AA0FFCA9792FFFF00FF00FF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF0051B7
+                  FEFF4EB2FFFF1F89E6FF4E7BA2FFB99497FFFF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+                  FF0052B8FEFF4BB1FFFF2787D9FF5F6A76FFFF00FF00B0857FFFC09F94FFC09F
+                  96FFBC988EFFFF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF0055BDFFFFB5D6EDFFBF9D92FFBB9B8CFFE7DAC2FFFFFFE3FFFFFF
+                  E5FFFDFADAFFD8C3B3FFB58D85FFFF00FF00FF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00CEA795FFFDEEBEFFFFFFD8FFFFFFDAFFFFFF
+                  DBFFFFFFE6FFFFFFFBFFEADDDCFFAE837FFFFF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00C1A091FFFBDCA8FFFEF7D0FFFFFFDBFFFFFF
+                  E3FFFFFFF8FFFFFFFDFFFFFFFDFFC6A99CFFFF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00C1A091FFFEE3ACFFF1C491FFFCF2CAFFFFFFDDFFFFFF
+                  E4FFFFFFF7FFFFFFF7FFFFFFE9FFEEE5CBFFB9948CFFFF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00C2A191FFFFE6AEFFEEB581FFF7DCAEFFFEFDD8FFFFFF
+                  DFFFFFFFE3FFFFFFE4FFFFFFE0FFF3ECD2FFBB968EFFFF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00BC978CFFFBE7B7FFF4C791FFF2C994FFF8E5B9FFFEFC
+                  D8FFFFFFDDFFFFFFDCFFFFFFE0FFE2D2BAFFB68E86FFFF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00D9C3A9FFFFFEE5FFF7DCB8FFF2C994FFF5D4
+                  A5FFFAE8BDFFFDF4C9FFFDFBD6FFB69089FFFF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00B58D85FFE8DEDDFFFFFEF2FFF9D8A3FFF4C4
+                  8CFFF9D49FFFFDEAB8FFD0B49FFFB89086FFFF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00FF00FF00AD827FFFC9AA9EFFEFE0B7FFEFDF
+                  B2FFE7CEACFFB89086FFB89086FFFF00FF00FF00FF00FF00FF00FF00FF00FF00
+                  FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00BA968AFFBB98
+                  8CFFB79188FFFF00FF00FF00FF00FF00FF00FF00FF00}
+                Kind = bkGlyph
+                Stretchable = False
+              end>
+            Properties.CharCase = ecUpperCase
+            Properties.Images = DMBase.ilOpcoes
+            Properties.MaxLength = 50
+            Width = 26
+            IsCaptionAssigned = True
+          end
+        end
+        object cxgrdlvlAniversarioLevel1: TcxGridLevel
+          GridView = cxgrdbtblvwAniversarioDBTableView1
+        end
       end
     end
   end
@@ -7889,13 +8102,12 @@ object FrmHome: TFrmHome
   end
   object tmr_VerificaRel: TTimer
     Interval = 100
-    OnTimer = tmr_VerificaRelTimer
     Left = 590
     Top = 528
   end
   object imglst_rel: TImageList
-    Left = 524
-    Top = 8
+    Left = 572
+    Top = 272
     Bitmap = {
       494C010106000C00040010001000FFFFFFFFFF10FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000002000000001002000000000000020
@@ -8167,5 +8379,12 @@ object FrmHome: TFrmHome
       000000000000000001F101F001F101F04201420142014201BC7FBC7FBC7FBC7F
       C0FFC0FFC0FFC0FFFFFFFFFFFFFFFFFF00000000000000000000000000000000
       000000000000}
+  end
+  object actlsMensagem: TActionList
+    Left = 848
+    Top = 256
+    object actEnviarMsg: TAction
+      Caption = 'actEnviarMsg'
+    end
   end
 end

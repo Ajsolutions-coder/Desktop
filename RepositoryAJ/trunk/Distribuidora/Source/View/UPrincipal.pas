@@ -99,7 +99,6 @@ type
     ilTreeView: TImageList;
     act_Rel_Cheque_Recebido: TAction;
     act_Cad_Colaborador: TAction;
-    act_Mov_Acerto_Estoque: TAction;
     imgri: TImage;
     act_Mov_Pedido_Venda: TAction;
     act_Cad_Grade: TAction;
@@ -216,7 +215,7 @@ type
     act_Exportacao_Busca_Preco: TAction;
     act_Mov_Nota_Fiscal_Inutilizada_NFCe: TAction;
     act_Mov_NFCe: TAction;
-    act_Cad_Permissao_Usuario: TAction;
+    act_Cad_Permissoes_ECF: TAction;
     act_Rel_Historico_Preco_Produto: TAction;
     act_Controle_Versao: TAction;
     act_Rel_Listagem_NF_Inutilizadas: TAction;
@@ -272,6 +271,12 @@ type
     act_Cad_Cliente_Locacao: TAction;
     act_Cad_Programas_Radio: TAction;
     act_Gerar_Incursao: TAction;
+    act_Painel_iMendes: TAction;
+    act_Cad_Situacao: TAction;
+    act_Mov_Grade_Programacao: TAction;
+    act_Man_NFCe_Expresso: TAction;
+    act_Mov_Nota_Fiscal_Servico: TAction;
+    act_Man_Controle_Sequencial: TAction;
 
     procedure Personalizar1Click(Sender: TObject);
     procedure act_Cad_ClienteExecute(Sender: TObject);
@@ -449,7 +454,7 @@ type
     procedure act_Alterar_Preco_VendaExecute(Sender: TObject);
     procedure act_Mov_Nota_Fiscal_Inutilizada_NFCeExecute(Sender: TObject);
     procedure act_Mov_NFCeExecute(Sender: TObject);
-    procedure act_Cad_Permissao_UsuarioExecute(Sender: TObject);
+    procedure act_Cad_Permissoes_ECFExecute(Sender: TObject);
     procedure act_Rel_Historico_Preco_ProdutoExecute(Sender: TObject);
     procedure act_Controle_VersaoExecute(Sender: TObject);
     procedure act_Rel_Listagem_NF_InutilizadasExecute(Sender: TObject);
@@ -502,6 +507,13 @@ type
     procedure act_Conf_Importacao_WgestorExecute(Sender: TObject);
     procedure act_Cad_Programas_RadioExecute(Sender: TObject);
     procedure act_Gerar_IncursaoExecute(Sender: TObject);
+    procedure act_Painel_iMendesExecute(Sender: TObject);
+    procedure act_Cad_SituacaoExecute(Sender: TObject);
+    procedure act_Mov_Grade_ProgramacaoExecute(Sender: TObject);
+    procedure act_Man_NFCe_ExpressoExecute(Sender: TObject);
+    procedure act_Mov_Nota_Fiscal_ServicoExecute(Sender: TObject);
+    procedure act_Man_Controle_SequencialExecute(Sender: TObject);
+    procedure act_Cad_Tipo_AptoExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirloginSistema();
@@ -569,7 +581,8 @@ uses  ULogin, UCadUsuario, UCadEmpresa, UCadCidade, UClassFormulario, UConfFormu
   UCadMesa, UCadComplemento, UCadLocalPreparo, UCadComanda, UMovFechamentoCxHotel, UMovCaixaEmail, UManSkins, UCadAdmCartao,
   UMovNotaSerieD, UManAtualizarDadosProduto, URelOS, URelOSDetalhada, UManHerancaEmpresa, UMovGerenciadorPreVenda, URelResumoVendas, UCadTabelaPrecoApto, UCadGondolaNut, UCadSetorMov,
   UCadDelivery, URelComissaoParmasoft, UFrmAbertura, URelListagemFrigobarVendidosHotel, URelContasReceberME, URelMovimentacaoVendasPowerBi, URelContasPagarME,
-  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal, UCadProdutoLocacao, UMovPedidoLocacao, UCadClienteLocacao, UManImportacaoWGestor, UCadProgramasRadio, UMovManifestacaoDestinatario, UManMontagemGradeRadio;
+  UClassOrcamento, URelCancelPreVenda, UManNotaFiscalImportarXMLFornecedor, UMovConsignado, RelListagemCTe, UFrmHome, UnitfrmGeradorRelatorio, UMovCotacao, URelNotaFiscal, UCadProdutoLocacao, UMovPedidoLocacao, UCadClienteLocacao, UManImportacaoWGestor, UCadProgramasRadio, UMovManifestacaoDestinatario, UManGerarIncursaoRadio,
+  UManPainelIMendesNovo, UCadSituacao, UManPainelProgramacaoRadio, UManCupomExpresso, UFrmSplashAbertura, UMovNotaFiscalServico, UManSequencia, UCadTipoApto;
 
 procedure TFrmPrincipal.AbrirloginSistema;
 var
@@ -585,6 +598,10 @@ begin
       end
       else
       begin
+        FrmSplashAbertura := TFrmSplashAbertura.Create(nil);
+        FrmSplashAbertura.show;
+        FrmSplashAbertura.lblMsg.Caption := 'Aguarde... Carregando parâmetros do sistema';
+        FrmSplashAbertura.lblMsg.Refresh;
         CarregarParametrosSistema;
 
         // Se não for Demo e não for usuario de configuração valida Licença
@@ -604,30 +621,28 @@ begin
               end;
             finally
               FreeAndNil(FrmManEmpresa);
+              //Carrgo os parametros
+              CarregarParametrosSistema();
             end;
           end;
 
           vMensagem := EmptyStr;
-
-          //Carrgo os parametros
-          CarregarParametrosSistema();
-
-//          // ValidarLicenca
-//          // Se passar na validação Grava Serial
-//          if (TGlobal.GetInstance.ValidarLicenca = 'S') then
-//          begin
-//            if (UClassLicencas.ValidarLicenca(vMensagem)) then
-//            begin
-//              if (vMensagem <> EmptyStr) then
-//                MessageDlg(vMensagem, mtInformation, [mbOk], 0);
-//            end
-//            else
-//            begin
-//              raise Exception.Create(vMensagem);
-//            end;
-//          end;
         end;
-        ActionMainMenuBar.ActionClient.Items[Pred(ActionMainMenuBar.ActionClient.Items[0].ActionClients.Count)].Visible := TGlobal.GetInstance.UsuarioSistema;
+        try
+          if Assigned(ActionMainMenuBar) and
+             Assigned(ActionMainMenuBar.ActionClient) and
+             (ActionMainMenuBar.ActionClient.Items.Count > 0)
+          then
+          begin
+            ActionMainMenuBar.ActionClient.Items[
+              Pred(ActionMainMenuBar.ActionClient.Items.Count)
+            ].Visible := TGlobal.GetInstance.UsuarioSistema;
+          end;
+        except
+          on E: Exception do
+            ShowMessage('Erro ao ajustar visibilidade do menu: ' + E.Message);
+        end;
+//        ActionMainMenuBar.ActionClient.Items[Pred(ActionMainMenuBar.ActionClient.Items[0].ActionClients.Count)].Visible := TGlobal.GetInstance.UsuarioSistema;
       end;
     except
       on E: Exception do
@@ -638,6 +653,13 @@ begin
     end;
   finally
     FreeAndNil(FrmLogin);
+    if (FrmSplashAbertura.active) then
+    begin
+      FrmSplashAbertura.Hide;
+      FrmSplashAbertura.Close;
+      FrmSplashAbertura.Release;
+    end;
+    FreeAndNil(FrmSplashAbertura);
   end;
 end;
 
@@ -757,6 +779,17 @@ begin
   end;
 end;
 
+procedure TFrmPrincipal.act_Mov_Nota_Fiscal_ServicoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Nota_Fiscal_Servico.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o Desenvolvedor.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+
+  FTDI.MostrarFormulario(TFrmMovNotaFiscalServico, False, act_Mov_Nota_Fiscal_Servico.ImageIndex);
+end;
+
 procedure TFrmPrincipal.act_Alterar_Preco_VendaExecute(Sender: TObject);
 begin
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Alterar_Preco_Venda.Name))) then
@@ -819,10 +852,8 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  if (not Assigned(frmCadApto)) then
-    frmCadApto := TfrmCadApto.Create(nil);
-  frmCadApto.Show;
-  frmCadApto.WindowState := wsNormal;
+
+  FTDI.MostrarFormulario(TfrmCadApto, False, act_Cad_Apto.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Cad_BancoExecute(Sender: TObject);
@@ -1122,14 +1153,14 @@ begin
 //  FrmCadPecasCliente.WindowState := wsNormal;
 end;
 
-procedure TFrmPrincipal.act_Cad_Permissao_UsuarioExecute(Sender: TObject);
+procedure TFrmPrincipal.act_Cad_Permissoes_ECFExecute(Sender: TObject);
 begin
-  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Permissao_Usuario.Name))) then
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Permissoes_ECF.Name))) then
   begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  FTDI.MostrarFormulario(TfrmCadPermissoesECF, False, act_Cad_Permissao_Usuario.ImageIndex);
+  FTDI.MostrarFormulario(TfrmCadPermissoesECF, False, act_Cad_Permissoes_ECF.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Cad_Plano_ContasExecute(Sender: TObject);
@@ -1297,6 +1328,16 @@ begin
   frmCadSetorMov.WindowState := wsNormal;
 end;
 
+procedure TFrmPrincipal.act_Cad_SituacaoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Situacao.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  FTDI.MostrarFormulario(TfrmCadSituacao, False, act_Cad_Situacao.ImageIndex);
+end;
+
 procedure TFrmPrincipal.act_Cad_Tabela_PrecoExecute(Sender: TObject);
 begin
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Tabela_Preco.Name))) then
@@ -1315,6 +1356,16 @@ begin
     Exit;
   end;
   FTDI.MostrarFormulario(TFrmCadTecnico, False, act_Cad_Tecnico.ImageIndex);
+end;
+
+procedure TFrmPrincipal.act_Cad_Tipo_AptoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Cad_Tipo_Apto.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+  FTDI.MostrarFormulario(TfrmCadTipoApto, False, act_Cad_Tipo_Apto.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Cad_TransportadorExecute(Sender: TObject);
@@ -1825,31 +1876,58 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-//  Application.CreateForm(TFrmMovBoleto, FrmMovBoleto);
-//  try
-//    FrmMovBoleto.ShowModal
-//  finally
-//    FreeAndNil(FrmMovBoleto);
-//  end;
-  if (not Assigned(frmMovManifestoEletronico)) then
-    frmMovManifestoEletronico := TfrmMovManifestoEletronico.Create(Self);
-  frmMovManifestoEletronico.Show;
-  frmMovManifestoEletronico.WindowState := wsNormal;
+  FTDI.MostrarFormulario(TfrmMovManifestoEletronico, False, act_Manifesto_eletronico_mdfe.ImageIndex);
+end;
+
+procedure TFrmPrincipal.act_Man_Controle_SequencialExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Man_Enviar_XML_Contador.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o Desenvolvedor.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+
+  Application.CreateForm(TfrmManSequencia, frmManSequencia);
+  try
+    frmManSequencia.ShowModal;
+  finally
+    FreeAndnil(frmManSequencia);
+  end;
+
 end;
 
 procedure TFrmPrincipal.act_Man_Enviar_XML_ContadorExecute(Sender: TObject);
 begin
+
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Man_Enviar_XML_Contador.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o Desenvolvedor.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+
+  Application.CreateForm(TfrmManEnviarXMLContador, frmManEnviarXMLContador);
+  try
+    frmManEnviarXMLContador.ShowModal;
+  finally
+    FreeAndnil(frmManEnviarXMLContador);
+  end;
+
+end;
+
+procedure TFrmPrincipal.act_Man_NFCe_ExpressoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Man_NFCe_Expresso.Name))) then
   begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  Application.CreateForm(TfrmManEnviarXMLContador, frmManEnviarXMLContador);
+  Application.CreateForm(TfrmManCupomExpresso, frmManCupomExpresso);
   try
-    frmManEnviarXMLContador.ShowModal
+    frmManCupomExpresso.ShowModal
   finally
-    FreeAndNil(frmManEnviarXMLContador);
+    FreeAndNil(frmManCupomExpresso);
   end;
+
 end;
 
 procedure TFrmPrincipal.act_Mapa_Comanda_TouchExecute(Sender: TObject);
@@ -1869,21 +1947,21 @@ end;
 
 procedure TFrmPrincipal.act_Mov_Acerto_EstoqueExecute(Sender: TObject);
 begin
-  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Acerto_Estoque.Name))) then
-  begin
-    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
-    Exit;
-  end;
-//  Application.CreateForm(TFrmMovAcertoEstoque, FrmMovAcertoEstoque);
-//  try
-//    FrmMovAcertoEstoque.ShowModal
-//  finally
-//    FreeAndNil(FrmMovAcertoEstoque);
+//  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Acerto_Estoque.Name))) then
+//  begin
+//    MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
+//    Exit;
 //  end;
-  if (not Assigned(FrmMovAcertoEstoque)) then
-    FrmMovAcertoEstoque := TFrmMovAcertoEstoque.Create(Self);
-  FrmMovAcertoEstoque.Show;
-  FrmMovAcertoEstoque.WindowState := wsNormal;
+////  Application.CreateForm(TFrmMovAcertoEstoque, FrmMovAcertoEstoque);
+////  try
+////    FrmMovAcertoEstoque.ShowModal
+////  finally
+////    FreeAndNil(FrmMovAcertoEstoque);
+////  end;
+//  if (not Assigned(FrmMovAcertoEstoque)) then
+//    FrmMovAcertoEstoque := TFrmMovAcertoEstoque.Create(Self);
+//  FrmMovAcertoEstoque.Show;
+//  FrmMovAcertoEstoque.WindowState := wsNormal;
 end;
 
 procedure TFrmPrincipal.act_Mov_AuditoriaExecute(Sender: TObject);
@@ -2090,16 +2168,7 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-//  Application.CreateForm(TFrmMovCarga, FrmMovCarga);
-//  try
-//    FrmMovCarga.ShowModal
-//  finally
-//    FreeAndNil(FrmMovCarga);
-//  end;
-  if (not Assigned(FrmMovCarga)) then
-    FrmMovCarga := TFrmMovCarga.Create(Self);
-  FrmMovCarga.Show;
-  FrmMovCarga.WindowState := wsNormal;
+  FTDI.MostrarFormulario(TFrmMovCarga, False, act_Mov_Carga.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Cheque_EmitidoExecute(Sender: TObject);
@@ -2403,6 +2472,22 @@ begin
   FrmMovGerenciadorPreVenda.WindowState := wsNormal;
 end;
 
+procedure TFrmPrincipal.act_Mov_Grade_ProgramacaoExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Grade_Programacao.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o Desenvolvedor.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+
+  Application.CreateForm(TFrmManPainelProgramacaoRadio, FrmManPainelProgramacaoRadio);
+  try
+    FrmManPainelProgramacaoRadio.ShowModal;
+  finally
+    FreeAndnil(FrmManPainelProgramacaoRadio);
+  end;
+end;
+
 procedure TFrmPrincipal.act_Mov_HospedagemExecute(Sender: TObject);
 begin
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Mov_Hospedagem.Name))) then
@@ -2410,10 +2495,8 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  if (not Assigned(FrmMovHospedagem)) then
-    FrmMovHospedagem := TFrmMovHospedagem.Create(Self);
-  FrmMovHospedagem.Show;
-  FrmMovHospedagem.WindowState := wsMaximized;
+
+  FTDI.MostrarFormulario(TFrmMovHospedagem, False, act_Mov_Hospedagem.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Hospedagem_PeriodoExecute(Sender: TObject);
@@ -2439,24 +2522,23 @@ begin
   end;
 
   try
-    frmManMontagemGradeRadio := TfrmManMontagemGradeRadio.Create(Self, 'I', ParametroAbertura);
-    frmManMontagemGradeRadio.ShowModal;
+    frmManGerarIncursaoRadio := TfrmManGerarIncursaoRadio.Create(Self, 'I', ParametroAbertura);
+    frmManGerarIncursaoRadio.ShowModal;
   finally
-    frmManMontagemGradeRadio.Release;
+    frmManGerarIncursaoRadio.Release;
   end;
 end;
 
 procedure TFrmPrincipal.act_Gerar_InventarioExecute(Sender: TObject);
 begin
+
   if (not(UClassFormulario.VerificarFormularioHabilitado(act_Gerar_Inventario.Name))) then
   begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  if (not Assigned(frmMovInventario)) then
-    frmMovInventario := TfrmMovInventario.Create(Self);
-  frmMovInventario.Show;
-  frmMovInventario.WindowState := wsNormal;
+
+  FTDI.MostrarFormulario(TfrmMovInventario, False, act_Gerar_Inventario.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Manifestacao_DestinatarioExecute(
@@ -2554,10 +2636,7 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  if (not Assigned(FrmMovNFCe)) then
-    FrmMovNFCe := TFrmMovNFCe.Create(Self);
-  FrmMovNFCe.Show;
-  FrmMovNFCe.WindowState := wsNormal;
+  FTDI.MostrarFormulario(TFrmMovNFCe, False, act_Mov_NFCe.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Nota_Fiscal_EmitidaExecute(Sender: TObject);
@@ -2663,16 +2742,8 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-//  Application.CreateForm(TFrmMovPedidoCompra, FrmMovPedidoCompra);
-//  try
-//    FrmMovPedidoCompra.ShowModal
-//  finally
-//    FreeAndNil(FrmMovPedidoCompra);
-//  end;
-  if (not Assigned(FrmMovPedidoCompra)) then
-    FrmMovPedidoCompra := TFrmMovPedidoCompra.Create(Self);
-  FrmMovPedidoCompra.Show;
-  FrmMovPedidoCompra.WindowState := wsNormal;
+
+  FTDI.MostrarFormulario(TFrmMovPedidoCompra, False, act_Mov_Pedido_Compra.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Pedido_VendaExecute(Sender: TObject);
@@ -2741,16 +2812,7 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-//  Application.CreateForm(TFrmMovRecepcaoPedido, FrmMovRecepcaoPedido);
-//  try
-//    FrmMovRecepcaoPedido.ShowModal
-//  finally
-//    FreeAndNil(FrmMovRecepcaoPedido);
-//  end;
-  if (not Assigned(FrmMovRecepcaoPedido)) then
-    FrmMovRecepcaoPedido := TFrmMovRecepcaoPedido.Create(Self);
-  FrmMovRecepcaoPedido.Show;
-  FrmMovRecepcaoPedido.WindowState := wsNormal;
+  FTDI.MostrarFormulario(TFrmMovRecepcaoPedido, False, act_Mov_Recepcao_Pedido.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Mov_Recepcao_Pedido_CompraExecute(Sender: TObject);
@@ -2819,6 +2881,22 @@ begin
     FrmMovTransfEstoque := TFrmMovTransfEstoque.Create(Self);
   FrmMovTransfEstoque.Show;
   FrmMovTransfEstoque.WindowState := wsNormal;
+end;
+
+procedure TFrmPrincipal.act_Painel_iMendesExecute(Sender: TObject);
+begin
+  if (not(UClassFormulario.VerificarFormularioHabilitado(act_Painel_iMendes.Name))) then
+  begin
+    MessageDlg('Formulário não habilitado para esse sistema, contacte o Desenvolvedor.', mtInformation, [mbOk], 0);
+    Exit;
+  end;
+
+  Application.CreateForm(TFrmManPainelIMendesNovo, FrmManPainelIMendesNovo);
+  try
+    FrmManPainelIMendesNovo.ShowModal;
+  finally
+    FreeAndnil(FrmManPainelIMendesNovo);
+  end;
 end;
 
 procedure TFrmPrincipal.act_PDV_Comida_KGExecute(Sender: TObject);
@@ -3656,7 +3734,9 @@ begin
   for Count := 0 to ComponentCount - 1 do
     if Components[Count] is TForm then
       TForm(Components[Count]).Close;
+
   UClassUsuario.FinalizarUsuarioLogin;
+
   AbrirloginSistema;
 end;
 
@@ -3667,12 +3747,7 @@ begin
     MessageDlg('Formulário não habilitado para esse sistema, contacte o suporte.', mtInformation, [mbOk], 0);
     Exit;
   end;
-  Application.CreateForm(TFrmManRegistroUtilizado, FrmManRegistroUtilizado);
-  try
-    FrmManRegistroUtilizado.ShowModal
-  finally
-    FreeAndNil(FrmManRegistroUtilizado);
-  end;
+  FTDI.MostrarFormulario(TFrmManRegistroUtilizado, False, act_Sis_Registro_Utilizado.ImageIndex);
 end;
 
 procedure TFrmPrincipal.act_Sis_SairExecute(Sender: TObject);
@@ -3775,23 +3850,16 @@ var
   vCaminhoLogo, CaminhoINI: string;
   ArquivoINI: TIniFile;
 begin
-  //FrmPrincipal.Caption := TGlobal.GetInstance.EmpRazao_social + ' - ' + TGlobal.GetInstance.FormatarCampo('CNPJ', TGlobal.GetInstance.EmpCnpj);
-  // Carregar informações da barra de status na página inicial
-  // Carregar informações da barra de status na página inicial
   statPrincipal.Panels[0].Text := 'Empresa: ' + TGlobal.GetInstance.EmpFantasia;
   statPrincipal.Panels[1].Text := 'Usuário: ' + TGlobal.GetInstance.UsuNome;
   statPrincipal.Panels[3].Text := 'Versão: ' + TGlobal.GetInstance.VersaoExe;
   statPrincipal.Panels[5].Text := 'Servidor: ' + dmbase.fdconBase.Params.Values['Server'];
 
-  if (TGlobal.GetInstance.StatusLicenca = 'A') then
-    statPrincipal.Panels[2].Text := 'LICENÇA ATIVADA'
-  else
-  if (TGlobal.GetInstance.StatusLicenca = 'B') then
-    statPrincipal.Panels[2].Text := 'Sistema Bloqueado'
-  else
-  if (TGlobal.GetInstance.StatusLicenca = 'V') then
-    statPrincipal.Panels[2].Text := 'Licença valida até: ' + FormatDateTime('dd/mm/yyyy', TGlobal.GetInstance.ValidadeLicenca);
-  TGlobal.GetInstance.CarregarPermissoesUsuario(Acoes);
+  if (TGlobal.GetInstance.EmpnValidadeCertificado > 0) then
+    statPrincipal.Panels[2].Text := 'Certificado válido até: ' + FormatDateTime('dd/mm/yyyy', TGlobal.GetInstance.EmpnValidadeCertificado);
+
+  TGlobal.GetInstance.CarregarPermissoesUsuarioNovo(Acoes);
+
   //ConstruirArvore;
   //btnFecharArvoreClick(Self);
   textoPanel := statPrincipal.Panels[0].Text;
@@ -3971,6 +4039,7 @@ procedure TFrmPrincipal.FormShow(Sender: TObject);
 var
   vMensagem: String;
 begin
+
   vMensagem := EmptyStr;
   try
     // ValidarLicenca

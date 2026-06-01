@@ -1,42 +1,45 @@
 inherited FrmManRecepcaoPedidoItem: TFrmManRecepcaoPedidoItem
   Caption = 'Manuten'#231#227'o de Item de Pedido'
-  ClientHeight = 232
+  ClientHeight = 246
   ClientWidth = 692
-  ExplicitWidth = 698
-  ExplicitHeight = 261
-  PixelsPerInch = 96
+  ExplicitWidth = 708
+  ExplicitHeight = 285
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 186
     Width = 692
-    ExplicitTop = 186
+    ExplicitTop = 172
     ExplicitWidth = 692
-    inherited btnFechar: TBitBtn
-      Left = 560
-      ExplicitLeft = 560
+    inherited btnCancelar: TcxButton
+      Left = 387
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 387
     end
-    inherited btnCancelar: TBitBtn
-      Left = 435
-      ExplicitLeft = 435
+    inherited btnConfirmar: TcxButton
+      Left = 488
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 488
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 560
-      ExplicitLeft = 560
+    inherited btnFechar: TcxButton
+      Left = 589
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 589
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 692
     Height = 186
     ExplicitWidth = 692
-    ExplicitHeight = 186
+    ExplicitHeight = 172
     inherited pgcManutencao: TPageControl
       Width = 688
       Height = 182
       ExplicitWidth = 688
-      ExplicitHeight = 182
+      ExplicitHeight = 168
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 680
         ExplicitHeight = 154
         inherited pnlDadosPrincipais: TPanel
@@ -44,7 +47,7 @@ inherited FrmManRecepcaoPedidoItem: TFrmManRecepcaoPedidoItem
           Height = 154
           ParentFont = False
           ExplicitWidth = 680
-          ExplicitHeight = 154
+          ExplicitHeight = 140
           object lbl1: TLabel
             Left = 10
             Top = 20

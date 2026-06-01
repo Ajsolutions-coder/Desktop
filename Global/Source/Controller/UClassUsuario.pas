@@ -686,7 +686,7 @@ begin
     Query.ParamByName('USUL_DT_LOGIN').AsDateTime := getNow;
     Query.ParamByName('USUL_DT_SAIDA').Clear;
     Query.ParamByName('USUL_NOME_PC').AsString    := Copy(TGlobal.GetInstance.getNomePC(), 1, 50);
-    Query.ParamByName('USUL_SERIE_HD').AsString   := TGlobal.GetInstance.getSerialHD('C');
+    Query.ParamByName('USUL_SERIE_HD').AsString   := TGlobal.GetInstance.getSerialHD;
     Query.ParamByName('USUL_IP').AsString         := TGlobal.GetInstance.getIPLocal();;
     Query.ParamByName('USUL_STATUS').AsString     := 'A';
     Query.ExecSQL;

@@ -28,7 +28,7 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons;
+  cxButtons, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManPedidoVendaConfig = class(TFrmManPadrao)
@@ -125,6 +125,7 @@ type
     procedure btnIncluirRegistroClick(Sender: TObject);
     procedure btnExcluirRegistroClick(Sender: TObject);
     procedure edtCodigoFormaPgtoExit(Sender: TObject);
+    procedure FormClose(Sender: TObject; var Action: TCloseAction);
   private
     { Private declarations }
     procedure CarregarDadosFormaPgto;
@@ -139,7 +140,8 @@ implementation
 
 {$R *.dfm}
 
-uses UDMPedidoVenda, UClassPedidoVenda, UClassGlobal, UClassFormaPagto, UDMFormaPagto, UntPesquisar;
+uses UDMPedidoVenda, UClassPedidoVenda, UClassGlobal, UClassFormaPagto, UDMFormaPagto, UntPesquisar, UClassUsuario,
+  UDMUsuario;
 
 procedure TFrmManPedidoVendaConfig.btnArquivoClick(Sender: TObject);
 begin
@@ -302,6 +304,13 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmManPedidoVendaConfig.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  inherited;
+  DMUsuario.fdqryTB_USUARIO.Close;
 end;
 
 procedure TFrmManPedidoVendaConfig.FormShow(Sender: TObject);

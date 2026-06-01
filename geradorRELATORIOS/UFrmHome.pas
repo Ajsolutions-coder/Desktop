@@ -35,7 +35,8 @@ uses
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
   dxScrollbarAnnotations, Vcl.ToolWin, JvExExtCtrls, JvExtComponent, JvRollOut,
-  System.ImageList, Vcl.ImgList, TDBXTreeRelatorio;
+  System.ImageList, Vcl.ImgList, TDBXTreeRelatorio, dxSkinWXI, dxUIAClasses,
+  Vcl.Mask, JvExMask, JvToolEdit, cxButtonEdit, System.Actions, Vcl.ActnList;
 
 type
   TFrmHome = class(TForm)
@@ -218,23 +219,38 @@ type
     cxGridDBChartView4Series1: TcxGridDBChartSeries;
     cxGridDBChartView4Series2: TcxGridDBChartSeries;
     statPrincipal: TStatusBar;
-    pnlArvoreRelatorio: TJvRollOut;
-    tlb1: TToolBar;
-    btnRecolher: TToolButton;
-    btnExpandir: TToolButton;
-    btnBuscar: TToolButton;
-    btnLimpar: TToolButton;
     ilTreeView: TImageList;
     il_rel: TImageList;
-    pnl_treerelpasta: TPanel;
     tmr_VerificaRel: TTimer;
-    lbRelatorios: TLabel;
     imglst_rel: TImageList;
-    btnRefresh: TToolButton;
+    pnlArvoreAniversariantes: TJvRollOut;
+    ToolBar1: TToolBar;
+    ToolButton1: TToolButton;
+    ToolButton2: TToolButton;
+    Panel1: TPanel;
+    pnl_treerelpasta1: TPanel;
+    rdgrpAniversariante: TRadioGroup;
+    grpFiltro: TGroupBox;
+    lbl3: TLabel;
+    lbl4: TLabel;
+    edtDataFinal: TJvDateEdit;
+    edtDataInicial: TJvDateEdit;
+    pnlBotoes: TPanel;
+    btnFiltrar: TcxButton;
+    btnWhatsApp: TcxButton;
+    actlsMensagem: TActionList;
+    actEnviarMsg: TAction;
+    cxgrdAniversario: TcxGrid;
+    cxgrdbtblvwAniversarioDBTableView1: TcxGridDBTableView;
+    cxgrdbclmnAniversarioDBTableView1PRD_ID: TcxGridDBColumn;
+    cxgrdbclmnAniversarioDBTableView1PRD_CODIGO_IMENDES: TcxGridDBColumn;
+    cxgrdbclmnAniversarioDBTableView1PRD_DESCRICAO: TcxGridDBColumn;
+    cxgrdlvlAniversarioLevel1: TcxGridLevel;
+    rdgrpTipo: TRadioGroup;
+    cxgrdbclmnAniversarioDBTableView1Column1: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure btnFecharDashBoardClick(Sender: TObject);
     procedure btnAbrirDashBoardClick(Sender: TObject);
-    procedure FormCreate(Sender: TObject);
     procedure btnPersonalizarTelaClick(Sender: TObject);
     procedure btnConfigurarDashboardClick(Sender: TObject);
     procedure btnSalvarTelaClick(Sender: TObject);
@@ -245,38 +261,24 @@ type
     procedure FormDestroy(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormResize(Sender: TObject);
-    procedure btnRecolherClick(Sender: TObject);
-    procedure btnExpandirClick(Sender: TObject);
-    procedure btnBuscarClick(Sender: TObject);
-    procedure btnLimparClick(Sender: TObject);
-    procedure tmr_VerificaRelTimer(Sender: TObject);
-    procedure btnRefreshClick(Sender: TObject);
   private
     { Private declarations }
     Visualizador: IVisualizador;
-    Tree_PastaRelatorio: TDBXTreeRel;
+
     procedure MostrarDashBoard;
     procedure CarregarLayout;
     procedure CarregarLayoutPadrao;
     procedure MostrarImagem(pDashBoard: Boolean);
     procedure SalvarLayoutPadrao;
-    procedure MostraRelatorios(Sender: TObject);
-
-    procedure TreeKeyUp(Sender: TObject; var Key: Word; Shift: TShiftState);
-    procedure TreeKeyPress(Sender: TObject; var Key: Char);
-
 
     var
       vHint: THintWindow;
 
   public
     { Public declarations }
-    procedure ConstruirArvoreRelatorios(Filtro: String = '');
-    procedure CliqueArvoreRel(Sender: TObject);
-    procedure ArvoreKeyPress(Sender: TObject; var Key: Char);
-    procedure CliqueArvoreRelHint(Sender: TObject);
-    var
-      ModificouRelatorios: Boolean;
+    procedure ConstruirArvoreAniversariante(Filtro: String = '');
+    procedure CliqueArvoreAni(Sender: TObject);
+
   end;
 
 var
@@ -404,48 +406,12 @@ begin
 //    btnExportarLayout.Visible := (TGlobal.GetInstance.UsuAdministrador = 'S');
 end;
 
-procedure TFrmHome.MostraRelatorios(Sender: TObject);
-var
-  Item: TListItem;
-begin
-  if (assigned(Tree_PastaRelatorio.Selected)) and
-    (Tree_PastaRelatorio.Selected.text <> 'Pasta dos Relatórios')
-  then
-  begin
-    DMGeradorRelatorios.fdqry_relatorios.close;
-    DMGeradorRelatorios.fdqry_relatorios.ParamByName('pastamae').Value := Tree_PastaRelatorio.PegaCdPasta(Tree_PastaRelatorio.Selected);
-    DMGeradorRelatorios.fdqry_relatorios.Open;
-    while not DMGeradorRelatorios.fdqry_relatorios.eof do
-    begin
-    end;
-  end;
-end;
-
-procedure TFrmHome.ArvoreKeyPress(Sender: TObject; var Key: Char);
-begin
- if (Key = #13) then
-    UGeradorRelatorio.AbreRelatorio(Tree_PastaRelatorio.Selected.StateIndex);
-end;
-
 procedure TFrmHome.btnAbrirDashBoardClick(Sender: TObject);
 begin
   vDashBoard := True;
 //  UClassDashboard.AbrirDashBoard;
   Self.MostrarImagem(True);
   CarregarLayout;
-end;
-
-procedure TFrmHome.btnBuscarClick(Sender: TObject);
-var Filtro: String;
-begin
-  LockWindowUpdate(Self.Handle);
-  try
-    InputQuery('Procurar Relatório', 'Relatório: ', Filtro);
-    if filtro <> '' then
-       ConstruirArvoreRelatorios(Filtro);
-  finally
-    LockWindowUpdate(0);
-  end;
 end;
 
 procedure TFrmHome.btnFecharDashBoardClick(Sender: TObject);
@@ -462,16 +428,6 @@ begin
   if dlgOpen1.Execute then
   begin
     dxlytcntrlDashBoard.LoadFromIniFile(dlgOpen1.FileName);
-  end;
-end;
-
-procedure TFrmHome.btnLimparClick(Sender: TObject);
-begin
-  LockWindowUpdate(Self.Handle);
-  try
-    ConstruirArvoreRelatorios;
-  finally
-    LockWindowUpdate(0);
   end;
 end;
 
@@ -492,16 +448,6 @@ end;
 procedure TFrmHome.btnDesfazerAlteracoesClick(Sender: TObject);
 begin
   CarregarLayout;
-end;
-
-procedure TFrmHome.btnExpandirClick(Sender: TObject);
-begin
-  LockWindowUpdate(Self.Handle);
-  try
-    Tree_PastaRelatorio.FullExpand;
-  finally
-    LockWindowUpdate(0);
-  end;
 end;
 
 procedure TFrmHome.btnExportarLayoutClick(Sender: TObject);
@@ -529,27 +475,6 @@ end;
 procedure TFrmHome.btnPersonalizarTelaClick(Sender: TObject);
 begin
   dxlytcntrlDashBoard.Customization := True;
-end;
-
-procedure TFrmHome.btnRecolherClick(Sender: TObject);
-begin
-  LockWindowUpdate(Self.Handle);
-  try
-    Tree_PastaRelatorio.Select(Tree_PastaRelatorio.Items.GetFirstNode,[]);
-    Tree_PastaRelatorio.FullCollapse;
-  finally
-    LockWindowUpdate(0);
-  end;
-end;
-
-procedure TFrmHome.btnRefreshClick(Sender: TObject);
-begin
-  LockWindowUpdate(Self.Handle);
-  try
-    ConstruirArvoreRelatorios;
-  finally
-    LockWindowUpdate(0);
-  end;
 end;
 
 procedure TFrmHome.btnResetarClick(Sender: TObject);
@@ -646,83 +571,20 @@ begin
 //  end;
 end;
 
-procedure TFrmHome.CliqueArvoreRel(Sender: TObject);
+procedure TFrmHome.CliqueArvoreAni(Sender: TObject);
 begin
-  UGeradorRelatorio.AbreRelatorio(Tree_PastaRelatorio.Selected.StateIndex);
+
 end;
 
-procedure TFrmHome.CliqueArvoreRelHint(Sender: TObject);
+procedure TFrmHome.ConstruirArvoreAniversariante(Filtro: String);
 begin
-  Tree_PastaRelatorio.hint :=  IntToStr(Tree_PastaRelatorio.Selected.StateIndex);
-end;
 
-procedure TFrmHome.ConstruirArvoreRelatorios(Filtro: String);
-begin
-  try
-    if Assigned(Tree_PastaRelatorio) then
-      FreeAndNil(Tree_PastaRelatorio);
-
-    Screen.Cursor := crSQLWait;
-    Tree_PastaRelatorio := TDBXTreeRel.Create(Self);
-    Tree_PastaRelatorio.Parent := pnlArvoreRelatorio;
-    Tree_PastaRelatorio.align := alClient;
-    Tree_PastaRelatorio.Connection := DMBase.fdconBase;
-    Tree_PastaRelatorio.Transaction := DMGeradorRelatorios.fdtrnsRel;
-    Tree_PastaRelatorio.Tabela := 'RELATORIOPASTA';
-    Tree_PastaRelatorio.Filtro := Filtro;
-    Tree_PastaRelatorio.MostrarRelatorios := True;
-    Tree_PastaRelatorio.MostrarInvisivel  := False;
-    Tree_PastaRelatorio.Images := il_rel;
-    Tree_PastaRelatorio.showhint := true;
-  //  Tree_PastaRelatorio.StateImages := il_rel;
-    Tree_PastaRelatorio.BuildTree('Pasta dos Relatórios');
-    Tree_PastaRelatorio.BringToFront;
-    Tree_PastaRelatorio.ReadOnly := True;
-    Tree_PastaRelatorio.Font.Size := 10;
-    Tree_PastaRelatorio.OnDblClick := CliqueArvoreRel;
-    Tree_PastaRelatorio.OnKeyPress := ArvoreKeyPress;
-    Tree_PastaRelatorio.OnClick    := CliqueArvoreRelHint;
-    Screen.Cursor := crDefault;
-    btnExpandir.Click;
-  except
-
-  end;
 end;
 
 procedure TFrmHome.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
   vDashBoard := False;
 //  UClassDashboard.FecharQueryConf;
-end;
-
-procedure TFrmHome.FormCreate(Sender: TObject);
-begin
-//  vDashBoard := TGlobal.GetInstance.UsuDashboard = 'S';
-  LockWindowUpdate(Self.Handle);
-  try
-    Screen.Cursor := crSQLWait;
-    ModificouRelatorios := false;
-    Tree_PastaRelatorio := TDBXTreeRel.Create(Self);
-    Tree_PastaRelatorio.Parent := pnl_treerelpasta;
-    Tree_PastaRelatorio.align := alClient;
-    Tree_PastaRelatorio.Connection := DMBase.fdconBase;
-    Tree_PastaRelatorio.Transaction := DMGeradorRelatorios.fdtrnsRel;
-    Tree_PastaRelatorio.MostrarInvisivel := True;
-    Tree_PastaRelatorio.Tabela := 'RELATORIOPASTA';
-    Tree_PastaRelatorio.Images := imglst_rel;
-    Tree_PastaRelatorio.StateImages := imglst_rel;
-    Tree_PastaRelatorio.BuildTree('Pasta dos Relatórios');
-    Tree_PastaRelatorio.ReadOnly := True;
-    Tree_PastaRelatorio.OnClick := MostraRelatorios;
-    Tree_PastaRelatorio.OnKeyPress := TreeKeyPress;
-    Tree_PastaRelatorio.OnKeyUp := TreeKeyUp;
-    Screen.Cursor := crDefault;
-    Tree_PastaRelatorio.FullExpand;
-    Self.WindowState := wsMaximized;
-    Self.BringToFront;
-  finally
-    LockWindowUpdate(0);
-  end;
 end;
 
 procedure TFrmHome.FormDestroy(Sender: TObject);
@@ -736,7 +598,6 @@ begin
   imgRevenda.BringToFront;
   imgRevenda.Align := alClient;
   imgRevenda.Refresh;
-  btnRefresh.Click;
 end;
 
 procedure TFrmHome.FormShow(Sender: TObject);
@@ -863,23 +724,6 @@ begin
 //  finally
 //    FreeAndNil(vArquivoLayout);
 //  end;
-end;
-
-procedure TFrmHome.tmr_VerificaRelTimer(Sender: TObject);
-begin
-  tmr_VerificaRel.Enabled := False;
-  btnLimparClick(Self);
-end;
-
-procedure TFrmHome.TreeKeyPress(Sender: TObject; var Key: Char);
-begin
-  MostraRelatorios(Sender);
-end;
-
-procedure TFrmHome.TreeKeyUp(Sender: TObject; var Key: Word;
-  Shift: TShiftState);
-begin
-  MostraRelatorios(Sender);
 end;
 
 end.

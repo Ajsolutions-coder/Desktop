@@ -25,6 +25,9 @@ inherited frmManProdXMLImportacao: TfrmManProdXMLImportacao
       LookAndFeel.SkinName = ''
       ExplicitLeft = 646
     end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
     Width = 745
@@ -32,13 +35,13 @@ inherited frmManProdXMLImportacao: TfrmManProdXMLImportacao
     ExplicitWidth = 749
     ExplicitHeight = 126
     inherited pgcManutencao: TPageControl
-      Width = 745
-      Height = 135
+      Width = 741
+      Height = 134
       ExplicitWidth = 745
       ExplicitHeight = 122
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 737
-        ExplicitHeight = 107
+        ExplicitWidth = 733
+        ExplicitHeight = 106
         inherited pnlDadosPrincipais: TPanel
           Width = 737
           Height = 107

@@ -409,6 +409,31 @@ type
     fdqryTB_NFCeECF_HABILITAR_CAIXA_RECEBER: TStringField;
     fdqryTB_NFCeECF_TROCA_EMISSAO_AUTOMATICA: TStringField;
     fdqryLISTA_FORMA_PGTOFPG_EMITIR_FINALIZAR: TStringField;
+    fdqryTB_NFCeECF_IMPRIMIR_PRINT_MODE: TStringField;
+    fdqryTB_NFCeECF_IMPRIMIR_SEM_PAGAMENTO: TStringField;
+    fdqryTB_NFCeECF_IMPRIMIR_COZINHA_VALORES: TStringField;
+    fdqryTB_NFCeECF_VAREJO_SHOPPING: TIntegerField;
+    fdqryTB_NFCeECF_MOSTRAR_DEB_VCTO: TStringField;
+    fdqryTB_NFCeECF_PERMITIR_DESCONTO_TABELA: TStringField;
+    fdqryTB_NFCeECF_DESCONTO_MAXIMO: TCurrencyField;
+    fdqryTB_NFCeECF_IMPRIMIR_COZINHA: TStringField;
+    fdqryTB_NFCeECF_MOSTRAR_ESTOQUE_POSITIVO: TStringField;
+    fdqryTB_NFCeECF_PERMITIR_MUDAR_PRECO: TStringField;
+    fdqryTB_NFCeECF_MOSTRAR_ERRO: TStringField;
+    fdqryTB_NFCeECF_PERMITIR_ALTERAR_PARCELAS: TStringField;
+    fdqryTB_NFCeECF_HABILITAR_VENDA_AGRUPADA: TStringField;
+    fdqryTB_NFCeECF_CODIGO_NFCE_VENDA_AGRUPADA: TIntegerField;
+    fdqryTB_NFCeECF_ARQUIVO_IMPRESSAO_COZINHA: TStringField;
+    fdqryTB_NFCeECF_BUSCAR_VEND_CADASTRO: TStringField;
+    fdqryTB_NFCeECF_BAIXAR_COMPOSICAO: TStringField;
+    fdqryTB_NFCeECF_PERGUNTAR_LOCAL_VENDA: TStringField;
+    fdqryTB_NFCeECF_ITEM_KG: TIntegerField;
+    fdqryTB_NFCeECF_COPIAS_COZINHA: TIntegerField;
+    fdqryTB_NFCeECF_ARQUIVO_PAINEL_SENHA: TStringField;
+    fdqryTB_NFCeECF_MOSTRAR_ABAIXO_MINIMO: TStringField;
+    fdqryTB_NFCeECF_PDV_NOVO: TStringField;
+    fdqryTB_NFCeECF_PGTO_TOUCH_LINHA: TIntegerField;
+    fdqryTB_NFCeECF_PGTO_TOUCH_COLUNA: TIntegerField;
   private
     { Private declarations }
   public

@@ -27,7 +27,8 @@ uses
   dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, cxButtons;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, cxButtons,
+  dxSkinWXI, dxUIAClasses, system.IniFiles;
 
 type
   TFrmPesquisarProdutos = class(TForm)
@@ -52,10 +53,7 @@ type
     cxgrdbtblvwGridDBPesquisaPRD_DESCRICAO: TcxGridDBColumn;
     cxgrdbtblvwGridDBPesquisaPRD_TIPO_PRODUTO: TcxGridDBColumn;
     cxgrdbtblvwGridDBPesquisaPRD_UN_VENDA: TcxGridDBColumn;
-    cxgrdbtblvwGridDBPesquisaPRD_LUCRO: TcxGridDBColumn;
     cxgrdbtblvwGridDBPesquisaPRD_PRECO_VENDA: TcxGridDBColumn;
-    cxgrdbtblvwGridDBPesquisaPRD_UN_COMPRA: TcxGridDBColumn;
-    cxgrdbtblvwGridDBPesquisaPRD_PRECO_CUSTO: TcxGridDBColumn;
     cxgrdbtblvwGridDBPesquisaPGRU_DESCRICAO: TcxGridDBColumn;
     cxgrdbtblvwGridDBPesquisaPMAR_DESCRICAO: TcxGridDBColumn;
     cxgrdbtblvwGridDBPesquisaPRD_ESTOQUE_MINIMO: TcxGridDBColumn;
@@ -65,9 +63,11 @@ type
     RestaurarGradeDefault1: TMenuItem;
     cxgrdbtblvwGridDBPesquisaPRD_ESTOQUE: TcxGridDBColumn;
     cxgrdbtblvwGridDBPesquisaPRD_ESTOQUE_NF: TcxGridDBColumn;
-    gridItensDBTableView1PRD_NCM: TcxGridDBColumn;
     btnConfirmar: TcxButton;
     btnCancelar: TcxButton;
+    cxgrdbtblvwGridDBPesquisaPRD_LUCRO: TcxGridDBColumn;
+    cxgrdbtblvwGridDBPesquisaPRD_PRECO_CUSTO: TcxGridDBColumn;
+    btnConfigura: TcxButton;
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure edtFiltroPropertiesChange(Sender: TObject);
@@ -81,11 +81,13 @@ type
     procedure SalvarGrade1Click(Sender: TObject);
     procedure RestaurarGradeDefault1Click(Sender: TObject);
     procedure edtFiltroExit(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
+    procedure LerConfiguracao;
   public
     { Public declarations }
-    vTipoEstoque, vTipoProduto: string;
+    vTipoEstoque, vTipoProduto, vSqlTipoProduto: string;
     vIDProduto: Integer;
   end;
 
@@ -95,22 +97,46 @@ var
   FrmPesquisarProdutos: TFrmPesquisarProdutos;
   vTempo: Integer;
   vHint: THintWindow;
+  chk1: Boolean;
+  chk2: Boolean;
+  chk3: Boolean;
+  chk4: Boolean;
+  chk5: Boolean;
+  chk6: Boolean;
+  chk7: Boolean;
+  chk8: Boolean;
+  chk9: Boolean;
+  chk10: Boolean;
+  chk11: Boolean;
 
 implementation
 
 {$R *.dfm}
 
-uses UDMProduto, UDMBase, UClassProduto, UClassGlobal;
+uses UDMProduto, UDMBase, UClassProduto, UClassGlobal, UManPesquisaProdutoConfig;
 
 procedure TFrmPesquisarProdutos.btnCancelarClick(Sender: TObject);
 begin
   Self.ModalResult := mrCancel;
 end;
 
+procedure TFrmPesquisarProdutos.btnConfiguraClick(Sender: TObject);
+begin
+  Application.CreateForm(TfrmManPesquisaProdutoConfig, frmManPesquisaProdutoConfig);
+  try
+    frmManPesquisaProdutoConfig.ShowModal;
+  finally
+    FreeAndNil(frmManPesquisaProdutoConfig);
+  end;
+  LerConfiguracao;
+  UClassProduto.FiltrarQueryPesquisaProduto(vSqlTipoProduto);
+  edtFiltro.SetFocus;
+end;
+
 procedure TFrmPesquisarProdutos.btnConfirmarClick(Sender: TObject);
 begin
-  vIDProduto := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
-  vTipoProduto := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_TIPO_PRODUTO.AsString;
+  vIDProduto := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
+  vTipoProduto := DMProduto.fdqryPESQUISA_PRODUTOPRD_TIPO_PRODUTO.AsString;
   Self.ModalResult := mrok;
 end;
 
@@ -152,14 +178,12 @@ end;
 
 procedure TFrmPesquisarProdutos.edtFiltroExit(Sender: TObject);
 begin
-  UClassProduto.FiltrarQueryPesquisaProduto(EmptyStr);
   edtFiltroPropertiesChange(sender);
 end;
 
 procedure TFrmPesquisarProdutos.edtFiltroPropertiesChange(Sender: TObject);
 begin
   try
-    //TcxGridTableControllerAccess(cxgrdCadastroDBTableView1.Controller).ApplyFindFilterText(edtFiltro.Text);
     cxgrdbtblvwGridDBPesquisa.DataController.FindCriteria.text := (edtFiltro.Text);
   except
     on E : Exception do
@@ -189,7 +213,9 @@ begin
   if FileExists(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini') then
     cxgrdbtblvwGridDBPesquisa.RestoreFromIniFile(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini');
 
-  UClassProduto.FiltrarQueryPesquisaProduto(EmptyStr);
+  LerConfiguracao;
+
+  UClassProduto.FiltrarQueryPesquisaProduto(vSqlTipoProduto);
 
   edtFiltro.SetFocus;
 end;
@@ -215,6 +241,52 @@ begin
   finally
     FreeAndNil(vHint);
   end;
+end;
+
+procedure TFrmPesquisarProdutos.LerConfiguracao;
+var
+  ArquivoINI : TIniFile;
+  caminhoINI, Tipos: String;
+begin
+  caminhoINI := ExtractFilePath(Application.ExeName) + 'Conf.INI';
+  ArquivoINI := TIniFile.Create(caminhoINI);
+  try
+    chk1 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'NORMAL', False);
+    chk2 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'VEICULO', False);
+    chk3 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'SERVICO', False);
+    chk4 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'GRADE', False);
+    chk5 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'MATERIA_PRIMA', False);
+    chk6 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'BALANCA', False);
+    chk7 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'PROD_ACABADO', False);
+    chk8 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'USO_CONSUMO', False);
+    chk9 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'RESTAURANTE', False);
+    chk10 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'GAS/COMBUSTIVEL', False);
+    chk11 := ArquivoINI.ReadBool('PESQUISA_PRODUTO', 'MEDICAMENTOS', False);
+  finally
+    ArquivoINI.Free;
+  end;
+
+  Tipos := '';
+
+  if chk1 then Tipos := Tipos + ',''N''';
+  if chk2 then Tipos := Tipos + ',''V''';
+  if chk3 then Tipos := Tipos + ',''S''';
+  if chk4 then Tipos := Tipos + ',''G''';
+  if chk5 then Tipos := Tipos + ',''M''';
+  if chk6 then Tipos := Tipos + ',''B''';
+  if chk7 then Tipos := Tipos + ',''P''';
+  if chk8 then Tipos := Tipos + ',''U''';
+  if chk8 then Tipos := Tipos + ',''R''';
+  if chk8 then Tipos := Tipos + ',''C''';
+  if chk8 then Tipos := Tipos + ',''I''';
+
+  if Tipos <> '' then
+  begin
+    Delete(Tipos, 1, 1); // remove a primeira vírgula
+    vSqlTipoProduto := ' and (prd_tipo_produto in (' + Tipos + '))';
+  end
+  else
+    vSqlTipoProduto := ''; // nenhum marcado, não filtra
 end;
 
 end.

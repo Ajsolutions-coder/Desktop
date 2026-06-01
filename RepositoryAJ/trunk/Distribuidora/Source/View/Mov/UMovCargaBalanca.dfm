@@ -1,5 +1,5 @@
 inherited FrmMovCargaBalanca: TFrmMovCargaBalanca
-  Caption = 'Sistema de Gest'#227'o - Movimenta'#231#227'o'
+  Caption = 'Cargas para Balan'#231'as'
   ClientHeight = 521
   ClientWidth = 984
   ExplicitWidth = 1000
@@ -16,12 +16,14 @@ inherited FrmMovCargaBalanca: TFrmMovCargaBalanca
       ExplicitTop = 415
       ExplicitWidth = 974
       inherited btnFiltrar: TBitBtn
+        DoubleBuffered = True
         Enabled = False
         Visible = False
       end
       inherited btnVisualizar: TBitBtn
         Left = 242
         Width = 122
+        DoubleBuffered = True
         ExplicitLeft = 242
         ExplicitWidth = 122
       end
@@ -29,6 +31,7 @@ inherited FrmMovCargaBalanca: TFrmMovCargaBalanca
         Left = 365
         Width = 122
         Caption = 'Carga Balan'#231'a [F2]'
+        DoubleBuffered = True
         Glyph.Data = {
           76050000424D7605000000000000360300002800000018000000180000000100
           08000000000040020000120B0000120B0000C0000000C0000000FF00FF000A74
@@ -81,6 +84,7 @@ inherited FrmMovCargaBalanca: TFrmMovCargaBalanca
       inherited btnAlterar: TBitBtn
         Left = 28
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 28
@@ -89,6 +93,7 @@ inherited FrmMovCargaBalanca: TFrmMovCargaBalanca
       inherited btnExcluir: TBitBtn
         Left = 23
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 23
@@ -97,6 +102,7 @@ inherited FrmMovCargaBalanca: TFrmMovCargaBalanca
       inherited btnCancelar: TBitBtn
         Left = 23
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 23
@@ -105,6 +111,7 @@ inherited FrmMovCargaBalanca: TFrmMovCargaBalanca
       inherited btnImprimir: TBitBtn
         Left = 28
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 28
@@ -113,6 +120,7 @@ inherited FrmMovCargaBalanca: TFrmMovCargaBalanca
       inherited btnSair: TBitBtn
         Left = 611
         Width = 122
+        DoubleBuffered = True
         ExplicitLeft = 611
         ExplicitWidth = 122
       end
@@ -126,6 +134,7 @@ inherited FrmMovCargaBalanca: TFrmMovCargaBalanca
     inherited cxgrdCadastro: TcxGrid
       Width = 974
       Height = 354
+      ExplicitTop = 5
       ExplicitWidth = 974
       ExplicitHeight = 354
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

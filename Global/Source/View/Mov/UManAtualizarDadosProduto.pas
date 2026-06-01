@@ -25,7 +25,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons,
+  dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TfrmManAtualizarDadosProduto = class(TFrmManPadrao)
@@ -80,6 +81,28 @@ type
     lbl11: TcxLabel;
     lbl12: TcxLabel;
     lbl13: TcxLabel;
+    tsExcel: TTabSheet;
+    Panel5: TPanel;
+    GroupBox2: TGroupBox;
+    btnArquivoExcel: TSpeedButton;
+    edtCaminhoExcel: TEdit;
+    cxLabel1: TcxLabel;
+    cxLabel2: TcxLabel;
+    cxLabel3: TcxLabel;
+    cxLabel4: TcxLabel;
+    cxLabel5: TcxLabel;
+    cxLabel6: TcxLabel;
+    cxLabel7: TcxLabel;
+    cxLabel8: TcxLabel;
+    GroupBox3: TGroupBox;
+    edtGrupoExcel: TJvComboEdit;
+    edtNomeGrupoExcel: TcxTextEdit;
+    GroupBox4: TGroupBox;
+    edtSubGrupoExcel: TJvComboEdit;
+    edtNomeSubGrupoExcel: TcxTextEdit;
+    cxLabel9: TcxLabel;
+    tsMigração: TTabSheet;
+    btn2: TcxButton;
     procedure spbParmasoftClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -92,6 +115,10 @@ type
     procedure chkIncluirClick(Sender: TObject);
     procedure edtSubGrupoAtualizarButtonClick(Sender: TObject);
     procedure btnCteClick(Sender: TObject);
+    procedure btnArquivoExcelClick(Sender: TObject);
+    procedure edtGrupoExcelButtonClick(Sender: TObject);
+    procedure edtSubGrupoExcelButtonClick(Sender: TObject);
+    procedure btn2Click(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirConexaoOrigem(pCaminho : string);
@@ -107,8 +134,13 @@ type
 
     procedure AtualizarDadosFiscaisProdutosRR(objProduto : TProduto; objProdutoTributo : TProdutoTributo);
     procedure AtualizarDadosBuscaPreco(objProduto: TProduto);
-    procedure IncluirDadosBuscaPreco(objProduto: TProduto);
+    procedure IncluirDadosBuscaPreco(objProduto: TProduto; pNovoCodigo: Boolean = False);
     function SequencialCodigoBarras(pProduto: Integer): Integer;
+
+    procedure AtualizarExcel();
+    function VerificarExistenciaIDProduto(pId: Integer): Boolean;
+    procedure CorrigirDescricaoProduto;
+    function GerarBarras(pId: integer): string;
 
   public
     { Public declarations }
@@ -132,7 +164,7 @@ var
 implementation
 
 uses
-  UDMBase, UDmAtualizarDadosProdutos, UClassGlobal, UClassProdSubGrupo, UDMProdSubGrupo, UntPesquisar;
+  UDMBase, UDmAtualizarDadosProdutos, UClassGlobal, UClassProdSubGrupo, UDMProdSubGrupo, UntPesquisar, UClassSequencia, UDMProdGrupo, UClassProdGrupo, U_MigracaoPessoa;
 
 {$R *.dfm}
 
@@ -824,10 +856,48 @@ begin
   end;
 end;
 
+procedure TfrmManAtualizarDadosProduto.btn2Click(Sender: TObject);
+var
+  Log: TStringList;
+begin
+  Log := TStringList.Create;
+  try
+    TMigracaoPessoa.RunAll(DMBase.fdconBase, DMBase.fdtrnsBase, 500, Log);
+
+    // opcional: salvar o log
+    Log.SaveToFile('migracao_pessoa.log');
+  finally
+    Log.Free;
+  end;
+end;
+
+procedure TfrmManAtualizarDadosProduto.btnArquivoExcelClick(Sender: TObject);
+begin
+  inherited;
+  if (pgcManutencao.ActivePage.Name = 'tsBuscaPreco') then
+  begin
+    dlgOpen2.DefaultExt := '*.xlsx';
+    dlgOpen2.Filter := 'Planilhas Excel (*.xlsx;*.xls)|*.xlsx;*.xls|Excel 2007+ (*.xlsx)|*.xlsx|Excel Antigo (*.xls)|*.xls|Todas|*.*';
+    dlgOpen2.FilterIndex := 1;  // Inicia com Excel
+  end;
+
+  if dlgOpen2.execute then
+  begin
+    if (pgcManutencao.ActivePage.Name = 'tsBuscaPreco') then
+      edtCaminhoExcel.Text := dlgOpen2.FileName
+    else
+      edtCaminhoExcel.Text := dlgOpen2.FileName;
+
+    btnConfirmar.Enabled := True;
+  end
+  else
+    ShowMessage('Favor selecionar um arquivo válido!');
+end;
+
 procedure TfrmManAtualizarDadosProduto.btnArquivoRRClick(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsBuscaPreco) then
+  if (pgcManutencao.ActivePage.Name = 'tsBuscaPreco') then
   begin
     dlgOpen2.DefaultExt := '*.txt';
     dlgOpen2.Filter := 'Arquivos (*.txt)|*.txt|';
@@ -835,7 +905,7 @@ begin
 
   if dlgOpen2.execute then
   begin
-    if (pgcManutencao.ActivePage = tsBuscaPreco) then
+    if (pgcManutencao.ActivePage.Name = 'tsBuscaPreco') then
       edtCaminhoArquivoBuscaPreco.Text := dlgOpen2.FileName
     else
       edtCaminhoArquivoRR.Text := dlgOpen2.FileName;
@@ -874,7 +944,7 @@ begin
       IncluirItemDestino;
   end
   else
-  if (pgcManutencao.ActivePage = tsAtualizaCST) then
+  if (pgcManutencao.ActivePage.Name = 'tsAtualizaCST') then
   begin
     try
       if (edtDataFinal.Date <= 0) then
@@ -888,7 +958,7 @@ begin
         raise Exception.Create('Data Final não pode ser menor que a Data Inicial - VERIFIQUE!!!');
       end;
 
-      pgcManutencao.ActivePage := tsAtualizaCST;
+      pgcManutencao.ActivePageIndex := tsAtualizaCST.PageIndex;
 
       AtualizarDadosFiscais;
     except
@@ -899,11 +969,14 @@ begin
     end;
   end
   else
-  if (pgcManutencao.ActivePage = tsRR) then
+  if (pgcManutencao.ActivePage.Name = 'tsRR') then
     AtualizarProdutosRR
   else
-  if (pgcManutencao.ActivePage = tsBuscaPreco) then
+  if (pgcManutencao.ActivePage.Name = 'tsBuscaPreco') then
     AtualizarPeloBuscaPreco
+  else
+  if (pgcManutencao.ActivePage.Name = 'tsExcel') then
+    AtualizarExcel;
 end;
 
 procedure TfrmManAtualizarDadosProduto.btnCteClick(Sender: TObject);
@@ -1033,6 +1106,49 @@ begin
     edtSubGrupoAtualizar.Enabled := True;
 end;
 
+procedure TfrmManAtualizarDadosProduto.CorrigirDescricaoProduto;
+var
+  Query: TFDQuery;
+  existe: Boolean;
+begin
+  Query := TFDQuery.Create(nil);
+  existe := False;
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMAtualizarDadosProdutos.fdtrnsProduto;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' UPDATE tb_produto SET                        ');
+    Query.SQL.Add('     prd_descricao = UPPER(prd_descricao)     ');
+    Query.SQL.Add(' WHERE                                        ');
+    Query.SQL.Add('   (prd_empresa = :prd_empresa)               ');
+    Query.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ExecSQL;  // Executa UPDATE
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure TfrmManAtualizarDadosProduto.edtGrupoExcelButtonClick(
+  Sender: TObject);
+begin
+  inherited;
+ try
+    FrmPesquisar := TFrmPesquisar.Create(Self, DMProdGrupo.fdqryLISTA_GRUPO, 740, 600);
+    FrmPesquisar.Caption := FrmPesquisar.Caption + 'Grupo de Produtos';
+    if (FrmPesquisar.ShowModal = mrOk) then
+    begin
+      edtGrupoExcel.Text := DMProdGrupo.fdqryLISTA_GRUPOPGRU_ID.AsString;
+      edtNomeGrupoExcel.Text := DMProdGrupo.fdqryLISTA_GRUPOPGRU_DESCRICAO.AsString;
+
+      edtGrupoExcel.SetFocus;
+    end;
+  finally
+    FrmPesquisar.Release;
+  end;
+end;
+
 procedure TfrmManAtualizarDadosProduto.edtSubGrupoAtualizarButtonClick(Sender: TObject);
 begin
   inherited;
@@ -1065,6 +1181,26 @@ begin
   finally
     FrmPesquisar.Release;
   end;
+end;
+
+procedure TfrmManAtualizarDadosProduto.edtSubGrupoExcelButtonClick(
+  Sender: TObject);
+begin
+  inherited;
+  try
+    FrmPesquisar := TFrmPesquisar.Create(Self, DMProdSubGrupo.fdqryLISTA_SUB_GRUPO, 740, 600);
+    FrmPesquisar.Caption := FrmPesquisar.Caption + 'Sub-Grupo de Produtos';
+    if (FrmPesquisar.ShowModal = mrOk) then
+    begin
+      edtSubGrupoExcel.Text := DMProdSubGrupo.fdqryLISTA_SUB_GRUPOPSGR_ID.AsString;
+      edtNomeSubGrupoExcel.Text := DMProdSubGrupo.fdqryLISTA_SUB_GRUPOPGRU_DESCRICAO.AsString;
+
+      edtSubGrupoExcel.SetFocus;
+    end;
+  finally
+    FrmPesquisar.Release;
+  end;
+
 end;
 
 procedure TfrmManAtualizarDadosProduto.edtSubGrupoExit(Sender: TObject);
@@ -1159,19 +1295,57 @@ begin
   btnConfirmar.Enabled := False;
   // Abrir Query Lista Grupo para Lookup
   UClassProdSubGrupo.AbrirQueryLista;
+  UClassProdGrupo.AbrirQueryLista;
 end;
 
-procedure TfrmManAtualizarDadosProduto.IncluirDadosBuscaPreco(objProduto: TProduto);
+function TfrmManAtualizarDadosProduto.GerarBarras(pId: integer): string;
+var
+  i, fak, sum : Integer;
+  vCodigo: string;
+Begin
+  inherited;
+  sum := 0;
+  vCodigo := IntToStr(pId);
+  fak := Length(vCodigo);
+  Result := EmptyStr;
+
+  for i := 1 to Length(vCodigo) do
+  begin
+    if (fak mod 2) = 0 then
+      sum := sum + (StrToInt(vCodigo[i])*1)
+    else
+      sum := sum + (StrToInt(vCodigo[i])*3);
+    dec(fak);
+  end;
+
+  if (sum mod 10) = 0 then
+    Result := vCodigo + '0'
+  else
+    Result := vCodigo + IntToStr(10-(sum mod 10));
+end;
+
+procedure TfrmManAtualizarDadosProduto.IncluirDadosBuscaPreco(objProduto: TProduto; pNovoCodigo: Boolean);
 var
   QueryTrib, QueryProd, QueryInsert, QueryInsertBar, QueryInsertTrib: TFDQuery;
   vCodProd, vSeq: Integer;
 begin
-  vCodProd := 0;
+  if pNovoCodigo then
+    vCodProd := objProduto.PrdID
+  else
+  begin
+    vCodProd := TGlobal.GetInstance.ProximoID('TB_PRODUTO', False);
+
+    while VerificarExistenciaIDProduto(vCodProd) do
+    begin
+      vCodProd := UClassSequencia.RetornarID('TB_PRODUTO', 0) + 1;
+      TGlobal.GetInstance.AtualizarSequencia('TB_PRODUTO', vCodProd, false);
+    end;
+  end;
 
   try
     QueryInsert := TFDQuery.Create(nil);
     QueryInsert.Connection := DMBase.fdconBase;
-    QueryInsert.Transaction := DMAtualizarDadosProdutos.fdtrnsProduto;
+    QueryInsert.Transaction := DMBase.fdtrnsBase;
     QueryInsert.Close;
     QueryInsert.SQL.Clear;
     QueryInsert.SQL.Add(' insert into TB_PRODUTO (PRD_EMPRESA,                      ');
@@ -1181,6 +1355,7 @@ begin
     QueryInsert.SQL.Add('                         PRD_GRUPO,                        ');
     QueryInsert.SQL.Add('                         PRD_SUBGRUPO,                     ');
     QueryInsert.SQL.Add('                         PRD_MARCA,                        ');
+    QueryInsert.SQL.Add('                         PRD_REFERENCIA,                   ');
     QueryInsert.SQL.Add('                         PRD_UN_COMPRA,                    ');
     QueryInsert.SQL.Add('                         PRD_UN_VENDA,                     ');
     QueryInsert.SQL.Add('                         PRD_NCM,                          ');
@@ -1197,6 +1372,7 @@ begin
     QueryInsert.SQL.Add('         :PRD_GRUPO,                                       ');
     QueryInsert.SQL.Add('         :PRD_SUBGRUPO,                                    ');
     QueryInsert.SQL.Add('         :PRD_MARCA,                                       ');
+    QueryInsert.SQL.Add('         :PRD_REFERENCIA,                                  ');
     QueryInsert.SQL.Add('         :PRD_UN_COMPRA,                                   ');
     QueryInsert.SQL.Add('         :PRD_UN_VENDA,                                    ');
     QueryInsert.SQL.Add('         :PRD_NCM,                                         ');
@@ -1208,18 +1384,19 @@ begin
     QueryInsert.SQL.Add('         :PRD_DT_CADASTRO)                                 ');
 
     QueryInsert.ParamByName('PRD_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
-    QueryInsert.ParamByName('PRD_ID').AsInteger := objProduto.PrdID;
+    QueryInsert.ParamByName('PRD_ID').AsInteger := vCodProd;
     QueryInsert.ParamByName('PRD_STATUS').AsString := 'A';
     QueryInsert.ParamByName('PRD_DESCRICAO').AsString := objProduto.PrdDescricao;
-    QueryInsert.ParamByName('PRD_GRUPO').AsInteger := 1;
-    QueryInsert.ParamByName('PRD_SUBGRUPO').AsInteger := StrToIntDef(edtSubGrupo.Text, 0);
+    QueryInsert.ParamByName('PRD_GRUPO').AsInteger := objProduto.PrdGrupo;
+    QueryInsert.ParamByName('PRD_SUBGRUPO').AsInteger := objProduto.PrdSubGrupo;
+    QueryInsert.ParamByName('PRD_REFERENCIA').AsString := objProduto.PrdReferencia;
     QueryInsert.ParamByName('PRD_UN_COMPRA').AsString := 'UN';
     QueryInsert.ParamByName('PRD_UN_VENDA').AsString := 'UN';
     QueryInsert.ParamByName('PRD_NCM').AsString := '';
     QueryInsert.ParamByName('PRD_TIPO_PRODUTO').AsString := 'N';
-    QueryInsert.ParamByName('PRD_PRECO_CUSTO').AsCurrency := 0;
-    QueryInsert.ParamByName('PRD_PRECO_VENDA').AsCurrency := 0;
-    QueryInsert.ParamByName('PRD_ESTOQUE').AsCurrency := 0;
+    QueryInsert.ParamByName('PRD_PRECO_CUSTO').AsCurrency := objProduto.PrdPrecoCusto;
+    QueryInsert.ParamByName('PRD_PRECO_VENDA').AsCurrency := objProduto.PrdPrecoVenda;
+    QueryInsert.ParamByName('PRD_ESTOQUE').AsCurrency := objProduto.PrdEstoque;
     QueryInsert.ParamByName('PRD_ESTOQUE_NF').AsCurrency := 0;
     QueryInsert.ParamByName('PRD_DT_CADASTRO').AsDate := getNow;
 
@@ -1229,52 +1406,58 @@ begin
     FreeAndNil(QueryInsert);
   end;
 
-  try
-    QueryInsertBar := TFDQuery.Create(nil);
-    QueryInsertBar.Connection := DMBase.fdconBase;
-    QueryInsertBar.Transaction := DMAtualizarDadosProdutos.fdtrnsProduto;
-    QueryInsertBar.Close;
-    QueryInsertBar.SQL.Clear;
+  if not(objProduto.PrdCodBarras = EmptyStr) or (objProduto.PrdCodBarras = 'INCLUIR') then
+  begin
+    If (objProduto.PrdCodBarras = 'INCLUIR') then
+      objProduto.PrdCodBarras := GerarBarras(vCodProd);
 
-    QueryInsertBar.SQL.Add(' update or insert into TB_PROD_CODIGO_BARRAS (PRDC_EMPRESA,       ');
-    QueryInsertBar.SQL.Add('                                              PRDC_PRODUTO,       ');
-    QueryInsertBar.SQL.Add('                                              PRDC_COD_BARRAS,    ');
-    QueryInsertBar.SQL.Add('                                              PRDC_SEQUENCIA,     ');
-    QueryInsertBar.SQL.Add('                                              PRDC_PRINCIPAL,     ');
-    QueryInsertBar.SQL.Add('                                              PRDC_CONVERSAO)     ');
-    QueryInsertBar.SQL.Add(' values (:PRDC_EMPRESA,                                           ');
-    QueryInsertBar.SQL.Add('         :PRDC_PRODUTO,                                           ');
-    QueryInsertBar.SQL.Add('         :PRDC_COD_BARRAS,                                        ');
-    QueryInsertBar.SQL.Add('         :PRDC_SEQUENCIA,                                         ');
-    QueryInsertBar.SQL.Add('         :PRDC_PRINCIPAL,                                         ');
-    QueryInsertBar.SQL.Add('         :PRDC_CONVERSAO)                                         ');
-    QueryInsertBar.SQL.Add(' matching (PRDC_EMPRESA, PRDC_COD_BARRAS)                         ');
+    try
+      QueryInsertBar := TFDQuery.Create(nil);
+      QueryInsertBar.Connection := DMBase.fdconBase;
+      QueryInsertBar.Transaction := DMBase.fdtrnsBase;
+      QueryInsertBar.Close;
+      QueryInsertBar.SQL.Clear;
 
-    QueryInsertBar.ParamByName('PRDC_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
-    QueryInsertBar.ParamByName('PRDC_PRODUTO').AsInteger := objProduto.PrdID;
-    QueryInsertBar.ParamByName('PRDC_COD_BARRAS').AsString := objProduto.PrdCodBarras;
+      QueryInsertBar.SQL.Add(' update or insert into TB_PROD_CODIGO_BARRAS (PRDC_EMPRESA,       ');
+      QueryInsertBar.SQL.Add('                                              PRDC_PRODUTO,       ');
+      QueryInsertBar.SQL.Add('                                              PRDC_COD_BARRAS,    ');
+      QueryInsertBar.SQL.Add('                                              PRDC_SEQUENCIA,     ');
+      QueryInsertBar.SQL.Add('                                              PRDC_PRINCIPAL,     ');
+      QueryInsertBar.SQL.Add('                                              PRDC_CONVERSAO)     ');
+      QueryInsertBar.SQL.Add(' values (:PRDC_EMPRESA,                                           ');
+      QueryInsertBar.SQL.Add('         :PRDC_PRODUTO,                                           ');
+      QueryInsertBar.SQL.Add('         :PRDC_COD_BARRAS,                                        ');
+      QueryInsertBar.SQL.Add('         :PRDC_SEQUENCIA,                                         ');
+      QueryInsertBar.SQL.Add('         :PRDC_PRINCIPAL,                                         ');
+      QueryInsertBar.SQL.Add('         :PRDC_CONVERSAO)                                         ');
+      QueryInsertBar.SQL.Add(' matching (PRDC_EMPRESA, PRDC_COD_BARRAS)                         ');
 
-    vSeq := SequencialCodigoBarras(objProduto.PrdID);
+      QueryInsertBar.ParamByName('PRDC_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
+      QueryInsertBar.ParamByName('PRDC_PRODUTO').AsInteger := vCodProd;
+      QueryInsertBar.ParamByName('PRDC_COD_BARRAS').AsString := objProduto.PrdCodBarras;
 
-    QueryInsertBar.ParamByName('PRDC_SEQUENCIA').AsInteger := vSeq;
+      vSeq := SequencialCodigoBarras(vCodProd);
 
-    if (vSeq > 1) then
-      QueryInsertBar.ParamByName('PRDC_PRINCIPAL').AsString := 'N'
-    else
-      QueryInsertBar.ParamByName('PRDC_PRINCIPAL').AsString := 'S';
+      QueryInsertBar.ParamByName('PRDC_SEQUENCIA').AsInteger := vSeq;
 
-    QueryInsertBar.ParamByName('PRDC_CONVERSAO').AsString := EmptyStr;
+      if (vSeq > 1) then
+        QueryInsertBar.ParamByName('PRDC_PRINCIPAL').AsString := 'N'
+      else
+        QueryInsertBar.ParamByName('PRDC_PRINCIPAL').AsString := 'S';
 
-    QueryInsertBar.ExecSQL;
-    QueryInsertBar.Close;
-  finally
-    FreeAndNil(QueryInsert);
+      QueryInsertBar.ParamByName('PRDC_CONVERSAO').AsString := EmptyStr;
+
+      QueryInsertBar.ExecSQL;
+      QueryInsertBar.Close;
+    finally
+      FreeAndNil(QueryInsert);
+    end;
   end;
 
   try
     QueryInsertTrib := TFDQuery.Create(nil);
     QueryInsertTrib.Connection := DMBase.fdconBase;
-    QueryInsertTrib.Transaction := DMAtualizarDadosProdutos.fdtrnsProduto;
+    QueryInsertTrib.Transaction := DMBase.fdtrnsBase;
     QueryInsertTrib.Close;
     QueryInsertTrib.SQL.Clear;
     QueryInsertTrib.SQL.Add(' insert into TB_PRODUTO_TRIBUTO(PRDT_EMPRESA,                    ');
@@ -1282,12 +1465,15 @@ begin
     QueryInsertTrib.SQL.Add('                       values (:PRDT_EMPRESA,                    ');
     QueryInsertTrib.SQL.Add('                               :PRDT_PRODUTO)                    ');
     QueryInsertTrib.ParamByName('PRDT_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
-    QueryInsertTrib.ParamByName('PRDT_PRODUTO').AsInteger := objProduto.PrdID;
+    QueryInsertTrib.ParamByName('PRDT_PRODUTO').AsInteger := vCodProd;
     QueryInsertTrib.ExecSQL;
     QueryInsertTrib.Close;
   finally
     FreeAndNil(QueryInsertTrib);
   end;
+
+   if DMBase.fdtrnsBase.Active then
+      dmbase.fdtrnsBase.CommitRetaining;
 end;
 
 procedure TfrmManAtualizarDadosProduto.IncluirDadosDestino(pContador: Integer);
@@ -1679,6 +1865,146 @@ begin
   end;
 end;
 
+procedure TfrmManAtualizarDadosProduto.AtualizarExcel;
+const
+	xlCellTypeLastCell = $0000000B;
+var
+	Excel, Sheet : OLEVariant;
+	RangeMatrix  : Variant;
+	k, r         : Integer;
+
+  NrLinhas, NrColunas : Integer;
+  AXLSFile, ConteudoLinha, Separador: String;
+
+  objProduto, vProduto : TProduto;
+  objProdutoTributo : TProdutoTributo;
+
+  vContador: Integer;
+  vCod, vDescricao, vReferencia, vUnidade, vCusto, vVenda, vEstoque: string;
+  vBarras: string;
+begin
+  inherited;
+
+  if (Trim(edtGrupoExcel.Text) = EmptyStr) Then
+  begin
+    edtGrupoExcel.SetFocus;
+    raise Exception.Create('Grupo não pode ser vazio.');
+  end;
+
+  if (Trim(edtSubGrupoExcel.Text) = EmptyStr) Then
+  begin
+    edtSubGrupoExcel.SetFocus;
+    raise Exception.Create('Sub-Grupo não pode ser vazio.');
+  end;
+
+  {Inicializando Objeto Produto (Instanciado da Classe Produto)}
+  objProduto := TProduto.Create;
+  objProdutoTributo := TProdutoTributo.Create;
+
+  {Cria Excel- OLE Object}
+  Excel := CreateOleObject('Excel.Application');
+
+  try
+    {Esconde Excel}
+    Excel.Visible := False;
+
+    {Abre o Workbook}
+    AXLSFile := edtCaminhoExcel.Text;
+    Excel.Workbooks.Open(AXLSFile);
+
+    Sheet := Excel.Workbooks[ExtractFileName(AXLSFile)].WorkSheets[1];
+    Sheet.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+
+    {Pegar o número da última linha}
+    NrLinhas := Excel.ActiveCell.Row;
+
+    {Pegar o número da última coluna}
+    NrColunas := Excel.ActiveCell.Column;
+
+    {Associa a variant WorkSheet com a variant do Delphi}
+    RangeMatrix := Excel.Range['A1', Excel.Cells.Item[NrLinhas, NrColunas]].Value;
+
+    {Cria o loop para listar os registros no TStringGrid}
+    k := 1;
+    vContador := 1;
+
+    for k := 1 to NrLinhas do
+    begin
+      ConteudoLinha := '';
+
+      for r := 1 to NrColunas do
+      begin
+        if k >= 2 then   // Precisa ser 2 para que não pegue os Títulos das colunas (nomes).
+        begin
+          case (r) of
+            // Precisa entrar no arquivo do Excel e deixar somente estas colunas para que o processo possa
+            // puxar os campos corretamente mediante a numeração colocada aqui. Exemplo: 1 - codigo, 2 - nome, etc.
+            1 : vCod        := VarToStr(RangeMatrix[K, r]);
+            2 : vDescricao  := VarToStr(RangeMatrix[K, r]);
+            3 : vReferencia := VarToStr(RangeMatrix[K, r]);
+            4 : vUnidade    := VarToStr(RangeMatrix[K, r]);
+            5 : vCusto      := VarToStr(RangeMatrix[K, r]);
+            6 : vVenda      := VarToStr(RangeMatrix[K, r]);
+            7 : vEstoque    := VarToStr(RangeMatrix[K, r]);
+            8 : vBarras     := VarToStr(RangeMatrix[K, r]);
+          end;
+        end;
+        Separador := ' / ';
+        ConteudoLinha := ConteudoLinha + Separador + VarToStr(RangeMatrix[K, r]);
+      end;
+
+
+      //Carregar o objeto
+      if k >= 2 then
+      begin
+
+        vContador := vContador + 1;
+
+        lblStatus.Caption := Format('Processando %d de %d linhas...', [vContador, NrLinhas]);
+        lblStatus.Refresh;
+
+        try
+          with objProduto do
+          begin
+            PrdID := StrToInt(vCod);
+            PrdDescricao := vDescricao;
+            PrdReferencia := vReferencia;
+            PrdUNVenda := vUnidade;
+            PrdPrecoCusto := StrToFloatDef(vCusto,0);
+            PrdPrecoVenda := StrToFloatDef(vVenda,0);
+            PrdEstoque := StrToFloatDef(vEstoque,0);
+
+            PrdGrupo := StrToInt(edtGrupoExcel.Text);
+            PrdSubGrupo := StrToInt(edtSubGrupoExcel.Text);
+
+            if (TGlobal.GetInstance.SubstituirCaracterEspecial(vBarras, False) = EmptyStr) then
+              PrdCodBarras := 'INCLUIR'
+            else
+              PrdCodBarras := vBarras;
+
+            IncluirDadosBuscaPreco(objProduto);
+          end;
+        finally
+          FreeAndNil(vProduto);
+        end;
+      end;
+    end;
+  finally
+    // Destruir Objetos
+    FreeAndNil(objProduto);
+    ShowMessage('FIM DO PROCESSO.');
+    CorrigirDescricaoProduto;
+    btnCancelar.Enabled := True;
+    {Fecha o Excel}
+    if not VarIsEmpty(Excel) then
+    begin
+      Excel.Quit;
+      Excel := Unassigned;
+      Sheet := Unassigned;
+    end;
+  end;
+end;
+
 procedure TfrmManAtualizarDadosProduto.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
@@ -1687,7 +2013,7 @@ begin
     btnConfirmar.Enabled := DMAtualizarDadosProdutos.conOrigem.Connected;
   end;
 
-  if (pgcManutencao.ActivePage = tsAtualizaCST) then
+  if (pgcManutencao.ActivePage.Name = 'tsAtualizaCST') then
   begin
     btnConfirmar.Enabled := True;
     edtDataInicial.SetFocus;
@@ -1732,6 +2058,36 @@ begin
   end
   else
   ShowMessage('Favor selecionar um arquivo de banco de dados FDB válido!');
+end;
+
+
+function TfrmManAtualizarDadosProduto.VerificarExistenciaIDProduto(
+  pId: Integer): Boolean;
+var
+  Query: TFDQuery;
+  existe: Boolean;
+begin
+  Query := TFDQuery.Create(nil);
+  existe := False;
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMAtualizarDadosProdutos.fdtrnsProduto;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                        ');
+    Query.SQL.Add('     tb_produto.prd_id                         ');
+    Query.SQL.Add(' from tb_produto                               ');
+    Query.SQL.Add(' where                                         ');
+    Query.SQL.Add('  (tb_produto.prd_empresa = :prd_empresa)  and ');
+    Query.SQL.Add('  (tb_produto.prd_id = :prd_id)                ');
+    Query.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('prd_id').AsInteger := pId;
+    Query.Open;
+    Result := (Query.RecordCount > 0);
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
 end;
 
 end.

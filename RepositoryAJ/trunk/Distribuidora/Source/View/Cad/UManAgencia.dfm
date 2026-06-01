@@ -2,48 +2,51 @@ inherited FrmManAgencia: TFrmManAgencia
   Caption = 'Manuten'#231#227'o de Ag'#234'ncia Banc'#225'ria'
   ClientHeight = 276
   ClientWidth = 571
-  ExplicitWidth = 583
-  ExplicitHeight = 314
+  ExplicitWidth = 587
+  ExplicitHeight = 315
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 216
     Width = 571
-    ExplicitTop = 193
-    ExplicitWidth = 567
+    ExplicitTop = 216
+    ExplicitWidth = 571
     inherited btnCancelar: TcxButton
       Left = 266
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 262
+      ExplicitLeft = 266
     end
     inherited btnConfirmar: TcxButton
       Left = 367
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 363
+      ExplicitLeft = 367
     end
     inherited btnFechar: TcxButton
       Left = 468
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 464
+      ExplicitLeft = 468
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 571
     Height = 216
-    ExplicitWidth = 567
-    ExplicitHeight = 193
+    ExplicitWidth = 571
+    ExplicitHeight = 216
     inherited pgcManutencao: TPageControl
       Width = 567
       Height = 212
-      ExplicitWidth = 563
-      ExplicitHeight = 189
+      ExplicitWidth = 567
+      ExplicitHeight = 212
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 559
         ExplicitHeight = 184
         inherited pnlDadosPrincipais: TPanel
           Width = 559
           Height = 184
-          ExplicitWidth = 555
-          ExplicitHeight = 161
+          ExplicitWidth = 559
+          ExplicitHeight = 184
           object grpCabecalho: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -59,9 +62,6 @@ inherited FrmManAgencia: TFrmManAgencia
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitLeft = 2
-            ExplicitTop = -4
-            ExplicitWidth = 555
             object Label2: TLabel
               Left = 15
               Top = 61
@@ -392,10 +392,6 @@ inherited FrmManAgencia: TFrmManAgencia
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitLeft = 0
-            ExplicitTop = 117
-            ExplicitWidth = 555
-            ExplicitHeight = 67
             object Label13: TLabel
               Left = 391
               Top = 19

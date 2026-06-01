@@ -1,10 +1,11 @@
-unit UClassCliente;
+Ôªøunit UClassCliente;
 
 interface
 
 uses UClassGlobal, UDMCliente, DB, FireDAC.Comp.Client, UDMBase, UClassCidade, System.Classes,
      Controls, System.SysUtils, Vcl.Forms, ACBrPosPrinter, Vcl.Dialogs, System.StrUtils,
-     System.Variants;
+     System.Variants, cxGridLevel, cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridCustomView,
+     cxGrid, Winapi.Windows;
 Type
   TCliente = Class
   Protected
@@ -70,6 +71,35 @@ Type
     FCliTrabTelefone         : string;
     FCliVctoBoleto           : Integer;
     FCliPlanoContas          : Integer;
+    FCliInscMunicipal        : string;
+
+    FCliServProduto          : Integer;
+    FCliServRespRtencao      : Integer;
+    FCliServExigenciaISS     : Integer;
+    FCliServNrProcesso       : string;
+    FCliServAliqISS          : Currency;
+    FCliServIssRetido        : string;
+    FCliServAliqPis          : Currency;
+    FCliServPisRetido        : string;
+    FCliServAliqCofins       : Currency;
+    FCliServCofinsRetido     : string;
+    FCliServAliqCsll         : Currency;
+    FCliServCsllRetido       : string;
+    FCliServAliqIr           : Currency;
+    FCliServIrRetido         : string;
+    FCliServAliqInss         : Currency;
+    FCliServInssRetido       : string;
+    FCliIncentivadorCultural : string;
+    FCliServBuscar           : string;
+    FCliServAliqDeducao      : Currency;
+    FCliNumeroConsignados    : Integer;
+    FCliPisRet               : Currency;
+    FCliCofinsRet            : Currency;
+    FCliCSLLRet              : Currency;
+    FCliIRRet                : Currency;
+    FCliPrevRet              : Currency;
+    FCliDescontarRetencaoTributos:  string;
+    FCliIpiIntegraBCICMS     :  string;
 
   Published
     property CliId               : Integer  read FCliId                 write FCliId               ;
@@ -78,6 +108,7 @@ Type
     property CliFantasiaApelido  : string   read FCliFantasiaApelido    write FCliFantasiaApelido  ;
     property CliCnpjCpf          : string   read FCliCnpjCpf            write FCliCnpjCpf          ;
     property CliIeRg             : string   read FCliIeRg               write FCliIeRg             ;
+    property CliInscMunicipal    : string   read FCliInscMunicipal      write FCliInscMunicipal    ;
     property CliEndereco         : string   read FCliEndereco           write FCliEndereco         ;
     property CliComplemento      : string   read FCliComplemento        write FCliComplemento      ;
     property CliNumero           : string   read FCliNumero             write FCliNumero           ;
@@ -137,6 +168,34 @@ Type
 
     property CliPlanoContas     : Integer read FCliPlanoContas        write FCliPlanoContas      ;
 
+    property CliServProduto               : Integer   read FCliServProduto                 write FCliServProduto      ;
+    property CliServRespRetencao          : Integer   read FCliServRespRtencao             write FCliServRespRtencao      ;
+    property CliServExigenciaISS          : Integer   read FCliServExigenciaISS            write FCliServExigenciaISS     ;
+    property CliServNrProcesso            : string    read FCliServNrProcesso              write FCliServNrProcesso       ;
+    property CliServAliqISS               : Currency  read FCliServAliqISS                 write FCliServAliqISS          ;
+    property CliServIssRetido             : string    read FCliServIssRetido               write FCliServIssRetido        ;
+    property CliServAliqPis               : Currency  read FCliServAliqPis                 write FCliServAliqPis          ;
+    property CliServPisRetido             : string    read FCliServPisRetido               write FCliServPisRetido        ;
+    property CliServAliqCofins            : Currency  read FCliServAliqCofins              write FCliServAliqCofins       ;
+    property CliServCofinsRetido          : string    read FCliServCofinsRetido            write FCliServCofinsRetido     ;
+    property CliServAliqCsll              : Currency  read FCliServAliqCsll                write FCliServAliqCsll         ;
+    property CliServCsllRetido            : string    read FCliServCsllRetido              write FCliServCsllRetido       ;
+    property CliServAliqIr                : Currency  read FCliServAliqIr                  write FCliServAliqIr           ;
+    property CliServIrRetido              : string    read FCliServIrRetido                write FCliServIrRetido         ;
+    property CliServAliqInss              : Currency  read FCliServAliqInss                write FCliServAliqInss         ;
+    property CliServInssRetido            : string    read FCliServInssRetido              write FCliServInssRetido       ;
+    property CliIncentivadorCultural      : string    read FCliIncentivadorCultural        write FCliIncentivadorCultural ;
+    property CliServBuscar                : string    read FCliServBuscar                  write FCliServBuscar ;
+    property CliServAliqDeducao           : Currency  read FCliServAliqDeducao             write FCliServAliqDeducao      ;
+    property CliNumeroConsignados         : Integer   read FCliNumeroConsignados           write FCliNumeroConsignados     ;
+    property CliPisRet                    : Currency  read FCliPisRet                      write FCliPisRet     ;
+    property CliCofinsRet                 : Currency  read FCliCofinsRet                   write FCliCofinsRet  ;
+    property CliCSLLRet                   : Currency  read FCliCSLLRet                     write FCliCSLLRet    ;
+    property CliIRRet                     : Currency  read FCliIRRet                       write FCliIRRet      ;
+    property CliPrevRet                   : Currency  read FCliPrevRet                     write FCliPrevRet    ;
+    property CliDescontarRetencaoTributos :  string   read FCliDescontarRetencaoTributos   write FCliDescontarRetencaoTributos ;
+    property CliIpiIntegraBCICMS          :  string   read FCliIpiIntegraBCICMS            write FCliIpiIntegraBCICMS ;
+
   End;
 
   TProdPrecoLicitacao = Class
@@ -162,7 +221,7 @@ Type
 
   procedure AbrirQueryLista();
   procedure FecharQueryLista();
-  procedure AbrirQueryPesquisa();
+  procedure AbrirQueryPesquisa(pAcao: string = ''; pFiltro: String = '');
   procedure FecharQueryPesquisa();
   procedure FinalizarCadastro(Botao, Acao: string);
   procedure FiltrarQuery(objCliente: TCliente; pValor: String);
@@ -173,11 +232,11 @@ Type
   function RetornaQueryPesquisa : TFDQuery;
   function IncluirCliente(pObjCliente: TCliente): Integer;
 
-  // Permissıes
+  // Permiss√µes
   procedure AbrirQueryPermissaoUsuario();
   procedure FecharQueryPermissaoUsuario();
 
-  //ConfiguraÁ„o da impress„o
+  //Configura√ß√£o da impress√£o
   procedure AbrirQueryConf();
   procedure IniciarCadastroConf();
   procedure FinalizarCadastroConf(Botao: string);
@@ -222,7 +281,7 @@ Type
   //Filtrar
   procedure FiltrarQueryCliente(pCodigo, pStatus, pTipoPessoa, pIeRg, pCnpjCpf, pCidade, pTabelaPreco, pVendedor: string);
 
-  // PreÁo Exclusivo
+  // Pre√ßo Exclusivo
   procedure IniciarCadastroProdPrecoLicitacao(Acao: String; pAbertura: TParametro);
   procedure FinalizarCadastroProdPrecoLicitacao(Botao, Acao: string);
   procedure AbrirQueryProdPrecoLicitacao(pAbertura : TParametro);
@@ -245,16 +304,23 @@ Type
 
   procedure ImprimirRecebimentoCliente(pCliente: integer);
   procedure ImprimirRecebimentoClienteItens(pCliente : Integer);
-  procedure ImprimirRecebimentoClienteFast(pCliente: integer);
+  procedure ImprimirRecebimentoClienteFast(pCliente: integer; pRegistros: TCxGridDBTableView);
   procedure ImprimirRecebimentoClienteItensFast();
-  function SelecionaItensComprasRecebimentos(pCliente: Integer): Integer;
+  function SelecionaItensComprasRecebimentos(pCliente: Integer; pRegistros: TCxGridDBTableView): Integer;
   procedure BuscaDadosRecebimento(pRecebimento: integer);
 
   //Financeiro
   procedure AbrirQueryBorderoRecebimento();
-  procedure AbrirQueryImprimirRecebimento(pCliente: Integer);
+  procedure AbrirQueryImprimirRecebimento(pCliente: Integer; pFiltro: string);
   procedure MarcarRecebimentos(str: string);
   procedure AtualizarCobrarJurosCliente(pRecebimento: integer; pValor: string);
+
+  function VerificarSelecao(pSituacao: String; pRegistros: TCxGridDBTableView; pItens: boolean = False): Boolean;
+  procedure IncluirBorderoRecebimentoNovo(pRegistros: TCxGridDBTableView);
+
+  function MontarFiltroIN(pRegistros: TcxGridDBTableView; const ACampo: string): string;
+
+
 
   var
     QryProdPrecoLicitacaoAnterior, QryProdPrecoLicitacaoNovo : TFDQuery;
@@ -263,11 +329,12 @@ Type
     vBorderoRecebimento: Integer;
     vHint: THintWindow;
     vImpRel: TStrings;
+    mtSelecionados: TFDMemTable;
 
 implementation
 
 uses UClassAuditoria, UClassExportarCadastro, UClassEmpresa, UDMEmpresa,
-  UClassExportaClienteTXT, UClassCaixa, UDMBorderoRecebimento, UClassBorderoRecebimento;
+   UClassCaixa, UDMBorderoRecebimento, UClassBorderoRecebimento, U_MigracaoPessoa, UClassPessoaUtils, UClassRecebimento, UManBorderoRecebimento;
 
 procedure AbrirQueryLista;
 begin
@@ -283,11 +350,34 @@ begin
     DMCliente.fdtrnsCliente.Commit;
 end;
 
-procedure AbrirQueryPesquisa;
+procedure AbrirQueryPesquisa(pAcao: string = ''; pFiltro: String = '');
+var
+  SqlPadrao: String;
 begin
-  DMCliente.fdqryPESQUISA_CLIENTE.Close;
-  DMCliente.fdqryPESQUISA_CLIENTE.ParamByName('cli_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMCliente.fdqryPESQUISA_CLIENTE.Open();
+  DMCliente.fdqryPESQUISA_CLIENTE.DisableControls;
+  try
+    DMCliente.fdqryPESQUISA_CLIENTE.Filter := '';
+    DMCliente.fdqryPESQUISA_CLIENTE.Filtered := False;
+    DMCliente.fdqryPESQUISA_CLIENTE.Close;
+
+    if (pFiltro <> '') then
+    begin
+      SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMCliente.fdqryPESQUISA_CLIENTE);
+      DMCliente.fdqryPESQUISA_CLIENTE.SQL.Clear;
+      DMCliente.fdqryPESQUISA_CLIENTE.SQL.Add(SqlPadrao);
+      DMCliente.fdqryPESQUISA_CLIENTE.SQL.Add(' where (' + pFiltro + ')');
+    end;
+
+    DMCliente.fdqryPESQUISA_CLIENTE.Open();
+
+    if (pAcao = 'A') or (pAcao = 'I') then
+    begin
+      DMCliente.fdqryPESQUISA_CLIENTE.Filter := 'cli_status = ''A''';
+      DMCliente.fdqryPESQUISA_CLIENTE.Filtered := True;
+    end;
+  finally
+    DMCliente.fdqryPESQUISA_CLIENTE.EnableControls;
+  end;
 end;
 
 procedure FecharQueryPesquisa;
@@ -318,9 +408,9 @@ end;
 
 procedure AbrirQuery(pAbertura: TParametro);
 begin
-  // abro a configuraÁ„o do bordero
+  // abro a configura√ß√£o do bordero
   UClassBorderoRecebimento.AbrirQueryConf;
-  // abro a configuraÁ„o do cliente
+  // abro a configura√ß√£o do cliente
   UClassCliente.AbrirQueryConf;
 
   UClassCidade.AbrirQueryLista;
@@ -341,7 +431,7 @@ end;
 procedure FinalizarCadastro(Botao, Acao: string);
 var
   vClienteID, vClienteNome: string; // Variavel para armazenar ID e Nome para Auditoria
-  vId: Integer;
+  vId, PesID: Integer;
 begin
   vId := DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger;
   if (Botao = 'CON') then
@@ -357,6 +447,23 @@ begin
         // Gravar
         DMCliente.fdqryTB_CLIENTE.Post;
       end;
+
+//      /// >>> AQUI (depois do Post e antes do Commit) <<<
+//     if (Acao = 'I') or (Acao = 'A') then
+//     begin
+//       PesID := TPessoaUtils.GetOrCreatePessoaFromDataset(
+//                 DMCliente.fdtrnsCliente.Connection,  // <- aqui (mesma conex√£o da transa√ß√£o do cliente)
+//                 DMCliente.fdtrnsCliente,
+//                 DMCliente.fdqryTB_CLIENTE,
+//                 'CLI_',
+//                 True, False, False, False
+//               );
+//
+//        // grava no pr√≥prio dataset (pra refletir em tela e ir no commit)
+//        DMCliente.fdqryTB_CLIENTE.Edit;
+//        DMCliente.fdqryTB_CLIENTE.FieldByName('CLI_PES_ID').AsInteger := PesID;
+//        DMCliente.fdqryTB_CLIENTE.Post;
+//      end;
 
       // Exportar cliente para empresas que herdam dessa
       if (Acao = 'I') or (Acao = 'A') then
@@ -422,6 +529,8 @@ begin
     DMCliente.fdqryTB_CLIENTECLI_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
     DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_CLIENTE');
 
+    pAbertura.pInteger01 := DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger;
+
     // 4 - Preecher os campos chave
     DMCliente.fdqryTB_CLIENTECLI_DT_CADASTRO.AsDateTime := getDate;
     DMCliente.fdqryTB_CLIENTECLI_STATUS.AsString := 'A';
@@ -456,7 +565,7 @@ begin
     QryAnterior.ParamByName('cli_id').AsInteger := pAbertura.pInteger01;
     QryAnterior.Open;
 
-     // 2 - Colocar o dataset em modo de ediÁ„o
+     // 2 - Colocar o dataset em modo de edi√ß√£o
     DMCliente.fdqryTB_CLIENTE.Edit;
   end;
   if (Acao = 'E') or (Acao = 'V') then
@@ -516,6 +625,7 @@ begin
     Query.SQL.Add('    tb_cliente.cli_fantasia_apelido,                      ');
     Query.SQL.Add('    tb_cliente.cli_cnpj_cpf,                              ');
     Query.SQL.Add('    tb_cliente.cli_ie_rg,                                 ');
+    Query.SQL.Add('    tb_cliente.cli_insc_municipal,                        ');
     Query.SQL.Add('    tb_cliente.cli_endereco,                              ');
     Query.SQL.Add('    tb_cliente.cli_complemento,                           ');
     Query.SQL.Add('    tb_cliente.cli_numero,                                ');
@@ -558,42 +668,68 @@ begin
       Query.SQL.Add('    (0) as limite_disponivel, ');
     end;
 
-    Query.SQL.Add('    coalesce(tb_cliente.cli_ajuste, -1) as cli_ajuste ,                        ');
-    Query.SQL.Add('    tb_cliente.cli_ajustar,                                                    ');
-    Query.SQL.Add('    tb_cliente.cli_endereco_cobranca,                                          ');
-    Query.SQL.Add('    tb_cliente.cli_endereco_entrega,                                           ');
-    Query.SQL.Add('    tb_cliente.cli_forma_pgto,                                                 ');
-    Query.SQL.Add('    tb_cliente.cli_forma_pagto_tablet,                                         ');
-    Query.SQL.Add('    tb_cliente.cli_alterar_forma_pagto,                                        ');
-    Query.SQL.Add('    tb_cliente.cli_status,                                                     ');
-    Query.SQL.Add('    tb_cliente.cli_ajuste,                                                     ');
-    Query.SQL.Add('    tb_cliente.cli_esp_percentual_desconto,                                    ');
-    Query.SQL.Add('    tb_cliente.cli_especial,                                                   ');
-    Query.SQL.Add('    tb_cliente.cli_tabela_preco,                                               ');
-    Query.SQL.Add('    tb_cliente.cli_supervisor,                                                 ');
-    Query.SQL.Add('    tb_cliente.cli_redespacho,                                                 ');
-    Query.SQL.Add('    tb_cliente.cli_tipo_frete_red,                                             ');
-    Query.SQL.Add('    tb_cliente.cli_vendedor,                                                   ');
-    Query.SQL.Add('    tb_cliente.cli_regime,                                                     ');
-    Query.SQL.Add('    tb_cliente.cli_permite_desconto,                                           ');
-    Query.SQL.Add('    tb_cliente.cli_trabalho_endereco,                                          ');
-    Query.SQL.Add('    tb_cliente.cli_trabalho_numero,                                            ');
-    Query.SQL.Add('    tb_cliente.cli_trabalho_complemento,                                       ');
-    Query.SQL.Add('    tb_cliente.cli_trabalho_bairro,                                            ');
-    Query.SQL.Add('    tb_cliente.cli_trabalho_cep,                                               ');
-    Query.SQL.Add('    tb_cliente.cli_trabalho_razao,                                             ');
-    Query.SQL.Add('    tb_cliente.cli_trabalho_telefone,                                          ');
-    Query.SQL.Add('    tb_cliente.cli_trabalho_cidade,                                            ');
-    Query.SQL.Add('    tb_cliente.cli_trabalho_uf,                                                ');
-    Query.SQL.Add('    tb_cliente.cli_plano_contas,                                               ');
-    Query.SQL.Add('    coalesce(tb_cliente.cli_vcto_boleto, 0) as cli_vcto_boleto,                ');
-    Query.SQL.Add('    coalesce(tb_cliente.cli_valor_mensalidade, 0) as cli_valor_mensalidade,    ');
-    Query.SQL.Add('    coalesce(tb_cliente.cli_nr_parcelas, 0) as cli_nr_parcelas,                ');
-    Query.SQL.Add('    coalesce(tb_cliente.cli_intervalo, 0) as cli_intervalo,                    ');
-    Query.SQL.Add('    coalesce(tb_cliente.cli_preco_venda_custo, ''V'') as cli_preco_venda_custo ');
-    Query.SQL.Add('from tb_cliente                                                                ');
-    Query.SQL.Add('where                                                                          ');
-    Query.SQL.Add('      (tb_cliente.cli_empresa = :cli_empresa)                                  ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_ajuste, -1) as cli_ajuste ,                                     ');
+    Query.SQL.Add('    tb_cliente.cli_ajustar,                                                                 ');
+    Query.SQL.Add('    tb_cliente.cli_endereco_cobranca,                                                       ');
+    Query.SQL.Add('    tb_cliente.cli_endereco_entrega,                                                        ');
+    Query.SQL.Add('    tb_cliente.cli_forma_pgto,                                                              ');
+    Query.SQL.Add('    tb_cliente.cli_forma_pagto_tablet,                                                      ');
+    Query.SQL.Add('    tb_cliente.cli_alterar_forma_pagto,                                                     ');
+    Query.SQL.Add('    tb_cliente.cli_status,                                                                  ');
+    Query.SQL.Add('    tb_cliente.cli_ajuste,                                                                  ');
+    Query.SQL.Add('    tb_cliente.cli_esp_percentual_desconto,                                                 ');
+    Query.SQL.Add('    tb_cliente.cli_especial,                                                                ');
+    Query.SQL.Add('    tb_cliente.cli_tabela_preco,                                                            ');
+    Query.SQL.Add('    tb_cliente.cli_supervisor,                                                              ');
+    Query.SQL.Add('    tb_cliente.cli_redespacho,                                                              ');
+    Query.SQL.Add('    tb_cliente.cli_tipo_frete_red,                                                          ');
+    Query.SQL.Add('    tb_cliente.cli_vendedor,                                                                ');
+    Query.SQL.Add('    tb_cliente.cli_regime,                                                                  ');
+    Query.SQL.Add('    tb_cliente.cli_permite_desconto,                                                        ');
+    Query.SQL.Add('    tb_cliente.cli_trabalho_endereco,                                                       ');
+    Query.SQL.Add('    tb_cliente.cli_trabalho_numero,                                                         ');
+    Query.SQL.Add('    tb_cliente.cli_trabalho_complemento,                                                    ');
+    Query.SQL.Add('    tb_cliente.cli_trabalho_bairro,                                                         ');
+    Query.SQL.Add('    tb_cliente.cli_trabalho_cep,                                                            ');
+    Query.SQL.Add('    tb_cliente.cli_trabalho_razao,                                                          ');
+    Query.SQL.Add('    tb_cliente.cli_trabalho_telefone,                                                       ');
+    Query.SQL.Add('    tb_cliente.cli_trabalho_cidade,                                                         ');
+    Query.SQL.Add('    tb_cliente.cli_trabalho_uf,                                                             ');
+    Query.SQL.Add('    tb_cliente.cli_plano_contas,                                                            ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_vcto_boleto, 0) as cli_vcto_boleto,                             ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_valor_mensalidade, 0) as cli_valor_mensalidade,                 ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_nr_parcelas, 0) as cli_nr_parcelas,                             ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_intervalo, 0) as cli_intervalo,                                 ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_preco_venda_custo, ''V'') as cli_preco_venda_custo,             ');
+    Query.SQL.Add('    tb_cliente.cli_serv_produto,                                                            ');
+    Query.SQL.Add('    tb_cliente.cli_serv_resp_retencao,                                                      ');
+    Query.SQL.Add('    tb_cliente.cli_serv_exigencia_iss,                                                      ');
+    Query.SQL.Add('    tb_cliente.cli_serv_nr_processo,                                                        ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_serv_aliq_iss, 0) as cli_serv_aliq_iss,                         ');
+    Query.SQL.Add('    tb_cliente.cli_serv_iss_retido,                                                         ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_serv_aliq_pis, 0) as cli_serv_aliq_pis,                         ');
+    Query.SQL.Add('    tb_cliente.cli_serv_pis_retido,                                                         ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_serv_aliq_cofins, 0) as cli_serv_aliq_cofins,                   ');
+    Query.SQL.Add('    tb_cliente.cli_serv_cofins_retido,                                                      ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_serv_aliq_csll, 0) as cli_serv_aliq_csll,                       ');
+    Query.SQL.Add('    tb_cliente.cli_serv_csll_retido,                                                        ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_serv_aliq_ir, 0) as cli_serv_aliq_ir,                           ');
+    Query.SQL.Add('    tb_cliente.cli_serv_ir_retido,                                                          ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_serv_aliq_inss, 0) as cli_serv_aliq_inss,                       ');
+    Query.SQL.Add('    tb_cliente.cli_serv_inss_retido,                                                        ');
+    Query.SQL.Add('    tb_cliente.cli_incentivador_cultural,                                                   ');
+    Query.SQL.Add('    tb_cliente.cli_serv_buscar,                                                             ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_serv_aliq_deducao, 0) as cli_serv_aliq_deducao,                 ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_pis_ret, 0) as cli_pis_ret,                                     ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_cofins_ret, 0) as cli_cofins_ret,                               ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_ir_ret, 0) as cli_ir_ret,                                       ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_csll_ret, 0) as cli_csll_ret,                                   ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_prev_ret, 0) as cli_prev_ret,                                   ');
+    Query.SQL.Add('    tb_cliente.cli_ipi_integra_bc_icms,                                                     ');
+    Query.SQL.Add('    tb_cliente.cli_descontar_retencao_tributos                                              ');
+    Query.SQL.Add('from tb_cliente                                                                            ');
+    Query.SQL.Add('where                                                                                      ');
+    Query.SQL.Add('      (tb_cliente.cli_empresa = :cli_empresa)                                              ');
 
     if (pCliente > 0) then
       Query.SQL.Add('   and (tb_cliente.cli_id = :cli_id)                     ');
@@ -610,7 +746,7 @@ begin
     if (pCNPJCPF <> EmptyStr) then
       Query.ParamByName('cli_cnpj_cpf').AsString := pCNPJCPF;
 
-//    Query.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sqlclientenota.txt');
+    //ery.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sqlclientenota.txt');
 
     Query.Open;
     Query.First;
@@ -622,6 +758,7 @@ begin
       vCliente.CliFantasiaApelido  :=   Trim(Query.FieldByName('cli_fantasia_apelido').AsString);
       vCliente.CliCnpjCpf          :=   Trim(Query.FieldByName('cli_cnpj_cpf').AsString);
       vCliente.CliIeRg             :=   Trim(Query.FieldByName('cli_ie_rg').AsString);
+      vCliente.CliInscMunicipal    :=   Trim(Query.FieldByName('cli_insc_municipal').AsString);
       vCliente.CliEndereco         :=   Trim(Query.FieldByName('cli_endereco').AsString);
       vCliente.CliComplemento      :=   Trim(Query.FieldByName('cli_complemento').AsString);
       vCliente.CliNumero           :=   Trim(Query.FieldByName('cli_numero').AsString);
@@ -676,7 +813,34 @@ begin
       vCliente.CliTrabCidade       :=   Query.FieldByName('cli_trabalho_cidade').AsString;
       vCliente.CliTrabUf           :=   Query.FieldByName('cli_trabalho_uf').AsString;
 
-      vCliente.CliPlanoContas     :=   Query.FieldByName('cli_plano_contas').AsInteger;
+      vCliente.CliPlanoContas      :=   Query.FieldByName('cli_plano_contas').AsInteger;
+
+      vCliente.CliServProduto                :=   Query.FieldByName('cli_serv_produto').AsInteger;
+      vCliente.CliServRespRetencao           :=   Query.FieldByName('cli_serv_resp_retencao').AsInteger;
+      vCliente.CliServExigenciaISS           :=   Query.FieldByName('cli_serv_exigencia_iss').AsInteger;
+      vCliente.CliServNrProcesso             :=   Query.FieldByName('cli_serv_nr_processo').AsString;
+      vCliente.CliServAliqISS                :=   Query.FieldByName('cli_serv_aliq_iss').AsCurrency;
+      vCliente.CliServIssRetido              :=   Query.FieldByName('cli_serv_iss_retido').AsString;
+      vCliente.CliServAliqPis                :=   Query.FieldByName('cli_serv_aliq_pis').AsCurrency;
+      vCliente.CliServPisRetido              :=   Query.FieldByName('cli_serv_pis_retido').AsString;
+      vCliente.CliServAliqCofins             :=   Query.FieldByName('cli_serv_aliq_cofins').AsCurrency;
+      vCliente.CliServCofinsRetido           :=   Query.FieldByName('cli_serv_cofins_retido').AsString;
+      vCliente.CliServAliqCsll               :=   Query.FieldByName('cli_serv_aliq_csll').AsCurrency;
+      vCliente.CliServCsllRetido             :=   Query.FieldByName('cli_serv_csll_retido').AsString;
+      vCliente.CliServAliqIr                 :=   Query.FieldByName('cli_serv_aliq_ir').AsCurrency;
+      vCliente.CliServIrRetido               :=   Query.FieldByName('cli_serv_ir_retido').AsString;
+      vCliente.CliServAliqInss               :=   Query.FieldByName('cli_serv_aliq_inss').AsCurrency;
+      vCliente.CliServInssRetido             :=   Query.FieldByName('cli_serv_inss_retido').AsString;
+      vCliente.CliIncentivadorCultural       :=   Query.FieldByName('cli_incentivador_cultural').AsString;
+      vCliente.CliServBuscar                 :=   Query.FieldByName('cli_serv_buscar').AsString;
+      vCliente.CliServAliqDeducao            :=   Query.FieldByName('cli_serv_aliq_deducao').AsCurrency;
+      vCliente.CliPisRet                     :=   Query.FieldByName('cli_pis_ret').AsCurrency;
+      vCliente.CliCofinsRet                  :=   Query.FieldByName('cli_cofins_ret').AsCurrency;
+      vCliente.CliCSLLRet                    :=   Query.FieldByName('cli_csll_ret').AsCurrency;
+      vCliente.CliIRRet                      :=   Query.FieldByName('cli_ir_ret').AsCurrency;
+      vCliente.CliPrevRet                    :=   Query.FieldByName('cli_prev_ret').AsCurrency;
+      vCliente.CliDescontarRetencaoTributos  :=   Query.FieldByName('cli_descontar_retencao_tributos').AsString;
+      vCliente.CliIpiIntegraBCICMS           :=   Query.FieldByName('cli_ipi_integra_bc_icms').AsString;
     end
     else
       vCliente.CliId := 0;
@@ -953,7 +1117,7 @@ begin
   DMCliente.fdqryPRODUTOS_VENDIDOS.Open;
 end;
 
-//RelatÛrio
+//Relat√≥rio
 procedure FiltrarQueryRelatorio(pStatus, pEspecial, pOrdem, pFiltrar: String; pTempo, pVendedor, pCidade: integer);
 var
   SqlPadrao: String;
@@ -1339,13 +1503,13 @@ begin
   vEmpresa := TGlobal.GetInstance.EmpId;
   TGlobal.GetInstance.EmpId := pEmpresa;
   try
-    // Verificar se cliente j· existe na empresa
+    // Verificar se cliente j√° existe na empresa
     if (UClassCliente.ExisteCNPJCPF(0, DMCliente.fdqryTB_CLIENTECLI_CNPJ_CPF.AsString)) then
-      raise Exception.Create('J· existe cliente com esse CNPJ/CPF cadastrado na empresa informada');
+      raise Exception.Create('J√° existe cliente com esse CNPJ/CPF cadastrado na empresa informada');
 
     DMCliente.fdqryEXPORTAR_CLIENTE.Insert;
     for i := 0 to DMCliente.fdqryTB_CLIENTE.Fields.Count - 1 do
-    begin // Varre Query antes das AlteraÁıes
+    begin // Varre Query antes das Altera√ß√µes
       for j := 0 to DMCliente.fdqryEXPORTAR_CLIENTE.Fields.Count - 1 do
       begin
         if (DMCliente.fdqryTB_CLIENTE.Fields[i].FieldName = DMCliente.fdqryEXPORTAR_CLIENTE.Fields[j].FieldName) then
@@ -1447,7 +1611,8 @@ begin
     Query.SQL.Add('                                   CLI_CONTRATO_CI, CLI_CONTRATO, CLI_DT_CONTRATO, CLI_CONVENIO, CLI_REDE,                    ');
     Query.SQL.Add('                                   CLI_TRABALHO_ENDERECO, CLI_TRABALHO_NUMERO, CLI_TRABALHO_COMPLEMENTO,                      ');
     Query.SQL.Add('                                   CLI_TRABALHO_BAIRRO, CLI_TRABALHO_CEP, CLI_TRABALHO_RAZAO, CLI_TRABALHO_TELEFONE,          ');
-    Query.SQL.Add('                                   CLI_TRABALHO_CIDADE, CLI_TRABALHO_UF)                                                      ');
+    Query.SQL.Add('                                   CLI_TRABALHO_CIDADE, CLI_TRABALHO_UF, CLI_GERAR_FINANCEIRO, CLI_REVENDA, CLI_PES_ID,       ');
+    Query.SQL.Add('                                   CLI_LATITUDE, CLI_LONGITUDE)                                                               ');
     Query.SQL.Add(' values (:CLI_EMPRESA, :CLI_ID, :CLI_TIPO_PESSOA, :CLI_RSOCIAL_NOME, :CLI_FANTASIA_APELIDO, :CLI_CNPJ_CPF, :CLI_IE_RG,        ');
     Query.SQL.Add('         :CLI_ENDERECO, :CLI_COMPLEMENTO, :CLI_NUMERO, :CLI_BAIRRO, :CLI_CIDADE, :CLI_CEP, :CLI_TELEFONE, :CLI_FAX,           ');
     Query.SQL.Add('         :CLI_CELULAR, :CLI_EMAIL, :CLI_CONTATO, :CLI_OBSERVACAO, :CLI_DT_CADASTRO, :CLI_DT_NASCIMENTO, :CLI_STATUS,          ');
@@ -1462,7 +1627,8 @@ begin
     Query.SQL.Add('         :CLI_DIAS_CARENCIA, :CLI_SUPERVISOR, :CLI_REDESPACHO, :CLI_TIPO_FRETE_RED, :CLI_CONTRATO_RESPONSAVEL,                ');
     Query.SQL.Add('         :CLI_CONTRATO_CPF, :CLI_CONTRATO_CI, :CLI_CONTRATO, :CLI_DT_CONTRATO, :CLI_CONVENIO, :CLI_REDE,                      ');
     Query.SQL.Add('         :CLI_TRABALHO_ENDERECO, :CLI_TRABALHO_NUMERO, :CLI_TRABALHO_COMPLEMENTO, :CLI_TRABALHO_BAIRRO,                       ');
-    Query.SQL.Add('         :CLI_TRABALHO_CEP, :CLI_TRABALHO_RAZAO, :CLI_TRABALHO_TELEFONE, :CLI_TRABALHO_CIDADE, :CLI_TRABALHO_UF)              ');
+    Query.SQL.Add('         :CLI_TRABALHO_CEP, :CLI_TRABALHO_RAZAO, :CLI_TRABALHO_TELEFONE, :CLI_TRABALHO_CIDADE, :CLI_TRABALHO_UF,              ');
+    Query.SQL.Add('         :CLI_GERAR_FINANCEIRO, :CLI_REVENDA, :CLI_PES_ID, :CLI_LATITUDE, :CLI_LONGITUDE)                                     ');
     Query.SQL.Add(' matching (CLI_EMPRESA, CLI_ID)                                                                                               ');
 
     // Abrir Query de empresas que herdam dessa
@@ -1557,13 +1723,13 @@ begin
   DMCliente.fdqryLISTA_CLIENTE.Open();
 end;
 
-{Impress„o dos Itens dos Recebimentos}
+{Impress√£o dos Itens dos Recebimentos}
 //procedure AbrirQueryImpressao(pDocumento: Integer);
 //begin
-//  {Abrir query de filtro dos Itens dos Documentos da Impress„o}
+//  {Abrir query de filtro dos Itens dos Documentos da Impress√£o}
 //  BorderoRecebimento.AbrirQueryImpressaoItens(pDocumento);
 //
-//  {Abrir query de filtro de Documentos da Impress„o}
+//  {Abrir query de filtro de Documentos da Impress√£o}
 //  DMcliente.fdqryImprimeItensComprasECF.Close;
 //  DMBorderoRecebimento.fdqryImprimeComprasRecebimentos.ParamByName('cfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
 //  DMBorderoRecebimento.fdqryImprimeComprasRecebimentos.ParamByName('cfi_id').AsInteger := pDocumento;
@@ -1572,7 +1738,7 @@ end;
 //
 //procedure AbrirQueryImpressaoItens(pDocumento: Integer);
 //begin
-//  {Abrir query de filtro de Itens Documentos da Impress„o}
+//  {Abrir query de filtro de Itens Documentos da Impress√£o}
 //  DMBorderoRecebimento.fdqryImprimeItensComprasRecebimentos.Close;
 //  DMBorderoRecebimento.fdqryImprimeItensComprasRecebimentos.ParamByName('cfi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
 //  DMBorderoRecebimento.fdqryImprimeItensComprasRecebimentos.ParamByName('cfi_id').AsInteger := pDocumento;
@@ -1624,7 +1790,7 @@ begin
   begin
     // 1 - Abrir o dataset
     AbrirQueryProdPrecoLicitacao(pAbertura);
-    // 2 - Colocar o dataset em modo de ediÁ„o
+    // 2 - Colocar o dataset em modo de edi√ß√£o
     DmCliente.fdqryTB_PRECO_LICITACAO.Edit;
 
     // Copiar Query para Auditar
@@ -1864,13 +2030,13 @@ var
     // Cidade
     if (DMCliente.fdmtbCLIENTE_ALTERARCLI_CIDADE.AsString <> EmptyStr) then
       DMCliente.fdqryTB_CLIENTECLI_CIDADE.AsString := DMCliente.fdmtbCLIENTE_ALTERARCLI_CIDADE.AsString;
-    // Limite de CrÈdito
+    // Limite de Cr√©dito
     if (DMCliente.fdmtbCLIENTE_ALTERARCLI_LIMITE_CREDITO.AsString <> EmptyStr) then
       DMCliente.fdqryTB_CLIENTECLI_LIMITE_CREDITO.AsString := DMCliente.fdmtbCLIENTE_ALTERARCLI_LIMITE_CREDITO.AsString;
     // Prazo PDV
     if (DMCliente.fdmtbCLIENTE_ALTERARCLI_INTERVALO.AsString <> EmptyStr) then
       DMCliente.fdqryTB_CLIENTECLI_INTERVALO.AsString := DMCliente.fdmtbCLIENTE_ALTERARCLI_INTERVALO.AsString;
-    // Tabela de PreÁo
+    // Tabela de Pre√ßo
     if (DMCliente.fdmtbCLIENTE_ALTERARCLI_TABELA_PRECO.AsString <> EmptyStr) then
       DMCliente.fdqryTB_CLIENTECLI_TABELA_PRECO.AsString := DMCliente.fdmtbCLIENTE_ALTERARCLI_TABELA_PRECO.AsString;
     // Vendedor
@@ -1888,7 +2054,7 @@ var
     // Alterar Forma Pgto
     if (DMCliente.fdmtbCLIENTE_ALTERARCLI_ALTERAR_FORMA_PAGTO.AsString <> EmptyStr) then
       DMCliente.fdqryTB_CLIENTECLI_ALTERAR_FORMA_PAGTO.AsString := DMCliente.fdmtbCLIENTE_ALTERARCLI_ALTERAR_FORMA_PAGTO.AsString;
-    // Regime Tribut·rio
+    // Regime Tribut√°rio
     if (DMCliente.fdmtbCLIENTE_ALTERARCLI_REGIME.AsString <> EmptyStr) then
       DMCliente.fdqryTB_CLIENTECLI_REGIME.AsString := DMCliente.fdmtbCLIENTE_ALTERARCLI_REGIME.AsString;
     // Ajustar
@@ -1952,7 +2118,7 @@ begin
   end;
 end;
 
-// Permissıes
+// Permiss√µes
 procedure AbrirQueryPermissaoUsuario();
 begin
   DMCliente.fdqryLISTA_PERMISSAO_USU.Close;
@@ -1965,10 +2131,10 @@ begin
   DMCliente.fdqryLISTA_PERMISSAO_USU.Close;
 end;
 
-//ConfiguraÁ„o da impress„o
+//Configura√ß√£o da impress√£o
 procedure AbrirQueryConf();
 begin
-  // Abrir Query para manutenÁ„o das configuraÁıes de impress„o.
+  // Abrir Query para manuten√ß√£o das configura√ß√µes de impress√£o.
   DMCliente.fdqryCLIENTE_CONFIG.Close;
   DMCliente.fdqryCLIENTE_CONFIG.ParamByName('clic_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMCliente.fdqryCLIENTE_CONFIG.Open;
@@ -1976,16 +2142,16 @@ end;
 
 procedure IniciarCadastroConf();
 begin
-  // Abrir Query ConfiguraÁ„o
+  // Abrir Query Configura√ß√£o
   UClassCliente.AbrirQueryConf;
-  // Se n„o encontrar registro inclui um registro de configuraÁ„o
+  // Se n√£o encontrar registro inclui um registro de configura√ß√£o
   if (DMCliente.fdqryCLIENTE_CONFIG.RecordCount = 0) then
   begin
     vAcaoConf := 'I';
     DMCliente.fdqryCLIENTE_CONFIG.Insert;
     DMCliente.fdqryCLIENTE_CONFIGCLIC_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
   end
-  else // Se encontrar coloca em ediÁ„o
+  else // Se encontrar coloca em edi√ß√£o
   begin
     DMCliente.fdqryCLIENTE_CONFIG.Edit;
     vAcaoConf := 'A';
@@ -2008,10 +2174,10 @@ begin
     // Gravar Auditoria
     QryNovoConf := DMCliente.fdqryCLIENTE_CONFIG;
     UClassAuditoria.AuditarQuery('TB_CLIENTE_CONFIG', 'CLIENTE CONFIG', DMCliente.fdqryCLIENTE_CONFIGCLIC_EMPRESA.AsString, 'CONFIGURACAO CLIENTE', vAcaoConf, getNow, QryAnteriorConf, QryNovoConf, DMCliente.fdtrnsCliente, TGlobal.GetInstance.UsuId);
-    // Gravar configuraÁ„o
+    // Gravar configura√ß√£o
     if (DMCliente.fdqryCLIENTE_CONFIG.State in [dsEdit, dsInsert]) then
     DMCliente.fdqryCLIENTE_CONFIG.Post;
-    // Comitar e fechar TransaÁ„o
+    // Comitar e fechar Transa√ß√£o
     if (DMCliente.fdtrnsCliente.Active) then
       DMCliente.fdtrnsCliente.Commit;
   end
@@ -2074,7 +2240,7 @@ begin
   DMCliente.fdqryREL_POSITIVACAO.SQL.Add('           )                                                                                                                                                                                              ');
   DMCliente.fdqryREL_POSITIVACAO.SQL.Add('     ) as Clientes_Ativos,                                                                                                                                                                                ');
   DMCliente.fdqryREL_POSITIVACAO.SQL.Add('    (case :pQuebra when ''C'' then ''Cidade''                                                                                                                                                                 ');
-  DMCliente.fdqryREL_POSITIVACAO.SQL.Add('                   when ''R'' then ''Regi„o''                                                                                                                                                                ');
+  DMCliente.fdqryREL_POSITIVACAO.SQL.Add('                   when ''R'' then ''Regi√£o''                                                                                                                                                                ');
   DMCliente.fdqryREL_POSITIVACAO.SQL.Add('                   when ''V'' then ''Vendedor''                                                                                                                                                               ');
   DMCliente.fdqryREL_POSITIVACAO.SQL.Add('                   when ''G'' then ''Grupo''                                                                                                                                                               ');
   DMCliente.fdqryREL_POSITIVACAO.SQL.Add('    end) as pev_quebra,                                                                                                                                                                                   ');
@@ -2154,7 +2320,7 @@ begin
   DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('                   when ''G'' then coalesce(tb_cliente_grupo.clig_descricao, ''NAO INFORMADO'')         ');
   DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('    end) as desc_quebra,                                                                                ');
   DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('    (case :pQuebra when ''C'' then ''Cidade''                                                           ');
-  DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('                   when ''R'' then ''Regi„o''                                                           ');
+  DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('                   when ''R'' then ''Regi√£o''                                                           ');
   DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('                   when ''V'' then ''Vendedor''                                                         ');
   DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('                   when ''G'' then ''Grupo''                                                            ');
   DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('    end) as pev_quebra,                                                                                 ');
@@ -2199,7 +2365,7 @@ begin
 
   if (pVendedor > 0) then
   begin
-    if pSituacao = 'N' then   // N - N√O ATENDIDOS
+    if pSituacao = 'N' then   // N - N√ÉO ATENDIDOS
       DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('     and (tb_cliente.cli_vendedor = ' + IntToStr(pVendedor)+ ')      ')
     else
       DMCliente.fdqryREL_POSITIVACAO_SINTETICO.SQL.Add('     and (tb_pedido_venda.pev_vendedor = ' + IntToStr(pVendedor)+ ') ');
@@ -2332,7 +2498,7 @@ begin
     // 2 - Incluir o novo registro
     DMCliente.fdqryTB_BORDERO_REC.Insert;
 
-    // Pego o n˙mero do bordero para chama-lo depois
+    // Pego o n√∫mero do bordero para chama-lo depois
     vBorderoRecebimento := TGlobal.GetInstance.proximoID('TB_BORDERO_RECEBIMENTO');
 
     // 3 - Buscar o ultimo sequencial
@@ -2357,7 +2523,7 @@ begin
     DMCliente.fdqryTB_BORDERO_RECBDR_VALOR_RECEBIDO_TOTAL.AsFloat := 0;
     DMCliente.fdqryTB_BORDERO_RECBDR_USUARIO.AsInteger := TGlobal.GetInstance.UsuId;
 
-    // Buscar Caxa Padr„o
+    // Buscar Caxa Padr√£o
     if (TGlobal.GetInstance.EmpcCaixaPadrao > 0) then
       DMCliente.fdqryTB_BORDERO_RECBDR_CAIXA.AsInteger := TGlobal.GetInstance.EmpcCaixaPadrao;
 
@@ -2376,12 +2542,12 @@ begin
       FreeAndNil(vobjCaixa);
     end;
 
-    // 5 - Aplicar um commit n„o cÌclico
+    // 5 - Aplicar um commit n√£o c√≠clico
     DMCliente.fdqryTB_BORDERO_REC.Post;
     if (DMCliente.fdtrnsCliente.Active) then
       DMCliente.fdtrnsCliente.CommitRetaining;
 
-    // 6 - Colocar o dataset em modo de ediÁ„o
+    // 6 - Colocar o dataset em modo de edi√ß√£o
     DMCliente.fdqryTB_BORDERO_REC.Edit;
 
     //Incluir recebimentos selecionado na tela do cliente
@@ -2389,7 +2555,7 @@ begin
 
     DMCliente.fdqryTB_BORDERO_REC.Post;
 
-    // 5 - Aplicar um commit n„o cÌclico
+    // 5 - Aplicar um commit n√£o c√≠clico
     if (DMCliente.fdtrnsCliente.Active) then
       DMCliente.fdtrnsCliente.CommitRetaining;
   except
@@ -2404,7 +2570,7 @@ procedure IncluirBorderoRecebimentoItem();
 var
   Query: TFDQuery;
 begin
-  // Incluir Recebimento no BorderÙ
+  // Incluir Recebimento no Border√¥
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DmBase.fdconBase;
@@ -2487,12 +2653,12 @@ var
 begin
   try
     try
-      //Preparo o relatÛrio
+      //Preparo o relat√≥rio
       vImpRel := TStringList.Create;
       //Busco os dados do cliente
       objCliente := UClassCliente.RetornarDadosCliente(pCliente);
       //Abrir Query Filtrando
-      UClassCliente.AbrirQueryImprimirRecebimento(pCliente);
+      UClassCliente.AbrirQueryImprimirRecebimento(pCliente, '');
       //Imprimo os itens
       if (DMCliente.fdqryIMPRIMIR_RECEBIMENTO.RecordCount > 0) then
       begin
@@ -2541,7 +2707,7 @@ begin
             DMCliente.fdqryIMPRIMIR_RECEBIMENTO.First;
             while not(DMCliente.fdqryIMPRIMIR_RECEBIMENTO.Eof) do
             begin
-              //1™ Linha
+              //1¬™ Linha
               vImpRel.Add(FormatFloat('000000000', DMCliente.fdqryIMPRIMIR_RECEBIMENTOREC_ID.AsInteger) + '  ' +
                           Copy(DMCliente.fdqryIMPRIMIR_RECEBIMENTOREC_TIPO.AsString, 1, 2) + '  ' +
                           FormatDateTime('DD/MM/YYYY', DMCliente.fdqryIMPRIMIR_RECEBIMENTOREC_DT_LANCAMENTO.AsDateTime) + '  ' +
@@ -2591,7 +2757,7 @@ var
 begin
   try
     try
-      //Preparo o relatÛrio
+      //Preparo o relat√≥rio
       vImpRel := TStringList.Create;
       //Busco os dados do cliente
       objCliente := UClassCliente.RetornarDadosCliente(pCliente);
@@ -2642,11 +2808,11 @@ begin
             fdmmtImprimeItensCompras.First;
             while not(fdmmtImprimeItensCompras.Eof) do
             begin
-              //1™ Linha
+              //1¬™ Linha
               vImpRel.Add(Copy(FormatDateTime('DD/MM/YYYY', fdqryImprimeItensComprasDT_EMISSAO.AsDateTime) + '  ' +
                           fdqryImprimeItensComprasDESCRICAO.AsString, 1, 48));
 
-              //2™ Linha
+              //2¬™ Linha
               vImpRel.Add(FormatFloat('000000', fdqryImprimeItensComprasCODIGO.AsInteger) +
                           StringOfChar(' ', 4) +
                           TGlobal.GetInstance.PreencherEspacoEsquerda(FormatFloat('###,##0.00', fdqryImprimeItensComprasQUANTIDADE.AsCurrency), ' ', 10) +
@@ -2690,13 +2856,16 @@ begin
   end;
 end;
 
-procedure ImprimirRecebimentoClienteFast(pCliente: integer);
+procedure ImprimirRecebimentoClienteFast(pCliente: integer; pRegistros: TCxGridDBTableView);
+var
+  vFiltro: string;
 begin
   try
+    vFiltro := UClassCliente.MontarFiltroIN(pRegistros, 'REC_ID');
     try
       //Abrir Query Filtrando
-      UClassCliente.AbrirQueryImprimirRecebimento(pCliente);
-      //Gerar RelatÛrio
+      UClassCliente.AbrirQueryImprimirRecebimento(pCliente, vFiltro);
+      //Gerar Relat√≥rio
       if (DMCliente.fdqryIMPRIMIR_RECEBIMENTO.RecordCount > 0) then
       begin
         DMCliente.frxIMPRIMIR_RECEBIMENTO.variables['vEmpresa']:= QuotedStr(TGlobal.GetInstance.EmpFantasia);
@@ -2706,7 +2875,7 @@ begin
                                                                     TGlobal.GetInstance.EstSigla    + ' - ' +
                                                                     TGlobal.GetInstance.FormatarCampo('CEP', TGlobal.GetInstance.EmpCep) + sLineBreak +
                                                                     TGlobal.GetInstance.FormataTelefone(TGlobal.GetInstance.EmpTelefone);
-        // Mostrar opÁ„o para escolher a impressora
+        // Mostrar op√ß√£o para escolher a impressora
         if (DMCliente.fdqryCLIENTE_CONFIGCLIC_MOSTRAR_IMP.AsString = 'N') then
           DMCliente.frxIMPRIMIR_RECEBIMENTO.PrintOptions.ShowDialog := False
         else
@@ -2739,7 +2908,7 @@ begin
     try
       if FileExists(DMCliente.fdqryCLIENTE_CONFIGCLIC_ARQUIVO_IMPRESSAO.AsString) then
       begin
-        // Abro o arquivo para impress„o
+        // Abro o arquivo para impress√£o
         with DMCliente.frxImprimirItensRecibo do
         begin
           Clear;
@@ -2752,7 +2921,7 @@ begin
                                        TGlobal.GetInstance.FormatarCampo('CEP', TGlobal.GetInstance.EmpCep) + sLineBreak +
                                        TGlobal.GetInstance.FormataTelefone(TGlobal.GetInstance.EmpTelefone);
 
-          // Mostrar opÁ„o para escolher a impressora
+          // Mostrar op√ß√£o para escolher a impressora
           if (DMCliente.fdqryCLIENTE_CONFIGCLIC_MOSTRAR_IMP.AsString = 'N') then
             PrintOptions.ShowDialog := False
           else
@@ -2770,7 +2939,7 @@ begin
       end
       else
       begin
-        MessageDlg('Impress„o n„o configurada. Faltando o arquivo (.fr3).',  mtError, [mbOK], 0);
+        MessageDlg('Impress√£o n√£o configurada. Faltando o arquivo (.fr3).',  mtError, [mbOK], 0);
       end;
     finally
       DMCliente.fdqryIMPRIMIR_RECEBIMENTO.Close;
@@ -2779,9 +2948,10 @@ begin
 end;
 
 
-function SelecionaItensComprasRecebimentos(pCliente: Integer): Integer;
+function SelecionaItensComprasRecebimentos(pCliente: Integer; pRegistros: TCxGridDBTableView): Integer;
 var
   Query: TFDQuery;
+  vFiltro: string;
 begin
   Result := 0;
 
@@ -2796,8 +2966,10 @@ begin
   DMCliente.fdmmtImprimeItensCompras.Open;
   DMCliente.fdmmtImprimeItensCompras.EmptyDataSet;
 
+  vFiltro := UClassCliente.MontarFiltroIN(pRegistros, 'REC_ID');
+
   //Filtro os recebimentos marcados
-  UClassCliente.AbrirQueryImprimirRecebimento(pCliente);
+  UClassCliente.AbrirQueryImprimirRecebimento(pCliente, vFiltro);
 
   try
     with DMCliente do
@@ -2816,16 +2988,11 @@ begin
           Query.SQL.Add('  sum(coalesce(pcc_quantidade, 0)) as pcc_quantidade,                                                                                ');
           Query.SQL.Add('  sum(coalesce(pcc_vlr_unitario, 0)) as pcc_vlr_unitario,                                                                            ');
           Query.SQL.Add('  sum(coalesce(pcc_vlr_item, 0)) as pcc_vlr_item                                                                                     ');
-
-//          Query.SQL.Add('from sp_produto_comprado_cliente(:pEmpresa, :pDatainicial, :pDatafinal, :pCodigo, :pIdOrigem, :pFiltrarCP, :pFiltrarOR, :pFiltrarPV) ');
           Query.SQL.Add('from sp_produto_comprado_cliente(:pEmpresa, :pCodigo, :pIdOrigem, :pFiltrarCP, :pFiltrarOR, :pFiltrarPV) ');
-
           Query.SQL.Add('group by pcc_dt_emissao,                                                                                                             ');
           Query.SQL.Add('         pcc_produto,                                                                                                                ');
           Query.SQL.Add('         pcc_descricao                                                                                                               ');
           Query.ParamByName('pEmpresa').AsInteger  := TGlobal.GetInstance.EmpId;
-//          Query.ParamByName('pDataInicial').AsDate := fdqryIMPRIMIR_RECEBIMENTOREC_DT_LANCAMENTO.AsDateTime;
-//          Query.ParamByName('pDataFinal').AsDate   := fdqryIMPRIMIR_RECEBIMENTOREC_DT_LANCAMENTO.AsDateTime;
           Query.ParamByName('pCodigo').AsInteger   := fdqryIMPRIMIR_RECEBIMENTOREC_CLIENTE.AsInteger;
           Query.ParamByName('pIdOrigem').AsInteger := fdqryIMPRIMIR_RECEBIMENTOREC_ID_ORIGEM.AsInteger;
           Query.ParamByName('pFiltrarCP').AsString := IfThen(fdqryIMPRIMIR_RECEBIMENTOREC_ORIGEM.AsString = 'CP.FISCAL', 'S', 'N');
@@ -2849,7 +3016,7 @@ begin
                     fdqryImprimeItensComprasID_ORIGEM.AsInteger       := fdqryIMPRIMIR_RECEBIMENTOREC_ID_ORIGEM.AsInteger;
                     fdqryImprimeItensComprasCODIGO.AsInteger          := Query.FieldByName('pcc_produto').AsInteger;
                     fdqryImprimeItensComprasDESCRICAO.AsString        := Query.FieldByName('pcc_descricao').AsString;
-                    fdqryImprimeItensComprasQUANTIDADE.AsCurrency     := Query.FieldByName('pcc_quantidade').AsCurrency; {Se usar o valor unit·rio observa-se diferenÁa no total do item devido a descontos}
+                    fdqryImprimeItensComprasQUANTIDADE.AsCurrency     := Query.FieldByName('pcc_quantidade').AsCurrency; {Se usar o valor unit√°rio observa-se diferen√ßa no total do item devido a descontos}
                     fdqryImprimeItensComprasVALOR_UNITARIO.AsCurrency := Query.FieldByName('pcc_vlr_item').AsCurrency / Query.FieldByName('pcc_quantidade').AsCurrency;
                     fdqryImprimeItensComprasVALOR_TOTAL.AsCurrency    := Query.FieldByName('pcc_vlr_item').AsCurrency;
                   fdmmtImprimeItensCompras.Post;
@@ -2942,18 +3109,40 @@ end;
 // Financeiro
 procedure AbrirQueryBorderoRecebimento();
 begin
-  // Abrir Query para manutenÁ„o do Recebimento
+  // Abrir Query para manuten√ß√£o do Recebimento
   DMCliente.fdqryTB_BORDERO_REC.Close;
   DMCliente.fdqryTB_BORDERO_REC.ParamByName('bdr_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMCliente.fdqryTB_BORDERO_REC.Open;
 end;
 
-procedure AbrirQueryImprimirRecebimento(pCliente: Integer);
+procedure AbrirQueryImprimirRecebimento(pCliente: Integer; pFiltro: string);
+var
+  SqlPadrao: String;
 begin
-  // Abrir Query relatÛrio
-  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.Close;
+ if (SqlPadrao = EmptyStr) then
+    SqlPadrao := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMCliente.fdqryIMPRIMIR_RECEBIMENTO);
+
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Clear;
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add(SqlPadrao);
+
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add(' where                                                  ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add('   (                                                    ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add('      (tb_recebimento.rec_empresa = :rec_empresa)       ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add('   and                                                  ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add('      (tb_recebimento.rec_cliente = :rec_cliente)       ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add('   and                                                  ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add('      (tb_recebimento.rec_status in (''AB'',''PB''))    ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add('   and                                                  ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add('      (' + pFiltro + ')                                 ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add('   )                                                    ');
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.Add(' order by tb_recebimento.rec_dt_vencimento              ');
+
+
   DMCliente.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMCliente.fdqryIMPRIMIR_RECEBIMENTO.ParamByName('rec_cliente').AsInteger := pCliente;
+
+  DMCliente.fdqryIMPRIMIR_RECEBIMENTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
+
   DMCliente.fdqryIMPRIMIR_RECEBIMENTO.Open;
 end;
 
@@ -3008,4 +3197,197 @@ begin
   end;
 end;
 
+function VerificarSelecao(pSituacao: String; pRegistros: TCxGridDBTableView; pItens: boolean): Boolean;
+var
+  registro, vPessoaControle, vContaControle, I, vPSPControle: Integer;
+  vValue: Variant;
+  vClienteDiferente: Boolean;
+  objRecebimento: TRecebimento;
+  vDescricaoTipo: String;
+begin
+  Result := False;
+
+  if not(pRegistros.Controller.SelectedRecordCount > 0) then
+    raise Exception.Create('Nenhum recebimento foi selecionado');
+
+  Result := True;
+
+  try
+    if (pSituacao <> EmptyStr) then
+    begin
+      for I := 0 to pRegistros.Controller.SelectedRecordCount - 1 do
+      begin
+        vValue    := pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('REC_ID').Index];
+        objRecebimento := UClassRecebimento.RetornaDadosRecebimento(vValue, Date);
+
+        if (I = 0) then
+          vPessoaControle := objRecebimento.RecCliente;
+
+        // Se for receber
+        if (pSituacao = 'RECEBER') then
+        begin
+
+          // Precisa estar em Aberto
+          if (objRecebimento.RecAberto <> 'S') then
+          begin
+            Result := False;
+            try
+              raise Exception.Create(
+                'Recebimentos devem estar em Aberto!' + sLineBreak +
+                'Recebimento: ' + IntToStr(objRecebimento.RecId)
+              );
+            except
+              on E: Exception do
+                Application.MessageBox(
+                  PChar(E.Message),
+                  'ATEN√á√ÉO', // üëà t√≠tulo aqui
+                  MB_ICONERROR
+                );
+            end;
+          end;
+
+          // Vencimento > do que a emissao
+          if (objRecebimento.RecDtVencimento < objRecebimento.RecDtEmissao) then
+          begin
+            Result := False;
+            try
+              raise Exception.Create(
+                'Recebimentos com data de Vencimento Maior do que a de Emiss√£o!' + sLineBreak +
+                'Recebimento: ' + IntToStr(objRecebimento.RecId)
+              );
+            except
+              on E: Exception do
+                Application.MessageBox(
+                  PChar(E.Message),
+                  'ATEN√á√ÉO', // üëà t√≠tulo aqui
+                  MB_ICONERROR
+                );
+            end;
+          end;
+
+          // nao baixar tipo boleto
+          if not(pItens) then
+          begin
+            if (objRecebimento.RecTIPO = 'BL') or (objRecebimento.RecStatus = 'BL') then
+            begin
+              Result := False;
+              try
+                raise Exception.Create(
+                  'Recebimento tipo Boleto Banc√°rio n√£o pode ser baixado!' + sLineBreak +
+                  'Recebimento: ' + IntToStr(objRecebimento.RecId)
+                );
+              except
+                on E: Exception do
+                  Application.MessageBox(
+                    PChar(E.Message),
+                    'ATEN√á√ÉO', // üëà t√≠tulo aqui
+                    MB_ICONERROR
+                  );
+              end;
+
+              break;
+            end;
+          end;
+
+          // nao baixar tipo PIX
+          if (objRecebimento.RecTIPO = 'PX') then
+          begin
+            Result := False;
+            raise Exception.Create('Recebimento tipo Pix n√£o pode ser baixado! Cancele ou Baixe pelo controle de Cobran√ßas Pix!'+ sLineBreak +
+                                   'Recebimento: ' + IntToStr(objRecebimento.RecId));
+            break;
+          end;
+
+        end;
+      end;
+    end;
+
+  finally
+    FreeAndNil(objRecebimento);
+  end;
+end;
+
+// Incluir Bordero Recebimento e add recebimentos selecionados
+procedure IncluirBorderoRecebimentoNovo(pRegistros: TCxGridDBTableView);
+var
+  AberturaBordero: TParametro;
+  registro, I, vDias: Integer;
+  vValue: Variant;
+  vCobrarJuros: Boolean;
+begin
+  if not(pRegistros.Controller.SelectedRecordCount > 0) then
+    raise Exception.Create('Nenhum recebimento foi selecionado');
+
+  registro :=  DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger;
+  DMCliente.fdqryLISTA_REC_ABERTO.DisableControls;
+  try
+    AberturaBordero.pInteger01 := 0;
+    UClassBorderoRecebimento.IniciarCadastro('I', AberturaBordero);
+    try
+      AberturaBordero.pInteger01 := DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsInteger;
+
+      for I := 0 to pRegistros.Controller.SelectedRecordCount - 1 do
+      begin
+        vValue    := pRegistros.DataController.Values[pRegistros.Controller.SelectedRecords[I].RecordIndex, pRegistros.GetColumnByFieldName('REC_ID').Index];
+        DMCliente.fdqryLISTA_REC_ABERTO.Locate('rec_id', vValue);
+        if (I = 0) then
+          DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_CLIENTE.AsInteger := DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger;
+
+        vCobrarJuros := DMCliente.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S';
+        //vDias := DMCliente.fdqryLISTA_REC_ABERTOFC_DIAS_ATRASO.AsInteger;
+
+        if (vDias <= TGlobal.GetInstance.EmpcRecCarenciaDias) then
+          vCobrarJuros := False;
+
+        if (vCobrarJuros) Then
+          UClassBorderoRecebimento.IncluirBorderoRecebimentoItemNovo(DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger,
+                                                               DMCliente.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsCurrency,
+                                                               iif(vDias > 0, DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0),
+                                                               DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsCurrency)
+        else
+          UClassBorderoRecebimento.IncluirBorderoRecebimentoItemNovo(DMCliente.fdqryLISTA_REC_ABERTOREC_ID.AsInteger,
+                                                               DMCliente.fdqryLISTA_REC_ABERTOVALOR_ABERTO.AsCurrency,
+                                                               0,0);
+      end;
+    finally
+      UClassBorderoRecebimento.FinalizarCadastro('CON', 'I');
+    end;
+
+    FrmManBorderoRecebimento := TFrmManBorderoRecebimento.Create(nil, 'A', AberturaBordero);
+    try
+      FrmManBorderoRecebimento.ShowModal;
+    finally
+      FreeAndNil(FrmManBorderoRecebimento);
+    end;
+  finally
+    DMCliente.fdqryLISTA_REC_ABERTO.Locate('rec_id', registro);
+    DMCliente.fdqryLISTA_REC_ABERTO.EnableControls;
+  end;
+end;
+
+function MontarFiltroIN(pRegistros: TcxGridDBTableView; const ACampo: string): string;
+var
+  i: Integer;
+  vLista: string;
+begin
+  vLista := '';
+
+  for i := 0 to pRegistros.Controller.SelectedRowCount - 1 do
+  begin
+    if vLista <> '' then
+      vLista := vLista + ',';
+
+    vLista := vLista +
+      VarToStr(
+        pRegistros.Controller.SelectedRows[i].Values[
+          pRegistros.GetColumnByFieldName(ACampo).Index
+        ]
+      );
+  end;
+
+  if vLista = '' then
+    raise Exception.Create('Nenhum registro selecionado.');
+
+  Result := 'tb_recebimento.rec_id IN (' + vLista + ')';
+end;
 end.

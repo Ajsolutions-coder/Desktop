@@ -2,44 +2,58 @@ inherited frmRelNovosPlanos: TfrmRelNovosPlanos
   Caption = 'Relat'#243'rio de Novos Planos'
   ClientHeight = 171
   ClientWidth = 391
-  ExplicitWidth = 403
-  ExplicitHeight = 209
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 407
+  ExplicitHeight = 210
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 111
     Width = 391
-    ExplicitTop = 110
-    ExplicitWidth = 387
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 111
+    ExplicitWidth = 391
     inherited btnCancelar: TBitBtn
       Left = 145
-      ExplicitLeft = 141
+      DoubleBuffered = True
+      ExplicitLeft = 145
       ExplicitTop = 2
     end
     inherited btnConfirmar: TBitBtn
       Left = 267
+      DoubleBuffered = True
       OnClick = btnConfirmarClick
-      ExplicitLeft = 263
-      ExplicitTop = 2
+      ExplicitLeft = 273
+      ExplicitTop = 0
+    end
+    object chkDependentes: TCheckBox
+      Left = 14
+      Top = 24
+      Width = 118
+      Height = 17
+      Caption = 'Listar Dependentes'
+      TabOrder = 2
     end
   end
   inherited pnlDados: TPanel
     Width = 391
     Height = 111
-    ExplicitWidth = 387
-    ExplicitHeight = 110
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 391
+    ExplicitHeight = 111
     inherited pgcManutencao: TPageControl
       Width = 387
       Height = 107
-      ExplicitWidth = 383
-      ExplicitHeight = 106
+      ExplicitWidth = 387
+      ExplicitHeight = 107
       inherited tsFiltros: TTabSheet
         ExplicitWidth = 379
         ExplicitHeight = 79
         inherited pnlFiltros: TPanel
           Width = 379
           Height = 79
-          ExplicitWidth = 375
-          ExplicitHeight = 78
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 379
+          ExplicitHeight = 79
           object grpPeriodo: TGroupBox
             AlignWithMargins = True
             Left = 144
@@ -59,7 +73,6 @@ inherited frmRelNovosPlanos: TfrmRelNovosPlanos
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 68
             object lbl3: TLabel
               Left = 11
               Top = 22
@@ -132,7 +145,6 @@ inherited frmRelNovosPlanos: TfrmRelNovosPlanos
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 68
             object cbbTipo: TJvComboBox
               Left = 10
               Top = 32
@@ -162,6 +174,7 @@ inherited frmRelNovosPlanos: TfrmRelNovosPlanos
         inherited pnlConfRDPrint: TPanel
           Width = 379
           Height = 79
+          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 379
           ExplicitHeight = 79
         end

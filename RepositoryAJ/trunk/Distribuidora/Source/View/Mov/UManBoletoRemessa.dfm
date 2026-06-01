@@ -1,205 +1,141 @@
 inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
-  Caption = 'Manuten'#231#227'o de Boletos Banc'#225'rios - Arquivo de Remessa'
+  Caption = 'Arquivo de Remessa'
   ClientHeight = 620
   ClientWidth = 1170
   OnClose = FormClose
-  ExplicitWidth = 1176
-  ExplicitHeight = 649
-  PixelsPerInch = 96
+  ExplicitWidth = 1186
+  ExplicitHeight = 659
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 574
+    Top = 560
     Width = 1170
-    ExplicitTop = 574
+    ExplicitTop = 560
     ExplicitWidth = 1170
-    object btnCancelarRemessa: TBitBtn [0]
-      Left = 832
-      Top = 7
+    inherited btnCancelar: TcxButton
+      Left = 363
       Width = 161
-      Height = 30
-      Anchors = [akRight, akBottom]
-      Caption = 'Cancelar Remessa [10]'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -11
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      Glyph.Data = {
-        DE010000424DDE01000000000000760000002800000024000000120000000100
-        0400000000006801000000000000000000001000000000000000000000000000
-        80000080000000808000800000008000800080800000C0C0C000808080000000
-        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
-        333333333333333333333333000033338833333333333333333F333333333333
-        0000333911833333983333333388F333333F3333000033391118333911833333
-        38F38F333F88F33300003339111183911118333338F338F3F8338F3300003333
-        911118111118333338F3338F833338F3000033333911111111833333338F3338
-        3333F8330000333333911111183333333338F333333F83330000333333311111
-        8333333333338F3333383333000033333339111183333333333338F333833333
-        00003333339111118333333333333833338F3333000033333911181118333333
-        33338333338F333300003333911183911183333333383338F338F33300003333
-        9118333911183333338F33838F338F33000033333913333391113333338FF833
-        38F338F300003333333333333919333333388333338FFF830000333333333333
-        3333333333333333333888330000333333333333333333333333333333333333
-        0000}
-      NumGlyphs = 2
-      ParentFont = False
-      TabOrder = 4
-      OnClick = btnCancelarRemessaClick
-    end
-    object btnGerarRemessa: TBitBtn [1]
-      Left = 832
-      Top = 7
-      Width = 161
-      Height = 30
-      Anchors = [akRight, akBottom]
-      Caption = 'Gerar Remessa [F12]'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -11
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      Glyph.Data = {
-        06060000424D0606000000000000C60300002800000018000000180000000100
-        08000000000040020000120B0000120B0000E4000000E400000000000000FFFF
-        FF00B3B2B500ACABAE00FAF9FC00F4F3F600C9C8CB00A7A5A900DCDADE00A9A8
-        AA009A999B00EDECEE00D3D2D400C3C2C400C1C0C200B5B4B600B2B1B300AEAD
-        AF00ABA8AD00A9A6AB0085838600A8A6A9009F9DA000A8A5A900A5A2A600A29F
-        A30094919500B4B1B500EBE8EC00D0CDD100A39FA400DEDADF00D5D1D600A8A3
-        A900CDC8CE00FF00FF00CEC8CE00ACA7AC00DFD9DF00DCD6DC00D5D0D500D3CE
-        D300D2CDD200D0CBD000CFCACF00CCC7CC00CBC6CB009F9B9F00D7D2D700E7E3
-        E700DBD7DB00B7B4B700ADAAAD00E2DFE200D1CED100F3F1F300F0EEF000BEBC
-        BE00B0AEB000F1F0F100948C9300988C9600D4CED300E8E3E700DAD5D900D9D4
-        D800EDE9EC00DEDADD00BAB3B800DFDCDE00ABA4A8009F999B00FFFEFE00ABAA
-        AA00A09F9F009C9B9B0097969600939292008E8D8D00A67A7600A4787400A67B
-        7700A67B7800F1D5C100D1752100D98C4700DB945300ECC19B00EFCDAF00F9EE
-        E400E1A04B00E3A75A00E4A95D00E6B06800E6B16C00E6B26E00FFF6EA00FFE9
-        C800FFEED500FFF0DA00FFF1DC00FFF3E200FFF5E600FFF7EC00FFF8EE00FFF9
-        F000FFFBF500FFFDFA00FFE5BC00FFE6BD00FFE6BE00FFE7C100FFE7C200FFE8
-        C300FFE9C500FFE9C700FFEBCA00FFEBCC00FFECCE00FFEDD100FFEED300FFF0
-        D800FFF4E300FFFAF200FFEBC900FFF0D700FFF2DC00FFF3DF00FFF4E100FFF5
-        E400FFF6E700FFFCF700FFF8EB00FFFDF900FFFEFC008B8C8B0068966A00579B
-        5B007476750080838200A1A4A300898C8C0066686800FDFFFF00ABADAD006667
-        6700BDBEBE009FA0A0009B9C9C009A9B9B008B8C8C008A8B8B00888989006F72
-        73007F828300B4E8FF00B9EAFF005557580067696A0065676800646667006365
-        6600616364007B7D7E00707273006F7172006E7071006D6F70006C6E6F006B6D
-        6E00ABADAE00A2DFFF0035A5FC0037A7FC003BAAFD003CABFD002497F9002699
-        FA00299BFA002B9DFA002E9FFB0033A3FB006A9AC300188DF700198EF7001B8F
-        F8001D91F8001F93F8002194F900125BA3004D86BC00749FC800EAF0F6006465
-        66005A5B5C007273740066676800919293008D8E8F006A6B6D0091929400B7B8
-        BA00F1F2F40070707300FCFCFF00F2F2F500BDBDC000F8F8FA00F1F1F300EAEA
-        EC00E9E9EB00BBBBBD00B8B8BA00FCFCFD00DADADB0099999A0086868700D8D8
-        D800A9A9A900A5A5A500A3A3A300A0A0A0009E9E9E0099999900959595009191
-        91008F8F8F0085858500232323232323232323504F4F4F4F4F4F4F4F4F4F4F4F
-        4F502323232323232323235165647978767C726F6E6C6C6C6C4F2323232323A1
-        A1A2C251846680647D787561716F6D6C6C4F23232323A1CB1A8E87517B686081
-        7F6362777573716F6D51232323A114C30A8E3D516B6A7B5A5B5B5B5B5B5A7472
-        70512323A11933C71E9188510186856A696782657E7D7876745123A1182717A9
-        219F89510101485C5E5E5E5E5F5D647D7751A118272E17A809A03C5101010101
-        486B837BCC5358576352A1262E2D15A711A04E51010101010101866B59565554
-        7A52A1282D2D15A710A04E510101010101010148C0BFB6BE6751A141222D17A6
-        0FC1E25101010101010101018F9C9BAB6A51A1322B2407A5D4A14D5151515151
-        51515151515151515151A11F2A2B13A5D3A04C98E3E3E198C223232323232323
-        2323A13520291299CEC4DEE04CE2DFE1A223BD23232323232323A13F403E03A4
-        0E9FDDDF4B4CDC95A1BDB7BD232323232323A142433134A40E9E494BE24DDB94
-        BDB9B8B7BD2323232323A137380C1BA4C99D0A93DB4ADABDB1B0BCBBBABD2323
-        2323A1370D3A02A73B8D8A91C3D8BDBDBDB4B3B2BDBDBD232323A13BD745D6A3
-        97C58C920FC6C3C7BDADACB5BD2323232323A1D5D948D1063416C8968B9AAA90
-        BDAFAFAEBD2323232323A101D5CDCA0B353639252F4647A123BDBDAFAFBDBDBD
-        BDBDA10101CF04D0D2081D2C44A1A123232323BDBDBDBDBD232323A1A1010101
-        051C30A1A1232323232323232323232323232323239EA1A1A1A1A12323232323
-        23232323232323232323}
-      ParentFont = False
-      Spacing = 0
-      TabOrder = 3
-      OnClick = btnGerarRemessaClick
-    end
-    inherited btnFechar: TBitBtn
-      Left = 999
-      Top = 7
-      Width = 161
-      ExplicitLeft = 999
-      ExplicitTop = 7
+      Enabled = False
+      LookAndFeel.SkinName = ''
+      Visible = False
+      ExplicitLeft = 363
       ExplicitWidth = 161
     end
-    inherited btnCancelar: TBitBtn
-      Left = 224
-      Top = 6
-      Enabled = False
-      Visible = False
-      ExplicitLeft = 224
-      ExplicitTop = 6
-    end
-    inherited btnConfirmar: TBitBtn
-      Left = 352
-      Top = 6
-      Enabled = False
-      Visible = False
-      ExplicitLeft = 352
-      ExplicitTop = 6
-    end
-    object btnConfEnvio: TBitBtn
-      Left = 665
-      Top = 7
+    inherited btnConfirmar: TcxButton
+      Left = 524
       Width = 161
-      Height = 30
-      Anchors = [akRight, akBottom]
+      Enabled = False
+      LookAndFeel.SkinName = ''
+      Visible = False
+      ExplicitLeft = 524
+      ExplicitWidth = 161
+    end
+    inherited btnFechar: TcxButton
+      Left = 1007
+      Width = 161
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1007
+      ExplicitWidth = 161
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
+    object btnConfEnvio: TcxButton
+      Left = 202
+      Top = 2
+      Width = 161
+      Height = 56
+      Align = alRight
       Caption = 'Confirmar Envio [F12]'
+      LookAndFeel.NativeStyle = True
+      LookAndFeel.SkinName = ''
+      OptionsImage.ImageIndex = 35
+      OptionsImage.Images = DMBase.ilControles
+      OptionsImage.Layout = blGlyphTop
+      TabOrder = 4
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -11
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
-      Glyph.Data = {
-        DE010000424DDE01000000000000760000002800000024000000120000000100
-        0400000000006801000000000000000000001000000000000000000000000000
-        80000080000000808000800000008000800080800000C0C0C000808080000000
-        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
-        3333333333333333333333330000333333333333333333333333F33333333333
-        00003333344333333333333333388F3333333333000033334224333333333333
-        338338F3333333330000333422224333333333333833338F3333333300003342
-        222224333333333383333338F3333333000034222A22224333333338F338F333
-        8F33333300003222A3A2224333333338F3838F338F33333300003A2A333A2224
-        33333338F83338F338F33333000033A33333A222433333338333338F338F3333
-        0000333333333A222433333333333338F338F33300003333333333A222433333
-        333333338F338F33000033333333333A222433333333333338F338F300003333
-        33333333A222433333333333338F338F00003333333333333A22433333333333
-        3338F38F000033333333333333A223333333333333338F830000333333333333
-        333A333333333333333338330000333333333333333333333333333333333333
-        0000}
-      NumGlyphs = 2
       ParentFont = False
-      TabOrder = 5
       OnClick = btnConfEnvioClick
+    end
+    object btnCancelarRemessa: TcxButton
+      Left = 685
+      Top = 2
+      Width = 161
+      Height = 56
+      Align = alRight
+      Caption = 'Cancelar Remessa [10]'
+      Enabled = False
+      LookAndFeel.NativeStyle = True
+      LookAndFeel.SkinName = ''
+      OptionsImage.ImageIndex = 58
+      OptionsImage.Images = DMBase.ilControles
+      OptionsImage.Layout = blGlyphTop
+      TabOrder = 5
+      Visible = False
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentFont = False
+      OnClick = btnCancelarRemessaClick
+    end
+    object btnGerarRemessa: TcxButton
+      Left = 846
+      Top = 2
+      Width = 161
+      Height = 56
+      Align = alRight
+      Caption = 'Gerar Remessa [F12]'
+      LookAndFeel.NativeStyle = True
+      LookAndFeel.SkinName = ''
+      OptionsImage.ImageIndex = 44
+      OptionsImage.Images = DMBase.ilControles
+      OptionsImage.Layout = blGlyphTop
+      TabOrder = 6
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      ParentFont = False
+      OnClick = btnGerarRemessaClick
     end
   end
   inherited pnlDados: TPanel
     Width = 1170
-    Height = 574
+    Height = 560
     ExplicitWidth = 1170
-    ExplicitHeight = 574
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 560
+    inherited pgcManutencao: TcxPageControl
       Width = 1166
-      Height = 570
-      ActivePage = tsArquivosGerados
+      Height = 556
+      Properties.ActivePage = tsArquivosGerados
       OnChange = pgcManutencaoChange
+      ExplicitTop = 2
       ExplicitWidth = 1166
-      ExplicitHeight = 570
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ExplicitHeight = 556
+      ClientRectBottom = 556
+      ClientRectRight = 1166
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 1158
-        ExplicitHeight = 542
+        ExplicitWidth = 1166
+        ExplicitHeight = 532
         inherited pnlDadosPrincipais: TPanel
-          Width = 1158
-          Height = 542
-          ExplicitWidth = 1158
-          ExplicitHeight = 542
+          Width = 1166
+          Height = 532
+          ExplicitTop = 0
+          ExplicitWidth = 1166
+          ExplicitHeight = 532
           object grp5: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 1148
-            Height = 532
+            Width = 1156
+            Height = 522
             Align = alClient
             Caption = '| Boletos sem Remessa |'
             Font.Charset = DEFAULT_CHARSET
@@ -213,8 +149,8 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
               AlignWithMargins = True
               Left = 5
               Top = 51
-              Width = 1138
-              Height = 476
+              Width = 1146
+              Height = 466
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -226,6 +162,7 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
               object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMBoleto.dsLISTA_BOLETO_SEM_REMESSA
                 DataController.Filter.Options = [fcoCaseInsensitive]
                 DataController.Filter.AutoDataSetFilter = True
@@ -367,7 +304,7 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
               Tag = 50
               Left = 2
               Top = 15
-              Width = 1144
+              Width = 1152
               Height = 33
               Align = alTop
               Alignment = taLeftJustify
@@ -658,26 +595,25 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
           end
         end
       end
-      object tsArquivosGerados: TTabSheet
+      object tsArquivosGerados: TcxTabSheet
         Caption = 'Arquivos de Remessa Gerados'
         ImageIndex = 1
         object pnl1: TPanel
           Left = 0
           Top = 0
-          Width = 1158
-          Height = 542
+          Width = 1166
+          Height = 532
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
           object grp1: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 1148
-            Height = 475
+            Width = 1156
+            Height = 465
             Align = alClient
             Caption = '| Arquivos de Remessa |'
             Font.Charset = DEFAULT_CHARSET
@@ -691,8 +627,8 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
               AlignWithMargins = True
               Left = 5
               Top = 18
-              Width = 1138
-              Height = 452
+              Width = 1146
+              Height = 442
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -704,6 +640,7 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
               object cxgrdbtblvw1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever
+                ScrollbarAnnotations.CustomAnnotations = <>
                 DataController.DataSource = DMBoleto.dsLISTA_REMESSA_BOLETO
                 DataController.Filter.Options = [fcoCaseInsensitive]
                 DataController.Summary.DefaultGroupSummaryItems = <>
@@ -805,8 +742,8 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
           end
           object pnlLegenda: TPanel
             Left = 2
-            Top = 483
-            Width = 1154
+            Top = 473
+            Width = 1162
             Height = 57
             Align = alBottom
             BevelInner = bvRaised
@@ -824,7 +761,7 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 1144
+              Width = 1152
               Height = 50
               Align = alClient
               Caption = '| Legenda |'
@@ -836,10 +773,10 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
               ParentFont = False
               TabOrder = 0
               DesignSize = (
-                1144
+                1152
                 50)
               object lblAberto: TLabel
-                Left = 470
+                Left = 486
                 Top = 35
                 Width = 42
                 Height = 13
@@ -851,9 +788,10 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
                 Font.Name = 'Tahoma'
                 Font.Style = []
                 ParentFont = False
+                ExplicitLeft = 470
               end
               object lbl2: TLabel
-                Left = 614
+                Left = 630
                 Top = 35
                 Width = 61
                 Height = 13
@@ -865,9 +803,10 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
                 Font.Name = 'Tahoma'
                 Font.Style = []
                 ParentFont = False
+                ExplicitLeft = 614
               end
               object img4: TImage
-                Left = 481
+                Left = 497
                 Top = 16
                 Width = 18
                 Height = 18
@@ -996,9 +935,10 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
                   4E44AE426082}
                 Proportional = True
                 Stretch = True
+                ExplicitLeft = 481
               end
               object img7: TImage
-                Left = 636
+                Left = 652
                 Top = 16
                 Width = 18
                 Height = 18
@@ -1041,9 +981,10 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
                   895AAD88EE8F5BCD5D79E111D0C30709212D309F9BCDE2F78A8A52DF4D4A4AFF
                   8065651FD341AB89F4A30B85FC367E0EE63FB274C15EA29EEFBC000000004945
                   4E44AE426082}
+                ExplicitLeft = 636
               end
               object lbl5: TLabel
-                Left = 543
+                Left = 559
                 Top = 35
                 Width = 45
                 Height = 13
@@ -1055,9 +996,10 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
                 Font.Name = 'Tahoma'
                 Font.Style = []
                 ParentFont = False
+                ExplicitLeft = 543
               end
               object img2: TImage
-                Left = 557
+                Left = 573
                 Top = 16
                 Width = 18
                 Height = 18
@@ -1094,6 +1036,7 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
                   35530E7FE37F9C13E84BE38B88A113905127F2B8B8B88F9F922423346E649E3C
                   CEA1E17D0720FD0542A17D4AE6751EDD0000000049454E44AE426082}
                 Proportional = True
+                ExplicitLeft = 557
               end
             end
           end
@@ -1118,7 +1061,7 @@ inherited FrmManBoletoRemessa: TFrmManBoletoRemessa
     Left = 240
     Top = 576
     Bitmap = {
-      494C010104000800F40010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010104000800040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000002000000001002000000000000020
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

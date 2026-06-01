@@ -24,7 +24,10 @@ object DMFormaPagto: TDMFormaPagto
       '    tb_forma_pagto.fpg_forma_pagto_nfe,'
       '    tb_forma_pagto.fpg_permitir_troco,'
       '    tb_forma_pagto.fpg_ordem,'
-      '    tb_forma_pagto.fpg_usar_nfce'
+      '    tb_forma_pagto.fpg_usar_nfe,'
+      '    tb_forma_pagto.fpg_usar_nfce,'
+      '    tb_forma_pagto.fpg_usar_auto,'
+      '    tb_forma_pagto.fpg_usar_cupom_expresso'
       'from tb_forma_pagto'
       'where '
       '   ('
@@ -125,6 +128,21 @@ object DMFormaPagto: TDMFormaPagto
       DisplayLabel = 'NFC-e'
       FieldName = 'FPG_USAR_NFCE'
       Origin = 'FPG_USAR_NFCE'
+      Size = 1
+    end
+    object fdqryLISTA_FORMA_PAGTOFPG_USAR_NFE: TStringField
+      FieldName = 'FPG_USAR_NFE'
+      Origin = 'FPG_USAR_NFE'
+      Size = 1
+    end
+    object fdqryLISTA_FORMA_PAGTOFPG_USAR_AUTO: TStringField
+      FieldName = 'FPG_USAR_AUTO'
+      Origin = 'FPG_USAR_AUTO'
+      Size = 1
+    end
+    object fdqryLISTA_FORMA_PAGTOFPG_USAR_CUPOM_EXPRESSO: TStringField
+      FieldName = 'FPG_USAR_CUPOM_EXPRESSO'
+      Origin = 'FPG_USAR_CUPOM_EXPRESSO'
       Size = 1
     end
   end
@@ -364,6 +382,11 @@ object DMFormaPagto: TDMFormaPagto
     object fdqryTB_FORMA_PAGTOFPG_IMAGEM: TBlobField
       FieldName = 'FPG_IMAGEM'
       Origin = 'FPG_IMAGEM'
+    end
+    object fdqryTB_FORMA_PAGTOFPG_USAR_CUPOM_EXPRESSO: TStringField
+      FieldName = 'FPG_USAR_CUPOM_EXPRESSO'
+      Origin = 'FPG_USAR_CUPOM_EXPRESSO'
+      Size = 1
     end
   end
   object fdqryLISTA_FORMA_PAGTO_PARCELAS: TFDQuery

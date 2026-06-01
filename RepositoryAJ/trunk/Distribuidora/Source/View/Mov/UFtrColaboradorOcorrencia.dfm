@@ -1,49 +1,52 @@
 inherited frmFtrColaboradorOcorrencia: TfrmFtrColaboradorOcorrencia
   Caption = 'Filtros de Vales'
-  ClientHeight = 248
+  ClientHeight = 261
   ClientWidth = 470
-  ExplicitWidth = 476
-  ExplicitHeight = 277
-  PixelsPerInch = 96
+  ExplicitWidth = 486
+  ExplicitHeight = 300
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 202
+    Top = 201
     Width = 470
-    ExplicitTop = 202
+    ExplicitTop = 188
     ExplicitWidth = 470
-    inherited btnFechar: TBitBtn
-      Left = 338
-      ExplicitLeft = 338
+    inherited btnCancelar: TcxButton
+      Left = 165
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 165
     end
-    inherited btnCancelar: TBitBtn
-      Left = 213
-      ExplicitLeft = 213
+    inherited btnConfirmar: TcxButton
+      Left = 266
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 266
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 337
-      ExplicitLeft = 337
+    inherited btnFechar: TcxButton
+      Left = 367
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 367
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 470
-    Height = 202
+    Height = 201
     ExplicitWidth = 470
-    ExplicitHeight = 202
+    ExplicitHeight = 188
     inherited pgcManutencao: TPageControl
       Width = 466
-      Height = 198
+      Height = 197
       ExplicitWidth = 466
-      ExplicitHeight = 198
+      ExplicitHeight = 184
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 458
-        ExplicitHeight = 170
+        ExplicitHeight = 169
         inherited pnlDadosPrincipais: TPanel
           Width = 458
-          Height = 170
+          Height = 169
           ExplicitWidth = 458
-          ExplicitHeight = 170
+          ExplicitHeight = 156
           object pnl1: TPanel
             Left = 2
             Top = 2

@@ -2,18 +2,17 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
   Caption = 'Manuten'#231#227'o de Fechamento de PDV'
   ClientHeight = 600
   ClientWidth = 999
-  ExplicitWidth = 1005
-  ExplicitHeight = 629
-  PixelsPerInch = 96
+  ExplicitWidth = 1015
+  ExplicitHeight = 639
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 554
+    Top = 540
     Width = 999
     Padding.Left = 3
     Padding.Top = 3
     Padding.Right = 3
     Padding.Bottom = 3
-    ExplicitTop = 554
+    ExplicitTop = 540
     ExplicitWidth = 999
     object lbl1: TLabel [0]
       Left = 10
@@ -35,13 +34,14 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
       Left = 5
       Top = 5
       Width = 272
-      Height = 36
+      Height = 50
       Align = alLeft
       Alignment = taCenter
       AutoSize = False
       Caption = 
         'Para os border'#244's de recebimento aparecer no fechamento, basta co' +
-        'nfigurar a op'#231#227'o no Fechamento de Caixa Pdv.'
+        'nfigurar a op'#231#227'o no Fechamento de Caixa Pdv. Esp'#233'cie TROCA n'#227'o s' +
+        'oma no total do caixa.'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -9
@@ -51,37 +51,45 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
       Layout = tlCenter
       Visible = False
       WordWrap = True
-    end
-    inherited btnFechar: TBitBtn
-      Left = 871
-      Top = 5
-      Height = 36
-      ExplicitLeft = 871
-      ExplicitTop = 5
       ExplicitHeight = 36
     end
-    inherited btnCancelar: TBitBtn
-      Left = 747
+    inherited btnCancelar: TcxButton
+      Left = 691
       Top = 5
-      Height = 36
-      ExplicitLeft = 747
+      Height = 50
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 691
       ExplicitTop = 5
-      ExplicitHeight = 36
+      ExplicitHeight = 50
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 872
+    inherited btnConfirmar: TcxButton
+      Left = 893
       Top = 5
-      Height = 36
-      ExplicitLeft = 872
+      Height = 50
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 893
       ExplicitTop = 5
-      ExplicitHeight = 36
+      ExplicitHeight = 50
+    end
+    inherited btnFechar: TcxButton
+      Left = 792
+      Top = 5
+      Height = 50
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 792
+      ExplicitTop = 5
+      ExplicitHeight = 50
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+      TabOrder = 6
     end
     object btnExtraIncluir: TBitBtn
-      Left = 281
-      Top = 4
+      Left = 232
+      Top = 5
       Width = 153
-      Height = 36
-      Anchors = [akRight, akBottom]
+      Height = 50
+      Align = alRight
       Caption = 'Incluir Valor [F2]'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -199,17 +207,21 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
         FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+      Layout = blGlyphTop
       NumGlyphs = 2
       ParentFont = False
       TabOrder = 3
       OnClick = btnExtraIncluirClick
+      ExplicitLeft = 281
+      ExplicitTop = 4
+      ExplicitHeight = 36
     end
     object btnExtraAlterar: TBitBtn
-      Left = 436
-      Top = 4
+      Left = 385
+      Top = 5
       Width = 153
-      Height = 36
-      Anchors = [akRight, akBottom]
+      Height = 50
+      Align = alRight
       Caption = 'Alterar Valor [F3]'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -327,17 +339,21 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
         FF00FFFF00FF1322BD050DA5FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFFF00FFFF00FF878787727272FF00FFFF00FF}
+      Layout = blGlyphTop
       NumGlyphs = 2
       ParentFont = False
       TabOrder = 4
       OnClick = btnExtraAlterarClick
+      ExplicitLeft = 436
+      ExplicitTop = 4
+      ExplicitHeight = 36
     end
     object btnExtraExcluir: TBitBtn
-      Left = 591
-      Top = 4
+      Left = 538
+      Top = 5
       Width = 153
-      Height = 36
-      Anchors = [akRight, akBottom]
+      Height = 50
+      Align = alRight
       Caption = 'Excluir Valor [F10]'
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
@@ -455,42 +471,47 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
         FAC088FAC088FAC088FAC088FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
         FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
         00FFFF00FFFF00FFA4A4A4A4A4A4A4A4A4A4A4A4FF00FFFF00FF}
+      Layout = blGlyphTop
       NumGlyphs = 2
       ParentFont = False
       TabOrder = 5
       OnClick = btnExtraExcluirClick
+      ExplicitLeft = 591
+      ExplicitTop = 4
+      ExplicitHeight = 36
     end
   end
   inherited pnlDados: TPanel
     Width = 999
-    Height = 554
+    Height = 540
     ExplicitWidth = 999
-    ExplicitHeight = 554
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 540
+    inherited pgcManutencao: TcxPageControl
       Width = 995
-      Height = 550
-      ActivePage = tsOS
+      Height = 536
       ParentFont = False
       OnChange = pgcManutencaoChange
+      ExplicitTop = 2
       ExplicitWidth = 995
-      ExplicitHeight = 550
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ExplicitHeight = 536
+      ClientRectBottom = 536
+      ClientRectRight = 995
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 987
-        ExplicitHeight = 522
+        ExplicitWidth = 995
+        ExplicitHeight = 512
         inherited pnlDadosPrincipais: TPanel
-          Width = 987
-          Height = 522
-          ParentFont = False
-          ExplicitWidth = 987
-          ExplicitHeight = 522
+          Width = 995
+          Height = 512
+          ExplicitTop = 0
+          ExplicitWidth = 995
+          ExplicitHeight = 512
           object grpValores: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 179
-            Width = 977
-            Height = 260
+            Width = 985
+            Height = 250
             Align = alClient
             Caption = '| Valores do Caixa |'
             Font.Charset = DEFAULT_CHARSET
@@ -504,8 +525,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
               AlignWithMargins = True
               Left = 5
               Top = 24
-              Width = 967
-              Height = 231
+              Width = 975
+              Height = 221
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -517,6 +538,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
               object cxGridDBTableView5: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 FilterBox.Visible = fvNever
+                ScrollbarAnnotations.CustomAnnotations = <>
+                OnCustomDrawCell = cxGridDBTableView5CustomDrawCell
                 OnEditValueChanged = cxGridDBTableView5EditValueChanged
                 OnFocusedRecordChanged = cxGridDBTableView5FocusedRecordChanged
                 DataController.DataModeController.SmartRefresh = True
@@ -624,6 +647,10 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
                     item
                       Description = 'PIX SAQUE'
                       Value = 'PS'
+                    end
+                    item
+                      Description = 'TROCA'
+                      Value = 'TR'
                     end>
                   Options.Editing = False
                   Styles.Content = cxstylCor2
@@ -687,7 +714,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
-            Width = 983
+            Width = 991
             Height = 174
             Align = alTop
             BevelOuter = bvNone
@@ -705,7 +732,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 977
+              Width = 985
               Height = 81
               Align = alTop
               Caption = '| Cabecalho |'
@@ -986,7 +1013,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
               AlignWithMargins = True
               Left = 488
               Top = 90
-              Width = 492
+              Width = 500
               Height = 81
               Align = alClient
               Caption = '| Caixa de Destino |'
@@ -998,7 +1025,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
               ParentFont = False
               TabOrder = 2
               DesignSize = (
-                492
+                500
                 81)
               object lbl7: TLabel
                 Left = 118
@@ -1095,8 +1122,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           object grpTotais: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 445
-            Width = 977
+            Top = 435
+            Width = 985
             Height = 72
             Align = alBottom
             Caption = '| Totais do Caixa |'
@@ -1498,7 +1525,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
-      object tsOrcamento: TTabSheet
+      object tsOrcamento: TcxTabSheet
         Caption = 'Vendas Balc'#227'o'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -1507,15 +1534,14 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
         Font.Style = []
         ImageIndex = 2
         ParentFont = False
-        ExplicitLeft = 0
         ExplicitTop = 0
         ExplicitWidth = 0
         ExplicitHeight = 0
         object pnlOrcamento: TPanel
           Left = 0
           Top = 0
-          Width = 987
-          Height = 522
+          Width = 995
+          Height = 536
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1531,8 +1557,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           object cxGrid1: TcxGrid
             Left = 2
             Top = 2
-            Width = 983
-            Height = 518
+            Width = 991
+            Height = 532
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1544,6 +1570,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             object cxgrdbtblvwOrcamento: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = DMFechamentoCaixa.dsLISTA_ORCAMENTO
               DataController.Filter.Options = [fcoCaseInsensitive]
@@ -1653,6 +1680,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
               Navigator.Buttons.SaveBookmark.Visible = True
               Navigator.Buttons.GotoBookmark.Visible = True
               Navigator.Buttons.Filter.Visible = True
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMFechamentoCaixa.dsLISTA_ORCAMENTO_PARCELA
               DataController.DetailKeyFieldNames = 'ORCP_ORCAMENTO'
               DataController.KeyFieldNames = 'ORCP_ORCAMENTO'
@@ -1748,8 +1776,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
-      object tsSupSang: TTabSheet
-        Caption = 'Suprimento / Sangrias'
+      object tsSupSang: TcxTabSheet
+        Caption = 'Sup/San'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -11
@@ -1757,15 +1785,14 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
         Font.Style = []
         ImageIndex = 2
         ParentFont = False
-        ExplicitLeft = 0
         ExplicitTop = 0
         ExplicitWidth = 0
         ExplicitHeight = 0
         object Panel1: TPanel
           Left = 0
           Top = 0
-          Width = 987
-          Height = 522
+          Width = 995
+          Height = 536
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1781,8 +1808,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           object cxGrid2: TcxGrid
             Left = 2
             Top = 2
-            Width = 983
-            Height = 518
+            Width = 991
+            Height = 532
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1794,6 +1821,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             object cxgrdbtblvwSupSan: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = DMFechamentoCaixa.dsLISTA_ORCAMENTO_SAN_SUP
               DataController.Filter.Options = [fcoCaseInsensitive]
@@ -1900,7 +1928,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
-      object tsCupomFiscal: TTabSheet
+      object tsCupomFiscal: TcxTabSheet
         Caption = 'Cupons Fiscais'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -1909,15 +1937,14 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
         Font.Style = []
         ImageIndex = 3
         ParentFont = False
-        ExplicitLeft = 0
         ExplicitTop = 0
         ExplicitWidth = 0
         ExplicitHeight = 0
         object cxGrid3: TcxGrid
           Left = 0
           Top = 0
-          Width = 987
-          Height = 522
+          Width = 995
+          Height = 536
           Align = alClient
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -1929,6 +1956,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           object cxGridDBTableView1: TcxGridDBTableView
             Navigator.Buttons.CustomButtons = <>
             FilterBox.Visible = fvNever
+            ScrollbarAnnotations.CustomAnnotations = <>
             DataController.DataModeController.SmartRefresh = True
             DataController.DataSource = DMFechamentoCaixa.dsLISTA_CUPOM_FISCAL
             DataController.Filter.Options = [fcoCaseInsensitive]
@@ -2047,6 +2075,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             Navigator.Buttons.SaveBookmark.Visible = True
             Navigator.Buttons.GotoBookmark.Visible = True
             Navigator.Buttons.Filter.Visible = True
+            ScrollbarAnnotations.CustomAnnotations = <>
             DataController.DataSource = DMFechamentoCaixa.dsLISTA_CUPOM_FISCAL_PARCELA
             DataController.DetailKeyFieldNames = 'CFIP_CUPOM_FISCAL'
             DataController.KeyFieldNames = 'CFIP_CUPOM_FISCAL'
@@ -2117,7 +2146,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
-      object tsCupomSanSun: TTabSheet
+      object tsCupomSanSun: TcxTabSheet
         Caption = 'Suprimento / Sangria'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -2126,15 +2155,14 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
         Font.Style = []
         ImageIndex = 4
         ParentFont = False
-        ExplicitLeft = 0
         ExplicitTop = 0
         ExplicitWidth = 0
         ExplicitHeight = 0
         object cxGrid4: TcxGrid
           Left = 0
           Top = 0
-          Width = 987
-          Height = 522
+          Width = 995
+          Height = 536
           Align = alClient
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -2146,6 +2174,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           object cxGridDBTableView3: TcxGridDBTableView
             Navigator.Buttons.CustomButtons = <>
             FilterBox.Visible = fvNever
+            ScrollbarAnnotations.CustomAnnotations = <>
             DataController.DataModeController.SmartRefresh = True
             DataController.DataSource = DMFechamentoCaixa.dsLISTA_CUPOM_FISCAL_SAN_SUP
             DataController.Filter.Options = [fcoCaseInsensitive]
@@ -2236,14 +2265,17 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
-      object tsOS: TTabSheet
+      object tsOS: TcxTabSheet
         Caption = 'Ordem Servi'#231'o'
         ImageIndex = 9
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         object cxgrd2: TcxGrid
           Left = 0
           Top = 0
-          Width = 987
-          Height = 522
+          Width = 995
+          Height = 536
           Align = alClient
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -2255,6 +2287,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           object cxgrdbtblvw: TcxGridDBTableView
             Navigator.Buttons.CustomButtons = <>
             FilterBox.Visible = fvNever
+            ScrollbarAnnotations.CustomAnnotations = <>
             DataController.DataModeController.SmartRefresh = True
             DataController.DataSource = DMFechamentoCaixa.dsLISTA_OS
             DataController.Filter.Options = [fcoCaseInsensitive]
@@ -2367,6 +2400,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             Navigator.Buttons.SaveBookmark.Visible = True
             Navigator.Buttons.GotoBookmark.Visible = True
             Navigator.Buttons.Filter.Visible = True
+            ScrollbarAnnotations.CustomAnnotations = <>
             DataController.DataSource = DMFechamentoCaixa.dsLISTA_ORCAMENTO_PARCELA
             DataController.DetailKeyFieldNames = 'ORCP_ORCAMENTO'
             DataController.KeyFieldNames = 'ORCP_ORCAMENTO'
@@ -2458,7 +2492,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
-      object tsChequeRecebido: TTabSheet
+      object tsChequeRecebido: TcxTabSheet
         Caption = 'Cheque Recebido'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -2467,15 +2501,14 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
         Font.Style = []
         ImageIndex = 6
         ParentFont = False
-        ExplicitLeft = 0
         ExplicitTop = 0
         ExplicitWidth = 0
         ExplicitHeight = 0
         object pnl4: TPanel
           Left = 0
           Top = 0
-          Width = 987
-          Height = 522
+          Width = 995
+          Height = 536
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2491,8 +2524,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           object cxgrdChequeRecebido: TcxGrid
             Left = 2
             Top = 2
-            Width = 983
-            Height = 518
+            Width = 991
+            Height = 532
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -2504,6 +2537,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             object cxgrdbtblvwCadastroDBTableView3: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = DMFechamentoCaixa.dsLISTA_CHEQUE_RECEBIDO_ORC
               DataController.Filter.Options = [fcoCaseInsensitive]
@@ -2646,18 +2680,17 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
-      object tsRecebimentos: TTabSheet
-        Caption = 'Border'#244's de Recebimento'
+      object tsRecebimentos: TcxTabSheet
+        Caption = 'Border'#244's de Rec'
         ImageIndex = 7
-        ExplicitLeft = 0
         ExplicitTop = 0
         ExplicitWidth = 0
         ExplicitHeight = 0
         object pnl3: TPanel
           Left = 0
           Top = 0
-          Width = 987
-          Height = 522
+          Width = 995
+          Height = 536
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2674,8 +2707,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 977
-            Height = 512
+            Width = 985
+            Height = 526
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -2687,6 +2720,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             object cxGridDBTableView4: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = DMFechamentoCaixa.dsLISTA_BORDERO_REC
               DataController.Filter.Options = [fcoCaseInsensitive]
@@ -2828,6 +2862,10 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
                 Styles.Content = cxstylCor3
                 Width = 75
               end
+              object cxgrdbclmnGridDBTableView4BDR_VALOR_RECEBIDO_PIX: TcxGridDBColumn
+                DataBinding.FieldName = 'BDR_VALOR_RECEBIDO_PIX'
+                Width = 75
+              end
               object cxgrdbclmnCadastroDBTableView1BDR_VALOR_MOV_BANCARIA: TcxGridDBColumn
                 DataBinding.FieldName = 'BDR_VALOR_MOV_BANCARIA'
                 Styles.Content = cxstylCor3
@@ -2848,18 +2886,17 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
-      object tsPagamentos: TTabSheet
-        Caption = 'Border'#244's de Pagamento'
+      object tsPagamentos: TcxTabSheet
+        Caption = 'Border'#244's de Pag'
         ImageIndex = 8
-        ExplicitLeft = 0
         ExplicitTop = 0
         ExplicitWidth = 0
         ExplicitHeight = 0
         object Panel2: TPanel
           Left = 0
           Top = 0
-          Width = 987
-          Height = 522
+          Width = 995
+          Height = 536
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2876,8 +2913,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 977
-            Height = 512
+            Width = 985
+            Height = 526
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -2889,6 +2926,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             object cxGridDBTableView6: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = DMFechamentoCaixa.dsLISTA_BORDERO_PAG
               DataController.Filter.Options = [fcoCaseInsensitive]
@@ -3003,16 +3041,19 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
               end
               object cxGridDBColumn17: TcxGridDBColumn
                 DataBinding.FieldName = 'BDR_VALOR_RECEBIMENTO'
+                DataBinding.IsNullValueType = True
                 Visible = False
                 Width = 105
               end
               object cxGridDBColumn18: TcxGridDBColumn
                 DataBinding.FieldName = 'BDR_VALOR_JUROS'
+                DataBinding.IsNullValueType = True
                 Visible = False
                 Width = 75
               end
               object cxGridDBColumn19: TcxGridDBColumn
                 DataBinding.FieldName = 'BDR_VALOR_CREDITO'
+                DataBinding.IsNullValueType = True
                 Visible = False
                 Width = 75
               end
@@ -3053,18 +3094,17 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         ImageIndex = 5
-        ExplicitLeft = 0
         ExplicitTop = 0
         ExplicitWidth = 0
         ExplicitHeight = 0
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 987
-          Height = 522
+          Width = 995
+          Height = 536
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -3083,8 +3123,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           TabOrder = 0
           object pnlLegenda: TPanel
             Left = 5
-            Top = 461
-            Width = 977
+            Top = 475
+            Width = 985
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -3103,7 +3143,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 967
+              Width = 975
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -3125,50 +3165,50 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
                 Picture.Data = {
                   0B546478504E47496D61676589504E470D0A1A0A0000000D4948445200000018
                   000000180806000000E0773DF80000000467414D410000B18F0BFC6105000005
-                  5E49444154484B8D54694C545714BE4D7F1A6BEB124559ECC832304001710690
-                  1191196618A12A830255441150700B5111A996C6D8A676494CEC8F26FEE80F6C
-                  D3D6A54D63A2696A6D1B695D4AED0FD3466B9B26CACC9B61DE1B76B79E777ACE
-                  9B79F8404CFAE3DC7BEE79E77EDF59EE3BE29010BAE47708E123B94B7A8E6E7F
-                  E3C9F70967A39D7592E99D427C47F7FF215B79D42644574459B14F88919ECD5E
-                  BC5CB70AF70AF190EC39FC8D0178D7453F1BEDA4CFA0FBF7BECC32616F850DF7
-                  0BF12FD9EA75021B835F69A8C2B193EFE1E8C747B0E7350FB6093146DFF2FE07
-                  C1EC76216E9FCE588823FBAA70A4DD0BBF555899E411F97805A5F467CFFA0A1C
-                  EB7E47558E7742F858073C3A7148BD546E47FA769F9C34125D382AC33E877C7E
-                  3F9918838F0E5683BC6325845A5CEAE06E0FF4BA33F97E401C10E2FA371E3B8E
-                  9EE882C163ED38F4411B0E1DDD058F3FDC8B174B6D1A0981E54D91C1EC08F87C
-                  7CD0E105B9D58DC1162706B63A406971E02FA5E97CD7C7CEB15473E582C386F0
-                  5127816FC781B75B413EDC8C63EFEFC48B4E2BEE8994CB6620984165B9757251
-                  0CDE6FAFC450AB0B02CD4E941A8B516929811B2E0B9748255F979E6E0C8104CF
-                  2E49C587C7DA20F466A32A773540FFC18D30F2D616F5A78A7C6EFC63F25D42BE
-                  D3B8A1A7D3E2F041FB6A086C2D05A9A95895B61441B8A518AE14A7704040BE4E
-                  2EA3966E343213A5143C936BC6D1A39441E7060C1DA8C5E0FE1A18EEACC5CBA5
-                  394C3248E07F9DB1C4E3C02E0F04B73A506A5A8E01066F2EC29E6549484F1509
-                  B84CCFD648C0FB2226399B9D8463471AB07FDF3A94F75482D2B69A5E48255EB2
-                  A7E1A7D4D0819D6518685A01810602DF6447B9A910AE16256BE00785F01831B5
-                  8585D389EA268A32783E2F1587F75781B27B952AEF2C87D0F6325076B821BCA3
-                  540D342E077FC33255DA940FA18602E8758C97A5CC80A3614ECE40D713B81CE7
-                  ADC938DC56C14F0F03CD25D4C44839A4CD85E8ABCF83D0A63CEC2D4E420A0808
-                  CC39054E646199CC4C7B1C91F8BECA8C47A5D50191A8ED206D2C507D755608D4
-                  59D5AB852695C0C7C8D735E9EEB83E816D923E8D9EE29D4F4C7350D9568C52FD
-                  52F46DB4A16F432E48358BB1BF361BBECD8AE1C60F91FFE267E14C3818747EE7
-                  F74E99635069A292D4E7A3AF6E094AB5B928556781B42E13A5AA7450AA33F087
-                  6C8DE401DD7B6A763D8B409B2DA752E6A2D268477F9D0D7CEB197C3106ABB351
-                  AE790524AF05A5351690569931B4260DBFCF98A7FF8C13669746C00B4BB476DA
-                  6CE98E9F8943AD45E0DF60055F4D8E2AADCB06B9360BAE15C4AB671367A242D1
-                  4BAFA6A87D1E33F8CA9221546E512F24CD796A764DEE81365BBA1366E140D352
-                  F051C452750E523980A2C65F0BE39132BB4FE5089C4B9E8DFD1569D0E736639F
-                  C38C771D44E2B1E0F9C40809016BB38B4974026DB674C7BF84038D055C0E90D6
-                  66A17F6D3A2AD5997063690283AB74B18C2ECDA797237FFD3265B2D2827D4E22
-                  284906DE998433E1974598368D8096E9DCD0CF897D784B3E35301BA4AA0CD55F
-                  6981704D065CB3C58ECF16BEC06993C45026C1CF16BC80F2CA34B85792A23209
-                  0B91A83F5AE6E9B32B57D0EF7DF534B12AFCFCE875F8BDE92C105E9B813FE72E
-                  98305BF4B4A3BB89467DF08BD8173512CE40CF26E84EC54BA973B95C7D82C6EA
-                  E84D473286A889814A0BB284A98957A2E0C6D9328980776D769D229270F99372
-                  49AE54BCB36C91D60F76DCF63A01DD7226AAB2D7023295A6372F6ECAD9C2A29F
-                  0D766D76714F026E33F85D66F5EFE589EAE1E79FE3E00E6BD190D2C1247F142D
-                  C4EBD6586EE894B3C57836DA494F2092C173A65978DB6ED2C009EF5D0EC2E8B4
-                  9B521AA6BAF693EE36D8C77D8C67A33DAAC7D1DD9B54F23005DC15B10BF11F91
-                  934C77AC70338C0000000049454E44AE426082}
+                  5449444154484B8D545B4C5457145D4D3F8DD5AA44511E16790C0C202F194046
+                  4086D708551904A68A28020ABE4264860119688C6D6A1F8989FD68E2473FB04D
+                  5B1F6D1A134D536BDB48EBA3D47E98365ADB3451863BC3DC3BBC7D75DFDD9C81
+                  ABE308493F4ECEB9E7DEBBD6596BEFB3E0043033B21D80CB01DC730269DA7ECF
+                  B3F7CF3D07EE8B750F30BF0BF8CE01FCE304CA67F680DEE9C57A1B30D1BFD3C2
+                  57EA36723BF0A8174813EF048098B5A13D07EE3B810536E0FE9729513C5061E0
+                  0EE05F2750AF111804F8D5862A9E3AF51E4F7E7C94FBDF30731B30D50B64FD0F
+                  822576E0CE99A4953C61ABE209BB857EABC814248F9D80050EE0CFFEAD153CD5
+                  F78EAA9CE822DF71073D3EE9542F971BD9013C70CE90CC61518803F8FD547428
+                  3FEEAE2179DF06F2B694A8A307CD34509A2CFE77A313B8F18DD9C893277B69F4
+                  B89DC73E68E3B16307E8C987ED7CA9D8E027E901B26651B0641A7C393F745848
+                  6E2D654F4B11BB779B486931F12FC589E25F97F838AC1D502E9A0C4C1F75F1D8
+                  B1BD3CF2762BC9479A79EAFDFD7CA928930F4DDB6508205860076E9F5A15CA0F
+                  EC95EC6D2D217773114B8D05ACB414D2CD12BDB0487502259ADCD04380E7DC9A
+                  787E74BC8DBC6F36AA726F030D776FA789B776A93F55648BC23F71026B7A8079
+                  A2A06712C2F9A17D13B9771793D454A04ABBF2C8D75240570BE2C481C809143D
+                  EDA29993453900CFD90C1D4F1E6B25B96B1B7B3BADECE9A8A5F12E2B5F294E13
+                  24A336E0AFB3FA081E396026CF6E134B4DF9EC16E0CD79DCBF2E86BB00EE01CA
+                  34B5C1DDB14A909C4B8DE1A9A30D3C6CAB66F95025296D9B78C256C9978D09FC
+                  6974288FEC2F6377D37A7237E4B37B8791E5A65CBA9617EB07EF06CC81982F74
+                  875062033C17B2E279BCA38A94831B55797F3979F79691B2AF947CFB8A557763
+                  3E0D35AC53A51DD9E46DC8A101D3535BCA822F60B0026D1D29ECB89019CBE36D
+                  15A2F5D8DD5CC852E3B41DD2CE5C76D567917747160F14C4B00DA01EA068169C
+                  591568EBF076C0F55572042BAD269A3EB591A4ED39AAAB2E93DC7599EAB5DC28
+                  D5064C896E990B672E05629E6707EE7E1215C2CA9E0296EAD7B26BBB815DDB32
+                  48AA4DE7616B2A7D9B122A0A3FE604D2E7C20906D5D6A2CFEF9FD685B2D29447
+                  527D36BBEAD6B064CD60A92685A4EA6496AA1249A949E21F52FD240F67CBAEB9
+                  08FCD9723A6E292B8D461EAA33906BAB004F674F4D2ACBB5AB49B2E859DAAC27
+                  69A38EBD9B13F8FBA465DA657C2EBBFC0441DEF9B3A52F62118FB5E6D1D0B64C
+                  72D5A6A952752AC9D614BA9E13A19E8B5EC44A552249AFC7A983661DB9CA62C9
+                  5BAE572FC684BC905DC135F0674B5FE4621E695A4B2E6B3A4B35692C5527935C
+                  BB9A7FCD8D603BF0A01D709F8F5DC2C315093458AAE341938EEF9962C96BD6F3
+                  85E869122DBB022DF2674B5FC4AB3CD29823EC20694B0A0F6D4964A526996EAE
+                  8D14E0AAB8A14E60B90D90BF7E6D112B1BF43C58A4E37B85B1246641229488CE
+                  12D9A559345F14F4F3E8101EDF954DC20EA92A491DAAD493AF3689AE1BC29E66
+                  8B265B64573BE0F96CC52B2C6F48A0FB8571AA2011C36BD6AB3FEA9769D99581
+                  2EE0DA9998105644FB5527F39025510CF26D49E29F33563C972D81CD206E7C27
+                  E0F9226CA19F4428D0D4784AE3F972FC5261D7203A80C95BA658F65A53C85DA9
+                  67317C55897475063C305B8208C4ECCFAED3610BD957FECC2EA9249EEFAE5BE5
+                  AF87F870CF61806F1745ABB2454F72A59E06B2C267CD96806E7B21BB444DDCA5
+                  3A1A2AD1A97FE747AB475E7E491CEE88FF34DD804390FC91B7926F64868982CE
+                  9A2DB328D0D6913660F47CD462BE638CF2831F06DE0D6ED3830E60BC13187602
+                  A5C180C1CF4104620EEF046E7500BE6EA057DBFF0F91934C77A08B8133000000
+                  0049454E44AE426082}
                 Proportional = True
               end
               object img1: TImage
@@ -3180,44 +3220,43 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
                   0B546478504E47496D61676589504E470D0A1A0A0000000D4948445200000018
                   000000180806000000E0773DF80000000467414D410000B18F0BFC6105000000
                   097048597300000B0C00000B0C013F4022C80000001C74455874536F66747761
-                  72650041646F62652046697265776F726B732043533571B5E336000004724944
-                  4154484BAD956D489B5714C763DDC6DAAD1FC6BE6DB0D22FDB3E6CEBCAC65E60
-                  305A288C313618135A56C6B06CA55B5BC13A371553ADE25BCABA56C42AD619E2
-                  2ACE051BC90B9884C4A091BCE02C51AC62A54B89254A62481E929084E7BF73EE
-                  D3A8A969BB412FFCD0E7E6DEF3BFF73CE7FC1F158027429B3383EDE4E7772CFC
-                  BFD49AA582C079DA09FEBDE8A6FF42992E82F2A128CEDD88A1C99616013970AB
-                  43A1C59EA665DB04CE8FC7D03D9344974FC225B7840E57024DF638AAC636F0DD
-                  7014C70723383A1041993682AFEE738C444EFD19458D29210236DB32B8389945
-                  8B23552870C52B219095B1480FB788791998CB81E68099940CEB7A16DAC534D4
-                  CE048ED3A93FBFB6BEC931ED3A2A4637D03691C6D0620E9E3804973D892D01FB
-                  5A5604E780DB61118605F977C61DCFA1672E85C64949D0359B8479350B7F72EB
-                  704C0B1D8686226008668A0A3CC876B165222FCAF3B39491BF5374FA842CA8B5
-                  D035F202BD748A62023769136FCC6FE653F2DC12E18FC5E08EAE618E0E3A4BB1
-                  98E9480ED65585337F45B7049A1D0911201FC47B3F8FD3316283D2426B272332
-                  BC11C0150EE313FD977841F3229E6DD98DF7063F8661C58BD30E35C683518C2C
-                  405020C095E2B827638A82B8D66438C3B278B68714AC7765D882802F9CC5C181
-                  0FA13AA782AA9AA853D8DDBA07FBBB5F85ED761ABD9E9CA04080D1DDCC882096
-                  1519E6DB324CCB328C4B32C616658C2E90F00A50E9D04055A3C2BBDA0FF08DA5
-                  1CAF74ED4389BA4488BCD67300C6F91C3AA83C991D021AA784B15B32F4F4C646
-                  02390CCF6E717D06189B4FE1A52BFB7162FC7BDE2886DADDB4798B37FADEC7A0
-                  5F46BD4912D0107137057E198B43EBA37A27FA3D59F47932E8716770752A8DAB
-                  6E4033E9C3D7E672DE2846FFBC0ECFB7ED456943A91078FBDA6174B964D1D90C
-                  8D4201BED2456712BF4DA4F0AB33058D2389767B12AD3609CDD6143ADD414492
-                  C25FC4084B514CAD7A29AD4EE8970DD005A6516F4EE0F44874333DCCA600536B
-                  8AA3C19280DA1C471DFDCFB7AA36C450A99748E82E0E0D1DC1E1E123F86CF40B
-                  7C6B398960E21E6D534697DF802A43083F92753C54A0421F4525B53DFFE585A7
-                  C883D806D8573AFD019436EEA25C52CEE945FF603F838C4CCD42A366AA1E077A
-                  3F85DA9479B4005F8F179CBC1E41B57103FD8124B8CB6F50055D9EF1E0E9A667
-                  94B26CD983912503C2C975118C85AB267AD06891C5F32305F8D46C7EEE3895E6
-                  0655D0520ADD3EA0CE398E5D0D4A49969C2FA1A04FE1B9F6BDA21FDE1A780777
-                  72590CCC650A823305024CDE36D845CDA10C061752E8A332ADB00EE2F59E8378
-                  B3EF23A534294D9CAE973BF7C1180AE00EED19260F79AC00BB25BB221B962994
-                  856E214DDF08F27AD72C3A2682B844FD52A657E3D01F4771C27201C67FC2C262
-                  BC6431176CF1C70B70CED91D951B2802ECEDFC11F9C920E1AC3E46250CFCEE07
-                  F4745523753FAF6B9D48EC08CE143CE4E12F1B0B312CC0EFA4D1C60D44154655
-                  C556CC7EAF99A21E71C445E5150BCEEC98C8C3D5F4B33106FE94D65962A82643
-                  E4D37320167958C007293AF9E480EA5F0FFE04BC0B9E32850000000049454E44
-                  AE426082}
+                  72650041646F62652046697265776F726B732043533571B5E336000004564944
+                  4154484BAD956D6853571C8753BB8DE9E687B16F1B4CFCB2EDC336271B7B81C1
+                  5010C6181B8C09CA640C6513375D415D672D8DAD2DAD1A9953295AA9AEA59DA5
+                  76A1A6E405DA84A4A14D495BBA4A5A6A8B1617A9124B5E482E4948C27DC6FFA4
+                  6F31D56DE08587704FEEF93DE79C7BCEFF1A00C393E08427C34A16DB8B1EFCBF
+                  1CB56B05C18B9C5C901475F8AF6C6F0BB3BB23C2A1EB316A9D691528C10DEE3C
+                  F5AE74A1E0586F8C0B63491A4734CEF8344E7913D4BAE21CEE89F25D67845DED
+                  6176B484D9DE1AE6AB0576B685D9772D42852DA102EB9C194E0F64A977A70A05
+                  E7863502599D69E02630A9C3440E0259184BE9F4CD67699D4E63F424D8D511E1
+                  F3CBF34BEC6C9DA7AC3BCA89FE341DD339FC711467FD896581EB4156854BE04A
+                  44228850FE177CF11C4D13296A063445E37812FBBD2CA3C9E5C109F59E15024B
+                  30B3AAE06156CA6E2D0805691F4FC35F29F02774C551477C5970693CB9AAE046
+                  3ADF71B1B38C52DA66D2301A8BE18B3C602201E3F13C43E11C7DF7F21CF833B2
+                  2CA8732754C062C8F0C23A0EC560280ABE080C847586C3E00D85F8C4FC252F98
+                  5EE4D9FAB5BCD7FE3196D961F6BB8DF40623744DA12810C84E71DFD7190CEB78
+                  1FE87842BABA77CDE5E9BBABE30CC24828CBE6960F311C3260283760A8CCB3B6
+                  611D1B2FBC8AF3769A4BFE9CA24020B4DDC8A810C7AC8EFDB68EED968E7546A7
+                  675AA77B4AC73B0B07DD260C1506DE6DFD806F1CBB79A5710325C6122579AD69
+                  13D6C91CA75C694591C0E4D1E8B9A9639EC8D115C8D139BECCD531E8994CF1D2
+                  B98DECE9FD5E3AAACBE8AB5D9AC51BCDEFD33EAA5365D3148BB94B82233D715A
+                  47B28A2BFE2CCDFE0C4DBE0C1707D35CF481696084AFEDBB97C2AF4CB6F1FC89
+                  F59456972AC1DB97B7D2E8D5D5C9168A0432A5D39E24BFF5A7F8D593C2E44E72
+                  D295A4C1A951D797E2BC2F4838A9EA8BBA425A84C17BC338831ECCB72CB40586
+                  A8B227D8DF15595A9E028170D416A7DA91C0688F53698B23B32AB7C43868D668
+                  70DE654BC736B6766EE3B3EE2FF8D6B19760E2FE92B071D4C261CB1C3F5E7B8C
+                  A0CC1CE1607714F99507F77546541990BA727E344069CD1A0C470CEA45FFE03A
+                  4046CFAAF08AC12A365DFA14A32DF378814C4F1ED87B354CB935CA95401239E5
+                  D767E1EC989FA76B9FC96FCBFA7574CD580825E75598880FF73751E3D0D5FD63
+                  05326A297EBEB88E379AE3EA4C8A0B2350E9E9654D757E4B961C2BA1B4E6299E
+                  3BB95E9D87B75ADEE14E2E4BCB44A620BC48202C960DA9A2F6B90CED53299AC7
+                  A0ACAF9DD79B36F366F347F9AD596150CBF5F2F90D58E702DC013A6796F7FF23
+                  05522DA52A4AC1B2CD65699B4AD33892A6CE3BCEA9FE20673C1ADBCD46B6FCB1
+                  833D8EE358FF0EA912339C84E3CEF8BF0B64CDA53AE6679017486D978FC8CF16
+                  8D9FCC314C6EF87D14CCD3600DA29E6BE84F1485AF2A10E4CB26224104F24E6A
+                  9C7280A26A574929967A6F1AD4A873C7D5CE5B2DFC91024176D32FD618F229AD
+                  74C428EF89AAD14B90481E15F830450D4F9A7F000FFE04BCEE6C0AD700000000
+                  49454E44AE426082}
                 Proportional = True
                 Stretch = True
                 Transparent = True
@@ -3231,20 +3270,20 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
                   0B546478504E47496D61676589504E470D0A1A0A0000000D4948445200000018
                   000000180806000000E0773DF80000000467414D410000B18F0BFC6105000000
                   097048597300000B0C00000B0C013F4022C80000001C74455874536F66747761
-                  72650041646F62652046697265776F726B732043533571B5E336000001874944
-                  4154484B63F8FFFF3F4D3156416A62AC82D8307B0CF37F648C2E8F0B631544C7
-                  50035100B196601544C7300B0A6E39FC2FBEEBF8BFFCA1336D2CC8BF69FF3FFB
-                  862DED2C48BF6CF53FE1821918D3C482983326FFC34E1A80314D2C083EA6FBDF
-                  F7901618936501481336CC1A0BB1C063AFC67FC75D2A600C12C3A616844166C1
-                  308AE18480DD56A5FFE61BE4FE1BAE91828A6007C8966058907DDDE67FD279F3
-                  FF51A78CFF071DD5FDEF7D40EBBFF32ED5FF365B15FF9BAE97F9AFBF4AE2BFC6
-                  12D1FF4A0B04FFCBCEE1FF2F319DE7BFD0248EFF7C7D6CFF797B58FFF3F6B1E2
-                  B720E5B2C5FFA83340C38F030D3FA8F9DF65AFEA7FEB6D0AFF8DD7C8FCD7592E
-                  F15F6DB1C87F857902FFA5E7F0FE179BCEF55F7012FB7FDE7EA0C148982C0BB4
-                  978BFD575928FC5F6E2EC4D5245B00C220096C1816C9B273F9FE8BCFE0066392
-                  23191F865920360DE2621046370817C62A888E6116F04F0046249660C087B10A
-                  A263D6182620F51F9C42686201CBA805C4609081C8185D1E17C62A484D8C5590
-                  7AF83F030027A00FF2BDC595610000000049454E44AE426082}
+                  72650041646F62652046697265776F726B732043533571B5E3360000017F4944
+                  4154484B63F8FFFF3F032D318600B53186002ECC1EC3FC1F19A3CBE3C21802D8
+                  30D4401440AC251802D830CC82825B0EFF8BEF3AFE2F7FE84C1B0BF26FDAFFCF
+                  BE614B3B0BD22F5BFD4FB86006C634B120E68CC9FFB09306604C130B828FE9FE
+                  F73DA405C66459809E14619835166281C75E8DFF8EBB54C0182486AE0E86B15A
+                  0073253E60B755E9BFF906B9FF866BA4D0A55000B2251816645FB7F99F74DEFC
+                  7FD429E3FF414775FF7B1FD0FAEFBC4BF5BFCD56C5FFA6EB65FEEBAF92F8AFB1
+                  44F4BFD202C1FFB273F8FF4B4CE7F92F3489E33F5F1FDB7FDE1ED6FFBC7DACF8
+                  2D48B96CF13FEA8CF1FFA0E3BAFFBD0F6AFE77D9ABFADF7A9BC27FE33532FF75
+                  964BFC575B2CF25F619EC07FE939BCFFC5A673FD179CC4FE9FB79F1505936581
+                  F672B1FF2A0B85FFCBCD85B89A640B609660C3B048969DCBF75F7C063718931C
+                  C9F830CC02B16910178330BA41B8308600360CB3807F021BD660C0873104B061
+                  D61826B005A01442130B58462D2006E34B8AF8308600B5318600B5310027A00F
+                  F23B2C4D880000000049454E44AE426082}
                 Proportional = True
                 Stretch = True
                 Transparent = True
@@ -3258,43 +3297,42 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
                   0B546478504E47496D61676589504E470D0A1A0A0000000D4948445200000018
                   000000180806000000E0773DF80000000467414D410000B18F0BFC6105000000
                   097048597300000B0C00000B0C013F4022C80000001C74455874536F66747761
-                  72650041646F62652046697265776F726B732043533571B5E336000004614944
-                  4154484BAD926B4C93571CC65F371797CD99ED83CBE2967D58B20FCB966D9971
-                  B86C9F5C9625CB800D95A1388DE0C6B88E4BC18ECAB55C5AB90E689902AE500C
-                  43E4520908589C290A58B002A21605A6146A814AB9B4B4E5B267E7BC2F360255
-                  59C2499E2F27E7FC7EFFF3BC2F03605DD3B9F35D34BCB9C5B1C32496DEC1FF4D
-                  54422D92131B086139FCDAE7EF61F17830C676BF8FB35B5F607799CCCA41FC4B
-                  8FAE71F5DD1D65056957A69649AE176EC035976DB0057C05EDD76F43B5FD459C
-                  DEF21C27B0CD2DD2836B5A5DBD23AC20BDC584A0A619FC742417FDE50C2C2A06
-                  4D5F6EC4F017AFA1FDD3CD507DB209675F7F7EED820572C44E9EDAD1CD09322E
-                  9B7058D2061FDF74E86BC9233A19F4CB19283EDE00C55B1B59F8498601935171
-                  0736FBC212C6F99A2770B37D1133F340AB46C70AC27E57422028834CD685E6BC
-                  ADAC80C6D8C849289C2C86492FBB0DEB53040B646A0A375916304ED23D3001BF
-                  5F0B59B852694255D510C2FD43D05DBC09262527E83EC5C16998E3F29E270A68
-                  2D16529F697601A3D3F3D099E65051A75E824FB2F0E2E25EE4E6B6C1DFFF0F84
-                  FA1E40988F3BBDCAC26918B14CE3544027B790D2E9E42C7C9283D3CEEBEA1EA0
-                  BA5AE7802727372234B4186E6E51F4AA034EC3880AD5B0DA48B98F2D077CC5E4
-                  1CDCE01CEE1E49AF2E83D33029275A9709D85A087C92C0C7A6E7304C26576B0D
-                  2CBCBE7E143535C32829B90589E42A52532F202CAC04DF79F0E1EE1942AFAF16
-                  244B550E81B3C9293C2030EF89705ACBBEE0787CBF2F8222560B843917590161
-                  63768EEB9C4E4E3BBF3B6675C0158A11C8E5B71DF0F070395CDD22F143800007
-                  7829F03C748C109C0812339B609E9D838D8CFF782D03463BB252FC2114D6AC82
-                  F378651C3CF018BC2392E01B9F87C381E984E744109F568F89691BA66C8BDCE4
-                  263B0BBF396206CFFB0D4445C9515AAA8554AA8648A4C4D1A315D8B337165E41
-                  B138C817E3E7949308955623885F44784E04B1A2733098AC30926A8649E7147E
-                  EBC12C8A8A3250C07B197181DF90FFFE0C0BE7F339F8FEE038F8C4642128A314
-                  7CD905086B34881456109E13418CB0123AA3057AF251071F12B8C18ACEFB93F8
-                  C5EB4328925E4265C22B10057E84FDAEBBE0E1E68D1F4393E027942242528998
-                  B216881AB5C856E9109DAA203C270241FC190C8C5A70CF348FBE713BBA746614
-                  2B2EC27FEF3BA84EDC8CCC805711ECB90DBE47F6C02F361B21693244179D87B0
-                  AA03E9CDFDC869334072750C02712DE1391144C79543AB37B3F01EBD15AD8326
-                  B87B78C265C70E7CBBEB031C3AE88A30710178D9A5882E3887C4BF5A20AEEF45
-                  966A88054B3B1EB279AAA04737831B061B3A86CCB8D467C4672E3BE1B6DB0B82
-                  1C39124E29907C5A0971753B32CEF722934E7D450F897A9C05E7774E3C5BA0B9
-                  370D0D99BEEDBE19CDDA0954750E41F6F74DE4375C87B4F106F22FF523FFB20E
-                  92A53A1E811FE59982F6C169A87556A8FEB1A0A96F0A8A5E23CA3506C8D57AFC
-                  A936A0B0631C27086425784D82DF884098403EDA3A64259C66D5C6FA06CC7F95
-                  B7F1D04CBC4B7A0000000049454E44AE426082}
+                  72650041646F62652046697265776F726B732043533571B5E336000004464944
+                  4154484BAD937D4C947500C71FCB662B73F587AD59EB8FB6FE68B56A39C3567F
+                  D95A5B4B285F085FD22916F1668088C4C9EB0982F2167A472A18783842E4E574
+                  A2209A3B5FC003511415144939388F1739C43BEE853B3EED791E658187D2E66F
+                  FBFEF3DBF37C3EDF7DF73C02203CCB34CE7F97636FCE1ABB11928A6EF07F1395
+                  7898E4A4634C845FF8FC3DDCDB42E95DFC3E0767BF200B32CB3A18151F9DE269
+                  BBD92309B69FBD3F4E72316F1A17BCE6600FFA8AD6AFDF4637F745F6CF7A4E16
+                  D89DEE899C49CFA5966E49907EDA4C48CD037E5AB783F61201AB4EA0E6CBE974
+                  7DF11AF59FCE44F7C90C0EBEFEFCD4052E373846A1A15916649C31B34655C75A
+                  FF748C8705681468D708683F9E86F6ADE9127CB720206494DEC0EE704DE48D3B
+                  236EB038DC3C1881734D064910FE7B2D0A453105059738B173B62410D35F2D4B
+                  44B8389D905E7C1DDB1304AE51196EB6BAE8B3BA68BE3540C0AF7912BCB6D64C
+                  7979271181EB692E9C81B9561634EF95E192609BE6F2A4027116ABD38D79D845
+                  CFD00806B393D223FA87F041095E58D8C28E1D750406FE4198FF4AC2D7FA88AF
+                  8E7D59425A41934781D8DCEA18959A4BF041192E6E7EE4C85D2A2A0C63F0E4E4
+                  6AC2C20AF1F68E1A079704A9797A6CF611CFF009CD65B8C933DC67E363704990
+                  B2EBDC3881348B6394C16117BD434EBA069DE85B4D12BCAAAA87CACA2EF6EDBB
+                  864A759EAD5B8F131EBE8FEF1645E3E3BBDEB32059AD1B13786A2EC28382774E
+                  0A176759169AC0F7CB36781628734E4A02F16F1E76CA9B8BCDC5CD6FF6DAC6E0
+                  5A6D371ACDF5317844848685DE1BF92148C1CAC8147C576FF62C48CAACC132EC
+                  C4EE1A3FCBAD7E075929812895958FC123238B6578F066566CD8827FC24ED604
+                  A77B16246CAF6260C8CE7DBB5B6E6E7648F0ABDD162257BC41549486A2A256D4
+                  6A3DA9A9B56CDA54CA92A571F885C4B12A3A8D9F537613A6AE20243ADFB3202E
+                  F51026B38D7EAB8B2EB3DCFCDADD61F2F333D813F932F1C1DFA0501C90E0D1D1
+                  327C79683C6B63B308C92822BAE038CACA26362A4B3D0B62956518FAAD188746
+                  E8B8E7E09AC946E39D417EF1FB10ED9697284B7C85D4E08F58BE70018BBC57F0
+                  63D81602946A36A8CA882D3E4D6A752BD93A03315BB59E058A8403DCEAB172DB
+                  3C425B9F834B060B85DA93042E7D878AA4996406BD4AA8EF1CFCD72D21202E9B
+                  F5DB0B88C93F8AB2BC81F413EDE4D499509DEF459176D8B32026BE8456A34582
+                  5F36DA38D761C667912F5EF3E6F1ED820F58BD6A21E1697B88CC2E2266CF2192
+                  FE3A4D5A550B59BA4E09AC6EB827E58982CB86075C31D969E8B470AAAD9FCFBC
+                  E6E3BDD80F458E86C4BD5A92F7D79256514FC6D11632C5D6678DA8F47D1238B7
+                  71E0E982A6DB4334196DD4DDB170A27580F2C64E0AFEBE4AEEB18BA8ABAF907B
+                  AA9DDC3306540FE778047E94A70AEA3B86D01B6CE8FEB152D3761F6D4B3F254D
+                  26347A237FEA4DE435F4B1EBE114FF054F49F05B7C09CAC4A3CF2413E19260E2
+                  C5B3CEBF95B7F1D05E1093F00000000049454E44AE426082}
                 Proportional = True
                 Stretch = True
                 Transparent = True
@@ -3356,8 +3394,8 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           object cxGrid5: TcxGrid
             Left = 5
             Top = 5
-            Width = 977
-            Height = 456
+            Width = 985
+            Height = 470
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -3368,6 +3406,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             TabOrder = 1
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -3441,6 +3480,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'
@@ -3479,6 +3519,62 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
           end
         end
       end
+      object tsGeladeira: TcxTabSheet
+        Caption = 'Geladeira/Vitrine'
+        ImageIndex = 10
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
+        object cxgrd: TcxGrid
+          Left = 0
+          Top = 0
+          Width = 995
+          Height = 536
+          Align = alClient
+          TabOrder = 0
+          object cxgrdbtblvwGrid1DBTableView1: TcxGridDBTableView
+            Navigator.Buttons.CustomButtons = <>
+            ScrollbarAnnotations.CustomAnnotations = <>
+            DataController.Summary.DefaultGroupSummaryItems = <>
+            DataController.Summary.FooterSummaryItems = <>
+            DataController.Summary.SummaryGroups = <>
+            OptionsView.GroupByBox = False
+            Styles.Content = cxstylCor1
+            Styles.ContentEven = cxstylCor2
+            object cxgrdbclmnGrid1DBTableView1PRD_ID: TcxGridDBColumn
+              Caption = 'Produto'
+              DataBinding.FieldName = 'PRD_ID'
+              DataBinding.IsNullValueType = True
+            end
+            object cxgrdbclmnGrid1DBTableView1PRD_DESCRICAO: TcxGridDBColumn
+              DataBinding.FieldName = 'PRD_DESCRICAO'
+              DataBinding.IsNullValueType = True
+              Width = 495
+            end
+            object cxgrdbclmnGrid1DBTableView1VITI_QTDE: TcxGridDBColumn
+              Caption = 'Quantidade'
+              DataBinding.FieldName = 'VITI_QTDE'
+              DataBinding.IsNullValueType = True
+              Styles.Content = cxstylCorSel
+              Width = 90
+            end
+            object cxgrdbclmnGrid1DBTableView1QUANTIDADE_VENDIDA: TcxGridDBColumn
+              DataBinding.FieldName = 'QUANTIDADE_VENDIDA'
+              DataBinding.IsNullValueType = True
+              Width = 90
+            end
+            object cxgrdbclmnGrid1DBTableView1QUANTIDADE_DISPONIVEL: TcxGridDBColumn
+              Caption = 'Restante'
+              DataBinding.FieldName = 'QUANTIDADE_DISPONIVEL'
+              DataBinding.IsNullValueType = True
+              Width = 90
+            end
+          end
+          object cxgrdlvlGrid1Level1: TcxGridLevel
+            GridView = cxgrdbtblvwGrid1DBTableView1
+          end
+        end
+      end
     end
   end
   inherited ACBrEnterTab: TACBrEnterTab
@@ -3498,6 +3594,7 @@ inherited FrmManFechamentoCaixa: TFrmManFechamentoCaixa
     inherited cxstylCor2: TcxStyle
       AssignedValues = [svColor, svFont]
       Font.Height = -13
+      Font.Style = [fsBold]
     end
     inherited cxstylCor3: TcxStyle
       Font.Height = -13

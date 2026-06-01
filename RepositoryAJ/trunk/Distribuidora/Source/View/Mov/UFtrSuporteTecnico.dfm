@@ -1,49 +1,52 @@
 inherited FrmFtrSuporteTecnico: TFrmFtrSuporteTecnico
   Caption = 'Filtro de Suporte T'#233'cnico'
-  ClientHeight = 336
+  ClientHeight = 346
   ClientWidth = 847
-  ExplicitWidth = 853
-  ExplicitHeight = 365
-  PixelsPerInch = 96
+  ExplicitWidth = 863
+  ExplicitHeight = 385
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 290
+    Top = 286
     Width = 847
-    ExplicitTop = 290
+    ExplicitTop = 276
     ExplicitWidth = 847
-    inherited btnFechar: TBitBtn
-      Left = 715
-      ExplicitLeft = 715
+    inherited btnCancelar: TcxButton
+      Left = 542
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 542
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 714
-      ExplicitLeft = 714
+    inherited btnConfirmar: TcxButton
+      Left = 643
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 643
     end
-    inherited btnCancelar: TBitBtn
-      Left = 586
-      ExplicitLeft = 586
+    inherited btnFechar: TcxButton
+      Left = 744
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 744
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 847
-    Height = 290
+    Height = 286
     ExplicitWidth = 847
-    ExplicitHeight = 290
+    ExplicitHeight = 276
     inherited pgcManutencao: TPageControl
       Width = 843
-      Height = 286
+      Height = 282
       ExplicitWidth = 843
-      ExplicitHeight = 286
+      ExplicitHeight = 272
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 835
-        ExplicitHeight = 258
+        ExplicitHeight = 254
         inherited pnlDadosPrincipais: TPanel
           Width = 835
-          Height = 258
+          Height = 254
           ExplicitWidth = 835
-          ExplicitHeight = 258
+          ExplicitHeight = 244
           object pnl1: TPanel
             Left = 2
             Top = 2

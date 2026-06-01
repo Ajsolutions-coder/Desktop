@@ -260,6 +260,7 @@ begin
       QryNovo := DMVendedor.fdqryTB_VENDEDOR;
       UClassAuditoria.AuditarQuery('TB_VENDEDOR', 'VENDEDORES', vVendedorID, vVendedorNome, Acao, getNow, QryAnterior, QryNovo, DMVendedor.fdtrnsVendedor, TGlobal.GetInstance.UsuId);
     end;
+
     if (DMVendedor.fdtrnsVendedor.Active) then
       DMVendedor.fdtrnsVendedor.Commit;
 

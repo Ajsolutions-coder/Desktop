@@ -25,7 +25,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons,
-  JvExExtCtrls, JvShape;
+  JvExExtCtrls, JvShape, dxSkinWXI, dxUIAClasses;
 
 type
   TfrmManOrcamentoDescontoAcrescimo = class(TFrmManPadrao)

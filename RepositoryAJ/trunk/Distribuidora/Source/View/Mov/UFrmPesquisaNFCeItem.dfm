@@ -12,12 +12,10 @@ object frmPesquisaNFCeItem: TfrmPesquisaNFCeItem
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   Position = poScreenCenter
   OnCloseQuery = FormCloseQuery
   OnKeyPress = FormKeyPress
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object pnlPesquisa: TPanel
     Left = 0
@@ -36,7 +34,6 @@ object frmPesquisaNFCeItem: TfrmPesquisaNFCeItem
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitHeight = 332
     object cxgrdProdutos: TcxGrid
       Left = 2
       Top = 2
@@ -50,11 +47,10 @@ object frmPesquisaNFCeItem: TfrmPesquisaNFCeItem
       Font.Style = []
       ParentFont = False
       TabOrder = 0
-      ExplicitHeight = 268
       object cxgrdbtblvwGrid1DBTableView1: TcxGridDBTableView
         OnKeyDown = cxgrdbtblvwGrid1DBTableView1KeyDown
         Navigator.Buttons.CustomButtons = <>
-        DataController.DataSource = DMNFCe.dsPESQUISA_NFCE_ITEM
+        ScrollbarAnnotations.CustomAnnotations = <>
         DataController.Summary.DefaultGroupSummaryItems = <>
         DataController.Summary.FooterSummaryItems = <>
         DataController.Summary.SummaryGroups = <>
@@ -68,32 +64,38 @@ object frmPesquisaNFCeItem: TfrmPesquisaNFCeItem
         Styles.Content = cxStyle3
         Styles.ContentEven = cxStyle4
         Styles.Inactive = cxStyle1
-        Styles.Selection = cxStyle2
         Styles.Preview = cxStyle2
+        Styles.Selection = cxStyle2
         object gridItensDBTableView1NFI_SEQUENCIA: TcxGridDBColumn
           DataBinding.FieldName = 'NFI_SEQUENCIA'
+          DataBinding.IsNullValueType = True
           Width = 53
         end
         object cxgrdbclmnAliquotaGrid1DBTableView1PRD_DESCRICAO: TcxGridDBColumn
           Caption = 'Descri'#231#227'o do Produto'
           DataBinding.FieldName = 'PRD_DESCRICAO'
+          DataBinding.IsNullValueType = True
           Width = 502
         end
         object gridItensDBTableView1NFI_UNIDADE: TcxGridDBColumn
           DataBinding.FieldName = 'NFI_UNIDADE'
+          DataBinding.IsNullValueType = True
           Width = 60
         end
         object gridItensDBTableView1NFI_QUANTIDADE: TcxGridDBColumn
           DataBinding.FieldName = 'NFI_QUANTIDADE'
+          DataBinding.IsNullValueType = True
           Width = 98
         end
         object gridItensDBTableView1NFI_VALOR_UNITARIO: TcxGridDBColumn
           Caption = 'Pre'#231'o Unit'#225'rio'
           DataBinding.FieldName = 'NFI_VALOR_UNITARIO'
+          DataBinding.IsNullValueType = True
           Width = 120
         end
         object gridItensDBTableView1NFI_VALOR_TOTAL: TcxGridDBColumn
           DataBinding.FieldName = 'NFI_VALOR_TOTAL'
+          DataBinding.IsNullValueType = True
           Width = 104
         end
       end
@@ -117,7 +119,6 @@ object frmPesquisaNFCeItem: TfrmPesquisaNFCeItem
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
-      ExplicitTop = 270
       object btnSair: TBitBtn
         Left = 862
         Top = 2
@@ -301,11 +302,5 @@ object frmPesquisaNFCeItem: TfrmPesquisaNFCeItem
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
     end
-  end
-  object dxskncntrlr1: TdxSkinController
-    SkinName = 'UserSkin'
-    UseSkins = False
-    Left = 64
-    Top = 181
   end
 end

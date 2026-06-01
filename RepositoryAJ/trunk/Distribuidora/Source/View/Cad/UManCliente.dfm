@@ -1,6 +1,6 @@
 inherited FrmManCliente: TFrmManCliente
   Caption = 'Manuten'#231#227'o de Clientes'
-  ClientHeight = 568
+  ClientHeight = 574
   ClientWidth = 849
   Icon.Data = {
     0000010001008080000001002000280801001600000028000000800000000001
@@ -2117,17 +2117,30 @@ inherited FrmManCliente: TFrmManCliente
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF}
-  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
   ExplicitWidth = 865
-  ExplicitHeight = 607
+  ExplicitHeight = 613
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 508
+    Top = 514
     Width = 849
-    StyleElements = [seFont, seClient, seBorder]
-    ExplicitTop = 508
+    ExplicitTop = 514
     ExplicitWidth = 849
+    object lblLatitude: TLabel [0]
+      AlignWithMargins = True
+      Left = 10
+      Top = 5
+      Width = 409
+      Height = 50
+      Margins.Left = 8
+      Align = alClient
+      AutoSize = False
+      Layout = tlCenter
+      ExplicitLeft = -4
+      ExplicitTop = 0
+      ExplicitWidth = 420
+      ExplicitHeight = 56
+    end
     inherited btnCancelar: TcxButton
       Left = 544
       LookAndFeel.SkinName = ''
@@ -2281,32 +2294,35 @@ inherited FrmManCliente: TFrmManCliente
   end
   inherited pnlDados: TPanel
     Width = 849
-    Height = 508
-    StyleElements = [seFont, seClient, seBorder]
+    Height = 514
     ExplicitWidth = 849
-    ExplicitHeight = 508
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 514
+    inherited pgcManutencao: TcxPageControl
       Width = 845
-      Height = 504
-      MultiLine = True
+      Height = 510
       ParentFont = False
+      Properties.MultiLine = True
       OnChange = pgcManutencaoChange
+      ExplicitTop = 2
       ExplicitWidth = 845
-      ExplicitHeight = 504
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 837
-        ExplicitHeight = 476
+      ExplicitHeight = 510
+      ClientRectBottom = 510
+      ClientRectRight = 845
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 845
+        ExplicitHeight = 486
         inherited pnlDadosPrincipais: TPanel
-          Width = 837
-          Height = 476
-          StyleElements = [seFont, seClient, seBorder]
-          ExplicitWidth = 837
-          ExplicitHeight = 476
+          Width = 845
+          Height = 486
+          ExplicitTop = 0
+          ExplicitWidth = 845
+          ExplicitHeight = 486
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 827
+            Width = 835
             Height = 194
             Align = alTop
             Caption = '| Cliente |'
@@ -2351,7 +2367,7 @@ inherited FrmManCliente: TFrmManCliente
               ParentFont = False
             end
             object Label3: TLabel
-              Left = 176
+              Left = 15
               Top = 60
               Width = 97
               Height = 13
@@ -2367,8 +2383,8 @@ inherited FrmManCliente: TFrmManCliente
               ParentFont = False
             end
             object Label4: TLabel
-              Left = 15
-              Top = 60
+              Left = 666
+              Top = 19
               Width = 123
               Height = 13
               Caption = 'CNPJ/CPF (F3 - Importar)'
@@ -2398,7 +2414,7 @@ inherited FrmManCliente: TFrmManCliente
               ParentFont = False
             end
             object Label17: TLabel
-              Left = 556
+              Left = 535
               Top = 18
               Width = 101
               Height = 13
@@ -2413,7 +2429,7 @@ inherited FrmManCliente: TFrmManCliente
               ParentFont = False
             end
             object Label6: TLabel
-              Left = 144
+              Left = 123
               Top = 18
               Width = 70
               Height = 13
@@ -2428,7 +2444,7 @@ inherited FrmManCliente: TFrmManCliente
               ParentFont = False
             end
             object Label21: TLabel
-              Left = 274
+              Left = 253
               Top = 18
               Width = 31
               Height = 13
@@ -2443,7 +2459,7 @@ inherited FrmManCliente: TFrmManCliente
               ParentFont = False
             end
             object Label22: TLabel
-              Left = 415
+              Left = 394
               Top = 18
               Width = 57
               Height = 13
@@ -2458,8 +2474,8 @@ inherited FrmManCliente: TFrmManCliente
               ParentFont = False
             end
             object btnConsultarCNPJCPF: TSpeedButton
-              Left = 145
-              Top = 75
+              Left = 796
+              Top = 34
               Width = 25
               Height = 21
               Hint = 'Pesquisar Cliente'
@@ -2534,7 +2550,7 @@ inherited FrmManCliente: TFrmManCliente
               ParentFont = False
             end
             object lbl43: TLabel
-              Left = 171
+              Left = 274
               Top = 144
               Width = 66
               Height = 13
@@ -2565,6 +2581,19 @@ inherited FrmManCliente: TFrmManCliente
               ParentColor = False
               ParentFont = False
             end
+            object lblIM: TLabel
+              Left = 171
+              Top = 145
+              Width = 89
+              Height = 13
+              Caption = 'Inscri'#231#227'o Municipal'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
             object dbedtCLI_FANTASIA_APELIDO: TcxDBTextEdit
               Left = 15
               Top = 118
@@ -2577,7 +2606,7 @@ inherited FrmManCliente: TFrmManCliente
               Width = 575
             end
             object dbedtCLI_RSOCIAL_NOME: TcxDBTextEdit
-              Left = 176
+              Left = 15
               Top = 76
               DataBinding.DataField = 'CLI_RSOCIAL_NOME'
               DataBinding.DataSource = DMCliente.dsTB_CLIENTE
@@ -2588,7 +2617,7 @@ inherited FrmManCliente: TFrmManCliente
               StyleFocused.BorderStyle = ebs3D
               TabOrder = 6
               OnKeyPress = dbedtCLI_RSOCIAL_NOMEKeyPress
-              Width = 645
+              Width = 806
             end
             object dbedtCLI_IE_RG: TcxDBTextEdit
               Left = 15
@@ -2617,10 +2646,10 @@ inherited FrmManCliente: TFrmManCliente
               Style.Font.Style = [fsBold]
               Style.IsFontAssigned = True
               TabOrder = 0
-              Width = 123
+              Width = 94
             end
             object dbedtCLI_DT_CADASTRO: TJvDBDateEdit
-              Left = 135
+              Left = 114
               Top = 34
               Width = 133
               Height = 21
@@ -2637,7 +2666,7 @@ inherited FrmManCliente: TFrmManCliente
               TabOrder = 1
             end
             object dbcbbCLI_STATUS: TJvDBComboBox
-              Left = 274
+              Left = 253
               Top = 34
               Width = 135
               Height = 21
@@ -2666,7 +2695,7 @@ inherited FrmManCliente: TFrmManCliente
               ListSettings.OutfilteredValueFont.Style = []
             end
             object dbedtCLI_DT_NASCIMENTO: TJvDBDateEdit
-              Left = 556
+              Left = 535
               Top = 34
               Width = 125
               Height = 21
@@ -2682,7 +2711,7 @@ inherited FrmManCliente: TFrmManCliente
               TabOrder = 4
             end
             object dbcbbCLI_TIPO_PESSOA: TJvDBComboBox
-              Left = 415
+              Left = 394
               Top = 34
               Width = 135
               Height = 21
@@ -2724,14 +2753,14 @@ inherited FrmManCliente: TFrmManCliente
               Width = 225
             end
             object dbedtNacionalidade: TcxDBTextEdit
-              Left = 171
+              Left = 274
               Top = 160
               DataBinding.DataField = 'CLI_NACIONALIDADE'
               DataBinding.DataSource = DMCliente.dsTB_CLIENTE
               ParentFont = False
               Properties.CharCase = ecUpperCase
-              TabOrder = 10
-              Width = 419
+              TabOrder = 11
+              Width = 316
             end
             object dbedtEstadoCivil: TcxDBTextEdit
               Left = 596
@@ -2740,12 +2769,12 @@ inherited FrmManCliente: TFrmManCliente
               DataBinding.DataSource = DMCliente.dsTB_CLIENTE
               ParentFont = False
               Properties.CharCase = ecUpperCase
-              TabOrder = 11
+              TabOrder = 12
               Width = 225
             end
             object dbmskCLI_CNPJ_CPF: TcxDBMaskEdit
-              Left = 15
-              Top = 75
+              Left = 666
+              Top = 34
               DataBinding.DataField = 'CLI_CNPJ_CPF'
               DataBinding.DataSource = DMCliente.dsTB_CLIENTE
               Properties.AlwaysShowBlanksAndLiterals = True
@@ -2756,13 +2785,23 @@ inherited FrmManCliente: TFrmManCliente
               OnExit = dbmskCLI_CNPJ_CPFExit
               Width = 131
             end
+            object dbedtCLI_INSC_MUNICIPAL: TcxDBTextEdit
+              Left = 171
+              Top = 160
+              DataBinding.DataField = 'CLI_INSC_MUNICIPAL'
+              DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+              ParentFont = False
+              Properties.CharCase = ecUpperCase
+              TabOrder = 10
+              Width = 97
+            end
           end
           object grpContato: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 370
-            Width = 827
-            Height = 101
+            Width = 835
+            Height = 111
             Align = alClient
             Caption = '| Contato |'
             Font.Charset = DEFAULT_CHARSET
@@ -2893,26 +2932,29 @@ inherited FrmManCliente: TFrmManCliente
               Width = 806
             end
           end
-          object pgcEndereco: TPageControl
+          object pgcEndereco: TcxPageControl
             Left = 2
             Top = 202
-            Width = 833
+            Width = 841
             Height = 165
-            ActivePage = tsEndereco
             Align = alTop
             TabOrder = 1
-            object tsEndereco: TTabSheet
+            Properties.ActivePage = tsEndereco
+            Properties.CustomButtons.Buttons = <>
+            ClientRectBottom = 165
+            ClientRectRight = 841
+            ClientRectTop = 24
+            object tsEndereco: TcxTabSheet
               Caption = 'Endere'#231'o'
               object pnlEndereco: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 137
+                Width = 841
+                Height = 141
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlEndereco'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object Label7: TLabel
@@ -3023,6 +3065,32 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = []
                   ParentFont = False
                 end
+                object Label64: TLabel
+                  Left = 405
+                  Top = 89
+                  Width = 39
+                  Height = 13
+                  Caption = 'Latitude'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
+                object Label63: TLabel
+                  Left = 526
+                  Top = 89
+                  Width = 47
+                  Height = 13
+                  Caption = 'Longitude'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
                 object dbedtCLI_ENDERECO: TcxDBTextEdit
                   Left = 117
                   Top = 21
@@ -3031,6 +3099,7 @@ inherited FrmManCliente: TFrmManCliente
                   ParentFont = False
                   Properties.CharCase = ecUpperCase
                   TabOrder = 1
+                  OnExit = dbedtCLI_ENDERECOExit
                   OnKeyPress = dbedtCLI_ENDERECOKeyPress
                   Width = 579
                 end
@@ -3042,6 +3111,7 @@ inherited FrmManCliente: TFrmManCliente
                   ParentFont = False
                   Properties.CharCase = ecUpperCase
                   TabOrder = 3
+                  OnExit = dbedtCLI_COMPLEMENTOExit
                   OnKeyPress = dbedtCLI_COMPLEMENTOKeyPress
                   Width = 345
                 end
@@ -3053,6 +3123,7 @@ inherited FrmManCliente: TFrmManCliente
                   ParentFont = False
                   Properties.CharCase = ecUpperCase
                   TabOrder = 2
+                  OnExit = dbedtCLI_NUMEROExit
                   OnKeyPress = dbedtCLI_NUMEROKeyPress
                   Width = 118
                 end
@@ -3064,12 +3135,14 @@ inherited FrmManCliente: TFrmManCliente
                   ParentFont = False
                   Properties.CharCase = ecUpperCase
                   TabOrder = 4
+                  OnExit = dbedtCLI_BAIRROExit
                   OnKeyPress = dbedtCLI_BAIRROKeyPress
                   Width = 455
                 end
                 object dbmskCLI_CEP: TcxDBMaskEdit
                   Left = 14
-                  Top = 20
+                  Top = 21
+                  AutoSize = False
                   DataBinding.DataField = 'CLI_CEP'
                   DataBinding.DataSource = DMCliente.dsTB_CLIENTE
                   ParentFont = False
@@ -3085,6 +3158,7 @@ inherited FrmManCliente: TFrmManCliente
                   Style.IsFontAssigned = True
                   TabOrder = 0
                   OnExit = dbmskCLI_CEPExit
+                  Height = 23
                   Width = 97
                 end
                 object edtUF: TcxTextEdit
@@ -3096,7 +3170,7 @@ inherited FrmManCliente: TFrmManCliente
                   Properties.HideSelection = False
                   StyleDisabled.Color = clWindow
                   StyleDisabled.TextColor = clBackground
-                  TabOrder = 6
+                  TabOrder = 8
                   Width = 30
                 end
                 object edtCodMunicipio: TcxTextEdit
@@ -3108,7 +3182,7 @@ inherited FrmManCliente: TFrmManCliente
                   Properties.HideSelection = False
                   StyleDisabled.Color = clWindow
                   StyleDisabled.TextColor = clBackground
-                  TabOrder = 7
+                  TabOrder = 9
                   Width = 139
                 end
                 object dbcbbCLI_CIDADE: TcxDBLookupComboBox
@@ -3130,23 +3204,64 @@ inherited FrmManCliente: TFrmManCliente
                   Properties.ListSource = DMCidade.dsLISTA_CIDADE
                   TabOrder = 5
                   OnExit = dbcbbCLI_CIDADEExit
-                  Width = 625
+                  Width = 383
+                end
+                object dbedtCLI_LATITUDE: TJvDBCalcEdit
+                  Left = 403
+                  Top = 106
+                  Width = 115
+                  Height = 21
+                  DecimalPlaces = 10
+                  DisplayFormat = ',0.0000000000'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clWindowText
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                  ReadOnly = True
+                  ShowButton = False
+                  TabOrder = 6
+                  DisabledTextColor = clDefault
+                  DecimalPlacesAlwaysShown = True
+                  DataField = 'CLI_LATITUDE'
+                  DataSource = DMCliente.dsTB_CLIENTE
+                end
+                object dbedtCLI_LONGITUDE: TJvDBCalcEdit
+                  Left = 524
+                  Top = 106
+                  Width = 115
+                  Height = 21
+                  DecimalPlaces = 10
+                  DisplayFormat = ',0.0000000000'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clWindowText
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                  ReadOnly = True
+                  ShowButton = False
+                  TabOrder = 7
+                  DisabledTextColor = clDefault
+                  DecimalPlacesAlwaysShown = True
+                  DataField = 'CLI_LONGITUDE'
+                  DataSource = DMCliente.dsTB_CLIENTE
                 end
               end
             end
-            object tsLocalEntrega: TTabSheet
+            object tsLocalEntrega: TcxTabSheet
               Caption = 'Local de Entrega'
               ImageIndex = 1
               object pnlLocalEntrega: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 137
+                Width = 841
+                Height = 141
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlEndereco'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object Label33: TLabel
@@ -3581,21 +3696,22 @@ inherited FrmManCliente: TFrmManCliente
                 end
               end
             end
-            object tsLocalCobranca: TTabSheet
+            object tsLocalCobranca: TcxTabSheet
               Caption = 'Local de Cobran'#231'a'
               ImageIndex = 2
               object pnlLocalCobranca: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 137
+                Width = 841
+                Height = 141
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlEndereco'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
+                ExplicitLeft = -2
+                ExplicitTop = -3
                 object Label39: TLabel
                   Left = 14
                   Top = 47
@@ -4028,14 +4144,14 @@ inherited FrmManCliente: TFrmManCliente
                 end
               end
             end
-            object C1: TTabSheet
+            object C1: TcxTabSheet
               Caption = 'Rede Cliente'
               ImageIndex = 3
               object pnlRedeCliente: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 137
+                Width = 841
+                Height = 141
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -4044,15 +4160,14 @@ inherited FrmManCliente: TFrmManCliente
                 Padding.Top = 3
                 Padding.Right = 3
                 Padding.Bottom = 3
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object gpb1: TGroupBox
                   AlignWithMargins = True
                   Left = 8
                   Top = 5
-                  Width = 809
-                  Height = 127
+                  Width = 825
+                  Height = 131
                   Margins.Top = 0
                   Margins.Bottom = 0
                   Align = alClient
@@ -4065,8 +4180,8 @@ inherited FrmManCliente: TFrmManCliente
                   ParentFont = False
                   TabOrder = 0
                   DesignSize = (
-                    809
-                    127)
+                    825
+                    131)
                   object btnIncluirRede: TSpeedButton
                     Left = 77
                     Top = 36
@@ -4308,24 +4423,23 @@ inherited FrmManCliente: TFrmManCliente
                     StyleDisabled.Color = clWindow
                     StyleDisabled.TextColor = clBackground
                     TabOrder = 1
-                    Width = 658
+                    Width = 674
                   end
                 end
               end
             end
-            object tsLocalTrabalho: TTabSheet
+            object tsLocalTrabalho: TcxTabSheet
               Caption = 'Local Trabalho'
               ImageIndex = 4
               object pnlLocalTrabalho: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 137
+                Width = 841
+                Height = 141
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlEndereco'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object Label54: TLabel
@@ -4551,14 +4665,14 @@ inherited FrmManCliente: TFrmManCliente
           end
         end
       end
-      object tsDadosComerciais: TTabSheet
+      object tsDadosComerciais: TcxTabSheet
         Caption = 'Dados Comerciais'
         ImageIndex = 1
         object pnlDadosComerciais: TPanel
           Left = 0
           Top = 0
-          Width = 837
-          Height = 476
+          Width = 845
+          Height = 486
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -4572,12 +4686,11 @@ inherited FrmManCliente: TFrmManCliente
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          object pgcDadosComerciais: TPageControl
+          object pgcDadosComerciais: TcxPageControl
             Left = 2
             Top = 2
-            Width = 833
-            Height = 472
-            ActivePage = tsDadosGerais
+            Width = 841
+            Height = 482
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -4586,14 +4699,19 @@ inherited FrmManCliente: TFrmManCliente
             Font.Style = []
             ParentFont = False
             TabOrder = 0
+            Properties.ActivePage = tsDadosGerais
+            Properties.CustomButtons.Buttons = <>
             OnChange = pgcDadosComerciaisChange
-            object tsDadosGerais: TTabSheet
+            ClientRectBottom = 482
+            ClientRectRight = 841
+            ClientRectTop = 24
+            object tsDadosGerais: TcxTabSheet
               Caption = 'Dados Gerais'
               object pnlDadosComeciais: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 444
+                Width = 841
+                Height = 458
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -4603,7 +4721,6 @@ inherited FrmManCliente: TFrmManCliente
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
@@ -4611,8 +4728,8 @@ inherited FrmManCliente: TFrmManCliente
                   AlignWithMargins = True
                   Left = 5
                   Top = 73
-                  Width = 815
-                  Height = 225
+                  Width = 831
+                  Height = 239
                   Margins.Top = 0
                   Margins.Bottom = 0
                   Align = alClient
@@ -5391,8 +5508,8 @@ inherited FrmManCliente: TFrmManCliente
                     OnKeyDown = dbcbbCLI_TABELA_PRECOKeyDown
                   end
                   object edtDescricaoTabelaPreco: TcxTextEdit
-                    Left = 103
-                    Top = 36
+                    Left = 105
+                    Top = 33
                     Enabled = False
                     ParentFont = False
                     Properties.AutoSelect = False
@@ -5400,7 +5517,7 @@ inherited FrmManCliente: TFrmManCliente
                     StyleDisabled.Color = clWindow
                     StyleDisabled.TextColor = clBackground
                     TabOrder = 1
-                    Width = 705
+                    Width = 703
                   end
                   object dbcbbCLI_PERMITE_DESCONTO: TJvDBComboBox
                     Left = 703
@@ -5670,8 +5787,8 @@ inherited FrmManCliente: TFrmManCliente
                 object GroupBox5: TGroupBox
                   AlignWithMargins = True
                   Left = 5
-                  Top = 374
-                  Width = 815
+                  Top = 388
+                  Width = 831
                   Height = 68
                   Margins.Top = 0
                   Margins.Bottom = 0
@@ -5786,7 +5903,7 @@ inherited FrmManCliente: TFrmManCliente
                 object pnlTopo: TPanel
                   Left = 2
                   Top = 2
-                  Width = 821
+                  Width = 837
                   Height = 71
                   Align = alTop
                   BevelOuter = bvNone
@@ -6057,7 +6174,7 @@ inherited FrmManCliente: TFrmManCliente
                     AlignWithMargins = True
                     Left = 356
                     Top = 0
-                    Width = 462
+                    Width = 478
                     Height = 71
                     Margins.Top = 0
                     Margins.Bottom = 0
@@ -6071,7 +6188,7 @@ inherited FrmManCliente: TFrmManCliente
                     ParentFont = False
                     TabOrder = 1
                     DesignSize = (
-                      462
+                      478
                       71)
                     object btnIncluirGrupo: TSpeedButton
                       Left = 77
@@ -6314,21 +6431,21 @@ inherited FrmManCliente: TFrmManCliente
                       StyleDisabled.Color = clWindow
                       StyleDisabled.TextColor = clBackground
                       TabOrder = 1
-                      Width = 314
+                      Width = 330
                     end
                   end
                 end
                 object pnlDireita: TPanel
                   Left = 2
-                  Top = 298
-                  Width = 821
+                  Top = 312
+                  Width = 837
                   Height = 76
                   Align = alBottom
                   BevelOuter = bvNone
                   TabOrder = 2
                   object grpGrupoCliente: TGroupBox
                     AlignWithMargins = True
-                    Left = 489
+                    Left = 505
                     Top = 0
                     Width = 329
                     Height = 76
@@ -6445,7 +6562,7 @@ inherited FrmManCliente: TFrmManCliente
                     AlignWithMargins = True
                     Left = 110
                     Top = 3
-                    Width = 373
+                    Width = 389
                     Height = 70
                     Align = alClient
                     Caption = '| Cr'#233'dito |'
@@ -6606,7 +6723,7 @@ inherited FrmManCliente: TFrmManCliente
                 end
               end
             end
-            object tsPrecoExclusivo: TTabSheet
+            object tsPrecoExclusivo: TcxTabSheet
               Caption = 'Pre'#231'o Exclusivo do Cliente'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -6618,8 +6735,8 @@ inherited FrmManCliente: TFrmManCliente
               object Panel1: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 444
+                Width = 841
+                Height = 458
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -6635,8 +6752,8 @@ inherited FrmManCliente: TFrmManCliente
                 TabOrder = 0
                 object Panel2: TPanel
                   Left = 2
-                  Top = 403
-                  Width = 821
+                  Top = 417
+                  Width = 837
                   Height = 39
                   Align = alBottom
                   BevelInner = bvRaised
@@ -6646,7 +6763,7 @@ inherited FrmManCliente: TFrmManCliente
                   Padding.Bottom = 3
                   TabOrder = 0
                   DesignSize = (
-                    821
+                    837
                     39)
                   object btnIncluirProdLicitacao: TBitBtn
                     Left = 121
@@ -7426,8 +7543,8 @@ inherited FrmManCliente: TFrmManCliente
                 object cxgrdProdutoCores: TcxGrid
                   Left = 2
                   Top = 2
-                  Width = 821
-                  Height = 401
+                  Width = 837
+                  Height = 415
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -7502,7 +7619,7 @@ inherited FrmManCliente: TFrmManCliente
                 end
               end
             end
-            object tsMensalidade: TTabSheet
+            object tsMensalidade: TcxTabSheet
               Caption = 'Exclusivo Mensalistas'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -7511,28 +7628,392 @@ inherited FrmManCliente: TFrmManCliente
               Font.Style = []
               ImageIndex = 2
               ParentFont = False
-              object Panel4: TPanel
+              object pnlDadosMensalistas: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 444
-                Align = alClient
-                BevelInner = bvRaised
-                BevelOuter = bvLowered
-                Caption = 'pnlDadosComeciais'
+                Width = 841
+                Height = 315
+                Align = alTop
+                BevelOuter = bvNone
+                Caption = 'pnlDiversos'
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                object pnlDadosMensalistas: TPanel
-                  Left = 2
-                  Top = 2
-                  Width = 821
+                ExplicitTop = 8
+                object pnlMensalista: TPanel
+                  Left = 0
+                  Top = 315
+                  Width = 841
+                  Height = 81
+                  Align = alTop
+                  BevelInner = bvRaised
+                  BevelOuter = bvLowered
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clWindowText
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  Padding.Left = 3
+                  Padding.Top = 3
+                  Padding.Right = 3
+                  Padding.Bottom = 3
+                  ParentFont = False
+                  TabOrder = 0
+                  ExplicitTop = 0
+                  ExplicitWidth = 837
+                  object grpBoleto: TGroupBox
+                    AlignWithMargins = True
+                    Left = 141
+                    Top = 8
+                    Width = 129
+                    Height = 65
+                    Align = alLeft
+                    Caption = '| Dados Boleto |'
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clWindowText
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    TabOrder = 1
+                    object lbl61: TLabel
+                      Left = 69
+                      Top = 20
+                      Width = 39
+                      Height = 13
+                      Caption = 'Dia Vcto'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clNavy
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentFont = False
+                    end
+                    object lbl63: TLabel
+                      Left = 10
+                      Top = 20
+                      Width = 27
+                      Height = 13
+                      Caption = 'Gerar'
+                      Color = clBtnFace
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clNavy
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentColor = False
+                      ParentFont = False
+                    end
+                    object dbedtCLI_VCTO_BOLETO: TJvDBCalcEdit
+                      Left = 69
+                      Top = 36
+                      Width = 50
+                      Height = 21
+                      Alignment = taCenter
+                      DecimalPlaces = 0
+                      DisplayFormat = '0'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      MaxLength = 2
+                      MaxValue = 1.000000000000000000
+                      MinValue = 31.000000000000000000
+                      ParentFont = False
+                      ShowButton = False
+                      TabOrder = 1
+                      DecimalPlacesAlwaysShown = True
+                      DataField = 'CLI_VCTO_BOLETO'
+                      DataSource = DMCliente.dsTB_CLIENTE
+                    end
+                    object dbcbbCLI_GERAR_BOLETOS: TJvDBComboBox
+                      Left = 10
+                      Top = 36
+                      Width = 53
+                      Height = 21
+                      Style = csOwnerDrawFixed
+                      DataField = 'CLI_GERAR_BOLETOS'
+                      DataSource = DMCliente.dsTB_CLIENTE
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ItemHeight = 15
+                      Items.Strings = (
+                        'N'#195'O'
+                        'SIM')
+                      ParentFont = False
+                      TabOrder = 0
+                      UpdateFieldImmediatelly = True
+                      Values.Strings = (
+                        'N'
+                        'S')
+                      ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+                      ListSettings.OutfilteredValueFont.Color = clRed
+                      ListSettings.OutfilteredValueFont.Height = -11
+                      ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+                      ListSettings.OutfilteredValueFont.Style = []
+                    end
+                  end
+                  object grpMensalidade: TGroupBox
+                    AlignWithMargins = True
+                    Left = 276
+                    Top = 8
+                    Width = 152
+                    Height = 65
+                    Align = alLeft
+                    Caption = '| Mensalidade |'
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clWindowText
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    TabOrder = 2
+                    object lbl62: TLabel
+                      Left = 79
+                      Top = 20
+                      Width = 48
+                      Height = 13
+                      Caption = 'Valor (R$)'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clNavy
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentFont = False
+                    end
+                    object lbl64: TLabel
+                      Left = 10
+                      Top = 20
+                      Width = 46
+                      Height = 13
+                      Caption = 'Valor (%)'
+                      Color = clBtnFace
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clNavy
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentColor = False
+                      ParentFont = False
+                    end
+                    object dbedtCLI_PORCENTAGEM_MENSALIDADE: TJvDBCalcEdit
+                      Left = 10
+                      Top = 36
+                      Width = 63
+                      Height = 21
+                      DisplayFormat = ',0.00'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentFont = False
+                      ShowButton = False
+                      TabOrder = 0
+                      DisabledTextColor = clDefault
+                      DisabledColor = clCream
+                      DecimalPlacesAlwaysShown = True
+                      OnEnter = dbedtCLI_PORCENTAGEM_MENSALIDADEEnter
+                      OnExit = dbedtCLI_PORCENTAGEM_MENSALIDADEExit
+                      DataField = 'CLI_PORCENTAGEM_MENSALIDADE'
+                      DataSource = DMCliente.dsTB_CLIENTE
+                    end
+                    object dbedtCLI_VALOR_MENSALIDADE: TJvDBCalcEdit
+                      Left = 79
+                      Top = 36
+                      Width = 63
+                      Height = 21
+                      DisplayFormat = ',0.00'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentFont = False
+                      ShowButton = False
+                      TabOrder = 1
+                      DisabledTextColor = clDefault
+                      DisabledColor = clCream
+                      DecimalPlacesAlwaysShown = True
+                      OnEnter = dbedtCLI_VALOR_MENSALIDADEEnter
+                      OnExit = dbedtCLI_VALOR_MENSALIDADEExit
+                      DataField = 'CLI_VALOR_MENSALIDADE'
+                      DataSource = DMCliente.dsTB_CLIENTE
+                    end
+                  end
+                  object grpInicioAtividade: TGroupBox
+                    AlignWithMargins = True
+                    Left = 8
+                    Top = 8
+                    Width = 127
+                    Height = 65
+                    Align = alLeft
+                    Caption = '| Data  |'
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clWindowText
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    TabOrder = 0
+                    object lbl65: TLabel
+                      Left = 10
+                      Top = 20
+                      Width = 98
+                      Height = 13
+                      Caption = #205'nicio das Atividades'
+                      Color = clBtnFace
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clNavy
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentColor = False
+                      ParentFont = False
+                    end
+                    object dbedtCLI_DT_INICIO: TJvDBDateEdit
+                      Left = 10
+                      Top = 36
+                      Width = 107
+                      Height = 21
+                      DataField = 'CLI_DT_INICIO'
+                      DataSource = DMCliente.dsTB_CLIENTE
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentFont = False
+                      ShowNullDate = False
+                      TabOrder = 0
+                    end
+                  end
+                  object grp6: TGroupBox
+                    AlignWithMargins = True
+                    Left = 434
+                    Top = 8
+                    Width = 84
+                    Height = 65
+                    Align = alLeft
+                    Caption = '| Preposto |'
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clWindowText
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    TabOrder = 3
+                    object lbl68: TLabel
+                      Left = 10
+                      Top = 20
+                      Width = 64
+                      Height = 13
+                      Caption = 'Comiss'#227'o(%)'
+                      Color = clBtnFace
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clNavy
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentColor = False
+                      ParentFont = False
+                    end
+                    object dbedtCLI_COMISSAO_PREPOSTO: TJvDBCalcEdit
+                      Left = 10
+                      Top = 36
+                      Width = 64
+                      Height = 21
+                      DisplayFormat = ',0.00'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentFont = False
+                      ShowButton = False
+                      TabOrder = 0
+                      DisabledTextColor = clDefault
+                      DisabledColor = clCream
+                      DecimalPlacesAlwaysShown = True
+                      OnExit = dbedtCLI_PORCENTAGEM_MENSALIDADEExit
+                      DataField = 'CLI_COMISSAO_PREPOSTO'
+                      DataSource = DMCliente.dsTB_CLIENTE
+                    end
+                  end
+                  object grp7: TGroupBox
+                    AlignWithMargins = True
+                    Left = 524
+                    Top = 8
+                    Width = 94
+                    Height = 65
+                    Align = alLeft
+                    Caption = '| 13'#186' Sal'#225'rio |'
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clWindowText
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    TabOrder = 4
+                    object lbl70: TLabel
+                      Left = 10
+                      Top = 20
+                      Width = 27
+                      Height = 13
+                      Caption = 'Gerar'
+                      Color = clBtnFace
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clNavy
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ParentColor = False
+                      ParentFont = False
+                    end
+                    object dbcbbCLI_GERAR_13: TJvDBComboBox
+                      Left = 10
+                      Top = 36
+                      Width = 74
+                      Height = 21
+                      Style = csOwnerDrawFixed
+                      DataField = 'CLI_GERAR_13'
+                      DataSource = DMCliente.dsTB_CLIENTE
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -11
+                      Font.Name = 'Tahoma'
+                      Font.Style = []
+                      ItemHeight = 15
+                      Items.Strings = (
+                        'N'#195'O'
+                        'SIM')
+                      ParentFont = False
+                      TabOrder = 0
+                      UpdateFieldImmediatelly = True
+                      Values.Strings = (
+                        'N'
+                        'S')
+                      ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+                      ListSettings.OutfilteredValueFont.Color = clRed
+                      ListSettings.OutfilteredValueFont.Height = -11
+                      ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+                      ListSettings.OutfilteredValueFont.Style = []
+                    end
+                  end
+                end
+                object Panel3: TPanel
+                  Left = 0
+                  Top = 0
+                  Width = 841
                   Height = 315
                   Align = alTop
                   BevelOuter = bvNone
@@ -7544,11 +8025,11 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Style = []
                   ParentFont = False
                   ShowCaption = False
-                  TabOrder = 0
-                  object pnlMensalista: TPanel
+                  TabOrder = 1
+                  object Panel4: TPanel
                     Left = 0
                     Top = 0
-                    Width = 821
+                    Width = 841
                     Height = 81
                     Align = alTop
                     BevelInner = bvRaised
@@ -7564,7 +8045,8 @@ inherited FrmManCliente: TFrmManCliente
                     Padding.Bottom = 3
                     ParentFont = False
                     TabOrder = 0
-                    object grpBoleto: TGroupBox
+                    ExplicitWidth = 837
+                    object GroupBox3: TGroupBox
                       AlignWithMargins = True
                       Left = 141
                       Top = 8
@@ -7579,7 +8061,7 @@ inherited FrmManCliente: TFrmManCliente
                       Font.Style = [fsBold]
                       ParentFont = False
                       TabOrder = 1
-                      object lbl61: TLabel
+                      object Label69: TLabel
                         Left = 69
                         Top = 20
                         Width = 39
@@ -7592,7 +8074,7 @@ inherited FrmManCliente: TFrmManCliente
                         Font.Style = []
                         ParentFont = False
                       end
-                      object lbl63: TLabel
+                      object Label71: TLabel
                         Left = 10
                         Top = 20
                         Width = 27
@@ -7607,7 +8089,7 @@ inherited FrmManCliente: TFrmManCliente
                         ParentColor = False
                         ParentFont = False
                       end
-                      object dbedtCLI_VCTO_BOLETO: TJvDBCalcEdit
+                      object JvDBCalcEdit1: TJvDBCalcEdit
                         Left = 69
                         Top = 36
                         Width = 50
@@ -7630,7 +8112,7 @@ inherited FrmManCliente: TFrmManCliente
                         DataField = 'CLI_VCTO_BOLETO'
                         DataSource = DMCliente.dsTB_CLIENTE
                       end
-                      object dbcbbCLI_GERAR_BOLETOS: TJvDBComboBox
+                      object JvDBComboBox1: TJvDBComboBox
                         Left = 10
                         Top = 36
                         Width = 53
@@ -7660,7 +8142,7 @@ inherited FrmManCliente: TFrmManCliente
                         ListSettings.OutfilteredValueFont.Style = []
                       end
                     end
-                    object grpMensalidade: TGroupBox
+                    object GroupBox4: TGroupBox
                       AlignWithMargins = True
                       Left = 276
                       Top = 8
@@ -7675,7 +8157,7 @@ inherited FrmManCliente: TFrmManCliente
                       Font.Style = [fsBold]
                       ParentFont = False
                       TabOrder = 2
-                      object lbl62: TLabel
+                      object Label72: TLabel
                         Left = 79
                         Top = 20
                         Width = 48
@@ -7688,7 +8170,7 @@ inherited FrmManCliente: TFrmManCliente
                         Font.Style = []
                         ParentFont = False
                       end
-                      object lbl64: TLabel
+                      object Label73: TLabel
                         Left = 10
                         Top = 20
                         Width = 46
@@ -7703,7 +8185,7 @@ inherited FrmManCliente: TFrmManCliente
                         ParentColor = False
                         ParentFont = False
                       end
-                      object dbedtCLI_PORCENTAGEM_MENSALIDADE: TJvDBCalcEdit
+                      object JvDBCalcEdit2: TJvDBCalcEdit
                         Left = 10
                         Top = 36
                         Width = 63
@@ -7725,7 +8207,7 @@ inherited FrmManCliente: TFrmManCliente
                         DataField = 'CLI_PORCENTAGEM_MENSALIDADE'
                         DataSource = DMCliente.dsTB_CLIENTE
                       end
-                      object dbedtCLI_VALOR_MENSALIDADE: TJvDBCalcEdit
+                      object JvDBCalcEdit3: TJvDBCalcEdit
                         Left = 79
                         Top = 36
                         Width = 63
@@ -7748,7 +8230,7 @@ inherited FrmManCliente: TFrmManCliente
                         DataSource = DMCliente.dsTB_CLIENTE
                       end
                     end
-                    object grpInicioAtividade: TGroupBox
+                    object GroupBox6: TGroupBox
                       AlignWithMargins = True
                       Left = 8
                       Top = 8
@@ -7763,7 +8245,7 @@ inherited FrmManCliente: TFrmManCliente
                       Font.Style = [fsBold]
                       ParentFont = False
                       TabOrder = 0
-                      object lbl65: TLabel
+                      object Label74: TLabel
                         Left = 10
                         Top = 20
                         Width = 98
@@ -7778,7 +8260,7 @@ inherited FrmManCliente: TFrmManCliente
                         ParentColor = False
                         ParentFont = False
                       end
-                      object dbedtCLI_DT_INICIO: TJvDBDateEdit
+                      object JvDBDateEdit1: TJvDBDateEdit
                         Left = 10
                         Top = 36
                         Width = 107
@@ -7795,7 +8277,7 @@ inherited FrmManCliente: TFrmManCliente
                         TabOrder = 0
                       end
                     end
-                    object grp6: TGroupBox
+                    object GroupBox7: TGroupBox
                       AlignWithMargins = True
                       Left = 434
                       Top = 8
@@ -7810,7 +8292,7 @@ inherited FrmManCliente: TFrmManCliente
                       Font.Style = [fsBold]
                       ParentFont = False
                       TabOrder = 3
-                      object lbl68: TLabel
+                      object Label77: TLabel
                         Left = 10
                         Top = 20
                         Width = 64
@@ -7825,7 +8307,7 @@ inherited FrmManCliente: TFrmManCliente
                         ParentColor = False
                         ParentFont = False
                       end
-                      object dbedtCLI_COMISSAO_PREPOSTO: TJvDBCalcEdit
+                      object JvDBCalcEdit4: TJvDBCalcEdit
                         Left = 10
                         Top = 36
                         Width = 64
@@ -7847,7 +8329,7 @@ inherited FrmManCliente: TFrmManCliente
                         DataSource = DMCliente.dsTB_CLIENTE
                       end
                     end
-                    object grp7: TGroupBox
+                    object GroupBox8: TGroupBox
                       AlignWithMargins = True
                       Left = 524
                       Top = 8
@@ -7862,7 +8344,7 @@ inherited FrmManCliente: TFrmManCliente
                       Font.Style = [fsBold]
                       ParentFont = False
                       TabOrder = 4
-                      object lbl70: TLabel
+                      object Label78: TLabel
                         Left = 10
                         Top = 20
                         Width = 27
@@ -7877,7 +8359,7 @@ inherited FrmManCliente: TFrmManCliente
                         ParentColor = False
                         ParentFont = False
                       end
-                      object dbcbbCLI_GERAR_13: TJvDBComboBox
+                      object JvDBComboBox2: TJvDBComboBox
                         Left = 10
                         Top = 36
                         Width = 74
@@ -7914,14 +8396,14 @@ inherited FrmManCliente: TFrmManCliente
           end
         end
       end
-      object tsFinanceiro: TTabSheet
+      object tsFinanceiro: TcxTabSheet
         Caption = 'Financeiro'
         ImageIndex = 3
         object pnlFinanceiro: TPanel
           Left = 0
           Top = 0
-          Width = 837
-          Height = 476
+          Width = 845
+          Height = 486
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -7931,16 +8413,14 @@ inherited FrmManCliente: TFrmManCliente
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          object pgcFinanceiro: TPageControl
+          object pgcFinanceiro: TcxPageControl
             Left = 2
             Top = 2
-            Width = 833
-            Height = 472
-            ActivePage = tsRecebimentosAbertos
+            Width = 841
+            Height = 482
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -7949,8 +8429,13 @@ inherited FrmManCliente: TFrmManCliente
             Font.Style = []
             ParentFont = False
             TabOrder = 0
+            Properties.ActivePage = tsRecebimentosAbertos
+            Properties.CustomButtons.Buttons = <>
             OnChange = pgcFinanceiroChange
-            object tsRecebimentosAbertos: TTabSheet
+            ClientRectBottom = 482
+            ClientRectRight = 841
+            ClientRectTop = 24
+            object tsRecebimentosAbertos: TcxTabSheet
               Caption = 'Recebimentos Abertos'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -7962,19 +8447,18 @@ inherited FrmManCliente: TFrmManCliente
               object pnlRecebimentosAbertos: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 444
+                Width = 841
+                Height = 458
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlRecebimentosAbertos'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnlLegendaRec: TPanel
                   Left = 2
-                  Top = 375
-                  Width = 821
+                  Top = 389
+                  Width = 837
                   Height = 67
                   Align = alBottom
                   BevelInner = bvRaised
@@ -7990,7 +8474,7 @@ inherited FrmManCliente: TFrmManCliente
                   ParentFont = False
                   TabOrder = 0
                   object btnBorderoRec: TBitBtn
-                    Left = 546
+                    Left = 562
                     Top = 2
                     Width = 90
                     Height = 60
@@ -8121,7 +8605,7 @@ inherited FrmManCliente: TFrmManCliente
                     OnClick = btnBorderoRecClick
                   end
                   object btnImprimirRec: TBitBtn
-                    Left = 636
+                    Left = 652
                     Top = 2
                     Width = 90
                     Height = 60
@@ -8252,7 +8736,7 @@ inherited FrmManCliente: TFrmManCliente
                     OnClick = btnImprimirRecClick
                   end
                   object btnImprimirItens: TBitBtn
-                    Left = 726
+                    Left = 742
                     Top = 2
                     Width = 90
                     Height = 60
@@ -8903,7 +9387,7 @@ inherited FrmManCliente: TFrmManCliente
                 object pnl1: TPanel
                   Left = 2
                   Top = 2
-                  Width = 821
+                  Width = 837
                   Height = 61
                   Align = alTop
                   BevelInner = bvRaised
@@ -8912,7 +9396,7 @@ inherited FrmManCliente: TFrmManCliente
                   ShowCaption = False
                   TabOrder = 1
                   object lbl10: TLabel
-                    Left = 392
+                    Left = 413
                     Top = 10
                     Width = 83
                     Height = 13
@@ -8925,7 +9409,7 @@ inherited FrmManCliente: TFrmManCliente
                     ParentFont = False
                   end
                   object lbl11: TLabel
-                    Left = 269
+                    Left = 290
                     Top = 10
                     Width = 73
                     Height = 13
@@ -8938,7 +9422,7 @@ inherited FrmManCliente: TFrmManCliente
                     ParentFont = False
                   end
                   object lbl20: TLabel
-                    Left = 522
+                    Left = 543
                     Top = 10
                     Width = 89
                     Height = 13
@@ -8951,7 +9435,7 @@ inherited FrmManCliente: TFrmManCliente
                     ParentFont = False
                   end
                   object lbl21: TLabel
-                    Left = 146
+                    Left = 167
                     Top = 10
                     Width = 79
                     Height = 13
@@ -8962,96 +9446,6 @@ inherited FrmManCliente: TFrmManCliente
                     Font.Name = 'Tahoma'
                     Font.Style = [fsBold]
                     ParentFont = False
-                  end
-                  object lbl67: TLabel
-                    Left = 642
-                    Top = 10
-                    Width = 107
-                    Height = 13
-                    Caption = 'Total Recebimento'
-                    Font.Charset = DEFAULT_CHARSET
-                    Font.Color = clGreen
-                    Font.Height = -11
-                    Font.Name = 'Tahoma'
-                    Font.Style = [fsBold]
-                    ParentFont = False
-                  end
-                  object edtRecAbertoDebito: TcxCurrencyEdit
-                    Left = 146
-                    Top = 26
-                    Enabled = False
-                    ParentFont = False
-                    Properties.DisplayFormat = ',0.00'
-                    Properties.ReadOnly = True
-                    Style.Font.Charset = DEFAULT_CHARSET
-                    Style.Font.Color = clGreen
-                    Style.Font.Height = -13
-                    Style.Font.Name = 'Tahoma'
-                    Style.Font.Style = [fsBold]
-                    Style.IsFontAssigned = True
-                    StyleDisabled.TextColor = clGreen
-                    TabOrder = 0
-                    BiDiMode = bdRightToLeft
-                    ParentBiDiMode = False
-                    Width = 117
-                  end
-                  object edtRecAbertoJuros: TcxCurrencyEdit
-                    Left = 269
-                    Top = 26
-                    Enabled = False
-                    ParentFont = False
-                    Properties.DisplayFormat = ',0.00'
-                    Properties.ReadOnly = True
-                    Style.Font.Charset = DEFAULT_CHARSET
-                    Style.Font.Color = clMaroon
-                    Style.Font.Height = -13
-                    Style.Font.Name = 'Tahoma'
-                    Style.Font.Style = [fsBold]
-                    Style.IsFontAssigned = True
-                    StyleDisabled.TextColor = clMaroon
-                    TabOrder = 1
-                    BiDiMode = bdRightToLeft
-                    ParentBiDiMode = False
-                    Width = 117
-                  end
-                  object edtRecAbertoCredito: TcxCurrencyEdit
-                    Left = 392
-                    Top = 26
-                    Enabled = False
-                    ParentFont = False
-                    Properties.DisplayFormat = ',0.00'
-                    Properties.ReadOnly = True
-                    Style.Font.Charset = DEFAULT_CHARSET
-                    Style.Font.Color = clOlive
-                    Style.Font.Height = -13
-                    Style.Font.Name = 'Tahoma'
-                    Style.Font.Style = [fsBold]
-                    Style.IsFontAssigned = True
-                    StyleDisabled.TextColor = clOlive
-                    TabOrder = 2
-                    BiDiMode = bdRightToLeft
-                    ParentBiDiMode = False
-                    Width = 117
-                  end
-                  object edtRecAbertoTotal: TcxCurrencyEdit
-                    Left = 515
-                    Top = 26
-                    Enabled = False
-                    ParentFont = False
-                    Properties.DisplayFormat = ',0.00'
-                    Properties.ReadOnly = True
-                    Style.Font.Charset = DEFAULT_CHARSET
-                    Style.Font.Color = clGreen
-                    Style.Font.Height = -13
-                    Style.Font.Name = 'Tahoma'
-                    Style.Font.Style = [fsBold]
-                    Style.TextColor = clBlack
-                    Style.IsFontAssigned = True
-                    StyleDisabled.TextColor = clBlack
-                    TabOrder = 3
-                    BiDiMode = bdRightToLeft
-                    ParentBiDiMode = False
-                    Width = 117
                   end
                   object grpMarcar: TGroupBox
                     AlignWithMargins = True
@@ -9068,7 +9462,7 @@ inherited FrmManCliente: TFrmManCliente
                     Font.Name = 'Tahoma'
                     Font.Style = [fsBold]
                     ParentFont = False
-                    TabOrder = 4
+                    TabOrder = 0
                     object btnDesmarcar: TBitBtn
                       Left = 40
                       Top = 22
@@ -9081,23 +9475,40 @@ inherited FrmManCliente: TFrmManCliente
                       Font.Name = 'Tahoma'
                       Font.Style = [fsBold]
                       Glyph.Data = {
-                        DE010000424DDE01000000000000760000002800000024000000120000000100
-                        0400000000006801000000000000000000001000000000000000000000000000
-                        80000080000000808000800000008000800080800000C0C0C000808080000000
-                        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
-                        333333333333333333333333000033338833333333333333333F333333333333
-                        0000333911833333983333333388F333333F3333000033391118333911833333
-                        38F38F333F88F33300003339111183911118333338F338F3F8338F3300003333
-                        911118111118333338F3338F833338F3000033333911111111833333338F3338
-                        3333F8330000333333911111183333333338F333333F83330000333333311111
-                        8333333333338F3333383333000033333339111183333333333338F333833333
-                        00003333339111118333333333333833338F3333000033333911181118333333
-                        33338333338F333300003333911183911183333333383338F338F33300003333
-                        9118333911183333338F33838F338F33000033333913333391113333338FF833
-                        38F338F300003333333333333919333333388333338FFF830000333333333333
-                        3333333333333333333888330000333333333333333333333333333333333333
-                        0000}
-                      NumGlyphs = 2
+                        36040000424D3604000000000000360000002800000010000000100000000100
+                        2000000000000004000000000000000000000000000000000000000000000000
+                        0000000000020000000C05031A46110852AB190C76E31D0E89FF1C0E89FF190C
+                        76E4120852AD06031B4D0000000E000000030000000000000000000000000000
+                        000301010519130A55A9211593FF2225AEFF2430C2FF2535CBFF2535CCFF2430
+                        C3FF2225AFFF211594FF140B58B20101051E0000000400000000000000020101
+                        03151C1270CD2522A6FF2D3DCCFF394BD3FF3445D1FF2939CDFF2839CDFF3344
+                        D0FF394AD4FF2D3CCDFF2523A8FF1C1270D20101051D00000003000000091912
+                        5BA72A27AAFF2F41D0FF3541C7FF2726ABFF3137BCFF384AD3FF384BD3FF3137
+                        BCFF2726ABFF3540C7FF2E40D0FF2927ACFF1A115EB10000000D08061C3D3129
+                        A2FD2C3CCCFF3842C6FF5F5DBDFFEDEDF8FF8B89CEFF3337B9FF3437B9FF8B89
+                        CEFFEDEDF8FF5F5DBDFF3741C6FF2B3ACDFF3028A4FF0907204A1E185F9F373B
+                        BCFF3042D0FF2621A5FFECE7ECFFF5EBE4FFF8F2EEFF9491D1FF9491D1FFF8F1
+                        EDFFF3E9E2FFECE6EBFF2621A5FF2E3FCFFF343ABEFF201A66B0312A92E03542
+                        CBFF3446D1FF2C2FB5FF8070ADFFEBDBD3FFF4EAE4FFF7F2EDFFF8F1EDFFF4E9
+                        E2FFEADAD1FF7F6FACFF2B2EB5FF3144D0FF3040CBFF312A95E53E37AEFA3648
+                        D0FF374AD3FF3A4ED5FF3234B4FF8A7FB9FFF6ECE7FFF5ECE6FFF4EBE5FFF6EB
+                        E5FF897DB8FF3233B4FF384BD3FF3547D2FF3446D1FF3E37AEFA453FB4FA4557
+                        D7FF3B50D5FF4C5FDAFF4343B7FF9189C7FFF7EFE9FFF6EEE9FFF6EFE8FFF7ED
+                        E8FF9087C5FF4242B7FF495DD8FF394CD4FF3F52D4FF443FB3FA403DA1DC5967
+                        DAFF5B6EDDFF4F4DBAFF8F89CAFFFBF6F4FFF7F1ECFFEDE1D9FFEDE0D9FFF7F0
+                        EAFFFAF5F2FF8F89CAFF4E4DB9FF576ADCFF5765D9FF403EA4E12E2D70987C85
+                        DDFF8798E8FF291D9BFFE5DADEFFF6EEEBFFEDDFDAFF816EA9FF816EA9FFEDDF
+                        D8FFF4ECE7FFE5D9DCFF291D9BFF8494E7FF7A81DDFF33317BAC111125356768
+                        D0FC9EACEDFF686FCEFF5646A1FFCCB6BCFF7A68A8FF4C4AB6FF4D4BB7FF7A68
+                        A8FFCBB5BCFF5646A1FF666DCCFF9BAAEEFF696CD0FD1212273F000000043B3B
+                        79977D84DFFFA5B6F1FF6D74D0FF2D219BFF5151B9FF8EA2ECFF8EA1ECFF5252
+                        BBFF2D219BFF6B72D0FFA2B3F0FF8086E0FF404183A700000008000000010303
+                        050C4E509DBC8087E2FFAEBDF3FFA3B6F1FF9DAFF0FF95A9EEFF95A8EEFF9BAD
+                        EFFFA2B3F0FFACBCF3FF838AE3FF4F52A0C10303051100000002000000000000
+                        000100000005323464797378D9F8929CEAFFA1AEEFFFB0BFF3FFB0BFF4FFA2AE
+                        EFFF939DE9FF7479DAF83234647D000000080000000200000000000000000000
+                        000000000000000000031213232D40437D935D61B5D07378DFFC7378DFFC5D61
+                        B5D040437D951212223000000004000000010000000000000000}
                       ParentFont = False
                       ParentShowHint = False
                       ShowHint = True
@@ -9116,23 +9527,40 @@ inherited FrmManCliente: TFrmManCliente
                       Font.Name = 'Tahoma'
                       Font.Style = [fsBold]
                       Glyph.Data = {
-                        DE010000424DDE01000000000000760000002800000024000000120000000100
-                        0400000000006801000000000000000000001000000000000000000000000000
-                        80000080000000808000800000008000800080800000C0C0C000808080000000
-                        FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
-                        3333333333333333333333330000333333333333333333333333F33333333333
-                        00003333344333333333333333388F3333333333000033334224333333333333
-                        338338F3333333330000333422224333333333333833338F3333333300003342
-                        222224333333333383333338F3333333000034222A22224333333338F338F333
-                        8F33333300003222A3A2224333333338F3838F338F33333300003A2A333A2224
-                        33333338F83338F338F33333000033A33333A222433333338333338F338F3333
-                        0000333333333A222433333333333338F338F33300003333333333A222433333
-                        333333338F338F33000033333333333A222433333333333338F338F300003333
-                        33333333A222433333333333338F338F00003333333333333A22433333333333
-                        3338F38F000033333333333333A223333333333333338F830000333333333333
-                        333A333333333333333338330000333333333333333333333333333333333333
-                        0000}
-                      NumGlyphs = 2
+                        36040000424D3604000000000000360000002800000010000000100000000100
+                        2000000000000004000000000000000000000000000000000000000000000000
+                        00000000000000000002000000070000000C0000001000000012000000110000
+                        000E000000080000000200000000000000000000000000000000000000000000
+                        000100000004000101120D2A1D79184E36C6216B4BFF216B4BFF216C4BFF1A53
+                        3AD20F2F21840001011500000005000000010000000000000000000000000000
+                        0005050F0A351C5B40DC24805CFF29AC7EFF2CC592FF2DC894FF2DC693FF2AAE
+                        80FF258560FF1A563DD405110C3D00000007000000010000000000000003040E
+                        0A31206548ED299D74FF2FC896FF2EC996FF56D4ACFF68DAB5FF3BCD9DFF30C9
+                        96FF32CA99FF2BA479FF227050F805110C3D00000005000000000000000A1A57
+                        3DD02EA57CFF33CA99FF2EC896FF4CD2A8FF20835CFF00673BFF45BE96FF31CB
+                        99FF31CB98FF34CC9CFF31AD83FF1B5C41D300010113000000020B23185E2E8A
+                        66FF3BCD9EFF30CA97FF4BD3A9FF349571FF87AF9DFFB1CFC1FF238A60FF45D3
+                        A8FF36CF9FFF33CD9BFF3ED0A3FF319470FF0F32237F00000007184D37B63DB3
+                        8CFF39CD9FFF4BD5A9FF43A382FF699782FFF8F1EEFFF9F3EEFF357F5DFF56C4
+                        A1FF43D5A8FF3ED3A4FF3CD1A4FF41BC95FF1B5C43CD0000000B1C6446DF4BCA
+                        A4FF44D2A8FF4FB392FF4E826AFFF0E9E6FFC0C3B5FFEFE3DDFFCEDDD4FF1B75
+                        4FFF60DCB8FF48D8ACFF47D6AAFF51D4ACFF247A58F80000000E217050F266D9
+                        B8FF46D3A8FF0B6741FFD2D2CBFF6A8F77FF116B43FF73967EFFF1E8E3FF72A2
+                        8BFF46A685FF5EDFBAFF4CD9AFFF6BE2C2FF278460FF020604191E684ADC78D9
+                        BEFF52DAB1FF3DBA92FF096941FF2F9C76FF57DEB8FF2D9973FF73967EFFF0EA
+                        E7FF4F886CFF5ABB9AFF5BDEB9FF7FE2C7FF27835FF80000000C19523BAB77C8
+                        B0FF62E0BCFF56DDB7FF59DFBAFF5CE1BDFF5EE2BEFF5FE4C1FF288C67FF698E
+                        76FFE6E1DCFF176B47FF5FD8B4FF83D5BDFF1E674CC60000000909201747439C
+                        7BFF95ECD6FF5ADFBAFF5EE2BDFF61E4BFFF64E6C1FF67E6C5FF67E8C7FF39A1
+                        7EFF1F6D4AFF288B64FF98EFD9FF4DAC8CFF1036286D00000004000000041C5F
+                        46B578C6ADFF9AEED9FF65E5C0FF64E7C3FF69E7C6FF6BE8C8FF6CE9C9FF6BEA
+                        C9FF5ED6B6FF97EDD7FF86D3BBFF237759D20102010C0000000100000001030A
+                        0718247B5BDA70C1A8FFB5F2E3FF98F0DAFF85EDD4FF75EBCEFF88EFD6FF9CF2
+                        DDFFBAF4E7FF78CDB3FF2A906DEA0615102E0000000200000000000000000000
+                        0001030A07171E694FB844AB87FF85D2BBFFA8E6D6FFC5F4EBFFABE9D8FF89D8
+                        C1FF4BB692FF237F60CB05130E27000000030000000000000000000000000000
+                        000000000001000000030A241B411B60489D258464CF2C9D77EE258867CF1F71
+                        56B00E3226560000000600000002000000000000000000000000}
                       ParentFont = False
                       ParentShowHint = False
                       ShowHint = True
@@ -9140,8 +9568,65 @@ inherited FrmManCliente: TFrmManCliente
                       OnClick = btnMarcarClick
                     end
                   end
-                  object edtTotalSelecionado: TcxCurrencyEdit
-                    Left = 638
+                  object edtRecAbertoDebito: TcxCurrencyEdit
+                    Left = 167
+                    Top = 26
+                    Enabled = False
+                    ParentFont = False
+                    Properties.DisplayFormat = ',0.00'
+                    Properties.ReadOnly = True
+                    Style.Font.Charset = DEFAULT_CHARSET
+                    Style.Font.Color = clGreen
+                    Style.Font.Height = -13
+                    Style.Font.Name = 'Tahoma'
+                    Style.Font.Style = [fsBold]
+                    Style.IsFontAssigned = True
+                    StyleDisabled.TextColor = clGreen
+                    TabOrder = 1
+                    BiDiMode = bdRightToLeft
+                    ParentBiDiMode = False
+                    Width = 117
+                  end
+                  object edtRecAbertoJuros: TcxCurrencyEdit
+                    Left = 290
+                    Top = 26
+                    Enabled = False
+                    ParentFont = False
+                    Properties.DisplayFormat = ',0.00'
+                    Properties.ReadOnly = True
+                    Style.Font.Charset = DEFAULT_CHARSET
+                    Style.Font.Color = clMaroon
+                    Style.Font.Height = -13
+                    Style.Font.Name = 'Tahoma'
+                    Style.Font.Style = [fsBold]
+                    Style.IsFontAssigned = True
+                    StyleDisabled.TextColor = clMaroon
+                    TabOrder = 2
+                    BiDiMode = bdRightToLeft
+                    ParentBiDiMode = False
+                    Width = 117
+                  end
+                  object edtRecAbertoCredito: TcxCurrencyEdit
+                    Left = 413
+                    Top = 26
+                    Enabled = False
+                    ParentFont = False
+                    Properties.DisplayFormat = ',0.00'
+                    Properties.ReadOnly = True
+                    Style.Font.Charset = DEFAULT_CHARSET
+                    Style.Font.Color = clOlive
+                    Style.Font.Height = -13
+                    Style.Font.Name = 'Tahoma'
+                    Style.Font.Style = [fsBold]
+                    Style.IsFontAssigned = True
+                    StyleDisabled.TextColor = clOlive
+                    TabOrder = 3
+                    BiDiMode = bdRightToLeft
+                    ParentBiDiMode = False
+                    Width = 117
+                  end
+                  object edtRecAbertoTotal: TcxCurrencyEdit
+                    Left = 536
                     Top = 26
                     Enabled = False
                     ParentFont = False
@@ -9155,17 +9640,205 @@ inherited FrmManCliente: TFrmManCliente
                     Style.TextColor = clBlack
                     Style.IsFontAssigned = True
                     StyleDisabled.TextColor = clBlack
-                    TabOrder = 5
+                    TabOrder = 4
                     BiDiMode = bdRightToLeft
                     ParentBiDiMode = False
                     Width = 117
                   end
                 end
+                object grpSelecionados: TGroupBox
+                  AlignWithMargins = True
+                  Left = 5
+                  Top = 340
+                  Width = 831
+                  Height = 46
+                  Margins.Top = 0
+                  Align = alBottom
+                  Caption = 'TOTAL SELECIONADOS - Qtde: 0 Vlr: 0,00'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clGreen
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = [fsBold]
+                  Padding.Top = 3
+                  Padding.Bottom = 6
+                  ParentFont = False
+                  TabOrder = 2
+                  Visible = False
+                  object Label66: TLabel
+                    AlignWithMargins = True
+                    Left = 380
+                    Top = 18
+                    Width = 82
+                    Height = 20
+                    Margins.Left = 6
+                    Margins.Top = 0
+                    Margins.Bottom = 0
+                    Align = alLeft
+                    Caption = 'Total Cr'#233'ditos:'
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clOlive
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    Layout = tlCenter
+                    ExplicitHeight = 13
+                  end
+                  object lblTotalCred_Selecionado: TLabel
+                    AlignWithMargins = True
+                    Left = 468
+                    Top = 18
+                    Width = 128
+                    Height = 20
+                    Margins.Top = 0
+                    Margins.Bottom = 0
+                    Align = alLeft
+                    Alignment = taCenter
+                    AutoSize = False
+                    Color = clWhite
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clOlive
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentColor = False
+                    ParentFont = False
+                    Transparent = False
+                    Layout = tlCenter
+                  end
+                  object Label67: TLabel
+                    AlignWithMargins = True
+                    Left = 8
+                    Top = 18
+                    Width = 79
+                    Height = 20
+                    Margins.Left = 6
+                    Margins.Top = 0
+                    Margins.Bottom = 0
+                    Align = alLeft
+                    Caption = 'Qtde Recbtos:'
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clGreen
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    Layout = tlCenter
+                    ExplicitHeight = 13
+                  end
+                  object Label68: TLabel
+                    AlignWithMargins = True
+                    Left = 162
+                    Top = 18
+                    Width = 75
+                    Height = 20
+                    Margins.Left = 6
+                    Margins.Top = 0
+                    Margins.Bottom = 0
+                    Align = alLeft
+                    Caption = 'Total Recbto:'
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clGreen
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    Layout = tlCenter
+                    ExplicitHeight = 13
+                  end
+                  object lblQtRecebimento_Selecionado: TLabel
+                    AlignWithMargins = True
+                    Left = 93
+                    Top = 18
+                    Width = 60
+                    Height = 20
+                    Margins.Top = 0
+                    Margins.Bottom = 0
+                    Align = alLeft
+                    Alignment = taCenter
+                    AutoSize = False
+                    Color = clWhite
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clGreen
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentColor = False
+                    ParentFont = False
+                    Transparent = False
+                    Layout = tlCenter
+                  end
+                  object lblTotalRecebimento_Selecionado: TLabel
+                    AlignWithMargins = True
+                    Left = 243
+                    Top = 18
+                    Width = 128
+                    Height = 20
+                    Margins.Top = 0
+                    Margins.Bottom = 0
+                    Align = alLeft
+                    Alignment = taCenter
+                    AutoSize = False
+                    Color = clWhite
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clGreen
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentColor = False
+                    ParentFont = False
+                    Transparent = False
+                    Layout = tlCenter
+                  end
+                  object Label70: TLabel
+                    AlignWithMargins = True
+                    Left = 605
+                    Top = 18
+                    Width = 66
+                    Height = 20
+                    Margins.Left = 6
+                    Margins.Top = 0
+                    Margins.Bottom = 0
+                    Align = alLeft
+                    Caption = 'Total Juros:'
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clMaroon
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    Layout = tlCenter
+                    ExplicitHeight = 13
+                  end
+                  object lblTotalJuros_Selecionado: TLabel
+                    AlignWithMargins = True
+                    Left = 677
+                    Top = 18
+                    Width = 128
+                    Height = 20
+                    Margins.Top = 0
+                    Margins.Bottom = 0
+                    Align = alLeft
+                    Alignment = taCenter
+                    AutoSize = False
+                    Color = clWhite
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clMaroon
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentColor = False
+                    ParentFont = False
+                    Transparent = False
+                    Layout = tlCenter
+                  end
+                end
                 object cxgrdRecAbertos: TcxGrid
                   Left = 2
                   Top = 63
-                  Width = 821
-                  Height = 312
+                  Width = 837
+                  Height = 277
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -9173,12 +9846,12 @@ inherited FrmManCliente: TFrmManCliente
                   Font.Name = 'Tahoma'
                   Font.Style = []
                   ParentFont = False
-                  TabOrder = 2
+                  TabOrder = 3
                   object cxGridDBTableView3: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
-                    FilterBox.Visible = fvNever
                     ScrollbarAnnotations.CustomAnnotations = <>
                     OnCustomDrawCell = cxGridDBTableView3CustomDrawCell
+                    OnSelectionChanged = cxGridDBTableView3SelectionChanged
                     DataController.DataSource = DMCliente.dsLISTA_REC_ABERTO
                     DataController.Filter.Options = [fcoCaseInsensitive]
                     DataController.Filter.Active = True
@@ -9189,7 +9862,7 @@ inherited FrmManCliente: TFrmManCliente
                         Format = ',0'
                         Kind = skCount
                         FieldName = 'REC_ID'
-                        Column = cxgrdbclmn9
+                        Column = cxGridDBTableView3REC_STATUS
                       end
                       item
                         Format = ',0.00'
@@ -9222,24 +9895,19 @@ inherited FrmManCliente: TFrmManCliente
                     OptionsData.Deleting = False
                     OptionsData.DeletingConfirmation = False
                     OptionsData.Inserting = False
+                    OptionsSelection.MultiSelect = True
+                    OptionsSelection.CellMultiSelect = True
+                    OptionsSelection.CheckBoxPosition = cbpIndicator
+                    OptionsSelection.CheckBoxVisibility = [cbvDataRow, cbvGroupRow, cbvColumnHeader]
+                    OptionsSelection.InvertSelect = False
+                    OptionsSelection.ShowCheckBoxesDynamically = True
                     OptionsView.Footer = True
                     OptionsView.GroupByBox = False
                     OptionsView.GroupFooterMultiSummaries = True
                     OptionsView.Indicator = True
                     Styles.Content = cxstylCor1
                     Styles.ContentEven = cxstylCor2
-                    object cxgrdGridDBTableViewSelecionado: TcxGridDBColumn
-                      DataBinding.FieldName = 'REC_SELECIONADO'
-                      PropertiesClassName = 'TcxCheckBoxProperties'
-                      Properties.Alignment = taCenter
-                      Properties.ImmediatePost = True
-                      Properties.NullStyle = nssUnchecked
-                      Properties.ValueChecked = 'S'
-                      Properties.ValueUnchecked = 'N'
-                      Properties.OnChange = cxgrdGridDBTableViewSelecionadoPropertiesChange
-                      Width = 24
-                    end
-                    object cxgrdbclmn9: TcxGridDBColumn
+                    object cxGridDBTableView3REC_STATUS: TcxGridDBColumn
                       DataBinding.FieldName = 'REC_STATUS'
                       PropertiesClassName = 'TcxImageComboBoxProperties'
                       Properties.Alignment.Horz = taCenter
@@ -9279,7 +9947,7 @@ inherited FrmManCliente: TFrmManCliente
                       Options.Editing = False
                       Width = 38
                     end
-                    object cxgrdbclmn10: TcxGridDBColumn
+                    object cxGridDBTableView3REC_TIPO: TcxGridDBColumn
                       DataBinding.FieldName = 'REC_TIPO'
                       PropertiesClassName = 'TcxImageComboBoxProperties'
                       Properties.Alignment.Horz = taCenter
@@ -9302,19 +9970,19 @@ inherited FrmManCliente: TFrmManCliente
                         end>
                       Properties.ShowDescriptions = False
                       Options.Editing = False
-                      Width = 25
+                      Width = 30
                     end
-                    object cxgrdbclmn11: TcxGridDBColumn
+                    object cxGridDBTableView3REC_ID: TcxGridDBColumn
                       DataBinding.FieldName = 'REC_ID'
                       Options.Editing = False
                       Width = 62
                     end
-                    object cxgrdbclmn12: TcxGridDBColumn
+                    object cxGridDBTableView3REC_DOCUMENTO: TcxGridDBColumn
                       DataBinding.FieldName = 'REC_DOCUMENTO'
                       Options.Editing = False
                       Width = 63
                     end
-                    object cxgrdbclmn13: TcxGridDBColumn
+                    object cxGridDBTableView3REC_DT_EMISSAO: TcxGridDBColumn
                       DataBinding.FieldName = 'REC_DT_EMISSAO'
                       Options.Editing = False
                       Width = 64
@@ -9328,7 +9996,7 @@ inherited FrmManCliente: TFrmManCliente
                       Options.Editing = False
                       Width = 42
                     end
-                    object cxGridDBTableView3REC_VALOR: TcxGridDBColumn
+                    object cxGridDBTableView3FC_REC_VALOR: TcxGridDBColumn
                       DataBinding.FieldName = 'FC_REC_VALOR'
                       Options.Editing = False
                       Styles.Content = cxstylCor3
@@ -9380,37 +10048,46 @@ inherited FrmManCliente: TFrmManCliente
                       Styles.Content = cxstylCor3
                       Width = 67
                     end
-                    object gridItensDBTableViewGridDBTableView3REC_OBSERVACAO: TcxGridDBColumn
+                    object cxGridDBTableView3REC_OBSERVACAO: TcxGridDBColumn
                       Caption = 'Observa'#231#227'o'
                       DataBinding.FieldName = 'REC_OBSERVACAO'
                       Width = 362
                     end
+                    object cxGridDBTableView3JUROS_ABERTO: TcxGridDBColumn
+                      Caption = 'Juros Aberto'
+                      DataBinding.FieldName = 'JUROS_ABERTO'
+                      Visible = False
+                    end
+                    object cxGridDBTableView3REC_VALOR_MULTA: TcxGridDBColumn
+                      Caption = 'Valor Multa'
+                      DataBinding.FieldName = 'REC_VALOR_MULTA'
+                      Visible = False
+                    end
                   end
-                  object cxGridLevel3: TcxGridLevel
+                  object cxgrdlvl1: TcxGridLevel
                     GridView = cxGridDBTableView3
                   end
                 end
               end
             end
-            object tsRecebimentosBaixados: TTabSheet
+            object tsRecebimentosBaixados: TcxTabSheet
               Caption = 'Recebimentos Baixados'
               ImageIndex = 1
               object pnlRecebimentosBaixados: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 444
+                Width = 841
+                Height = 458
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlRecebimentosAbertos'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnl2: TPanel
                   Left = 2
-                  Top = 386
-                  Width = 821
+                  Top = 400
+                  Width = 837
                   Height = 56
                   Align = alBottom
                   BevelInner = bvRaised
@@ -9428,7 +10105,7 @@ inherited FrmManCliente: TFrmManCliente
                   object grp1: TGroupBox
                     Left = 5
                     Top = 2
-                    Width = 811
+                    Width = 827
                     Height = 49
                     Align = alClient
                     Caption = '| Legenda |'
@@ -9831,7 +10508,7 @@ inherited FrmManCliente: TFrmManCliente
                 object pnl3: TPanel
                   Left = 2
                   Top = 2
-                  Width = 821
+                  Width = 837
                   Height = 61
                   Align = alTop
                   BevelInner = bvRaised
@@ -9975,8 +10652,8 @@ inherited FrmManCliente: TFrmManCliente
                 object cxgrdRecBaixados: TcxGrid
                   Left = 2
                   Top = 63
-                  Width = 821
-                  Height = 323
+                  Width = 837
+                  Height = 337
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -10262,25 +10939,24 @@ inherited FrmManCliente: TFrmManCliente
                 end
               end
             end
-            object tsChequesAbertos: TTabSheet
+            object tsChequesAbertos: TcxTabSheet
               Caption = 'Cheques Abertos'
               ImageIndex = 2
               object pnlChequesAbertos: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 444
+                Width = 841
+                Height = 458
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlChequesAbertos'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnl4: TPanel
                   Left = 2
-                  Top = 386
-                  Width = 821
+                  Top = 400
+                  Width = 837
                   Height = 56
                   Align = alBottom
                   BevelInner = bvRaised
@@ -10298,7 +10974,7 @@ inherited FrmManCliente: TFrmManCliente
                   object grp4: TGroupBox
                     Left = 5
                     Top = 2
-                    Width = 811
+                    Width = 827
                     Height = 49
                     Align = alClient
                     Caption = '| Legenda |'
@@ -10668,8 +11344,8 @@ inherited FrmManCliente: TFrmManCliente
                 object cxgrdChequesRecAbertos: TcxGrid
                   Left = 2
                   Top = 63
-                  Width = 821
-                  Height = 323
+                  Width = 837
+                  Height = 337
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -10823,7 +11499,7 @@ inherited FrmManCliente: TFrmManCliente
                 object pnl6: TPanel
                   Left = 2
                   Top = 2
-                  Width = 821
+                  Width = 837
                   Height = 61
                   Align = alTop
                   BevelInner = bvRaised
@@ -10968,25 +11644,24 @@ inherited FrmManCliente: TFrmManCliente
                 end
               end
             end
-            object tsChequesBaixados: TTabSheet
+            object tsChequesBaixados: TcxTabSheet
               Caption = 'Cheques Baixados'
               ImageIndex = 3
               object pnlChequesBaixados: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 444
+                Width = 841
+                Height = 458
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlChequesAbertos'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnl5: TPanel
                   Left = 2
-                  Top = 386
-                  Width = 821
+                  Top = 400
+                  Width = 837
                   Height = 56
                   Align = alBottom
                   BevelInner = bvRaised
@@ -11004,7 +11679,7 @@ inherited FrmManCliente: TFrmManCliente
                   object grp5: TGroupBox
                     Left = 5
                     Top = 2
-                    Width = 811
+                    Width = 827
                     Height = 49
                     Align = alClient
                     Caption = '| Legenda |'
@@ -11311,7 +11986,7 @@ inherited FrmManCliente: TFrmManCliente
                 object pnl7: TPanel
                   Left = 2
                   Top = 2
-                  Width = 821
+                  Width = 837
                   Height = 61
                   Align = alTop
                   BevelInner = bvRaised
@@ -11459,8 +12134,8 @@ inherited FrmManCliente: TFrmManCliente
                 object cxgrdChequesRecBaixados: TcxGrid
                   Left = 2
                   Top = 63
-                  Width = 821
-                  Height = 323
+                  Width = 837
+                  Height = 337
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -11616,14 +12291,14 @@ inherited FrmManCliente: TFrmManCliente
           end
         end
       end
-      object tsContatos: TTabSheet
+      object tsContatos: TcxTabSheet
         Caption = 'Contatos'
         ImageIndex = 4
         object pnlContato: TPanel
           Left = 0
           Top = 0
-          Width = 837
-          Height = 476
+          Width = 845
+          Height = 486
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -11642,8 +12317,8 @@ inherited FrmManCliente: TFrmManCliente
           TabOrder = 0
           object pnlControlesItens: TPanel
             Left = 5
-            Top = 427
-            Width = 827
+            Top = 437
+            Width = 835
             Height = 44
             Align = alBottom
             Caption = 'pnlControlesItens'
@@ -11656,7 +12331,7 @@ inherited FrmManCliente: TFrmManCliente
             ShowCaption = False
             TabOrder = 0
             DesignSize = (
-              827
+              835
               44)
             object btnIncluirContato: TBitBtn
               Left = 119
@@ -12178,8 +12853,8 @@ inherited FrmManCliente: TFrmManCliente
           object cxGrid1: TcxGrid
             Left = 5
             Top = 5
-            Width = 827
-            Height = 422
+            Width = 835
+            Height = 432
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -12256,27 +12931,875 @@ inherited FrmManCliente: TFrmManCliente
           end
         end
       end
-      object tsObservacao: TTabSheet
+      object tsServico: TcxTabSheet
+        Caption = 'Servi'#231'o'
+        ImageIndex = 8
+        object pnlServico: TPanel
+          Left = 0
+          Top = 0
+          Width = 845
+          Height = 486
+          Align = alClient
+          BevelInner = bvRaised
+          BevelOuter = bvLowered
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          TabOrder = 0
+          object Label65: TLabel
+            Left = 15
+            Top = 162
+            Width = 120
+            Height = 13
+            Caption = 'Servi'#231'o mensalista NFS-e'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object btnAlterarProduto: TSpeedButton
+            Left = 144
+            Top = 178
+            Width = 25
+            Height = 21
+            Hint = 'Alterar Servi'#231'o'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            Glyph.Data = {
+              36060000424D3606000000000000360000002800000020000000100000000100
+              18000000000000060000120B0000120B00000000000000000000FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA46769A46769
+              A46769A46769A46769A46769A46769A46769A46769A46769A46769A46769A467
+              69FF00FFFF00FFFF00FF9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C
+              9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9CFF00FFFF00FFFF00FFA46769FCEACE
+              F0D8BADCC1A0C4AA89BFA480CFAF82DCB581E2B87EE7BC7EE9BD7FEFC481A467
+              69FF00FFFF00FFFF00FF9C9C9CEBEBEBDEDEDECCCCCCB8B8B8B2B2B2BABABABE
+              BEBEBFBFBFC1C1C1C2C2C2C6C6C69C9C9CFF00FFFF00FFFF00FFA0675BFEEFDA
+              F6E0C6302D2D212527374546998468AD926FC2A074DCB27AE7BC7EEFC481A467
+              69FF00FFFF00FFFF00FF959595F0F0F0E5E5E5656565585858777777989898A4
+              A4A4AEAEAEBBBBBBC1C1C1C6C6C69C9C9CFF00FFFF00FFFF00FFA0675BFFF4E5
+              F7E5CF9C8F800D46630362920B3B544B4741917B5EB5976CD1AB74E9BF7DA467
+              69FF00FFFF00FFFF00FF959595F5F5F5E9E9E9A4A4A46A6A6A7676766161617E
+              7E7E909090A5A5A5B4B4B4C1C1C19C9C9CFF00FFFF00FFFF00FFA7756BFFFBF0
+              F8EADCEEDDCA22576C165E82745D657D52545E3F39867258A78C66CEAA73A065
+              67FF00FFFF00FFFF00FF9F9F9FF9F9F9EFEFEFE4E4E47D7D7D7F7F7F82828281
+              81816666668888889D9D9DB2B2B2999999FF00FFFF00FFFF00FFA7756BFFFFFC
+              FAF0E6F8EADA8F9F9D62555DDD908CB879798E57575B3D377D6B519A815D925C
+              5EFF00FFFF00FFFF00FF9F9F9FFEFEFEF3F3F3EEEEEEACACAC949494C4C4C4AD
+              ADAD8B8B8B6363638080809393938F8F8FFF00FFFF00FFFF00FFBC8268FFFFFF
+              FEF7F2FAEFE6F0E5D56B5D62E9A4A1CF9090B27575875353583C357A69508153
+              54FF00FFFF00FFFF00FFA6A6A6FFFFFFF9F9F9F3F3F3E9E9E97E7E7ED1D1D1C0
+              C0C0A8A8A88686866161617F7F7F838383FF00FFFF00FFFF00FFBC8268FFFFFF
+              FFFEFCFCF6F0FAEFE6EBDCCE8C5E5DE2A1A1CE8F8FB476768652525C3F38764C
+              4EFF00FFFF00FFFF00FFA6A6A6FFFFFFFEFEFEF8F8F8F3F3F3E4E4E48D8D8DCF
+              CFCFBFBFBFA9A9A98585856464647B7B7BFF00FFFF00FFFF00FFD1926DFFFFFF
+              FFFFFFFFFEFCFEF7F0FAEFE5E1CEC0875958E1A1A1CC8E8EB07474865151633B
+              3CFF00FFFF00FFFF00FFB1B1B1FFFFFFFFFFFFFEFEFEF9F9F9F3F3F3DBDBDB88
+              8888CECECEBEBEBEA7A7A7848484696969FF00FFFF00FFFF00FFD1926DFFFFFF
+              FFFFFFFFFFFFFFFEFCFCF7F0FAEFE5D7C1B58A5B5BE6A6A6CA8B8BB675757E44
+              423E4145FF00FFFF00FFB1B1B1FFFFFFFFFFFFFFFFFFFEFEFEF8F8F8F3F3F3D2
+              D2D28B8B8BD2D2D2BCBCBCAAAAAA7979795C5C5CFF00FFFF00FFDA9D75FFFFFF
+              FFFFFFFFFFFFFFFFFFFFFEFCFCF6EFFCF3E6CFB5AA976666EFAAA98C6D731E79
+              9F0C98BD0C98BDFF00FFB8B8B8FFFFFFFFFFFFFFFFFFFFFFFFFEFEFEF8F8F8F4
+              F4F4CBCBCB969696D7D7D7959595919191909090909090FF00FFDA9D75FFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFEFBFFFEF7DAC1BA955F569E5D582D84A706BB
+              F0008EDE000F95000081B8B8B8FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDFDFDFC
+              FCFCD6D6D68D8D8D9292929E9E9E9F9F9F9191917474746A6A6AE7AB79FFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDCC7C5A56B5FD1914F068FC10393
+              DE0320BA0318B2010B99BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFDBDBDB999999A3A3A38D8D8D928F92878787848484767676E7AB79FBF4F0
+              FBF4EFFAF3EFFAF3EFF8F2EFF7F2EFF7F2EFD8C2C0A56B5FC1836CFF00FF0263
+              BF2F45ED1031D3010A95BFBFBFF8F8F8F7F7F7F7F7F7F7F7F7F6F6F6F6F6F6F6
+              F6F6D7D7D7999999AAAAAAFF00FF888888BABABA9C9C9C757575E7AB79D1926D
+              D1926DD1926DD1926DD1926DD1926DD1926DD1926DA56B5FFF00FFFF00FFFF00
+              FF2732D00C19B4FF00FFBFBFBFB1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1
+              B1B1B1B1B1999999FF00FFFF00FFFF00FFAAAAAA8C8C8CFF00FF}
+            NumGlyphs = 2
+            ParentFont = False
+            ParentShowHint = False
+            ShowHint = True
+          end
+          object btnIncluirProduto: TSpeedButton
+            Left = 118
+            Top = 178
+            Width = 25
+            Height = 21
+            Hint = 'Incluir Servi'#231'o'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            Glyph.Data = {
+              36060000424D3606000000000000360000002800000020000000100000000100
+              18000000000000060000120B0000120B00000000000000000000FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
+              6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A70DA31B08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF808080686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A70EAA1D08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF848484686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A70EA81C08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF838383686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A710AA1F08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF858585686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              08780E08780E08780E08780E08780E76F9A719B02C08780E08780E08780E0878
+              0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
+              DFDF8C8C8C686868686868686868686868686868FF00FFFF00FFFF00FF08780E
+              76F9A755E38349DA7242D36837C8562AB94322B3371CB23016AF270FA81D0EA9
+              1B0DA21B08780EFF00FFFF00FF686868DFDFDFC4C4C4B9B9B9B2B2B2A7A7A799
+              99999292928F8F8F8A8A8A8383838383837F7F7F686868FF00FFFF00FF08780E
+              76F9A776F9A776F9A776F9A776F9A776F9A72CBB4876F9A776F9A776F9A776F9
+              A776F9A708780EFF00FFFF00FF686868DFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF
+              DFDF9B9B9BDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF686868FF00FFFF00FFFF00FF
+              08780E08780E08780E08780E08780E76F9A73CCB5D08780E08780E08780E0878
+              0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
+              DFDFABABAB686868686868686868686868686868FF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A749D97208780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFB9B9B9686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A755E28208780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFC3C3C3686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A763F09708780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFD1D1D1686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A776F9A708780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFDFDFDF686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
+              6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+            NumGlyphs = 2
+            ParentFont = False
+            ParentShowHint = False
+            ShowHint = True
+          end
+          object pnlTopServico: TPanel
+            Left = 2
+            Top = 2
+            Width = 841
+            Height = 74
+            Align = alTop
+            BevelOuter = bvNone
+            Caption = 'pnlTop'
+            ShowCaption = False
+            TabOrder = 0
+            object Label146: TLabel
+              Left = 10
+              Top = 27
+              Width = 110
+              Height = 13
+              Caption = 'Respons'#225'vel Reten'#231#227'o'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label141: TLabel
+              Left = 142
+              Top = 27
+              Width = 64
+              Height = 13
+              Caption = 'Exig'#234'ncia ISS'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label142: TLabel
+              Left = 338
+              Top = 27
+              Width = 83
+              Height = 13
+              Caption = 'N'#250'mero Processo'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object dbcbbCLI_SERV_RESP_RETENCAO: TJvDBComboBox
+              Left = 10
+              Top = 43
+              Width = 126
+              Height = 21
+              Style = csOwnerDrawFixed
+              DataField = 'CLI_SERV_RESP_RETENCAO'
+              DataSource = DMCliente.dsTB_CLIENTE
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ItemHeight = 15
+              Items.Strings = (
+                'TOMADOR'
+                'PRESTADOR')
+              ParentFont = False
+              TabOrder = 2
+              UpdateFieldImmediatelly = True
+              Values.Strings = (
+                '1'
+                '2')
+              ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+              ListSettings.OutfilteredValueFont.Color = clRed
+              ListSettings.OutfilteredValueFont.Height = -11
+              ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+              ListSettings.OutfilteredValueFont.Style = []
+            end
+            object dbcbbCLI_SERV_EXIGENCIA_ISS: TJvDBComboBox
+              Left = 142
+              Top = 43
+              Width = 190
+              Height = 21
+              Style = csOwnerDrawFixed
+              DataField = 'CLI_SERV_EXIGENCIA_ISS'
+              DataSource = DMCliente.dsTB_CLIENTE
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ItemHeight = 15
+              Items.Strings = (
+                'EXIG'#205'VEL'
+                'N'#195'O INCID'#202'NCIA'
+                'ISENTO'
+                'EXPORTA'#199#194'O'
+                'IMUNIDADE'
+                'SUSPENSA DECIS'#195'O JUDICIAL'
+                'SUSPENSA POR PROCESSO')
+              ParentFont = False
+              TabOrder = 3
+              UpdateFieldImmediatelly = True
+              Values.Strings = (
+                '1'
+                '2'
+                '3'
+                '4'
+                '5'
+                '6'
+                '7')
+              ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+              ListSettings.OutfilteredValueFont.Color = clRed
+              ListSettings.OutfilteredValueFont.Height = -11
+              ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+              ListSettings.OutfilteredValueFont.Style = []
+            end
+            object dbedtCLI_SERV_NR_PROCESSO: TcxDBTextEdit
+              Left = 338
+              Top = 43
+              DataBinding.DataField = 'CLI_SERV_NR_PROCESSO'
+              DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+              ParentFont = False
+              Properties.CharCase = ecUpperCase
+              Properties.ReadOnly = False
+              Style.Color = clWhite
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.IsFontAssigned = True
+              TabOrder = 4
+              Width = 126
+            end
+            object dbchkCLI_INCENTIVADOR_CULTURAL: TcxDBCheckBox
+              AlignWithMargins = True
+              Left = 201
+              Top = 3
+              Caption = 'Incentivador Cultural'
+              DataBinding.DataField = 'CLI_INCENTIVADOR_CULTURAL'
+              DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+              ParentFont = False
+              Properties.ImmediatePost = True
+              Properties.MultiLine = True
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = False
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clBtnText
+              TabOrder = 1
+              Transparent = True
+              Width = 121
+            end
+            object dbchkCLI_SERV_BUSCAR: TcxDBCheckBox
+              AlignWithMargins = True
+              Left = 12
+              Top = 4
+              Caption = 'Buscar tributa'#231#227'o do cliente'
+              DataBinding.DataField = 'CLI_SERV_BUSCAR'
+              DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+              ParentFont = False
+              Properties.ImmediatePost = True
+              Properties.MultiLine = True
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = False
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clBtnText
+              TabOrder = 0
+              Transparent = True
+              Width = 153
+            end
+          end
+          object Panel25: TPanel
+            Left = 2
+            Top = 76
+            Width = 841
+            Height = 77
+            Align = alTop
+            BevelOuter = bvNone
+            Caption = 'pnlTop'
+            ShowCaption = False
+            TabOrder = 1
+            object grpISS: TGroupBox
+              AlignWithMargins = True
+              Left = 3
+              Top = 0
+              Width = 98
+              Height = 74
+              Margins.Top = 0
+              Margins.Right = 0
+              Align = alLeft
+              Caption = '| ISS (%) |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 0
+              StyleElements = [seFont, seBorder]
+              object dbedtCLI_SERV_ALIQ_ISS: TJvDBCalcEdit
+                Left = 10
+                Top = 22
+                Width = 80
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 0
+                DisabledTextColor = clBtnText
+                DecimalPlacesAlwaysShown = True
+                DataField = 'CLI_SERV_ALIQ_ISS'
+                DataSource = DMCliente.dsTB_CLIENTE
+              end
+              object dbchkCLI_SERV_ISS_RETIDO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 9
+                Top = 46
+                Caption = 'Retido'
+                DataBinding.DataField = 'CLI_SERV_ISS_RETIDO'
+                DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+                ParentFont = False
+                Properties.ImmediatePost = True
+                Properties.NullStyle = nssUnchecked
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 1
+                Transparent = True
+              end
+            end
+            object grpPISServ: TGroupBox
+              AlignWithMargins = True
+              Left = 104
+              Top = 0
+              Width = 98
+              Height = 74
+              Margins.Top = 0
+              Margins.Right = 0
+              Align = alLeft
+              Caption = '| PIS (%) |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 1
+              StyleElements = [seFont, seBorder]
+              object dbedtCLI_SERV_ALIQ_PIS: TJvDBCalcEdit
+                Left = 10
+                Top = 22
+                Width = 80
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 0
+                DisabledTextColor = clBtnText
+                DecimalPlacesAlwaysShown = True
+                DataField = 'CLI_SERV_ALIQ_PIS'
+                DataSource = DMCliente.dsTB_CLIENTE
+              end
+              object dbchkCLI_SERV_PIS_RETIDO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 10
+                Top = 46
+                Caption = 'Retido'
+                DataBinding.DataField = 'CLI_SERV_PIS_RETIDO'
+                DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+                ParentFont = False
+                Properties.ImmediatePost = True
+                Properties.NullStyle = nssUnchecked
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 1
+                Transparent = True
+              end
+            end
+            object grpCOFINSServ: TGroupBox
+              AlignWithMargins = True
+              Left = 205
+              Top = 0
+              Width = 98
+              Height = 74
+              Margins.Top = 0
+              Margins.Right = 0
+              Align = alLeft
+              Caption = '| COFINS (%) |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 2
+              StyleElements = [seFont, seBorder]
+              object dbedtCLI_SERV_ALIQ_COFINS: TJvDBCalcEdit
+                Left = 10
+                Top = 22
+                Width = 80
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 0
+                DisabledTextColor = clBtnText
+                DecimalPlacesAlwaysShown = True
+                DataField = 'CLI_SERV_ALIQ_COFINS'
+                DataSource = DMCliente.dsTB_CLIENTE
+              end
+              object dbchkCLI_SERV_COFINS_RETIDO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 10
+                Top = 46
+                Caption = 'Retido'
+                DataBinding.DataField = 'CLI_SERV_COFINS_RETIDO'
+                DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+                ParentFont = False
+                Properties.ImmediatePost = True
+                Properties.NullStyle = nssUnchecked
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 1
+                Transparent = True
+              end
+            end
+            object grpCSLL: TGroupBox
+              AlignWithMargins = True
+              Left = 306
+              Top = 0
+              Width = 98
+              Height = 74
+              Margins.Top = 0
+              Margins.Right = 0
+              Align = alLeft
+              Caption = '| CSLL (%) |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 3
+              StyleElements = [seFont, seBorder]
+              object dbedtCLI_SERV_ALIQ_CSLL: TJvDBCalcEdit
+                Left = 10
+                Top = 22
+                Width = 80
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 0
+                DisabledTextColor = clBtnText
+                DecimalPlacesAlwaysShown = True
+                DataField = 'CLI_SERV_ALIQ_CSLL'
+                DataSource = DMCliente.dsTB_CLIENTE
+              end
+              object dbchkCLI_SERV_CSLL_RETIDO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 11
+                Top = 46
+                Caption = 'Retido'
+                DataBinding.DataField = 'CLI_SERV_CSLL_RETIDO'
+                DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+                ParentFont = False
+                Properties.ImmediatePost = True
+                Properties.NullStyle = nssUnchecked
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 1
+                Transparent = True
+              end
+            end
+            object grpINSS: TGroupBox
+              AlignWithMargins = True
+              Left = 508
+              Top = 0
+              Width = 98
+              Height = 74
+              Margins.Top = 0
+              Margins.Right = 0
+              Align = alLeft
+              Caption = '| INSS (%) |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 5
+              StyleElements = [seFont, seBorder]
+              object dbedtCLI_SERV_ALIQ_INSS: TJvDBCalcEdit
+                Left = 10
+                Top = 22
+                Width = 80
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 0
+                DisabledTextColor = clBtnText
+                DecimalPlacesAlwaysShown = True
+                DataField = 'CLI_SERV_ALIQ_INSS'
+                DataSource = DMCliente.dsTB_CLIENTE
+              end
+              object dbchkCLI_SERV_INSS_RETIDO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 10
+                Top = 46
+                Caption = 'Retido'
+                DataBinding.DataField = 'CLI_SERV_INSS_RETIDO'
+                DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+                ParentFont = False
+                Properties.ImmediatePost = True
+                Properties.NullStyle = nssUnchecked
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 1
+                Transparent = True
+              end
+            end
+            object grpIR: TGroupBox
+              AlignWithMargins = True
+              Left = 407
+              Top = 0
+              Width = 98
+              Height = 74
+              Margins.Top = 0
+              Margins.Right = 0
+              Align = alLeft
+              Caption = '| IR (%) |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 4
+              StyleElements = [seFont, seBorder]
+              object dbedtCLI_SERV_ALIQ_IR: TJvDBCalcEdit
+                Left = 10
+                Top = 22
+                Width = 80
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 0
+                DisabledTextColor = clBtnText
+                DecimalPlacesAlwaysShown = True
+                DataField = 'CLI_SERV_ALIQ_IR'
+                DataSource = DMCliente.dsTB_CLIENTE
+              end
+              object dbchkCLI_SERV_IR_RETIDO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 10
+                Top = 46
+                Caption = 'Retido'
+                DataBinding.DataField = 'CLI_SERV_IR_RETIDO'
+                DataBinding.DataSource = DMCliente.dsTB_CLIENTE
+                ParentFont = False
+                Properties.ImmediatePost = True
+                Properties.NullStyle = nssUnchecked
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 1
+                Transparent = True
+              end
+            end
+            object GroupBox24: TGroupBox
+              AlignWithMargins = True
+              Left = 609
+              Top = 0
+              Width = 229
+              Height = 74
+              Margins.Top = 0
+              Align = alClient
+              Caption = 'Dedu'#231#227'o(%) '
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 6
+              StyleElements = [seFont, seBorder]
+              object dbedtCLI_SERV_ALIQ_DEDUCAO: TJvDBCalcEdit
+                Left = 9
+                Top = 22
+                Width = 79
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 0
+                DisabledTextColor = clBtnText
+                DecimalPlacesAlwaysShown = True
+                DataField = 'CLI_SERV_ALIQ_DEDUCAO'
+                DataSource = DMCliente.dsTB_CLIENTE
+              end
+            end
+          end
+          object edtDescricaoProduto: TcxTextEdit
+            Left = 173
+            Top = 178
+            Enabled = False
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.HideSelection = False
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 3
+            Width = 652
+          end
+          object edtCodProduto: TJvComboEdit
+            Left = 14
+            Top = 178
+            Width = 103
+            Height = 21
+            CharCase = ecUpperCase
+            Glyph.Data = {
+              36060000424D3606000000000000360000002800000020000000100000000100
+              18000000000000060000120B0000120B00000000000000000000FF00FF314B62
+              AC7D7EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FF777777BDBDBDFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF5084B20F6FE1
+              325F8CB87E7AFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFABABAB9797978B8B8BC1C1C1FF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF32A0FE37A1FF
+              106FE2325F8BB67D79FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFB8B8B8BCBCBC9898988A8A8AC0C0C0FF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF37A4FE
+              379FFF0E6DDE355F89BB7F79FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFBBBBBBBCBCBC9595958B8B8BC2C2C2FF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              37A4FE359EFF0F6FDE35608BA67B7FFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFBBBBBBBABABA9696968C8C8CBABABAFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FF38A5FE329DFF156DCE444F5BFF00FF9C6B65AF887BAF887EAA8075FF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFBCBCBCB9B9B99494947E7E7EFF
+              00FF979797AAAAAAABABABA5A5A5FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FF3BABFFA1CAE7AD8679A98373E0CFB1FFFFDAFFFFDDFCF8CFCCB2
+              9FA1746BFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFBEBEBED1D1D1A8A8A8A3
+              A3A3D4D4D4F1F1F1F2F2F2EBEBEBC5C5C59D9D9DFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFC0917DFCE9ACFFFFCCFFFFCFFFFFD0FFFFDEFFFF
+              FAE3D3D1996965FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB1B1B1DD
+              DDDDEBEBEBECECECEDEDEDF2F2F2FDFDFDE3E3E3969696FF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFB08978FAD192FEF4C2FFFFD0FFFFDAFFFFF6FFFF
+              FCFFFFFCB69384FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA9A9A9D1
+              D1D1E7E7E7EDEDEDF1F1F1FBFBFBFEFEFEFEFEFEB1B1B1FF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFB08978FEDA97EDB478FBEEBBFFFFD3FFFFDCFFFFF4FFFF
+              F4FFFFE2E9DDBCA67B73FF00FFFF00FFFF00FFFF00FFFF00FFA9A9A9D5D5D5C1
+              C1C1E3E3E3EEEEEEF1F1F1FBFBFBFBFBFBF4F4F4DCDCDCA2A2A2FF00FFFF00FF
+              FF00FFFF00FFFF00FFB18A78FFDE99E9A167F4D199FEFCCCFFFFD5FFFFDAFFFF
+              DCFFFFD7EFE6C5A97E75FF00FFFF00FFFF00FFFF00FFFF00FFA9A9A9D6D6D6B7
+              B7B7D2D2D2EBEBEBEFEFEFF1F1F1F1F1F1EFEFEFE2E2E2A4A4A4FF00FFFF00FF
+              FF00FFFF00FFFF00FFAA7F73FAE0A4F0B778EEBA7BF6DDA6FEFBCCFFFFD3FFFF
+              D1FFFFD7D9C5A7A3756CFF00FFFF00FFFF00FFFF00FFFF00FFA4A4A4D9D9D9C2
+              C2C2C3C3C3D8D8D8EBEBEBEEEEEEEDEDEDEFEFEFCECECE9E9E9EFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFCEB293FFFEDDF4D1A5EEBA7BF2C78FF8E1ABFCF0
+              BAFCFACAA3776FFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1C1C1F2
+              F2F2D7D7D7C3C3C3CDCDCDDBDBDBE3E3E3E9E9E99F9F9FFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFA1746BE1D4D3FFFEEEF7CC8CF0B473F7C788FCE3
+              A5C2A088A5776CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9D9D9DE2
+              E2E2F8F8F8CECECEC0C0C0CCCCCCDADADAB7B7B79F9F9FFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FF986865BA9587EAD7A4EAD59EE0C097A577
+              6CA5776CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF96
+              9696B3B3B3D3D3D3D0D0D0C9C9C99F9F9F9F9F9FFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA77E70A98073A4786EFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFA2A2A2A3A3A39F9F9FFF00FFFF00FFFF00FFFF00FF}
+            NumGlyphs = 2
+            TabOrder = 2
+            Text = ''
+            OnButtonClick = edtCodProdutoButtonClick
+          end
+        end
+      end
+      object tsObservacao: TcxTabSheet
         Caption = 'Observa'#231#227'o'
         ImageIndex = 5
         object pnlObservacao: TPanel
           Left = 0
           Top = 0
-          Width = 837
-          Height = 476
+          Width = 845
+          Height = 486
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
           Caption = 'pnlObservacao'
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
           object grp3: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 827
-            Height = 230
+            Width = 835
+            Height = 240
             Align = alClient
             Caption = '| Observa'#231#227'o (M'#225'ximo 2000 Caract'#233'res)|'
             Font.Charset = DEFAULT_CHARSET
@@ -12306,15 +13829,15 @@ inherited FrmManCliente: TFrmManCliente
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 207
-              Width = 817
+              Height = 217
+              Width = 825
             end
           end
           object GroupBox2: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 241
-            Width = 827
+            Top = 251
+            Width = 835
             Height = 230
             Align = alBottom
             Caption = '| Mensagem de alerta (M'#225'ximo 2000 Caract'#233'res)|'
@@ -12346,12 +13869,12 @@ inherited FrmManCliente: TFrmManCliente
               Style.IsFontAssigned = True
               TabOrder = 0
               Height = 207
-              Width = 817
+              Width = 825
             end
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -12363,8 +13886,8 @@ inherited FrmManCliente: TFrmManCliente
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 837
-          Height = 476
+          Width = 845
+          Height = 486
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -12384,8 +13907,8 @@ inherited FrmManCliente: TFrmManCliente
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
-            Width = 827
-            Height = 410
+            Width = 835
+            Height = 420
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -12501,8 +14024,8 @@ inherited FrmManCliente: TFrmManCliente
           end
           object pnlLegenda: TPanel
             Left = 5
-            Top = 415
-            Width = 827
+            Top = 425
+            Width = 835
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -12521,7 +14044,7 @@ inherited FrmManCliente: TFrmManCliente
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 817
+              Width = 825
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -12773,25 +14296,24 @@ inherited FrmManCliente: TFrmManCliente
           end
         end
       end
-      object tsProdutosVendidos: TTabSheet
+      object tsProdutosVendidos: TcxTabSheet
         Caption = 'Produtos Vendidos'
         ImageIndex = 7
         object Panel5: TPanel
           Left = 0
           Top = 0
-          Width = 837
-          Height = 476
+          Width = 845
+          Height = 486
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
           Caption = 'pnlRecebimentosAbertos'
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
           object Panel7: TPanel
             Left = 2
             Top = 2
-            Width = 833
+            Width = 841
             Height = 61
             Align = alTop
             BevelInner = bvRaised
@@ -12806,8 +14328,8 @@ inherited FrmManCliente: TFrmManCliente
           object cxgrdProdutosVendidos: TcxGrid
             Left = 2
             Top = 63
-            Width = 833
-            Height = 411
+            Width = 841
+            Height = 421
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -13019,14 +14541,14 @@ inherited FrmManCliente: TFrmManCliente
           end
         end
       end
-      object tsCompras: TTabSheet
+      object tsCompras: TcxTabSheet
         Caption = 'Vendas'
         ImageIndex = 6
         object pnlVendas: TPanel
           Left = 0
           Top = 0
-          Width = 837
-          Height = 476
+          Width = 845
+          Height = 486
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -13040,12 +14562,11 @@ inherited FrmManCliente: TFrmManCliente
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          object pgcVendas: TPageControl
+          object pgcVendas: TcxPageControl
             Left = 2
             Top = 2
-            Width = 833
-            Height = 472
-            ActivePage = tsPedidosVenda
+            Width = 841
+            Height = 482
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -13054,8 +14575,13 @@ inherited FrmManCliente: TFrmManCliente
             Font.Style = []
             ParentFont = False
             TabOrder = 0
+            Properties.ActivePage = tsCupons
+            Properties.CustomButtons.Buttons = <>
             OnChange = pgcFinanceiroChange
-            object tsPedidosVenda: TTabSheet
+            ClientRectBottom = 482
+            ClientRectRight = 841
+            ClientRectTop = 24
+            object tsPedidosVenda: TcxTabSheet
               Caption = 'Pedidos Venda'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -13067,8 +14593,8 @@ inherited FrmManCliente: TFrmManCliente
               object pnlPedidoVenda: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 444
+                Width = 841
+                Height = 458
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -13087,8 +14613,8 @@ inherited FrmManCliente: TFrmManCliente
                 TabOrder = 0
                 object pnl9: TPanel
                   Left = 5
-                  Top = 395
-                  Width = 815
+                  Top = 409
+                  Width = 831
                   Height = 44
                   Align = alBottom
                   Caption = 'pnlControlesItens'
@@ -13101,7 +14627,7 @@ inherited FrmManCliente: TFrmManCliente
                   ShowCaption = False
                   TabOrder = 0
                   DesignSize = (
-                    815
+                    831
                     44)
                   object btn2: TBitBtn
                     Left = 233
@@ -13494,8 +15020,8 @@ inherited FrmManCliente: TFrmManCliente
                 object cxgrd3: TcxGrid
                   Left = 5
                   Top = 5
-                  Width = 815
-                  Height = 390
+                  Width = 831
+                  Height = 404
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -13537,14 +15063,14 @@ inherited FrmManCliente: TFrmManCliente
                 end
               end
             end
-            object tsCupons: TTabSheet
+            object tsCupons: TcxTabSheet
               Caption = 'Cupons Fiscais'
               ImageIndex = 2
               object pnlCupons: TPanel
                 Left = 0
                 Top = 0
-                Width = 825
-                Height = 444
+                Width = 841
+                Height = 458
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -13557,14 +15083,13 @@ inherited FrmManCliente: TFrmManCliente
                 Padding.Top = 3
                 Padding.Right = 3
                 Padding.Bottom = 3
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnl11: TPanel
                   Left = 5
-                  Top = 395
-                  Width = 815
+                  Top = 409
+                  Width = 831
                   Height = 44
                   Align = alBottom
                   Caption = 'pnlControlesItens'
@@ -13577,7 +15102,7 @@ inherited FrmManCliente: TFrmManCliente
                   ShowCaption = False
                   TabOrder = 0
                   DesignSize = (
-                    815
+                    831
                     44)
                   object btn9: TBitBtn
                     Left = 119

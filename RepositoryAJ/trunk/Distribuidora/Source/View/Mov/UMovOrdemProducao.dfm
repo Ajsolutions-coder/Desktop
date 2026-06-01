@@ -1,18 +1,17 @@
 inherited FrmMovOrdemProducao: TFrmMovOrdemProducao
-  Caption = 'Sistema de Gest'#227'o  - Produ'#231#227'o'
+  Caption = 'Ordem de Produ'#231#227'o'
   ClientWidth = 1134
   OnClose = FormClose
-  ExplicitWidth = 1146
+  ExplicitWidth = 1150
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1134
     ExplicitWidth = 1134
-    ExplicitHeight = 551
     inherited pnlControles: TPanel
       Top = 458
       Width = 1124
-      ExplicitTop = 456
-      ExplicitWidth = 1120
+      ExplicitTop = 458
+      ExplicitWidth = 1124
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -52,6 +51,7 @@ inherited FrmMovOrdemProducao: TFrmMovOrdemProducao
         ExplicitLeft = 812
       end
       inherited btn1: TBitBtn
+        DoubleBuffered = True
         TabOrder = 7
       end
       object btnProducao: TcxButton
@@ -74,8 +74,6 @@ inherited FrmMovOrdemProducao: TFrmMovOrdemProducao
         Font.Style = [fsBold]
         ParentFont = False
         OnClick = btnProducaoClick
-        ExplicitLeft = 341
-        ExplicitTop = 1
       end
     end
     inherited pnlFiltro: TPanel
@@ -87,7 +85,8 @@ inherited FrmMovOrdemProducao: TFrmMovOrdemProducao
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1021
-        ExplicitLeft = 1017
+        ExplicitLeft = 1021
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 348
@@ -97,19 +96,20 @@ inherited FrmMovOrdemProducao: TFrmMovOrdemProducao
         Left = 1081
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1077
+        ExplicitLeft = 1081
       end
       inherited btnFiltrar: TcxButton
         Left = 1041
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1037
+        ExplicitLeft = 1041
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1124
+      Height = 383
       ExplicitWidth = 1124
-      ExplicitHeight = 407
+      ExplicitHeight = 386
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMOrdemProducao.dsLISTA_ORDEM_PRODUCAO
@@ -199,18 +199,25 @@ inherited FrmMovOrdemProducao: TFrmMovOrdemProducao
     inherited pnlButoon: TPanel
       Top = 518
       Width = 1124
-      ExplicitTop = 516
-      ExplicitWidth = 1120
+      ExplicitTop = 518
+      ExplicitWidth = 1124
       inherited acttb1: TActionToolBar
         Width = 1122
-        ExplicitWidth = 1118
+        ExplicitWidth = 1122
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 434
+      ExplicitTop = 437
+      ExplicitWidth = 1124
+      ExplicitHeight = 24
+      Width = 1124
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1134
     Caption = 'Movimenta'#231#227'o de Ordens de Produ'#231#227'o'
-    ExplicitWidth = 1130
+    ExplicitWidth = 1134
     object btnConfiguracao: TBitBtn
       AlignWithMargins = True
       Left = 1096
@@ -300,7 +307,6 @@ inherited FrmMovOrdemProducao: TFrmMovOrdemProducao
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      ExplicitLeft = 1092
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository

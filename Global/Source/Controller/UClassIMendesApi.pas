@@ -294,7 +294,7 @@ begin
   try
     FrmPesquisarProdutos.vTipoEstoque := 'F';
     if (FrmPesquisarProdutos.ShowModal = mrOk) then
-      pAbertura.pInteger01 := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger
+      pAbertura.pInteger01 := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger
     else
       exit;
   finally
@@ -374,7 +374,10 @@ begin
     if (DMImendes.fdqryPRODUTO_IMENDESPRD_ID.AsInteger > 0) then
     begin
       if DMImendes.fdmtbLISTA_CONSULTA_IMENDES.Locate('PRD_ID', pID) then
-        DMImendes.fdmtbLISTA_CONSULTA_IMENDES.Edit
+      begin
+        DMImendes.fdmtbLISTA_CONSULTA_IMENDES.Edit;
+        DMImendes.fdmtbLISTA_CONSULTA_IMENDESPRD_STATUS_CONSULTA_IMENDES.AsString := 'N';
+      end
       else
       begin
         DMImendes.fdmtbLISTA_CONSULTA_IMENDES.Insert;
@@ -581,8 +584,8 @@ begin
 
   case TGlobal.GetInstance.EmpCRT of
     1: DMBase.DTImendesApi.RegimeTributario := SimplesNacional;
-    2: DMBase.DTImendesApi.RegimeTributario := LucroPresumidoReal;
-    3: DMBase.DTImendesApi.RegimeTributario := LucroPresumidoReal;
+    2: DMBase.DTImendesApi.RegimeTributario := LucroPresumido;
+    3: DMBase.DTImendesApi.RegimeTributario := iif(TGlobal.GetInstance.EmpiMendesTpRegNormal = '98', LucroPresumido, LucroReal);
     4: DMBase.DTImendesApi.RegimeTributario := SimplesNacional;
   end;
 
@@ -622,7 +625,7 @@ begin
 //  if not(TGlobal.GetInstance.EmpIE = EmptyStr) then
 //    DMBase.DTImendesApi.Contribuinte := '1'
 //  else
-  DMBase.DTImendesApi.Contribuinte := '0';
+  DMBase.DTImendesApi.TipoContribuinte := '0';
 end;
 
 class function TIMendesApi.ConsultaDescProdutoIMendes(

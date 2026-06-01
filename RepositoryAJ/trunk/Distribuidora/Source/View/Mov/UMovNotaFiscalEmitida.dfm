@@ -2,8 +2,6 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
   Caption = 'Notas de Venda'
   ClientHeight = 631
   ClientWidth = 1386
-  StyleElements = [seFont, seClient, seBorder]
-  OnClose = FormClose
   ExplicitWidth = 1402
   ExplicitHeight = 670
   TextHeight = 13
@@ -11,14 +9,12 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     Top = 54
     Width = 1386
     Height = 577
-    StyleElements = [seFont, seClient, seBorder]
     ExplicitTop = 54
     ExplicitWidth = 1386
     ExplicitHeight = 577
     inherited pnlControles: TPanel
       Top = 512
       Width = 1376
-      StyleElements = [seFont, seClient, seBorder]
       ExplicitTop = 512
       ExplicitWidth = 1376
       inherited btnIncluir: TcxButton
@@ -320,7 +316,6 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     end
     inherited pnlFiltro: TPanel
       Width = 1376
-      StyleElements = [seFont, seClient, seBorder]
       ExplicitWidth = 1376
       DesignSize = (
         1376
@@ -328,7 +323,6 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
       inherited lb2: TLabel
         Left = 90
         Top = 3
-        StyleElements = [seFont, seClient, seBorder]
         ExplicitLeft = 90
         ExplicitTop = 3
       end
@@ -343,6 +337,8 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1034
+        ExplicitLeft = 1034
+        ExplicitWidth = 76
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 602
@@ -631,147 +627,122 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
         end
         object cxgrdCadastroDBTableView1NF_VALOR_PRODUTOS: TcxGridDBColumn
           DataBinding.FieldName = 'NF_VALOR_PRODUTOS'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_UF_ESTADO_DESTINATARIO: TcxGridDBColumn
           DataBinding.FieldName = 'NF_UF_ESTADO_DESTINATARIO'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_ENTRADA_SAIDA: TcxGridDBColumn
           DataBinding.FieldName = 'Tipo NF'
           DataBinding.IsNullValueType = True
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_SUBSERIE: TcxGridDBColumn
           DataBinding.FieldName = 'NF_SUBSERIE'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_DT_LANCAMENTO: TcxGridDBColumn
           Caption = 'Dt. Lan'#231'amento'
           DataBinding.FieldName = 'NF_DT_LANCAMENTO'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_NATUREZA_OPERACAO: TcxGridDBColumn
           DataBinding.FieldName = 'NF_NATUREZA_OPERACAO'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_DATA_SAIDA: TcxGridDBColumn
           Caption = 'Dt. Sa'#237'da'
           DataBinding.FieldName = 'NF_DATA_SAIDA'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_HORA_SAIDA: TcxGridDBColumn
           Caption = 'Hora Sa'#237'da'
           DataBinding.FieldName = 'NF_HORA_SAIDA'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VOLUME: TcxGridDBColumn
           Caption = 'Volume'
           DataBinding.FieldName = 'NF_VOLUME'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_ESPECIE: TcxGridDBColumn
           Caption = 'Esp'#233'cie'
           DataBinding.FieldName = 'NF_ESPECIE'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_MARCA: TcxGridDBColumn
           Caption = 'Marca'
           DataBinding.FieldName = 'NF_MARCA'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_PESO_LIQUIDO: TcxGridDBColumn
           Caption = 'Peso L'#237'quido'
           DataBinding.FieldName = 'NF_PESO_LIQUIDO'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_PESO_BRUTO: TcxGridDBColumn
           Caption = 'Peso Bruto'
           DataBinding.FieldName = 'NF_PESO_BRUTO'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_BC_ICMS: TcxGridDBColumn
           Caption = 'Base ICMS'
           DataBinding.FieldName = 'NF_VALOR_BC_ICMS'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_ICMS: TcxGridDBColumn
           Caption = 'Valor ICMS'
           DataBinding.FieldName = 'NF_VALOR_ICMS'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_BC_ST: TcxGridDBColumn
           Caption = 'Base ST'
           DataBinding.FieldName = 'NF_VALOR_BC_ST'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_ST: TcxGridDBColumn
           Caption = 'Valor ST'
           DataBinding.FieldName = 'NF_VALOR_ST'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_BC_IPI: TcxGridDBColumn
           Caption = 'Base IPI'
           DataBinding.FieldName = 'NF_VALOR_BC_IPI'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_IPI: TcxGridDBColumn
           Caption = 'Valor IPI'
           DataBinding.FieldName = 'NF_VALOR_IPI'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_DESPESAS: TcxGridDBColumn
           Caption = 'Vlr Despesas'
           DataBinding.FieldName = 'NF_VALOR_DESPESAS'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_DESCONTO: TcxGridDBColumn
           Caption = 'Vlr Desconto'
           DataBinding.FieldName = 'NF_VALOR_DESCONTO'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_FRETE: TcxGridDBColumn
           Caption = 'Vlr Frete'
           DataBinding.FieldName = 'NF_VALOR_FRETE'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_VALOR_SEGURO: TcxGridDBColumn
           Caption = 'Vlr Seguro'
           DataBinding.FieldName = 'NF_VALOR_SEGURO'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NFE_CAMINHO_PDF: TcxGridDBColumn
           Caption = 'Caminho PDF'
           DataBinding.FieldName = 'NFE_CAMINHO_PDF'
-          Visible = False
           Options.Editing = False
         end
         object cxgrdCadastroDBTableView1NF_EMAIL_DEST: TcxGridDBColumn
           DataBinding.FieldName = 'NF_EMAIL_DEST'
-          Visible = False
           Width = 263
         end
         object cxgrdCadastroDBTableView1NFE_CHAVE_ACESSO: TcxGridDBColumn
@@ -788,7 +759,6 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     inherited pnlButoon: TPanel
       Top = 485
       Width = 1376
-      StyleElements = [seFont, seClient, seBorder]
       ExplicitTop = 485
       ExplicitWidth = 1376
       inherited acttb1: TActionToolBar
@@ -798,6 +768,9 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     end
     inherited pgbStatus: TcxProgressBar
       Top = 461
+      ExplicitTop = 461
+      ExplicitWidth = 1376
+      ExplicitHeight = 24
       Width = 1376
     end
   end
@@ -805,7 +778,6 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
     Width = 1386
     Height = 54
     Caption = 'Movimenta'#231#227'o Notas de Venda'
-    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 1386
     ExplicitHeight = 54
   end
@@ -853,6 +825,7 @@ inherited FrmMovNotaFiscalEmitida: TFrmMovNotaFiscalEmitida
         0000000000000000000000000000000000000000000000000000000000000000
         0000000000000000000000000000000000000000000000000000}
       Caption = 'Atualizar Status NFC-e (Chave, Protocolo e Status)'
+      Visible = False
       OnClick = AtualizarStatus1Click
     end
     object mniAtualizarStatusNFCeXML1: TMenuItem

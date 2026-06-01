@@ -4,7 +4,7 @@ interface
 
 uses
   System.SysUtils, System.Classes,
-  Vcl.Controls, Vcl.Forms, UMovPadrao,
+  Vcl.Controls, Vcl.Forms, UCadPadrao,
 
   Data.DB,
   Vcl.StdCtrls,
@@ -39,10 +39,15 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses, UMovPadrao,
+  cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox,
+  cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovOrdemServico = class(TFrmMovPadrao)
+  TFrmMovOrdemServico = class(TFrmCadPadrao)
     cxgrdCadastroDBTableView1OS_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1OS_STATUS: TcxGridDBColumn;
     cxgrdCadastroDBTableView1OS_CLIENTE: TcxGridDBColumn;
@@ -52,18 +57,9 @@ type
     cxgrdCadastroDBTableView1OS_DT_PREVISTA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1OS_VALOR_TOTAL: TcxGridDBColumn;
     cxgrdCadastroDBTableView1TEC_NOME: TcxGridDBColumn;
-    Label1: TLabel;
-    lblAberto: TLabel;
-    img4: TImage;
-    img5: TImage;
     ilOrdemServico: TImageList;
     cxgrdCadastroDBTableView1OS_VALOR_COMISSAO: TcxGridDBColumn;
     btnConfiguracao: TBitBtn;
-    btnFaturar: TBitBtn;
-    lbl2: TLabel;
-    img7: TImage;
-    img2: TImage;
-    lbl7: TLabel;
     cxgrdCadastroDBTableView1OS_DT_LANCAMENTO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1OS_DT_ENTREGA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1OS_USUARIO: TcxGridDBColumn;
@@ -89,11 +85,9 @@ type
     cxgrdCadastroDBTableView1OS_HR_ENTREGA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1FPG_DESCRICAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1OS_DT_FATURAMENTO: TcxGridDBColumn;
-    Image1: TImage;
-    Label4: TLabel;
     cxgrdCadastroDBTableView1CID_NOME: TcxGridDBColumn;
     cxgrdCadastroDBTableView1EST_SIGLA: TcxGridDBColumn;
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
+    btnFaturar: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure btnFiltrarClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
@@ -101,7 +95,6 @@ type
     procedure btnAlterarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure btnImprimirClick(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
     procedure btnFaturarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure cxgrdCadastroDBTableView1FocusedRecordChanged(
@@ -109,6 +102,8 @@ type
       AFocusedRecord: TcxCustomGridRecord;
       ANewItemRecordFocusingChanged: Boolean);
     procedure btnCancelarClick(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -200,7 +195,7 @@ begin
     AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovOrdemServico.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovOrdemServico.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TFrmManOrdemServicoConf, FrmManOrdemServicoConf);
@@ -316,16 +311,12 @@ begin
     btnCancelar.Caption := 'Cancelar Pedido';
 end;
 
-procedure TFrmMovOrdemServico.FormClose(Sender: TObject;
-  var Action: TCloseAction);
+procedure TFrmMovOrdemServico.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassOrdemServico.FecharQueryLista();
   UClassOrdemServico.FecharQueryConf;
   DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.SQL.Text := SqlPadrao;
-  FreeAndNil(FrmFtrOrdemServico);
-  FrmMovOrdemServico.Release;
-  FrmMovOrdemServico := nil;
 end;
 
 procedure TFrmMovOrdemServico.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -339,8 +330,6 @@ procedure TFrmMovOrdemServico.FormShow(Sender: TObject);
 begin
   vAction:='act_Mov_Ordem_Servico';
   inherited;
-  Self.Height := 650;
-  Self.Width := 1250;
   // Guarda Sql Query
   SqlPadrao := DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.SQL.Text;
   // Criar tela de filtro

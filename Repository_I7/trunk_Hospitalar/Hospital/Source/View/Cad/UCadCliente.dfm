@@ -1,15 +1,18 @@
 inherited FrmCadCliente: TFrmCadCliente
   Caption = 'Clientes'
   ClientWidth = 1286
+  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
-  ExplicitWidth = 1298
+  ExplicitWidth = 1302
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1286
-    ExplicitWidth = 1282
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 1286
     inherited pnlControles: TPanel
       Width = 1276
-      ExplicitWidth = 1272
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitWidth = 1276
       inherited btnIncluir: TcxButton
         Left = 112
         Width = 107
@@ -65,6 +68,9 @@ inherited FrmCadCliente: TFrmCadCliente
         TabOrder = 5
         ExplicitLeft = 1064
         ExplicitWidth = 107
+      end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
       end
       object btnImprimirCarne: TcxButton
         Left = 629
@@ -132,13 +138,21 @@ inherited FrmCadCliente: TFrmCadCliente
     end
     inherited pnlFiltro: TPanel
       Width = 1276
-      ExplicitWidth = 1272
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitWidth = 1276
       DesignSize = (
         1276
         52)
       inherited lb1: TLabel
         Left = 18
+        StyleElements = [seFont, seClient, seBorder]
         ExplicitLeft = 12
+      end
+      inherited lb2: TLabel
+        StyleElements = [seFont, seClient, seBorder]
+      end
+      inherited Label3: TLabel
+        StyleElements = [seFont, seClient, seBorder]
       end
       inherited cbbFiltro: TcxComboBox
         Left = 12
@@ -149,36 +163,36 @@ inherited FrmCadCliente: TFrmCadCliente
           'CNPJ / CPF')
         Text = 'RAZ'#195'O SOCIAL / NOME'
         ExplicitLeft = 12
-        ExplicitWidth = 308
+        ExplicitWidth = 312
         Width = 312
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1192
         Properties.OnChange = chkTodaPartePropertiesChange
-        ExplicitLeft = 1188
+        ExplicitLeft = 1192
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 519
+        ExplicitWidth = 523
         Width = 523
       end
       inherited btnFiltrar: TcxButton
         Left = 1112
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1108
+        ExplicitLeft = 1112
       end
       inherited btnConfigura: TcxButton
         Left = 1194
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1190
+        ExplicitLeft = 1194
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1276
       Height = 182
-      ExplicitWidth = 1272
-      ExplicitHeight = 181
+      ExplicitWidth = 1276
+      ExplicitHeight = 182
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
@@ -228,6 +242,7 @@ inherited FrmCadCliente: TFrmCadCliente
         end
         object cxgrdCadastroDBTableView1CLI_IE_RG: TcxGridDBColumn
           DataBinding.FieldName = 'Identidade'
+          DataBinding.IsNullValueType = True
         end
         object cxgrdCadastroDBTableView1CLI_ENDERECO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_ENDERECO'
@@ -289,14 +304,17 @@ inherited FrmCadCliente: TFrmCadCliente
     end
     inherited pnlButoon: TPanel
       Width = 1276
-      ExplicitWidth = 1272
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 466
+      ExplicitWidth = 1276
       inherited acttb1: TActionToolBar
         Width = 1274
         ActionManager = actmgrLegenda
-        ExplicitWidth = 1270
+        ExplicitWidth = 1274
       end
     end
     inherited pgbStatus: TcxProgressBar
+      Top = 442
       ExplicitWidth = 1276
       Width = 1276
     end
@@ -307,8 +325,6 @@ inherited FrmCadCliente: TFrmCadCliente
       Height = 203
       Align = alBottom
       TabOrder = 5
-      ExplicitTop = 238
-      ExplicitWidth = 1272
       object grpColaboradores: TGroupBox
         Left = 1
         Top = 1
@@ -317,7 +333,6 @@ inherited FrmCadCliente: TFrmCadCliente
         Align = alClient
         Caption = '| Dependentes |'
         TabOrder = 0
-        ExplicitWidth = 766
         object cxgrd31: TcxGrid
           AlignWithMargins = True
           Left = 5
@@ -332,7 +347,6 @@ inherited FrmCadCliente: TFrmCadCliente
           Font.Style = []
           ParentFont = False
           TabOrder = 0
-          ExplicitWidth = 756
           object cxgrdbtblvwcxgrd11: TcxGridDBTableView
             Navigator.Buttons.CustomButtons = <>
             FilterBox.Visible = fvNever
@@ -460,7 +474,6 @@ inherited FrmCadCliente: TFrmCadCliente
         Align = alRight
         Caption = '| Empresa Cliente |'
         TabOrder = 1
-        ExplicitLeft = 767
         object cxgrd311: TcxGrid
           AlignWithMargins = True
           Left = 5
@@ -517,7 +530,8 @@ inherited FrmCadCliente: TFrmCadCliente
   end
   inherited pnlTitulo: TPanel
     Width = 1286
-    ExplicitWidth = 1282
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 1286
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 40

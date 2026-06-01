@@ -1,52 +1,55 @@
 inherited FrmFtrChequeEmitido: TFrmFtrChequeEmitido
   Caption = 'Filtro Cheques Emitidos'
-  ClientHeight = 413
+  ClientHeight = 429
   ClientWidth = 651
   OnClose = FormClose
-  ExplicitWidth = 657
-  ExplicitHeight = 442
-  PixelsPerInch = 96
+  ExplicitWidth = 667
+  ExplicitHeight = 468
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 367
+    Top = 369
     Width = 651
-    ExplicitTop = 367
+    ExplicitTop = 353
     ExplicitWidth = 651
-    inherited btnFechar: TBitBtn
-      Left = 519
-      ExplicitLeft = 519
+    inherited btnCancelar: TcxButton
+      Left = 346
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 346
     end
-    inherited btnCancelar: TBitBtn
-      Left = 390
-      ExplicitLeft = 390
+    inherited btnConfirmar: TcxButton
+      Left = 447
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 447
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 518
-      ExplicitLeft = 518
+    inherited btnFechar: TcxButton
+      Left = 548
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 548
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 651
-    Height = 367
+    Height = 369
     ExplicitWidth = 651
-    ExplicitHeight = 367
+    ExplicitHeight = 353
     inherited pgcManutencao: TPageControl
       Width = 647
-      Height = 363
+      Height = 365
       ParentFont = False
       ExplicitWidth = 647
-      ExplicitHeight = 363
+      ExplicitHeight = 349
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 639
-        ExplicitHeight = 335
+        ExplicitHeight = 337
         inherited pnlDadosPrincipais: TPanel
           Width = 639
-          Height = 335
+          Height = 337
           ParentFont = False
           ExplicitWidth = 639
-          ExplicitHeight = 335
+          ExplicitHeight = 321
           object pnl1: TPanel
             Left = 2
             Top = 2

@@ -2,18 +2,19 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
   Caption = 'Manuten'#231#227'o de Guias'
   ClientHeight = 706
   ClientWidth = 1104
+  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
-  ExplicitTop = -55
-  ExplicitWidth = 1116
-  ExplicitHeight = 744
+  ExplicitWidth = 1120
+  ExplicitHeight = 745
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 645
     Width = 1104
     Height = 61
     FullRepaint = False
-    ExplicitTop = 644
-    ExplicitWidth = 1100
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 645
+    ExplicitWidth = 1104
     ExplicitHeight = 61
     object imgAtencao: TImage [0]
       AlignWithMargins = True
@@ -210,7 +211,7 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
       Width = 160
       Height = 57
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 618
+      ExplicitLeft = 622
       ExplicitWidth = 160
       ExplicitHeight = 57
     end
@@ -219,7 +220,7 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
       Width = 160
       Height = 57
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 778
+      ExplicitLeft = 782
       ExplicitWidth = 160
       ExplicitHeight = 57
     end
@@ -228,31 +229,36 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
       Width = 160
       Height = 57
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 938
+      ExplicitLeft = 942
       ExplicitWidth = 160
       ExplicitHeight = 57
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1104
     Height = 645
-    ExplicitWidth = 1100
-    ExplicitHeight = 644
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 1104
+    ExplicitHeight = 645
     inherited pgcManutencao: TPageControl
       Width = 1100
       Height = 641
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 1096
-      ExplicitHeight = 640
+      ExplicitWidth = 1100
+      ExplicitHeight = 641
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 1092
         ExplicitHeight = 613
         inherited pnlDadosPrincipais: TPanel
           Width = 1092
           Height = 613
-          ExplicitWidth = 1088
-          ExplicitHeight = 612
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 1092
+          ExplicitHeight = 613
           object grpInformacoes: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -270,7 +276,6 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 1078
             object lbl8: TLabel
               Left = 243
               Top = 160
@@ -334,7 +339,6 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
               ActivePage = tsClienteCadastro
               Align = alTop
               TabOrder = 0
-              ExplicitWidth = 1068
               object tsClienteCadastro: TTabSheet
                 Caption = 'Cliente'
                 object pnlCliente: TPanel
@@ -345,7 +349,6 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
                   Align = alClient
                   ParentBackground = False
                   TabOrder = 0
-                  ExplicitWidth = 1060
                   object grp1: TGroupBox
                     AlignWithMargins = True
                     Left = 4
@@ -355,7 +358,6 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
                     Align = alClient
                     Caption = '| Infome o Cliente |'
                     TabOrder = 0
-                    ExplicitWidth = 1052
                     object lbl171: TLabel
                       Left = 10
                       Top = 17
@@ -995,7 +997,6 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 1078
             object lbl12: TLabel
               Left = 137
               Top = 20
@@ -1240,8 +1241,6 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
             ParentFont = False
             ShowCaption = False
             TabOrder = 2
-            ExplicitWidth = 1084
-            ExplicitHeight = 322
             object pnlControlesItens: TPanel
               Left = 2
               Top = 283
@@ -1261,8 +1260,6 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
               ParentFont = False
               ShowCaption = False
               TabOrder = 0
-              ExplicitTop = 282
-              ExplicitWidth = 1080
               object lbl13: TLabel
                 Left = 825
                 Top = 10
@@ -1829,8 +1826,6 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
               ParentFont = False
               PopupMenu = pmOpcoes
               TabOrder = 1
-              ExplicitWidth = 1080
-              ExplicitHeight = 280
               object cxgrdbtblvwItens: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 ScrollbarAnnotations.CustomAnnotations = <>
@@ -1975,13 +1970,16 @@ inherited FrmManPedidoVenda: TFrmManPedidoVenda
                 Styles.ContentEven = cxstylCor2
                 object cxgrdbtblvwGradePEVG_GRADE: TcxGridDBColumn
                   DataBinding.FieldName = 'PEVG_GRADE'
+                  DataBinding.IsNullValueType = True
                 end
                 object cxgrdbtblvwGradeGRA_DESCRICAO: TcxGridDBColumn
                   DataBinding.FieldName = 'GRA_DESCRICAO'
+                  DataBinding.IsNullValueType = True
                   Width = 329
                 end
                 object cxgrdbtblvwGradePEVG_QUANTIDADE: TcxGridDBColumn
                   DataBinding.FieldName = 'PEVG_QUANTIDADE'
+                  DataBinding.IsNullValueType = True
                   Styles.Content = cxstylCor3
                   Width = 109
                 end

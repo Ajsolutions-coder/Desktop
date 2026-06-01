@@ -1,47 +1,51 @@
 inherited frmMovReducaoZ: TfrmMovReducaoZ
-  Caption = 'Sistema de Gest'#227'o - Documentos Fiscais'
+  Caption = 'Redu'#231#227'o Z'
   ClientHeight = 611
   ClientWidth = 1164
   OnClose = FormClose
-  ExplicitTop = -110
   ExplicitWidth = 1180
   ExplicitHeight = 650
-  PixelsPerInch = 96
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1164
-    Height = 611
+    Height = 570
     ExplicitWidth = 1164
-    ExplicitHeight = 611
+    ExplicitHeight = 570
     inherited pnlControles: TPanel
-      Top = 546
+      Top = 505
       Width = 1154
-      ExplicitTop = 546
+      ExplicitTop = 505
       ExplicitWidth = 1154
       inherited btnFiltrar: TBitBtn
         Left = 218
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 218
       end
       inherited btnVisualizar: TBitBtn
         Left = 321
+        DoubleBuffered = True
         ExplicitLeft = 321
       end
       inherited btnIncluir: TBitBtn
         Left = 424
+        DoubleBuffered = True
         ExplicitLeft = 424
       end
       inherited btnAlterar: TBitBtn
         Left = 527
+        DoubleBuffered = True
         ExplicitLeft = 527
       end
       inherited btnExcluir: TBitBtn
         Left = 630
+        DoubleBuffered = True
         ExplicitLeft = 630
       end
       inherited btnCancelar: TBitBtn
         Left = 660
         Top = 72
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 660
@@ -50,6 +54,7 @@ inherited frmMovReducaoZ: TfrmMovReducaoZ
       inherited btnImprimir: TBitBtn
         Left = 763
         Top = 72
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 763
@@ -57,6 +62,7 @@ inherited frmMovReducaoZ: TfrmMovReducaoZ
       end
       inherited btnSair: TBitBtn
         Left = 834
+        DoubleBuffered = True
         ExplicitLeft = 834
       end
       inherited btnOpcoes: TcxButton
@@ -67,7 +73,7 @@ inherited frmMovReducaoZ: TfrmMovReducaoZ
     inherited cxgrdCadastro: TcxGrid
       Width = 1154
       Height = 444
-      ExplicitTop = 46
+      ExplicitTop = 5
       ExplicitWidth = 1154
       ExplicitHeight = 444
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -268,15 +274,10 @@ inherited frmMovReducaoZ: TfrmMovReducaoZ
         end
       end
     end
-    inherited pnlTitulo: TPanel
-      Width = 1154
-      Caption = 'Movimenta'#231#227'o de Redu'#231#227'o Z'
-      ExplicitWidth = 1154
-    end
     inherited pnlLegenda: TPanel
-      Top = 490
+      Top = 449
       Width = 1154
-      ExplicitTop = 490
+      ExplicitTop = 449
       ExplicitWidth = 1154
       inherited grpLegenda: TGroupBox
         Width = 1144
@@ -484,6 +485,11 @@ inherited frmMovReducaoZ: TfrmMovReducaoZ
       end
     end
   end
+  inherited pnlTitulo: TPanel
+    Width = 1164
+    Caption = 'Movimenta'#231#227'o de Redu'#231#227'o Z'
+    ExplicitWidth = 1164
+  end
   inherited ApplicationEvents: TApplicationEvents
     Left = 608
     Top = 616
@@ -498,8 +504,10 @@ inherited frmMovReducaoZ: TfrmMovReducaoZ
     PixelsPerInch = 96
   end
   inherited dxComponentPrinter: TdxComponentPrinter
+    PixelsPerInch = 96
     inherited dxComponentPrinterLink1: TdxGridReportLink
       ReportDocument.CreationDate = 42790.440175451390000000
+      PixelsPerInch = 96
       BuiltInReportLink = True
     end
   end

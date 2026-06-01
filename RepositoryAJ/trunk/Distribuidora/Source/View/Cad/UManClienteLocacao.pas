@@ -38,7 +38,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations;
+  dxScrollbarAnnotations, dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManClienteLocacao = class(TFrmManPadrao)
@@ -973,13 +973,13 @@ procedure TFrmManClienteLocacao.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     if (Key = VK_F3) and (btnConsultarCNPJCPF.Enabled)then
       btnConsultarCNPJCPF.Click;
   end;
 
-  if (pgcManutencao.ActivePage = tsContatos) then
+  if (pgcManutencao.ActivePage.Name = 'tsContatos') then
   begin
     if (Key = VK_F2) and (btnIncluirContato.Enabled) then
       btnIncluirContato.Click
@@ -1033,19 +1033,19 @@ end;
 procedure TFrmManClienteLocacao.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_CLIENTE', DMCliente.fdqryTB_CLIENTECLI_ID.AsString, DMCliente.fdtrnsCliente);
   end
   else
-  if (pgcManutencao.ActivePage = tsContatos) then
+  if (pgcManutencao.ActivePage.Name = 'tsContatos') then
   begin
     // Abrir Query Contatos
     UClassCliente.AbrirQueryContato(DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);
   end
   else
-  if (pgcManutencao.ActivePage = tsProdutosVendidos) then
+  if (pgcManutencao.ActivePage.Name = 'tsProdutosVendidos') then
   begin
     // Abrir Query Contatos
     //UClassCliente.AbrirQueryProdutosVendidos(DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);

@@ -1,4 +1,4 @@
-unit UClassGondola;
+ï»¿unit UClassGondola;
 
 interface
 
@@ -65,6 +65,8 @@ type
   function RetornarConfGondola(): TGondolaConf;
 
   procedure IncluirProdutoGondola(pGondola: TGondola; pTransacao: TFDTransaction);
+
+  procedure AlterarSelecao(pOpcao: string);
 
   var
     QryAnterior, QryNovo: TFDQuery;
@@ -143,7 +145,7 @@ begin
     QryAnterior.ParamByName('gdl_id').AsInteger := pAbertura.pInteger01;
     QryAnterior.Open;
 
-    // 2 - Colocar o dataset em modo de edição
+    // 2 - Colocar o dataset em modo de ediÃ§Ã£o
     DMGondola.fdqryTB_GONDOLA.Edit;
   end;
   if (Acao = 'E') or (Acao = 'V') then
@@ -362,7 +364,7 @@ begin
   except
     on E:Exception do
     begin
-   	  raise Exception.Create('Erro ao confgurar Gôndola: ' + e.Message);
+   	  raise Exception.Create('Erro ao confgurar GÃ´ndola: ' + e.Message);
     end;
   end;
 end;
@@ -387,6 +389,39 @@ begin
     Result := vGondola;
   finally
     ArquivoINI.Free;
+  end;
+end;
+
+procedure AlterarSelecao(pOpcao: String);
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMGondola.fdtrnsGondola;
+
+    Query.SQL.Text :=
+      'update TB_GONDOLA ' +
+      'set GDL_SELECIONADO = :OPCAO ' +
+      'where GDL_EMPRESA = :EMP ';
+
+    Query.ParamByName('EMP').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('OPCAO').AsString := pOpcao;
+
+    if not DMGondola.fdtrnsGondola.Active then
+      DMGondola.fdtrnsGondola.StartTransaction;
+
+    try
+      Query.ExecSQL;
+      DMGondola.fdtrnsGondola.Commit;
+    except
+      DMGondola.fdtrnsGondola.Rollback;
+      raise;
+    end;
+
+  finally
+    Query.Free;
   end;
 end;
 

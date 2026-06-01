@@ -21,7 +21,12 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, dxSkinscxPCPainter;
+  dxSkinXmas2008Blue, dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TFrmManOrdemServicoFat = class(TFrmManPadrao)
@@ -59,7 +64,7 @@ type
     cxgrdOSFaturarDBTableView1OS_VENDEDOR: TcxGridDBColumn;
     cxgrdOSFaturarDBTableView1VDR_RSOCIAL_NOME: TcxGridDBColumn;
     cxgrdOSFaturarDBTableView1OS_GERA_FINANCEIRO: TcxGridDBColumn;
-    tsValoresFinanceiro: TTabSheet;
+    tsValoresFinanceiro: TcxTabSheet;
     Panel1: TPanel;
     cxGrid1: TcxGrid;
     cxGridDBTableView1: TcxGridDBTableView;
@@ -129,7 +134,7 @@ begin
     begin
       if not(edtDataVencimento.Date > getDate) then
       begin
-        pgcManutencao.ActivePage := tsValoresFinanceiro;
+        pgcManutencao.ActivePageIndex := tsValoresFinanceiro.PageIndex;
         edtDataVencimento.SetFocus;
         raise Exception.Create('Data de vencimento deve ser maior que a data de hoje - Verifique');
       end;

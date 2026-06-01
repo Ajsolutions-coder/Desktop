@@ -28,7 +28,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter;
+  dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManCargaFaturar = class(TFrmManPadrao)
@@ -1567,7 +1572,7 @@ end;
 procedure TFrmManCargaFaturar.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_CARGA', DMCarga.fdqryLISTA_CARGACARG_ID.AsString, DMCarga.fdtrnsCarga);
@@ -1582,7 +1587,7 @@ begin
     begin
       mensagem := ' O campo obrigatório DATA DE CHEGADA está em branco! - VERIFIQUE';
       pgcManutencao.ActivePage := tsDadosPrincipais;
-      pgcCarga.ActivePage := tsOutrasInformacoes;
+      pgcCarga.ActivePageIndex := tsOutrasInformacoes.PageIndex;
       dbedtCARG_DT_CHEGADA.SetFocus;
       Result := False;
       Exit;

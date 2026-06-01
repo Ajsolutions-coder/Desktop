@@ -13,9 +13,9 @@ inherited FrmMovBorderoResiduo: TFrmMovBorderoResiduo
     ExplicitHeight = 522
     inherited cxgrdCadastro: TcxGrid [0]
       Width = 992
-      Height = 379
-      ExplicitWidth = 1000
-      ExplicitHeight = 351
+      Height = 355
+      ExplicitWidth = 992
+      ExplicitHeight = 358
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMBorderoResiduo.dsLISTA_BORDERO_RESIDUO
@@ -108,8 +108,7 @@ inherited FrmMovBorderoResiduo: TFrmMovBorderoResiduo
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1026
-        ExplicitLeft = 1030
-        ExplicitWidth = 121
+        ExplicitLeft = 1026
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 220
@@ -118,20 +117,20 @@ inherited FrmMovBorderoResiduo: TFrmMovBorderoResiduo
       inherited btnConfigura: TcxButton
         Left = 949
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 918
+        ExplicitLeft = 949
       end
       inherited btnFiltrar: TcxButton
         Left = 909
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 836
+        ExplicitLeft = 909
       end
     end
     inherited pnlControles: TPanel [2]
       Top = 457
       Width = 992
-      ExplicitTop = 459
-      ExplicitWidth = 1000
+      ExplicitTop = 457
+      ExplicitWidth = 992
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -171,23 +170,30 @@ inherited FrmMovBorderoResiduo: TFrmMovBorderoResiduo
         LookAndFeel.SkinName = ''
         ExplicitLeft = 509
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlButoon: TPanel
-      Top = 430
+      Top = 406
       Width = 992
-      ExplicitTop = 432
-      ExplicitWidth = 1000
+      ExplicitTop = 409
+      ExplicitWidth = 992
       inherited acttb1: TActionToolBar
-        Width = 1002
-        ExplicitWidth = 998
+        Width = 990
+        ExplicitWidth = 990
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 433
+      Width = 992
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1002
     Caption = 'Movimenta'#231#227'o de Border'#244' de Residuos'
     ParentBackground = False
-    ExplicitWidth = 1010
+    ExplicitWidth = 1002
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 96

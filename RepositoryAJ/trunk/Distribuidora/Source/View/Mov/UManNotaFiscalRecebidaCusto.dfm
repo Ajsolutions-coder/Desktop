@@ -1,49 +1,52 @@
 inherited FrmManNotaFiscalRecebidaCusto: TFrmManNotaFiscalRecebidaCusto
   ClientHeight = 276
   ClientWidth = 496
-  ExplicitWidth = 502
-  ExplicitHeight = 305
-  PixelsPerInch = 96
+  ExplicitWidth = 512
+  ExplicitHeight = 315
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 230
+    Top = 216
     Width = 496
-    ExplicitTop = 230
+    ExplicitTop = 216
     ExplicitWidth = 496
-    inherited btnFechar: TBitBtn
-      Left = 364
-      ExplicitLeft = 364
+    inherited btnCancelar: TcxButton
+      Left = 191
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 191
     end
-    inherited btnCancelar: TBitBtn
-      Left = 239
-      ExplicitLeft = 239
+    inherited btnConfirmar: TcxButton
+      Left = 292
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 292
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 364
-      ExplicitLeft = 364
+    inherited btnFechar: TcxButton
+      Left = 393
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 393
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 496
-    Height = 230
+    Height = 216
     ExplicitWidth = 496
-    ExplicitHeight = 230
+    ExplicitHeight = 216
     inherited pgcManutencao: TPageControl
       Width = 492
-      Height = 226
+      Height = 212
       ExplicitWidth = 492
-      ExplicitHeight = 226
+      ExplicitHeight = 212
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 484
-        ExplicitHeight = 198
+        ExplicitHeight = 184
         inherited pnlDadosPrincipais: TPanel
           Width = 484
-          Height = 198
+          Height = 184
           ParentFont = False
           ExplicitWidth = 484
-          ExplicitHeight = 198
+          ExplicitHeight = 184
           object grpProduto: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -224,7 +227,7 @@ inherited FrmManNotaFiscalRecebidaCusto: TFrmManNotaFiscalRecebidaCusto
             Left = 5
             Top = 119
             Width = 474
-            Height = 74
+            Height = 60
             Align = alClient
             Caption = '| Novos Valores |'
             Font.Charset = DEFAULT_CHARSET

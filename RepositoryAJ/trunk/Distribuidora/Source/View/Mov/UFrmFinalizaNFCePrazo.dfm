@@ -34,12 +34,10 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 1156
-    ExplicitHeight = 539
     object pnlBotoes: TPanel
       Left = 2
-      Top = 489
-      Width = 1148
+      Top = 488
+      Width = 1144
       Height = 48
       Align = alBottom
       BevelInner = bvLowered
@@ -74,7 +72,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         Transparent = True
       end
       object btnConfirmar: TBitBtn
-        Left = 999
+        Left = 995
         Top = 5
         Width = 138
         Height = 40
@@ -106,10 +104,9 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         ParentFont = False
         TabOrder = 0
         OnClick = btnConfirmarClick
-        ExplicitLeft = 1003
       end
       object btnCancelar: TBitBtn
-        Left = 857
+        Left = 853
         Top = 5
         Width = 138
         Height = 40
@@ -141,7 +138,6 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         ParentFont = False
         TabOrder = 1
         OnClick = btnCancelarClick
-        ExplicitLeft = 861
       end
     end
     object pnlPgtoMostra: TPanel
@@ -155,13 +151,11 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
       Padding.Right = 3
       Padding.Bottom = 3
       TabOrder = 1
-      ExplicitWidth = 1152
-      ExplicitHeight = 487
       object Panel2: TPanel
         AlignWithMargins = True
         Left = 7
         Top = 7
-        Width = 1134
+        Width = 1130
         Height = 74
         Align = alTop
         BevelInner = bvRaised
@@ -175,12 +169,11 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         ParentFont = False
         ShowCaption = False
         TabOrder = 0
-        ExplicitWidth = 1138
         DesignSize = (
           1130
           74)
         object Label2: TLabel
-          Left = 717
+          Left = 713
           Top = 6
           Width = 87
           Height = 24
@@ -196,7 +189,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           ExplicitLeft = 721
         end
         object Label3: TLabel
-          Left = 911
+          Left = 907
           Top = 6
           Width = 88
           Height = 24
@@ -336,7 +329,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           OnClick = btnAlterarClienteClick
         end
         object lbl1: TLabel
-          Left = 814
+          Left = 810
           Top = 6
           Width = 79
           Height = 24
@@ -352,7 +345,7 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           ExplicitLeft = 818
         end
         object edtParcelas: TJvCalcEdit
-          Left = 717
+          Left = 713
           Top = 29
           Width = 91
           Height = 37
@@ -431,7 +424,6 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           TabOrder = 2
           ZeroEmpty = False
           DecimalPlacesAlwaysShown = False
-          ExplicitLeft = 725
         end
         object edtIntervalo: TJvCalcEdit
           Left = 907
@@ -513,7 +505,6 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           TabOrder = 4
           ZeroEmpty = False
           DecimalPlacesAlwaysShown = False
-          ExplicitLeft = 915
         end
         object dbedtNF_CLIENTE: TJvDBComboEdit
           Left = 10
@@ -664,7 +655,6 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           StyleDisabled.Color = clWindow
           StyleDisabled.TextColor = clBackground
           TabOrder = 1
-          ExplicitWidth = 525
           Width = 517
         end
         object btnGerarRecebimento: TBitBtn
@@ -682,7 +672,6 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           ParentFont = False
           TabOrder = 5
           OnClick = btnGerarRecebimentoClick
-          ExplicitLeft = 1011
         end
         object edtEntrada: TJvCalcEdit
           Left = 810
@@ -764,7 +753,6 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
           TabOrder = 3
           ZeroEmpty = False
           DecimalPlacesAlwaysShown = False
-          ExplicitLeft = 818
         end
       end
       object pnlCupom: TPanel
@@ -789,8 +777,6 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         ParentFont = False
         ShowCaption = False
         TabOrder = 1
-        ExplicitWidth = 1134
-        ExplicitHeight = 393
         object Label1: TLabel
           Left = 5
           Top = 5
@@ -809,8 +795,8 @@ object FrmFinalizaNFCePrazo: TFrmFinalizaNFCePrazo
         object cxgrdRecebimentos: TcxGrid
           Left = 5
           Top = 42
-          Width = 1124
-          Height = 346
+          Width = 1120
+          Height = 345
           Align = alClient
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText

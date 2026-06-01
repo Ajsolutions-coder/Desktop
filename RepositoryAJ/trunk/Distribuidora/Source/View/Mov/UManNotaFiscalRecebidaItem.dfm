@@ -2,42 +2,45 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
   Caption = 'Manuten'#231#227'o de Item de Nota Fiscal Recebida'
   ClientHeight = 525
   ClientWidth = 667
-  ExplicitWidth = 679
-  ExplicitHeight = 563
+  ExplicitWidth = 683
+  ExplicitHeight = 564
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 465
     Width = 667
-    ExplicitTop = 450
-    ExplicitWidth = 663
+    ExplicitTop = 465
+    ExplicitWidth = 667
     inherited btnCancelar: TcxButton
       Left = 362
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 358
+      ExplicitLeft = 362
     end
     inherited btnConfirmar: TcxButton
       Left = 463
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 459
+      ExplicitLeft = 463
     end
     inherited btnFechar: TcxButton
       Left = 564
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 560
+      ExplicitLeft = 564
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 667
     Height = 465
     ParentFont = False
-    ExplicitWidth = 663
-    ExplicitHeight = 450
+    ExplicitWidth = 667
+    ExplicitHeight = 465
     inherited pgcManutencao: TPageControl
       Width = 663
       Height = 461
       ParentFont = False
-      ExplicitWidth = 659
-      ExplicitHeight = 446
+      ExplicitWidth = 663
+      ExplicitHeight = 461
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 655
         ExplicitHeight = 433
@@ -48,8 +51,8 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
           Padding.Right = 3
           Padding.Bottom = 3
           ParentFont = False
-          ExplicitWidth = 651
-          ExplicitHeight = 418
+          ExplicitWidth = 655
+          ExplicitHeight = 433
           object Label8: TLabel
             Left = 505
             Top = 382
@@ -142,7 +145,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 641
             object Label1: TLabel
               Left = 10
               Top = 19
@@ -967,7 +969,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 641
             object pgcTributacao: TPageControl
               Left = 5
               Top = 15
@@ -982,7 +983,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
               Font.Style = []
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 631
               object tsICMS: TTabSheet
                 Caption = 'ICMS'
                 Font.Charset = DEFAULT_CHARSET
@@ -1009,7 +1009,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
                   ParentFont = False
                   ShowCaption = False
                   TabOrder = 0
-                  ExplicitWidth = 623
                   object lbl1: TLabel
                     Left = 14
                     Top = 5
@@ -1032,7 +1031,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
                     Align = alBottom
                     MultiLine = True
                     TabOrder = 1
-                    ExplicitWidth = 619
                     object tsRegimeNormal: TTabSheet
                       Caption = 'CST'
                       object pnlTributacaoNormal: TPanel
@@ -1047,7 +1045,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
                         ParentBackground = False
                         ShowCaption = False
                         TabOrder = 0
-                        ExplicitWidth = 611
                         object lbl5: TLabel
                           Left = 120
                           Top = 51
@@ -2705,7 +2702,7 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
           Left = 0
           Top = 0
           Width = 655
-          Height = 419
+          Height = 433
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2719,7 +2716,6 @@ inherited FrmManNotaFiscalRecebidaItem: TFrmManNotaFiscalRecebidaItem
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 433
           object Label24: TLabel
             Left = 11
             Top = 16

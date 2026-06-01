@@ -12,13 +12,11 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   Position = poScreenCenter
   OnCloseQuery = FormCloseQuery
   OnCreate = FormCreate
   OnKeyDown = FormKeyDown
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object pnlPesquisa: TPanel
     Left = 0
@@ -37,7 +35,6 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 1228
     object cxgrdProdutos: TcxGrid
       Left = 2
       Top = 55
@@ -51,10 +48,10 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitWidth = 1224
       object cxgrdbtblvwGrid1DBTableView1: TcxGridDBTableView
         OnKeyDown = cxgrdbtblvwGrid1DBTableView1KeyDown
         Navigator.Buttons.CustomButtons = <>
+        ScrollbarAnnotations.CustomAnnotations = <>
         DataController.DataSource = DMNFCe.dsPESQUISA_PRODUTO
         DataController.Filter.Options = [fcoCaseInsensitive]
         DataController.Filter.Active = True
@@ -73,8 +70,8 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
         Styles.Content = cxStyle3
         Styles.ContentEven = cxStyle4
         Styles.Inactive = cxStyle1
-        Styles.Selection = cxStyle2
         Styles.Preview = cxStyle2
+        Styles.Selection = cxStyle2
         object cxgrdbclmnGrid1DBTableView1PRD_STATUS: TcxGridDBColumn
           DataBinding.FieldName = 'PRD_STATUS'
           PropertiesClassName = 'TcxImageComboBoxProperties'
@@ -166,7 +163,6 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
       OnExit = edtFiltroExit
       OnKeyDown = edtFiltroKeyDown
       OnKeyPress = edtFiltroKeyPress
-      ExplicitWidth = 1224
     end
     object pnlControles: TPanel
       Left = 2
@@ -184,7 +180,6 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
       ParentFont = False
       ShowCaption = False
       TabOrder = 2
-      ExplicitWidth = 1224
       object lbl1: TLabel
         Left = 36
         Top = 10
@@ -512,7 +507,6 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
         Spacing = 2
         TabOrder = 0
         OnClick = btnSairClick
-        ExplicitLeft = 1096
       end
       object btnConversoes: TBitBtn
         Left = 856
@@ -583,7 +577,6 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
         Spacing = 2
         TabOrder = 1
         OnClick = btnConversoesClick
-        ExplicitLeft = 970
       end
       object btnVender: TBitBtn
         Left = 730
@@ -654,7 +647,6 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
         Spacing = 2
         TabOrder = 2
         OnClick = btnVenderClick
-        ExplicitLeft = 844
       end
     end
   end
@@ -710,19 +702,12 @@ object FrmNFCePesquisaProduto: TFrmNFCePesquisaProduto
       Font.Style = [fsBold]
     end
   end
-  object dxskncntrlr1: TdxSkinController
-    Kind = lfOffice11
-    SkinName = 'UserSkin'
-    UseSkins = False
-    Left = 64
-    Top = 181
-  end
   object ilProduto: TImageList
     ColorDepth = cd32Bit
     Left = 288
     Top = 312
     Bitmap = {
-      494C010105000001380110001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010105000001040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000002000000001002000000000000020
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000

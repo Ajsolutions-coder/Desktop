@@ -1,52 +1,55 @@
 inherited FrmFtrOrdemServico: TFrmFtrOrdemServico
   Caption = 'Filtro de Ordens de Servi'#231'o'
-  ClientHeight = 330
+  ClientHeight = 347
   ClientWidth = 626
-  ExplicitWidth = 632
-  ExplicitHeight = 359
-  PixelsPerInch = 96
+  ExplicitWidth = 642
+  ExplicitHeight = 386
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 284
+    Top = 287
     Width = 626
-    ExplicitTop = 284
+    ExplicitTop = 270
     ExplicitWidth = 626
-    inherited btnFechar: TBitBtn
-      Left = 494
-      ExplicitLeft = 494
+    inherited btnCancelar: TcxButton
+      Left = 321
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 321
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 493
-      ExplicitLeft = 493
+    inherited btnConfirmar: TcxButton
+      Left = 422
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 422
     end
-    inherited btnCancelar: TBitBtn
-      Left = 365
-      ExplicitLeft = 365
+    inherited btnFechar: TcxButton
+      Left = 523
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 523
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 626
-    Height = 284
+    Height = 287
     ExplicitWidth = 626
-    ExplicitHeight = 284
+    ExplicitHeight = 270
     inherited pgcManutencao: TPageControl
       Width = 622
-      Height = 280
+      Height = 283
       ExplicitWidth = 622
-      ExplicitHeight = 280
+      ExplicitHeight = 266
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Filtros'
         ParentFont = False
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 614
-        ExplicitHeight = 252
+        ExplicitHeight = 255
         inherited pnlDadosPrincipais: TPanel
           Width = 614
-          Height = 252
+          Height = 255
           ParentFont = False
           ExplicitWidth = 614
-          ExplicitHeight = 252
+          ExplicitHeight = 238
           object pnl1: TPanel
             Left = 2
             Top = 2

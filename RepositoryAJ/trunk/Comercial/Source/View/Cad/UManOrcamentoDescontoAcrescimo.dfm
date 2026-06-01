@@ -2,46 +2,47 @@ inherited frmManOrcamentoDescontoAcrescimo: TfrmManOrcamentoDescontoAcrescimo
   Caption = ''
   ClientHeight = 388
   ClientWidth = 621
-  ExplicitWidth = 633
-  ExplicitHeight = 426
+  ExplicitWidth = 637
+  ExplicitHeight = 427
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 328
     Width = 621
-    ExplicitTop = 371
+    ExplicitTop = 328
     ExplicitWidth = 621
     inherited btnCancelar: TcxButton
       Left = 238
       Width = 140
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 234
+      ExplicitLeft = 238
       ExplicitWidth = 140
     end
     inherited btnConfirmar: TcxButton
       Left = 479
       Width = 140
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 485
-      ExplicitTop = 4
+      ExplicitLeft = 479
       ExplicitWidth = 140
     end
     inherited btnFechar: TcxButton
       Left = 378
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 374
+      ExplicitLeft = 378
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 621
     Height = 328
-    ExplicitWidth = 617
-    ExplicitHeight = 346
+    ExplicitWidth = 621
+    ExplicitHeight = 328
     inherited pgcManutencao: TPageControl
       Width = 617
       Height = 324
-      ExplicitTop = 0
       ExplicitWidth = 617
-      ExplicitHeight = 343
+      ExplicitHeight = 324
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 609
         ExplicitHeight = 296
@@ -50,8 +51,8 @@ inherited frmManOrcamentoDescontoAcrescimo: TfrmManOrcamentoDescontoAcrescimo
           Height = 296
           BevelInner = bvNone
           BevelOuter = bvNone
-          ExplicitWidth = 605
-          ExplicitHeight = 314
+          ExplicitWidth = 609
+          ExplicitHeight = 296
           object jvshp1: TJvShape
             AlignWithMargins = True
             Left = 3
@@ -99,7 +100,6 @@ inherited frmManOrcamentoDescontoAcrescimo: TfrmManOrcamentoDescontoAcrescimo
             Align = alTop
             BevelOuter = bvNone
             TabOrder = 0
-            ExplicitWidth = 605
             object jvshp2: TJvShape
               AlignWithMargins = True
               Left = 1
@@ -165,7 +165,6 @@ inherited frmManOrcamentoDescontoAcrescimo: TfrmManOrcamentoDescontoAcrescimo
             DecimalPlacesAlwaysShown = True
             OnChange = edtValorChange
             OnKeyDown = edtValorKeyDown
-            ExplicitTop = 241
           end
         end
       end

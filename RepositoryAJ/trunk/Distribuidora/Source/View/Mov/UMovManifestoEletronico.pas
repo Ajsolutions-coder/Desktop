@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxControls,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics, cxControls,
   cxLookAndFeels, cxLookAndFeelPainters, cxStyles, cxCustomData, cxFilter,
   cxData, cxDataStorage, cxEdit, cxNavigator, Data.DB, cxDBData, dxPSGlbl,
   dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
@@ -34,22 +34,15 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses, UMovPadrao,
+  cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox,
+  cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TfrmMovManifestoEletronico = class(TFrmMovPadrao)
-    lbl1: TLabel;
-    lblAberto: TLabel;
-    lbl2: TLabel;
-    lbl3: TLabel;
-    lbl4: TLabel;
-    img4: TImage;
-    img5: TImage;
-    img6: TImage;
-    img7: TImage;
-    img1: TImage;
-    img2: TImage;
-    btnMDF: TBitBtn;
+  TfrmMovManifestoEletronico = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1MAN_STATUS: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1MAN_ID: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1MAN_NUMERO: TcxGridDBColumn;
@@ -64,16 +57,16 @@ type
     cxgrdbclmnCadastroDBTableView1MEM_CHAVE_ACESSO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1MEM_DATA_HORA_TRANS: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1MEM_PROTOCOLO_AUT: TcxGridDBColumn;
-    lbl6: TLabel;
+    btnMDF: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnMDFClick(Sender: TObject);
     procedure btnFiltrarClick(Sender: TObject);
     procedure btnImprimirClick(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -168,15 +161,11 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TfrmMovManifestoEletronico.FormClose(Sender: TObject;
-  var Action: TCloseAction);
+procedure TfrmMovManifestoEletronico.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassManifestoEletronico.FecharQueryLista();
   DMManifestoEletronico.fdqryLISTA_MANIFESTO.SQL.Text := SqlPadrao;
-//  FreeAndNil(FrmFtrNotaFiscalEmitida);
-  frmMovManifestoEletronico.Release;
-  frmMovManifestoEletronico := nil;
 end;
 
 procedure TfrmMovManifestoEletronico.FormShow(Sender: TObject);
@@ -184,8 +173,6 @@ begin
   inherited;
   vAction := 'act_Manifesto_eletronico_mdfe';
   inherited;
-  Self.Height := 653;
-  Self.Width := 1200;
   // Guarda Sql Query
   SqlPadrao := DMManifestoEletronico.fdqryLISTA_MANIFESTO.SQL.Text;
   // Criar tela de filtro

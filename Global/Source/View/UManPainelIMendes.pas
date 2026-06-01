@@ -34,7 +34,7 @@ uses
   Vcl.StdCtrls, cxButtons, dxLayoutControl, Vcl.ComCtrls, Vcl.ExtCtrls,
   DTImendes, cxCheckBox, cxImageComboBox, JvExStdCtrls, JvCombobox,
   System.JSON, UClassGlobal, ACBrValidador, cxGroupBox, cxRadioGroup,
-  Vcl.Buttons;
+  Vcl.Buttons, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManPainelIMendes = class(TFrmManPadrao)
@@ -801,6 +801,7 @@ begin
   DMImendes.fdmtbLISTA_CONSULTA_IMENDES.First;
   MostrarJSON;
   btnSanear.Enabled := True;
+  Self.WindowState := wsMaximized;
 end;
 
 procedure TFrmManPainelIMendes.HistoricoAcesso;

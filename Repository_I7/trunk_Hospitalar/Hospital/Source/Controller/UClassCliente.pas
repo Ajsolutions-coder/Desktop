@@ -71,6 +71,7 @@ Type
     FCliVctoBoleto           : Integer;
     FCliPlanoContas          : Integer;
     FCliBloquearFuncionario  : string;
+    FCliFimContrato          : string;
 
   Published
     property CliId               : Integer  read FCliId                 write FCliId               ;
@@ -127,6 +128,8 @@ Type
     property CliVctoBoleto       : Integer  read FCliVctoBoleto        write FCliVctoBoleto        ;
 
     property CliBloquearFuncionario : string   read FCliBloquearFuncionario write FCliBloquearFuncionario;
+    property CliFimContrato         : string   read FCliFimContrato         write FCliFimContrato;
+
 
     property CliTrabRazao        : string   read FCliTrabRazao          write FCliTrabRazao;
     property CliTrabComplemento  : string   read FCliTrabComplemento    write FCliTrabComplemento;
@@ -277,7 +280,7 @@ Type
   function VerificarExistenciaIDCliente(pId: Integer): Boolean;
   function VerificarExistenciaIDCarteirinha(pId: Integer): Boolean;
 
-  procedure RelatorioNovosClientes(pTipo: String; pDataInicial, pDataFinal: TDate);
+  procedure RelatorioNovosClientes(pTipo, pDependente: String; pDataInicial, pDataFinal: TDate);
 
   var
     QryProdPrecoLicitacaoAnterior, QryProdPrecoLicitacaoNovo : TFDQuery;
@@ -760,6 +763,7 @@ begin
     Query.SQL.Add('    tb_cliente.cli_dt_cadastro,                           ');
     Query.SQL.Add('    tb_cliente.cli_dt_nascimento,                         ');
     Query.SQL.Add('    tb_cliente.cli_bloqueado2,                            ');
+    Query.SQL.Add('    coalesce(tb_cliente.cli_fim_contrato, ''N'') as cli_fim_contrato, ');
     Query.SQL.Add('    tb_cliente.cli_limite_credito,                        ');
     Query.SQL.Add('    tb_cliente.cli_comprador_autorizado_1,                ');
     Query.SQL.Add('    tb_cliente.cli_comprador_autorizado_2,                ');
@@ -903,6 +907,9 @@ begin
       vCliente.CliVctoBoleto       :=   Query.FieldByName('cli_vcto_boleto').AsInteger;
 
       vCliente.CliBloquearFuncionario :=   Query.FieldByName('cli_bloqueado2').AsString;
+      vCliente.CliFimContrato :=   Query.FieldByName('cli_fim_contrato').AsString;
+
+
 
       vCliente.CliTrabEndereco     :=   Query.FieldByName('cli_trabalho_endereco').AsString;
       vCliente.CliTrabNumero       :=   Query.FieldByName('cli_trabalho_numero').AsString;
@@ -3761,15 +3768,26 @@ begin
   end;
 end;
 
-procedure RelatorioNovosClientes(pTipo: String; pDataInicial, pDataFinal: TDate);
+procedure RelatorioNovosClientes(pTipo, pDependente: String; pDataInicial, pDataFinal: TDate);
 begin
   //Filtro os itens comprados
+  DMClienteRelatorios.fdqryRelatorioNovosClientes.Close;
   DMClienteRelatorios.fdqryRelatorioNovosClientes.Close;
   DMClienteRelatorios.fdqryRelatorioNovosClientes.ParamByName('cli_empresa').AsInteger  := TGlobal.GetInstance.EmpId;
   DMClienteRelatorios.fdqryRelatorioNovosClientes.ParamByName('pTipo').AsString := pTipo;
   DMClienteRelatorios.fdqryRelatorioNovosClientes.ParamByName('data1').AsDate := pDataInicial;
   DMClienteRelatorios.fdqryRelatorioNovosClientes.ParamByName('data2').AsDate   := pDataFinal;
   DMClienteRelatorios.fdqryRelatorioNovosClientes.Open;
+
+  if (pDependente = 'S') then
+  begin
+    DMClienteRelatorios.fdqryRelatorioNovosDependentes.Close;
+    DMClienteRelatorios.fdqryRelatorioNovosDependentes.ParamByName('cli_empresa').AsInteger  := TGlobal.GetInstance.EmpId;
+    DMClienteRelatorios.fdqryRelatorioNovosDependentes.ParamByName('pTipo').AsString := pTipo;
+    DMClienteRelatorios.fdqryRelatorioNovosDependentes.ParamByName('data1').AsDate := pDataInicial;
+    DMClienteRelatorios.fdqryRelatorioNovosDependentes.ParamByName('data2').AsDate   := pDataFinal;
+    DMClienteRelatorios.fdqryRelatorioNovosDependentes.Open;
+  end;
 end;
 
 end.

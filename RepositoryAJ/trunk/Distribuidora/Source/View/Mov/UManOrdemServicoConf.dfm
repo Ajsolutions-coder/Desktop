@@ -1,56 +1,64 @@
 inherited FrmManOrdemServicoConf: TFrmManOrdemServicoConf
   Caption = 'Manuten'#231#227'o de Configura'#231#245'es de OS'
-  ClientHeight = 396
+  ClientHeight = 408
   ClientWidth = 537
-  ExplicitWidth = 543
-  ExplicitHeight = 425
-  PixelsPerInch = 96
+  ExplicitWidth = 553
+  ExplicitHeight = 447
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 350
+    Top = 348
     Width = 537
-    ExplicitTop = 350
+    ExplicitTop = 348
     ExplicitWidth = 537
-    inherited btnFechar: TBitBtn
-      Left = 405
-      ExplicitLeft = 405
+    inherited btnCancelar: TcxButton
+      Left = 232
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 232
     end
-    inherited btnCancelar: TBitBtn
-      Left = 276
-      ExplicitLeft = 276
+    inherited btnConfirmar: TcxButton
+      Left = 333
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 333
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 404
-      ExplicitLeft = 404
+    inherited btnFechar: TcxButton
+      Left = 434
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 434
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 537
-    Height = 350
+    Height = 348
+    ExplicitLeft = -8
+    ExplicitTop = 24
     ExplicitWidth = 537
-    ExplicitHeight = 350
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 348
+    inherited pgcManutencao: TcxPageControl
       Width = 533
-      Height = 346
-      ActivePage = tsBalanca
+      Height = 344
+      ExplicitTop = 2
       ExplicitWidth = 533
-      ExplicitHeight = 346
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ExplicitHeight = 344
+      ClientRectBottom = 344
+      ClientRectRight = 533
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 525
-        ExplicitHeight = 318
+        ExplicitWidth = 533
+        ExplicitHeight = 320
         inherited pnlDadosPrincipais: TPanel
-          Width = 525
-          Height = 318
-          ParentFont = False
-          ExplicitWidth = 525
-          ExplicitHeight = 318
+          Width = 533
+          Height = 320
+          ExplicitTop = 0
+          ExplicitWidth = 533
+          ExplicitHeight = 320
           object grpImpressao: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 515
+            Width = 523
             Height = 72
             Align = alTop
             Caption = '| Impress'#227'o |'
@@ -174,7 +182,7 @@ inherited FrmManOrdemServicoConf: TFrmManOrdemServicoConf
             AlignWithMargins = True
             Left = 5
             Top = 83
-            Width = 515
+            Width = 523
             Height = 72
             Align = alTop
             Caption = '| Estoque Produto |'
@@ -322,7 +330,7 @@ inherited FrmManOrdemServicoConf: TFrmManOrdemServicoConf
             AlignWithMargins = True
             Left = 5
             Top = 239
-            Width = 515
+            Width = 523
             Height = 72
             Align = alTop
             Caption = '| Faturamento |'
@@ -418,7 +426,7 @@ inherited FrmManOrdemServicoConf: TFrmManOrdemServicoConf
             AlignWithMargins = True
             Left = 5
             Top = 161
-            Width = 515
+            Width = 523
             Height = 72
             Align = alTop
             Caption = '| Financeiro |'
@@ -514,22 +522,25 @@ inherited FrmManOrdemServicoConf: TFrmManOrdemServicoConf
           end
         end
       end
-      object tsBalanca: TTabSheet
-        Caption = 'Dados Principais'
+      object tsBalanca: TcxTabSheet
+        Caption = 'Outros'
         ImageIndex = 1
+        ExplicitTop = 22
         object pnlOutros: TPanel
           Left = 0
           Top = 0
-          Width = 525
-          Height = 318
+          Width = 533
+          Height = 320
           Align = alClient
-          ParentBackground = False
           TabOrder = 0
+          ExplicitTop = 3
+          ExplicitWidth = 505
+          ExplicitHeight = 317
           object grpTempo: TGroupBox
             AlignWithMargins = True
             Left = 4
             Top = 4
-            Width = 517
+            Width = 525
             Height = 66
             Align = alTop
             Caption = '| Tempo - em dias |'
@@ -632,7 +643,7 @@ inherited FrmManOrdemServicoConf: TFrmManOrdemServicoConf
             AlignWithMargins = True
             Left = 4
             Top = 76
-            Width = 517
+            Width = 525
             Height = 72
             Align = alTop
             Caption = '| Impress'#227'o |'

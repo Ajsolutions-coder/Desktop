@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, System.SysUtils, System.Classes,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao,
 
   Data.DB,
   Vcl.StdCtrls,
@@ -40,10 +40,15 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, UMovPadrao, dxSkinWXI,
+  dxUIAClasses, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Error,
+  FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async,
+  FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client, cxProgressBar,
+  Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxMaskEdit, cxDropDownEdit,
+  Vcl.DBCtrls;
 
 type
-  TFrmMovNFCe = class(TFrmMovPadrao)
+  TFrmMovNFCe = class(TFrmCadPadrao)
     cxgrdCadastroDBTableView1NF_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NF_MODELO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NF_NUMERO: TcxGridDBColumn;
@@ -53,7 +58,6 @@ type
     cxgrdCadastroDBTableView1NF_PEDIDO_VENDA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NF_VALOR_TOTAL: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NF_DESTINATARIO: TcxGridDBColumn;
-    btnNFe: TBitBtn;
     cxgrdCadastroDBTableView1NF_SERIE: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NF_STATUS: TcxGridDBColumn;
     ilNotaFiscal: TImageList;
@@ -74,45 +78,10 @@ type
     cxgrdCadastroDBTableView1NF_VALOR_DESCONTO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NFE_CAMINHO_PDF: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NF_SELECIONADO: TcxGridDBColumn;
-    grpMarcar: TGroupBox;
-    btnDesmarcar: TBitBtn;
-    btnMarcar: TBitBtn;
     cxgrdCadastroDBTableView1NF_EMAIL_DEST: TcxGridDBColumn;
-    btnEmail: TBitBtn;
     AtualizarStatus1: TMenuItem;
     btnConfiguracao: TBitBtn;
-    grpStatusSefaz: TGroupBox;
-    lblStatus: TLabel;
-    imgVerde: TImage;
-    imgVermelho: TImage;
-    btnStatus: TBitBtn;
-    grpTipoEmissao: TGroupBox;
-    btnIncluirCliente: TSpeedButton;
-    dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE: TJvDBComboBox;
-    grpTroco: TGroupBox;
-    tmr1: TTimer;
-    cxdblbl1: TcxDBLabel;
-    pnlDigitada: TPanel;
-    img4: TImage;
-    lblAberto: TLabel;
-    pnlGerada: TPanel;
-    Label6: TLabel;
-    img6: TImage;
-    pnlPendente: TPanel;
-    Label1: TLabel;
-    img2: TImage;
-    pnlTransmitida: TPanel;
-    Label4: TLabel;
-    img5: TImage;
-    pnlEmail: TPanel;
-    Label2: TLabel;
-    img3: TImage;
-    pnlCancelada: TPanel;
-    Label5: TLabel;
-    img7: TImage;
-    pnlDenegada: TPanel;
-    Label3: TLabel;
-    img1: TImage;
+    tmrIniciar: TTimer;
     mniN1: TMenuItem;
     mniCTRLRSangria1: TMenuItem;
     mniN2: TMenuItem;
@@ -124,11 +93,18 @@ type
     gridItensDBTableView1NF_VENDEDOR: TcxGridDBColumn;
     gridItensDBTableView1VDR_FANTASIA_APELIDO: TcxGridDBColumn;
     gridItensDBTableView1NF_FECHAMENTO_CAIXA: TcxGridDBColumn;
-    pnlPendencia: TPanel;
-    lblMsgPendencia: TLabel;
     tmrPendencia: TTimer;
+    grpStatusSefaz: TGroupBox;
+    imgVerde: TImage;
+    imgVermelho: TImage;
+    btnStatus: TBitBtn;
+    grpMarcar: TGroupBox;
+    btnMarcar: TcxButton;
+    btnDesmarcar: TcxButton;
+    dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE: TDBRadioGroup;
+    btnNFe: TcxButton;
+    btnEmail: TcxButton;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
@@ -142,16 +118,16 @@ type
     procedure btnEmailClick(Sender: TObject);
     procedure ImportarXML1Click(Sender: TObject);
     procedure AtualizarStatus1Click(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
     procedure btnStatusClick(Sender: TObject);
     procedure btnIncluirClienteClick(Sender: TObject);
-    procedure FormResize(Sender: TObject);
-    procedure tmr1Timer(Sender: TObject);
+    procedure tmrIniciarTimer(Sender: TObject);
     procedure mniCTRLRSangria1Click(Sender: TObject);
     procedure mniCTRLSSuprimento1Click(Sender: TObject);
     procedure mniCTRLPImprimirPromissria1Click(Sender: TObject);
     procedure mniCTRlFFechamentodeCaixa1Click(Sender: TObject);
-    procedure tmrPendenciaTimer(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure dbrdEMPN_GERAL_FORMA_EMISSAO_NFCEClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -160,11 +136,9 @@ type
     procedure AbrirTelaSuprimentoSangria(pTipo: string);
     procedure GerarImpressaoPromissoria(pIdNFCe: Integer);
     procedure VerificaStatusSEFAZ();
-    procedure HabilitaDesabilitaPendencias();
+
 
     function RetornaQtdeNFCeSelecionado(): Integer;
-
-
 
   public
     { Public declarations }
@@ -185,7 +159,7 @@ implementation
 uses UDMNotaFiscalEmitida, UClassNotaFiscalEmitida,
   UClassGlobal, UManNFCeEmail,
   UManNotaFiscalImportarXML, UManNFCe, UCadECF, ULoadingNFe, UDMEmpresa, UClassEmpresa, UDMNFCe, UManNotaFiscalEmitida, UManNotaFiscalInutilizada, UFtrNFCe, UFrmNFCeSuprimentoSangria,
-  UFrmNFCePesquisaCliente, UFrmNFCePesquisaProduto;
+  UFrmNFCePesquisaCliente, UFrmNFCePesquisaProduto, UDMBase;
 
 procedure TFrmMovNFCe.AbrirFormularioManutencao;
 begin
@@ -225,9 +199,6 @@ begin
 
   DMNFCe.fdqryLISTA_NOTA_NFCE.Refresh;
   cxgrdCadastro.SetFocus;
-
-  //Habilita pendencias
-  HabilitaDesabilitaPendencias;
 end;
 
 procedure TFrmMovNFCe.AbrirFormularioManutencaoNFCe;
@@ -244,8 +215,6 @@ begin
   end;
   DMNFCe.fdqryLISTA_NOTA_NFCE.Refresh;
   cxgrdCadastro.SetFocus;
-  //Habilita pendencias
-  HabilitaDesabilitaPendencias;
 end;
 
 procedure TFrmMovNFCe.AbrirManutencaoXML;
@@ -318,7 +287,7 @@ begin
   end;
 end;
 
-procedure TFrmMovNFCe.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovNFCe.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TfrmCadECF, frmCadECF);
@@ -352,8 +321,6 @@ begin
   finally
     FreeAndNil(FrmManNFCeEmail);
   end;
-  //Habilita pendencias
-  HabilitaDesabilitaPendencias;
 end;
 
 procedure TFrmMovNFCe.btnExcluirClick(Sender: TObject);
@@ -411,8 +378,6 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
     end;
   end;
-  //Habilita pendencias
-  HabilitaDesabilitaPendencias;
 end;
 
 procedure TFrmMovNFCe.btnIncluirClick(Sender: TObject);
@@ -473,12 +438,6 @@ procedure TFrmMovNFCe.btnStatusClick(Sender: TObject);
 begin
   inherited;
   try
-    //Tela de Aguarde
-    if (FrmLoadingNFe = nil) then
-      FrmLoadingNFe := TFrmLoadingNFe.Create(Self, 'Verificando disponibilidade da SEFAZ', '')
-    else
-      FrmLoadingNFe.mmoResposta.Lines.Add('Verificando disponibilidade da SEFAZ');
-
     try
       // Verificar se Conponente esta Configurado
       if not(vComponenteConfigurado) then
@@ -486,13 +445,9 @@ begin
 
       imgVerde.Visible := UClassNotaFiscalEmitida.VerificarStatus;
       imgVermelho.Visible := not(imgVerde.Visible);
-      Sleep(4000);
-      lblStatus.Caption := UpperCase(TGlobal.GetInstance.SubstituirCaracterEspecial(DMNotaFiscalEmitida.ACBrNFeNota.WebServices.StatusServico.xMotivo, True));
     finally
       vStatusVerificado := True;
       vStatuServicoNFCe := True;
-      FrmLoadingNFe.Close;
-      FreeAndNil(FrmLoadingNFe);
     end;
     SetForegroundWindow(Handle);
   except
@@ -501,8 +456,6 @@ begin
       imgVermelho.Visible := True;
       imgVerde.Visible := False;
       vStatuServicoNFCe := False;
-      lblStatus.Caption := 'INATIVO OU INOPERANTE';
-      //MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
     end;
   end;
 end;
@@ -513,17 +466,29 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovNFCe.FormClose(Sender: TObject;
-  var Action: TCloseAction);
+procedure TFrmMovNFCe.dbrdEMPN_GERAL_FORMA_EMISSAO_NFCEClick(Sender: TObject);
+begin
+  inherited;
+  ConstruiSplash('Aguarde!!! Atualizando parâmetros do sistema.', 'V', False);
+  try
+    if (DMEmpresa.fdqryTB_EMP_CONF_NFE.State in [dsEdit, dsInsert]) then
+      DMEmpresa.fdqryTB_EMP_CONF_NFE.Post;
+
+    TGlobal.GetInstance.CarregarParametrosSistema(TGlobal.GetInstance.EmpId, TGlobal.GetInstance.UsuId);
+    vComponenteConfigurado := False;
+    btnStatusClick(Self);
+  finally
+    DestruirSplash;
+  end;
+end;
+
+procedure TFrmMovNFCe.FormDestroy(Sender: TObject);
 begin
   inherited;
   cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := False;
   DesmarcarTodosNotasFiscaisNFCe(DMNFCe.fdtrnsNFCe);
   UClassNotaFiscalEmitida.FecharQueryListaNFCe();
   DMNFCe.fdqryLISTA_NOTA_NFCE.SQL.Text := SqlPadrao;
-  //FreeAndNil(FrmFtrNotaFiscalEmitida);
-  FrmMovNFCe.Release;
-  FrmMovNFCe := nil;
 end;
 
 procedure TFrmMovNFCe.FormKeyDown(Sender: TObject; var Key: Word;
@@ -556,36 +521,6 @@ begin
   end;
 end;
 
-procedure TFrmMovNFCe.FormResize(Sender: TObject);
-var
-  vTmBotao, vTmLegenda: Integer;
-begin
-  inherited;
-  //Self.WindowState    := wsMaximized;
-  //Botoes
-  vTmBotao            := Trunc((pnlControles.Width - 25) / 10);
-  btnFiltrar.Width    := vTmBotao;
-  btnVisualizar.Width := vTmBotao;
-  btnIncluir.Width    := vTmBotao;
-  btnAlterar.Width    := vTmBotao;
-  btnExcluir.Width    := vTmBotao;
-  btnNFe.Width        := vTmBotao;
-  btnEmail.Width      := vTmBotao;
-  btnImprimir.Width   := vTmBotao;
-  btnOpcoes.Width     := vTmBotao;
-  btnSair.Width       := vTmBotao;
-
-  //Legendas
-  vTmLegenda           := Trunc(grpLegenda.Width / 7);
-  pnlDigitada.Width    := vTmLegenda;
-  pnlGerada.Width      := vTmLegenda;
-  pnlPendente.Width    := vTmLegenda;
-  pnlTransmitida.Width := vTmLegenda;
-  pnlEmail.Width       := vTmLegenda;
-  pnlCancelada.Width   := vTmLegenda;
-  pnlDenegada.Width    := vTmLegenda;
-end;
-
 procedure TFrmMovNFCe.FormShow(Sender: TObject);
 begin
   vAction := 'act_Mov_NFCe';
@@ -593,9 +528,6 @@ begin
   cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := True;
 
   inherited;
-
-  Self.Height := 675;
-  Self.Width := 1120;
 
   // Guarda Sql Query
   SqlPadrao := DMNFCe.fdqryLISTA_NOTA_NFCE.SQL.Text;
@@ -612,10 +544,7 @@ begin
 
   vComponenteConfigurado := False;
 
-  tmr1.Enabled := True;
-
-  //Habilita pendencias
-  HabilitaDesabilitaPendencias;
+  tmrIniciar.Enabled := True;
 end;
 
 procedure TFrmMovNFCe.GerarImpressaoPromissoria(pIdNFCe: Integer);
@@ -703,31 +632,6 @@ begin
   end;
 end;
 
-procedure TFrmMovNFCe.HabilitaDesabilitaPendencias;
-var
-  vTotPen: Integer;
-begin
-  vTotPen := 0;
-  if (DMNFCe.fdqryTB_NFCeECF_NFCE_SERIE.AsInteger > 0) then
-  begin
-    vTotPen := UClassNotaFiscalEmitida.VerificarNFCePendentes(DMNFCe.fdqryTB_NFCeECF_NFCE_SERIE.AsInteger);
-    if (vTotPen > 0) then
-    begin
-      lblMsgPendencia.Caption := 'Existe(m) ' +
-                                 FormatFloat('###00', vTotPen) +
-                                 ' NFC-e pendente(s) de transmissão.';
-      tmrPendencia.Enabled := True;
-      pnlPendencia.Visible := True;
-      lblMsgPendencia.Left := -(lblMsgPendencia.Width);
-    end
-    else
-    begin
-      tmrPendencia.Enabled := False;
-      pnlPendencia.Visible := False;
-    end;
-  end;
-end;
-
 procedure TFrmMovNFCe.ImportarXML1Click(Sender: TObject);
 begin
   inherited;
@@ -783,45 +687,33 @@ begin
 
 end;
 
-procedure TFrmMovNFCe.tmr1Timer(Sender: TObject);
+procedure TFrmMovNFCe.tmrIniciarTimer(Sender: TObject);
 var
   pAberturaEmpresa: TParametro;
 begin
   inherited;
-  if (tmr1.Enabled = True) then
+  if (tmrIniciar.Enabled = True) then
   begin
-    tmr1.Enabled := False;
-
-    FrmMovNFCe.WindowState := wsMaximized;
-    FrmMovNFCe.Refresh;
+    tmrIniciar.Enabled := False;
 
     if (TGlobal.GetInstance.EmpNFCeSerie > 0) then
     begin
       grpStatusSefaz.Visible := True;
-      grpTipoEmissao.Visible := True;
       btnNFe.Visible := True;
       btnStatusClick(Self); //Verifico disponibilidade do sefaz
 
       //Abir configuração empresa
       pAberturaEmpresa.pInteger01 := TGlobal.GetInstance.EmpId;
       UClassEmpresa.AbrirQueryConfNFe(pAberturaEmpresa);
+
+      Self.WindowState := TWindowState.wsMaximized;
     end
     else
     begin
       grpStatusSefaz.Visible := False;
-      grpTipoEmissao.Visible := False;
       btnNFe.Visible := False;
     end;
   end;
-end;
-
-procedure TFrmMovNFCe.tmrPendenciaTimer(Sender: TObject);
-begin
-  inherited;
-  if lblMsgPendencia.Left = pnlPendencia.Width then
-    lblMsgPendencia.Left := -(lblMsgPendencia.Width)
-  else
-    lblMsgPendencia.Left := lblMsgPendencia.Left + 1;
 end;
 
 procedure TFrmMovNFCe.TransmitirNFCe;
@@ -847,16 +739,6 @@ begin
     try
       imgVerde.Visible := UClassNotaFiscalEmitida.VerificarStatus;
       imgVermelho.Visible := not(imgVerde.Visible);
-      lblStatus.Caption := UpperCase(TGlobal.GetInstance.SubstituirCaracterEspecial(DMNotaFiscalEmitida.ACBrNFeNota.WebServices.StatusServico.xMotivo, True));
-
-      if (dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex = 1) then
-      begin
-        dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex := 0;
-
-        UClassNotaFiscalEmitida.AlteraTipoEmissaoNFCe(1);
-
-        TGlobal.GetInstance.CarregarParametrosSistema(TGlobal.GetInstance.EmpId, TGlobal.GetInstance.UsuId);
-      end;
 
       // Verificar se Conponente esta Configurado
       if not(vComponenteConfigurado) then
@@ -875,18 +757,6 @@ begin
       imgVermelho.Visible := True;
       imgVerde.Visible := False;
       vStatuServicoNFCe := False;
-      lblStatus.Caption := 'INATIVO OU INOPERANTE';
-
-      if not(dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex = 1) then
-      begin
-        dbcbbEMPN_GERAL_FORMA_EMISSAO_NFCE.ItemIndex := 1;
-
-        UClassNotaFiscalEmitida.AlteraTipoEmissaoNFCe(9);
-
-        TGlobal.GetInstance.CarregarParametrosSistema(TGlobal.GetInstance.EmpId, TGlobal.GetInstance.UsuId);
-
-        vComponenteConfigurado := UClassNotaFiscalEmitida.ConfigurarComponenteNFE('NFCE');
-      end;
     end;
   end;
 end;

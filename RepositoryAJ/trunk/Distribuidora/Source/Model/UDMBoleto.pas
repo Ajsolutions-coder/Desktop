@@ -83,15 +83,8 @@ type
     fdqryTB_BOLETO_CONFBOLC_TIPO: TStringField;
     fdmtbRETORNO: TFDMemTable;
     dsRETORNO: TDataSource;
-    fdmtbRETORNORET_VALOR_DOCUMENTO: TBCDField;
-    fdmtbRETORNORET_VALOR_RECEBIDO: TCurrencyField;
-    fdmtbRETORNORET_NOSSO_NUMERO: TStringField;
     fdqryLISTA_BOLETOBOL_NOSSO_NUMERO: TStringField;
-    fdmtbRETORNORET_ID: TIntegerField;
-    fdmtbRETORNORET_DT_PROCESSAMENTO: TDateField;
     fdqryLISTA_BOLETOBOL_STATUS: TStringField;
-    fdmtbRETORNORET_STATUS: TStringField;
-    fdmtbRETORNORET_SITUACAO: TStringField;
     fdqryRELATORIO_BOLETO: TFDQuery;
     frxdbdtstRELATORIO_BOLETO: TfrxDBDataset;
     frxrprtRELATORIO_BOLETO: TfrxReport;
@@ -107,7 +100,6 @@ type
     fdqryRELATORIO_BOLETOBOL_PARCELA: TIntegerField;
     fdqryRELATORIO_BOLETOBOL_DATA_QUEBRA: TDateField;
     frxrprt1: TfrxReport;
-    fdmtbRETORNORET_DT_BAIXA: TDateField;
     fdqryLISTA_RETORNO_BOLETO: TFDQuery;
     fdqryTB_RETORNO_BOLETO: TFDQuery;
     dsLISTA_RETORNO_BOLETO: TDataSource;
@@ -300,7 +292,6 @@ type
     fdqryLISTA_REMESSA_BOLETOBOLC_CEDENTE_CONTA: TStringField;
     fdqryLISTA_BOLETO_CONFAGENCIA: TStringField;
     fdqryLISTA_BOLETO_CONFCONTA: TStringField;
-    fdmtbRETORNORET_VALOR_JUROS: TCurrencyField;
     fdqryLISTA_BOLETOREC_CLIENTE: TIntegerField;
     fdqryLISTA_RETORNO_BOLETOREC_CLIENTE: TIntegerField;
     fdqryLISTA_RETORNO_BOLETOREC_DOCUMENTO: TStringField;
@@ -308,12 +299,6 @@ type
     fdqryTB_BOLETO_CONFBOLC_CONTA_BANCO: TStringField;
     fdqryTB_BOLETO_CONFBOLC_CONTA_AGENCIA: TStringField;
     fdqryLISTA_BOLETO_SEM_REMESSABOL_CODIGO_MORA: TStringField;
-    fdmtbRETORNORET_DT_VENCIMENTO: TDateField;
-    fdmtbRETORNORET_VALOR_MULTA: TCurrencyField;
-    fdmtbRETORNORET_VALOR_ABERTO: TCurrencyField;
-    fdmtbRETORNORET_VALOR_TOTAL: TCurrencyField;
-    fdmtbRETORNORET_COBRAR_JUROS: TStringField;
-    fdmtbRETORNORET_VALOR_RESTANTE: TCurrencyField;
     AcBrMail: TACBrMail;
     fdqryTB_BOLETO_CONFBOLC_HOST: TStringField;
     fdqryTB_BOLETO_CONFBOLC_PORTA: TIntegerField;
@@ -323,7 +308,6 @@ type
     fdqryLISTA_BOLETO_CONFBOLC_PORTA: TIntegerField;
     fdqryLISTA_BOLETO_CONFBOLC_EMAIL: TStringField;
     fdqryLISTA_BOLETO_CONFBOLC_SENHA: TStringField;
-    fdmtbRETORNORET_ANTECIPADO: TStringField;
     fdqryLISTA_BOLETO_SEM_REMESSAREC_CLIENTE: TIntegerField;
     fdqryTB_BOLETO_CONFBOLC_ULT_REMESSA: TIntegerField;
     fdqryLISTA_REMESSA_BOLETOBLTR_NR_REMESSA: TIntegerField;
@@ -336,10 +320,6 @@ type
     fdqryPESQUISA_BOL_CONFBOLC_CEDENTE_AGENCIA: TStringField;
     fdqryPESQUISA_BOL_CONFBOLC_CEDENTE_CONTA: TStringField;
     fdqryPESQUISA_BOL_CONFBOLC_CEDENTE_CONVENIO: TStringField;
-    fdmtbRETORNORET_TIPO_OCORRENCIA: TStringField;
-    fdmtbRETORNORET_MOTIVO_OCORRENCIA: TStringField;
-    fdmtbRETORNORET_CODIGO_OCORRENCIA: TStringField;
-    fdmtbRETORNORET_CODIGO_MOTIVO: TStringField;
     fdqryLISTA_BOLETOBOL_DT_ANTECIPACAO: TDateField;
     fdqryLISTA_BOLETOBOL_DT_RET_DESC: TDateField;
     fdqryRETORNO_BOLETOS_LIDOSBOLC_ID: TIntegerField;
@@ -384,14 +364,7 @@ type
     fdqryRETORNO_BOLETOS_LIDOSBOLR_QUEBRA: TDateField;
     fdqryTB_BOLETO_CONFBOLC_RESPONSAVEL_EMISSAO: TStringField;
     fdqryTB_BOLETO_CONFBOLC_CEDENTE_TRANSMISSAO: TStringField;
-    fdmtbRETORNORET_DOCUMENTO: TStringField;
-    fdmtbRETORNORET_STATUS_REC: TStringField;
-    fdmtbRETORNORET_DT_DOCUMENTO: TDateField;
-    fdmtbRETORNORET_CARTEIRA: TStringField;
-    fdmtbRETORNORET_SACADO_NOME: TStringField;
-    fdmtbRETORNORET_SACADO_CNPJ_CPF: TStringField;
     fdqryTB_RETORNO_BOLETOBOLR_DT_ARQUIVO: TDateField;
-    fdmtbRETORNORET_DT_ARQUIVO: TDateField;
     fdqryTB_RETORNO_BOLETOBOLR_OCORRENCIA_BANCO: TStringField;
     fdqryTB_RETORNO_BOLETOBOLR_MOTIVO_BANCO: TStringField;
     fdqryLISTA_RETORNO_BOLETOBOLR_DT_VENCIMENTO: TDateField;
@@ -404,7 +377,6 @@ type
     fdqryLISTA_BOLETO_CONFBOLC_MSG_EMAIL: TBlobField;
     fdqryTB_BOLETO_CONFBOLC_MSG_EMAIL: TBlobField;
     fdqryTB_BOLETO_CONFBOLC_AG_CONTA_DIG: TStringField;
-    fdmtbRETORNORET_NOME_CLIENTE: TStringField;
     fdqryLISTA_BOLETO_SEM_REMESSAREC_JUROS: TBCDField;
     fdqryTB_BOLETO_CONFBOLC_MULTA_DIAS: TIntegerField;
     fdqryTB_BOLETO_CONFBOLC_BOLETO_CONTATO: TStringField;
@@ -428,9 +400,39 @@ type
     fdqryTB_BOLETO_CONFBOLC_EMAIL_TSL: TStringField;
     fdqryLISTA_BOLETO_CONFBOLC_EMAIL_SSL: TStringField;
     fdqryLISTA_BOLETO_CONFBOLC_EMAIL_TSL: TStringField;
-    fdmtbRETORNORET_COD_CLIENTE: TIntegerField;
     fdqryTB_BOLETO_CONFBOLC_TAM_NOSSO_NUM: TIntegerField;
     fdqryTB_BOLETO_CONFBOLC_BYTE_SICREDI: TIntegerField;
+    fdqryTB_BOLETO_CONFBOLC_ABATER_DESPESAS: TStringField;
+    fdqryTB_BOLETO_CONFBOLC_CAMINHO_REPORT: TStringField;
+    fdmtbRETORNORET_STATUS: TStringField;
+    fdmtbRETORNORET_STATUS_REC: TStringField;
+    fdmtbRETORNORET_ID: TIntegerField;
+    fdmtbRETORNORET_NOSSO_NUMERO: TStringField;
+    fdmtbRETORNORET_DT_PROCESSAMENTO: TDateField;
+    fdmtbRETORNORET_VALOR_RECEBIDO: TCurrencyField;
+    fdmtbRETORNORET_SITUACAO: TStringField;
+    fdmtbRETORNORET_DT_BAIXA: TDateField;
+    fdmtbRETORNORET_DT_ARQUIVO: TDateField;
+    fdmtbRETORNORET_VALOR_JUROS: TCurrencyField;
+    fdmtbRETORNORET_DT_VENCIMENTO: TDateField;
+    fdmtbRETORNORET_VALOR_MULTA: TCurrencyField;
+    fdmtbRETORNORET_VALOR_ABERTO: TCurrencyField;
+    fdmtbRETORNORET_VALOR_TOTAL: TCurrencyField;
+    fdmtbRETORNORET_COBRAR_JUROS: TStringField;
+    fdmtbRETORNORET_VALOR_RESTANTE: TCurrencyField;
+    fdmtbRETORNORET_ANTECIPADO: TStringField;
+    fdmtbRETORNORET_TIPO_OCORRENCIA: TStringField;
+    fdmtbRETORNORET_MOTIVO_OCORRENCIA: TStringField;
+    fdmtbRETORNORET_CODIGO_OCORRENCIA: TStringField;
+    fdmtbRETORNORET_CODIGO_MOTIVO: TStringField;
+    fdmtbRETORNORET_DOCUMENTO: TStringField;
+    fdmtbRETORNORET_DT_DOCUMENTO: TDateField;
+    fdmtbRETORNORET_CARTEIRA: TStringField;
+    fdmtbRETORNORET_SACADO_NOME: TStringField;
+    fdmtbRETORNORET_SACADO_CNPJ_CPF: TStringField;
+    fdmtbRETORNORET_NOME_CLIENTE: TStringField;
+    fdmtbRETORNORET_COD_CLIENTE: TIntegerField;
+    fdmtbRETORNORET_VALOR_DOCUMENTO: TCurrencyField;
   private
     { Private declarations }
   public

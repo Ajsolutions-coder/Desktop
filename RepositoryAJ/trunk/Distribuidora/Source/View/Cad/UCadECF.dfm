@@ -3,71 +3,65 @@ inherited frmCadECF: TfrmCadECF
   ClientHeight = 530
   ClientWidth = 765
   OnClose = FormClose
-  ExplicitWidth = 777
-  ExplicitHeight = 568
+  ExplicitWidth = 781
+  ExplicitHeight = 569
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 765
     Height = 489
-    ExplicitLeft = -8
-    ExplicitTop = 0
     ExplicitWidth = 765
     ExplicitHeight = 489
     inherited pnlControles: TPanel
       Top = 424
       Width = 755
-      ExplicitLeft = 2
-      ExplicitTop = 429
+      ExplicitTop = 424
       ExplicitWidth = 755
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 245
       end
       inherited btnAlterar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 346
       end
       inherited btnVisualizar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 144
       end
       inherited btnExcluir: TcxButton
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 447
       end
       inherited btnCancelar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 548
       end
       inherited btnImprimir: TcxButton
         Left = 711
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 850
+        ExplicitLeft = 711
       end
       inherited btnOpcoes: TcxButton
         Left = 510
-        ExplicitLeft = 649
+        ExplicitLeft = 510
       end
       inherited btnSair: TcxButton
         Left = 610
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 755
-        ExplicitTop = 18
+        ExplicitLeft = 610
+      end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
       end
     end
     inherited pnlFiltro: TPanel
       Width = 755
-      ExplicitWidth = 751
+      ExplicitWidth = 755
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'C'#211'DIGO'
           'DESCRI'#199#195'O')
         Text = 'DESCRI'#199#195'O'
-        ExplicitWidth = 204
+        ExplicitWidth = 208
         Width = 208
       end
       inherited edtFiltro: TcxTextEdit
@@ -76,29 +70,28 @@ inherited frmCadECF: TfrmCadECF
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1030
-        ExplicitLeft = 1026
+        ExplicitLeft = 1030
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        Properties.OnChange = nil
-        ExplicitWidth = 353
+        ExplicitWidth = 357
         Width = 357
       end
       inherited btnConfigura: TcxButton
         Left = 712
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 708
+        ExplicitLeft = 712
       end
       inherited btnFiltrar: TcxButton
         Left = 672
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 668
+        ExplicitLeft = 672
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 755
-      Height = 346
-      ExplicitWidth = 751
-      ExplicitHeight = 345
+      Height = 325
+      ExplicitWidth = 755
+      ExplicitHeight = 322
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMECF.dsLISTA_ECF
         object cxgrdCadastroDBTableView1ECFS_STATUS: TcxGridDBColumn
@@ -143,20 +136,26 @@ inherited frmCadECF: TfrmCadECF
       end
     end
     inherited pnlButoon: TPanel
-      Top = 397
+      Top = 376
       Width = 755
-      ExplicitTop = 456
-      ExplicitWidth = 751
+      ExplicitTop = 373
+      ExplicitWidth = 755
       inherited acttb1: TActionToolBar
         Width = 753
-        ExplicitWidth = 749
+        ExplicitWidth = 753
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 403
+      ExplicitTop = 400
+      ExplicitWidth = 755
+      Width = 755
     end
   end
   inherited pnlTitulo: TPanel
     Width = 765
     Caption = 'Cadastro de NFC-e'
-    ExplicitWidth = 761
+    ExplicitWidth = 765
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 56

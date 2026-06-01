@@ -867,8 +867,6 @@ object frmGeradorRelatorio: TfrmGeradorRelatorio
     Caption = 'pnlPrincipal'
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 830
-    ExplicitHeight = 561
     object lbRelatorios: TLabel
       AlignWithMargins = True
       Left = 5
@@ -925,8 +923,6 @@ object frmGeradorRelatorio: TfrmGeradorRelatorio
       Caption = 'pnlRelatorios'
       ShowCaption = False
       TabOrder = 1
-      ExplicitWidth = 820
-      ExplicitHeight = 276
       object Label1: TLabel
         Left = 2
         Top = 307
@@ -969,8 +965,6 @@ object frmGeradorRelatorio: TfrmGeradorRelatorio
         TabOrder = 0
         ViewStyle = vsReport
         OnClick = lvRelatoriosClick
-        ExplicitWidth = 617
-        ExplicitHeight = 259
       end
       object pnlControleRel: TPanel
         Left = 958
@@ -983,8 +977,6 @@ object frmGeradorRelatorio: TfrmGeradorRelatorio
         Caption = 'pnlControleRel'
         ShowCaption = False
         TabOrder = 1
-        ExplicitLeft = 619
-        ExplicitHeight = 259
         object btnNovoRelatorio: TcxButton
           Left = 2
           Top = 2
@@ -1736,7 +1728,6 @@ object frmGeradorRelatorio: TfrmGeradorRelatorio
           Font.Style = [fsBold]
           ParentFont = False
           OnClick = btnFecharClick
-          ExplicitTop = 227
         end
       end
     end
@@ -1752,7 +1743,6 @@ object frmGeradorRelatorio: TfrmGeradorRelatorio
       Caption = 'pnlTopo'
       ShowCaption = False
       TabOrder = 0
-      ExplicitWidth = 820
       object pnl_treerelpasta: TPanel
         Left = 2
         Top = 2
@@ -1761,7 +1751,6 @@ object frmGeradorRelatorio: TfrmGeradorRelatorio
         Align = alClient
         BevelOuter = bvNone
         TabOrder = 0
-        ExplicitWidth = 615
       end
       object pnlControle: TPanel
         Left = 956
@@ -1774,7 +1763,6 @@ object frmGeradorRelatorio: TfrmGeradorRelatorio
         Caption = 'pnlControle'
         ShowCaption = False
         TabOrder = 1
-        ExplicitLeft = 617
         object btnNovoFolder: TcxButton
           Left = 2
           Top = 2

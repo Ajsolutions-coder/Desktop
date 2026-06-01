@@ -31,7 +31,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter;
+  dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TFrmManRecepcaoPedido = class(TFrmManPadrao)
@@ -61,7 +66,7 @@ type
     cxgrdbclmncxgrdbtblvw1REPI_VALOR_TOTAL: TcxGridDBColumn;
     lbl10: TLabel;
     dbcbbRECP_STATUS: TJvDBComboBox;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -100,7 +105,7 @@ type
     btnAlterarItem: TBitBtn;
     btnExcluirItem: TBitBtn;
     btnVisualizarItem: TBitBtn;
-    tsOutrasInformacoes: TTabSheet;
+    tsOutrasInformacoes: TcxTabSheet;
     pnlOutrasInformacoes: TPanel;
     pnlTop: TPanel;
     pnlRight: TPanel;
@@ -239,7 +244,7 @@ begin
     edtNomeUsuarioBloqueio.Text := UClassUsuario.RetornarDadosUsuario(DMRecepcaoPedido.fdqryTB_RECEPCAO_PEDIDORECP_USUARIO_DESBLOQUEIO.AsInteger).UsuNome;
     pgcManutencao.ActivePage := tsDadosPrincipais;
     if (DMRecepcaoPedido.fdqryTB_RECEPCAO_PEDIDORECP_STATUS.AsString = 'B') then
-      pgcManutencao.ActivePage := tsOutrasInformacoes
+      pgcManutencao.ActivePageIndex := tsOutrasInformacoes.PageIndex
     else
     if (Acao = 'A') then
     begin
@@ -492,7 +497,7 @@ procedure TFrmManRecepcaoPedido.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     if (Key = VK_F2) and (btnIncluirItem.Enabled) then
       btnIncluirItem.Click
@@ -507,7 +512,7 @@ begin
       btnExcluirItem.Click
   end
   else
-  if (pgcManutencao.ActivePage = tsOutrasInformacoes) then
+  if (pgcManutencao.ActivePage.Name = 'tsOutrasInformacoes') then
   begin
     if (Key = VK_F9) and (btnDesbloquear.Enabled) and (Acao = 'A')then
       btnDesbloquear.Click;
@@ -533,7 +538,7 @@ end;
 procedure TFrmManRecepcaoPedido.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_RECEPCAO_PEDIDO', DMRecepcaoPedido.fdqryTB_RECEPCAO_PEDIDORECP_VENDEDOR.AsString + DMRecepcaoPedido.fdqryTB_RECEPCAO_PEDIDORECP_ID.AsString, DMRecepcaoPedido.fdtrnsRecepcaoPedido);

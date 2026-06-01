@@ -38,7 +38,7 @@ uses
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
   FireDAC.Comp.DataSet, FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin,
   Vcl.ActnMan, Vcl.ActnCtrls, cxTextEdit, cxMaskEdit, cxDropDownEdit,UClassGlobal,
-  cxCheckBox;
+  cxCheckBox, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovBorderoResiduo = class(TFrmCadPadrao)

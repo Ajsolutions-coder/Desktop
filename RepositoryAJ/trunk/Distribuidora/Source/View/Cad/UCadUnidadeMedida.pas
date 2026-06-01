@@ -40,7 +40,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TFrmCadUnidadeMedida = class(TFrmCadPadrao)
@@ -48,11 +49,11 @@ type
     cxgrdbclmnCadastroDBTableView1UN_DESCRICAO: TcxGridDBColumn;
     gridItensDBTableView1UN_FRACIONADO: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -108,12 +109,10 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmCadUnidadeMedida.FormClose(Sender: TObject;
-  var Action: TCloseAction);
+procedure TFrmCadUnidadeMedida.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassUnidadeMedida.FecharQueryLista();
-  DMUnidadeMedida.fdqryLISTA_UNIDADE_MEDIDA.SQL.Text := SqlPadrao;
 end;
 
 procedure TFrmCadUnidadeMedida.FormShow(Sender: TObject);
@@ -121,7 +120,7 @@ begin
   vAction:='act_Cad_Unidade_Medida';
   inherited;
   // Guarda Sql Query
-  SqlPadrao := DMUnidadeMedida.fdqryLISTA_UNIDADE_MEDIDA.SQL.Text;
+  DefinirQueryPadrao(DMUnidadeMedida.fdqryLISTA_UNIDADE_MEDIDA);
   // Abrir a Query que apresenta os dados no GRID
   UClassUnidadeMedida.FecharQueryLista;
   UClassUnidadeMedida.AbrirQueryLista();

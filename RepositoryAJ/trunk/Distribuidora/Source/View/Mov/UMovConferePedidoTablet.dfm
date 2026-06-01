@@ -18,17 +18,20 @@ inherited frmMovConferePedidoTablet: TfrmMovConferePedidoTablet
       ExplicitWidth = 1164
       inherited btnFiltrar: TBitBtn
         Left = 274
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 274
       end
       inherited btnVisualizar: TBitBtn
         Left = 377
+        DoubleBuffered = True
         ExplicitLeft = 377
       end
       inherited btnIncluir: TBitBtn
         Left = 384
         Top = 72
         Caption = 'Conferir [F2]'
+        DoubleBuffered = True
         Enabled = False
         Glyph.Data = {
           B60D0000424DB60D000000000000360000002800000030000000180000000100
@@ -148,6 +151,7 @@ inherited frmMovConferePedidoTablet: TfrmMovConferePedidoTablet
       inherited btnAlterar: TBitBtn
         Left = 480
         Caption = 'Conferir [F3]'
+        DoubleBuffered = True
         Glyph.Data = {
           B60D0000424DB60D000000000000360000002800000030000000180000000100
           180000000000800D0000120B0000120B00000000000000000000FF00FFFF00FF
@@ -264,6 +268,7 @@ inherited frmMovConferePedidoTablet: TfrmMovConferePedidoTablet
       inherited btnExcluir: TBitBtn
         Left = 808
         Top = 79
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 808
@@ -272,6 +277,7 @@ inherited frmMovConferePedidoTablet: TfrmMovConferePedidoTablet
       inherited btnCancelar: TBitBtn
         Left = 911
         Top = 79
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 911
@@ -279,10 +285,12 @@ inherited frmMovConferePedidoTablet: TfrmMovConferePedidoTablet
       end
       inherited btnImprimir: TBitBtn
         Left = 583
+        DoubleBuffered = True
         ExplicitLeft = 583
       end
       inherited btnSair: TBitBtn
         Left = 787
+        DoubleBuffered = True
         ExplicitLeft = 787
       end
       inherited btnOpcoes: TcxButton

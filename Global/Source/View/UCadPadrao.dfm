@@ -12,6 +12,7 @@ object FrmCadPadrao: TFrmCadPadrao
   KeyPreview = True
   Position = poScreenCenter
   OnActivate = FormActivate
+  OnDestroy = FormDestroy
   OnKeyDown = FormKeyDown
   OnShow = FormShow
   TextHeight = 13
@@ -35,8 +36,6 @@ object FrmCadPadrao: TFrmCadPadrao
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 1147
-    ExplicitHeight = 549
     object pnlControles: TPanel
       Left = 5
       Top = 485
@@ -56,8 +55,6 @@ object FrmCadPadrao: TFrmCadPadrao
       ParentFont = False
       ShowCaption = False
       TabOrder = 2
-      ExplicitTop = 484
-      ExplicitWidth = 1137
       object btnIncluir: TcxButton
         Left = 106
         Top = 2
@@ -65,7 +62,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Height = 53
         Align = alLeft
         Caption = 'Incluir [F2]'
-        LookAndFeel.NativeStyle = True
+        LookAndFeel.NativeStyle = False
         LookAndFeel.SkinName = ''
         OptionsImage.ImageIndex = 55
         OptionsImage.Images = DMBase.ilControles
@@ -86,7 +83,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Height = 53
         Align = alLeft
         Caption = 'Alterar [F3]'
-        LookAndFeel.NativeStyle = True
+        LookAndFeel.NativeStyle = False
         LookAndFeel.SkinName = ''
         OptionsImage.ImageIndex = 1
         OptionsImage.Images = DMBase.ilControles
@@ -107,7 +104,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Height = 53
         Align = alLeft
         Caption = 'Visualizar [F4]'
-        LookAndFeel.NativeStyle = True
+        LookAndFeel.NativeStyle = False
         LookAndFeel.SkinName = ''
         OptionsImage.ImageIndex = 87
         OptionsImage.Images = DMBase.ilControles
@@ -128,7 +125,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Height = 53
         Align = alLeft
         Caption = 'Excluir [F10]'
-        LookAndFeel.NativeStyle = True
+        LookAndFeel.NativeStyle = False
         LookAndFeel.SkinName = ''
         OptionsImage.ImageIndex = 2
         OptionsImage.Images = DMBase.ilControles
@@ -149,7 +146,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Height = 53
         Align = alLeft
         Caption = 'Cancelar [F11]'
-        LookAndFeel.NativeStyle = True
+        LookAndFeel.NativeStyle = False
         LookAndFeel.SkinName = ''
         OptionsImage.ImageIndex = 58
         OptionsImage.Images = DMBase.ilControles
@@ -170,7 +167,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Height = 53
         Align = alLeft
         Caption = 'Imprimir [F8]'
-        LookAndFeel.NativeStyle = True
+        LookAndFeel.NativeStyle = False
         LookAndFeel.SkinName = ''
         OptionsImage.ImageIndex = 48
         OptionsImage.Images = DMBase.ilControles
@@ -192,7 +189,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Caption = 'Op'#231#245'es [F6]'
         DropDownMenu = pmOpcoes
         Kind = cxbkOfficeDropDown
-        LookAndFeel.NativeStyle = True
+        LookAndFeel.NativeStyle = False
         OptionsImage.ImageIndex = 107
         OptionsImage.Images = DMBase.ilControles
         OptionsImage.Layout = blGlyphTop
@@ -211,7 +208,7 @@ object FrmCadPadrao: TFrmCadPadrao
         Height = 53
         Align = alLeft
         Caption = 'Fechar [ESC]'
-        LookAndFeel.NativeStyle = True
+        LookAndFeel.NativeStyle = False
         LookAndFeel.SkinName = ''
         OptionsImage.ImageIndex = 57
         OptionsImage.Images = DMBase.ilControles
@@ -255,16 +252,15 @@ object FrmCadPadrao: TFrmCadPadrao
       ParentBackground = False
       ParentFont = False
       TabOrder = 0
-      ExplicitWidth = 1137
       DesignSize = (
         1141
         46)
       object lb2: TLabel
         Left = 10
         Top = 1
-        Width = 112
+        Width = 257
         Height = 13
-        Caption = 'Texto a ser pesquisado'
+        Caption = 'Texto a ser pesquisado (Tecle ENTER para pesquisar)'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -11
@@ -286,7 +282,6 @@ object FrmCadPadrao: TFrmCadPadrao
         TabOrder = 0
         Text = 'CONTEM'
         Visible = False
-        ExplicitWidth = 75
         Height = 21
         Width = 79
       end
@@ -324,7 +319,6 @@ object FrmCadPadrao: TFrmCadPadrao
         StyleHot.TextStyle = []
         TabOrder = 3
         Visible = False
-        ExplicitLeft = 1034
       end
       object edtPesquisaRapida: TcxTextEdit
         Left = 655
@@ -333,10 +327,8 @@ object FrmCadPadrao: TFrmCadPadrao
         AutoSize = False
         Enabled = False
         Properties.CharCase = ecUpperCase
-        Properties.OnChange = edtPesquisaRapidaPropertiesChange
         TabOrder = 1
         Visible = False
-        ExplicitWidth = 361
         Height = 21
         Width = 365
       end
@@ -388,7 +380,6 @@ object FrmCadPadrao: TFrmCadPadrao
         Font.Name = 'Tahoma'
         Font.Style = [fsBold]
         ParentFont = False
-        ExplicitLeft = 1094
       end
       object btnFiltrar: TcxButton
         Left = 1058
@@ -438,7 +429,6 @@ object FrmCadPadrao: TFrmCadPadrao
         Font.Name = 'Tahoma'
         Font.Style = [fsBold]
         ParentFont = False
-        ExplicitLeft = 1054
       end
     end
     object cxgrdCadastro: TcxGrid
@@ -454,13 +444,13 @@ object FrmCadPadrao: TFrmCadPadrao
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitWidth = 1137
-      ExplicitHeight = 406
+      ExplicitHeight = 386
       object cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnMouseUp = cxgrdCadastroDBTableView1MouseUp
         Navigator.Buttons.CustomButtons = <>
         ScrollbarAnnotations.CustomAnnotations = <>
         OnCellDblClick = cxgrdCadastroDBTableView1CellDblClick
+        OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         DataController.Filter.Options = [fcoCaseInsensitive]
         DataController.Summary.DefaultGroupSummaryItems = <>
         DataController.Summary.FooterSummaryItems = <>
@@ -495,8 +485,6 @@ object FrmCadPadrao: TFrmCadPadrao
       Height = 27
       Align = alBottom
       TabOrder = 3
-      ExplicitTop = 457
-      ExplicitWidth = 1137
       object acttb1: TActionToolBar
         Left = 1
         Top = 1
@@ -516,7 +504,6 @@ object FrmCadPadrao: TFrmCadPadrao
         Font.Style = []
         ParentFont = False
         Spacing = 0
-        ExplicitWidth = 1135
       end
     end
     object pgbStatus: TcxProgressBar
@@ -570,7 +557,6 @@ object FrmCadPadrao: TFrmCadPadrao
     ParentFont = False
     TabOrder = 1
     Visible = False
-    ExplicitWidth = 1147
   end
   object cxstylrpstryCores: TcxStyleRepository
     Left = 32
@@ -798,7 +784,7 @@ object FrmCadPadrao: TFrmCadPadrao
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 46034.681171261570000000
+      ReportDocument.CreationDate = 46165.549201388890000000
       TimeFormat = 0
       OptionsCards.AutoWidth = True
       OptionsCards.InterCardsSpaceHorz = 2

@@ -2,50 +2,53 @@ inherited FrmManMovimentoContaBancaria: TFrmManMovimentoContaBancaria
   Caption = 'Movimento de Conta Banc'#225'ria'
   ClientHeight = 469
   ClientWidth = 576
-  ExplicitWidth = 582
-  ExplicitHeight = 498
-  PixelsPerInch = 96
+  ExplicitWidth = 592
+  ExplicitHeight = 508
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 423
+    Top = 409
     Width = 576
-    ExplicitTop = 423
+    ExplicitTop = 409
     ExplicitWidth = 576
-    inherited btnFechar: TBitBtn
-      Left = 444
-      ExplicitLeft = 444
+    inherited btnCancelar: TcxButton
+      Left = 271
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 271
     end
-    inherited btnCancelar: TBitBtn
-      Left = 315
-      ExplicitLeft = 315
+    inherited btnConfirmar: TcxButton
+      Left = 372
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 372
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 443
-      ExplicitLeft = 443
+    inherited btnFechar: TcxButton
+      Left = 473
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 473
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 576
-    Height = 423
+    Height = 409
     ExplicitWidth = 576
-    ExplicitHeight = 423
+    ExplicitHeight = 409
     inherited pgcManutencao: TPageControl
       Width = 572
-      Height = 419
+      Height = 405
       ParentFont = False
       ExplicitWidth = 572
-      ExplicitHeight = 419
+      ExplicitHeight = 405
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 564
-        ExplicitHeight = 391
+        ExplicitHeight = 377
         inherited pnlDadosPrincipais: TPanel
           Width = 564
-          Height = 391
+          Height = 377
           ParentFont = False
           ExplicitWidth = 564
-          ExplicitHeight = 391
+          ExplicitHeight = 377
           object lbl1: TLabel
             Left = 10
             Top = 12
@@ -665,7 +668,7 @@ inherited FrmManMovimentoContaBancaria: TFrmManMovimentoContaBancaria
           object grp1: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 277
+            Top = 263
             Width = 554
             Height = 109
             Align = alBottom
@@ -1223,7 +1226,7 @@ inherited FrmManMovimentoContaBancaria: TFrmManMovimentoContaBancaria
           Left = 0
           Top = 0
           Width = 564
-          Height = 391
+          Height = 377
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1236,12 +1239,13 @@ inherited FrmManMovimentoContaBancaria: TFrmManMovimentoContaBancaria
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitHeight = 391
           object grp3: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
             Width = 554
-            Height = 381
+            Height = 367
             Align = alClient
             Caption = '| Observa'#231#227'o |'
             Font.Charset = DEFAULT_CHARSET
@@ -1251,6 +1255,7 @@ inherited FrmManMovimentoContaBancaria: TFrmManMovimentoContaBancaria
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitHeight = 381
             object dbmmo1: TcxDBMemo
               AlignWithMargins = True
               Left = 5
@@ -1267,7 +1272,8 @@ inherited FrmManMovimentoContaBancaria: TFrmManMovimentoContaBancaria
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 358
+              ExplicitHeight = 358
+              Height = 344
               Width = 544
             end
           end

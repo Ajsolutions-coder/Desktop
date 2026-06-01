@@ -2,7 +2,7 @@ unit UClassFechamentoCaixa;
 
 interface
 
-uses UClassGlobal, DB, FireDAC.Comp.Client, UDMBase, SysUtils, System.Classes, Vcl.Forms;
+uses UClassGlobal, DB, FireDAC.Comp.Client, UDMBase, SysUtils, System.Classes, Vcl.Forms, System.StrUtils;
 
 Type
   TIniciarDiaCx = Class
@@ -79,6 +79,8 @@ procedure AbrirQueryListaBorderoPag(pFechamento: Integer);
 procedure AbrirQueryListaSupSan(pFechamento: Integer);
 procedure AbrirQueryListaSupSanCupomFiscal(pFechamento: Integer);
 procedure AbrirQueryListaSupSanNFCe(pFechamento: Integer);
+procedure ImprimeResumoSuprimento(pFechamento: Integer);
+procedure ImprimeResumoSangria(pFechamento: Integer);
 
 // Cupom Fiscal
 procedure AbrirQueryListaCupomFiscal(pFechamento: Integer);
@@ -96,9 +98,9 @@ procedure IncluirNFCeSupSangriaFechamento(pECF, pFechamento: integer);
 procedure CalcularNFCeValoresFechamento(pFechamento: Integer);
 
 // Imprimir
-procedure AbrirQueryImpressao(pFechamento: Integer);
-procedure AbrirQueryImpressaoItens(pFechamento: Integer);
-procedure ImprimirFechamentoCaixa(pFechamento: integer);
+procedure AbrirQueryImpressao(pFechamento: Integer; pDataFx: TDate);
+procedure AbrirQueryImpressaoItens(pFechamento: Integer; pDataFx: TDate);
+procedure ImprimirFechamentoCaixa(pFechamento: integer; pDataFx: TDate; pECF: string = '');
 
 // Relatorio de Fechamento de Caixa
 procedure AbrirQueryRelatorioFechamento(pSistema, pStatus, pFechamento, pCaixa, pUsuario: string; pDatainicial, pDataFinal: TDate);
@@ -130,6 +132,8 @@ procedure AbrirQueryListaOS(pFechamento: Integer);
 procedure IncluirOSFechamento(pFechamento, pCaixa: integer; pTipo: string = ''; pDtFat: TDate = 0);
 procedure CancelarOSFechamento(pFechamento: integer);
 procedure CalcularValoresFechamentoOS(pFechamento: Integer);
+
+procedure AbrirQueryListaGeladeira;
 
 var
     QryAnterior, QryNovo: TFDQuery;
@@ -188,7 +192,10 @@ begin
   begin
     // Gravar Auditoria
     QryNovoConf := DMFechamentoCaixa.fdqryTB_FX_CX_CONFIG;
-    UClassAuditoria.AuditarQuery('TB_FECHAMENTO_CAIXA_CONFIG', 'FECHAMENTO CAIXA CONFIG', DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_EMPRESA.AsString, 'CONFIGURACAO PEDIDO COMPRA', vAcaoConf, getNow, QryAnteriorConf, QryNovoConf, DMFechamentoCaixa.fdtrnsFechamentoCaixa, TGlobal.GetInstance.UsuId);
+    UClassAuditoria.AuditarQuery('TB_FECHAMENTO_CAIXA_CONFIG', 'FECHAMENTO CAIXA CONFIG',
+                                  DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_EMPRESA.AsString,
+                                  'CONFIGURACAO PEDIDO COMPRA', vAcaoConf, getNow, QryAnteriorConf,
+                                  QryNovoConf, DMFechamentoCaixa.fdtrnsFechamentoCaixa, TGlobal.GetInstance.UsuId);
     // Gravar configuração
     if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIG.State in [dsEdit, dsInsert]) then
     DMFechamentoCaixa.fdqryTB_FX_CX_CONFIG.Post;
@@ -212,7 +219,7 @@ procedure AbrirQueryLista();
 begin
   DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXA.Close;
   DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXA.ParamByName('fhc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXA.ParamByName('fhc_dt_fechamento').AsDateTime := getDate;
+  //DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXA.ParamByName('fhc_dt_fechamento').AsDateTime := getDate;
   DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXA.Open();
 end;
 
@@ -271,6 +278,9 @@ begin
 
   // Abrir Query Itens
   UClassFechamentoCaixa.AbrirQueryListaItens(DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger);
+
+  if (TGlobal.GetInstance.EmpTipoEmpresa = 'R') then
+    UClassFechamentoCaixa.AbrirQueryListaGeladeira();
 
   if (DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_SISTEMA.AsString = 'N') then
   begin
@@ -333,7 +343,10 @@ begin
     DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_STATUS.AsString  := 'A';
     DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_SISTEMA.AsString := pAbertura.pString01;
     DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ECF.AsInteger    := pAbertura.pInteger02;
-    DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_CAIXA.AsInteger  := pAbertura.pInteger03;
+
+    if (pAbertura.pInteger03 > 0) then
+      DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_CAIXA.AsInteger  := pAbertura.pInteger03;
+
     DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_USUARIO.AsInteger := TGlobal.GetInstance.UsuId;
     DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_QTDE_VENDA.AsInteger := 0;
     DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_VALOR_VENDA.AsCurrency := 0;
@@ -354,13 +367,13 @@ begin
     // Não Fiscal
     if (DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_SISTEMA.AsString = 'N') then
     begin
-      if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_SOMAR_PRE_VENDA.AsString = 'S') then
+      if (ifthen(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_SOMAR_PRE_VENDA.AsString = 'N', 'N', 'S') = 'S') then
       begin
         // Colocar todas Vendas desse caixa que ainda não pertencem a nenhum fechamento no Fechamento de Caixa Atual
         UClassFechamentoCaixa.IncluirOrcamentosFechamento(DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ECF.AsInteger,
                                                           DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger,
                                                           pAbertura.pInteger03,
-                                                          pAbertura.pString02,
+                                                          ifthen(DMOrcamento.fdqryTB_ECFECF_FC_CX_IMPORTADO.AsString = 'N', 'N', 'S'),
                                                           pAbertura.pData01);
 
         // Colocar todas Sup/Sangria desse caixa que ainda não pertencem a nenhum fechamento no Fechamento de Caixa Atual
@@ -368,12 +381,12 @@ begin
                                                           DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger);
       end;
 
-      if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_SOMAR_OS.AsString = 'S') then
+      if (ifthen(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_SOMAR_OS.AsString = 'N', 'N', 'S') = 'S') then
       begin
         // Colocar todas Vendas desse caixa que ainda não pertencem a nenhum fechamento no Fechamento de Caixa Atual
         UClassFechamentoCaixa.IncluirOSFechamento(DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger,
                                                   pAbertura.pInteger03,
-                                                  pAbertura.pString02,
+                                                  ifthen(DMOrcamento.fdqryTB_ECFECF_FC_CX_IMPORTADO.AsString = 'N', 'N', 'S'),
                                                   pAbertura.pData01);
       end;
 
@@ -383,10 +396,10 @@ begin
 
       DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXA.Edit;
 
-      if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_SOMAR_PRE_VENDA.AsString = 'S') then
+      if (ifthen(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_SOMAR_PRE_VENDA.AsString = 'N', 'N', 'S') = 'S') then
         UClassFechamentoCaixa.CalcularValoresFechamento(DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger);
 
-      if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_SOMAR_OS.AsString = 'S') then
+      if (ifthen(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_SOMAR_OS.AsString = 'N', 'N', 'S') = 'S') then
         UClassFechamentoCaixa.CalcularValoresFechamentoOS(DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger);
 
       DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEM.Refresh;
@@ -586,6 +599,7 @@ begin
   DMFechamentoCaixa.fdqryLISTA_CHEQUE_RECEBIDO_CUP.Close;
   DMFechamentoCaixa.fdqryLISTA_BORDERO_PAG.Close;
   DMFechamentoCaixa.fdqryLISTA_BORDERO_REC.Close;
+  DMFechamentoCaixa.fdqryLISTA_MOV_GELADEIRA.Close;
   // Fehar Query que mostra auditoria do registro
   UClassAuditoria.FecharQueryAuditoriaRegistro;
 end;
@@ -921,11 +935,17 @@ begin
     while not(DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEM.Eof) do
     begin
 
-       DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_TOTAL.AsCurrency := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_TOTAL.AsCurrency
-                                                   + DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_TOTAL_MOEDA.AsCurrency;
+       if (DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_ESPECIE_MOEDA.AsString <> 'TR') then
+       begin
+         DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_TOTAL.AsCurrency := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_TOTAL.AsCurrency
+                                                     + DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_TOTAL_MOEDA.AsCurrency;
+       end;
 
-       DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_GAVETA.AsCurrency := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_GAVETA.AsCurrency
-                                                   + DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_GAVETA.AsCurrency;
+       if (DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_ESPECIE_MOEDA.AsString <> 'TR') then
+       begin
+         DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_GAVETA.AsCurrency := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_GAVETA.AsCurrency
+                                                     + DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_GAVETA.AsCurrency;
+       end;
 
        DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_DIFERENCA.AsCurrency := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFC_VALOR_DIFERENCA.AsCurrency
                                                    + DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_DIFERENCA.AsCurrency;
@@ -976,6 +996,9 @@ var
   begin
     if (pMoeda = 'DN') then
       vDescMoeda := 'DINHEIRO'
+    else
+    if (pMoeda = 'PX') then
+      vDescMoeda := 'PIX'
     else
     if (pMoeda = 'CH') then
       vDescMoeda := 'CHEQUE';
@@ -1029,6 +1052,12 @@ begin
                      DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_SANGRIA.AsCurrency),
                     DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger);
 
+  if ((DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEM.Locate('fhci_especie_moeda', 'PX'))) then
+    MovimentarCaixa('PX',
+                    'FEC.PDV',
+                    (DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_GAVETA.AsCurrency +
+                     DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_SANGRIA.AsCurrency),
+                    DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger);
 
   if ((DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEM.Locate('fhci_especie_moeda', 'CH'))) then
     MovimentarCaixa('CH',
@@ -1387,7 +1416,11 @@ begin
                                                                                   (DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_SANGRIA.AsCurrency +
                                                                                   DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_PAGO.AsCurrency));
 
-  DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_GAVETA.AsCurrency     := DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_TOTAL_MOEDA.AsCurrency;
+  if (pEspecieMoeda = 'DN') then
+    DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_GAVETA.AsCurrency     := DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_TOTAL_MOEDA.AsCurrency
+  else
+    DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_VALOR_GAVETA.AsCurrency     := 0;
+
   DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEMFHCI_DIFERENCA.AsCurrency        := 0;
 
   DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_ITEM.Post;
@@ -1465,12 +1498,12 @@ begin
     Query.SQL.Add('    Sum(coalesce(tb_orcamento.orc_valor_troco, 0)) as Valor_Troco,              ');
     Query.SQL.Add('    sum(coalesce(tb_orcamento.orc_valor_total, 0)) as Valor_Total,              ');
     Query.SQL.Add('    sum(coalesce(tb_orcamento.orc_vlr_taxa_entrga, 0)) as Valor_taxa_entrega    ');
-    Query.SQL.Add('from tb_orcamento                                                    ');
-    Query.SQL.Add('where                                                                ');
-    Query.SQL.Add('      (tb_orcamento.orc_empresa = :orc_empresa)                      ');
-    Query.SQL.Add('   and                                                               ');
-    Query.SQL.Add('      (tb_orcamento.orc_fechamento_caixa = :orc_fechamento_caixa)    ');
-    Query.SQL.Add('   and                                                               ');
+    Query.SQL.Add('from tb_orcamento                                                               ');
+    Query.SQL.Add('where                                                                           ');
+    Query.SQL.Add('      (tb_orcamento.orc_empresa = :orc_empresa)                                 ');
+    Query.SQL.Add('   and                                                                          ');
+    Query.SQL.Add('      (tb_orcamento.orc_fechamento_caixa = :orc_fechamento_caixa)               ');
+    Query.SQL.Add('   and                                                                          ');
     Query.SQL.Add('   ((tb_orcamento.orc_status = ''F'') or (tb_orcamento.orc_status = ''I'')) ');
     Query.ParamByName('orc_empresa').AsInteger          := TGlobal.GetInstance.EmpId;
     Query.ParamByName('orc_fechamento_caixa').AsInteger := pFechamento;
@@ -1682,6 +1715,7 @@ begin
       Query.SQL.Add('     sum(tb_bordero_recebimento.bdr_valor_juros) as bdr_valor_juros,                           ');
       Query.SQL.Add('     sum(tb_bordero_recebimento.bdr_valor_mov_bancaria) as bdr_valor_mov_bancaria,             ');
       Query.SQL.Add('     sum(tb_bordero_recebimento.bdr_valor_recebido_dinheiro) as bdr_valor_recebido_dinheiro,   ');
+      Query.SQL.Add('     sum(tb_bordero_recebimento.bdr_valor_recebido_pix) as bdr_valor_recebido_pix,             ');
       Query.SQL.Add('     sum(tb_bordero_recebimento.bdr_valor_recebido_cartao) as bdr_valor_recebido_cartao        ');
       Query.SQL.Add(' from tb_bordero_recebimento                                                                   ');
       Query.SQL.Add(' where                                                                                         ');
@@ -1716,6 +1750,14 @@ begin
                                                         0,
                                                         0,
                                                         Query.FieldByName('bdr_valor_recebido_dinheiro').AsCurrency);
+
+          if (Query.FieldByName('bdr_valor_recebido_pix').AsCurrency > 0) then
+            UClassFechamentoCaixa.IncluirItemFechamento(pFechamento,
+                                                        'PX',
+                                                        0,
+                                                        0,
+                                                        0,
+                                                        Query.FieldByName('bdr_valor_recebido_pix').AsCurrency);
 
           if (Query.FieldByName('bdr_valor_mov_bancaria').AsCurrency > 0)then
             UClassFechamentoCaixa.IncluirItemFechamento(pFechamento,
@@ -2008,54 +2050,144 @@ begin
   end;
 end;
 
-procedure ImprimirFechamentoCaixa(pFechamento: integer);
+procedure ImprimirFechamentoCaixa(pFechamento: integer; pDataFx: TDate; pECF: string = '');
 begin
   //Abro a configuração
   UClassFechamentoCaixa.AbrirQueryConf;
-
-  try
-    if FileExists(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_ARQUIVO_IMPRESSAO.AsString) then
-    begin
-      UClassFechamentoCaixa.AbrirQueryImpressao(pFechamento);
-      if (DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.RecordCount > 0) then
+//
+//  if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_TIPO_IMPRESSAO.AsString = 'F') then
+//  begin
+    try
+      if FileExists(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_ARQUIVO_IMPRESSAO.AsString) then
       begin
-
-        DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.Clear;
-        DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.LoadFromFile(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_ARQUIVO_IMPRESSAO.AsString);
-
-        // Mostrar opção para escolher a impressora
-        if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_MOSTRAR_IMP.AsString = 'N') then
-          DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.PrintOptions.ShowDialog := False
-        else
-          DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.PrintOptions.ShowDialog := True;
-
-        // Mostrar Preview
-        if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_MOSTRAR_PREVIEW.AsString = 'N') then
+        UClassFechamentoCaixa.AbrirQueryImpressao(pFechamento, pDataFx);
+        if (DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.RecordCount > 0) then
         begin
-          DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.PrepareReport();
-          DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.Print;
-        end
-        else
-          DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.ShowReport();
-      end;
-    end;
-  finally
-    DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.Close;
-    DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.Close;
-    DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SUP.Close;
-    DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SAN.Close;
-  end;
 
+          DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.Clear;
+          DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.LoadFromFile(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_ARQUIVO_IMPRESSAO.AsString);
+
+          DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.variables['vNumId'] := QuotedStr(IntToStr(pFechamento));
+
+          // Mostrar opção para escolher a impressora
+          if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_MOSTRAR_IMP.AsString = 'N') then
+            DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.PrintOptions.ShowDialog := False
+          else
+            DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.PrintOptions.ShowDialog := True;
+
+          // Mostrar Preview
+          if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_MOSTRAR_PREVIEW.AsString = 'N') then
+          begin
+            DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.PrepareReport();
+            DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.Print;
+          end
+          else
+            DMFechamentoCaixa.frxIMPRIME_FX_CAIXA.ShowReport();
+        end;
+      end;
+    finally
+      DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.Close;
+      DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.Close;
+      DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SUP.Close;
+      DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SAN.Close;
+    end;
+//  end
+//  else
+//  begin
+//    DMFechamentoCaixa.rdprtCAIXA.OpcoesPreview.Preview := (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_MOSTRAR_PREVIEW.AsString = 'S');
+//    UClassFechamentoCaixa.AbrirQueryImpressao(pFechamento, pDataFx);
+//    DMFechamentoCaixa.rdprtCAIXA.Abrir;
+//    try
+//      vLinha := 1;
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '--------------------------------------------------------');
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 20, 'FECHAMENTO CAIXA');
+//      Inc(vLinha);
+//      if (DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_STATUS.AsString = 'C') then
+//      begin
+//        DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 22, '(CANCELADO)');
+//        Inc(vLinha);
+//      end;
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '--------------------------------------------------------');
+//      Inc(vLinha);
+////      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, 'COD: ' + FormatFloat('0000000', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_ID.AsInteger));
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 16, 'SISTEMA: ' + DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_SISTEMA.AsString);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 28, 'DATA: ' + FormatDateTime('DD/MM/YYYY', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_DT_FECHAMENTO.AsDateTime));
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 45, 'HORA: ' + FormatDateTime('HH:MM', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_DT_FECHAMENTO.AsDateTime));
+//      Inc(vLinha);
+////      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, copy('CAIXA:   ' + FormatFloat('000', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_ECF.AsInteger) + ' - ' + DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAECF_DESCRICAO.AsString , 1, 48));
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, copy('USUARIO: ' + FormatFloat('000', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_USUARIO.AsInteger) + ' - ' + DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAUSU_NOME.AsString , 1, 48));
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '--------------------------------------------------------');
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, 'TP.MOEDA    TOTAL CAIXA    TOTAL GAVETA      DIFERENCA');
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '--------------------------------------------------------');
+//      Inc(vLinha);
+//      DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.First;
+//      while not(DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.Eof) do
+//      begin
+//        DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_ESPECIE_MOEDA.AsString);
+//        DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 14, '###,##0.00', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_TOTAL_MOEDA.AsCurrency, []);
+//        DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 30, '###,##0.00', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_VALOR_GAVETA.AsCurrency, []);
+//        DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '###,##0.00', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_DIFERENCA.AsCurrency, []);
+//        DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.Next;
+//        Inc(vLinha);
+//      end;
+//      //Resumo Suprimento e Sangria
+//      ImprimeResumoSuprimento(pFechamento);
+//      ImprimeResumoSangria(pFechamento);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '--------------------------------------------------------');
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, 'QTDE VENDAS: ..............................: ');
+//      DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '##########', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_QTDE_VENDA.AsInteger, []);
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, 'TOTAL VENDA (R$)...........................: ');
+//      DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '###,##0.00', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_VALOR_VENDA.AsCurrency, []);
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, 'TOTAL SANGRIA (R$).........................: ');
+//      DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '###,##0.00', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_VALOR_SAN.AsCurrency, []);
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, 'TOTAL SUPRIMENTO(R$).......................: ');
+//      DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '###,##0.00', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_VALOR_SUP.AsCurrency, []);
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, 'TOTAL CAIXA (R$)...........................: ');
+//      DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '###,##0.00', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_VALOR_TOTAL.AsCurrency, []);
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, 'TOTAL GAVETA (R$)..........................: ');
+//      DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '###,##0.00', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_VALOR_GAVETA.AsCurrency, []);
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, 'DIFERENCA (R$).............................: ');
+//      DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '###,##0.00', DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_VALOR_DIFERENCA.AsCurrency, []);
+//      Inc(vLinha);
+//  //    DMFechamentoCaixa.rdprtCAIXA.LinhaH(vLinha, 01, 56, 0, False);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '--------------------------------------------------------');
+//      Inc(vLinha);
+//      Inc(vLinha);
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 02, 'ASS: ___________________________________________________');
+//      Inc(vLinha);
+//      Inc(vLinha);
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.TamanhoQteLinhas := vLinha;
+//    finally
+//      DMFechamentoCaixa.rdprtCAIXA.Fechar;
+//      DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.Close;
+//      DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.Close;
+//    end;
+//  end;
 end;
 
-procedure AbrirQueryImpressao(pFechamento: Integer);
+procedure AbrirQueryImpressao(pFechamento: Integer; pDataFx: TDate);
 begin
   //Itens Fechamento
-  UClassFEchamentoCaixa.AbrirQueryImpressaoItens(pFechamento);
+  UClassFEchamentoCaixa.AbrirQueryImpressaoItens(pFechamento, pDataFx);
   //Capa Fechamento
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.Close;
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.ParamByName('fhc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.ParamByName('fhc_id').AsInteger := pFechamento;
+  DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.ParamByName('fhc_dt_fechamento').AsDate := pDataFx;
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_CAIXA.Open();
 
   //Se for no fast
@@ -2065,11 +2197,13 @@ begin
     DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SUP.Close;
     DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SUP.ParamByName('orcs_empresa').AsInteger := TGlobal.GetInstance.EmpId;
     DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SUP.ParamByName('orcs_fechamento').AsInteger := pFechamento;
+    DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SUP.ParamByName('orcs_dt_emissao').AsDate := pDataFx;
     DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SUP.Open();
     //Sangira Fechamento
     DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SAN.Close;
     DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SAN.ParamByName('orcs_empresa').AsInteger := TGlobal.GetInstance.EmpId;
     DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SAN.ParamByName('orcs_fechamento').AsInteger := pFechamento;
+    DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SAN.ParamByName('orcs_dt_emissao').AsDate := pDataFx;
     DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_SAN.Open();
   end;
 
@@ -2078,13 +2212,22 @@ begin
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_OS.ParamByName('os_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_OS.ParamByName('os_fechamento').AsInteger := pFechamento;
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_OS.Open();
+
+  //Geladeira
+  if (ifthen(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_POR_DATA.AsString = 'S', 'S', 'N') = 'S') then
+  begin
+    DMFechamentoCaixa.fdqryLISTA_MOV_GELADEIRA.Close;
+    DMFechamentoCaixa.fdqryLISTA_MOV_GELADEIRA.ParamByName('vit_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    DMFechamentoCaixa.fdqryLISTA_MOV_GELADEIRA.Open();
+  end;
 end;
 
-procedure AbrirQueryImpressaoItens(pFechamento: Integer);
+procedure AbrirQueryImpressaoItens(pFechamento: Integer; pDataFx: TDate);
 begin
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.Close;
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.ParamByName('fhci_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.ParamByName('fhci_fechamento_caixa').AsInteger := pFechamento;
+  DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.ParamByName('fhc_dt_fechamento').AsDate := pDataFx;
   DMFechamentoCaixa.fdqryIMPRIMIR_FECHAMENTO_ITEM.Open();
 end;
 
@@ -2143,8 +2286,103 @@ begin
   DMFechamentoCaixa.fdqryRel_Fechamento_Caixa_Item.Close;
 end;
 
+procedure ImprimeResumoSuprimento(pFechamento: Integer);
+var
+  Query: TFDQuery;
+begin
+//  try
+//    Query             := TFDQuery.Create(nil);
+//    Query.Connection  := DMBase.fdconBase;
+//    Query.Transaction := DMFechamentoCaixa.fdtrnsFechamentoCaixa;
+//    //Filtrar cupons do periodo
+//    Query.SQL.Clear;
+//    Query.Close;
+//    Query.SQL.Clear;
+//    Query.SQL.Add(' select                                                                                 ');
+//    Query.SQL.Add('     tb_orcamento_san_sup.orcs_obs,                                                     ');
+//    Query.SQL.Add('     tb_orcamento_san_sup.orcs_valor                                                    ');
+//    Query.SQL.Add(' from tb_orcamento_san_sup                                                              ');
+//    Query.SQL.Add(' where                                                                                  ');
+//    Query.SQL.Add('    (                                                                                   ');
+//    Query.SQL.Add('       (tb_orcamento_san_sup.orcs_empresa = :orcs_empresa)                              ');
+//    Query.SQL.Add('    and                                                                                 ');
+//    Query.SQL.Add('       (tb_orcamento_san_sup.orcs_fechamento_caixa = :orcs_fechamento_caixa)            ');
+//    Query.SQL.Add('    and                                                                                 ');
+//    Query.SQL.Add('       (tb_orcamento_san_sup.orcs_tipo = ''S'')                                         ');
+//    Query.SQL.Add('    )                                                                                   ');
+//    Query.SQL.Add(' order by tb_orcamento_san_sup.orcs_id                                                  ');
+//    Query.ParamByName('orcs_empresa').AsInteger          := TGlobal.GetInstance.EmpId;
+//    Query.ParamByName('orcs_fechamento_caixa').AsInteger := pFechamento;
+//    Query.Open;
+//    if (Query.RecordCount > 0) then
+//    begin
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '--------------------------------------------------------');
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '********************** SUPRIMENTO **********************');
+//      Inc(vLinha);
+//      Query.First;
+//      while not(Query.Eof) do
+//      begin
+//        DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, Copy(Query.FieldByName('orcs_obs').AsString, 1, 45));
+//        DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '###,##0.00', Query.FieldByName('orcs_valor').AsCurrency, []);
+//        Inc(vLinha);
+//        Query.Next;
+//      end;
+//    end;
+//    Query.Close;
+//  finally
+//    FreeAndNil(Query);
+//  end;
+end;
 
-
+procedure ImprimeResumoSangria(pFechamento: Integer);
+var
+  Query: TFDQuery;
+begin
+//  try
+//    Query             := TFDQuery.Create(nil);
+//    Query.Connection  := DMBase.fdconBase;
+//    Query.Transaction := DMFechamentoCaixa.fdtrnsFechamentoCaixa;
+//    //Filtrar cupons do periodo
+//    Query.SQL.Clear;
+//    Query.Close;
+//    Query.SQL.Clear;
+//    Query.SQL.Add(' select                                                                                 ');
+//    Query.SQL.Add('     tb_orcamento_san_sup.orcs_obs,                                                     ');
+//    Query.SQL.Add('     tb_orcamento_san_sup.orcs_valor                                                    ');
+//    Query.SQL.Add(' from tb_orcamento_san_sup                                                              ');
+//    Query.SQL.Add(' where                                                                                  ');
+//    Query.SQL.Add('    (                                                                                   ');
+//    Query.SQL.Add('       (tb_orcamento_san_sup.orcs_empresa = :orcs_empresa)                              ');
+//    Query.SQL.Add('    and                                                                                 ');
+//    Query.SQL.Add('       (tb_orcamento_san_sup.orcs_fechamento_caixa = :orcs_fechamento_caixa)            ');
+//    Query.SQL.Add('    and                                                                                 ');
+//    Query.SQL.Add('       (tb_orcamento_san_sup.orcs_tipo = ''R'')                                         ');
+//    Query.SQL.Add('    )                                                                                   ');
+//    Query.SQL.Add(' order by tb_orcamento_san_sup.orcs_id                                                  ');
+//    Query.ParamByName('orcs_empresa').AsInteger          := TGlobal.GetInstance.EmpId;
+//    Query.ParamByName('orcs_fechamento_caixa').AsInteger := pFechamento;
+//    Query.Open;
+//    if (Query.RecordCount > 0) then
+//    begin
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '--------------------------------------------------------');
+//      Inc(vLinha);
+//      DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, '*********************** SANGRIA ************************');
+//      Inc(vLinha);
+//      Query.First;
+//      while not(Query.Eof) do
+//      begin
+//        DMFechamentoCaixa.rdprtCAIXA.Imp(vLinha, 1, Copy(Query.FieldByName('orcs_obs').AsString, 1, 45));
+//        DMFechamentoCaixa.rdprtCAIXA.ImpVal(vLinha, 46, '###,##0.00', Query.FieldByName('orcs_valor').AsCurrency, []);
+//        Inc(vLinha);
+//        Query.Next;
+//      end;
+//    end;
+//    Query.Close;
+//  finally
+//    FreeAndNil(Query);
+//  end;
+end;
 
 //Incluir Itens
 procedure AbrirQueryItem(pAbertura: TParametro);
@@ -2647,7 +2885,7 @@ begin
     else
       Query.SQL.Add('        (OS_FECHAMENTO is NULL)                                              ');
 
-//    Query.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sqlOScx.txt');
+    Query.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sqlOScx.txt');
 
     Query.ParamByName('OS_EMPRESA').AsInteger          := TGlobal.GetInstance.EmpId;
     Query.ParamByName('OS_FECHAMENTO_CAIXA').AsInteger := pFechamento;
@@ -2772,6 +3010,13 @@ begin
   finally
     FreeAndNil(Query);
   end;
+end;
+
+procedure AbrirQueryListaGeladeira;
+begin
+  DMFechamentoCaixa.fdqryLISTA_MOV_GELADEIRA.Close;
+  DMFechamentoCaixa.fdqryLISTA_MOV_GELADEIRA.ParamByName('vit_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMFechamentoCaixa.fdqryLISTA_MOV_GELADEIRA.Open();
 end;
 
 end.

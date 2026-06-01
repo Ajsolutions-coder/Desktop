@@ -1,29 +1,35 @@
 inherited FrmManPainelIMendes: TFrmManPainelIMendes
+  BorderIcons = [biMaximize]
   Caption = 'Painel iMendes'
   ClientHeight = 711
   ClientWidth = 1395
-  ExplicitWidth = 1407
-  ExplicitHeight = 749
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 1411
+  ExplicitHeight = 750
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 651
     Width = 1395
-    ExplicitTop = 650
-    ExplicitWidth = 1391
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 651
+    ExplicitWidth = 1395
     inherited btnCancelar: TcxButton
       Left = 1090
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1086
+      ExplicitLeft = 1090
     end
     inherited btnConfirmar: TcxButton
       Left = 1191
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1187
+      ExplicitLeft = 1191
     end
     inherited btnFechar: TcxButton
       Left = 1292
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1288
+      ExplicitLeft = 1292
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
     object btnSituacao: TcxButton
       Left = 2
@@ -157,21 +163,23 @@ inherited FrmManPainelIMendes: TFrmManPainelIMendes
   inherited pnlDados: TPanel
     Width = 1395
     Height = 651
-    ExplicitWidth = 1391
-    ExplicitHeight = 650
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 1395
+    ExplicitHeight = 651
     inherited pgcManutencao: TPageControl
       Width = 1391
       Height = 647
-      ExplicitWidth = 1387
-      ExplicitHeight = 646
+      ExplicitWidth = 1391
+      ExplicitHeight = 647
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 1383
         ExplicitHeight = 619
         inherited pnlDadosPrincipais: TPanel
           Width = 1383
           Height = 619
-          ExplicitWidth = 1379
-          ExplicitHeight = 618
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 1383
+          ExplicitHeight = 619
           object pgcRetorno: TPageControl
             Left = 2
             Top = 2
@@ -181,8 +189,6 @@ inherited FrmManPainelIMendes: TFrmManPainelIMendes
             Align = alClient
             TabOrder = 0
             OnChange = pgcRetornoChange
-            ExplicitWidth = 1375
-            ExplicitHeight = 614
             object tsListaProduto: TTabSheet
               Caption = 'Produtos Consultados'
               ImageIndex = 2
@@ -811,8 +817,6 @@ inherited FrmManPainelIMendes: TFrmManPainelIMendes
                 LookAndFeel.NativeStyle = True
                 LookAndFeel.ScrollbarMode = sbmHybrid
                 LookAndFeel.SkinName = 'UserSkin'
-                ExplicitWidth = 1367
-                ExplicitHeight = 537
                 object cxGridDBTableView1: TcxGridDBTableView
                   Navigator.Buttons.CustomButtons = <>
                   FindPanel.ApplyInputDelay = 2000
@@ -888,20 +892,18 @@ inherited FrmManPainelIMendes: TFrmManPainelIMendes
                 Width = 1371
                 Height = 49
                 Align = alTop
-                Enabled = False
                 ParentBackground = False
                 TabOrder = 1
-                Visible = False
-                ExplicitWidth = 1367
+                ExplicitTop = -3
                 DesignSize = (
                   1371
                   49)
                 object lbl1: TLabel
                   Left = 127
                   Top = 5
-                  Width = 140
+                  Width = 281
                   Height = 13
-                  Caption = 'Digite a descri'#231#227'o do produto'
+                  Caption = 'Digite a descri'#231#227'o do produto a ser pesquisada no iMendes'
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clNavy
                   Font.Height = -11
@@ -912,9 +914,9 @@ inherited FrmManPainelIMendes: TFrmManPainelIMendes
                 object Label2: TLabel
                   Left = 10
                   Top = 5
-                  Width = 65
+                  Width = 20
                   Height = 13
-                  Caption = 'Tipo Consulta'
+                  Caption = 'Tipo'
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clNavy
                   Font.Height = -11

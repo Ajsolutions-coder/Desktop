@@ -12,10 +12,10 @@ inherited frmCadTipoApto: TfrmCadTipoApto
     ExplicitWidth = 626
     ExplicitHeight = 418
     inherited pnlControles: TPanel
-      Top = 326
+      Top = 329
       Width = 616
-      ExplicitTop = 306
-      ExplicitWidth = 620
+      ExplicitTop = 302
+      ExplicitWidth = 616
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -41,6 +41,9 @@ inherited frmCadTipoApto: TfrmCadTipoApto
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 616
@@ -60,7 +63,8 @@ inherited frmCadTipoApto: TfrmCadTipoApto
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1026
-        ExplicitLeft = 1030
+        ExplicitLeft = 1026
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 353
@@ -69,19 +73,19 @@ inherited frmCadTipoApto: TfrmCadTipoApto
       inherited btnConfigura: TcxButton
         Left = 573
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 538
+        ExplicitLeft = 573
       end
       inherited btnFiltrar: TcxButton
         Left = 533
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 456
+        ExplicitLeft = 533
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 616
-      Height = 275
-      ExplicitWidth = 620
-      ExplicitHeight = 249
+      Height = 251
+      ExplicitWidth = 616
+      ExplicitHeight = 251
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMTipoApto.dsLISTA_TIPO_APTO
         object gridItensDBTableViewCadastroDBTableView1TAP_ID: TcxGridDBColumn
@@ -97,20 +101,27 @@ inherited frmCadTipoApto: TfrmCadTipoApto
       end
     end
     inherited pnlButoon: TPanel
-      Top = 386
+      Top = 302
       Width = 616
-      ExplicitTop = 366
-      ExplicitWidth = 620
+      ExplicitTop = 275
+      ExplicitWidth = 616
       inherited acttb1: TActionToolBar
-        Width = 622
-        ExplicitWidth = 618
+        Width = 614
+        ExplicitWidth = 614
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 389
+      ExplicitTop = 389
+      ExplicitWidth = 616
+      ExplicitHeight = 24
+      Width = 616
     end
   end
   inherited pnlTitulo: TPanel
     Width = 626
     Caption = 'Cadastro Tipo de Apartamento'
-    ExplicitWidth = 630
+    ExplicitWidth = 626
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

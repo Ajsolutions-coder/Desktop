@@ -32,7 +32,12 @@ uses
   dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
   dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter, dxSkinMetropolis,
   dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
-  UClassFormaPagto, UDMFormaPagto, UManFormaPagto;
+  UClassFormaPagto, UDMFormaPagto, UManFormaPagto, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus, dxDateRanges,
+  dxScrollbarAnnotations, cxButtons, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManRecebimento = class(TFrmManPadrao)
@@ -51,7 +56,7 @@ type
     dbedtREC_DT_EMISSAO: TJvDBDateEdit;
     dbedtREC_DT_VENCIMENTO: TJvDBDateEdit;
     Label2: TLabel;
-    tsMovRecebimento: TTabSheet;
+    tsMovRecebimento: TcxTabSheet;
     pnlMovRecebimento: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdCadastroDBTableView1: TcxGridDBTableView;
@@ -81,7 +86,7 @@ type
     cxgrdCadastroDBTableView1USU_NOME: TcxGridDBColumn;
     cxgrdCadastroDBTableView1RIT_DT_ACAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1RIT_ESPECIE_MOEDA: TcxGridDBColumn;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -156,7 +161,7 @@ type
     dbchkREC_BOLETO: TcxDBCheckBox;
     dbchkREC_COBRAR_JUROS: TcxDBCheckBox;
     dbchkREC_BOLETO_ANTECIPADO: TcxDBCheckBox;
-    tsPlanoContas: TTabSheet;
+    tsPlanoContas: TcxTabSheet;
     pnlPlanoContas: TPanel;
     Label83: TLabel;
     Label84: TLabel;
@@ -838,13 +843,13 @@ end;
 procedure TFrmManRecebimento.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_RECEBIMENTO', DMRecebimento.fdqryTB_RECEBIMENTOREC_ID.AsString, DMRecebimento.fdtrnsRecebimento);
   end
   else
-  if (pgcManutencao.ActivePage = tsPlanoContas) then
+  if (pgcManutencao.ActivePage.Name = 'tsPlanoContas') then
   begin
     CarregarDadosContaDebito;
     CarregarDadosContaCredito;

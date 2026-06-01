@@ -1,49 +1,55 @@
 inherited frmRelOpcaoHospedagem: TfrmRelOpcaoHospedagem
   Caption = 'Op'#231#227'o Hospedagem'
-  ClientHeight = 183
+  ClientHeight = 201
   ClientWidth = 344
   ExplicitWidth = 360
-  ExplicitHeight = 222
+  ExplicitHeight = 240
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 123
+    Top = 141
     Width = 344
-    ExplicitTop = 138
-    ExplicitWidth = 348
+    ExplicitTop = 141
+    ExplicitWidth = 344
     inherited btnCancelar: TBitBtn
-      Left = 91
-      ExplicitLeft = 91
+      Left = 98
+      DoubleBuffered = True
+      ExplicitLeft = 98
+      ExplicitTop = 2
+      ExplicitHeight = 56
     end
     inherited btnConfirmar: TBitBtn
-      Left = 215
+      Left = 220
+      DoubleBuffered = True
       OnClick = btnConfirmarClick
-      ExplicitLeft = 215
+      ExplicitLeft = 220
+      ExplicitTop = 2
+      ExplicitHeight = 56
     end
   end
   inherited pnlDados: TPanel
     Width = 344
-    Height = 123
-    ExplicitWidth = 348
-    ExplicitHeight = 138
+    Height = 141
+    ExplicitWidth = 344
+    ExplicitHeight = 141
     inherited pgcManutencao: TPageControl
-      Width = 344
-      Height = 120
-      ExplicitWidth = 344
-      ExplicitHeight = 134
+      Width = 340
+      Height = 137
+      ExplicitWidth = 340
+      ExplicitHeight = 137
       inherited tsFiltros: TTabSheet
-        ExplicitWidth = 336
-        ExplicitHeight = 92
+        ExplicitWidth = 332
+        ExplicitHeight = 109
         inherited pnlFiltros: TPanel
-          Width = 336
-          Height = 106
-          ExplicitWidth = 336
-          ExplicitHeight = 106
+          Width = 332
+          Height = 109
+          ExplicitWidth = 332
+          ExplicitHeight = 109
           object grpOpcao: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 326
-            Height = 96
+            Width = 322
+            Height = 99
             Align = alClient
             Caption = '| Escolha a op'#231#227'o |'
             Font.Charset = DEFAULT_CHARSET
@@ -59,7 +65,12 @@ inherited frmRelOpcaoHospedagem: TfrmRelOpcaoHospedagem
               Width = 266
               Height = 17
               Caption = 'Completo (Di'#225'ria, Consumo e Liga'#231#245'es)'
+              Checked = True
+              DoubleBuffered = True
+              ParentDoubleBuffered = False
               TabOrder = 0
+              TabStop = True
+              Transparent = True
             end
             object rbDiaria: TcxRadioButton
               Left = 10
@@ -68,6 +79,7 @@ inherited frmRelOpcaoHospedagem: TfrmRelOpcaoHospedagem
               Height = 17
               Caption = 'Somente as Di'#225'rias'
               TabOrder = 1
+              Transparent = True
             end
             object rbConsumo: TcxRadioButton
               Left = 10
@@ -76,18 +88,19 @@ inherited frmRelOpcaoHospedagem: TfrmRelOpcaoHospedagem
               Height = 17
               Caption = 'Somente o Consumo e as Liga'#231#245'es'
               TabOrder = 2
+              Transparent = True
             end
           end
         end
       end
       inherited tsConfRDPrint: TTabSheet
-        ExplicitWidth = 336
-        ExplicitHeight = 92
+        ExplicitWidth = 332
+        ExplicitHeight = 109
         inherited pnlConfRDPrint: TPanel
-          Width = 336
-          Height = 106
-          ExplicitWidth = 336
-          ExplicitHeight = 106
+          Width = 332
+          Height = 109
+          ExplicitWidth = 332
+          ExplicitHeight = 109
         end
       end
     end

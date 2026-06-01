@@ -208,6 +208,7 @@ begin
     begin
       FrmSplash.pbProgresso.Position := I + 1;
       FrmSplash.pbProgresso.Refresh;
+
       if (I mod 10 = 0) then
         Application.ProcessMessages;
 

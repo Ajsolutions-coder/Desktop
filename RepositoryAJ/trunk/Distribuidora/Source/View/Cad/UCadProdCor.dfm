@@ -1,6 +1,8 @@
 inherited FrmCadProdCor: TFrmCadProdCor
+  Caption = 'Cor'
   ClientHeight = 469
   ClientWidth = 732
+  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
   ExplicitWidth = 748
   ExplicitHeight = 508
@@ -8,14 +10,15 @@ inherited FrmCadProdCor: TFrmCadProdCor
   inherited pnlDados: TPanel
     Width = 732
     Height = 428
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 732
     ExplicitHeight = 428
     inherited pnlControles: TPanel
-      Top = 363
+      Top = 339
       Width = 722
-      ExplicitLeft = 2
-      ExplicitTop = 369
-      ExplicitWidth = 726
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 342
+      ExplicitWidth = 722
       object bvl1: TBevel [0]
         Left = 107
         Top = 1
@@ -24,53 +27,52 @@ inherited FrmCadProdCor: TFrmCadProdCor
       end
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 203
       end
       inherited btnAlterar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 304
       end
       inherited btnVisualizar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 102
       end
       inherited btnExcluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 405
       end
       inherited btnCancelar: TcxButton
         Left = 610
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 707
+        ExplicitLeft = 610
       end
       inherited btnImprimir: TcxButton
         Left = 711
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 808
+        ExplicitLeft = 711
       end
       inherited btnOpcoes: TcxButton
         Left = 409
-        ExplicitLeft = 506
+        ExplicitLeft = 409
       end
       inherited btnSair: TcxButton
         Left = 509
         LookAndFeel.SkinName = ''
         TabOrder = 8
-        ExplicitLeft = 606
+        ExplicitLeft = 509
       end
       inherited btn1: TBitBtn
+        DoubleBuffered = True
         TabOrder = 7
       end
     end
     inherited pnlFiltro: TPanel
       Width = 722
+      StyleElements = [seFont, seClient, seBorder]
       ExplicitWidth = 722
       inherited lb2: TLabel
         Left = 131
+        StyleElements = [seFont, seClient, seBorder]
         ExplicitLeft = 131
       end
       inherited cbbFiltro: TcxComboBox
@@ -94,6 +96,7 @@ inherited FrmCadProdCor: TFrmCadProdCor
       inherited chkTodaParte: TcxCheckBox
         Left = 1026
         ExplicitLeft = 1026
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 353
@@ -112,9 +115,9 @@ inherited FrmCadProdCor: TFrmCadProdCor
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 722
-      Height = 285
+      Height = 261
       ExplicitWidth = 722
-      ExplicitHeight = 285
+      ExplicitHeight = 264
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMProdCor.dsLISTA_COR
         DataController.Summary.FooterSummaryItems = <
@@ -154,19 +157,28 @@ inherited FrmCadProdCor: TFrmCadProdCor
       end
     end
     inherited pnlButoon: TPanel
-      Top = 336
+      Top = 312
       Width = 722
-      ExplicitTop = 396
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 315
       ExplicitWidth = 722
       inherited acttb1: TActionToolBar
-        Width = 724
+        Width = 720
         ExplicitWidth = 720
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 399
+      ExplicitTop = 402
+      ExplicitWidth = 722
+      ExplicitHeight = 24
+      Width = 722
     end
   end
   inherited pnlTitulo: TPanel
     Width = 732
     Caption = 'Cadastro de Cores de Produto'
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 732
   end
   inherited cxstylrpstryCores: TcxStyleRepository

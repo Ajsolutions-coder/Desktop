@@ -173,7 +173,59 @@ type
     fdqryRELATORIO_PGTO_SINTETICOPAG_VLR_ORIGINAL: TBCDField;
     fdqryRELATORIO_PGTO_SINTETICOPAG_VALOR_DESCONTO: TBCDField;
     fdqryRELATORIO_PGTO_SINTETICOPAG_VALOR_ACRESCIMO: TBCDField;
+    fdqryTB_PAGAMENTOPAG_COBRAR_JUROS: TStringField;
+    fdqryLISTA_PAGAMENTOJUROS_ABERTO: TBCDField;
+    fdqryLISTA_PAGAMENTOJUROS_TOTAL: TBCDField;
+    fdqryLISTA_PAGAMENTOPAG_VALOR_JUROS: TBCDField;
+    fdqryLISTA_PAGAMENTOPAG_VALOR_MULTA: TBCDField;
+    fdqryLISTA_PAGAMENTOPAG_DIAS_ATRASO: TIntegerField;
+    fdqryLISTA_PAGAMENTOPAG_COBRAR_JUROS: TStringField;
+    fdqryLISTA_PAGAMENTOFC_DIAS_ATRASO: TIntegerField;
+    fdqryLISTA_PAGAMENTOFC_VALOR_TOTAL: TCurrencyField;
+    fdqryLISTA_PAGAMENTOFC_VALOR_ABERTO: TCurrencyField;
+    fdqryTB_PAGAMENTOPAG_VALOR_JUROS: TBCDField;
+    fdqryTB_PAGAMENTOPAG_TIPO_JUROS: TStringField;
+    fdqryTB_PAGAMENTOPAG_VALOR_MULTA: TBCDField;
+    fdqryTB_PAGAMENTOPAG_JUROS: TBCDField;
+    fdqryTB_PAGAMENTOPAG_MULTA: TBCDField;
+    fdqryTB_PAGAMENTOFC_VALOR_MULTA: TCurrencyField;
+    fdqryTB_PAGAMENTOFC_DIAS_ATRASO: TIntegerField;
+    fdqryTB_PAGAMENTOPAG_DIAS_ATRASO: TIntegerField;
+    fdqryTB_PAGAMENTOVALOR_JUROS: TBCDField;
+    fdqryTB_PAGAMENTOPAG_TIPO_MULTA: TStringField;
+    fdqryPAGAMENTO_CONFIG: TFDQuery;
+    dsPAGAMENTO_CONFIG: TDataSource;
+    fdqryPAGAMENTO_CONFIGPGC_EMPRESA: TIntegerField;
+    fdqryPAGAMENTO_CONFIGPGC_FORN_DIFERENTES: TStringField;
+    fdqryPAGAMENTO_CONFIGPGC_QUEBRAR: TIntegerField;
+    fdqryPAGAMENTO_CONFIGPGC_EXPANDIR: TStringField;
+    fdqryPAGAMENTO_CONFIGPGC_FUNDO_QUEBRA_COR: TStringField;
+    fdqryPAGAMENTO_CONFIGPGC_FONTE_QUEBRA_COR: TStringField;
+    fdqryPAGAMENTO_CONFIGPGC_FONTE_DESTAQUE_COR: TStringField;
+    fdmtbPAGAMENTO: TFDMemTable;
+    fdmtbPAGAMENTOPAG_DT_EMISSAO: TDateField;
+    fdmtbPAGAMENTOPAG_DOCUMENTO: TStringField;
+    fdmtbPAGAMENTOPAG_OBSERVACAO: TBlobField;
+    fdmtbPAGAMENTOPAG_PLANO_CONTAS: TIntegerField;
+    fdmtbPAGAMENTOPAG_SISTEMA: TStringField;
+    fdmtbPAGAMENTOPAG_PESSOA: TIntegerField;
+    fdmtbPAGAMENTOPAG_ORIGEM: TStringField;
+    fdmtbPAGAMENTOPAG_ID_ORIGEM: TIntegerField;
+    fdmtbPAGAMENTOPAG_ESPECIE_MOEDA: TIntegerField;
+    fdmtbPAGAMENTOPAG_ORIGEM_ITEM: TIntegerField;
+    fdmtbPAGAMENTOPAG_CENTRO_CUSTO: TIntegerField;
+    dsPAGAMENTO: TDataSource;
+    fdmtbPARCELAS: TFDMemTable;
+    fdmtbPARCELASPAG_DT_EMISSAO: TDateField;
+    fdmtbPARCELASPAG_DT_VENCIMENTO: TDateField;
+    fdmtbPARCELASPAG_DOCUMENTO: TStringField;
+    fdmtbPARCELASPAG_VALOR: TBCDField;
+    fdmtbPARCELASPAG_PARCELA: TIntegerField;
+    fdmtbPARCELASPAG_NR_PARCELAS: TIntegerField;
+    fdmtbPARCELASPAG_DIAS: TIntegerField;
+    dsPARCELAS: TDataSource;
     procedure fdqryTB_PAGAMENTOCalcFields(DataSet: TDataSet);
+    procedure fdqryLISTA_PAGAMENTOCalcFields(DataSet: TDataSet);
   private
     { Private declarations }
   public
@@ -185,17 +237,69 @@ var
 
 implementation
 
+uses
+  UClassGlobal;
+
 {%CLASSGROUP 'Vcl.Controls.TControl'}
 
 
 
 {$R *.dfm}
 
+procedure TDMPagamento.fdqryLISTA_PAGAMENTOCalcFields(DataSet: TDataSet);
+begin
+  fdqryLISTA_PAGAMENTOFC_DIAS_ATRASO.AsInteger := fdqryLISTA_PAGAMENTOPAG_DIAS_ATRASO.AsInteger;
+
+  if (fdqryLISTA_PAGAMENTOPAG_COBRAR_JUROS.AsString = 'S') and (fdqryLISTA_PAGAMENTOFC_DIAS_ATRASO.AsCurrency > TGlobal.Getinstance.EmpcRecCarenciaDias) then
+  begin
+    fdqryLISTA_PAGAMENTOFC_VALOR_TOTAL.AsFloat  := (DMPagamento.fdqryLISTA_PAGAMENTOVALOR_DOCUMENTO.AsFloat + fdqryLISTA_PAGAMENTOJUROS_ABERTO.AsFloat);
+    fdqryLISTA_PAGAMENTOFC_VALOR_ABERTO.AsFloat := (DMPagamento.fdqryLISTA_PAGAMENTOVALOR_ABERTO.AsFloat);
+  end
+  else
+  begin
+    fdqryLISTA_PAGAMENTOFC_VALOR_TOTAL.AsFloat  := DMPagamento.fdqryLISTA_PAGAMENTOVALOR_DOCUMENTO.AsFloat;
+    fdqryLISTA_PAGAMENTOFC_VALOR_ABERTO.AsFloat := DMPagamento.fdqryLISTA_PAGAMENTOVALOR_ABERTO.AsFloat;
+  end;
+
+  if (fdqryLISTA_PAGAMENTOPAG_COBRAR_JUROS.AsString = 'S') and (fdqryLISTA_PAGAMENTOFC_DIAS_ATRASO.AsCurrency > TGlobal.Getinstance.EmpcRecCarenciaDias) then
+    fdqryLISTA_PAGAMENTOFC_VALOR_TOTAL.AsFloat  := fdqryLISTA_PAGAMENTOFC_VALOR_TOTAL.AsFloat + fdqryLISTA_PAGAMENTOPAG_VALOR_MULTA.AsFloat;
+
+  if (fdqryLISTA_PAGAMENTOPAG_TIPO.AsString = 'CR') then
+  begin
+    fdqryLISTA_PAGAMENTOFC_VALOR_TOTAL.AsFloat  := fdqryLISTA_PAGAMENTOFC_VALOR_TOTAL.AsFloat  * -1;
+    fdqryLISTA_PAGAMENTOFC_VALOR_ABERTO.AsFloat := fdqryLISTA_PAGAMENTOFC_VALOR_ABERTO.AsFloat * -1;
+  end;
+end;
+
 procedure TDMPagamento.fdqryTB_PAGAMENTOCalcFields(DataSet: TDataSet);
 begin
-  fdqryTB_PAGAMENTOFC_VALOR_TOTAL.AsFloat := (DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR.AsFloat
-                                              + DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_ACRESCIMO.AsFloat
-                                              - DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_DESCONTO.AsFloat);
+  fdqryTB_PAGAMENTOFC_VALOR_TOTAL.AsCurrency := (DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR.AsCurrency
+                                                + DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_ACRESCIMO.AsCurrency
+                                                + DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_JUROS.AsCurrency
+                                                - DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_DESCONTO.AsCurrency);
+
+  if DMPagamento.fdqryTB_PAGAMENTOPAG_ABERTO.AsString = 'N' then
+    fdqryTB_PAGAMENTOFC_VALOR_MULTA.AsCurrency := DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_MULTA.AsCurrency
+  else
+  if DMPagamento.fdqryTB_PAGAMENTOPAG_TIPO_MULTA.AsString = '1' then
+    fdqryTB_PAGAMENTOFC_VALOR_MULTA.AsCurrency := DMPagamento.fdqryTB_PAGAMENTOPAG_MULTA.AsCurrency
+  else
+    fdqryTB_PAGAMENTOFC_VALOR_MULTA.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR.AsCurrency
+                                                  + DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_ACRESCIMO.AsCurrency
+                                                  - DMPagamento.fdqryTB_PAGAMENTOPAG_VALOR_DESCONTO.AsCurrency)
+                                                  * DMPagamento.fdqryTB_PAGAMENTOPAG_MULTA.AsCurrency / 100), 2);
+
+  fdqryTB_PAGAMENTOFC_DIAS_ATRASO.AsInteger := DMPagamento.fdqryTB_PAGAMENTOPAG_DIAS_ATRASO.AsInteger;
+
+  if (DMPagamento.fdqryTB_PAGAMENTOPAG_COBRAR_JUROS.AsString = 'S') and (fdqryTB_PAGAMENTOFC_DIAS_ATRASO.AsCurrency > TGlobal.Getinstance.EmpcRecCarenciaDias) then
+  begin
+    fdqryTB_PAGAMENTOFC_VALOR_TOTAL.AsCurrency := (fdqryTB_PAGAMENTOFC_VALOR_TOTAL.AsCurrency +
+                                                   fdqryTB_PAGAMENTOVALOR_JUROS.AsCurrency +
+                                                   fdqryTB_PAGAMENTOFC_VALOR_MULTA.AsCurrency)
+  end
+  else
+    fdqryTB_PAGAMENTOFC_VALOR_TOTAL.AsCurrency  := fdqryTB_PAGAMENTOFC_VALOR_TOTAL.AsCurrency;
+
 end;
 
 end.

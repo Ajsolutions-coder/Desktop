@@ -13,11 +13,9 @@ object frmConsultaConferenciaPedidoTablet: TfrmConsultaConferenciaPedidoTablet
   Font.Name = 'Tahoma'
   Font.Style = []
   KeyPreview = True
-  OldCreateOrder = False
   Position = poScreenCenter
   OnKeyDown = FormKeyDown
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object edtFiltro: TEdit
     Left = 0
@@ -53,6 +51,7 @@ object frmConsultaConferenciaPedidoTablet: TfrmConsultaConferenciaPedidoTablet
     object gridItensDBTableView1: TcxGridDBTableView
       OnKeyDown = gridItensDBTableView1KeyDown
       Navigator.Buttons.CustomButtons = <>
+      ScrollbarAnnotations.CustomAnnotations = <>
       DataController.DataSource = DMRecepcaoPedido.dtsPESQUISA_PEDIDO_ITEM
       DataController.Summary.DefaultGroupSummaryItems = <>
       DataController.Summary.FooterSummaryItems = <>

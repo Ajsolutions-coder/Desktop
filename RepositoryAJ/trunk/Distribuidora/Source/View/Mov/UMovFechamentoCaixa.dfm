@@ -1,19 +1,15 @@
 inherited FrmMovFechamentoCaixa: TFrmMovFechamentoCaixa
-  Caption = 'Fechamento Caixa Pr'#233'-Venda'
-  ClientHeight = 591
+  Caption = 'Sistema de Gest'#227'o - Comercial'
   ClientWidth = 1149
   OnClose = FormClose
-  ExplicitWidth = 1161
+  ExplicitWidth = 1165
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1149
-    Height = 550
-    ExplicitWidth = 1145
+    ExplicitWidth = 1149
     inherited pnlControles: TPanel
-      Top = 458
       Width = 1139
-      ExplicitTop = 457
-      ExplicitWidth = 1135
+      ExplicitWidth = 1139
       inherited btnIncluir: TcxButton
         Left = 509
         Enabled = False
@@ -46,6 +42,7 @@ inherited FrmMovFechamentoCaixa: TFrmMovFechamentoCaixa
       inherited btnImprimir: TcxButton
         Left = 207
         LookAndFeel.SkinName = ''
+        OnClick = btnImprimirClick
         ExplicitLeft = 207
       end
       inherited btnOpcoes: TcxButton
@@ -57,46 +54,45 @@ inherited FrmMovFechamentoCaixa: TFrmMovFechamentoCaixa
         LookAndFeel.SkinName = ''
         ExplicitLeft = 408
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 1139
-      ExplicitWidth = 1135
-      DesignSize = (
-        1139
-        46)
+      ExplicitWidth = 1139
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 73
+        ExplicitWidth = 77
         Width = 77
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1036
-        ExplicitLeft = 1032
+        ExplicitLeft = 1036
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 359
+        ExplicitWidth = 363
         Width = 363
       end
       inherited btnConfigura: TcxButton
         Left = 1096
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1092
+        ExplicitLeft = 1096
       end
       inherited btnFiltrar: TcxButton
         Left = 1056
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1052
+        ExplicitLeft = 1056
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1139
-      Height = 380
-      ExplicitWidth = 1135
-      ExplicitHeight = 379
+      Height = 383
+      ExplicitWidth = 1139
+      ExplicitHeight = 383
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
-        OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         DataController.DataSource = DMFechamentoCaixa.dsLISTA_FECHAMENTO_CAIXA
         DataController.Summary.FooterSummaryItems = <
           item
@@ -106,16 +102,9 @@ inherited FrmMovFechamentoCaixa: TFrmMovFechamentoCaixa
             Column = cxgrdCadastroDBTableView1FHC_STATUS
           end
           item
-            Format = ',0.00'
-            Kind = skSum
-            FieldName = 'FHC_VALOR_VENDA'
-            Column = cxgrdCadastroDBTableView1FHC_VALOR_VENDA
           end
           item
             Format = ',0'
-            Kind = skSum
-            FieldName = 'FHC_QTDE_VENDA'
-            Column = cxgrdCadastroDBTableView1FHC_QTDE_VENDA
           end
           item
             Format = ',0.00'
@@ -140,16 +129,16 @@ inherited FrmMovFechamentoCaixa: TFrmMovFechamentoCaixa
         object cxgrdCadastroDBTableView1FHC_STATUS: TcxGridDBColumn
           DataBinding.FieldName = 'FHC_STATUS'
           PropertiesClassName = 'TcxImageComboBoxProperties'
-          Properties.Images = DMBase.ilImagens
+          Properties.Images = DMBase.ilCirculosStatus
           Properties.Items = <
             item
               Description = 'ATIVO'
-              ImageIndex = 30
+              ImageIndex = 1
               Value = 'A'
             end
             item
               Description = 'CANCELADO'
-              ImageIndex = 31
+              ImageIndex = 2
               Value = 'C'
             end>
           Properties.ShowDescriptions = False
@@ -221,55 +210,27 @@ inherited FrmMovFechamentoCaixa: TFrmMovFechamentoCaixa
       end
     end
     inherited pnlButoon: TPanel
-      Top = 518
       Width = 1139
-      ExplicitTop = 517
-      ExplicitWidth = 1135
+      ExplicitWidth = 1139
       inherited acttb1: TActionToolBar
         Width = 1137
-        ActionManager = actnmngrLegenda
-        ExplicitWidth = 1133
+        ExplicitWidth = 1137
       end
     end
-    object Panel1: TPanel
-      Left = 5
-      Top = 431
+    inherited pgbStatus: TcxProgressBar
+      Top = 434
+      ExplicitTop = 434
+      ExplicitWidth = 1139
+      ExplicitHeight = 24
       Width = 1139
-      Height = 27
-      Align = alBottom
-      TabOrder = 4
-      ExplicitTop = 430
-      ExplicitWidth = 1135
-      object ActionToolBar1: TActionToolBar
-        Left = 1
-        Top = 1
-        Width = 1137
-        Height = 25
-        ActionManager = actnmngrLegenda
-        Align = alClient
-        Caption = 'acttb1'
-        Color = clMenuBar
-        ColorMap.DisabledFontColor = 10461087
-        ColorMap.HighlightColor = clWhite
-        ColorMap.BtnSelectedFont = clBlack
-        ColorMap.UnusedColor = clWhite
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clBlack
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = []
-        ParentFont = False
-        Spacing = 0
-        ExplicitWidth = 1133
-      end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1149
     Caption = 'Movimenta'#231#227'o de Fechamento de PDV'
-    ExplicitWidth = 1145
+    ExplicitWidth = 1149
     object btnConfiguracao: TBitBtn
-      Left = 1089
+      Left = 1101
       Top = 5
       Width = 33
       Height = 30
@@ -356,7 +317,6 @@ inherited FrmMovFechamentoCaixa: TFrmMovFechamentoCaixa
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      ExplicitLeft = 1085
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository
@@ -380,248 +340,5 @@ inherited FrmMovFechamentoCaixa: TFrmMovFechamentoCaixa
   end
   inherited ACBrEnterTab: TACBrEnterTab
     Top = 408
-  end
-  object actnmngrLegenda: TActionManager
-    ActionBars = <
-      item
-      end
-      item
-        Items = <
-          item
-            Caption = '&Arquivo'
-          end
-          item
-            Caption = '&Exportar'
-          end
-          item
-            Items = <
-              item
-                Action = actAtivo
-                Caption = '&Ativo'
-                ImageIndex = 1
-              end
-              item
-                Action = actTodos
-                Caption = '&Todos'
-                ImageIndex = 2
-              end>
-            Caption = '&Legenda'
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 1
-          end
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 2
-          end>
-      end
-      item
-        Items = <
-          item
-            Caption = '&Arquivo'
-          end
-          item
-            Caption = '&Exportar'
-          end
-          item
-            Items = <
-              item
-                Action = actAtivo
-                Caption = '&Ativo'
-                ImageIndex = 1
-              end
-              item
-                Action = actTodos
-                Caption = '&Todos'
-                ImageIndex = 2
-              end>
-            Caption = '&Legenda'
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 1
-          end
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 2
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 1
-          end
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 2
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 1
-          end
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 2
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 30
-          end
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 31
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 32
-          end
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 30
-          end
-          item
-            Action = actInativo
-            Caption = '&Cancelado'
-            ImageIndex = 31
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 32
-          end
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 30
-          end
-          item
-            Action = actInativo
-            Caption = '&Cancelado'
-            ImageIndex = 31
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 32
-          end
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 30
-          end
-          item
-            Action = actInativo
-            Caption = '&Cancelado'
-            ImageIndex = 31
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 32
-          end
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 30
-          end
-          item
-            Action = actInativo
-            Caption = '&Cancelado'
-            ImageIndex = 31
-          end>
-      end
-      item
-        Items = <
-          item
-            Action = actTodos
-            Caption = '&Todos'
-            ImageIndex = 32
-          end
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 30
-          end
-          item
-            Action = actInativo
-            Caption = '&Cancelado'
-            ImageIndex = 31
-          end>
-        ActionBar = acttb1
-      end
-      item
-        Items = <
-          item
-            Action = actAtivo
-            Caption = '&Ativo'
-            ImageIndex = 30
-          end
-          item
-            Action = actInativo
-            Caption = '&Cancelado'
-            ImageIndex = 31
-          end>
-        ActionBar = ActionToolBar1
-      end>
-    Images = DMBase.ilImagens
-    Left = 752
-    Top = 352
-    StyleName = 'Platform Default'
-    object actTodos: TAction
-      Category = 'Legenda'
-      Caption = 'Todos'
-      ImageIndex = 32
-      OnExecute = actTodosExecute
-    end
-    object actAtivo: TAction
-      Category = 'Legenda'
-      Caption = 'Ativo'
-      ImageIndex = 30
-      OnExecute = actAtivoExecute
-    end
-    object actInativo: TAction
-      Category = 'Legenda'
-      Caption = 'Cancelado'
-      ImageIndex = 31
-      OnExecute = actInativoExecute
-    end
   end
 end

@@ -549,13 +549,33 @@ procedure IniciarCadastroMov(Acao: string; pAbertura: TParametro);
 var
   vObjCliente: TCliente;
   vObjFornecedor: TFornecedor;
+  vTransacao: TFDTransaction;
 begin
+  // Se veio uma transação externa, usa ela.
+  // Exemplo: Borderô de Pagamento.
+  if Assigned(pAbertura.pTransacao) then
+    vTransacao := pAbertura.pTransacao
+  else
+    vTransacao := DMContaBancaria.fdtrnsContaBancaria;
+
+  // Garante que as queries da movimentação usem a mesma transação
+  DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOV.Transaction := vTransacao;
+  DMContaBancaria.fdqryLISTA_CONTA_BANCARIA_MOV.Transaction := vTransacao;
+
+  if not vTransacao.Active then
+    vTransacao.StartTransaction;
+
   DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOV.Close;
+
   if (Acao = 'I') then
   begin
     // 1 - Abrir o dataset
     pAbertura.pInteger01 := 0;
     UClassContaBancaria.AbrirQueryMov(pAbertura);
+
+    // Garante novamente a transação correta depois de abrir
+    DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOV.Transaction := vTransacao;
+    DMContaBancaria.fdqryLISTA_CONTA_BANCARIA_MOV.Transaction := vTransacao;
 
     // 2 - Incluir o novo registro
     DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOV.Insert;
@@ -577,21 +597,25 @@ begin
 
     if (pAbertura.pString01 = 'MANUAL') then
     begin
-      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_BANCO.AsString           := pAbertura.pString02;
-      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_BANCO_AGENCIA.AsString   := pAbertura.pString03;
-      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_NUMERO_CONTA.AsString    := pAbertura.pString04;
-      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_DEBITO_CREDITO.AsString  := 'D';
+      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_BANCO.AsString          := pAbertura.pString02;
+      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_BANCO_AGENCIA.AsString  := pAbertura.pString03;
+      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_NUMERO_CONTA.AsString   := pAbertura.pString04;
+      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_DEBITO_CREDITO.AsString := 'D';
     end
     else
     begin
-      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_ID_ORIGEM.AsInteger      := pAbertura.pInteger02;
-      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_DEBITO_CREDITO.AsString  := pAbertura.pString02;
-      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_HISTORICO.AsString       := pAbertura.pString03;
+      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_ID_ORIGEM.AsInteger     := pAbertura.pInteger02;
+      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_DEBITO_CREDITO.AsString := pAbertura.pString02;
+      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_HISTORICO.AsString      := pAbertura.pString03;
+
       // Cliente
       if (pAbertura.pInteger03 > 0) then
       begin
         DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_CLIENTE.AsInteger := pAbertura.pInteger03;
-        vObjCliente := UClassCliente.RetornarDadosCliente(DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_CLIENTE.AsInteger);
+
+        vObjCliente := UClassCliente.RetornarDadosCliente(
+          DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_CLIENTE.AsInteger
+        );
         try
           DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_SAC_CED_NOME.AsString     := vObjCliente.CliRSocialNome;
           DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_SAC_CED_CNPJ_CPF.AsString := vObjCliente.CliCnpjCpf;
@@ -599,11 +623,15 @@ begin
           FreeAndNil(vObjCliente);
         end;
       end;
+
       // Fornecedor
       if (pAbertura.pInteger04 > 0) then
       begin
         DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_FORNECEDOR.AsInteger := pAbertura.pInteger04;
-        vObjFornecedor := UClassFornecedor.RetornarDadosFornecedor(DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_FORNECEDOR.AsInteger);
+
+        vObjFornecedor := UClassFornecedor.RetornarDadosFornecedor(
+          DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_FORNECEDOR.AsInteger
+        );
         try
           DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_SAC_CED_NOME.AsString     := vObjFornecedor.ForRSocialNome;
           DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_SAC_CED_CNPJ_CPF.AsString := vObjFornecedor.ForCnpjCpf;
@@ -612,19 +640,30 @@ begin
         end;
       end;
     end;
+
     // Plano de contas
     if (pAbertura.pInteger05 > 0) then
-      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_PLANO_CONTA.AsInteger := pAbertura.pInteger05; // Conta para Creditar no Plano de Contas
+      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_PLANO_CONTA.AsInteger := pAbertura.pInteger05;
+
+    if (pAbertura.pCurrency01 > 0) then
+      DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOVCBCM_VALOR.AsCurrency := pAbertura.pCurrency01;
+
+
   end;
+
   if (Acao = 'A') then
   begin
     // 1 - Abrir o dataset
     UClassContaBancaria.AbrirQueryMov(pAbertura);
 
+    // Garante novamente a transação correta depois de abrir
+    DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOV.Transaction := vTransacao;
+    DMContaBancaria.fdqryLISTA_CONTA_BANCARIA_MOV.Transaction := vTransacao;
+
     // Copiar Query para Auditar
     QryAnterior := TFDQuery.Create(nil);
     QryAnterior.Connection := DMBase.fdconBase;
-    QryAnterior.Transaction := DMContaBancaria.fdtrnsContaBancaria;
+    QryAnterior.Transaction := vTransacao;
     QryAnterior.Close;
     QryAnterior.SQL.Clear;
     QryAnterior.SQL.Text := DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOV.SQL.Text;
@@ -635,10 +674,15 @@ begin
     // 2 - Colocar o dataset em modo de edição
     DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOV.Edit;
   end;
+
   if (Acao = 'E') or (Acao = 'V') or (Acao = 'C') then
   begin
     // 1 - Abrir o dataset
     UClassContaBancaria.AbrirQueryMov(pAbertura);
+
+    // Garante novamente a transação correta depois de abrir
+    DMContaBancaria.fdqryTB_CONTA_BANCARIA_MOV.Transaction := vTransacao;
+    DMContaBancaria.fdqryLISTA_CONTA_BANCARIA_MOV.Transaction := vTransacao;
   end;
 end;
 

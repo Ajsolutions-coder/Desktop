@@ -1,63 +1,65 @@
 inherited FrmManPagamento: TFrmManPagamento
   Caption = 'Manuten'#231#227'o de Pagamentos'
-  ClientHeight = 473
-  ClientWidth = 646
+  ClientHeight = 506
+  ClientWidth = 663
   OnClose = FormClose
-  ExplicitWidth = 652
-  ExplicitHeight = 502
-  PixelsPerInch = 96
+  ExplicitWidth = 679
+  ExplicitHeight = 545
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 427
-    Width = 646
-    ExplicitTop = 427
-    ExplicitWidth = 646
-    inherited btnFechar: TBitBtn
-      Left = 515
-      Top = 6
-      ExplicitLeft = 515
-      ExplicitTop = 6
+    Top = 446
+    Width = 663
+    ExplicitTop = 446
+    ExplicitWidth = 671
+    inherited btnCancelar: TcxButton
+      Left = 358
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 366
     end
-    inherited btnCancelar: TBitBtn
-      Left = 386
-      Top = 6
-      ExplicitLeft = 386
-      ExplicitTop = 6
+    inherited btnConfirmar: TcxButton
+      Left = 459
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 467
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 514
-      Top = 6
-      ExplicitLeft = 514
-      ExplicitTop = 6
+    inherited btnFechar: TcxButton
+      Left = 560
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 568
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
-    Width = 646
-    Height = 427
-    ExplicitWidth = 646
-    ExplicitHeight = 427
-    inherited pgcManutencao: TPageControl
-      Width = 642
-      Height = 423
+    Width = 663
+    Height = 446
+    ExplicitWidth = 671
+    ExplicitHeight = 446
+    inherited pgcManutencao: TcxPageControl
+      Width = 659
+      Height = 442
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 642
-      ExplicitHeight = 423
-      inherited tsDadosPrincipais: TTabSheet
+      ExplicitLeft = 4
+      ExplicitWidth = 659
+      ExplicitHeight = 442
+      ClientRectBottom = 442
+      ClientRectRight = 659
+      inherited tsDadosPrincipais: TcxTabSheet
         Caption = 'Pagamento'
-        ExplicitLeft = 4
         ExplicitTop = 24
-        ExplicitWidth = 634
-        ExplicitHeight = 395
+        ExplicitWidth = 667
+        ExplicitHeight = 418
         inherited pnlDadosPrincipais: TPanel
-          Width = 634
-          Height = 395
-          ExplicitWidth = 634
-          ExplicitHeight = 395
+          Width = 659
+          Height = 418
+          ExplicitTop = 0
+          ExplicitWidth = 667
+          ExplicitHeight = 418
           object grpDocumento: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 624
+            Width = 649
             Height = 193
             Align = alTop
             Caption = '| Documento |'
@@ -68,6 +70,7 @@ inherited FrmManPagamento: TFrmManPagamento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 657
             object Label1: TLabel
               Left = 10
               Top = 20
@@ -336,7 +339,7 @@ inherited FrmManPagamento: TFrmManPagamento
             object dbtxtPAG_DT_LANCAMENTO: TDBText
               Left = 417
               Top = 78
-              Width = 124
+              Width = 219
               Height = 21
               Color = clWhite
               DataField = 'PAG_DT_LANCAMENTO'
@@ -773,7 +776,7 @@ inherited FrmManPagamento: TFrmManPagamento
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 11
-              Width = 452
+              Width = 466
             end
             object edtDescricaoPlanoContas: TcxTextEdit
               Left = 242
@@ -784,29 +787,8 @@ inherited FrmManPagamento: TFrmManPagamento
               Properties.HideSelection = False
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
-              TabOrder = 15
-              Width = 380
-            end
-            object dbchkPAG_SISTEMA: TcxDBCheckBox
-              Left = 547
-              Top = 78
-              Caption = 'Sistema'
-              DataBinding.DataField = 'PAG_SISTEMA'
-              DataBinding.DataSource = DMPagamento.dsTB_PAGAMENTO
-              ParentFont = False
-              Properties.NullStyle = nssUnchecked
-              Properties.ValueChecked = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clBtnText
-              TabOrder = 12
-              Width = 62
+              TabOrder = 14
+              Width = 394
             end
             object dbedtPAG_PLANO_CONTAS: TJvDBComboEdit
               Left = 10
@@ -848,7 +830,7 @@ inherited FrmManPagamento: TFrmManPagamento
                 86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
                 00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
               ParentFont = False
-              TabOrder = 13
+              TabOrder = 12
               OnButtonClick = dbedtPAG_PLANO_CONTASButtonClick
               OnExit = dbedtPAG_PLANO_CONTASExit
             end
@@ -863,7 +845,7 @@ inherited FrmManPagamento: TFrmManPagamento
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               StyleDisabled.TextStyle = [fsBold]
-              TabOrder = 14
+              TabOrder = 13
               Width = 108
             end
             object dbedtPAG_PARCELA: TcxDBTextEdit
@@ -896,13 +878,13 @@ inherited FrmManPagamento: TFrmManPagamento
               Properties.CharCase = ecUpperCase
               Properties.ReadOnly = True
               StyleDisabled.TextColor = clWindowText
-              TabOrder = 16
+              TabOrder = 15
               Width = 122
             end
             object dbcbbPAG_STATUS_DUPLICATA: TJvDBComboBox
-              Left = 528
+              Left = 526
               Top = 36
-              Width = 95
+              Width = 110
               Height = 21
               Style = csOwnerDrawFixed
               DataField = 'PAG_STATUS_DUPLICATA'
@@ -929,191 +911,499 @@ inherited FrmManPagamento: TFrmManPagamento
               ListSettings.OutfilteredValueFont.Style = []
             end
           end
-          object grpValores: TGroupBox
-            AlignWithMargins = True
-            Left = 5
-            Top = 204
-            Width = 624
-            Height = 74
-            Align = alClient
-            Caption = '| Valores |'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            ParentFont = False
+          object pnlValoresRec: TPanel
+            Left = 2
+            Top = 201
+            Width = 655
+            Height = 98
+            Align = alTop
+            BevelOuter = bvNone
+            Caption = 'pnlValoresRec'
+            ShowCaption = False
             TabOrder = 1
-            object Label4: TLabel
-              Left = 10
-              Top = 22
-              Width = 24
-              Height = 13
-              Caption = 'Valor'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object Label5: TLabel
-              Left = 379
-              Top = 22
-              Width = 51
-              Height = 13
-              Caption = 'Valor Total'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object Label7: TLabel
-              Left = 134
-              Top = 22
-              Width = 72
-              Height = 13
-              Caption = 'Valor Desconto'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object Label8: TLabel
-              Left = 255
-              Top = 22
-              Width = 75
-              Height = 13
-              Caption = 'Valor Acr'#233'scimo'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object Label10: TLabel
-              Left = 504
-              Top = 22
-              Width = 60
-              Height = 13
-              Caption = 'Valor Aberto'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object dbedtPAG_VALOR: TJvDBCalcEdit
-              Left = 10
-              Top = 38
-              Width = 114
-              Height = 21
-              DecimalPlaceRound = True
-              DisplayFormat = ',0.00'
+            ExplicitWidth = 663
+            object grpValores: TGroupBox
+              AlignWithMargins = True
+              Left = 184
+              Top = 0
+              Width = 468
+              Height = 98
+              Margins.Top = 0
+              Margins.Bottom = 0
+              Align = alClient
+              Caption = '| Valores |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -11
               Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 0
-              DecimalPlacesAlwaysShown = True
-              OnExit = dbedtPAG_VALORExit
-              DataField = 'PAG_VALOR'
-              DataSource = DMPagamento.dsTB_PAGAMENTO
-            end
-            object dbedtFC_VALOR_TOTAL: TJvDBCalcEdit
-              Left = 379
-              Top = 38
-              Width = 114
-              Height = 21
-              DecimalPlaceRound = True
-              DisplayFormat = ',0.00'
-              Enabled = False
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 3
-              DisabledTextColor = clDefault
-              DecimalPlacesAlwaysShown = True
-              DataField = 'FC_VALOR_TOTAL'
-              DataSource = DMPagamento.dsTB_PAGAMENTO
-            end
-            object dbedtVALOR_ABERTO: TJvDBCalcEdit
-              Left = 504
-              Top = 38
-              Width = 118
-              Height = 21
-              DecimalPlaceRound = True
-              DisplayFormat = ',0.00'
-              Enabled = False
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 4
-              DisabledTextColor = clDefault
-              DecimalPlacesAlwaysShown = True
-              DataField = 'VALOR_ABERTO'
-              DataSource = DMPagamento.dsTB_PAGAMENTO
-            end
-            object dbedtPAG_VALOR_ACRESCIMO: TJvDBCalcEdit
-              Left = 255
-              Top = 38
-              Width = 114
-              Height = 21
-              DecimalPlaceRound = True
-              DisplayFormat = ',0.00'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
+              Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              DecimalPlacesAlwaysShown = True
-              OnExit = dbedtPAG_VALOR_ACRESCIMOExit
-              DataField = 'PAG_VALOR_ACRESCIMO'
-              DataSource = DMPagamento.dsTB_PAGAMENTO
+              ExplicitWidth = 476
+              object lbl13: TLabel
+                Left = 10
+                Top = 15
+                Width = 81
+                Height = 13
+                Caption = 'Valor Documento'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object lbl14: TLabel
+                Left = 331
+                Top = 54
+                Width = 51
+                Height = 13
+                Caption = 'Valor Total'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object lbl15: TLabel
+                Left = 117
+                Top = 15
+                Width = 72
+                Height = 13
+                Caption = 'Valor Desconto'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object lbl16: TLabel
+                Left = 224
+                Top = 15
+                Width = 75
+                Height = 13
+                Caption = 'Valor Acr'#233'scimo'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object lbl18: TLabel
+                Left = 331
+                Top = 14
+                Width = 60
+                Height = 13
+                Caption = 'Valor Aberto'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object lbl22: TLabel
+                Left = 117
+                Top = 54
+                Width = 51
+                Height = 13
+                Caption = 'Juros Rec.'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object lbl23: TLabel
+                Left = 10
+                Top = 54
+                Width = 62
+                Height = 13
+                Caption = 'Juros Aberto'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object lbl8: TLabel
+                Left = 224
+                Top = 56
+                Width = 53
+                Height = 13
+                Caption = 'Valor Multa'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object dbedtPAG_VALOR: TJvDBCalcEdit
+                Left = 10
+                Top = 31
+                Width = 101
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 0
+                DecimalPlacesAlwaysShown = True
+                OnExit = dbedtPAG_VALORExit
+                DataField = 'PAG_VALOR'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
+              object dbedtFC_VALOR_TOTAL: TJvDBCalcEdit
+                Left = 331
+                Top = 70
+                Width = 124
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Enabled = False
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = [fsBold]
+                ParentFont = False
+                TabOrder = 3
+                DisabledTextColor = clDefault
+                DecimalPlacesAlwaysShown = True
+                DataField = 'FC_VALOR_TOTAL'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
+              object dbedtVALOR_ABERTO: TJvDBCalcEdit
+                Left = 331
+                Top = 30
+                Width = 124
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Enabled = False
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = [fsBold]
+                ParentFont = False
+                TabOrder = 6
+                DisabledTextColor = clDefault
+                DecimalPlacesAlwaysShown = True
+                DataField = 'VALOR_ABERTO'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
+              object dbedtPAG_VALOR_ACRESCIMO: TJvDBCalcEdit
+                Left = 224
+                Top = 31
+                Width = 101
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 2
+                DecimalPlacesAlwaysShown = True
+                OnExit = dbedtPAG_VALOR_ACRESCIMOExit
+                DataField = 'PAG_VALOR_ACRESCIMO'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
+              object dbedtPAG_VALOR_DESCONTO: TJvDBCalcEdit
+                Left = 117
+                Top = 29
+                Width = 101
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 1
+                DecimalPlacesAlwaysShown = True
+                OnExit = dbedtPAG_VALOR_DESCONTOExit
+                DataField = 'PAG_VALOR_DESCONTO'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
+              object dbedtVALOR_JUROS: TJvDBCalcEdit
+                Left = 10
+                Top = 70
+                Width = 101
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Enabled = False
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 4
+                DisabledTextColor = clDefault
+                DecimalPlacesAlwaysShown = True
+                DataField = 'VALOR_JUROS'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
+              object dbedtPAG_VALOR_MULTA: TJvDBCalcEdit
+                Left = 224
+                Top = 70
+                Width = 101
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Enabled = False
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 5
+                DisabledTextColor = clDefault
+                DecimalPlacesAlwaysShown = True
+                DataField = 'PAG_VALOR_MULTA'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
+              object dbedtPAG_VALOR_JUROS: TJvDBCalcEdit
+                Left = 117
+                Top = 70
+                Width = 101
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Enabled = False
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 7
+                DisabledTextColor = clDefault
+                DecimalPlacesAlwaysShown = True
+                DataField = 'PAG_VALOR_JUROS'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
             end
-            object dbedtPAG_VALOR_DESCONTO: TJvDBCalcEdit
-              Left = 134
-              Top = 38
-              Width = 114
-              Height = 21
-              DecimalPlaceRound = True
-              DisplayFormat = ',0.00'
+            object grpMulta: TGroupBox
+              AlignWithMargins = True
+              Left = 3
+              Top = 0
+              Width = 85
+              Height = 98
+              Margins.Top = 0
+              Margins.Bottom = 0
+              Align = alLeft
+              Caption = '| Multa |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -11
               Font.Name = 'Tahoma'
-              Font.Style = []
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 0
+              object lbl25: TLabel
+                Left = 9
+                Top = 55
+                Width = 24
+                Height = 13
+                Caption = 'Valor'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object lbl36: TLabel
+                Left = 9
+                Top = 15
+                Width = 20
+                Height = 13
+                Caption = 'Tipo'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object dbedtREC_MULTA: TJvDBCalcEdit
+                Left = 9
+                Top = 70
+                Width = 67
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 1
+                DecimalPlacesAlwaysShown = True
+                OnExit = dbedtREC_MULTAExit
+                DataField = 'PAG_MULTA'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
+              object dbcbbREC_TIPO_MULTA: TJvDBComboBox
+                Left = 9
+                Top = 31
+                Width = 67
+                Height = 21
+                Style = csOwnerDrawFixed
+                DataField = 'PAG_TIPO_MULTA'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ItemHeight = 15
+                Items.Strings = (
+                  'R$'
+                  '%')
+                ParentFont = False
+                TabOrder = 0
+                Values.Strings = (
+                  '1'
+                  '2')
+                ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+                ListSettings.OutfilteredValueFont.Color = clRed
+                ListSettings.OutfilteredValueFont.Height = -11
+                ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+                ListSettings.OutfilteredValueFont.Style = []
+                OnExit = dbcbbREC_TIPO_MULTAExit
+              end
+            end
+            object grpJuros: TGroupBox
+              AlignWithMargins = True
+              Left = 94
+              Top = 0
+              Width = 84
+              Height = 98
+              Margins.Top = 0
+              Margins.Bottom = 0
+              Align = alLeft
+              Caption = '| Juros |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              DecimalPlacesAlwaysShown = True
-              OnExit = dbedtPAG_VALOR_DESCONTOExit
-              DataField = 'PAG_VALOR_DESCONTO'
-              DataSource = DMPagamento.dsTB_PAGAMENTO
+              object lbl38: TLabel
+                Left = 9
+                Top = 15
+                Width = 20
+                Height = 13
+                Caption = 'Tipo'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object Label28: TLabel
+                Left = 9
+                Top = 54
+                Width = 24
+                Height = 13
+                Caption = 'Valor'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clNavy
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+              end
+              object dbcbbPAG_TIPO_JUROS: TJvDBComboBox
+                Left = 9
+                Top = 31
+                Width = 67
+                Height = 21
+                Style = csOwnerDrawFixed
+                DataField = 'PAG_TIPO_JUROS'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ItemHeight = 15
+                Items.Strings = (
+                  'R$'
+                  '%')
+                ParentFont = False
+                TabOrder = 0
+                Values.Strings = (
+                  '1'
+                  '2')
+                ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+                ListSettings.OutfilteredValueFont.Color = clRed
+                ListSettings.OutfilteredValueFont.Height = -11
+                ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+                ListSettings.OutfilteredValueFont.Style = []
+                OnExit = dbcbbPAG_TIPO_JUROSExit
+              end
+              object dbedtPAG_JUROS: TJvDBCalcEdit
+                Left = 9
+                Top = 70
+                Width = 67
+                Height = 21
+                DecimalPlaceRound = True
+                DisplayFormat = ',0.00'
+                Font.Charset = DEFAULT_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -11
+                Font.Name = 'Tahoma'
+                Font.Style = []
+                ParentFont = False
+                TabOrder = 1
+                DecimalPlacesAlwaysShown = True
+                OnExit = dbedtPAG_JUROSExit
+                DataField = 'PAG_JUROS'
+                DataSource = DMPagamento.dsTB_PAGAMENTO
+                EmptyIsNull = False
+              end
             end
           end
           object GroupBox1: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 284
-            Width = 624
-            Height = 106
-            Align = alBottom
+            Top = 302
+            Width = 544
+            Height = 111
+            Align = alClient
             Caption = '| Observa'#231#227'o |'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1122,6 +1412,7 @@ inherited FrmManPagamento: TFrmManPagamento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitWidth = 552
             object dbmmoPAG_OBSERVACAO: TcxDBMemo
               Left = 2
               Top = 15
@@ -1137,68 +1428,136 @@ inherited FrmManPagamento: TFrmManPagamento
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 89
-              Width = 620
+              ExplicitWidth = 548
+              Height = 94
+              Width = 540
+            end
+          end
+          object grpOpcoes: TGroupBox
+            AlignWithMargins = True
+            Left = 555
+            Top = 299
+            Width = 99
+            Height = 114
+            Margins.Top = 0
+            Align = alRight
+            Caption = '| Op'#231#245'es |'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            Padding.Left = 10
+            ParentFont = False
+            TabOrder = 3
+            ExplicitLeft = 563
+            object pnlObsEsq: TPanel
+              Left = 12
+              Top = 15
+              Width = 85
+              Height = 97
+              Align = alClient
+              BevelOuter = bvNone
+              Caption = 'pnlObsEsq'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              ShowCaption = False
+              TabOrder = 0
+              object dbchkREC_SISTEMA: TcxDBCheckBox
+                Left = 0
+                Top = 0
+                Align = alTop
+                Caption = 'Sistema'
+                DataBinding.DataField = 'PAG_SISTEMA'
+                DataBinding.DataSource = DMPagamento.dsTB_PAGAMENTO
+                ParentFont = False
+                Properties.NullStyle = nssUnchecked
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 0
+                Transparent = True
+                ExplicitTop = 19
+                ExplicitWidth = 57
+              end
+              object dbchkREC_COBRAR_JUROS: TcxDBCheckBox
+                Left = 0
+                Top = 17
+                Align = alTop
+                Caption = 'Mora/Juros'
+                DataBinding.DataField = 'PAG_COBRAR_JUROS'
+                DataBinding.DataSource = DMPagamento.dsTB_PAGAMENTO
+                ParentFont = False
+                Properties.NullStyle = nssUnchecked
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 1
+                Transparent = True
+                OnClick = dbchkREC_COBRAR_JUROSClick
+                ExplicitTop = 46
+                ExplicitWidth = 74
+              end
             end
           end
         end
       end
-      object tsReplicar: TTabSheet
+      object tsReplicar: TcxTabSheet
         Caption = 'Replicar'
         ImageIndex = 4
+        ExplicitWidth = 667
         object pnlReplicar: TPanel
           Left = 0
           Top = 0
-          Width = 634
-          Height = 395
+          Width = 659
+          Height = 418
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
-          object Label20: TLabel
-            Left = 104
-            Top = 4
-            Width = 67
-            Height = 13
-            Caption = 'Intervalo Dias'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
-          object Label23: TLabel
-            Left = 8
-            Top = 4
-            Width = 86
-            Height = 13
-            Caption = 'Qtde Pagamentos'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
+          ExplicitWidth = 667
           object cxGrid2: TcxGrid
             Left = 2
-            Top = 45
-            Width = 630
-            Height = 348
-            Align = alBottom
+            Top = 63
+            Width = 655
+            Height = 353
+            Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
             Font.Name = 'Tahoma'
             Font.Style = []
             ParentFont = False
-            TabOrder = 3
+            TabOrder = 1
+            ExplicitTop = 100
+            ExplicitWidth = 663
+            ExplicitHeight = 316
             object cxGridDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.SmartRefresh = True
               DataController.DataSource = DMPagamento.dsLISTA_PAGAMENTO_REPLICADOS
               DataController.Filter.Options = [fcoCaseInsensitive]
@@ -1385,100 +1744,125 @@ inherited FrmManPagamento: TFrmManPagamento
               GridView = cxGridDBTableView1
             end
           end
-          object btnGerarParcelas: TBitBtn
-            Left = 248
-            Top = 4
-            Width = 139
-            Height = 36
-            Caption = 'Gerar Parcelas [F2]'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            Glyph.Data = {
-              F2010000424DF201000000000000760000002800000024000000130000000100
-              0400000000007C01000000000000000000001000000000000000000000000000
-              80000080000000808000800000008000800080800000C0C0C000808080000000
-              FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333334433333
-              3333333333388F3333333333000033334224333333333333338338F333333333
-              0000333422224333333333333833338F33333333000033422222243333333333
-              83333338F3333333000034222A22224333333338F33F33338F33333300003222
-              A2A2224333333338F383F3338F33333300003A2A222A222433333338F8333F33
-              38F33333000034A22222A22243333338833333F3338F333300004222A2222A22
-              2433338F338F333F3338F3330000222A3A2224A22243338F3838F338F3338F33
-              0000A2A333A2224A2224338F83338F338F3338F300003A33333A2224A2224338
-              333338F338F3338F000033333333A2224A2243333333338F338F338F00003333
-              33333A2224A2233333333338F338F83300003333333333A2224A333333333333
-              8F338F33000033333333333A222433333333333338F338F30000333333333333
-              A224333333333333338F38F300003333333333333A223333333333333338F8F3
-              000033333333333333A3333333333333333383330000}
-            NumGlyphs = 2
-            ParentFont = False
-            Spacing = 0
-            TabOrder = 2
-            OnClick = btnGerarParcelasClick
-          end
-          object dbedtPAG_QTDE_REPLICAR: TJvDBCalcEdit
-            Left = 8
-            Top = 19
-            Width = 90
-            Height = 21
-            DecimalPlaceRound = True
-            DecimalPlaces = 0
-            DisplayFormat = ',0'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
+          object pnlTopo: TPanel
+            AlignWithMargins = True
+            Left = 5
+            Top = 5
+            Width = 649
+            Height = 55
+            Align = alTop
             TabOrder = 0
-            DecimalPlacesAlwaysShown = False
-            DataField = 'PAG_QTDE_REPLICAR'
-            DataSource = DMPagamento.dsTB_PAGAMENTO
-          end
-          object dbedtPAG_INTERVALO_DIAS: TJvDBCalcEdit
-            Left = 104
-            Top = 19
-            Width = 86
-            Height = 21
-            DecimalPlaceRound = True
-            DecimalPlaces = 0
-            DisplayFormat = ',0'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 1
-            DecimalPlacesAlwaysShown = False
-            DataField = 'PAG_INTERVALO_DIAS'
-            DataSource = DMPagamento.dsTB_PAGAMENTO
+            ExplicitWidth = 657
+            object Label20: TLabel
+              Left = 104
+              Top = 8
+              Width = 67
+              Height = 13
+              Caption = 'Intervalo Dias'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label23: TLabel
+              Left = 8
+              Top = 8
+              Width = 86
+              Height = 13
+              Caption = 'Qtde Pagamentos'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object btnGerarParcelas: TcxButton
+              Left = 515
+              Top = 1
+              Width = 133
+              Height = 53
+              Align = alRight
+              Caption = 'Gerar Parcelas [F12]'
+              LookAndFeel.NativeStyle = True
+              LookAndFeel.SkinName = ''
+              OptionsImage.ImageIndex = 38
+              OptionsImage.Images = DMBase.ilControles
+              OptionsImage.Layout = blGlyphTop
+              TabOrder = 2
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              OnClick = btnGerarParcelasClick
+              ExplicitLeft = 523
+            end
+            object dbedtPAG_QTDE_REPLICAR: TJvDBCalcEdit
+              Left = 8
+              Top = 23
+              Width = 90
+              Height = 21
+              DecimalPlaceRound = True
+              DecimalPlaces = 0
+              DisplayFormat = ',0'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 0
+              DecimalPlacesAlwaysShown = False
+              DataField = 'PAG_QTDE_REPLICAR'
+              DataSource = DMPagamento.dsTB_PAGAMENTO
+            end
+            object dbedtPAG_INTERVALO_DIAS: TJvDBCalcEdit
+              Left = 104
+              Top = 23
+              Width = 86
+              Height = 21
+              DecimalPlaceRound = True
+              DecimalPlaces = 0
+              DisplayFormat = ',0'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 1
+              DecimalPlacesAlwaysShown = False
+              DataField = 'PAG_INTERVALO_DIAS'
+              DataSource = DMPagamento.dsTB_PAGAMENTO
+            end
           end
         end
       end
-      object tsMovPagamento: TTabSheet
+      object tsMovPagamento: TcxTabSheet
         Caption = 'Movimenta'#231#245'es'
         ImageIndex = 1
+        ExplicitWidth = 667
         object pnlMovRecebimento: TPanel
           Left = 0
           Top = 0
-          Width = 634
-          Height = 395
+          Width = 659
+          Height = 418
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
           Caption = 'pnlMovRecebimento'
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitWidth = 667
           object cxgrdCadastro: TcxGrid
             Left = 2
             Top = 55
-            Width = 630
-            Height = 338
+            Width = 655
+            Height = 361
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1487,8 +1871,10 @@ inherited FrmManPagamento: TFrmManPagamento
             Font.Style = []
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 663
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMPagamento.dsLISTA_PAG_ITEM
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <>
@@ -1585,7 +1971,7 @@ inherited FrmManPagamento: TFrmManPagamento
           object pnlValores: TPanel
             Left = 2
             Top = 2
-            Width = 630
+            Width = 655
             Height = 53
             Align = alTop
             BevelInner = bvRaised
@@ -1593,8 +1979,9 @@ inherited FrmManPagamento: TFrmManPagamento
             Caption = 'pnlValores'
             ShowCaption = False
             TabOrder = 1
+            ExplicitWidth = 663
             object Label11: TLabel
-              Left = 326
+              Left = 352
               Top = 6
               Width = 51
               Height = 13
@@ -1607,7 +1994,7 @@ inherited FrmManPagamento: TFrmManPagamento
               ParentFont = False
             end
             object Label12: TLabel
-              Left = 465
+              Left = 491
               Top = 6
               Width = 60
               Height = 13
@@ -1620,7 +2007,7 @@ inherited FrmManPagamento: TFrmManPagamento
               ParentFont = False
             end
             object Label13: TLabel
-              Left = 7
+              Left = 33
               Top = 7
               Width = 33
               Height = 13
@@ -1633,7 +2020,7 @@ inherited FrmManPagamento: TFrmManPagamento
               ParentFont = False
             end
             object Label14: TLabel
-              Left = 141
+              Left = 167
               Top = 7
               Width = 54
               Height = 13
@@ -1647,7 +2034,7 @@ inherited FrmManPagamento: TFrmManPagamento
               ParentFont = False
             end
             object dbedtFC_VALOR_TOTAL2: TJvDBCalcEdit
-              Left = 326
+              Left = 352
               Top = 22
               Width = 130
               Height = 21
@@ -1659,7 +2046,7 @@ inherited FrmManPagamento: TFrmManPagamento
               DataSource = DMPagamento.dsTB_PAGAMENTO
             end
             object dbedtVALOR_ABERTO2: TJvDBCalcEdit
-              Left = 465
+              Left = 491
               Top = 22
               Width = 130
               Height = 21
@@ -1671,7 +2058,7 @@ inherited FrmManPagamento: TFrmManPagamento
               DataSource = DMPagamento.dsTB_PAGAMENTO
             end
             object dbedtPAG_ID2: TcxDBTextEdit
-              Left = 7
+              Left = 33
               Top = 22
               DataBinding.DataField = 'PAG_ID'
               DataBinding.DataSource = DMPagamento.dsTB_PAGAMENTO
@@ -1689,7 +2076,7 @@ inherited FrmManPagamento: TFrmManPagamento
               Width = 124
             end
             object dbedtPAG_DOCUMENTO2: TcxDBTextEdit
-              Left = 141
+              Left = 167
               Top = 22
               DataBinding.DataField = 'PAG_DOCUMENTO'
               DataBinding.DataSource = DMPagamento.dsTB_PAGAMENTO
@@ -1701,20 +2088,21 @@ inherited FrmManPagamento: TFrmManPagamento
           end
         end
       end
-      object tsPlanoContas: TTabSheet
+      object tsPlanoContas: TcxTabSheet
         Caption = 'Plano de Contas'
         ImageIndex = 3
+        ExplicitWidth = 667
         object pnlPlanoContas: TPanel
           Left = 0
           Top = 0
-          Width = 634
-          Height = 395
+          Width = 659
+          Height = 418
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitWidth = 667
           object Label83: TLabel
             Left = 10
             Top = 20
@@ -1803,7 +2191,7 @@ inherited FrmManPagamento: TFrmManPagamento
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
             TabOrder = 0
-            Width = 285
+            Width = 452
           end
           object dbedtPAG_CONTA_DEBITO: TJvDBComboEdit
             Left = 10
@@ -1873,7 +2261,7 @@ inherited FrmManPagamento: TFrmManPagamento
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
             TabOrder = 3
-            Width = 285
+            Width = 452
           end
           object dbedtPAG_CONTA_CREDITO: TJvDBComboEdit
             Left = 10
@@ -1935,14 +2323,15 @@ inherited FrmManPagamento: TFrmManPagamento
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         ImageIndex = 2
+        ExplicitWidth = 667
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 634
-          Height = 395
+          Width = 659
+          Height = 418
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1955,14 +2344,14 @@ inherited FrmManPagamento: TFrmManPagamento
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
+          ExplicitWidth = 667
           object pnlLegenda: TPanel
             Left = 5
-            Top = 334
-            Width = 624
+            Top = 357
+            Width = 649
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -1975,13 +2364,13 @@ inherited FrmManPagamento: TFrmManPagamento
             Padding.Left = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 657
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 614
+              Width = 639
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -1995,6 +2384,7 @@ inherited FrmManPagamento: TFrmManPagamento
               ParentColor = False
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 647
               object img7: TImage
                 Left = 418
                 Top = 13
@@ -2234,8 +2624,8 @@ inherited FrmManPagamento: TFrmManPagamento
           object cxGrid1: TcxGrid
             Left = 5
             Top = 5
-            Width = 624
-            Height = 329
+            Width = 649
+            Height = 352
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -2244,8 +2634,10 @@ inherited FrmManPagamento: TFrmManPagamento
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 657
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -2311,6 +2703,7 @@ inherited FrmManPagamento: TFrmManPagamento
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'

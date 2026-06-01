@@ -12,6 +12,7 @@ type
   TDMDashBoard = class(TDataModule)
     fdqryRECEBER_TIPO: TFDQuery;
     fdqryRECEBER_TIPOESP_ID: TIntegerField;
+    fdqryRECEBER_TIPOESP_SEQUENCIA: TIntegerField;
     fdqryRECEBER_TIPOESP_DESCRICAO: TStringField;
     fdqryRECEBER_TIPOVALOR_TOTAL: TBCDField;
     fdqryRECEBER_TIPOVALOR_ABERTO: TBCDField;

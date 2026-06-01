@@ -984,7 +984,6 @@ uses
   UDMBorderoDeposito in 'Model\UDMBorderoDeposito.pas',
   UClassIMendesApi in '..\..\..\..\Global\Source\Controller\UClassIMendesApi.pas',
   USplash in '..\..\..\..\Global\Source\View\USplash.pas' {FrmSplash},
-  DTImendes in 'C:\Componentes_Alexandria\Integracao_IMendes\DTImendes.pas',
   UClassTraducao in '..\..\..\..\Global\Source\Controller\UClassTraducao.pas',
   UFrmOrcamentoPesquisaCliente in 'View\Mov\UFrmOrcamentoPesquisaCliente.pas' {FrmOrcamentoPesquisaCliente},
   UManAgendamentoHorario in 'View\Mov\UManAgendamentoHorario.pas' {frmManAgendamentoHorario},
@@ -1118,33 +1117,125 @@ uses
   UDMGTIN in '..\..\..\..\Global\Source\Model\UDMGTIN.pas' {DMGTIN: TDataModule},
   UClassGTIN in '..\..\..\..\Global\Source\Controller\UClassGTIN.pas',
   UManGradeRadio in 'View\Mov\UManGradeRadio.pas' {frmManGradeRadio},
-  UManMontagemGradeRadio in 'View\Mov\UManMontagemGradeRadio.pas' {frmManMontagemGradeRadio},
-  UDMMontagemGradeRadio in 'Model\UDMMontagemGradeRadio.pas' {DataModule1: TDataModule},
   UManProduto in 'View\Cad\UManProduto.pas' {FrmManProduto},
   UDMProduto in 'Model\UDMProduto.pas' {DMProduto: TDataModule},
   UDMSequencia in '..\..\..\..\Global\Source\Model\UDMSequencia.pas' {DMSequencia: TDataModule},
-  UClassSequencia in '..\..\..\..\Global\Source\Controller\UClassSequencia.pas';
+  UClassSequencia in '..\..\..\..\Global\Source\Controller\UClassSequencia.pas',
+  UManProdutoMovimento in 'View\Cad\UManProdutoMovimento.pas' {FrmManProdutoMovimento},
+  DTImendes in '..\..\..\..\Integracao_Imendes30\DTImendes.pas',
+  uHubDevCPF in '..\..\..\..\Global\Source\Controller\uHubDevCPF.pas',
+  UClassIMendesApiNovo in '..\..\..\..\Global\Source\iMendes\UClassIMendesApiNovo.pas',
+  UDMImendesNovo in '..\..\..\..\Global\Source\iMendes\UDMImendesNovo.pas' {DMImendesNovo: TDataModule},
+  ULoadingiMendes in '..\..\..\..\Global\Source\iMendes\ULoadingiMendes.pas' {FrmLoadingiMendes},
+  UManiMendesSelItens in '..\..\..\..\Global\Source\iMendes\UManiMendesSelItens.pas' {frmManiMendesSelItens},
+  UManPainelIMendesNovo in '..\..\..\..\Global\Source\iMendes\UManPainelIMendesNovo.pas' {FrmManPainelIMendesNovo},
+  UClassPessoaUtils in '..\..\..\..\Global\Source\Controller\UClassPessoaUtils.pas',
+  U_MigracaoPessoa in '..\..\..\..\Global\Source\Controller\U_MigracaoPessoa.pas',
+  UManPesquisaProdutoConfig in 'View\Cad\UManPesquisaProdutoConfig.pas' {frmManPesquisaProdutoConfig},
+  TDBXtreeAniversariantes in '..\..\..\..\geradorRELATORIOS\TDBXtreeAniversariantes.pas',
+  UClassGeocodificacao in '..\..\..\..\Global\Source\Controller\UClassGeocodificacao.pas',
+  UDMSituacao in '..\..\..\..\Global\Source\Model\UDMSituacao.pas' {DMSituacao: TDataModule},
+  UClassSituacao in '..\..\..\..\Global\Source\Controller\UClassSituacao.pas',
+  UCadSituacao in '..\..\..\..\Global\Source\View\UCadSituacao.pas' {FrmCadSituacao},
+  UManSituacao in '..\..\..\..\Global\Source\View\UManSituacao.pas' {FrmManSituacao},
+  UManPainelProgramacaoRadio in 'View\Mov\UManPainelProgramacaoRadio.pas' {FrmManPainelProgramacaoRadio},
+  UDMPainelProgramacaoRadio in 'Model\UDMPainelProgramacaoRadio.pas' {DMPainelProgramacaoRadio: TDataModule},
+  UManGerarIncursaoRadio in 'View\Mov\UManGerarIncursaoRadio.pas' {frmManGerarIncursaoeRadio},
+  UDMGerarIncursaoRadio in 'Model\UDMGerarIncursaoRadio.pas' {DMGerarIncursaoRadio: TDataModule},
+  UClassGerarIncursaoRadio in 'Controller\UClassGerarIncursaoRadio.pas',
+  UClassRegraTributaria in '..\..\..\..\Global\Source\Controller\UClassRegraTributaria.pas',
+  UClassCST in '..\..\..\..\Global\Source\Controller\UClassCST.pas',
+  UClassClassTrib in '..\..\..\..\Global\Source\Controller\UClassClassTrib.pas',
+  UDMRegraTributaria in '..\..\..\..\Global\Source\Model\UDMRegraTributaria.pas' {DMRegraTributaria: TDataModule},
+  UManCST in '..\..\..\..\Global\Source\View\UManCST.pas' {FrmManCST},
+  UManFormula in '..\..\..\..\Global\Source\View\UManFormula.pas' {FrmManFormula},
+  UClassFormula in '..\..\..\..\Global\Source\Controller\UClassFormula.pas',
+  UDMFormula in '..\..\..\..\Global\Source\Model\UDMFormula.pas' {DMFormula: TDataModule},
+  UDMClassTrib in '..\..\..\..\Global\Source\Model\UDMClassTrib.pas' {DMClassTrib: TDataModule},
+  UManClassTrib in '..\..\..\..\Global\Source\View\UManClassTrib.pas' {FrmManClassTrib},
+  UClassClassTribNCM in '..\..\..\..\Global\Source\Controller\UClassClassTribNCM.pas',
+  UPesquisarClassTrib in '..\..\..\..\Global\Source\View\UPesquisarClassTrib.pas' {FrmPesquisarClassTrib},
+  UManRegraTributaria in '..\..\..\..\Global\Source\View\UManRegraTributaria.pas' {FrmManRegraTributaria},
+  UDMCredPresumido in '..\..\..\..\Global\Source\Model\UDMCredPresumido.pas' {DMCredPresumido: TDataModule},
+  UClassCredPresumido in '..\..\..\..\Global\Source\Controller\UClassCredPresumido.pas',
+  UManCredPresumido in '..\..\..\..\Global\Source\View\UManCredPresumido.pas' {FrmManCredPresumido},
+  UPesquisarRegraTrib in '..\..\..\..\Global\Source\View\UPesquisarRegraTrib.pas' {FrmPesquisarRegraTrib},
+  UPrincipalNovo in 'View\UPrincipalNovo.pas' {FrmPrincipalNovo},
+  UMovCupomExpresso in 'View\Mov\UMovCupomExpresso.pas' {FrmMovCupomExpresso},
+  UManCupomExpresso in 'View\Mov\UManCupomExpresso.pas' {frmManCupomExpresso},
+  UDMCupomExpresso in 'Model\UDMCupomExpresso.pas' {DMCupomExpresso: TDataModule},
+  UClassCupomExpresso in 'Controller\UClassCupomExpresso.pas',
+  UManPesquisaIMendesNovo in '..\..\..\..\Global\Source\iMendes\UManPesquisaIMendesNovo.pas' {FrmManPesquisaIMendesNovo},
+  UManPagamentoConf in 'View\Mov\UManPagamentoConf.pas' {frmManPagamentoConf},
+  UMovNotaFiscalServico in '..\..\..\..\Global\Source\View\Mov\UMovNotaFiscalServico.pas' {FrmMovNotaFiscalServico},
+  UDMNotaFiscalServico in '..\..\..\..\Global\Source\Model\UDMNotaFiscalServico.pas' {DMNotaFiscalServico: TDataModule},
+  UClassNotaFiscalServico in '..\..\..\..\Global\Source\Controller\UClassNotaFiscalServico.pas',
+  UClassNotaFiscalServicoTrib in '..\..\..\..\Global\Source\Controller\UClassNotaFiscalServicoTrib.pas',
+  UManNotaFiscalServico in '..\..\..\..\Global\Source\View\Mov\UManNotaFiscalServico.pas' {FrmManNotaFiscalServico},
+  UClassNFSe in '..\..\..\..\Global\Source\Controller\UClassNFSe.pas',
+  UClassNFSeX in '..\..\..\..\Global\Source\Controller\UClassNFSeX.pas',
+  UDMNFSe in '..\..\..\..\Global\Source\Model\UDMNFSe.pas' {DMNFSe: TDataModule},
+  UClassNaturezaReceitaPisCofins in '..\..\..\..\Global\Source\Controller\UClassNaturezaReceitaPisCofins.pas',
+  UManNotaFiscalServicoItem in '..\..\..\..\Global\Source\View\Mov\UManNotaFiscalServicoItem.pas' {FrmManNotaFiscalServicoItem},
+  UClassRegraTributariaCalcular in '..\..\..\..\Global\Source\Controller\UClassRegraTributariaCalcular.pas',
+  UClassIndOperacao in '..\..\..\..\Global\Source\Controller\UClassIndOperacao.pas',
+  UManIndOperacao in '..\..\..\..\Global\Source\View\Mov\UManIndOperacao.pas' {FrmManIndOperacao},
+  UDMIndOperacao in '..\..\..\..\Global\Source\Model\UDMIndOperacao.pas' {DMIndOperacao: TDataModule},
+  UClassNFSePadraoNacional in '..\..\..\..\Global\Source\Controller\UClassNFSePadraoNacional.pas',
+  UDMNaturezaReceitaPisCofins in '..\..\..\..\Global\Source\Model\UDMNaturezaReceitaPisCofins.pas' {DMNaturezaReceitaPisCofins: TDataModule},
+  UDMSimple in 'Model\UDMSimple.pas' {DMSimple: TDataModule},
+  UManSequencia in '..\..\..\..\Global\Source\View\UManSequencia.pas' {FrmManSequencia},
+  UDMPedidoCompraNovo in '..\..\..\..\Global\Source\Model\UDMPedidoCompraNovo.pas' {DMPedidoCompraNovo: TDataModule},
+  UClassProdutoComposicao in '..\..\..\..\Global\Source\Controller\UClassProdutoComposicao.pas',
+  UDMProdutoComposicaoPreco in '..\..\..\..\Global\Source\Model\UDMProdutoComposicaoPreco.pas' {DMProdutoComposicaoPreco: TDataModule},
+  UDMProdutoComposicao in '..\..\..\..\Global\Source\Model\UDMProdutoComposicao.pas' {DMProdutoComposicao: TDataModule},
+  UDMProdutoCusto in '..\..\..\..\Global\Source\Model\UDMProdutoCusto.pas' {DMProdutoCusto: TDataModule},
+  UDMProdutoPreco in '..\..\..\..\Global\Source\Model\UDMProdutoPreco.pas' {DMProdutoPreco: TDataModule},
+  UDMProdutoConf in '..\..\..\..\Global\Source\Model\UDMProdutoConf.pas' {DMProdutoConf: TDataModule},
+  UManRelatorios in '..\..\..\..\Global\Source\View\UManRelatorios.pas' {frmManRelatorios},
+  UMovHospedagemNovo in 'View\Mov\UMovHospedagemNovo.pas' {FrmMovHospedagemNovo},
+  UCadBlocoApto in '..\..\..\..\Global\Source\View\UCadBlocoApto.pas' {frmCadBlocoApto},
+  UDMBlocoApto in '..\..\..\..\Global\Source\Model\UDMBlocoApto.pas' {DMBlocoApto: TDataModule},
+  UClassBlocoApto in '..\..\..\..\Global\Source\Controller\UClassBlocoApto.pas',
+  UManBlocoApto in '..\..\..\..\Global\Source\View\UManBlocoApto.pas' {frmManBlocoApto},
+  UBaseCadController in '..\..\..\..\Global\Source\Base\Controller\UBaseCadController.pas',
+  UBaseManController in '..\..\..\..\Global\Source\Base\Controller\UBaseManController.pas',
+  UBaseValidator in '..\..\..\..\Global\Source\Base\Validation\UBaseValidator.pas',
+  UBaseCadastroTypes in '..\..\..\..\Global\Source\Base\Types\UBaseCadastroTypes.pas',
+  UNCMModel in '..\..\..\..\Global\NCM\Model\UNCMModel.pas',
+  UNCMRepository in '..\..\..\..\Global\NCM\Repository\UNCMRepository.pas',
+  UNCMValidator in '..\..\..\..\Global\NCM\Validation\UNCMValidator.pas',
+  UNCMCadController in '..\..\..\..\Global\NCM\UNCMCadController.pas',
+  UNCMManController in '..\..\..\..\Global\NCM\UNCMManController.pas',
+  UClassUtil in '..\..\..\..\Global\Source\Controller\UClassUtil.pas',
+  UParametro in '..\..\..\..\Global\Source\Base\Types\UParametro.pas',
+  ufrmModernDialog in '..\..\..\..\Global\Source\View\ufrmModernDialog.pas' {frmModernDialog},
+  UDMDashBoard in '..\..\..\..\Global\Source\Model\UDMDashBoard.pas' {DMDashBoard: TDataModule},
+  URelFxCaixaPorData in 'View\Rel\URelFxCaixaPorData.pas' {frmRelFxCaixaPorData};
 
 {$R *.res}
 
 var
   Handle: HWND;
   ArquivoINI : TIniFile;
-  vPodeAbrirEXE: string;
 
 begin
   Application.Initialize;
 
-  Handle := FindWindow('TFrmPrincipal', nil);
-
   ArquivoINI := TIniFile.Create(ExtractFilePath(Application.ExeName) + 'Conf.INI');
   try
-    vPodeAbrirEXE := ArquivoINI.ReadString('CONFIGURACAO', 'VariosEXE', 'S');
+    TGlobal.GetInstance.PodeAbrirEXE := ArquivoINI.ReadString('CONFIGURACAO', 'VariosEXE', 'S');
+    TGlobal.GetInstance.TipoMenu := ArquivoINI.ReadInteger('MENU', 'Tipo_Menu', 0);
   finally
     ArquivoINI.Free;
   end;
 
-  if (vPodeAbrirEXE = 'N') then
+  if (TGlobal.GetInstance.TipoMenu = 0) then
+    Handle := FindWindow('TFrmPrincipal', nil)
+  else
+    Handle := FindWindow('TFrmPrincipalNovo', nil);
+
+  if (TGlobal.GetInstance.PodeAbrirEXE = 'N') then
   begin
     if (Handle <> 0) then
     begin
@@ -1156,8 +1247,12 @@ begin
     end;
   end;
 
+  FrmSplashAbertura := TFrmSplashAbertura.Create(nil);
+  FrmSplashAbertura.show;
+
   TTraducao.ChangeValues;
   Application.MainFormOnTaskbar := True;
+  TStyleManager.TrySetStyle('Aqua Light Slate');
   Application.CreateForm(TDMBase, DMBase);
   Application.CreateForm(TDMCidade, DMCidade);
   Application.CreateForm(TDMEmpresa, DMEmpresa);
@@ -1345,10 +1440,41 @@ begin
   Application.CreateForm(TDMProdutoMed, DMProdutoMed);
   Application.CreateForm(TDMCEST, DMCEST);
   Application.CreateForm(TDMGTIN, DMGTIN);
-  Application.CreateForm(TDataModule1, DataModule1);
   Application.CreateForm(TDMProduto, DMProduto);
   Application.CreateForm(TDMSequencia, DMSequencia);
   Application.CreateForm(TDMProdutoComb, DMProdutoComb);
-  Application.CreateForm(TFrmPrincipal, FrmPrincipal);
+  Application.CreateForm(TDMPainelProgramacaoRadio, DMPainelProgramacaoRadio);
+  Application.CreateForm(TDMSituacao, DMSituacao);
+  Application.CreateForm(TDMGerarIncursaoRadio, DMGerarIncursaoRadio);
+  Application.CreateForm(TDMRegraTributaria, DMRegraTributaria);
+  Application.CreateForm(TDMCredPresumido, DMCredPresumido);
+  Application.CreateForm(TDMImendesNovo, DMImendesNovo);
+  Application.CreateForm(TDMCupomExpresso, DMCupomExpresso);
+  Application.CreateForm(TDMNotaFiscalServico, DMNotaFiscalServico);
+  Application.CreateForm(TDMNFSe, DMNFSe);
+  Application.CreateForm(TDMIndOperacao, DMIndOperacao);
+  Application.CreateForm(TDMNaturezaReceitaPisCofins, DMNaturezaReceitaPisCofins);
+  Application.CreateForm(TDMSimple, DMSimple);
+  Application.CreateForm(TDMPedidoCompraNovo, DMPedidoCompraNovo);
+  Application.CreateForm(TDMProdutoComposicaoPreco, DMProdutoComposicaoPreco);
+  Application.CreateForm(TDMProdutoComposicao, DMProdutoComposicao);
+  Application.CreateForm(TDMProdutoCusto, DMProdutoCusto);
+  Application.CreateForm(TDMProdutoPreco, DMProdutoPreco);
+  Application.CreateForm(TDMProdutoConf, DMProdutoConf);
+  Application.CreateForm(TDMBlocoApto, DMBlocoApto);
+  Application.CreateForm(TDMDashBoard, DMDashBoard);
+  if (FrmSplashAbertura.active) then
+  begin
+    FrmSplashAbertura.Hide;
+    FrmSplashAbertura.Close;
+    FrmSplashAbertura.Release;
+  end;
+  FreeAndNil(FrmSplashAbertura);
+
+  if (TGlobal.GetInstance.TipoMenu = 0) then
+    Application.CreateForm(TFrmPrincipal, FrmPrincipal)
+  else
+    Application.CreateForm(TFrmPrincipalNovo, FrmPrincipalNovo);
+
   Application.Run;
 end.

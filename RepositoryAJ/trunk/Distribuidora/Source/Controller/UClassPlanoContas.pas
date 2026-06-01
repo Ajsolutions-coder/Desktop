@@ -73,8 +73,12 @@ begin
   DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS.SQL.Clear;
   DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS.SQL.Add(SqlPadrao);
   DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS.SQL.Add(' where (tb_plano_conta.plc_empresa = :plc_empresa)                                ');
-  if (pTipo <> EmptyStr) then
-    DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS.SQL.Add('  and (tb_plano_conta.plc_tipo_conta = :plc_tipo_conta)                           ');
+
+  if (pTipo = 'D') then
+    DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS.SQL.Add('  and (tb_plano_conta.plc_tipo_conta in (''D'', ''P''))                        ');
+
+  if (pTipo = 'C') then
+    DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS.SQL.Add('  and (tb_plano_conta.plc_tipo_conta in (''A'', ''R''))                        ');
 
   if (pFilho = 'S') then
   begin
@@ -92,8 +96,6 @@ begin
 
   DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS.ParamByName('plc_empresa').AsInteger := TGlobal.GetInstance.EmpId;
 
-  if (pTipo <> EmptyStr) then
-    DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS.ParamByName('plc_tipo_conta').AsString := pTipo;
 
   DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS.Open();
 end;

@@ -2,51 +2,56 @@ inherited FrmManPlanoContas: TFrmManPlanoContas
   Caption = 'Manuten'#231#227'o de Plano de Contas'
   ClientHeight = 247
   ClientWidth = 461
-  ExplicitWidth = 467
-  ExplicitHeight = 276
-  PixelsPerInch = 96
+  ExplicitWidth = 477
+  ExplicitHeight = 286
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 201
+    Top = 187
     Width = 461
-    ExplicitTop = 201
+    ExplicitTop = 187
     ExplicitWidth = 461
-    inherited btnFechar: TBitBtn
-      Left = 329
-      ExplicitLeft = 329
+    inherited btnCancelar: TcxButton
+      Left = 156
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 156
     end
-    inherited btnCancelar: TBitBtn
-      Left = 200
-      ExplicitLeft = 200
+    inherited btnConfirmar: TcxButton
+      Left = 257
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 257
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 329
-      ExplicitLeft = 329
+    inherited btnFechar: TcxButton
+      Left = 358
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 358
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 461
-    Height = 201
+    Height = 187
     ExplicitWidth = 461
-    ExplicitHeight = 201
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 187
+    inherited pgcManutencao: TcxPageControl
       Width = 457
-      Height = 197
+      Height = 183
       ParentFont = False
       OnChange = pgcManutencaoChange
       ExplicitWidth = 457
-      ExplicitHeight = 197
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
+      ExplicitHeight = 183
+      ClientRectBottom = 183
+      ClientRectRight = 457
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitWidth = 449
-        ExplicitHeight = 169
+        ExplicitHeight = 155
         inherited pnlDadosPrincipais: TPanel
-          Width = 449
-          Height = 169
+          Width = 457
+          Height = 159
           ParentFont = False
           ExplicitWidth = 449
-          ExplicitHeight = 169
+          ExplicitHeight = 155
           object lbl4: TLabel
             Left = 137
             Top = 17
@@ -404,91 +409,94 @@ inherited FrmManPlanoContas: TFrmManPlanoContas
           end
         end
       end
-      object tsExportacao: TTabSheet
-        Caption = 'Exporta'#231#227'o'
-        ImageIndex = 1
-        object pnlExportacao: TPanel
-          Left = 0
-          Top = 0
-          Width = 449
-          Height = 169
-          Align = alClient
-          BevelInner = bvRaised
-          BevelOuter = bvLowered
-          ParentBackground = False
+    end
+    object tsExportacao: TTabSheet
+      Caption = 'Exporta'#231#227'o'
+      ImageIndex = 1
+      object pnlExportacao: TPanel
+        Left = 0
+        Top = 0
+        Width = 457
+        Height = 183
+        Align = alClient
+        BevelInner = bvRaised
+        BevelOuter = bvLowered
+        ParentBackground = False
+        TabOrder = 0
+        DesignSize = (
+          457
+          183)
+        object Label14: TLabel
+          Left = 178
+          Top = 17
+          Width = 59
+          Height = 13
+          Anchors = [akTop, akRight]
+          Caption = 'Hist. Padr'#227'o'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clNavy
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          ExplicitLeft = 170
+        end
+        object Label15: TLabel
+          Left = 18
+          Top = 17
+          Width = 152
+          Height = 13
+          Anchors = [akTop, akRight]
+          Caption = 'Plano Contas Contabilidade Pag'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clNavy
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          ExplicitLeft = 10
+        end
+        object dbedtPLC_PG_AVULSO: TcxDBTextEdit
+          Left = 18
+          Top = 33
+          Anchors = [akTop, akRight]
+          DataBinding.DataField = 'PLC_PG_AVULSO'
+          DataBinding.DataSource = DmPlanoContas.dsTB_PLANO_CONTAS
+          ParentFont = False
+          Properties.Alignment.Horz = taCenter
+          Properties.CharCase = ecUpperCase
+          Properties.ReadOnly = False
+          Style.Font.Charset = DEFAULT_CHARSET
+          Style.Font.Color = clWindowText
+          Style.Font.Height = -11
+          Style.Font.Name = 'Tahoma'
+          Style.Font.Style = []
+          Style.IsFontAssigned = True
           TabOrder = 0
-          DesignSize = (
-            449
-            169)
-          object Label14: TLabel
-            Left = 170
-            Top = 17
-            Width = 59
-            Height = 13
-            Anchors = [akTop, akRight]
-            Caption = 'Hist. Padr'#227'o'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
-          object Label15: TLabel
-            Left = 10
-            Top = 17
-            Width = 152
-            Height = 13
-            Anchors = [akTop, akRight]
-            Caption = 'Plano Contas Contabilidade Pag'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
-          object dbedtPLC_PG_AVULSO: TcxDBTextEdit
-            Left = 10
-            Top = 33
-            Anchors = [akTop, akRight]
-            DataBinding.DataField = 'PLC_PG_AVULSO'
-            DataBinding.DataSource = DmPlanoContas.dsTB_PLANO_CONTAS
-            ParentFont = False
-            Properties.Alignment.Horz = taCenter
-            Properties.CharCase = ecUpperCase
-            Properties.ReadOnly = False
-            Style.Font.Charset = DEFAULT_CHARSET
-            Style.Font.Color = clWindowText
-            Style.Font.Height = -11
-            Style.Font.Name = 'Tahoma'
-            Style.Font.Style = []
-            Style.IsFontAssigned = True
-            TabOrder = 0
-            Width = 154
-          end
-          object dbedtPLC_PG_AVULSO_PADRAO: TJvDBCalcEdit
-            Left = 170
-            Top = 33
-            Width = 71
-            Height = 21
-            Alignment = taCenter
-            CheckOnExit = True
-            DecimalPlaces = 0
-            DisplayFormat = ',0'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            Anchors = [akTop, akRight]
-            ParentFont = False
-            ShowButton = False
-            TabOrder = 1
-            DecimalPlacesAlwaysShown = True
-            DataField = 'PLC_PG_AVULSO_PADRAO'
-            DataSource = DmPlanoContas.dsTB_PLANO_CONTAS
-          end
+          ExplicitLeft = 10
+          Width = 154
+        end
+        object dbedtPLC_PG_AVULSO_PADRAO: TJvDBCalcEdit
+          Left = 178
+          Top = 33
+          Width = 71
+          Height = 21
+          Alignment = taCenter
+          CheckOnExit = True
+          DecimalPlaces = 0
+          DisplayFormat = '0'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Anchors = [akTop, akRight]
+          ParentFont = False
+          ShowButton = False
+          TabOrder = 1
+          DecimalPlacesAlwaysShown = True
+          DataField = 'PLC_PG_AVULSO_PADRAO'
+          DataSource = DmPlanoContas.dsTB_PLANO_CONTAS
         end
       end
     end

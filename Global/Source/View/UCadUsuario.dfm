@@ -2,7 +2,6 @@ inherited FrmCadUsuario: TFrmCadUsuario
   Caption = 'Usu'#225'rios'
   ClientHeight = 471
   ClientWidth = 720
-  OnDestroy = FormDestroy
   ExplicitWidth = 736
   ExplicitHeight = 510
   TextHeight = 13
@@ -12,7 +11,7 @@ inherited FrmCadUsuario: TFrmCadUsuario
     ExplicitWidth = 720
     ExplicitHeight = 430
     inherited pnlControles: TPanel
-      Top = 365
+      Top = 344
       Width = 710
       ExplicitTop = 365
       ExplicitWidth = 710
@@ -57,6 +56,9 @@ inherited FrmCadUsuario: TFrmCadUsuario
         TabOrder = 5
         ExplicitLeft = 610
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 710
@@ -80,7 +82,6 @@ inherited FrmCadUsuario: TFrmCadUsuario
         Left = 613
         Properties.OnChange = chkTodaPartePropertiesChange
         ExplicitLeft = 613
-        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 357
@@ -99,7 +100,7 @@ inherited FrmCadUsuario: TFrmCadUsuario
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 710
-      Height = 287
+      Height = 266
       ExplicitWidth = 710
       ExplicitHeight = 287
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -143,15 +144,19 @@ inherited FrmCadUsuario: TFrmCadUsuario
       end
     end
     inherited pnlButoon: TPanel
-      Top = 338
+      Top = 317
       Width = 710
-      ExplicitTop = 338
+      ExplicitTop = 317
       ExplicitWidth = 710
       inherited acttb1: TActionToolBar
         Width = 708
         ActionManager = actmgrLegenda
         ExplicitWidth = 708
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 404
+      Width = 710
     end
   end
   inherited pnlTitulo: TPanel

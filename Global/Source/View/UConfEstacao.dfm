@@ -4,7 +4,7 @@ object FrmConfEstacao: TFrmConfEstacao
   BorderIcons = []
   BorderStyle = bsSingle
   Caption = 'Configurar Esta'#231#227'o'
-  ClientHeight = 559
+  ClientHeight = 206
   ClientWidth = 421
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -19,19 +19,20 @@ object FrmConfEstacao: TFrmConfEstacao
     Left = 0
     Top = 0
     Width = 421
-    Height = 559
+    Height = 206
     Align = alClient
     BevelInner = bvRaised
     BevelOuter = bvLowered
     Caption = 'pnlPrincipal'
     ShowCaption = False
     TabOrder = 0
+    ExplicitHeight = 559
     object grp1: TGroupBox
       AlignWithMargins = True
       Left = 5
       Top = 5
       Width = 411
-      Height = 505
+      Height = 152
       Align = alClient
       Caption = 'Caminho Banco de Dados'
       Font.Charset = DEFAULT_CHARSET
@@ -41,6 +42,7 @@ object FrmConfEstacao: TFrmConfEstacao
       Font.Style = [fsBold]
       ParentFont = False
       TabOrder = 0
+      ExplicitHeight = 505
       object Label28: TLabel
         Left = 8
         Top = 20
@@ -142,7 +144,7 @@ object FrmConfEstacao: TFrmConfEstacao
     end
     object pnlControles: TPanel
       Left = 2
-      Top = 513
+      Top = 160
       Width = 417
       Height = 44
       Align = alBottom
@@ -156,6 +158,7 @@ object FrmConfEstacao: TFrmConfEstacao
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
+      ExplicitTop = 513
       DesignSize = (
         417
         44)

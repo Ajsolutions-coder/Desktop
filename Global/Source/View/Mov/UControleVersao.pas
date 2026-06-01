@@ -41,15 +41,6 @@ type
     pnlControles: TPanel;
     btnAtualizar: TcxButton;
     btnSair: TcxButton;
-    grpVersões: TGroupBox;
-    cxgrdCadastro: TcxGrid;
-    cxgrdCadastroDBTableView1: TcxGridDBTableView;
-    cxgrdCadastroDBTableView1CTR_STATUS: TcxGridDBColumn;
-    cxgrdCadastroDBTableView1CTR_ID: TcxGridDBColumn;
-    cxgrdCadastroDBTableView1CTR_VERSAO: TcxGridDBColumn;
-    cxgrdCadastroDBTableView1CTR_ACAO: TcxGridDBColumn;
-    cxgrdCadastroDBTableView1CTR_DT_ATUALIZACAO: TcxGridDBColumn;
-    cxgrdCadastroLevel1: TcxGridLevel;
     pnlMensagens: TPanel;
     grpProgresso: TGroupBox;
     dbmmoCTR_LOG: TcxDBMemo;
@@ -60,12 +51,21 @@ type
     actmgrLegenda: TActionManager;
     actAtualizado: TAction;
     actAtualizadoComErro: TAction;
-    ActionToolBar1: TActionToolBar;
     actDesatualizado: TAction;
     cxstylrpstryCores: TcxStyleRepository;
     cxstylCor1: TcxStyle;
     cxstylCor2: TcxStyle;
     cxstylCor3: TcxStyle;
+    grpVersões: TGroupBox;
+    cxgrdCadastro: TcxGrid;
+    cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView;
+    cxgrdbclmnCadastroDBTableView1CTR_STATUS: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1CTR_ID: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1CTR_VERSAO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1CTR_ACAO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1CTR_DT_ATUALIZACAO: TcxGridDBColumn;
+    cxgrdlvlCadastroLevel1: TcxGridLevel;
+    actntlbr: TActionToolBar;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnSairClick(Sender: TObject);
@@ -73,6 +73,7 @@ type
     procedure actAtualizadoExecute(Sender: TObject);
     procedure actAtualizadoComErroExecute(Sender: TObject);
     procedure actDesatualizadoExecute(Sender: TObject);
+    procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
   private
     { Private declarations }
   public
@@ -150,6 +151,23 @@ begin
 
   if (DMControleVersao.fdtrnsControleVersao.Active) then
     DMControleVersao.fdtrnsControleVersao.Commit;
+end;
+
+procedure TFrmControleVersao.FormKeyDown(Sender: TObject; var Key: Word;
+  Shift: TShiftState);
+begin
+  if (key = VK_F4) then
+  begin
+    btnAtualizar.Click;
+    Exit;
+  end
+  else
+  if (key = VK_ESCAPE) then
+  begin
+    btnSair.Click;
+    Exit;
+  end;
+
 end;
 
 procedure TFrmControleVersao.FormShow(Sender: TObject);

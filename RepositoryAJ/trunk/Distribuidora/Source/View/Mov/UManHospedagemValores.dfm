@@ -1,58 +1,61 @@
 inherited frmManHospedagemValores: TfrmManHospedagemValores
   Caption = 'Manuten'#231#227'o de Hospedagem Valores'
-  ClientHeight = 196
+  ClientHeight = 208
   ClientWidth = 774
-  ExplicitWidth = 780
-  ExplicitHeight = 225
-  PixelsPerInch = 96
+  ExplicitWidth = 790
+  ExplicitHeight = 247
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 150
+    Top = 148
     Width = 774
-    ExplicitTop = 150
+    ExplicitTop = 136
     ExplicitWidth = 774
-    inherited btnFechar: TBitBtn
-      Left = 641
-      ExplicitLeft = 641
+    inherited btnCancelar: TcxButton
+      Left = 469
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 469
     end
-    inherited btnCancelar: TBitBtn
-      Left = 516
-      ExplicitLeft = 516
+    inherited btnConfirmar: TcxButton
+      Left = 570
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 570
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 641
-      ExplicitLeft = 641
+    inherited btnFechar: TcxButton
+      Left = 671
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 671
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 774
-    Height = 150
+    Height = 148
     ExplicitWidth = 774
-    ExplicitHeight = 150
+    ExplicitHeight = 136
     inherited pgcManutencao: TPageControl
       Width = 770
-      Height = 146
+      Height = 144
       ExplicitWidth = 770
-      ExplicitHeight = 146
+      ExplicitHeight = 132
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 762
-        ExplicitHeight = 118
+        ExplicitHeight = 116
         inherited pnlDadosPrincipais: TPanel
           Width = 762
-          Height = 118
+          Height = 116
           Padding.Left = 3
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
           ExplicitWidth = 762
-          ExplicitHeight = 118
+          ExplicitHeight = 104
           object grpReserva: TGroupBox
             Left = 584
             Top = 5
             Width = 173
-            Height = 108
+            Height = 106
             Align = alRight
             Caption = '| Dados do novo valor |'
             Font.Charset = DEFAULT_CHARSET
@@ -62,6 +65,7 @@ inherited frmManHospedagemValores: TfrmManHospedagemValores
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitHeight = 94
             object lbl2: TLabel
               Left = 10
               Top = 18
@@ -193,7 +197,7 @@ inherited frmManHospedagemValores: TfrmManHospedagemValores
               CheckOnExit = True
               DecimalPlaceRound = True
               DecimalPlaces = 0
-              DisplayFormat = ',0'
+              DisplayFormat = '0'
               Enabled = False
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -236,7 +240,7 @@ inherited frmManHospedagemValores: TfrmManHospedagemValores
             Left = 8
             Top = 5
             Width = 570
-            Height = 108
+            Height = 106
             Margins.Top = 0
             Margins.Bottom = 0
             Align = alLeft
@@ -249,6 +253,7 @@ inherited frmManHospedagemValores: TfrmManHospedagemValores
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
+            ExplicitHeight = 94
             object lbl20: TLabel
               Left = 10
               Top = 18

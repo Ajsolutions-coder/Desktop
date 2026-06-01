@@ -2,28 +2,31 @@ inherited FrmFtrProduto: TFrmFtrProduto
   Caption = 'Filtro de Produtos'
   ClientHeight = 345
   ClientWidth = 500
-  ExplicitWidth = 512
-  ExplicitHeight = 383
+  ExplicitWidth = 516
+  ExplicitHeight = 384
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 285
     Width = 500
-    ExplicitTop = 271
-    ExplicitWidth = 496
+    ExplicitTop = 369
+    ExplicitWidth = 500
     inherited btnCancelar: TcxButton
       Left = 195
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 191
+      ExplicitLeft = 195
     end
     inherited btnConfirmar: TcxButton
       Left = 296
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 292
+      ExplicitLeft = 296
     end
     inherited btnFechar: TcxButton
       Left = 397
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 393
+      ExplicitLeft = 397
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
     object chkMostrarInativos: TcxCheckBox
       Left = 12
@@ -50,13 +53,13 @@ inherited FrmFtrProduto: TFrmFtrProduto
   inherited pnlDados: TPanel
     Width = 500
     Height = 285
-    ExplicitWidth = 496
-    ExplicitHeight = 271
+    ExplicitWidth = 500
+    ExplicitHeight = 369
     inherited pgcManutencao: TPageControl
       Width = 496
       Height = 281
-      ExplicitWidth = 492
-      ExplicitHeight = 267
+      ExplicitWidth = 496
+      ExplicitHeight = 365
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 488
         ExplicitHeight = 253
@@ -64,8 +67,8 @@ inherited FrmFtrProduto: TFrmFtrProduto
           Width = 488
           Height = 253
           ParentFont = False
-          ExplicitWidth = 484
-          ExplicitHeight = 239
+          ExplicitWidth = 488
+          ExplicitHeight = 337
           object pnlDiversos: TPanel
             Left = 2
             Top = 2
@@ -77,7 +80,6 @@ inherited FrmFtrProduto: TFrmFtrProduto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 480
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -177,7 +179,6 @@ inherited FrmFtrProduto: TFrmFtrProduto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitWidth = 138
               object edtCodigo: TcxTextEdit
                 Left = 10
                 Top = 32
@@ -206,7 +207,6 @@ inherited FrmFtrProduto: TFrmFtrProduto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 480
             object grpMarca: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -324,7 +324,6 @@ inherited FrmFtrProduto: TFrmFtrProduto
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 241
               object lbl3: TLabel
                 Left = 10
                 Top = 22
@@ -396,7 +395,6 @@ inherited FrmFtrProduto: TFrmFtrProduto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 480
             object grpGrupo: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -509,7 +507,6 @@ inherited FrmFtrProduto: TFrmFtrProduto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 241
               object edtCodigoSubGrupo: TJvComboEdit
                 Left = 8
                 Top = 32
@@ -605,7 +602,6 @@ inherited FrmFtrProduto: TFrmFtrProduto
             Padding.Bottom = 3
             TabOrder = 3
             Visible = False
-            ExplicitWidth = 480
             object GroupBox1: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -621,7 +617,6 @@ inherited FrmFtrProduto: TFrmFtrProduto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 466
               object edtCodigoFornecedor: TJvComboEdit
                 Left = 10
                 Top = 32

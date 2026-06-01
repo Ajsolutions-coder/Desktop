@@ -25,6 +25,9 @@ inherited FrmManProdPrecoLicitacao: TFrmManProdPrecoLicitacao
       LookAndFeel.SkinName = ''
       ExplicitLeft = 475
     end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
     Width = 603
@@ -32,13 +35,13 @@ inherited FrmManProdPrecoLicitacao: TFrmManProdPrecoLicitacao
     ExplicitWidth = 607
     ExplicitHeight = 206
     inherited pgcManutencao: TPageControl
-      Width = 603
-      Height = 188
+      Width = 599
+      Height = 187
       ExplicitWidth = 603
       ExplicitHeight = 202
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 595
-        ExplicitHeight = 160
+        ExplicitWidth = 591
+        ExplicitHeight = 159
         inherited pnlDadosPrincipais: TPanel
           Width = 595
           Height = 174

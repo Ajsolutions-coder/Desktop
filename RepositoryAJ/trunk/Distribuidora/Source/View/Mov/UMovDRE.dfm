@@ -1,5 +1,5 @@
 inherited FrmMovDRE: TFrmMovDRE
-  Caption = 'FrmMovDRE'
+  Caption = 'DRE'
   ClientHeight = 561
   ClientWidth = 964
   OnClose = FormClose
@@ -16,10 +16,35 @@ inherited FrmMovDRE: TFrmMovDRE
       Width = 954
       ExplicitTop = 455
       ExplicitWidth = 954
+      inherited btnFiltrar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnVisualizar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnIncluir: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnAlterar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnExcluir: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnCancelar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnImprimir: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnSair: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 954
       Height = 394
+      ExplicitTop = 5
       ExplicitWidth = 954
       ExplicitHeight = 394
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

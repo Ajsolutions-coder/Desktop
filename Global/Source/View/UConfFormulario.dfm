@@ -32,7 +32,6 @@ object frmConfFormulario: TfrmConfFormulario
     Font.Style = [fsBold]
     ParentFont = False
     TabOrder = 0
-    ExplicitWidth = 680
     DesignSize = (
       684
       41)
@@ -64,7 +63,6 @@ object frmConfFormulario: TfrmConfFormulario
       NumGlyphs = 2
       TabOrder = 1
       OnClick = btnDesmarcarClick
-      ExplicitLeft = 644
     end
     object btnMarcar: TBitBtn
       Left = 617
@@ -93,7 +91,6 @@ object frmConfFormulario: TfrmConfFormulario
       NumGlyphs = 2
       TabOrder = 0
       OnClick = btnMarcarClick
-      ExplicitLeft = 613
     end
   end
   object pnlControles: TPanel
@@ -106,8 +103,6 @@ object frmConfFormulario: TfrmConfFormulario
     BevelOuter = bvLowered
     ShowCaption = False
     TabOrder = 2
-    ExplicitTop = 399
-    ExplicitWidth = 680
     object btnCancelar: TcxButton
       Left = 480
       Top = 2
@@ -128,8 +123,6 @@ object frmConfFormulario: TfrmConfFormulario
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnCancelarClick
-      ExplicitLeft = 540
-      ExplicitHeight = 56
     end
     object btnGravar: TcxButton
       Left = 581
@@ -151,8 +144,6 @@ object frmConfFormulario: TfrmConfFormulario
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnGravarClick
-      ExplicitLeft = 641
-      ExplicitHeight = 56
     end
     object btnAtualizar: TcxButton
       Left = 379
@@ -174,8 +165,6 @@ object frmConfFormulario: TfrmConfFormulario
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAtualizarClick
-      ExplicitLeft = 540
-      ExplicitHeight = 56
     end
   end
   object cxgrdFormulario: TcxGrid
@@ -185,8 +174,6 @@ object frmConfFormulario: TfrmConfFormulario
     Height = 359
     Align = alClient
     TabOrder = 1
-    ExplicitWidth = 680
-    ExplicitHeight = 358
     object cxgrdFormularioDBTableView1: TcxGridDBTableView
       Navigator.Buttons.CustomButtons = <>
       ScrollbarAnnotations.CustomAnnotations = <>

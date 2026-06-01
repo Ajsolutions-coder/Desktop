@@ -1,34 +1,41 @@
 inherited FrmManFichaProducaoItem: TFrmManFichaProducaoItem
   Caption = 'Manuten'#231#227'o de Item de Ficha de Produ'#231#227'o'
   ClientHeight = 318
-  ExplicitWidth = 639
-  ExplicitHeight = 347
-  PixelsPerInch = 96
+  ExplicitHeight = 357
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 272
+    Top = 258
     ExplicitTop = 204
+    inherited btnCancelar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnConfirmar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnFechar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
-    Height = 272
+    Height = 258
     ExplicitHeight = 204
     inherited pgcManutencao: TPageControl
-      Height = 268
+      Height = 254
       ExplicitHeight = 200
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 172
+        ExplicitHeight = 226
         inherited pnlDadosPrincipais: TPanel
-          Height = 240
+          Height = 226
           ExplicitHeight = 172
           object grpItem: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 611
-            Height = 230
+            Width = 607
+            Height = 216
             Align = alClient
             Caption = '| Dados Produto Produzido |'
             Font.Charset = DEFAULT_CHARSET
@@ -38,6 +45,7 @@ inherited FrmManFichaProducaoItem: TFrmManFichaProducaoItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 611
             ExplicitHeight = 162
             object lbl1: TLabel
               Left = 10

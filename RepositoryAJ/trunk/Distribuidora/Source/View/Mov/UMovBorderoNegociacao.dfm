@@ -1,5 +1,5 @@
 inherited frmMovBorderoNegociacao: TfrmMovBorderoNegociacao
-  Caption = 'Sistema de Gest'#227'o - Financeiro'
+  Caption = 'Border'#244' de Negocia'#231#227'o'
   ClientHeight = 563
   ClientWidth = 1008
   OnClose = FormClose
@@ -18,20 +18,24 @@ inherited frmMovBorderoNegociacao: TfrmMovBorderoNegociacao
       ExplicitWidth = 998
       inherited btnFiltrar: TBitBtn
         Left = 192
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 192
       end
       inherited btnVisualizar: TBitBtn
         Left = 295
+        DoubleBuffered = True
         ExplicitLeft = 295
       end
       inherited btnIncluir: TBitBtn
         Left = 398
+        DoubleBuffered = True
         ExplicitLeft = 398
       end
       inherited btnAlterar: TBitBtn
         Left = 499
         Top = 75
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 499
@@ -40,6 +44,7 @@ inherited frmMovBorderoNegociacao: TfrmMovBorderoNegociacao
       inherited btnExcluir: TBitBtn
         Left = 499
         Top = 67
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 499
@@ -47,11 +52,13 @@ inherited frmMovBorderoNegociacao: TfrmMovBorderoNegociacao
       end
       inherited btnCancelar: TBitBtn
         Left = 501
+        DoubleBuffered = True
         ExplicitLeft = 501
       end
       inherited btnImprimir: TBitBtn
         Left = 705
         Top = 65
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 705
@@ -59,6 +66,7 @@ inherited frmMovBorderoNegociacao: TfrmMovBorderoNegociacao
       end
       inherited btnSair: TBitBtn
         Left = 705
+        DoubleBuffered = True
         ExplicitLeft = 705
       end
       inherited btnOpcoes: TcxButton
@@ -69,6 +77,7 @@ inherited frmMovBorderoNegociacao: TfrmMovBorderoNegociacao
     inherited cxgrdCadastro: TcxGrid
       Width = 998
       Height = 396
+      ExplicitTop = 5
       ExplicitWidth = 998
       ExplicitHeight = 396
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

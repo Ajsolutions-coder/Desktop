@@ -1,9 +1,10 @@
 inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
-  Caption = 'Sistema de Gest'#227'o - Comercial'
+  Caption = 'Transfer'#234'ncia de Estoque'
   ClientHeight = 592
   ClientWidth = 964
   OnClose = FormClose
-  ExplicitWidth = 976
+  ExplicitWidth = 980
+  ExplicitHeight = 631
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 964
@@ -13,6 +14,7 @@ inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
     inherited pnlControles: TPanel
       Top = 486
       Width = 954
+      ExplicitTop = 486
       ExplicitWidth = 954
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -50,6 +52,9 @@ inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
         LookAndFeel.SkinName = ''
         ExplicitLeft = 610
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 954
@@ -60,7 +65,8 @@ inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 851
-        ExplicitLeft = 847
+        ExplicitLeft = 851
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 178
@@ -69,20 +75,20 @@ inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
       inherited btnConfigura: TcxButton
         Left = 911
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 907
+        ExplicitLeft = 911
       end
       inherited btnFiltrar: TcxButton
         Left = 871
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 867
+        ExplicitLeft = 871
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 954
-      Height = 408
-      ExplicitWidth = 950
-      ExplicitHeight = 405
+      Height = 384
+      ExplicitWidth = 954
+      ExplicitHeight = 387
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMTransfEstoque.dsLISTA_TRANSF_ESTOQUE
@@ -160,18 +166,25 @@ inherited FrmMovTransfEstoque: TFrmMovTransfEstoque
     inherited pnlButoon: TPanel
       Top = 459
       Width = 954
-      ExplicitTop = 516
-      ExplicitWidth = 950
+      ExplicitTop = 459
+      ExplicitWidth = 954
       inherited acttb1: TActionToolBar
         Width = 952
-        ExplicitWidth = 948
+        ExplicitWidth = 952
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 435
+      ExplicitTop = 438
+      ExplicitWidth = 954
+      ExplicitHeight = 24
+      Width = 954
     end
   end
   inherited pnlTitulo: TPanel
     Width = 964
     Caption = 'Movimenta'#231#227'o de Transfer'#234'ncia de Estoque'
-    ExplicitWidth = 960
+    ExplicitWidth = 964
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

@@ -31,7 +31,8 @@ uses
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, cxImage,
   cxLabel, dxLayoutContainer, cxGridViewLayoutContainer, cxGridLayoutView,
   cxGridDBLayoutView, cxGridCustomLayoutView, cxDBLabel, JvExExtCtrls, JvShape,
-  JvExControls, JvAnimatedImage, JvGIFCtrl;
+  JvExControls, JvAnimatedImage, JvGIFCtrl, dxUIAClasses, dxSkinWXI;
+
 
 type
   TFrmFinalizarOrcamento = class(TForm)
@@ -46,16 +47,6 @@ type
     pnlPgtoMostra: TPanel;
     pnlFormaPagto: TPanel;
     lbl1: TLabel;
-    cxgrdFormasPgto: TcxGrid;
-    cxgrdblytvwFormasPgto: TcxGridDBLayoutView;
-    cxgrdblytvwtmGrupoFPG_IMAGEM: TcxGridDBLayoutViewItem;
-    cxgrdblytvwtmGrupoFPG_DESCRICAO: TcxGridDBLayoutViewItem;
-    cxgrdblytvwtmGrupoFPG_ID: TcxGridDBLayoutViewItem;
-    dxlytgrp1: TdxLayoutGroup;
-    cxgrdlytmFormasPgtoLayoutItem2: TcxGridLayoutItem;
-    cxgrdlytmFormasPgtoLayoutItem5: TcxGridLayoutItem;
-    cxgrdlytmFormasPgtoLayoutItem1: TcxGridLayoutItem;
-    cxgrdlvl2: TcxGridLevel;
     pnlResumo: TPanel;
     pFooterItens: TPanel;
     lbl4: TLabel;
@@ -85,11 +76,20 @@ type
     JvShape4: TJvShape;
     cxstylrpstry: TcxStyleRepository;
     cxstyl: TcxStyle;
-    pnlPagmento: TPanel;
     cxstyl2: TcxStyle;
-    pnlAnimacao: TPanel;
-    jvgfnmtrAnimacao: TJvGIFAnimator;
+    cxgrdFormasPgto: TcxGrid;
+    cxgrdblytvwFormasPgto: TcxGridDBLayoutView;
+    cxgrdblytvwtmFormasPgtoFPG_IMAGEM: TcxGridDBLayoutViewItem;
+    cxgrdblytvwtmFormasPgtoFPG_DESCRICAO: TcxGridDBLayoutViewItem;
+    cxgrdblytvwtmFormasPgtoFPG_ID: TcxGridDBLayoutViewItem;
+    dxLayoutGroup1: TdxLayoutGroup;
+    cxgrdlytmFormasPgtoLayoutItem2: TcxGridLayoutItem;
+    cxgrdlytmFormasPgtoLayoutItem5: TcxGridLayoutItem;
+    cxgrdlytmFormasPgtoLayoutItem1: TcxGridLayoutItem;
+    cxgrdlvl2: TcxGridLevel;
+    pnlPagmento: TPanel;
     pnlRecebidos: TPanel;
+    lblRecebimentos: TLabel;
     cxgrdPagamentos: TcxGrid;
     cxgrdblytvwPgtoEfetuados: TcxGridDBLayoutView;
     cxgrdblytvwtmPgtoEfetuadosFPG_IMAGEM: TcxGridDBLayoutViewItem;
@@ -101,9 +101,9 @@ type
     cxgrdlytmPgtoEfetuadosLayoutItem5: TcxGridLayoutItem;
     cxgrdlytmPgtoEfetuadosLayoutItem9: TcxGridLayoutItem;
     cxgrdlytmPgtoEfetuadosLayoutItem11: TcxGridLayoutItem;
-    dxlytcrtdgrpPgtoEfetuadosAutoCreatedGroup1: TdxLayoutAutoCreatedGroup;
     cxgrdlvl1: TcxGridLevel;
-    lblRecebimentos: TLabel;
+    dxlytcrtdgrpPgtoEfetuadosAutoCreatedGroup1: TdxLayoutAutoCreatedGroup;
+    dxlytcrtdgrpPgtoEfetuadosAutoCreatedGroup2: TdxLayoutAutoCreatedGroup;
     procedure FormKeyDown(AbrirQueryFormaPagto: TObject; var Key: Word; Shift: TShiftState);
     procedure FormShow(Sender: TObject);
     procedure edtValorFPGKeyDown(Sender: TObject; var Key: Word;
@@ -137,6 +137,8 @@ type
     procedure CarregarDadosVendedor();
 
     procedure SelecionarFormaPgto(var Key: Word; Shift: TShiftState);
+    procedure AjustarQuadradosPagamento(AColunas, ALinhas: Integer);
+    procedure AjustarQuadradosRecebimentos();
 
     var
       vPodeFechar: Boolean;
@@ -285,6 +287,89 @@ begin
   end;
 end;
 
+procedure TFrmFinalizarOrcamento.AjustarQuadradosPagamento(AColunas, ALinhas: Integer);
+var
+  W, H: Integer;
+  LarguraItem, AlturaItem: Integer;
+begin
+  if (cxgrdFormasPgto.ClientWidth <= 0) or (cxgrdFormasPgto.ClientHeight <= 0) then
+    Exit;
+
+  if AColunas < 1 then
+    AColunas := 3;
+
+  if ALinhas < 1 then
+    ALinhas := 3;
+
+  W := cxgrdFormasPgto.ClientWidth - 40;
+  H := cxgrdFormasPgto.ClientHeight - 40;
+
+//  if W < 100 then
+//    W := 100;
+//
+//  if H < 100 then
+//    H := 100;
+
+  LarguraItem := W div AColunas;
+  AlturaItem  := H div ALinhas;
+
+//  if LarguraItem < 90 then
+//    LarguraItem := 90;
+//
+//  if AlturaItem < 50 then
+//    AlturaItem := 50;
+
+  cxgrdblytvwFormasPgto.BeginUpdate;
+  try
+    cxgrdblytvwFormasPgto.OptionsView.MaxColumnCount := AColunas;
+    cxgrdblytvwFormasPgto.OptionsView.MaxRowCount := ALinhas;
+
+    cxgrdblytvwFormasPgto.OptionsView.RecordSize.Width := LarguraItem;
+    cxgrdblytvwFormasPgto.OptionsView.RecordSize.Height := AlturaItem;
+  finally
+    cxgrdblytvwFormasPgto.EndUpdate;
+  end;
+end;
+
+procedure TFrmFinalizarOrcamento.AjustarQuadradosRecebimentos;
+var
+  W, H: Integer;
+  LarguraItem, AlturaItem: Integer;
+begin
+  if (pnlPagmento.ClientWidth <= 0) or (pnlPagmento.ClientHeight <= 0) then
+    Exit;
+
+  W := pnlPagmento.ClientWidth - 40;
+  H := pnlPagmento.ClientHeight - 60;
+
+  if W < 95 then
+    W := 95;
+
+  if H < 56 then
+    H := 56;
+
+  LarguraItem := W div 4;
+  AlturaItem  := H div 2;
+
+  if LarguraItem < 95 then
+    LarguraItem := 95;
+
+  if AlturaItem < 56 then
+    AlturaItem := 56;
+
+  cxgrdblytvwPgtoEfetuados.BeginUpdate;
+  try
+    cxgrdblytvwPgtoEfetuados.OptionsView.MaxColumnCount := 4;
+    cxgrdblytvwPgtoEfetuados.OptionsView.MaxRowCount := 2;
+
+    cxgrdblytvwPgtoEfetuados.OptionsView.RecordSize.Width := LarguraItem;
+    cxgrdblytvwPgtoEfetuados.OptionsView.RecordSize.Height := AlturaItem;
+  finally
+    cxgrdblytvwPgtoEfetuados.EndUpdate;
+  end;
+
+end;
+
 procedure TFrmFinalizarOrcamento.CarregarDadosVendedor;
 var
   vVendedor: TVendedor;
@@ -325,6 +410,7 @@ procedure TFrmFinalizarOrcamento.cxgrdblytvwFormasPgtoCellClick(
 var
   K: Word;
 begin
+  AHandled := True;
   K := VK_RETURN;
   SelecionarFormaPgto(K, []);
 end;
@@ -335,6 +421,7 @@ procedure TFrmFinalizarOrcamento.cxgrdblytvwFormasPgtoCellDblClick(
 var
   K: Word;
 begin
+  AHandled := True;
   K := VK_RETURN;
   SelecionarFormaPgto(K, []);
 end;
@@ -385,6 +472,7 @@ procedure TFrmFinalizarOrcamento.cxgrdbtblvw1CellDblClick(Sender: TcxCustomGridT
 var
   MeuKey: word;
 begin
+  AHandled := True;
   MeuKey := VK_RETURN;
 //  cxgrdbtblvwFormasPagamentoDBTableView1KeyDown(cxgrdFormaPgto ,
 //                                                MeuKey,
@@ -705,6 +793,14 @@ begin
        ModalResult := mrCancel;
        Exit;
     end;
+  end
+  else //Tecla [CTRL+G] - Abrir Gaveta
+  if ((Shift = [ssCtrl]) and (Key = Ord('G'))) then
+  begin
+    if (UClassOrcamento.VerificarPermissao('Abrir Gaveta')) then
+      UClassOrcamento.AbrirGaveta(True);
+
+    Exit;
   end;
 end;
 
@@ -712,6 +808,13 @@ procedure TFrmFinalizarOrcamento.FormResize(Sender: TObject);
 begin
   pnlFinalizarCupom.Left := (ClientWidth - pnlFinalizarCupom.Width) div 2;
   pnlFinalizarCupom.Top  := (ClientHeight - pnlFinalizarCupom.Height) div 2;
+
+  //Aqui eu passo os parametros pra poder configurar o tamanho dos quadrados da forma de pagamento
+  //Adriano 18/03/2026
+  AjustarQuadradosPagamento(DMOrcamento.fdqryTB_ECFECF_PGTO_TOUCH_COLUNA.AsInteger,
+                            DMOrcamento.fdqryTB_ECFECF_PGTO_TOUCH_LINHA.AsInteger);
+
+  //AjustarQuadradosRecebimentos;
 end;
 
 procedure TFrmFinalizarOrcamento.FormShow(Sender: TObject);
@@ -765,8 +868,8 @@ begin
   //Desabilito os componentes para não ocorrer o problema de o usuário apertar alguma tecla durante o fechamento
   //e assim travar o sistema
   cxgrdFormasPgto.Enabled   := pValor;
-  pnlAnimacao.Visible := not(DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.RecordCount > 0);
-  pnlRecebidos.Visible := (DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.RecordCount > 0);
+  //pnlAnimacao.Visible := not(DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.RecordCount > 0);
+  //pnlRecebidos.Visible := (DMOrcamento.fdqryLISTA_ORCAMENTO_PARCELA.RecordCount > 0);
 end;
 
 procedure TFrmFinalizarOrcamento.MontaComprovanteCliente;

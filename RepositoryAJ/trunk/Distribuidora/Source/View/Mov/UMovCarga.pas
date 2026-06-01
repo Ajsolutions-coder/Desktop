@@ -4,7 +4,7 @@ interface
 
 uses
   System.SysUtils, System.Classes,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, Winapi.Windows,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, Winapi.Windows,
 
   Data.DB,
   Vcl.StdCtrls,
@@ -38,10 +38,15 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, UMovPadrao, dxSkinWXI, dxUIAClasses,
+  cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox,
+  cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TfrmMovCarga = class(TFrmMovPadrao)
+  TfrmMovCarga = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1CARG_ID: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CARG_DT_EMISSAO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CARG_DT_SAIDA: TcxGridDBColumn;
@@ -53,20 +58,8 @@ type
     cxgrdbclmnCadastroDBTableView1CARG_PESO_LIQUIDO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CARG_PLACA: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CARG_UF: TcxGridDBColumn;
-    img4: TImage;
-    img5: TImage;
-    lbl1: TLabel;
-    lblAberto: TLabel;
     cxgrdCadastroDBTableView1CARG_STATUS: TcxGridDBColumn;
     cxgrdCadastroDBTableView1TRANSP_RSOCIAL_NOME: TcxGridDBColumn;
-    img7: TImage;
-    lbl2: TLabel;
-    btnFaturar: TBitBtn;
-    Label1: TLabel;
-    img6: TImage;
-    lbl5: TLabel;
-    img2: TImage;
-    btnAcerto: TBitBtn;
     cxgrdCadastroDBTableView1CARG_DT_FATURAMENTO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1CARG_DT_LANCAMENTO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1CARG_USUARIO: TcxGridDBColumn;
@@ -74,8 +67,8 @@ type
     cxgrdCadastroDBTableView1CARG_METRAGEM: TcxGridDBColumn;
     cxgrdCadastroDBTableView1CARG_DESCRICAO: TcxGridDBColumn;
     btnConfiguracao: TBitBtn;
-    Image1: TImage;
-    Label4: TLabel;
+    btnFaturar: TcxButton;
+    btnAcerto: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
@@ -91,7 +84,7 @@ type
       AFocusedRecord: TcxCustomGridRecord;
       ANewItemRecordFocusingChanged: Boolean);
     procedure btnAcertoClick(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -210,7 +203,7 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TfrmMovCarga.btnConfiguracaoClick(Sender: TObject);
+procedure TfrmMovCarga.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TfrmManCargaConfig, frmManCargaConfig);
@@ -332,9 +325,6 @@ begin
   UClassCarga.FecharQueryLista();
   DMCarga.fdqryCARGA_CONFIG.Close;
   DMCarga.fdqryLISTA_CARGA.SQL.Text := SqlPadrao;
-  FreeAndNil(frmFtrCarga);
-  frmMovCarga.Release;
-  frmMovCarga := nil;
 end;
 
 procedure TfrmMovCarga.FormKeyDown(Sender: TObject; var Key: Word;
@@ -351,8 +341,6 @@ procedure TfrmMovCarga.FormShow(Sender: TObject);
 begin
   vAction:='act_Mov_Carga';
   inherited;
-  Self.Height := 600;
-  Self.Width := 1250;
   // Guarda Sql Query
   SqlPadrao := DMCarga.fdqryLISTA_CARGA.SQL.Text;
   // Criar tela de filtro

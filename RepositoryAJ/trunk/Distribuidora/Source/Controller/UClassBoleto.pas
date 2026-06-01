@@ -266,74 +266,11 @@ procedure FiltrarQueryListaBoletos(pDocumento, pStatus, pRemessa, pOrigem, pOrig
 var
   SqlPadrao: String;
 begin
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMBoleto.fdqryLISTA_BOLETO);
+
   DMBoleto.fdqryLISTA_BOLETO.Close;
-  // Salvar sql padrao e retorna-la qdo fechar query
-  if (vSqlPadraoBol = EmptyStr) then
-    vSqlPadraoBol := DMBoleto.fdqryLISTA_BOLETO.SQL.Text;
-  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMBoleto.fdqryLISTA_BOLETO);
   DMBoleto.fdqryLISTA_BOLETO.SQL.Clear;
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('   select                                                    ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_empresa,                                  ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_id,                                       ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_boleto_conf,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_remessa,                                  ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_selecionado,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_status,                                   ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_carteira,                                 ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_documento,                                ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_parcela,                                  ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_documento,                             ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_vencimento,                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_especie_doc,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_lancamento,                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_nosso_numero,                             ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_valor_documento,                          ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_sacado_nome,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_sacado_cnpj_cpf,                          ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_sacado_endereco,                          ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_sacado_numero,                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_sacado_compl,                             ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_sacado_bairro,                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_sacado_cidade,                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_sacado_uf,                                ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_sacado_cep,                               ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_local_pag,                                ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_valor_abatimento,                         ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_codigo_mora,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_valor_mora_juros,                         ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_valor_desconto,                           ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_percentual_multa,                         ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_multa,                                 ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_mora_juros,                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_desconto,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_baixa,                                 ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_abatimento,                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_protesto,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_antecipacao,                           ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_dt_ret_desc,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_tipo_protesto,                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_mensagem,                                 ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_remessa_canc,                             ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_recebimento,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto_conf.bolc_banco,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto_conf.bolc_banco_nome,                         ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto_conf.bolc_cedente_nome,                       ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     (tb_boleto_conf.bolc_cedente_agencia||''-''||tb_boleto_conf.bolc_cedente_agencia_dig) as Agencia,     ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     (tb_boleto_conf.bolc_cedente_conta||''-''||tb_boleto_conf.bolc_cedente_conta_dig) as Conta,           ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_recebimento.rec_cliente,                             ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_nome,                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_cnpj_cpf,                        ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_endereco,                        ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_numero,                          ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_compl,                           ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_bairro,                          ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_cidade,                          ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_uf,                              ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_cep,                             ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('     tb_boleto.bol_avalista_fone                             ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add(' from tb_boleto                                                                                            ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('    left outer join tb_boleto_conf on (tb_boleto.bol_empresa = tb_boleto_conf.bolc_empresa) and (tb_boleto.bol_boleto_conf = tb_boleto_conf.bolc_id) ');
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Add('    left outer join tb_recebimento on (tb_boleto.bol_empresa = tb_recebimento.rec_empresa) and (tb_boleto.bol_recebimento = tb_recebimento.rec_id)   ');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.Text := SqlPadrao;
 
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('where (tb_boleto.bol_empresa = :bol_empresa)');
 
@@ -384,7 +321,7 @@ begin
 
   DMBoleto.fdqryLISTA_BOLETO.SQL.Add('order by tb_boleto.bol_recebimento desc');
 
-//  DMBoleto.fdqryLISTA_BOLETO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
+  DMBoleto.fdqryLISTA_BOLETO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
 
   DMBoleto.fdqryLISTA_BOLETO.ParamByName('bol_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMBoleto.fdqryLISTA_BOLETO.Open();
@@ -467,25 +404,7 @@ end;
 
 procedure ConfigurarComponenteACBrBoleto();
 begin
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'C') then
-    DMBoleto.ACBrBoletoFCFR.FastReportFile :=     ExtractFilePath(Application.ExeName) + 'BOLETOS\REPORT\BOLETOCARNE.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'F') then
-    DMBoleto.ACBrBoletoFCFR.FastReportFile :=     ExtractFilePath(Application.ExeName) + 'BOLETOS\REPORT\BOLETOFATURA.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'R') then
-    DMBoleto.ACBrBoletoFCFR.FastReportFile :=     ExtractFilePath(Application.ExeName) + 'BOLETOS\REPORT\BOLETOFR.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'N') then
-    DMBoleto.ACBrBoletoFCFR.FastReportFile :=     ExtractFilePath(Application.ExeName) + 'BOLETOS\REPORT\BOLETONOVO.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'L') then
-    DMBoleto.ACBrBoletoFCFR.FastReportFile :=     ExtractFilePath(Application.ExeName) + 'BOLETOS\REPORT\BOLETONOVOALPHA.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'P') then
-    DMBoleto.ACBrBoletoFCFR.FastReportFile :=     ExtractFilePath(Application.ExeName) + 'BOLETOS\REPORT\BOLETOPAGFACIL.FR3'
-  else
-    DMBoleto.ACBrBoletoFCFR.FastReportFile :=     ExtractFilePath(Application.ExeName) + 'BOLETOS\REPORT\BOLETO.FR3';
+  DMBoleto.ACBrBoletoFCFR.FastReportFile          := DMBoleto.fdqryTB_BOLETO_CONFBOLC_CAMINHO_REPORT.AsString;
 
   DMBoleto.ACBrBoleto.ACBrBoletoFC.DirLogo        := DMBoleto.fdqryTB_BOLETO_CONFBOLC_CAMINHO_LOGO.AsString;
   DMBoleto.ACBrBoleto.ACBrBoletoFC.Filtro         := fiNenhum;

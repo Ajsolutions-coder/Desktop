@@ -31,7 +31,13 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter, UManBorderoRecebimentoTroco, cxLabel, cxDBLabel;
+  dxSkinscxPCPainter, UManBorderoRecebimentoTroco, cxLabel, cxDBLabel,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations, cxButtons, cxPC,
+  dxBarBuiltInMenu;
 
 type
   TFrmManBorderoRecebimento = class(TFrmManPadrao)
@@ -61,8 +67,8 @@ type
     dbedtFC_TOTAL_RECEBER: TcxDBCurrencyEdit;
     dbedtFC_TOTAL_DIFERENCA: TcxDBCurrencyEdit;
     dbedtFC_TOTAL_RECEBIDO: TcxDBCurrencyEdit;
-    pgcItens: TPageControl;
-    tsRecebimentos: TTabSheet;
+    pgcItens: TcxPageControl;
+    tsRecebimentos: TcxTabSheet;
     pnlRecebimento: TPanel;
     pnlControleRecebimentos: TPanel;
     Label13: TLabel;
@@ -73,7 +79,7 @@ type
     dbtxtFC_QTDE_RECEBIMENTO: TDBText;
     btnExcluir: TBitBtn;
     btnSelecionar: TBitBtn;
-    tsChequeRecebido: TTabSheet;
+    tsChequeRecebido: TcxTabSheet;
     pnlChequeRecebidos: TPanel;
     cxgrdCheques: TcxGrid;
     cxGridDBTableView1: TcxGridDBTableView;
@@ -101,7 +107,7 @@ type
     dbedtBDR_CLIENTE: TJvDBComboEdit;
     Label18: TLabel;
     edtRazaoSocial: TcxTextEdit;
-    tsTransfBancaria: TTabSheet;
+    tsTransfBancaria: TcxTabSheet;
     pnlTransfBancaria: TPanel;
     Panel4: TPanel;
     btnIncluirContaMov: TBitBtn;
@@ -124,7 +130,7 @@ type
     lbl17: TLabel;
     dbedtBDR_CAIXA: TJvDBComboEdit;
     edtNomeCaixa: TcxTextEdit;
-    tsMovimentoPlanoContas: TTabSheet;
+    tsMovimentoPlanoContas: TcxTabSheet;
     Panel1: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdCadastroDBTableView1: TcxGridDBTableView;
@@ -149,7 +155,7 @@ type
     cxgrdCadastroLevel1: TcxGridLevel;
     Label16: TLabel;
     dbedtFC_TOTAL_DESCONTO: TcxDBCurrencyEdit;
-    tsPlanoContas: TTabSheet;
+    tsPlanoContas: TcxTabSheet;
     Panel2: TPanel;
     GroupBox6: TGroupBox;
     Label83: TLabel;
@@ -267,8 +273,6 @@ procedure TFrmManBorderoRecebimento.AbrirFormularioMovimentacaoConta;
 var
   vAberturaMov: TParametro;
 begin
-  //if (TGlobal.GetInstance.EmpcTipoPlanoContas = 'R') and not(DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_REC_PLANO_CONTAS_TRANSF.AsInteger > 0) then
-
   if (DMBorderoRecebimento.fdqryBORDERO_RECEBIMENTO_CONFIGBRC_LOCAL_PLANO_CONTAS.AsString = 'B') and
      not(DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_REC_PLANO_CONTAS_TRANSF.AsInteger > 0)
   then
@@ -281,37 +285,70 @@ begin
 
   if (DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.RecordCount = 0) and (vAcaoMov <> 'I') then
     Exit;
+
+  InitParametro(vAberturaMov);
+
   try
+    vAberturaMov.pTransacao := DMBorderoRecebimento.fdtrnsBorderoRecebimento;
+
+    if vAcaoMov = 'I' then
+      vAberturaMov.pInteger01 := 0
+    else
+      vAberturaMov.pInteger01 := DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID.AsInteger;
+
     vAberturaMov.pInteger01 := DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID.AsInteger;
     vAberturaMov.pInteger03 := DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_CLIENTE.AsInteger;
     vAberturaMov.pInteger04 := 0;
+
     if (DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_CONTA.AsInteger > 0) then
       vAberturaMov.pInteger05 := DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_CONTA.AsInteger
     else
       vAberturaMov.pInteger05 := 0;
+
     vAberturaMov.pString01  := 'BD.REC';
     vAberturaMov.pString02  := 'C';
     vAberturaMov.pString03  := 'CREDITO REF DO BD.REC:' + DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsString;
     vAberturaMov.pString04  := edtRazaoSocial.Text;
     vAberturaMov.pInteger02 := DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsInteger;
-    FrmManMovimentoContaBancaria := TFrmManMovimentoContaBancaria.Create(Self, vAcaoMov, vAberturaMov);
-    FrmManMovimentoContaBancaria.ShowModal;
-  finally
-    FrmManMovimentoContaBancaria.Release;
-  end;
+    vAberturaMov.pCurrency01 := DMBorderoRecebimento.fdqryTB_BORDERO_RECFC_TOTAL_RECEBER.AsCurrency;
 
-  // Comita transação da conta bancaria garantir que movimentos vão aparecer
-  if (DMContaBancaria.fdtrnsContaBancaria.Active) then
-    DMContaBancaria.fdtrnsContaBancaria.Commit;
-  if (vAcaoMov = 'I') then
-    UClassBorderoRecebimento.AbrirQueryMovBancaria(ParametroAbertura)
-  else
-    DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.Refresh;
-  // Calcular Bordero
-  UClassBorderoRecebimento.CalcularValorBordero(Acao);
-  // Ajustar Controles Tela
-  AjustarControlesTela('CONF.CABECALHO');
-  cxgrdMovBancaria.SetFocus;
+    FrmManMovimentoContaBancaria := TFrmManMovimentoContaBancaria.Create(Self, vAcaoMov, vAberturaMov);
+    try
+      FrmManMovimentoContaBancaria.ShowModal;
+    finally
+      FreeAndNil(FrmManMovimentoContaBancaria);
+    end;
+
+    // Garante que a transação do borderô enxergue o movimento lançado
+    if DMBorderoRecebimento.fdtrnsBorderoRecebimento.Active then
+      DMBorderoRecebimento.fdtrnsBorderoRecebimento.CommitRetaining;
+
+    // Não use Refresh aqui. Fecha e abre para buscar registro novo.
+    DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.Close;
+    UClassBorderoRecebimento.AbrirQueryMovBancaria(ParametroAbertura);
+
+    UClassBorderoRecebimento.CalcularValorBordero(Acao);
+
+    AjustarControlesTela('CONF.CABECALHO');
+
+    if DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.Active and
+       not DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.IsEmpty
+    then
+      DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.Last;
+
+    cxgrdMovBancaria.SetFocus;
+
+  except
+    on E: Exception do
+    begin
+      MessageDlg(
+        TGlobal.GetInstance.TraduzirErro(E.Message, nil),
+        mtWarning,
+        [mbOK],
+        0
+      );
+    end;
+  end;
 end;
 
 procedure TFrmManBorderoRecebimento.AjustarControlesTela(pSituacao: String);

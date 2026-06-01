@@ -32,6 +32,26 @@ type
     frxDBRelatorioNovosClientes: TfrxDBDataset;
     frxRelatorioNovosClientes: TfrxReport;
     fdqryRelatorioNovosClientesCLIG_DESCRICAO: TStringField;
+    fdqryRelatorioNovosDependentes: TFDQuery;
+    frxDBRelatorioNovosDependentes: TfrxDBDataset;
+    fdqryRelatorioNovosDependentesDEP_ID: TIntegerField;
+    fdqryRelatorioNovosDependentesDEP_CPF: TStringField;
+    fdqryRelatorioNovosDependentesCLI_GRUPO: TIntegerField;
+    fdqryRelatorioNovosDependentesDEP_NOME: TStringField;
+    fdqryRelatorioNovosDependentesCLI_LIMITE_CREDITO: TBCDField;
+    fdqryRelatorioNovosDependentesCLI_VCTO_BOLETO: TIntegerField;
+    fdqryRelatorioNovosDependentesDEP_DT_CADASTRO: TDateField;
+    fdqryRelatorioNovosDependentesCLI_ESPECIAL: TStringField;
+    fdqryRelatorioNovosDependentesCLI_ESP_PERCENTUAL_DESCONTO: TIntegerField;
+    fdqryRelatorioNovosDependentesCLI_STATUS: TStringField;
+    fdqryRelatorioNovosDependentesDEP_ENDERECO: TStringField;
+    fdqryRelatorioNovosDependentesDEP_NUMERO: TStringField;
+    fdqryRelatorioNovosDependentesDEP_BAIRRO: TStringField;
+    fdqryRelatorioNovosDependentesCID_NOME: TStringField;
+    fdqryRelatorioNovosDependentesEST_SIGLA: TStringField;
+    fdqryRelatorioNovosDependentesCLI_TELEFONE: TStringField;
+    fdqryRelatorioNovosDependentesDEP_QUEBRA: TStringField;
+    fdqryRelatorioNovosDependentesCLI_RSOCIAL_NOME: TStringField;
   private
     { Private declarations }
   public

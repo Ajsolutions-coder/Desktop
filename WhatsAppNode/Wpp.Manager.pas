@@ -7,7 +7,6 @@ interface
 {$ELSE}
 {$DEFINE VCL}
 {$ENDIF}
-
 uses
   Classes, SysUtils, DB, DateUtils, IdComponent, IdTCPConnection, IdTCPClient, IdHTTP,
   IdMultipartFormData, IdSSLOpenSSL, REST.Json, Generics.Collections, IdSSL,
@@ -23,6 +22,7 @@ uses
 {$IF CompilerVersion > 27.0}
   Json, Winapi.ShellAPI
 {$ELSE}
+
   Data.DBXJson
 {$ENDIF}, Wpp.THttpWrapper, Wpp.Types,
   Wpp.Utils;

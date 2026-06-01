@@ -21,7 +21,11 @@ uses
   cxClasses, Vcl.AppEvnts, ACBrBase, ACBrEnterTab, Vcl.StdCtrls, cxButtons,
   Vcl.ComCtrls, Vcl.ExtCtrls, cxControls, cxContainer, cxEdit, cxTextEdit,
   JvToolEdit, Vcl.Mask, JvExMask, JvBaseEdits, JvDBControls, Vcl.Buttons,
-  UFrmPesquisarProduto;
+  UFrmPesquisarProduto, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManTabelaPrecoItem = class(TFrmManPadrao)
@@ -160,7 +164,7 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'R';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMTabelaPreco.fdqryTB_TABELA_PRECO_ITEMTBP_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMTabelaPreco.fdqryTB_TABELA_PRECO_ITEMTBP_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         CarregarDadosProduto;
         dbedtTBP_PRECO_VENDA.SetFocus;
       end

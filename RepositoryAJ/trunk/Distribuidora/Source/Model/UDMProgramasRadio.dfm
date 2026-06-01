@@ -234,7 +234,7 @@ object DMProgramasRadio: TDMProgramasRadio
       '   and'
       '      (tb_grade_radio.grr_status = '#39'A'#39' )'
       '   )'
-      'order by tb_grade_radio.grr_descricao')
+      'order by tb_grade_radio.grr_hor_ini, tb_grade_radio.grr_hor_fin')
     Left = 452
     Top = 115
     ParamData = <

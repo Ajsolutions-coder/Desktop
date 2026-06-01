@@ -15,6 +15,9 @@ Type
     FCidRegiao: integer;
     FCidEstado: Integer;
     FCidPais: TPais;
+    FCidCodNFSe: string;
+    FCidIBS: Currency;
+    FCidGovRedutor: Currency;
 
   Published
     property CidId           : Integer read FCidId           write FCidId;
@@ -24,7 +27,12 @@ Type
     property CidCodMunicipio : string  read FCidCodMunicipio write FCidCodMunicipio;
     property CidRegiao       : Integer read FCidRegiao       write FCidRegiao;
     property CidEstado       : Integer read FCidEstado       write FCidEstado;
-    property CidPais         : TPais   read FCidPais       write FCidPais;
+    property CidPais         : TPais   read FCidPais         write FCidPais;
+
+    property CidCodNFSe      : string   read FCidCodNFSe     write FCidCodNFSe;
+    property CidIBS          : Currency read FCidIBS         write FCidIBS;
+    property CidGovRedutor   : Currency read FCidGovRedutor  write FCidGovRedutor;
+
 
   End;
 
@@ -57,8 +65,11 @@ Type
   procedure AbrirQuery(pAbertura: TParametro);
   function ProximoID(): Integer;
   function RetornaDadosEstado(pEstadoId: Integer; pUF: string = ''): TEstado;
+
   function RetornaQueryPesquisa(): TFDQuery;
   procedure FecharQueryPesquisa();
+  procedure AbrirQueryPesquisa();
+
 
 implementation
 
@@ -105,7 +116,10 @@ begin
       Query.SQL.Add('  tb_estado.est_sigla,            ');
       Query.SQL.Add('  tb_cidade.cid_cep,              ');
       Query.SQL.Add('  tb_cidade.cid_codigo_municipio, ');
-      Query.SQL.Add('  tb_cidade.cid_regiao,            ');
+      Query.SQL.Add('  tb_cidade.cid_regiao,           ');
+      Query.SQL.Add('  tb_cidade.cid_cod_nfse,         ');
+      Query.SQL.Add('  tb_cidade.cid_ibs,              ');
+      Query.SQL.Add('  tb_cidade.cid_gov_redutor,      ');
       Query.SQL.Add('  tb_estado.est_pais              ');
       Query.SQL.Add('from tb_cidade ');
       Query.SQL.Add('  left outer join tb_estado on (tb_cidade.cid_estado = tb_estado.est_id) ');
@@ -147,6 +161,14 @@ begin
         Cidade.CidCodMunicipio := Query.FieldByName('cid_codigo_municipio').AsString;
         Cidade.CidRegiao       := Query.FieldByName('cid_regiao').AsInteger;
         Cidade.CidPais         := UClassPais.RetornarDadosPais(Query.FieldByName('est_pais').AsInteger);
+        Cidade.CidCodNFSe      := Query.FieldByName('cid_cod_nfse').AsString;
+        Cidade.CidIbs          := Query.FieldByName('cid_ibs').AsCurrency;
+        Cidade.CidGovRedutor   := Query.FieldByName('cid_gov_redutor').AsCurrency;
+
+        // Se não tem cod NFSe usa codigo municipio
+        if (Trim(Cidade.FCidCodNFSe) = EmptyStr) then
+          Cidade.CidCodNFSe := Cidade.CidCodMunicipio;
+
       end
       else
       begin
@@ -338,6 +360,12 @@ end;
 procedure FecharQueryPesquisa();
 begin
   DMCidade.fdqryPESQUISA_CIDADE.Close;
+end;
+
+
+procedure AbrirQueryPesquisa();
+begin
+  DMCidade.fdqryPESQUISA_CIDADE.Open;
 end;
 
 end.

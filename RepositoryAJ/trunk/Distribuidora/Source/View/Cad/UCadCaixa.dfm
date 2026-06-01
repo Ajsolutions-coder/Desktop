@@ -12,7 +12,7 @@ inherited frmCadCaixa: TfrmCadCaixa
     ExplicitWidth = 890
     ExplicitHeight = 436
     inherited pnlControles: TPanel
-      Top = 344
+      Top = 323
       Width = 880
       ExplicitTop = 345
       ExplicitWidth = 884
@@ -61,6 +61,9 @@ inherited frmCadCaixa: TfrmCadCaixa
         LookAndFeel.SkinName = ''
         ExplicitLeft = 812
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 880
@@ -79,6 +82,7 @@ inherited frmCadCaixa: TfrmCadCaixa
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1030
+        ExplicitLeft = 1030
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Properties.OnChange = nil
@@ -98,7 +102,7 @@ inherited frmCadCaixa: TfrmCadCaixa
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 880
-      Height = 293
+      Height = 272
       ExplicitTop = 56
       ExplicitWidth = 884
       ExplicitHeight = 289
@@ -154,7 +158,7 @@ inherited frmCadCaixa: TfrmCadCaixa
       end
     end
     inherited pnlButoon: TPanel
-      Top = 404
+      Top = 383
       Width = 880
       ExplicitTop = 405
       ExplicitWidth = 884
@@ -163,11 +167,9 @@ inherited frmCadCaixa: TfrmCadCaixa
         ExplicitWidth = 882
       end
     end
-    object pgbStatus: TcxProgressBar
-      Left = 0
-      Top = 411
-      TabOrder = 4
-      Width = 884
+    inherited pgbStatus: TcxProgressBar
+      Top = 410
+      Width = 880
     end
   end
   inherited pnlTitulo: TPanel

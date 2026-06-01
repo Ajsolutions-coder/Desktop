@@ -3,7 +3,8 @@ unit UClassInventario;
 interface
 
 uses UClassGlobal, System.SysUtils, UClassCliente, DB, FireDAC.Comp.Client, UDMBase, System.Variants,
-     Vcl.Dialogs, frxClass, frxPrinter, System.StrUtils, Vcl.Controls, Vcl.Forms;
+     Vcl.Dialogs, frxClass, frxPrinter, System.StrUtils, Vcl.Controls, ComObj, Vcl.Grids,
+     cxGridDBTableView, Forms, Classes, System.Math;
 
 type
   TInventario = Class
@@ -17,6 +18,35 @@ type
     property PInvData : TDate read FPInvData write FPInvData;
     property UnFracionado : string read FUnFracionado write FUnFracionado;
   End;
+
+  TInventarioItem = Class
+  Protected
+    FInviEmpresa          : Integer;
+    FInviInventario       : Integer;
+    FInviSequencia        : Integer;
+    FInviProduto          : Integer;
+    FInviVariacao         : Integer;
+    FInviUnidade          : String;
+    FInviUnitario         : Currency;
+    FInviValorInventario : Currency;
+    FInviValorCalculado  : Currency;
+    FInviQtdeInventario  : Currency;
+    FInviQtdeCalculado   : Currency;
+
+  Published
+    property InviEmpresa          : Integer   read FInviEmpresa          write FInviEmpresa         ;
+    property InviInventario       : Integer   read FInviInventario       write FInviInventario      ;
+    property InviSequencia        : Integer   read FInviSequencia        write FInviSequencia       ;
+    property InviProduto          : Integer   read FInviProduto          write FInviProduto         ;
+    property InviVariacao         : Integer   read FInviVariacao         write FInviVariacao        ;
+    property InviUnidade          : String    read FInviUnidade          write FInviUnidade         ;
+    property InviUnitario         : Currency  read FInviUnitario         write FInviUnitario        ;
+    property InviValorInventario  : Currency  read FInviValorInventario  write FInviValorInventario;
+    property InviValorCalculado   : Currency  read FInviValorCalculado   write FInviValorCalculado ;
+    property InviQtdeInventario   : Currency  read FInviQtdeInventario   write FInviQtdeInventario ;
+    property InviQtdeCalculado    : Currency  read FInviQtdeCalculado    write FInviQtdeCalculado  ;
+  End;
+
 
   procedure AbrirQueryLista;
   procedure FecharQueryLista;
@@ -53,10 +83,14 @@ type
   procedure ImportarRegistro74(pCaminho: string);
   procedure IncluirInventarioItem74(pProduto: Integer; pQtde, pValor: Currency);
 
+  procedure ImportarArquivoInventario(pArquivo: String);
+  function VerificarExistenciaProduto(pInventario, pProduto: Integer; pVariacao: Integer = 0; pUnidade: String = ''): Boolean;
+  procedure IncluirInventarioItemNovo(pInvetario: TInventarioItem);
+
 implementation
 
 uses
-  UDMInventario, UClassAuditoria, UClassProduto, UClassUnidadeMedida;
+  UDMInventario, UClassAuditoria, UClassProduto, UClassUnidadeMedida, USplash;
 
 procedure AbrirQueryLista;
 begin
@@ -410,6 +444,62 @@ end;
 procedure FecharQueryItens();
 begin
    DMInventario.fdqryLISTA_INVENTARIO_ITEM.Close;
+end;
+
+procedure IncluirInventarioItemNovo(pInvetario: TInventarioItem);
+var
+  Query: TFDQuery;
+  registro: TBookmark;
+begin
+  // validar casas decimais da unidade de medida
+  //UClassUnidadeMedida.ValidarCasasDecimais(pInvetario.InviUnidade, pInvetario.InviQtdeCalculado);
+
+  // Incluir Produtos no inventário
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DmBase.fdconBase;
+    Query.Transaction := DMInventario.fdtrnsInventario;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('update or insert into tb_inventario_item (invi_empresa,   ');
+    Query.SQL.Add('                                invi_inventario,          ');
+    Query.SQL.Add('                                invi_sequencia,           ');
+    Query.SQL.Add('                                invi_produto,             ');
+//    Query.SQL.Add('                                invi_variacao,            ');
+    Query.SQL.Add('                                invi_unidade,             ');
+    Query.SQL.Add('                                invi_unitario,            ');
+    Query.SQL.Add('                                invi_valor_inventario,    ');
+    Query.SQL.Add('                                invi_valor_calculado,     ');
+    Query.SQL.Add('                                invi_qtde_inventario,     ');
+    Query.SQL.Add('                                invi_qtde_calculado)      ');
+    Query.SQL.Add('values (                        :invi_empresa,            ');
+    Query.SQL.Add('                                :invi_inventario,         ');
+    Query.SQL.Add('                                :invi_sequencia,          ');
+    Query.SQL.Add('                                :invi_produto,            ');
+//    Query.SQL.Add('                                :invi_variacao,           ');
+    Query.SQL.Add('                                :invi_unidade,            ');
+    Query.SQL.Add('                                :invi_unitario,           ');
+    Query.SQL.Add('                                :invi_valor_inventario,   ');
+    Query.SQL.Add('                                :invi_valor_calculado,    ');
+    Query.SQL.Add('                                :invi_qtde_inventario,    ');
+    Query.SQL.Add('                                :invi_qtde_calculado)     ');
+    Query.SQL.Add('  matching (INVI_EMPRESA, INVI_INVENTARIO, INVI_PRODUTO, INVI_UNIDADE) '); //, INVI_VARIACAO) ');
+
+    Query.ParamByName('invi_empresa').AsInteger           := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('invi_inventario').AsInteger        := pInvetario.InviInventario;
+    Query.ParamByName('invi_sequencia').AsInteger         := SequencialInventarioItem(pInvetario.InviInventario);
+    Query.ParamByName('invi_produto').AsInteger           := pInvetario.InviProduto;
+//    Query.ParamByName('invi_variacao').AsInteger          := pInvetario.InviVariacao;
+    Query.ParamByName('invi_unidade').AsString            := pInvetario.InviUnidade;
+    Query.ParamByName('invi_qtde_inventario').AsFloat     := pInvetario.InviQtdeInventario;
+    Query.ParamByName('invi_qtde_calculado').AsFloat      := pInvetario.InviQtdeCalculado;
+    Query.ParamByName('invi_unitario').AsCurrency         := pInvetario.InviUnitario;
+    Query.ParamByName('invi_valor_inventario').AsCurrency := pInvetario.InviValorInventario;
+    Query.ParamByName('invi_valor_calculado').AsCurrency  := pInvetario.InviValorCalculado;
+    Query.ExecSQL;
+  finally
+    FreeAndNil(Query);
+  end;
 end;
 
 procedure IncluirInventarioItem();
@@ -1024,6 +1114,240 @@ begin
   finally
     FreeAndNil(vProduto);
   end;     
+end;
+
+procedure ImportarArquivoInventario(pArquivo: String);
+var
+  vStringGrid: TStringGrid;
+  linha, coluna: Integer;
+  vProduto: string;
+  vQtde, vUnitario: Currency;
+  objCodBarras: TProdutoCodBarras;
+  vInventarioItem: TInventarioItem;
+  objProdutoInv: TProduto;
+  vVariacao: Integer;
+  vDescricaoVariacao: String;
+  vProdutoUnidade: TProdutoUnidade;
+  vUN: String;
+  vSeqConversao: Integer;
+  vCodigoDig: String;
+  ConversaoSemVariacao: Boolean;
+begin
+  objProdutoInv := TProduto.Create;
+  FreeAndNil(objProdutoInv);
+
+  ConstruiSplash('Incluindo produtos', 'V', True);
+  try
+    vStringGrid := TGlobal.GetInstance.ExcelParaStringGrid(pArquivo);
+    try
+      FrmSplash.pbProgresso.Position := 1;
+      FrmSplash.pbProgresso.Properties.Min := 1;
+      FrmSplash.pbProgresso.Properties.Max := vStringGrid.RowCount - 1;
+
+      for linha := 0 to vStringGrid.RowCount do
+      begin
+        FrmSplash.pbProgresso.Position := linha + 1;
+        FrmSplash.pbProgresso.Refresh;
+        if (linha mod 30 = 0) then
+          Application.ProcessMessages;
+
+        vProduto := Trim(vStringGrid.Cells[0, linha]);
+        vQtde    := StrToCurrDef(vStringGrid.Cells[1, linha], 0);
+        vUnitario:= StrToCurrDef(vStringGrid.Cells[1, linha], 0);
+
+        ConversaoSemVariacao := False;
+
+        // Procurando produto pelo codigo de barras
+        vSeqConversao := 0;
+        vCodigoDig := vProduto;
+
+        if length(vProduto) = 14 then
+          vSeqConversao := StrToIntDef(Copy(vProduto, 14, 1),-1)
+        else
+          vSeqConversao := StrToIntDef(Copy(vProduto, 15, 1),-1);
+
+        if length(vProduto) = 14 then
+          vCodigoDig := Copy(vProduto, 1, 13)
+        else
+          vCodigoDig := Copy(vProduto, 1, 14);
+
+        objCodBarras := UClassProduto.RetonarProdutoCodBarras(vCodigoDig);
+        vUN := '';
+        try
+          if (objCodBarras.PrdcProduto > 0) then
+          begin
+            vProdutoUnidade := uClassProduto.RetornarDadosConvUN(objCodBarras.PrdcProduto, vSeqConversao, vCodigoDig);
+            vUN :=  vProdutoUnidade.PrduUnidade;
+
+            objProdutoInv := UClassProduto.RetornarDadosProduto(objCodBarras.PrdcProduto);
+            vVariacao := 0;
+
+//            if (objProdutoInv.PrdTipoProduto = 'G') then
+//            begin
+//              objVariacao := TProdutoVariacao.RetornarDadosVariacao(objProdutoInv.Prdid,
+//                                                                    0,
+//                                                                   vCodigoDig);
+//              if not(objVariacao.PrvId > 0) then
+//               ConversaoSemVariacao := true;
+//
+//              if vSeqConversao > 0 then
+//              begin
+//                ConversaoSemVariacao := False;
+//                vProdutoUnidade := UClassProduto.RetornarDadosConvUN(objProdutoInv.Prdid, vSeqConversao, '');
+//                vUn :=  vProdutoUnidade.PrduUnidade;
+//                if vUn = '' then
+//                ConversaoSemVariacao := true;
+//
+//                if (vProdutoUnidade.PrduPrecocompra > 0) then
+//                 objProdutoInv.PrdPrecoCusto := vProdutoUnidade.PrduPrecocompra
+//                 else
+//                 objProdutoInv.PrdPrecoVenda := (vProdutoUnidade.PrduPrecoVenda * vProdutoUnidade.PrduQuantidade);
+//
+//                 if vProdutoUnidade.PrduFatorConversao <> 'D'  then
+//                   vQtde := vQtde * vProdutoUnidade.PrduQuantidade
+//                 else
+//                   vQtde := vQtde / vProdutoUnidade.PrduQuantidade  ;
+//              end;
+//
+//              try
+//                if (objVariacao.PrvId > 0) then
+//                begin
+//                  vVariacao := objVariacao.PrvId;
+//                end;
+//              finally
+//                freeAndNil(objVariacao);
+//              end;
+//            end
+//            else
+//            begin
+              if  vProdutoUnidade.PrduUnidade <> '' then
+              begin
+                if vProdutoUnidade.PrduFatorConversao <> 'D'  then
+                     vQtde := vQtde * vProdutoUnidade.PrduQuantidade
+                   else
+                     vQtde := vQtde / vProdutoUnidade.PrduQuantidade  ;
+              end;
+//            end;
+          end;
+        finally
+          FreeAndNil(objCodBarras);
+        end;
+        // Procurando produto pelo codigo do produto
+        if not(Assigned(objProdutoInv)) or not(objProdutoInv.PrdID > 0) then
+        begin
+          objProdutoInv := UClassProduto.RetornarDadosProduto(StrToIntDef(vProduto, 0));
+        end;
+        try
+          if (objProdutoInv.PrdID > 0) and not(ConversaoSemVariacao) and not(UClassInventario.VerificarExistenciaProduto(DMInventario.fdqryTB_INVENTARIOINV_ID.AsInteger, objProdutoInv.PrdID, vVariacao, iif(vUn <> '' , vUn, objProdutoInv.PrdUNVenda))) then
+          begin
+            vInventarioItem := TInventarioItem.Create;
+            try
+              vInventarioItem.InviInventario     := DMInventario.fdqryTB_INVENTARIOINV_ID.AsInteger;
+              vInventarioItem.InviProduto        := objProdutoInv.PrdID;
+
+              vInventarioItem.InviUnidade        := objProdutoInv.PrdUNVenda;
+
+              if vVariacao > 0  then
+              begin
+                 vInventarioItem.InviVariacao        := vVariacao;
+              end;
+
+              if (DMInventario.fdqryTB_INVENTARIOINV_QUAL_ESTOQUE.AsString = 'C') then
+                vInventarioItem.InviQtdeInventario := UClassProduto.RetornarEstoqueProdutoNF(objProdutoInv.PrdID)
+              else
+                vInventarioItem.InviQtdeInventario := UClassProduto.RetornarEstoqueProduto(objProdutoInv.PrdID);
+
+              //Qtde Arquivo
+              vInventarioItem.InviQtdeCalculado := vQtde;
+
+              if (DMInventario.fdqryTB_INVENTARIOINV_QUAL_PRECO.AsString = 'C') then
+              begin
+                //Se o custo estiver zerado pego 30% do preço de venda
+                //if not(objProdutoInv.PrdPrecoCusto > 0) then
+                if not(vUnitario > 0) then
+                  vInventarioItem.InviUnitario         := (objProdutoInv.PrdPrecoVenda - objProdutoInv.PrdPrecoVenda * 0.3)
+                else
+                  vInventarioItem.InviUnitario         := vUnitario; //objProdutoInv.PrdPrecoCusto;
+
+                vInventarioItem.InviValorInventario := (vInventarioItem.InviQtdeInventario * vUnitario); //objProdutoInv.PrdPrecoCusto);
+
+                vInventarioItem.InviValorCalculado  := (vInventarioItem.InviQtdeCalculado * vUnitario); //objProdutoInv.PrdPrecoCusto);
+              end
+              else
+              if (DMInventario.fdqryTB_INVENTARIOINV_QUAL_PRECO.AsString = 'M') then
+              begin
+                vInventarioItem.InviUnitario         := UClassProduto.RetornarCustoMedio(objProdutoInv.PrdID, DMInventario.fdqryTB_INVENTARIOINV_DATA.AsDateTime);
+
+                vInventarioItem.InviValorInventario := (vInventarioItem.InviQtdeInventario * vInventarioItem.InviUnitario );
+
+                vInventarioItem.InviValorCalculado  := (vInventarioItem.InviQtdeCalculado * vInventarioItem.InviUnitario );
+              end
+              else
+              if (DMInventario.fdqryTB_INVENTARIOINV_QUAL_PRECO.AsString = 'V') then
+              begin
+                vInventarioItem.InviUnitario         := objProdutoInv.PrdPrecoVenda;
+
+                vInventarioItem.InviValorInventario := (vInventarioItem.InviQtdeInventario * vInventarioItem.InviUnitario );
+
+                vInventarioItem.InviValorCalculado  := (vInventarioItem.InviQtdeCalculado * vInventarioItem.InviUnitario );
+              end;
+
+              UClassInventario.IncluirInventarioItemNovo(vInventarioItem);
+            finally
+              FreeAndNil(vInventarioItem);
+            end;
+          end;
+        finally
+         FreeAndNil(objProdutoInv);
+         FreeAndNil(vProdutoUnidade);
+        end;
+      end;
+    finally
+      FreeAndNil(vStringGrid);
+    end;
+  finally
+    DestruirSplash();
+  end;
+end;
+
+function VerificarExistenciaProduto(pInventario, pProduto: Integer; pVariacao: Integer = 0; pUnidade: String = ''): Boolean;
+var
+  Query: TFDQuery;
+  sequencial: Integer;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMInventario.fdtrnsInventario;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('select coalesce(tb_inventario_item.invi_sequencia, 0) sequencial ');
+    Query.SQL.Add('from tb_inventario_item                                                   ');
+    Query.SQL.Add('where                                                                     ');
+    Query.SQL.Add('  (tb_inventario_item.invi_empresa = :invi_empresa) and                   ');
+    Query.SQL.Add('  (tb_inventario_item.invi_inventario = :invi_inventario) and');
+    if pVariacao > 0  then
+      Query.SQL.Add('  (tb_inventario_item.invi_variacao = :invi_variacao) and');
+    if pUnidade <> ''  then
+      Query.SQL.Add('  (tb_inventario_item.invi_unidade = :invi_unidade) and');
+
+    Query.SQL.Add('  (tb_inventario_item.invi_produto = :invi_produto) ');
+    Query.ParamByName('invi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('invi_inventario').AsInteger := pInventario;
+    Query.ParamByName('invi_produto').AsInteger := pProduto;
+    if pVariacao > 0  then
+    Query.ParamByName('invi_variacao').AsInteger := pVariacao;
+    if pUnidade <> ''  then
+    Query.ParamByName('invi_unidade').AsString := pUnidade;
+
+
+    Query.Open;
+    sequencial := Query.FieldByName('sequencial').AsInteger;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+    Result := (sequencial > 0);
+  end;
 end;
 
 end.

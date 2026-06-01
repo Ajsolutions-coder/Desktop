@@ -1,5 +1,4 @@
 object DMNFCe: TDMNFCe
-  OldCreateOrder = False
   Height = 507
   Width = 937
   object fdtrnsNFCe: TFDTransaction
@@ -1246,6 +1245,124 @@ object DMNFCe: TDMNFCe
       Origin = 'ECF_TROCA_EMISSAO_AUTOMATICA'
       Size = 1
     end
+    object fdqryTB_NFCeECF_IMPRIMIR_PRINT_MODE: TStringField
+      FieldName = 'ECF_IMPRIMIR_PRINT_MODE'
+      Origin = 'ECF_IMPRIMIR_PRINT_MODE'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_IMPRIMIR_SEM_PAGAMENTO: TStringField
+      FieldName = 'ECF_IMPRIMIR_SEM_PAGAMENTO'
+      Origin = 'ECF_IMPRIMIR_SEM_PAGAMENTO'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_IMPRIMIR_COZINHA_VALORES: TStringField
+      FieldName = 'ECF_IMPRIMIR_COZINHA_VALORES'
+      Origin = 'ECF_IMPRIMIR_COZINHA_VALORES'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_VAREJO_SHOPPING: TIntegerField
+      FieldName = 'ECF_VAREJO_SHOPPING'
+      Origin = 'ECF_VAREJO_SHOPPING'
+    end
+    object fdqryTB_NFCeECF_MOSTRAR_DEB_VCTO: TStringField
+      FieldName = 'ECF_MOSTRAR_DEB_VCTO'
+      Origin = 'ECF_MOSTRAR_DEB_VCTO'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_PERMITIR_DESCONTO_TABELA: TStringField
+      FieldName = 'ECF_PERMITIR_DESCONTO_TABELA'
+      Origin = 'ECF_PERMITIR_DESCONTO_TABELA'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_DESCONTO_MAXIMO: TCurrencyField
+      FieldName = 'ECF_DESCONTO_MAXIMO'
+      Origin = 'ECF_DESCONTO_MAXIMO'
+    end
+    object fdqryTB_NFCeECF_IMPRIMIR_COZINHA: TStringField
+      FieldName = 'ECF_IMPRIMIR_COZINHA'
+      Origin = 'ECF_IMPRIMIR_COZINHA'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_MOSTRAR_ESTOQUE_POSITIVO: TStringField
+      FieldName = 'ECF_MOSTRAR_ESTOQUE_POSITIVO'
+      Origin = 'ECF_MOSTRAR_ESTOQUE_POSITIVO'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_PERMITIR_MUDAR_PRECO: TStringField
+      FieldName = 'ECF_PERMITIR_MUDAR_PRECO'
+      Origin = 'ECF_PERMITIR_MUDAR_PRECO'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_MOSTRAR_ERRO: TStringField
+      FieldName = 'ECF_MOSTRAR_ERRO'
+      Origin = 'ECF_MOSTRAR_ERRO'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_PERMITIR_ALTERAR_PARCELAS: TStringField
+      FieldName = 'ECF_PERMITIR_ALTERAR_PARCELAS'
+      Origin = 'ECF_PERMITIR_ALTERAR_PARCELAS'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_HABILITAR_VENDA_AGRUPADA: TStringField
+      FieldName = 'ECF_HABILITAR_VENDA_AGRUPADA'
+      Origin = 'ECF_HABILITAR_VENDA_AGRUPADA'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_CODIGO_NFCE_VENDA_AGRUPADA: TIntegerField
+      FieldName = 'ECF_CODIGO_NFCE_VENDA_AGRUPADA'
+      Origin = 'ECF_CODIGO_NFCE_VENDA_AGRUPADA'
+    end
+    object fdqryTB_NFCeECF_ARQUIVO_IMPRESSAO_COZINHA: TStringField
+      FieldName = 'ECF_ARQUIVO_IMPRESSAO_COZINHA'
+      Origin = 'ECF_ARQUIVO_IMPRESSAO_COZINHA'
+      Size = 255
+    end
+    object fdqryTB_NFCeECF_BUSCAR_VEND_CADASTRO: TStringField
+      FieldName = 'ECF_BUSCAR_VEND_CADASTRO'
+      Origin = 'ECF_BUSCAR_VEND_CADASTRO'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_BAIXAR_COMPOSICAO: TStringField
+      FieldName = 'ECF_BAIXAR_COMPOSICAO'
+      Origin = 'ECF_BAIXAR_COMPOSICAO'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_PERGUNTAR_LOCAL_VENDA: TStringField
+      FieldName = 'ECF_PERGUNTAR_LOCAL_VENDA'
+      Origin = 'ECF_PERGUNTAR_LOCAL_VENDA'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_ITEM_KG: TIntegerField
+      FieldName = 'ECF_ITEM_KG'
+      Origin = 'ECF_ITEM_KG'
+    end
+    object fdqryTB_NFCeECF_COPIAS_COZINHA: TIntegerField
+      FieldName = 'ECF_COPIAS_COZINHA'
+      Origin = 'ECF_COPIAS_COZINHA'
+    end
+    object fdqryTB_NFCeECF_ARQUIVO_PAINEL_SENHA: TStringField
+      FieldName = 'ECF_ARQUIVO_PAINEL_SENHA'
+      Origin = 'ECF_ARQUIVO_PAINEL_SENHA'
+      Size = 255
+    end
+    object fdqryTB_NFCeECF_MOSTRAR_ABAIXO_MINIMO: TStringField
+      FieldName = 'ECF_MOSTRAR_ABAIXO_MINIMO'
+      Origin = 'ECF_MOSTRAR_ABAIXO_MINIMO'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_PDV_NOVO: TStringField
+      FieldName = 'ECF_PDV_NOVO'
+      Origin = 'ECF_PDV_NOVO'
+      Size = 1
+    end
+    object fdqryTB_NFCeECF_PGTO_TOUCH_LINHA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_LINHA'
+      Origin = 'ECF_PGTO_TOUCH_LINHA'
+    end
+    object fdqryTB_NFCeECF_PGTO_TOUCH_COLUNA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_COLUNA'
+      Origin = 'ECF_PGTO_TOUCH_COLUNA'
+    end
   end
   object dsLISTA_NOTA_NFCE_PG: TDataSource
     DataSet = fdqryLISTA_NOTA_NFCE_PG
@@ -1290,6 +1407,7 @@ object DMNFCe: TDMNFCe
         Name = 'NFPG_EMPRESA'
         DataType = ftInteger
         ParamType = ptInput
+        Value = Null
       end
       item
         Name = 'NFPG_NOTA_FISCAL'
@@ -1375,155 +1493,118 @@ object DMNFCe: TDMNFCe
     Connection = DMBase.fdconBase
     Transaction = fdtrnsNFCe
     SQL.Strings = (
-      'select '
-      '    tb_nota_fiscal.nf_selecionado, '
-      '    tb_nota_fiscal.nf_empresa,'
-      '    tb_nota_fiscal.nf_id,'
-      '    tb_nota_fiscal.nf_finalidade,'
-      '    tb_nota_fiscal.nf_entrada_saida,'
-      '    tb_nota_fiscal.nf_modelo,'
-      '    tb_nota_fiscal.nf_serie,'
-      '    tb_nota_fiscal.nf_subserie,'
-      '    tb_nota_fiscal.nf_numero,'
-      '    tb_nota_fiscal.nf_dt_emissao,'
-      '    tb_nota_fiscal.nf_dt_lancamento,'
-      '    tb_nota_fiscal.nf_natureza_operacao,'
-      '    tb_nota_fiscal.nf_pedido_venda,'
-      '    tb_nota_fiscal.nf_data_saida,'
-      '    tb_nota_fiscal.nf_hora_saida,'
-      '    tb_nota_fiscal.nf_cliente,'
-      '    tb_nota_fiscal.nf_fornecedor,'
-      '    tb_nota_fiscal.nf_volume,'
-      '    tb_nota_fiscal.nf_especie,'
-      '    tb_nota_fiscal.nf_marca,'
-      '    tb_nota_fiscal.nf_numeracao,'
-      '    tb_nota_fiscal.nf_peso_liquido,'
-      '    tb_nota_fiscal.nf_peso_bruto,'
-      '    tb_nota_fiscal.nf_transportador,'
-      '    tb_nota_fiscal.nf_placa,'
-      '    tb_nota_fiscal.nf_tipo_frete,'
-      '    tb_nota_fiscal.nf_forma_pagto,'
-      '    tb_nota_fiscal.nf_dados_adicionais,'
-      '    tb_nota_fiscal.nf_valor_bc_icms_frete,'
-      '    tb_nota_fiscal.nf_valor_icms_frete,'
-      '    tb_nota_fiscal.nf_valor_produtos,'
-      '    tb_nota_fiscal.nf_valor_bc_icms,'
-      '    tb_nota_fiscal.nf_valor_icms,'
-      '    tb_nota_fiscal.nf_valor_bc_st,'
-      '    tb_nota_fiscal.nf_valor_st,'
-      '    tb_nota_fiscal.nf_valor_bc_ipi,'
-      '    tb_nota_fiscal.nf_valor_ipi,'
-      '    tb_nota_fiscal.nf_valor_despesas,'
-      '    tb_nota_fiscal.nf_valor_desconto,'
-      '    tb_nota_fiscal.nf_valor_frete,'
-      '    tb_nota_fiscal.nf_valor_seguro,'
-      '    tb_nota_fiscal.nf_valor_total,'
-      '    tb_nota_fiscal.nf_valor_total_recebido,'
-      '    tb_nota_fiscal.nf_aliq_cred_icms,'
-      '    tb_nota_fiscal.nf_valor_cred_icms,'
-      '    tb_nota_fiscal.nf_valor_troco,'
-      '    tb_nota_fiscal_nfe.nfe_cod_retorno,'
-      '    tb_nota_fiscal_nfe.nfe_caminho_pdf,'
-      '    tb_nota_fiscal_nfe.nfe_caminho_xml,'
-      '    tb_nota_fiscal_nfe.nfe_xml, '
-      '    tb_nota_fiscal_nfe.nfe_msg_retorno,'
+      'select'
+      '    nf.nf_selecionado,'
+      '    nf.nf_empresa,'
+      '    nf.nf_id,'
+      '    nf.nf_finalidade,'
+      '    nf.nf_entrada_saida,'
+      '    nf.nf_modelo,'
+      '    nf.nf_serie,'
+      '    nf.nf_subserie,'
+      '    nf.nf_numero,'
+      '    nf.nf_dt_emissao,'
+      '    nf.nf_dt_lancamento,'
+      '    nf.nf_natureza_operacao,'
+      '    nf.nf_pedido_venda,'
+      '    nf.nf_data_saida,'
+      '    nf.nf_hora_saida,'
+      '    nf.nf_cliente,'
+      '    nf.nf_fornecedor,'
+      '    nf.nf_volume,'
+      '    nf.nf_especie,'
+      '    nf.nf_marca,'
+      '    nf.nf_numeracao,'
+      '    nf.nf_peso_liquido,'
+      '    nf.nf_peso_bruto,'
+      '    nf.nf_transportador,'
+      '    nf.nf_placa,'
+      '    nf.nf_tipo_frete,'
+      '    nf.nf_forma_pagto,'
+      '    nf.nf_dados_adicionais,'
+      '    nf.nf_valor_bc_icms_frete,'
+      '    nf.nf_valor_icms_frete,'
+      '    nf.nf_valor_produtos,'
+      '    nf.nf_valor_bc_icms,'
+      '    nf.nf_valor_icms,'
+      '    nf.nf_valor_bc_st,'
+      '    nf.nf_valor_st,'
+      '    nf.nf_valor_bc_ipi,'
+      '    nf.nf_valor_ipi,'
+      '    nf.nf_valor_despesas,'
+      '    nf.nf_valor_desconto,'
+      '    nf.nf_valor_frete,'
+      '    nf.nf_valor_seguro,'
+      '    nf.nf_valor_total,'
+      '    nf.nf_valor_total_recebido,'
+      '    nf.nf_aliq_cred_icms,'
+      '    nf.nf_valor_cred_icms,'
+      '    nf.nf_valor_troco,'
+      '    nfe.nfe_cod_retorno,'
+      '    nfe.nfe_caminho_pdf,'
+      '    nfe.nfe_caminho_xml,'
+      '    nfe.nfe_xml,'
+      '    nfe.nfe_msg_retorno,'
+      '    coalesce(cli.cli_id, forn.for_id) as nf_cod_dest,'
+      '    case'
+      '      when coalesce(nf.nf_cliente_avulso, '#39'N'#39') <> '#39'S'#39
       
-        '    coalesce(tb_cliente.cli_id, tb_fornecedor.for_id) as nf_cod_' +
-        'dest,'
-      ''
-      
-        '    case when coalesce(tb_nota_fiscal.nf_cliente_avulso, '#39'N'#39') <>' +
-        ' '#39'S'#39' then coalesce('#39'CLI: '#39'||tb_cliente.cli_rsocial_nome, '#39'FOR: '#39 +
-        '||tb_fornecedor.for_rsocial_nome)'
-      
-        '                                                                ' +
-        '     else '#39'CLI: '#39' || tb_nota_fiscal.nf_avulso_razao'
+        '        then coalesce('#39'CLI: '#39' || cli.cli_rsocial_nome, '#39'FOR: '#39' |' +
+        '| forn.for_rsocial_nome)'
+      '      else '#39'CLI: '#39' || nf.nf_avulso_razao'
       '    end as nf_destinatario,'
+      '    case nop.nop_destinatario_remetente'
+      '      when '#39'C'#39' then est_cli.est_sigla'
+      '      when '#39'F'#39' then est_for.est_sigla'
+      '    end as nf_uf_estado_destinatario,'
+      '    forn.for_rsocial_nome,'
+      '    cli.cli_rsocial_nome,'
+      '    case nop.nop_destinatario_remetente'
+      '      when '#39'C'#39' then cli.cli_email'
+      '      when '#39'F'#39' then forn.for_email'
+      '    end as nf_email_dest,'
+      '    nf.nf_status,'
+      '    nop.nop_descricao_nf,'
+      '    nop.nop_cfop,'
+      '    nf.nf_carga,'
+      '    nop.nop_gera_financeiro,'
+      '    nf.nf_vendedor,'
+      '    vdr.vdr_fantasia_apelido,'
+      '    nf.nf_fechamento_caixa'
+      'from tb_nota_fiscal nf'
       
-        '    case tb_natureza_operacao.nop_destinatario_remetente when '#39'C' +
-        #39' then tb_estado_cli.est_sigla'
+        'left join tb_cliente cli on (cli.cli_empresa = nf.nf_empresa and' +
+        ' cli.cli_id = nf.nf_cliente)'
       
-        '                                                         when '#39'F' +
-        #39' then tb_estado_for.est_sigla'
+        'left join tb_fornecedor forn on (forn.for_empresa = nf.nf_empres' +
+        'a and forn.for_id = nf.nf_fornecedor)'
       
-        '                                                         end as ' +
-        'nf_uf_estado_destinatario,'
-      '    tb_fornecedor.for_rsocial_nome,'
-      '    tb_cliente.cli_rsocial_nome,'
+        'left join tb_natureza_operacao nop on (nop.nop_empresa = nf.nf_e' +
+        'mpresa and nop.nop_id = nf.nf_natureza_operacao)'
       
-        '    case tb_natureza_operacao.nop_destinatario_remetente when '#39'C' +
-        #39' then tb_cliente.cli_email'
+        'left join tb_nota_fiscal_nfe nfe on (nfe.nfe_empresa = nf.nf_emp' +
+        'resa and nfe.nfe_notafiscal = nf.nf_id)'
       
-        '                                                         when '#39'F' +
-        #39' then tb_fornecedor.for_email'
+        'left join tb_vendedor vdr on (vdr.vdr_empresa = nf.nf_empresa an' +
+        'd vdr.vdr_id = nf.nf_vendedor)'
       
-        '                                                         end as ' +
-        'nf_email_dest,'
-      '    tb_nota_fiscal.nf_status,'
-      '    tb_natureza_operacao.nop_descricao_nf,'
-      '    tb_natureza_operacao.nop_cfop,'
-      '    tb_nota_fiscal.nf_carga,'
-      '    tb_natureza_operacao.nop_gera_financeiro,'
-      '    tb_nota_fiscal.nf_vendedor,'
-      '    tb_vendedor.vdr_fantasia_apelido,'
-      '    tb_nota_fiscal.nf_fechamento_caixa'
-      'from tb_nota_fiscal'
+        'left join tb_cidade cid_for on (cid_for.cid_id = forn.for_cidade' +
+        ')'
       
-        '   left outer join tb_cliente on (tb_nota_fiscal.nf_empresa = tb' +
-        '_cliente.cli_empresa) and (tb_nota_fiscal.nf_cliente = tb_client' +
-        'e.cli_id)'
+        'left join tb_estado est_for on (est_for.est_id = cid_for.cid_est' +
+        'ado)'
+      'left join tb_cidade cid_cli on (cid_cli.cid_id = cli.cli_cidade)'
       
-        '   left outer join tb_fornecedor on (tb_nota_fiscal.nf_empresa =' +
-        ' tb_fornecedor.for_empresa) and (tb_nota_fiscal.nf_fornecedor = ' +
-        'tb_fornecedor.for_id)'
+        'left join tb_estado est_cli on (est_cli.est_id = cid_cli.cid_est' +
+        'ado)'
+      'where nf.nf_empresa = :nf_empresa'
       
-        '   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_em' +
-        'presa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf' +
-        '_natureza_operacao = tb_natureza_operacao.nop_id)'
-      
-        '   left outer join tb_nota_fiscal_nfe on (tb_nota_fiscal.nf_empr' +
-        'esa = tb_nota_fiscal_nfe.nfe_empresa) and (tb_nota_fiscal.nf_id ' +
-        '= tb_nota_fiscal_nfe.nfe_notafiscal)'
-      
-        '   left outer join tb_vendedor on (tb_nota_fiscal.nf_empresa = t' +
-        'b_vendedor.vdr_empresa) and (tb_nota_fiscal.nf_vendedor = tb_ven' +
-        'dedor.vdr_id)'
-      
-        '   left outer join tb_cidade tb_cidade_for on (tb_cliente.cli_ci' +
-        'dade = tb_cidade_for.cid_id)'
-      
-        '   left outer join tb_estado tb_estado_for on (tb_cidade_for.cid' +
-        '_estado = tb_estado_for.est_id)'
-      
-        '   left outer join tb_cidade tb_cidade_cli on (tb_cliente.cli_ci' +
-        'dade = tb_cidade_cli.cid_id)'
-      
-        '   left outer join tb_estado tb_estado_cli on (tb_cidade_cli.cid' +
-        '_estado = tb_estado_cli.est_id)'
-      'where '
-      '   ('
-      '      (tb_nota_fiscal.nf_empresa = :nf_empresa)'
-      '   '
-      '   and'
-      '      ('
-      '        (tb_natureza_operacao.nop_emitir_receber <> '#39'R'#39')'
-      '        or'
-      '        (tb_natureza_operacao.nop_emitir_receber is null)'
-      '      )'
-      '   and '
-      '      ((tb_nota_fiscal.nf_status = '#39'D'#39')'
-      '   or'
-      '      (tb_nota_fiscal.nf_status = '#39'G'#39')'
-      '   or'
-      '      (tb_nota_fiscal.nf_status = '#39'A'#39')'
-      '   or'
-      '      (tb_nota_fiscal.nf_status = '#39'V'#39'))'
-      '   and '
-      '      (tb_nota_fiscal.nf_modelo = '#39'65'#39')'
-      '   and '
-      '      (tb_nota_fiscal.nf_serie = :nf_serie)'
-      '   )'
-      'order by tb_nota_fiscal.nf_id desc')
+        '  and (nop.nop_emitir_receber <> '#39'R'#39' or nop.nop_emitir_receber i' +
+        's null)'
+      '  and nf.nf_status in ('#39'D'#39', '#39'G'#39', '#39'A'#39', '#39'V'#39')'
+      '  and nf.nf_modelo = '#39'65'#39
+      '  and nf.nf_serie = :nf_serie'
+      'order by nf.nf_id desc')
     Left = 64
     Top = 163
     ParamData = <
@@ -2821,7 +2902,7 @@ object DMNFCe: TDMNFCe
     Top = 261
   end
   object frxSangriaSuprimento: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -2883,14 +2964,22 @@ object DMNFCe: TDMNFCe
       BottomMargin = 10.000000000000000000
       Bin = 257
       BinOtherPages = 257
+      Frame.Typ = []
       EndlessHeight = True
+      MirrorMode = []
       ResetPageNumbers = True
       object ReportTitle1: TfrxReportTitle
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 249.343822250000000000
         Top = 18.897650000000000000
         Width = 279.685220000000000000
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Top = 71.428571430000000000
           Width = 287.244280000000000000
           Height = 5.295838020000000000
@@ -2903,6 +2992,7 @@ object DMNFCe: TDMNFCe
           ParentFont = False
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.052631580000000000
           Width = 270.236220470000000000
           Height = 26.456710000000000000
@@ -2919,6 +3009,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.921259840000000000
           Top = 43.016122990000000000
           Width = 270.236220470000000000
@@ -2928,11 +3019,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'CAIXA: [vCaixa]')
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.921259840000000000
           Top = 27.968503940000000000
           Width = 270.236220470000000000
@@ -2942,11 +3035,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'DATA: [Date] [Time]')
           ParentFont = False
         end
         object mmVendedor: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.921259840000000000
           Top = 59.197588100000000000
           Width = 270.236220470000000000
@@ -2958,11 +3053,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'USUARIO: [vUsuario]')
           ParentFont = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.921259840000000000
           Top = 98.911873810000000000
           Width = 169.565700100000000000
@@ -2972,11 +3069,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vEspecie]')
           ParentFont = False
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 170.529394760000000000
           Top = 98.911873810000000000
           Width = 99.848555550000000000
@@ -2986,12 +3085,14 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[vValor]')
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.921259840000000000
           Top = 110.816635710000000000
           Width = 287.244280000000000000
@@ -3005,6 +3106,7 @@ object DMNFCe: TDMNFCe
           ParentFont = False
         end
         object Memo5: TfrxMemoView
+          AllowVectorExport = True
           Left = -0.078740160000000000
           Top = 116.864254760000000000
           Width = 270.236220470000000000
@@ -3014,11 +3116,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDestino]')
           ParentFont = False
         end
         object Memo53: TfrxMemoView
+          AllowVectorExport = True
           Left = -0.047619050000000000
           Top = 170.864254760000000000
           Width = 270.236220470000000000
@@ -3028,6 +3132,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             ''
             ''
@@ -3038,6 +3143,7 @@ object DMNFCe: TDMNFCe
           ParentFont = False
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.921259840000000000
           Top = 79.197588100000000000
           Width = 169.565700100000000000
@@ -3047,11 +3153,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'TIPO MOEDA')
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 170.529394760000000000
           Top = 79.197588100000000000
           Width = 99.848555550000000000
@@ -3063,12 +3171,14 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'VALOR (R$)')
           ParentFont = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 89.626159520000000000
           Width = 287.244280000000000000
           Height = 5.295838020000000000
@@ -3084,7 +3194,7 @@ object DMNFCe: TDMNFCe
     end
   end
   object frxLeituraX: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -3231,15 +3341,23 @@ object DMNFCe: TDMNFCe
       TopMargin = 5.000000000000000000
       BottomMargin = 10.000000000000000000
       Duplex = dmSimplex
+      Frame.Typ = []
       EndlessHeight = True
+      MirrorMode = []
       ResetPageNumbers = True
       object ReportTitle1: TfrxReportTitle
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 32.125954960000000000
         Top = 18.897650000000000000
         Width = 287.244280000000000000
         OnBeforePrint = 'ReportTitle1OnBeforePrint'
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.921259840000000000
           Width = 270.236220470000000000
           Height = 26.456710000000000000
@@ -3248,6 +3366,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -16
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Resumo de Vendas')
@@ -3257,11 +3376,17 @@ object DMNFCe: TDMNFCe
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 79.370078740000000000
         Top = 75.590600000000000000
         Width = 287.244280000000000000
         object Memo6: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 287.244280000000000000
           Height = 79.370078740000000000
           Font.Charset = ANSI_CHARSET
@@ -3273,6 +3398,7 @@ object DMNFCe: TDMNFCe
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 2.517359650000003000
           Width = 113.385826771654000000
@@ -3289,6 +3415,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 21.677179999999990000
           Width = 113.385826770000000000
@@ -3305,6 +3432,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 114.307159840000000000
           Top = 2.779529999999994000
           Width = 156.850320470000000000
@@ -3322,6 +3450,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo5: TfrxMemoView
+          AllowVectorExport = True
           Left = 114.307159840000000000
           Top = 21.677179999999990000
           Width = 156.850320470000000000
@@ -3339,6 +3468,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 40.574829999999990000
           Width = 113.385826770000000000
@@ -3355,6 +3485,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 114.307159840000000000
           Top = 40.574830000000010000
           Width = 156.850320470000000000
@@ -3370,6 +3501,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 59.472479999999990000
           Width = 113.385826770000000000
@@ -3379,12 +3511,14 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'DESCONTOS:')
           ParentFont = False
           VAlign = vaCenter
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 114.441049840000000000
           Top = 59.472479999999990000
           Width = 156.850320470000000000
@@ -3394,6 +3528,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           ParentFont = False
           VAlign = vaCenter
@@ -3401,6 +3536,11 @@ object DMNFCe: TDMNFCe
       end
       object Pagamentos: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 15.874015750000000000
         Top = 306.141930000000000000
         Width = 287.244280000000000000
@@ -3408,6 +3548,7 @@ object DMNFCe: TDMNFCe
         DataSetName = 'frxDBDatasetPgto'
         RowCount = 0
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Left = 167.279673750000000000
           Width = 100.157477870000000000
           Height = 15.118120000000000000
@@ -3418,12 +3559,14 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetPgto."ORCP_VALOR"]')
           ParentFont = False
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.921259840000000000
           Width = 166.299320000000000000
           Height = 15.118120000000000000
@@ -3432,6 +3575,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haBlock
           Memo.UTF8W = (
             '[frxDBDatasetPgto."ORCP_FORMA_PAGTO"]:')
@@ -3440,6 +3584,11 @@ object DMNFCe: TDMNFCe
       end
       object Aliqutoas: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 215.433210000000000000
         Width = 287.244280000000000000
@@ -3447,6 +3596,11 @@ object DMNFCe: TDMNFCe
       end
       object Totalizadores_nao_fiscais: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 260.787570000000000000
         Width = 287.244280000000000000
@@ -3585,7 +3739,7 @@ object DMNFCe: TDMNFCe
     end
   end
   object frxPromissorias: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -3652,10 +3806,17 @@ object DMNFCe: TDMNFCe
       BottomMargin = 10.000000000000000000
       Bin = 257
       BinOtherPages = 257
+      Frame.Typ = []
       EndlessHeight = True
+      MirrorMode = []
       ResetPageNumbers = True
       object Parcelas: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 17.007874020000000000
         Top = 275.905690000000000000
         Width = 260.787570000000000000
@@ -3664,6 +3825,7 @@ object DMNFCe: TDMNFCe
         DataSetName = 'frxDBDatasetParcelasNFCeUnica'
         RowCount = 0
         object frxDBDatasetParcelasREC_DOCUMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 0.755905509999991000
           Width = 79.370130000000000000
@@ -3675,6 +3837,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetParcelasNFCeUnica."REC_DOCUMENTO"] ')
@@ -3683,6 +3846,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object frxDBDatasetParcelasREC_DT_VENCIMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.929190000000000000
           Top = 0.755905509999991000
           Width = 86.929190000000000000
@@ -3695,6 +3859,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetParcelasNFCeUnica."REC_DT_VENCIMENTO"]')
@@ -3703,6 +3868,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object frxDBDatasetParcelasVALOR_DOCUMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 168.968447800000000000
           Top = 0.755905509999991000
           Width = 90.708720000000000000
@@ -3717,6 +3883,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetParcelasNFCeUnica."VALOR_DOCUMENTO"]')
@@ -3727,6 +3894,11 @@ object DMNFCe: TDMNFCe
       end
       object Cabecalho: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 192.756030000000000000
         Top = 18.897650000000000000
         Width = 260.787570000000000000
@@ -3734,6 +3906,7 @@ object DMNFCe: TDMNFCe
         DataSetName = 'frxDBDtsNFCe'
         RowCount = 0
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 2.779530000000001000
           Width = 270.236220470000000000
@@ -3747,6 +3920,7 @@ object DMNFCe: TDMNFCe
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 3.984230000000000000
           Width = 258.897637800000000000
@@ -3756,11 +3930,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vNomeEmpresa]')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 23.089493160000000000
           Width = 258.897637800000000000
@@ -3770,11 +3946,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'NUMERO: [frxDBDtsNFCe."NF_NUMERO"]')
           ParentFont = False
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 39.878966840000000000
           Width = 258.897637800000000000
@@ -3784,11 +3962,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDtsNFCe."NF_DT_LANCAMENTO"]')
           ParentFont = False
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 54.615808950000000000
           Width = 258.897637800000000000
@@ -3806,6 +3986,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 81.036861579999990000
           Width = 258.897637800000000000
@@ -3817,6 +3998,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               'CLIENTE: [frxDBDtsNFCe."NF_CLIENTE"] - [frxDBDtsNFCe."CLI_RSOCIA' +
@@ -3829,6 +4011,7 @@ object DMNFCe: TDMNFCe
             end>
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 96.240862100000000000
           Width = 258.897637800000000000
@@ -3840,6 +4023,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDtsNFCe."CLI_ENDERECO"] [frxDBDtsNFCe."CLI_NUMERO"]')
           ParentFont = False
@@ -3850,6 +4034,7 @@ object DMNFCe: TDMNFCe
             end>
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 111.030335790000000000
           Width = 258.897637800000000000
@@ -3861,6 +4046,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDtsNFCe."CLI_BAIRRO"] - [frxDBDtsNFCe."CID_NOME"]')
           ParentFont = False
@@ -3871,6 +4057,7 @@ object DMNFCe: TDMNFCe
             end>
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 125.872441050000000000
           Width = 258.897637800000000000
@@ -3882,6 +4069,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDtsNFCe."EST_SIGLA"] - [frxDBDtsNFCe."CLI_CEP"] - TEL: [fr' +
@@ -3896,6 +4084,7 @@ object DMNFCe: TDMNFCe
             end>
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 141.089493160000000000
           Width = 258.897637800000000000
@@ -3907,11 +4096,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'CNPJ/CPF: [frxDBDtsNFCe."CLI_CNPJ_CPF"]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 156.615808950000000000
           Width = 258.897637800000000000
@@ -3923,11 +4114,13 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'I.E./C.I.: [frxDBDtsNFCe."CLI_IE_RG"]')
           ParentFont = False
         end
         object mmDebitoAtual: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779529999999999900
           Top = 173.923868420000000000
           Width = 258.897637800000000000
@@ -3941,6 +4134,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'DEB. ATUAL: R$ [frxDBDtsNFCe."CLI_VALOR_ABERTO"]')
           ParentFont = False
@@ -3948,10 +4142,16 @@ object DMNFCe: TDMNFCe
       end
       object Header1: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897650000000000000
         Top = 234.330860000000000000
         Width = 260.787570000000000000
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Width = 258.897637795276000000
           Height = 18.897650000000000000
@@ -3964,6 +4164,7 @@ object DMNFCe: TDMNFCe
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 1.779529999999994000
           Width = 79.370130000000000000
@@ -3975,6 +4176,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'DOCUMENTO')
@@ -3983,6 +4185,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.929190000000000000
           Top = 1.779529999999994000
           Width = 86.929190000000000000
@@ -3994,6 +4197,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'VENCIMENTO')
@@ -4002,6 +4206,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 168.968447800000000000
           Top = 1.779529999999994000
           Width = 90.708720000000000000
@@ -4013,6 +4218,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'VALOR R$')
@@ -4023,10 +4229,16 @@ object DMNFCe: TDMNFCe
       end
       object Footer1: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 139.842610000000000000
         Top = 317.480520000000000000
         Width = 260.787570000000000000
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.755905510000000000
           Width = 258.897637795276000000
           Height = 18.897650000000000000
@@ -4039,6 +4251,7 @@ object DMNFCe: TDMNFCe
           ParentFont = False
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 76.370130000000000000
           Top = 1.338590000000011000
           Width = 90.708720000000000000
@@ -4050,6 +4263,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'VALOR R$')
@@ -4058,6 +4272,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 168.968447800000000000
           Top = 1.338590000000011000
           Width = 90.708720000000000000
@@ -4071,6 +4286,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -4081,6 +4297,7 @@ object DMNFCe: TDMNFCe
           VAlign = vaCenter
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Top = 66.677180000000030000
           Width = 258.897637800000000000
           Height = 64.401165260000000000
@@ -4089,6 +4306,7 @@ object DMNFCe: TDMNFCe
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '.'
@@ -4338,6 +4556,7 @@ object DMNFCe: TDMNFCe
       'CLI_VALOR_ABERTO=CLI_VALOR_ABERTO')
     DataSet = fdqryIMP_NFCe
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 561
     Top = 163
   end
@@ -4361,6 +4580,7 @@ object DMNFCe: TDMNFCe
       'REC_ID_ORIGEM=REC_ID_ORIGEM')
     DataSet = fdqryIMP_PROMISSORIA_NFCE
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 561
     Top = 310
   end
@@ -4522,6 +4742,7 @@ object DMNFCe: TDMNFCe
       'REC_ID_ORIGEM=REC_ID_ORIGEM')
     DataSet = fdqryIMP_PROMISSORIAS
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 561
     Top = 358
   end

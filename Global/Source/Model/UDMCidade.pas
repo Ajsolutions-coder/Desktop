@@ -45,6 +45,9 @@ type
     fdqryPESQUISA_CIDADECID_NOME: TStringField;
     fdqryPESQUISA_CIDADECID_CODIGO_MUNICIPIO: TStringField;
     fdqryPESQUISA_CIDADEEST_SIGLA: TStringField;
+    fdqryTB_CIDADECID_COD_NFSE: TStringField;
+    fdqryTB_CIDADECID_IBS: TBCDField;
+    fdqryTB_CIDADECID_GOV_REDUTOR: TBCDField;
   private
     { Private declarations }
   public

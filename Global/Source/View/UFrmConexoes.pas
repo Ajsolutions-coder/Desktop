@@ -18,7 +18,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations;
+  dxScrollbarAnnotations, dxUIAClasses, dxSkinWXI;
 
 type
   TFrmConexoes = class(TForm)
@@ -27,28 +27,15 @@ type
     cxGrid1DBTableView1: TcxGridDBTableView;
     cxGrid1Level1: TcxGridLevel;
     cxGrid1: TcxGrid;
-    cxGrid1DBTableView1MONATTACHMENT_ID: TcxGridDBColumn;
-    cxGrid1DBTableView1MONSERVER_PID: TcxGridDBColumn;
-    cxGrid1DBTableView1MONSTATE: TcxGridDBColumn;
-    cxGrid1DBTableView1MONATTACHMENT_NAME: TcxGridDBColumn;
-    cxGrid1DBTableView1MONUSER: TcxGridDBColumn;
-    cxGrid1DBTableView1MONREMOTE_PROTOCOL: TcxGridDBColumn;
-    cxGrid1DBTableView1MONREMOTE_ADDRESS: TcxGridDBColumn;
-    cxGrid1DBTableView1MONREMOTE_PID: TcxGridDBColumn;
-    cxGrid1DBTableView1MONCHARACTER_SET_ID: TcxGridDBColumn;
-    cxGrid1DBTableView1MONTIMESTAMP: TcxGridDBColumn;
-    cxGrid1DBTableView1MONGARBAGE_COLLECTION: TcxGridDBColumn;
-    cxGrid1DBTableView1MONREMOTE_PROCESS: TcxGridDBColumn;
-    cxGrid1DBTableView1MONSTAT_ID: TcxGridDBColumn;
-    cxGrid1DBTableView1MONCLIENT_VERSION: TcxGridDBColumn;
-    cxGrid1DBTableView1MONREMOTE_VERSION: TcxGridDBColumn;
-    cxGrid1DBTableView1MONREMOTE_HOST: TcxGridDBColumn;
-    cxGrid1DBTableView1MONREMOTE_OS_USER: TcxGridDBColumn;
-    cxGrid1DBTableView1MONAUTH_METHOD: TcxGridDBColumn;
-    cxGrid1DBTableView1MONSYSTEM_FLAG: TcxGridDBColumn;
     btnSair: TcxButton;
+    cxgrdbclmnGrid1DBTableView1NOME_BANCO_DADOS: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1USUARIO_FIREBIRD: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1PROTOCOLO_CONEXAO: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1DATA_HORA_CONEXAO: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1PROCESSO_REMOTO: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1HOST_REMOTO: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1USUARIO_SO_REMOTO: TcxGridDBColumn;
     btnFecharConexoes: TcxButton;
-    btnFecharConexaoAtual: TcxButton;
     procedure btnSairClick(Sender: TObject);
     procedure btnFecharConexoesClick(Sender: TObject);
     procedure btnFecharConexaoAtualClick(Sender: TObject);
@@ -95,7 +82,7 @@ begin
       on E: Exception do
       begin
         DmControleVersao.fdtrnsControleVersao.rollback;
-        raise Exception.Create('Erro ao desconectar estação ' + DmControleVersao.fdqryConexoesMONREMOTE_ADDRESS.asstring + sLineBreak + E.Message);
+        raise Exception.Create('Erro ao desconectar estação ' + DmControleVersao.fdqryConexoesHOST_REMOTO.asstring + sLineBreak + E.Message);
       end;
     end;
   end;
@@ -104,24 +91,35 @@ end;
 
 procedure TFrmConexoes.btnSairClick(Sender: TObject);
 begin
-//  if Self.Tag = 99 then
-//    Self.close
-//  else
-//  begin
-//    TUsuarioLogin.FinalizarUsuarioLogin;
-//    Application.terminate;
-//  end;
+  if Self.Tag = 99 then
+    Self.close
+  else
+  begin
+    KillTask(Application.ExeName);
+    Application.terminate;
+  end;
 end;
 
 procedure TFrmConexoes.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   if (key = VK_f4)  and (btnFecharConexoes.visible) then
+  begin
     btnFecharConexoes.click;
-
-  if (key = VK_f5)  and (btnFecharConexaoAtual.visible) then
-    btnFecharConexaoAtual.click;
-
+    Exit
+  end
+//  else
+//  if (key = VK_f5)  and (btnFecharConexaoAtual.visible) then
+//  begin
+//    btnFecharConexaoAtual.click;
+//    Exit;
+//  end
+  else
+  if key = VK_ESCAPE then
+  begin
+    btnSair.Click;
+    Exit;
+  end;
 end;
 
 procedure TFrmConexoes.btnFecharConexaoAtualClick(Sender: TObject);
@@ -129,7 +127,7 @@ begin
 
     if trim(DmControleVersao.fdqryConexoesMONATTACHMENT_ID.asstring) = '' then exit;
 
-  if MessageBox(0,Pchar('Confirma Fechar Conexão ' + DmControleVersao.fdqryConexoesMONREMOTE_ADDRESS.asstring + '?.'+ #13+'Os dados em aberto na estação serão PERDIDOS!'),'Confirmação',  MB_ICONWARNING + mb_yesno) = id_yes then
+  if MessageBox(0,Pchar('Confirma Fechar Conexão ' + DmControleVersao.fdqryConexoesHOST_REMOTO.asstring + '?.'+ #13+'Os dados em aberto na estação serão PERDIDOS!'),'Confirmação',  MB_ICONWARNING + mb_yesno) = id_yes then
   begin
     try
       DmControleVersao.fdtrnsControleVersao.StartTransaction;
@@ -149,7 +147,7 @@ begin
       on E: Exception do
       begin
         DmControleVersao.fdtrnsControleVersao.rollback;
-        raise Exception.Create('Erro ao desconectar estação ' + DmControleVersao.fdqryConexoesMONREMOTE_ADDRESS.asstring + sLineBreak + E.Message);
+        raise Exception.Create('Erro ao desconectar estação ' + DmControleVersao.fdqryConexoesHOST_REMOTO.asstring + sLineBreak + E.Message);
       end;
     end;
   end;

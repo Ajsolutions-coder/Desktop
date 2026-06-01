@@ -199,7 +199,8 @@ implementation
 uses UClassCFOP, UClassAuditoria, UClassPagamento,
   UClassUnidadeMedida, UClassGondola, UClassMovimentoConta,
   UManNotaFiscalRecebidaImpCTe, UClassConhecimentoTranspPessoa,
-  UDMConhecimentoTranspPessoa, UClassCidade, UClassIntermediador, UManNotaFiscalRecebida, UClassRegistroUtilizado, UntPesquisar, UDMNaturezaOperacao;
+  UDMConhecimentoTranspPessoa, UClassCidade, UClassIntermediador, UManNotaFiscalRecebida,
+  UClassRegistroUtilizado, UntPesquisar, UDMNaturezaOperacao;
 
 procedure AbrirQueryLista;
 begin
@@ -218,68 +219,13 @@ end;
 
 procedure FiltrarQueryNotaFiscal(pStatus, pNumero, pNatOp, pDestinatario, pCliente, pFornecedor, pTipoProd, pChassi :string; pDataInicial, pDataFinal: TDate);
 var
-  SqlPadrao: String;
+  SqlPadrao: string;
 begin
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL);
+
   DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.Close;
   DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Clear;
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' select                                                                ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_empresa,                                        ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_id,                                             ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_entrada_saida,                                  ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_modelo,                                         ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_serie,                                          ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_subserie,                                       ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_numero,                                         ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_dt_emissao,                                     ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_dt_lancamento,                                  ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_natureza_operacao,                              ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_pedido_venda,                                   ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_pedido_compra,                                  ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_data_saida,                                     ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_hora_saida,                                     ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_cliente,                                        ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_fornecedor,                                     ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_volume,                                         ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_especie,                                        ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_marca,                                          ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_numeracao,                                      ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_peso_liquido,                                   ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_peso_bruto,                                     ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_transportador,                                  ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_placa,                                          ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_tipo_frete,                                     ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_forma_pagto,                                    ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_dados_adicionais,                               ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_bc_icms_frete,                            ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_icms_frete,                               ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_produtos,                                 ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_bc_icms,                                  ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_icms,                                     ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_bc_st,                                    ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_st,                                       ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_bc_ipi,                                   ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_ipi,                                      ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_despesas,                                 ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_desconto,                                 ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_frete,                                    ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_seguro,                                   ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_valor_total,                                    ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal_nfe.nfe_caminho_pdf,                               ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     coalesce(''CLI: ''||tb_cliente.cli_rsocial_nome, ''FOR: ''||tb_fornecedor.for_rsocial_nome) as nf_destinatario, ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_fornecedor.for_rsocial_nome,                                   ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_cliente.cli_rsocial_nome,                                      ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_nota_fiscal.nf_status,                                         ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_natureza_operacao.nop_descricao_nf,                            ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('     tb_natureza_operacao.nop_cfop,                                    ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('    case when tb_nota_fiscal.nf_finalidade = 1 then ''NORMAL''         ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('         when tb_nota_fiscal.nf_finalidade = 4 then ''DEVOLUCAO''      ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('                                               else ''NORMAL''         ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('    end as nf_finalidade                                               ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' from tb_nota_fiscal                                                   ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('    left outer join tb_cliente on (tb_nota_fiscal.nf_empresa = tb_cliente.cli_empresa) and (tb_nota_fiscal.nf_cliente = tb_cliente.cli_id) ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('    left outer join tb_fornecedor on (tb_nota_fiscal.nf_empresa = tb_fornecedor.for_empresa) and (tb_nota_fiscal.nf_fornecedor = tb_fornecedor.for_id) ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('    left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_empresa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf_natureza_operacao = tb_natureza_operacao.nop_id) ');
-  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add('    left outer join tb_nota_fiscal_nfe on (tb_nota_fiscal.nf_empresa = tb_nota_fiscal_nfe.nfe_empresa) and (tb_nota_fiscal.nf_id = tb_nota_fiscal_nfe.nfe_notafiscal) ');
+  DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Text := SqlPadrao;
   DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' where (tb_nota_fiscal.nf_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ' )');
   DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL.SQL.Add(' and  (tb_natureza_operacao.nop_emitir_receber = ''R'') ');
 
@@ -563,7 +509,9 @@ begin
     // 4 - Preecher os campos chave
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_STATUS.AsString := 'D';
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_DT_LANCAMENTO.AsDateTime := getNow;
+
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_DT_EMISSAO.AsDateTime := getDate;
+
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VOLUME.AsFloat := 0;
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_PESO_LIQUIDO.AsFloat := 0;
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_PESO_BRUTO.AsFloat := 0;
@@ -868,6 +816,10 @@ begin
             objProdutoMov.PrdmQuantidade       := DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat;
             objProdutoMov.PrdmCustoUN          := TGlobal.GetInstance.Arredondar(DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsFloat / DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_QTDE_ESTOQUE.AsFloat, 4);
             objProdutoMov.PrdmCusto            := TGlobal.GetInstance.Arredondar(DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_TOTAL.AsFloat, 2);
+
+            objProdutoMov.PrdmCustoDia         := objProdutoMov.PrdmCustoUN;
+            objProdutoMov.PrdmCustoDiaTotal    := objProdutoMov.PrdmCusto;
+
             objProdutoMov.PrdmDtLancamento     := getNow();
 
             objProdutoMov.PrdmDtMovimento      := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_DT_EMISSAO.AsDateTime;
@@ -982,7 +934,7 @@ begin
     Query.SQL.Add('    tb_nota_fiscal.nf_id,                             ');
     Query.SQL.Add('    tb_nota_fiscal.nf_dt_lancamento                   ');
     Query.SQL.Add('from tb_nota_fiscal                                   ');
-    Query.SQL.Add('   left outer join tb_nota_fiscal_nfe on (tb_nota_fiscal.nf_empresa = tb_nota_fiscal_nfe.nfe_empresa) and (tb_nota_fiscal.nf_id = tb_nota_fiscal_nfe.nfe_notafiscal) ');
+    Query.SQL.Add('   inner join tb_nota_fiscal_nfe on (tb_nota_fiscal.nf_empresa = tb_nota_fiscal_nfe.nfe_empresa) and (tb_nota_fiscal.nf_id = tb_nota_fiscal_nfe.nfe_notafiscal) ');
     Query.SQL.Add('where                                                  ');
     Query.SQL.Add('      (tb_nota_fiscal.nf_empresa = :nf_empresa)        ');
     Query.SQL.Add('   and                                                 ');
@@ -1577,9 +1529,10 @@ end;
 
 procedure AtualizarQueryListaPagamentos(pAberturaItem: TParametro);
 begin
+  DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.Close;
   DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.ParamByName('pag_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.ParamByName('nota_fiscal').AsInteger := pAberturaItem.pInteger01;
-  DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.Refresh();
+  DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.Open();
 end;
 
 procedure FecharQueryListaPagamentos();
@@ -1961,24 +1914,42 @@ begin
 end;
 
 
-procedure CarregarFinanceiro();
-
+procedure CarregarFinanceiro;
 var
-
-  i: Integer;
+  I: Integer;
 begin
-  for i := 0 to DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Items[0].NFe.Cobr.Dup.Count - 1 do
+
+  if DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Items[0].NFe.Cobr.Dup.Count > 0 then
   begin
-    DMNotaFiscalRecebida.fdmtbXML_DUPLICATAS.Insert;
-    with DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Items[0].NFe.Cobr.Dup[i] do
+    for I := 0 to DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Items[0].NFe.Cobr.Dup.Count - 1 do
     begin
-      DMNotaFiscalRecebida.fdmtbXML_DUPLICATASXML_DUP.AsString := Copy((DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_NUMERO.AsString + '-' + FormatCurr('0', StrToInt(nDup))), 01, 20);
-      DMNotaFiscalRecebida.fdmtbXML_DUPLICATASXML_VENCIMENTO.AsDateTime := dVenc;
-      DMNotaFiscalRecebida.fdmtbXML_DUPLICATASXML_VALOR.AsCurrency := vDup;
-      DMNotaFiscalRecebida.fdmtbXML_DUPLICATAS.Post;
+      DMNotaFiscalRecebida.fdmtbXML_DUPLICATAS.Insert;
+      with DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Items[0].NFe.Cobr.Dup[I] do
+      begin
+        DMNotaFiscalRecebida.fdmtbXML_DUPLICATASXML_DUP.AsString :=
+          Copy(DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_NUMERO.AsString + '-' + nDup, 1, 20);
+
+        DMNotaFiscalRecebida.fdmtbXML_DUPLICATASXML_VENCIMENTO.AsDateTime := dVenc;
+        DMNotaFiscalRecebida.fdmtbXML_DUPLICATASXML_VALOR.AsCurrency := vDup;
+        DMNotaFiscalRecebida.fdmtbXML_DUPLICATAS.Post;
+      end;
+    end;
+  end
+  else
+  begin
+    for I := 0 to DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Items[0].NFe.pag.Count - 1 do
+    begin
+      DMNotaFiscalRecebida.fdmtbXML_DUPLICATAS.Insert;
+      with DMNotaFiscalRecebida.ACBrNFeNota.NotasFiscais.Items[0].NFe.pag[I] do
+      begin
+        DMNotaFiscalRecebida.fdmtbXML_DUPLICATASXML_DUP.AsString := Copy(DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_NUMERO.AsString + '-PAG', 1, 20);
+        DMNotaFiscalRecebida.fdmtbXML_DUPLICATASXML_VENCIMENTO.AsDateTime := getnow;
+
+        DMNotaFiscalRecebida.fdmtbXML_DUPLICATASXML_VALOR.AsCurrency := vPag;
+        DMNotaFiscalRecebida.fdmtbXML_DUPLICATAS.Post;
+      end;
     end;
   end;
-
 end;
 
 
@@ -1993,6 +1964,7 @@ begin
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_SERIE.AsInteger            := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_SERIE.AsInteger;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NUMERO.AsInteger           := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_NUMERO.AsInteger;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_DATA_SAIDA.AsDateTime      := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_DT_SAIDA.AsDateTime;
+  DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_DT_EMISSAO.AsDateTime      := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_DT_SAIDA.AsDateTime;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_HORA_SAIDA.AsDateTime      := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_HR_SAIDA.AsDateTime;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString := DMNotaFiscalRecebida.fdmtbXML_CABECALHOXML_CHAVE_ACESSO.AsString;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML.AsString  := TGlobal.GetInstance.EmpnCaminhoXMLRecebido +
@@ -2463,9 +2435,7 @@ end;
 
 
 procedure CarregarDadosProdutoXML();
-
 var
-
   vProduto: TProduto;
 begin
   DMNotaFiscalRecebida.fdmtbXML_ITENS.Edit;
@@ -2627,7 +2597,6 @@ end;
 
 
 // Lançar Custo
-
 procedure IncluirCustoProdutos();
 var
   objProdutCusto: TProdutoCusto;
@@ -2928,91 +2897,112 @@ begin
   end;
 end;
 
-
 procedure AtualizarCustoProdutos(pMultiplicador: Currency = 0);
-
 var
-
   objProdutCusto: TProdutoCusto;
-
 begin
-
-  // Percorre Itens para lançar movimentação
   DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.RecordCount;
-
   DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.FetchAll;
   DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.First;
   DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.DisableControls;
   try
-    while not(DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Eof) do
+    while not DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Eof do
     begin
-      // Incluir Produto Custo
       objProdutCusto := TProdutoCusto.Create;
       try
-        objProdutCusto.PrdcProduto          := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRODUTO.AsInteger;
-        objProdutCusto.PrdcCustoAdicional   := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_CUSTO_ADICIONAL.AsCurrency;
+        objProdutCusto.PrdcProduto        := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRODUTO.AsInteger;
+        objProdutCusto.PrdcCustoAdicional := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_CUSTO_ADICIONAL.AsCurrency;
 
         if (pMultiplicador > 0) then
         begin
-          objProdutCusto.PrdcPrecoCustoNovo   := (DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_CUSTO_NOVO.AsCurrency * pMultiplicador);
-          objProdutCusto.PrdcPrecoCustoLiq    := (DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_CUSTO_LIQ.AsCurrency * pMultiplicador);
+          objProdutCusto.PrdcPrecoCustoNovo :=
+            (DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_CUSTO_NOVO.AsCurrency * pMultiplicador);
+          objProdutCusto.PrdcPrecoCustoLiq :=
+            (DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_CUSTO_LIQ.AsCurrency * pMultiplicador);
         end
         else
         begin
-          objProdutCusto.PrdcPrecoCustoNovo   := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_CUSTO_NOVO.AsCurrency;
-          objProdutCusto.PrdcPrecoCustoLiq    := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_CUSTO_LIQ.AsCurrency;
+          objProdutCusto.PrdcPrecoCustoNovo :=
+            DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_CUSTO_NOVO.AsCurrency;
+          objProdutCusto.PrdcPrecoCustoLiq :=
+            DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_CUSTO_LIQ.AsCurrency;
         end;
 
         DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Edit;
-        DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_VENDA_NOVO.AsCurrency := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRD_PRECO_VENDA.AsCurrency;
+        DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_VENDA_NOVO.AsCurrency :=
+          DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRD_PRECO_VENDA.AsCurrency;
         DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Post;
 
-        // Se Produto Custo permite alterar PRECO DE VENDA NOVO = PRECO DE VENDA SUGERIDO
         if (DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_SELECIONADO.AsString = 'S') then
         begin
           DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Edit;
           DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_ALTERAR_PRECO.AsString := 'S';
-          DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_VENDA_NOVO.AsCurrency := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_VENDA_SUG.AsCurrency;
+          DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_VENDA_NOVO.AsCurrency :=
+            DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_VENDA_SUG.AsCurrency;
           DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Post;
 
-          objProdutCusto.PrdcPrecoVendaNovo   := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_VENDA_NOVO.AsCurrency;
-          objProdutCusto.PrdcLucroNovo        := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_LUCRO_NOVO.AsCurrency;
+          objProdutCusto.PrdcPrecoVendaNovo :=
+            DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_VENDA_NOVO.AsCurrency;
+          objProdutCusto.PrdcLucroNovo :=
+            DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_LUCRO_NOVO.AsCurrency;
         end
         else
         begin
-          objProdutCusto.PrdcPrecoVendaNovo   := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRD_PRECO_VENDA.AsCurrency;
-          objProdutCusto.PrdcLucroNovo        := ((objProdutCusto.PrdcPrecoVendaNovo
-                                                   - (objProdutCusto.PrdcPrecoCustoNovo + objProdutCusto.PrdcCustoAdicional))
-                                                   / (objProdutCusto.PrdcPrecoCustoNovo + objProdutCusto.PrdcCustoAdicional) * 100);
+          objProdutCusto.PrdcPrecoVendaNovo :=
+            DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRD_PRECO_VENDA.AsCurrency;
+
+          objProdutCusto.PrdcLucroNovo :=
+            ((objProdutCusto.PrdcPrecoVendaNovo -
+             (objProdutCusto.PrdcPrecoCustoNovo + objProdutCusto.PrdcCustoAdicional)) /
+             (objProdutCusto.PrdcPrecoCustoNovo + objProdutCusto.PrdcCustoAdicional) * 100);
+
           if (objProdutCusto.PrdcLucroNovo < 0) then
             objProdutCusto.PrdcLucroNovo := 0;
         end;
 
-        UClassProduto.AtualizarCustoVenda(objProdutCusto,
-                                          DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida,
-                                          DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRD_LIGACAO.AsInteger,
-                                          DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_SELECIONADO.AsString);
+        try
+          if not DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active then
+            DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.StartTransaction;
+
+          UClassProduto.AtualizarCustoVenda(
+            objProdutCusto,
+            DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida,
+            DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRD_LIGACAO.AsInteger,
+            DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_SELECIONADO.AsString
+          );
+
+          if DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active then
+            DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Commit;
+
+        except
+          on E: Exception do
+          begin
+            if DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active then
+              DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Rollback;
+
+            raise Exception.Create(
+              'Conflito ao atualizar o produto ' +
+              DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRODUTO.AsString +
+              '. Feche a pré-venda desse item e tente novamente.' + sLineBreak +
+              E.Message
+            );
+          end;
+        end;
 
       finally
         FreeAndNil(objProdutCusto);
       end;
+
       DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Next;
     end;
   finally
     DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.EnableControls;
-    if (DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active) then
-      DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.CommitRetaining;
   end;
-
 end;
 
-
 procedure EnviarProdutosGondola(pEnviarQtdeComprada: Boolean = False);
-
 var
-
   objProdutCusto: TProdutoCusto;
-
 begin
 
   // Percorre Itens para lançar movimentação

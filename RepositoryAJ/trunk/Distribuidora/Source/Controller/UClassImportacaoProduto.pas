@@ -21,9 +21,13 @@ interface
   function IncluirProdutoSimpleSoftUnidade(objProduto : TProduto) : boolean;
   function IncluirProdutoSimpleSoftPreco(objProduto : TProduto) : boolean;
 
+  function RetornarMaiorCodigoProduto(AEmpresa: Integer): Integer;
+  procedure AtualizarSequencialProdutoPeloMaiorCodigo(AEmpresa: Integer);
+  procedure AtualizarSequencialProdutoImportacao(AEmpresa, ACodigoProdutoImportado: Integer);
+
 implementation
 
-uses UDMBase, UDMImportacaoGDOR, UClassGlobal;
+uses UDMBase, UDMImportacaoGDOR, UClassGlobal, UClassImportacaoDados;
 
 function IncluirProduto(objProduto : TProduto; objProdutoTributo : TProdutoTributo) : boolean;
 var
@@ -96,9 +100,15 @@ begin
         UClassImportacaoProduto.IncluirTributacaoProduto(UClassGlobal.TGlobal.GetInstance.EmpId, objProdutoTributo, DMBase.fdtrnsBase);
 
       //  {Inclusão do estoque FISCAL}
-        UClassImportacaoProduto.IncluirMovimentacaoImportacaoProdutoNF(UClassGlobal.TGlobal.GetInstance.EmpId,
-                                                       objProduto.PrdID, objProduto.PrdEstoque,
-                                                       'IMPORTAÇÃO DE DADOS COM INCLUSÃO DE LINHA DE INVENTÁRIO', DMBase.fdtrnsBase);
+//        UClassImportacaoProduto.IncluirMovimentacaoImportacaoProdutoNF(UClassGlobal.TGlobal.GetInstance.EmpId,
+//                                                       objProduto.PrdID, objProduto.PrdEstoque,
+//                                                       'IMPORTAÇÃO DE DADOS COM INCLUSÃO DE LINHA DE INVENTÁRIO', DMBase.fdtrnsBase);
+
+        // Atualizar Sequencial do Produto somente se necessário
+        AtualizarSequencialProdutoImportacao(
+          UClassGlobal.TGlobal.GetInstance.EmpId,
+          objProduto.PrdID
+        );
 
       except
         on E : Exception do
@@ -136,10 +146,10 @@ begin
         Close;
         SQL.Clear;
         SQL.Add('update or insert into tb_produto(PRD_EMPRESA, PRD_ID, PRD_STATUS, PRD_DESCRICAO, PRD_GRUPO,                                    ');
-        SQL.Add('                                 PRD_NCM, PRD_CONTROLA_ESTOQUE, PRD_ESTOQUE_MINIMO, PRD_TIPO_PRODUTO,                          ');
+        SQL.Add('                                 PRD_NCM, PRD_CONTROLA_ESTOQUE, PRD_ESTOQUE_MINIMO, PRD_TIPO_PRODUTO, PRD_REFERENCIA,          ');
         SQL.Add('                                 PRD_EDITADO, PRD_APLICA_DESCONTO, PRD_ESTOQUE_MINIMO_NF, PRD_DT_CADASTRO, PRD_BALANCA_CODIGO) ');
         SQL.Add('values (:PRD_EMPRESA, :PRD_ID, :PRD_STATUS, :PRD_DESCRICAO, :PRD_GRUPO,                                                        ');
-        SQL.Add('        :PRD_NCM, :PRD_CONTROLA_ESTOQUE, :PRD_ESTOQUE_MINIMO, :PRD_TIPO_PRODUTO,                                               ');
+        SQL.Add('        :PRD_NCM, :PRD_CONTROLA_ESTOQUE, :PRD_ESTOQUE_MINIMO, :PRD_TIPO_PRODUTO, :PRD_REFERENCIA,                              ');
         SQL.Add('        :PRD_EDITADO, :PRD_APLICA_DESCONTO, :PRD_ESTOQUE_MINIMO_NF, :PRD_DT_CADASTRO, :PRD_BALANCA_CODIGO)                     ');
         SQL.Add('matching (PRD_EMPRESA, PRD_ID)'                                                                                                 );
         ParamByName('PRD_EMPRESA').AsInteger            := UClassGlobal.TGlobal.GetInstance.EmpId;
@@ -155,6 +165,7 @@ begin
         ParamByName('PRD_ESTOQUE_MINIMO_NF').AsCurrency := 1;
         ParamByName('PRD_DT_CADASTRO').AsDateTime       := now;
         ParamByName('PRD_BALANCA_CODIGO').AsInteger     := objProduto.PrdCodBalanca;
+        ParamByName('PRD_REFERENCIA').AsString          := objProduto.PrdReferencia;
 
         ExecSQL;
 
@@ -163,9 +174,9 @@ begin
 
         UClassImportacaoProduto.IncluirTributacaoProduto(UClassGlobal.TGlobal.GetInstance.EmpId, objProdutoTributo, DMBase.fdtrnsBase);
 
-        UClassImportacaoProduto.IncluirMovimentacaoImportacaoProdutoNF(UClassGlobal.TGlobal.GetInstance.EmpId,
-                                                                       objProduto.PrdID, objProduto.PrdEstoque,
-                                                                      'IMPORTAÇÃO DE DADOS COM INCLUSÃO DE LINHA DE INVENTÁRIO', DMBase.fdtrnsBase);
+//        UClassImportacaoProduto.IncluirMovimentacaoImportacaoProdutoNF(UClassGlobal.TGlobal.GetInstance.EmpId,
+//                                                                       objProduto.PrdID, objProduto.PrdEstoque,
+//                                                                      'IMPORTAÇÃO DE DADOS COM INCLUSÃO DE LINHA DE INVENTÁRIO', DMBase.fdtrnsBase);
 
         if (objProduto.PrdTipoProduto = 'B') then
          UClassImportacaoProduto.IncluirProdutoNutricional(1, objProduto.PrdID, objProduto.PrdDescricao, DMBase.fdtrnsBase);
@@ -373,56 +384,42 @@ begin
     Query.Transaction := pTransacao;
     Query.Close;
     Query.SQL.Clear;
-    Query.SQL.Add('insert into TB_PRODUTO_TRIBUTO (PRDT_EMPRESA,            ');
-    Query.SQL.Add('                                  PRDT_PRODUTO,          ');
-    Query.SQL.Add('                                  PRDT_TIPO_PRODUTO,     ');
-    Query.SQL.Add('                                  PRDT_ICMS_CST,         ');
-    Query.SQL.Add('                                  PRDT_ICMS_ALIQ,        ');
-    Query.SQL.Add('                                  PRDT_IPI_CST,          ');
-    Query.SQL.Add('                                  PRDT_IPI_ALIQ,         ');
-    Query.SQL.Add('                                  PRDT_PIS_CST_SAI,      ');
-    Query.SQL.Add('                                  PRDT_PIS_NAT,          ');
-    Query.SQL.Add('                                  PRDT_PIS_ALIQ_SAI,     ');
-    Query.SQL.Add('                                  PRDT_PIS_CST_ENT,      ');
-    Query.SQL.Add('                                  PRDT_PIS_ALIQ_ENT,     ');
-    Query.SQL.Add('                                  PRDT_CONFINS_CST_SAI,  ');
-    Query.SQL.Add('                                  PRDT_CONFINS_NAT,      ');
-    Query.SQL.Add('                                  PRDT_CONFINS_ALIQ_SAI, ');
-    Query.SQL.Add('                                  PRDT_CONFINS_CST_ENT,  ');
-    Query.SQL.Add('                                  PRDT_CONFINS_ALIQ_ENT, ');
-    Query.SQL.Add('                                  PRDT_ICMS_ORIGEM,      ');
-    Query.SQL.Add('                                  PRDT_ICMS_CSOSN,       ');
-    Query.SQL.Add('                                  PRDT_ICMS_ALIQ_CRED,   ');
-    Query.SQL.Add('                                  PRDT_ICMS_MVA,         ');
-    Query.SQL.Add('                                  PRDT_CEST,             ');
-    Query.SQL.Add('                                  PRDT_TRIBUTACAO_ECF)   ');
-    Query.SQL.Add('                         values (:PRDT_EMPRESA,          ');
-    Query.SQL.Add('                                 :PRDT_PRODUTO,          ');
-    Query.SQL.Add('                                 :PRDT_TIPO_PRODUTO,     ');
-    Query.SQL.Add('                                 :PRDT_ICMS_CST,         ');
-    Query.SQL.Add('                                 :PRDT_ICMS_ALIQ,        ');
-    Query.SQL.Add('                                 :PRDT_IPI_CST,          ');
-    Query.SQL.Add('                                 :PRDT_IPI_ALIQ,         ');
-    Query.SQL.Add('                                 :PRDT_PIS_CST_SAI,      ');
-    Query.SQL.Add('                                 :PRDT_PIS_NAT,          ');
-    Query.SQL.Add('                                 :PRDT_PIS_ALIQ_SAI,     ');
-    Query.SQL.Add('                                 :PRDT_PIS_CST_ENT,      ');
-    Query.SQL.Add('                                 :PRDT_PIS_ALIQ_ENT,     ');
-    Query.SQL.Add('                                 :PRDT_CONFINS_CST_SAI,  ');
-    Query.SQL.Add('                                 :PRDT_CONFINS_NAT,      ');
-    Query.SQL.Add('                                 :PRDT_CONFINS_ALIQ_SAI, ');
-    Query.SQL.Add('                                 :PRDT_CONFINS_CST_ENT,  ');
-    Query.SQL.Add('                                 :PRDT_CONFINS_ALIQ_ENT, ');
-    Query.SQL.Add('                                 :PRDT_ICMS_ORIGEM,      ');
-    Query.SQL.Add('                                 :PRDT_ICMS_CSOSN,       ');
-    Query.SQL.Add('                                 :PRDT_ICMS_ALIQ_CRED,   ');
-    Query.SQL.Add('                                 :PRDT_ICMS_MVA,         ');
-    Query.SQL.Add('                                 :PRDT_CEST,             ');
-    Query.SQL.Add('                                 :PRDT_TRIBUTACAO_ECF)   ');
+    Query.SQL.Add(' update or insert into TB_PRODUTO_TRIBUTO (PRDT_EMPRESA, PRDT_PRODUTO, PRDT_TIPO_PRODUTO, PRDT_ICMS_CST, PRDT_ICMS_ALIQ,      ');
+    Query.SQL.Add(' PRDT_IPI_CST, PRDT_IPI_ALIQ, PRDT_PIS_CST_SAI, PRDT_PIS_NAT,                                                                 ');
+    Query.SQL.Add('                                           PRDT_PIS_ALIQ_SAI, PRDT_PIS_CST_ENT, PRDT_PIS_ALIQ_ENT, PRDT_CONFINS_CST_SAI,      ');
+    Query.SQL.Add('                                           PRDT_CONFINS_NAT, PRDT_CONFINS_ALIQ_SAI, PRDT_CONFINS_CST_ENT,                     ');
+    Query.SQL.Add('                                           PRDT_CONFINS_ALIQ_ENT, PRDT_ICMS_ORIGEM, PRDT_ICMS_CSOSN, PRDT_ICMS_ALIQ_CRED,     ');
+    Query.SQL.Add('                                           PRDT_ICMS_MVA, PRDT_TRIBUTACAO_ECF, PRDT_ICMS_ST_MOD_BC, PRDT_ICMS_ST_ALIQ,        ');
+    Query.SQL.Add('                                           PRDT_ICMS_ST_RED_BC, PRDT_ICMS_RED_BC, PRDT_GRUPO_TRIB, PRDT_CEST,                 ');
+    Query.SQL.Add('                                           PRDT_CEST_NCM, PRDT_CALCULA_FCI, PRDT_CODIGO_FCI, PRDT_CONTEUDO_IMPORTACAO,        ');
+    Query.SQL.Add('                                           PRDT_ULTIMO_FCI, PRDT_DT_FCI, PRDT_FCP_ALIQ, PRDT_FCP_ST_ALIQ,                     ');
+    Query.SQL.Add('                                           PRDT_FCP_ST_BC_RET, PRDT_FCP_ST_VALOR_RET, PRDT_ST_BC_RET, PRDT_ST_VALOR_RET,      ');
+    Query.SQL.Add('                                           PRDT_ICMS_VALOR_RET, PRDT_FCP_ST_ALIQ_RET, PRDT_MOT_DESON, PRDT_COD_BENEF,         ');
+    Query.SQL.Add('                                           PRDT_DIF_ALIQ, PRDT_IPI_CST_ENT, PRDT_IPI_ALIQ_ENT, PRDT_IRRF_ALIQ,                ');
+    Query.SQL.Add('                                           PRDT_AMPARO_LEGAL_IMENDES, PRDT_IPI_ENQ, PRDT_ICMS_BC, PRDT_ICMS_MONO,             ');
+    Query.SQL.Add('                                           PRDT_ICMS_MONO_RETEN, PRDT_ICMS_RED_MONO, PRDT_ICMS_MOT_RED_MONO,                  ');
+    Query.SQL.Add('                                           PRDT_ICMS_MONO_RET, PRDT_MONO_DIF_ALIQ, PRDT_COD_CRED_PRESUMIDO,                   ');
+    Query.SQL.Add('                                           PRDT_CRED_PRESUMIDO_ALIQ, PRDT_REGRA_TRIBUTARIA, PRDT_TIPO_CREDITO,                ');
+    Query.SQL.Add('                                           PRDT_CONTRIB_SOCIAL, PRDT_ICMS_MOD_BC)                                             ');
+    Query.SQL.Add(' values (:PRDT_EMPRESA, :PRDT_PRODUTO, :PRDT_TIPO_PRODUTO, :PRDT_ICMS_CST, :PRDT_ICMS_ALIQ, :PRDT_IPI_CST,                    ');
+    Query.SQL.Add('         :PRDT_IPI_ALIQ, :PRDT_PIS_CST_SAI, :PRDT_PIS_NAT, :PRDT_PIS_ALIQ_SAI, :PRDT_PIS_CST_ENT, :PRDT_PIS_ALIQ_ENT,         ');
+    Query.SQL.Add('         :PRDT_CONFINS_CST_SAI, :PRDT_CONFINS_NAT, :PRDT_CONFINS_ALIQ_SAI, :PRDT_CONFINS_CST_ENT, :PRDT_CONFINS_ALIQ_ENT,     ');
+    Query.SQL.Add('         :PRDT_ICMS_ORIGEM, :PRDT_ICMS_CSOSN, :PRDT_ICMS_ALIQ_CRED, :PRDT_ICMS_MVA, :PRDT_TRIBUTACAO_ECF,                     ');
+    Query.SQL.Add('         :PRDT_ICMS_ST_MOD_BC, :PRDT_ICMS_ST_ALIQ, :PRDT_ICMS_ST_RED_BC, :PRDT_ICMS_RED_BC, :PRDT_GRUPO_TRIB, :PRDT_CEST,     ');
+    Query.SQL.Add('         :PRDT_CEST_NCM, :PRDT_CALCULA_FCI, :PRDT_CODIGO_FCI, :PRDT_CONTEUDO_IMPORTACAO, :PRDT_ULTIMO_FCI, :PRDT_DT_FCI,      ');
+    Query.SQL.Add('         :PRDT_FCP_ALIQ, :PRDT_FCP_ST_ALIQ, :PRDT_FCP_ST_BC_RET, :PRDT_FCP_ST_VALOR_RET, :PRDT_ST_BC_RET,                     ');
+    Query.SQL.Add('         :PRDT_ST_VALOR_RET, :PRDT_ICMS_VALOR_RET, :PRDT_FCP_ST_ALIQ_RET, :PRDT_MOT_DESON, :PRDT_COD_BENEF,                   ');
+    Query.SQL.Add('         :PRDT_DIF_ALIQ, :PRDT_IPI_CST_ENT, :PRDT_IPI_ALIQ_ENT, :PRDT_IRRF_ALIQ, :PRDT_AMPARO_LEGAL_IMENDES,                  ');
+    Query.SQL.Add('         :PRDT_IPI_ENQ, :PRDT_ICMS_BC, :PRDT_ICMS_MONO, :PRDT_ICMS_MONO_RETEN, :PRDT_ICMS_RED_MONO,                           ');
+    Query.SQL.Add('         :PRDT_ICMS_MOT_RED_MONO, :PRDT_ICMS_MONO_RET, :PRDT_MONO_DIF_ALIQ, :PRDT_COD_CRED_PRESUMIDO,                         ');
+    Query.SQL.Add('         :PRDT_CRED_PRESUMIDO_ALIQ, :PRDT_REGRA_TRIBUTARIA, :PRDT_TIPO_CREDITO, :PRDT_CONTRIB_SOCIAL, :PRDT_ICMS_MOD_BC)      ');
+    Query.SQL.Add(' matching (PRDT_EMPRESA, PRDT_PRODUTO)                                                                                        ');
+
+
     Query.ParamByName('PRDT_EMPRESA').AsInteger           := pEmpresa;          //UClassGlobal.TGlobal.GetInstance.EmpId;
     Query.ParamByName('PRDT_PRODUTO').AsInteger           := objProdutoTributo.PrdtProduto;
     Query.ParamByName('PRDT_TIPO_PRODUTO').AsString       := objProdutoTributo.PrdtTipoProduto;
-    Query.ParamByName('PRDT_ICMS_CST').AsString           := objProdutoTributo.PrdtIcmsCst;
+    Query.ParamByName('PRDT_ICMS_CST').AsString           := Copy(objProdutoTributo.PrdtIcmsCst, 1, 2);
     Query.ParamByName('PRDT_TRIBUTACAO_ECF').AsString     := objProdutoTributo.PrdtTributacaoECF;
     Query.ParamByName('PRDT_ICMS_CSOSN').AsString         := objProdutoTributo.PrdtIcmsCsosn;
     Query.ParamByName('PRDT_ICMS_ALIQ').AsCurrency        := objProdutoTributo.PrdtIcmsAliq;
@@ -644,4 +641,65 @@ begin
     dmbase.fdtrnsBase.CommitRetaining;
 end;
 
+procedure AtualizarSequencialProdutoPeloMaiorCodigo(AEmpresa: Integer);
+var
+  vMaiorCodigoProduto: Integer;
+begin
+  vMaiorCodigoProduto := RetornarMaiorCodigoProduto(AEmpresa);
+
+  if vMaiorCodigoProduto > 0 then
+  begin
+    UClassImportacaoDados.AtualizaSequencial(
+      AEmpresa,
+      vMaiorCodigoProduto,
+      'TB_PRODUTO'
+    );
+  end;
+end;
+
+function RetornarMaiorCodigoProduto(AEmpresa: Integer): Integer;
+var
+  Query: TFDQuery;
+begin
+  Result := 0;
+
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMBase.fdtrnsBase;
+
+    Query.SQL.Text :=
+      'select coalesce(max(PRD_ID), 0) as MAIOR_CODIGO ' +
+      'from TB_PRODUTO ' +
+      'where PRD_EMPRESA = :PRD_EMPRESA';
+
+    Query.ParamByName('PRD_EMPRESA').AsInteger := AEmpresa;
+    Query.Open;
+
+    Result := Query.FieldByName('MAIOR_CODIGO').AsInteger;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure AtualizarSequencialProdutoImportacao(AEmpresa, ACodigoProdutoImportado: Integer);
+var
+  vMaiorCodigoProduto: Integer;
+begin
+  if ACodigoProdutoImportado <= 0 then
+    Exit;
+
+  vMaiorCodigoProduto := RetornarMaiorCodigoProduto(AEmpresa);
+
+  // Só atualiza se o código importado for maior ou igual ao maior código da tabela.
+  // Na prática, após o insert, esse max já deve ser o maior código real.
+  if ACodigoProdutoImportado >= vMaiorCodigoProduto then
+  begin
+    UClassImportacaoDados.AtualizaSequencial(
+      AEmpresa,
+      ACodigoProdutoImportado,
+      'TB_PRODUTO'
+    );
+  end;
+end;
 end.

@@ -2,51 +2,58 @@ inherited frmManVeiculo: TfrmManVeiculo
   Caption = 'Cadastro de Ve'#237'culos'
   ClientHeight = 519
   ClientWidth = 1007
-  ExplicitWidth = 1013
-  ExplicitHeight = 548
-  PixelsPerInch = 96
+  ExplicitWidth = 1023
+  ExplicitHeight = 558
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 473
+    Top = 459
     Width = 1007
-    ExplicitTop = 473
+    ExplicitTop = 459
     ExplicitWidth = 1007
-    inherited btnFechar: TBitBtn
-      Left = 875
-      ExplicitLeft = 875
+    inherited btnCancelar: TcxButton
+      Left = 702
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 702
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 874
-      ExplicitLeft = 874
+    inherited btnConfirmar: TcxButton
+      Left = 803
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 803
     end
-    inherited btnCancelar: TBitBtn
-      Left = 746
-      ExplicitLeft = 746
+    inherited btnFechar: TcxButton
+      Left = 904
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 904
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1007
-    Height = 473
+    Height = 459
     ExplicitWidth = 1007
-    ExplicitHeight = 473
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 459
+    inherited pgcManutencao: TcxPageControl
       Width = 1003
-      Height = 469
+      Height = 455
       ParentFont = False
       OnChange = pgcManutencaoChange
+      ExplicitTop = 2
       ExplicitWidth = 1003
-      ExplicitHeight = 469
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ExplicitHeight = 455
+      ClientRectBottom = 455
+      ClientRectRight = 1003
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 995
-        ExplicitHeight = 441
+        ExplicitWidth = 1003
+        ExplicitHeight = 431
         inherited pnlDadosPrincipais: TPanel
-          Width = 995
-          Height = 441
-          ParentFont = False
-          ExplicitWidth = 995
-          ExplicitHeight = 441
+          Width = 1003
+          Height = 431
+          ExplicitTop = 0
+          ExplicitWidth = 1003
+          ExplicitHeight = 431
           object Label2: TLabel
             Left = 207
             Top = 10
@@ -561,8 +568,8 @@ inherited frmManVeiculo: TfrmManVeiculo
           object grpObservacao: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 137
-            Width = 985
+            Top = 127
+            Width = 993
             Height = 299
             Align = alBottom
             Anchors = [akLeft, akTop, akRight, akBottom]
@@ -595,7 +602,7 @@ inherited frmManVeiculo: TfrmManVeiculo
               Style.IsFontAssigned = True
               TabOrder = 0
               Height = 276
-              Width = 975
+              Width = 983
             end
           end
           object dbedtVEI_KM_LITRO: TJvDBCalcEdit
@@ -713,14 +720,14 @@ inherited frmManVeiculo: TfrmManVeiculo
           end
         end
       end
-      object tsManutencao: TTabSheet
+      object tsManutencao: TcxTabSheet
         Caption = 'Manuten'#231#245'es'
         ImageIndex = 2
         object Panel1: TPanel
           Left = 0
           Top = 0
-          Width = 995
-          Height = 441
+          Width = 1003
+          Height = 431
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -733,14 +740,13 @@ inherited frmManVeiculo: TfrmManVeiculo
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object Panel2: TPanel
             Left = 5
-            Top = 395
-            Width = 985
+            Top = 385
+            Width = 993
             Height = 41
             Align = alBottom
             BevelInner = bvRaised
@@ -753,11 +759,10 @@ inherited frmManVeiculo: TfrmManVeiculo
             Padding.Left = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             ParentFont = False
             TabOrder = 0
             DesignSize = (
-              985
+              993
               41)
             object btnIncluirItem: TBitBtn
               Left = 120
@@ -1279,8 +1284,8 @@ inherited frmManVeiculo: TfrmManVeiculo
           object cxgrdChequesRecBaixados: TcxGrid
             Left = 5
             Top = 5
-            Width = 985
-            Height = 390
+            Width = 993
+            Height = 380
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1292,6 +1297,7 @@ inherited frmManVeiculo: TfrmManVeiculo
             object cxGridDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMVeiculo.dsLISTA_VEICULO_MANUTENCAO
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Summary.DefaultGroupSummaryItems = <>
@@ -1356,14 +1362,14 @@ inherited frmManVeiculo: TfrmManVeiculo
           end
         end
       end
-      object tsViagens: TTabSheet
+      object tsViagens: TcxTabSheet
         Caption = 'Viagens'
         ImageIndex = 3
         object Panel3: TPanel
           Left = 0
           Top = 0
-          Width = 995
-          Height = 441
+          Width = 1003
+          Height = 431
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1376,15 +1382,14 @@ inherited frmManVeiculo: TfrmManVeiculo
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object cxGrid2: TcxGrid
             Left = 5
             Top = 5
-            Width = 985
-            Height = 431
+            Width = 993
+            Height = 421
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1396,6 +1401,7 @@ inherited frmManVeiculo: TfrmManVeiculo
             object cxGridDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMVeiculo.dsLISTA_VEICULO_MANUTENCAO
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Summary.DefaultGroupSummaryItems = <>
@@ -1432,8 +1438,8 @@ inherited frmManVeiculo: TfrmManVeiculo
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
-            Width = 985
-            Height = 431
+            Width = 993
+            Height = 421
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1445,6 +1451,7 @@ inherited frmManVeiculo: TfrmManVeiculo
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMVeiculo.dsLISTA_CARGA
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Summary.DefaultGroupSummaryItems = <>
@@ -1564,7 +1571,7 @@ inherited frmManVeiculo: TfrmManVeiculo
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -1576,8 +1583,8 @@ inherited frmManVeiculo: TfrmManVeiculo
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 995
-          Height = 441
+          Width = 1003
+          Height = 431
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1590,14 +1597,13 @@ inherited frmManVeiculo: TfrmManVeiculo
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object pnlLegenda: TPanel
             Left = 5
-            Top = 380
-            Width = 985
+            Top = 370
+            Width = 993
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -1610,13 +1616,12 @@ inherited frmManVeiculo: TfrmManVeiculo
             Padding.Left = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             ParentFont = False
             TabOrder = 0
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 975
+              Width = 983
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -1631,7 +1636,7 @@ inherited frmManVeiculo: TfrmManVeiculo
               ParentFont = False
               TabOrder = 0
               object img7: TImage
-                Left = 413
+                Left = 660
                 Top = 13
                 Width = 18
                 Height = 18
@@ -1685,7 +1690,7 @@ inherited frmManVeiculo: TfrmManVeiculo
                 Proportional = True
               end
               object img1: TImage
-                Left = 320
+                Left = 542
                 Top = 13
                 Width = 18
                 Height = 18
@@ -1736,7 +1741,7 @@ inherited frmManVeiculo: TfrmManVeiculo
                 Transparent = True
               end
               object img2: TImage
-                Left = 137
+                Left = 306
                 Top = 13
                 Width = 18
                 Height = 18
@@ -1763,7 +1768,7 @@ inherited frmManVeiculo: TfrmManVeiculo
                 Transparent = True
               end
               object img3: TImage
-                Left = 228
+                Left = 424
                 Top = 13
                 Width = 18
                 Height = 18
@@ -1813,7 +1818,7 @@ inherited frmManVeiculo: TfrmManVeiculo
                 Transparent = True
               end
               object lbl5: TLabel
-                Left = 121
+                Left = 289
                 Top = 33
                 Width = 51
                 Height = 13
@@ -1826,7 +1831,7 @@ inherited frmManVeiculo: TfrmManVeiculo
                 ParentFont = False
               end
               object lbl2: TLabel
-                Left = 207
+                Left = 403
                 Top = 33
                 Width = 60
                 Height = 13
@@ -1839,7 +1844,7 @@ inherited frmManVeiculo: TfrmManVeiculo
                 ParentFont = False
               end
               object lbl3: TLabel
-                Left = 303
+                Left = 525
                 Top = 33
                 Width = 52
                 Height = 13
@@ -1852,7 +1857,7 @@ inherited frmManVeiculo: TfrmManVeiculo
                 ParentFont = False
               end
               object lbl4: TLabel
-                Left = 382
+                Left = 628
                 Top = 33
                 Width = 81
                 Height = 13
@@ -1869,8 +1874,8 @@ inherited frmManVeiculo: TfrmManVeiculo
           object cxGrid1: TcxGrid
             Left = 5
             Top = 5
-            Width = 985
-            Height = 375
+            Width = 993
+            Height = 365
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1881,6 +1886,7 @@ inherited frmManVeiculo: TfrmManVeiculo
             TabOrder = 1
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -1954,6 +1960,7 @@ inherited frmManVeiculo: TfrmManVeiculo
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'

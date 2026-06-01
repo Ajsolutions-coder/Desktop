@@ -107,6 +107,7 @@ inherited frmManMapaMesaTouch: TfrmManMapaMesaTouch
       ExplicitTop = 82
     end
     inherited btn1: TBitBtn
+      DoubleBuffered = True
       TabOrder = 13
     end
     object btnNovo: TBitBtn
@@ -935,13 +936,15 @@ inherited frmManMapaMesaTouch: TfrmManMapaMesaTouch
     Height = 431
     ExplicitWidth = 1506
     ExplicitHeight = 432
-    inherited pgcManutencao: TPageControl
-      Width = 1502
-      Height = 428
+    inherited pgcManutencao: TcxPageControl
+      Width = 1498
+      Height = 427
       OnChange = pgcManutencaoChange
       ExplicitWidth = 1502
       ExplicitHeight = 428
-      inherited tsDadosPrincipais: TTabSheet
+      ClientRectBottom = 427
+      ClientRectRight = 1498
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitWidth = 1494
         ExplicitHeight = 400
         inherited pnlDadosPrincipais: TPanel
@@ -1036,372 +1039,374 @@ inherited frmManMapaMesaTouch: TfrmManMapaMesaTouch
           end
         end
       end
-      object tsNFCe: TTabSheet
-        Caption = 'NFC-e'
-        ImageIndex = 1
-        object pnl1: TPanel
-          Left = 0
-          Top = 0
-          Width = 1494
-          Height = 400
+    end
+    object tsNFCe: TTabSheet
+      Caption = 'NFC-e'
+      ImageIndex = 1
+      ExplicitWidth = 0
+      ExplicitHeight = 0
+      object pnl1: TPanel
+        Left = 0
+        Top = 0
+        Width = 1494
+        Height = 400
+        Align = alClient
+        ParentBackground = False
+        TabOrder = 0
+        object cxgrdCadastro: TcxGrid
+          Left = 1
+          Top = 1
+          Width = 1492
+          Height = 398
           Align = alClient
-          ParentBackground = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
           TabOrder = 0
-          object cxgrdCadastro: TcxGrid
-            Left = 1
-            Top = 1
-            Width = 1492
-            Height = 398
-            Align = alClient
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 0
-            object cxgrdCadastroDBTableView1: TcxGridDBTableView
-              Navigator.Buttons.CustomButtons = <>
-              FilterBox.Visible = fvNever
-              ScrollbarAnnotations.CustomAnnotations = <>
-              DataController.DataModeController.SmartRefresh = True
-              DataController.DataSource = DMOrcamento.dsLISTA_ORCAMENTO
-              DataController.Filter.Options = [fcoCaseInsensitive]
-              DataController.Summary.DefaultGroupSummaryItems = <>
-              DataController.Summary.FooterSummaryItems = <
+          object cxgrdCadastroDBTableView1: TcxGridDBTableView
+            Navigator.Buttons.CustomButtons = <>
+            FilterBox.Visible = fvNever
+            ScrollbarAnnotations.CustomAnnotations = <>
+            DataController.DataModeController.SmartRefresh = True
+            DataController.DataSource = DMOrcamento.dsLISTA_ORCAMENTO
+            DataController.Filter.Options = [fcoCaseInsensitive]
+            DataController.Summary.DefaultGroupSummaryItems = <>
+            DataController.Summary.FooterSummaryItems = <
+              item
+                Format = ',0.00'
+                Kind = skSum
+                FieldName = 'ORC_VALOR_TOTAL'
+                Column = cxgrdCadastroDBTableView1ORC_VALOR_TOTAL
+              end
+              item
+                Kind = skCount
+                Column = cxgrdCadastroDBTableView1ORC_STATUS
+              end>
+            DataController.Summary.SummaryGroups = <>
+            FilterRow.InfoText = 'Clique aqui para definir filtro'
+            FilterRow.Visible = True
+            FilterRow.ApplyChanges = fracImmediately
+            OptionsCustomize.ColumnsQuickCustomization = True
+            OptionsData.CancelOnExit = False
+            OptionsData.Deleting = False
+            OptionsData.DeletingConfirmation = False
+            OptionsData.Inserting = False
+            OptionsView.Footer = True
+            OptionsView.GroupByBox = False
+            OptionsView.Indicator = True
+            Styles.Content = cxstylCor1
+            Styles.ContentEven = cxstylCor2
+            Styles.Selection = cxstylCorSel
+            object cxgrdCadastroDBTableView1ORC_SELECIONAR_NFCE: TcxGridDBColumn
+              Caption = 'Sel.'
+              DataBinding.FieldName = 'ORC_SELECIONAR_NFCE'
+              PropertiesClassName = 'TcxCheckBoxProperties'
+              Properties.FullFocusRect = True
+              Properties.ImmediatePost = True
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Width = 35
+            end
+            object cxgrdCadastroDBTableView1ORC_STATUS: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_STATUS'
+              PropertiesClassName = 'TcxImageComboBoxProperties'
+              Properties.Images = DMBase.ilCirculosStatus
+              Properties.Items = <
                 item
-                  Format = ',0.00'
-                  Kind = skSum
-                  FieldName = 'ORC_VALOR_TOTAL'
-                  Column = cxgrdCadastroDBTableView1ORC_VALOR_TOTAL
+                  Description = 'DIGITADO'
+                  ImageIndex = 0
+                  Value = 'D'
                 end
                 item
-                  Kind = skCount
-                  Column = cxgrdCadastroDBTableView1ORC_STATUS
+                  Description = 'FECHADO'
+                  ImageIndex = 1
+                  Value = 'F'
+                end
+                item
+                  Description = 'IMPORTADO'
+                  ImageIndex = 4
+                  Value = 'I'
+                end
+                item
+                  Description = 'CANCELADO'
+                  ImageIndex = 2
+                  Value = 'C'
                 end>
-              DataController.Summary.SummaryGroups = <>
-              FilterRow.InfoText = 'Clique aqui para definir filtro'
-              FilterRow.Visible = True
-              FilterRow.ApplyChanges = fracImmediately
-              OptionsCustomize.ColumnsQuickCustomization = True
-              OptionsData.CancelOnExit = False
-              OptionsData.Deleting = False
-              OptionsData.DeletingConfirmation = False
-              OptionsData.Inserting = False
-              OptionsView.Footer = True
-              OptionsView.GroupByBox = False
-              OptionsView.Indicator = True
-              Styles.Content = cxstylCor1
-              Styles.ContentEven = cxstylCor2
-              Styles.Selection = cxstylCorSel
-              object cxgrdCadastroDBTableView1ORC_SELECIONAR_NFCE: TcxGridDBColumn
-                Caption = 'Sel.'
-                DataBinding.FieldName = 'ORC_SELECIONAR_NFCE'
-                PropertiesClassName = 'TcxCheckBoxProperties'
-                Properties.FullFocusRect = True
-                Properties.ImmediatePost = True
-                Properties.NullStyle = nssUnchecked
-                Properties.ValueChecked = 'S'
-                Properties.ValueUnchecked = 'N'
-                Width = 35
-              end
-              object cxgrdCadastroDBTableView1ORC_STATUS: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_STATUS'
-                PropertiesClassName = 'TcxImageComboBoxProperties'
-                Properties.Images = DMBase.ilCirculosStatus
-                Properties.Items = <
-                  item
-                    Description = 'DIGITADO'
-                    ImageIndex = 0
-                    Value = 'D'
-                  end
-                  item
-                    Description = 'FECHADO'
-                    ImageIndex = 1
-                    Value = 'F'
-                  end
-                  item
-                    Description = 'IMPORTADO'
-                    ImageIndex = 4
-                    Value = 'I'
-                  end
-                  item
-                    Description = 'CANCELADO'
-                    ImageIndex = 2
-                    Value = 'C'
-                  end>
-                Properties.ShowDescriptions = False
-                FooterAlignmentHorz = taCenter
-                Options.Editing = False
-                Width = 45
-              end
-              object cxgrdCadastroDBTableView1ORC_TIPO_MOVIMENTO: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_TIPO_MOVIMENTO'
-                PropertiesClassName = 'TcxImageComboBoxProperties'
-                Properties.Alignment.Horz = taCenter
-                Properties.Items = <
-                  item
-                    Description = 'VENDA'
-                    ImageIndex = 0
-                    Value = 'V'
-                  end
-                  item
-                    Description = 'OR'#199'AMENTO'
-                    Value = 'O'
-                  end>
-                Visible = False
-                Width = 101
-              end
-              object cxgrdCadastroDBTableView1ORC_ID: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_ID'
-                Options.Editing = False
-              end
-              object cxgrdCadastroDBTableView1NF_STATUS: TcxGridDBColumn
-                DataBinding.FieldName = 'NF_STATUS'
-                PropertiesClassName = 'TcxImageComboBoxProperties'
-                Properties.Images = DMBase.ilCirculosStatus
-                Properties.Items = <
-                  item
-                    Description = 'DIGITADA'
-                    ImageIndex = 0
-                    Value = 'D'
-                  end
-                  item
-                    Description = 'TRANSMITIDA'
-                    ImageIndex = 1
-                    Value = 'T'
-                  end
-                  item
-                    Description = 'CANCELADA'
-                    ImageIndex = 2
-                    Value = 'C'
-                  end
-                  item
-                    Description = 'DENEGADA'
-                    ImageIndex = 3
-                    Value = 'N'
-                  end
-                  item
-                    Description = 'ENVIADA POR E-MAIL'
-                    ImageIndex = 4
-                    Value = 'E'
-                  end
-                  item
-                    Description = 'GERADA'
-                    ImageIndex = 5
-                    Value = 'G'
-                  end
-                  item
-                    Description = 'ASSINADA'
-                    ImageIndex = 6
-                    Value = 'A'
-                  end
-                  item
-                    Description = 'PENDENDENTE DE RETORNO'
-                    ImageIndex = 6
-                    Value = 'P'
-                  end
-                  item
-                    Description = 'VALIDADA'
-                    ImageIndex = 6
-                    Value = 'V'
-                  end>
-                Properties.ShowDescriptions = False
-                Options.Editing = False
-                Width = 50
-              end
-              object cxgrdCadastroDBTableView1NF_NUMERO: TcxGridDBColumn
-                Caption = 'N'#186' NFC-e'
-                DataBinding.FieldName = 'NF_NUMERO'
-                Options.Editing = False
-              end
-              object gridItensDBTableView1NF_SERIE: TcxGridDBColumn
-                DataBinding.FieldName = 'NF_SERIE'
-                Width = 34
-              end
-              object cxgrdCadastroDBTableView1ORC_DT_EMISSAO: TcxGridDBColumn
-                Caption = 'Data e Hora Emiss'#227'o'
-                DataBinding.FieldName = 'ORC_DT_LANCAMENTO'
-                Options.Editing = False
-                Width = 144
-              end
-              object cxgrdCadastroDBTableView1ORC_NR_ITENS: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_NR_ITENS'
-                Options.Editing = False
-                Width = 70
-              end
-              object cxgrdCadastroDBTableView1ORC_VALOR_TOTAL: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_VALOR_TOTAL'
-                Options.Editing = False
-                Styles.Content = cxstylCor3
-                Width = 90
-              end
-              object cxgrdCadastroDBTableView1ORC_CLIENTE: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_CLIENTE'
-                Options.Editing = False
-              end
-              object cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn
-                DataBinding.FieldName = 'CLI_RSOCIAL_NOME'
-                Options.Editing = False
-                Width = 318
-              end
-              object cxgrdCadastroDBTableView1ECF_DESCRICAO: TcxGridDBColumn
-                DataBinding.FieldName = 'ECF_DESCRICAO'
-                Options.Editing = False
-                Width = 105
-              end
-              object cxgrdCadastroDBTableView1USU_NOME: TcxGridDBColumn
-                DataBinding.FieldName = 'USU_NOME'
-                Options.Editing = False
-                Width = 112
-              end
-              object cxgrdCadastroDBTableView1VDR_FANTASIA_APELIDO: TcxGridDBColumn
-                DataBinding.FieldName = 'VDR_FANTASIA_APELIDO'
-                Options.Editing = False
-                Width = 116
-              end
-              object cxgrdCadastroDBTableView1ORC_DT_FATURAMENTO: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_DT_FATURAMENTO'
-                Options.Editing = False
-              end
-              object cxgrdCadastroDBTableView1ORC_SUB_TOTAL: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_SUB_TOTAL'
-                Options.Editing = False
-                Styles.Content = cxstylCor3
-                Width = 85
-              end
-              object cxgrdCadastroDBTableView1ORC_DESCONTO_VALOR: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_DESCONTO_VALOR'
-                Options.Editing = False
-                Styles.Content = cxstylCor3
-                Width = 87
-              end
-              object cxgrdCadastroDBTableView1ORC_ACRESCIMO_VALOR: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_ACRESCIMO_VALOR'
-                Options.Editing = False
-                Styles.Content = cxstylCor3
-                Width = 90
-              end
-              object cxgrdCadastroDBTableView1ORC_PERC_COMISSAO: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_PERC_COMISSAO'
-                Options.Editing = False
-              end
-              object cxgrdCadastroDBTableView1ORC_VALOR_COMISSAO: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_VALOR_COMISSAO'
-                Options.Editing = False
-              end
-              object cxgrdCadastroDBTableView1ORC_NR_NF: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_NR_NF'
-                Options.Editing = False
-                Width = 90
-              end
-              object cxgrdCadastroDBTableView1ORC_COMANDA: TcxGridDBColumn
-                Caption = 'Nr. Comanda'
-                DataBinding.FieldName = 'ORC_COMANDA'
-                Visible = False
-                Options.Editing = False
-                Width = 80
-              end
-              object cxgrdCadastroDBTableView1ORC_STATUS_DELIVERY: TcxGridDBColumn
-                Caption = 'Delivery'
-                DataBinding.FieldName = 'ORC_STATUS_DELIVERY'
-                PropertiesClassName = 'TcxImageComboBoxProperties'
-                Properties.Images = DMBase.ilCirculosStatus
-                Properties.Items = <
-                  item
-                    Description = 'INICIADO'
-                    ImageIndex = 3
-                    Value = 'I'
-                  end
-                  item
-                    Description = 'AGUARDANDO'
-                    ImageIndex = 5
-                    Value = 'A'
-                  end
-                  item
-                    Description = 'SAIU ENTREGA'
-                    ImageIndex = 6
-                    Value = 'S'
-                  end
-                  item
-                    Description = 'FINALIZADO'
-                    ImageIndex = 1
-                    Value = 'F'
-                  end
-                  item
-                    Description = 'CANCELADO'
-                    ImageIndex = 2
-                    Value = 'C'
-                  end>
-                Properties.ShowDescriptions = False
-                Visible = False
-                Options.Editing = False
-                Width = 57
-              end
-              object cxgrdCadastroDBTableView1COL_APELIDO: TcxGridDBColumn
-                DataBinding.FieldName = 'COL_APELIDO'
-                Visible = False
-                Options.Editing = False
-              end
-              object cxgrdCadastroDBTableView1ORC_TIPO_ENTREGA: TcxGridDBColumn
-                DataBinding.FieldName = 'ORC_TIPO_ENTREGA'
-                Visible = False
-                Options.Editing = False
-              end
-              object cxgrdCadastroDBTableView1NFE_FORMA_DESC_EMISSAO: TcxGridDBColumn
-                DataBinding.FieldName = 'NFE_FORMA_DESC_EMISSAO'
-                Options.Editing = False
-                Width = 77
-              end
-              object gridItensDBTableView1NFE_MSG_RETORNO: TcxGridDBColumn
-                DataBinding.FieldName = 'NFE_MSG_RETORNO'
-                Visible = False
-                Width = 503
-              end
+              Properties.ShowDescriptions = False
+              FooterAlignmentHorz = taCenter
+              Options.Editing = False
+              Width = 45
             end
-            object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
-              Navigator.Buttons.CustomButtons = <>
-              FilterBox.CustomizeDialog = False
-              FindPanel.ClearFindFilterTextOnClose = False
-              FindPanel.HighlightSearchResults = False
-              FindPanel.ShowClearButton = False
-              FindPanel.ShowCloseButton = False
-              FindPanel.ShowFindButton = False
-              FindPanel.UseDelayedFind = False
-              ScrollbarAnnotations.CustomAnnotations = <>
-              DataController.DataSource = DMOrcamento.dsLISTA_PARCELAS_ORCAMENTO
-              DataController.DetailKeyFieldNames = 'ORCP_EMPRESA; ORCP_ORCAMENTO'
-              DataController.KeyFieldNames = 'ORCP_EMPRESA; ORCP_ORCAMENTO'
-              DataController.MasterKeyFieldNames = 'ORC_EMPRESA; ORC_ID'
-              DataController.Summary.DefaultGroupSummaryItems = <>
-              DataController.Summary.FooterSummaryItems = <>
-              DataController.Summary.SummaryGroups = <>
-              OptionsData.CancelOnExit = False
-              OptionsData.Deleting = False
-              OptionsData.DeletingConfirmation = False
-              OptionsData.Editing = False
-              OptionsData.Inserting = False
-              OptionsView.GroupByBox = False
-              Styles.Content = cxstylCor1
-              Styles.ContentEven = cxstylCor2
-              object gridItensDBTableView1CadastroDBTableView2ORCP_PARCELA: TcxGridDBColumn
-                Caption = 'Seq.'
-                DataBinding.FieldName = 'ORCP_PARCELA'
-              end
-              object gridItensDBTableView1CadastroDBTableView2ORCP_DESCRICAO: TcxGridDBColumn
-                Caption = 'Descri'#231#227'o Pagamento'
-                DataBinding.FieldName = 'ORCP_DESCRICAO'
-                Width = 440
-              end
-              object gridItensDBTableView1CadastroDBTableView2ORCP_VALOR: TcxGridDBColumn
-                Caption = 'Valor Pago'
-                DataBinding.FieldName = 'ORCP_VALOR'
-                Width = 90
-              end
+            object cxgrdCadastroDBTableView1ORC_TIPO_MOVIMENTO: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_TIPO_MOVIMENTO'
+              PropertiesClassName = 'TcxImageComboBoxProperties'
+              Properties.Alignment.Horz = taCenter
+              Properties.Items = <
+                item
+                  Description = 'VENDA'
+                  ImageIndex = 0
+                  Value = 'V'
+                end
+                item
+                  Description = 'OR'#199'AMENTO'
+                  Value = 'O'
+                end>
+              Visible = False
+              Width = 101
             end
-            object cxgrdCadastroLevel1: TcxGridLevel
-              GridView = cxgrdCadastroDBTableView1
+            object cxgrdCadastroDBTableView1ORC_ID: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_ID'
+              Options.Editing = False
             end
+            object cxgrdCadastroDBTableView1NF_STATUS: TcxGridDBColumn
+              DataBinding.FieldName = 'NF_STATUS'
+              PropertiesClassName = 'TcxImageComboBoxProperties'
+              Properties.Images = DMBase.ilCirculosStatus
+              Properties.Items = <
+                item
+                  Description = 'DIGITADA'
+                  ImageIndex = 0
+                  Value = 'D'
+                end
+                item
+                  Description = 'TRANSMITIDA'
+                  ImageIndex = 1
+                  Value = 'T'
+                end
+                item
+                  Description = 'CANCELADA'
+                  ImageIndex = 2
+                  Value = 'C'
+                end
+                item
+                  Description = 'DENEGADA'
+                  ImageIndex = 3
+                  Value = 'N'
+                end
+                item
+                  Description = 'ENVIADA POR E-MAIL'
+                  ImageIndex = 4
+                  Value = 'E'
+                end
+                item
+                  Description = 'GERADA'
+                  ImageIndex = 5
+                  Value = 'G'
+                end
+                item
+                  Description = 'ASSINADA'
+                  ImageIndex = 6
+                  Value = 'A'
+                end
+                item
+                  Description = 'PENDENDENTE DE RETORNO'
+                  ImageIndex = 6
+                  Value = 'P'
+                end
+                item
+                  Description = 'VALIDADA'
+                  ImageIndex = 6
+                  Value = 'V'
+                end>
+              Properties.ShowDescriptions = False
+              Options.Editing = False
+              Width = 50
+            end
+            object cxgrdCadastroDBTableView1NF_NUMERO: TcxGridDBColumn
+              Caption = 'N'#186' NFC-e'
+              DataBinding.FieldName = 'NF_NUMERO'
+              Options.Editing = False
+            end
+            object gridItensDBTableView1NF_SERIE: TcxGridDBColumn
+              DataBinding.FieldName = 'NF_SERIE'
+              Width = 34
+            end
+            object cxgrdCadastroDBTableView1ORC_DT_EMISSAO: TcxGridDBColumn
+              Caption = 'Data e Hora Emiss'#227'o'
+              DataBinding.FieldName = 'ORC_DT_LANCAMENTO'
+              Options.Editing = False
+              Width = 144
+            end
+            object cxgrdCadastroDBTableView1ORC_NR_ITENS: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_NR_ITENS'
+              Options.Editing = False
+              Width = 70
+            end
+            object cxgrdCadastroDBTableView1ORC_VALOR_TOTAL: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_VALOR_TOTAL'
+              Options.Editing = False
+              Styles.Content = cxstylCor3
+              Width = 90
+            end
+            object cxgrdCadastroDBTableView1ORC_CLIENTE: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_CLIENTE'
+              Options.Editing = False
+            end
+            object cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn
+              DataBinding.FieldName = 'CLI_RSOCIAL_NOME'
+              Options.Editing = False
+              Width = 318
+            end
+            object cxgrdCadastroDBTableView1ECF_DESCRICAO: TcxGridDBColumn
+              DataBinding.FieldName = 'ECF_DESCRICAO'
+              Options.Editing = False
+              Width = 105
+            end
+            object cxgrdCadastroDBTableView1USU_NOME: TcxGridDBColumn
+              DataBinding.FieldName = 'USU_NOME'
+              Options.Editing = False
+              Width = 112
+            end
+            object cxgrdCadastroDBTableView1VDR_FANTASIA_APELIDO: TcxGridDBColumn
+              DataBinding.FieldName = 'VDR_FANTASIA_APELIDO'
+              Options.Editing = False
+              Width = 116
+            end
+            object cxgrdCadastroDBTableView1ORC_DT_FATURAMENTO: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_DT_FATURAMENTO'
+              Options.Editing = False
+            end
+            object cxgrdCadastroDBTableView1ORC_SUB_TOTAL: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_SUB_TOTAL'
+              Options.Editing = False
+              Styles.Content = cxstylCor3
+              Width = 85
+            end
+            object cxgrdCadastroDBTableView1ORC_DESCONTO_VALOR: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_DESCONTO_VALOR'
+              Options.Editing = False
+              Styles.Content = cxstylCor3
+              Width = 87
+            end
+            object cxgrdCadastroDBTableView1ORC_ACRESCIMO_VALOR: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_ACRESCIMO_VALOR'
+              Options.Editing = False
+              Styles.Content = cxstylCor3
+              Width = 90
+            end
+            object cxgrdCadastroDBTableView1ORC_PERC_COMISSAO: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_PERC_COMISSAO'
+              Options.Editing = False
+            end
+            object cxgrdCadastroDBTableView1ORC_VALOR_COMISSAO: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_VALOR_COMISSAO'
+              Options.Editing = False
+            end
+            object cxgrdCadastroDBTableView1ORC_NR_NF: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_NR_NF'
+              Options.Editing = False
+              Width = 90
+            end
+            object cxgrdCadastroDBTableView1ORC_COMANDA: TcxGridDBColumn
+              Caption = 'Nr. Comanda'
+              DataBinding.FieldName = 'ORC_COMANDA'
+              Visible = False
+              Options.Editing = False
+              Width = 80
+            end
+            object cxgrdCadastroDBTableView1ORC_STATUS_DELIVERY: TcxGridDBColumn
+              Caption = 'Delivery'
+              DataBinding.FieldName = 'ORC_STATUS_DELIVERY'
+              PropertiesClassName = 'TcxImageComboBoxProperties'
+              Properties.Images = DMBase.ilCirculosStatus
+              Properties.Items = <
+                item
+                  Description = 'INICIADO'
+                  ImageIndex = 3
+                  Value = 'I'
+                end
+                item
+                  Description = 'AGUARDANDO'
+                  ImageIndex = 5
+                  Value = 'A'
+                end
+                item
+                  Description = 'SAIU ENTREGA'
+                  ImageIndex = 6
+                  Value = 'S'
+                end
+                item
+                  Description = 'FINALIZADO'
+                  ImageIndex = 1
+                  Value = 'F'
+                end
+                item
+                  Description = 'CANCELADO'
+                  ImageIndex = 2
+                  Value = 'C'
+                end>
+              Properties.ShowDescriptions = False
+              Visible = False
+              Options.Editing = False
+              Width = 57
+            end
+            object cxgrdCadastroDBTableView1COL_APELIDO: TcxGridDBColumn
+              DataBinding.FieldName = 'COL_APELIDO'
+              Visible = False
+              Options.Editing = False
+            end
+            object cxgrdCadastroDBTableView1ORC_TIPO_ENTREGA: TcxGridDBColumn
+              DataBinding.FieldName = 'ORC_TIPO_ENTREGA'
+              Visible = False
+              Options.Editing = False
+            end
+            object cxgrdCadastroDBTableView1NFE_FORMA_DESC_EMISSAO: TcxGridDBColumn
+              DataBinding.FieldName = 'NFE_FORMA_DESC_EMISSAO'
+              Options.Editing = False
+              Width = 77
+            end
+            object gridItensDBTableView1NFE_MSG_RETORNO: TcxGridDBColumn
+              DataBinding.FieldName = 'NFE_MSG_RETORNO'
+              Visible = False
+              Width = 503
+            end
+          end
+          object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
+            Navigator.Buttons.CustomButtons = <>
+            FilterBox.CustomizeDialog = False
+            FindPanel.ClearFindFilterTextOnClose = False
+            FindPanel.HighlightSearchResults = False
+            FindPanel.ShowClearButton = False
+            FindPanel.ShowCloseButton = False
+            FindPanel.ShowFindButton = False
+            FindPanel.UseDelayedFind = False
+            ScrollbarAnnotations.CustomAnnotations = <>
+            DataController.DataSource = DMOrcamento.dsLISTA_PARCELAS_ORCAMENTO
+            DataController.DetailKeyFieldNames = 'ORCP_EMPRESA; ORCP_ORCAMENTO'
+            DataController.KeyFieldNames = 'ORCP_EMPRESA; ORCP_ORCAMENTO'
+            DataController.MasterKeyFieldNames = 'ORC_EMPRESA; ORC_ID'
+            DataController.Summary.DefaultGroupSummaryItems = <>
+            DataController.Summary.FooterSummaryItems = <>
+            DataController.Summary.SummaryGroups = <>
+            OptionsData.CancelOnExit = False
+            OptionsData.Deleting = False
+            OptionsData.DeletingConfirmation = False
+            OptionsData.Editing = False
+            OptionsData.Inserting = False
+            OptionsView.GroupByBox = False
+            Styles.Content = cxstylCor1
+            Styles.ContentEven = cxstylCor2
+            object gridItensDBTableView1CadastroDBTableView2ORCP_PARCELA: TcxGridDBColumn
+              Caption = 'Seq.'
+              DataBinding.FieldName = 'ORCP_PARCELA'
+            end
+            object gridItensDBTableView1CadastroDBTableView2ORCP_DESCRICAO: TcxGridDBColumn
+              Caption = 'Descri'#231#227'o Pagamento'
+              DataBinding.FieldName = 'ORCP_DESCRICAO'
+              Width = 440
+            end
+            object gridItensDBTableView1CadastroDBTableView2ORCP_VALOR: TcxGridDBColumn
+              Caption = 'Valor Pago'
+              DataBinding.FieldName = 'ORCP_VALOR'
+              Width = 90
+            end
+          end
+          object cxgrdCadastroLevel1: TcxGridLevel
+            GridView = cxgrdCadastroDBTableView1
           end
         end
       end

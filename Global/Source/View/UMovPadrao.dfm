@@ -35,8 +35,6 @@ object FrmMovPadrao: TFrmMovPadrao
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 946
-    ExplicitHeight = 463
     object pnlControles: TPanel
       Left = 5
       Top = 399
@@ -53,8 +51,6 @@ object FrmMovPadrao: TFrmMovPadrao
       ParentFont = False
       ShowCaption = False
       TabOrder = 2
-      ExplicitTop = 398
-      ExplicitWidth = 936
       object btnFiltrar: TBitBtn
         Left = 7
         Top = 5
@@ -1194,7 +1190,6 @@ object FrmMovPadrao: TFrmMovPadrao
       Font.Style = []
       ParentFont = False
       TabOrder = 0
-      ExplicitTop = 6
       object cxgrdCadastroDBTableView1: TcxGridDBTableView
         Navigator.Buttons.CustomButtons = <>
         FilterBox.Visible = fvNever
@@ -1243,8 +1238,6 @@ object FrmMovPadrao: TFrmMovPadrao
       Padding.Bottom = 3
       ParentFont = False
       TabOrder = 1
-      ExplicitTop = 342
-      ExplicitWidth = 936
       object grpLegenda: TGroupBox
         Left = 5
         Top = 2
@@ -1259,7 +1252,6 @@ object FrmMovPadrao: TFrmMovPadrao
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 0
-        ExplicitWidth = 926
       end
     end
   end
@@ -1281,7 +1273,6 @@ object FrmMovPadrao: TFrmMovPadrao
     ParentFont = False
     TabOrder = 1
     Visible = False
-    ExplicitWidth = 946
   end
   object ApplicationEvents: TApplicationEvents
     Left = 240
@@ -1351,7 +1342,7 @@ object FrmMovPadrao: TFrmMovPadrao
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 45841.922297337970000000
+      ReportDocument.CreationDate = 46133.404664525460000000
       OptionsDetails.StartFromFocusedView = True
       OptionsSize.AutoWidth = True
       OptionsView.Caption = False

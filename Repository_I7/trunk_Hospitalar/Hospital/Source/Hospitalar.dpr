@@ -481,12 +481,10 @@ begin
   Application.CreateForm(TDMProdGrupo, DMProdGrupo);
   Application.CreateForm(TDMProdMarca, DMProdMarca);
   Application.CreateForm(TDMProdSubGrupo, DMProdSubGrupo);
+  Application.CreateForm(TDMClienteRelatorios, DMClienteRelatorios);
   Application.CreateForm(TDMProdLigacao, DMProdLigacao);
   Application.CreateForm(TDMProdCor, DMProdCor);
   Application.CreateForm(TFrmPrincipal, FrmPrincipal);
-  Application.CreateForm(TfrmCadTaxaAdesao, frmCadTaxaAdesao);
-  Application.CreateForm(TfrmRelNovosPlanos, frmRelNovosPlanos);
-  Application.CreateForm(TDMClienteRelatorios, DMClienteRelatorios);
   Application.Run;
 
 end.

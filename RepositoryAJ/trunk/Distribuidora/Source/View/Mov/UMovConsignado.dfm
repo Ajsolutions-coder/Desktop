@@ -1,5 +1,5 @@
 inherited FrmMovConsignado: TFrmMovConsignado
-  Caption = 'Sistema de Gest'#227'o Comecial - Vendas'
+  Caption = 'Consignados'
   ClientHeight = 658
   ClientWidth = 1234
   OnClose = FormClose
@@ -21,6 +21,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
         Top = 2
         Height = 56
         Align = alLeft
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 2
         ExplicitTop = 2
@@ -31,6 +32,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
         Top = 2
         Height = 56
         Align = alLeft
+        DoubleBuffered = True
         ExplicitLeft = 104
         ExplicitTop = 2
         ExplicitHeight = 56
@@ -40,6 +42,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
         Top = 2
         Height = 56
         Align = alLeft
+        DoubleBuffered = True
         ExplicitLeft = 206
         ExplicitTop = 2
         ExplicitHeight = 56
@@ -49,6 +52,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
         Top = 2
         Height = 56
         Align = alLeft
+        DoubleBuffered = True
         ExplicitLeft = 308
         ExplicitTop = 2
         ExplicitHeight = 56
@@ -56,6 +60,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
       inherited btnExcluir: TBitBtn
         Left = 1093
         Top = 69
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 8
         Visible = False
@@ -67,6 +72,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
         Top = 2
         Height = 56
         Align = alLeft
+        DoubleBuffered = True
         TabOrder = 7
         ExplicitLeft = 716
         ExplicitTop = 2
@@ -77,6 +83,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
         Top = 2
         Height = 56
         Align = alLeft
+        DoubleBuffered = True
         TabOrder = 9
         ExplicitLeft = 818
         ExplicitTop = 2
@@ -87,6 +94,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
         Top = 2
         Height = 56
         Align = alLeft
+        DoubleBuffered = True
         TabOrder = 12
         ExplicitLeft = 1020
         ExplicitTop = 2
@@ -645,6 +653,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
     inherited cxgrdCadastro: TcxGrid
       Width = 1224
       Height = 470
+      ExplicitTop = 5
       ExplicitWidth = 1224
       ExplicitHeight = 470
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -1032,6 +1041,7 @@ inherited FrmMovConsignado: TFrmMovConsignado
         object cxgrdbclmnPEV_RECEBIMENTO: TcxGridDBColumn
           Caption = 'Qtde Rec.'
           DataBinding.FieldName = 'PEV_RECEBIMENTO'
+          DataBinding.IsNullValueType = True
           Visible = False
         end
       end

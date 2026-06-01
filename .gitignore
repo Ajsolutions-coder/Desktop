@@ -55,3 +55,37 @@ Projeto_TInject/Projeto-TInject-master.zip
 
 # Ignorar banco de dados grande
 Repository_I7/trunk_Hospitalar/DADOS/DADOS3.FDB
+
+# Arquivos grandes / backups / banco de dados
+*.gbk
+*.fbk
+*.fdb
+*.rsm
+*.bak
+*.zip
+*.rar
+
+# Arquivos gerados pelo Delphi
+*.dcu
+*.exe
+*.dll
+*.bpl
+*.map
+*.tds
+*.drc
+*.local
+*.identcache
+*.stat
+
+# Pastas de build/cache Delphi
+__history__/
+__recovery/
+Win32/
+Win64/
+Debug/
+Release/
+
+# Pastas comuns de dados/backup
+DADOS/
+Backup/
+Backups/

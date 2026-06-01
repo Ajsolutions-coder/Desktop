@@ -25,7 +25,12 @@ uses
   cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridCustomView,
   cxGrid, Vcl.ImgList, System.ImageList, cxCurrencyEdit, cxCheckBox,
   dxSkinMetropolis, dxSkinMetropolisDark, dxSkinOffice2013DarkGray,
-  dxSkinOffice2013LightGray;
+  dxSkinOffice2013LightGray, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxButtons, cxPC;
 
 type
   TFrmManBorderoResiduo = class(TFrmManPadrao)
@@ -38,8 +43,8 @@ type
     dbcbbBDS_STATUS: TJvDBComboBox;
     lbl3: TLabel;
     dbcbbBDS_TIPO: TJvDBComboBox;
-    pgcItens: TPageControl;
-    tsRecebimentos: TTabSheet;
+    pgcItens: TcxPageControl;
+    tsRecebimentos: TcxTabSheet;
     pnlRecebimento: TPanel;
     pnlControleRec: TPanel;
     cxgrdRecebimentos: TcxGrid;
@@ -48,7 +53,7 @@ type
     pnlControleRecebimentos: TPanel;
     btnExcluirRec: TBitBtn;
     btnSelecionarRec: TBitBtn;
-    tsPagamentos: TTabSheet;
+    tsPagamentos: TcxTabSheet;
     pnlPagamentos: TPanel;
     pnl1: TPanel;
     pnl2: TPanel;
@@ -102,7 +107,7 @@ type
     cxgrdbtblvwRecebimentosDBTableView1REC_VALOR_ACRESCIMO: TcxGridDBColumn;
     Label7: TLabel;
     dbedtFC_VALOR_REC: TcxDBCurrencyEdit;
-    tsMovimentosPlanoContas: TTabSheet;
+    tsMovimentosPlanoContas: TcxTabSheet;
     Panel1: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdCadastroDBTableView1: TcxGridDBTableView;

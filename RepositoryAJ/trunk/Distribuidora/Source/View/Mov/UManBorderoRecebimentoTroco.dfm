@@ -2,54 +2,62 @@ inherited FrmManBorderoRecTroco: TFrmManBorderoRecTroco
   Caption = 'Border'#244' Recebimento - Troco'
   ClientHeight = 238
   ClientWidth = 393
-  ExplicitWidth = 399
-  ExplicitHeight = 267
-  PixelsPerInch = 96
+  ExplicitWidth = 409
+  ExplicitHeight = 277
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 192
+    Top = 178
     Width = 393
-    ExplicitTop = 192
+    ExplicitTop = 178
     ExplicitWidth = 393
-    inherited btnFechar: TBitBtn
-      Left = 260
-      ExplicitLeft = 260
+    inherited btnCancelar: TcxButton
+      Left = 88
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 88
     end
-    inherited btnCancelar: TBitBtn
-      Left = 135
-      ExplicitLeft = 135
+    inherited btnConfirmar: TcxButton
+      Left = 189
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 189
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 260
-      ExplicitLeft = 260
+    inherited btnFechar: TcxButton
+      Left = 290
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 290
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 393
-    Height = 192
+    Height = 178
     ExplicitWidth = 393
-    ExplicitHeight = 192
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 178
+    inherited pgcManutencao: TcxPageControl
       Width = 389
-      Height = 188
+      Height = 174
+      ExplicitTop = 2
       ExplicitWidth = 389
-      ExplicitHeight = 188
-      inherited tsDadosPrincipais: TTabSheet
+      ExplicitHeight = 174
+      ClientRectBottom = 174
+      ClientRectRight = 389
+      ClientRectTop = 0
+      inherited tsDadosPrincipais: TcxTabSheet
         TabVisible = False
-        ExplicitLeft = 4
-        ExplicitTop = 6
-        ExplicitWidth = 381
-        ExplicitHeight = 178
+        ExplicitWidth = 389
+        ExplicitHeight = 174
         inherited pnlDadosPrincipais: TPanel
-          Width = 381
-          Height = 178
-          ExplicitWidth = 381
-          ExplicitHeight = 178
+          Width = 389
+          Height = 174
+          ExplicitTop = 0
+          ExplicitWidth = 389
+          ExplicitHeight = 174
           object lblDiferenca: TLabel
             AlignWithMargins = True
             Left = 5
             Top = 12
-            Width = 371
+            Width = 379
             Height = 19
             Margins.Top = 10
             Align = alTop
@@ -67,8 +75,8 @@ inherited FrmManBorderoRecTroco: TFrmManBorderoRecTroco
             AlignWithMargins = True
             Left = 5
             Top = 37
-            Width = 371
-            Height = 75
+            Width = 379
+            Height = 71
             Align = alClient
             Caption = '| Op'#231#245'es |'
             Font.Charset = DEFAULT_CHARSET
@@ -81,6 +89,7 @@ inherited FrmManBorderoRecTroco: TFrmManBorderoRecTroco
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 0
+            StyleElements = [seFont, seBorder]
             object rdgrpOpcoes: TcxRadioGroup
               AlignWithMargins = True
               Left = 8
@@ -109,15 +118,16 @@ inherited FrmManBorderoRecTroco: TFrmManBorderoRecTroco
               Style.TextColor = clNavy
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 49
-              Width = 355
+              Transparent = True
+              Height = 45
+              Width = 363
             end
           end
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 115
-            Width = 371
+            Top = 111
+            Width = 379
             Height = 58
             Margins.Top = 0
             Align = alBottom

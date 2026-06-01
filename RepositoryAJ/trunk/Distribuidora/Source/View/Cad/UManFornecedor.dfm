@@ -1,57 +1,66 @@
 inherited FrmManFornecedor: TFrmManFornecedor
   Caption = 'Manuten'#231#227'o de Fornecedores'
-  ClientHeight = 563
+  ClientHeight = 562
   ClientWidth = 734
   OnClose = FormClose
-  ExplicitWidth = 746
+  ExplicitWidth = 750
   ExplicitHeight = 601
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 503
+    Top = 502
     Width = 734
     ExplicitTop = 502
-    ExplicitWidth = 730
+    ExplicitWidth = 734
     inherited btnCancelar: TcxButton
       Left = 429
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 425
+      ExplicitLeft = 429
     end
     inherited btnConfirmar: TcxButton
       Left = 530
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 526
+      ExplicitLeft = 530
     end
     inherited btnFechar: TcxButton
       Left = 631
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 627
+      ExplicitLeft = 631
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 734
-    Height = 503
-    ExplicitWidth = 730
+    Height = 502
+    ExplicitWidth = 734
     ExplicitHeight = 502
-    inherited pgcManutencao: TPageControl
+    inherited pgcManutencao: TcxPageControl
       Width = 730
-      Height = 499
+      Height = 498
       ParentFont = False
+      Properties.ActivePage = tsAuditoria
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 726
+      ExplicitTop = 2
+      ExplicitWidth = 730
       ExplicitHeight = 498
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 722
-        ExplicitHeight = 471
+      ClientRectBottom = 498
+      ClientRectRight = 730
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 730
+        ExplicitHeight = 474
         inherited pnlDadosPrincipais: TPanel
-          Width = 722
-          Height = 471
-          ExplicitWidth = 718
-          ExplicitHeight = 470
+          Width = 730
+          Height = 474
+          ExplicitTop = 0
+          ExplicitWidth = 730
+          ExplicitHeight = 474
           object grpFornecedor: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 2
-            Width = 712
+            Width = 720
             Height = 145
             Margins.Top = 0
             Margins.Bottom = 0
@@ -66,7 +75,6 @@ inherited FrmManFornecedor: TFrmManFornecedor
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 708
             object Label1: TLabel
               Left = 15
               Top = 18
@@ -528,7 +536,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             AlignWithMargins = True
             Left = 5
             Top = 147
-            Width = 712
+            Width = 720
             Height = 148
             Margins.Top = 0
             Margins.Bottom = 0
@@ -541,7 +549,6 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 708
             object Label7: TLabel
               Left = 118
               Top = 20
@@ -775,7 +782,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             AlignWithMargins = True
             Left = 5
             Top = 295
-            Width = 712
+            Width = 720
             Height = 108
             Margins.Top = 0
             Margins.Bottom = 0
@@ -788,7 +795,6 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 708
             object Label13: TLabel
               Left = 361
               Top = 63
@@ -858,7 +864,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             end
             object btnTestarWhats: TSpeedButton
               Left = 674
-              Top = 76
+              Top = 78
               Width = 25
               Height = 21
               Hint = 'Testar envio Whatsapp'
@@ -994,8 +1000,8 @@ inherited FrmManFornecedor: TFrmManFornecedor
             AlignWithMargins = True
             Left = 5
             Top = 403
-            Width = 712
-            Height = 66
+            Width = 720
+            Height = 69
             Margins.Top = 0
             Margins.Bottom = 0
             Align = alClient
@@ -1009,8 +1015,6 @@ inherited FrmManFornecedor: TFrmManFornecedor
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 3
-            ExplicitWidth = 708
-            ExplicitHeight = 65
             object Label75: TLabel
               Left = 10
               Top = 20
@@ -1255,14 +1259,14 @@ inherited FrmManFornecedor: TFrmManFornecedor
           end
         end
       end
-      object tsFinanceiro: TTabSheet
+      object tsFinanceiro: TcxTabSheet
         Caption = 'Financeiro'
         ImageIndex = 2
         object pnlFinanceiro: TPanel
           Left = 0
           Top = 0
-          Width = 722
-          Height = 471
+          Width = 730
+          Height = 474
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1272,16 +1276,14 @@ inherited FrmManFornecedor: TFrmManFornecedor
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          object pgcFinanceiro: TPageControl
+          object pgcFinanceiro: TcxPageControl
             Left = 2
             Top = 2
-            Width = 718
-            Height = 467
-            ActivePage = tsChequesEmitidos
+            Width = 726
+            Height = 470
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1290,8 +1292,13 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Font.Style = []
             ParentFont = False
             TabOrder = 0
+            Properties.ActivePage = tsChequesEmitidos
+            Properties.CustomButtons.Buttons = <>
             OnChange = pgcFinanceiroChange
-            object tsPagamentosAbertos: TTabSheet
+            ClientRectBottom = 470
+            ClientRectRight = 726
+            ClientRectTop = 24
+            object tsPagamentosAbertos: TcxTabSheet
               Caption = 'Pagamentos Abertos'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -1303,19 +1310,18 @@ inherited FrmManFornecedor: TFrmManFornecedor
               object pnlPagamentosAbertos: TPanel
                 Left = 0
                 Top = 0
-                Width = 710
-                Height = 439
+                Width = 726
+                Height = 446
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlPagamentosAbertos'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnlLegendaRec: TPanel
                   Left = 2
-                  Top = 381
-                  Width = 706
+                  Top = 388
+                  Width = 722
                   Height = 56
                   Align = alBottom
                   BevelInner = bvRaised
@@ -1333,7 +1339,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                   object grp2: TGroupBox
                     Left = 5
                     Top = 2
-                    Width = 696
+                    Width = 712
                     Height = 49
                     Align = alClient
                     Caption = '| Legenda |'
@@ -1797,7 +1803,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 object pnl1: TPanel
                   Left = 2
                   Top = 2
-                  Width = 706
+                  Width = 722
                   Height = 61
                   Align = alTop
                   BevelInner = bvRaised
@@ -1941,8 +1947,8 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 object cxgrdPagAbertos: TcxGrid
                   Left = 2
                   Top = 63
-                  Width = 706
-                  Height = 318
+                  Width = 722
+                  Height = 325
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -2077,25 +2083,24 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 end
               end
             end
-            object tsPagamentosBaixados: TTabSheet
+            object tsPagamentosBaixados: TcxTabSheet
               Caption = 'Pagamentos Baixados'
               ImageIndex = 1
               object pnlPagamentosBaixados: TPanel
                 Left = 0
                 Top = 0
-                Width = 710
-                Height = 439
+                Width = 726
+                Height = 446
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlRecebimentosAbertos'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnl2: TPanel
                   Left = 2
-                  Top = 381
-                  Width = 706
+                  Top = 388
+                  Width = 722
                   Height = 56
                   Align = alBottom
                   BevelInner = bvRaised
@@ -2113,7 +2118,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                   object grp1: TGroupBox
                     Left = 5
                     Top = 2
-                    Width = 696
+                    Width = 712
                     Height = 49
                     Align = alClient
                     Caption = '| Legenda |'
@@ -2516,7 +2521,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 object pnl3: TPanel
                   Left = 2
                   Top = 2
-                  Width = 706
+                  Width = 722
                   Height = 61
                   Align = alTop
                   BevelInner = bvRaised
@@ -2661,8 +2666,8 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 object cxgrdPagBaixados: TcxGrid
                   Left = 2
                   Top = 63
-                  Width = 706
-                  Height = 318
+                  Width = 722
+                  Height = 325
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -2796,25 +2801,24 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 end
               end
             end
-            object tsChequesEmitidos: TTabSheet
+            object tsChequesEmitidos: TcxTabSheet
               Caption = 'Cheques Emitidos'
               ImageIndex = 2
               object pnlChequesEmitidos: TPanel
                 Left = 0
                 Top = 0
-                Width = 710
-                Height = 439
+                Width = 726
+                Height = 446
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlChequesEmitidos'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnl4: TPanel
                   Left = 2
-                  Top = 381
-                  Width = 706
+                  Top = 388
+                  Width = 722
                   Height = 56
                   Align = alBottom
                   BevelInner = bvRaised
@@ -2832,7 +2836,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                   object grp4: TGroupBox
                     Left = 5
                     Top = 2
-                    Width = 696
+                    Width = 712
                     Height = 49
                     Align = alClient
                     Caption = '| Legenda |'
@@ -3187,8 +3191,8 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 object cxgrdChequesEmitidos: TcxGrid
                   Left = 2
                   Top = 63
-                  Width = 706
-                  Height = 318
+                  Width = 722
+                  Height = 325
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -3292,7 +3296,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
                 object pnl6: TPanel
                   Left = 2
                   Top = 2
-                  Width = 706
+                  Width = 722
                   Height = 61
                   Align = alTop
                   BevelInner = bvRaised
@@ -3440,14 +3444,14 @@ inherited FrmManFornecedor: TFrmManFornecedor
           end
         end
       end
-      object tsContatos: TTabSheet
+      object tsContatos: TcxTabSheet
         Caption = 'Contatos'
         ImageIndex = 3
         object pnlContato: TPanel
           Left = 0
           Top = 0
-          Width = 722
-          Height = 471
+          Width = 730
+          Height = 474
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -3460,14 +3464,13 @@ inherited FrmManFornecedor: TFrmManFornecedor
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object pnlControlesItens: TPanel
             Left = 5
-            Top = 427
-            Width = 712
+            Top = 430
+            Width = 720
             Height = 39
             Align = alBottom
             Caption = 'pnlControlesItens'
@@ -3480,7 +3483,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             ShowCaption = False
             TabOrder = 0
             DesignSize = (
-              712
+              720
               39)
             object btnIncluirContato: TBitBtn
               Left = 120
@@ -4002,8 +4005,8 @@ inherited FrmManFornecedor: TFrmManFornecedor
           object cxGrid1: TcxGrid
             Left = 5
             Top = 5
-            Width = 712
-            Height = 422
+            Width = 720
+            Height = 425
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -4081,27 +4084,26 @@ inherited FrmManFornecedor: TFrmManFornecedor
           end
         end
       end
-      object tsObservacao: TTabSheet
+      object tsObservacao: TcxTabSheet
         Caption = 'Observa'#231#227'o'
         ImageIndex = 4
         object pnlObservacao: TPanel
           Left = 0
           Top = 0
-          Width = 722
-          Height = 471
+          Width = 730
+          Height = 474
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
           Caption = 'pnlObservacao'
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
           object grp3: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 712
-            Height = 461
+            Width = 720
+            Height = 464
             Align = alClient
             Caption = '| Observa'#231#227'o (M'#225'ximo 2000 Caract'#233'res)|'
             Font.Charset = DEFAULT_CHARSET
@@ -4130,13 +4132,13 @@ inherited FrmManFornecedor: TFrmManFornecedor
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 438
-              Width = 702
+              Height = 441
+              Width = 710
             end
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -4148,8 +4150,8 @@ inherited FrmManFornecedor: TFrmManFornecedor
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 722
-          Height = 471
+          Width = 730
+          Height = 474
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -4162,14 +4164,13 @@ inherited FrmManFornecedor: TFrmManFornecedor
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object pnlLegenda: TPanel
             Left = 5
-            Top = 410
-            Width = 712
+            Top = 413
+            Width = 720
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -4182,13 +4183,12 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Padding.Left = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             ParentFont = False
             TabOrder = 0
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 702
+              Width = 710
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -4441,8 +4441,8 @@ inherited FrmManFornecedor: TFrmManFornecedor
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
-            Width = 712
-            Height = 405
+            Width = 720
+            Height = 408
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -4451,6 +4451,7 @@ inherited FrmManFornecedor: TFrmManFornecedor
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitTop = 1
             object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>

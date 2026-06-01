@@ -1,73 +1,69 @@
 inherited frmManCarga: TfrmManCarga
-  Align = alClient
-  AutoSize = True
   Caption = 'Manuten'#231#227'o de Carga'
-  ClientHeight = 651
+  ClientHeight = 644
   ClientWidth = 1241
-  OnClose = FormClose
-  ExplicitWidth = 1247
-  ExplicitHeight = 680
-  PixelsPerInch = 96
+  Constraints.MinHeight = 650
+  Constraints.MinWidth = 1100
+  Scaled = False
+  ExplicitWidth = 1257
+  ExplicitHeight = 683
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 611
+    Top = 584
     Width = 1241
-    Height = 40
-    ExplicitTop = 611
+    ExplicitTop = 584
     ExplicitWidth = 1241
-    ExplicitHeight = 40
-    inherited btnFechar: TBitBtn
-      AlignWithMargins = True
-      Left = 858
-      Top = 5
-      Align = alRight
-      ExplicitLeft = 858
-      ExplicitTop = 5
+    inherited btnCancelar: TcxButton
+      Left = 1037
+      Anchors = [akTop, akRight]
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1037
     end
-    inherited btnCancelar: TBitBtn
-      AlignWithMargins = True
-      Left = 986
-      Top = 5
-      Align = alRight
-      ExplicitLeft = 986
-      ExplicitTop = 5
+    inherited btnConfirmar: TcxButton
+      Left = 1138
+      Anchors = [akTop, akRight]
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1138
     end
-    inherited btnConfirmar: TBitBtn
-      AlignWithMargins = True
-      Left = 1114
-      Top = 5
-      Align = alRight
-      ExplicitLeft = 1114
-      ExplicitTop = 5
+    inherited btnFechar: TcxButton
+      Left = 936
+      Anchors = [akTop, akRight]
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 936
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1241
-    Height = 611
+    Height = 584
     ExplicitWidth = 1241
-    ExplicitHeight = 611
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 584
+    inherited pgcManutencao: TcxPageControl
       Width = 1237
-      Height = 607
+      Height = 580
       ParentFont = False
       OnChange = pgcManutencaoChange
+      ExplicitTop = 2
       ExplicitWidth = 1237
-      ExplicitHeight = 607
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ExplicitHeight = 580
+      ClientRectBottom = 580
+      ClientRectRight = 1237
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 1229
-        ExplicitHeight = 579
+        ExplicitWidth = 1237
+        ExplicitHeight = 556
         inherited pnlDadosPrincipais: TPanel
-          Width = 1229
-          Height = 579
-          ParentFont = False
-          ExplicitWidth = 1229
-          ExplicitHeight = 579
+          Width = 1237
+          Height = 556
+          ExplicitTop = 0
+          ExplicitWidth = 1237
+          ExplicitHeight = 556
           object grpCabecalho: TGroupBox
             Left = 2
             Top = 2
-            Width = 1225
+            Width = 1233
             Height = 110
             Align = alTop
             Caption = '| Cabe'#231'alho |'
@@ -79,7 +75,7 @@ inherited frmManCarga: TfrmManCarga
             ParentFont = False
             TabOrder = 0
             DesignSize = (
-              1225
+              1233
               110)
             object lbl1: TLabel
               Left = 239
@@ -975,36 +971,39 @@ inherited frmManCarga: TfrmManCarga
               ListSettings.OutfilteredValueFont.Style = []
             end
           end
-          object pgcCarga: TPageControl
+          object pgcCarga: TcxPageControl
             Left = 2
             Top = 112
-            Width = 1225
-            Height = 465
-            ActivePage = tsPedidos
+            Width = 1233
+            Height = 442
             Align = alClient
             TabOrder = 1
+            Properties.ActivePage = tsProdutos
+            Properties.CustomButtons.Buttons = <>
             OnChange = pgcCargaChange
-            object tsProdutos: TTabSheet
+            ClientRectBottom = 442
+            ClientRectRight = 1233
+            ClientRectTop = 24
+            object tsProdutos: TcxTabSheet
               Caption = 'Produtos da Carga'
               ImageIndex = 1
               object pnlProdutosCarga: TPanel
                 Left = 0
                 Top = 0
-                Width = 1217
-                Height = 437
+                Width = 1233
+                Height = 418
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Padding.Left = 3
                 Padding.Right = 3
                 Padding.Bottom = 3
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object Panel1: TPanel
                   Left = 5
-                  Top = 380
-                  Width = 1207
+                  Top = 361
+                  Width = 1223
                   Height = 52
                   Align = alBottom
                   BevelInner = bvRaised
@@ -1022,10 +1021,10 @@ inherited frmManCarga: TfrmManCarga
                   ShowCaption = False
                   TabOrder = 0
                   DesignSize = (
-                    1207
+                    1223
                     52)
                   object Label10: TLabel
-                    Left = 1097
+                    Left = 1121
                     Top = 4
                     Width = 82
                     Height = 13
@@ -1040,7 +1039,7 @@ inherited frmManCarga: TfrmManCarga
                     ExplicitLeft = 864
                   end
                   object Label11: TLabel
-                    Left = 687
+                    Left = 711
                     Top = 4
                     Width = 48
                     Height = 13
@@ -1053,9 +1052,10 @@ inherited frmManCarga: TfrmManCarga
                     Font.Name = 'Tahoma'
                     Font.Style = [fsBold]
                     ParentFont = False
+                    ExplicitLeft = 687
                   end
                   object Label12: TLabel
-                    Left = 889
+                    Left = 913
                     Top = 4
                     Width = 61
                     Height = 13
@@ -1070,7 +1070,7 @@ inherited frmManCarga: TfrmManCarga
                     ExplicitLeft = 656
                   end
                   object Label13: TLabel
-                    Left = 993
+                    Left = 1017
                     Top = 6
                     Width = 70
                     Height = 13
@@ -1085,7 +1085,7 @@ inherited frmManCarga: TfrmManCarga
                     ExplicitLeft = 760
                   end
                   object Label14: TLabel
-                    Left = 782
+                    Left = 806
                     Top = 4
                     Width = 99
                     Height = 13
@@ -1098,9 +1098,10 @@ inherited frmManCarga: TfrmManCarga
                     Font.Name = 'Tahoma'
                     Font.Style = [fsBold]
                     ParentFont = False
+                    ExplicitLeft = 782
                   end
                   object cxDBCurrencyEdit1: TcxDBCurrencyEdit
-                    Left = 1097
+                    Left = 1121
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_VALOR_TOTAL'
@@ -1509,7 +1510,7 @@ inherited frmManCarga: TfrmManCarga
                     OnClick = btnVisualizarProdutoClick
                   end
                   object dbedtCARG_VOLUMES: TcxDBCurrencyEdit
-                    Left = 687
+                    Left = 711
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_VOLUMES'
@@ -1532,7 +1533,7 @@ inherited frmManCarga: TfrmManCarga
                     Width = 89
                   end
                   object dbedtCARG_PESO_BRUTO: TcxDBCurrencyEdit
-                    Left = 889
+                    Left = 913
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_PESO_BRUTO'
@@ -1554,7 +1555,7 @@ inherited frmManCarga: TfrmManCarga
                     Width = 98
                   end
                   object dbedtCARG_PESO_LIQUIDO: TcxDBCurrencyEdit
-                    Left = 993
+                    Left = 1017
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_PESO_LIQUIDO'
@@ -1705,7 +1706,7 @@ inherited frmManCarga: TfrmManCarga
                     OnClick = btnAlterarProdutoClick
                   end
                   object dbedtCARG_METRAGEM: TcxDBCurrencyEdit
-                    Left = 782
+                    Left = 806
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_METRAGEM'
@@ -1731,8 +1732,8 @@ inherited frmManCarga: TfrmManCarga
                 object cxgrdProdutos: TcxGrid
                   Left = 5
                   Top = 2
-                  Width = 1207
-                  Height = 378
+                  Width = 1223
+                  Height = 359
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -1744,6 +1745,7 @@ inherited frmManCarga: TfrmManCarga
                   object cxgrdProdutosDBTableView1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataModeController.GridModeBufferCount = 50
                     DataController.DataSource = DMCarga.dsLISTA_CARGA_PRODUTO
                     DataController.Filter.Options = [fcoCaseInsensitive]
@@ -1860,26 +1862,25 @@ inherited frmManCarga: TfrmManCarga
                 end
               end
             end
-            object tsPedidos: TTabSheet
+            object tsPedidos: TcxTabSheet
               Caption = 'Pedidos da Carga'
               object pnlPedidosCarga: TPanel
                 Left = 0
                 Top = 0
-                Width = 1217
-                Height = 437
+                Width = 1233
+                Height = 418
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Padding.Left = 3
                 Padding.Right = 3
                 Padding.Bottom = 3
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnlTotais: TPanel
                   Left = 5
-                  Top = 380
-                  Width = 1207
+                  Top = 361
+                  Width = 1223
                   Height = 52
                   Align = alBottom
                   BevelInner = bvRaised
@@ -1897,10 +1898,10 @@ inherited frmManCarga: TfrmManCarga
                   ShowCaption = False
                   TabOrder = 0
                   DesignSize = (
-                    1207
+                    1223
                     52)
                   object lbl15: TLabel
-                    Left = 1097
+                    Left = 1121
                     Top = 4
                     Width = 82
                     Height = 13
@@ -1915,7 +1916,7 @@ inherited frmManCarga: TfrmManCarga
                     ExplicitLeft = 864
                   end
                   object lbl12: TLabel
-                    Left = 687
+                    Left = 711
                     Top = 4
                     Width = 48
                     Height = 13
@@ -1928,9 +1929,10 @@ inherited frmManCarga: TfrmManCarga
                     Font.Name = 'Tahoma'
                     Font.Style = [fsBold]
                     ParentFont = False
+                    ExplicitLeft = 687
                   end
                   object Label2: TLabel
-                    Left = 889
+                    Left = 913
                     Top = 4
                     Width = 61
                     Height = 13
@@ -1945,7 +1947,7 @@ inherited frmManCarga: TfrmManCarga
                     ExplicitLeft = 656
                   end
                   object Label3: TLabel
-                    Left = 993
+                    Left = 1017
                     Top = 6
                     Width = 70
                     Height = 13
@@ -1960,7 +1962,7 @@ inherited frmManCarga: TfrmManCarga
                     ExplicitLeft = 760
                   end
                   object Label4: TLabel
-                    Left = 782
+                    Left = 806
                     Top = 4
                     Width = 99
                     Height = 13
@@ -1973,9 +1975,10 @@ inherited frmManCarga: TfrmManCarga
                     Font.Name = 'Tahoma'
                     Font.Style = [fsBold]
                     ParentFont = False
+                    ExplicitLeft = 782
                   end
                   object dbedtFC_VALOR_VENDA: TcxDBCurrencyEdit
-                    Left = 1097
+                    Left = 1121
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_VALOR_TOTAL'
@@ -2385,7 +2388,7 @@ inherited frmManCarga: TfrmManCarga
                     OnClick = btnVisualizarItemClick
                   end
                   object dbedtFC_VOLUMES: TcxDBCurrencyEdit
-                    Left = 687
+                    Left = 711
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_VOLUMES'
@@ -2409,7 +2412,7 @@ inherited frmManCarga: TfrmManCarga
                     Width = 89
                   end
                   object dbedtFC_PESO_BRUTO: TcxDBCurrencyEdit
-                    Left = 889
+                    Left = 913
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_PESO_BRUTO'
@@ -2432,7 +2435,7 @@ inherited frmManCarga: TfrmManCarga
                     Width = 98
                   end
                   object dbedtFC_PESO_LIQUIDO: TcxDBCurrencyEdit
-                    Left = 993
+                    Left = 1017
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_PESO_LIQUIDO'
@@ -2584,7 +2587,7 @@ inherited frmManCarga: TfrmManCarga
                     OnClick = btnAlterarPedidoClick
                   end
                   object dbedtFC_METRAGEM: TcxDBCurrencyEdit
-                    Left = 782
+                    Left = 806
                     Top = 19
                     Anchors = [akTop, akRight]
                     DataBinding.DataField = 'CARG_METRAGEM'
@@ -2740,8 +2743,8 @@ inherited frmManCarga: TfrmManCarga
                 object cxgrdItens: TcxGrid
                   Left = 5
                   Top = 2
-                  Width = 1207
-                  Height = 378
+                  Width = 1223
+                  Height = 359
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -2752,6 +2755,7 @@ inherited frmManCarga: TfrmManCarga
                   TabOrder = 1
                   object cxgrdbtblvwItens: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     OnCustomDrawCell = cxgrdbtblvwItensCustomDrawCell
                     DataController.DataSource = DMCarga.dsLISTA_CARGA_ITEM
                     DataController.Summary.DefaultGroupSummaryItems = <>
@@ -2916,6 +2920,7 @@ inherited frmManCarga: TfrmManCarga
                     end
                     object cxgrdbtblvwItensPRODUTO_NEGATIVO: TcxGridDBColumn
                       DataBinding.FieldName = 'PRODUTO_NEGATIVO'
+                      DataBinding.IsNullValueType = True
                       Visible = False
                       Options.Editing = False
                     end
@@ -2939,14 +2944,14 @@ inherited frmManCarga: TfrmManCarga
           end
         end
       end
-      object tsObservacao: TTabSheet
+      object tsObservacao: TcxTabSheet
         Caption = 'Observa'#231#227'o'
         ImageIndex = 1
         object pnlObservacao: TPanel
           Left = 0
           Top = 0
-          Width = 1229
-          Height = 579
+          Width = 1237
+          Height = 556
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2960,8 +2965,8 @@ inherited frmManCarga: TfrmManCarga
           object pnl1: TPanel
             Left = 2
             Top = 2
-            Width = 1225
-            Height = 575
+            Width = 1233
+            Height = 552
             Align = alClient
             BevelInner = bvRaised
             BevelOuter = bvLowered
@@ -2970,14 +2975,13 @@ inherited frmManCarga: TfrmManCarga
             Font.Height = -11
             Font.Name = 'Tahoma'
             Font.Style = []
-            ParentBackground = False
             ParentFont = False
             TabOrder = 0
             object grpObservacao: TGroupBox
               Left = 2
               Top = 2
-              Width = 1221
-              Height = 571
+              Width = 1229
+              Height = 548
               Align = alClient
               Caption = '| Observa'#231#227'o |'
               Font.Charset = DEFAULT_CHARSET
@@ -2991,6 +2995,7 @@ inherited frmManCarga: TfrmManCarga
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 0
+              StyleElements = [seFont, seBorder]
               object cxdbmCARG_OBSERVACAO: TcxDBMemo
                 AlignWithMargins = True
                 Left = 8
@@ -3008,21 +3013,21 @@ inherited frmManCarga: TfrmManCarga
                 Style.Font.Style = []
                 Style.IsFontAssigned = True
                 TabOrder = 0
-                Height = 542
-                Width = 1205
+                Height = 519
+                Width = 1213
               end
             end
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         ImageIndex = 2
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 1229
-          Height = 579
+          Width = 1237
+          Height = 556
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -3035,14 +3040,13 @@ inherited frmManCarga: TfrmManCarga
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object pnlLegenda: TPanel
             Left = 5
-            Top = 518
-            Width = 1219
+            Top = 495
+            Width = 1227
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -3061,7 +3065,7 @@ inherited frmManCarga: TfrmManCarga
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 1209
+              Width = 1217
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -3314,8 +3318,8 @@ inherited frmManCarga: TfrmManCarga
           object cxGrid1: TcxGrid
             Left = 5
             Top = 5
-            Width = 1219
-            Height = 513
+            Width = 1227
+            Height = 490
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -3326,6 +3330,7 @@ inherited frmManCarga: TfrmManCarga
             TabOrder = 1
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -3399,6 +3404,7 @@ inherited frmManCarga: TfrmManCarga
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'
@@ -3437,8 +3443,8 @@ inherited frmManCarga: TfrmManCarga
           end
         end
       end
-      object tsMapaCarga: TTabSheet
-        Caption = 'Mapa da Carga'
+      object tsMapaCarga: TcxTabSheet
+        Caption = 'Rota'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
         Font.Height = -11
@@ -3451,110 +3457,126 @@ inherited frmManCarga: TfrmManCarga
         object pnlMapa: TPanel
           Left = 0
           Top = 0
-          Width = 1229
-          Height = 579
+          Width = 1237
+          Height = 556
           Align = alClient
-          BevelInner = bvRaised
-          BevelOuter = bvLowered
-          Font.Charset = DEFAULT_CHARSET
-          Font.Color = clWindowText
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = []
-          ParentBackground = False
-          ParentFont = False
+          BevelOuter = bvNone
           TabOrder = 0
-          object wbMAPA: TWebBrowser
-            Left = 173
-            Top = 2
-            Width = 1054
-            Height = 575
-            Align = alClient
-            TabOrder = 0
-            ExplicitLeft = 172
-            ExplicitTop = 4
-            ControlData = {
-              4C000000EF6C00006E3B00000000000000000000000000000000000000000000
-              000000004C000000000000000000000001000000E0D057007335CF11AE690800
-              2B2E126208000000000000004C0000000114020000000000C000000000000046
-              8000000000000000000000000000000000000000000000000000000000000000
-              00000000000000000100000000000000000000000000000000000000}
-          end
           object Panel2: TPanel
-            Left = 2
-            Top = 2
-            Width = 171
-            Height = 575
-            Align = alLeft
-            BevelInner = bvRaised
+            Left = 0
+            Top = 0
+            Width = 1237
+            Height = 56
+            Align = alTop
             BevelOuter = bvLowered
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            ShowCaption = False
-            TabOrder = 1
-            DesignSize = (
-              171
-              575)
+            TabOrder = 0
             object BitBtn2: TBitBtn
-              Left = 14
-              Top = 25
-              Width = 122
-              Height = 30
-              Anchors = [akRight, akBottom]
-              Caption = 'Exibir Rota [F1]'
+              Left = 10
+              Top = 11
+              Width = 170
+              Height = 34
+              Caption = 'Gerar melhor rota'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
               Font.Height = -11
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
-              Glyph.Data = {
-                DE010000424DDE01000000000000760000002800000024000000120000000100
-                0400000000006801000000000000000000001000000000000000000000000000
-                80000080000000808000800000008000800080800000C0C0C000808080000000
-                FF0000FF000000FFFF00FF000000FF00FF00FFFF0000FFFFFF00333333333333
-                3333333333333333333333330000333333333333333333333333F33333333333
-                00003333344333333333333333388F3333333333000033334224333333333333
-                338338F3333333330000333422224333333333333833338F3333333300003342
-                222224333333333383333338F3333333000034222A22224333333338F338F333
-                8F33333300003222A3A2224333333338F3838F338F33333300003A2A333A2224
-                33333338F83338F338F33333000033A33333A222433333338333338F338F3333
-                0000333333333A222433333333333338F338F33300003333333333A222433333
-                333333338F338F33000033333333333A222433333333333338F338F300003333
-                33333333A222433333333333338F338F00003333333333333A22433333333333
-                3338F38F000033333333333333A223333333333333338F830000333333333333
-                333A333333333333333338330000333333333333333333333333333333333333
-                0000}
-              NumGlyphs = 2
               ParentFont = False
               TabOrder = 0
               OnClick = BitBtn2Click
             end
+          end
+          object pnlRotaLateral: TPanel
+            Left = 0
+            Top = 56
+            Width = 420
+            Height = 500
+            Align = alLeft
+            BevelOuter = bvLowered
+            TabOrder = 1
+            object grpResumoRota: TGroupBox
+              Left = 1
+              Top = 1
+              Width = 418
+              Height = 112
+              Align = alTop
+              Caption = 'Resumo da rota'
+              TabOrder = 0
+              object lblResumoRota1: TLabel
+                Left = 12
+                Top = 24
+                Width = 186
+                Height = 13
+                Caption = 'Use o bot'#227'o para calcular a sequ'#234'ncia.'
+              end
+              object lblResumoRota2: TLabel
+                Left = 12
+                Top = 46
+                Width = 190
+                Height = 13
+                Caption = 'A lista abaixo mostra a ordem sugerida.'
+              end
+              object lblResumoRota3: TLabel
+                Left = 12
+                Top = 68
+                Width = 209
+                Height = 13
+                Caption = 'Voc'#234' pode aplicar a ordem na carga depois.'
+              end
+            end
             object lbResults: TListBox
-              Left = 6
-              Top = 104
-              Width = 158
-              Height = 459
+              Left = 1
+              Top = 113
+              Width = 418
+              Height = 386
+              Align = alClient
               ItemHeight = 13
               TabOrder = 1
             end
           end
+          object wbMAPA: TWebBrowser
+            Left = 420
+            Top = 56
+            Width = 817
+            Height = 500
+            Align = alClient
+            TabOrder = 2
+            ExplicitWidth = 809
+            ExplicitHeight = 496
+            ControlData = {
+              4C00000070540000AD3300000000000000000000000000000000000000000000
+              000000004C000000000000000000000001000000E0D057007335CF11AE690800
+              2B2E126200000000000000004C0000000114020000000000C000000000000046
+              8000000000000000000000000000000000000000000000000000000000000000
+              00000000000000000100000000000000000000000000000000000000}
+          end
         end
       end
-      object TabSheet1: TTabSheet
+      object TabSheet1: TcxTabSheet
         Caption = 'TabSheet1'
         ImageIndex = 4
+        ExplicitTop = 0
+        ExplicitWidth = 0
+        ExplicitHeight = 0
         object dxMapControl1: TdxMapControl
           Left = 0
           Top = 0
           Width = 1229
-          Height = 579
+          Height = 552
           Align = alClient
+          NavigationPanel.Style.CoordinateFont.Charset = DEFAULT_CHARSET
+          NavigationPanel.Style.CoordinateFont.Color = clWindowText
+          NavigationPanel.Style.CoordinateFont.Height = -21
+          NavigationPanel.Style.CoordinateFont.Name = 'Segoe UI'
+          NavigationPanel.Style.CoordinateFont.Style = []
+          NavigationPanel.Style.ScaleFont.Charset = DEFAULT_CHARSET
+          NavigationPanel.Style.ScaleFont.Color = clWindowText
+          NavigationPanel.Style.ScaleFont.Height = -16
+          NavigationPanel.Style.ScaleFont.Name = 'Segoe UI'
+          NavigationPanel.Style.ScaleFont.Style = []
           TabOrder = 0
           ZoomLevel = 3.000000000000000000
+          ExplicitHeight = 559
           object dxMapControl1ImageTileLayer1: TdxMapImageTileLayer
             ProviderClassName = 'TdxMapControlOpenStreetMapImageryDataProvider'
             Provider.Subdomains.Strings = (

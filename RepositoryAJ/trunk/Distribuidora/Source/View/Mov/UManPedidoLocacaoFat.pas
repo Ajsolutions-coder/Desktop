@@ -34,7 +34,7 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, cxMaskEdit,
-  cxDropDownEdit, cxCalc;
+  cxDropDownEdit, cxCalc, dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManPedidoLocacaoFat = class(TFrmManPadrao)
@@ -271,7 +271,7 @@ begin
   if (pSituacao = 'FINANCEIRO') then
   begin
     tsFinanceiro.TabVisible := True;
-    pgcManutencao.ActivePage := tsFinanceiro;
+    pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
 
 
     btnFaturar.Enabled := (Acao = 'F') and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO.RecordCount = 0) and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO_2.RecordCount = 0);
@@ -287,7 +287,7 @@ begin
   else
   if (pSituacao = 'FATURAR') then
   begin
-    pgcManutencao.ActivePage := tsFinanceiro;
+    pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
     tsFinanceiro.TabVisible  := True;
     CarregarDadosFormaPagto;
     btnFaturar.Enabled := (Acao = 'F') and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO.RecordCount = 0) and (DMPedidoVenda.fdqryLISTA_RECEBIMENTO_2.RecordCount = 0);
@@ -551,21 +551,7 @@ begin
 
     vNotaFiscal := DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_NOTA_FISCAL.AsInteger;
     UClassPedidoVenda.FinalizarCadastro('CON', Acao);
-
-//    if (Acao = 'F') and (MessageDlg('Deseja Imprimir Venda?', mtConfirmation, mbYesNo, 0) = mrYes) then
-//      UClassPDV.SolicitaImpressao(vPDV);
-
-    // Chamar tela de transmissão de nota fiscal
-//    if (Acao = 'F') and (vNotaFiscal > 0) then
-//    begin
-//      try
-//        ParametroAberturaNFe.pInteger01 := vNotaFiscal;
-//        FrmManNotaFiscalEmitida := TFrmManNotaFiscalEmitida.Create(Self, 'NFE', ParametroAberturaNFe);
-//        FrmManNotaFiscalEmitida.ShowModal;
-//      finally
-//        FrmManNotaFiscalEmitida.Release;
-//      end;
-//    end;
+    UClassPedidoVenda.AtualizaStatusPedido(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, 'G', DMPedidoVenda.fdtrnsPedidoVenda);
 
     Self.Close;
 
@@ -1243,7 +1229,7 @@ begin
   if (key = vk_f4) and (ssAlt in Shift) then
     Key:=0;
 
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     if (Key = VK_F2) and (btnCalcularNF.Enabled) then
       btnCalcularNF.Click
@@ -1252,7 +1238,7 @@ begin
       btnFinanceiro.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsFinanceiro) then
+  if (pgcManutencao.ActivePage.Name = 'tsFinanceiro') then
   begin
     if (Key = VK_F7) and (btnLimparFinanceiro.Enabled) then
       btnLimparFinanceiro.Click

@@ -1,17 +1,44 @@
 inherited FrmMovFCI: TFrmMovFCI
-  Caption = 'Sistema de Gest'#227'o - Documentos Fiscais'
+  Caption = 'FCI'
   ClientWidth = 1184
   ExplicitWidth = 1200
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1184
     ExplicitWidth = 1184
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
       Width = 1174
+      ExplicitTop = 399
       ExplicitWidth = 1174
+      inherited btnFiltrar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnVisualizar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnIncluir: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnAlterar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnExcluir: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnCancelar: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnImprimir: TBitBtn
+        DoubleBuffered = True
+      end
+      inherited btnSair: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1174
+      ExplicitTop = 5
       ExplicitWidth = 1174
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMFCI.dsLISTA_FCI
@@ -156,6 +183,7 @@ inherited FrmMovFCI: TFrmMovFCI
     end
     inherited pnlLegenda: TPanel
       Width = 1174
+      ExplicitTop = 343
       ExplicitWidth = 1174
       inherited grpLegenda: TGroupBox
         Width = 1164

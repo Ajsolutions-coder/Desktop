@@ -58,12 +58,14 @@ Type
   function RetornarDadosDependente(pDependente: Integer): TDependente;
   function RetornaQueryPesquisa(pSeparador: Boolean = False) : TFDQuery;
 
+  function VerificarExistenciaIDCarteirinha(pId: Integer): Boolean;
+
   var
     QryAnterior, QryNovo: TFDQuery;
 
 implementation
 
-uses UClassAuditoria, UClassCliente, UClassDiversos, UDMDiversos, UDMCliente;
+uses UClassAuditoria, UClassCliente, UClassDiversos, UDMDiversos, UDMCliente, UClassSequencial;
 
 procedure AbrirQueryLista;
 begin
@@ -198,7 +200,14 @@ begin
     // 3 - Buscar o ultimo sequencial e empresa
     DMDependente.fdqryTB_DEPENDENTEDEP_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
     DMDependente.fdqryTB_DEPENDENTEDEP_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_DEPENDENTE');
-    DMDependente.fdqryTB_DEPENDENTEDEP_CARTEIRA.AsString := IntToStr(TGlobal.GetInstance.proximoID('TB_CARTEIRINHA'));
+
+    DMDependente.fdqryTB_DependenteDEP_CARTEIRA.AsInteger := TGlobal.GetInstance.proximoID('TB_CARTEIRINHA');
+
+    while VerificarExistenciaIDCarteirinha(DMDependente.fdqryTB_DependenteDEP_CARTEIRA.AsInteger) do
+    begin
+      DMDependente.fdqryTB_DependenteDEP_CARTEIRA.AsInteger := UClassSequencial.RetornarID('TB_CARTEIRINHA', 0) + 1;
+      TGlobal.GetInstance.AtualizarSequencia('TB_CARTEIRINHA', DMDependente.fdqryTB_DependenteDEP_CARTEIRA.AsInteger, True);
+    end;
 
     if (pAbertura.pInteger02 > 0) then
       DMDependente.fdqryTB_DEPENDENTEDEP_CLIENTE.AsInteger := pAbertura.pInteger02;
@@ -334,6 +343,35 @@ begin
     FreeAndNil(Query);
   end;
   Result := objDependente;
+end;
+
+function VerificarExistenciaIDCarteirinha(pId: Integer): Boolean;
+var
+  Query: TFDQuery;
+  existe: Boolean;
+begin
+  Query := TFDQuery.Create(nil);
+  existe := False;
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMCliente.fdtrnsCliente;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add(' select                                          ');
+    Query.SQL.Add('     tb_dependente.dep_carteira                  ');
+    Query.SQL.Add(' from tb_dependente                              ');
+    Query.SQL.Add(' where                                           ');
+    Query.SQL.Add('     (tb_dependente.dep_empresa = :dep_empresa)  ');
+    Query.SQL.Add('  and                                            ');
+    Query.SQL.Add('     (tb_dependente.dep_id = :dep_carteira)      ');
+    Query.ParamByName('dep_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('dep_carteira').AsInteger := pId;
+    Query.Open;
+    Result := (Query.RecordCount > 0);
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
 end;
 
 end.

@@ -31,7 +31,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TFrmCadTipoServico = class(TFrmCadPadrao)
@@ -114,14 +115,12 @@ procedure TFrmCadTipoServico.FormClose(Sender: TObject; var Action: TCloseAction
 begin
   inherited;
   UClassTipoServico.FecharQueryLista();
-  DMTipoServico.fdqryLISTA_TIPO_SERVICO.SQL.Text := SqlPadrao;
 end;
 
 procedure TFrmCadTipoServico.FormShow(Sender: TObject);
 begin
   vAction:='act_Tipo_Servico';
   inherited;
-
 
   // se Empresa herda de outra empresa então não pode Alterar nem Incluir nem Excluir
   if (TGlobal.GetInstance.EmpcHerda = 'S') and (TGlobal.GetInstance.EmpcHerdaProduto = 'S') then
@@ -132,7 +131,7 @@ begin
   end;
 
   // Guarda Sql Query
-  SqlPadrao := DMTipoServico.fdqryLISTA_TIPO_SERVICO.SQL.Text;
+  DefinirQueryPadrao(DMTipoServico.fdqryLISTA_TIPO_SERVICO);
   // Abrir a Query que apresenta os dados no GRID
   UClassTipoServico.FecharQueryLista;
   UClassTipoServico.AbrirQueryLista();

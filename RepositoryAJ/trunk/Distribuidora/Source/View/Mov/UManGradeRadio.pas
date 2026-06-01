@@ -24,7 +24,8 @@ uses
   dxSkinXmas2008Blue, cxGraphics, cxLookAndFeels, cxLookAndFeelPainters,
   Vcl.Menus, cxStyles, cxClasses, Vcl.AppEvnts, ACBrBase, ACBrEnterTab,
   Vcl.ComCtrls, Vcl.Buttons, Vcl.StdCtrls, cxButtons, Vcl.ExtCtrls,
-  dxGDIPlusClasses, cxControls, cxContainer, cxEdit, cxImage, cxDBEdit;
+  dxGDIPlusClasses, cxControls, cxContainer, cxEdit, cxImage, cxDBEdit,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TfrmManGradeRadio = class(TFrmManPadrao)

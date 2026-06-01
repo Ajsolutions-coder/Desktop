@@ -537,6 +537,27 @@ type
     fdqryLISTA_HOSP_HOSPEDEQTDE_HOSPEDES: TIntegerField;
     fdqryLISTA_HOSP_HOSPEDEHHOS_STATUS: TStringField;
     fdqryTB_HOSP_CONFIGHSPC_SOMAR_PRE_VENDA: TStringField;
+    fdqryTB_HOSP_CONFIGHSPC_TEMPO_ATUALIZACAO: TIntegerField;
+    fdqryTB_HOSP_CONFIGHSPC_IMAGEM_LIVRE: TBlobField;
+    fdqryTB_HOSP_CONFIGHSPC_IMAGEM_RESERVADO: TBlobField;
+    fdqryTB_HOSP_CONFIGHSPC_IMAGEM_OCUPADO: TBlobField;
+    fdqryTB_HOSP_CONFIGHSPC_IMAGEM_FINALIZADO: TBlobField;
+    fdqryTB_HOSP_CONFIGHSPC_IMAGEM_MANUTENCAO: TBlobField;
+    fdqryLISTA_HOSPEDAGEMIMAGEM: TBlobField;
+    fdqryLISTA_BLOCO: TFDQuery;
+    dsLISTA_BLOCO: TDataSource;
+    fdqryTB_HOSP_CONFIGHSPC_IMAGEM_BLOCO: TBlobField;
+    fdqryLISTA_BLOCOHSPC_IMAGEM_BLOCO: TBlobField;
+    fdqryLISTA_BLOCOAP_BLOCO: TIntegerField;
+    fdqryLISTA_BLOCOBAP_DESCRICAO: TStringField;
+    fdqryLISTA_STATUS: TFDQuery;
+    dsLISTA_STATUS: TDataSource;
+    fdqryLISTA_STATUSSTATUS_ID: TIntegerField;
+    fdqryLISTA_STATUSSTATUS_DESCRICAO: TStringField;
+    fdqryLISTA_STATUSIMAGEM: TBlobField;
+    fdqryLISTA_HOSPEDAGEMAP_BLOCO: TIntegerField;
+    fdqryLISTA_STATUSSTATUS: TStringField;
+    fdqryLISTA_HISTORICOHOS_DT_LANCAMENTO: TSQLTimeStampField;
     procedure fdqryTB_HOSPEDAGEMCalcFields(DataSet: TDataSet);
   private
     { Private declarations }

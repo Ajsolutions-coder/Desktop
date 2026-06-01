@@ -36,7 +36,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TFrmCadProdutoLocacao = class(TFrmCadPadrao)
@@ -49,20 +50,18 @@ type
     cxgrdCadastroDBTableView1PMAR_DESCRICAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PRD_GRUPO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PRD_MARCA: TcxGridDBColumn;
-    Gondola: TMenuItem;
-    AlterarVarios: TMenuItem;
     DuplicarProduto: TMenuItem;
     N1: TMenuItem;
-    AjustarEstoque1: TMenuItem;
-    AtualizarGrupoRepasseICMS1: TMenuItem;
-    ExportaProdutosSite1: TMenuItem;
-    mniEnviartodososprodutosparaGndola1: TMenuItem;
+    RecalcularEstoque1: TMenuItem;
     actmgrLegenda: TActionManager;
     act: TAction;
     act3: TAction;
     actPromocao: TAction;
     actLigacao: TAction;
     actTodos: TAction;
+    AjustarEstoque1: TMenuItem;
+    cxgrdbclmnCadastroDBTableView1PRD_ESTOQUE: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1Column2: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
@@ -75,7 +74,6 @@ type
     procedure DuplicarProdutoClick(Sender: TObject);
     procedure AlterarVariosClick(Sender: TObject);
     procedure chkMostrarInativosPropertiesChange(Sender: TObject);
-    procedure AjustarEstoque1Click(Sender: TObject);
     procedure AtualizarGrupoRepasseICMS1Click(Sender: TObject);
     procedure ExportaProdutosSite1Click(Sender: TObject);
     procedure edtCodigoTabelaExit(Sender: TObject);
@@ -88,6 +86,8 @@ type
     procedure FormDestroy(Sender: TObject);
     procedure btniMendesClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure RecalcularEstoque1Click(Sender: TObject);
+    procedure AjustarEstoque1Click(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -109,7 +109,7 @@ implementation
 uses UDMProduto, UClassProduto, UFtrProdutoLocacao,
   UClassRegistroUtilizado, UClassGlobal, UDMBase, UClassGondola,
   UManProdutoAlterarVarios, UManExportaProdutoTXT, UDMTabelaPreco,
-  UntPesquisar, UClassTabelaPreco, UDMEmpresa, UClassEmpresa, UClassIMendesApi, UManProdutoLocacao;
+  UntPesquisar, UClassTabelaPreco, UDMEmpresa, UClassEmpresa, UClassIMendesApi, UManProdutoLocacao, UManAcertoEstoque;
 
 procedure TFrmCadProdutoLocacao.AbrirFormularioManutencao;
 var
@@ -228,16 +228,13 @@ end;
 
 procedure TFrmCadProdutoLocacao.AjustarEstoque1Click(Sender: TObject);
 begin
-  inherited;
+  ParametroAbertura.pInteger02 := DMProduto.fdqryLISTA_PRODUTOPRD_ID.AsInteger;
   try
-    if (MessageDlg('Tem certeza que deseja ajustar Estoque dos Produtos?', mtConfirmation, mbYesNo, 0) <> mrYes) then
-      exit;
-    UClassProduto.AtualizarEstoqueProdutos;
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMProduto.fdqryTB_PRODUTO), mtWarning, [mbOK], 0);
-    end;
+    FrmManAcertoEstoque := TFrmManAcertoEstoque.Create(Self, 'I', ParametroAbertura);
+    FrmManAcertoEstoque.ShowModal;
+  finally
+    FreeAndNil(FrmManAcertoEstoque);
+    DMProduto.fdqryLISTA_PRODUTO.Refresh;
   end;
 end;
 
@@ -415,7 +412,7 @@ begin
   vAction:='act_Cad_Produto';
   cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := True;
   inherited;
-  AlterarVarios.Visible := btnAlterar.Enabled;
+
   DuplicarProduto.Visible := btnIncluir.Enabled;
 
   //Leio o Ini
@@ -525,6 +522,21 @@ begin
     on E : Exception do
     begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmCadProdutoLocacao.RecalcularEstoque1Click(Sender: TObject);
+begin
+  inherited;
+  try
+    if (MessageDlg('Tem certeza que deseja ajustar Estoque dos Produtos?', mtConfirmation, mbYesNo, 0) <> mrYes) then
+      exit;
+    UClassProduto.AtualizarEstoqueProdutos;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMProduto.fdqryTB_PRODUTO), mtWarning, [mbOK], 0);
     end;
   end;
 end;

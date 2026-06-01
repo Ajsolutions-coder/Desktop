@@ -1,5 +1,5 @@
 inherited FrmMovEmprestimo: TFrmMovEmprestimo
-  Caption = 'Movimenta'#231#227'o de Empr'#233'stimos'
+  Caption = 'Empr'#233'stimos'
   ClientHeight = 570
   ClientWidth = 978
   OnClose = FormClose
@@ -18,24 +18,29 @@ inherited FrmMovEmprestimo: TFrmMovEmprestimo
       ExplicitWidth = 968
       inherited btnFiltrar: TBitBtn
         Left = 124
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 124
       end
       inherited btnVisualizar: TBitBtn
         Left = 227
+        DoubleBuffered = True
         ExplicitLeft = 227
       end
       inherited btnIncluir: TBitBtn
         Left = 330
+        DoubleBuffered = True
         ExplicitLeft = 330
       end
       inherited btnAlterar: TBitBtn
         Left = 433
+        DoubleBuffered = True
         ExplicitLeft = 433
       end
       inherited btnExcluir: TBitBtn
         Left = 850
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 850
@@ -43,20 +48,24 @@ inherited FrmMovEmprestimo: TFrmMovEmprestimo
       end
       inherited btnCancelar: TBitBtn
         Left = 536
+        DoubleBuffered = True
         ExplicitLeft = 536
       end
       inherited btnImprimir: TBitBtn
         Left = 639
+        DoubleBuffered = True
         ExplicitLeft = 639
       end
       inherited btnSair: TBitBtn
         Left = 742
+        DoubleBuffered = True
         ExplicitLeft = 742
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 968
       Height = 403
+      ExplicitTop = 5
       ExplicitWidth = 968
       ExplicitHeight = 403
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

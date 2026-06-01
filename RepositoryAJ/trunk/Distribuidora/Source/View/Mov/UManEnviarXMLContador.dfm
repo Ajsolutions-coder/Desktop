@@ -1,16 +1,18 @@
 inherited frmManEnviarXMLContador: TfrmManEnviarXMLContador
+  BorderIcons = [biSystemMenu, biMaximize]
   Caption = 'Enviar XML por E-Mail'
   ClientHeight = 571
   ClientWidth = 1173
+  WindowState = wsMaximized
   OnClose = FormClose
-  ExplicitWidth = 1185
-  ExplicitHeight = 609
+  ExplicitWidth = 1189
+  ExplicitHeight = 610
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 511
     Width = 1173
-    ExplicitTop = 510
-    ExplicitWidth = 1169
+    ExplicitTop = 511
+    ExplicitWidth = 1173
     object lblStatus: TLabel [0]
       AlignWithMargins = True
       Left = 89
@@ -36,24 +38,25 @@ inherited frmManEnviarXMLContador: TfrmManEnviarXMLContador
       Left = 781
       Width = 130
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 777
+      ExplicitLeft = 781
       ExplicitWidth = 130
     end
     inherited btnConfirmar: TcxButton
       Left = 911
       Width = 130
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 907
+      ExplicitLeft = 911
       ExplicitWidth = 130
     end
     inherited btnFechar: TcxButton
       Left = 1041
       Width = 130
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1037
+      ExplicitLeft = 1041
       ExplicitWidth = 130
     end
     inherited btn1: TBitBtn
+      DoubleBuffered = True
       TabOrder = 4
     end
     object grpMarcar: TGroupBox
@@ -197,27 +200,26 @@ inherited frmManEnviarXMLContador: TfrmManEnviarXMLContador
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnNFeClick
-      ExplicitLeft = 647
     end
   end
   inherited pnlDados: TPanel
     Width = 1173
     Height = 511
-    ExplicitWidth = 1169
-    ExplicitHeight = 510
+    ExplicitWidth = 1173
+    ExplicitHeight = 511
     inherited pgcManutencao: TPageControl
       Width = 1169
       Height = 507
-      ExplicitWidth = 1165
-      ExplicitHeight = 506
+      ExplicitWidth = 1169
+      ExplicitHeight = 507
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 1161
         ExplicitHeight = 479
         inherited pnlDadosPrincipais: TPanel
           Width = 1161
           Height = 479
-          ExplicitWidth = 1157
-          ExplicitHeight = 478
+          ExplicitWidth = 1161
+          ExplicitHeight = 479
           object cxgrdCadastro: TcxGrid
             Left = 2
             Top = 77
@@ -231,8 +233,6 @@ inherited frmManEnviarXMLContador: TfrmManEnviarXMLContador
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 1153
-            ExplicitHeight = 399
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
@@ -393,7 +393,6 @@ inherited frmManEnviarXMLContador: TfrmManEnviarXMLContador
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 1153
             object grpModelo: TGroupBox
               AlignWithMargins = True
               Left = 348
@@ -699,7 +698,7 @@ inherited frmManEnviarXMLContador: TfrmManEnviarXMLContador
       PrinterPage.PageSize.Y = 297000
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
-      ReportDocument.CreationDate = 45974.685184687500000000
+      ReportDocument.CreationDate = 46090.773249826390000000
       OptionsDetails.StartFromFocusedView = True
       OptionsSize.AutoWidth = True
       OptionsView.Caption = False

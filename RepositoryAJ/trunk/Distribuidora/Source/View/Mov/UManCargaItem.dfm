@@ -1,55 +1,58 @@
 inherited FrmManCargaItem: TFrmManCargaItem
   Caption = 'Manuten'#231#227'o Pedidos da Carga'
-  ClientHeight = 294
+  ClientHeight = 300
   ClientWidth = 683
-  ExplicitWidth = 689
-  ExplicitHeight = 323
-  PixelsPerInch = 96
+  ExplicitWidth = 699
+  ExplicitHeight = 339
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 248
+    Top = 240
     Width = 683
-    ExplicitTop = 248
+    ExplicitTop = 234
     ExplicitWidth = 683
-    inherited btnFechar: TBitBtn
-      Left = 551
-      ExplicitLeft = 551
+    inherited btnConfirmar: TcxButton [0]
+      Left = 479
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 479
     end
-    inherited btnConfirmar: TBitBtn [1]
-      Left = 551
-      ExplicitLeft = 551
+    inherited btnFechar: TcxButton [1]
+      Left = 580
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 580
     end
-    inherited btnCancelar: TBitBtn [2]
-      Left = 425
-      ExplicitLeft = 425
+    inherited btnCancelar: TcxButton [2]
+      Left = 378
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 378
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 683
-    Height = 248
+    Height = 240
     ExplicitWidth = 683
-    ExplicitHeight = 248
+    ExplicitHeight = 234
     inherited pgcManutencao: TPageControl
       Width = 679
-      Height = 244
+      Height = 236
       ExplicitWidth = 679
-      ExplicitHeight = 244
+      ExplicitHeight = 230
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 671
-        ExplicitHeight = 216
+        ExplicitHeight = 208
         inherited pnlDadosPrincipais: TPanel
           Width = 671
-          Height = 216
+          Height = 208
           ExplicitWidth = 671
-          ExplicitHeight = 216
+          ExplicitHeight = 202
           object grpItem: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
             Width = 661
-            Height = 206
+            Height = 198
             Align = alClient
             Caption = '| Dados Pedido de Venda |'
             Font.Charset = DEFAULT_CHARSET
@@ -59,6 +62,7 @@ inherited FrmManCargaItem: TFrmManCargaItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitHeight = 192
             object lbl1: TLabel
               Left = 10
               Top = 24

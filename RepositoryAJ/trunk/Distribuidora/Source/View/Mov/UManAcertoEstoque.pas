@@ -126,7 +126,9 @@ begin
         Exit;
 
     vEstoqueNovo := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_ESTOQUE_NOVO.AsCurrency;
+
     UClassAcertoEstoque.FinalizarCadastro('CON', Acao, vPodeAtualizar);
+
     ModalResult := mrOk;
     //Self.Close;
   except

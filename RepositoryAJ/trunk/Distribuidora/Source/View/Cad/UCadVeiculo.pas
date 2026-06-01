@@ -28,7 +28,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TfrmCadVeiculo = class(TFrmCadPadrao)
@@ -47,7 +48,6 @@ type
     actAtivo: TAction;
     actInativo: TAction;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
@@ -141,19 +141,12 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TfrmCadVeiculo.FormClose(Sender: TObject; var Action: TCloseAction);
-begin
-  inherited;
-  UClassVeiculo.FecharQueryLista();
-  DMVeiculo.fdqryLISTA_VEICULO.SQL.Text := SqlPadrao;
-end;
-
 procedure TfrmCadVeiculo.FormShow(Sender: TObject);
 begin
   vAction:='act_Cad_Veiculo';
   inherited;
   // Guarda Sql Query
-  SqlPadrao := DMVeiculo.fdqryLISTA_VEICULO.SQL.Text;
+  DefinirQueryPadrao(DMVeiculo.fdqryLISTA_VEICULO);
   // Abrir a Query que apresenta os dados no GRID
   UClassVeiculo.FecharQueryLista;
   UClassVeiculo.AbrirQueryLista();

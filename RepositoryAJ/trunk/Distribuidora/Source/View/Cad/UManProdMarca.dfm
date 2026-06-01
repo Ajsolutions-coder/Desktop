@@ -2,48 +2,51 @@ inherited FrmManProdMarca: TFrmManProdMarca
   Caption = 'Manuten'#231#227'o de Marca de Produtos'
   ClientHeight = 203
   ClientWidth = 576
-  ExplicitWidth = 588
-  ExplicitHeight = 241
+  ExplicitWidth = 592
+  ExplicitHeight = 242
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 143
     Width = 576
-    ExplicitTop = 142
-    ExplicitWidth = 572
+    ExplicitTop = 143
+    ExplicitWidth = 576
     inherited btnCancelar: TcxButton
       Left = 271
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 267
+      ExplicitLeft = 271
     end
     inherited btnConfirmar: TcxButton
       Left = 372
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 368
+      ExplicitLeft = 372
     end
     inherited btnFechar: TcxButton
       Left = 473
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 469
+      ExplicitLeft = 473
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 576
     Height = 143
-    ExplicitWidth = 572
-    ExplicitHeight = 142
+    ExplicitWidth = 576
+    ExplicitHeight = 143
     inherited pgcManutencao: TPageControl
       Width = 572
       Height = 139
-      ExplicitWidth = 568
-      ExplicitHeight = 138
+      ExplicitWidth = 572
+      ExplicitHeight = 139
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 564
         ExplicitHeight = 111
         inherited pnlDadosPrincipais: TPanel
           Width = 564
           Height = 111
-          ExplicitWidth = 560
-          ExplicitHeight = 110
+          ExplicitWidth = 564
+          ExplicitHeight = 111
           object Label1: TLabel
             Left = 17
             Top = 15

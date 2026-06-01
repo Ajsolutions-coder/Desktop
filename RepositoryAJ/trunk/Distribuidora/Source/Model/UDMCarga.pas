@@ -4,10 +4,10 @@ interface
 
 uses
   System.SysUtils, System.Classes,
-
   Data.DB, FireDAC.Comp.DataSet, FireDAC.Comp.Client, FireDAC.Stan.Intf,
   FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, UDMBase, System.StrUtils,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  UDMBase, System.StrUtils,
   frxClass, frxDBSet;
 
 type
@@ -577,6 +577,13 @@ type
     fdqryLISTA_CHEQUE_RECEBIDOCAX_DESCRICAO: TStringField;
     dsLISTA_CHEQUE_RECEBIDO: TDataSource;
     fdqryTB_CARGACARG_DT_CONFERENCIA: TDateField;
+    fdqryTB_CARGAEMP_ENDERECO: TStringField;
+    fdqryTB_CARGAEMP_NUMERO: TStringField;
+    fdqryTB_CARGAEMP_BAIRRO: TStringField;
+    fdqryTB_CARGAEMP_COMPLEMENTO: TStringField;
+    fdqryTB_CARGAEMP_CEP: TStringField;
+    fdqryTB_CARGAEMP_CIDADE: TStringField;
+    fdqryTB_CARGAEMP_UF: TStringField;
     fdqryTB_CARGACARG_USUARIO_CONFERENCIA: TIntegerField;
     fdqryLISTA_DEVOLUCAO: TFDQuery;
     fdqryLISTA_DEVOLUCAODEV_STATUS: TStringField;
@@ -671,13 +678,10 @@ type
     fdqrySELECIONAR_PEDIDOSPEV_STATUS: TStringField;
     fdqryCARGA_CONFIGCARGC_ORDEM_ROMANEIO: TStringField;
     fdqryCARGA_CONFIGCARGC_ALTERAR_FATURADO: TStringField;
-    procedure rdprntCargaNewPage(Sender: TObject; Pagina: Integer);
-    procedure GMMapAfterPageLoaded(Sender: TObject; First: Boolean);
+
     procedure fdqryLISTA_CARGA_PRODUTOCalcFields(DataSet: TDataSet);
   private
-    { Private declarations }
   public
-    { Public declarations }
     Linha: Integer;
   end;
 
@@ -688,122 +692,27 @@ implementation
 
 {%CLASSGROUP 'Vcl.Controls.TControl'}
 
-uses UClassGlobal, UManCarga;
+uses
+  UClassGlobal;
 
 {$R *.dfm}
 
 procedure TDMCarga.fdqryLISTA_CARGA_PRODUTOCalcFields(DataSet: TDataSet);
+var
+  VQtdCarga: Currency;
+  VQtdPedido: Currency;
 begin
-  fdqryLISTA_CARGA_PRODUTOFC_QTDE_RESTANTE.AsCurrency := fdqryLISTA_CARGA_PRODUTOCARGP_QUANTIDADE.AsCurrency - fdqryLISTA_CARGA_PRODUTOQTDE_PEDIDO.AsCurrency;
+  VQtdCarga := 0;
+  VQtdPedido := 0;
+
+  if not fdqryLISTA_CARGA_PRODUTOCARGP_QUANTIDADE.IsNull then
+    VQtdCarga := fdqryLISTA_CARGA_PRODUTOCARGP_QUANTIDADE.AsCurrency;
+
+  if not fdqryLISTA_CARGA_PRODUTOQTDE_PEDIDO.IsNull then
+    VQtdPedido := fdqryLISTA_CARGA_PRODUTOQTDE_PEDIDO.AsCurrency;
+
+  fdqryLISTA_CARGA_PRODUTOFC_QTDE_RESTANTE.AsCurrency := VQtdCarga - VQtdPedido;
 end;
 
-procedure TDMCarga.GMMapAfterPageLoaded(Sender: TObject; First: Boolean);
-begin
-//  GMMap.DoMap;
-end;
-
-procedure TDMCarga.rdprntCargaNewPage(Sender: TObject; Pagina: Integer);
-begin
-{        10        20        30        40        50        60        70        80        90
-1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890
-|   000000  XXXXXXXXXXXXXXXXXXXXXXXXXXX                              CX   00.000,000  000,000 |
-|---------------------------------------------------------------------------------------------|
-|                                   MINAS RIO AUTO SERVICO                                    |
-|	ROMANEIO DE CARGA                   Fone - (32) 35413217                   99/99/9999 99:99 |
-|---------------------------------------------------------------------------------------------|
-|CARGA: 000429 - DESCRICAO                          SAIDA: 23/04/1499  HORA: 14:51    PAG: 01 |
-|TRANSPORTADOR: 0704 - PARMASOFT LTDA.                                                        |
-|AJUDANTE: NOME DO AJUDANTE                                                                   |
-|---------------------------------------------------------------------------------------------|
-|SEQ PEDIDO  NF    CLIENTE RAZAO SOCIAL          ENDERECO            FORMA PAGTO        TOTAL |
-|---------------------------------------------------------------------------------------------|
-|001 807138 999999 0000001 NOME CLIENTE          ENDERECO DO CLIENTE BOLETO A PR 28 00.005,37 |
-|---------------------------------------------------------------------------------------------|
-|   CODIGO  DESCRICAO MERCADORIA                                  UN     QTDE      PESO       |
-|   --------------------------------------------------------------------------------------    |
-|   000000  XXXXXXXXXXXXXXXXXXXXXXXXXXX                           CX  00.000,000  000,000     |
-|   000000  XXXXXXXXXXXXXXXXXXXXXXXXXXX                           CX  00.000,000  000,000     |
-|---------------------------------------------------------------------------------------------|
-|002 807138 999999 0000001 NOME CLIENTE          ENDERECO DO CLIENTE BOLETO A PR 28 00.005,37 |
-|---------------------------------------------------------------------------------------------|
-|   CODIGO  DESCRICAO MERCADORIA                                      UN     QTDE      PESO   |
-|   ------------------------------------------------------------------------------------------|
-|   000000  XXXXXXXXXXXXXXXXXXXXXXXXXXX                               CX  00.000,000  000,000 |
-|   000000  XXXXXXXXXXXXXXXXXXXXXXXXXXX                               CX  00.000,000  000,000 |
-|   ------------------------------------------------------------------------------------------|
-|003 807138 999999 0000001 NOME CLIENTE          ENDERECO DO CLIENTE BOLETO A PR 28 00.005,37 |
-|   CODIGO  DESCRICAO MERCADORIA                                      UN     QTDE      PESO   |
-|   000000  XXXXXXXXXXXXXXXXXXXXXXXXXXX                               CX  00.000,000  000,000 |
-|   000000  XXXXXXXXXXXXXXXXXXXXXXXXXXX                               CX  00.000,000  000,000 |
-|   000000  XXXXXXXXXXXXXXXXXXXXXXXXXXX                               CX  00.000,000  000,000 |
-|004 807138 999999 0000001 NOME CLIENTE          ENDERECO DO CLIENTE BOLETO A PR 28 00.005,37 |
-|    ######0                                                                                         |
-|                                                                                CONTINUA ->  |
-|---------------------------------------------------------------------------------------------|
-| QTDE PEDIDOS      VOLUMES     MT.CUBICOS     PESO BRUTO     PESO LIQUIDO     TOTAL DA CARGA |
-|  999.999.999  999.999.999     999.999,99     999.999,99       999.999,99     999.011.214,23
-|---------------------------------------------------------------------------------------------|
-+----------------------------------+ OBSERVACAO:                                              |
-|                                  |                                                          |
-| BOLETO   :_____________________  |                                                          |
-|                                  |                                                          |
-| MOEDA    :_____________________  |                                                          |
-|                                  |                                                          |
-| CHEQUE   :_____________________  |                                                          |
-|                                  |                                                          |
-| NOTINHA  :_____________________  |                                                          |
-|                                  |                                                          |
-| CEDULAS  :_____________________  |                                                          |
-|                                  |                                                          |
-| TOTAL>>> :_____________________  |                                                          |
-+----------------------------------+----------------------------------------------------------+
-}
-
-{ Romaneio de carregamento
-         10        20        30        40        50        60        70        80        90
-1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890
-|---------------------------------------------------------------------------------------------|
-|                                   MINAS RIO AUTO SERVICO                                    |
-|	ROMANEIO DE CARREGAMENTO           Fone - (32) 35413217                    99/99/9999 99:99 |
-|---------------------------------------------------------------------------------------------|
-|CARGA: 000429                                      SAIDA: 23/04/1499  HORA: 14:51    PAG: 01 |
-|TRANSPORTADOR: 0704 - PARMASOFT LTDA.                                                        |
-|VEICULO: 001 - NOME DO VEICULO       PLACA: XXXX-XXXX   AJUDANTE: NOME DO AJUDANTE           |
-|---------------------------------------------------------------------------------------------|
-| QUANT      QT CONF   UN   DESCRICAO MERCADORIA                           CODIGO  LOCALIZACAO|
-|---------------------------------------------------------------------------------------------|
-|10.565,555  ________  CX   DESCRICAO MERCADORIA                         00000001  DESCRICAO  |
-|       100            UN   DESCRICAO MERCADORIA                         00000001  DESCRICAO  |
-|       100            CJT  DESCRICAO MERCADORIA                         00000001  DESCRICAO  |
-|       100                 DESCRICAO MERCADORIA                         00000001  DESCRICAO  |
-|                                                                                             |
-|                                                                                CONTINUA ->  |
-|---------------------------------------------------------------------------------------------|
-| QTDE PRODUTOS            MT.CUBICOS             PESO BRUTO             PESO LIQUIDO         |
-|  999.999.999            999.999.999             999.999,99               999.999,99         |
-|---------------------------------------------------------------------------------------------|
-}
-
-  if (DMCarga.Linha > 52) and (DMCarga.Linha < 62)  then
-    Exit;
-
-//  rdprntCarga.Imp(1, 1, '+---------------------------------------------------------------------------------------------+');
-//  rdprntCarga.LinhaH(1, 01, 96, 0, false); //Imprime linha separando
-//  rdprntCarga.Impf(1, Round(48 - (Length(TGlobal.GetInstance.EmpRazao_social)/2)), TGlobal.GetInstance.EmpRazao_social, [comp12, negrito]);
-//  rdprntCarga.Impf(3, 38, 'FONE: ' + UClassGlobal.TGlobal.GetInstance.EmpTelefone, []);
-//  rdprntCarga.Imp(3, 78, FormatDateTime('DD/MM/YYYY HH:MM', getNow));
-//  rdprntCarga.LinhaH(4, 01, 96, 0, false); //Imprime linha separando
-//  rdprntCarga.Imp(5, 2, copy('CARGA: ' + FormatFloat('000000', DMCarga.fdqryIMPRIMIR_CARGACARG_ID.AsInteger) + ifthen(DMCarga.fdqryIMPRIMIR_CARGACARG_DESCRICAO.AsString = EmptyStr, ' ', ' - ' + DMCarga.fdqryIMPRIMIR_CARGACARG_DESCRICAO.AsString), 01, 50));
-//  rdprntCarga.Imp(5, 53, 'SAIDA: ' + FormatDateTime('DD/MM/YYYY', DMCarga.fdqryIMPRIMIR_CARGACARG_DT_SAIDA.AsDateTime));
-//  rdprntCarga.Imp(5, 72, 'HORA: ' + FormatDateTime('HH:MM:SS', DMCarga.fdqryIMPRIMIR_CARGACARG_HORA_SAIDA.AsDateTime));
-//  rdprntCarga.Imp(5, 87, 'PAG: ' + FormatFloat('00', Pagina)); // aqui é método de contagem de páginas
-//  rdprntCarga.Imp(6, 2, 'TRANSPORTADOR: ' + Copy(DMCarga.fdqryIMPRIMIR_CARGACARG_TRANSPORTADOR.AsString + ' - ' + DMCarga.fdqryIMPRIMIR_CARGATRANSP_RSOCIAL_NOME.AsString, 01, 90) );
-//  rdprntCarga.Imp(7, 02, 'VEICULO: ' + Copy(DMCarga.fdqryIMPRIMIR_CARGACARG_VEICULO.AsString + ' - ' + DMCarga.fdqryIMPRIMIR_CARGAVEI_DESCRICAO.AsString, 01, 26) );
-//  rdprntCarga.Imp(7, 39, 'PLACA: ' + Copy(DMCarga.fdqryIMPRIMIR_CARGACARG_PLACA.AsString, 01, 10) );
-//  rdprntCarga.Imp(7, 58, 'AJUDANTE: ' + Copy(DMCarga.fdqryIMPRIMIR_CARGACARG_AJUDANTE.AsString, 01, 27) );
-//  rdprntCarga.LinhaH(8, 01, 96, 0, false); //Imprime linha separando
-//
-//  DMCarga.Linha := 11;
-end;
 
 end.

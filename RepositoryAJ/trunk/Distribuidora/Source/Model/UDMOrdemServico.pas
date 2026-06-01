@@ -495,7 +495,6 @@ type
     fdqryLISTA_SETOR_FATTIPM_DESCRICAO: TStringField;
     fdqryLISTA_SETOR_FATOSS_TOTAL_SETOR: TBCDField;
     fdqryIMPRIMIR_OS_ITEMOSS_TOTAL_SETOR: TBCDField;
-    fdqryIMPRIMIR_OSOS_STATUS: TStringField;
     fdqryTB_ORDEM_SERVICO_ITEMOSI_MEDIDAS_SETOR: TStringField;
     fdqryIMPRIMIR_OS_ITEMOSI_MEDIDAS_SETOR: TStringField;
     fdqryIMPRIMIR_OS_ITEMOSI_SETOR_COM_MEDIDA: TStringField;
@@ -506,6 +505,7 @@ type
     fdqryLISTA_ORDEM_SERVICO_ITEMOSI_MEDIDAS_SETOR: TStringField;
     fdqryLISTA_ORDEM_SERVICOCID_NOME: TStringField;
     fdqryLISTA_ORDEM_SERVICOEST_SIGLA: TStringField;
+    fdqryIMPRIMIR_OSOS_STATUS: TStringField;
     procedure fdqryTB_ORDEM_SERVICOCalcFields(DataSet: TDataSet);
 
   private

@@ -1,50 +1,53 @@
 inherited FrmFtrMovimentoCaixa: TFrmFtrMovimentoCaixa
   Caption = 'Filtro de Movimento de Caixa'
-  ClientHeight = 414
+  ClientHeight = 426
   ClientWidth = 473
   OnClose = FormClose
-  ExplicitWidth = 479
-  ExplicitHeight = 443
-  PixelsPerInch = 96
+  ExplicitWidth = 489
+  ExplicitHeight = 465
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 368
+    Top = 366
     Width = 473
-    ExplicitTop = 368
+    ExplicitTop = 354
     ExplicitWidth = 473
-    inherited btnFechar: TBitBtn
-      Left = 341
-      ExplicitLeft = 341
+    inherited btnCancelar: TcxButton
+      Left = 168
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 168
     end
-    inherited btnCancelar: TBitBtn
-      Left = 216
-      ExplicitLeft = 216
+    inherited btnConfirmar: TcxButton
+      Left = 269
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 269
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 341
-      ExplicitLeft = 341
+    inherited btnFechar: TcxButton
+      Left = 370
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 370
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 473
-    Height = 368
+    Height = 366
     ExplicitWidth = 473
-    ExplicitHeight = 368
+    ExplicitHeight = 354
     inherited pgcManutencao: TPageControl
       Width = 469
-      Height = 364
+      Height = 362
       ExplicitWidth = 469
-      ExplicitHeight = 364
+      ExplicitHeight = 350
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 461
-        ExplicitHeight = 336
+        ExplicitHeight = 334
         inherited pnlDadosPrincipais: TPanel
           Width = 461
-          Height = 336
+          Height = 334
           ExplicitWidth = 461
-          ExplicitHeight = 336
+          ExplicitHeight = 322
           object pnl1: TPanel
             Left = 2
             Top = 2

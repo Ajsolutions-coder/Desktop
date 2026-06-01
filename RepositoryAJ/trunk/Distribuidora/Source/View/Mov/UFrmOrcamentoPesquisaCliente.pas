@@ -28,7 +28,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxCore;
+  dxScrollbarAnnotations, dxCore, dxUIAClasses, dxSkinWXI, cxGroupBox,
+  cxRadioGroup;
 
 type
   TFrmOrcamentoPesquisaCliente = class(TForm)
@@ -36,11 +37,9 @@ type
     cxStyleRepository1: TcxStyleRepository;
     cxStyle1: TcxStyle;
     cxStyle2: TcxStyle;
-    dxskncntrlr1: TdxSkinController;
     cxStyle3: TcxStyle;
     cxStyle4: TcxStyle;
     cxStyle5: TcxStyle;
-    edtFiltro: TEdit;
     pnlControles: TPanel;
     btnSair: TBitBtn;
     pnlPesquisaCliente: TPanel;
@@ -90,14 +89,16 @@ type
     mmoAlerta: TcxMemo;
     Label2: TLabel;
     tmrPesquisa: TTimer;
-    Label6: TLabel;
-    lblTipoConsulta: TLabel;
     cxgrdbclmnGrid1DBTableView1VEI_PLACA: TcxGridDBColumn;
     dbedtCLI_CEP1: TcxDBTextEdit;
     lbl311: TLabel;
     Label7: TLabel;
     dbedtVDR_FANTASIA_APELIDO: TcxDBTextEdit;
+    pnl1: TPanel;
+    edtFiltro: TEdit;
+    cxrdgrpTipo: TcxRadioGroup;
     procedure FormShow(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
     procedure cxgrdbtblvwGrid1DBTableView1KeyDown(Sender: TObject;
       var Key: Word; Shift: TShiftState);
     procedure edtFiltroKeyDown(Sender: TObject; var Key: Word;
@@ -119,6 +120,7 @@ type
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
   private
     { Private declarations }
+    FFocoInicialAplicado: Boolean;
     function VerificarMsgAlerta(): Boolean;
     procedure GravarIni();
     procedure CarregarConfiguracaoIni();
@@ -136,7 +138,7 @@ implementation
 
 {$R *.dfm}
 
-uses UDMOrcamento, UClassOrcamento, UManCliente, UClassGlobal;
+uses UDMOrcamento, UClassOrcamento, UManCliente, UClassGlobal, UDMBase;
 
 procedure TFrmOrcamentoPesquisaCliente.btnIncluirClienteClick(Sender: TObject);
 var
@@ -148,7 +150,7 @@ begin
     FrmManCliente := TFrmManCliente.Create(Self, 'I', vAberturaCliente);
     FrmManCliente.ShowModal;
   finally
-    FrmManCliente.Release;
+    FreeAndNil(FrmManCliente);
   end;
   DMOrcamento.fdqryPESQUISA_CLIENTE.Refresh;
 end;
@@ -174,13 +176,7 @@ begin
     vTipoConsulta := vArquivoINI.ReadInteger ('ECF','Tipo_Consulta_Cliente', vTipoConsulta);
   finally
     FreeAndNil(vArquivoINI);
-
-    if (vTipoConsulta = 0) then
-      lblTipoConsulta.Caption := 'CONTÉM'
-    else
-      lblTipoConsulta.Caption := 'COMEÇA';
-
-    lblTipoConsulta.Refresh;
+    cxrdgrpTipo.ItemIndex := vTipoConsulta;
   end;
 end;
 
@@ -227,8 +223,11 @@ end;
 
 procedure TFrmOrcamentoPesquisaCliente.cxgrdClientesEnter(Sender: TObject);
 begin
-  if not(DMOrcamento.fdqryPESQUISA_CLIENTE.RecordCount > 0) then
-    edtFiltro.SetFocus;
+  if not (DMOrcamento.fdqryPESQUISA_CLIENTE.RecordCount > 0) then
+  begin
+    if edtFiltro.CanFocus then
+      edtFiltro.SetFocus;
+  end;
 end;
 
 procedure TFrmOrcamentoPesquisaCliente.edtFiltroChange(Sender: TObject);
@@ -260,7 +259,10 @@ begin
 //      end;
 //    end;
     if (DMOrcamento.fdqryPESQUISA_CLIENTE.RecordCount > 0) then
-      cxgrdClientes.SetFocus;
+    begin
+      if cxgrdClientes.CanFocus then
+        cxgrdClientes.SetFocus;
+    end;
   end
   else
   if ((Key = VK_ESCAPE) and (btnSair.Enabled = True)) then
@@ -307,16 +309,28 @@ end;
 
 procedure TFrmOrcamentoPesquisaCliente.FormShow(Sender: TObject);
 begin
-  Self.Height := 734;
-  Self.Width := 1100;
   vPodeFechar := False;
-  edtFiltro.Clear;
-  edtFiltro.SetFocus;
   vPrimeiraConsula := True;
+  FFocoInicialAplicado := False;
+
+  //Self.WindowState := wsMaximized;
+
+  edtFiltro.Clear;
   CarregarConfiguracaoIni;
-  Self.BringToFront;
+
   tmrPesquisa.Enabled := True;
   DMOrcamento.fdqryPESQUISA_CLIENTE.Filtered := False;
+end;
+
+procedure TFrmOrcamentoPesquisaCliente.FormActivate(Sender: TObject);
+begin
+  if FFocoInicialAplicado then
+    Exit;
+
+  FFocoInicialAplicado := True;
+
+  if edtFiltro.CanFocus then
+    edtFiltro.SetFocus;
 end;
 
 procedure TFrmOrcamentoPesquisaCliente.GravarIni;

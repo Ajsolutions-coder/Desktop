@@ -1,18 +1,18 @@
 inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
-  Caption = 'Manuten'#231#227'o de Boletos Banc'#225'rios - Retorno'
+  Caption = 'Retorno'
   ClientHeight = 626
   ClientWidth = 1285
   OnClose = FormClose
-  ExplicitWidth = 1297
-  ExplicitHeight = 664
+  ExplicitWidth = 1301
+  ExplicitHeight = 665
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 566
     Width = 1285
     Caption = '| Processando |'
     Font.Style = [fsBold]
-    ExplicitTop = 565
-    ExplicitWidth = 1281
+    ExplicitTop = 566
+    ExplicitWidth = 1285
     inherited btnCancelar: TcxButton
       AlignWithMargins = True
       Left = 675
@@ -21,7 +21,7 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
       Height = 50
       Margins.Left = 0
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 671
+      ExplicitLeft = 675
       ExplicitTop = 5
       ExplicitWidth = 149
       ExplicitHeight = 50
@@ -34,7 +34,7 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
       Height = 50
       Margins.Left = 0
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 518
+      ExplicitLeft = 523
       ExplicitTop = 5
       ExplicitWidth = 149
       ExplicitHeight = 50
@@ -47,12 +47,13 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
       Height = 50
       Margins.Left = 0
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1130
+      ExplicitLeft = 1131
       ExplicitTop = 5
       ExplicitWidth = 149
       ExplicitHeight = 50
     end
     inherited btn1: TBitBtn
+      DoubleBuffered = True
       TabOrder = 4
     end
     object pbProgresso: TcxProgressBar
@@ -106,7 +107,6 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnImprimirClick
-      ExplicitLeft = 977
     end
     object btnBaixarBoletas: TcxButton
       AlignWithMargins = True
@@ -130,37 +130,41 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnBaixarBoletasClick
-      ExplicitLeft = 824
     end
   end
   inherited pnlDados: TPanel
     Width = 1285
     Height = 566
-    ExplicitWidth = 1281
-    ExplicitHeight = 565
-    inherited pgcManutencao: TPageControl
+    ExplicitWidth = 1285
+    ExplicitHeight = 566
+    inherited pgcManutencao: TcxPageControl
       Width = 1281
       Height = 562
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 1277
-      ExplicitHeight = 561
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 1273
-        ExplicitHeight = 534
+      ExplicitTop = 2
+      ExplicitWidth = 1281
+      ExplicitHeight = 562
+      ClientRectBottom = 562
+      ClientRectRight = 1281
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 1281
+        ExplicitHeight = 538
         inherited pnlDadosPrincipais: TPanel
-          Width = 1273
-          Height = 534
+          Width = 1281
+          Height = 538
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ExplicitWidth = 1269
-          ExplicitHeight = 533
+          ExplicitTop = 0
+          ExplicitWidth = 1281
+          ExplicitHeight = 538
           object grp1: TGroupBox
             AlignWithMargins = True
             Left = 8
             Top = 5
-            Width = 1257
+            Width = 1265
             Height = 55
             Align = alTop
             Caption = '| Arquivo Retorno |'
@@ -174,9 +178,8 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 1253
             object btnAbrirArquivoRetorno: TBitBtn
-              Left = 1104
+              Left = 1112
               Top = 15
               Width = 148
               Height = 35
@@ -268,8 +271,8 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
             AlignWithMargins = True
             Left = 8
             Top = 66
-            Width = 1257
-            Height = 460
+            Width = 1265
+            Height = 464
             Align = alClient
             Caption = '| Boletos do Arquivo Retorno |'
             Font.Charset = DEFAULT_CHARSET
@@ -279,14 +282,12 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 1253
-            ExplicitHeight = 459
             object cxgrdRetorno: TcxGrid
               AlignWithMargins = True
               Left = 5
               Top = 18
-              Width = 1247
-              Height = 379
+              Width = 1255
+              Height = 383
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -295,8 +296,6 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
               Font.Style = []
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 1243
-              ExplicitHeight = 378
               object cxgrdbtblvwRetorno: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 ScrollbarAnnotations.CustomAnnotations = <>
@@ -489,8 +488,8 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
             end
             object pnlLegenda: TPanel
               Left = 2
-              Top = 400
-              Width = 1253
+              Top = 404
+              Width = 1261
               Height = 58
               Align = alBottom
               BevelInner = bvRaised
@@ -505,12 +504,10 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 1
-              ExplicitTop = 399
-              ExplicitWidth = 1249
               object grpLegenda: TGroupBox
                 Left = 5
                 Top = 2
-                Width = 1243
+                Width = 1251
                 Height = 51
                 Align = alClient
                 Caption = '| Legenda |'
@@ -521,7 +518,6 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
                 Font.Style = [fsBold]
                 ParentFont = False
                 TabOrder = 0
-                ExplicitWidth = 1239
                 object lblAberto: TLabel
                   Left = 190
                   Top = 33
@@ -1039,14 +1035,14 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
           end
         end
       end
-      object tsRetornoBoletos: TTabSheet
+      object tsRetornoBoletos: TcxTabSheet
         Caption = 'Boletos Processados'
         ImageIndex = 1
         object Panel1: TPanel
           Left = 0
           Top = 0
-          Width = 1273
-          Height = 534
+          Width = 1281
+          Height = 538
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1060,8 +1056,8 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
             AlignWithMargins = True
             Left = 8
             Top = 5
-            Width = 1257
-            Height = 521
+            Width = 1265
+            Height = 525
             Align = alClient
             Caption = '| Espelho Retorno Boletos |'
             Font.Charset = DEFAULT_CHARSET
@@ -1075,8 +1071,8 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
               AlignWithMargins = True
               Left = 5
               Top = 18
-              Width = 1247
-              Height = 498
+              Width = 1255
+              Height = 502
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -1258,14 +1254,14 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
           end
         end
       end
-      object tsNaoEncontrados: TTabSheet
+      object tsNaoEncontrados: TcxTabSheet
         Caption = 'Boletos n'#227'o processados'
         ImageIndex = 2
         object Panel2: TPanel
           Left = 0
           Top = 0
-          Width = 1273
-          Height = 534
+          Width = 1281
+          Height = 538
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1279,8 +1275,8 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
             AlignWithMargins = True
             Left = 8
             Top = 5
-            Width = 1257
-            Height = 521
+            Width = 1265
+            Height = 525
             Align = alClient
             Caption = '| Espelho Retorno Boletos |'
             Font.Charset = DEFAULT_CHARSET
@@ -1294,8 +1290,8 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
               AlignWithMargins = True
               Left = 5
               Top = 18
-              Width = 1247
-              Height = 498
+              Width = 1255
+              Height = 502
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -1773,7 +1769,7 @@ inherited FrmManBoletoRetorno: TFrmManBoletoRetorno
       PrinterPage._dxMeasurementUnits_ = 0
       PrinterPage._dxLastMU_ = 2
       ReportDocument.Caption = 'Impress'#227'o Arquivo Retorno'
-      ReportDocument.CreationDate = 45905.766759131950000000
+      ReportDocument.CreationDate = 46170.939517824070000000
       ReportTitle.Text = 'Arquivo Retorno'
       ShowPageFooter = False
       ShowPageHeader = False

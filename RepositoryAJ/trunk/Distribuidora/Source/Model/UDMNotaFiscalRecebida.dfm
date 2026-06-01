@@ -89,7 +89,9 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
       '   and'
       '      (tb_natureza_operacao.nop_emitir_receber = '#39'R'#39')'
       '   and '
-      '      (tb_nota_fiscal.nf_dt_emissao = :nf_dt_emissao)'
+      
+        '      (cast(tb_nota_fiscal.nf_dt_lancamento as date) = :nf_dt_em' +
+        'issao)'
       '   )'
       'order by tb_nota_fiscal.nf_id desc')
     Left = 80
@@ -5823,7 +5825,7 @@ object DMNotaFiscalRecebida: TDMNotaFiscalRecebida
     Top = 168
   end
   object frxrprtREL_CONF_ENT_NFE: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]

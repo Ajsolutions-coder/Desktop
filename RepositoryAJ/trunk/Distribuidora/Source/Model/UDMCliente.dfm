@@ -369,7 +369,8 @@ object DMCliente: TDMCliente
       '    tb_cliente.cli_cnpj_cpf,'
       '    tb_cliente.cli_ie_rg,'
       '    tb_cliente.cli_tipo_pessoa,'
-      '    tb_cidade.cid_nome    '
+      '    tb_cliente.cli_status,'
+      '    tb_cidade.cid_nome       '
       'from tb_cliente'
       
         '  left outer join tb_cidade on (tb_cliente.cli_cidade = tb_cidad' +
@@ -387,9 +388,7 @@ object DMCliente: TDMCliente
     ParamData = <
       item
         Name = 'CLI_EMPRESA'
-        DataType = ftInteger
         ParamType = ptInput
-        Value = Null
       end>
     object fdqryPESQUISA_CLIENTECLI_ID: TIntegerField
       DisplayLabel = 'C'#243'digo'
@@ -444,6 +443,7 @@ object DMCliente: TDMCliente
     end
   end
   object dsPESQUISA_CLIENTE: TDataSource
+    AutoEdit = False
     DataSet = fdqryPESQUISA_CLIENTE
     Left = 388
     Top = 80
@@ -453,51 +453,7 @@ object DMCliente: TDMCliente
     Transaction = fdtrnsCliente
     SQL.Strings = (
       'select '
-      '    tb_cliente.cli_empresa,'
-      '    tb_cliente.cli_id,'
-      '    tb_cliente.cli_preco_venda_custo,'
-      '    tb_cliente.cli_tipo_pessoa,'
-      '    tb_cliente.cli_rsocial_nome,'
-      '    tb_cliente.cli_fantasia_apelido,'
-      '    tb_cliente.cli_cnpj_cpf,'
-      '    tb_cliente.cli_ie_rg,'
-      '    tb_cliente.cli_endereco_entrega,'
-      '    tb_cliente.cli_endereco_cobranca,'
-      '    tb_cliente.cli_endereco,'
-      '    tb_cliente.cli_complemento,'
-      '    tb_cliente.cli_numero,'
-      '    tb_cliente.cli_bairro,'
-      '    tb_cliente.cli_cidade,'
-      '    tb_cliente.cli_cep,'
-      '    tb_cliente.cli_telefone,'
-      '    tb_cliente.cli_fax,'
-      '    tb_cliente.cli_celular,'
-      '    tb_cliente.cli_bloqueado,'
-      '    tb_cliente.cli_email,'
-      '    tb_cliente.cli_contato,'
-      '    tb_cliente.cli_observacao,'
-      '    tb_cliente.cli_mensagem_alerta,'
-      '    tb_cliente.cli_dt_cadastro,'
-      '    tb_cliente.cli_dt_nascimento,'
-      '    tb_cliente.cli_nacionalidade,'
-      '    tb_cliente.cli_estado_civil,'
-      '    tb_cliente.cli_profissao,'
-      '    tb_cliente.cli_limite_credito,'
-      '    tb_cliente.cli_comprador_autorizado_1,'
-      '    tb_cliente.cli_comprador_autorizado_2,'
-      '    tb_cliente.cli_tel_comp_autorizado_1,'
-      '    tb_cliente.cli_tel_comp_autorizado_2,'
-      '    tb_cliente.cli_especial,'
-      '    tb_cliente.cli_esp_percentual_desconto,'
-      '    tb_cliente.cli_forma_pgto,'
-      '    tb_cliente.cli_forma_pagto_tablet,'
-      '    tb_cliente.cli_alterar_forma_pagto,'
-      '    tb_cliente.cli_ajustar,'
-      '    tb_cliente.cli_ajuste,'
-      '    tb_cliente.cli_regime,'
-      '    tb_cliente.cli_rede,'
-      '    tb_cliente.cli_permite_desconto,'
-      '    tb_cliente.cli_tabela_preco,'
+      '    tb_cliente.*,'
       
         '    (select coalesce(valor_disponivel, 0) from sp_limite_disponi' +
         'vel(tb_cliente.cli_empresa, tb_cliente.cli_id, current_date))as ' +
@@ -505,35 +461,8 @@ object DMCliente: TDMCliente
       
         '    (coalesce(tb_cliente.cli_limite_credito, 0)) - (select coale' +
         'sce(valor_disponivel, 0) from sp_limite_disponivel(tb_cliente.cl' +
-        'i_empresa, tb_cliente.cli_id, current_date))as limite_utilizado,'
-      '    tb_cliente.cli_status,'
-      '    tb_cliente.cli_editado,'
-      '    tb_cliente.cli_vendedor,'
-      '    tb_cliente.cli_supervisor,'
-      '    tb_cliente.cli_redespacho,'
-      '    tb_cliente.cli_tipo_frete_red,'
-      '    tb_cliente.cli_grupo,'
-      '    tb_cliente.cli_nr_parcelas,'
-      '    tb_cliente.cli_intervalo,'
-      '    tb_cliente.cli_regiao,'
-      '    tb_cliente.cli_gerar_boletos,'
-      '    tb_cliente.cli_vcto_boleto,'
-      '    tb_cliente.cli_porcentagem_mensalidade,'
-      '    tb_cliente.cli_valor_mensalidade,'
-      '    tb_cliente.cli_dt_inicio,'
-      '    tb_cliente.cli_comissao_preposto,'
-      '    tb_cliente.cli_plano_contas,'
-      '    tb_cliente.cli_gerar_13,'
-      '    tb_cliente.cli_trabalho_endereco,'
-      '    tb_cliente.cli_trabalho_numero,'
-      '    tb_cliente.cli_trabalho_complemento,'
-      '    tb_cliente.cli_trabalho_bairro,'
-      '    tb_cliente.cli_trabalho_cep,'
-      '    tb_cliente.cli_trabalho_razao,'
-      '    tb_cliente.cli_trabalho_telefone,'
-      '    tb_cliente.cli_trabalho_cidade,'
-      '    tb_cliente.cli_trabalho_uf,'
-      '    tb_cliente.cli_dias_carencia'
+        'i_empresa, tb_cliente.cli_id, current_date))as limite_utilizado ' +
+        '  '
       'from tb_cliente'
       'where '
       '   ('
@@ -984,6 +913,245 @@ object DMCliente: TDMCliente
       Origin = 'CLI_TRABALHO_UF'
       Size = 2
     end
+    object fdqryTB_CLIENTECLI_PRAZO: TIntegerField
+      FieldName = 'CLI_PRAZO'
+      Origin = 'CLI_PRAZO'
+    end
+    object fdqryTB_CLIENTECLI_SALDO: TBCDField
+      FieldName = 'CLI_SALDO'
+      Origin = 'CLI_SALDO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_CLIENTECLI_TIPO_TRIBUTACAO: TStringField
+      FieldName = 'CLI_TIPO_TRIBUTACAO'
+      Origin = 'CLI_TIPO_TRIBUTACAO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_SELECIONADO: TStringField
+      FieldName = 'CLI_SELECIONADO'
+      Origin = 'CLI_SELECIONADO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_NOME_MAE: TStringField
+      FieldName = 'CLI_NOME_MAE'
+      Origin = 'CLI_NOME_MAE'
+      Size = 255
+    end
+    object fdqryTB_CLIENTECLI_CONTRATO_RESPONSAVEL: TStringField
+      FieldName = 'CLI_CONTRATO_RESPONSAVEL'
+      Origin = 'CLI_CONTRATO_RESPONSAVEL'
+      Size = 255
+    end
+    object fdqryTB_CLIENTECLI_CONTRATO_CPF: TStringField
+      FieldName = 'CLI_CONTRATO_CPF'
+      Origin = 'CLI_CONTRATO_CPF'
+      Size = 11
+    end
+    object fdqryTB_CLIENTECLI_CONTRATO_CI: TStringField
+      FieldName = 'CLI_CONTRATO_CI'
+      Origin = 'CLI_CONTRATO_CI'
+      Size = 18
+    end
+    object fdqryTB_CLIENTECLI_CONTRATO: TStringField
+      FieldName = 'CLI_CONTRATO'
+      Origin = 'CLI_CONTRATO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_DT_CONTRATO: TDateField
+      FieldName = 'CLI_DT_CONTRATO'
+      Origin = 'CLI_DT_CONTRATO'
+    end
+    object fdqryTB_CLIENTECLI_CONVENIO: TIntegerField
+      FieldName = 'CLI_CONVENIO'
+      Origin = 'CLI_CONVENIO'
+    end
+    object fdqryTB_CLIENTECLI_GERAR_FINANCEIRO: TStringField
+      FieldName = 'CLI_GERAR_FINANCEIRO'
+      Origin = 'CLI_GERAR_FINANCEIRO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_REVENDA: TStringField
+      FieldName = 'CLI_REVENDA'
+      Origin = 'CLI_REVENDA'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_PES_ID: TIntegerField
+      FieldName = 'CLI_PES_ID'
+      Origin = 'CLI_PES_ID'
+    end
+    object fdqryTB_CLIENTECLI_LATITUDE: TFMTBCDField
+      FieldName = 'CLI_LATITUDE'
+      Origin = 'CLI_LATITUDE'
+      Precision = 18
+      Size = 10
+    end
+    object fdqryTB_CLIENTECLI_LONGITUDE: TFMTBCDField
+      FieldName = 'CLI_LONGITUDE'
+      Origin = 'CLI_LONGITUDE'
+      Precision = 18
+      Size = 10
+    end
+    object fdqryTB_CLIENTECLI_INSC_MUNICIPAL: TStringField
+      FieldName = 'CLI_INSC_MUNICIPAL'
+      Origin = 'CLI_INSC_MUNICIPAL'
+    end
+    object fdqryTB_CLIENTECLI_TRIBUTA_ICMS: TStringField
+      FieldName = 'CLI_TRIBUTA_ICMS'
+      Origin = 'CLI_TRIBUTA_ICMS'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_TRIBUTA_IPI: TStringField
+      FieldName = 'CLI_TRIBUTA_IPI'
+      Origin = 'CLI_TRIBUTA_IPI'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_TRANSPORTADOR: TIntegerField
+      FieldName = 'CLI_TRANSPORTADOR'
+      Origin = 'CLI_TRANSPORTADOR'
+    end
+    object fdqryTB_CLIENTECLI_TIPO_FRETE: TIntegerField
+      FieldName = 'CLI_TIPO_FRETE'
+      Origin = 'CLI_TIPO_FRETE'
+    end
+    object fdqryTB_CLIENTECLI_SERV_RESP_RETENCAO: TIntegerField
+      FieldName = 'CLI_SERV_RESP_RETENCAO'
+      Origin = 'CLI_SERV_RESP_RETENCAO'
+    end
+    object fdqryTB_CLIENTECLI_SERV_EXIGENCIA_ISS: TIntegerField
+      FieldName = 'CLI_SERV_EXIGENCIA_ISS'
+      Origin = 'CLI_SERV_EXIGENCIA_ISS'
+    end
+    object fdqryTB_CLIENTECLI_SERV_NR_PROCESSO: TStringField
+      FieldName = 'CLI_SERV_NR_PROCESSO'
+      Origin = 'CLI_SERV_NR_PROCESSO'
+      Size = 30
+    end
+    object fdqryTB_CLIENTECLI_SERV_ALIQ_ISS: TBCDField
+      FieldName = 'CLI_SERV_ALIQ_ISS'
+      Origin = 'CLI_SERV_ALIQ_ISS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_CLIENTECLI_SERV_ISS_RETIDO: TStringField
+      FieldName = 'CLI_SERV_ISS_RETIDO'
+      Origin = 'CLI_SERV_ISS_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_SERV_ALIQ_PIS: TBCDField
+      FieldName = 'CLI_SERV_ALIQ_PIS'
+      Origin = 'CLI_SERV_ALIQ_PIS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_CLIENTECLI_SERV_PIS_RETIDO: TStringField
+      FieldName = 'CLI_SERV_PIS_RETIDO'
+      Origin = 'CLI_SERV_PIS_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_SERV_ALIQ_COFINS: TBCDField
+      FieldName = 'CLI_SERV_ALIQ_COFINS'
+      Origin = 'CLI_SERV_ALIQ_COFINS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_CLIENTECLI_SERV_COFINS_RETIDO: TStringField
+      FieldName = 'CLI_SERV_COFINS_RETIDO'
+      Origin = 'CLI_SERV_COFINS_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_SERV_ALIQ_CSLL: TBCDField
+      FieldName = 'CLI_SERV_ALIQ_CSLL'
+      Origin = 'CLI_SERV_ALIQ_CSLL'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_CLIENTECLI_SERV_CSLL_RETIDO: TStringField
+      FieldName = 'CLI_SERV_CSLL_RETIDO'
+      Origin = 'CLI_SERV_CSLL_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_SERV_ALIQ_IR: TBCDField
+      FieldName = 'CLI_SERV_ALIQ_IR'
+      Origin = 'CLI_SERV_ALIQ_IR'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_CLIENTECLI_SERV_IR_RETIDO: TStringField
+      FieldName = 'CLI_SERV_IR_RETIDO'
+      Origin = 'CLI_SERV_IR_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_SERV_ALIQ_INSS: TBCDField
+      FieldName = 'CLI_SERV_ALIQ_INSS'
+      Origin = 'CLI_SERV_ALIQ_INSS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_CLIENTECLI_SERV_INSS_RETIDO: TStringField
+      FieldName = 'CLI_SERV_INSS_RETIDO'
+      Origin = 'CLI_SERV_INSS_RETIDO'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_SERV_PRODUTO: TIntegerField
+      FieldName = 'CLI_SERV_PRODUTO'
+      Origin = 'CLI_SERV_PRODUTO'
+    end
+    object fdqryTB_CLIENTECLI_INCENTIVADOR_CULTURAL: TStringField
+      FieldName = 'CLI_INCENTIVADOR_CULTURAL'
+      Origin = 'CLI_INCENTIVADOR_CULTURAL'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_EXPORTAR_TABLET: TStringField
+      FieldName = 'CLI_EXPORTAR_TABLET'
+      Origin = 'CLI_EXPORTAR_TABLET'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_SERV_BUSCAR: TStringField
+      FieldName = 'CLI_SERV_BUSCAR'
+      Origin = 'CLI_SERV_BUSCAR'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_PIS_RET: TBCDField
+      FieldName = 'CLI_PIS_RET'
+      Origin = 'CLI_PIS_RET'
+      Precision = 18
+    end
+    object fdqryTB_CLIENTECLI_COFINS_RET: TBCDField
+      FieldName = 'CLI_COFINS_RET'
+      Origin = 'CLI_COFINS_RET'
+      Precision = 18
+    end
+    object fdqryTB_CLIENTECLI_CSLL_RET: TBCDField
+      FieldName = 'CLI_CSLL_RET'
+      Origin = 'CLI_CSLL_RET'
+      Precision = 18
+    end
+    object fdqryTB_CLIENTECLI_IR_RET: TBCDField
+      FieldName = 'CLI_IR_RET'
+      Origin = 'CLI_IR_RET'
+      Precision = 18
+    end
+    object fdqryTB_CLIENTECLI_PREV_RET: TBCDField
+      FieldName = 'CLI_PREV_RET'
+      Origin = 'CLI_PREV_RET'
+      Precision = 18
+    end
+    object fdqryTB_CLIENTECLI_DESCONTAR_RETENCAO_TRIBUTOS: TStringField
+      FieldName = 'CLI_DESCONTAR_RETENCAO_TRIBUTOS'
+      Origin = 'CLI_DESCONTAR_RETENCAO_TRIBUTOS'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_IPI_INTEGRA_BC_ICMS: TStringField
+      FieldName = 'CLI_IPI_INTEGRA_BC_ICMS'
+      Origin = 'CLI_IPI_INTEGRA_BC_ICMS'
+      Size = 1
+    end
+    object fdqryTB_CLIENTECLI_SERV_ALIQ_DEDUCAO: TBCDField
+      FieldName = 'CLI_SERV_ALIQ_DEDUCAO'
+      Origin = 'CLI_SERV_ALIQ_DEDUCAO'
+      Precision = 18
+    end
   end
   object fdqryLISTA_REC_ABERTO: TFDQuery
     OnCalcFields = fdqryLISTA_REC_ABERTOCalcFields
@@ -1310,6 +1478,10 @@ object DMCliente: TDMCliente
     OnCalcFields = fdqryLISTA_REC_BAIXADOCalcFields
     Connection = DMBase.fdconBase
     Transaction = fdtrnsCliente
+    FetchOptions.AssignedValues = [evMode]
+    FetchOptions.Mode = fmAll
+    ResourceOptions.AssignedValues = [rvDirectExecute]
+    ResourceOptions.DirectExecute = True
     SQL.Strings = (
       'select '
       '    tb_recebimento.rec_id,'
@@ -2284,7 +2456,7 @@ object DMCliente: TDMCliente
     Top = 181
   end
   object frxrprtCliente: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     ParentReport = 'Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
@@ -4850,7 +5022,7 @@ object DMCliente: TDMCliente
     Top = 479
   end
   object frxItensComprados: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -32274,7 +32446,7 @@ object DMCliente: TDMCliente
     Top = 383
   end
   object frxREL_POSITIVACAO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     ParentReport = 'Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
@@ -33183,7 +33355,7 @@ object DMCliente: TDMCliente
     end
   end
   object frxrprtREL_POSITIVACAO_ANALITICO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     ParentReport = 'Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
@@ -34090,7 +34262,7 @@ object DMCliente: TDMCliente
     Top = 431
   end
   object frxREL_PROD_LICITACAO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -35315,19 +35487,9 @@ object DMCliente: TDMCliente
       
         '   left outer join tb_estado on (tb_cidade.cid_estado = tb_estad' +
         'o.est_id)'
-      'where '
-      '   ('
+      'where   '
       '      (tb_recebimento.rec_empresa = :rec_empresa)'
-      '   and '
-      '      (tb_recebimento.rec_cliente = :rec_cliente)'
-      '   and'
-      '      (tb_recebimento.rec_selecionado = '#39'S'#39')'
-      '   and'
-      '      ((tb_recebimento.rec_status = '#39'AB'#39')'
-      '   or'
-      '      (tb_recebimento.rec_status = '#39'PB'#39'))'
-      '   )'
-      'order by tb_recebimento.rec_dt_vencimento')
+      '')
     Left = 1109
     Top = 27
     ParamData = <
@@ -35336,11 +35498,6 @@ object DMCliente: TDMCliente
         DataType = ftInteger
         ParamType = ptInput
         Value = Null
-      end
-      item
-        Name = 'REC_CLIENTE'
-        DataType = ftInteger
-        ParamType = ptInput
       end>
     object fdqryIMPRIMIR_RECEBIMENTOREC_ID: TIntegerField
       FieldName = 'REC_ID'
@@ -35525,7 +35682,7 @@ object DMCliente: TDMCliente
     Top = 80
   end
   object frxIMPRIMIR_RECEBIMENTO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -62182,7 +62339,7 @@ object DMCliente: TDMCliente
     end
   end
   object frxImprimirItensRecibo: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]

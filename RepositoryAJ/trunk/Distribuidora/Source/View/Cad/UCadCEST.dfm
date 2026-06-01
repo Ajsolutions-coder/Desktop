@@ -3,9 +3,7 @@ inherited FrmCadCEST: TFrmCadCEST
   OnClose = FormClose
   TextHeight = 13
   inherited pnlDados: TPanel
-    ExplicitWidth = 1151
     inherited pnlControles: TPanel
-      ExplicitWidth = 1141
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
         TabOrder = 1
@@ -50,6 +48,9 @@ inherited FrmCadCEST: TFrmCadCEST
         TabOrder = 6
         ExplicitLeft = 610
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
       object btnAtualizarNCM: TcxButton
         Left = 308
         Top = 2
@@ -79,6 +80,7 @@ inherited FrmCadCEST: TFrmCadCEST
           'CEST'
           'NCM'
           '')
+        Text = ''
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 519
@@ -98,7 +100,7 @@ inherited FrmCadCEST: TFrmCadCEST
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      ExplicitWidth = 1141
+      Height = 386
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMCEST.dsLISTA_CEST
         object cxgrdbclmnCadastroDBTableView1CEST_CODIGO: TcxGridDBColumn
@@ -115,14 +117,8 @@ inherited FrmCadCEST: TFrmCadCEST
         end
       end
     end
-    inherited pnlButoon: TPanel
-      ExplicitWidth = 1141
-    end
-    object pgbStatus: TcxProgressBar
-      Left = 0
-      Top = 0
-      TabOrder = 4
-      Width = 1137
+    inherited pgbStatus: TcxProgressBar
+      Top = 437
     end
   end
   inherited pnlTitulo: TPanel

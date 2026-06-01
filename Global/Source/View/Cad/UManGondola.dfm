@@ -2,49 +2,53 @@ inherited FrmManGondola: TFrmManGondola
   Caption = 'Manuten'#231#227'o de G'#244'ndola'
   ClientHeight = 283
   ClientWidth = 564
-  ExplicitWidth = 576
-  ExplicitHeight = 321
+  ExplicitWidth = 580
+  ExplicitHeight = 322
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 223
     Width = 564
-    ExplicitTop = 208
-    ExplicitWidth = 560
+    ExplicitTop = 223
+    ExplicitWidth = 564
     inherited btnCancelar: TcxButton
       Left = 259
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 255
+      ExplicitLeft = 259
     end
     inherited btnConfirmar: TcxButton
       Left = 360
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 356
+      ExplicitLeft = 360
     end
     inherited btnFechar: TcxButton
       Left = 461
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 457
+      ExplicitLeft = 461
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 564
     Height = 223
-    ExplicitWidth = 560
-    ExplicitHeight = 208
-    inherited pgcManutencao: TPageControl
+    ExplicitWidth = 564
+    ExplicitHeight = 223
+    inherited pgcManutencao: TcxPageControl
       Width = 560
       Height = 219
-      ExplicitWidth = 556
-      ExplicitHeight = 204
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 552
-        ExplicitHeight = 191
+      ExplicitWidth = 560
+      ExplicitHeight = 219
+      ClientRectBottom = 219
+      ClientRectRight = 560
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitWidth = 560
+        ExplicitHeight = 195
         inherited pnlDadosPrincipais: TPanel
-          Width = 552
-          Height = 191
-          ParentFont = False
-          ExplicitWidth = 548
-          ExplicitHeight = 176
+          Width = 560
+          Height = 195
+          ExplicitWidth = 560
+          ExplicitHeight = 195
           object lblCodigo: TLabel
             Left = 129
             Top = 16

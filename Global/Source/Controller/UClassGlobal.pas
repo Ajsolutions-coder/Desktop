@@ -1,14 +1,33 @@
 ﻿unit UClassGlobal;
 
 interface
-uses db, SysUtils, FireDAC.Comp.Client, ACBrValidador, ActnMan, ActnList, Vcl.Controls, System.Types, Vcl.Forms, Math,
-    IdIOHandlerSocket, IdIOHandlerStack, IdSSL, IdSSLOpenSSL, IdSMTP, IdMessage, IdIPWatch, FireDAC.FMXUI.Wait,
-    IdExplicitTLSClientServerBase, System.Classes, IdAttachmentFile, windows,
-    FireDAC.Phys, FireDAC.Comp.UI, FireDAC.Phys.FB, System.Character,
-    FireDAC.Stan.Option, FireDAC.Stan.Error, FireDAC.UI.Intf, IdICMPClient,
-    FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async, FireDAC.VCLUI.Wait, Dialogs, Printers, WinSpool,
-    Messages, Winapi.WinInet, System.IniFiles, ACBRMail, IdFTP, System.JSON, REST.Response.Adapter,
-    Vcl.Imaging.jpeg, ClientClassesUnit1;
+
+uses
+  DB, SysUtils, Math, Messages,
+  System.Types, System.Classes, System.JSON, System.Character,
+  System.IniFiles, System.Variants, System.SyncObjs,
+  DateUtils, StrUtils,
+  Winapi.WinInet, Winapi.Windows, ShellAPI, MMSystem,
+  TLHelp32, PsAPI,
+  Vcl.Controls, Vcl.Forms, Vcl.Grids, Vcl.Imaging.Jpeg,
+  Dialogs, Printers, WinSpool,
+  ActnMan, ActnList,
+  FireDAC.Comp.Client, FireDAC.Comp.UI,
+  FireDAC.Phys, FireDAC.Phys.FB,
+  FireDAC.Stan.Option, FireDAC.Stan.Error,
+  FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Stan.Async,
+  FireDAC.UI.Intf, FireDAC.FMXUI.Wait, FireDAC.VCLUI.Wait,
+  ACBrValidador, ACBRMail,
+  IdHTTP, IdFTP, IdSMTP, IdMessage,
+  IdIOHandlerSocket, IdIOHandlerStack,
+  IdSSL, IdSSLOpenSSL,
+  IdExplicitTLSClientServerBase,
+  IdIPWatch, IdICMPClient,
+  IdAttachmentFile,
+  REST.Response.Adapter,
+  ClientClassesUnit1, ComObj, blcksock,
+  cxTextEdit, CxGridDBTableView,
+  Soap.EncdDecd;
 
 type
   TParametro = record
@@ -49,6 +68,8 @@ type
     pBoolean04: Boolean;
     pBoolean05: Boolean;
     pTransacao: TFDTransaction;
+
+    class operator Initialize(out Dest: TParametro);
   end;
 
   TPermissao = record
@@ -58,6 +79,8 @@ type
     pExcluir: string;
     pAlterar: string;
     pCancelar: string;
+    pFiltrar: string;
+    pOpcoes: string;
   end;
 
   TEspecieMoeda = record
@@ -107,7 +130,9 @@ type
     FEmpFantasia               : string;
     FEmpCnpj                   : string;
     FEmpCrt                    : Integer;
+    FEmpCrtSN                  : Integer;
     FEmpIe                     : string;
+    FEmpInscMunicipal          : string;
     FEmpIeST                   : string;
     FEmpEndereco               : string;
     FEmpComplemento            : string;
@@ -330,11 +355,13 @@ type
     FEmpnEmailReplay           : string;
     FEmpnEmailReplayNome       : string;
 
-    FEmpSerial                 : string;
-    FStatusLicenca             : string;
-    FValidadeLicenca           : TDate;
+    FEmpSerial                  : string;
+    FStatusLicenca              : string;
+    FValidadeLicenca            : TDate;
     FUsulID                     : integer; // Variavel que recebe ID do Login do usuário - importante para finalizar login
     FEmpVersaoIBPT              : string;  // Variavel que recebe a versão do IBPT
+
+    FEmpnValidadeCertificado    : TDate;
 
     FEmpcMarkupMin              : Currency;
     FEmpcMarkupMax              : Currency;
@@ -373,6 +400,7 @@ type
     FEmpiRegimeEspecial: string;
     FEmpiTotRegConsulta: Integer;
     FEmpiMendesTpRegNormal: string;
+    FEmpiMendesReducaoBcICMS: string;
 
     FPrincipalAltura  : Integer;
     FPrincipalLargura  : Integer;
@@ -402,6 +430,40 @@ type
 
     FvTirarNFCe : Boolean;
     FvIdOrigemNFCe: integer;
+    FTokenHubDev: String;
+
+    FUsuarioConfig: Boolean;
+
+    FPodeAbrirEXE: string;
+    FTipoMenu: integer;
+
+    FEmpcRecCarenciaDias: integer;
+
+    FEmpnNrViasNfse: Integer;
+    FEmpnDialogNfse: string;
+    FEmpnPreviewNfse: string;
+    FEmpnWsFraseNfse: string;
+    FEmpnWsSenhaNfse: string;
+    FEmpnWsUsuarioNfse: string;
+    FEmpnPrefeituraLogo: string;
+    FEmpnPrefeituraNfse: string;
+    FEmpnArqIniNfse: string;
+    FEmpnArqReportFfse: string;
+    FEmpnArqSchemaNfse: string;
+    FEmpnSalvarRespostaNfse: string;
+    FEmpnArquivoRespostaNfse: string;
+
+    FEmpnTipoNFSe: string;
+    FEmpnTipoEnvio: string;
+    FEmpnWSChaveAutNFSe: string;
+    FEmpnWSChaveAcessoNFSe: string;
+
+    FEmpnCaminhoLOGNFSe: string;
+    FEmpnCaminhoPDFNFSe: string;
+
+    FEmpnDestacarValorISS: string;
+    FEmpnReformaTributariaNFSE: string;
+    FEmpnReformaTributaria: string;
 
   Published
     property UsuId                 : Integer read FUsuId            write FUsuId            ;
@@ -437,8 +499,10 @@ type
     property EmpFantasia           : string read FEmpFantasia       write FEmpFantasia      ;
     property EmpCnpj               : string read FEmpCnpj           write FEmpCnpj          ;
     property EmpCrt                : integer read FEmpCrt           write FEmpCrt           ;
+    property EmpCrtSN              : Integer read FEmpCrtSN         write FEmpCrtSN         ;
     property EmpIe                 : string read FEmpIe             write FEmpIe            ;
     property EmpIeST               : string read FEmpIeST           write FEmpIeST          ;
+    property EmpInscMunicipal      : string read FEmpInscMunicipal  write FEmpInscMunicipal ;
     property EmpEndereco           : string read FEmpEndereco       write FEmpEndereco      ;
     property EmpComplemento        : string read FEmpComplemento    write FEmpComplemento   ;
     property EmpNumero             : string read FEmpNumero         write FEmpNumero        ;
@@ -484,6 +548,7 @@ type
     property EmpnCertificadoCaminho    : string read FEmpnCertificadoCaminho     write FEmpnCertificadoCaminho    ;
     property EmpnCertificadoSerial     : string read FEmpnCertificadoSerial      write FEmpnCertificadoSerial     ;
     property EmpnCertificadoSenha      : string read FEmpnCertificadoSenha       write FEmpnCertificadoSenha      ;
+    property EmpnValidadeCertificado   : TDate read FEmpnValidadeCertificado     write FEmpnValidadeCertificado;
 
     property EmpnCertificadoTimeOut        : integer read FEmpnCertificadoTimeOut        write FEmpnCertificadoTimeOut;
 
@@ -710,6 +775,7 @@ type
     property EmpiRegimeEspecial: string read FEmpiRegimeEspecial write FEmpiRegimeEspecial;
     property EmpiTotRegConsulta: Integer read FEmpiTotRegConsulta write FEmpiTotRegConsulta;
     property EmpiMendesTpRegNormal: string read FEmpiMendesTpRegNormal write FEmpiMendesTpRegNormal;
+    property EmpiMendesReducaoBcICMS: string read FEmpiMendesReducaoBcICMS write FEmpiMendesReducaoBcICMS;
 
     property  EmpPrincipalAltura  : Integer read FPrincipalAltura   write FPrincipalAltura;
     property  EmpPrincipalLargura : Integer read FPrincipalLargura  write FPrincipalLargura;
@@ -741,6 +807,41 @@ type
     property vTirarNFCe: Boolean read FvTirarNFCe write FvTirarNFCe;
     property vIdOrigemNFCe: integer read FvIdOrigemNFCe write FvIdOrigemNFCe;
 
+    property TokenHubDev: string read FTokenHubDev write FTokenHubDev;
+
+    property UsuarioConfig: Boolean read FUsuarioConfig write FUsuarioConfig;
+
+    property TipoMenu: integer read FTipoMenu write FTipoMenu;
+    property PodeAbrirEXE: string read FPodeAbrirEXE write FPodeAbrirEXE;
+
+    property EmpcRecCarenciaDias: Integer read FEmpcRecCarenciaDias write FEmpcRecCarenciaDias;
+
+    // NFSe
+    property EmpnCaminhoLOGNFSe: string read FEmpnCaminhoLOGNFSe write FEmpnCaminhoLOGNFCe;
+    property EmpnCaminhoPDFNFSe: string read FEmpnCaminhoPDFNFSe write FEmpnCaminhoPDFNFSe;
+
+    property EmpnNrViasNfse: Integer read FEmpnNrViasNfse write FEmpnNrViasNfse;
+    property EmpnDialogNfse: string read FEmpnDialogNfse write FEmpnDialogNfse;
+    property EmpnPreviewNfse: string read FEmpnPreviewNfse write FEmpnPreviewNfse;
+    property EmpnWsFraseNfse: string read FEmpnWsFraseNfse write FEmpnWsFraseNfse;
+    property EmpnWsSenhaNfse: string read FEmpnWsSenhaNfse write FEmpnWsSenhaNfse;
+    property EmpnWsUsuarioNfse: string read FEmpnWsUsuarioNfse write FEmpnWsUsuarioNfse;
+    property EmpnPrefeituraLogo: string read FEmpnPrefeituraLogo write FEmpnPrefeituraLogo;
+    property EmpnPrefeituraNfse: string read FEmpnPrefeituraNfse write FEmpnPrefeituraNfse;
+    property EmpnArqIniNfse: string read FEmpnArqIniNfse write FEmpnArqIniNfse;
+    property EmpnArqReportFfse: string read FEmpnArqReportFfse write FEmpnArqReportFfse;
+    property EmpnArqSchemaNfse: string read FEmpnArqSchemaNfse write FEmpnArqSchemaNfse;
+    property EmpnSalvarRespostaNfse: string read FEmpnSalvarRespostaNfse write FEmpnSalvarRespostaNfse;
+    property EmpnArquivoRespostaNfse: string read FEmpnArquivoRespostaNfse write FEmpnArquivoRespostaNfse;
+
+    property EmpnTipoNFSe: string read FEmpnTipoNFSe write FEmpnTipoNFSe;
+    property EmpnTipoEnvio: string read FEmpnTipoEnvio write FEmpnTipoEnvio;
+    property EmpnWSChaveAutNFSe: string read FEmpnWSChaveAutNFSe write FEmpnWSChaveAutNFSe;
+    property EmpnWSChaveAcessoNFSe: string read FEmpnWSChaveAcessoNFSe write FEmpnWSChaveAcessoNFSe;
+
+    property EmpnDestacarValorISS: String read FEmpnDestacarValorISS write FEmpnDestacarValorISS;
+    property EmpnReformaTributariaNFSE: string read FEmpnReformaTributariaNFSE write FEmpnReformaTributariaNFSE;
+    property EmpnReformaTributaria: string read FEmpnReformaTributaria write FEmpnReformaTributaria;
 
     class var FInstance: TGlobal;
     class function GetInstance: TGlobal;
@@ -758,6 +859,7 @@ type
     function UltimoSequencial(pTabela: string): Integer;
     procedure AtualizarSequencia(PTabela: String; PSequencia: Integer; pMultiEmpresa: Boolean);
     function RetornarCorpoSql(objeto: TObject; pCorpoTodo: Boolean = False): String;
+    function RetornarCorpoSqlNovo(objeto: TObject; pUltimoWhere: Boolean = True): String;
     function iif(Condicao: Boolean; RetornaTrue, RetornaFalse: Variant): Variant;
     function ValidarDocumento(var Msg: string;TipoCampo,Complemento, Valor: string):boolean;
     function FormatarCampo(TipoCampo, ValorCampo: string; vUF: string = ''): string;
@@ -766,6 +868,7 @@ type
     procedure CarregarParametrosSistema(id_empresa, id_usuario: Integer);
     function DeletarID(PTabela: string; pID: Integer; pMultiEmpresa: Boolean = True): Integer;
     procedure CarregarPermissoesUsuario(pAcoes: TActionManager);
+    procedure CarregarPermissoesUsuarioNovo(pAcoes: TActionManager);
     function HabilitarFuncoesForm(pNomeAcao:String): TPermissao;
     function DataSQL(data: TDateTime): String;
     function MensagemAviso(const Msg: string; const Tempo: Cardinal): THintWindow;
@@ -790,12 +893,11 @@ type
     function PreencherEspacoDireita(S: string; Ch: Char; Len: Integer): string;
     function PreencherEspacoEsquerda(S: string; Ch: Char; Len: Integer): string;
 
-    function getSerialHD(FDrive:String) :String;
     function getNomePC(): string;
     function getIPLocal(): string;
     function getImpressora: THandle;
     function getConexaoInternet: Boolean;
-    procedure EnviarComandoImpressora(pComando, pMarca: string);
+    procedure EnviarComandoImpressora(pComando, pMarca: string; pNomeImpressora: string = '');
     function RetornaNumerosString(fField : String): String;
     function StringTemLetras(const S: string): Boolean;
     function SubstituirCaracterEspecial(aTexto : string; aLimExt : boolean) : string;
@@ -830,9 +932,19 @@ type
     function RetornarInscUF(pUF: String): String;
     function VerificaFormularioAberto(AFormClass: TFormClass): Boolean;
     procedure MakeRounded(Control: TWinControl);
+    function GerarEAN13(const Codigo12: string): string;
+    class function MaquinaDesenvolvedor(): Boolean;
+    function getSerialHD(): String;
+
+    procedure ConfigurarEnvioEmailRelatorios();
+    class function AtePrimeiroPontoEVirgula(const S: string): string;
+    function ExcelParaStringGrid(pCaminho: String): TStringGrid;
+
+    function AbrirLoginSistema(Sender: TComponent): Boolean;
 
   private
     PermissoesUsuario: Array [0..500] of TPermissao;
+    function CalculaDigitoEAN13(const Cod12: string): string;
 
   End;
 
@@ -848,13 +960,16 @@ type
 
   procedure InitParametro(var vPar: TParametro);
   function SoNumero(fField : String): String;
+  function KillTask(sFile: string): Boolean;
+  procedure TrimAppMemorySize;
+  function LimparEspacoPonto(fField : String): String;
 
 
 implementation
 
 { TGlobal }
 
-uses UDMBase, UClassUsuario, USplash, UClassImpressoras, UClassEmpresa, Wpp.Manager, Wpp.Types;
+uses UDMBase, UClassUsuario, USplash, UClassImpressoras, UClassEmpresa, Wpp.Manager, Wpp.Types, UClassFormulario, UClassLogin, UFrmSplashAbertura, ULogin, UManEmpresa;
 
 
 function TGlobal.StringTemLetras(const S: string): Boolean;
@@ -922,6 +1037,17 @@ begin
   Result := i;
 end;
 
+class function TGlobal.AtePrimeiroPontoEVirgula(const S: string): string;
+var
+  P: Integer;
+begin
+  P := Pos(';', S);
+  if P > 0 then
+    Result := Copy(S, 1, P - 1)
+  else
+    Result := S; // se não tiver ;
+end;
+
 procedure TGlobal.AtualizarSequencia(PTabela: String; PSequencia: Integer; pMultiEmpresa: Boolean);
 var
   fdQuery: TFDQuery;
@@ -947,6 +1073,11 @@ begin
   finally
     FreeAndNil(fdQuery);
   end;
+end;
+
+function TGlobal.CalculaDigitoEAN13(const Cod12: string): string;
+begin
+
 end;
 
 procedure TGlobal.CarregarParametrosSistema(id_empresa, id_usuario: Integer);
@@ -1025,6 +1156,7 @@ begin
     Query.SQL.Add('    tb_empresa.emp_cnpj,                                                                      ');
     Query.SQL.Add('    tb_empresa.emp_crt,                                                                       ');
     Query.SQL.Add('    tb_empresa.emp_ie,                                                                        ');
+    Query.SQL.Add('    tb_empresa.emp_insc_municipal,                                                            ');
     Query.SQL.Add('    tb_empresa.emp_endereco,                                                                  ');
     Query.SQL.Add('    tb_empresa.emp_complemento,                                                               ');
     Query.SQL.Add('    tb_empresa.emp_numero,                                                                    ');
@@ -1061,6 +1193,7 @@ begin
     Query.SQL.Add('    tb_emp_conf_nfe.empn_certificado_caminho,                                                 ');
     Query.SQL.Add('    tb_emp_conf_nfe.empn_certificado_serial,                                                  ');
     Query.SQL.Add('    tb_emp_conf_nfe.empn_certificado_senha,                                                   ');
+    Query.SQL.Add('    tb_emp_conf_nfe.empn_certificado_vcto,                                                    ');
     Query.SQL.Add('    tb_emp_conf_nfe.empn_certificado_timeout,                                                 ');
     Query.SQL.Add('    tb_emp_conf_nfe.empn_certificado_ssllib,                                                  ');
     Query.SQL.Add('    tb_emp_conf_nfe.empn_certificado_sslcryptlib,                                             ');
@@ -1177,6 +1310,7 @@ begin
     Query.SQL.Add('    coalesce(tb_emp_conf_cadastros.empc_perc_atacado_semijoias, 0) as empc_perc_atacado_semijoias,  ');
     Query.SQL.Add('    coalesce(tb_emp_conf_cadastros.empc_perc_varejo_semijoias, 0) as empc_perc_varejo_semijoias,    ');
     Query.SQL.Add('    coalesce(tb_emp_conf_cadastros.empc_perc_shop_semijoias, 0) as empc_perc_shop_semijoias,        ');
+    Query.SQL.Add('    coalesce(tb_emp_conf_cadastros.empc_rec_carencia_dias, 0) empc_rec_carencia_dias,          ');
     Query.SQL.Add('    tb_emp_conf_cadastros.empc_exp_empresa,                                                   ');
     Query.SQL.Add('    tb_emp_conf_cadastros.empc_exp_cliente,                                                   ');
     Query.SQL.Add('    tb_emp_conf_cadastros.empc_exp_nat_oper,                                                  ');
@@ -1187,6 +1321,7 @@ begin
     Query.SQL.Add('    tb_emp_conf_cadastros.empc_desc_icms_custo_medio,                                         ');
     Query.SQL.Add('    tb_emp_conf_cadastros.empc_usar_preco_prazo,                                              ');
     Query.SQL.Add('    coalesce(tb_emp_conf_cadastros.empc_busca_cep, 8) as empc_busca_cep,                      ');
+    Query.SQL.Add('    tb_emp_conf_cadastros.empc_token_hubdev,                                                  ');
 
     Query.SQL.Add('    tb_emp_conf_cadastros.empc_whatsup_ip,                                                    ');
     Query.SQL.Add('    tb_emp_conf_cadastros.empc_whatsup_porta,                                                 ');
@@ -1197,6 +1332,24 @@ begin
     Query.SQL.Add('    tb_emp_conf_cadastros.empc_inicio_ret,                                                    ');
     Query.SQL.Add('    (tb_emp_conf_cadastros.empc_inicio_ret - tb_emp_conf_cadastros.empc_base_custo_medio_ret) as empc_base_custo_medio_ret,  ');
     Query.SQL.Add('    tb_emp_conf_cadastros.empc_qual_preco_ret,                                                ');
+
+    Query.SQL.Add('   coalesce(tb_emp_conf_nfe.empn_nr_vias_nfse, 0) as empn_nr_vias_nfse,                      ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_dialog_nfse,                                                         ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_preview_nfse,                                                        ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_ws_frase_nfse,                                                       ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_ws_senha_nfse,                                                       ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_ws_usuario_nfse,                                                     ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_prefeitura_logo,                                                     ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_prefeitura_nfse,                                                     ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_arq_ini_nfse,                                                        ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_arq_report_nfse,                                                     ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_arq_schema_nfse,                                                     ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_salvar_resposta_nfse,                                                ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_arquivo_resposta_nfse,                                               ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_tipo_nfse,                                                           ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_tipo_envio,                                                          ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_ws_chave_aut_nfse,                                                   ');
+    Query.SQL.Add('   tb_emp_conf_nfe.empn_ws_chave_acesso_nfse,                                                ');
 
     Query.SQL.Add('    tb_emp_contador.econ_nome,                                                                ');
     Query.SQL.Add('    tb_emp_contador.econ_cpf,                                                                 ');
@@ -1231,9 +1384,8 @@ begin
     Query.SQL.Add('   tb_emp_conf_imendes.empi_ambiente,                                                        ');
     Query.SQL.Add('   coalesce(tb_emp_conf_imendes.empi_qtde_reg, 500) as empi_qtde_reg,                        ');
     Query.SQL.Add('   coalesce(tb_emp_conf_imendes.empi_regime_especial, ''N'') as empi_regime_especial,        ');
-    Query.SQL.Add('   tb_emp_conf_imendes.empi_tipo_regime_normal                                               ');
-
-
+    Query.SQL.Add('   tb_emp_conf_imendes.empi_tipo_regime_normal,                                              ');
+    Query.SQL.Add('   coalesce(tb_emp_conf_imendes.empi_reducao_bc_icms, ''N'') as empi_reducao_bc_icms         ');
     Query.SQL.Add('from tb_empresa                                                                               ');
     Query.SQL.Add('   left outer join tb_emp_conf_nfe on (tb_empresa.emp_id = tb_emp_conf_nfe.empn_empresa)      ');
     Query.SQL.Add('   left outer join tb_cidade on (tb_empresa.emp_cidade = tb_cidade.cid_id)                    ');
@@ -1255,7 +1407,14 @@ begin
     EmpRazao_social           := Query.FieldByName('emp_razao_social').AsString;
     EmpCnpj                   := Query.FieldByName('emp_cnpj').AsString;
     EmpCrt                    := Query.FieldByName('emp_crt').AsInteger;
+
+    if (EmpCrt = 1) or (EmpCrt = 4) then
+      EmpCrtSN         := 1
+    else
+      EmpCrtSN         := 0;
+
     EmpIe                     := Query.FieldByName('emp_ie').AsString;
+    EmpInscMunicipal          := Query.FieldByName('emp_insc_municipal').AsString;
     EmpEndereco               := Query.FieldByName('emp_endereco').AsString;
     EmpComplemento            := Query.FieldByName('emp_complemento').AsString;
     EmpNumero                 := Query.FieldByName('emp_numero').AsString;
@@ -1303,6 +1462,7 @@ begin
     EmpnCertificadoCaminho        := Query.FieldByName('empn_certificado_caminho').AsString;
     EmpnCertificadoSerial         := Query.FieldByName('empn_certificado_serial').AsString;
     EmpnCertificadoSenha          := Query.FieldByName('empn_certificado_senha').AsString;
+    EmpnValidadeCertificado       := Query.FieldByName('empn_certificado_vcto').AsDateTime;
 
     EmpnCertificadoTimeOut        := Query.FieldByName('empn_certificado_timeout').AsInteger;
 
@@ -1409,6 +1569,8 @@ begin
     EmpcExpEmpAntiga                := Query.FieldByName('empc_exp_caminho_emp_antiga').AsString;
     EmpcExpEmpNova                  := Query.FieldByName('empc_exp_caminho_emp_nova').AsString;
 
+    TokenHubDev                    := Query.FieldByName('empc_token_hubdev').AsString;
+
     EmpnCaminhoLOG                  := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\LOG\';
     EmpnCaminhoNFe                  := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\NFE\';
     EmpnCaminhoCanc                 := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\NFE\';
@@ -1471,6 +1633,27 @@ begin
     EmpnSerieCTe                   := Query.FieldByName('empn_serie_cte').AsInteger;
     EmpnCaminhoInu                  := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\';
 
+    EmpnNrViasNfse          := Query.FieldByName('empn_nr_vias_nfse').AsInteger;
+    EmpnDialogNfse          := Trim(Query.FieldByName('empn_dialog_nfse').AsString);
+    EmpnPreviewNfse         := Trim(Query.FieldByName('empn_preview_nfse').AsString);
+    EmpnWsFraseNfse         := Trim(Query.FieldByName('empn_ws_frase_nfse').AsString);
+    EmpnWsSenhaNfse         := Trim(Query.FieldByName('empn_ws_senha_nfse').AsString);
+    EmpnWsUsuarioNfse       := Trim(Query.FieldByName('empn_ws_usuario_nfse').AsString);
+    EmpnPrefeituraLogo      := Trim(Query.FieldByName('empn_prefeitura_logo').AsString);
+    EmpnPrefeituraNfse      := Trim(Query.FieldByName('empn_prefeitura_nfse').AsString);
+    EmpnArqIniNfse          := Trim(Query.FieldByName('empn_arq_ini_nfse').AsString);
+    EmpnArqReportFfse       := Trim(Query.FieldByName('empn_arq_report_nfse').AsString);
+    EmpnArqSchemaNfse       := Trim(Query.FieldByName('empn_arq_schema_nfse').AsString);
+    EmpnSalvarRespostaNfse  := Trim(Query.FieldByName('empn_salvar_resposta_nfse').AsString);
+    EmpnArquivoRespostaNfse := Trim(Query.FieldByName('empn_arquivo_resposta_nfse').AsString);
+    EmpnTipoNFSe            := Query.FieldByName('empn_tipo_nfse').AsString;
+    EmpnTipoEnvio           := Query.FieldByName('empn_tipo_envio').AsString;
+    EmpnWSChaveAutNFSe      := Query.FieldByName('empn_ws_chave_aut_nfse').AsString;
+    EmpnWSChaveAcessoNFSe   := Query.FieldByName('empn_ws_chave_acesso_nfse').AsString;
+
+    EmpnCaminhoLOGNFSe := EmpnArquivoRespostaNfse + '\LOG\';
+    EmpnCaminhoPDFNFSe := EmpnArquivoRespostaNfse + '\PDF\';
+
     EmpnEmailHost                 := Query.FieldByName('empn_email_host').AsString;
     EmpnEmailPorta                := Query.FieldByName('empn_email_porta').AsString;
     EmpnEmailUsuario              := Query.FieldByName('empn_email_usuario').AsString;
@@ -1528,11 +1711,14 @@ begin
     EmpiRegimeEspecial := Query.FieldByName('empi_regime_especial').AsString;
     EmpiTotRegConsulta := Query.FieldByName('empi_qtde_reg').AsInteger;
     EmpiMendesTpRegNormal := Query.FieldByName('empi_tipo_regime_normal').AsString;
+    EmpiMendesReducaoBcICMS := Query.FieldByName('empi_reducao_bc_icms').AsString;
 
     EmpcWhatsUpIp    := iif(trim(DmBase.WhatsUpIp) <> '',  trim(DmBase.WhatsUpIp), Trim(Query.FieldByName('empc_whatsup_ip').AsString));
     EmpcWhatsUpPorta := iif(trim(DmBase.WhatsUpPorta) <> '',  trim(DmBase.WhatsUpPorta),Trim(Query.FieldByName('empc_whatsup_porta').AsString));
     EmpcWhatsUpPasta := iif(trim(DmBase.WhatsUpPasta) <> '',  trim(DmBase.WhatsUpPasta),Trim(Query.FieldByName('EMPC_WHATSUP_PASTA').AsString));
     EmpcWhatsUpTipo := iif(trim(DmBase.WhatsUpTipo) <> '',  trim(DmBase.WhatsUpTipo),Trim(Query.FieldByName('EMPC_WHATSUP_TIPO').AsString));
+
+    EmpcRecCarenciaDias := Query.FieldByName('empc_rec_carencia_dias').AsInteger;
 
     //Busco a impressora padrão da nf-e
     ArquivoINI := TIniFile.Create(ExtractFilePath(Application.ExeName) + 'Conf.INI');
@@ -1556,11 +1742,15 @@ var
   i, j: Integer;
 begin
   // Se Usuario e Empresa forem igual a Zero não carrega Parametros Usuário
+  // Usuário Parmasoft
   if (TGlobal.GetInstance.UsuarioSistema) then
     exit;
 
   if (TGlobal.GetInstance.Demo) then
     exit;
+
+  // Att Automaticamente tabela Formulario
+  UClassFormulario.PreencherTabelaAcoes(pAcoes);
 
   Query := TFDQuery.Create(nil);
   try
@@ -1632,6 +1822,152 @@ begin
   finally
     FreeAndNil(Query);
   end;
+end;
+
+procedure TGlobal.CarregarPermissoesUsuarioNovo(pAcoes: TActionManager);
+var
+  Query: TFDQuery;
+  I, j: Integer;
+begin
+  // Att Automaticamente tabela Formulario
+  UClassFormulario.PreencherTabelaAcoesNovo(pAcoes);
+
+  // Se Usuario e Empresa forem igual a Zero não carrega Parametros Usuário
+  // Usuário Config
+  if (TGlobal.GetInstance.UsuarioConfig) then
+  begin
+    // Varre Action do sistema e habilita todas Ações
+    for I := 0 to Pred(pAcoes.ActionCount) do
+    begin
+      if not((pAcoes.Actions[I].Name = 'act_Sis_Sair') or (pAcoes.Actions[I].Name = 'act_Sis_Logoff')) then
+      begin
+        TAction(pAcoes.Actions[I]).Visible := True;
+        TAction(pAcoes.Actions[I]).Enabled := True;
+      end;
+    end;
+
+    if (TGlobal.GetInstance.UsuarioConfig) then
+      exit;
+  end;
+
+  // Usuário Administrador
+  if (TGlobal.GetInstance.UsuAdministrador = 'S') then
+  begin
+    // Varre Action do sistema e habilita todas Ações
+    for I := 0 to Pred(pAcoes.ActionCount) do
+    begin
+      if ((pAcoes.Actions[I].Category = 'Configurações') and not(TGlobal.MaquinaDesenvolvedor)) then
+      begin
+        TAction(pAcoes.Actions[I]).Visible := False;
+        TAction(pAcoes.Actions[I]).Enabled := False;
+      end
+      else
+      if ((pAcoes.Actions[I].Name = 'act_Sis_Sair') or (pAcoes.Actions[I].Name = 'act_Sis_Logoff') or (pAcoes.Actions[I].Name = 'act_Cad_Outros'))
+      then
+      begin
+        TAction(pAcoes.Actions[I]).Visible := True;
+        TAction(pAcoes.Actions[I]).Enabled := True;
+      end
+      else
+      begin
+        // Alimenta Array PermissoesUsuario com dados para controlar acesso
+        // aos botões de inclui, excluir e deletar registros
+        TAction(pAcoes.Actions[I]).Visible := True;
+        TAction(pAcoes.Actions[I]).Enabled := True;
+        PermissoesUsuario[I].pNomeAcao := pAcoes.Actions[I].Name;
+        PermissoesUsuario[I].pCaptionAcao := pAcoes.Actions[I].Caption;
+        PermissoesUsuario[I].pIncluir := 'S';
+        PermissoesUsuario[I].pExcluir := 'S';
+        PermissoesUsuario[I].pAlterar := 'S';
+        PermissoesUsuario[I].pCancelar := 'S';
+        PermissoesUsuario[I].pFiltrar := 'S';
+        PermissoesUsuario[I].pOpcoes := 'S';
+      end;
+      Application.ProcessMessages;
+    end;
+    exit;
+  end;
+
+  Query := TFDQuery.Create(nil);
+  try
+    // Varre Action do sistema e desabilita todas Ações
+    for I := 0 to Pred(pAcoes.ActionCount) do
+    begin
+      if (pAcoes.Actions[I].Category = 'Configurações') then
+      begin
+        TAction(pAcoes.Actions[I]).Visible := False;
+        TAction(pAcoes.Actions[I]).Enabled := False;
+      end
+      else
+      if not((pAcoes.Actions[I].Name = 'act_Sis_Sair') or (pAcoes.Actions[I].Name = 'act_Sis_Logoff') or
+        (pAcoes.Actions[I].Name = 'act_Cad_Outros'))
+      then
+      begin
+        TAction(pAcoes.Actions[I]).Visible := False;
+        TAction(pAcoes.Actions[I]).Enabled := False;
+      end;
+    end;
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMBase.fdtrnsBase;
+    Query.SQL.Add('select                                 ');
+    Query.SQL.Add('    tb_usu_permissoes.uper_incluir,    ');
+    Query.SQL.Add('    tb_usu_permissoes.uper_excluir,    ');
+    Query.SQL.Add('    tb_usu_permissoes.uper_alterar,    ');
+    Query.SQL.Add('    tb_usu_permissoes.uper_cancelar,   ');
+    Query.SQL.Add('    tb_usu_permissoes.uper_filtrar,    ');
+    Query.SQL.Add('    tb_usu_permissoes.uper_opcoes,     ');
+    Query.SQL.Add('    tb_formulario.form_acao,           ');
+    Query.SQL.Add('    tb_formulario.form_descricao,      ');
+    Query.SQL.Add('    tb_formulario.form_id              ');
+    Query.SQL.Add('from tb_usu_permissoes                 ');
+    Query.SQL.Add('   left outer join tb_formulario on (tb_usu_permissoes.uper_formulario = tb_formulario.form_id) ');
+    Query.SQL.Add('where                                     ');
+    Query.SQL.Add('   (tb_usu_permissoes.uper_usuario = :uper_usuario) and     ');
+    Query.SQL.Add('   (tb_usu_permissoes.uper_empresa = :uper_empresa) ');
+    Query.ParamByName('uper_usuario').AsInteger := UsuId;
+    Query.ParamByName('uper_empresa').AsInteger := EmpId;
+    Query.Open;
+    Query.First;
+    j := 0;
+    // Varre Query
+    while (not(Query.Eof)) do
+    begin
+      // Alimenta Array PermissoesUsuario com dados para controlar acesso
+      // aos botões de inclui, excluir e deletar registros
+      PermissoesUsuario[j].pNomeAcao := Query.FieldByName('form_acao').AsString;
+      PermissoesUsuario[j].pCaptionAcao := Query.FieldByName('form_descricao').AsString;
+      PermissoesUsuario[j].pIncluir := Query.FieldByName('uper_incluir').AsString;
+      PermissoesUsuario[j].pExcluir := Query.FieldByName('uper_excluir').AsString;
+      PermissoesUsuario[j].pAlterar := Query.FieldByName('uper_alterar').AsString;
+      PermissoesUsuario[j].pCancelar := Query.FieldByName('uper_cancelar').AsString;
+      for I := 0 to Pred(pAcoes.ActionCount) do // Varre Action do sistema
+      begin
+        // Habilita a Action se ela estiver dentro da Query
+        if TAction(pAcoes.Actions[I]).Name = PermissoesUsuario[j].pNomeAcao then
+        begin
+          TAction(pAcoes.Actions[I]).Visible := True;
+          TAction(pAcoes.Actions[I]).Enabled := True;
+          Break;
+        end
+      end;
+      Inc(j);
+      Query.Next;
+    end;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure TGlobal.ConfigurarEnvioEmailRelatorios;
+begin
+  DMBase.frxMailExport.SmtpHost := TGlobal.GetInstance.EmpnEmailHost;
+  DMBase.frxMailExport.SmtpPort := StrToIntDef(TGlobal.GetInstance.EmpnEmailPorta, 0);
+  DMBase.frxMailExport.login := TGlobal.GetInstance.EmpnEmailUsuario;
+  DMBase.frxMailExport.Password := TGlobal.GetInstance.EmpnEmailSenha;
+  DMBase.frxMailExport.FromName := TGlobal.GetInstance.EmpnEmailUsuario;
+  DMBase.frxMailExport.FromMail := TGlobal.GetInstance.EmpnEmailUsuario;
+  DMBase.frxMailExport.ConfurmReading := (TGlobal.GetInstance.EmpnEmailConfirma = 'S');
 end;
 
 function TGlobal.Criptografa(texto: string; chave: integer): String;
@@ -1860,6 +2196,25 @@ begin
       result := Trim(Copy(ipbuffer, 1, 50));
 end;
 
+function TGlobal.getSerialHD: String;
+var
+  DriveLetter : string;
+  NotUsed:     DWORD;
+  VolumeFlags: DWORD;
+  VolumeInfo:  array[0..MAX_PATH] of AnsiChar;
+  VolumeSerialNumber: DWORD;
+begin
+  try
+    DriveLetter := GetEnvironmentVariable('SystemDrive');
+    GetVolumeInformation(PChar(DriveLetter + '\'),
+      nil, SizeOf(VolumeInfo), @VolumeSerialNumber, NotUsed,
+      VolumeFlags, nil, 0);
+    Result := IntToHex(VolumeSerialNumber, 8);
+  except
+    Result := '????????';
+  end;
+end;
+
 function TGlobal.getConexaoInternet: Boolean;
 begin
   Result :=  InternetCheckConnection('http://www.google.com/',  1,  0);
@@ -1875,70 +2230,79 @@ begin
     RaiseLastWin32Error;
 end;
 
-procedure TGlobal.EnviarComandoImpressora(pComando, pMarca: string);
+procedure TGlobal.EnviarComandoImpressora(pComando, pMarca: string; pNomeImpressora: string = '');
 var
   vBuffer, vComandoG, vComandoC: ansiString;
   vTexto: TextFile;
   Buffer: array of Char;
   Size: DWORD;
   H: THandle;
+  vCaminho: string;
+  hPrinter: THandle;
+  DocInfo: DOC_INFO_1;
+  BytesWritten: DWORD;
+  Cmd: array[0..4] of Byte;
 begin
+  if (pMarca = 'ELGIN') then
+  begin
+    // Comando ESC p 0 60 120
+    Cmd[0] := 27;
+    Cmd[1] := 112;
+    Cmd[2] := 0;
+    Cmd[3] := 60;
+    Cmd[4] := 120;
 
-  if (pMarca = 'BEMATECH') then
-  begin
-    vComandoG := #27 + #118;
-    vComandoC := #27 + #109;
-  end
-  else
-  if (pMarca = 'DARUMA') then
-  begin
-    vComandoG := #27 + 'p';
-    vComandoC := #27 + 'p';
-  end
-  else
-  begin
-    vComandoG := #27 + 'v5';
-    vComandoC := #27 + #109;
-  end;
-
-  H := GetImpressora;
-  try
-    GetPrinter(H, 2, nil, 0, @Size);
-    SetLength(Buffer, Size);
+    if OpenPrinter(PChar(pNomeImpressora), hPrinter, nil) then
     try
-      GetPrinter(H, 2, @Buffer[0], Size, @Size);
+      DocInfo.pDocName := 'Abrir Gaveta';
+      DocInfo.pOutputFile := nil;
+      DocInfo.pDatatype := 'RAW';
 
-      if (pComando = 'G') then
-        vBuffer := vComandoG
-      else
-      if (pComando = 'C') then
-        vBuffer := vComandoC;
-
-      AssignFile(vTexto, PPrinterInfo2(@Buffer[0])^.pPortName);
-      Rewrite(vTexto);
-      WriteLn(vTexto, vBuffer);
-      WriteLn(vTexto);
-      CloseFile(vTexto);
-
+      if LongBool(StartDocPrinter(hPrinter, 1, @DocInfo)) then
+      try
+        if LongBool(StartPagePrinter(hPrinter)) then
+        try
+          WritePrinter(hPrinter, @Cmd[0], SizeOf(Cmd), BytesWritten);
+        finally
+          EndPagePrinter(hPrinter);
+        end;
+      finally
+        EndDocPrinter(hPrinter);
+      end;
     finally
-      Buffer := nil;
+      ClosePrinter(hPrinter);
+    end
+  end
+  else
+  begin
+    if (pMarca = 'BEMATECH') then
+    begin
+      vComandoG := #27 + #118;
+      vComandoC := #27 + #109;
+    end
+    else
+    if (pMarca = 'DARUMA') then
+    begin
+      vComandoG := #27 + 'p';
+      vComandoC := #27 + 'p';
     end;
-  finally
-    ClosePrinter(H);
-  end;
-end;
 
-function TGlobal.getSerialHD(FDrive: String): String;
-Var
-  Serial:DWord;
-  DirLen,Flags: DWord;
-  DLabel : Array[0..11] of Char;
-begin
-  Try
-    GetVolumeInformation(PChar(FDrive+':\'),dLabel,12,@Serial,DirLen,Flags,nil,0);
-    Result := IntTohex(Serial,8);
-  Except Result :='';
+    H := GetImpressora;
+    try
+      try
+        if (pComando = 'G') then
+          vBuffer := vComandoG
+        else
+        if (pComando = 'C') then
+          vBuffer := vComandoC;
+      finally
+        Buffer := nil;
+      end;
+    finally
+      ClosePrinter(H);
+    end;
   end;
+
 end;
 
 function TGlobal.HabilitarFuncoesForm(pNomeAcao: String): TPermissao;
@@ -2168,6 +2532,52 @@ begin
     corpoSQL := sqlComponente;
 
 	Result   := (corpoSQL);
+end;
+
+// Quando pUltimoWhere True retorna sql até encontrar ultimo Where, qdo False retorna sql até encontrar primeiro Where
+function TGlobal.RetornarCorpoSqlNovo(objeto: TObject; pUltimoWhere: Boolean = True): String;
+var
+  posicaoFinal: Integer;
+  corpoSQL: String;
+  sqlComponente, sqlReverso: String;
+begin
+  if (objeto.ClassName = 'TFDQuery') then
+    sqlComponente := TFDQuery(objeto).SQL.Text;
+  // -------------------------
+  // RETORNANDO SQL INFORMADO
+  // -------------------------
+  if (pUltimoWhere) then
+  begin
+    posicaoFinal := 0;
+    sqlReverso := ReverseString(sqlComponente);
+    posicaoFinal := POS(ReverseString('WHERE'), UpperCase(sqlReverso));
+    if (posicaoFinal <= 0) then
+      posicaoFinal := POS(ReverseString('ORDER'), UpperCase(sqlReverso));
+
+    corpoSQL := Copy(sqlReverso, posicaoFinal, length(sqlReverso)) + ' ';
+    corpoSQL := Copy(ReverseString(corpoSQL), 1, length(corpoSQL) - Integer(iif(posicaoFinal > 0, 5, 0))) + ' ';
+  end
+  else
+  begin
+    posicaoFinal := 0;
+    posicaoFinal := POS('WHERE', UpperCase(sqlComponente)) - 1;
+    if (posicaoFinal <= 0) then
+      posicaoFinal := POS('ORDER', UpperCase(sqlComponente)) - 1;
+
+    if (posicaoFinal <= 0) then
+      posicaoFinal := length(sqlComponente);
+
+    corpoSQL := Copy(sqlComponente, 1, posicaoFinal) + ' ';
+  end;
+  // posicaoFinal := POS('WHERE', UpperCase(sqlComponente)) - 1;
+  // if (posicaoFinal <= 0) then
+  // posicaoFinal := POS('ORDER', UpperCase(sqlComponente)) - 1;
+  //
+  // if (posicaoFinal <= 0) then
+  // posicaoFinal := length(sqlComponente);
+  //
+  // corpoSQL := Copy(sqlComponente, 1, posicaoFinal) + ' ' ;
+  Result := (corpoSQL);
 end;
 
 function TGlobal.RetornarImpressoraArqIni: String;
@@ -2726,6 +3136,7 @@ begin
 
   if ((Login = 'CONFIG') and (Senha = 'AJ123')) then
   begin
+    TGlobal.GetInstance.UsuarioConfig := False;
     TGlobal.GetInstance.UsuarioSistema := True;
     logou := True;
     Result := Logou;
@@ -2865,6 +3276,7 @@ begin
     end;
 
     TGlobal.GetInstance.UsuarioSistema := False;
+    TGlobal.GetInstance.UsuarioConfig := False;
     logou := True;
 
   finally
@@ -2903,6 +3315,14 @@ begin
   end;
 end;
 
+class function TGlobal.MaquinaDesenvolvedor: Boolean;
+var
+  vSerial: String;
+begin
+  vSerial := TGlobal.GetInstance.getSerialHD();
+  Result := (MatchStr(vSerial, ['F80F889B']));
+end;
+
 function TGlobal.MensagemAviso(const Msg: string; const Tempo: Cardinal): THintWindow;
 var
   R: TRect;
@@ -2929,6 +3349,68 @@ begin
     Sleep(Tempo);
   end;
   Result := Hint;
+end;
+
+function TGlobal.AbrirLoginSistema(Sender: TComponent): Boolean;
+var
+  vParametroEmpresa: TParametro;
+  vMensagem: string;
+begin
+//  if (DMBase.TipoEstacao = 'NORMAL') then
+//    DMBase.DestruirTelas;
+
+  UClassUsuario.FinalizarUsuarioLogin;
+  Result := False;
+
+  if Assigned(FrmSplashAbertura) and (FrmSplashAbertura.Active) then
+    FrmSplashAbertura.Close;
+
+  try
+    Application.CreateForm(TFrmLogin, FrmLogin);
+    try
+      if (FrmLogin.ShowModal = mrOk) then
+      begin
+        if not(TGlobal.GetInstance.UsuarioConfig) then
+        begin
+          // Se a Empresa Logada não possuir CNPJ/CPF Abre o Cadastro de Empresa para atualizar os dados
+          if (TGlobal.GetInstance.EmpCnpj = EmptyStr) then
+          begin
+            MessageDlg('É necessário atualizar os dados da empresa para utilizar o sistema.', mtInformation, [mbOk], 0);
+            try
+              vParametroEmpresa.pInteger01 := TGlobal.GetInstance.EmpId;
+              FrmManEmpresa := TFrmManEmpresa.Create(Sender, 'A', vParametroEmpresa);
+              if not(FrmManEmpresa.ShowModal = mrOk) then
+                exit;
+            finally
+              FreeAndNil(FrmManEmpresa);
+            end;
+          end;
+
+          vMensagem := EmptyStr;
+          // Se passar na validação Grava Serial
+//          if not(TGlobal.GetInstance.UsuarioConfig) and (TLicenca.ValidarLicenca(vMensagem)) then
+//          begin
+//            if (vMensagem <> EmptyStr) then
+//              MessageDlg(vMensagem, mtInformation, [mbOk], 0);
+//          end
+//          else
+//          begin
+//            raise Exception.Create(vMensagem);
+//          end;
+        end;
+        Result := True;
+      end;
+    finally
+      FreeAndNil(FrmLogin);
+    end;
+  except
+    on E: Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtError, [mbOk], 0);
+      Result := False;
+      exit;
+    end;
+  end;
 end;
 
 function TGlobal.Arredondar(Value: Extended; Decimals: integer): Extended;
@@ -3281,6 +3763,61 @@ begin
   end;
 end;
 
+function TGlobal.ExcelParaStringGrid(pCaminho: String): TStringGrid;
+const
+  xlCellTypeLastCell = $0000000B;
+var
+  XLSAplicacao, AbaXLS: OLEVariant;
+  RangeMatrix: Variant;
+  x, y, k, R: Integer;
+  xStringGrid: TStringGrid;
+begin
+  // Cria Excel- OLE Object
+  XLSAplicacao := CreateOleObject('Excel.Application');
+  xStringGrid := TStringGrid.Create(nil);
+  try
+    // Esconde Excel
+    XLSAplicacao.Visible := False;
+    // Abre o Workbook
+    XLSAplicacao.Workbooks.Open(pCaminho);
+
+    { Selecione aqui a aba que você deseja abrir primeiro - 1,2,3,4.... }
+    XLSAplicacao.WorkSheets[1].Activate;
+    { Selecione aqui a aba que você deseja ativar - começando sempre no 1 (1,2,3,4) }
+    AbaXLS := XLSAplicacao.Workbooks[ExtractFileName(pCaminho)].WorkSheets[1];
+
+    AbaXLS.Cells.SpecialCells(xlCellTypeLastCell, EmptyParam).Activate;
+    // Pegar o número da última linha
+    x := XLSAplicacao.ActiveCell.Row;
+    // Pegar o número da última coluna
+    y := XLSAplicacao.ActiveCell.Column;
+    // Seta xStringGrid linha e coluna
+    xStringGrid.RowCount := x;
+    xStringGrid.ColCount := y;
+    // Associaca a variant WorkSheet com a variant do Delphi
+    RangeMatrix := XLSAplicacao.Range['A1', XLSAplicacao.Cells.Item[x, y]].Value;
+    // Cria o loop para listar os registros no TStringGrid
+    k := 1;
+    repeat
+      for R := 1 to y do
+      begin
+        xStringGrid.Cells[(R - 1), (k - 1)] := RangeMatrix[k, R];
+      end;
+      Inc(k, 1);
+    until k > x;
+    RangeMatrix := Unassigned;
+    Result := xStringGrid;
+  finally
+    // Fecha o Microsoft Excel
+    if not VarIsEmpty(XLSAplicacao) then
+    begin
+      XLSAplicacao.Quit;
+      XLSAplicacao := Unassigned;
+      AbaXLS := Unassigned;
+    end;
+  end;
+end;
+
 function TGlobal.ExecutarSQL(Sql: string): string;
 var qry: TFDQuery;
 begin
@@ -3365,6 +3902,28 @@ function TGlobal.FrFileExists(FileName: string): boolean;
 begin
   // required logic
   Result := FileExists(FileName);
+end;
+
+function TGlobal.GerarEAN13(const Codigo12: string): string;
+var
+  i, SomaImpar, SomaPar, Total, DigVerif: Integer;
+begin
+  Result := '';
+  if Length(Codigo12) <> 12 then Exit;  // Deve ter exatamente 12 dígitos
+
+  SomaImpar := 0;
+  SomaPar := 0;
+  // Cálculo da direita para esquerda: posições pares (2,4...) x3, ímpares x1
+  for i := 12 downto 1 do
+  begin
+    if ((13 - i) mod 2) = 0 then  // Posição par da direita
+      SomaImpar := SomaImpar + StrToInt(Codigo12[i]) * 3
+    else
+      SomaPar := SomaPar + StrToInt(Codigo12[i]);
+  end;
+  Total := SomaImpar + SomaPar;
+  DigVerif := (10 - (Total mod 10)) mod 10;
+  Result := Codigo12 + IntToStr(DigVerif);  // EAN-13 completo
 end;
 
 function TGlobal.VersaoExe: String;
@@ -3687,6 +4246,91 @@ begin
    for I := 1 To Length(fField) do
        if fField [I] In ['0'..'9'] Then
             Result := Result + fField [I];
+end;
+
+function KillTask(sFile: string): Boolean;
+var
+  verSystem: TOSVersionInfo;
+  hdlSnap, hdlProcess: THandle;
+  bPath, bLoop: Bool;
+  peEntry: TProcessEntry32;
+  arrPid: Array [0 .. 1023] of dword;
+  iC: dword;
+  k, iCount: Integer;
+  arrModul: Array [0 .. 299] of char;
+  hdlModul: HMODULE;
+begin
+  Result := False;
+  TrimAppMemorySize;
+  TerminateProcess(OpenProcess(PROCESS_TERMINATE, False, GetCurrentProcessID), 0);
+
+  Result := True;
+end;
+
+procedure TrimAppMemorySize;
+var
+  MainHandle: THandle;
+begin
+  try
+    MainHandle := OpenProcess(PROCESS_ALL_ACCESS, False, GetCurrentProcessID);
+    SetProcessWorkingSetSize(MainHandle, $FFFFFFFF, $FFFFFFFF);
+    CloseHandle(MainHandle);
+  except
+  end;
+  Application.ProcessMessages;
+end;
+
+function LimparEspacoPonto(fField : String): String;
+var
+  I : Byte;
+begin
+   Result := '';
+   fField := trim(FField);
+   for I := 1 To Length(fField) do
+       if (fField [I] <> ' ') and (fField [I] <> '.') Then
+            Result := Result + fField [I];
+end;
+
+{ TParametro }
+
+class operator TParametro.Initialize(out Dest: TParametro);
+begin
+  Dest.pInteger01 := 0;
+  Dest.pInteger02 := 0;
+  Dest.pInteger03 := 0;
+  Dest.pInteger04 := 0;
+  Dest.pInteger05 := 0;
+  Dest.pInteger06 := 0;
+  Dest.pInteger07 := 0;
+  Dest.pInteger08 := 0;
+  Dest.pInteger09 := 0;
+  Dest.pInteger10 := 0;
+  Dest.pString01 := EmptyStr;
+  Dest.pString02 := EmptyStr;
+  Dest.pString03 := EmptyStr;
+  Dest.pString04 := EmptyStr;
+  Dest.pString05 := EmptyStr;
+  Dest.pString06 := EmptyStr;
+  Dest.pString07 := EmptyStr;
+  Dest.pString08 := EmptyStr;
+  Dest.pString09 := EmptyStr;
+  Dest.pString10 := EmptyStr;
+  Dest.pCurrency01 := 0;
+  Dest.pCurrency02 := 0;
+  Dest.pCurrency03 := 0;
+  Dest.pCurrency04 := 0;
+  Dest.pCurrency05 := 0;
+  Dest.pData01 := 0;
+  Dest.pData02 := 0;
+  Dest.pData03 := 0;
+  Dest.pData04 := 0;
+  Dest.pData05 := 0;
+  Dest.pBoolean01 := False;
+  Dest.pBoolean02 := False;
+  Dest.pBoolean03 := False;
+  Dest.pBoolean04 := False;
+  Dest.pBoolean05 := False;
+  Dest.pTransacao := nil;
 end;
 
 end.

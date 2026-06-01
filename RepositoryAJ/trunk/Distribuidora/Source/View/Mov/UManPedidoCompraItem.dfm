@@ -1,55 +1,57 @@
 inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
   Caption = 'Manuten'#231#227'o  de Item de Pedido de Compra'
-  ClientHeight = 292
-  ClientWidth = 853
+  ClientHeight = 455
+  ClientWidth = 767
   OnClose = FormClose
-  ExplicitWidth = 865
-  ExplicitHeight = 330
+  ExplicitWidth = 783
+  ExplicitHeight = 494
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 232
-    Width = 853
-    ExplicitTop = 215
-    ExplicitWidth = 849
+    Top = 395
+    Width = 767
+    ExplicitTop = 395
+    ExplicitWidth = 767
     inherited btnCancelar: TcxButton
-      Left = 548
+      Left = 462
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 544
+      ExplicitLeft = 462
     end
     inherited btnConfirmar: TcxButton
-      Left = 649
+      Left = 563
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 645
-      ExplicitTop = 2
+      ExplicitLeft = 563
     end
     inherited btnFechar: TcxButton
-      Left = 750
+      Left = 664
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 746
+      ExplicitLeft = 664
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
-    Width = 853
-    Height = 232
-    ExplicitWidth = 849
-    ExplicitHeight = 215
+    Width = 767
+    Height = 395
+    ExplicitWidth = 767
+    ExplicitHeight = 395
     inherited pgcManutencao: TPageControl
-      Width = 849
-      Height = 228
-      ExplicitWidth = 845
-      ExplicitHeight = 211
+      Width = 763
+      Height = 391
+      ExplicitWidth = 763
+      ExplicitHeight = 391
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 841
-        ExplicitHeight = 200
+        ExplicitWidth = 755
+        ExplicitHeight = 363
         inherited pnlDadosPrincipais: TPanel
-          Width = 841
-          Height = 200
+          Width = 755
+          Height = 363
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
           ParentFont = False
-          ExplicitWidth = 837
-          ExplicitHeight = 183
+          ExplicitWidth = 755
+          ExplicitHeight = 363
           object btnIncluirProduto: TSpeedButton
             Left = 215
             Top = 26
@@ -187,7 +189,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             OnClick = btnAlterarProdutoClick
           end
           object lbl3: TLabel
-            Left = 267
+            Left = 272
             Top = 10
             Width = 87
             Height = 13
@@ -201,7 +203,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
           end
           object lbl11: TLabel
             Left = 114
-            Top = 56
+            Top = 53
             Width = 39
             Height = 13
             Caption = 'Estoque'
@@ -214,7 +216,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
           end
           object lbl12: TLabel
             Left = 220
-            Top = 56
+            Top = 53
             Width = 32
             Height = 13
             Caption = 'M'#237'nimo'
@@ -227,7 +229,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
           end
           object lbl13: TLabel
             Left = 10
-            Top = 56
+            Top = 53
             Width = 63
             Height = 13
             Caption = 'Caixa Master'
@@ -253,7 +255,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
           end
           object lbl4: TLabel
             Left = 10
-            Top = 103
+            Top = 139
             Width = 191
             Height = 13
             Caption = 'Descri'#231#227'o do Item da Pedido de Compra'
@@ -264,35 +266,9 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Font.Style = []
             ParentFont = False
           end
-          object lbl5: TLabel
-            Left = 424
-            Top = 151
-            Width = 60
-            Height = 13
-            Caption = 'Qtd Estoque'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
-          object lbl6: TLabel
-            Left = 103
-            Top = 151
-            Width = 64
-            Height = 13
-            Caption = 'Valor Unit'#225'rio'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
           object lbl7: TLabel
-            Left = 451
-            Top = 104
+            Left = 10
+            Top = 182
             Width = 17
             Height = 13
             Caption = 'UN '
@@ -306,8 +282,8 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             ParentFont = False
           end
           object lbl14: TLabel
-            Left = 324
-            Top = 55
+            Left = 10
+            Top = 96
             Width = 29
             Height = 13
             Caption = 'Grade'
@@ -318,38 +294,12 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Font.Style = []
             ParentFont = False
           end
-          object lbl15: TLabel
-            Left = 398
-            Top = 55
-            Width = 78
-            Height = 13
-            Caption = 'Descri'#231#227'o Grade'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
           object lbl10: TLabel
-            Left = 693
-            Top = 10
+            Left = 324
+            Top = 53
             Width = 76
             Height = 13
             Caption = 'Tipo de Produto'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
-          object lbl1: TLabel
-            Left = 607
-            Top = 151
-            Width = 86
-            Height = 13
-            Caption = 'Valor Total Pedido'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clNavy
             Font.Height = -11
@@ -370,48 +320,9 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Font.Style = []
             ParentFont = False
           end
-          object lbl9: TLabel
-            Left = 10
-            Top = 151
-            Width = 57
-            Height = 13
-            Caption = 'Qtd. Pedida'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
-          object lbl16: TLabel
-            Left = 217
-            Top = 151
-            Width = 69
-            Height = 13
-            Caption = 'Qtd. Recebida'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
-          object lbl17: TLabel
-            Left = 517
-            Top = 151
-            Width = 41
-            Height = 13
-            Caption = 'Valor IPI'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clNavy
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-          end
           object lblQtdeConversao: TLabel
-            Left = 707
-            Top = 104
+            Left = 324
+            Top = 182
             Width = 79
             Height = 13
             Caption = 'Qtde Convers'#227'o'
@@ -423,8 +334,8 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             ParentFont = False
           end
           object lbl26: TLabel
-            Left = 502
-            Top = 104
+            Left = 96
+            Top = 182
             Width = 77
             Height = 13
             Caption = 'Converter Unid.'
@@ -436,8 +347,8 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             ParentFont = False
           end
           object lblFatorConv: TLabel
-            Left = 593
-            Top = 104
+            Left = 187
+            Top = 182
             Width = 96
             Height = 13
             Caption = 'Fator de Convers'#227'o'
@@ -448,12 +359,12 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Font.Style = []
             ParentFont = False
           end
-          object Label1: TLabel
-            Left = 310
-            Top = 151
-            Width = 97
+          object lbl5: TLabel
+            Left = 471
+            Top = 182
+            Width = 60
             Height = 13
-            Caption = 'Valor Unit. Recebido'
+            Caption = 'Qtd Estoque'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clNavy
             Font.Height = -11
@@ -461,12 +372,12 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Font.Style = []
             ParentFont = False
           end
-          object Label2: TLabel
-            Left = 721
-            Top = 151
-            Width = 98
+          object lbl17: TLabel
+            Left = 618
+            Top = 182
+            Width = 41
             Height = 13
-            Caption = 'Valor Total Recebido'
+            Caption = 'Valor IPI'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clNavy
             Font.Height = -11
@@ -476,19 +387,19 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
           end
           object edtDescricaoProduto: TcxTextEdit
             Left = 272
-            Top = 26
+            Top = 25
             Enabled = False
             ParentFont = False
             Properties.AutoSelect = False
             Properties.HideSelection = False
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
-            TabOrder = 4
-            Width = 415
+            TabOrder = 1
+            Width = 472
           end
           object edtEstoque: TcxTextEdit
             Left = 114
-            Top = 71
+            Top = 69
             Enabled = False
             ParentFont = False
             Properties.AutoSelect = False
@@ -502,12 +413,12 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Style.IsFontAssigned = True
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
-            TabOrder = 6
+            TabOrder = 3
             Width = 100
           end
           object edtMinimo: TcxTextEdit
             Left = 220
-            Top = 71
+            Top = 69
             Enabled = False
             ParentFont = False
             Properties.AutoSelect = False
@@ -521,7 +432,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Style.IsFontAssigned = True
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
-            TabOrder = 7
+            TabOrder = 4
             Width = 98
           end
           object dbedtPDCI_PRODUTO: TJvDBComboEdit
@@ -589,59 +500,14 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
               00FFFF00FFA2A2A2A3A3A39F9F9FFF00FFFF00FFFF00FFFF00FF}
             NumGlyphs = 2
             ParentFont = False
-            TabOrder = 1
+            TabOrder = 17
             OnButtonClick = dbedtPDCI_PRODUTOButtonClick
             OnExit = dbedtPDCI_PRODUTOExit
             OnKeyDown = dbedtPDCI_PRODUTOKeyDown
           end
-          object dbedtPDCI_QTDE_ESTOQUE: TJvDBCalcEdit
-            Left = 424
-            Top = 167
-            Width = 87
-            Height = 21
-            DecimalPlaceRound = True
-            DecimalPlaces = 3
-            DisplayFormat = ',0.000'
-            Enabled = False
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 19
-            DisabledTextColor = clWindowText
-            DecimalPlacesAlwaysShown = True
-            OnExit = dbedtPDCI_QTDE_ESTOQUEExit
-            DataField = 'PDCI_QTDE_ESTOQUE'
-            DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
-          end
-          object dbedtPDCI_VALOR_UNITARIO: TJvDBCalcEdit
-            Left = 103
-            Top = 167
-            Width = 108
-            Height = 21
-            Flat = False
-            ParentFlat = False
-            DecimalPlaceRound = True
-            DecimalPlaces = 4
-            DisplayFormat = ',0.0000'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 16
-            DisabledTextColor = clDefault
-            DecimalPlacesAlwaysShown = True
-            OnExit = dbedtPDCI_VALOR_UNITARIOExit
-            DataField = 'PDCI_VALOR_UNITARIO'
-            DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
-          end
           object dbedtPDCI_DESCRICAO: TcxDBTextEdit
             Left = 10
-            Top = 120
+            Top = 155
             DataBinding.DataField = 'PDCI_DESCRICAO'
             DataBinding.DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
             ParentFont = False
@@ -653,12 +519,12 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Style.Font.Name = 'Tahoma'
             Style.Font.Style = []
             Style.IsFontAssigned = True
-            TabOrder = 10
-            Width = 435
+            TabOrder = 8
+            Width = 734
           end
           object dbcbbPRD_UN_COMPRA: TcxDBLookupComboBox
-            Left = 451
-            Top = 120
+            Left = 10
+            Top = 198
             DataBinding.DataField = 'PDCI_UNIDADE'
             DataBinding.DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
             ParentFont = False
@@ -671,12 +537,12 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Properties.ListOptions.ShowHeader = False
             Properties.ListSource = DMUnidadeMedida.dsPESQUISA_UNIDADE_MEDIDA
             StyleDisabled.TextColor = clDefault
-            TabOrder = 11
-            Width = 45
+            TabOrder = 9
+            Width = 80
           end
           object dbedtPDCI_GRADE: TJvDBComboEdit
-            Left = 324
-            Top = 71
+            Left = 10
+            Top = 112
             Width = 68
             Height = 21
             DataField = 'PDCI_GRADE'
@@ -739,13 +605,13 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
               00FFFF00FFA2A2A2A3A3A39F9F9FFF00FFFF00FFFF00FFFF00FF}
             NumGlyphs = 2
             ParentFont = False
-            TabOrder = 8
+            TabOrder = 6
             OnButtonClick = dbedtPDCI_GRADEButtonClick
             OnExit = dbedtPDCI_GRADEExit
           end
           object edtDescricaoGrade: TcxTextEdit
-            Left = 398
-            Top = 71
+            Left = 84
+            Top = 111
             TabStop = False
             Enabled = False
             ParentFont = False
@@ -753,13 +619,13 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Properties.HideSelection = False
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
-            TabOrder = 9
-            Width = 431
+            TabOrder = 7
+            Width = 660
           end
           object dbcbbPDCI_TIPO_PRODUTO: TJvDBComboBox
-            Left = 693
-            Top = 26
-            Width = 136
+            Left = 324
+            Top = 69
+            Width = 420
             Height = 21
             Style = csOwnerDrawFixed
             DataField = 'PDCI_TIPO_PRODUTO'
@@ -777,7 +643,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
               'VE'#205'CULO'
               'SERVI'#199'O')
             ParentFont = False
-            TabOrder = 3
+            TabOrder = 5
             UpdateFieldImmediatelly = True
             Values.Strings = (
               'N'
@@ -789,32 +655,9 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             ListSettings.OutfilteredValueFont.Name = 'Tahoma'
             ListSettings.OutfilteredValueFont.Style = []
           end
-          object dbedtPDCI_VALOR_TOTAL: TJvDBCalcEdit
-            Left = 607
-            Top = 170
-            Width = 108
-            Height = 21
-            Flat = False
-            ParentFlat = False
-            DecimalPlaceRound = True
-            DecimalPlaces = 4
-            DisplayFormat = ',0.0000'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 21
-            DisabledTextColor = clDefault
-            DecimalPlacesAlwaysShown = True
-            OnExit = dbedtPDCI_VALOR_TOTALExit
-            DataField = 'PDCI_VALOR_TOTAL'
-            DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
-          end
           object dbedtPDCI_CAIXA_MASTER: TcxDBTextEdit
             Left = 10
-            Top = 71
+            Top = 69
             DataBinding.DataField = 'PDCI_CAIXA_MASTER'
             DataBinding.DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
             Enabled = False
@@ -829,7 +672,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Style.TextColor = clBlack
             Style.IsFontAssigned = True
             StyleDisabled.TextColor = clBlack
-            TabOrder = 5
+            TabOrder = 2
             Width = 98
           end
           object dbedtPDCI_SEQUENCIA: TcxDBTextEdit
@@ -853,73 +696,10 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             TabOrder = 0
             Width = 98
           end
-          object dbedtPDCI_QUANTIDADE: TJvDBCalcEdit
-            Left = 10
-            Top = 167
-            Width = 87
-            Height = 21
-            DecimalPlaceRound = True
-            DecimalPlaces = 3
-            DisplayFormat = ',0.000'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 15
-            DecimalPlacesAlwaysShown = True
-            OnExit = dbedtPDCI_QUANTIDADEExit
-            DataField = 'PDCI_QUANTIDADE'
-            DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
-          end
-          object dbedtPDCI_QTDE_RECEBIDA: TJvDBCalcEdit
-            Left = 217
-            Top = 167
-            Width = 87
-            Height = 21
-            DecimalPlaceRound = True
-            DecimalPlaces = 3
-            DisplayFormat = ',0.000'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 17
-            DecimalPlacesAlwaysShown = True
-            OnExit = dbedtPDCI_QTDE_RECEBIDAExit
-            DataField = 'PDCI_QTDE_RECEBIDA'
-            DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
-          end
-          object dbedtPDCI_VALOR_IPI: TJvDBCalcEdit
-            Left = 517
-            Top = 167
-            Width = 84
-            Height = 21
-            Flat = False
-            ParentFlat = False
-            DecimalPlaceRound = True
-            DecimalPlaces = 4
-            DisplayFormat = ',0.0000'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            TabOrder = 20
-            DisabledTextColor = clDefault
-            DecimalPlacesAlwaysShown = True
-            OnExit = dbedtPDCI_VALOR_UNITARIOExit
-            DataField = 'PDCI_VALOR_IPI'
-            DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
-          end
           object dbedtPDCI_QTDE_CONVERSAO: TJvDBCalcEdit
-            Left = 707
-            Top = 120
-            Width = 122
+            Left = 324
+            Top = 199
+            Width = 141
             Height = 21
             DecimalPlaces = 4
             DisplayFormat = ',0.0000'
@@ -929,16 +709,16 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Font.Name = 'Tahoma'
             Font.Style = []
             ParentFont = False
-            TabOrder = 14
+            TabOrder = 12
             DecimalPlacesAlwaysShown = True
             OnExit = dbedtPDCI_QTDE_CONVERSAOExit
             DataField = 'PDCI_QTDE_CONVERSAO'
             DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
           end
           object dbcbbPDCI_FATOR_CONVERSAO: TJvDBComboBox
-            Left = 593
-            Top = 120
-            Width = 108
+            Left = 187
+            Top = 199
+            Width = 131
             Height = 22
             Style = csOwnerDrawVariable
             DataField = 'PDCI_FATOR_CONVERSAO'
@@ -952,7 +732,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
               'MULTIPLICAR'
               'DIVIDIR')
             ParentFont = False
-            TabOrder = 13
+            TabOrder = 11
             Values.Strings = (
               'M'
               'D')
@@ -963,8 +743,8 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             ListSettings.OutfilteredValueFont.Style = []
           end
           object cbbConverterUnidade: TJvComboBox
-            Left = 502
-            Top = 120
+            Left = 96
+            Top = 199
             Width = 85
             Height = 21
             Font.Charset = DEFAULT_CHARSET
@@ -973,7 +753,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
             Font.Name = 'Tahoma'
             Font.Style = []
             ParentFont = False
-            TabOrder = 12
+            TabOrder = 10
             Text = 'N'#195'O'
             OnChange = cbbConverterUnidadeChange
             Items.Strings = (
@@ -981,55 +761,273 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
               'SIM')
             ItemIndex = 0
           end
-          object dbedtPDCI_VALOR_UNIT_RECEBIDO: TJvDBCalcEdit
-            Left = 310
-            Top = 167
-            Width = 108
-            Height = 21
-            Flat = False
-            ParentFlat = False
-            DecimalPlaceRound = True
-            DecimalPlaces = 4
-            DisplayFormat = ',0.0000'
+          object grpQtdePedido: TGroupBox
+            Left = 10
+            Top = 226
+            Width = 364
+            Height = 131
+            Caption = '| Dados dos Itens Pedido |'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
             Font.Name = 'Tahoma'
-            Font.Style = []
+            Font.Style = [fsBold]
             ParentFont = False
-            TabOrder = 18
-            DisabledTextColor = clDefault
-            DecimalPlacesAlwaysShown = True
-            OnExit = dbedtPDCI_VALOR_UNIT_RECEBIDOExit
-            DataField = 'PDCI_VALOR_UNIT_RECEBIDO'
-            DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+            TabOrder = 15
+            object lbl1: TLabel
+              Left = 10
+              Top = 77
+              Width = 86
+              Height = 13
+              Caption = 'Valor Total Pedido'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl6: TLabel
+              Left = 185
+              Top = 28
+              Width = 64
+              Height = 13
+              Caption = 'Valor Unit'#225'rio'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl9: TLabel
+              Left = 10
+              Top = 28
+              Width = 57
+              Height = 13
+              Caption = 'Qtd. Pedida'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object dbedtPDCI_VALOR_UNITARIO: TJvDBCalcEdit
+              Left = 185
+              Top = 44
+              Width = 169
+              Height = 27
+              Flat = False
+              ParentFlat = False
+              DecimalPlaceRound = True
+              DecimalPlaces = 4
+              DisplayFormat = ',0.0000'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -16
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 1
+              DisabledTextColor = clDefault
+              DecimalPlacesAlwaysShown = True
+              OnExit = dbedtPDCI_VALOR_UNITARIOExit
+              DataField = 'PDCI_VALOR_UNITARIO'
+              DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+            end
+            object dbedtPDCI_QUANTIDADE: TJvDBCalcEdit
+              Left = 10
+              Top = 44
+              Width = 169
+              Height = 27
+              DecimalPlaceRound = True
+              DecimalPlaces = 3
+              DisplayFormat = ',0.000'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -16
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 0
+              DecimalPlacesAlwaysShown = True
+              OnExit = dbedtPDCI_QUANTIDADEExit
+              DataField = 'PDCI_QUANTIDADE'
+              DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+            end
+            object dbedtPDCI_VALOR_PEDIDO: TcxDBCalcEdit
+              Left = 10
+              Top = 93
+              DataBinding.DataField = 'PDCI_VALOR_PEDIDO'
+              DataBinding.DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+              Enabled = False
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.DisplayFormat = ',0.00'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -16
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.IsFontAssigned = True
+              StyleDisabled.Color = clYellow
+              StyleDisabled.TextColor = clBlack
+              TabOrder = 2
+              Width = 344
+            end
           end
-          object dbedtPDCI_VALOR_TOTAL_RECEBIDO: TJvDBCalcEdit
-            Left = 721
-            Top = 167
-            Width = 108
-            Height = 21
-            Flat = False
-            ParentFlat = False
-            DecimalPlaceRound = True
-            DecimalPlaces = 4
-            DisplayFormat = ',0.0000'
+          object grp1: TGroupBox
+            Left = 380
+            Top = 226
+            Width = 364
+            Height = 131
+            Caption = '| Dados dos Itens Recebidos |'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
             Font.Name = 'Tahoma'
-            Font.Style = []
+            Font.Style = [fsBold]
             ParentFont = False
-            TabOrder = 22
-            DisabledTextColor = clDefault
-            DecimalPlacesAlwaysShown = True
-            OnExit = dbedtPDCI_VALOR_TOTAL_RECEBIDOExit
-            DataField = 'PDCI_VALOR_TOTAL_RECEBIDO'
-            DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+            TabOrder = 16
+            object lbl16: TLabel
+              Left = 10
+              Top = 28
+              Width = 69
+              Height = 13
+              Caption = 'Qtd. Recebida'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label1: TLabel
+              Left = 185
+              Top = 28
+              Width = 97
+              Height = 13
+              Caption = 'Valor Unit. Recebido'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label2: TLabel
+              Left = 13
+              Top = 77
+              Width = 98
+              Height = 13
+              Caption = 'Valor Total Recebido'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object dbedtPDCI_QTDE_RECEBIDA: TJvDBCalcEdit
+              Left = 10
+              Top = 47
+              Width = 169
+              Height = 27
+              DecimalPlaceRound = True
+              DecimalPlaces = 3
+              DisplayFormat = ',0.000'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlue
+              Font.Height = -16
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 0
+              DecimalPlacesAlwaysShown = True
+              OnExit = dbedtPDCI_QTDE_RECEBIDAExit
+              DataField = 'PDCI_QTDE_RECEBIDA'
+              DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+            end
+            object dbedtPDCI_VALOR_UNIT_RECEBIDO: TJvDBCalcEdit
+              Left = 185
+              Top = 47
+              Width = 169
+              Height = 27
+              Flat = False
+              ParentFlat = False
+              DecimalPlaceRound = True
+              DecimalPlaces = 4
+              DisplayFormat = ',0.0000'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clBlue
+              Font.Height = -16
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              ShowButton = False
+              TabOrder = 1
+              DisabledTextColor = clDefault
+              DecimalPlacesAlwaysShown = True
+              OnExit = dbedtPDCI_VALOR_UNIT_RECEBIDOExit
+              DataField = 'PDCI_VALOR_UNIT_RECEBIDO'
+              DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+            end
+            object dbedtPDCI_VALOR_RECEBIDO: TcxDBCalcEdit
+              Left = 10
+              Top = 93
+              DataBinding.DataField = 'PDCI_VALOR_RECEBIDO'
+              DataBinding.DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+              Enabled = False
+              ParentFont = False
+              Properties.Alignment.Horz = taCenter
+              Properties.DisplayFormat = ',0.00'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -16
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.IsFontAssigned = True
+              StyleDisabled.Color = clMoneyGreen
+              StyleDisabled.TextColor = clBlack
+              TabOrder = 2
+              Width = 344
+            end
+          end
+          object dbedtPDCI_QTDE_ESTOQUE: TcxDBCalcEdit
+            Left = 471
+            Top = 199
+            AutoSize = False
+            DataBinding.DataField = 'PDCI_QTDE_ESTOQUE'
+            DataBinding.DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+            Enabled = False
+            Properties.DisplayFormat = ',0.0000'
+            StyleDisabled.BorderColor = clSilver
+            StyleDisabled.Color = clWhite
+            StyleDisabled.TextColor = clBlack
+            StyleDisabled.ButtonStyle = btsSimple
+            TabOrder = 13
+            OnExit = dbedtPDCI_QTDE_ESTOQUEExit
+            Height = 21
+            Width = 141
+          end
+          object dbedtPDCI_VALOR_IPI: TcxDBCalcEdit
+            Left = 618
+            Top = 199
+            DataBinding.DataField = 'PDCI_VALOR_IPI'
+            DataBinding.DataSource = DMPedidoCompra.dsTB_PEDIDO_COMPRA_ITEM
+            Properties.DisplayFormat = ',0.00'
+            Style.Color = clYellow
+            TabOrder = 14
+            OnExit = dbedtPDCI_VALOR_IPIExit
+            Width = 121
           end
           object dbedtPDCI_REFERENCIA: TJvDBComboEdit
-            Left = 114
-            Top = 26
+            Left = 618
+            Top = 42
             Width = 100
             Height = 21
             CharCase = ecUpperCase
@@ -1093,7 +1091,7 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
               00FFFF00FFA2A2A2A3A3A39F9F9FFF00FFFF00FFFF00FFFF00FF}
             NumGlyphs = 2
             ParentFont = False
-            TabOrder = 2
+            TabOrder = 18
             OnButtonClick = dbedtPDCI_REFERENCIAButtonClick
             OnExit = dbedtPDCI_REFERENCIAExit
             OnKeyDown = dbedtPDCI_REFERENCIAKeyDown
@@ -1103,16 +1101,16 @@ inherited FrmManPedidoCompraItem: TFrmManPedidoCompraItem
     end
   end
   inherited ACBrEnterTab: TACBrEnterTab
-    Left = 232
-    Top = 400
+    Left = 320
+    Top = 552
   end
   inherited ApplicationEvents: TApplicationEvents
-    Left = 144
-    Top = 368
+    Left = 232
+    Top = 520
   end
   inherited cxstylrpstryCores: TcxStyleRepository
-    Left = 96
-    Top = 368
+    Left = 184
+    Top = 520
     PixelsPerInch = 96
   end
 end

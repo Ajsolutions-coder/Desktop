@@ -1,5 +1,4 @@
 object DMHospedagem: TDMHospedagem
-  OldCreateOrder = False
   Height = 581
   Width = 1205
   object fdtrnsHospedagem: TFDTransaction
@@ -1959,109 +1958,138 @@ object DMHospedagem: TDMHospedagem
     Connection = DMBase.fdconBase
     Transaction = fdtrnsHospedagem
     SQL.Strings = (
-      'select'
-      '    case '
+      'WITH LISTA AS ('
+      '    SELECT'
+      '        CASE'
       
-        '         when ((coalesce(tb_hospedagem.hos_id, 0) = 0) and (tb_a' +
-        'partamento.ap_status <> '#39'M'#39')) then '#39'L'#39
+        '            WHEN COALESCE(H.HOS_ID, 0) = 0 AND A.AP_STATUS <> '#39'M' +
+        #39' THEN '#39'L'#39
       
-        '         when ((coalesce(tb_hospedagem.hos_id, 0) = 0) and (tb_a' +
-        'partamento.ap_status = '#39'M'#39')) then '#39'M'#39
+        '            WHEN COALESCE(H.HOS_ID, 0) = 0 AND A.AP_STATUS = '#39'M'#39 +
+        ' THEN '#39'M'#39
       
-        '         when (coalesce(tb_hospedagem.hos_id, 0) > 0) then tb_ho' +
-        'spedagem.hos_status                                             ' +
-        '        '
+        '            WHEN COALESCE(H.HOS_ID, 0) > 0 AND H.HOS_STATUS = '#39'R' +
+        #39' THEN '#39'R'#39
       
-        '         when ((coalesce(tb_hospedagem.hos_id, 0) > 0) and (tb_h' +
-        'ospedagem.hos_status = '#39'F'#39')) then tb_apartamento.ap_status'
+        '            WHEN COALESCE(H.HOS_ID, 0) > 0 AND H.HOS_STATUS = '#39'F' +
+        #39' THEN '#39'F'#39
+      '            WHEN COALESCE(H.HOS_ID, 0) > 0 THEN '#39'O'#39
+      '        END AS STATUS,'
+      '        CASE'
       
-        '         when ((coalesce(tb_hospedagem.hos_id, 0) > 0) and (tb_h' +
-        'ospedagem.hos_status = '#39'R'#39')) then '#39'R'#39
-      '    end as status,'
-      '    tb_apartamento.ap_id,'
-      '    tb_apartamento.ap_descricao,'
-      '    tb_apartamento.ap_status,'
-      '    tb_tipo_ap.tap_abrev,'
-      '    tb_tipo_ap.tap_descricao,'
-      '    tb_hospedagem.hos_empresa,'
-      '    tb_hospedagem.hos_id,'
-      '    tb_hospedagem.hos_status,'
-      '    tb_hospedagem.hos_dt_inicio,'
-      '    tb_hospedagem.hos_hr_inicio,'
-      '    tb_hospedagem.hos_dt_termino,'
-      '    tb_hospedagem.hos_hr_termino,'
-      '    tb_hospedagem.hos_dt_chegada,'
-      '    tb_hospedagem.hos_hr_chegada,'
-      '    tb_hospedagem.hos_dt_saida,'
-      '    tb_hospedagem.hos_hr_saida,'
-      '    tb_hospedagem.hos_cliente,'
-      '    tb_hospedagem.hos_apartamento,'
-      '    tb_hospedagem.hos_tipo_apartamento,'
-      '    tb_hospedagem.hos_convenio,'
-      '    tb_hospedagem.hos_dt_lancamento,'
-      '    tb_hospedagem.hos_usuario,'
-      '    tb_hospedagem.hos_pessoa_reservou,'
-      '    tb_hospedagem.hos_telefone_reservou,'
-      '    tb_hospedagem.hos_valor_diaria,'
-      '    tb_hospedagem.hos_desconto,'
-      '    tb_hospedagem.hos_observacao,'
-      '    tb_hospedagem.hos_qtde_hospede,'
-      '    tb_hospedagem.hos_casal,'
-      '    tb_hospedagem.hos_total_diaria,'
-      '    tb_hospedagem.hos_total_produtos,'
-      '    tb_hospedagem.hos_valor_total,'
-      '    tb_hospedagem.hos_valor_receber,'
-      '    tb_hospedagem.hos_valor_recebido,'
-      '    tb_hospedagem.hos_valor_dinheiro,'
-      '    tb_hospedagem.hos_valor_acrescimo,'
-      '    tb_hospedagem.hos_valor_desconto,'
-      '    tb_hospedagem.hos_tipo_acrescimo,'
-      '    tb_hospedagem.hos_tipo_desconto,'
-      '    tb_hospedagem.hos_acrescimo,'
-      '    tb_hospedagem.hos_valor_diferenca,'
-      '    tb_hospedagem.hos_caixa,'
-      '    tb_hospedagem.hos_dias,'
-      '    tb_hospedagem.hos_sub_total,'
-      '    tb_hospedagem.hos_placa,'
-      '    tb_cliente.cli_rsocial_nome,'
-      '    tb_caixa.cax_descricao,'
-      '    tb_usuario.usu_nome,'
-      '    (tb_apartamento.ap_status) as ap_situacao'
-      'from tb_apartamento'
+        '            WHEN COALESCE(H.HOS_ID, 0) = 0 AND A.AP_STATUS <> '#39'M' +
+        #39' THEN HC.HSPC_IMAGEM_LIVRE'
       
-        '   left outer join tb_hospedagem on (tb_apartamento.ap_empresa =' +
-        ' tb_hospedagem.hos_empresa) and'
+        '            WHEN COALESCE(H.HOS_ID, 0) = 0 AND A.AP_STATUS = '#39'M'#39 +
+        ' THEN HC.HSPC_IMAGEM_MANUTENCAO'
       
-        '                                    (tb_apartamento.ap_id = tb_h' +
-        'ospedagem.hos_apartamento) and'
+        '            WHEN COALESCE(H.HOS_ID, 0) > 0 AND H.HOS_STATUS = '#39'R' +
+        #39' THEN HC.HSPC_IMAGEM_RESERVADO'
       
-        '                                    ((:data between tb_hospedage' +
-        'm.hos_dt_chegada and tb_hospedagem.hos_dt_saida)) and'
+        '            WHEN COALESCE(H.HOS_ID, 0) > 0 AND H.HOS_STATUS = '#39'F' +
+        #39' THEN HC.HSPC_IMAGEM_FINALIZADO'
       
-        '                                    (tb_hospedagem.hos_status <>' +
-        ' '#39'F'#39')'
+        '            WHEN COALESCE(H.HOS_ID, 0) > 0 THEN HC.HSPC_IMAGEM_O' +
+        'CUPADO'
+      '        END AS IMAGEM,'
+      '        A.AP_ID,'
+      '        A.AP_DESCRICAO,'
+      '        A.AP_STATUS,'
+      '        COALESCE(A.AP_BLOCO, 1) AS AP_BLOCO,'
+      '        T.TAP_ABREV,'
+      '        T.TAP_DESCRICAO,'
+      '        H.HOS_EMPRESA,'
+      '        H.HOS_ID,'
+      '        H.HOS_STATUS,'
+      '        H.HOS_DT_INICIO,'
+      '        H.HOS_HR_INICIO,'
+      '        H.HOS_DT_TERMINO,'
+      '        H.HOS_HR_TERMINO,'
+      '        H.HOS_DT_CHEGADA,'
+      '        H.HOS_HR_CHEGADA,'
+      '        H.HOS_DT_SAIDA,'
+      '        H.HOS_HR_SAIDA,'
+      '        H.HOS_CLIENTE,'
+      '        H.HOS_APARTAMENTO,'
+      '        H.HOS_TIPO_APARTAMENTO,'
+      '        H.HOS_CONVENIO,'
+      '        H.HOS_DT_LANCAMENTO,'
+      '        H.HOS_USUARIO,'
+      '        H.HOS_PESSOA_RESERVOU,'
+      '        H.HOS_TELEFONE_RESERVOU,'
+      '        H.HOS_VALOR_DIARIA,'
+      '        H.HOS_DESCONTO,'
+      '        H.HOS_OBSERVACAO,'
+      '        H.HOS_QTDE_HOSPEDE,'
+      '        H.HOS_CASAL,'
+      '        H.HOS_TOTAL_DIARIA,'
+      '        H.HOS_TOTAL_PRODUTOS,'
+      '        H.HOS_VALOR_TOTAL,'
+      '        H.HOS_VALOR_RECEBER,'
+      '        H.HOS_VALOR_RECEBIDO,'
+      '        H.HOS_VALOR_DINHEIRO,'
+      '        H.HOS_VALOR_ACRESCIMO,'
+      '        H.HOS_VALOR_DESCONTO,'
+      '        H.HOS_TIPO_ACRESCIMO,'
+      '        H.HOS_TIPO_DESCONTO,'
+      '        H.HOS_ACRESCIMO,'
+      '        H.HOS_VALOR_DIFERENCA,'
+      '        H.HOS_CAIXA,'
+      '        H.HOS_PLACA,'
+      '        H.HOS_DIAS,'
+      '        H.HOS_SUB_TOTAL,'
+      '        C.CLI_RSOCIAL_NOME,'
+      '        CX.CAX_DESCRICAO,'
+      '        U.USU_NOME,'
+      '        A.AP_STATUS AS AP_SITUACAO'
+      '    FROM TB_APARTAMENTO A'
+      '    LEFT JOIN TB_HOSPEDAGEM H'
+      '           ON H.HOS_EMPRESA = A.AP_EMPRESA'
+      '          AND H.HOS_APARTAMENTO = A.AP_ID'
       
-        '   left outer join tb_cliente on (tb_hospedagem.hos_empresa = tb' +
-        '_cliente.cli_empresa) and (tb_hospedagem.hos_cliente = tb_client' +
-        'e.cli_id)'
-      
-        '   left outer join tb_usuario on (tb_hospedagem.hos_usuario = tb' +
-        '_usuario.usu_id)'
-      
-        '   left outer join tb_caixa on (tb_hospedagem.hos_empresa = tb_c' +
-        'aixa.cax_empresa) and (tb_hospedagem.hos_caixa = tb_caixa.cax_id' +
-        ')'
-      
-        '   left outer join tb_tipo_ap on (tb_apartamento.ap_empresa = tb' +
-        '_tipo_ap.tap_empresa) and (tb_apartamento.ap_tipo_ap = tb_tipo_a' +
-        'p.tap_id)'
-      'where '
-      '   ('
-      '      (tb_apartamento.ap_empresa = :ap_empresa)'
-      '   )'
-      ''
-      ''
-      'order by 2, 8')
+        '          AND :DATA BETWEEN H.HOS_DT_CHEGADA AND COALESCE(H.HOS_' +
+        'DT_SAIDA, H.HOS_DT_TERMINO, :DATA)'
+      '          AND ('
+      '                CAST(:MOSTRAR_TUDO AS VARCHAR(1)) = '#39'S'#39
+      '                OR H.HOS_STATUS <> '#39'F'#39
+      '              )'
+      '    LEFT JOIN TB_CLIENTE C'
+      '           ON C.CLI_EMPRESA = H.HOS_EMPRESA'
+      '          AND C.CLI_ID = H.HOS_CLIENTE'
+      '    LEFT JOIN TB_USUARIO U'
+      '           ON U.USU_ID = H.HOS_USUARIO'
+      '    LEFT JOIN TB_CAIXA CX'
+      '           ON CX.CAX_EMPRESA = H.HOS_EMPRESA'
+      '          AND CX.CAX_ID = H.HOS_CAIXA'
+      '    LEFT JOIN TB_TIPO_AP T'
+      '           ON T.TAP_EMPRESA = A.AP_EMPRESA'
+      '          AND T.TAP_ID = A.AP_TIPO_AP'
+      '    LEFT JOIN TB_HOSP_CONFIG HC'
+      '           ON HC.HSPC_EMPRESA = A.AP_EMPRESA'
+      '    WHERE A.AP_EMPRESA = :AP_EMPRESA'
+      '      AND ('
+      '            :AP_ID = 0'
+      '            OR A.AP_ID = :AP_ID'
+      '          )'
+      '      AND ('
+      '            :CLIENTE = 0'
+      '            OR H.HOS_CLIENTE = :CLIENTE'
+      '          )'
+      ')'
+      'SELECT *'
+      'FROM LISTA'
+      'WHERE'
+      '    ('
+      '        CAST(:FILTRO_STATUS AS VARCHAR(1)) = '#39#39
+      '        OR STATUS = CAST(:FILTRO_STATUS AS VARCHAR(1))'
+      '    )'
+      'AND ('
+      '        :FILTRO_ANDAR = 0'
+      '        OR AP_BLOCO = :FILTRO_ANDAR'
+      '    )'
+      'ORDER BY'
+      '    AP_ID,'
+      '    HOS_ID;')
     Left = 72
     Top = 71
     ParamData = <
@@ -2072,8 +2100,34 @@ object DMHospedagem: TDMHospedagem
         Value = Null
       end
       item
+        Name = 'MOSTRAR_TUDO'
+        DataType = ftFixedChar
+        ParamType = ptInput
+        Size = 1
+      end
+      item
         Name = 'AP_EMPRESA'
         DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'AP_ID'
+        DataType = ftLargeint
+        ParamType = ptInput
+      end
+      item
+        Name = 'CLIENTE'
+        DataType = ftLargeint
+        ParamType = ptInput
+      end
+      item
+        Name = 'FILTRO_STATUS'
+        DataType = ftFixedChar
+        ParamType = ptInput
+      end
+      item
+        Name = 'FILTRO_ANDAR'
+        DataType = ftLargeint
         ParamType = ptInput
       end>
     object fdqryLISTA_HOSPEDAGEMHOS_EMPRESA: TIntegerField
@@ -2469,6 +2523,17 @@ object DMHospedagem: TDMHospedagem
       ReadOnly = True
       Size = 10
     end
+    object fdqryLISTA_HOSPEDAGEMIMAGEM: TBlobField
+      AutoGenerateValue = arDefault
+      FieldName = 'IMAGEM'
+      Origin = 'IMAGEM'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_HOSPEDAGEMAP_BLOCO: TIntegerField
+      FieldName = 'AP_BLOCO'
+      Origin = 'AP_BLOCO'
+    end
   end
   object dsLISTA_HOSPEDAGEM: TDataSource
     AutoEdit = False
@@ -2583,11 +2648,12 @@ object DMHospedagem: TDMHospedagem
       'HOS_ID=HOS_ID')
     DataSet = fdqryREL_RESERVA
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 376
     Top = 363
   end
   object frxREL_RESERVA: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -2655,6 +2721,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -2664,6 +2731,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -2673,6 +2741,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -2682,6 +2751,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -2690,6 +2760,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -2698,6 +2769,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -2712,8 +2784,15 @@ object DMHospedagem: TDMHospedagem
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.897650000000000000
         Top = 177.637910000000000000
         Width = 755.906000000000000000
@@ -2722,6 +2801,7 @@ object DMHospedagem: TDMHospedagem
         DataSetName = 'frxDBDatasetRelReserva'
         RowCount = 0
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.031496060000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2734,6 +2814,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 3.889610000000004000
           Width = 39.488250000000000000
@@ -2746,12 +2827,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRelReserva."HOS_APARTAMENTO"]')
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 44.000000000000000000
           Top = 3.889610000000004000
           Width = 90.283550000000000000
@@ -2764,12 +2847,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelReserva."HOS_CLIENTE"]')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 136.000000000000000000
           Top = 3.889610000000004000
           Width = 505.692950000000000000
@@ -2782,11 +2867,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelReserva."CLI_RSOCIAL_NOME"]')
           ParentFont = False
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Left = 644.000000000000000000
           Top = 3.889610000000004000
           Width = 77.385900000000000000
@@ -2799,6 +2886,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelReserva."HOS_QTDE_HOSPEDE"]')
@@ -2807,11 +2895,17 @@ object DMHospedagem: TDMHospedagem
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 23.456710000000000000
         Top = 366.614410000000000000
         Width = 755.906000000000000000
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 1.000000000000000000
           Width = 75.590600000000000000
@@ -2821,6 +2915,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -2831,10 +2926,16 @@ object DMHospedagem: TDMHospedagem
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 99.504020000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Top = 75.826840000000000000
           Width = 755.906000000000000000
           Height = 23.055118110236220000
@@ -2847,6 +2948,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 3.779530000000001000
           Width = 374.173470000000000000
@@ -2856,11 +2958,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 37.015770000000010000
           Width = 491.338900000000000000
@@ -2870,12 +2974,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 58.031540000000010000
           Width = 60.472480000000000000
@@ -2886,12 +2992,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 153.519790000000000000
           Top = 58.031583940000000000
           Width = 37.795300000000000000
@@ -2902,12 +3010,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 66.590600000000000000
           Top = 58.031583940000000000
           Width = 79.370130000000000000
@@ -2918,12 +3028,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 498.630167800000000000
           Top = 3.779530000000001000
           Width = 253.228278110000000000
@@ -2933,6 +3045,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -2940,6 +3053,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 58.031540000000010000
           Width = 94.488250000000000000
@@ -2950,12 +3064,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 79.606370000000000000
           Width = 39.488250000000000000
@@ -2965,12 +3081,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Apto')
           ParentFont = False
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Left = 44.000000000000000000
           Top = 79.606370000000000000
           Width = 90.283550000000000000
@@ -2980,12 +3098,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
           ParentFont = False
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 136.000000000000000000
           Top = 80.102350000000000000
           Width = 505.692950000000000000
@@ -2995,11 +3115,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome H'#243'spede')
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 644.000000000000000000
           Top = 80.102350000000000000
           Width = 77.385900000000000000
@@ -3009,6 +3131,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Qtde H'#243'sp.')
@@ -3017,11 +3140,17 @@ object DMHospedagem: TDMHospedagem
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 36.527559060000000000
         Top = 306.141930000000000000
         Width = 755.906000000000000000
         object Memo25: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 36.527559060000000000
           Font.Charset = DEFAULT_CHARSET
@@ -3034,6 +3163,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 1.582249999999988000
           Width = 88.724490000000000000
@@ -3043,12 +3173,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total H'#243'spedes:')
           ParentFont = False
         end
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 18.582249999999990000
           Width = 88.724490000000000000
@@ -3058,12 +3190,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Apto:')
           ParentFont = False
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Left = 91.000000000000000000
           Top = 1.582249999999988000
           Width = 77.385900000000000000
@@ -3075,12 +3209,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetRelReserva."HOS_QTDE_HOSPEDE">,MasterData1)]')
           ParentFont = False
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 91.000000000000000000
           Top = 18.582249999999990000
           Width = 77.385900000000000000
@@ -3092,6 +3228,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[COUNT(MasterData1)]')
@@ -3100,6 +3237,11 @@ object DMHospedagem: TDMHospedagem
       end
       object DetailData1: TfrxDetailData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 222.992270000000000000
         Width = 755.906000000000000000
@@ -3111,6 +3253,7 @@ object DMHospedagem: TDMHospedagem
           'de."HHOS_HOSPEDAGEM">'
         RowCount = 0
         object mmoLinha: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.031496060000000000
           Font.Charset = DEFAULT_CHARSET
@@ -3118,9 +3261,11 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object frxDBDatasetRelReservaHospedeCLI_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 136.000000000000000000
           Top = 3.007730000000010000
           Width = 505.692950000000000000
@@ -3133,11 +3278,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelReservaHospede."CLI_RSOCIAL_NOME"]')
           ParentFont = False
         end
         object frxDBDatasetRelReservaHospedeHHOS_CLIENTE: TfrxMemoView
+          AllowVectorExport = True
           Left = 44.000000000000000000
           Top = 3.007730000000010000
           Width = 90.283550000000000000
@@ -3149,6 +3296,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelReservaHospede."HHOS_CLIENTE"]')
@@ -3456,11 +3604,12 @@ object DMHospedagem: TDMHospedagem
       'HOS_PLACA=HOS_PLACA')
     DataSet = fdqryREL_HOSPEDAGEM
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 520
     Top = 315
   end
   object frxREL_HOSPEDAGEM: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -3603,6 +3752,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -3612,6 +3762,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -3621,6 +3772,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -3630,6 +3782,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -3638,6 +3791,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -3646,6 +3800,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -3660,12 +3815,20 @@ object DMHospedagem: TDMHospedagem
       RightMargin = 5.000000000000000000
       TopMargin = 5.000000000000000000
       BottomMargin = 5.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 188.094488190000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Top = 4.228200000000001000
           Width = 755.905511810000000000
           Height = 41.574820240000000000
@@ -3674,6 +3837,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -19
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[<vEmpresa>]')
@@ -3686,6 +3850,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Top = 93.378169050000000000
           Width = 755.906000000000000000
           Height = 3.779520240000000000
@@ -3699,6 +3864,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Top = 78.228200000000000000
           Width = 79.370078740000000000
           Height = 15.118110240000000000
@@ -3707,12 +3873,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Controle:')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Top = 95.282930950000000000
           Width = 79.370078740000000000
           Height = 15.118110240000000000
@@ -3721,12 +3889,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Conv'#234'nio:')
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Top = 110.378169050000000000
           Width = 79.370078740000000000
           Height = 15.118110240000000000
@@ -3735,12 +3905,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Endere'#231'o:')
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Top = 125.473407140000000000
           Width = 79.370078740000000000
           Height = 15.118110240000000000
@@ -3749,12 +3921,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Cidade:')
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Top = 140.425788100000000000
           Width = 79.370078740000000000
           Height = 15.118110240000000000
@@ -3763,12 +3937,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'CNPJ/CPF:')
           ParentFont = False
         end
         object Memo35: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.095238100000000000
           Top = 78.330550000000000000
           Width = 79.370078740000000000
@@ -3778,11 +3954,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospedagem."HOS_ID"]')
           ParentFont = False
         end
         object Memo36: TfrxMemoView
+          AllowVectorExport = True
           Left = 78.857142860000000000
           Top = 95.282930950000000000
           Width = 455.800505410000000000
@@ -3792,6 +3970,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetRelHospedagem."HOS_CLIENTE"] - [frxDBDatasetRelHosp' +
@@ -3804,6 +3983,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Left = 78.857142860000000000
           Top = 110.378169050000000000
           Width = 455.800505410000000000
@@ -3813,6 +3993,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetRelHospedagem."CLI_ENDERECO"] [frxDBDatasetRelHospe' +
@@ -3825,6 +4006,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 78.857142860000000000
           Top = 125.473407140000000000
           Width = 455.800505410000000000
@@ -3834,6 +4016,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetRelHospedagem."CID_NOME"] - [frxDBDatasetRelHospeda' +
@@ -3846,6 +4029,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo39: TfrxMemoView
+          AllowVectorExport = True
           Left = 78.857142860000000000
           Top = 140.425788100000000000
           Width = 214.608173980000000000
@@ -3855,11 +4039,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospedagem."CLI_CNPJ_CPF"]')
           ParentFont = False
         end
         object Memo62: TfrxMemoView
+          AllowVectorExport = True
           Left = 534.523809520000000000
           Top = 95.282930950000000000
           Width = 68.031540000000000000
@@ -3869,12 +4055,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Telefone:')
           ParentFont = False
         end
         object Memo67: TfrxMemoView
+          AllowVectorExport = True
           Left = 534.571428570000000000
           Top = 110.378169050000000000
           Width = 68.031540000000000000
@@ -3884,12 +4072,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Bairro:')
           ParentFont = False
         end
         object Memo76: TfrxMemoView
+          AllowVectorExport = True
           Left = 534.523809520000000000
           Top = 125.473407140000000000
           Width = 68.031540000000000000
@@ -3899,12 +4089,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Cep:')
           ParentFont = False
         end
         object Memo77: TfrxMemoView
+          AllowVectorExport = True
           Left = 534.571428570000000000
           Top = 140.425788100000000000
           Width = 68.031540000000000000
@@ -3914,12 +4106,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'I.E./C.I.:')
           ParentFont = False
         end
         object Memo80: TfrxMemoView
+          AllowVectorExport = True
           Left = 603.047619050000000000
           Top = 95.282930950000000000
           Width = 151.181200000000000000
@@ -3929,11 +4123,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospedagem."CLI_TELEFONE"]')
           ParentFont = False
         end
         object Memo81: TfrxMemoView
+          AllowVectorExport = True
           Left = 603.047619050000000000
           Top = 110.378169050000000000
           Width = 151.181200000000000000
@@ -3943,11 +4139,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospedagem."CLI_BAIRRO"]')
           ParentFont = False
         end
         object Memo82: TfrxMemoView
+          AllowVectorExport = True
           Left = 603.047619050000000000
           Top = 125.473407140000000000
           Width = 151.181200000000000000
@@ -3957,11 +4155,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospedagem."CLI_CEP"]')
           ParentFont = False
         end
         object Memo83: TfrxMemoView
+          AllowVectorExport = True
           Left = 603.047619050000000000
           Top = 140.425788100000000000
           Width = 151.181200000000000000
@@ -3971,11 +4171,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospedagem."CLI_IE_RG"]')
           ParentFont = False
         end
         object Memo84: TfrxMemoView
+          AllowVectorExport = True
           Left = 180.857142860000000000
           Top = 78.228200000000000000
           Width = 60.472480000000000000
@@ -3985,12 +4187,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Emiss'#227'o:')
           ParentFont = False
         end
         object Memo85: TfrxMemoView
+          AllowVectorExport = True
           Left = 241.380952390000000000
           Top = 78.228200000000000000
           Width = 188.976500000000000000
@@ -4000,11 +4204,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospedagem."HOS_DT_LANCAMENTO"]')
           ParentFont = False
         end
         object Memo122: TfrxMemoView
+          AllowVectorExport = True
           Top = 51.228200000000000000
           Width = 755.905511810000000000
           Height = 26.118110240000000000
@@ -4020,6 +4226,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo93: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.000000000000000000
           Top = 78.102350000000000000
           Width = 30.472480000000000000
@@ -4029,12 +4236,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'g:')
           ParentFont = False
         end
         object mmPage: TfrxMemoView
+          AllowVectorExport = True
           Left = 628.000000000000000000
           Top = 78.102350000000000000
           Width = 22.913420000000000000
@@ -4044,12 +4253,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[Page]')
           ParentFont = False
         end
         object mmTotalPages: TfrxMemoView
+          AllowVectorExport = True
           Left = 670.000000000000000000
           Top = 78.102350000000000000
           Width = 23.055118110000000000
@@ -4059,12 +4270,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[TotalPages#]')
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 651.000000000000000000
           Top = 78.102350000000000000
           Width = 19.133890000000000000
@@ -4074,12 +4287,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'de')
           ParentFont = False
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Top = 156.102350000000000000
           Width = 755.906000000000000000
           Height = 3.779520240000000000
@@ -4093,6 +4308,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo54: TfrxMemoView
+          AllowVectorExport = True
           Top = 156.102350000000000000
           Width = 79.370078740000000000
           Height = 15.118110240000000000
@@ -4101,12 +4317,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Apartamento:')
           ParentFont = False
         end
         object Memo55: TfrxMemoView
+          AllowVectorExport = True
           Left = 78.857142860000000000
           Top = 156.102350000000000000
           Width = 151.181200000000000000
@@ -4116,11 +4334,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospedagem."HOS_APARTAMENTO"]')
           ParentFont = False
         end
         object Memo56: TfrxMemoView
+          AllowVectorExport = True
           Top = 171.102350000000000000
           Width = 79.370078740000000000
           Height = 15.118110240000000000
@@ -4129,12 +4349,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Tipo Apto:')
           ParentFont = False
         end
         object Memo57: TfrxMemoView
+          AllowVectorExport = True
           Left = 78.857142860000000000
           Top = 171.102350000000000000
           Width = 151.181200000000000000
@@ -4144,11 +4366,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospedagem."TAP_ABREV"]')
           ParentFont = False
         end
         object mmTitDtEnt: TfrxMemoView
+          AllowVectorExport = True
           Left = 278.000000000000000000
           Top = 157.102350000000000000
           Width = 79.370078740000000000
@@ -4158,12 +4382,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Data Entrada:')
           ParentFont = False
         end
         object mmDtEnt: TfrxMemoView
+          AllowVectorExport = True
           Left = 356.857142860000000000
           Top = 157.102350000000000000
           Width = 151.181200000000000000
@@ -4173,6 +4399,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetRelHospedagem."HOS_DT_INICIO"] [frxDBDatasetRelHosp' +
@@ -4180,6 +4407,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object mmTitDtSai: TfrxMemoView
+          AllowVectorExport = True
           Left = 278.000000000000000000
           Top = 172.102350000000000000
           Width = 79.370078740000000000
@@ -4189,12 +4417,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Data Sa'#237'da:')
           ParentFont = False
         end
         object mmDtSai: TfrxMemoView
+          AllowVectorExport = True
           Left = 356.857142860000000000
           Top = 172.102350000000000000
           Width = 151.181200000000000000
@@ -4204,6 +4434,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetRelHospedagem."HOS_DT_TERMINO"] [frxDBDatasetRelHos' +
@@ -4213,6 +4444,11 @@ object DMHospedagem: TDMHospedagem
       end
       object Itens: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 578.268090000000000000
         Width = 755.906000000000000000
@@ -4223,6 +4459,7 @@ object DMHospedagem: TDMHospedagem
         RowCount = 0
         object Memo2: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4234,6 +4471,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo48: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 1.889763779999953000
           Width = 60.472480000000000000
@@ -4246,12 +4484,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelHospProduto."HPRD_PRODUTO"]')
           ParentFont = False
         end
         object Memo49: TfrxMemoView
+          AllowVectorExport = True
           Left = 64.047619050000000000
           Top = 1.889763780000067000
           Width = 448.251968500000000000
@@ -4264,11 +4504,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospProduto."PRD_DESCRICAO"]')
           ParentFont = False
         end
         object Memo50: TfrxMemoView
+          AllowVectorExport = True
           Left = 515.370078740000100000
           Top = 1.889763779999953000
           Width = 30.236240000000000000
@@ -4280,12 +4522,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRelHospProduto."HPRD_UNIDADE"]')
           ParentFont = False
         end
         object Memo51: TfrxMemoView
+          AllowVectorExport = True
           Left = 548.448818900000000000
           Top = 1.889763780000067000
           Width = 68.031540000000000000
@@ -4300,12 +4544,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelHospProduto."HPRD_QUANTIDADE"]')
           ParentFont = False
         end
         object Memo52: TfrxMemoView
+          AllowVectorExport = True
           Left = 617.761904760000000000
           Top = 1.889763779999953000
           Width = 64.252010000000000000
@@ -4319,6 +4565,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -4327,6 +4574,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo53: TfrxMemoView
+          AllowVectorExport = True
           Left = 684.205151580000000000
           Top = 1.889763780000067000
           Width = 71.811028500000000000
@@ -4341,6 +4589,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelHospProduto."HPRD_VALOR_TOTAL"]')
@@ -4349,12 +4598,18 @@ object DMHospedagem: TDMHospedagem
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 117.102184020000000000
         Top = 869.291900000000000000
         Width = 755.906000000000000000
         OnBeforePrint = 'ReportSummary1OnBeforePrint'
         object Memo58: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 117.102184020000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4366,6 +4621,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 553.181487080000000000
           Top = 61.291123780000030000
           Width = 114.543287560000000000
@@ -4375,6 +4631,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Hospedagem:')
@@ -4383,6 +4640,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object mmTotalHospedagem: TfrxMemoView
+          AllowVectorExport = True
           Left = 668.220904490000000000
           Top = 61.291123780000030000
           Width = 85.795275590000000000
@@ -4394,12 +4652,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           ParentFont = False
           WordWrap = False
           VAlign = vaCenter
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 553.000000000000000000
           Top = 3.291123780000021000
           Width = 114.897647560000000000
@@ -4409,6 +4669,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Di'#225'ria:')
@@ -4417,6 +4678,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo5: TfrxMemoView
+          AllowVectorExport = True
           Left = 668.220904490000000000
           Top = 3.291123780000021000
           Width = 85.795275590000000000
@@ -4428,6 +4690,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetRelHospDiaria."HOSP_VALOR_TOTAL">,Diarias)]')
@@ -4436,6 +4699,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Left = 553.000000000000000000
           Top = 22.291123780000020000
           Width = 114.897647560000000000
@@ -4445,6 +4709,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Consumo:')
@@ -4453,6 +4718,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 668.220904490000000000
           Top = 22.291123780000020000
           Width = 85.795275590000000000
@@ -4464,6 +4730,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetRelHospProduto."HPRD_VALOR_TOTAL">,Itens)]')
@@ -4472,6 +4739,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object frxDBDatasetRelHospedagemHOS_OBSERVACAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 4.000000000000000000
           Top = 3.291123780000021000
           Width = 544.370130000000000000
@@ -4483,12 +4751,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Observa'#231#227'o:'
             '[frxDBDatasetRelHospedagem."HOS_OBSERVACAO"]')
           ParentFont = False
         end
         object Memo100: TfrxMemoView
+          AllowVectorExport = True
           Left = 552.811380000000000000
           Top = 41.574830000000020000
           Width = 114.897647560000000000
@@ -4498,6 +4768,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Ligacao:')
@@ -4506,6 +4777,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo107: TfrxMemoView
+          AllowVectorExport = True
           Left = 668.032284490000000000
           Top = 41.574830000000020000
           Width = 85.795275590000000000
@@ -4517,6 +4789,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetRelHospLigacao."HLIG_VALOR">,Ligacoes)]')
@@ -4527,6 +4800,11 @@ object DMHospedagem: TDMHospedagem
       end
       object Recebimentos: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 684.094930000000000000
         Width = 755.906000000000000000
@@ -4534,6 +4812,7 @@ object DMHospedagem: TDMHospedagem
         DataSetName = 'frxDBDatasetRelHospRecebimento'
         RowCount = 0
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763779527698000
           Width = 448.251968500000000000
           Height = 15.118110240000000000
@@ -4545,11 +4824,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospRecebimento."REC_ESPECIE_MOEDA"]')
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 684.205151580000000000
           Top = 1.889763779527698000
           Width = 71.811028500000000000
@@ -4564,6 +4845,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelHospRecebimento."REC_VALOR"]')
@@ -4571,6 +4853,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo3: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4584,12 +4867,18 @@ object DMHospedagem: TDMHospedagem
       end
       object CabecalhoConsumo: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 42.677180000000000000
         Top = 514.016080000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetRelHospProduto."PGRU_DESCRICAO"'
         object Memo18: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 27.559069760000000000
           Width = 755.906000000000000000
           Height = 15.118110240000000000
@@ -4604,6 +4893,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo28: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 27.559069760000000000
           Width = 60.472480000000000000
@@ -4613,6 +4903,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Produto')
@@ -4620,6 +4911,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo30: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 64.047619050000000000
           Top = 27.559069760000000000
           Width = 448.251968500000000000
@@ -4629,12 +4921,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Descri'#231#227'o do Produto')
           ParentFont = False
         end
         object Memo31: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 515.370078740000000000
           Top = 27.559069760000000000
           Width = 30.236240000000000000
@@ -4644,6 +4938,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Uni')
@@ -4651,6 +4946,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo32: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 548.448818900000000000
           Top = 27.559069760000000000
           Width = 68.031540000000000000
@@ -4660,6 +4956,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Quantidade')
@@ -4667,6 +4964,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo33: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 617.761904760000000000
           Top = 27.559069760000000000
           Width = 64.252010000000000000
@@ -4676,6 +4974,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Unit'#225'rio')
@@ -4683,6 +4982,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo34: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 684.205151580000000000
           Top = 27.559069760000000000
           Width = 71.811028500000000000
@@ -4692,12 +4992,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Item')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Top = 0.889609999999947800
           Width = 755.906000000000000000
           Height = 26.456710000000000000
@@ -4706,6 +5008,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -19
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRelHospProduto."PGRU_DESCRICAO"]')
@@ -4715,12 +5018,18 @@ object DMHospedagem: TDMHospedagem
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 42.677180000000000000
         Top = 619.842920000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetRelHospRecebimento."REC_EMPRESA"'
         object Memo16: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 27.559069760000000000
           Width = 239.252010000000000000
           Height = 15.118110240000000000
@@ -4729,12 +5038,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Descri'#231#227'o Recebimento')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 684.205151580000000000
           Top = 27.559069760000000000
           Width = 71.811028500000000000
@@ -4744,6 +5055,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Pago')
@@ -4751,6 +5063,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo8: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 27.559069760000000000
           Width = 755.906000000000000000
           Height = 15.118110240000000000
@@ -4764,6 +5077,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Top = 0.755905510000047700
           Width = 755.906000000000000000
           Height = 26.456710000000000000
@@ -4782,12 +5096,18 @@ object DMHospedagem: TDMHospedagem
       end
       object CabecalhoDiaria: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 42.708661420000000000
         Top = 404.409710000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetRelHospDiaria."HOSP_EMPRESA"'
         object Memo26: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 27.590551180000000000
           Width = 755.906000000000000000
@@ -4803,6 +5123,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo27: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 27.590551180000000000
           Width = 60.472480000000000000
@@ -4812,6 +5133,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data')
@@ -4819,6 +5141,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo41: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 166.448818900000000000
           Top = 27.590551180000000000
           Width = 97.252010000000000000
@@ -4828,6 +5151,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Qtde H'#243'sp.')
@@ -4835,6 +5159,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo42: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 66.047619050000000000
           Top = 27.590551180000000000
           Width = 97.252010000000000000
@@ -4844,6 +5169,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Di'#225'ria')
@@ -4851,6 +5177,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo43: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 267.205151580000000000
           Top = 27.590551180000000000
           Width = 97.252010000000000000
@@ -4860,12 +5187,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Total')
           ParentFont = False
         end
         object Memo44: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 26.456710000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4882,6 +5211,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo13: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 394.000000000000000000
           Top = 27.590551180000000000
           Width = 60.472480000000000000
@@ -4891,6 +5221,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data')
@@ -4898,6 +5229,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo87: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 558.448818900000000000
           Top = 27.590551180000000000
           Width = 97.252010000000000000
@@ -4907,6 +5239,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Qtde H'#243'sp.')
@@ -4914,6 +5247,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo88: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 458.047619050000000000
           Top = 27.590551180000000000
           Width = 97.252010000000000000
@@ -4923,6 +5257,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Di'#225'ria')
@@ -4930,6 +5265,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo89: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 659.205151580000000000
           Top = 27.590551180000000000
           Width = 97.252010000000000000
@@ -4939,6 +5275,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Total')
@@ -4947,6 +5284,11 @@ object DMHospedagem: TDMHospedagem
       end
       object Diarias: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 468.661720000000000000
         Width = 755.906000000000000000
@@ -4958,6 +5300,7 @@ object DMHospedagem: TDMHospedagem
         RowCount = 0
         object Memo47: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4970,6 +5313,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 4.149350000000027000
           Width = 60.472480000000000000
@@ -4982,12 +5326,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRelHospDiaria."HOSP_DATA"]')
           ParentFont = False
         end
         object Memo40: TfrxMemoView
+          AllowVectorExport = True
           Left = 66.047619050000000000
           Top = 4.149350000000027000
           Width = 97.252010000000000000
@@ -5002,12 +5348,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelHospDiaria."HOSP_VALOR_DIARIA"]')
           ParentFont = False
         end
         object Memo45: TfrxMemoView
+          AllowVectorExport = True
           Left = 166.448818900000000000
           Top = 4.149350000000027000
           Width = 97.252010000000000000
@@ -5020,12 +5368,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelHospDiaria."HOSP_QTDE"]')
           ParentFont = False
         end
         object Memo46: TfrxMemoView
+          AllowVectorExport = True
           Left = 267.205151580000000000
           Top = 4.149350000000027000
           Width = 97.252010000000000000
@@ -5040,6 +5390,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelHospDiaria."HOSP_VALOR_TOTAL"]')
@@ -5048,10 +5399,16 @@ object DMHospedagem: TDMHospedagem
       end
       object Header1: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 28.110080000000000000
         Top = 268.346630000000000000
         Width = 755.906000000000000000
         object Memo61: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.653369999999995000
           Width = 755.906000000000000000
           Height = 26.456710000000000000
@@ -5070,6 +5427,11 @@ object DMHospedagem: TDMHospedagem
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 62.677180000000000000
         Top = 317.480520000000000000
         Width = 755.906000000000000000
@@ -5078,6 +5440,7 @@ object DMHospedagem: TDMHospedagem
         RowCount = 0
         object Memo86: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 62.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5089,6 +5452,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo59: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 0.519479999999987300
           Width = 79.370078740000000000
@@ -5098,12 +5462,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Nome:')
           ParentFont = False
         end
         object Memo60: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 15.614718100000010000
           Width = 79.370078740000000000
@@ -5113,12 +5479,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Endere'#231'o:')
           ParentFont = False
         end
         object Memo63: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 30.709956190000010000
           Width = 79.370078740000000000
@@ -5128,12 +5496,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Cidade:')
           ParentFont = False
         end
         object Memo64: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 45.662337149999990000
           Width = 79.370078740000000000
@@ -5143,12 +5513,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'CPF:')
           ParentFont = False
         end
         object Memo65: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.857142860000000000
           Top = 0.519479999999987300
           Width = 455.800505410000000000
@@ -5158,6 +5530,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetRelHospHospedes."HHOS_CLIENTE"] - [frxDBDatasetRelH' +
@@ -5170,6 +5543,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo66: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.857142860000000000
           Top = 15.614718100000010000
           Width = 455.800505410000000000
@@ -5179,6 +5553,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetRelHospHospedes."CLI_ENDERECO"] [frxDBDatasetRelHos' +
@@ -5191,6 +5566,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo68: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.857142860000000000
           Top = 30.709956190000010000
           Width = 455.800505410000000000
@@ -5200,6 +5576,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetRelHospHospedes."CID_NOME"] - [frxDBDatasetRelHospH' +
@@ -5212,6 +5589,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo69: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.857142860000000000
           Top = 45.662337149999990000
           Width = 214.608173980000000000
@@ -5221,11 +5599,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospHospedes."CLI_CNPJ_CPF"]')
           ParentFont = False
         end
         object Memo70: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.523809520000000000
           Top = 0.519479999999987300
           Width = 68.031540000000000000
@@ -5235,12 +5615,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Telefone:')
           ParentFont = False
         end
         object Memo71: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.571428570000000000
           Top = 15.614718100000010000
           Width = 68.031540000000000000
@@ -5250,12 +5632,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Bairro:')
           ParentFont = False
         end
         object Memo72: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.523809520000000000
           Top = 30.709956190000010000
           Width = 68.031540000000010000
@@ -5265,12 +5649,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Cep:')
           ParentFont = False
         end
         object Memo73: TfrxMemoView
+          AllowVectorExport = True
           Left = 326.571428570000000000
           Top = 45.662337149999990000
           Width = 26.456710000000000000
@@ -5280,12 +5666,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Doc:')
           ParentFont = False
         end
         object Memo74: TfrxMemoView
+          AllowVectorExport = True
           Left = 604.047619050000000000
           Top = 0.519479999999987300
           Width = 151.181200000000000000
@@ -5298,11 +5686,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospHospedes."CLI_TELEFONE"]')
           ParentFont = False
         end
         object Memo75: TfrxMemoView
+          AllowVectorExport = True
           Left = 604.047619050000000000
           Top = 15.614718100000010000
           Width = 151.181200000000000000
@@ -5312,11 +5702,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospHospedes."CLI_BAIRRO"]')
           ParentFont = False
         end
         object Memo78: TfrxMemoView
+          AllowVectorExport = True
           Left = 604.047619050000000000
           Top = 30.709956190000010000
           Width = 151.181200000000000000
@@ -5326,11 +5718,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospHospedes."CLI_CEP"]')
           ParentFont = False
         end
         object Memo79: TfrxMemoView
+          AllowVectorExport = True
           Left = 353.047619050000000000
           Top = 45.662337149999990000
           Width = 151.181200000000000000
@@ -5340,11 +5734,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospHospedes."CLI_IE_RG"]')
           ParentFont = False
         end
         object Memo108: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.693260000000000000
           Top = 45.354359999999990000
           Width = 68.031540000000010000
@@ -5354,12 +5750,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Placa:')
           ParentFont = False
         end
         object Memo109: TfrxMemoView
+          AllowVectorExport = True
           Left = 604.217069530000000000
           Top = 45.354359999999990000
           Width = 151.181200000000000000
@@ -5372,6 +5770,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospHospedes."HHOS_PLACA"]')
           ParentFont = False
@@ -5379,12 +5778,18 @@ object DMHospedagem: TDMHospedagem
       end
       object CabecalhoLigacao: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 42.677180000000000000
         Top = 725.669760000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetRelHospRecebimento."REC_EMPRESA"'
         object Memo90: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 27.559069760000000000
           Width = 755.906000000000000000
           Height = 15.118110240000000000
@@ -5399,6 +5804,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo91: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 0.897650000000000000
           Top = 27.559069760000000000
           Width = 41.574830000000000000
@@ -5408,6 +5814,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Ramal')
@@ -5415,6 +5822,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo92: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 43.945269050000000000
           Top = 27.559069760000000000
           Width = 92.976148500000000000
@@ -5424,6 +5832,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data')
@@ -5431,6 +5840,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo94: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 139.031488740000000000
           Top = 27.559069760000000000
           Width = 60.472480000000000000
@@ -5440,6 +5850,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Hora')
@@ -5447,6 +5858,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo95: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 201.535398900000000000
           Top = 27.559069760000000000
           Width = 151.181200000000000000
@@ -5456,6 +5868,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Dura'#231#227'o')
@@ -5463,6 +5876,7 @@ object DMHospedagem: TDMHospedagem
         end
         object Memo96: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 355.068954760000000000
           Top = 27.559069760000000000
           Width = 113.385900000000000000
@@ -5472,12 +5886,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Telefone')
           ParentFont = False
         end
         object Memo97: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 470.087031580000000000
           Top = 27.559069760000000000
           Width = 79.370088500000000000
@@ -5487,12 +5903,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor (R$)')
           ParentFont = False
         end
         object Memo98: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 26.456710000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5500,6 +5918,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -19
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Liga'#231#245'es')
@@ -5509,6 +5928,11 @@ object DMHospedagem: TDMHospedagem
       end
       object Ligacoes: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 789.921770000000000000
         Width = 755.906000000000000000
@@ -5518,6 +5942,7 @@ object DMHospedagem: TDMHospedagem
         RowCount = 0
         object Memo101: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5529,6 +5954,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo99: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763779999953000
           Width = 41.574830000000000000
           Height = 15.118110240000000000
@@ -5540,12 +5966,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRelHospLigacao."HLIG_APTO"]')
           ParentFont = False
         end
         object Memo102: TfrxMemoView
+          AllowVectorExport = True
           Left = 43.945269050000000000
           Top = 1.889763779999953000
           Width = 92.976148500000000000
@@ -5558,12 +5986,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRelHospLigacao."HLIG_DATA"]')
           ParentFont = False
         end
         object Memo103: TfrxMemoView
+          AllowVectorExport = True
           Left = 139.031488740000000000
           Top = 1.889763779999953000
           Width = 60.472480000000000000
@@ -5576,12 +6006,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRelHospLigacao."HLIG_HORA"]')
           ParentFont = False
         end
         object Memo104: TfrxMemoView
+          AllowVectorExport = True
           Left = 201.535398900000000000
           Top = 1.889763779999953000
           Width = 151.181200000000000000
@@ -5594,12 +6026,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRelHospLigacao."HLIG_DURACAO"]')
           ParentFont = False
         end
         object Memo105: TfrxMemoView
+          AllowVectorExport = True
           Left = 355.068954760000000000
           Top = 1.889763779999953000
           Width = 113.385900000000000000
@@ -5612,11 +6046,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelHospLigacao."HLIG_TELEFONE"]')
           ParentFont = False
         end
         object Memo106: TfrxMemoView
+          AllowVectorExport = True
           Left = 470.087031580000000000
           Top = 1.889763779999953000
           Width = 79.370088500000000000
@@ -5631,6 +6067,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelHospLigacao."HLIG_VALOR"]')
@@ -5752,6 +6189,7 @@ object DMHospedagem: TDMHospedagem
       'HPRD_VALOR_TOTAL=HPRD_VALOR_TOTAL')
     DataSet = fdmREL_HOSP_PRODUTO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 824
     Top = 512
   end
@@ -5837,6 +6275,7 @@ object DMHospedagem: TDMHospedagem
       'REC_VALOR=REC_VALOR')
     DataSet = fdqryREL_HOSP_REC
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 676
     Top = 315
   end
@@ -5877,6 +6316,7 @@ object DMHospedagem: TDMHospedagem
       'HOSP_EMPRESA=HOSP_EMPRESA')
     DataSet = fdmREL_HOSP_DIARIA
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 824
     Top = 462
   end
@@ -6125,6 +6565,7 @@ object DMHospedagem: TDMHospedagem
       'EST_SIGLA=EST_SIGLA')
     DataSet = fdqryREL_HOSP_HSPD
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 820
     Top = 315
   end
@@ -6505,6 +6946,34 @@ object DMHospedagem: TDMHospedagem
       Origin = 'HSPC_SOMAR_PRE_VENDA'
       Size = 1
     end
+    object fdqryTB_HOSP_CONFIGHSPC_TEMPO_ATUALIZACAO: TIntegerField
+      FieldName = 'HSPC_TEMPO_ATUALIZACAO'
+      Origin = 'HSPC_TEMPO_ATUALIZACAO'
+    end
+    object fdqryTB_HOSP_CONFIGHSPC_IMAGEM_LIVRE: TBlobField
+      FieldName = 'HSPC_IMAGEM_LIVRE'
+      Origin = 'HSPC_IMAGEM_LIVRE'
+    end
+    object fdqryTB_HOSP_CONFIGHSPC_IMAGEM_RESERVADO: TBlobField
+      FieldName = 'HSPC_IMAGEM_RESERVADO'
+      Origin = 'HSPC_IMAGEM_RESERVADO'
+    end
+    object fdqryTB_HOSP_CONFIGHSPC_IMAGEM_OCUPADO: TBlobField
+      FieldName = 'HSPC_IMAGEM_OCUPADO'
+      Origin = 'HSPC_IMAGEM_OCUPADO'
+    end
+    object fdqryTB_HOSP_CONFIGHSPC_IMAGEM_FINALIZADO: TBlobField
+      FieldName = 'HSPC_IMAGEM_FINALIZADO'
+      Origin = 'HSPC_IMAGEM_FINALIZADO'
+    end
+    object fdqryTB_HOSP_CONFIGHSPC_IMAGEM_MANUTENCAO: TBlobField
+      FieldName = 'HSPC_IMAGEM_MANUTENCAO'
+      Origin = 'HSPC_IMAGEM_MANUTENCAO'
+    end
+    object fdqryTB_HOSP_CONFIGHSPC_IMAGEM_BLOCO: TBlobField
+      FieldName = 'HSPC_IMAGEM_BLOCO'
+      Origin = 'HSPC_IMAGEM_BLOCO'
+    end
   end
   object dsTB_HOSP_CONFIG: TDataSource
     DataSet = fdqryTB_HOSP_CONFIG
@@ -6577,6 +7046,7 @@ object DMHospedagem: TDMHospedagem
       'HHOS_HOSPEDAGEM=HHOS_HOSPEDAGEM')
     DataSet = fdqryREL_RESERVA_HOSP
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 376
     Top = 413
   end
@@ -6793,11 +7263,12 @@ object DMHospedagem: TDMHospedagem
       'EST_SIGLA=EST_SIGLA')
     DataSet = fdqryREL_FICHA_HOSP
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 960
     Top = 216
   end
   object frxREL_FICHA_HOSP: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -6866,6 +7337,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -6875,6 +7347,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -6884,6 +7357,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -6893,6 +7367,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -6901,6 +7376,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -6909,6 +7385,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -6921,9 +7398,16 @@ object DMHospedagem: TDMHospedagem
       PaperSize = 9
       LeftMargin = 5.000000000000000000
       RightMargin = 5.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       OnBeforePrint = 'RelFichaHospedeOnBeforePrint'
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 561.259842520000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
@@ -6932,6 +7416,7 @@ object DMHospedagem: TDMHospedagem
         DataSetName = 'frxDBDatasetREL_FICHA_HOSP'
         RowCount = 0
         object Memo59: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 160.519480000000000000
           Width = 79.370078740000000000
@@ -6941,12 +7426,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Nome:')
           ParentFont = False
         end
         object Memo60: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 179.614718100000000000
           Width = 79.370078740000000000
@@ -6956,12 +7443,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Endere'#231'o:')
           ParentFont = False
         end
         object Memo63: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 197.709956190000000000
           Width = 79.370078740000000000
@@ -6971,12 +7460,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Cidade:')
           ParentFont = False
         end
         object Memo64: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 141.662337150000000000
           Width = 79.370078740000000000
@@ -6986,12 +7477,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'CPF/CNPJ:')
           ParentFont = False
         end
         object Memo65: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.857142860000000000
           Top = 160.519480000000000000
           Width = 455.800505410000000000
@@ -7003,6 +7496,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetREL_FICHA_HOSP."HHOS_CLIENTE"] - [frxDBDatasetREL_F' +
@@ -7010,6 +7504,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo66: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.857142860000000000
           Top = 179.614718100000000000
           Width = 455.800505410000000000
@@ -7019,6 +7514,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetREL_FICHA_HOSP."CLI_ENDERECO"] [frxDBDatasetREL_FIC' +
@@ -7031,6 +7527,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo68: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.857142860000000000
           Top = 197.709956190000000000
           Width = 455.800505410000000000
@@ -7040,6 +7537,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetREL_FICHA_HOSP."CID_NOME"] - [frxDBDatasetREL_FICHA' +
@@ -7052,6 +7550,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo69: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.857142860000000000
           Top = 141.662337150000000000
           Width = 214.608173980000000000
@@ -7064,11 +7563,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."CLI_CNPJ_CPF"]')
           ParentFont = False
         end
         object Memo70: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.523809520000000000
           Top = 160.519480000000000000
           Width = 68.031540000000000000
@@ -7078,12 +7579,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Telefone:')
           ParentFont = False
         end
         object Memo71: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.571428570000000000
           Top = 179.614718100000000000
           Width = 68.031540000000000000
@@ -7093,12 +7596,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Bairro:')
           ParentFont = False
         end
         object Memo72: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.523809520000000000
           Top = 197.709956190000000000
           Width = 68.031540000000000000
@@ -7108,12 +7613,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Cep:')
           ParentFont = False
         end
         object Memo73: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.571428570000000000
           Top = 141.662337150000000000
           Width = 68.031540000000000000
@@ -7123,12 +7630,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C.I.:')
           ParentFont = False
         end
         object Memo74: TfrxMemoView
+          AllowVectorExport = True
           Left = 604.047619050000000000
           Top = 160.519480000000000000
           Width = 151.181200000000000000
@@ -7141,11 +7650,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."CLI_TELEFONE"]')
           ParentFont = False
         end
         object Memo75: TfrxMemoView
+          AllowVectorExport = True
           Left = 604.047619050000000000
           Top = 179.614718100000000000
           Width = 151.181200000000000000
@@ -7158,11 +7669,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."CLI_BAIRRO"]')
           ParentFont = False
         end
         object Memo78: TfrxMemoView
+          AllowVectorExport = True
           Left = 604.047619050000000000
           Top = 197.709956190000000000
           Width = 151.181200000000000000
@@ -7175,11 +7688,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."CLI_CEP"]')
           ParentFont = False
         end
         object Memo79: TfrxMemoView
+          AllowVectorExport = True
           Left = 604.047619050000000000
           Top = 141.662337150000000000
           Width = 151.181200000000000000
@@ -7192,11 +7707,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."CLI_IE_RG"]')
           ParentFont = False
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 97.559060000000000000
           Width = 79.370078740000000000
@@ -7206,12 +7723,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'APART.:')
           ParentFont = False
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 80.370130000000000000
           Top = 97.559060000000000000
           Width = 79.370078740000000000
@@ -7221,11 +7740,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."HOS_APARTAMENTO"]')
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 379.094620000000000000
           Top = 97.559060000000000000
           Width = 98.267728740000000000
@@ -7235,11 +7756,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'DT. ENTRADA:')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
+          AllowVectorExport = True
           Left = 477.203772860000000000
           Top = 97.559060000000000000
           Width = 86.104153980000000000
@@ -7249,11 +7772,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."HHOS_DATA_CHEGADA"]')
           ParentFont = False
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Left = 576.929500000000000000
           Top = 97.559060000000000000
           Width = 90.708668740000000000
@@ -7263,11 +7788,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'PREV. SAIDA:')
           ParentFont = False
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 668.038652860000000000
           Top = 97.559060000000000000
           Width = 86.104153980000000000
@@ -7277,11 +7804,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."HOS_DT_SAIDA"]')
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 216.385900000000000000
           Width = 79.370078740000000000
@@ -7291,12 +7820,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'DT. NASC:')
           ParentFont = False
         end
         object mmDtNasc: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.523809530000000000
           Top = 216.385900000000000000
           Width = 86.173228350000000000
@@ -7308,9 +7839,11 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 229.976500000000000000
           Top = 216.385900000000000000
           Width = 79.370078740000000000
@@ -7320,12 +7853,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'EST. CIVIL:')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 308.500309530000000000
           Top = 216.385900000000000000
           Width = 135.307118350000000000
@@ -7338,11 +7873,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."CLI_ESTADO_CIVIL"]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 535.523809520000000000
           Top = 216.385900000000000000
           Width = 68.031540000000000000
@@ -7352,12 +7889,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'PLACA:')
           ParentFont = False
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 604.047619050000000000
           Top = 216.385900000000000000
           Width = 151.181200000000000000
@@ -7370,11 +7909,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetREL_FICHA_HOSP."HHOS_PLACA"]')
           ParentFont = False
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 298.637910000000000000
           Width = 750.236218030000000000
@@ -7384,6 +7925,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haBlock
           Memo.UTF8W = (
             
@@ -7398,6 +7940,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 294.803340000000000000
           Top = 455.937230000000000000
           Width = 455.800505410000000000
@@ -7419,6 +7962,7 @@ object DMHospedagem: TDMHospedagem
             end>
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Top = 78.433131890000000000
           Width = 755.906000000000000000
           Height = 7.936998110000000000
@@ -7432,6 +7976,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaBottom
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 36.779530000000000000
           Width = 748.346940000000000000
@@ -7441,11 +7986,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vNomeEmpresa]')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 67.031540000000010000
           Width = 60.472480000000000000
@@ -7456,12 +8003,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 153.519790000000000000
           Top = 67.031583940000000000
           Width = 37.795300000000000000
@@ -7472,12 +8021,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 61.590600000000000000
           Top = 67.031583940000000000
           Width = 86.929190000000000000
@@ -7488,12 +8039,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 191.315090000000000000
           Top = 67.031540000000010000
           Width = 94.488250000000000000
@@ -7504,6 +8057,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
@@ -7632,66 +8186,41 @@ object DMHospedagem: TDMHospedagem
     Connection = DMBase.fdconBase
     Transaction = fdtrnsHospedagem
     SQL.Strings = (
-      ' select'
-      
-        '    tb_hospedagem.hos_apartamento,                              ' +
-        '                           '
-      
-        '    tb_hospedagem.hos_id,                                       ' +
-        '                           '
-      
-        '    tb_hospedagem.hos_dt_chegada,                               ' +
-        '                           '
-      
-        '    tb_hospedagem.hos_hr_chegada,                               ' +
-        '                           '
-      
-        '    tb_hospedagem.hos_dt_saida,                                 ' +
-        '                           '
-      
-        '    tb_hospedagem.hos_hr_saida,                                 ' +
-        '                           '
-      '    tb_hospedagem.hos_dt_lancamento,'
-      '    tb_hospedagem.hos_valor_total,'
-      '    tb_hospedagem.hos_valor_diaria'
-      ' from tb_hospedagem'
-      
-        '   left outer join tb_cliente on (tb_hospedagem.hos_empresa = tb' +
-        '_cliente.cli_empresa) and (tb_hospedagem.hos_cliente = tb_client' +
-        'e.cli_id) '
-      
-        '   left outer join tb_cidade on (tb_cidade.cid_id = tb_cliente.c' +
-        'li_cidade)                                                      ' +
-        '          '
-      
-        '   left outer join tb_estado on (tb_estado.est_id = tb_cidade.ci' +
-        'd_estado)                                                       ' +
-        '          '
-      
-        ' where                                                          ' +
-        '                            '
-      
-        '   (                                                            ' +
-        '                           '
-      '      (tb_hospedagem.hos_empresa = :hos_empresa )'
-      
-        '   and                                                          ' +
-        '                           '
-      '      (tb_hospedagem.hos_cliente = :hos_cliente)'
-      '   and'
-      '      (tb_hospedagem.hos_status = '#39'F'#39')'
-      
-        '   and                                                          ' +
-        '                           '
-      
-        '      (tb_cliente.cli_tipo_pessoa <> '#39'J'#39')                       ' +
-        '                        '
-      
-        '   )                                                            ' +
-        '                           '
-      
-        '   order by tb_hospedagem.hos_dt_chegada desc, tb_hospedagem.hos' +
-        '_apartamento')
+      'SELECT'
+      '    H.HOS_APARTAMENTO,'
+      '    H.HOS_ID,'
+      '    H.HOS_DT_CHEGADA,'
+      '    H.HOS_HR_CHEGADA,'
+      '    H.HOS_DT_SAIDA,'
+      '    H.HOS_HR_SAIDA,'
+      '    H.HOS_DT_LANCAMENTO,'
+      '    H.HOS_VALOR_TOTAL,'
+      '    H.HOS_VALOR_DIARIA'
+      'FROM TB_HOSPEDAGEM H'
+      ''
+      'LEFT JOIN TB_CLIENTE C'
+      '       ON C.CLI_EMPRESA = H.HOS_EMPRESA'
+      '      AND C.CLI_ID      = H.HOS_CLIENTE'
+      ''
+      'WHERE H.HOS_EMPRESA = :HOS_EMPRESA'
+      '  AND H.HOS_STATUS  = '#39'F'#39
+      '  AND COALESCE(C.CLI_TIPO_PESSOA, '#39#39') <> '#39'J'#39
+      ''
+      '  AND ('
+      '        H.HOS_CLIENTE = :HOS_CLIENTE'
+      ''
+      '        OR EXISTS ('
+      '            SELECT 1'
+      '            FROM TB_HOSP_HOSPEDE HH'
+      '            WHERE HH.HHOS_EMPRESA    = H.HOS_EMPRESA'
+      '              AND HH.HHOS_HOSPEDAGEM = H.HOS_ID'
+      '              AND HH.HHOS_CLIENTE    = :HOS_CLIENTE'
+      '        )'
+      '      )'
+      ''
+      'ORDER BY'
+      '    H.HOS_DT_CHEGADA DESC,'
+      '    H.HOS_APARTAMENTO;')
     Left = 221
     Top = 363
     ParamData = <
@@ -7757,6 +8286,11 @@ object DMHospedagem: TDMHospedagem
       DisplayFormat = ',0.00'
       Precision = 18
       Size = 2
+    end
+    object fdqryLISTA_HISTORICOHOS_DT_LANCAMENTO: TSQLTimeStampField
+      DisplayLabel = 'Dt. Lan'#231'amento'
+      FieldName = 'HOS_DT_LANCAMENTO'
+      Origin = 'HOS_DT_LANCAMENTO'
     end
   end
   object dsLISTA_HISTORICO: TDataSource
@@ -7918,11 +8452,12 @@ object DMHospedagem: TDMHospedagem
       'HOS_DT_TERMINO=HOS_DT_TERMINO')
     DataSet = fdqryREL_PROD_VENDIDOS
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 960
     Top = 364
   end
   object frxREL_PROD_VENDIDOS: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     ParentReport = 'Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
@@ -7986,6 +8521,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -7995,6 +8531,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -8004,6 +8541,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -8013,6 +8551,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -8021,6 +8560,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -8029,6 +8569,7 @@ object DMHospedagem: TDMHospedagem
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -8043,14 +8584,22 @@ object DMHospedagem: TDMHospedagem
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       TitleBeforeHeader = False
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 112.385841420000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo2: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 112.385841420000000000
           Font.Charset = DEFAULT_CHARSET
@@ -8062,6 +8611,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.779527560000000000
           Top = 89.708661420000000000
           Width = 60.472440940000000000
@@ -8071,6 +8621,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
@@ -8078,6 +8629,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 63.653543310000000000
           Top = 89.708661420000000000
           Width = 457.323130000000000000
@@ -8087,12 +8639,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Descri'#231#227'o do Produto')
           ParentFont = False
           VAlign = vaCenter
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 524.071120000000000000
           Top = 89.708661420000000000
           Width = 75.590600000000000000
@@ -8102,6 +8656,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Quantidade')
@@ -8109,6 +8664,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 679.811380000000000000
           Top = 89.708661420000000000
           Width = 75.590600000000000000
@@ -8118,6 +8674,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Item')
@@ -8125,6 +8682,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 3.779530000000000000
           Top = 4.456710000000000000
           Width = 374.173470000000000000
@@ -8134,11 +8692,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Listagem Produtos Vendidos')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Left = 3.779530000000000000
           Top = 34.692950000000000000
           Width = 374.173470000000000000
@@ -8148,11 +8708,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 3.779530000000000000
           Top = 68.708720000000000000
           Width = 60.472480000000000000
@@ -8163,12 +8725,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 155.740260000000000000
           Top = 68.708763940000000000
           Width = 37.795300000000000000
@@ -8179,12 +8743,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Date: TfrxMemoView
+          AllowVectorExport = True
           Left = 63.811070000000000000
           Top = 68.708763940000000000
           Width = 79.370130000000000000
@@ -8195,12 +8761,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Time: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.094620000000000000
           Top = 68.708720000000000000
           Width = 64.252010000000000000
@@ -8211,12 +8779,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 397.291590000000000000
           Top = 4.456710000000000000
           Width = 359.055350000000000000
@@ -8226,6 +8796,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -8233,6 +8804,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Top = 84.661417322834600000
           Width = 755.906000000000000000
           Height = 2.795300000000000000
@@ -8245,6 +8817,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 602.220780000000000000
           Top = 89.708661420000000000
           Width = 75.590600000000000000
@@ -8254,6 +8827,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Unit'#225'rio')
@@ -8263,6 +8837,11 @@ object DMHospedagem: TDMHospedagem
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 238.110390000000000000
         Width = 755.906000000000000000
@@ -8272,6 +8851,7 @@ object DMHospedagem: TDMHospedagem
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -8279,9 +8859,11 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object frxDBClienteCLI_ID: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.779527560000000000
           Top = 1.559060000000000000
           Width = 60.472440940000000000
@@ -8294,12 +8876,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelProdVendidos."HPRD_PRODUTO"]')
           ParentFont = False
         end
         object frxDBClienteCLI_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 63.653543310000000000
           Top = 1.559060000000000000
           Width = 457.323130000000000000
@@ -8312,11 +8896,13 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetRelProdVendidos."PRD_DESCRICAO"]')
           ParentFont = False
         end
         object frxDBClienteCLI_FANTASIA_APELIDO: TfrxMemoView
+          AllowVectorExport = True
           Left = 524.071120000000000000
           Top = 1.559060000000000000
           Width = 75.590600000000000000
@@ -8331,12 +8917,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelProdVendidos."HPRD_QUANTIDADE"]')
           ParentFont = False
         end
         object frxDBClienteCLI_LIMITE_CREDITO: TfrxMemoView
+          AllowVectorExport = True
           Left = 679.811380000000000000
           Top = 1.559060000000000000
           Width = 75.590600000000000000
@@ -8351,12 +8939,14 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetRelProdVendidos."HPRD_VALOR_TOTAL"]')
           ParentFont = False
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 602.220780000000000000
           Top = 1.559060000000000000
           Width = 75.590600000000000000
@@ -8370,6 +8960,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -8380,15 +8971,22 @@ object DMHospedagem: TDMHospedagem
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 23.677180000000000000
         Top = 408.189240000000000000
         Width = 755.906000000000000000
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 1.000000000000000000
           Width = 75.590600000000000000
           Height = 18.897650000000000000
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -8396,12 +8994,18 @@ object DMHospedagem: TDMHospedagem
       end
       object GroupHeader1: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 192.756030000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetRelProdVendidos."HOS_DT_TERMINO"'
         object Memo6: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -8418,11 +9022,17 @@ object DMHospedagem: TDMHospedagem
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 279.685220000000000000
         Width = 755.906000000000000000
         object Memo17: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           DataSet = frxdbREL_PROD_VENDIDOS
@@ -8440,6 +9050,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 642.016080000000000000
           Top = 3.779530000000000000
           Width = 113.385900000000000000
@@ -8453,6 +9064,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -8463,6 +9075,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.779527560000000000
           Top = 3.779530000000000000
           Width = 117.165430000000000000
@@ -8474,6 +9087,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde Reg.: [COUNT(MasterData1)]')
           ParentFont = False
@@ -8481,6 +9095,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 563.118430000000000000
           Top = 3.779530000000000000
           Width = 79.370130000000000000
@@ -8494,6 +9109,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendido:')
@@ -8504,11 +9120,17 @@ object DMHospedagem: TDMHospedagem
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 362.834880000000000000
         Width = 755.906000000000000000
         object Memo19: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           DataSet = frxdbREL_PROD_VENDIDOS
@@ -8524,6 +9146,7 @@ object DMHospedagem: TDMHospedagem
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 563.118430000000000000
           Top = 3.779530000000000000
           Width = 79.370130000000000000
@@ -8537,6 +9160,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -8545,6 +9169,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 642.016080000000000000
           Top = 3.779530000000000000
           Width = 113.385900000000000000
@@ -8558,6 +9183,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -8568,6 +9194,7 @@ object DMHospedagem: TDMHospedagem
           VAlign = vaCenter
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.779527560000000000
           Top = 3.779530000000000000
           Width = 117.165430000000000000
@@ -8579,6 +9206,7 @@ object DMHospedagem: TDMHospedagem
           Font.Height = -11
           Font.Name = 'microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Total Reg.: [COUNT(MasterData1)]')
           ParentFont = False
@@ -8895,6 +9523,7 @@ object DMHospedagem: TDMHospedagem
       'HLIG_VALOR=HLIG_VALOR')
     DataSet = fdqryREL_HOSP_LIGACAO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 676
     Top = 413
   end
@@ -9029,5 +9658,161 @@ object DMHospedagem: TDMHospedagem
     DataSet = fdqryLISTA_FORMA_PGTO
     Left = 1103
     Top = 120
+  end
+  object fdqryLISTA_BLOCO: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsHospedagem
+    SQL.Strings = (
+      'WITH ANDARES AS ('
+      '    SELECT'
+      '        COALESCE(A.AP_BLOCO, 1) AS AP_BLOCO,'
+      '        A.AP_EMPRESA'
+      '    FROM TB_APARTAMENTO A'
+      '    WHERE A.AP_EMPRESA = :AP_EMPRESA'
+      '    GROUP BY'
+      '        A.AP_EMPRESA,'
+      '        COALESCE(A.AP_BLOCO, 1)'
+      ')'
+      'SELECT'
+      '    HC.HSPC_IMAGEM_BLOCO,'
+      '    ANDARES.AP_BLOCO,'
+      '    B.BAP_DESCRICAO'
+      'FROM ANDARES'
+      ''
+      'LEFT JOIN TB_HOSP_CONFIG HC'
+      '       ON HC.HSPC_EMPRESA = ANDARES.AP_EMPRESA'
+      ''
+      'LEFT JOIN TB_BLOCO_APTO B'
+      '       ON B.BAP_EMPRESA = ANDARES.AP_EMPRESA'
+      '      AND B.BAP_BLOCO   = ANDARES.AP_BLOCO'
+      ''
+      'ORDER BY'
+      '    ANDARES.AP_BLOCO;')
+    Left = 1104
+    Top = 183
+    ParamData = <
+      item
+        Name = 'AP_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object fdqryLISTA_BLOCOHSPC_IMAGEM_BLOCO: TBlobField
+      DisplayLabel = 'Imagem'
+      FieldName = 'HSPC_IMAGEM_BLOCO'
+      Origin = 'HSPC_IMAGEM_BLOCO'
+    end
+    object fdqryLISTA_BLOCOAP_BLOCO: TIntegerField
+      DisplayLabel = 'Bloco Descri'#231#227'o'
+      FieldName = 'AP_BLOCO'
+      Origin = 'AP_BLOCO'
+    end
+    object fdqryLISTA_BLOCOBAP_DESCRICAO: TStringField
+      FieldName = 'BAP_DESCRICAO'
+      Origin = 'BAP_DESCRICAO'
+      Size = 50
+    end
+  end
+  object dsLISTA_BLOCO: TDataSource
+    AutoEdit = False
+    DataSet = fdqryLISTA_BLOCO
+    Left = 1104
+    Top = 231
+  end
+  object fdqryLISTA_STATUS: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsHospedagem
+    SQL.Strings = (
+      'SELECT'
+      '    1 AS STATUS_ID,'
+      '    '#39'LIVRE'#39' AS STATUS_DESCRICAO,'
+      '    '#39'L'#39' AS STATUS,'
+      '    H.HSPC_IMAGEM_LIVRE AS IMAGEM'
+      'FROM TB_HOSP_CONFIG H'
+      'WHERE H.HSPC_EMPRESA = :AP_EMPRESA'
+      ''
+      'UNION ALL'
+      ''
+      'SELECT'
+      '    2 AS STATUS_ID,'
+      '    '#39'RESERVADO'#39' AS STATUS_DESCRICAO,'
+      '    '#39'R'#39' AS STATUS,'
+      '    H.HSPC_IMAGEM_RESERVADO AS IMAGEM'
+      'FROM TB_HOSP_CONFIG H'
+      'WHERE H.HSPC_EMPRESA = :AP_EMPRESA'
+      ''
+      'UNION ALL'
+      ''
+      'SELECT'
+      '    3 AS STATUS_ID,'
+      '    '#39'OCUPADO'#39' AS STATUS_DESCRICAO,'
+      '    '#39'O'#39' AS STATUS,'
+      '    H.HSPC_IMAGEM_OCUPADO AS IMAGEM'
+      'FROM TB_HOSP_CONFIG H'
+      'WHERE H.HSPC_EMPRESA = :AP_EMPRESA'
+      ''
+      'UNION ALL'
+      ''
+      'SELECT'
+      '    4 AS STATUS_ID,'
+      '    '#39'MANUTEN'#199#195'O'#39' AS STATUS_DESCRICAO,'
+      '    '#39'M'#39' AS STATUS,'
+      '    H.HSPC_IMAGEM_MANUTENCAO AS IMAGEM'
+      'FROM TB_HOSP_CONFIG H'
+      'WHERE H.HSPC_EMPRESA = :AP_EMPRESA'
+      ''
+      'UNION ALL'
+      ''
+      'SELECT'
+      '    5 AS STATUS_ID,'
+      '    '#39'FINALIZADO'#39' AS STATUS_DESCRICAO,'
+      '    '#39'F'#39' AS STATUS,'
+      '    H.HSPC_IMAGEM_FINALIZADO AS IMAGEM'
+      'FROM TB_HOSP_CONFIG H'
+      'WHERE H.HSPC_EMPRESA = :AP_EMPRESA'
+      ''
+      'ORDER BY 1;')
+    Left = 1104
+    Top = 295
+    ParamData = <
+      item
+        Name = 'AP_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+      end>
+    object fdqryLISTA_STATUSSTATUS_ID: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'STATUS_ID'
+      Origin = 'STATUS_ID'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_STATUSSTATUS: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'STATUS'
+      Origin = 'STATUS'
+      ProviderFlags = []
+      ReadOnly = True
+      FixedChar = True
+      Size = 1
+    end
+    object fdqryLISTA_STATUSSTATUS_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'STATUS_DESCRICAO'
+      Origin = 'STATUS_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      FixedChar = True
+      Size = 10
+    end
+    object fdqryLISTA_STATUSIMAGEM: TBlobField
+      FieldName = 'IMAGEM'
+      Origin = 'HSPC_IMAGEM_LIVRE'
+    end
+  end
+  object dsLISTA_STATUS: TDataSource
+    AutoEdit = False
+    DataSet = fdqryLISTA_STATUS
+    Left = 1104
+    Top = 343
   end
 end

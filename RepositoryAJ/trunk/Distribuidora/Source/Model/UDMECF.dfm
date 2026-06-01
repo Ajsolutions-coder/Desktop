@@ -614,6 +614,95 @@ object DMECF: TDMECF
       Origin = 'ECF_PERMITIR_DESCONTO_TABELA'
       Size = 1
     end
+    object fdqryTB_ECFECF_DESCONTO_MAXIMO: TCurrencyField
+      FieldName = 'ECF_DESCONTO_MAXIMO'
+      Origin = 'ECF_DESCONTO_MAXIMO'
+    end
+    object fdqryTB_ECFECF_IMPRIMIR_COZINHA: TStringField
+      FieldName = 'ECF_IMPRIMIR_COZINHA'
+      Origin = 'ECF_IMPRIMIR_COZINHA'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_MOSTRAR_ESTOQUE_POSITIVO: TStringField
+      FieldName = 'ECF_MOSTRAR_ESTOQUE_POSITIVO'
+      Origin = 'ECF_MOSTRAR_ESTOQUE_POSITIVO'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_PERMITIR_MUDAR_PRECO: TStringField
+      FieldName = 'ECF_PERMITIR_MUDAR_PRECO'
+      Origin = 'ECF_PERMITIR_MUDAR_PRECO'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_MOSTRAR_ERRO: TStringField
+      FieldName = 'ECF_MOSTRAR_ERRO'
+      Origin = 'ECF_MOSTRAR_ERRO'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_PERMITIR_ALTERAR_PARCELAS: TStringField
+      FieldName = 'ECF_PERMITIR_ALTERAR_PARCELAS'
+      Origin = 'ECF_PERMITIR_ALTERAR_PARCELAS'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_HABILITAR_VENDA_AGRUPADA: TStringField
+      FieldName = 'ECF_HABILITAR_VENDA_AGRUPADA'
+      Origin = 'ECF_HABILITAR_VENDA_AGRUPADA'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_CODIGO_NFCE_VENDA_AGRUPADA: TIntegerField
+      FieldName = 'ECF_CODIGO_NFCE_VENDA_AGRUPADA'
+      Origin = 'ECF_CODIGO_NFCE_VENDA_AGRUPADA'
+    end
+    object fdqryTB_ECFECF_ARQUIVO_IMPRESSAO_COZINHA: TStringField
+      FieldName = 'ECF_ARQUIVO_IMPRESSAO_COZINHA'
+      Origin = 'ECF_ARQUIVO_IMPRESSAO_COZINHA'
+      Size = 255
+    end
+    object fdqryTB_ECFECF_BUSCAR_VEND_CADASTRO: TStringField
+      FieldName = 'ECF_BUSCAR_VEND_CADASTRO'
+      Origin = 'ECF_BUSCAR_VEND_CADASTRO'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_BAIXAR_COMPOSICAO: TStringField
+      FieldName = 'ECF_BAIXAR_COMPOSICAO'
+      Origin = 'ECF_BAIXAR_COMPOSICAO'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_PERGUNTAR_LOCAL_VENDA: TStringField
+      FieldName = 'ECF_PERGUNTAR_LOCAL_VENDA'
+      Origin = 'ECF_PERGUNTAR_LOCAL_VENDA'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_ITEM_KG: TIntegerField
+      FieldName = 'ECF_ITEM_KG'
+      Origin = 'ECF_ITEM_KG'
+    end
+    object fdqryTB_ECFECF_COPIAS_COZINHA: TIntegerField
+      FieldName = 'ECF_COPIAS_COZINHA'
+      Origin = 'ECF_COPIAS_COZINHA'
+    end
+    object fdqryTB_ECFECF_ARQUIVO_PAINEL_SENHA: TStringField
+      FieldName = 'ECF_ARQUIVO_PAINEL_SENHA'
+      Origin = 'ECF_ARQUIVO_PAINEL_SENHA'
+      Size = 255
+    end
+    object fdqryTB_ECFECF_MOSTRAR_ABAIXO_MINIMO: TStringField
+      FieldName = 'ECF_MOSTRAR_ABAIXO_MINIMO'
+      Origin = 'ECF_MOSTRAR_ABAIXO_MINIMO'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_PDV_NOVO: TStringField
+      FieldName = 'ECF_PDV_NOVO'
+      Origin = 'ECF_PDV_NOVO'
+      Size = 1
+    end
+    object fdqryTB_ECFECF_PGTO_TOUCH_LINHA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_LINHA'
+      Origin = 'ECF_PGTO_TOUCH_LINHA'
+    end
+    object fdqryTB_ECFECF_PGTO_TOUCH_COLUNA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_COLUNA'
+      Origin = 'ECF_PGTO_TOUCH_COLUNA'
+    end
   end
   object fdqryLISTA_ECF: TFDQuery
     Connection = DMBase.fdconBase

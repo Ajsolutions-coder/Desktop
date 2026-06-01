@@ -33,7 +33,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons, cxImage;
+  cxButtons, cxImage, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManFormaPagto = class(TFrmManPadrao)
@@ -86,7 +86,7 @@ type
     chckFPG_PERMITIR_TROCO: TcxDBCheckBox;
     GroupBox1: TGroupBox;
     dbedtFPG_ORDEM: TJvDBCalcEdit;
-    cxDBCheckBox1: TcxDBCheckBox;
+    chckFPG_USAR_CUPOM_EXPRESSO: TcxDBCheckBox;
     GroupBox6: TGroupBox;
     edtDescPlanoContas: TcxTextEdit;
     dbedtFPG_PLANO_CONTAS: TJvDBComboEdit;

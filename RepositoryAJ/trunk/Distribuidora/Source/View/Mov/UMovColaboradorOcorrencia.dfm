@@ -1,5 +1,5 @@
 inherited frmMovColaboradorOcorrencia: TfrmMovColaboradorOcorrencia
-  Caption = 'Sistema de Gest'#227'o - Financeiro'
+  Caption = 'Ocorr'#234'ncias de Colaborador'
   ClientHeight = 601
   ClientWidth = 1179
   OnClose = FormClose
@@ -18,37 +18,45 @@ inherited frmMovColaboradorOcorrencia: TfrmMovColaboradorOcorrencia
       ExplicitWidth = 1169
       inherited btnFiltrar: TBitBtn
         Left = 174
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 174
       end
       inherited btnVisualizar: TBitBtn
         Left = 277
+        DoubleBuffered = True
         ExplicitLeft = 277
       end
       inherited btnIncluir: TBitBtn
         Left = 380
+        DoubleBuffered = True
         ExplicitLeft = 380
       end
       inherited btnAlterar: TBitBtn
         Left = 483
+        DoubleBuffered = True
         ExplicitLeft = 483
       end
       inherited btnExcluir: TBitBtn
         Top = 70
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitTop = 70
       end
       inherited btnCancelar: TBitBtn
         Left = 586
+        DoubleBuffered = True
         ExplicitLeft = 586
       end
       inherited btnImprimir: TBitBtn
         Left = 689
+        DoubleBuffered = True
         ExplicitLeft = 689
       end
       inherited btnSair: TBitBtn
         Left = 893
+        DoubleBuffered = True
         ExplicitLeft = 893
       end
       inherited btnOpcoes: TcxButton
@@ -59,6 +67,7 @@ inherited frmMovColaboradorOcorrencia: TfrmMovColaboradorOcorrencia
     inherited cxgrdCadastro: TcxGrid
       Width = 1169
       Height = 434
+      ExplicitTop = 5
       ExplicitWidth = 1169
       ExplicitHeight = 434
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

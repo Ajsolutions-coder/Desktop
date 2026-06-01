@@ -58,6 +58,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       inherited btn1: TBitBtn
         Left = 1162
         Top = 34
+        DoubleBuffered = True
         TabOrder = 5
         ExplicitLeft = 1162
         ExplicitTop = 34
@@ -277,7 +278,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         Font.Style = [fsBold]
         ParentFont = False
         OnClick = btnFaturarClick
-        ExplicitLeft = 504
       end
       object btnWhatsApp: TcxButton
         Left = 308
@@ -310,7 +310,8 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1034
-        ExplicitLeft = 1038
+        ExplicitLeft = 1034
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 448
@@ -331,12 +332,10 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1220
-      Height = 373
-      ExplicitTop = 49
-      ExplicitWidth = 1224
-      ExplicitHeight = 377
+      Height = 349
+      ExplicitWidth = 1220
+      ExplicitHeight = 349
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
-        OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMPedidoVenda.dsLISTA_PEDIDO_VENDA
         DataController.Summary.FooterSummaryItems = <
@@ -371,7 +370,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
             end
             item
               Description = 'FATURADO'
-              ImageIndex = 40
+              ImageIndex = 55
               Value = 'F'
             end
             item
@@ -411,7 +410,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         end
         object cxgrdCadastroDBTableView1PEV_DT_CANCELAMENTO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_DT_CANCELAMENTO'
-          Visible = False
           Width = 94
         end
         object cxgrdbclmnCadastroDBTableView1NOP_DESCRICAO: TcxGridDBColumn
@@ -432,7 +430,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         end
         object cxgrdCadastroDBTableView1CID_NOME: TcxGridDBColumn
           DataBinding.FieldName = 'CID_NOME'
-          Visible = False
           Width = 173
         end
         object cxgrdbclmnCadastroDBTableView1PEV_VENDEDOR: TcxGridDBColumn
@@ -445,7 +442,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         end
         object cxgrdbclmnCadastroDBTableView1PEV_NOTA_FISCAL: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_NOTA_FISCAL'
-          Visible = False
           Width = 67
         end
         object cxgrdbclmnCadastroDBTableView1NF_NUMERO: TcxGridDBColumn
@@ -454,7 +450,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         end
         object cxgrdbclmnCadastroDBTableView1PEV_DT_FATURAMENTO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_DT_FATURAMENTO'
-          Visible = False
           Width = 91
         end
         object cxgrdbclmnCadastroDBTableView1FPG_DESCRICAO: TcxGridDBColumn
@@ -463,127 +458,98 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         end
         object cxgrdCadastroDBTableView1PEV_DT_LANCAMENTO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_DT_LANCAMENTO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_USUARIO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_USUARIO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_AJUSTE: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_AJUSTE'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_SUB_TOTAL: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_SUB_TOTAL'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_SALDO_FLEX: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_SALDO_FLEX'
-          Visible = False
           Styles.Content = cxstylCor3
           Width = 93
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_DESCONTO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_DESCONTO'
-          Visible = False
           Styles.Content = cxstylCor3
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_ACRESCIMO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_ACRESCIMO'
-          Visible = False
           Styles.Content = cxstylCor3
         end
         object cxgrdCadastroDBTableView1PEV_DESP_ACESSORIA: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_DESP_ACESSORIA'
-          Visible = False
           Styles.Content = cxstylCor3
         end
         object cxgrdCadastroDBTableView1PEV_FORMA_PAGAMENTO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_FORMA_PAGAMENTO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_QTDE_ITENS: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_QTDE_ITENS'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_COMISSAO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_COMISSAO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_COD_PED_CLIENTE: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_COD_PED_CLIENTE'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_COD_PED_VENDEDOR: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_COD_PED_VENDEDOR'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_NATUREZA_OPERACAO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_NATUREZA_OPERACAO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_PEDIDO_TABLET: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_PEDIDO_TABLET'
-          Visible = False
         end
         object cxgrdbclmnCadastroDBTableView1PEV_CAIXA: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_CAIXA'
-          Visible = False
         end
         object cxgrdbclmnCadastroDBTableView1PEV_CARGA: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_CARGA'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1REG_ID: TcxGridDBColumn
           DataBinding.FieldName = 'REG_ID'
-          Visible = False
           Width = 46
         end
         object cxgrdCadastroDBTableView1REG_DESCRICAO: TcxGridDBColumn
           DataBinding.FieldName = 'REG_DESCRICAO'
-          Visible = False
           Width = 180
         end
         object cxgrdCadastroDBTableView1PEV_PESO_BRUTO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_PESO_BRUTO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_PESO_LIQUIDO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_PESO_LIQUIDO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VOLUME: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VOLUME'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_METRAGEM_CUBICA: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_METRAGEM_CUBICA'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_TIPO_ACRESCIMO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_TIPO_ACRESCIMO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_ACRESCIMO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_ACRESCIMO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_TIPO_FRETE: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_TIPO_FRETE'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_SUPERVISOR: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_SUPERVISOR'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1SUP_RSOCIAL_NOME: TcxGridDBColumn
           DataBinding.FieldName = 'SUP_RSOCIAL_NOME'
-          Visible = False
           Width = 224
         end
         object cxgrdCadastroDBTableView1PEV_TRANSPORTADOR: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_TRANSPORTADOR'
-          Visible = False
           Width = 93
         end
         object cxgrdbclmnCadastroDBTableView1TRANSP_RSOCIAL_NOME: TcxGridDBColumn
@@ -592,24 +558,19 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         end
         object cxgrdCadastroDBTableView1PEV_DESTACAR_TRANSP: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_DESTACAR_TRANSP'
-          Visible = False
           Width = 98
         end
         object cxgrdCadastroDBTableView1PEV_LIMITE_CREDITO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_LIMITE_CREDITO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_LIMITE_DISPONIVEL: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_LIMITE_DISPONIVEL'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_LIMITE_UTILIZADO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_LIMITE_UTILIZADO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_COMISSAO_SUPERVISOR: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_COMISSAO_SUPERVISOR'
-          Visible = False
           Styles.Content = cxstylCor3
         end
         object cxgrdCadastroDBTableView1PEV_DT_SAIDA: TcxGridDBColumn
@@ -617,106 +578,82 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         end
         object cxgrdCadastroDBTableView1PEV_TOTAL_NOTA: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_TOTAL_NOTA'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_RECEPCAO_PEDIDO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_RECEPCAO_PEDIDO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_RECEBER_AVISTA: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_RECEBER_AVISTA'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_RECEBER_APRAZO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_RECEBER_APRAZO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_RECEBIDO_DINHEIRO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_RECEBIDO_DINHEIRO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_RECEBIDO_CARTAO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_RECEBIDO_CARTAO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_RECEBIDO_CHEQUE: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_RECEBIDO_CHEQUE'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_RECEBIDO_CREDITO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_RECEBIDO_CREDITO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_TOTAL_RECEBIDO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_TOTAL_RECEBIDO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_IMPOSTO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_IMPOSTO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_TABELA_PRECO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_TABELA_PRECO'
-          Visible = False
           Width = 68
         end
         object cxgrdCadastroDBTableView1PEV_ACRESC_DESC_NF: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_ACRESC_DESC_NF'
-          Visible = False
           Width = 85
         end
         object cxgrdCadastroDBTableView1PEV_TIPO_DESCONTO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_TIPO_DESCONTO'
-          Visible = False
           Width = 86
         end
         object cxgrdCadastroDBTableView1PEV_DESCONTO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_DESCONTO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_DESC_RAT: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_DESC_RAT'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_PLACA: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_PLACA'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_PLACA_UF: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_PLACA_UF'
-          Visible = False
           Width = 97
         end
         object cxgrdCadastroDBTableView1PEV_RNTRC: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_RNTRC'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_CARGA_ORDEM: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_CARGA_ORDEM'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_USUARIO_LIBERACAO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_USUARIO_LIBERACAO'
-          Visible = False
           Width = 149
         end
         object cxgrdCadastroDBTableView1PEV_DT_LIBERACAO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_DT_LIBERACAO'
-          Visible = False
           Width = 146
         end
         object cxgrdCadastroDBTableView1PEV_VALOR_CUSTO_MEDIO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_VALOR_CUSTO_MEDIO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1PEV_OBSERVACAO: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_OBSERVACAO'
-          Visible = False
           Width = 182
         end
         object gridItensDBTableViewInventarioDBTableView1CadastroDBTableView1CLIR_DESCRICAO: TcxGridDBColumn
           DataBinding.FieldName = 'CLIR_DESCRICAO'
-          Visible = False
         end
         object gridItensDBTableView1COL_APELIDO: TcxGridDBColumn
           Caption = 'Separador Loja'
@@ -730,15 +667,15 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         object cxgrdbclmnPEV_RECEBIMENTO: TcxGridDBColumn
           Caption = 'Qtde Rec.'
           DataBinding.FieldName = 'PEV_RECEBIMENTO'
-          Visible = False
+          DataBinding.IsNullValueType = True
         end
       end
     end
     inherited pnlButoon: TPanel
-      Top = 424
+      Top = 400
       Width = 1220
       Height = 30
-      ExplicitTop = 424
+      ExplicitTop = 400
       ExplicitWidth = 1220
       ExplicitHeight = 30
       inherited acttb1: TActionToolBar
@@ -753,6 +690,13 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         ExplicitWidth = 1212
         ExplicitHeight = 22
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 430
+      ExplicitTop = 430
+      ExplicitWidth = 1220
+      ExplicitHeight = 24
+      Width = 1220
     end
   end
   object statPrincipal: TStatusBar [1]
@@ -772,7 +716,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     ExplicitWidth = 1230
     object btnConfiguracao: TBitBtn
       AlignWithMargins = True
-      Left = 1196
+      Left = 1192
       Top = 5
       Width = 33
       Height = 31
@@ -859,11 +803,15 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      ExplicitLeft = 1192
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository
+    Left = 72
+    Top = 496
     PixelsPerInch = 96
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Top = 488
   end
   inherited pmOpcoes: TPopupMenu
     inherited mntmImpressoporEmail1: TMenuItem
@@ -874,18 +822,18 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     end
     object DuplicarPedido1: TMenuItem
       Caption = 'Duplicar Pedido'
-      ImageIndex = 7
+      ImageIndex = 14
       OnClick = DuplicarPedido1Click
     end
     object ImprimirEtiquetas1: TMenuItem
       Caption = 'Imprimir Etiquetas'
-      ImageIndex = 12
+      ImageIndex = 3
       OnClick = ImprimirEtiquetas1Click
     end
-    object mniAlterarpedidoparaConsignado1: TMenuItem
-      Caption = 'Alterar pedido para Consignado'
-      ImageIndex = 8
-      OnClick = mniAlterarpedidoparaConsignado1Click
+    object mntmImprimirBoletos1: TMenuItem
+      Caption = 'Imprimir Boletos'
+      ImageIndex = 15
+      OnClick = mntmImprimirBoletos1Click
     end
   end
   inherited dxComponentPrinter: TdxComponentPrinter
@@ -1514,7 +1462,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
           item
             Action = actFaturado
             Caption = '&Faturado'
-            ImageIndex = 40
+            ImageIndex = 55
           end
           item
             Action = actCancelado
@@ -1549,7 +1497,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     end
     object actFaturado: TAction
       Caption = 'Faturado'
-      ImageIndex = 40
+      ImageIndex = 55
       OnExecute = actFaturadoExecute
     end
     object actCancelado: TAction

@@ -240,6 +240,8 @@ procedure IncluirProduto(pProd: TProd; pImposto: TImposto);
 var
   vAbertura: TParametro;
 begin
+  InitParametro(vAbertura);
+
   vAbertura.pInteger01 := vCodItem;
 
   UClassProduto.IniciarCadastro('I', vAbertura, vAbertura.pInteger01);
@@ -362,9 +364,7 @@ begin
 
     if (Ide.modelo = 65) then
     begin
-      if not(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger > 0) then
-        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := TGlobal.GetInstance.EmpnCodNatOperNFCe;
-
+      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := TGlobal.GetInstance.EmpnCodNatOperNFCe;
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_DATA_SAIDA.AsDateTime := Ide.dEmi;
 
       if (Trim(Dest.CNPJCPF) <> EmptyStr) then
@@ -504,6 +504,7 @@ begin
   for i := 0 to DMNotaFiscalImportarXML.ACBrNFeNota.NotasFiscais.Items[0].NFe.Det.Count - 1 do
   begin
     vAberturaItem.pInteger01 := DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_ID.AsInteger;
+
     // Ítens da NFe
     with DMNotaFiscalImportarXML.ACBrNFeNota.NotasFiscais.Items[0].NFe.Det[i] do
     begin
@@ -512,15 +513,12 @@ begin
       UClassNotaFiscalEmitida.IniciarCadastroItem('I', vAberturaItem);
 
 //      if (pGerarNovo = False) then
-//      vCodItem := UClassNotaFiscalImportarXML.SomenteNumeros(Prod.cProd);
+//      vCodItem :=  StrToInt(Prod.cProd);
 
       if (ContemLetras(Prod.cProd) or (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_CONFIGNFC_PRODUTO_JOGAR_REFERENCIA.AsString = 'S')) then
         vProduto := UClassProduto.RetornarDadosProduto(0,0,Prod.cProd, False)
       else
         vProduto := UClassProduto.RetornarDadosProduto(StrToIntDef(Prod.cProd, 0),0,EmptyStr,False);
-
-      if (vProduto.PrdID = 0) then
-        vProduto := UClassProduto.RetornarDadosProduto(0,0,Prod.cProd, False);
 
       vCodItem := vProduto.PrdID;
 
@@ -531,7 +529,11 @@ begin
           if (vProduto.PrdID = 0) then
           begin
             vRefItem := Prod.cProd;
-            vCodItem := TGlobal.GetInstance.proximoID('TB_PRODUTO');
+            vCodItem := StrToIntDef(Prod.cProd, 0);
+
+            if not(vCodItem > 0) then
+              vCodItem := TGlobal.GetInstance.proximoID('TB_PRODUTO');
+
             UClassNotaFiscalImportarXML.IncluirProduto(Prod, Imposto);
             vProduto := UClassProduto.RetornarDadosProduto(vCodItem);
           end
@@ -671,7 +673,7 @@ begin
             DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_ALIQ.AsFloat := COFINS.pCOFINS;
             DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_VALOR.AsFloat := COFINS.vCOFINS;
         end;
-       
+
 
           // Se o Produto for do Tipo Veiculo informa dados do Veículo
           //-----------------------------------------------------------------------------------------------------------------------
@@ -852,10 +854,17 @@ begin
     //Carrega configuração nfc-E
     UClassNotaFiscalEmitida.CarregarConfiguracaoNFCe;
     vCodCliente := DMNFCe.fdqryTB_NFCeECF_CODIGO_CONSUMIDOR.AsInteger;
+
+    if not(vCodCliente > 0) then
+    begin
+      UClassOrcamento.CarregarConfiguracaoECF;
+      vCodCliente := DMOrcamento.fdqryTB_ECFECF_CODIGO_CONSUMIDOR.AsInteger;
+    end;
   end;
 
   if not(DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.Active) then
     Exit;
+
   vRegistro := DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.GetBookmark;
   DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.DisableControls;
   DMNotaFiscalImportarXML.fdmtbLISTAR_XMLS.Filtered := False;
@@ -925,7 +934,6 @@ begin
   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_CONFIG.ParamByName('NFC_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
   DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_CONFIG.Open;
 end;
-
 
 end.
 

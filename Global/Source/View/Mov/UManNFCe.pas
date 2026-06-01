@@ -27,7 +27,12 @@ uses
   cxGrid, cxButtonEdit, System.Actions, Vcl.ActnList, cxDBLabel, cxLabel,
   System.StrUtils, cxMemo, UClassProduto, Winapi.MMSystem,
   cxGridCustomPopupMenu, cxGridPopupMenu, Vcl.Mask, JvExMask, JvToolEdit,
-  JvDBControls, Vcl.Menus, cxButtons, System.DateUtils;
+  JvDBControls, Vcl.Menus, cxButtons, System.DateUtils, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu;
 
 type
   TfrmManNFCe = class(TFrmManPadrao)

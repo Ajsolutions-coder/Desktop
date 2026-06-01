@@ -2,53 +2,58 @@ inherited FrmManCotacaoItem: TFrmManCotacaoItem
   Caption = 'Manuten'#231#227'o Item Cota'#231#227'o'
   ClientHeight = 358
   ClientWidth = 682
-  ExplicitWidth = 694
-  ExplicitHeight = 396
+  ExplicitWidth = 698
+  ExplicitHeight = 397
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 298
     Width = 682
-    ExplicitTop = 297
-    ExplicitWidth = 678
+    ExplicitTop = 298
+    ExplicitWidth = 682
     inherited btnCancelar: TcxButton
       Left = 377
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 373
+      ExplicitLeft = 377
     end
     inherited btnConfirmar: TcxButton
       Left = 478
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 474
+      ExplicitLeft = 478
     end
     inherited btnFechar: TcxButton
       Left = 579
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 575
+      ExplicitLeft = 579
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 682
     Height = 298
-    ExplicitWidth = 678
-    ExplicitHeight = 297
-    inherited pgcManutencao: TPageControl
+    ExplicitWidth = 682
+    ExplicitHeight = 298
+    inherited pgcManutencao: TcxPageControl
       Width = 678
       Height = 294
-      ExplicitWidth = 674
-      ExplicitHeight = 293
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 670
-        ExplicitHeight = 266
+      ExplicitWidth = 678
+      ExplicitHeight = 294
+      ClientRectBottom = 294
+      ClientRectRight = 678
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitWidth = 678
+        ExplicitHeight = 270
         inherited pnlDadosPrincipais: TPanel
-          Width = 670
-          Height = 266
-          ExplicitWidth = 666
-          ExplicitHeight = 265
+          Width = 678
+          Height = 270
+          ExplicitWidth = 678
+          ExplicitHeight = 270
           object grpItem: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 660
+            Width = 668
             Height = 94
             Align = alTop
             Font.Charset = DEFAULT_CHARSET
@@ -58,7 +63,6 @@ inherited FrmManCotacaoItem: TFrmManCotacaoItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 656
             object btnIncluirProduto: TSpeedButton
               Left = 221
               Top = 21
@@ -582,8 +586,8 @@ inherited FrmManCotacaoItem: TFrmManCotacaoItem
             AlignWithMargins = True
             Left = 5
             Top = 105
-            Width = 660
-            Height = 156
+            Width = 668
+            Height = 160
             Align = alClient
             Caption = '| Observa'#231#227'o |'
             Font.Charset = DEFAULT_CHARSET
@@ -597,8 +601,6 @@ inherited FrmManCotacaoItem: TFrmManCotacaoItem
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 656
-            ExplicitHeight = 155
             object dbmmoCOTI_OBSERVACAO: TcxDBMemo
               Left = 5
               Top = 18
@@ -614,10 +616,8 @@ inherited FrmManCotacaoItem: TFrmManCotacaoItem
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              ExplicitWidth = 646
-              ExplicitHeight = 132
-              Height = 133
-              Width = 650
+              Height = 137
+              Width = 658
             end
           end
         end

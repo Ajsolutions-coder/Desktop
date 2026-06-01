@@ -1,51 +1,57 @@
 inherited FrmRelBoletosImportados: TFrmRelBoletosImportados
   Caption = 'Relat'#243'rio Boletos Processados'
-  ClientHeight = 289
+  ClientHeight = 304
   ClientWidth = 596
   ExplicitWidth = 612
-  ExplicitHeight = 328
+  ExplicitHeight = 343
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 229
+    Top = 244
     Width = 596
-    ExplicitTop = 244
-    ExplicitWidth = 600
+    ExplicitTop = 229
+    ExplicitWidth = 596
     inherited btnCancelar: TBitBtn
-      Left = 341
-      ExplicitLeft = 341
+      Left = 350
+      DoubleBuffered = True
+      ExplicitLeft = 350
+      ExplicitTop = 2
+      ExplicitHeight = 56
     end
     inherited btnConfirmar: TBitBtn
-      Left = 467
+      Left = 472
+      DoubleBuffered = True
       OnClick = btnConfirmarClick
-      ExplicitLeft = 467
+      ExplicitLeft = 472
+      ExplicitTop = 2
+      ExplicitHeight = 56
     end
   end
   inherited pnlDados: TPanel
     Width = 596
-    Height = 229
-    ExplicitWidth = 600
-    ExplicitHeight = 244
+    Height = 244
+    ExplicitWidth = 596
+    ExplicitHeight = 229
     inherited pgcManutencao: TPageControl
-      Width = 596
-      Height = 226
-      ExplicitWidth = 596
-      ExplicitHeight = 240
+      Width = 592
+      Height = 240
+      ExplicitWidth = 592
+      ExplicitHeight = 225
       inherited tsFiltros: TTabSheet
-        ExplicitWidth = 588
-        ExplicitHeight = 198
+        ExplicitWidth = 584
+        ExplicitHeight = 212
         inherited pnlFiltros: TPanel
-          Width = 588
-          Height = 198
+          Width = 584
+          Height = 212
           Padding.Left = 3
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ExplicitWidth = 588
-          ExplicitHeight = 212
+          ExplicitWidth = 584
+          ExplicitHeight = 197
           object pnl2: TPanel
             Left = 5
             Top = 88
-            Width = 578
+            Width = 574
             Height = 121
             Align = alTop
             Padding.Left = 3
@@ -57,7 +63,7 @@ inherited FrmRelBoletosImportados: TFrmRelBoletosImportados
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 564
+              Width = 560
               Height = 107
               Align = alClient
               Caption = '| Conv'#234'nio |'
@@ -171,8 +177,7 @@ inherited FrmRelBoletosImportados: TFrmRelBoletosImportados
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
-                ExplicitWidth = 497
-                Width = 493
+                Width = 489
               end
               object edtConvenio: TcxTextEdit
                 Left = 10
@@ -192,8 +197,7 @@ inherited FrmRelBoletosImportados: TFrmRelBoletosImportados
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 2
-                ExplicitWidth = 110
-                Width = 106
+                Width = 102
               end
               object edtAgencia: TcxTextEdit
                 Left = 126
@@ -213,8 +217,7 @@ inherited FrmRelBoletosImportados: TFrmRelBoletosImportados
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 3
-                ExplicitWidth = 109
-                Width = 105
+                Width = 101
               end
               object edtConta: TcxTextEdit
                 Left = 241
@@ -234,8 +237,7 @@ inherited FrmRelBoletosImportados: TFrmRelBoletosImportados
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 4
-                ExplicitWidth = 313
-                Width = 309
+                Width = 305
               end
             end
           end
@@ -250,7 +252,6 @@ inherited FrmRelBoletosImportados: TFrmRelBoletosImportados
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 578
             object grpTipoData: TGroupBox
               AlignWithMargins = True
               Left = 187
@@ -315,7 +316,6 @@ inherited FrmRelBoletosImportados: TFrmRelBoletosImportados
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 2
-              ExplicitWidth = 244
               object lbl1: TLabel
                 Left = 10
                 Top = 22
@@ -418,7 +418,7 @@ inherited FrmRelBoletosImportados: TFrmRelBoletosImportados
       end
       inherited tsConfRDPrint: TTabSheet
         ExplicitWidth = 584
-        ExplicitHeight = 197
+        ExplicitHeight = 212
         inherited pnlConfRDPrint: TPanel
           Width = 588
           Height = 212

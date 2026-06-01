@@ -25,7 +25,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter;
+  dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus, dxDateRanges,
+  dxScrollbarAnnotations, cxButtons, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManOrdemProducao = class(TFrmManPadrao)
@@ -449,7 +454,7 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'R';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMOrdemProducao.fdqryTB_ORDEM_PRODUCAOOP_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMOrdemProducao.fdqryTB_ORDEM_PRODUCAOOP_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         CarregarDadosProduto;
         dbedtOP_QUANTIDADE.SetFocus;
       end
@@ -534,7 +539,7 @@ end;
 procedure TFrmManOrdemProducao.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_ORDEM_PRODUCAO', DMOrdemProducao.fdqryTB_ORDEM_PRODUCAOOP_ID.AsString, DMOrdemProducao.fdtrnsOrdemProducao);

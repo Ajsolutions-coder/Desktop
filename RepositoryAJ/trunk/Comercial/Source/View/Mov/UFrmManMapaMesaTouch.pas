@@ -30,7 +30,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, cxImageList;
+  dxScrollbarAnnotations, cxImageList, dxSkinWXI, dxUIAClasses,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TfrmManMapaMesaTouch = class(TFrmManPadrao)
@@ -295,7 +296,7 @@ var
 begin
   tmrDataHora.Enabled := False;
   try
-    if (pgcManutencao.ActivePage = tsNFCe) then
+    if (pgcManutencao.ActivePage.Name = 'tsNFCe') then
     begin
       if (UClassOrcamento.VerificarSeOrcamentoTemPgto(DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsInteger) > 0) then
       begin
@@ -1029,7 +1030,7 @@ end;
 procedure TfrmManMapaMesaTouch.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsNFCe) then
+  if (pgcManutencao.ActivePage.Name = 'tsNFCe') then
     btnAlterar.Enabled := True
   else
     btnAlterar.Enabled := False;

@@ -1,23 +1,19 @@
 inherited frmManECF: TfrmManECF
   Caption = 'Manuten'#231#227'o de Configura'#231#227'o PDV.'
-  ClientHeight = 539
-  ClientWidth = 663
+  ClientHeight = 564
+  ClientWidth = 678
   OnClose = FormClose
-  ExplicitTop = -9
-  ExplicitWidth = 669
-  ExplicitHeight = 568
-  PixelsPerInch = 96
+  ExplicitWidth = 694
+  ExplicitHeight = 603
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 493
-    Width = 663
-    Padding.Top = 3
-    Padding.Bottom = 3
-    ExplicitTop = 476
+    Top = 504
+    Width = 678
+    ExplicitTop = 504
     ExplicitWidth = 663
     object imgOnline: TImage [0]
       Left = 15
-      Top = 14
+      Top = 21
       Width = 18
       Height = 18
       Center = True
@@ -147,7 +143,7 @@ inherited frmManECF: TfrmManECF
     end
     object lblStatusConectado: TLabel [1]
       Left = 37
-      Top = 17
+      Top = 23
       Width = 77
       Height = 13
       Caption = 'Status Conex'#227'o'
@@ -160,7 +156,7 @@ inherited frmManECF: TfrmManECF
     end
     object imgOffLine: TImage [2]
       Left = 15
-      Top = 14
+      Top = 21
       Width = 18
       Height = 18
       AutoSize = True
@@ -202,54 +198,183 @@ inherited frmManECF: TfrmManECF
         8065651FD341AB89F4A30B85FC367E0EE63FB274C15EA29EEFBC000000004945
         4E44AE426082}
     end
-    inherited btnFechar: TBitBtn
-      AlignWithMargins = True
-      Left = 408
-      Align = alRight
-      ExplicitLeft = 408
+    inherited btnCancelar: TcxButton
+      Left = 373
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 358
     end
-    inherited btnCancelar: TBitBtn
-      AlignWithMargins = True
-      Left = 280
-      Top = 8
-      Align = alRight
-      ExplicitLeft = 280
-      ExplicitTop = 8
+    inherited btnConfirmar: TcxButton
+      Left = 575
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 560
     end
-    inherited btnConfirmar: TBitBtn
-      AlignWithMargins = True
-      Left = 536
-      Top = 8
+    inherited btnFechar: TcxButton
+      Left = 474
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 459
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
+    object btnConectar: TBitBtn
+      Left = 251
+      Top = 2
+      Width = 122
+      Height = 56
       Align = alRight
-      ExplicitLeft = 536
-      ExplicitTop = 8
+      Caption = 'Conectar [F2]'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      Glyph.Data = {
+        B60D0000424DB60D000000000000360000002800000030000000180000000100
+        180000000000800D0000C40E0000C40E00000000000000000000FF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0268D0187DE5FF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FF919191A0A0A0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FF0268D00268D0086ED61277DF0268D0FF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FF919191919191919191A0A0A0919191FF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FF0268D0187DE52288E20268D00268D0FF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF919191A0A0A0A0A0
+        A0919191919191FF00FFFF00FFFF00FFFF00FF00CCFF00CCFF00CCFFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0268D0
+        177DE253B9FF44A9FF1277DF0268D0FF00FFFF00FFFF00FFFF00FFA0A0A0A0A0
+        A0A0A0A0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FF919191A0A0A0BCBCBCBCBCBCA0A0A08D8D8DFF00FFFF00FFFF00FF
+        11EEED11EEED11EEED00CCFFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FF0268D0177DE23298ED49AFFF2B90F60268D0FF00FFFF
+        00FFFF00FFFF00FFA0A0A0A0A0A0A0A0A0A0A0A0FF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF919191A0A0A0A9A9A9BCBCBCA9A9
+        A9919191FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF11EEED00CCFF00CCFF00
+        CCFFFF00FFFF00FF0268D00268D00268D00268D00268D00268D0177DE23DA3F6
+        49AFFF1C82E80268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA0A0
+        A0A0A0A0A0A0A0A0A0A0FF00FFFF00FF91919191919191919191919191919191
+        9191A0A0A0BCBCBCBCBCBCA0A0A0919191FF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FF11EEED11EEED11EEEDFF00FFFF00FF0268D0086ED60268D02B90
+        F64DB3FF5EC4FF5EC4FF4DB3FF0268D02B90F60268D0FF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFA0A0A0A0A0A0A0A0A0FF00FFFF00FF919191
+        919191919191A9A9A9BCBCBCC1C1C1C1C1C1BCBCBC8D8D8DA9A9A98D8D8DFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FF0268D00B71D93196FC248AED0268D04BB0F65EC4FF4DB3FF40A5FF3499FF
+        0268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FF919191A0A0A0A9A9A9A9A9A9919191BCBCBCC1C1C1BC
+        BCBCBCBCBCB9B9B98D8D8DFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FF08750D0167820268D02B90F644A9FF3298
+        ED086ED343A8F644A9FF3499FF3499FF0268D0FF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686868686919191
+        A9A9A9BCBCBCA9A9A9919191BCBCBCB9B9B9A0A0A0BCBCBC8D8D8DFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D13
+        8C270A79130167820268D04BB0F661C7FF3298ED086ED62B90F63499FF3499FF
+        0268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FF8686869191918D8D8D8D8D8D919191BCBCBCC1C1C1A9A9A9919191A9
+        A9A9BCBCBCA9A9A9919191FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FF08750D0E7F1934CC683CD16D0E7F1901677D086ED64BB0
+        F64DB3FF248AED0268D0248AF03499FF0268D0FF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FF8686868D8D8DBCBCBCBCBCBC8D8D8D
+        8686868D8D8DBCBCBCBCBCBCA9A9A9919191A9A9A9BCBCBC919191FF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D08750D29
+        AE4952EA8659EE890A79130167530268D02B90F63499FF248AED0268D02187ED
+        0268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FF868686868686A0A0A0C1C1C1CDCDCD8D8D8D8686868D8D8DA9A9A9BCBCBCA0
+        A0A0919191A0A0A0919191FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FF08750D12A12408750D3BC05B51E97A35CB510676090167
+        4E0268D02B90F63499FF2187ED0268D00268D0FF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686A0A0A0868686BCBCBCCDCDCD
+        BCBCBC8686867F7F7F8D8D8DA9A9A9BCBCBCA0A0A0919191919191FF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D23BB4725
+        B44B08750D22A8341FB82F089E0D00700001674E0268D02B90F63196FC086ED6
+        0268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FF868686A0A0A0A0A0A08D8D8D9D9D9DA0A0A0919191868686868686919191A9
+        A9A9A9A9A9A0A0A08D8D8DFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FF08750D2FC65E2CC0571CA33708750D058B070099000096
+        0000700001674E0268D00B71D90268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686BCBCBCA9A9A99D9D9D868686
+        8D8D8D9191918D8D8D8686867F7F7F919191A0A0A08D8D8DFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D2BBE5521
+        B04118A22D0B8B1408750D00830000990000960000700001674E0268D0FF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FF868686A9A9A9A0A0A0A0A0A08D8D8D8686868D8D8D8D8D8D8D8D8D8686867F
+        7F7F8D8D8DFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FF08750D20AF3F17A02B0C9116008300037E0308750D037E
+        03009600007000006800FF00FF00CCFF00CCFF00CCFFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686A0A0A0A0A0A09191918D8D8D
+        8686868686868686868D8D8D8686867F7F7FFF00FFA0A0A0A0A0A0A0A0A0FF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D1CA3370066000C
+        9116008300098710008300037E03006600006800006600FF00FF11EEED11EEED
+        11EEED00CCFFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF8686
+        86A0A0A08686868D8D8D8D8D8D8D8D8D8D8D8D8686867F7F7F7F7F7F7F7F7FFF
+        00FFA0A0A0A0A0A0A0A0A0A0A0A0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FF08750D1F983245DE690987100066000066000066000066000066000066
+        00006600FF00FFFF00FFFF00FFFF00FF11EEED00CCFF00CCFF00CCFFFF00FFFF
+        00FFFF00FFFF00FFFF00FF868686A0A0A0BCBCBC8D8D8D7F7F7F7F7F7F7F7F7F
+        7F7F7F7F7F7F7F7F7F7F7F7FFF00FFFF00FFFF00FFFF00FFA0A0A0A0A0A0A0A0
+        A0A0A0A0FF00FFFF00FFFF00FFFF00FF08750D34B95445DE69098F0E00680000
+        6600FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        11EEED11EEED11EEEDFF00FFFF00FFFF00FFFF00FFFF00FF868686A9A9A9C1C1
+        C19191917F7F7F7F7F7FFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFA0A0A0A0A0A0A0A0A0FF00FFFF00FFFF00FFFF00FF08750D
+        138C2740D9620AA310037E03006600FF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FF868686919191BCBCBCA0A0A08686867F7F7FFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FF006600006600037E03007000006600FF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7F7F7F8686868686868686
+        867F7F7FFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D108620
+        067609006600006600FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FF8686868D8D8D8686867F7F7F7F7F7FFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FF16922D08750DFF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9191918D8D8DFF00FFFF00
+        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+      Layout = blGlyphTop
+      NumGlyphs = 2
+      ParentFont = False
+      TabOrder = 4
+      OnClick = btnConectarClick
+      ExplicitLeft = 236
     end
   end
   inherited pnlDados: TPanel
-    Width = 663
-    Height = 493
+    Width = 678
+    Height = 504
     ExplicitWidth = 663
-    ExplicitHeight = 476
-    inherited pgcManutencao: TPageControl
-      Width = 659
-      Height = 489
+    ExplicitHeight = 504
+    inherited pgcManutencao: TcxPageControl
+      Width = 674
+      Height = 500
+      ExplicitTop = 2
       ExplicitWidth = 659
-      ExplicitHeight = 472
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ExplicitHeight = 500
+      ClientRectBottom = 500
+      ClientRectRight = 674
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 651
-        ExplicitHeight = 444
+        ExplicitWidth = 659
+        ExplicitHeight = 476
         inherited pnlDadosPrincipais: TPanel
-          Width = 651
-          Height = 461
-          ExplicitWidth = 651
-          ExplicitHeight = 444
+          Width = 674
+          Height = 476
+          ExplicitTop = 0
+          ExplicitWidth = 659
+          ExplicitHeight = 476
           object grpECF: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 641
+            Width = 664
             Height = 60
             Align = alTop
             DoubleBuffered = False
@@ -261,6 +386,7 @@ inherited frmManECF: TfrmManECF
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
+            ExplicitWidth = 649
             object lblCodigoECF: TLabel
               Left = 10
               Top = 13
@@ -678,12 +804,11 @@ inherited frmManECF: TfrmManECF
               TabOrder = 3
             end
           end
-          object pgcECF: TPageControl
+          object pgcECF: TcxPageControl
             Left = 2
             Top = 68
-            Width = 647
-            Height = 391
-            ActivePage = tsConfiguracao
+            Width = 670
+            Height = 406
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -692,23 +817,27 @@ inherited frmManECF: TfrmManECF
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            Properties.ActivePage = tsConfiguracao
+            Properties.CustomButtons.Buttons = <>
             OnChange = pgcECFChange
-            ExplicitHeight = 374
-            object tsConfiguracao: TTabSheet
+            ExplicitWidth = 655
+            ClientRectBottom = 406
+            ClientRectRight = 670
+            ClientRectTop = 24
+            object tsConfiguracao: TcxTabSheet
               Caption = 'Frente Fiscal'
-              ExplicitHeight = 346
+              ExplicitWidth = 655
               object pnlConfiguracao: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 363
+                Width = 670
+                Height = 382
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 346
+                ExplicitWidth = 655
                 object Label8: TLabel
                   Left = 10
                   Top = 53
@@ -819,6 +948,32 @@ inherited frmManECF: TfrmManECF
                   ParentColor = False
                   ParentFont = False
                 end
+                object Label32: TLabel
+                  Left = 518
+                  Top = 9
+                  Width = 50
+                  Height = 13
+                  Caption = 'Linha Pgto'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
+                object Label33: TLabel
+                  Left = 582
+                  Top = 9
+                  Width = 58
+                  Height = 13
+                  Caption = 'Coluna Pgto'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
                 object dbedtECF_MENSAGEM_CUPOM: TcxDBTextEdit
                   Left = 10
                   Top = 68
@@ -828,8 +983,8 @@ inherited frmManECF: TfrmManECF
                   Properties.CharCase = ecUpperCase
                   StyleFocused.BorderColor = clWindowFrame
                   StyleFocused.BorderStyle = ebs3D
-                  TabOrder = 5
-                  Width = 502
+                  TabOrder = 7
+                  Width = 630
                 end
                 object dbedtECF_QTDE_MAX_INTEIRO: TJvDBCalcEdit
                   Left = 324
@@ -867,8 +1022,8 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 8
-                  Width = 215
+                  TabOrder = 10
+                  Transparent = True
                 end
                 object chckECF_IMPRIMIR_DEBITO: TcxDBCheckBox
                   Left = 9
@@ -888,8 +1043,8 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 9
-                  Width = 215
+                  TabOrder = 11
+                  Transparent = True
                 end
                 object chckECF_IMPRIMIR_VENDEDOR: TcxDBCheckBox
                   Left = 9
@@ -909,8 +1064,8 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 10
-                  Width = 215
+                  TabOrder = 12
+                  Transparent = True
                 end
                 object chckECF_PEDIR_LIBERACAO: TcxDBCheckBox
                   Left = 9
@@ -930,8 +1085,8 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 11
-                  Width = 215
+                  TabOrder = 13
+                  Transparent = True
                 end
                 object dbedtECF_QTDE_MAX_FRACIONADO: TcxDBCurrencyEdit
                   Left = 421
@@ -961,8 +1116,8 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 13
-                  Width = 215
+                  TabOrder = 15
+                  Transparent = True
                 end
                 object chckECF_LIBERAR_PARCELA: TcxDBCheckBox
                   Left = 9
@@ -982,8 +1137,8 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 14
-                  Width = 215
+                  TabOrder = 16
+                  Transparent = True
                 end
                 object chckECF_TIPO_PROMISSORIA: TcxDBCheckBox
                   Left = 271
@@ -1004,10 +1159,10 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 16
+                  TabOrder = 18
+                  Transparent = True
                   OnClick = chckECF_TIPO_PROMISSORIAClick
                   OnExit = chckECF_TIPO_PROMISSORIAExit
-                  Width = 319
                 end
                 object dbedtECF_QTDE_VIAS_PRAZO: TJvDBCalcEdit
                   Left = 589
@@ -1022,7 +1177,7 @@ inherited frmManECF: TfrmManECF
                   Font.Style = []
                   ParentFont = False
                   ShowButton = False
-                  TabOrder = 17
+                  TabOrder = 19
                   Value = 1.000000000000000000
                   DecimalPlacesAlwaysShown = False
                   DataField = 'ECF_QTDE_VIAS_PRAZO'
@@ -1047,10 +1202,10 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 18
+                  TabOrder = 20
+                  Transparent = True
                   OnClick = chckECF_TIPO_PROMISSORIAClick
                   OnExit = chckECF_TIPO_PROMISSORIAExit
-                  Width = 319
                 end
                 object dbcbbECF_QUAL_ESTOQUE_BAIXAR: TJvDBComboBox
                   Left = 10
@@ -1098,8 +1253,8 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 12
-                  Width = 232
+                  TabOrder = 14
+                  Transparent = True
                 end
                 object chckECF_CONTROLAR_CARTAO_CREDITO: TcxDBCheckBox
                   Left = 271
@@ -1120,10 +1275,10 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 19
+                  TabOrder = 21
+                  Transparent = True
                   OnClick = chckECF_TIPO_PROMISSORIAClick
                   OnExit = chckECF_TIPO_PROMISSORIAExit
-                  Width = 319
                 end
                 object dbcbbECF_PRECO_PADRAO: TJvDBComboBox
                   Left = 141
@@ -1156,7 +1311,7 @@ inherited frmManECF: TfrmManECF
                 object dbedtECF_CAMINHO_IMAGENS: TJvDBComboEdit
                   Left = 9
                   Top = 111
-                  Width = 619
+                  Width = 631
                   Height = 21
                   CharCase = ecUpperCase
                   DataField = 'ECF_CAMINHO_IMAGENS'
@@ -1168,7 +1323,7 @@ inherited frmManECF: TfrmManECF
                   Font.Style = []
                   ImageKind = ikEllipsis
                   ParentFont = False
-                  TabOrder = 6
+                  TabOrder = 8
                   OnButtonClick = dbedtECF_CAMINHO_IMAGENSButtonClick
                 end
                 object chckECF_PERMITIR_DESCONTO_PROMOCAO: TcxDBCheckBox
@@ -1190,15 +1345,15 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 20
+                  TabOrder = 22
+                  Transparent = True
                   OnClick = chckECF_TIPO_PROMISSORIAClick
                   OnExit = chckECF_TIPO_PROMISSORIAExit
-                  Width = 319
                 end
                 object dbcbbECF_ORCAMENTO_PORTA_REDE: TJvDBComboBox
-                  Left = 9
-                  Top = 154
-                  Width = 619
+                  Left = 10
+                  Top = 156
+                  Width = 630
                   Height = 22
                   Style = csOwnerDrawFixed
                   DataField = 'ECF_ORCAMENTO_PORTA_REDE'
@@ -1209,141 +1364,13 @@ inherited frmManECF: TfrmManECF
                   Font.Name = 'Tahoma'
                   Font.Style = []
                   ParentFont = False
-                  TabOrder = 7
+                  TabOrder = 9
                   UpdateFieldImmediatelly = True
                   ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
                   ListSettings.OutfilteredValueFont.Color = clRed
                   ListSettings.OutfilteredValueFont.Height = -11
                   ListSettings.OutfilteredValueFont.Name = 'Tahoma'
                   ListSettings.OutfilteredValueFont.Style = []
-                end
-                object btnConectar: TBitBtn
-                  Left = 518
-                  Top = 25
-                  Width = 110
-                  Height = 64
-                  Caption = 'Conectar'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -11
-                  Font.Name = 'Tahoma'
-                  Font.Style = [fsBold]
-                  Glyph.Data = {
-                    B60D0000424DB60D000000000000360000002800000030000000180000000100
-                    180000000000800D0000C40E0000C40E00000000000000000000FF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0268D0187DE5FF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FF919191A0A0A0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FF0268D00268D0086ED61277DF0268D0FF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FF919191919191919191A0A0A0919191FF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FF0268D0187DE52288E20268D00268D0FF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF919191A0A0A0A0A0
-                    A0919191919191FF00FFFF00FFFF00FFFF00FF00CCFF00CCFF00CCFFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0268D0
-                    177DE253B9FF44A9FF1277DF0268D0FF00FFFF00FFFF00FFFF00FFA0A0A0A0A0
-                    A0A0A0A0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FF919191A0A0A0BCBCBCBCBCBCA0A0A08D8D8DFF00FFFF00FFFF00FF
-                    11EEED11EEED11EEED00CCFFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FF0268D0177DE23298ED49AFFF2B90F60268D0FF00FFFF
-                    00FFFF00FFFF00FFA0A0A0A0A0A0A0A0A0A0A0A0FF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF919191A0A0A0A9A9A9BCBCBCA9A9
-                    A9919191FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF11EEED00CCFF00CCFF00
-                    CCFFFF00FFFF00FF0268D00268D00268D00268D00268D00268D0177DE23DA3F6
-                    49AFFF1C82E80268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA0A0
-                    A0A0A0A0A0A0A0A0A0A0FF00FFFF00FF91919191919191919191919191919191
-                    9191A0A0A0BCBCBCBCBCBCA0A0A0919191FF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FF11EEED11EEED11EEEDFF00FFFF00FF0268D0086ED60268D02B90
-                    F64DB3FF5EC4FF5EC4FF4DB3FF0268D02B90F60268D0FF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFA0A0A0A0A0A0A0A0A0FF00FFFF00FF919191
-                    919191919191A9A9A9BCBCBCC1C1C1C1C1C1BCBCBC8D8D8DA9A9A98D8D8DFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FF0268D00B71D93196FC248AED0268D04BB0F65EC4FF4DB3FF40A5FF3499FF
-                    0268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FF919191A0A0A0A9A9A9A9A9A9919191BCBCBCC1C1C1BC
-                    BCBCBCBCBCB9B9B98D8D8DFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FF08750D0167820268D02B90F644A9FF3298
-                    ED086ED343A8F644A9FF3499FF3499FF0268D0FF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686868686919191
-                    A9A9A9BCBCBCA9A9A9919191BCBCBCB9B9B9A0A0A0BCBCBC8D8D8DFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D13
-                    8C270A79130167820268D04BB0F661C7FF3298ED086ED62B90F63499FF3499FF
-                    0268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FF8686869191918D8D8D8D8D8D919191BCBCBCC1C1C1A9A9A9919191A9
-                    A9A9BCBCBCA9A9A9919191FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FF08750D0E7F1934CC683CD16D0E7F1901677D086ED64BB0
-                    F64DB3FF248AED0268D0248AF03499FF0268D0FF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FF8686868D8D8DBCBCBCBCBCBC8D8D8D
-                    8686868D8D8DBCBCBCBCBCBCA9A9A9919191A9A9A9BCBCBC919191FF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D08750D29
-                    AE4952EA8659EE890A79130167530268D02B90F63499FF248AED0268D02187ED
-                    0268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FF868686868686A0A0A0C1C1C1CDCDCD8D8D8D8686868D8D8DA9A9A9BCBCBCA0
-                    A0A0919191A0A0A0919191FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FF08750D12A12408750D3BC05B51E97A35CB510676090167
-                    4E0268D02B90F63499FF2187ED0268D00268D0FF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686A0A0A0868686BCBCBCCDCDCD
-                    BCBCBC8686867F7F7F8D8D8DA9A9A9BCBCBCA0A0A0919191919191FF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D23BB4725
-                    B44B08750D22A8341FB82F089E0D00700001674E0268D02B90F63196FC086ED6
-                    0268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FF868686A0A0A0A0A0A08D8D8D9D9D9DA0A0A0919191868686868686919191A9
-                    A9A9A9A9A9A0A0A08D8D8DFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FF08750D2FC65E2CC0571CA33708750D058B070099000096
-                    0000700001674E0268D00B71D90268D0FF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686BCBCBCA9A9A99D9D9D868686
-                    8D8D8D9191918D8D8D8686867F7F7F919191A0A0A08D8D8DFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D2BBE5521
-                    B04118A22D0B8B1408750D00830000990000960000700001674E0268D0FF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FF868686A9A9A9A0A0A0A0A0A08D8D8D8686868D8D8D8D8D8D8D8D8D8686867F
-                    7F7F8D8D8DFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FF08750D20AF3F17A02B0C9116008300037E0308750D037E
-                    03009600007000006800FF00FF00CCFF00CCFF00CCFFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686A0A0A0A0A0A09191918D8D8D
-                    8686868686868686868D8D8D8686867F7F7FFF00FFA0A0A0A0A0A0A0A0A0FF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D1CA3370066000C
-                    9116008300098710008300037E03006600006800006600FF00FF11EEED11EEED
-                    11EEED00CCFFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF8686
-                    86A0A0A08686868D8D8D8D8D8D8D8D8D8D8D8D8686867F7F7F7F7F7F7F7F7FFF
-                    00FFA0A0A0A0A0A0A0A0A0A0A0A0FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FF08750D1F983245DE690987100066000066000066000066000066000066
-                    00006600FF00FFFF00FFFF00FFFF00FF11EEED00CCFF00CCFF00CCFFFF00FFFF
-                    00FFFF00FFFF00FFFF00FF868686A0A0A0BCBCBC8D8D8D7F7F7F7F7F7F7F7F7F
-                    7F7F7F7F7F7F7F7F7F7F7F7FFF00FFFF00FFFF00FFFF00FFA0A0A0A0A0A0A0A0
-                    A0A0A0A0FF00FFFF00FFFF00FFFF00FF08750D34B95445DE69098F0E00680000
-                    6600FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    11EEED11EEED11EEEDFF00FFFF00FFFF00FFFF00FFFF00FF868686A9A9A9C1C1
-                    C19191917F7F7F7F7F7FFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFA0A0A0A0A0A0A0A0A0FF00FFFF00FFFF00FFFF00FF08750D
-                    138C2740D9620AA310037E03006600FF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FF868686919191BCBCBCA0A0A08686867F7F7FFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FF006600006600037E03007000006600FF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7F7F7F8686868686868686
-                    867F7F7FFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08750D108620
-                    067609006600006600FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FF8686868D8D8D8686867F7F7F7F7F7FFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FF16922D08750DFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9191918D8D8DFF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
-                  Layout = blGlyphTop
-                  NumGlyphs = 2
-                  ParentFont = False
-                  TabOrder = 24
-                  OnClick = btnConectarClick
                 end
                 object chckECF_MOSTRAR_VENDAS: TcxDBCheckBox
                   Left = 9
@@ -1364,10 +1391,10 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 15
+                  TabOrder = 17
+                  Transparent = True
                   OnClick = chckECF_TIPO_PROMISSORIAClick
                   OnExit = chckECF_TIPO_PROMISSORIAExit
-                  Width = 344
                 end
                 object chckECF_DESCONTO_NFCE: TcxDBCheckBox
                   Left = 271
@@ -1388,10 +1415,10 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 22
+                  TabOrder = 24
+                  Transparent = True
                   OnClick = chckECF_TIPO_PROMISSORIAClick
                   OnExit = chckECF_TIPO_PROMISSORIAExit
-                  Width = 354
                 end
                 object dbcbbECF_MOSTRAR_QUAL_ESTOQUE: TJvDBComboBox
                   Left = 231
@@ -1442,10 +1469,10 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 23
+                  TabOrder = 25
+                  Transparent = True
                   OnClick = chckECF_TIPO_PROMISSORIAClick
                   OnExit = chckECF_TIPO_PROMISSORIAExit
-                  Width = 344
                 end
                 object chckECF_PERMITIR_DESCONTO_TABELA: TcxDBCheckBox
                   Left = 271
@@ -1466,22 +1493,44 @@ inherited frmManECF: TfrmManECF
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 21
+                  TabOrder = 23
+                  Transparent = True
                   OnClick = chckECF_TIPO_PROMISSORIAClick
                   OnExit = chckECF_TIPO_PROMISSORIAExit
-                  Width = 319
+                end
+                object edtdbECF_PGTO_TOUCH_LINHA: TcxDBCurrencyEdit
+                  Left = 518
+                  Top = 25
+                  DataBinding.DataField = 'ECF_PGTO_TOUCH_LINHA'
+                  DataBinding.DataSource = DMECF.dsTB_ECF
+                  Properties.Alignment.Horz = taCenter
+                  Properties.DecimalPlaces = 0
+                  Properties.DisplayFormat = ',0'
+                  TabOrder = 5
+                  Width = 58
+                end
+                object edtdbECF_PGTO_TOUCH_COLUNA: TcxDBCurrencyEdit
+                  Left = 582
+                  Top = 25
+                  DataBinding.DataField = 'ECF_PGTO_TOUCH_COLUNA'
+                  DataBinding.DataSource = DMECF.dsTB_ECF
+                  Properties.Alignment.Horz = taCenter
+                  Properties.DecimalPlaces = 0
+                  Properties.DisplayFormat = ',0'
+                  TabOrder = 6
+                  Width = 58
                 end
               end
             end
-            object tsImpressao: TTabSheet
+            object tsImpressao: TcxTabSheet
               Caption = 'Impress'#227'o'
               ImageIndex = 5
-              ExplicitHeight = 371
+              ExplicitWidth = 655
               object pnlImpressao03: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 363
+                Width = 670
+                Height = 382
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -1490,34 +1539,36 @@ inherited frmManECF: TfrmManECF
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 371
-                object pgcTipoImpressao: TPageControl
+                ExplicitWidth = 655
+                object pgcTipoImpressao: TcxPageControl
                   Left = 2
                   Top = 2
-                  Width = 635
-                  Height = 359
+                  Width = 666
+                  Height = 378
                   Align = alClient
                   TabOrder = 0
-                  ExplicitHeight = 367
+                  Properties.CustomButtons.Buttons = <>
+                  ExplicitWidth = 651
+                  ClientRectBottom = 378
+                  ClientRectRight = 666
+                  ClientRectTop = 0
                 end
                 object pnl6: TPanel
                   AlignWithMargins = True
                   Left = 5
                   Top = 5
-                  Width = 629
-                  Height = 353
+                  Width = 660
+                  Height = 372
                   Align = alClient
-                  ParentBackground = False
                   TabOrder = 1
-                  ExplicitHeight = 361
+                  ExplicitWidth = 645
                   object pnlOrdemImpressao: TPanel
                     Left = 1
                     Top = 1
-                    Width = 627
+                    Width = 658
                     Height = 74
                     Align = alTop
                     Padding.Left = 3
@@ -1525,6 +1576,7 @@ inherited frmManECF: TfrmManECF
                     Padding.Right = 3
                     Padding.Bottom = 3
                     TabOrder = 0
+                    ExplicitWidth = 643
                     object grpMostrar: TGroupBox
                       AlignWithMargins = True
                       Left = 7
@@ -1627,17 +1679,16 @@ inherited frmManECF: TfrmManECF
                   object Panel1: TPanel
                     Left = 1
                     Top = 75
-                    Width = 627
-                    Height = 277
+                    Width = 658
+                    Height = 296
                     Align = alClient
-                    ParentBackground = False
                     TabOrder = 1
-                    ExplicitHeight = 285
+                    ExplicitWidth = 643
                     object grpArquivoSangriaSuprimento: TGroupBox
                       AlignWithMargins = True
                       Left = 4
                       Top = 4
-                      Width = 619
+                      Width = 650
                       Height = 46
                       Align = alTop
                       Caption = ' | Arquivo de Impress'#227'o Promiss'#243'ria| '
@@ -1648,6 +1699,7 @@ inherited frmManECF: TfrmManECF
                       Font.Style = [fsBold]
                       ParentFont = False
                       TabOrder = 0
+                      ExplicitWidth = 635
                       object dbedtECF_ARQUIVO_PROMISSORIA: TcxDBTextEdit
                         Left = 10
                         Top = 20
@@ -1707,22 +1759,21 @@ inherited frmManECF: TfrmManECF
                 end
               end
             end
-            object tsBalanca: TTabSheet
+            object tsBalanca: TcxTabSheet
               Caption = 'Balan'#231'a'
               ImageIndex = 2
-              ExplicitHeight = 371
+              ExplicitWidth = 655
               object pnlBalanca: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 363
+                Width = 670
+                Height = 382
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 371
+                ExplicitWidth = 655
                 object Label4: TLabel
                   Left = 10
                   Top = 9
@@ -2757,6 +2808,7 @@ inherited frmManECF: TfrmManECF
                     object cxgrdbtblvw2: TcxGridDBTableView
                       Navigator.Buttons.CustomButtons = <>
                       FilterBox.Visible = fvNever
+                      ScrollbarAnnotations.CustomAnnotations = <>
                       DataController.DataSource = DMECF.dsLISTA_UN_FRACIONADA
                       DataController.Summary.DefaultGroupSummaryItems = <>
                       DataController.Summary.FooterSummaryItems = <
@@ -2864,15 +2916,15 @@ inherited frmManECF: TfrmManECF
                 end
               end
             end
-            object tsTEF: TTabSheet
+            object tsTEF: TcxTabSheet
               Caption = 'TEF'
               ImageIndex = 5
-              ExplicitHeight = 371
+              ExplicitWidth = 655
               object pnl4: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 363
+                Width = 670
+                Height = 382
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2881,15 +2933,14 @@ inherited frmManECF: TfrmManECF
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 371
+                ExplicitWidth = 655
                 object pnlTEF: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 666
                   Height = 77
                   Align = alTop
                   BevelOuter = bvNone
@@ -2898,11 +2949,12 @@ inherited frmManECF: TfrmManECF
                   Padding.Right = 3
                   Padding.Bottom = 3
                   TabOrder = 0
+                  ExplicitWidth = 651
                   object grpTEF: TGroupBox
                     AlignWithMargins = True
                     Left = 6
                     Top = 6
-                    Width = 623
+                    Width = 654
                     Height = 65
                     Align = alClient
                     Caption = '| Configura'#231#245'es |'
@@ -2913,6 +2965,7 @@ inherited frmManECF: TfrmManECF
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 0
+                    ExplicitWidth = 639
                     object lbl16: TLabel
                       Left = 88
                       Top = 17
@@ -3096,7 +3149,7 @@ inherited frmManECF: TfrmManECF
                 object pnlPinPad: TPanel
                   Left = 2
                   Top = 79
-                  Width = 635
+                  Width = 666
                   Height = 119
                   Align = alTop
                   BevelOuter = bvNone
@@ -3105,11 +3158,12 @@ inherited frmManECF: TfrmManECF
                   Padding.Right = 3
                   Padding.Bottom = 3
                   TabOrder = 1
+                  ExplicitWidth = 651
                   object GroupBox1: TGroupBox
                     AlignWithMargins = True
                     Left = 6
                     Top = 6
-                    Width = 623
+                    Width = 654
                     Height = 107
                     Align = alClient
                     Caption = '| Mensagem Visor Pin Pad |'
@@ -3120,6 +3174,7 @@ inherited frmManECF: TfrmManECF
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 0
+                    ExplicitWidth = 639
                     object Label18: TLabel
                       Left = 10
                       Top = 17
@@ -3178,15 +3233,15 @@ inherited frmManECF: TfrmManECF
                 end
               end
             end
-            object tsRestaurante: TTabSheet
+            object tsRestaurante: TcxTabSheet
               Caption = 'Restaurante'
               ImageIndex = 4
-              ExplicitHeight = 371
+              ExplicitWidth = 655
               object Panel2: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 363
+                Width = 670
+                Height = 382
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -3195,15 +3250,14 @@ inherited frmManECF: TfrmManECF
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 371
+                ExplicitWidth = 655
                 object Panel3: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 666
                   Height = 77
                   Align = alTop
                   BevelOuter = bvNone
@@ -3212,6 +3266,7 @@ inherited frmManECF: TfrmManECF
                   Padding.Right = 3
                   Padding.Bottom = 3
                   TabOrder = 0
+                  ExplicitWidth = 651
                   object grpRestaurante: TGroupBox
                     AlignWithMargins = True
                     Left = 6
@@ -3490,15 +3545,15 @@ inherited frmManECF: TfrmManECF
                 end
               end
             end
-            object tsHotel: TTabSheet
+            object tsHotel: TcxTabSheet
               Caption = 'Hotel'
               ImageIndex = 6
-              ExplicitHeight = 371
+              ExplicitWidth = 655
               object pnl1: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 363
+                Width = 670
+                Height = 382
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -3507,15 +3562,14 @@ inherited frmManECF: TfrmManECF
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 371
+                ExplicitWidth = 655
                 object pnl3: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 666
                   Height = 77
                   Align = alTop
                   BevelOuter = bvNone
@@ -3524,11 +3578,12 @@ inherited frmManECF: TfrmManECF
                   Padding.Right = 3
                   Padding.Bottom = 3
                   TabOrder = 0
+                  ExplicitWidth = 651
                   object grp2: TGroupBox
                     AlignWithMargins = True
                     Left = 6
                     Top = 6
-                    Width = 623
+                    Width = 654
                     Height = 65
                     Align = alClient
                     Caption = '| Configura'#231#245'es |'
@@ -3539,6 +3594,7 @@ inherited frmManECF: TfrmManECF
                     Font.Style = [fsBold]
                     ParentFont = False
                     TabOrder = 0
+                    ExplicitWidth = 639
                     object lbl11: TLabel
                       Left = 10
                       Top = 18
@@ -3814,15 +3870,15 @@ inherited frmManECF: TfrmManECF
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         ImageIndex = 1
-        ExplicitHeight = 469
+        ExplicitWidth = 659
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 651
-          Height = 461
+          Width = 674
+          Height = 476
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -3835,16 +3891,15 @@ inherited frmManECF: TfrmManECF
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 469
+          ExplicitWidth = 659
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
-            Width = 641
-            Height = 395
+            Width = 664
+            Height = 410
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -3853,9 +3908,11 @@ inherited frmManECF: TfrmManECF
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 403
+            ExplicitTop = 1
+            ExplicitWidth = 649
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -3921,6 +3978,7 @@ inherited frmManECF: TfrmManECF
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'
@@ -3959,8 +4017,8 @@ inherited frmManECF: TfrmManECF
           end
           object pnlLegenda: TPanel
             Left = 5
-            Top = 400
-            Width = 641
+            Top = 415
+            Width = 664
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -3973,14 +4031,13 @@ inherited frmManECF: TfrmManECF
             Padding.Left = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             ParentFont = False
             TabOrder = 1
-            ExplicitTop = 408
+            ExplicitWidth = 649
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 631
+              Width = 654
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -3994,6 +4051,7 @@ inherited frmManECF: TfrmManECF
               ParentColor = False
               ParentFont = False
               TabOrder = 0
+              ExplicitWidth = 639
               object img7: TImage
                 Left = 475
                 Top = 13
@@ -4252,7 +4310,7 @@ inherited frmManECF: TfrmManECF
     Left = 560
     Top = 536
     Bitmap = {
-      494C010102000800A40210001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010102000800040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000001000000001002000000000000010
       0000000000000000000000000000000000000000000000000000000000000000
       000000000000000100070207021A020A042D040A042D0207021A000000070000
@@ -4393,8 +4451,8 @@ inherited frmManECF: TfrmManECF
   end
   object dlgOpenPicPicture: TOpenPictureDialog
     Filter = 'All (*.fr3)|*.fr3'
-    Left = 326
-    Top = 528
+    Left = 65526
+    Top = 520
   end
   object JvSelectDirectory1: TJvSelectDirectory
     Left = 432

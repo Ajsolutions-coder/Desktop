@@ -179,8 +179,13 @@ object DMPedidoVenda: TDMPedidoVenda
       'where '
       '   ('
       '      (tb_pedido_venda.pev_empresa = :pev_empresa)'
-      '   and '
-      '      (tb_pedido_venda.pev_status in ('#39'A'#39', '#39'O'#39'))'
+      ' '
+      
+        '   and ((:p_status = 0 and tb_pedido_venda.pev_status in ('#39'A'#39','#39'O' +
+        #39'))'
+      
+        '    or (:p_status = 1 and tb_pedido_venda.pev_status in ('#39'A'#39','#39'O'#39 +
+        ','#39'G'#39'))'
       '   and '
       '      (coalesce(tb_pedido_venda.pev_origem, '#39'NFE'#39') <> '#39'NFCE'#39')'
       '   )'
@@ -193,6 +198,10 @@ object DMPedidoVenda: TDMPedidoVenda
         DataType = ftInteger
         ParamType = ptInput
         Value = Null
+      end
+      item
+        Name = 'P_STATUS'
+        ParamType = ptInput
       end>
     object fdqryLISTA_PEDIDO_VENDAPEV_EMPRESA: TIntegerField
       FieldName = 'PEV_EMPRESA'
@@ -1833,7 +1842,7 @@ object DMPedidoVenda: TDMPedidoVenda
       '    tb_pedido_venda_item.pevi_frete,'
       '    tb_pedido_venda_item.pevi_fator_conversao,'
       '    tb_pedido_venda_item.pevi_qtde_conversao,'
-      '    tb_pedido_venda_item.pevi_tipo_produto,'
+      '    tb_produto.prd_tipo_produto as pevi_tipo_produto,'
       
         '    coalesce(tb_pedido_venda_item.pevi_valor_unitario_nf, 0) as ' +
         'pevi_valor_unitario_nf,'
@@ -3792,7 +3801,7 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 146
   end
   object frxrprtRELATORIO_PEDIDO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -5601,7 +5610,7 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 146
   end
   object frxrprtGRAFICO_VENDAS_PRODUTOS: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -6259,7 +6268,7 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 146
   end
   object frxrprtREL_GRUPO_CLIENTE: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -9108,7 +9117,7 @@ object DMPedidoVenda: TDMPedidoVenda
     end
   end
   object frxrprtETQ_PEDIDO_VENDA: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -10532,7 +10541,7 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 381
   end
   object frxPedido: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -13567,7 +13576,7 @@ object DMPedidoVenda: TDMPedidoVenda
           Font.Height = -15
           Font.Name = 'Segoe UI'
           Font.Style = [fsBold]
-          Frame.Color = 13882323
+          Frame.Color = clLightgray
           Frame.Typ = [ftRight, ftBottom]
           Memo.UTF8W = (
             'OBSERVA'#199#195'O:')
@@ -15414,7 +15423,7 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 473
   end
   object frxrptFRAGIL: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -16116,7 +16125,7 @@ object DMPedidoVenda: TDMPedidoVenda
     end
   end
   object frxrptSETA: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -17587,7 +17596,7 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 615
   end
   object frxREL_PED_PRODUCAO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     ParentReport = 'Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
@@ -18938,7 +18947,7 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 433
   end
   object frxInovaSeg01: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -27531,7 +27540,7 @@ object DMPedidoVenda: TDMPedidoVenda
     end
   end
   object frxInovaSeg02: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -36101,7 +36110,7 @@ object DMPedidoVenda: TDMPedidoVenda
     end
   end
   object frxInovaSeg03: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -44790,7 +44799,7 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 688
   end
   object frxPedidoReduzido: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -45601,7 +45610,7 @@ object DMPedidoVenda: TDMPedidoVenda
     Top = 672
   end
   object frxLocacao: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick, pbCopy, pbSelection]

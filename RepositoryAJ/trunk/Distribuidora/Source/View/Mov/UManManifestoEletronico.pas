@@ -26,12 +26,13 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, dxSkinscxPCPainter, UClassCliente, UDMCliente, UManCliente, Vcl.Menus, cxButtons,
-  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
-  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
-  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, ACBrXmlBase, ACBrSocket, ACBrCEP;
+  dxSkinXmas2008Blue, dxSkinscxPCPainter, UClassCliente, UDMCliente, UManCliente,
+  ACBrXmlBase, ACBrSocket, ACBrCEP, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus, dxDateRanges,
+  dxScrollbarAnnotations, cxButtons;
 //  dxDateRanges;
 
 type
@@ -354,7 +355,6 @@ type
     dbedtMAN_UF_INICIO: TcxDBTextEdit;
     dbedtMAN_UF_TERMINO: TcxDBTextEdit;
     Label45: TLabel;
-    btnImportar: TBitBtn;
     dbcbbMAN_PROP_UF: TJvDBComboBox;
     tsSeguradora: TTabSheet;
     pnlSeguradora: TPanel;
@@ -398,8 +398,6 @@ type
     dbmmoMAN_OBSERVACAO: TcxDBMemo;
     grpIncluirAverb: TGroupBox;
     pnlControlesAverb: TPanel;
-    btnExcluirAverb: TBitBtn;
-    btnIncluirAverb: TBitBtn;
     mmoAverbacoes: TcxMemo;
     GroupBox6: TGroupBox;
     cxgrdAverbacao: TcxGrid;
@@ -432,6 +430,10 @@ type
     Label52: TLabel;
     Label51: TLabel;
     Label83: TLabel;
+    btnConsultarAberto: TBitBtn;
+    btnImportar: TcxButton;
+    btnExcluirAverb: TBitBtn;
+    btnIncluirAverb: TBitBtn;
     procedure btnStatusClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure dbcbbMAN_NUMEROButtonClick(Sender: TObject);
@@ -503,6 +505,7 @@ type
     procedure mskContratanteCNPJCPFExit(Sender: TObject);
     procedure btnIncluirClienteClick(Sender: TObject);
     procedure btnAlterarClienteClick(Sender: TObject);
+    procedure btnConsultarAbertoClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirDescarregamento(pAcao: string);
@@ -608,8 +611,11 @@ begin
     grpIncluirAverb.Visible := ((Acao = 'I') or (Acao = 'A'));
     dbedtMAN_MODELO.Enabled := False;
     dbedtMAN_SERIE.Enabled  := False;
-    grpSaida.Enabled := (Acao = 'A');
+
+    grpSaida.Enabled := (Acao = 'A') or (Acao = 'I');
+
     pnlDadosMDFe.Enabled := ((Acao = 'I') or (Acao = 'A'));
+
     dbmmoMAN_OBSERVACAO.Properties.ReadOnly := not((Acao = 'I') or (Acao = 'A'));
 
     tsMDFe.TabVisible := (Acao <> 'I') and (Acao <> 'A');
@@ -624,8 +630,8 @@ begin
     begin
       AjustarControlesTela('MDFE');
       tsMDFe.TabVisible := True;
-      pgcManutencao.ActivePage := tsMDFe;
-      pgcMDFe.ActivePage := tsEmissaoMDFe;
+      pgcManutencao.ActivePageIndex := tsMDFe.PageIndex;
+      pgcMDFe.ActivePageIndex := tsEmissaoMDFe.PageIndex;
     end;
   end
   else
@@ -940,6 +946,28 @@ begin
   AjustarControlesTela('MDFE');
 end;
 
+procedure TfrmManManifestoEletronico.btnConsultarAbertoClick(Sender: TObject);
+begin
+  inherited;
+  try
+    // Verificar se Conponente esta Configurado
+    if not(vComponenteConfigurado) then
+      vComponenteConfigurado := UClassManifestoEletronico.ConfigurarComponenteMDFe;
+
+    mmoConsultaSituacaoSefaz.Clear;
+    try
+      DMManifestoEletronico.ACBrMDFe.WebServices.ConsultaMDFeNaoEnc(TGlobal.GetInstance.EmpCnpj);
+    finally
+      mmoConsultaSituacaoSefaz.Lines.Text := DMManifestoEletronico.ACBrMDFe.WebServices.ConsMDFeNaoEnc.RetWS;
+      mmoConsultaSituacaoSefaz.Lines.Text := DMManifestoEletronico.ACBrMDFe.WebServices.ConsMDFeNaoEnc.RetornoWS;
+    end;
+
+    //LoadXML(ACBrMDFe1.WebServices.ConsMDFeNaoEnc.RetWS, WBResposta);
+  finally
+
+  end;
+end;
+
 procedure TfrmManManifestoEletronico.btnConsultarMDFeClick(Sender: TObject);
 var
  ok: Boolean;
@@ -952,6 +980,7 @@ begin
     // Verificar se Conponente esta Configurado
     if not(vComponenteConfigurado) then
       vComponenteConfigurado := UClassManifestoEletronico.ConfigurarComponenteMDFe;
+
     if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.AsString = EmptyStr) then
       raise Exception.Create('MDF-e não possui XML para Consulta');
 
@@ -966,6 +995,7 @@ begin
       // Consultar Situação na SEFAZ MDF-e
       UClassManifestoEletronico.ConsultarSituacaoXMLSefaz(TGlobal.GetInstance.EmpnCaminhoLOGMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.AsString);
       // Preencher variaveis com retorno da consulta
+//      wsAmbinete := TGlobal.GetInstance.iif(DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.TpAmb = StrToTpAmb(ok,'1'),'1 - PRODUÇÃO', '2 - HOMOLOGAÇÃO');
       wsAmbinete := TGlobal.GetInstance.iif(DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.TpAmb = taProducao,'1 - PRODUÇÃO', '2 - HOMOLOGAÇÃO');
       wsChaveAcesso := DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.MDFeChave;
       wsProtocolo := DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.Protocolo;
@@ -1170,6 +1200,9 @@ begin
       raise Exception.Create('TIPO DE EMISSÃO do Manifesto é diferente da informada nas configurações da Empresa.' +sLineBreak+
                              'Para Gerar MDF-e altere o TIPO DE EMISSÃO no Manifesto ou nas configurações da Empresa');
     end;
+
+
+
 
     // Verificar se Conponente esta Configurado
     if not(vComponenteConfigurado) then
@@ -1695,13 +1728,10 @@ begin
 
   if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString <> EmptyStr) then
     edtCaminhoNFe.Text := TGlobal.GetInstance.EmpnCaminhoMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString;
-
   if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_PDF.AsString <> EmptyStr) then
     edtCaminhoPDF.Text := TGlobal.GetInstance.EmpnCaminhoPDFMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_PDF.AsString;
-
   if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_USUARIO.AsInteger > 0) then
     edtNomeUsuario.Text := UClassUsuario.RetornarDadosUsuario(DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_USUARIO.AsInteger).UsuNome;
-
   // CANCELAMENTO
   if (DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_MOTIVO_CANCELAMENTO.AsString <> EmptyStr) then
     mmoMotivoCancelamento.Text := DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_MOTIVO_CANCELAMENTO.AsString;
@@ -2234,12 +2264,12 @@ procedure TfrmManManifestoEletronico.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
   try
-    if (pgcManutencao.ActivePage = tsMDFe) then
+    if (pgcManutencao.ActivePage.Name = 'tsMDFe') then
     begin
       AjustarControlesTela('MDFE');
     end
     else
-    if (pgcManutencao.ActivePage = tsAuditoria) then
+    if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
     begin
       // Abrir Query Auditoria
       UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_MANIFESTO_ELETRONICO', DMManifestoEletronico.fdqryTB_MANIFESTOMAN_ID.AsString, DMManifestoEletronico.fdtrnsManifesto);
@@ -2256,13 +2286,13 @@ procedure TfrmManManifestoEletronico.pgcMDFeChange(Sender: TObject);
 begin
   inherited;
   try
-    if (pgcMDFe.ActivePage = tsCancelarMDFe) then
+    if (pgcMDFe.ActivePage.Name = 'tsCancelarMDFe') then
     begin
       mmoMotivoCancelamento.SetFocus;
       Exit;
     end
     else
-    if (pgcMDFe.ActivePage = tsEncerrarMDFe) then
+    if (pgcMDFe.ActivePage.Name = 'tsEncerrarMDFe') then
     begin
       UClassManifestoEletronico.AbrirQueryListaCidades(DMManifestoEletronico.fdqryTB_MANIFESTOMAN_UF_TERMINO.AsString);
       dbcbbMAN_CIDADE_ENCERRAMENTO.SetFocus;

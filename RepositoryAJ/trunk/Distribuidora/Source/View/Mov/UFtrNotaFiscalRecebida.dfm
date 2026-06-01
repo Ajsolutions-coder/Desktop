@@ -1,13 +1,12 @@
 inherited FrmFtrNotaFiscalRecebida: TFrmFtrNotaFiscalRecebida
   Caption = 'Filtro Nota de Compra'
-  ClientHeight = 332
+  ClientHeight = 346
   ClientWidth = 560
-  ExplicitWidth = 566
-  ExplicitHeight = 361
-  PixelsPerInch = 96
+  ExplicitWidth = 576
+  ExplicitHeight = 385
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 272
+    Top = 286
     Width = 560
     ExplicitTop = 272
     ExplicitWidth = 560
@@ -26,23 +25,26 @@ inherited FrmFtrNotaFiscalRecebida: TFrmFtrNotaFiscalRecebida
       LookAndFeel.SkinName = ''
       ExplicitLeft = 457
     end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
     Width = 560
-    Height = 272
+    Height = 286
     ExplicitWidth = 560
     ExplicitHeight = 272
     inherited pgcManutencao: TPageControl
       Width = 556
-      Height = 268
+      Height = 282
       ExplicitWidth = 556
       ExplicitHeight = 268
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 548
-        ExplicitHeight = 240
+        ExplicitHeight = 254
         inherited pnlDadosPrincipais: TPanel
           Width = 548
-          Height = 240
+          Height = 254
           ExplicitWidth = 548
           ExplicitHeight = 240
           object Label2: TLabel

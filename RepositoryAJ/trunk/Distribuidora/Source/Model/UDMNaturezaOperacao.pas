@@ -74,6 +74,19 @@ type
     fdqryTB_NAT_OPNOP_CONTA_DEBITO_AVISTA: TIntegerField;
     fdqryTB_NAT_OPNOP_CONTA_DEBITO_APRAZO: TIntegerField;
     fdqryTB_NAT_OPNOP_CONTA_DEBITO_CARTAO: TIntegerField;
+    fdqryLISTA_NAT_OPNOP_CALCULA_ICMS: TStringField;
+    fdqryLISTA_NAT_OPNOP_PADRAO: TStringField;
+    fdqryLISTA_NAT_OPNOP_EXPORTAR: TStringField;
+    fdqryLISTA_NAT_OPNOP_ALIQ_CREDITO_ICMS: TBCDField;
+    fdqryLISTA_NAT_OPNOP_PEDIR_LIBERACAO: TStringField;
+    fdqryLISTA_NAT_OPNOP_CALCULO_DOLLAR_NET: TStringField;
+    fdqryTB_NAT_OPNOP_CALCULO_DOLLAR_NET: TStringField;
+    fdqryTB_NAT_OPNOP_SITUACAO_DOCUMENTO: TStringField;
+    fdqryTB_NAT_OPNOP_REGRA_TRIBUTARIA: TIntegerField;
+    fdqryPESQUISA_NAT_OPNOP_EMPRESA: TIntegerField;
+    fdqryPESQUISA_NAT_OPNOP_STATUS: TStringField;
+    fdqryPESQUISA_NAT_OPNOP_EMITIR_RECEBER: TStringField;
+    fdqryPESQUISA_NAT_OPNOP_MENSAGEM: TBlobField;
   private
     { Private declarations }
   public

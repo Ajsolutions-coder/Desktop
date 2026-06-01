@@ -237,6 +237,15 @@ object DMEmpresa: TDMEmpresa
       Origin = 'EMP_MENSAGEM_DANFE'
       Size = 100
     end
+    object fdqryTB_EMPRESAEMP_INSC_MUNICIPAL: TStringField
+      FieldName = 'EMP_INSC_MUNICIPAL'
+      Origin = 'EMP_INSC_MUNICIPAL'
+    end
+    object fdqryTB_EMPRESAEMP_PRINCIPAL: TStringField
+      FieldName = 'EMP_PRINCIPAL'
+      Origin = 'EMP_PRINCIPAL'
+      Size = 1
+    end
   end
   object fdqryLISTA_EMPRESA: TFDQuery
     Connection = DMBase.fdconBase
@@ -262,8 +271,13 @@ object DMEmpresa: TDMEmpresa
       '    tb_empresa.emp_email,'
       '    tb_empresa.emp_contato,'
       '    tb_empresa.emp_dt_instituicao,'
-      '    tb_empresa.emp_observacao'
+      '    tb_empresa.emp_observacao,'
+      '    coalesce(tb_empresa.emp_principal, '#39'N'#39') as emp_principal,'
+      '    tb_cidade.cid_nome'
       'from tb_empresa'
+      
+        '  left outer join tb_cidade on (tb_cidade.cid_id = tb_empresa.em' +
+        'p_cidade)'
       '   order by tb_empresa.emp_razao_social')
     Left = 75
     Top = 118
@@ -308,60 +322,73 @@ object DMEmpresa: TDMEmpresa
       Size = 18
     end
     object fdqryLISTA_EMPRESAEMP_ENDERECO: TStringField
+      DisplayLabel = 'Endere'#231'o'
       FieldName = 'EMP_ENDERECO'
       Origin = 'EMP_ENDERECO'
       Size = 80
     end
     object fdqryLISTA_EMPRESAEMP_COMPLEMENTO: TStringField
+      DisplayLabel = 'Complemento'
       FieldName = 'EMP_COMPLEMENTO'
       Origin = 'EMP_COMPLEMENTO'
     end
     object fdqryLISTA_EMPRESAEMP_NUMERO: TStringField
+      DisplayLabel = 'N'#250'mero'
       FieldName = 'EMP_NUMERO'
       Origin = 'EMP_NUMERO'
       Size = 10
     end
     object fdqryLISTA_EMPRESAEMP_BAIRRO: TStringField
+      DisplayLabel = 'Bairro'
       FieldName = 'EMP_BAIRRO'
       Origin = 'EMP_BAIRRO'
       Size = 50
     end
     object fdqryLISTA_EMPRESAEMP_CIDADE: TIntegerField
+      DisplayLabel = 'C'#243'd. Cidade'
       FieldName = 'EMP_CIDADE'
       Origin = 'EMP_CIDADE'
     end
     object fdqryLISTA_EMPRESAEMP_CEP: TStringField
+      DisplayLabel = 'CEP'
       FieldName = 'EMP_CEP'
       Origin = 'EMP_CEP'
       Size = 10
     end
     object fdqryLISTA_EMPRESAEMP_TELEFONE: TStringField
+      DisplayLabel = 'Telefone'
       FieldName = 'EMP_TELEFONE'
       Origin = 'EMP_TELEFONE'
     end
     object fdqryLISTA_EMPRESAEMP_FAX: TStringField
+      DisplayLabel = 'Fax'
       FieldName = 'EMP_FAX'
       Origin = 'EMP_FAX'
     end
     object fdqryLISTA_EMPRESAEMP_CELULAR: TStringField
+      DisplayLabel = 'Celular'
       FieldName = 'EMP_CELULAR'
       Origin = 'EMP_CELULAR'
     end
     object fdqryLISTA_EMPRESAEMP_EMAIL: TStringField
+      DisplayLabel = 'E-Mail'
       FieldName = 'EMP_EMAIL'
       Origin = 'EMP_EMAIL'
       Size = 50
     end
     object fdqryLISTA_EMPRESAEMP_CONTATO: TStringField
+      DisplayLabel = 'Contato'
       FieldName = 'EMP_CONTATO'
       Origin = 'EMP_CONTATO'
       Size = 50
     end
     object fdqryLISTA_EMPRESAEMP_DT_INSTITUICAO: TDateField
+      DisplayLabel = 'Data Institui'#231#227'o'
       FieldName = 'EMP_DT_INSTITUICAO'
       Origin = 'EMP_DT_INSTITUICAO'
     end
     object fdqryLISTA_EMPRESAEMP_OBSERVACAO: TStringField
+      DisplayLabel = 'Observa'#231#227'o'
       FieldName = 'EMP_OBSERVACAO'
       Origin = 'EMP_OBSERVACAO'
       Size = 100
@@ -370,6 +397,23 @@ object DMEmpresa: TDMEmpresa
       DisplayLabel = 'Demo'
       FieldName = 'EMP_DEMO'
       Origin = 'EMP_DEMO'
+      Size = 1
+    end
+    object fdqryLISTA_EMPRESACID_NOME: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Cidade'
+      FieldName = 'CID_NOME'
+      Origin = 'CID_NOME'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 80
+    end
+    object fdqryLISTA_EMPRESAEMP_PRINCIPAL: TStringField
+      AutoGenerateValue = arDefault
+      FieldName = 'EMP_PRINCIPAL'
+      Origin = 'EMP_PRINCIPAL'
+      ProviderFlags = []
+      ReadOnly = True
       Size = 1
     end
   end
@@ -415,7 +459,7 @@ object DMEmpresa: TDMEmpresa
     object fdqryTB_EMP_CONF_NFEEMPN_GERAL_LOGO: TStringField
       FieldName = 'EMPN_GERAL_LOGO'
       Origin = 'EMPN_GERAL_LOGO'
-      Size = 100
+      Size = 255
     end
     object fdqryTB_EMP_CONF_NFEEMPN_GERAL_SALVAR_RESPOSTA: TStringField
       FieldName = 'EMPN_GERAL_SALVAR_RESPOSTA'
@@ -425,17 +469,17 @@ object DMEmpresa: TDMEmpresa
     object fdqryTB_EMP_CONF_NFEEMPN_GERAL_ARQUIVOS_RESPOSTA: TStringField
       FieldName = 'EMPN_GERAL_ARQUIVOS_RESPOSTA'
       Origin = 'EMPN_GERAL_ARQUIVOS_RESPOSTA'
-      Size = 100
+      Size = 255
     end
     object fdqryTB_EMP_CONF_NFEEMPN_GERAL_ARQUIVOS_SCHEMA: TStringField
       FieldName = 'EMPN_GERAL_ARQUIVOS_SCHEMA'
       Origin = 'EMPN_GERAL_ARQUIVOS_SCHEMA'
-      Size = 100
+      Size = 255
     end
     object fdqryTB_EMP_CONF_NFEEMPN_CERTIFICADO_CAMINHO: TStringField
       FieldName = 'EMPN_CERTIFICADO_CAMINHO'
       Origin = 'EMPN_CERTIFICADO_CAMINHO'
-      Size = 100
+      Size = 255
     end
     object fdqryTB_EMP_CONF_NFEEMPN_CERTIFICADO_SERIAL: TStringField
       FieldName = 'EMPN_CERTIFICADO_SERIAL'
@@ -485,8 +529,12 @@ object DMEmpresa: TDMEmpresa
       Origin = 'EMPN_MOTIVO_CONT'
       Size = 255
     end
+    object fdqryTB_EMP_CONF_NFEEMPN_ULTIMO_NSU: TStringField
+      FieldName = 'EMPN_ULTIMO_NSU'
+      Origin = 'EMPN_ULTIMO_NSU'
+      Size = 40
+    end
     object fdqryTB_EMP_CONF_NFEEMPN_CAMINHO_XML_RECEBIDO: TStringField
-      DisplayLabel = 'Caminho XMLs Recebidos'
       FieldName = 'EMPN_CAMINHO_XML_RECEBIDO'
       Origin = 'EMPN_CAMINHO_XML_RECEBIDO'
       Size = 200
@@ -508,7 +556,7 @@ object DMEmpresa: TDMEmpresa
     object fdqryTB_EMP_CONF_NFEEMPN_GERAL_ARQ_RESPOSTA_MDFE: TStringField
       FieldName = 'EMPN_GERAL_ARQ_RESPOSTA_MDFE'
       Origin = 'EMPN_GERAL_ARQ_RESPOSTA_MDFE'
-      Size = 100
+      Size = 255
     end
     object fdqryTB_EMP_CONF_NFEEMPN_MODELO_MDFE: TIntegerField
       FieldName = 'EMPN_MODELO_MDFE'
@@ -519,146 +567,119 @@ object DMEmpresa: TDMEmpresa
       Origin = 'EMPN_SERIE_MDFE'
     end
     object fdqryTB_EMP_CONF_NFEEMPN_ICMS_PARTILHA_UF_DEST: TBCDField
-      DisplayLabel = 'Part. ICMS UF Origem'
       FieldName = 'EMPN_ICMS_PARTILHA_UF_DEST'
       Origin = 'EMPN_ICMS_PARTILHA_UF_DEST'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_EMP_CONF_NFEEMPN_GERAL_FORMA_EMISSAO_CTE: TIntegerField
-      DisplayLabel = 'Forma de Emiss'#227'o CT-e'
       FieldName = 'EMPN_GERAL_FORMA_EMISSAO_CTE'
       Origin = 'EMPN_GERAL_FORMA_EMISSAO_CTE'
     end
     object fdqryTB_EMP_CONF_NFEEMPN_MOTIVO_CONT_CTE: TStringField
-      DisplayLabel = 'Motivo Contig'#234'ncia CT-e'
       FieldName = 'EMPN_MOTIVO_CONT_CTE'
       Origin = 'EMPN_MOTIVO_CONT_CTE'
       Size = 255
     end
-    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_RESPOSTA_CTE: TStringField
-      DisplayLabel = 'Diret'#243'rio Arquivos Respostas CT-e'
-      FieldName = 'EMPN_ARQ_RESPOSTA_CTE'
-      Origin = 'EMPN_ARQ_RESPOSTA_CTE'
-      Size = 100
-    end
-    object fdqryTB_EMP_CONF_NFEEMPN_MODELO_CTE: TIntegerField
-      DisplayLabel = 'Modelo CT-e'
-      FieldName = 'EMPN_MODELO_CTE'
-      Origin = 'EMPN_MODELO_CTE'
-    end
-    object fdqryTB_EMP_CONF_NFEEMPN_SERIE_CTE: TIntegerField
-      DisplayLabel = 'S'#233'rie CT-e'
-      FieldName = 'EMPN_SERIE_CTE'
-      Origin = 'EMPN_SERIE_CTE'
-    end
     object fdqryTB_EMP_CONF_NFEEMPN_GERAL_SALVAR_RESPOSTA_CTE: TStringField
-      DisplayLabel = 'Salvar Respostas CT-e'
       FieldName = 'EMPN_GERAL_SALVAR_RESPOSTA_CTE'
       Origin = 'EMPN_GERAL_SALVAR_RESPOSTA_CTE'
       Size = 1
     end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_RESPOSTA_CTE: TStringField
+      FieldName = 'EMPN_ARQ_RESPOSTA_CTE'
+      Origin = 'EMPN_ARQ_RESPOSTA_CTE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_MODELO_CTE: TIntegerField
+      FieldName = 'EMPN_MODELO_CTE'
+      Origin = 'EMPN_MODELO_CTE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_SERIE_CTE: TIntegerField
+      FieldName = 'EMPN_SERIE_CTE'
+      Origin = 'EMPN_SERIE_CTE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_LOTE_CTE: TIntegerField
+      FieldName = 'EMPN_LOTE_CTE'
+      Origin = 'EMPN_LOTE_CTE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_TIPO_EMITENTE_MDFE: TIntegerField
+      FieldName = 'EMPN_TIPO_EMITENTE_MDFE'
+      Origin = 'EMPN_TIPO_EMITENTE_MDFE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RNTRC_MDFE: TStringField
+      FieldName = 'EMPN_RNTRC_MDFE'
+      Origin = 'EMPN_RNTRC_MDFE'
+    end
     object fdqryTB_EMP_CONF_NFEEMPN_CIOT_MDFE: TStringField
-      DisplayLabel = 'CIOT'
       FieldName = 'EMPN_CIOT_MDFE'
       Origin = 'EMPN_CIOT_MDFE'
       Size = 12
     end
-    object fdqryTB_EMP_CONF_NFEEMPN_RNTRC_MDFE: TStringField
-      DisplayLabel = 'RNTRC'
-      FieldName = 'EMPN_RNTRC_MDFE'
-      Origin = 'EMPN_RNTRC_MDFE'
-    end
-    object fdqryTB_EMP_CONF_NFEEMPN_TIPO_EMITENTE_MDFE: TIntegerField
-      DisplayLabel = 'Tipo Emitente'
-      FieldName = 'EMPN_TIPO_EMITENTE_MDFE'
-      Origin = 'EMPN_TIPO_EMITENTE_MDFE'
-    end
     object fdqryTB_EMP_CONF_NFEEMPN_NFE_NR_VIAS: TIntegerField
-      DisplayLabel = 'Nr Vias'
       FieldName = 'EMPN_NFE_NR_VIAS'
       Origin = 'EMPN_NFE_NR_VIAS'
     end
     object fdqryTB_EMP_CONF_NFEEMPN_NFE_PREVIEW: TStringField
-      DisplayLabel = 'Preview impress'#227'o NF-e'
       FieldName = 'EMPN_NFE_PREVIEW'
       Origin = 'EMPN_NFE_PREVIEW'
       Size = 1
     end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_HOST: TStringField
-      DisplayLabel = 'Host e-mail'
       FieldName = 'EMPN_EMAIL_HOST'
       Origin = 'EMPN_EMAIL_HOST'
       Size = 100
     end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_PORTA: TStringField
-      DisplayLabel = 'Porta e-mail'
       FieldName = 'EMPN_EMAIL_PORTA'
       Origin = 'EMPN_EMAIL_PORTA'
       Size = 10
     end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_USUARIO: TStringField
-      DisplayLabel = 'Usu'#225'rio e-mail'
       FieldName = 'EMPN_EMAIL_USUARIO'
       Origin = 'EMPN_EMAIL_USUARIO'
       Size = 100
     end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_SENHA: TStringField
-      DisplayLabel = 'Senha e-mail'
       FieldName = 'EMPN_EMAIL_SENHA'
       Origin = 'EMPN_EMAIL_SENHA'
       Size = 40
     end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_ASSUNTO: TStringField
-      DisplayLabel = 'Assunto e-mail'
       FieldName = 'EMPN_EMAIL_ASSUNTO'
       Origin = 'EMPN_EMAIL_ASSUNTO'
       Size = 200
     end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_SSL: TStringField
-      DisplayLabel = 'SSL e-mail'
       FieldName = 'EMPN_EMAIL_SSL'
       Origin = 'EMPN_EMAIL_SSL'
       Size = 1
     end
-    object fdqryTB_EMP_CONF_NFEEMPN_TIPO_CARGA_MDFE: TIntegerField
-      DisplayLabel = 'Tipo Carga MDF-e'
-      FieldName = 'EMPN_TIPO_CARGA_MDFE'
-      Origin = 'EMPN_TIPO_CARGA_MDFE'
-    end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_TSL: TStringField
-      DisplayLabel = 'TSL e-mail'
       FieldName = 'EMPN_EMAIL_TSL'
       Origin = 'EMPN_EMAIL_TSL'
       Size = 1
     end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_CONFIRMA: TStringField
-      DisplayLabel = 'Confirma e-mail'
       FieldName = 'EMPN_EMAIL_CONFIRMA'
       Origin = 'EMPN_EMAIL_CONFIRMA'
       Size = 1
     end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_THREAD: TStringField
-      DisplayLabel = 'Thread e-mail'
       FieldName = 'EMPN_EMAIL_THREAD'
       Origin = 'EMPN_EMAIL_THREAD'
       Size = 1
     end
     object fdqryTB_EMP_CONF_NFEEMPN_WS_SSL_TYPE: TStringField
-      DisplayLabel = 'WS SSL TYPE'
       FieldName = 'EMPN_WS_SSL_TYPE'
       Origin = 'EMPN_WS_SSL_TYPE'
     end
     object fdqryTB_EMP_CONF_NFEEMPN_CAMPOS_FAT_OBRIG: TStringField
-      DisplayLabel = 'Campos Fat. Obrigat'#243'rio'
       FieldName = 'EMPN_CAMPOS_FAT_OBRIG'
       Origin = 'EMPN_CAMPOS_FAT_OBRIG'
       Size = 1
     end
     object fdqryTB_EMP_CONF_NFEEMPN_GERAL_FORMA_EMISSAO_NFCE: TIntegerField
-      Alignment = taCenter
       FieldName = 'EMPN_GERAL_FORMA_EMISSAO_NFCE'
       Origin = 'EMPN_GERAL_FORMA_EMISSAO_NFCE'
     end
@@ -694,31 +715,19 @@ object DMEmpresa: TDMEmpresa
       FieldName = 'EMPN_WS_SSL_TYPE_NFCE'
       Origin = 'EMPN_WS_SSL_TYPE_NFCE'
     end
+    object fdqryTB_EMP_CONF_NFEEMPN_ID_CSC_NFCE: TStringField
+      FieldName = 'EMPN_ID_CSC_NFCE'
+      Origin = 'EMPN_ID_CSC_NFCE'
+    end
     object fdqryTB_EMP_CONF_NFEEMPN_CSC_NFCE: TStringField
-      Alignment = taCenter
       FieldName = 'EMPN_CSC_NFCE'
       Origin = 'EMPN_CSC_NFCE'
       Size = 40
     end
-    object fdqryTB_EMP_CONF_NFEEMPN_ID_CSC_NFCE: TStringField
-      Alignment = taCenter
-      FieldName = 'EMPN_ID_CSC_NFCE'
-      Origin = 'EMPN_ID_CSC_NFCE'
-    end
-    object fdqryTB_EMP_CONF_NFEEMPN_ULTIMO_NSU: TStringField
-      FieldName = 'EMPN_ULTIMO_NSU'
-      Origin = 'EMPN_ULTIMO_NSU'
-      Size = 40
-    end
     object fdqryTB_EMP_CONF_NFEEMPN_GERAR_TAG_REPASSE_ICMS: TStringField
-      DisplayLabel = 'Gerar Tags Grupo Repasse ICMS'
       FieldName = 'EMPN_GERAR_TAG_REPASSE_ICMS'
       Origin = 'EMPN_GERAR_TAG_REPASSE_ICMS'
       Size = 1
-    end
-    object fdqryTB_EMP_CONF_NFEEMPN_LOTE_CTE: TIntegerField
-      FieldName = 'EMPN_LOTE_CTE'
-      Origin = 'EMPN_LOTE_CTE'
     end
     object fdqryTB_EMP_CONF_NFEEMPN_CAMPOS_FAT_OBRIG_NFCE: TStringField
       FieldName = 'EMPN_CAMPOS_FAT_OBRIG_NFCE'
@@ -747,6 +756,10 @@ object DMEmpresa: TDMEmpresa
     object fdqryTB_EMP_CONF_NFEEMPN_SERIE_NFE: TIntegerField
       FieldName = 'EMPN_SERIE_NFE'
       Origin = 'EMPN_SERIE_NFE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_TIPO_CARGA_MDFE: TIntegerField
+      FieldName = 'EMPN_TIPO_CARGA_MDFE'
+      Origin = 'EMPN_TIPO_CARGA_MDFE'
     end
     object fdqryTB_EMP_CONF_NFEEMPN_NFCE_CALC_PIS_COFINS: TStringField
       FieldName = 'EMPN_NFCE_CALC_PIS_COFINS'
@@ -797,6 +810,11 @@ object DMEmpresa: TDMEmpresa
       Origin = 'EMPN_NFCE_IMPRIMIR_GRAVAR'
       Size = 1
     end
+    object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY: TStringField
+      FieldName = 'EMPN_EMAIL_REPLAY'
+      Origin = 'EMPN_EMAIL_REPLAY'
+      Size = 100
+    end
     object fdqryTB_EMP_CONF_NFEEMPN_LOTE_NFE: TIntegerField
       FieldName = 'EMPN_LOTE_NFE'
       Origin = 'EMPN_LOTE_NFE'
@@ -816,15 +834,469 @@ object DMEmpresa: TDMEmpresa
       Origin = 'EMPN_VERSAO_NFE'
       Size = 10
     end
-    object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY: TStringField
-      FieldName = 'EMPN_EMAIL_REPLAY'
-      Origin = 'EMPN_EMAIL_REPLAY'
-      Size = 100
-    end
     object fdqryTB_EMP_CONF_NFEEMPN_EMAIL_REPLAY_NOME: TStringField
       FieldName = 'EMPN_EMAIL_REPLAY_NOME'
       Origin = 'EMPN_EMAIL_REPLAY_NOME'
       Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_CERTIFICADO_VCTO: TDateField
+      FieldName = 'EMPN_CERTIFICADO_VCTO'
+      Origin = 'EMPN_CERTIFICADO_VCTO'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_GERAL_EXPANDIR_LOGO: TStringField
+      FieldName = 'EMPN_GERAL_EXPANDIR_LOGO'
+      Origin = 'EMPN_GERAL_EXPANDIR_LOGO'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_GERAL_ARQUIVO_REPORT: TStringField
+      FieldName = 'EMPN_GERAL_ARQUIVO_REPORT'
+      Origin = 'EMPN_GERAL_ARQUIVO_REPORT'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_CERTIFICADO_CRYPTLIB: TIntegerField
+      FieldName = 'EMPN_CERTIFICADO_CRYPTLIB'
+      Origin = 'EMPN_CERTIFICADO_CRYPTLIB'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_CERTIFICADO_HTTPLIB: TIntegerField
+      FieldName = 'EMPN_CERTIFICADO_HTTPLIB'
+      Origin = 'EMPN_CERTIFICADO_HTTPLIB'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_CERTIFICADO_XMLSIGNLIB: TIntegerField
+      FieldName = 'EMPN_CERTIFICADO_XMLSIGNLIB'
+      Origin = 'EMPN_CERTIFICADO_XMLSIGNLIB'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_AJUSTAR_AGUARDAR: TStringField
+      FieldName = 'EMPN_WS_AJUSTAR_AGUARDAR'
+      Origin = 'EMPN_WS_AJUSTAR_AGUARDAR'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_AGUARDAR_CONS: TIntegerField
+      FieldName = 'EMPN_WS_AGUARDAR_CONS'
+      Origin = 'EMPN_WS_AGUARDAR_CONS'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_TENTATIVAS: TIntegerField
+      FieldName = 'EMPN_WS_TENTATIVAS'
+      Origin = 'EMPN_WS_TENTATIVAS'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_INTERVALO: TIntegerField
+      FieldName = 'EMPN_WS_INTERVALO'
+      Origin = 'EMPN_WS_INTERVALO'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_TIME_OUT: TIntegerField
+      FieldName = 'EMPN_WS_TIME_OUT'
+      Origin = 'EMPN_WS_TIME_OUT'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_VERSAO_MDFE: TStringField
+      FieldName = 'EMPN_VERSAO_MDFE'
+      Origin = 'EMPN_VERSAO_MDFE'
+      Size = 10
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_GERAL_ARQ_SCHEMA_MDFE: TStringField
+      FieldName = 'EMPN_GERAL_ARQ_SCHEMA_MDFE'
+      Origin = 'EMPN_GERAL_ARQ_SCHEMA_MDFE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_GERAL_ARQUIVO_REPORT_MDFE: TStringField
+      FieldName = 'EMPN_GERAL_ARQUIVO_REPORT_MDFE'
+      Origin = 'EMPN_GERAL_ARQUIVO_REPORT_MDFE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_TIPO_TRANSP_MDFE: TIntegerField
+      FieldName = 'EMPN_TIPO_TRANSP_MDFE'
+      Origin = 'EMPN_TIPO_TRANSP_MDFE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_MODALIDADE_MDFE: TIntegerField
+      FieldName = 'EMPN_MODALIDADE_MDFE'
+      Origin = 'EMPN_MODALIDADE_MDFE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_FINALIDADE_MDFE: TIntegerField
+      FieldName = 'EMPN_FINALIDADE_MDFE'
+      Origin = 'EMPN_FINALIDADE_MDFE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_VERSAO_CTE: TStringField
+      FieldName = 'EMPN_VERSAO_CTE'
+      Origin = 'EMPN_VERSAO_CTE'
+      Size = 10
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_SCHEMA_CTE: TStringField
+      FieldName = 'EMPN_ARQ_SCHEMA_CTE'
+      Origin = 'EMPN_ARQ_SCHEMA_CTE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_REPORT_CTE: TStringField
+      FieldName = 'EMPN_ARQ_REPORT_CTE'
+      Origin = 'EMPN_ARQ_REPORT_CTE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_FORMA_EMISSAO_NFCE: TIntegerField
+      FieldName = 'EMPN_FORMA_EMISSAO_NFCE'
+      Origin = 'EMPN_FORMA_EMISSAO_NFCE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_SALVAR_RESPOSTA_NFCE: TStringField
+      FieldName = 'EMPN_SALVAR_RESPOSTA_NFCE'
+      Origin = 'EMPN_SALVAR_RESPOSTA_NFCE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_RESPOSTA_NFCE: TStringField
+      FieldName = 'EMPN_ARQ_RESPOSTA_NFCE'
+      Origin = 'EMPN_ARQ_RESPOSTA_NFCE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_SCHEMA_NFCE: TStringField
+      FieldName = 'EMPN_ARQ_SCHEMA_NFCE'
+      Origin = 'EMPN_ARQ_SCHEMA_NFCE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_REPORT_NFCE: TStringField
+      FieldName = 'EMPN_ARQ_REPORT_NFCE'
+      Origin = 'EMPN_ARQ_REPORT_NFCE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ID_CSC: TStringField
+      FieldName = 'EMPN_ID_CSC'
+      Origin = 'EMPN_ID_CSC'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_CSC: TStringField
+      FieldName = 'EMPN_CSC'
+      Origin = 'EMPN_CSC'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_EXPANDIR_LOGO_NFCE: TStringField
+      FieldName = 'EMPN_EXPANDIR_LOGO_NFCE'
+      Origin = 'EMPN_EXPANDIR_LOGO_NFCE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_FORMA_IMPRESSAO: TStringField
+      FieldName = 'EMPN_FORMA_IMPRESSAO'
+      Origin = 'EMPN_FORMA_IMPRESSAO'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PREVIEW_NFE: TStringField
+      FieldName = 'EMPN_PREVIEW_NFE'
+      Origin = 'EMPN_PREVIEW_NFE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_DIALOG_NFE: TStringField
+      FieldName = 'EMPN_DIALOG_NFE'
+      Origin = 'EMPN_DIALOG_NFE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_NR_VIAS_NFE: TIntegerField
+      FieldName = 'EMPN_NR_VIAS_NFE'
+      Origin = 'EMPN_NR_VIAS_NFE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PREVIEW_NFCE: TStringField
+      FieldName = 'EMPN_PREVIEW_NFCE'
+      Origin = 'EMPN_PREVIEW_NFCE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_DIALOG_NFCE: TStringField
+      FieldName = 'EMPN_DIALOG_NFCE'
+      Origin = 'EMPN_DIALOG_NFCE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_NR_VIAS_NFCE: TIntegerField
+      FieldName = 'EMPN_NR_VIAS_NFCE'
+      Origin = 'EMPN_NR_VIAS_NFCE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_NR_VIAS_OFF_NFCE: TIntegerField
+      FieldName = 'EMPN_NR_VIAS_OFF_NFCE'
+      Origin = 'EMPN_NR_VIAS_OFF_NFCE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PREVIEW_CTE: TStringField
+      FieldName = 'EMPN_PREVIEW_CTE'
+      Origin = 'EMPN_PREVIEW_CTE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_DIALOG_CTE: TStringField
+      FieldName = 'EMPN_DIALOG_CTE'
+      Origin = 'EMPN_DIALOG_CTE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_NR_VIAS_CTE: TIntegerField
+      FieldName = 'EMPN_NR_VIAS_CTE'
+      Origin = 'EMPN_NR_VIAS_CTE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PREVIEW_MDFE: TStringField
+      FieldName = 'EMPN_PREVIEW_MDFE'
+      Origin = 'EMPN_PREVIEW_MDFE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_DIALOG_MDFE: TStringField
+      FieldName = 'EMPN_DIALOG_MDFE'
+      Origin = 'EMPN_DIALOG_MDFE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_NR_VIAS_MDFE: TIntegerField
+      FieldName = 'EMPN_NR_VIAS_MDFE'
+      Origin = 'EMPN_NR_VIAS_MDFE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ALERTAR_NOTAS_PENDENTES: TStringField
+      FieldName = 'EMPN_ALERTAR_NOTAS_PENDENTES'
+      Origin = 'EMPN_ALERTAR_NOTAS_PENDENTES'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_TRANSMITIR_NFCE_OFFLINE: TStringField
+      FieldName = 'EMPN_TRANSMITIR_NFCE_OFFLINE'
+      Origin = 'EMPN_TRANSMITIR_NFCE_OFFLINE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_GRUPO_CARTAO_OBRIG: TStringField
+      FieldName = 'EMPN_GRUPO_CARTAO_OBRIG'
+      Origin = 'EMPN_GRUPO_CARTAO_OBRIG'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQUIVO_RESPOSTA_NFSE: TStringField
+      FieldName = 'EMPN_ARQUIVO_RESPOSTA_NFSE'
+      Origin = 'EMPN_ARQUIVO_RESPOSTA_NFSE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_SALVAR_RESPOSTA_NFSE: TStringField
+      FieldName = 'EMPN_SALVAR_RESPOSTA_NFSE'
+      Origin = 'EMPN_SALVAR_RESPOSTA_NFSE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_SCHEMA_NFSE: TStringField
+      FieldName = 'EMPN_ARQ_SCHEMA_NFSE'
+      Origin = 'EMPN_ARQ_SCHEMA_NFSE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_REPORT_NFSE: TStringField
+      FieldName = 'EMPN_ARQ_REPORT_NFSE'
+      Origin = 'EMPN_ARQ_REPORT_NFSE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ARQ_INI_NFSE: TStringField
+      FieldName = 'EMPN_ARQ_INI_NFSE'
+      Origin = 'EMPN_ARQ_INI_NFSE'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PREFEITURA_NFSE: TStringField
+      FieldName = 'EMPN_PREFEITURA_NFSE'
+      Origin = 'EMPN_PREFEITURA_NFSE'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PREFEITURA_LOGO: TStringField
+      FieldName = 'EMPN_PREFEITURA_LOGO'
+      Origin = 'EMPN_PREFEITURA_LOGO'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_USUARIO_NFSE: TStringField
+      FieldName = 'EMPN_WS_USUARIO_NFSE'
+      Origin = 'EMPN_WS_USUARIO_NFSE'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_SENHA_NFSE: TStringField
+      FieldName = 'EMPN_WS_SENHA_NFSE'
+      Origin = 'EMPN_WS_SENHA_NFSE'
+      Size = 50
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_FRASE_NFSE: TStringField
+      FieldName = 'EMPN_WS_FRASE_NFSE'
+      Origin = 'EMPN_WS_FRASE_NFSE'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PREVIEW_NFSE: TStringField
+      FieldName = 'EMPN_PREVIEW_NFSE'
+      Origin = 'EMPN_PREVIEW_NFSE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_DIALOG_NFSE: TStringField
+      FieldName = 'EMPN_DIALOG_NFSE'
+      Origin = 'EMPN_DIALOG_NFSE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_NR_VIAS_NFSE: TIntegerField
+      FieldName = 'EMPN_NR_VIAS_NFSE'
+      Origin = 'EMPN_NR_VIAS_NFSE'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_TRANSMISSAO_ASSINCRONA: TStringField
+      FieldName = 'EMPN_TRANSMISSAO_ASSINCRONA'
+      Origin = 'EMPN_TRANSMISSAO_ASSINCRONA'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_DT_HR_ULTIMA_VERIFICACAO: TSQLTimeStampField
+      FieldName = 'EMPN_DT_HR_ULTIMA_VERIFICACAO'
+      Origin = 'EMPN_DT_HR_ULTIMA_VERIFICACAO'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_NFCE_OFFLINE: TStringField
+      FieldName = 'EMPN_RESOLVER_NFCE_OFFLINE'
+      Origin = 'EMPN_RESOLVER_NFCE_OFFLINE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_ATT_STATUS: TStringField
+      FieldName = 'EMPN_RESOLVER_ATT_STATUS'
+      Origin = 'EMPN_RESOLVER_ATT_STATUS'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_RETRANSMITIR: TStringField
+      FieldName = 'EMPN_RESOLVER_RETRANSMITIR'
+      Origin = 'EMPN_RESOLVER_RETRANSMITIR'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_INUTILIZAR: TStringField
+      FieldName = 'EMPN_RESOLVER_INUTILIZAR'
+      Origin = 'EMPN_RESOLVER_INUTILIZAR'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_INUT_DIAS: TIntegerField
+      FieldName = 'EMPN_RESOLVER_INUT_DIAS'
+      Origin = 'EMPN_RESOLVER_INUT_DIAS'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_MOTIVO_CANC: TStringField
+      FieldName = 'EMPN_RESOLVER_MOTIVO_CANC'
+      Origin = 'EMPN_RESOLVER_MOTIVO_CANC'
+      Size = 255
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_MOTIVO_INUT: TStringField
+      FieldName = 'EMPN_RESOLVER_MOTIVO_INUT'
+      Origin = 'EMPN_RESOLVER_MOTIVO_INUT'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_NAO_TRANSMITIDAS: TStringField
+      FieldName = 'EMPN_RESOLVER_NAO_TRANSMITIDAS'
+      Origin = 'EMPN_RESOLVER_NAO_TRANSMITIDAS'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_CANCELAR_NOTA: TStringField
+      FieldName = 'EMPN_CANCELAR_NOTA'
+      Origin = 'EMPN_CANCELAR_NOTA'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PERMITIR_NFCE_CONTRIBUINTE: TStringField
+      FieldName = 'EMPN_PERMITIR_NFCE_CONTRIBUINTE'
+      Origin = 'EMPN_PERMITIR_NFCE_CONTRIBUINTE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_TELA_SELECIONAR_XML: TStringField
+      FieldName = 'EMPN_TELA_SELECIONAR_XML'
+      Origin = 'EMPN_TELA_SELECIONAR_XML'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ENVIA_EMAIL_NFE: TStringField
+      FieldName = 'EMPN_ENVIA_EMAIL_NFE'
+      Origin = 'EMPN_ENVIA_EMAIL_NFE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_VINCULA_CODIGO: TStringField
+      FieldName = 'EMPN_VINCULA_CODIGO'
+      Origin = 'EMPN_VINCULA_CODIGO'
+      FixedChar = True
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_VINCULA_CODIGO_BARRAS: TStringField
+      FieldName = 'EMPN_VINCULA_CODIGO_BARRAS'
+      Origin = 'EMPN_VINCULA_CODIGO_BARRAS'
+      FixedChar = True
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_VINCULA_DESCRICAO: TStringField
+      FieldName = 'EMPN_VINCULA_DESCRICAO'
+      Origin = 'EMPN_VINCULA_DESCRICAO'
+      FixedChar = True
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ALIQ_CREDITO_ICMS: TBCDField
+      FieldName = 'EMPN_ALIQ_CREDITO_ICMS'
+      Origin = 'EMPN_ALIQ_CREDITO_ICMS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ATUALIZA_NCM_CEST: TStringField
+      FieldName = 'EMPN_ATUALIZA_NCM_CEST'
+      Origin = 'EMPN_ATUALIZA_NCM_CEST'
+      FixedChar = True
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_TIPO_NFSE: TStringField
+      FieldName = 'EMPN_TIPO_NFSE'
+      Origin = 'EMPN_TIPO_NFSE'
+      Size = 10
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_TIPO_ENVIO: TStringField
+      FieldName = 'EMPN_TIPO_ENVIO'
+      Origin = 'EMPN_TIPO_ENVIO'
+      Size = 3
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_CHAVE_AUT_NFSE: TStringField
+      FieldName = 'EMPN_WS_CHAVE_AUT_NFSE'
+      Origin = 'EMPN_WS_CHAVE_AUT_NFSE'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_WS_CHAVE_ACESSO_NFSE: TStringField
+      FieldName = 'EMPN_WS_CHAVE_ACESSO_NFSE'
+      Origin = 'EMPN_WS_CHAVE_ACESSO_NFSE'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ALIQUOTA_FUNRURAL: TFMTBCDField
+      FieldName = 'EMPN_ALIQUOTA_FUNRURAL'
+      Origin = 'EMPN_ALIQUOTA_FUNRURAL'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_DESTACAR_VALOR_ISS: TStringField
+      FieldName = 'EMPN_DESTACAR_VALOR_ISS'
+      Origin = 'EMPN_DESTACAR_VALOR_ISS'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_MANTER_DADOS_XML_PROD: TStringField
+      FieldName = 'EMPN_MANTER_DADOS_XML_PROD'
+      Origin = 'EMPN_MANTER_DADOS_XML_PROD'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_REFERENCIA_DT_EMISSAO: TStringField
+      FieldName = 'EMPN_REFERENCIA_DT_EMISSAO'
+      Origin = 'EMPN_REFERENCIA_DT_EMISSAO'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_NAO_INUTILIZA_NUM: TStringField
+      FieldName = 'EMPN_RESOLVER_NAO_INUTILIZA_NUM'
+      Origin = 'EMPN_RESOLVER_NAO_INUTILIZA_NUM'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ALIMENTAR_SEGURADORA: TStringField
+      FieldName = 'EMPN_ALIMENTAR_SEGURADORA'
+      Origin = 'EMPN_ALIMENTAR_SEGURADORA'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PERGUNTA_IMP_NFCE: TStringField
+      FieldName = 'EMPN_PERGUNTA_IMP_NFCE'
+      Origin = 'EMPN_PERGUNTA_IMP_NFCE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_PERGUNTA_IMP_NFE: TStringField
+      FieldName = 'EMPN_PERGUNTA_IMP_NFE'
+      Origin = 'EMPN_PERGUNTA_IMP_NFE'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_ATUALIZA_CST_CSOSN_ENTRADA: TStringField
+      FieldName = 'EMPN_ATUALIZA_CST_CSOSN_ENTRADA'
+      Origin = 'EMPN_ATUALIZA_CST_CSOSN_ENTRADA'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_CTE_RESP_NAO_SEPARA: TStringField
+      FieldName = 'EMPN_CTE_RESP_NAO_SEPARA'
+      Origin = 'EMPN_CTE_RESP_NAO_SEPARA'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_NATUREZA_CONTIGENCIA: TIntegerField
+      FieldName = 'EMPN_NATUREZA_CONTIGENCIA'
+      Origin = 'EMPN_NATUREZA_CONTIGENCIA'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_RESOLVER_AUTOMATICO_SEG: TIntegerField
+      FieldName = 'EMPN_RESOLVER_AUTOMATICO_SEG'
+      Origin = 'EMPN_RESOLVER_AUTOMATICO_SEG'
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_BLOQUEAR_ENTRADA_DIF: TStringField
+      FieldName = 'EMPN_BLOQUEAR_ENTRADA_DIF'
+      Origin = 'EMPN_BLOQUEAR_ENTRADA_DIF'
+      Size = 1
+    end
+    object fdqryTB_EMP_CONF_NFEEMPN_REFORMA_TRIBUTARIA: TStringField
+      FieldName = 'EMPN_REFORMA_TRIBUTARIA'
+      Origin = 'EMPN_REFORMA_TRIBUTARIA'
+      Size = 1
     end
   end
   object dsTB_EMP_CONF_NFE: TDataSource
@@ -1520,6 +1992,15 @@ object DMEmpresa: TDMEmpresa
       Origin = 'EMPC_WHATSUP_TIPO'
       Size = 1
     end
+    object fdqryTB_EMP_CONF_CADASTROSEMPC_TOKEN_HUBDEV: TStringField
+      FieldName = 'EMPC_TOKEN_HUBDEV'
+      Origin = 'EMPC_TOKEN_HUBDEV'
+      Size = 100
+    end
+    object fdqryTB_EMP_CONF_CADASTROSEMPC_REC_CARENCIA_DIAS: TIntegerField
+      FieldName = 'EMPC_REC_CARENCIA_DIAS'
+      Origin = 'EMPC_REC_CARENCIA_DIAS'
+    end
   end
   object dsTB_EMP_CONF_CADASTROS: TDataSource
     DataSet = fdqryTB_EMP_CONF_CADASTROS
@@ -2050,10 +2531,34 @@ object DMEmpresa: TDMEmpresa
       FieldName = 'EMPI_TIPO_REGIME_NORMAL'
       Origin = 'EMPI_TIPO_REGIME_NORMAL'
     end
+    object fdqryTB_EMP_CONF_IMENDESEMPI_REDUCAO_BC_ICMS: TStringField
+      FieldName = 'EMPI_REDUCAO_BC_ICMS'
+      Origin = 'EMPI_REDUCAO_BC_ICMS'
+      Size = 1
+    end
   end
   object dsTB_EMP_CONF_IMENDES: TDataSource
     DataSet = fdqryTB_EMP_CONF_IMENDES
     Left = 832
     Top = 298
+  end
+  object ACBrNFSeX: TACBrNFSeX
+    Configuracoes.Geral.SSLLib = libNone
+    Configuracoes.Geral.SSLCryptLib = cryNone
+    Configuracoes.Geral.SSLHttpLib = httpNone
+    Configuracoes.Geral.SSLXmlSignLib = xsNone
+    Configuracoes.Geral.FormatoAlerta = 'TAG:%TAGNIVEL% ID:%ID%/%TAG%(%DESCRICAO%) - %MSG%.'
+    Configuracoes.Geral.CodigoMunicipio = 0
+    Configuracoes.Geral.Provedor = proNenhum
+    Configuracoes.Geral.Versao = ve100
+    Configuracoes.Geral.MontarPathSchema = False
+    Configuracoes.Geral.GerarTodasSecoes = False
+    Configuracoes.Geral.Documentar = False
+    Configuracoes.Arquivos.OrdenacaoPath = <>
+    Configuracoes.WebServices.UF = 'SP'
+    Configuracoes.WebServices.AguardarConsultaRet = 0
+    Configuracoes.WebServices.QuebradeLinha = '|'
+    Left = 496
+    Top = 24
   end
 end

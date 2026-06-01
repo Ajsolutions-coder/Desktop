@@ -12,11 +12,9 @@ object FrmNFCePesquisaCliente: TFrmNFCePesquisaCliente
   Font.Height = -11
   Font.Name = 'Tahoma'
   Font.Style = []
-  OldCreateOrder = False
   Position = poScreenCenter
   OnCloseQuery = FormCloseQuery
   OnShow = FormShow
-  PixelsPerInch = 96
   TextHeight = 13
   object pnlPesquisa: TPanel
     Left = 0
@@ -278,6 +276,7 @@ object FrmNFCePesquisaCliente: TFrmNFCePesquisaCliente
         object cxgrdbtblvwGrid1DBTableView1: TcxGridDBTableView
           OnKeyDown = cxgrdbtblvwGrid1DBTableView1KeyDown
           Navigator.Buttons.CustomButtons = <>
+          ScrollbarAnnotations.CustomAnnotations = <>
           OnCustomDrawCell = cxgrdbtblvwGrid1DBTableView1CustomDrawCell
           OnFocusedRecordChanged = cxgrdbtblvwGrid1DBTableView1FocusedRecordChanged
           DataController.DataSource = DMNFCe.dsPESQUISA_CLIENTE
@@ -294,8 +293,8 @@ object FrmNFCePesquisaCliente: TFrmNFCePesquisaCliente
           Styles.Content = cxStyle3
           Styles.ContentEven = cxStyle4
           Styles.Inactive = cxStyle1
-          Styles.Selection = cxStyle2
           Styles.Preview = cxStyle2
+          Styles.Selection = cxStyle2
           object cxgrdbclmnGrid1DBTableView1CLI_ID: TcxGridDBColumn
             DataBinding.FieldName = 'CLI_ID'
             Width = 70
@@ -879,10 +878,5 @@ object FrmNFCePesquisaCliente: TFrmNFCePesquisaCliente
       Font.Name = 'Tahoma'
       Font.Style = [fsBold]
     end
-  end
-  object dxskncntrlr1: TdxSkinController
-    SkinName = 'UserSkin'
-    Left = 64
-    Top = 181
   end
 end

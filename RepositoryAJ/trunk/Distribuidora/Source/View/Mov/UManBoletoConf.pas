@@ -26,7 +26,13 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter, cxCustomData, cxFilter, cxData, ACBrBase, ACBrEnterTab, cxCheckBox;
+  dxSkinscxPCPainter, cxCustomData, cxFilter, cxData, ACBrBase, ACBrEnterTab, cxCheckBox,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations, cxButtons,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManBoletoConf = class(TFrmManPadrao)
@@ -67,7 +73,7 @@ type
     dbedtBOLC_CEDENTE_CIDADE: TcxDBTextEdit;
     dbedtBOLC_CEDENTE_UF: TcxDBTextEdit;
     JvSelectDirectory: TJvSelectDirectory;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView;
@@ -97,16 +103,7 @@ type
     dbmmoBOLC_MENSAGEM: TcxDBMemo;
     lbl26: TLabel;
     dbedtBOLC_LOCAL_PAG: TcxDBTextEdit;
-    lbl6: TLabel;
-    dbcbbBOLC_TIPO: TJvDBComboBox;
     lbl27: TLabel;
-    grpCaminho: TGroupBox;
-    lbl28: TLabel;
-    lbl29: TLabel;
-    lbl30: TLabel;
-    dbedtBOLC_CAMINHO_REMESSA: TJvDBComboEdit;
-    dbedtBOLC_CAMINHO_RETORNO: TJvDBComboEdit;
-    dbedtBOLC_CAMINHO_LOGO: TJvDBComboEdit;
     pnlValores: TPanel;
     grpJuros: TGroupBox;
     lbl38: TLabel;
@@ -144,8 +141,6 @@ type
     dbcbbBOLC_MULTA_TIPO: TJvDBComboBox;
     grpVisualizar: TGroupBox;
     dbcbbBOLC_VISUALIZAR: TJvDBComboBox;
-    Label8: TLabel;
-    dbedtBOLC_ULT_REMESSA: TcxDBTextEdit;
     Label9: TLabel;
     dbcbbBOLC_MODALIDADE: TJvDBComboBox;
     dbcbbBOLC_RESPONSAVEL_EMISSAO: TJvDBComboBox;
@@ -167,9 +162,8 @@ type
     dbedtBOLC_CEDENTE_CNPJ_CPF: TcxDBTextEdit;
     Label11: TLabel;
     dbedtBOLC_CEDENTE_TRANSMISSAO: TcxDBTextEdit;
-    tsConfEMail: TTabSheet;
+    tsConfEMail: TcxTabSheet;
     pnlConfEmail: TPanel;
-    Panel5: TPanel;
     lbl42: TLabel;
     lbl43: TLabel;
     lbl44: TLabel;
@@ -184,11 +178,7 @@ type
     dbedtBOLC_AG_CONTA_DIG: TcxDBTextEdit;
     Label13: TLabel;
     dbedtBOLC_MULTA_DIAS: TcxDBTextEdit;
-    Label14: TLabel;
-    dbedtBOLC_EXT_REMESSA: TcxDBTextEdit;
-    Label15: TLabel;
-    dbcbbBOLC_NOME_REMESSA: TJvDBComboBox;
-    tsPagFacil: TTabSheet;
+    tsPagFacil: TcxTabSheet;
     Panel2: TPanel;
     Panel3: TPanel;
     pnl1: TPanel;
@@ -203,13 +193,30 @@ type
     dbedtBOLC_TAM_NOSSO_NUM: TJvDBCalcEdit;
     Label16: TLabel;
     Label17: TLabel;
-    tsSicredi: TTabSheet;
+    tsSicredi: TcxTabSheet;
     Panel4: TPanel;
     Panel6: TPanel;
     Panel7: TPanel;
     GroupBox2: TGroupBox;
     dbedtBOLC_BYTE_SICREDI: TJvDBCalcEdit;
     Label18: TLabel;
+    tsDiretorios: TcxTabSheet;
+    grpCaminho: TGroupBox;
+    lbl28: TLabel;
+    lbl29: TLabel;
+    lbl30: TLabel;
+    lbl46: TLabel;
+    lbl47: TLabel;
+    lbl48: TLabel;
+    dbedtBOLC_CAMINHO_REMESSA: TJvDBComboEdit;
+    dbedtBOLC_CAMINHO_RETORNO: TJvDBComboEdit;
+    dbedtBOLC_CAMINHO_LOGO: TJvDBComboEdit;
+    dbedtBOLC_ULT_REMESSA: TcxDBTextEdit;
+    dbedtBOLC_EXT_REMESSA: TcxDBTextEdit;
+    dbcbbBOLC_NOME_REMESSA: TJvDBComboBox;
+    dbedtBOLC_CAMINHO_REPORT: TJvDBComboEdit;
+    Label8: TLabel;
+    dlgOpen: TOpenDialog;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure dbedtBOLC_CAMINHO_REMESSAButtonClick(Sender: TObject);
@@ -222,7 +229,7 @@ type
     procedure dbedtBOLC_CONTA_NUMEROButtonClick(Sender: TObject);
     procedure dbedtBOLC_CONTA_NUMEROKeyDown(Sender: TObject; var Key: Word;
       Shift: TShiftState);
-    procedure dbcbbBOLC_TIPOChange(Sender: TObject);
+    procedure dbedtBOLC_CAMINHO_REPORTButtonClick(Sender: TObject);
   private
     { Private declarations }
     procedure AjustarControlesTela();
@@ -249,7 +256,6 @@ begin
   pgcManutencao.ActivePage := tsDadosPrincipais;
   dbedtBOLC_CEDENTE_NOME.SetFocus;
   CarregarDadosConta;
-  dbcbbBOLC_TIPOChange(Self);
 end;
 
 procedure TFrmManBoletoConf.btnCancelarClick(Sender: TObject);
@@ -316,30 +322,6 @@ begin
   end;
 end;
 
-procedure TFrmManBoletoConf.dbcbbBOLC_TIPOChange(Sender: TObject);
-begin
-  inherited;
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'C') then
-    lblNomeBoleto.Caption := 'ARQUIVO ENCONTRA-SE NA PASTA DO EXECUTAVEL EM: BOLETOS\REPORT\BOLETOCARNE.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'F') then
-    lblNomeBoleto.Caption := 'ARQUIVO ENCONTRA-SE NA PASTA DO EXECUTAVEL EM: BOLETOS\REPORT\BOLETOFATURA.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'R') then
-    lblNomeBoleto.Caption := 'ARQUIVO ENCONTRA-SE NA PASTA DO EXECUTAVEL EM: BOLETOS\REPORT\BOLETOFR.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'N') then
-    lblNomeBoleto.Caption := 'ARQUIVO ENCONTRA-SE NA PASTA DO EXECUTAVEL EM: BOLETOS\REPORT\BOLETONOVO.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'L') then
-    lblNomeBoleto.Caption := 'ARQUIVO ENCONTRA-SE NA PASTA DO EXECUTAVEL EM: BOLETOS\REPORT\BOLETONOVOALPHA.FR3'
-  else
-  if (DMBoleto.fdqryTB_BOLETO_CONFBOLC_TIPO.AsString = 'P') then
-    lblNomeBoleto.Caption := 'ARQUIVO ENCONTRA-SE NA PASTA DO EXECUTAVEL EM: BOLETOS\REPORT\BOLETOPAGFACIL.FR3'
-  else
-    lblNomeBoleto.Caption := 'ARQUIVO ENCONTRA-SE NA PASTA DO EXECUTAVEL EM: BOLETOS\REPORT\BOLETO.FR3';
-end;
-
 procedure TFrmManBoletoConf.dbedtBOLC_CAMINHO_LOGOButtonClick(Sender: TObject);
 begin
   inherited;
@@ -353,6 +335,18 @@ begin
   inherited;
   if (JvSelectDirectory.Execute) then
     DMBoleto.fdqryTB_BOLETO_CONFBOLC_CAMINHO_REMESSA.AsString :=  JvSelectDirectory.Directory;
+end;
+
+procedure TFrmManBoletoConf.dbedtBOLC_CAMINHO_REPORTButtonClick(
+  Sender: TObject);
+begin
+  inherited;
+  dlgOpen.Title := 'Selecione o report para Boleto';
+  dlgOpen.InitialDir := ExtractFileDir(application.ExeName);
+  if dlgOpen.Execute then
+  begin
+    DMBoleto.fdqryTB_BOLETO_CONFBOLC_CAMINHO_REPORT.AsString := dlgOpen.FileName;
+  end;
 end;
 
 procedure TFrmManBoletoConf.dbedtBOLC_CAMINHO_RETORNOButtonClick(
@@ -441,7 +435,7 @@ procedure TFrmManBoletoConf.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
   try
-    if (pgcManutencao.ActivePage = tsAuditoria) then
+    if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
     begin
       // Abrir Query Auditoria
       UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_BOLETO_CONF', DMBoleto.fdqryTB_BOLETO_CONFBOLC_ID.AsString, DMBoleto.fdtrnsBoleto);

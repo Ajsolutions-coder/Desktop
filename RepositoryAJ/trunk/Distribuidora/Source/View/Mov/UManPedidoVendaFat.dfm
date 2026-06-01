@@ -2,14 +2,14 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
   Caption = 'Manuten'#231#227'o de Pedido de Venda - FATURAMENTO'
   ClientHeight = 657
   ClientWidth = 1119
-  ExplicitWidth = 1131
-  ExplicitHeight = 695
+  ExplicitWidth = 1135
+  ExplicitHeight = 696
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 597
     Width = 1119
-    ExplicitTop = 596
-    ExplicitWidth = 1115
+    ExplicitTop = 597
+    ExplicitWidth = 1119
     object lblAlertaEstoque: TLabel [0]
       Left = 2
       Top = 8
@@ -28,17 +28,20 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
     inherited btnCancelar: TcxButton
       Left = 814
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 810
+      ExplicitLeft = 814
     end
     inherited btnConfirmar: TcxButton
       Left = 915
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 911
+      ExplicitLeft = 915
     end
     inherited btnFechar: TcxButton
       Left = 1016
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1012
+      ExplicitLeft = 1016
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
     object btnFinanceiro: TcxButton
       Left = 713
@@ -60,32 +63,34 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnFinanceiroClick
-      ExplicitLeft = 709
     end
   end
   inherited pnlDados: TPanel
     Width = 1119
     Height = 597
-    ExplicitWidth = 1115
-    ExplicitHeight = 596
-    inherited pgcManutencao: TPageControl
+    ExplicitWidth = 1119
+    ExplicitHeight = 597
+    inherited pgcManutencao: TcxPageControl
       Width = 1115
       Height = 524
       ParentFont = False
-      ExplicitWidth = 1111
-      ExplicitHeight = 523
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 1107
-        ExplicitHeight = 496
+      ExplicitWidth = 1115
+      ExplicitHeight = 524
+      ClientRectBottom = 524
+      ClientRectRight = 1115
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 1115
+        ExplicitHeight = 500
         inherited pnlDadosPrincipais: TPanel
-          Width = 1107
-          Height = 496
-          ExplicitWidth = 1103
-          ExplicitHeight = 495
+          Width = 1115
+          Height = 500
+          ExplicitWidth = 1115
+          ExplicitHeight = 500
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
-            Width = 1103
+            Width = 1111
             Height = 116
             Align = alTop
             BevelOuter = bvNone
@@ -98,12 +103,11 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
             ParentFont = False
             ShowCaption = False
             TabOrder = 0
-            ExplicitWidth = 1099
             object grpCabecalho: TGroupBox
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 866
+              Width = 874
               Height = 110
               Align = alClient
               Caption = '| Venda |'
@@ -114,7 +118,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 862
               object lbl11: TLabel
                 Left = 84
                 Top = 20
@@ -1096,7 +1099,7 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
             end
             object grpCalcular: TGroupBox
               AlignWithMargins = True
-              Left = 875
+              Left = 883
               Top = 3
               Width = 225
               Height = 110
@@ -1109,7 +1112,7 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 871
+              ExplicitLeft = 875
               DesignSize = (
                 225
                 110)
@@ -1315,8 +1318,8 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
           object pnlProdutos: TPanel
             Left = 2
             Top = 118
-            Width = 1103
-            Height = 376
+            Width = 1111
+            Height = 380
             Align = alClient
             BevelOuter = bvNone
             Caption = 'pnlProdutos'
@@ -1327,8 +1330,8 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 1099
-            ExplicitHeight = 375
+            ExplicitWidth = 1103
+            ExplicitHeight = 376
             object grpProdutos: TGroupBox
               AlignWithMargins = True
               Left = 3
@@ -1349,8 +1352,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
               ParentBiDiMode = False
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 1093
-              ExplicitHeight = 369
               object pnl1: TPanel
                 Left = 5
                 Top = 15
@@ -1367,7 +1368,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
                 Font.Style = [fsBold]
                 ParentFont = False
                 TabOrder = 1
-                ExplicitWidth = 1083
                 object btnDesmarcar: TBitBtn
                   Left = 33
                   Top = 4
@@ -1488,8 +1488,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
                 Font.Style = []
                 ParentFont = False
                 TabOrder = 0
-                ExplicitWidth = 1083
-                ExplicitHeight = 317
                 object cxgrdbtblvwItens: TcxGridDBTableView
                   Navigator.Buttons.CustomButtons = <>
                   ScrollbarAnnotations.CustomAnnotations = <>
@@ -1640,365 +1638,121 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
           end
         end
       end
-      object tsFinanceiro: TTabSheet
-        Caption = 'Financeiro'
-        ImageIndex = 1
-        object pnlFinanceiro: TPanel
-          Left = 0
-          Top = 0
-          Width = 1107
-          Height = 496
-          Align = alClient
-          BevelInner = bvRaised
-          BevelOuter = bvLowered
-          Caption = 'pnlFinanceiro'
+    end
+    object tsFinanceiro: TTabSheet
+      Caption = 'Financeiro'
+      ImageIndex = 1
+      ExplicitWidth = 0
+      ExplicitHeight = 0
+      object pnlFinanceiro: TPanel
+        Left = 0
+        Top = 0
+        Width = 1107
+        Height = 496
+        Align = alClient
+        BevelInner = bvRaised
+        BevelOuter = bvLowered
+        Caption = 'pnlFinanceiro'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        Padding.Left = 3
+        Padding.Right = 3
+        Padding.Bottom = 3
+        ParentBackground = False
+        ParentFont = False
+        ShowCaption = False
+        TabOrder = 0
+        object grpAVista: TGroupBox
+          Left = 545
+          Top = 2
+          Width = 557
+          Height = 425
+          Align = alRight
+          Caption = '| Receber '#224' Vista |'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -11
           Font.Name = 'Tahoma'
-          Font.Style = []
-          Padding.Left = 3
-          Padding.Right = 3
-          Padding.Bottom = 3
-          ParentBackground = False
+          Font.Style = [fsBold]
           ParentFont = False
-          ShowCaption = False
-          TabOrder = 0
-          object grpAVista: TGroupBox
-            Left = 545
-            Top = 2
-            Width = 557
-            Height = 425
-            Align = alRight
-            Caption = '| Receber '#224' Vista |'
+          TabOrder = 1
+          DesignSize = (
+            557
+            453)
+          object lbl6: TLabel
+            Left = 9
+            Top = 19
+            Width = 83
+            Height = 13
+            Caption = 'Valor em Dinheiro'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = clNavy
             Font.Height = -11
             Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
+            Font.Style = []
             ParentFont = False
-            TabOrder = 1
-            DesignSize = (
-              557
-              425)
-            object lbl6: TLabel
-              Left = 9
-              Top = 19
-              Width = 83
-              Height = 13
-              Caption = 'Valor em Dinheiro'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl42: TLabel
-              Left = 118
-              Top = 19
-              Width = 60
-              Height = 13
-              Caption = 'Valor Cart'#227'o'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl9: TLabel
-              Left = 227
-              Top = 19
-              Width = 86
-              Height = 13
-              Caption = 'Cr'#233'dito do Cliente'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl55: TLabel
-              Left = 394
-              Top = 19
-              Width = 91
-              Height = 13
-              Caption = 'Descri'#231#227'o do Caixa'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl56: TLabel
-              Left = 327
-              Top = 19
-              Width = 27
-              Height = 13
-              Caption = 'Caixa'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object dbedtPEV_VALOR_RECEBIDO_DINHEIRO: TJvDBCalcEdit
-              Left = 9
-              Top = 35
-              Width = 103
-              Height = 21
-              DisplayFormat = ',0.00'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              ParentFont = False
-              TabOrder = 0
-              DecimalPlacesAlwaysShown = True
-              OnExit = dbedtPEV_VALOR_RECEBIDO_DINHEIROExit
-              DataField = 'PEV_VALOR_RECEBIDO_DINHEIRO'
-              DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-            end
-            object dbedtPEV_VALOR_RECEBIDO_CARTAO: TJvDBCalcEdit
-              Left = 118
-              Top = 35
-              Width = 103
-              Height = 21
-              DisplayFormat = ',0.00'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              ParentFont = False
-              TabOrder = 1
-              DecimalPlacesAlwaysShown = True
-              OnExit = dbedtPEV_VALOR_RECEBIDO_CARTAOExit
-              DataField = 'PEV_VALOR_RECEBIDO_CARTAO'
-              DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-            end
-            object pnlControleRec2: TPanel
-              Left = 2
-              Top = 55
-              Width = 553
-              Height = 368
-              Align = alBottom
-              BevelInner = bvRaised
-              BevelOuter = bvLowered
-              Caption = 'Recebimentos'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -16
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              ParentBackground = False
-              ParentFont = False
-              ShowCaption = False
-              TabOrder = 2
-              object cxgrdRecebimentos2: TcxGrid
-                Left = 2
-                Top = 2
-                Width = 549
-                Height = 364
-                Align = alClient
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-                TabOrder = 0
-                object cxgrdbtblvw2: TcxGridDBTableView
-                  Navigator.Buttons.CustomButtons = <>
-                  ScrollbarAnnotations.CustomAnnotations = <>
-                  DataController.DataSource = DMPedidoVenda.dsLISTA_RECEBIMENTO_2
-                  DataController.Summary.DefaultGroupSummaryItems = <>
-                  DataController.Summary.FooterSummaryItems = <
-                    item
-                      Format = ',0'
-                      Kind = skCount
-                      FieldName = 'REC_ID'
-                      Column = cxgrdbclmn1
-                    end
-                    item
-                      Format = ',0.00'
-                      Kind = skSum
-                      FieldName = 'REC_VALOR'
-                      Column = cxgrdbclmn4
-                    end
-                    item
-                      Format = ',0.00'
-                      Kind = skSum
-                      FieldName = 'VALOR_ABERTO'
-                      Column = cxgrdbclmn5
-                    end>
-                  DataController.Summary.SummaryGroups = <>
-                  OptionsData.CancelOnExit = False
-                  OptionsData.Deleting = False
-                  OptionsData.DeletingConfirmation = False
-                  OptionsData.Inserting = False
-                  OptionsView.Footer = True
-                  OptionsView.GroupByBox = False
-                  OptionsView.Indicator = True
-                  Styles.Content = cxstylCor1
-                  Styles.ContentEven = cxstylCor2
-                  object cxgrdbclmn1: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_STATUS'
-                    PropertiesClassName = 'TcxImageComboBoxProperties'
-                    Properties.Images = ilFinanceiro
-                    Properties.Items = <
-                      item
-                        Description = 'ABERTO'
-                        ImageIndex = 0
-                        Value = 'AB'
-                      end
-                      item
-                        Description = 'CANCELADO'
-                        ImageIndex = 1
-                        Value = 'CN'
-                      end
-                      item
-                        Description = 'BAIXADO'
-                        ImageIndex = 2
-                        Value = 'BX'
-                      end
-                      item
-                        Description = 'PARCIALMENTE BAIXADO'
-                        ImageIndex = 10
-                        Value = 'PB'
-                      end
-                      item
-                        Description = 'PAGO NO CART'#195'O'
-                        ImageIndex = 11
-                        Value = 'PC'
-                      end>
-                    Properties.PopupAlignment = taCenter
-                    Properties.ShowDescriptions = False
-                    Options.Editing = False
-                    Width = 44
-                  end
-                  object cxgrdbclmncxgrdbtblvw2REC_ID: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_ID'
-                    Width = 73
-                  end
-                  object cxgrdbclmn2: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_DOCUMENTO'
-                    Options.Editing = False
-                    Width = 104
-                  end
-                  object cxgrdbclmn3: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_DT_VENCIMENTO'
-                    Width = 81
-                  end
-                  object cxgrdbclmn4: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_VALOR'
-                    Options.Editing = False
-                    Styles.Content = cxstylCor3
-                    Width = 82
-                  end
-                  object cxgrdbclmn5: TcxGridDBColumn
-                    DataBinding.FieldName = 'VALOR_ABERTO'
-                    Options.Editing = False
-                    Styles.Content = cxstylCor3
-                    Width = 81
-                  end
-                end
-                object cxgrdlvl2: TcxGridLevel
-                  GridView = cxgrdbtblvw2
-                end
-              end
-            end
-            object dbedtPEV_VALOR_RECEBIDO_CREDITO: TJvDBCalcEdit
-              Left = 227
-              Top = 35
-              Width = 94
-              Height = 21
-              DisplayFormat = ',0.00'
-              Enabled = False
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-              TabOrder = 3
-              DisabledTextColor = clDefault
-              DecimalPlacesAlwaysShown = True
-              DataField = 'PEV_VALOR_RECEBIDO_CREDITO'
-              DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-            end
-            object dbedtPEV_CAIXA: TJvDBComboEdit
-              Left = 327
-              Top = 35
-              Width = 61
-              Height = 21
-              DataField = 'PEV_CAIXA'
-              DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              Glyph.Data = {
-                36030000424D3603000000000000360000002800000010000000100000000100
-                18000000000000030000120B0000120B00000000000000000000FF00FF4A667C
-                BE9596FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FF6B9CC31E89E84B7AA3C89693FF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF4BB4FE51B5FF
-                2089E94B7AA2C69592FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FF51B7FE51B3FF1D87E64E7AA0CA9792FF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                51B7FE4EB2FF1F89E64E7BA2B99497FF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF52B8FE4BB1FF2787D95F6A76FF
-                00FFB0857FC09F94C09F96BC988EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FF55BDFFB5D6EDBF9D92BB9B8CE7DAC2FFFFE3FFFFE5FDFADAD8C3
-                B3B58D85FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFCEA795FD
-                EEBEFFFFD8FFFFDAFFFFDBFFFFE6FFFFFBEADDDCAE837FFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFC1A091FBDCA8FEF7D0FFFFDBFFFFE3FFFFF8FFFF
-                FDFFFFFDC6A99CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1A091FEE3ACF1
-                C491FCF2CAFFFFDDFFFFE4FFFFF7FFFFF7FFFFE9EEE5CBB9948CFF00FFFF00FF
-                FF00FFFF00FFFF00FFC2A191FFE6AEEEB581F7DCAEFEFDD8FFFFDFFFFFE3FFFF
-                E4FFFFE0F3ECD2BB968EFF00FFFF00FFFF00FFFF00FFFF00FFBC978CFBE7B7F4
-                C791F2C994F8E5B9FEFCD8FFFFDDFFFFDCFFFFE0E2D2BAB68E86FF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFD9C3A9FFFEE5F7DCB8F2C994F5D4A5FAE8BDFDF4
-                C9FDFBD6B69089FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB58D85E8
-                DEDDFFFEF2F9D8A3F4C48CF9D49FFDEAB8D0B49FB89086FF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFAD827FC9AA9EEFE0B7EFDFB2E7CEACB890
-                86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
-              ParentFont = False
-              TabOrder = 4
-              OnButtonClick = dbedtPEV_CAIXAButtonClick
-              OnExit = dbedtPEV_CAIXAExit
-              OnKeyDown = dbedtPEV_CAIXAKeyDown
-              DisabledTextColor = clBlack
-            end
-            object edtNomeCaixa: TcxTextEdit
-              Left = 394
-              Top = 35
-              Anchors = [akLeft, akTop, akRight]
-              Enabled = False
-              ParentFont = False
-              Properties.AutoSelect = False
-              Properties.HideSelection = False
-              StyleDisabled.Color = clWindow
-              StyleDisabled.TextColor = clBackground
-              TabOrder = 5
-              Width = 154
-            end
           end
-          object grpRecebimentos: TGroupBox
-            Left = 5
-            Top = 2
-            Width = 535
-            Height = 425
-            Align = alLeft
-            Caption = '| Recebimentos |'
+          object lbl42: TLabel
+            Left = 118
+            Top = 19
+            Width = 60
+            Height = 13
+            Caption = 'Valor Cart'#227'o'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl9: TLabel
+            Left = 227
+            Top = 19
+            Width = 86
+            Height = 13
+            Caption = 'Cr'#233'dito do Cliente'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl55: TLabel
+            Left = 394
+            Top = 19
+            Width = 91
+            Height = 13
+            Caption = 'Descri'#231#227'o do Caixa'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl56: TLabel
+            Left = 327
+            Top = 19
+            Width = 27
+            Height = 13
+            Caption = 'Caixa'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object dbedtPEV_VALOR_RECEBIDO_DINHEIRO: TJvDBCalcEdit
+            Left = 9
+            Top = 35
+            Width = 103
+            Height = 21
+            DisplayFormat = ',0.00'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
@@ -2006,437 +1760,706 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            object lbl7: TLabel
-              Left = 5
-              Top = 19
-              Width = 87
-              Height = 13
-              Caption = 'Forma Pagamento'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl8: TLabel
-              Left = 148
-              Top = 19
-              Width = 49
-              Height = 13
-              Caption = 'Descri'#231#227'o '
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object btnAlterarMarca: TSpeedButton
-              Left = 270
-              Top = 172
-              Width = 25
-              Height = 21
-              Hint = 'Editar Cliente'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              Glyph.Data = {
-                36060000424D3606000000000000360000002800000020000000100000000100
-                18000000000000060000120B0000120B00000000000000000000FF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA46769A46769
-                A46769A46769A46769A46769A46769A46769A46769A46769A46769A46769A467
-                69FF00FFFF00FFFF00FF9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C
-                9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9CFF00FFFF00FFFF00FFA46769FCEACE
-                F0D8BADCC1A0C4AA89BFA480CFAF82DCB581E2B87EE7BC7EE9BD7FEFC481A467
-                69FF00FFFF00FFFF00FF9C9C9CEBEBEBDEDEDECCCCCCB8B8B8B2B2B2BABABABE
-                BEBEBFBFBFC1C1C1C2C2C2C6C6C69C9C9CFF00FFFF00FFFF00FFA0675BFEEFDA
-                F6E0C6302D2D212527374546998468AD926FC2A074DCB27AE7BC7EEFC481A467
-                69FF00FFFF00FFFF00FF959595F0F0F0E5E5E5656565585858777777989898A4
-                A4A4AEAEAEBBBBBBC1C1C1C6C6C69C9C9CFF00FFFF00FFFF00FFA0675BFFF4E5
-                F7E5CF9C8F800D46630362920B3B544B4741917B5EB5976CD1AB74E9BF7DA467
-                69FF00FFFF00FFFF00FF959595F5F5F5E9E9E9A4A4A46A6A6A7676766161617E
-                7E7E909090A5A5A5B4B4B4C1C1C19C9C9CFF00FFFF00FFFF00FFA7756BFFFBF0
-                F8EADCEEDDCA22576C165E82745D657D52545E3F39867258A78C66CEAA73A065
-                67FF00FFFF00FFFF00FF9F9F9FF9F9F9EFEFEFE4E4E47D7D7D7F7F7F82828281
-                81816666668888889D9D9DB2B2B2999999FF00FFFF00FFFF00FFA7756BFFFFFC
-                FAF0E6F8EADA8F9F9D62555DDD908CB879798E57575B3D377D6B519A815D925C
-                5EFF00FFFF00FFFF00FF9F9F9FFEFEFEF3F3F3EEEEEEACACAC949494C4C4C4AD
-                ADAD8B8B8B6363638080809393938F8F8FFF00FFFF00FFFF00FFBC8268FFFFFF
-                FEF7F2FAEFE6F0E5D56B5D62E9A4A1CF9090B27575875353583C357A69508153
-                54FF00FFFF00FFFF00FFA6A6A6FFFFFFF9F9F9F3F3F3E9E9E97E7E7ED1D1D1C0
-                C0C0A8A8A88686866161617F7F7F838383FF00FFFF00FFFF00FFBC8268FFFFFF
-                FFFEFCFCF6F0FAEFE6EBDCCE8C5E5DE2A1A1CE8F8FB476768652525C3F38764C
-                4EFF00FFFF00FFFF00FFA6A6A6FFFFFFFEFEFEF8F8F8F3F3F3E4E4E48D8D8DCF
-                CFCFBFBFBFA9A9A98585856464647B7B7BFF00FFFF00FFFF00FFD1926DFFFFFF
-                FFFFFFFFFEFCFEF7F0FAEFE5E1CEC0875958E1A1A1CC8E8EB07474865151633B
-                3CFF00FFFF00FFFF00FFB1B1B1FFFFFFFFFFFFFEFEFEF9F9F9F3F3F3DBDBDB88
-                8888CECECEBEBEBEA7A7A7848484696969FF00FFFF00FFFF00FFD1926DFFFFFF
-                FFFFFFFFFFFFFFFEFCFCF7F0FAEFE5D7C1B58A5B5BE6A6A6CA8B8BB675757E44
-                423E4145FF00FFFF00FFB1B1B1FFFFFFFFFFFFFFFFFFFEFEFEF8F8F8F3F3F3D2
-                D2D28B8B8BD2D2D2BCBCBCAAAAAA7979795C5C5CFF00FFFF00FFDA9D75FFFFFF
-                FFFFFFFFFFFFFFFFFFFFFEFCFCF6EFFCF3E6CFB5AA976666EFAAA98C6D731E79
-                9F0C98BD0C98BDFF00FFB8B8B8FFFFFFFFFFFFFFFFFFFFFFFFFEFEFEF8F8F8F4
-                F4F4CBCBCB969696D7D7D7959595919191909090909090FF00FFDA9D75FFFFFF
-                FFFFFFFFFFFFFFFFFFFFFFFFFFFEFBFFFEF7DAC1BA955F569E5D582D84A706BB
-                F0008EDE000F95000081B8B8B8FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDFDFDFC
-                FCFCD6D6D68D8D8D9292929E9E9E9F9F9F9191917474746A6A6AE7AB79FFFFFF
-                FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDCC7C5A56B5FD1914F068FC10393
-                DE0320BA0318B2010B99BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
-                FFFFDBDBDB999999A3A3A38D8D8D928F92878787848484767676E7AB79FBF4F0
-                FBF4EFFAF3EFFAF3EFF8F2EFF7F2EFF7F2EFD8C2C0A56B5FC1836CFF00FF0263
-                BF2F45ED1031D3010A95BFBFBFF8F8F8F7F7F7F7F7F7F7F7F7F6F6F6F6F6F6F6
-                F6F6D7D7D7999999AAAAAAFF00FF888888BABABA9C9C9C757575E7AB79D1926D
-                D1926DD1926DD1926DD1926DD1926DD1926DD1926DA56B5FFF00FFFF00FFFF00
-                FF2732D00C19B4FF00FFBFBFBFB1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1
-                B1B1B1B1B1999999FF00FFFF00FFFF00FFAAAAAA8C8C8CFF00FF}
-              NumGlyphs = 2
-              ParentFont = False
-            end
-            object btnIncluirMarca: TSpeedButton
-              Left = 244
-              Top = 172
-              Width = 25
-              Height = 21
-              Hint = 'Incluir Cliente'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              Glyph.Data = {
-                36060000424D3606000000000000360000002800000020000000100000000100
-                18000000000000060000120B0000120B00000000000000000000FF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
-                6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A70DA31B08780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDF808080686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A70EAA1D08780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDF848484686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A70EA81C08780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDF838383686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A710AA1F08780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDF858585686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                08780E08780E08780E08780E08780E76F9A719B02C08780E08780E08780E0878
-                0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
-                DFDF8C8C8C686868686868686868686868686868FF00FFFF00FFFF00FF08780E
-                76F9A755E38349DA7242D36837C8562AB94322B3371CB23016AF270FA81D0EA9
-                1B0DA21B08780EFF00FFFF00FF686868DFDFDFC4C4C4B9B9B9B2B2B2A7A7A799
-                99999292928F8F8F8A8A8A8383838383837F7F7F686868FF00FFFF00FF08780E
-                76F9A776F9A776F9A776F9A776F9A776F9A72CBB4876F9A776F9A776F9A776F9
-                A776F9A708780EFF00FFFF00FF686868DFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF
-                DFDF9B9B9BDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF686868FF00FFFF00FFFF00FF
-                08780E08780E08780E08780E08780E76F9A73CCB5D08780E08780E08780E0878
-                0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
-                DFDFABABAB686868686868686868686868686868FF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A749D97208780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDFB9B9B9686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A755E28208780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDFC3C3C3686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A763F09708780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDFD1D1D1686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A776F9A708780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDFDFDFDF686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
-                6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
-              NumGlyphs = 2
-              ParentFont = False
-            end
-            object btnIncluirFormaPagto: TSpeedButton
-              Left = 94
-              Top = 35
-              Width = 25
-              Height = 21
-              Hint = 'Incluir Cliente'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              Glyph.Data = {
-                36060000424D3606000000000000360000002800000020000000100000000100
-                18000000000000060000120B0000120B00000000000000000000FF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
-                6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A70DA31B08780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDF808080686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A70EAA1D08780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDF848484686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A70EA81C08780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDF838383686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A710AA1F08780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDF858585686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                08780E08780E08780E08780E08780E76F9A719B02C08780E08780E08780E0878
-                0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
-                DFDF8C8C8C686868686868686868686868686868FF00FFFF00FFFF00FF08780E
-                76F9A755E38349DA7242D36837C8562AB94322B3371CB23016AF270FA81D0EA9
-                1B0DA21B08780EFF00FFFF00FF686868DFDFDFC4C4C4B9B9B9B2B2B2A7A7A799
-                99999292928F8F8F8A8A8A8383838383837F7F7F686868FF00FFFF00FF08780E
-                76F9A776F9A776F9A776F9A776F9A776F9A72CBB4876F9A776F9A776F9A776F9
-                A776F9A708780EFF00FFFF00FF686868DFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF
-                DFDF9B9B9BDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF686868FF00FFFF00FFFF00FF
-                08780E08780E08780E08780E08780E76F9A73CCB5D08780E08780E08780E0878
-                0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
-                DFDFABABAB686868686868686868686868686868FF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A749D97208780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDFB9B9B9686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A755E28208780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDFC3C3C3686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A763F09708780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDFD1D1D1686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF08780E76F9A776F9A708780EFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
-                DFDFDFDFDF686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
-                6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
-              NumGlyphs = 2
-              ParentFont = False
-              OnClick = btnIncluirFormaPagtoClick
-            end
-            object pnlRecebimento: TPanel
-              Left = 2
-              Top = 55
-              Width = 531
-              Height = 368
-              Align = alBottom
-              BevelInner = bvRaised
-              BevelOuter = bvLowered
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentBackground = False
-              ParentFont = False
-              ShowCaption = False
-              TabOrder = 1
-              object cxgrdRecebimentos: TcxGrid
-                Left = 2
-                Top = 2
-                Width = 527
-                Height = 364
-                Align = alClient
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-                TabOrder = 0
-                object cxgrdbtblvwRecebimentosDBTableView1: TcxGridDBTableView
-                  Navigator.Buttons.CustomButtons = <>
-                  ScrollbarAnnotations.CustomAnnotations = <>
-                  DataController.DataSource = DMPedidoVenda.dsLISTA_RECEBIMENTO
-                  DataController.Summary.DefaultGroupSummaryItems = <>
-                  DataController.Summary.FooterSummaryItems = <
-                    item
-                      Format = ',0'
-                      Kind = skCount
-                      FieldName = 'REC_ID'
-                      Column = cxgrdbclmnRecebimentosDBTableView1REC_STATUS
-                    end
-                    item
-                      Format = ',0.00'
-                      Kind = skSum
-                      FieldName = 'REC_VALOR'
-                      Column = cxgrdbclmnRecebimentosDBTableView1REC_VALOR
-                    end
-                    item
-                      Format = ',0.00'
-                      Kind = skSum
-                      FieldName = 'VALOR_ABERTO'
-                      Column = cxgrdbclmnRecebimentosDBTableView1VALOR_ABERTO
-                    end>
-                  DataController.Summary.SummaryGroups = <>
-                  OptionsData.CancelOnExit = False
-                  OptionsData.Deleting = False
-                  OptionsData.DeletingConfirmation = False
-                  OptionsData.Inserting = False
-                  OptionsView.Footer = True
-                  OptionsView.GroupByBox = False
-                  OptionsView.Indicator = True
-                  Styles.Content = cxstylCor1
-                  Styles.ContentEven = cxstylCor2
-                  object cxgrdbclmnRecebimentosDBTableView1REC_STATUS: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_STATUS'
-                    PropertiesClassName = 'TcxImageComboBoxProperties'
-                    Properties.Images = ilFinanceiro
-                    Properties.Items = <
-                      item
-                        Description = 'ABERTO'
-                        ImageIndex = 0
-                        Value = 'AB'
-                      end
-                      item
-                        Description = 'CANCELADO'
-                        ImageIndex = 1
-                        Value = 'CN'
-                      end
-                      item
-                        Description = 'BAIXADO'
-                        ImageIndex = 2
-                        Value = 'BX'
-                      end
-                      item
-                        Description = 'PARCIALMENTE BAIXADO'
-                        ImageIndex = 10
-                        Value = 'PB'
-                      end
-                      item
-                        Description = 'PAGO NO CART'#195'O'
-                        ImageIndex = 11
-                        Value = 'PC'
-                      end
-                      item
-                        Description = 'BOLETO'
-                        ImageIndex = 12
-                        Value = 'BL'
-                      end>
-                    Properties.PopupAlignment = taCenter
-                    Properties.ShowDescriptions = False
-                    Options.Editing = False
-                    Width = 44
-                  end
-                  object cxgrdbclmnRecebimentosDBTableView1REC_ID: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_ID'
-                    Width = 70
-                  end
-                  object cxgrdbclmnRecebimentosDBTableView1REC_DOCUMENTO: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_DOCUMENTO'
-                    Options.Editing = False
-                    Width = 104
-                  end
-                  object cxgrdbclmnRecebimentosDBTableView1REC_DT_VENCIMENTO: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_DT_VENCIMENTO'
-                    Width = 81
-                  end
-                  object cxgrdbclmnRecebimentosDBTableView1REC_VALOR: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_VALOR'
-                    Options.Editing = False
-                    Styles.Content = cxstylCor3
-                    Width = 82
-                  end
-                  object cxgrdbclmnRecebimentosDBTableView1VALOR_ABERTO: TcxGridDBColumn
-                    DataBinding.FieldName = 'VALOR_ABERTO'
-                    Options.Editing = False
-                    Styles.Content = cxstylCor3
-                    Width = 81
-                  end
-                end
-                object cxgrdlvlRecebimentosLevel1: TcxGridLevel
-                  GridView = cxgrdbtblvwRecebimentosDBTableView1
-                end
-              end
-            end
-            object edtFormaPagto: TcxTextEdit
-              Left = 146
-              Top = 35
-              Enabled = False
-              ParentFont = False
-              Properties.AutoSelect = False
-              Properties.HideSelection = False
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clWindowText
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.Color = clWindow
-              StyleDisabled.TextColor = clDefault
-              TabOrder = 0
-              Width = 376
-            end
-            object dbedtPEV_FORMA_PAGAMENTO: TJvDBComboEdit
-              Left = 4
-              Top = 35
-              Width = 89
-              Height = 21
-              DataField = 'PEV_FORMA_PAGAMENTO'
-              DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              Glyph.Data = {
-                36030000424D3603000000000000360000002800000010000000100000000100
-                18000000000000030000120B0000120B00000000000000000000FF00FF4A667C
-                BE9596FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FF6B9CC31E89E84B7AA3C89693FF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF4BB4FE51B5FF
-                2089E94B7AA2C69592FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FF51B7FE51B3FF1D87E64E7AA0CA9792FF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                51B7FE4EB2FF1F89E64E7BA2B99497FF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF52B8FE4BB1FF2787D95F6A76FF
-                00FFB0857FC09F94C09F96BC988EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FF55BDFFB5D6EDBF9D92BB9B8CE7DAC2FFFFE3FFFFE5FDFADAD8C3
-                B3B58D85FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFCEA795FD
-                EEBEFFFFD8FFFFDAFFFFDBFFFFE6FFFFFBEADDDCAE837FFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFC1A091FBDCA8FEF7D0FFFFDBFFFFE3FFFFF8FFFF
-                FDFFFFFDC6A99CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1A091FEE3ACF1
-                C491FCF2CAFFFFDDFFFFE4FFFFF7FFFFF7FFFFE9EEE5CBB9948CFF00FFFF00FF
-                FF00FFFF00FFFF00FFC2A191FFE6AEEEB581F7DCAEFEFDD8FFFFDFFFFFE3FFFF
-                E4FFFFE0F3ECD2BB968EFF00FFFF00FFFF00FFFF00FFFF00FFBC978CFBE7B7F4
-                C791F2C994F8E5B9FEFCD8FFFFDDFFFFDCFFFFE0E2D2BAB68E86FF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFD9C3A9FFFEE5F7DCB8F2C994F5D4A5FAE8BDFDF4
-                C9FDFBD6B69089FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB58D85E8
-                DEDDFFFEF2F9D8A3F4C48CF9D49FFDEAB8D0B49FB89086FF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFAD827FC9AA9EEFE0B7EFDFB2E7CEACB890
-                86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
-              ParentFont = False
-              TabOrder = 2
-              OnButtonClick = dbedtPEV_FORMA_PAGAMENTOButtonClick
-              OnExit = dbedtPEV_FORMA_PAGAMENTOExit
-              OnKeyDown = dbedtPEV_FORMA_PAGAMENTOKeyDown
-              DisabledTextColor = clDefault
-            end
+            DecimalPlacesAlwaysShown = True
+            OnExit = dbedtPEV_VALOR_RECEBIDO_DINHEIROExit
+            DataField = 'PEV_VALOR_RECEBIDO_DINHEIRO'
+            DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
           end
-          object pnlControleRecebimentos: TPanel
-            Left = 5
-            Top = 427
-            Width = 1097
-            Height = 64
+          object dbedtPEV_VALOR_RECEBIDO_CARTAO: TJvDBCalcEdit
+            Left = 118
+            Top = 35
+            Width = 103
+            Height = 21
+            DisplayFormat = ',0.00'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 1
+            DecimalPlacesAlwaysShown = True
+            OnExit = dbedtPEV_VALOR_RECEBIDO_CARTAOExit
+            DataField = 'PEV_VALOR_RECEBIDO_CARTAO'
+            DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
+          end
+          object pnlControleRec2: TPanel
+            Left = 2
+            Top = 83
+            Width = 553
+            Height = 368
             Align = alBottom
             BevelInner = bvRaised
             BevelOuter = bvLowered
-            Caption = 'pnlControleRecebimentos'
+            Caption = 'Recebimentos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentBackground = False
+            ParentFont = False
+            ShowCaption = False
+            TabOrder = 2
+            ExplicitTop = 55
+            object cxgrdRecebimentos2: TcxGrid
+              Left = 2
+              Top = 2
+              Width = 549
+              Height = 364
+              Align = alClient
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 0
+              object cxgrdbtblvw2: TcxGridDBTableView
+                Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
+                DataController.DataSource = DMPedidoVenda.dsLISTA_RECEBIMENTO_2
+                DataController.Summary.DefaultGroupSummaryItems = <>
+                DataController.Summary.FooterSummaryItems = <
+                  item
+                    Format = ',0'
+                    Kind = skCount
+                    FieldName = 'REC_ID'
+                    Column = cxgrdbclmn1
+                  end
+                  item
+                    Format = ',0.00'
+                    Kind = skSum
+                    FieldName = 'REC_VALOR'
+                    Column = cxgrdbclmn4
+                  end
+                  item
+                    Format = ',0.00'
+                    Kind = skSum
+                    FieldName = 'VALOR_ABERTO'
+                    Column = cxgrdbclmn5
+                  end>
+                DataController.Summary.SummaryGroups = <>
+                OptionsData.CancelOnExit = False
+                OptionsData.Deleting = False
+                OptionsData.DeletingConfirmation = False
+                OptionsData.Inserting = False
+                OptionsView.Footer = True
+                OptionsView.GroupByBox = False
+                OptionsView.Indicator = True
+                Styles.Content = cxstylCor1
+                Styles.ContentEven = cxstylCor2
+                object cxgrdbclmn1: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_STATUS'
+                  PropertiesClassName = 'TcxImageComboBoxProperties'
+                  Properties.Images = ilFinanceiro
+                  Properties.Items = <
+                    item
+                      Description = 'ABERTO'
+                      ImageIndex = 0
+                      Value = 'AB'
+                    end
+                    item
+                      Description = 'CANCELADO'
+                      ImageIndex = 1
+                      Value = 'CN'
+                    end
+                    item
+                      Description = 'BAIXADO'
+                      ImageIndex = 2
+                      Value = 'BX'
+                    end
+                    item
+                      Description = 'PARCIALMENTE BAIXADO'
+                      ImageIndex = 10
+                      Value = 'PB'
+                    end
+                    item
+                      Description = 'PAGO NO CART'#195'O'
+                      ImageIndex = 11
+                      Value = 'PC'
+                    end>
+                  Properties.PopupAlignment = taCenter
+                  Properties.ShowDescriptions = False
+                  Options.Editing = False
+                  Width = 44
+                end
+                object cxgrdbclmncxgrdbtblvw2REC_ID: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_ID'
+                  Width = 73
+                end
+                object cxgrdbclmn2: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_DOCUMENTO'
+                  Options.Editing = False
+                  Width = 104
+                end
+                object cxgrdbclmn3: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_DT_VENCIMENTO'
+                  Width = 81
+                end
+                object cxgrdbclmn4: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_VALOR'
+                  Options.Editing = False
+                  Styles.Content = cxstylCor3
+                  Width = 82
+                end
+                object cxgrdbclmn5: TcxGridDBColumn
+                  DataBinding.FieldName = 'VALOR_ABERTO'
+                  Options.Editing = False
+                  Styles.Content = cxstylCor3
+                  Width = 81
+                end
+              end
+              object cxgrdlvl2: TcxGridLevel
+                GridView = cxgrdbtblvw2
+              end
+            end
+          end
+          object dbedtPEV_VALOR_RECEBIDO_CREDITO: TJvDBCalcEdit
+            Left = 227
+            Top = 35
+            Width = 94
+            Height = 21
+            DisplayFormat = ',0.00'
+            Enabled = False
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            TabOrder = 3
+            DisabledTextColor = clDefault
+            DecimalPlacesAlwaysShown = True
+            DataField = 'PEV_VALOR_RECEBIDO_CREDITO'
+            DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
+          end
+          object dbedtPEV_CAIXA: TJvDBComboEdit
+            Left = 327
+            Top = 35
+            Width = 61
+            Height = 21
+            DataField = 'PEV_CAIXA'
+            DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            Glyph.Data = {
+              36030000424D3603000000000000360000002800000010000000100000000100
+              18000000000000030000120B0000120B00000000000000000000FF00FF4A667C
+              BE9596FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FF6B9CC31E89E84B7AA3C89693FF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF4BB4FE51B5FF
+              2089E94B7AA2C69592FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FF51B7FE51B3FF1D87E64E7AA0CA9792FF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              51B7FE4EB2FF1F89E64E7BA2B99497FF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF52B8FE4BB1FF2787D95F6A76FF
+              00FFB0857FC09F94C09F96BC988EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FF55BDFFB5D6EDBF9D92BB9B8CE7DAC2FFFFE3FFFFE5FDFADAD8C3
+              B3B58D85FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFCEA795FD
+              EEBEFFFFD8FFFFDAFFFFDBFFFFE6FFFFFBEADDDCAE837FFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFC1A091FBDCA8FEF7D0FFFFDBFFFFE3FFFFF8FFFF
+              FDFFFFFDC6A99CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1A091FEE3ACF1
+              C491FCF2CAFFFFDDFFFFE4FFFFF7FFFFF7FFFFE9EEE5CBB9948CFF00FFFF00FF
+              FF00FFFF00FFFF00FFC2A191FFE6AEEEB581F7DCAEFEFDD8FFFFDFFFFFE3FFFF
+              E4FFFFE0F3ECD2BB968EFF00FFFF00FFFF00FFFF00FFFF00FFBC978CFBE7B7F4
+              C791F2C994F8E5B9FEFCD8FFFFDDFFFFDCFFFFE0E2D2BAB68E86FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFD9C3A9FFFEE5F7DCB8F2C994F5D4A5FAE8BDFDF4
+              C9FDFBD6B69089FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB58D85E8
+              DEDDFFFEF2F9D8A3F4C48CF9D49FFDEAB8D0B49FB89086FF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFAD827FC9AA9EEFE0B7EFDFB2E7CEACB890
+              86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
+            ParentFont = False
+            TabOrder = 4
+            OnButtonClick = dbedtPEV_CAIXAButtonClick
+            OnExit = dbedtPEV_CAIXAExit
+            OnKeyDown = dbedtPEV_CAIXAKeyDown
+            DisabledTextColor = clBlack
+          end
+          object edtNomeCaixa: TcxTextEdit
+            Left = 394
+            Top = 35
+            Anchors = [akLeft, akTop, akRight]
+            Enabled = False
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.HideSelection = False
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clBackground
+            TabOrder = 5
+            Width = 154
+          end
+        end
+        object grpRecebimentos: TGroupBox
+          Left = 5
+          Top = 2
+          Width = 535
+          Height = 453
+          Align = alLeft
+          Caption = '| Recebimentos |'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 0
+          ExplicitHeight = 425
+          object lbl7: TLabel
+            Left = 5
+            Top = 19
+            Width = 87
+            Height = 13
+            Caption = 'Forma Pagamento'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl8: TLabel
+            Left = 148
+            Top = 19
+            Width = 49
+            Height = 13
+            Caption = 'Descri'#231#227'o '
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object btnAlterarMarca: TSpeedButton
+            Left = 270
+            Top = 172
+            Width = 25
+            Height = 21
+            Hint = 'Editar Cliente'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            Glyph.Data = {
+              36060000424D3606000000000000360000002800000020000000100000000100
+              18000000000000060000120B0000120B00000000000000000000FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA46769A46769
+              A46769A46769A46769A46769A46769A46769A46769A46769A46769A46769A467
+              69FF00FFFF00FFFF00FF9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C
+              9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9C9CFF00FFFF00FFFF00FFA46769FCEACE
+              F0D8BADCC1A0C4AA89BFA480CFAF82DCB581E2B87EE7BC7EE9BD7FEFC481A467
+              69FF00FFFF00FFFF00FF9C9C9CEBEBEBDEDEDECCCCCCB8B8B8B2B2B2BABABABE
+              BEBEBFBFBFC1C1C1C2C2C2C6C6C69C9C9CFF00FFFF00FFFF00FFA0675BFEEFDA
+              F6E0C6302D2D212527374546998468AD926FC2A074DCB27AE7BC7EEFC481A467
+              69FF00FFFF00FFFF00FF959595F0F0F0E5E5E5656565585858777777989898A4
+              A4A4AEAEAEBBBBBBC1C1C1C6C6C69C9C9CFF00FFFF00FFFF00FFA0675BFFF4E5
+              F7E5CF9C8F800D46630362920B3B544B4741917B5EB5976CD1AB74E9BF7DA467
+              69FF00FFFF00FFFF00FF959595F5F5F5E9E9E9A4A4A46A6A6A7676766161617E
+              7E7E909090A5A5A5B4B4B4C1C1C19C9C9CFF00FFFF00FFFF00FFA7756BFFFBF0
+              F8EADCEEDDCA22576C165E82745D657D52545E3F39867258A78C66CEAA73A065
+              67FF00FFFF00FFFF00FF9F9F9FF9F9F9EFEFEFE4E4E47D7D7D7F7F7F82828281
+              81816666668888889D9D9DB2B2B2999999FF00FFFF00FFFF00FFA7756BFFFFFC
+              FAF0E6F8EADA8F9F9D62555DDD908CB879798E57575B3D377D6B519A815D925C
+              5EFF00FFFF00FFFF00FF9F9F9FFEFEFEF3F3F3EEEEEEACACAC949494C4C4C4AD
+              ADAD8B8B8B6363638080809393938F8F8FFF00FFFF00FFFF00FFBC8268FFFFFF
+              FEF7F2FAEFE6F0E5D56B5D62E9A4A1CF9090B27575875353583C357A69508153
+              54FF00FFFF00FFFF00FFA6A6A6FFFFFFF9F9F9F3F3F3E9E9E97E7E7ED1D1D1C0
+              C0C0A8A8A88686866161617F7F7F838383FF00FFFF00FFFF00FFBC8268FFFFFF
+              FFFEFCFCF6F0FAEFE6EBDCCE8C5E5DE2A1A1CE8F8FB476768652525C3F38764C
+              4EFF00FFFF00FFFF00FFA6A6A6FFFFFFFEFEFEF8F8F8F3F3F3E4E4E48D8D8DCF
+              CFCFBFBFBFA9A9A98585856464647B7B7BFF00FFFF00FFFF00FFD1926DFFFFFF
+              FFFFFFFFFEFCFEF7F0FAEFE5E1CEC0875958E1A1A1CC8E8EB07474865151633B
+              3CFF00FFFF00FFFF00FFB1B1B1FFFFFFFFFFFFFEFEFEF9F9F9F3F3F3DBDBDB88
+              8888CECECEBEBEBEA7A7A7848484696969FF00FFFF00FFFF00FFD1926DFFFFFF
+              FFFFFFFFFFFFFFFEFCFCF7F0FAEFE5D7C1B58A5B5BE6A6A6CA8B8BB675757E44
+              423E4145FF00FFFF00FFB1B1B1FFFFFFFFFFFFFFFFFFFEFEFEF8F8F8F3F3F3D2
+              D2D28B8B8BD2D2D2BCBCBCAAAAAA7979795C5C5CFF00FFFF00FFDA9D75FFFFFF
+              FFFFFFFFFFFFFFFFFFFFFEFCFCF6EFFCF3E6CFB5AA976666EFAAA98C6D731E79
+              9F0C98BD0C98BDFF00FFB8B8B8FFFFFFFFFFFFFFFFFFFFFFFFFEFEFEF8F8F8F4
+              F4F4CBCBCB969696D7D7D7959595919191909090909090FF00FFDA9D75FFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFEFBFFFEF7DAC1BA955F569E5D582D84A706BB
+              F0008EDE000F95000081B8B8B8FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDFDFDFC
+              FCFCD6D6D68D8D8D9292929E9E9E9F9F9F9191917474746A6A6AE7AB79FFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFDCC7C5A56B5FD1914F068FC10393
+              DE0320BA0318B2010B99BFBFBFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFDBDBDB999999A3A3A38D8D8D928F92878787848484767676E7AB79FBF4F0
+              FBF4EFFAF3EFFAF3EFF8F2EFF7F2EFF7F2EFD8C2C0A56B5FC1836CFF00FF0263
+              BF2F45ED1031D3010A95BFBFBFF8F8F8F7F7F7F7F7F7F7F7F7F6F6F6F6F6F6F6
+              F6F6D7D7D7999999AAAAAAFF00FF888888BABABA9C9C9C757575E7AB79D1926D
+              D1926DD1926DD1926DD1926DD1926DD1926DD1926DA56B5FFF00FFFF00FFFF00
+              FF2732D00C19B4FF00FFBFBFBFB1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1B1
+              B1B1B1B1B1999999FF00FFFF00FFFF00FFAAAAAA8C8C8CFF00FF}
+            NumGlyphs = 2
+            ParentFont = False
+          end
+          object btnIncluirMarca: TSpeedButton
+            Left = 244
+            Top = 172
+            Width = 25
+            Height = 21
+            Hint = 'Incluir Cliente'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            Glyph.Data = {
+              36060000424D3606000000000000360000002800000020000000100000000100
+              18000000000000060000120B0000120B00000000000000000000FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
+              6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A70DA31B08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF808080686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A70EAA1D08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF848484686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A70EA81C08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF838383686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A710AA1F08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF858585686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              08780E08780E08780E08780E08780E76F9A719B02C08780E08780E08780E0878
+              0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
+              DFDF8C8C8C686868686868686868686868686868FF00FFFF00FFFF00FF08780E
+              76F9A755E38349DA7242D36837C8562AB94322B3371CB23016AF270FA81D0EA9
+              1B0DA21B08780EFF00FFFF00FF686868DFDFDFC4C4C4B9B9B9B2B2B2A7A7A799
+              99999292928F8F8F8A8A8A8383838383837F7F7F686868FF00FFFF00FF08780E
+              76F9A776F9A776F9A776F9A776F9A776F9A72CBB4876F9A776F9A776F9A776F9
+              A776F9A708780EFF00FFFF00FF686868DFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF
+              DFDF9B9B9BDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF686868FF00FFFF00FFFF00FF
+              08780E08780E08780E08780E08780E76F9A73CCB5D08780E08780E08780E0878
+              0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
+              DFDFABABAB686868686868686868686868686868FF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A749D97208780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFB9B9B9686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A755E28208780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFC3C3C3686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A763F09708780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFD1D1D1686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A776F9A708780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFDFDFDF686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
+              6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+            NumGlyphs = 2
+            ParentFont = False
+          end
+          object btnIncluirFormaPagto: TSpeedButton
+            Left = 94
+            Top = 35
+            Width = 25
+            Height = 21
+            Hint = 'Incluir Cliente'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            Glyph.Data = {
+              36060000424D3606000000000000360000002800000020000000100000000100
+              18000000000000060000120B0000120B00000000000000000000FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
+              6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A70DA31B08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF808080686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A70EAA1D08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF848484686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A70EA81C08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF838383686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A710AA1F08780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDF858585686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              08780E08780E08780E08780E08780E76F9A719B02C08780E08780E08780E0878
+              0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
+              DFDF8C8C8C686868686868686868686868686868FF00FFFF00FFFF00FF08780E
+              76F9A755E38349DA7242D36837C8562AB94322B3371CB23016AF270FA81D0EA9
+              1B0DA21B08780EFF00FFFF00FF686868DFDFDFC4C4C4B9B9B9B2B2B2A7A7A799
+              99999292928F8F8F8A8A8A8383838383837F7F7F686868FF00FFFF00FF08780E
+              76F9A776F9A776F9A776F9A776F9A776F9A72CBB4876F9A776F9A776F9A776F9
+              A776F9A708780EFF00FFFF00FF686868DFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF
+              DFDF9B9B9BDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF686868FF00FFFF00FFFF00FF
+              08780E08780E08780E08780E08780E76F9A73CCB5D08780E08780E08780E0878
+              0E08780EFF00FFFF00FFFF00FFFF00FF686868686868686868686868686868DF
+              DFDFABABAB686868686868686868686868686868FF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A749D97208780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFB9B9B9686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A755E28208780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFC3C3C3686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A763F09708780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFD1D1D1686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF08780E76F9A776F9A708780EFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF686868DF
+              DFDFDFDFDF686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FF08780E08780EFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF68
+              6868686868FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+            NumGlyphs = 2
+            ParentFont = False
+            OnClick = btnIncluirFormaPagtoClick
+          end
+          object pnlRecebimento: TPanel
+            Left = 2
+            Top = 55
+            Width = 531
+            Height = 368
+            Align = alBottom
+            BevelInner = bvRaised
+            BevelOuter = bvLowered
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentBackground = False
+            ParentFont = False
+            ShowCaption = False
+            TabOrder = 1
+            object cxgrdRecebimentos: TcxGrid
+              Left = 2
+              Top = 2
+              Width = 527
+              Height = 364
+              Align = alClient
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 0
+              object cxgrdbtblvwRecebimentosDBTableView1: TcxGridDBTableView
+                Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
+                DataController.DataSource = DMPedidoVenda.dsLISTA_RECEBIMENTO
+                DataController.Summary.DefaultGroupSummaryItems = <>
+                DataController.Summary.FooterSummaryItems = <
+                  item
+                    Format = ',0'
+                    Kind = skCount
+                    FieldName = 'REC_ID'
+                    Column = cxgrdbclmnRecebimentosDBTableView1REC_STATUS
+                  end
+                  item
+                    Format = ',0.00'
+                    Kind = skSum
+                    FieldName = 'REC_VALOR'
+                    Column = cxgrdbclmnRecebimentosDBTableView1REC_VALOR
+                  end
+                  item
+                    Format = ',0.00'
+                    Kind = skSum
+                    FieldName = 'VALOR_ABERTO'
+                    Column = cxgrdbclmnRecebimentosDBTableView1VALOR_ABERTO
+                  end>
+                DataController.Summary.SummaryGroups = <>
+                OptionsData.CancelOnExit = False
+                OptionsData.Deleting = False
+                OptionsData.DeletingConfirmation = False
+                OptionsData.Inserting = False
+                OptionsView.Footer = True
+                OptionsView.GroupByBox = False
+                OptionsView.Indicator = True
+                Styles.Content = cxstylCor1
+                Styles.ContentEven = cxstylCor2
+                object cxgrdbclmnRecebimentosDBTableView1REC_STATUS: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_STATUS'
+                  PropertiesClassName = 'TcxImageComboBoxProperties'
+                  Properties.Images = ilFinanceiro
+                  Properties.Items = <
+                    item
+                      Description = 'ABERTO'
+                      ImageIndex = 0
+                      Value = 'AB'
+                    end
+                    item
+                      Description = 'CANCELADO'
+                      ImageIndex = 1
+                      Value = 'CN'
+                    end
+                    item
+                      Description = 'BAIXADO'
+                      ImageIndex = 2
+                      Value = 'BX'
+                    end
+                    item
+                      Description = 'PARCIALMENTE BAIXADO'
+                      ImageIndex = 10
+                      Value = 'PB'
+                    end
+                    item
+                      Description = 'PAGO NO CART'#195'O'
+                      ImageIndex = 11
+                      Value = 'PC'
+                    end
+                    item
+                      Description = 'BOLETO'
+                      ImageIndex = 12
+                      Value = 'BL'
+                    end>
+                  Properties.PopupAlignment = taCenter
+                  Properties.ShowDescriptions = False
+                  Options.Editing = False
+                  Width = 44
+                end
+                object cxgrdbclmnRecebimentosDBTableView1REC_ID: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_ID'
+                  Width = 70
+                end
+                object cxgrdbclmnRecebimentosDBTableView1REC_DOCUMENTO: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_DOCUMENTO'
+                  Options.Editing = False
+                  Width = 104
+                end
+                object cxgrdbclmnRecebimentosDBTableView1REC_DT_VENCIMENTO: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_DT_VENCIMENTO'
+                  Width = 81
+                end
+                object cxgrdbclmnRecebimentosDBTableView1REC_VALOR: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_VALOR'
+                  Options.Editing = False
+                  Styles.Content = cxstylCor3
+                  Width = 82
+                end
+                object cxgrdbclmnRecebimentosDBTableView1VALOR_ABERTO: TcxGridDBColumn
+                  DataBinding.FieldName = 'VALOR_ABERTO'
+                  Options.Editing = False
+                  Styles.Content = cxstylCor3
+                  Width = 81
+                end
+              end
+              object cxgrdlvlRecebimentosLevel1: TcxGridLevel
+                GridView = cxgrdbtblvwRecebimentosDBTableView1
+              end
+            end
+          end
+          object edtFormaPagto: TcxTextEdit
+            Left = 146
+            Top = 35
+            Enabled = False
+            ParentFont = False
+            Properties.AutoSelect = False
+            Properties.HideSelection = False
+            Style.Font.Charset = DEFAULT_CHARSET
+            Style.Font.Color = clWindowText
+            Style.Font.Height = -11
+            Style.Font.Name = 'Tahoma'
+            Style.Font.Style = []
+            Style.IsFontAssigned = True
+            StyleDisabled.Color = clWindow
+            StyleDisabled.TextColor = clDefault
+            TabOrder = 0
+            Width = 376
+          end
+          object dbedtPEV_FORMA_PAGAMENTO: TJvDBComboEdit
+            Left = 4
+            Top = 35
+            Width = 89
+            Height = 21
+            DataField = 'PEV_FORMA_PAGAMENTO'
+            DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            Glyph.Data = {
+              36030000424D3603000000000000360000002800000010000000100000000100
+              18000000000000030000120B0000120B00000000000000000000FF00FF4A667C
+              BE9596FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FF6B9CC31E89E84B7AA3C89693FF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF4BB4FE51B5FF
+              2089E94B7AA2C69592FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FF51B7FE51B3FF1D87E64E7AA0CA9792FF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              51B7FE4EB2FF1F89E64E7BA2B99497FF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF52B8FE4BB1FF2787D95F6A76FF
+              00FFB0857FC09F94C09F96BC988EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FF55BDFFB5D6EDBF9D92BB9B8CE7DAC2FFFFE3FFFFE5FDFADAD8C3
+              B3B58D85FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFCEA795FD
+              EEBEFFFFD8FFFFDAFFFFDBFFFFE6FFFFFBEADDDCAE837FFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFC1A091FBDCA8FEF7D0FFFFDBFFFFE3FFFFF8FFFF
+              FDFFFFFDC6A99CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1A091FEE3ACF1
+              C491FCF2CAFFFFDDFFFFE4FFFFF7FFFFF7FFFFE9EEE5CBB9948CFF00FFFF00FF
+              FF00FFFF00FFFF00FFC2A191FFE6AEEEB581F7DCAEFEFDD8FFFFDFFFFFE3FFFF
+              E4FFFFE0F3ECD2BB968EFF00FFFF00FFFF00FFFF00FFFF00FFBC978CFBE7B7F4
+              C791F2C994F8E5B9FEFCD8FFFFDDFFFFDCFFFFE0E2D2BAB68E86FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFD9C3A9FFFEE5F7DCB8F2C994F5D4A5FAE8BDFDF4
+              C9FDFBD6B69089FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB58D85E8
+              DEDDFFFEF2F9D8A3F4C48CF9D49FFDEAB8D0B49FB89086FF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFAD827FC9AA9EEFE0B7EFDFB2E7CEACB890
+              86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
+            ParentFont = False
+            TabOrder = 2
+            OnButtonClick = dbedtPEV_FORMA_PAGAMENTOButtonClick
+            OnExit = dbedtPEV_FORMA_PAGAMENTOExit
+            OnKeyDown = dbedtPEV_FORMA_PAGAMENTOKeyDown
+            DisabledTextColor = clDefault
+          end
+        end
+        object pnlControleRecebimentos: TPanel
+          Left = 5
+          Top = 455
+          Width = 1105
+          Height = 64
+          Align = alBottom
+          BevelInner = bvRaised
+          BevelOuter = bvLowered
+          Caption = 'pnlControleRecebimentos'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentFont = False
+          ShowCaption = False
+          TabOrder = 2
+          ExplicitTop = 427
+          ExplicitWidth = 1097
+          object pnlTotaisFinanceiro: TPanel
+            Left = 659
+            Top = 2
+            Width = 436
+            Height = 60
+            Align = alRight
+            Anchors = [akLeft, akTop, akBottom]
+            BevelOuter = bvNone
+            Caption = 'pnlTotaisFinanceiro'
+            Enabled = False
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
@@ -2444,221 +2467,202 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
             Font.Style = []
             ParentFont = False
             ShowCaption = False
-            TabOrder = 2
-            object pnlTotaisFinanceiro: TPanel
-              Left = 659
-              Top = 2
-              Width = 436
-              Height = 60
-              Align = alRight
-              Anchors = [akLeft, akTop, akBottom]
-              BevelOuter = bvNone
-              Caption = 'pnlTotaisFinanceiro'
-              Enabled = False
+            TabOrder = 0
+            object lbl43: TLabel
+              Left = 4
+              Top = 9
+              Width = 89
+              Height = 13
+              Caption = 'Total '#224' Receber'
+              FocusControl = dbedtFC_TOTAL_RECEBER
               Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
+              Font.Color = clNavy
               Font.Height = -11
               Font.Name = 'Tahoma'
-              Font.Style = []
+              Font.Style = [fsBold]
               ParentFont = False
-              ShowCaption = False
+            end
+            object lbl44: TLabel
+              Left = 220
+              Top = 9
+              Width = 84
+              Height = 13
+              Caption = 'Total Recebido'
+              FocusControl = dbedtFC_VALOR_RECEBER_APRAZO
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+            end
+            object lbl45: TLabel
+              Left = 328
+              Top = 9
+              Width = 74
+              Height = 13
+              Caption = 'Total '#224' Prazo'
+              FocusControl = dbedtPEV_VALOR_TOTAL_RECEBIDO
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+            end
+            object lbl46: TLabel
+              Left = 112
+              Top = 9
+              Width = 88
+              Height = 13
+              Caption = 'Receber '#224' Vista'
+              FocusControl = dbedtPEV_VALOR_RECEBER_AVISTA
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+            end
+            object dbedtFC_TOTAL_RECEBER: TcxDBCurrencyEdit
+              Left = 4
+              Top = 25
+              DataBinding.DataField = 'FC_TOTAL_RECEBER'
+              DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
+              ParentFont = False
+              Properties.DisplayFormat = ',0.00'
+              Properties.EditFormat = ',0.00'
+              Properties.ReadOnly = True
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -16
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.IsFontAssigned = True
+              StyleDisabled.TextColor = clDefault
               TabOrder = 0
-              object lbl43: TLabel
-                Left = 4
-                Top = 9
-                Width = 89
-                Height = 13
-                Caption = 'Total '#224' Receber'
-                FocusControl = dbedtFC_TOTAL_RECEBER
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-              end
-              object lbl44: TLabel
-                Left = 220
-                Top = 9
-                Width = 84
-                Height = 13
-                Caption = 'Total Recebido'
-                FocusControl = dbedtFC_VALOR_RECEBER_APRAZO
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-              end
-              object lbl45: TLabel
-                Left = 328
-                Top = 9
-                Width = 74
-                Height = 13
-                Caption = 'Total '#224' Prazo'
-                FocusControl = dbedtPEV_VALOR_TOTAL_RECEBIDO
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-              end
-              object lbl46: TLabel
-                Left = 112
-                Top = 9
-                Width = 88
-                Height = 13
-                Caption = 'Receber '#224' Vista'
-                FocusControl = dbedtPEV_VALOR_RECEBER_AVISTA
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
-              end
-              object dbedtFC_TOTAL_RECEBER: TcxDBCurrencyEdit
-                Left = 4
-                Top = 25
-                DataBinding.DataField = 'FC_TOTAL_RECEBER'
-                DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-                ParentFont = False
-                Properties.DisplayFormat = ',0.00'
-                Properties.EditFormat = ',0.00'
-                Properties.ReadOnly = True
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clWindowText
-                Style.Font.Height = -16
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = [fsBold]
-                Style.IsFontAssigned = True
-                StyleDisabled.TextColor = clDefault
-                TabOrder = 0
-                Width = 102
-              end
-              object dbedtFC_VALOR_RECEBER_APRAZO: TcxDBCurrencyEdit
-                Left = 328
-                Top = 25
-                DataBinding.DataField = 'FC_VALOR_RECEBER_RESTANTE'
-                DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-                ParentFont = False
-                Properties.DisplayFormat = ',0.00'
-                Properties.EditFormat = ',0.00'
-                Properties.ReadOnly = True
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clWindowText
-                Style.Font.Height = -16
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = [fsBold]
-                Style.IsFontAssigned = True
-                StyleDisabled.TextColor = clDefault
-                TabOrder = 1
-                Width = 102
-              end
-              object dbedtPEV_VALOR_TOTAL_RECEBIDO: TcxDBCurrencyEdit
-                Left = 220
-                Top = 25
-                DataBinding.DataField = 'PEV_VALOR_TOTAL_RECEBIDO'
-                DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-                ParentFont = False
-                Properties.DisplayFormat = ',0.00'
-                Properties.EditFormat = ',0.00'
-                Properties.ReadOnly = True
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clWindowText
-                Style.Font.Height = -16
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = [fsBold]
-                Style.IsFontAssigned = True
-                StyleDisabled.TextColor = clDefault
-                TabOrder = 2
-                Width = 102
-              end
-              object dbedtPEV_VALOR_RECEBER_AVISTA: TcxDBCurrencyEdit
-                Left = 112
-                Top = 25
-                DataBinding.DataField = 'PEV_VALOR_RECEBER_AVISTA'
-                DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-                ParentFont = False
-                Properties.DisplayFormat = ',0.00'
-                Properties.EditFormat = ',0.00'
-                Properties.ReadOnly = True
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clRed
-                Style.Font.Height = -16
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = [fsBold]
-                Style.IsFontAssigned = True
-                StyleDisabled.TextColor = clDefault
-                TabOrder = 3
-                Width = 102
-              end
+              Width = 102
             end
-            object btnLimparFinanceiro: TcxButton
-              Left = 2
-              Top = 2
-              Width = 101
-              Height = 60
-              Align = alLeft
-              Caption = ' Limpar [F7]'
-              LookAndFeel.NativeStyle = True
-              LookAndFeel.SkinName = ''
-              OptionsImage.ImageIndex = 64
-              OptionsImage.Images = DMBase.ilControles
-              OptionsImage.Layout = blGlyphTop
+            object dbedtFC_VALOR_RECEBER_APRAZO: TcxDBCurrencyEdit
+              Left = 328
+              Top = 25
+              DataBinding.DataField = 'FC_VALOR_RECEBER_RESTANTE'
+              DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
+              ParentFont = False
+              Properties.DisplayFormat = ',0.00'
+              Properties.EditFormat = ',0.00'
+              Properties.ReadOnly = True
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -16
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.IsFontAssigned = True
+              StyleDisabled.TextColor = clDefault
               TabOrder = 1
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              ParentFont = False
-              OnClick = btnFinanceiroClick
+              Width = 102
             end
-            object btnFaturar: TcxButton
-              Left = 103
-              Top = 2
-              Width = 101
-              Height = 60
-              Align = alLeft
-              Caption = ' Faturar [F8]'
-              LookAndFeel.NativeStyle = True
-              LookAndFeel.SkinName = ''
-              OptionsImage.ImageIndex = 43
-              OptionsImage.Images = DMBase.ilControles
-              OptionsImage.Layout = blGlyphTop
+            object dbedtPEV_VALOR_TOTAL_RECEBIDO: TcxDBCurrencyEdit
+              Left = 220
+              Top = 25
+              DataBinding.DataField = 'PEV_VALOR_TOTAL_RECEBIDO'
+              DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
+              ParentFont = False
+              Properties.DisplayFormat = ',0.00'
+              Properties.EditFormat = ',0.00'
+              Properties.ReadOnly = True
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -16
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.IsFontAssigned = True
+              StyleDisabled.TextColor = clDefault
               TabOrder = 2
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              ParentFont = False
-              OnClick = btnFaturarClick
+              Width = 102
             end
-            object btnBoleto: TcxButton
-              Left = 204
-              Top = 2
-              Width = 101
-              Height = 60
-              Align = alLeft
-              Caption = 'Boletos [F3]'
-              LookAndFeel.NativeStyle = True
-              LookAndFeel.SkinName = ''
-              OptionsImage.ImageIndex = 10
-              OptionsImage.Images = DMBase.ilControles
-              OptionsImage.Layout = blGlyphTop
+            object dbedtPEV_VALOR_RECEBER_AVISTA: TcxDBCurrencyEdit
+              Left = 112
+              Top = 25
+              DataBinding.DataField = 'PEV_VALOR_RECEBER_AVISTA'
+              DataBinding.DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
+              ParentFont = False
+              Properties.DisplayFormat = ',0.00'
+              Properties.EditFormat = ',0.00'
+              Properties.ReadOnly = True
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clRed
+              Style.Font.Height = -16
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = [fsBold]
+              Style.IsFontAssigned = True
+              StyleDisabled.TextColor = clDefault
               TabOrder = 3
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              ParentFont = False
-              OnClick = btnBoletoClick
+              Width = 102
             end
+          end
+          object btnLimparFinanceiro: TcxButton
+            Left = 2
+            Top = 2
+            Width = 101
+            Height = 60
+            Align = alLeft
+            Caption = ' Limpar [F7]'
+            LookAndFeel.NativeStyle = True
+            LookAndFeel.SkinName = ''
+            OptionsImage.ImageIndex = 64
+            OptionsImage.Images = DMBase.ilControles
+            OptionsImage.Layout = blGlyphTop
+            TabOrder = 1
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            OnClick = btnFinanceiroClick
+          end
+          object btnFaturar: TcxButton
+            Left = 103
+            Top = 2
+            Width = 101
+            Height = 60
+            Align = alLeft
+            Caption = ' Faturar [F8]'
+            LookAndFeel.NativeStyle = True
+            LookAndFeel.SkinName = ''
+            OptionsImage.ImageIndex = 43
+            OptionsImage.Images = DMBase.ilControles
+            OptionsImage.Layout = blGlyphTop
+            TabOrder = 2
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            OnClick = btnFaturarClick
+          end
+          object btnBoleto: TcxButton
+            Left = 204
+            Top = 2
+            Width = 101
+            Height = 60
+            Align = alLeft
+            Caption = 'Boletos [F3]'
+            LookAndFeel.NativeStyle = True
+            LookAndFeel.SkinName = ''
+            OptionsImage.ImageIndex = 10
+            OptionsImage.Images = DMBase.ilControles
+            OptionsImage.Layout = blGlyphTop
+            TabOrder = 3
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            OnClick = btnBoletoClick
           end
         end
       end
@@ -2679,8 +2683,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
-      ExplicitTop = 525
-      ExplicitWidth = 1111
       object grpTotalizadores: TGroupBox
         AlignWithMargins = True
         Left = 3
@@ -2697,7 +2699,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 0
-        ExplicitWidth = 1105
         DesignSize = (
           1109
           63)
@@ -2802,7 +2803,6 @@ inherited FrmManPedidoVendaFat: TFrmManPedidoVendaFat
           Style.Shadow = False
           Style.IsFontAssigned = True
           TabOrder = 0
-          ExplicitLeft = 899
           Width = 129
         end
         object dbedtPEV_VALOR_TOTAL: TcxDBCurrencyEdit

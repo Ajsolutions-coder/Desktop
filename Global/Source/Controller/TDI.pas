@@ -316,61 +316,66 @@ end;
 
 procedure TTDI.Fechar(Todas: Boolean);
 var
-  i: Integer;
+  I: Integer;
+
   procedure FecharTab(pTab: Integer);
+  var
+    vForm: TForm;
+    vTab: TcxTabSheet;
+    vPodeFechar: Boolean;
   begin
-    if Formulario(pTab) <> nil then
+    if (pTab < 0) or (pTab >= PageControl.PageCount) then
+      Exit;
+
+    vTab := PageControl.Pages[pTab];
+    vForm := Formulario(pTab);
+
+    if Assigned(vForm) then
     begin
-      with Formulario(pTab) do
+      vPodeFechar := True;
+
+      if Assigned(vForm.OnCloseQuery) then
+        vForm.CloseQuery;
+
+      if vForm.CloseQuery then
       begin
-        Close;
+        // Evita o formulário se auto-destruir no OnClose
+        vForm.OnClose := nil;
 
-        if CloseQuery then
-          Free;
-      end;
+        vForm.Hide;
+        vForm.Parent := nil;
+        FreeAndNil(vForm);
+      end
+      else
+        vPodeFechar := False;
 
-      //se o formulario nao existe mais
-      if Formulario(pTab) = nil then
-      begin
-        {se nao setarmos o ActivePage (abaixo), quando o usuário pedir para fechar
-         todas, duas vezes seguidas, o OnHide nao será executado na segunda vez e
-         o FormPadrao não sera mostrado}
-        PageControl.ActivePage := nil;
-
-        PageControl.Pages[pTab].Free;//entao deleta a pagina
-      end;
-    end;
-  end;
-begin
-//  case Todas of
-//    True:
-//    begin
-//      for i := PageControl.PageCount - 1 downto 1 do
-//        PostMessage(Self.Handle, WM_CLOSE_TAB, i, 0);
-//    end;
-//
-//    False:
-//    begin
-//      if PageControl.ActivePageIndex <= 0 then
-//        Exit;
-//      PostMessage(Self.Handle, WM_CLOSE_TAB, PageControl.ActivePageIndex, 0);
-//    end;
-//  end;
-  case Todas of
-    True:
-    begin
-      for i := PageControl.PageCount - 1 downto 0 do
-        FecharTab(i);
-    end;
-
-    False:
-    begin
-      if PageControl.ActivePageIndex < 0 then
+      if not vPodeFechar then
         Exit;
-      FecharTab(PageControl.ActivePageIndex);
     end;
+
+    if Assigned(vTab) then
+      vTab.Free;
   end;
-  FTDI.MostrarFormulario(FFormPadrao, false, 69);
+
+begin
+  if not Assigned(PageControl) then
+    Exit;
+
+  if Todas then
+  begin
+    for I := PageControl.PageCount - 1 downto 0 do
+      FecharTab(I);
+  end
+  else
+  begin
+    if PageControl.ActivePageIndex < 0 then
+      Exit;
+
+    FecharTab(PageControl.ActivePageIndex);
+  end;
+
+  if Assigned(FFormPadrao) and Assigned(FTDI) and (PageControl.PageCount = 0) then
+    FTDI.MostrarFormulario(FFormPadrao, False, 69);
 end;
 
 class procedure TTDI.fecharAba;

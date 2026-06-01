@@ -16,6 +16,7 @@ type
     FNcmAliqImp: Currency;
     FNcmAliqEst: Currency;
     FNcmAliqMun: Currency;
+    FNcmStatus : string;
   Published
     property NcmCodigo    : string   read FNcmCodigo    write FNcmCodigo;
     property NcmExcecao   : string   read FNcmExcecao   write FNcmExcecao;
@@ -25,6 +26,7 @@ type
     property NcmAliqImp   : Currency read FNcmAliqImp   write FNcmAliqImp;
     property NcmAliqEst   : Currency read FNcmAliqEst   write FNcmAliqEst;
     property NcmAliqMun   : Currency read FNcmAliqMun   write FNcmAliqMun;
+    property NcmStatus    : string   read FNcmStatus    write FNcmStatus;
   End;
 
   procedure AbrirQueryLista();
@@ -44,6 +46,8 @@ type
   procedure AbrirQueryListaUsados();
   procedure FecharQueryListaUsados();
   procedure AlterarNCM(pAntigo, pNovo: string);
+
+  procedure AbrirQueryPesquisa(pTipo: string = '');
 
   implementation
 
@@ -171,6 +175,7 @@ begin
     Query.SQL.Add('    tb_ncm.ncm_aliq_nac,                      ');
     Query.SQL.Add('    tb_ncm.ncm_aliq_imp,                      ');
     Query.SQL.Add('    tb_ncm.ncm_aliq_est,                      ');
+    Query.SQL.Add('    tb_ncm.ncm_status,                        ');
     Query.SQL.Add('    tb_ncm.ncm_aliq_mun                       ');
     Query.SQL.Add('from tb_ncm                                   ');
     Query.SQL.Add('where                                         ');
@@ -188,6 +193,7 @@ begin
       vNCM.NcmAliqImp   := Query.FieldByName('ncm_aliq_imp').AsCurrency;
       vNCM.NcmAliqEst   := Query.FieldByName('ncm_aliq_Est').AsCurrency;
       vNCM.NcmAliqMun   := Query.FieldByName('ncm_aliq_Mun').AsCurrency;
+      vNCM.NcmStatus    := Query.FieldByName('ncm_status').AsString;
     end
     else
       vNCM.NcmCodigo := EmptyStr;
@@ -363,6 +369,23 @@ begin
     MessageDlg('NCM atualizado com sucesso.', mtInformation, [mbOK], 0);
   finally
     FreeAndNil(Query);
+  end;
+end;
+
+procedure AbrirQueryPesquisa(pTipo: string = '');
+begin
+  DMNCM.fdqryPESQUISA_NCM.Open;
+  DMNCM.fdqryPESQUISA_NCM.Filtered := False;
+  if (pTipo = 'S') or (pTipo = 'P')  then
+  begin
+    // Se for só Serviços
+    if (pTipo = 'S') then
+      DMNCM.fdqryPESQUISA_NCM.Filter := '(ncm_tipo = 1) or (ncm_tipo = 2) '
+    else // Se for só produtos
+    if (pTipo = 'P') then
+      DMNCM.fdqryPESQUISA_NCM.Filter := '(ncm_tipo = 0)';
+
+    DMNCM.fdqryPESQUISA_NCM.Filtered := True;
   end;
 end;
 

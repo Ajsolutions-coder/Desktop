@@ -221,14 +221,16 @@ type
     fdqryTB_ECFECF_HABILITAR_VENDA_AGRUPADA: TStringField;
     fdqryTB_ECFECF_CODIGO_NFCE_VENDA_AGRUPADA: TIntegerField;
     fdqryTB_ECFECF_ARQUIVO_IMPRESSAO_COZINHA: TStringField;
-    fdqryTB_ECFECF_PERGUNTAR_LOCAL_VENDA: TStringField;
-    fdqryTB_ECFECF_BAIXAR_COMPOSICAO: TStringField;
     fdqryTB_ECFECF_BUSCAR_VEND_CADASTRO: TStringField;
+    fdqryTB_ECFECF_BAIXAR_COMPOSICAO: TStringField;
+    fdqryTB_ECFECF_PERGUNTAR_LOCAL_VENDA: TStringField;
     fdqryTB_ECFECF_ITEM_KG: TIntegerField;
     fdqryTB_ECFECF_COPIAS_COZINHA: TIntegerField;
     fdqryTB_ECFECF_ARQUIVO_PAINEL_SENHA: TStringField;
     fdqryTB_ECFECF_MOSTRAR_ABAIXO_MINIMO: TStringField;
     fdqryTB_ECFECF_PDV_NOVO: TStringField;
+    fdqryTB_ECFECF_PGTO_TOUCH_LINHA: TIntegerField;
+    fdqryTB_ECFECF_PGTO_TOUCH_COLUNA: TIntegerField;
   private
     { Private declarations }
   public

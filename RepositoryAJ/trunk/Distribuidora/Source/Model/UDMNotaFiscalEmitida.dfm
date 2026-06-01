@@ -1,6 +1,6 @@
 object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
   Height = 670
-  Width = 1300
+  Width = 1432
   object fdqryLISTA_NOTA_FISCAL: TFDQuery
     Connection = DMBase.fdconBase
     Transaction = fdtrnsNotaFiscalEmitida
@@ -541,105 +541,9 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     Connection = DMBase.fdconBase
     Transaction = fdtrnsNotaFiscalEmitida
     SQL.Strings = (
-      'select '
-      '    tb_nota_fiscal_item.nfi_empresa,'
-      '    tb_nota_fiscal_item.nfi_nota_fiscal,'
-      '    tb_nota_fiscal_item.nfi_sequencia,'
-      '    tb_nota_fiscal_item.nfi_produto,'
-      '    tb_nota_fiscal_item.nfi_descricao,'
-      '    tb_nota_fiscal_item.nfi_quantidade,'
-      '    tb_nota_fiscal_item.nfi_qtde_estoque,'
-      '    tb_nota_fiscal_item.nfi_fator_conversao,'
-      '    tb_nota_fiscal_item.nfi_qtde_conversao,'
-      '    tb_nota_fiscal_item.nfi_unidade,'
-      '    tb_nota_fiscal_item.nfi_cfop,'
-      '    tb_nota_fiscal_item.nfi_cest,'
-      '    tb_nota_fiscal_item.nfi_ncm,'
-      '    tb_nota_fiscal_item.nfi_status,'
-      '    tb_nota_fiscal_item.nfi_produto_digitado,'
-      '    tb_nota_fiscal_item.nfi_valor_unitario,'
-      '    tb_nota_fiscal_item.nfi_custo,'
-      '    tb_nota_fiscal_item.nfi_valor_sub_total,'
-      '    tb_nota_fiscal_item.nfi_valor_desconto,'
-      '    tb_nota_fiscal_item.nfi_valor_despesas,'
-      '    tb_nota_fiscal_item.nfi_valor_seguro,'
-      '    tb_nota_fiscal_item.nfi_valor_frete,'
-      '    tb_nota_fiscal_item.nfi_valor_total,'
-      '    tb_nota_fiscal_item.nfi_icms_origem,'
-      '    tb_nota_fiscal_item.nfi_icms_csosn,'
-      '    tb_nota_fiscal_item.nfi_icms_cst,'
-      '    tb_nota_fiscal_item.nfi_icms_bc,'
-      '    tb_nota_fiscal_item.nfi_icms_red_bc,'
-      '    tb_nota_fiscal_item.nfi_icms_valor,'
-      '    tb_nota_fiscal_item.nfi_icms_aliq,'
-      '    tb_nota_fiscal_item.nfi_icms_cred_aliq,'
-      '    tb_nota_fiscal_item.nfi_icms_cred_valor,'
-      '    tb_nota_fiscal_item.nfi_icms_st_mod_bc,'
-      '    tb_nota_fiscal_item.nfi_icms_st_bc,'
-      '    tb_nota_fiscal_item.nfi_icms_st_red_bc,'
-      '    tb_nota_fiscal_item.nfi_icms_st_valor,'
-      '    tb_nota_fiscal_item.nfi_icms_st_aliq,'
-      '    tb_nota_fiscal_item.nfi_icms_mva,'
-      '    tb_nota_fiscal_item.nfi_icms_aliq_uf_dest,'
-      '    tb_nota_fiscal_item.nfi_icms_partilha,'
-      '    tb_nota_fiscal_item.nfi_icms_valor_difal,'
-      '    tb_nota_fiscal_item.nfi_icms_valor_uf_dest,'
-      '    tb_nota_fiscal_item.nfi_icms_valor_uf_origem,'
-      '    tb_nota_fiscal_item.nfi_icms_bc_uf_dest,'
-      '    tb_nota_fiscal_item.nfi_icms_aliq_inter, '
-      '    tb_nota_fiscal_item.nfi_fcp_aliq,'
-      '    tb_nota_fiscal_item.nfi_fcp_valor, '
-      '    tb_nota_fiscal_item.nfi_ipi_cst,'
-      '    tb_nota_fiscal_item.nfi_ipi_bc,'
-      '    tb_nota_fiscal_item.nfi_ipi_valor,'
-      '    tb_nota_fiscal_item.nfi_ipi_aliq,'
-      '    tb_nota_fiscal_item.nfi_valor_impostos,'
-      '    tb_nota_fiscal_item.nfi_tipo_produto,'
-      '    tb_nota_fiscal_item.nfi_pis_cst,'
-      '    tb_nota_fiscal_item.nfi_pis_bc,'
-      '    tb_nota_fiscal_item.nfi_pis_aliq,'
-      '    tb_nota_fiscal_item.nfi_pis_valor,'
-      '    tb_nota_fiscal_item.nfi_confins_cst,'
-      '    tb_nota_fiscal_item.nfi_confins_bc,'
-      '    tb_nota_fiscal_item.nfi_confins_aliq,'
-      '    tb_nota_fiscal_item.nfi_confins_valor,'
-      '    tb_nota_fiscal_item.nfi_peso_liquido,'
-      '    tb_nota_fiscal_item.nfi_peso_bruto,'
-      '    tb_nota_fiscal_item.nfi_metragem_cubica,'
-      '    tb_nota_fiscal_item.nfi_bc_ii,'
-      '    tb_nota_fiscal_item.nfi_valor_ii,'
-      '    tb_nota_fiscal_item.nfi_valor_iof,'
-      '    tb_nota_fiscal_item.nfi_aliq_ii,'
-      '    tb_nota_fiscal_item.nfi_desp_aduaneiras,'
-      '    tb_nota_fiscal_item.nfi_codigo_fci,'
-      '    tb_nota_fiscal_item.nfi_conteudo_importacao,'
-      '    tb_nota_fiscal_item.nfi_fcp_bc,'
-      '    tb_nota_fiscal_item.nfi_perc_st,'
-      '    tb_nota_fiscal_item.nfi_fcp_st_ret_valor,'
-      '    tb_nota_fiscal_item.nfi_fcp_st_ret_aliq,'
-      '    tb_nota_fiscal_item.nfi_fcp_st_ret_bc,'
-      '    tb_nota_fiscal_item.nfi_fcp_st_valor,'
-      '    tb_nota_fiscal_item.nfi_fcp_st_aliq,'
-      '    tb_nota_fiscal_item.nfi_fcp_st_bc,'
-      '    tb_nota_fiscal_item.nfi_fcp_icms_valor,'
-      '    tb_nota_fiscal_item.nfi_fcp_icms_aliq,'
-      '    tb_nota_fiscal_item.nfi_fcp_icms_bc,'
-      '    tb_nota_fiscal_item.nfi_icms_substituo,'
-      '    tb_nota_fiscal_item.nfi_icms_st_bc_ret,'
-      '    tb_nota_fiscal_item.nfi_icms_st_valor_ret,'
-      '    tb_nota_fiscal_item.nfi_icms_deson_valor,'
-      '    tb_nota_fiscal_item.nfi_icms_valor_op,'
-      '    tb_nota_fiscal_item.nfi_icms_dif_aliq,'
-      '    tb_nota_fiscal_item.nfi_icms_dif_valor,'
-      '    tb_nota_fiscal_item.nfi_mot_deson,'
-      '    tb_nota_fiscal_item.nfi_cod_benef,'
-      '    tb_nota_fiscal_item.nfi_valor_desconto_rateado,'
-      '    tb_nota_fiscal_item.nfi_valor_despesas_rateado,'
-      '    tb_nota_fiscal_item.nfi_valor_bc_irrf,'
-      '    tb_nota_fiscal_item.nfi_aliq_irrf,'
-      '    tb_nota_fiscal_item.nfi_valor_irrf,'
-      '    tb_nota_fiscal_item.nfi_dev_perc,'
-      '    tb_nota_fiscal_item.nfi_dev_valor_ipi,'
+      'select'
+      '    tb_nota_fiscal_item.nfi_descricao as prd_descricao,     '
+      '    tb_nota_fiscal_item.*,'
       
         '    (select first 1 tb_prod_codigo_barras.prdc_cod_barras from t' +
         'b_prod_codigo_barras   '
@@ -669,14 +573,11 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       '    tb_produto.prd_preco_kg_icms,'
       '    tb_produto.prd_kg_unid_glp,'
       '    tb_produto.prd_desc_prod_anp,'
-      '    tb_nota_fiscal_item.nfi_pedido,'
-      '    tb_nota_fiscal_item.nfi_pedido_item,'
       '    tb_prod_grupo.pgru_descricao,'
       '    tb_prod_marca.pmar_descricao,'
       '    tb_produto.prd_id,                                 '
       '    tb_produto.prd_un_venda,                           '
-      '    tb_produto.prd_preco_venda,                        '
-      '    tb_nota_fiscal_item.nfi_descricao as prd_descricao,'
+      '    tb_produto.prd_preco_venda,'
       '    tb_nota_fiscal.nf_pedido_venda'
       'from tb_nota_fiscal_item'
       
@@ -1657,6 +1558,115 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Origin = 'NF_PEDIDO_VENDA'
       ProviderFlags = []
       ReadOnly = True
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_CALCULA_IMPOSTO: TStringField
+      FieldName = 'NFI_CALCULA_IMPOSTO'
+      Origin = 'NFI_CALCULA_IMPOSTO'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_CONFINS_NAT_REC: TStringField
+      FieldName = 'NFI_CONFINS_NAT_REC'
+      Origin = 'NFI_CONFINS_NAT_REC'
+      Size = 3
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_PIS_NAT_REC: TStringField
+      FieldName = 'NFI_PIS_NAT_REC'
+      Origin = 'NFI_PIS_NAT_REC'
+      Size = 3
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_SELECIONADO: TStringField
+      FieldName = 'NFI_SELECIONADO'
+      Origin = 'NFI_SELECIONADO'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_DEV_TOTAL: TBCDField
+      FieldName = 'NFI_DEV_TOTAL'
+      Origin = 'NFI_DEV_TOTAL'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_INF_ADICIONAIS: TStringField
+      FieldName = 'NFI_INF_ADICIONAIS'
+      Origin = 'NFI_INF_ADICIONAIS'
+      Size = 500
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_MEDICAMENTO: TStringField
+      FieldName = 'NFI_MEDICAMENTO'
+      Origin = 'NFI_MEDICAMENTO'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_PRECO_MAX_CONSUMIDOR: TBCDField
+      FieldName = 'NFI_PRECO_MAX_CONSUMIDOR'
+      Origin = 'NFI_PRECO_MAX_CONSUMIDOR'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_CODIGO_ANVISA: TStringField
+      FieldName = 'NFI_CODIGO_ANVISA'
+      Origin = 'NFI_CODIGO_ANVISA'
+      Size = 15
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_NUMERO_LOTE: TStringField
+      FieldName = 'NFI_NUMERO_LOTE'
+      Origin = 'NFI_NUMERO_LOTE'
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_DT_FABRICACAO: TDateField
+      FieldName = 'NFI_DT_FABRICACAO'
+      Origin = 'NFI_DT_FABRICACAO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_DT_VALIDADE: TDateField
+      FieldName = 'NFI_DT_VALIDADE'
+      Origin = 'NFI_DT_VALIDADE'
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_COD_AGREGACAO: TIntegerField
+      FieldName = 'NFI_COD_AGREGACAO'
+      Origin = 'NFI_COD_AGREGACAO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_QUANTIDADE_LOTE: TBCDField
+      FieldName = 'NFI_QUANTIDADE_LOTE'
+      Origin = 'NFI_QUANTIDADE_LOTE'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_FRETE_RAT: TBCDField
+      FieldName = 'NFI_VALOR_FRETE_RAT'
+      Origin = 'NFI_VALOR_FRETE_RAT'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_ICMS_ST_BC_FIXO: TBCDField
+      FieldName = 'NFI_ICMS_ST_BC_FIXO'
+      Origin = 'NFI_ICMS_ST_BC_FIXO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_RET: TStringField
+      FieldName = 'NFI_RET'
+      Origin = 'NFI_RET'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_QTDE_TRIB: TFMTBCDField
+      FieldName = 'NFI_QTDE_TRIB'
+      Origin = 'NFI_QTDE_TRIB'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_QTDE_TRIB_UN: TFMTBCDField
+      FieldName = 'NFI_QTDE_TRIB_UN'
+      Origin = 'NFI_QTDE_TRIB_UN'
+      Precision = 18
+      Size = 6
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_UNIT_TRIB: TFMTBCDField
+      FieldName = 'NFI_VALOR_UNIT_TRIB'
+      Origin = 'NFI_VALOR_UNIT_TRIB'
+      Precision = 18
+      Size = 10
+    end
+    object fdqryLISTA_NOTA_FISCAL_ITEMNFI_UNIDADE_TRIB: TStringField
+      FieldName = 'NFI_UNIDADE_TRIB'
+      Origin = 'NFI_UNIDADE_TRIB'
+      Size = 6
     end
   end
   object fdqryTB_NOTA_FISCAL_ITEM: TFDQuery
@@ -4668,7 +4678,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     end
   end
   object frxrprtREL_NOTA_FISCAL: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -6889,7 +6899,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     Top = 262
   end
   object frxrprtREL_NOTA_FISCAL_ITEM: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -9250,6 +9260,16 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Origin = 'NF_NFCE_NAO_EXPORTAR'
       Size = 1
     end
+    object fdqryTB_NOTA_FISCALNF_DEST_CNPJ_CPF: TStringField
+      FieldName = 'NF_DEST_CNPJ_CPF'
+      Origin = 'NF_DEST_CNPJ_CPF'
+      Size = 14
+    end
+    object fdqryTB_NOTA_FISCALNF_SUBSTITUIDA: TStringField
+      FieldName = 'NF_SUBSTITUIDA'
+      Origin = 'NF_SUBSTITUIDA'
+      Size = 1
+    end
   end
   object ACBrNFeNota: TACBrNFe
     MAIL = ACBrMail
@@ -9309,7 +9329,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
   end
   object frxReport1: TfrxReport
     Tag = 1
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -11940,7 +11960,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     Top = 403
   end
   object frxREL_NF_INUTILIZADA: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     ParentReport = 'Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
@@ -14276,7 +14296,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     Top = 499
   end
   object ACBrNFeDANFCEFR: TACBrNFeDANFCEFR
-    Sistema = 'Desenvolvido por Parmasoft LTDA (32)3532-7797'
+    Sistema = 'Projeto ACBr - www.projetoacbr.com.br'
     MargemInferior = 0.800000000000000000
     MargemSuperior = 0.800000000000000000
     MargemEsquerda = 0.600000000000000000
@@ -14308,7 +14328,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
   end
   object ACBrNFeDANFEFast: TACBrNFeDANFEFR
     PathPDF = 'C:\Program Files (x86)\Embarcadero\RAD Studio\12.0\bin\'
-    Sistema = 'Desenvolvido por Parmasoft LTDA (32)3532-7797'
+    Sistema = 'Projeto ACBr - www.projetoacbr.com.br'
     MargemInferior = 0.800000000000000000
     MargemSuperior = 0.800000000000000000
     MargemEsquerda = 0.600000000000000000
@@ -14339,7 +14359,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
   end
   object frxReport2: TfrxReport
     Tag = 1
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     EngineOptions.DoublePass = True
     IniFile = '\Software\Fast Reports'
@@ -20898,7 +20918,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     Top = 118
   end
   object frxrREL_NF_FRETE: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -21748,7 +21768,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     Top = 215
   end
   object frxrprtREL_NF_VENDIDOS: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -22851,7 +22871,7 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
     Top = 309
   end
   object frxREL_NOTA_FISCAL2: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -25730,5 +25750,851 @@ object DMNotaFiscalEmitida: TDMNotaFiscalEmitida
       Origin = 'NFC_PRODUTO_JOGAR_REFERENCIA'
       Size = 1
     end
+  end
+  object fdqryLISTA_NOTA_FISCAL_PENDENTE: TFDQuery
+    FieldOptions.UpdatePersistent = True
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsNotaFiscalEmitida
+    FormatOptions.AssignedValues = [fvMaxBcdPrecision]
+    FormatOptions.MaxBcdPrecision = 20
+    SQL.Strings = (
+      'select '
+      '    tb_pessoa.pes_rsocial_nome,'
+      '    tb_natureza_operacao.nop_descricao_nf,'
+      '    tb_natureza_operacao.nop_descricao,'
+      '    tb_nota_fiscal.nf_dest_uf,'
+      '    tb_nota_fiscal.nf_dest_cidade_nome,'
+      '    tb_nota_fiscal.nf_empresa,'
+      '    tb_nota_fiscal.nf_id,'
+      '    tb_nota_fiscal.nf_emitir_receber,'
+      '    tb_nota_fiscal.nf_entrada_saida,'
+      '    tb_nota_fiscal.nf_modelo,'
+      '    tb_nota_fiscal.nf_serie,'
+      '    tb_nota_fiscal.nf_subserie,'
+      '    tb_nota_fiscal.nf_numero,'
+      '    tb_nota_fiscal.nf_dt_emissao,'
+      '    tb_nota_fiscal.nf_dt_lancamento,'
+      '    tb_nota_fiscal.nf_natureza_operacao,'
+      '    tb_nota_fiscal.nf_pedido_venda,'
+      '    tb_nota_fiscal.nf_data_saida,'
+      '    tb_nota_fiscal.nf_hora_saida,'
+      '    tb_nota_fiscal.nf_pessoa,'
+      '    tb_nota_fiscal.nf_volume,'
+      '    tb_nota_fiscal.nf_especie,'
+      '    tb_nota_fiscal.nf_marca,'
+      '    tb_nota_fiscal.nf_numeracao,'
+      '    tb_nota_fiscal.nf_peso_liquido,'
+      '    tb_nota_fiscal.nf_peso_bruto,'
+      '    tb_nota_fiscal.nf_transportador,'
+      '    tb_nota_fiscal.nf_placa,'
+      '    tb_nota_fiscal.nf_uf_placa,'
+      '    tb_nota_fiscal.nf_tipo_frete,'
+      '    tb_nota_fiscal.nf_forma_pagto,'
+      '    tb_nota_fiscal.nf_dados_adicionais,'
+      '    tb_nota_fiscal.nf_valor_bc_icms_frete,'
+      '    tb_nota_fiscal.nf_aliq_icms_frete,'
+      '    tb_nota_fiscal.nf_valor_icms_frete,'
+      '    tb_nota_fiscal.nf_valor_produtos,'
+      '    tb_nota_fiscal.nf_valor_bc_icms,'
+      '    tb_nota_fiscal.nf_valor_icms,'
+      '    tb_nota_fiscal.nf_valor_bc_st,'
+      '    tb_nota_fiscal.nf_valor_st,'
+      '    tb_nota_fiscal.nf_valor_bc_ipi,'
+      '    tb_nota_fiscal.nf_valor_ipi,'
+      '    tb_nota_fiscal.nf_valor_despesas,'
+      '    tb_nota_fiscal.nf_valor_desconto,'
+      '    tb_nota_fiscal.nf_valor_frete,'
+      '    tb_nota_fiscal.nf_valor_seguro,'
+      '    tb_nota_fiscal.nf_valor_ipi_dev,'
+      '    tb_nota_fiscal.nf_valor_fcp,'
+      '    tb_nota_fiscal.nf_valor_fcp_st,'
+      '    tb_nota_fiscal.nf_valor_fcp_st_ret,'
+      '    tb_nota_fiscal.nf_valor_fcp_uf_dest,'
+      '    tb_nota_fiscal.nf_valor_total,'
+      '    tb_nota_fiscal.nf_usuario,'
+      '    tb_nota_fiscal.nf_status,'
+      '    tb_nota_fiscal.nf_valor_receber_avista,'
+      '    tb_nota_fiscal.nf_valor_receber_aprazo,'
+      '    tb_nota_fiscal.nf_valor_recebido_cheque,'
+      '    tb_nota_fiscal.nf_valor_total_recebido,'
+      '    tb_nota_fiscal.nf_valor_total_receber,'
+      '    tb_nota_fiscal.nf_valor_pis,'
+      '    tb_nota_fiscal.nf_valor_cofins,'
+      '    tb_nota_fiscal.nf_finalidade,'
+      '    tb_nota_fiscal.nf_nfe_referenciada,'
+      '    tb_nota_fiscal.nf_nota_fiscal_importada,'
+      '    tb_nota_fiscal.nf_custo_adicional,'
+      '    tb_nota_fiscal.nf_total_custo,'
+      '    tb_nota_fiscal.nf_carga,'
+      '    tb_nota_fiscal.nf_selecionado,'
+      '    tb_nota_fiscal.nf_dados_fiscais,'
+      '    tb_nota_fiscal.nf_pedido_compra,'
+      '    tb_nota_fiscal.nf_valor_icms_uf_origem,'
+      '    tb_nota_fiscal.nf_valor_icms_uf_dest,'
+      '    tb_nota_fiscal.nf_conta_debito,'
+      '    tb_nota_fiscal.nf_conta_credito,'
+      '    tb_nota_fiscal.nf_veiculo,'
+      '    tb_nota_fiscal.nf_email_enviado,'
+      '    tb_nota_fiscal.nf_email_dest,'
+      '    tb_nota_fiscal.nf_valor_trib_municipais,'
+      '    tb_nota_fiscal.nf_valor_trib_estaduais,'
+      '    tb_nota_fiscal.nf_valor_trib_federais,'
+      '    tb_nota_fiscal.nf_valor_total_trib,'
+      '    tb_nota_fiscal.nf_substituida,'
+      '    tb_nota_fiscal.nf_substituta,'
+      '    tb_nota_fiscal_nfe.nfe_chave_acesso,'
+      '    tb_nota_fiscal_nfe.nfe_protocolo_aut,'
+      '    tb_nota_fiscal_nfe.nfe_recibo,'
+      '    tb_nota_fiscal_nfe.nfe_cod_retorno,'
+      '    tb_nota_fiscal_nfe.nfe_msg_retorno,'
+      '    tb_nota_fiscal_nfe.nfe_ambiente,'
+      '    tb_nota_fiscal_nfe.nfe_forma_emissao,'
+      '    tb_nota_fiscal_nfe.nfe_xml'
+      'from tb_nota_fiscal'
+      
+        '   left outer join tb_nota_fiscal_nfe on (tb_nota_fiscal.nf_empr' +
+        'esa = tb_nota_fiscal_nfe.nfe_empresa) and (tb_nota_fiscal.nf_id ' +
+        '= tb_nota_fiscal_nfe.nfe_notafiscal)'
+      
+        '   left outer join tb_pessoa on (tb_nota_fiscal.nf_pessoa = tb_p' +
+        'essoa.pes_id)'
+      
+        '   left outer join tb_cidade on (tb_pessoa.pes_cidade = tb_cidad' +
+        'e.cid_id)'
+      
+        '   left outer join tb_estado on (tb_cidade.cid_estado = tb_estad' +
+        'o.est_id)'
+      
+        '   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_na' +
+        'tureza_operacao = tb_natureza_operacao.nop_id)'
+      'where '
+      '   ('
+      '      (tb_nota_fiscal.nf_empresa = :nf_empresa)'
+      '   and'
+      '      (tb_nota_fiscal.nf_emitir_receber = '#39'E'#39')'
+      '   and '
+      
+        '      ((tb_nota_fiscal.nf_status in ('#39'A'#39', '#39'S'#39', '#39'E'#39')) or ((tb_not' +
+        'a_fiscal.nf_status = '#39'T'#39') and (tb_nota_fiscal.nf_substituida = '#39 +
+        'S'#39')))'
+      '   )'
+      'order by tb_nota_fiscal.nf_id desc')
+    Left = 1295
+    Top = 72
+    ParamData = <
+      item
+        Name = 'NF_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_EMPRESA: TIntegerField
+      Tag = 1
+      FieldName = 'NF_EMPRESA'
+      Origin = 'NF_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_ID: TIntegerField
+      Tag = 1
+      DisplayLabel = 'C'#243'digo '
+      FieldName = 'NF_ID'
+      Origin = 'NF_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_ENTRADA_SAIDA: TStringField
+      Alignment = taCenter
+      DisplayLabel = 'Tipo'
+      FieldName = 'NF_ENTRADA_SAIDA'
+      Origin = 'NF_ENTRADA_SAIDA'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_MODELO: TStringField
+      Tag = 1
+      DisplayLabel = 'Modelo'
+      FieldName = 'NF_MODELO'
+      Origin = 'NF_MODELO'
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_SERIE: TIntegerField
+      Tag = 1
+      DisplayLabel = 'S'#233'rie'
+      FieldName = 'NF_SERIE'
+      Origin = 'NF_SERIE'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_SUBSERIE: TStringField
+      Tag = 1
+      DisplayLabel = 'Sub S'#233'rie'
+      FieldName = 'NF_SUBSERIE'
+      Origin = 'NF_SUBSERIE'
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_NUMERO: TIntegerField
+      DisplayLabel = 'N'#250'mero'
+      FieldName = 'NF_NUMERO'
+      Origin = 'NF_NUMERO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_DT_EMISSAO: TDateField
+      Tag = 1
+      DisplayLabel = 'Emiss'#227'o'
+      FieldName = 'NF_DT_EMISSAO'
+      Origin = 'NF_DT_EMISSAO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_DT_LANCAMENTO: TSQLTimeStampField
+      Tag = 1
+      DisplayLabel = 'Data e hora lan'#231'amento'
+      FieldName = 'NF_DT_LANCAMENTO'
+      Origin = 'NF_DT_LANCAMENTO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_NATUREZA_OPERACAO: TIntegerField
+      Tag = 1
+      DisplayLabel = 'C'#243'd.Nat.Op'
+      FieldName = 'NF_NATUREZA_OPERACAO'
+      Origin = 'NF_NATUREZA_OPERACAO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENOP_DESCRICAO_NF: TStringField
+      Tag = 1
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Natureza Opera'#231#227'o'
+      FieldName = 'NOP_DESCRICAO_NF'
+      Origin = 'NOP_DESCRICAO_NF'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_PEDIDO_VENDA: TIntegerField
+      DisplayLabel = 'Pedido Venda'
+      FieldName = 'NF_PEDIDO_VENDA'
+      Origin = 'NF_PEDIDO_VENDA'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_DATA_SAIDA: TDateField
+      Tag = 1
+      DisplayLabel = 'Data Saida'
+      FieldName = 'NF_DATA_SAIDA'
+      Origin = 'NF_DATA_SAIDA'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_HORA_SAIDA: TTimeField
+      Tag = 1
+      DisplayLabel = 'Hora Sa'#237'da'
+      FieldName = 'NF_HORA_SAIDA'
+      Origin = 'NF_HORA_SAIDA'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VOLUME: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Volume'
+      FieldName = 'NF_VOLUME'
+      Origin = 'NF_VOLUME'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_ESPECIE: TStringField
+      Tag = 1
+      DisplayLabel = 'Esp'#233'cie'
+      FieldName = 'NF_ESPECIE'
+      Origin = 'NF_ESPECIE'
+      Size = 60
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_MARCA: TStringField
+      Tag = 1
+      DisplayLabel = 'Marca'
+      FieldName = 'NF_MARCA'
+      Origin = 'NF_MARCA'
+      Size = 60
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_NUMERACAO: TStringField
+      Tag = 1
+      DisplayLabel = 'Numera'#231#227'o'
+      FieldName = 'NF_NUMERACAO'
+      Origin = 'NF_NUMERACAO'
+      Size = 60
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_PESO_LIQUIDO: TBCDField
+      Tag = 1
+      DisplayLabel = 'Peso L'#237'quido'
+      FieldName = 'NF_PESO_LIQUIDO'
+      Origin = 'NF_PESO_LIQUIDO'
+      DisplayFormat = ',0.000'
+      EditFormat = ',0.000'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_PESO_BRUTO: TBCDField
+      Tag = 1
+      DisplayLabel = 'Peso Bruto'
+      FieldName = 'NF_PESO_BRUTO'
+      Origin = 'NF_PESO_BRUTO'
+      DisplayFormat = ',0.000'
+      EditFormat = ',0.000'
+      Precision = 18
+      Size = 3
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_TRANSPORTADOR: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Transportador'
+      FieldName = 'NF_TRANSPORTADOR'
+      Origin = 'NF_TRANSPORTADOR'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_PLACA: TStringField
+      DisplayLabel = 'Placa'
+      FieldName = 'NF_PLACA'
+      Origin = 'NF_PLACA'
+      Size = 8
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_TIPO_FRETE: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Tipo Frete'
+      FieldName = 'NF_TIPO_FRETE'
+      Origin = 'NF_TIPO_FRETE'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_TRIB_MUNICIPAIS: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor Trib. Municipais'
+      FieldName = 'NF_VALOR_TRIB_MUNICIPAIS'
+      Origin = 'NF_VALOR_TRIB_MUNICIPAIS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_TRIB_ESTADUAIS: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor Trb. Estaduais'
+      FieldName = 'NF_VALOR_TRIB_ESTADUAIS'
+      Origin = 'NF_VALOR_TRIB_ESTADUAIS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_TRIB_FEDERAIS: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor Trib. Federais'
+      FieldName = 'NF_VALOR_TRIB_FEDERAIS'
+      Origin = 'NF_VALOR_TRIB_FEDERAIS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_TOTAL_TRIB: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor Total Trib.'
+      FieldName = 'NF_VALOR_TOTAL_TRIB'
+      Origin = 'NF_VALOR_TOTAL_TRIB'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_FORMA_PAGTO: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Forma Pagto'
+      FieldName = 'NF_FORMA_PAGTO'
+      Origin = 'NF_FORMA_PAGTO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_DADOS_ADICIONAIS: TBlobField
+      DisplayLabel = 'Dados Adicionais'
+      FieldName = 'NF_DADOS_ADICIONAIS'
+      Origin = 'NF_DADOS_ADICIONAIS'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_BC_ICMS_FRETE: TBCDField
+      Tag = 1
+      DisplayLabel = 'BC ICMS Frete'
+      FieldName = 'NF_VALOR_BC_ICMS_FRETE'
+      Origin = 'NF_VALOR_BC_ICMS_FRETE'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_ICMS_FRETE: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor ICMS Frete'
+      FieldName = 'NF_VALOR_ICMS_FRETE'
+      Origin = 'NF_VALOR_ICMS_FRETE'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_PRODUTOS: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor Mercadorias'
+      FieldName = 'NF_VALOR_PRODUTOS'
+      Origin = 'NF_VALOR_PRODUTOS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_BC_ICMS: TBCDField
+      Tag = 1
+      DisplayLabel = 'BC ICMS'
+      FieldName = 'NF_VALOR_BC_ICMS'
+      Origin = 'NF_VALOR_BC_ICMS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_ICMS: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor ICMS'
+      FieldName = 'NF_VALOR_ICMS'
+      Origin = 'NF_VALOR_ICMS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_SUBSTITUIDA: TStringField
+      Tag = 1
+      DisplayLabel = 'Substituida'
+      FieldName = 'NF_SUBSTITUIDA'
+      Origin = 'NF_SUBSTITUIDA'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_SUBSTITUTA: TIntegerField
+      DisplayLabel = 'Substituta'
+      FieldName = 'NF_SUBSTITUTA'
+      Origin = 'NF_SUBSTITUTA'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_BC_ST: TBCDField
+      Tag = 1
+      DisplayLabel = 'BC ST'
+      FieldName = 'NF_VALOR_BC_ST'
+      Origin = 'NF_VALOR_BC_ST'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_ST: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor ST'
+      FieldName = 'NF_VALOR_ST'
+      Origin = 'NF_VALOR_ST'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_BC_IPI: TBCDField
+      Tag = 1
+      DisplayLabel = 'BC IPI'
+      FieldName = 'NF_VALOR_BC_IPI'
+      Origin = 'NF_VALOR_BC_IPI'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_IPI: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor IPI'
+      FieldName = 'NF_VALOR_IPI'
+      Origin = 'NF_VALOR_IPI'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_DESPESAS: TBCDField
+      Tag = 1
+      DisplayLabel = 'Outras Despesas'
+      FieldName = 'NF_VALOR_DESPESAS'
+      Origin = 'NF_VALOR_DESPESAS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_DESCONTO: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor Desconto'
+      FieldName = 'NF_VALOR_DESCONTO'
+      Origin = 'NF_VALOR_DESCONTO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_FRETE: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor Frete'
+      FieldName = 'NF_VALOR_FRETE'
+      Origin = 'NF_VALOR_FRETE'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_SEGURO: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor Seguro'
+      FieldName = 'NF_VALOR_SEGURO'
+      Origin = 'NF_VALOR_SEGURO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00,'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_TOTAL: TBCDField
+      DisplayLabel = 'Valor Total'
+      FieldName = 'NF_VALOR_TOTAL'
+      Origin = 'NF_VALOR_TOTAL'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_STATUS: TStringField
+      Tag = 1
+      DisplayLabel = 'Status'
+      FieldName = 'NF_STATUS'
+      Origin = 'NF_STATUS'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_SELECIONADO: TStringField
+      Tag = 1
+      DisplayLabel = 'Sel.'
+      FieldName = 'NF_SELECIONADO'
+      Origin = 'NF_SELECIONADO'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_FINALIDADE: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Finalidade'
+      FieldName = 'NF_FINALIDADE'
+      Origin = 'NF_FINALIDADE'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTEPES_RSOCIAL_NOME: TStringField
+      DisplayLabel = 'Raz'#227'o Social / Nome Destinat'#225'rio / Remetente'
+      FieldName = 'PES_RSOCIAL_NOME'
+      Origin = 'PES_RSOCIAL_NOME'
+      Size = 100
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENOP_DESCRICAO: TStringField
+      Tag = 1
+      DisplayLabel = 'Descri'#231#227'o Natureza Opera'#231#227'o'
+      FieldName = 'NOP_DESCRICAO'
+      Origin = 'NOP_DESCRICAO'
+      Size = 100
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENFE_CHAVE_ACESSO: TStringField
+      DisplayLabel = 'Chave Acesso'
+      FieldName = 'NFE_CHAVE_ACESSO'
+      Origin = 'NFE_CHAVE_ACESSO'
+      Size = 44
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_EMITIR_RECEBER: TStringField
+      Tag = 1
+      DisplayLabel = 'Emitir / Receber'
+      FieldName = 'NF_EMITIR_RECEBER'
+      Origin = 'NF_EMITIR_RECEBER'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_PESSOA: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Dest / Rem'
+      FieldName = 'NF_PESSOA'
+      Origin = 'NF_PESSOA'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_UF_PLACA: TStringField
+      Tag = 1
+      DisplayLabel = 'UF Placa'
+      FieldName = 'NF_UF_PLACA'
+      Origin = 'NF_UF_PLACA'
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_ALIQ_ICMS_FRETE: TBCDField
+      Tag = 1
+      DisplayLabel = 'ICMS Frete (%)'
+      FieldName = 'NF_ALIQ_ICMS_FRETE'
+      Origin = 'NF_ALIQ_ICMS_FRETE'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_USUARIO: TIntegerField
+      Tag = 1
+      FieldName = 'NF_USUARIO'
+      Origin = 'NF_USUARIO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_RECEBER_AVISTA: TBCDField
+      Tag = 1
+      DisplayLabel = 'Receber '#224' Vista'
+      FieldName = 'NF_VALOR_RECEBER_AVISTA'
+      Origin = 'NF_VALOR_RECEBER_AVISTA'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_RECEBER_APRAZO: TBCDField
+      Tag = 1
+      DisplayLabel = 'Receber '#224' Prazo'
+      FieldName = 'NF_VALOR_RECEBER_APRAZO'
+      Origin = 'NF_VALOR_RECEBER_APRAZO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_RECEBIDO_CHEQUE: TBCDField
+      Tag = 1
+      DisplayLabel = 'Recebido Cheque'
+      FieldName = 'NF_VALOR_RECEBIDO_CHEQUE'
+      Origin = 'NF_VALOR_RECEBIDO_CHEQUE'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_TOTAL_RECEBIDO: TBCDField
+      Tag = 1
+      DisplayLabel = 'Total Recebido'
+      FieldName = 'NF_VALOR_TOTAL_RECEBIDO'
+      Origin = 'NF_VALOR_TOTAL_RECEBIDO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_TOTAL_RECEBER: TBCDField
+      Tag = 1
+      DisplayLabel = 'Total '#224' Receber'
+      FieldName = 'NF_VALOR_TOTAL_RECEBER'
+      Origin = 'NF_VALOR_TOTAL_RECEBER'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_PIS: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor Pis'
+      FieldName = 'NF_VALOR_PIS'
+      Origin = 'NF_VALOR_PIS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_COFINS: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor COFINS'
+      FieldName = 'NF_VALOR_COFINS'
+      Origin = 'NF_VALOR_COFINS'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_IPI_DEV: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor IPI Devolvido'
+      FieldName = 'NF_VALOR_IPI_DEV'
+      Origin = 'NF_VALOR_IPI_DEV'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_FCP_ST: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor FCP ST'
+      FieldName = 'NF_VALOR_FCP_ST'
+      Origin = 'NF_VALOR_FCP_ST'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_FCP_UF_DEST: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor FCP UF Destino'
+      FieldName = 'NF_VALOR_FCP_UF_DEST'
+      Origin = 'NF_VALOR_FCP_UF_DEST'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_FCP_ST_RET: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor FCP ST Retido'
+      FieldName = 'NF_VALOR_FCP_ST_RET'
+      Origin = 'NF_VALOR_FCP_ST_RET'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_NFE_REFERENCIADA: TStringField
+      FieldName = 'NF_NFE_REFERENCIADA'
+      Origin = 'NF_NFE_REFERENCIADA'
+      Size = 44
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_NOTA_FISCAL_IMPORTADA: TIntegerField
+      Tag = 1
+      FieldName = 'NF_NOTA_FISCAL_IMPORTADA'
+      Origin = 'NF_NOTA_FISCAL_IMPORTADA'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_CUSTO_ADICIONAL: TBCDField
+      Tag = 1
+      DisplayLabel = 'Custo Adicional'
+      FieldName = 'NF_CUSTO_ADICIONAL'
+      Origin = 'NF_CUSTO_ADICIONAL'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_TOTAL_CUSTO: TBCDField
+      Tag = 1
+      FieldName = 'NF_TOTAL_CUSTO'
+      Origin = 'NF_TOTAL_CUSTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_CARGA: TIntegerField
+      DisplayLabel = 'Carga'
+      FieldName = 'NF_CARGA'
+      Origin = 'NF_CARGA'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_DADOS_FISCAIS: TBlobField
+      FieldName = 'NF_DADOS_FISCAIS'
+      Origin = 'NF_DADOS_FISCAIS'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_PEDIDO_COMPRA: TIntegerField
+      Tag = 1
+      FieldName = 'NF_PEDIDO_COMPRA'
+      Origin = 'NF_PEDIDO_COMPRA'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_FCP: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor FCP'
+      FieldName = 'NF_VALOR_FCP'
+      Origin = 'NF_VALOR_FCP'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_ICMS_UF_ORIGEM: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor ICMS UF Origem'
+      FieldName = 'NF_VALOR_ICMS_UF_ORIGEM'
+      Origin = 'NF_VALOR_ICMS_UF_ORIGEM'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VALOR_ICMS_UF_DEST: TBCDField
+      Tag = 1
+      DisplayLabel = 'Valor ICMS UF Dest.'
+      FieldName = 'NF_VALOR_ICMS_UF_DEST'
+      Origin = 'NF_VALOR_ICMS_UF_DEST'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_CONTA_DEBITO: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Conta D'#233'bito'
+      FieldName = 'NF_CONTA_DEBITO'
+      Origin = 'NF_CONTA_DEBITO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_CONTA_CREDITO: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Conta Cr'#233'dito'
+      FieldName = 'NF_CONTA_CREDITO'
+      Origin = 'NF_CONTA_CREDITO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_VEICULO: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Ve'#237'culo'
+      FieldName = 'NF_VEICULO'
+      Origin = 'NF_VEICULO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_EMAIL_ENVIADO: TStringField
+      Tag = 1
+      DisplayLabel = 'Email Enviado'
+      FieldName = 'NF_EMAIL_ENVIADO'
+      Origin = 'NF_EMAIL_ENVIADO'
+      Size = 1
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_EMAIL_DEST: TStringField
+      DisplayLabel = 'Email Destinat'#225'rio'
+      FieldName = 'NF_EMAIL_DEST'
+      Origin = 'NF_EMAIL_DEST'
+      Size = 100
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_DEST_UF: TStringField
+      Tag = 1
+      DisplayLabel = 'UF'
+      FieldName = 'NF_DEST_UF'
+      Origin = 'NF_DEST_UF'
+      Size = 2
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENF_DEST_CIDADE_NOME: TStringField
+      Tag = 1
+      DisplayLabel = 'Cidade'
+      FieldName = 'NF_DEST_CIDADE_NOME'
+      Origin = 'NF_DEST_CIDADE_NOME'
+      Size = 80
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENFE_PROTOCOLO_AUT: TStringField
+      Tag = 1
+      DisplayLabel = 'Protocolo Autoriza'#231#227'o'
+      FieldName = 'NFE_PROTOCOLO_AUT'
+      Origin = 'NFE_PROTOCOLO_AUT'
+      Size = 50
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENFE_RECIBO: TStringField
+      Tag = 1
+      DisplayLabel = 'Recibo'
+      FieldName = 'NFE_RECIBO'
+      Origin = 'NFE_RECIBO'
+      Size = 50
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENFE_COD_RETORNO: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Retorno'
+      FieldName = 'NFE_COD_RETORNO'
+      Origin = 'NFE_COD_RETORNO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENFE_MSG_RETORNO: TStringField
+      Tag = 1
+      DisplayLabel = 'Mensagem Retorno'
+      FieldName = 'NFE_MSG_RETORNO'
+      Origin = 'NFE_MSG_RETORNO'
+      Size = 200
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENFE_AMBIENTE: TIntegerField
+      Tag = 1
+      DisplayLabel = 'Ambiente'
+      FieldName = 'NFE_AMBIENTE'
+      Origin = 'NFE_AMBIENTE'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENFE_FORMA_EMISSAO: TIntegerField
+      Tag = 1
+      Alignment = taCenter
+      DisplayLabel = 'Forma de Emiss'#227'o'
+      FieldName = 'NFE_FORMA_EMISSAO'
+      Origin = 'NFE_FORMA_EMISSAO'
+    end
+    object fdqryLISTA_NOTA_FISCAL_PENDENTENFE_XML: TBlobField
+      Tag = 1
+      DisplayLabel = 'XML'
+      FieldName = 'NFE_XML'
+      Origin = 'NFE_XML'
+    end
+  end
+  object dsLISTA_NOTA_FISCAL_PENDENTE: TDataSource
+    DataSet = fdqryLISTA_NOTA_FISCAL_PENDENTE
+    Left = 1296
+    Top = 119
   end
 end

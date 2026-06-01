@@ -43,7 +43,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManPedidoVenda = class(TFrmManPadrao)
@@ -239,7 +239,7 @@ var
   vAjusteCliente, vAjusteFormaPagto: Currency;
   vFormaPgto: Integer;
   vClientePermiteDesconto: string;
-  vBloquearEstoque, vClienteBloqueado: Boolean;
+  vBloquearEstoque, vClienteBloqueado, vFimContrato: Boolean;
   vControleCliente, vControleNatOp: integer;
 
 implementation
@@ -356,8 +356,19 @@ begin
     btnAlterarItem.Enabled := ((Acao = 'I') or (Acao = 'A'));
     btnExcluirItem.Enabled := ((Acao = 'I') or (Acao = 'A'));
     cxgrdItensPedido.SetFocus;
-    btnCancelar.Enabled := (Acao <> 'A');
-    btnConfirmar.Enabled := True;
+
+
+    if vFimContrato then
+    begin
+      btnCancelar.Enabled := True;
+      btnConfirmar.Enabled := False;
+    end
+    else
+    begin
+      btnCancelar.Enabled := (Acao <> 'A');
+      btnConfirmar.Enabled := True;
+    end;
+
   end;
 end;
 
@@ -683,6 +694,7 @@ begin
 
     vClienteBloqueado := (objCliente.CliBloquearFuncionario = 'S');
     imgAtencao.Visible := (objCliente.CliBloquearFuncionario = 'S');
+    vFimContrato := (objCliente.CliFimContrato = 'S');
 
     if ((Acao = 'I') or (Acao = 'A')) then
     begin

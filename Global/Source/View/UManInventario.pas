@@ -31,7 +31,12 @@ uses
   dxPSPrVwRibbon, dxPScxPageControlProducer, dxPScxGridLnk,
   dxPScxGridLayoutViewLnk, dxPScxEditorProducers, dxPScxExtEditorProducers,
   dxSkinsdxBarPainter, dxSkinsdxRibbonPainter, cxGridCustomPopupMenu,
-  cxGridPopupMenu, dxPSCore, dxPScxCommon, Vcl.Menus;
+  cxGridPopupMenu, dxPSCore, dxPScxCommon, Vcl.Menus, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxButtons;
 
 type
   TfrmManInventario = class(TFrmManPadrao)
@@ -95,7 +100,6 @@ type
     dbcbbINV_GERAR_ACERTO: TJvDBComboBox;
     edtUsuario: TcxTextEdit;
     dbcbbINV_QUAL_ESTOQUE: TJvDBComboBox;
-    dbcbbINV_IMPORTAR_ESTOQUE_ATUALINV_IMPORTAR_ESTOQUE_ATUAL: TJvDBComboBox;
     dbcbbINV_STATUS: TJvDBComboBox;
     btnSelecionar: TBitBtn;
     btnCalcular: TBitBtn;
@@ -104,8 +108,11 @@ type
     Label69: TLabel;
     dbedtINV_PERC_PRECO: TJvDBCalcEdit;
     Label4: TLabel;
-    btnImportar74: TBitBtn;
     dlgOpen: TOpenDialog;
+    btnImportar: TcxButton;
+    pmImportar: TPopupMenu;
+    Perda1: TMenuItem;
+    Troca1: TMenuItem;
     procedure btnSelecionarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -127,11 +134,15 @@ type
     procedure ExportarHTMLClick(Sender: TObject);
     procedure btnZerarEstoqueClick(Sender: TObject);
     procedure btnImportar74Click(Sender: TObject);
+    procedure Perda1Click(Sender: TObject);
+    procedure Troca1Click(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
     procedure AjustarControlesTela(pSituacao: String);
     procedure CarregarDadosUsuario();
+    procedure ImportarRegistro74;
+    procedure ImortarArquivoExcel;
   public
     { Public declarations }
   end;
@@ -219,8 +230,8 @@ begin
     //Verifico se tem algum estoque ou preço de venda zerado
     if (((Acao = 'I') or (Acao = 'A')) and not(UClassInventario.PodeGravar)) then
     begin
-      MessageDlg('Existe produto com Unitário vazio. Verifique.', mtWarning, [mbOK], 0);
-      Exit;
+      if (MessageDlg('Existe(m) produto(s) com Unitário vazio. Deseja continuar?', mtConfirmation, mbYesNo, 0) = mrNo) then
+        Exit;
     end;
 
     if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem)))   then
@@ -437,11 +448,20 @@ procedure TfrmManInventario.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if ((Key = VK_F6) and (btnImportar74.Enabled)) then
+  if (Key = VK_F3) then
   begin
-    btnImportar74Click(Sender);
+    ImortarArquivoExcel;
     Exit;
   end
+  else
+  if (Key = VK_F5) then
+  begin
+    ImportarRegistro74;
+    Exit;
+  end
+  else
+  if (key = vk_F6)and(btnImportar.Enabled) then
+    btnImportar.Click
   else
   if ((Key = VK_F7) and (btnSelecionar.Enabled)) then
   begin
@@ -488,12 +508,69 @@ begin
   end;
 end;
 
+procedure TfrmManInventario.ImortarArquivoExcel;
+begin
+  dlgOpen.Title := 'Selecione o arquiv do Excel';
+//  dlgOpen.DefaultExt := '*.txt';
+  dlgOpen.Filter :=
+  'Todos suportados (*.txt;*.csv;*.xls;*.xlsx)|*.txt;*.csv;*.xls;*.xlsx|' +
+  'Arquivo texto (*.txt)|*.txt|' +
+  'CSV (*.csv)|*.csv|' +
+  'Excel 97-2003 (*.xls)|*.xls|' +
+  'Excel Workbook (*.xlsx)|*.xlsx|';
+  dlgOpen.InitialDir := ExtractFileDir(application.ExeName);
+  if dlgOpen.Execute then
+  begin
+    Self.Enabled := False;
+    try
+      UClassInventario.ImportarArquivoInventario(dlgOpen.FileName);
+    finally
+      Self.Enabled := True;
+    end;
+    DMInventario.fdqryLISTA_INVENTARIO_ITEM.Refresh;
+  end;
+end;
+
+procedure TfrmManInventario.ImportarRegistro74;
+var
+  vCaminho74: string;
+begin
+  inherited;
+  try
+    dlgOpen.InitialDir := ExtractFilePath(Application.ExeName);
+    dlgOpen.Title := 'Selecione o Arquivo para importar o Registro 74.';
+    dlgOpen.DefaultExt := '*.txt';
+    dlgOpen.Filter := 'Arquivos (*.txt)|*.txt|';
+    if dlgOpen.Execute then
+    begin
+      vCaminho74 := dlgOpen.FileName;
+      UClassInventario.ImportarRegistro74(vCaminho74);
+      // Abrir Query dos ítens
+      UClassInventario.AbrirQueryItens(ParametroAbertura);
+      UClassInventario.CalcularValorInventario(Acao);
+      cxgrdInventario.SetFocus;
+      MessageDlg('Registro 74 importado com sucesso.', mtInformation, [mbOK], 0);
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMInventario.fdqryTB_INVENTARIO), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
 procedure TfrmManInventario.ImprimirDadosClick(Sender: TObject);
 begin
   inherited;
   dxComponentPrinterLink1.PDFExportOptions.Title := 'Inventario: ' + DMInventario.fdqryTB_INVENTARIOINV_ID.AsString;
   dxComponentPrinterLink1.PDFExportOptions.DefaultFileName := 'Inventario: ' + DMInventario.fdqryTB_INVENTARIOINV_ID.AsString;
   dxComponentPrinterLink1.Preview;
+end;
+
+procedure TfrmManInventario.Perda1Click(Sender: TObject);
+begin
+  inherited;
+  ImportarRegistro74;
 end;
 
 procedure TfrmManInventario.RestaurarGradeDefault1Click(Sender: TObject);
@@ -519,6 +596,12 @@ begin
   finally
     FreeAndNil(vHint);
   end;
+end;
+
+procedure TfrmManInventario.Troca1Click(Sender: TObject);
+begin
+  inherited;
+  ImortarArquivoExcel;
 end;
 
 function TfrmManInventario.ValidarCampos(var mensagem: string): Boolean;

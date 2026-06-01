@@ -25,7 +25,7 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
+  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManHospedagemProduto = class(TFrmManPadrao)
@@ -63,6 +63,8 @@ type
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure dbedtHPRD_QUANTIDADEExit(Sender: TObject);
+    procedure dbedtHPRD_PRODUTOKeyDown(Sender: TObject; var Key: Word;
+      Shift: TShiftState);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -244,7 +246,7 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'R';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMHospedagem.fdqryTB_HOSP_PRODUTOHPRD_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMHospedagem.fdqryTB_HOSP_PRODUTOHPRD_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         CarregarDadosProduto;
         dbedtHPRD_QUANTIDADE.SetFocus;
       end
@@ -274,6 +276,14 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMHospedagem.fdqryTB_HOSP_PRODUTO), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmManHospedagemProduto.dbedtHPRD_PRODUTOKeyDown(Sender: TObject;
+  var Key: Word; Shift: TShiftState);
+begin
+  inherited;
+  if ((dbedtHPRD_PRODUTO.Text = EmptyStr) and (key = VK_RETURN)) then
+    dbedtHPRD_PRODUTOButtonClick(Sender);
 end;
 
 procedure TFrmManHospedagemProduto.dbedtHPRD_QUANTIDADEExit(Sender: TObject);

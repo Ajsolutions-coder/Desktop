@@ -1,8 +1,7 @@
 object FrmManPadrao: TFrmManPadrao
   Left = 0
   Top = 0
-  BorderIcons = []
-  BorderStyle = bsSingle
+  BorderIcons = [biMinimize]
   Caption = 'Manuten'#231#227'o'
   ClientHeight = 439
   ClientWidth = 629
@@ -13,7 +12,7 @@ object FrmManPadrao: TFrmManPadrao
   Font.Name = 'Tahoma'
   Font.Style = []
   KeyPreview = True
-  Position = poScreenCenter
+  Position = poMainFormCenter
   OnCloseQuery = FormCloseQuery
   OnKeyDown = FormKeyDown
   OnShow = FormShow
@@ -34,8 +33,7 @@ object FrmManPadrao: TFrmManPadrao
     ParentFont = False
     ShowCaption = False
     TabOrder = 1
-    ExplicitTop = 378
-    ExplicitWidth = 625
+    ExplicitTop = 383
     object btnCancelar: TcxButton
       Left = 425
       Top = 2
@@ -56,7 +54,6 @@ object FrmManPadrao: TFrmManPadrao
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnCancelarClick
-      ExplicitLeft = 421
     end
     object btnConfirmar: TcxButton
       Left = 324
@@ -78,7 +75,6 @@ object FrmManPadrao: TFrmManPadrao
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnConfirmarClick
-      ExplicitLeft = 320
     end
     object btnFechar: TcxButton
       Left = 526
@@ -100,7 +96,6 @@ object FrmManPadrao: TFrmManPadrao
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnFecharClick
-      ExplicitLeft = 522
     end
     object btn1: TBitBtn
       Left = 104
@@ -123,33 +118,40 @@ object FrmManPadrao: TFrmManPadrao
     BevelOuter = bvLowered
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 625
-    ExplicitHeight = 378
-    object pgcManutencao: TPageControl
+    object pgcManutencao: TcxPageControl
       Left = 2
       Top = 2
       Width = 625
       Height = 375
-      ActivePage = tsDadosPrincipais
       Align = alClient
       TabOrder = 0
-      ExplicitWidth = 621
-      ExplicitHeight = 374
-      object tsDadosPrincipais: TTabSheet
+      Properties.ActivePage = tsDadosPrincipais
+      Properties.CustomButtons.Buttons = <>
+      ExplicitTop = 0
+      ClientRectBottom = 375
+      ClientRectRight = 625
+      ClientRectTop = 24
+      object tsDadosPrincipais: TcxTabSheet
         Caption = 'Dados Principais'
         object pnlDadosPrincipais: TPanel
           Left = 0
           Top = 0
-          Width = 617
-          Height = 347
+          Width = 625
+          Height = 351
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
-          ParentBackground = False
+          DoubleBuffered = False
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          ParentDoubleBuffered = False
+          ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitWidth = 613
-          ExplicitHeight = 346
+          ExplicitTop = -2
         end
       end
     end

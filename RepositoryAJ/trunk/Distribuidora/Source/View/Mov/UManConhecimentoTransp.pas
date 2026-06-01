@@ -27,7 +27,12 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, dxSkinscxPCPainter;
+  dxSkinXmas2008Blue, dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus, dxDateRanges,
+  dxScrollbarAnnotations, cxButtons;
 
 type
   TFrmManConhecimentoTransp = class(TFrmManPadrao)
@@ -592,7 +597,7 @@ begin
     CarregarDadosCidadeDestino;
     CarregarDadosveiculo;
     AjustarControlesTela('TOMADOR');
-    pgcConhecimento.ActivePage := tsGeral;
+    pgcConhecimento.ActivePageIndex := tsGeral.PageIndex;
     if (Acao = 'I') or (Acao = 'A') then
     begin
       pgcManutencao.ActivePage := tsDadosPrincipais;
@@ -604,7 +609,7 @@ begin
     begin
       AjustarControlesTela('CTE');
       tsCTE.TabVisible := True;
-      pgcManutencao.ActivePage := tsCTE;
+      pgcManutencao.ActivePageIndex := tsCTE.PageIndex;
     end;
   end
   else
@@ -2173,7 +2178,7 @@ end;
 procedure TFrmManConhecimentoTransp.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsCTE) then
+  if (pgcManutencao.ActivePage.Name = 'tsCTE') then
   begin
     AjustarControlesTela('CTE');
     SetForegroundWindow(Handle);
@@ -2183,7 +2188,7 @@ end;
 procedure TFrmManConhecimentoTransp.pgcCTeChange(Sender: TObject);
 begin
   inherited;
-  if (pgcCTe.ActivePage = tsXML) and (DMConhecimentoTransp.fdqryTB_CONHECIMENTO_TRANSP_CTECTE_XML.AsString <> EmptyStr) then
+  if (pgcCTe.ActivePage.Name = 'tsXML') and (DMConhecimentoTransp.fdqryTB_CONHECIMENTO_TRANSP_CTECTE_XML.AsString <> EmptyStr) then
   begin
     UClassCTE.LoadXML(DMConhecimentoTransp.fdqryTB_CONHECIMENTO_TRANSP_CTECTE_XML.AsString, wbXML);
   end;

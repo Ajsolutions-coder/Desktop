@@ -1,4 +1,4 @@
-unit UManNotaFiscalRecebida;
+Ôªøunit UManNotaFiscalRecebida;
 
 interface
 
@@ -35,7 +35,8 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons, JvExExtCtrls, JvShape, cxCalc;
+  cxButtons, JvExExtCtrls, JvShape, cxCalc, dxSkinWXI, dxUIAClasses,
+  System.Actions, Vcl.ActnList, cxButtonEdit, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManNotaFiscalRecebida = class(TFrmManPadrao)
@@ -72,7 +73,7 @@ type
     Label28: TLabel;
     Label27: TLabel;
     pnlTotais: TPanel;
-    tsItens: TTabSheet;
+    tsItens: TcxTabSheet;
     pnlItens: TPanel;
     cxgrdItensNotaFiscal: TcxGrid;
     cxGridDBTableView1: TcxGridDBTableView;
@@ -100,7 +101,7 @@ type
     btnExcluirItem: TBitBtn;
     btnVisualizarItem: TBitBtn;
     btnLancarFinanceiro: TBitBtn;
-    tsFinanceiro: TTabSheet;
+    tsFinanceiro: TcxTabSheet;
     pnlFinanceiro: TPanel;
     lblVlrConferencia: TLabel;
     dbedtNF_NUMERO: TJvDBCalcEdit;
@@ -108,7 +109,7 @@ type
     cxGridDBTableView1NFIV_NUMERO_MOTOR: TcxGridDBColumn;
     Label48: TLabel;
     lbl1: TLabel;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -157,7 +158,7 @@ type
     cxgrdbclmnCadastroDBTableView2AUDI_VALOR_NOVO: TcxGridDBColumn;
     cxGridLevel2: TcxGridLevel;
     cxgrdlvlCadastroLevel2: TcxGridLevel;
-    tsCusto: TTabSheet;
+    tsCusto: TcxTabSheet;
     pnlTituloItens: TPanel;
     dbedtNFI_PRODUTO: TcxDBTextEdit;
     dbedtNFI_DESCRICAO: TcxDBTextEdit;
@@ -213,13 +214,13 @@ type
     edtDescCredito: TcxTextEdit;
     edtCodigoCredito: TcxTextEdit;
     cxgrdbtblvwPagamentosDBTableView1PARCELA: TcxGridDBColumn;
-    tsXML: TTabSheet;
+    tsXML: TcxTabSheet;
     wbXML: TWebBrowser;
     cxGridDBTableView1NFI_VALOR_UNITARIO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PagamentosDBTableView1PAG_PRAZO: TcxGridDBColumn;
     ilFinanceiro: TImageList;
-    pgcDestinatario: TPageControl;
-    tsCliente: TTabSheet;
+    pgcDestinatario: TcxPageControl;
+    tsCliente: TcxTabSheet;
     pnlCliente: TPanel;
     Label22: TLabel;
     btnPesquisarCliente: TSpeedButton;
@@ -244,7 +245,7 @@ type
     edtCidade: TcxTextEdit;
     edtUF: TcxTextEdit;
     edtCEP: TcxTextEdit;
-    tsFornecedor: TTabSheet;
+    tsFornecedor: TcxTabSheet;
     pnlFornecedor: TPanel;
     Label30: TLabel;
     btnPesquisarFornecedor: TSpeedButton;
@@ -269,7 +270,7 @@ type
     edtFor_Cidade: TcxTextEdit;
     edtFor_UF: TcxTextEdit;
     edtFor_CEP: TcxTextEdit;
-    tsRemetente: TTabSheet;
+    tsRemetente: TcxTabSheet;
     pnlRemetente: TPanel;
     Label23: TLabel;
     Label24: TLabel;
@@ -297,7 +298,7 @@ type
     edtRemCodMun: TcxTextEdit;
     edtRemCEP: TcxTextEdit;
     edtRemTelefone: TcxTextEdit;
-    tsDestinatario: TTabSheet;
+    tsDestinatario: TcxTabSheet;
     Panel2: TPanel;
     Label56: TLabel;
     Label57: TLabel;
@@ -325,7 +326,7 @@ type
     edtDestCodMunicipio: TcxTextEdit;
     edtDestCEP: TcxTextEdit;
     edtDestTelefone: TcxTextEdit;
-    tsExpedidor: TTabSheet;
+    tsExpedidor: TcxTabSheet;
     Panel3: TPanel;
     Label70: TLabel;
     Label71: TLabel;
@@ -353,7 +354,7 @@ type
     edtExpCodMun: TcxTextEdit;
     edtExpCEP: TcxTextEdit;
     edtExpTelefone: TcxTextEdit;
-    tsRecebedor: TTabSheet;
+    tsRecebedor: TcxTabSheet;
     Panel4: TPanel;
     Label84: TLabel;
     Label85: TLabel;
@@ -394,7 +395,7 @@ type
     dbedt3: TcxDBTextEdit;
     cxgrdbclmnPRD_COD_BARRAS: TcxGridDBColumn;
     chkGondola: TCheckBox;
-    tsNFReferenciada: TTabSheet;
+    tsNFReferenciada: TcxTabSheet;
     pnl4: TPanel;
     dbedtNF_NFE_REFERENCIADA: TcxDBTextEdit;
     lbl9: TLabel;
@@ -437,6 +438,8 @@ type
     chkGondolaMarcar: TcxCheckBox;
     btnRefazerCustos: TBitBtn;
     edtValorConferencia: TcxCalcEdit;
+    actlstProduto: TActionList;
+    actAlterarProduto: TAction;
     procedure FormShow(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
@@ -483,7 +486,6 @@ type
     procedure dbedtNF_CUSTO_ADICIONALExit(Sender: TObject);
     procedure btnVisualizarCustoClick(Sender: TObject);
     procedure btnAlterarPagClick(Sender: TObject);
-    procedure cxgrdbclmnPRDC_SELECIONADOPropertiesChange(Sender: TObject);
     procedure btnLigacaoClick(Sender: TObject);
     procedure cxgrdbclmncxgrdbtblvw2PRDC_LUCRO_NOVOCustomDrawCell(
       Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
@@ -510,6 +512,12 @@ type
     procedure dbcbbNF_MODELOChange(Sender: TObject);
     procedure chkAlterarPropertiesEditValueChanged(Sender: TObject);
     procedure chkGondolaMarcarPropertiesEditValueChanged(Sender: TObject);
+    procedure actAlterarProdutoExecute(Sender: TObject);
+    procedure cxgrdbclmncxgrdbtblvw2PRDC_PRODUTOPropertiesEditValueChanged(
+      Sender: TObject);
+    procedure cxgrdbclmnPRDC_SELECIONADOPropertiesChange(Sender: TObject);
+    procedure edtValorConferenciaEnter(Sender: TObject);
+    procedure btnLancarCustos1Click(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencaoItem();
@@ -543,7 +551,7 @@ uses UManCliente, UManFornecedor, UManNotaFiscalRecebidaImportarXML,
   UClassAuditoria, UDMAuditoria, UClassFormaPagto,
   UManPagamento, UManNotaFiscalRecebidaCusto, UDMBase, UManProdLigacao,
   UManPedidoCompra, UDMPedidoCompra, UClassPlanoContas, UDMPlanoContas,
-  UManPlanoContas, UClassConhecimentoTranspPessoa;
+  UManPlanoContas, UClassConhecimentoTranspPessoa, UManProduto, USplash;
 
 var
   vNaturezaOperacao: TNaturezaOperacao;
@@ -561,6 +569,7 @@ begin
   if (DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.RecordCount = 0) and (vAcaoPag <> 'I') then
     Exit;
   try
+    ParametroPagamento.pTransacao := DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida;
     ParametroPagamento.pInteger01 := DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTOPAG_ID.AsInteger;
     ParametroPagamento.pInteger02 := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger;
     ParametroPagamento.pString01 := 'NF.REC';
@@ -585,6 +594,42 @@ begin
   UClassNotaFiscalRecebida.CalcularValorNotaFiscal(Acao);
 
   cxgrdPagamentos.SetFocus;
+end;
+
+procedure TFrmManNotaFiscalRecebida.actAlterarProdutoExecute(Sender: TObject);
+var
+  vAberturaProduto: TParametro;
+begin
+  inherited;
+  try
+    if (DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRODUTO.AsString = EmptyStr) then
+      raise Exception.Create('C√ìDIGO PRODUTO est√° vazio. Verfique!!!');
+
+    vAberturaProduto.pInteger01  := DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_PRODUTO.AsInteger;
+    vAberturaProduto.pTransacao  := DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida;
+
+    try
+      FrmManProduto := TFrmManProduto.Create(Self, 'A', vAberturaProduto);
+      FrmManProduto.ShowModal
+    finally
+      FrmManProduto.Release;
+    end;
+
+    DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.DisableControls;
+    try
+      DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Close;
+      DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Open;
+    finally
+      DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.EnableControls;
+    end;
+
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+
 end;
 
 procedure TFrmManNotaFiscalRecebida.AbrirFormularioManutencaoCusto;
@@ -659,14 +704,14 @@ begin
   btnAtualizarCustos.Enabled := ((Acao = 'I') or (Acao = 'A'));
   btnLigacao.Enabled := ((Acao = 'I') or (Acao = 'A'));
 
-  // Habilitar aba de auditoria se Usu·rio tiver acesso ao formul·rio de MovimentaÁ„o de Auditoria
+  // Habilitar aba de auditoria se Usu√°rio tiver acesso ao formul√°rio de Movimenta√ß√£o de Auditoria
   tsAuditoria.TabVisible := TGlobal.GetInstance.HabilitarFuncoesForm('act_Mov_Auditoria').pNomeAcao <> EmptyStr;
 
   tsRemetente.TabVisible := False;
   tsDestinatario.TabVisible := False;
   tsRecebedor.TabVisible := False;
   tsExpedidor.TabVisible := False;
-  btnAtualizaDados.Visible := (pgcManutencao.ActivePage = tsItens) and ((Acao = 'I') or (Acao = 'A'));
+  btnAtualizaDados.Visible := (pgcManutencao.ActivePage.Name = 'tsItens') and ((Acao = 'I') or (Acao = 'A'));
   dbcbbNF_MODELOChange(Self);
 
   if (Acao = 'A') then
@@ -706,7 +751,7 @@ begin
     grpObservacao.Enabled := (Acao = 'A');
     btnLancarItens.Enabled := ((Acao <> 'I') and (Acao <> 'V'));
     tsItens.TabVisible := (Acao <> 'I') and (Acao <> 'A');
-    tsFinanceiro.TabVisible := (Acao <> 'I') and (Acao <> 'A') and (vNaturezaOperacao.NopGeraFinanceiro = 'S');
+    //tsFinanceiro.PageVisible := (Acao <> 'I') and (Acao <> 'A') and (vNaturezaOperacao.NopGeraFinanceiro = 'S');
     btnLancarFinanceiro.Visible := (Acao <> 'I') and (vNaturezaOperacao.NopGeraFinanceiro = 'S');
     tsItens.TabVisible := (Acao <> 'I') and (Acao <> 'A');
     btnImportarXml.Visible := False;
@@ -770,7 +815,7 @@ begin
   begin
     tsItens.TabVisible := True;
     vPodeAlterarItens := True;
-    pgcManutencao.ActivePage := tsItens;
+    pgcManutencao.ActivePageIndex := tsItens.PageIndex;
     btnIncluirItem.Enabled := ((Acao = 'I') or (Acao = 'A')) and vPodeAlterarItens;
     btnAlterarItem.Enabled := ((Acao = 'I') or (Acao = 'A'));
     btnExcluirItem.Enabled := ((Acao = 'I') or (Acao = 'A')) and vPodeAlterarItens;
@@ -780,13 +825,13 @@ begin
     btnLancarFinanceiro.Visible := (vNaturezaOperacao.NopGeraFinanceiro = 'S');
     btnLancarCustos.Visible := ((Acao = 'I') or (Acao = 'A'));
     tsFinanceiro.Visible := (vNaturezaOperacao.NopGeraFinanceiro = 'S');
-    btnAtualizaDados.Visible := (pgcManutencao.ActivePage = tsItens) and ((Acao = 'I') or (Acao = 'A'));
+    btnAtualizaDados.Visible := (pgcManutencao.ActivePage.Name = 'tsItens') and ((Acao = 'I') or (Acao = 'A'));
     btnLancarItens.Visible := (pgcManutencao.ActivePage = tsDadosPrincipais) and ((Acao = 'I') or (Acao = 'A'));
   end
   else
   if (pSituacao = 'FINANCEIRO') then
   begin
-    pgcManutencao.ActivePage := tsFinanceiro;
+    pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
     tsFinanceiro.TabVisible  := True;
     pnlDadosPrincipais.Enabled := False;
     btnIncluirItem.Enabled := False;
@@ -797,7 +842,7 @@ begin
   else
   if (pSituacao = 'CUSTOS') then
   begin
-    pgcManutencao.ActivePage := tsCusto;
+    pgcManutencao.ActivePageIndex := tsCusto.PageIndex;
     tsCusto.TabVisible  := True;
     cxgrdCustoProdutos.SetFocus;
   end
@@ -809,6 +854,8 @@ begin
     tsExpedidor.TabVisible := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '57';
     tsRecebedor.TabVisible := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '57';
     tsNFReferenciada.TabVisible := DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_MODELO.AsString = '57';
+
+    edtValorConferencia.SetFocus;
   end
 end;
 
@@ -820,7 +867,7 @@ var
 begin
   inherited;
   vCodFor := 0;
-  //Qual aÁ„o devo fazer
+  //Qual a√ß√£o devo fazer
   if not(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_PEDIDO_COMPRA.AsInteger > 0) then
   begin
     vAcaoPedidoCompra := 'N';
@@ -835,7 +882,7 @@ begin
           vCodFor := vFornecedor.ForId
         else
         begin
-          raise Exception.Create('Fornecedor n„o cadastrado. Verifique!');
+          raise Exception.Create('Fornecedor n√£o cadastrado. Verifique!');
         end;
       finally
         FreeAndNil(vFornecedor);
@@ -856,7 +903,7 @@ begin
     FreeAndNil(FrmManPedidoCompra);
   end;
   // Alterado por Diego 17-06-2016
-  // Se n„o tiver gravado o Pedido de Compra Limpa o Campo
+  // Se n√£o tiver gravado o Pedido de Compra Limpa o Campo
   if not(UClassNotaFiscalRecebida.VerificaSeExistePedidoCompra(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_PEDIDO_COMPRA.AsInteger)) then
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_PEDIDO_COMPRA.Clear;
   DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.Post;
@@ -986,7 +1033,7 @@ procedure TFrmManNotaFiscalRecebida.btnCancelarClick(Sender: TObject);
 begin
   inherited;
   try
-    if ((Acao = 'I') and (MessageDlg('Deseja cancelar Inclus„o da Nota Fiscal?', mtConfirmation, mbYesNo, 0) = mrNo)) then
+    if ((Acao = 'I') and (MessageDlg('Deseja cancelar Inclus√£o da Nota Fiscal?', mtConfirmation, mbYesNo, 0) = mrNo)) then
         Exit;
     UClassNotaFiscalRecebida.FinalizarCadastro('CAN', Acao);
     Self.Close;
@@ -1028,19 +1075,43 @@ procedure TFrmManNotaFiscalRecebida.btnRefazerCustosClick(Sender: TObject);
 begin
   inherited;
   try
-    if (MessageDlg('Os custos ser„o incluÌdos novamente e as alteraÁıes descartadas.' + sLineBreak+ 'Deseja continuar?', mtConfirmation, mbYesNo, 0) = mrYes) then
+    if (MessageDlg('Os custos ser√£o inclu√≠dos novamente e as altera√ß√µes descartadas.' + sLineBreak+ 'Deseja continuar?', mtConfirmation, mbYesNo, 0) = mrYes) then
     begin
-      vHint := TGlobal.GetInstance.MensagemAviso('INCLUÕNDO CUSTOS...', 0);
+      ConstruiSplash('Aguarde... Inclu√≠ndo custos.', 'V');
       try
         UClassNotaFiscalRecebida.IncluirCustoProdutos();
         DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Refresh;
       finally
-        FreeAndNil(vHint);
+        DestruirSplash;
       end;
     end;
   except
     on E : Exception do
     begin
+      DestruirSplash;
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmManNotaFiscalRecebida.btnLancarCustos1Click(Sender: TObject);
+begin
+  inherited;
+  try
+    if (MessageDlg('Os custos ser√£o inclu√≠dos novamente e as altera√ß√µes descartadas.' + sLineBreak+ 'Deseja continuar?', mtConfirmation, mbYesNo, 0) = mrYes) then
+    begin
+      ConstruiSplash('Aguarde... Inclu√≠ndo custos.', 'V');
+      try
+        UClassNotaFiscalRecebida.IncluirCustoProdutos();
+        DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Refresh;
+      finally
+        DestruirSplash;
+      end;
+    end;
+  except
+    on E : Exception do
+    begin
+      DestruirSplash;
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
@@ -1050,16 +1121,16 @@ procedure TFrmManNotaFiscalRecebida.btnLancarCustosClick(Sender: TObject);
 begin
   inherited;
   try
-    // LanÁar os custos na tabela TB_PRODUTO_CUSTO
+    // Lan√ßar os custos na tabela TB_PRODUTO_CUSTO
     UClassNotaFiscalRecebida.AbrirQueryListaCusto(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_ID.AsInteger);
     if not(DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.RecordCount > 0) then
     begin
-      vHint := TGlobal.GetInstance.MensagemAviso('INCLUÕNDO CUSTOS...', 0);
+      ConstruiSplash('INCLU√çNDO CUSTOS...', 'V');
       try
         UClassNotaFiscalRecebida.IncluirCustoProdutos();
         DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Refresh;
       finally
-        FreeAndNil(vHint);
+        DestruirSplash;
       end;
     end;
     // Habilittar aba custos
@@ -1067,6 +1138,7 @@ begin
   except
     on E : Exception do
     begin
+      DestruirSplash;
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL), mtWarning, [mbOK], 0);
     end;
   end;
@@ -1144,11 +1216,11 @@ begin
     FrmManCliente.Release;
     dbcbbNF_CLIENTE.SetFocus;
   end;
-  // Comita TransaÁ„o Cliente para gravar no banco
-  // e n„o dar erro de chave estrangeira ao gravar Recebimento
+  // Comita Transa√ß√£o Cliente para gravar no banco
+  // e n√£o dar erro de chave estrangeira ao gravar Recebimento
   if (DMCliente.fdtrnsCliente.Active) then
     DMCliente.fdtrnsCliente.CommitRetaining;
-  // Refresh Pesquisa Cliente para Cliente IncluÌdo ficar Acessivel no Recebimento
+  // Refresh Pesquisa Cliente para Cliente Inclu√≠do ficar Acessivel no Recebimento
   DMCliente.fdqryPESQUISA_CLIENTE.Refresh;
 end;
 
@@ -1179,11 +1251,11 @@ begin
     FrmManFornecedor.Release;
     dbcbbNF_FORNECEDOR.SetFocus;
   end;
-  // Comita TransaÁ„o Fornecedor para gravar no banco
-  // e n„o dar erro de chave estrangeira ao gravar Pagamento
+  // Comita Transa√ß√£o Fornecedor para gravar no banco
+  // e n√£o dar erro de chave estrangeira ao gravar Pagamento
   if (DMFornecedor.fdtrnsFornecedor.Active) then
     DMFornecedor.fdtrnsFornecedor.CommitRetaining;
-  // Refresh Pesquisa Fornecedor para Fornecedor IncluÌdo ficar Acessivel no Pagamento
+  // Refresh Pesquisa Fornecedor para Fornecedor Inclu√≠do ficar Acessivel no Pagamento
   DMFornecedor.fdqryPESQUISA_FORNECEDOR.Refresh;
 end;
 
@@ -1218,18 +1290,21 @@ begin
 end;
 
 procedure TFrmManNotaFiscalRecebida.btnLancarItensClick(Sender: TObject);
+var
+  vValor: string;
 begin
   inherited;
   try
     if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem, 'ITENS')))   then
       raise Exception.Create(mensagem);
 
+    vValor := StringReplace(edtValorConferencia.Text, '.', '', [rfReplaceAll]);
 
     if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsCurrency > 0) then
     begin
-      if (edtValorConferencia.Value <= 0) then
+      if (StrToCurrDef(vValor, 0) <= 0) then
       begin
-         MessageDlg('Antes de lanÁar os itens informe o VALOR DE CONFER NCIA', mtWarning, [mbOK], 0);
+         MessageDlg('Antes de lan√ßar os itens informe o VALOR DE CONFER√äNCIA', mtWarning, [mbOK], 0);
          edtValorConferencia.SetFocus;
          Exit;
       end;
@@ -1237,15 +1312,15 @@ begin
 
     AjustarControlesTela('ITENS');
 
-    // 5 - Aplicar um commit n„o cÌclico
-    // Para Garantir gravaÁ„o imediata do cabeÁalho da Nota no BD
+    // 5 - Aplicar um commit n√£o c√≠clico
+    // Para Garantir grava√ß√£o imediata do cabe√ßalho da Nota no BD
     if (Acao = 'I') or (Acao = 'A') then
     begin
       if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.Post;
       if (DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active) then
         DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.CommitRetaining;
-      // 6 - Colocar o dataset em modo de ediÁ„o
+      // 6 - Colocar o dataset em modo de edi√ß√£o
       DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.Edit;
     end;
   except
@@ -1282,7 +1357,7 @@ procedure TFrmManNotaFiscalRecebida.btnLimparFinanceiroClick(Sender: TObject);
 begin
   inherited;
   try
-    if (MessageDlg('Deseja Limpar o Finaceiro da Nota Fiscal para ger·-lo novamente?', mtConfirmation, mbYesNo, 0) = mrNo) then
+    if (MessageDlg('Deseja Limpar o Finaceiro da Nota Fiscal para ger√°-lo novamente?', mtConfirmation, mbYesNo, 0) = mrNo) then
         Exit;
     UClassNotaFiscalRecebida.ExcluiFinanceiro;
     UClassNotaFiscalRecebida.AtualizarQueryListaPagamentos(ParametroAbertura);
@@ -1382,7 +1457,7 @@ begin
       begin
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_CLIENTE.Clear;
         dbcbbNF_CLIENTE.SetFocus;
-        raise Exception.Create('Cliente informado n„o Existe');
+        raise Exception.Create('Cliente informado n√£o Existe');
       end;
       if (vCliente.CliStatus = 'I') then
       begin
@@ -1397,7 +1472,7 @@ begin
         edtUF.Clear;
         edtCEP.Clear;
         dbcbbNF_CLIENTE.SetFocus;
-        raise Exception.Create('Cliente INATIVO n„o pode ser informado na Nota Fiscal.');
+        raise Exception.Create('Cliente INATIVO n√£o pode ser informado na Nota Fiscal.');
       end;
     end;
   finally
@@ -1420,12 +1495,12 @@ begin
     begin
       if (vPlanoContas.pId = 0) then
       begin
-        MessageDlg('Contas n„o encontrada, verifique!', mtWarning, [mbOk], 0);
+        MessageDlg('Contas n√£o encontrada, verifique!', mtWarning, [mbOk], 0);
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_CONTA_CREDITO.Clear;
         dbedtNF_CONTA_CREDITO.SetFocus;
         Exit;
       end;
-      if (vPlanoContas.pTem_Filho = 'S') then   // Testar se n„o for ultimo nivel n„o pode ser informado
+      if (vPlanoContas.pTem_Filho = 'S') then   // Testar se n√£o for ultimo nivel n√£o pode ser informado
       begin
         MessageDlg('O Plano de Contas informado possui Filhos, verifique!', mtWarning, [mbOk], 0);
         if (Acao = 'I') or (Acao = 'A') then
@@ -1457,12 +1532,12 @@ begin
     begin
       if (vPlanoContas.pId = 0) then
       begin
-        MessageDlg('Contas n„o encontrada, verifique!', mtWarning, [mbOk], 0);
+        MessageDlg('Contas n√£o encontrada, verifique!', mtWarning, [mbOk], 0);
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_CONTA_DEBITO.Clear;
         dbedtNF_CONTA_DEBITO.SetFocus;
         Exit;
       end;
-      if (vPlanoContas.pTem_Filho = 'S') then   // Testar se n„o for ultimo nivel n„o pode ser informado
+      if (vPlanoContas.pTem_Filho = 'S') then   // Testar se n√£o for ultimo nivel n√£o pode ser informado
       begin
         MessageDlg('O Plano de Contas informado possui Filhos, verifique!', mtWarning, [mbOk], 0);
         if (Acao = 'I') or (Acao = 'A') then
@@ -1519,7 +1594,7 @@ begin
       begin
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_DESTINATARIO.Clear;
         dbedtNF_DESTINATARIO.SetFocus;
-        raise Exception.Create('Destinat·rio informado n„o Existe');
+        raise Exception.Create('Destinat√°rio informado n√£o Existe');
       end;
     end;
   finally
@@ -1568,7 +1643,7 @@ begin
       begin
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_EXPEDIDOR.Clear;
         dbedtNF_EXPEDIDOR.SetFocus;
-        raise Exception.Create('Expedidor informado n„o Existe');
+        raise Exception.Create('Expedidor informado n√£o Existe');
       end;
     end;
   finally
@@ -1612,27 +1687,27 @@ begin
       begin
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.Clear;
         dbcbbNF_FORNECEDOR.SetFocus;
-        raise Exception.Create('Fornecedor informado n„o Existe');
+        raise Exception.Create('Fornecedor informado n√£o Existe');
       end;
       if (vFornecedor.ForStatus = 'I') then
       begin
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.Clear;
 
         dbcbbNF_FORNECEDOR.SetFocus;
-        raise Exception.Create('Fornecedor INATIVO n„o pode ser informado na Nota Fiscal.');
+        raise Exception.Create('Fornecedor INATIVO n√£o pode ser informado na Nota Fiscal.');
       end;
       if (vFornecedor.ForCidade.CidId = 0) then
       begin
         if (Acao = 'I') or (Acao = 'A')  then
         begin
-          raise Exception.Create('CIDADE do Fornecedor n„o informada - VERIFIQUE!');
+          raise Exception.Create('CIDADE do Fornecedor n√£o informada - VERIFIQUE!');
         end;
       end;
       if (vFornecedor.ForCidade.CidUF = EmptyStr) then
       begin
         if (Acao = 'I') or (Acao = 'A')  then
         begin
-          raise Exception.Create('UF do FORNECEDOR inv·lida.');
+          raise Exception.Create('UF do FORNECEDOR inv√°lida.');
         end;
       end;
       if (vNaturezaOperacao.NopGeraFinanceiro = 'S') and (vFornecedor.ForPlanoContas > 0) then
@@ -1662,7 +1737,7 @@ begin
     begin
       DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.Clear;
       dbedtNF_NATUREZA_OPERACAO.SetFocus;
-      raise Exception.Create('Natureza de operaÁ„o informada n„o Existe');
+      raise Exception.Create('Natureza de opera√ß√£o informada n√£o Existe');
     end;
     if (vNaturezaOperacao.NopEmitirReceber = 'E') then
     begin
@@ -1670,7 +1745,7 @@ begin
       edtCFOP.Clear;
       edtDescricaoNatOp.Clear;
       dbedtNF_NATUREZA_OPERACAO.SetFocus;
-      raise Exception.Create('Natureza de operaÁ„o informada deve ser de RECEBIMENTO');
+      raise Exception.Create('Natureza de opera√ß√£o informada deve ser de RECEBIMENTO');
     end;
     if (vNaturezaOperacao.NopStatus = 'I') then
     begin
@@ -1678,7 +1753,7 @@ begin
       edtCFOP.Clear;
       edtDescricaoNatOp.Clear;
       dbedtNF_NATUREZA_OPERACAO.SetFocus;
-      raise Exception.Create('Natureza de operaÁ„o INATIVA n„o pode ser informada na Nota Fiscal.');
+      raise Exception.Create('Natureza de opera√ß√£o INATIVA n√£o pode ser informada na Nota Fiscal.');
     end;
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_ENTRADA_SAIDA.AsString := vNaturezaOperacao.NopTipo;
     begin
@@ -1690,13 +1765,13 @@ begin
     if (vNaturezaOperacao.NopContaCreditoAPrazo > 0) then
       DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_CONTA_CREDITO.AsInteger := vNaturezaOperacao.NopContaCreditoAPrazo;
     AjustarControlesTela('NAT.OP');
-    // 5 - Aplicar um commit n„o cÌclico
-    // Para Garantir gravaÁ„o imediata da NATUREZA DE OPERA«√O no BD
+    // 5 - Aplicar um commit n√£o c√≠clico
+    // Para Garantir grava√ß√£o imediata da NATUREZA DE OPERA√á√ÉO no BD
     if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.State in [dsEdit, dsInsert]) then
       DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.Post;
     if (DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.Active) then
       DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida.CommitRetaining;
-    // 6 - Colocar o dataset em modo de ediÁ„o
+    // 6 - Colocar o dataset em modo de edi√ß√£o
     DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL.Edit;
   end;
 end;
@@ -1741,7 +1816,7 @@ begin
       begin
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_RECEBEDOR.Clear;
         dbedtNF_RECEBEDOR.SetFocus;
-        raise Exception.Create('Recebedor informado n„o Existe');
+        raise Exception.Create('Recebedor informado n√£o Existe');
       end;
     end;
   finally
@@ -1789,7 +1864,7 @@ begin
       begin
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_REMETENTE.Clear;
         dbedtNF_REMETENTE.SetFocus;
-        raise Exception.Create('Remetente informado n„o Existe');
+        raise Exception.Create('Remetente informado n√£o Existe');
       end;
     end;
   finally
@@ -1873,6 +1948,14 @@ begin
   //ACanvas.Canvas.Brush.Color:= $0000EAEA;
 end;
 
+procedure TFrmManNotaFiscalRecebida.cxgrdbclmncxgrdbtblvw2PRDC_PRODUTOPropertiesEditValueChanged(
+  Sender: TObject);
+begin
+  inherited;
+  if (DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.State in [dsEdit, dsInsert]) then
+    DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTO.Cancel;
+end;
+
 procedure TFrmManNotaFiscalRecebida.cxgrdbclmnPRDC_SELECIONADOPropertiesChange(
   Sender: TObject);
 begin
@@ -1883,7 +1966,7 @@ begin
        (DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRD_LIGACAO.AsInteger > 0)
     then
     begin
-      MessageDlg('N„o È possÌvel alterar valor de produto em LigaÁ„o', mtWarning, [mbOK], 0);
+      MessageDlg('N√£o √© poss√≠vel alterar valor de produto em Liga√ß√£o', mtWarning, [mbOK], 0);
       DMNotaFiscalRecebida.fdqryLISTA_PRODUTO_CUSTOPRDC_SELECIONADO.AsString := 'N';
     end;
   end;
@@ -1895,7 +1978,7 @@ begin
   inherited;
   if not (DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTOPAG_STATUS.AsString = 'AB') then
   begin
-    MessageDlg('SÛ È possivel alterar Valor de Pagamento com Status ABERTO', mtWarning, [mbOK], 0);
+    MessageDlg('S√≥ √© possivel alterar Valor de Pagamento com Status ABERTO', mtWarning, [mbOK], 0);
     DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.Cancel;
     cxgrdPagamentos.SetFocus;
     Exit;
@@ -2011,7 +2094,7 @@ begin
       end;
 
       if not(Length(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString) = 44) then
-        raise Exception.Create('Chave de acesso inv·lida. Verifique!')
+        raise Exception.Create('Chave de acesso inv√°lida. Verifique!')
       else
       begin
         vModeloNFe := Copy(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_CHAVE_ACESSO.AsString, 21, 2);
@@ -2166,7 +2249,7 @@ begin
   try
     FrmPesquisar := TFrmPesquisar.Create(Self, UClassNaturezaOperacao.RetornarQueryPesquisa('R'), 800, 500);
     try
-      FrmPesquisar.Caption := FrmPesquisar.Caption + 'Natureza OperaÁ„o';
+      FrmPesquisar.Caption := FrmPesquisar.Caption + 'Natureza Opera√ß√£o';
       if (FrmPesquisar.ShowModal = mrOk) then
       begin
         DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NATUREZA_OPERACAO.AsInteger := UClassNaturezaOperacao.RetornarQueryPesquisa('R').FieldByName('nop_id').AsInteger;
@@ -2213,6 +2296,18 @@ begin
   UClassNotaFiscalRecebida.CalcularValorNotaFiscal(Acao);
 end;
 
+procedure TFrmManNotaFiscalRecebida.edtValorConferenciaEnter(Sender: TObject);
+var
+  vValor: string;
+begin
+  inherited;
+
+  vValor := StringReplace(edtValorConferencia.Text, '.', '', [rfReplaceAll]);
+
+  if not(StrToCurrDef(vValor, 0) > 0) then
+    edtValorConferencia.Text := '';
+end;
+
 procedure TFrmManNotaFiscalRecebida.FormClose(Sender: TObject;
   var Action: TCloseAction);
 begin
@@ -2236,7 +2331,7 @@ begin
       btnImportarXml.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsItens) then
+  if (pgcManutencao.ActivePage.Name = 'tsItens') then
   begin
     if (Key = VK_F2) and (btnIncluirItem.Enabled) then
       btnIncluirItem.Click
@@ -2260,7 +2355,7 @@ begin
       btnLancarFinanceiro.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsFinanceiro) then
+  if (pgcManutencao.ActivePage.Name = 'tsFinanceiro') then
   begin
     if (Key = VK_F2) and (btnIncluirPag.Enabled) then
     begin
@@ -2286,14 +2381,14 @@ begin
       btnExcluirPag.Click;
     end
     else
-    if (Key = VK_F7) and (btnLancarCustos.Visible) then
+    if (Key = VK_F7) and (btnRefazerCustos.Visible) then
     begin
-      btnLancarCustos.SetFocus;
-      btnLancarCustos.Click
+      btnRefazerCustos.SetFocus;
+      btnRefazerCustos.Click
     end;
   end
   else
-  if (pgcManutencao.ActivePage = tsCusto) then
+  if (pgcManutencao.ActivePage.Name = 'tsCusto') then
   begin
     if (Key = VK_F3) and (btnAlterarCusto.Enabled)then
       btnAlterarCusto.Click
@@ -2387,18 +2482,18 @@ end;
 procedure TFrmManNotaFiscalRecebida.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_NOTA_FISCAL', DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_ID.AsString, DMNotaFiscalRecebida.fdtrnsNotaFiscalRecebida);
   end;
-  if (pgcManutencao.ActivePage = tsItens) then
+  if (pgcManutencao.ActivePage.Name = 'tsItens') then
   begin
     // Abrir Query Auditoria
     AjustarControlesTela('ITENS');
   end
   else
-  if (pgcManutencao.ActivePage = tsXML) then
+  if (pgcManutencao.ActivePage.Name = 'XML') then
   begin
     if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString = EmptyStr) and (FileExists(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_CAMINHO_XML.AsString)) then
     begin
@@ -2410,7 +2505,7 @@ begin
       UClassNotaFiscalRecebida.LoadXML(DMNotaFiscalRecebida.fdqryTB_NOTA_FISCAL_NFENFE_XML.AsString, wbXML);
   end;
   btnLancarItens.Visible := (pgcManutencao.ActivePage = tsDadosPrincipais) and ((Acao = 'I') or (Acao = 'A'));
-  btnAtualizaDados.Visible := (pgcManutencao.ActivePage = tsItens) and ((Acao = 'I') or (Acao = 'A'));
+  btnAtualizaDados.Visible := (pgcManutencao.ActivePage.Name = 'tsItens') and ((Acao = 'I') or (Acao = 'A'));
 end;
 
 procedure TFrmManNotaFiscalRecebida.btnAlterarContaCreditoClick(Sender: TObject);
@@ -2453,7 +2548,7 @@ function TFrmManNotaFiscalRecebida.ValidarCampos(var mensagem: string; pSituacao
 begin
   if (pSituacao = 'ITENS') then
   begin
-    if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'N⁄MERO NOTA', DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString)) then
+    if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'N√öMERO NOTA', DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_NUMERO.AsString)) then
     begin
       pgcManutencao.ActivePage := tsDadosPrincipais;
       dbedtNF_NUMERO.SetFocus;
@@ -2497,14 +2592,14 @@ begin
       end;
       if (edtFor_Cidade.Text = EmptyStr) then
       begin
-        mensagem := 'CIDADE do FORNECEDOR inv·lida.';
+        mensagem := 'CIDADE do FORNECEDOR inv√°lida.';
         pgcManutencao.ActivePage := tsDadosPrincipais;
         Result := False;
         Exit;
       end;
       if (edtFor_UF.Text = EmptyStr) then
       begin
-        mensagem := 'UF do FORNECEDOR inv·lida.';
+        mensagem := 'UF do FORNECEDOR inv√°lida.';
         pgcManutencao.ActivePage := tsDadosPrincipais;
         Result := False;
         Exit;
@@ -2515,8 +2610,8 @@ begin
   begin
     if (DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL_ITEM.RecordCount = 0) then
     begin
-      mensagem := 'N„o lanÁado nenhum Item na Nota Fiscal - VERIFIQUE';
-      pgcManutencao.ActivePage := tsItens;
+      mensagem := 'N√£o lan√ßado nenhum Item na Nota Fiscal - VERIFIQUE';
+      pgcManutencao.ActivePageIndex := tsItens.PageIndex;
       cxgrdItensNotaFiscal.SetFocus;
       Result := False;
       Exit;
@@ -2525,7 +2620,7 @@ begin
     begin
       if (dbedtFC_TOTAL_NOTA.Text <> edtValorConferencia.Text) then
       begin
-        mensagem := 'Nota Fiscal n„o pode ser gravada. Total da Nota difere do VALOR DE CONFER NCIA - VERIFIQUE!';
+        mensagem := 'Nota Fiscal n√£o pode ser gravada. Total da Nota difere do VALOR DE CONFER√äNCIA - VERIFIQUE!';
         pgcManutencao.ActivePage := tsDadosPrincipais;
         edtValorConferencia.SetFocus;
         Result := False;
@@ -2533,7 +2628,7 @@ begin
       end;
 //      if (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsFloat <= 0) then
 //      begin
-//        mensagem := 'Nota Fiscal n„o pode ter valor menor ou igual a zero - VERIFIQUE';
+//        mensagem := 'Nota Fiscal n√£o pode ter valor menor ou igual a zero - VERIFIQUE';
 //        pgcManutencao.ActivePage := tsDadosPrincipais;
 //        Result := False;
 //        Exit;
@@ -2541,9 +2636,9 @@ begin
     end;
     if (vNaturezaOperacao.NopGeraFinanceiro = 'S') and (DMNotaFiscalRecebida.fdqryLISTA_PAGAMENTO.RecordCount = 0) then
     begin
-      if (MessageDlg('N„o foi lanÁado financeiro da Nota Fiscal, tem certeza que deseja gravar?', mtConfirmation, mbYesNo, 0) = mrNo) then
+      if (MessageDlg('N√£o foi lan√ßado financeiro da Nota Fiscal, tem certeza que deseja gravar?', mtConfirmation, mbYesNo, 0) = mrNo) then
       begin
-        mensagem := 'N„o gerado financeiro da Nota Fiscal - VERIFIQUE';
+        mensagem := 'N√£o gerado financeiro da Nota Fiscal - VERIFIQUE';
         AjustarControlesTela('FINANCEIRO');
         Result := False;
         Exit;
@@ -2551,9 +2646,9 @@ begin
     end;
     if (vNaturezaOperacao.NopGeraFinanceiro = 'S') and (DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALNF_VALOR_TOTAL.AsCurrency <> DMNotaFiscalRecebida.fdqryTB_NOTA_FISCALFC_TOTAL_RECEBER.AsCurrency) then
     begin
-      if (MessageDlg('Valor Total da Nota Fiscal diferente do Total ‡ Pagar, tem certeza que deseja gravar?', mtConfirmation, mbYesNo, 0) = mrNo) then
+      if (MessageDlg('Valor Total da Nota Fiscal diferente do Total √† Pagar, tem certeza que deseja gravar?', mtConfirmation, mbYesNo, 0) = mrNo) then
       begin
-        mensagem := 'Valor Total da Nota Fiscal diferente do Total ‡ Pagar - VERIFIQUE';
+        mensagem := 'Valor Total da Nota Fiscal diferente do Total √† Pagar - VERIFIQUE';
         AjustarControlesTela('FINANCEIRO');
         Result := False;
         Exit;

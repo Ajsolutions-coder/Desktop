@@ -826,6 +826,16 @@ object DMBoleto: TDMBoleto
       FieldName = 'BOLC_BYTE_SICREDI'
       Origin = 'BOLC_BYTE_SICREDI'
     end
+    object fdqryTB_BOLETO_CONFBOLC_ABATER_DESPESAS: TStringField
+      FieldName = 'BOLC_ABATER_DESPESAS'
+      Origin = 'BOLC_ABATER_DESPESAS'
+      Size = 1
+    end
+    object fdqryTB_BOLETO_CONFBOLC_CAMINHO_REPORT: TStringField
+      FieldName = 'BOLC_CAMINHO_REPORT'
+      Origin = 'BOLC_CAMINHO_REPORT'
+      Size = 200
+    end
   end
   object dsTB_BOLETO_CONF: TDataSource
     DataSet = fdqryTB_BOLETO_CONF
@@ -843,6 +853,7 @@ object DMBoleto: TDMBoleto
     Cedente.TipoInscricao = pJuridica
     Cedente.IdentDistribuicao = tbBancoDistribui
     Cedente.PIX.TipoChavePIX = tchNenhuma
+    Cedente.IntegradoraBoleto = tibNenhum
     NumeroArquivo = 0
     LeCedenteRetorno = True
     ACBrBoletoFC = ACBrBoletoFCFR
@@ -898,14 +909,6 @@ object DMBoleto: TDMBoleto
     object fdmtbRETORNORET_DT_PROCESSAMENTO: TDateField
       DisplayLabel = 'Data Arquivo'
       FieldName = 'RET_DT_PROCESSAMENTO'
-    end
-    object fdmtbRETORNORET_VALOR_DOCUMENTO: TBCDField
-      DisplayLabel = 'Valor Doc.'
-      FieldName = 'RET_VALOR_DOCUMENTO'
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
-      Precision = 18
-      Size = 2
     end
     object fdmtbRETORNORET_VALOR_RECEBIDO: TCurrencyField
       DisplayLabel = 'Valor Recebido'
@@ -1017,6 +1020,13 @@ object DMBoleto: TDMBoleto
     end
     object fdmtbRETORNORET_COD_CLIENTE: TIntegerField
       FieldName = 'RET_COD_CLIENTE'
+    end
+    object fdmtbRETORNORET_VALOR_DOCUMENTO: TCurrencyField
+      DisplayLabel = 'Valor Doc.'
+      FieldKind = fkInternalCalc
+      FieldName = 'RET_VALOR_DOCUMENTO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
     end
   end
   object dsRETORNO: TDataSource
@@ -1196,7 +1206,7 @@ object DMBoleto: TDMBoleto
     Top = 70
   end
   object frxrprtRELATORIO_BOLETO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -2187,7 +2197,7 @@ object DMBoleto: TDMBoleto
     end
   end
   object frxrprt1: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -5630,7 +5640,7 @@ object DMBoleto: TDMBoleto
     Top = 22
   end
   object frxrprtRETORNO_BOLETO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -6736,7 +6746,7 @@ object DMBoleto: TDMBoleto
     Top = 167
   end
   object frxrprtRETORNO_BOLETOS_LIDOS: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -8822,62 +8832,13 @@ object DMBoleto: TDMBoleto
     Transaction = fdtrnsBoleto
     SQL.Strings = (
       'select '
-      '    tb_boleto_conf.bolc_empresa,'
-      '    tb_boleto_conf.bolc_id,'
-      '    tb_boleto_conf.bolc_padrao,'
-      '    tb_boleto_conf.bolc_banco,'
-      '    tb_boleto_conf.bolc_banco_nome,'
-      '    tb_boleto_conf.bolc_cedente_nome,'
-      '    tb_boleto_conf.bolc_cedente_cnpj_cpf,'
-      '    tb_boleto_conf.bolc_cedente_cod,'
-      '    tb_boleto_conf.bolc_cedente_agencia,'
-      '    tb_boleto_conf.bolc_cedente_agencia_dig,'
-      '    tb_boleto_conf.bolc_cedente_conta,'
-      '    tb_boleto_conf.bolc_cedente_conta_dig,'
-      '    tb_boleto_conf.bolc_cedente_convenio,'
-      '    tb_boleto_conf.bolc_cedente_endereco,'
-      '    tb_boleto_conf.bolc_cedente_numero,'
-      '    tb_boleto_conf.bolc_cedente_compl,'
-      '    tb_boleto_conf.bolc_cedente_bairro,'
-      '    tb_boleto_conf.bolc_cedente_cidade,'
-      '    tb_boleto_conf.bolc_cedente_uf,'
-      '    tb_boleto_conf.bolc_cedente_cep,'
-      '    tb_boleto_conf.bolc_carteira,'
-      '    tb_boleto_conf.bolc_tipo_carteira,'
-      '    tb_boleto_conf.bolc_variacao,'
-      '    tb_boleto_conf.bolc_caminho_remessa,'
-      '    tb_boleto_conf.bolc_caminho_retorno,'
-      '    tb_boleto_conf.bolc_caminho_logo,'
-      '    tb_boleto_conf.bolc_tipo,'
-      '    tb_boleto_conf.bolc_visualizar,'
-      '    tb_boleto_conf.bolc_especie_doc,'
-      '    tb_boleto_conf.bolc_mensagem,'
-      '    tb_boleto_conf.bolc_msg_email,'
-      '    tb_boleto_conf.bolc_local_pag,'
-      '    tb_boleto_conf.bolc_protesto_tipo,'
-      '    tb_boleto_conf.bolc_protesto_dias,'
-      '    tb_boleto_conf.bolc_juros_tipo,'
-      '    tb_boleto_conf.bolc_juros_valor,'
-      '    tb_boleto_conf.bolc_juros_dias,'
-      '    tb_boleto_conf.bolc_abat_valor,'
-      '    tb_boleto_conf.bolc_abat_dias,'
-      '    tb_boleto_conf.bolc_desc_valor,'
-      '    tb_boleto_conf.bolc_desc_dias,'
-      '    tb_boleto_conf.bolc_multa_tipo, '
-      '    tb_boleto_conf.bolc_multa_valor,'
-      '    tb_boleto_conf.bolc_layout_conv,'
+      '    tb_boleto_conf.*,'
       
         '    (tb_boleto_conf.bolc_cedente_agencia||'#39'-'#39'||tb_boleto_conf.bo' +
         'lc_cedente_agencia_dig) as agencia,'
       
         '    (tb_boleto_conf.bolc_cedente_conta||'#39'-'#39'||tb_boleto_conf.bolc' +
-        '_cedente_conta_dig) as conta,'
-      '    tb_boleto_conf.bolc_host,'
-      '    tb_boleto_conf.bolc_porta,'
-      '    tb_boleto_conf.bolc_email,'
-      '    tb_boleto_conf.bolc_senha,'
-      '    tb_boleto_conf.bolc_email_ssl,'
-      '    tb_boleto_conf.bolc_email_tsl'
+        '_cedente_conta_dig) as conta'
       'from tb_boleto_conf'
       'where '
       '   ('

@@ -1,49 +1,52 @@
 inherited FrmFtrBoleto: TFrmFtrBoleto
   Caption = 'Filtros de Boletos'
-  ClientHeight = 331
+  ClientHeight = 346
   ClientWidth = 391
-  ExplicitWidth = 403
-  ExplicitHeight = 369
+  ExplicitWidth = 407
+  ExplicitHeight = 385
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 271
+    Top = 286
     Width = 391
-    ExplicitTop = 270
-    ExplicitWidth = 387
+    ExplicitTop = 271
+    ExplicitWidth = 391
     inherited btnCancelar: TcxButton
       Left = 86
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 82
+      ExplicitLeft = 86
     end
     inherited btnConfirmar: TcxButton
       Left = 187
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 183
+      ExplicitLeft = 187
     end
     inherited btnFechar: TcxButton
       Left = 288
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 284
+      ExplicitLeft = 288
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 391
-    Height = 271
-    ExplicitWidth = 387
-    ExplicitHeight = 270
+    Height = 286
+    ExplicitWidth = 391
+    ExplicitHeight = 271
     inherited pgcManutencao: TPageControl
       Width = 387
-      Height = 267
-      ExplicitWidth = 383
-      ExplicitHeight = 266
+      Height = 282
+      ExplicitWidth = 387
+      ExplicitHeight = 267
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 379
-        ExplicitHeight = 239
+        ExplicitHeight = 254
         inherited pnlDadosPrincipais: TPanel
           Width = 379
-          Height = 239
-          ExplicitWidth = 375
-          ExplicitHeight = 238
+          Height = 254
+          ExplicitWidth = 379
+          ExplicitHeight = 239
           object pnlDados1: TPanel
             Left = 2
             Top = 2
@@ -55,7 +58,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 371
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -170,7 +172,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 371
             object grpData: TGroupBox
               AlignWithMargins = True
               Left = 123
@@ -292,7 +293,6 @@ inherited FrmFtrBoleto: TFrmFtrBoleto
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 371
             object grpOrigem: TGroupBox
               AlignWithMargins = True
               Left = 7

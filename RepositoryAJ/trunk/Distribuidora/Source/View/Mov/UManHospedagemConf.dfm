@@ -1,49 +1,53 @@
 inherited FrmManHospedagemConf: TFrmManHospedagemConf
   Caption = 'Configura'#231#227'o de Hospedagem'
-  ClientHeight = 349
+  ClientHeight = 361
   ClientWidth = 615
-  ExplicitWidth = 621
-  ExplicitHeight = 378
-  PixelsPerInch = 96
+  ExplicitWidth = 631
+  ExplicitHeight = 400
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 303
+    Top = 301
     Width = 615
-    ExplicitTop = 303
+    ExplicitTop = 301
     ExplicitWidth = 615
-    inherited btnFechar: TBitBtn
-      Left = 482
-      ExplicitLeft = 482
+    inherited btnCancelar: TcxButton
+      Left = 310
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 310
     end
-    inherited btnCancelar: TBitBtn
-      Left = 357
-      ExplicitLeft = 357
+    inherited btnConfirmar: TcxButton
+      Left = 411
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 411
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 482
-      ExplicitLeft = 482
+    inherited btnFechar: TcxButton
+      Left = 512
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 512
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 615
-    Height = 303
+    Height = 301
     ExplicitWidth = 615
-    ExplicitHeight = 303
+    ExplicitHeight = 301
     inherited pgcManutencao: TPageControl
       Width = 611
-      Height = 299
+      Height = 297
+      ActivePage = tsImagens
       ExplicitWidth = 611
-      ExplicitHeight = 299
+      ExplicitHeight = 297
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 603
-        ExplicitHeight = 271
+        ExplicitHeight = 269
         inherited pnlDadosPrincipais: TPanel
           Width = 603
-          Height = 271
+          Height = 269
           ExplicitWidth = 603
-          ExplicitHeight = 271
+          ExplicitHeight = 269
           object btnAlterarConta: TSpeedButton
             Left = 126
             Top = 28
@@ -517,7 +521,6 @@ inherited FrmManHospedagemConf: TFrmManHospedagemConf
             StyleDisabled.BorderColor = clWindowText
             StyleDisabled.TextColor = clBtnText
             TabOrder = 13
-            Width = 165
           end
           object dbedtHSPC_CAMINHO_FEC_CX: TcxDBTextEdit
             Left = 13
@@ -656,7 +659,298 @@ inherited FrmManHospedagemConf: TFrmManHospedagemConf
             StyleDisabled.BorderColor = clWindowText
             StyleDisabled.TextColor = clBtnText
             TabOrder = 14
-            Width = 165
+          end
+        end
+      end
+      object tsImagens: TTabSheet
+        Caption = 'Imagens'
+        ImageIndex = 1
+        object GroupBox3: TGroupBox
+          AlignWithMargins = True
+          Left = 3
+          Top = 0
+          Width = 196
+          Height = 132
+          Margins.Top = 0
+          Caption = '| Livre |'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 0
+          object Label13: TLabel
+            Left = 2
+            Top = 117
+            Width = 192
+            Height = 13
+            Align = alBottom
+            Alignment = taCenter
+            Caption = 'Bot'#227'o direito Imagem'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clGray
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            ExplicitWidth = 102
+          end
+          object dbimgPGRU_IMAGEM: TcxDBImage
+            AlignWithMargins = True
+            Left = 5
+            Top = 15
+            Margins.Top = 0
+            Align = alClient
+            DataBinding.DataField = 'HSPC_IMAGEM_LIVRE'
+            DataBinding.DataSource = DMHospedagem.dsTB_HOSP_CONFIG
+            Properties.FitMode = ifmProportionalStretch
+            Properties.GraphicClassName = 'TdxPNGImage'
+            Properties.PopupMenuLayout.MenuItems = [pmiCut, pmiCopy, pmiPaste, pmiDelete, pmiLoad, pmiSave]
+            TabOrder = 0
+            Height = 99
+            Width = 186
+          end
+        end
+        object GroupBox1: TGroupBox
+          AlignWithMargins = True
+          Left = 407
+          Top = 0
+          Width = 196
+          Height = 132
+          Margins.Top = 0
+          Caption = '| Reservado |'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 1
+          object Label7: TLabel
+            Left = 2
+            Top = 117
+            Width = 192
+            Height = 13
+            Align = alBottom
+            Alignment = taCenter
+            Caption = 'Bot'#227'o direito Imagem'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clGray
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            ExplicitWidth = 102
+          end
+          object imgHSPC_IMAGEM_RESERVADO: TcxDBImage
+            AlignWithMargins = True
+            Left = 5
+            Top = 15
+            Margins.Top = 0
+            Align = alClient
+            DataBinding.DataField = 'HSPC_IMAGEM_RESERVADO'
+            DataBinding.DataSource = DMHospedagem.dsTB_HOSP_CONFIG
+            Properties.FitMode = ifmProportionalStretch
+            Properties.GraphicClassName = 'TdxPNGImage'
+            Properties.PopupMenuLayout.MenuItems = [pmiCut, pmiCopy, pmiPaste, pmiDelete, pmiLoad, pmiSave]
+            TabOrder = 0
+            Height = 99
+            Width = 186
+          end
+        end
+        object GroupBox2: TGroupBox
+          AlignWithMargins = True
+          Left = 205
+          Top = 0
+          Width = 196
+          Height = 132
+          Margins.Top = 0
+          Caption = '| Ocupado |'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 2
+          object Label8: TLabel
+            Left = 2
+            Top = 117
+            Width = 192
+            Height = 13
+            Align = alBottom
+            Alignment = taCenter
+            Caption = 'Bot'#227'o direito Imagem'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clGray
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            ExplicitWidth = 102
+          end
+          object dbimgHSPC_IMAGEM_OCUPADO: TcxDBImage
+            AlignWithMargins = True
+            Left = 5
+            Top = 15
+            Margins.Top = 0
+            Align = alClient
+            DataBinding.DataField = 'HSPC_IMAGEM_OCUPADO'
+            DataBinding.DataSource = DMHospedagem.dsTB_HOSP_CONFIG
+            Properties.FitMode = ifmProportionalStretch
+            Properties.GraphicClassName = 'TdxPNGImage'
+            Properties.PopupMenuLayout.MenuItems = [pmiCut, pmiCopy, pmiPaste, pmiDelete, pmiLoad, pmiSave]
+            TabOrder = 0
+            Height = 99
+            Width = 186
+          end
+        end
+        object GroupBox4: TGroupBox
+          AlignWithMargins = True
+          Left = 3
+          Top = 134
+          Width = 196
+          Height = 132
+          Margins.Top = 0
+          Caption = '| Manuten'#231#227'o |'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 3
+          object Label9: TLabel
+            Left = 2
+            Top = 117
+            Width = 192
+            Height = 13
+            Align = alBottom
+            Alignment = taCenter
+            Caption = 'Bot'#227'o direito Imagem'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clGray
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            ExplicitWidth = 102
+          end
+          object dbimgHSPC_IMAGEM_MANUTENCAO: TcxDBImage
+            AlignWithMargins = True
+            Left = 5
+            Top = 15
+            Margins.Top = 0
+            Align = alClient
+            DataBinding.DataField = 'HSPC_IMAGEM_MANUTENCAO'
+            DataBinding.DataSource = DMHospedagem.dsTB_HOSP_CONFIG
+            Properties.FitMode = ifmProportionalStretch
+            Properties.GraphicClassName = 'TdxPNGImage'
+            Properties.PopupMenuLayout.MenuItems = [pmiCut, pmiCopy, pmiPaste, pmiDelete, pmiLoad, pmiSave]
+            TabOrder = 0
+            Height = 99
+            Width = 186
+          end
+        end
+        object GroupBox5: TGroupBox
+          AlignWithMargins = True
+          Left = 205
+          Top = 134
+          Width = 196
+          Height = 132
+          Margins.Top = 0
+          Caption = '| Finalizado |'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 4
+          object Label10: TLabel
+            Left = 2
+            Top = 117
+            Width = 192
+            Height = 13
+            Align = alBottom
+            Alignment = taCenter
+            Caption = 'Bot'#227'o direito Imagem'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clGray
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            ExplicitWidth = 102
+          end
+          object dbimgHSPC_IMAGEM_FINALIZADO: TcxDBImage
+            AlignWithMargins = True
+            Left = 5
+            Top = 15
+            Margins.Top = 0
+            Align = alClient
+            DataBinding.DataField = 'HSPC_IMAGEM_FINALIZADO'
+            DataBinding.DataSource = DMHospedagem.dsTB_HOSP_CONFIG
+            Properties.FitMode = ifmProportionalStretch
+            Properties.GraphicClassName = 'TdxPNGImage'
+            Properties.PopupMenuLayout.MenuItems = [pmiCut, pmiCopy, pmiPaste, pmiDelete, pmiLoad, pmiSave]
+            TabOrder = 0
+            Height = 99
+            Width = 186
+          end
+        end
+        object GroupBox6: TGroupBox
+          AlignWithMargins = True
+          Left = 407
+          Top = 134
+          Width = 196
+          Height = 132
+          Margins.Top = 0
+          Caption = '| Bloco |'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 5
+          object Label11: TLabel
+            Left = 2
+            Top = 117
+            Width = 192
+            Height = 13
+            Align = alBottom
+            Alignment = taCenter
+            Caption = 'Bot'#227'o direito Imagem'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clGray
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+            Layout = tlCenter
+            ExplicitWidth = 102
+          end
+          object cxDBImage1: TcxDBImage
+            AlignWithMargins = True
+            Left = 5
+            Top = 15
+            Margins.Top = 0
+            Align = alClient
+            DataBinding.DataField = 'HSPC_IMAGEM_BLOCO'
+            DataBinding.DataSource = DMHospedagem.dsTB_HOSP_CONFIG
+            Properties.FitMode = ifmProportionalStretch
+            Properties.GraphicClassName = 'TdxPNGImage'
+            Properties.PopupMenuLayout.MenuItems = [pmiCut, pmiCopy, pmiPaste, pmiDelete, pmiLoad, pmiSave]
+            TabOrder = 0
+            Height = 99
+            Width = 186
           end
         end
       end

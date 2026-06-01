@@ -38,7 +38,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
-  dxDateRanges, dxScrollbarAnnotations, dxBarBuiltInMenu, cxButtons;
+  dxDateRanges, dxScrollbarAnnotations, dxBarBuiltInMenu, cxButtons, dxSkinWXI,
+  dxUIAClasses, cxPC;
 
 type
   TFrmManOrdemServico = class(TFrmManPadrao)
@@ -57,7 +58,7 @@ type
     dbedtFC_TOTAL_PROD_SERV: TcxDBCurrencyEdit;
     dbedtFC_TOTAL_DESC: TcxDBCurrencyEdit;
     dbedtFC_TOTAL_ACREC: TcxDBCurrencyEdit;
-    tsFinanceiro: TTabSheet;
+    tsFinanceiro: TcxTabSheet;
     pnlFinanceiro: TPanel;
     grpAVista: TGroupBox;
     pnlChequeRecebidos: TPanel;
@@ -124,7 +125,7 @@ type
     dbedtFC_TOTAL_PROD: TcxDBCurrencyEdit;
     lbl2: TLabel;
     dbedtFC_TOTAL_SERV: TcxDBCurrencyEdit;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -173,7 +174,7 @@ type
     dbedtOS_LIMITE_DISPONIVEL: TcxDBCurrencyEdit;
     lbl12: TLabel;
     dbcbbPEV_STATUS: TJvDBComboBox;
-    tsItens: TTabSheet;
+    tsItens: TcxTabSheet;
     pnlItens: TPanel;
     Panel1: TPanel;
     cxgrdItensOS: TcxGrid;
@@ -244,8 +245,6 @@ type
     dbedtOS_TIPO_SERVICO: TJvDBComboEdit;
     edtDescricaoTipoServico: TcxTextEdit;
     btnOrcamento: TSpeedButton;
-    btnLancarFinanceiro: TBitBtn;
-    btnLancarItens: TBitBtn;
     lbl16: TLabel;
     lbl42: TLabel;
     lbl38: TLabel;
@@ -281,9 +280,9 @@ type
     edtObservacao: TcxTextEdit;
     lbl9: TLabel;
     Label14: TLabel;
-    pgcDiversos: TPageControl;
-    tsDiversos: TTabSheet;
-    tsPreVenda: TTabSheet;
+    pgcDiversos: TcxPageControl;
+    tsDiversos: TcxTabSheet;
+    tsPreVenda: TcxTabSheet;
     pnl1: TPanel;
     grpObservacao: TGroupBox;
     dbmmoOS_OBSERVACAO: TcxDBMemo;
@@ -303,7 +302,6 @@ type
     cxgrdbclmncxgrdbtblvw3ORC_VENDEDOR: TcxGridDBColumn;
     cxgrdbclmncxgrdbtblvw3VDR_FANTASIA_APELIDO: TcxGridDBColumn;
     cxgrdbclmncxgrdbtblvw3ORC_VALOR_TOTAL: TcxGridDBColumn;
-    btnPreVenda: TBitBtn;
     cxgrdbclmnOSI_SETOR_MOV: TcxGridDBColumn;
     cxgrdbclmnTIPM_DESCRICAO: TcxGridDBColumn;
     pnlTituloItens: TPanel;
@@ -332,6 +330,8 @@ type
     btnExpandirGrid: TBitBtn;
     btnRetrairGrid: TBitBtn;
     cxstylGrupo: TcxStyle;
+    btnLancarFinanceiro: TcxButton;
+    btnLancarItens: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -630,7 +630,7 @@ begin
   if (pSituacao = 'ITENS') then
   begin
     tsItens.TabVisible := True;
-    pgcManutencao.ActivePage := tsItens;
+    pgcManutencao.ActivePageIndex := tsItens.PageIndex;
     btnIncluirItem.Enabled := ((Acao = 'I') or (Acao = 'A'));
     btnAlterarItem.Enabled := ((Acao = 'I') or (Acao = 'A'));
     btnExcluirItem.Enabled := ((Acao = 'I') or (Acao = 'A'));
@@ -642,7 +642,7 @@ begin
   else
   if (pSituacao = 'FINANCEIRO') then
   begin
-    pgcManutencao.ActivePage := tsFinanceiro;
+    pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
     tsFinanceiro.TabVisible  := True;
     CarregarDadosFormaPagto;
     btnIncluirCheque.Enabled := False;
@@ -674,7 +674,7 @@ begin
   else
   if (pSituacao = 'FORMA.PAGTO') then
   begin
-    pgcManutencao.ActivePage := tsFinanceiro;
+    pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
     btnIncluirCheque.Enabled := (DMOrdemServico.fdqryLISTA_RECEBIMENTO.RecordCount = 0);
     btnAlterarCheque.Enabled := (DMOrdemServico.fdqryLISTA_RECEBIMENTO.RecordCount = 0);
     btnExcluirCheque.Enabled := (DMOrdemServico.fdqryLISTA_RECEBIMENTO.RecordCount = 0);
@@ -1620,6 +1620,7 @@ end;
 procedure TFrmManOrdemServico.dbedtOS_CLIENTEButtonClick(Sender: TObject);
 begin
   inherited;
+  UClassCliente.FecharQueryPesquisa;
   FrmPesquisar := TFrmPesquisar.Create(Self, UClassCliente.RetornaQueryPesquisa, 800, 600);
   FrmPesquisar.Caption := Self.Caption + 'Clientes';
   try
@@ -1632,6 +1633,7 @@ begin
         DMOrdemServico.fdqryTB_ORDEM_SERVICOOS_GERA_FINANCEIRO.AsString := 'M';
         AjustarControlesTelaConsumidor
       end;
+
     end;
   finally
     FrmPesquisar.Release;
@@ -2006,7 +2008,7 @@ procedure TFrmManOrdemServico.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsItens) then
+  if (pgcManutencao.ActivePage.Name = 'tsItens') then
   begin
     if (Key = VK_F2) and (btnIncluirItem.Enabled) then
       btnIncluirItem.Click
@@ -2021,7 +2023,7 @@ begin
       btnExcluirItem.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsFinanceiro) then
+  if (pgcManutencao.ActivePage.Name = 'tsFinanceiro') then
   begin
     if (Key = VK_F2) and (btnIncluirCheque.Enabled) then
       btnIncluirCheque.Click
@@ -2120,7 +2122,7 @@ end;
 procedure TFrmManOrdemServico.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_ORDEM_SERVICO', DMOrdemServico.fdqryTB_ORDEM_SERVICOOS_ID.AsString, DMOrdemServico.fdtrnsOrdemServico);

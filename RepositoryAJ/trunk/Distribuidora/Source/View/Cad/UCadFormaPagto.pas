@@ -41,7 +41,8 @@ uses
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
   dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
-  System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
+  System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls, dxSkinWXI,
+  dxUIAClasses;
 
 type
   TFrmCadFormaPagto = class(TFrmCadPadrao)

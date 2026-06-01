@@ -1,15 +1,13 @@
 inherited frmCadVeiculo: TfrmCadVeiculo
   Caption = 'Ve'#237'culos'
   ClientWidth = 854
-  OnClose = FormClose
-  ExplicitWidth = 866
+  ExplicitWidth = 870
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 854
     ExplicitWidth = 854
     inherited pnlControles: TPanel
       Width = 844
-      ExplicitTop = 485
       ExplicitWidth = 844
       object bvl1: TBevel [0]
         Left = 106
@@ -52,10 +50,13 @@ inherited frmCadVeiculo: TfrmCadVeiculo
         LookAndFeel.SkinName = ''
         ExplicitLeft = 509
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 844
-      ExplicitWidth = 840
+      ExplicitWidth = 844
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'DESCRI'#199#195'O'
@@ -66,6 +67,9 @@ inherited frmCadVeiculo: TfrmCadVeiculo
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 600
         Width = 600
+      end
+      inherited chkTodaParte: TcxCheckBox
+        ExplicitWidth = 121
       end
       inherited btnConfigura: TcxButton
         Left = 801
@@ -80,8 +84,9 @@ inherited frmCadVeiculo: TfrmCadVeiculo
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 844
+      Height = 386
       ExplicitWidth = 844
-      ExplicitHeight = 407
+      ExplicitHeight = 383
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMVeiculo.dtsLISTA_VEICULO
         DataController.Summary.FooterSummaryItems = <
@@ -155,13 +160,18 @@ inherited frmCadVeiculo: TfrmCadVeiculo
     end
     inherited pnlButoon: TPanel
       Width = 844
-      ExplicitTop = 458
       ExplicitWidth = 844
       inherited acttb1: TActionToolBar
         Width = 842
         ActionManager = actmgrLegenda
-        ExplicitWidth = 838
+        ExplicitWidth = 842
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 437
+      ExplicitWidth = 844
+      ExplicitHeight = 21
+      Width = 844
     end
   end
   inherited pnlTitulo: TPanel

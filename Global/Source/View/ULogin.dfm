@@ -51,7 +51,6 @@
     ParentBackground = False
     ParentFont = False
     TabOrder = 0
-    ExplicitHeight = 543
     object img4: TImage
       Left = 3
       Top = 3

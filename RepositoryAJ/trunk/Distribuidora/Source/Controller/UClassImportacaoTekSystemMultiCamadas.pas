@@ -158,17 +158,10 @@ begin
         CliFax           := Trim(qryCliente.FieldByName('telefone_pessoa_tel').AsString);
         CliEmail         := Trim(Copy(qryCliente.FieldByName('email_pessoa_email').AsString, 0, 50));
 
-        //CliMsgAlerta     := Trim(Copy(qryCliente.FieldByName('outrasinf_cli').AsString, 0, 2000));
-
-//        if (qryCliente.FieldByName('ATUALIZACAO_CADASTRO_CLI').AsDateTime > 0) then
-//          CliDtCadastro := qryCliente.FieldByName('ATUALIZACAO_CADASTRO_CLI').AsDateTime
-//        else
-          CliDtCadastro := getNow;
+        CliDtCadastro := getNow;
 
         CliStatus := 'A';
 
-  //      if (qryCliente.FieldByName('grupo').AsInteger <> 0) or not (qryCliente.FieldByName('grupo').IsNull) then
-  //        CliGrupo       := qryCliente.FieldByName('grupo').AsInteger;
       end;
 
       {Incluir o Cliente}

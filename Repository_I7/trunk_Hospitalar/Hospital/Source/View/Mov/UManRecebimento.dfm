@@ -2,43 +2,49 @@ inherited FrmManRecebimento: TFrmManRecebimento
   Caption = 'Manuten'#231#227'o de Recebimentos'
   ClientHeight = 561
   ClientWidth = 710
+  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
-  ExplicitWidth = 722
-  ExplicitHeight = 599
+  ExplicitWidth = 726
+  ExplicitHeight = 600
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 501
     Width = 710
-    ExplicitTop = 500
-    ExplicitWidth = 706
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 501
+    ExplicitWidth = 710
     inherited btnCancelar: TcxButton
       Left = 405
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 401
+      ExplicitLeft = 405
     end
     inherited btnConfirmar: TcxButton
       Left = 607
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 603
+      ExplicitLeft = 607
     end
     inherited btnFechar: TcxButton
       Left = 506
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 502
+      ExplicitLeft = 506
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 710
     Height = 501
-    ExplicitWidth = 706
-    ExplicitHeight = 500
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 710
+    ExplicitHeight = 501
     inherited pgcManutencao: TPageControl
       Width = 706
       Height = 497
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 702
-      ExplicitHeight = 496
+      ExplicitWidth = 706
+      ExplicitHeight = 497
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Recebimento'
         ExplicitWidth = 698
@@ -46,8 +52,9 @@ inherited FrmManRecebimento: TFrmManRecebimento
         inherited pnlDadosPrincipais: TPanel
           Width = 698
           Height = 469
-          ExplicitWidth = 694
-          ExplicitHeight = 468
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 698
+          ExplicitHeight = 469
           object grpObservacao: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -63,8 +70,6 @@ inherited FrmManRecebimento: TFrmManRecebimento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 548
-            ExplicitHeight = 114
             object cxdbmREC_OBSERVACAO: TcxDBMemo
               AlignWithMargins = True
               Left = 5
@@ -81,8 +86,6 @@ inherited FrmManRecebimento: TFrmManRecebimento
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              ExplicitWidth = 538
-              ExplicitHeight = 91
               Height = 92
               Width = 542
             end
@@ -102,7 +105,6 @@ inherited FrmManRecebimento: TFrmManRecebimento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 684
             object Label1: TLabel
               Left = 10
               Top = 15
@@ -1440,7 +1442,6 @@ inherited FrmManRecebimento: TFrmManRecebimento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 684
             object lbl13: TLabel
               Left = 10
               Top = 15
@@ -1967,14 +1968,13 @@ inherited FrmManRecebimento: TFrmManRecebimento
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
-            ExplicitLeft = 559
-            ExplicitHeight = 114
             object dbchkREC_SISTEMA: TcxDBCheckBox
               Left = 8
               Top = 14
               Caption = 'Sistema'
               DataBinding.DataField = 'REC_SISTEMA'
               DataBinding.DataSource = DMRecebimento.dsTB_RECEBIMENTO
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -1995,6 +1995,7 @@ inherited FrmManRecebimento: TFrmManRecebimento
               Caption = 'Pago no Cart'#227'o'
               DataBinding.DataField = 'REC_PAGO_CARTAO'
               DataBinding.DataSource = DMRecebimento.dsTB_RECEBIMENTO
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -2015,6 +2016,7 @@ inherited FrmManRecebimento: TFrmManRecebimento
               Caption = 'Boleto Impresso'
               DataBinding.DataField = 'REC_BOLETO'
               DataBinding.DataSource = DMRecebimento.dsTB_RECEBIMENTO
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ReadOnly = True
@@ -2036,6 +2038,7 @@ inherited FrmManRecebimento: TFrmManRecebimento
               Caption = 'Mora/Juros'
               DataBinding.DataField = 'REC_COBRAR_JUROS'
               DataBinding.DataSource = DMRecebimento.dsTB_RECEBIMENTO
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ReadOnly = False
@@ -2058,6 +2061,7 @@ inherited FrmManRecebimento: TFrmManRecebimento
               Caption = 'Boleto Antecipado'
               DataBinding.DataField = 'REC_BOLETO_ANTECIPADO'
               DataBinding.DataSource = DMRecebimento.dsTB_RECEBIMENTO
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ReadOnly = True

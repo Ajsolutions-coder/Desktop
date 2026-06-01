@@ -32,7 +32,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons;
+  cxButtons, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManBorderoRecSelecionarRec = class(TFrmManPadrao)

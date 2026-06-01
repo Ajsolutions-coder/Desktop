@@ -1,5 +1,5 @@
 inherited frmMovDevolucao: TfrmMovDevolucao
-  Caption = 'Sistema de Gest'#227'o Comecial - Vendas'
+  Caption = 'Devolu'#231#245'es'
   ClientHeight = 595
   ClientWidth = 1075
   OnClose = FormClose
@@ -9,29 +9,33 @@ inherited frmMovDevolucao: TfrmMovDevolucao
   inherited pnlDados: TPanel
     Width = 1075
     Height = 554
-    ExplicitWidth = 1079
-    ExplicitHeight = 596
+    ExplicitWidth = 1075
+    ExplicitHeight = 554
     inherited pnlControles: TPanel
-      Top = 531
-      Width = 1069
-      ExplicitTop = 531
-      ExplicitWidth = 1069
+      Top = 489
+      Width = 1065
+      ExplicitTop = 489
+      ExplicitWidth = 1065
       inherited btnFiltrar: TBitBtn
         Left = 176
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 176
       end
       inherited btnVisualizar: TBitBtn
         Left = 279
+        DoubleBuffered = True
         ExplicitLeft = 279
       end
       inherited btnIncluir: TBitBtn
         Left = 382
+        DoubleBuffered = True
         ExplicitLeft = 382
       end
       inherited btnAlterar: TBitBtn
         Left = 482
         Top = 74
+        DoubleBuffered = True
         Enabled = False
         ExplicitLeft = 482
         ExplicitTop = 74
@@ -39,6 +43,7 @@ inherited frmMovDevolucao: TfrmMovDevolucao
       inherited btnExcluir: TBitBtn
         Left = 435
         Top = 75
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 435
@@ -46,14 +51,17 @@ inherited frmMovDevolucao: TfrmMovDevolucao
       end
       inherited btnCancelar: TBitBtn
         Left = 485
+        DoubleBuffered = True
         ExplicitLeft = 485
       end
       inherited btnImprimir: TBitBtn
         Left = 588
+        DoubleBuffered = True
         ExplicitLeft = 588
       end
       inherited btnSair: TBitBtn
         Left = 792
+        DoubleBuffered = True
         ExplicitLeft = 792
       end
       inherited btnOpcoes: TcxButton
@@ -62,10 +70,11 @@ inherited frmMovDevolucao: TfrmMovDevolucao
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1069
-      Height = 429
-      ExplicitWidth = 1069
-      ExplicitHeight = 429
+      Width = 1065
+      Height = 428
+      ExplicitTop = 5
+      ExplicitWidth = 1065
+      ExplicitHeight = 428
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMDevolucao.dsLISTA_DEVOLUCAO
         DataController.Summary.FooterSummaryItems = <
@@ -152,13 +161,13 @@ inherited frmMovDevolucao: TfrmMovDevolucao
       end
     end
     inherited pnlLegenda: TPanel
-      Top = 475
-      Width = 1069
-      ExplicitTop = 475
-      ExplicitWidth = 1069
+      Top = 433
+      Width = 1065
+      ExplicitTop = 433
+      ExplicitWidth = 1065
       inherited grpLegenda: TGroupBox
-        Width = 1059
-        ExplicitWidth = 1059
+        Width = 1055
+        ExplicitWidth = 1055
         object img4: TImage
           Left = 480
           Top = 14
@@ -363,7 +372,7 @@ inherited frmMovDevolucao: TfrmMovDevolucao
   inherited pnlTitulo: TPanel
     Width = 1075
     Caption = 'Movimenta'#231#227'o de Devolu'#231#227'o'
-    ExplicitWidth = 1069
+    ExplicitWidth = 1075
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 616

@@ -36,7 +36,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TfrmCadECF = class(TFrmCadPadrao)
@@ -136,7 +137,7 @@ end;
 
 procedure TfrmCadECF.FormShow(Sender: TObject);
 begin
-  vAction:='act_Cad_Ecf';
+  vAction:= 'act_Cad_ECF';
   inherited;
   // Guarda Sql Query
   SqlPadrao := DMECF.fdqryLISTA_ECF.SQL.Text;

@@ -26,7 +26,7 @@ uses
   dxSkinOffice2010Silver, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, dxSkinOffice2013White, dxSkinPumpkin,
   dxSkinSeven, dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, dxSkinscxPCPainter, DateUtils, cxGroupBox, cxRadioGroup, UManProdutoChassi, cxGridExportLink,
+  dxSkinXmas2008Blue, dxSkinscxPCPainter, DateUtils, cxGroupBox, cxRadioGroup, cxPC, UManProdutoChassi, cxGridExportLink,
   dxPSGlbl, dxPSUtl, dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev,
   dxPSCompsProvider, dxPSFillPatterns, dxPSEdgePatterns, dxPSPDFExportCore,
   dxPSPDFExport, cxDrawTextUtils, dxPSPrVwStd, dxPSPrVwAdv, dxPSPrVwRibbon,
@@ -39,11 +39,11 @@ uses
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
   dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, System.JSON, cxImage,
-  dxSkinWXI, dxUIAClasses;
+  dxSkinWXI, dxUIAClasses, ACBrUtil, ACBrValidador;
 
 type
   TFrmManProduto = class(TFrmManPadrao)
-    tsMovimentacao: TTabSheet;
+    tsMovimentacao: TcxTabSheet;
     pnlMovimentacoes: TPanel;
     pnlCabecalho: TPanel;
     cxgrdCadastro: TcxGrid;
@@ -63,8 +63,8 @@ type
     lblEstoque: TLabel;
     dbedtESTOQUE_PRODUTO: TJvDBCalcEdit;
     cxgrdbtblvwMovProdutoESTOQUE_ATUAL: TcxGridDBColumn;
-    tsDadosFiscais: TTabSheet;
-    tsAuditoria: TTabSheet;
+    tsDadosFiscais: TcxTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -76,7 +76,7 @@ type
     lbl2: TLabel;
     lbl3: TLabel;
     lbl4: TLabel;
-    tsConversaoUnidades: TTabSheet;
+    tsConversaoUnidades: TcxTabSheet;
     pnlConvesaoUnidades: TPanel;
     cxgrdConvUnidade: TcxGrid;
     cxgrdbtblvwUnidade: TcxGridDBTableView;
@@ -116,7 +116,7 @@ type
     cxgrdlvlCadastroLevel2: TcxGridLevel;
     cxgrdbclmncxgrdbtblvw1AUD_TABELA_DESC: TcxGridDBColumn;
     cxgrdbclmncxgrdbtblvw1AUD_DESC_REGISTRO: TcxGridDBColumn;
-    tsGrade: TTabSheet;
+    tsGrade: TcxTabSheet;
     pnlGrade: TPanel;
     cxgrdGrade: TcxGrid;
     cxgrdbtblvwCores: TcxGridDBTableView;
@@ -137,7 +137,7 @@ type
     cxDBTextEdit1: TcxDBTextEdit;
     dbedt2: TcxDBTextEdit;
     dbedt3: TJvDBCalcEdit;
-    tsMovimentacaoNF: TTabSheet;
+    tsMovimentacaoNF: TcxTabSheet;
     pnl4: TPanel;
     pnl5: TPanel;
     lbl17: TLabel;
@@ -157,8 +157,8 @@ type
     cxgrdbclmnMovProdutoNFUSU_NOME: TcxGridDBColumn;
     cxgrdlvl1: TcxGridLevel;
     pnlTopo: TPanel;
-    pgcImagemCobBarrasPromocao: TPageControl;
-    tsCodBarras: TTabSheet;
+    pgcImagemCobBarrasPromocao: TcxPageControl;
+    tsCodBarras: TcxTabSheet;
     pnl7: TPanel;
     btnExcluirCodBarras: TSpeedButton;
     btnIncluirCodBarras: TSpeedButton;
@@ -170,7 +170,7 @@ type
     cxgrdbclmncxgrdbtblvw2PRDC_PRINCIPAL: TcxGridDBColumn;
     cxgrdlvl2: TcxGridLevel;
     edtCodigoBarras: TcxTextEdit;
-    tsImagem: TTabSheet;
+    tsImagem: TcxTabSheet;
     pnlTopoEsquerda: TPanel;
     grpDadosProduto: TGroupBox;
     lbl36: TLabel;
@@ -198,7 +198,7 @@ type
     dbcbbPRD_TIPO_PRODUTO: TJvDBComboBox;
     dbcbbPRD_LIGACAO: TcxDBLookupComboBox;
     pnlCentro: TPanel;
-    tsCustos: TTabSheet;
+    tsCustos: TcxTabSheet;
     pnl10: TPanel;
     pnl11: TPanel;
     btn4: TBitBtn;
@@ -232,7 +232,7 @@ type
     dbedt7: TJvDBCalcEdit;
     lbl51: TLabel;
     dbedt8: TJvDBCalcEdit;
-    tsComposicao: TTabSheet;
+    tsComposicao: TcxTabSheet;
     pnl6: TPanel;
     pnl14: TPanel;
     btnIncluirComposicao: TBitBtn;
@@ -244,7 +244,7 @@ type
     lbl53: TLabel;
     dbedtPRD_ID5: TcxDBTextEdit;
     dbedtPRD_DESCRICAO5: TcxDBTextEdit;
-    tsPromocao: TTabSheet;
+    tsPromocao: TcxTabSheet;
     Panel2: TPanel;
     grpPromocaoQtde: TGroupBox;
     Panel3: TPanel;
@@ -265,9 +265,8 @@ type
     cxGridDBTableView1PRDM_QTDE_FIM: TcxGridDBColumn;
     cxGridDBTableView1PRDM_VALOR_PROM: TcxGridDBColumn;
     cxStyle1: TcxStyle;
-    lblStatus: TLabel;
     pnlClient: TPanel;
-    tsBalanca: TTabSheet;
+    tsBalanca: TcxTabSheet;
     pnlBalanca: TPanel;
     pnlInformacoesNutriionais: TPanel;
     Label11: TLabel;
@@ -388,7 +387,7 @@ type
     dbedtPRD_ESTOQUE_MINIMO: TJvDBCalcEdit;
     dbedtESTOQUE_RESERVADO: TcxDBTextEdit;
     dbedtPRD_LIMITE_DESCONTO: TJvDBCalcEdit;
-    tsVeiculo: TTabSheet;
+    tsVeiculo: TcxTabSheet;
     pnlVeiculo: TPanel;
     grpCoresVeiculo: TGroupBox;
     pnlCores: TPanel;
@@ -488,7 +487,7 @@ type
     gridItensDBTableView1PRDM_CUSTO: TcxGridDBColumn;
     gridItensDBTableView1PRD_ESTOQUE: TcxGridDBColumn;
     gridItensDBTableView1PRD_ESTOQUE_NF: TcxGridDBColumn;
-    tsRestaurante: TTabSheet;
+    tsRestaurante: TcxTabSheet;
     pnlRestaurante: TPanel;
     Panel22: TPanel;
     btnIncluirComplemento: TBitBtn;
@@ -530,7 +529,7 @@ type
     lbl13: TLabel;
     dbedtPRD_GELADEIRA: TJvDBCalcEdit;
     Label84: TLabel;
-    tsBijouteria: TTabSheet;
+    tsBijouteria: TcxTabSheet;
     pnlBijouteria: TPanel;
     pnlDadosBijouteria: TPanel;
     grpRegiao: TGroupBox;
@@ -610,7 +609,7 @@ type
     Label102: TLabel;
     dbedtFC_PERC_SHOPPING: TcxDBTextEdit;
     dbedtPRD_PRECO_VENDA_SHOPPING: TcxDBTextEdit;
-    tsPetShop: TTabSheet;
+    tsPetShop: TcxTabSheet;
     pnlPetShop: TPanel;
     pnlAgenda: TPanel;
     grpInformacao: TGroupBox;
@@ -665,7 +664,6 @@ type
     edtEstoqueDeposito: TJvCalcEdit;
     btnGondola: TcxButton;
     btnVisualizarItem: TcxButton;
-    btniMendes: TcxButton;
     pnlImagem: TPanel;
     lblImagem: TLabel;
     dbimgPRD_IMAGEM: TcxDBImage;
@@ -697,8 +695,8 @@ type
     pnlCST: TPanel;
     lbl11: TLabel;
     dbcbbPRDT_ICMS_CST: TJvDBComboBox;
-    pgcTrib: TPageControl;
-    tsICMS: TTabSheet;
+    pgcTrib: TcxPageControl;
+    tsICMS: TcxTabSheet;
     pnlICMS: TPanel;
     pnl2: TPanel;
     grpMonofasico: TGroupBox;
@@ -791,7 +789,7 @@ type
     dbedtPRDT_CONFINS_ALIQ_SAI: TJvDBCalcEdit;
     dbedtPRDT_PIS_NAT: TJvDBComboEdit;
     dbedtPRDT_CONTRIB_SOCIAL: TJvDBComboEdit;
-    tsReformaTrib: TTabSheet;
+    tsReformaTrib: TcxTabSheet;
     pnlReforma: TPanel;
     pnlReformaTop: TPanel;
     lbl95: TLabel;
@@ -815,18 +813,18 @@ type
     dbedtRTB_CLASS_TRIB: TJvDBComboEdit;
     dbedtRTB_IBS_MUN_ALIQ: TJvDBCalcEdit;
     dbedtRTB_IBS_MUN_RED: TJvDBCalcEdit;
-    edtDescricaoRegraTRib: TcxMemo;
-    tsLog: TTabSheet;
+    mmoDescricaoRegraTRib: TcxMemo;
+    tsLog: TcxTabSheet;
     grp5: TGroupBox;
     mmo1: TMemo;
     mmo2: TMemo;
     grp6: TGroupBox;
     mmo3: TMemo;
-    pgcRodape: TPageControl;
-    tsObservacao: TTabSheet;
+    pgcRodape: TcxPageControl;
+    tsObservacao: TcxTabSheet;
     cxdbmPRD_OBSERVACAO: TcxDBMemo;
-    pgcObs: TPageControl;
-    tsCombustivel: TTabSheet;
+    pgcObs: TcxPageControl;
+    tsCombustivel: TcxTabSheet;
     pnlCombustivel: TPanel;
     lbl104: TLabel;
     lbl105: TLabel;
@@ -840,8 +838,8 @@ type
     cbbPRDC_UN_TRIB: TcxDBLookupComboBox;
     dbedtPRDC_QTDE_TRIB: TJvDBCalcEdit;
     dbedtPRDC_PERC_BIODISEL: TJvDBCalcEdit;
-    pgcGLP: TPageControl;
-    tsDados: TTabSheet;
+    pgcGLP: TcxPageControl;
+    tsDados: TcxTabSheet;
     pnlDadosComb: TPanel;
     grpGas: TGroupBox;
     lbl109: TLabel;
@@ -867,7 +865,7 @@ type
     dbedtPRDC_CFOP_INTER: TJvDBComboEdit;
     dbedtPRDC_CFOP_ENT: TJvDBComboEdit;
     dbedtPRDC_CFOP_INTER_ENT: TJvDBComboEdit;
-    tsOrgiemGLP: TTabSheet;
+    tsOrgiemGLP: TcxTabSheet;
     pnl24: TPanel;
     cxgrd1: TcxGrid;
     cxgrdbtblvw6: TcxGridDBTableView;
@@ -883,7 +881,7 @@ type
     btnExcluirComb: TcxButton;
     edtOrigemComb: TJvCalcEdit;
     cbbOrigemComb: TJvComboBox;
-    tsMedicamento: TTabSheet;
+    tsMedicamento: TcxTabSheet;
     pnl25: TPanel;
     lbl118: TLabel;
     lbl119: TLabel;
@@ -896,6 +894,98 @@ type
     lbl103: TLabel;
     dbedtPRD_ID2: TcxDBTextEdit;
     dbedtPRD_DESCRICAO2: TcxDBTextEdit;
+    cxDBCheckBox1: TcxDBCheckBox;
+    tsPedidoCompra1: TcxTabSheet;
+    grp7: TGroupBox;
+    lbl121: TLabel;
+    lbl361: TLabel;
+    dbedtPRD_PROD_FORNCEDOR: TcxDBTextEdit;
+    dbedtPRD_PROD_NOME_FORNECEDOR: TcxDBTextEdit;
+    btniMendes: TcxButton;
+    tsServico: TcxTabSheet;
+    pnlServico: TPanel;
+    Panel25: TPanel;
+    grpISS: TGroupBox;
+    dbedtPRDS_ALIQ_ISS: TJvDBCalcEdit;
+    dbchkPRDS_ISS_RETIDO: TcxDBCheckBox;
+    grpPISServ: TGroupBox;
+    dbedtPRDS_ALIQ_PIS: TJvDBCalcEdit;
+    dbchkPRDS_PIS_RETIDO: TcxDBCheckBox;
+    grpCOFINSServ: TGroupBox;
+    dbedtPRDS_ALIQ_COFINS: TJvDBCalcEdit;
+    dbchkPRDS_COFINS_RETIDO: TcxDBCheckBox;
+    grpCSLL: TGroupBox;
+    dbedtPRDS_ALIQ_CSLL: TJvDBCalcEdit;
+    dbchkPRDS_CSLL_RETIDO: TcxDBCheckBox;
+    grpINSS: TGroupBox;
+    dbedtPRDS_ALIQ_INSS: TJvDBCalcEdit;
+    dbchkPRDS_INSS_RETIDO: TcxDBCheckBox;
+    grpIR: TGroupBox;
+    dbedtPRDS_ALIQ_IR: TJvDBCalcEdit;
+    dbchkPRDS_IR_RETIDO: TcxDBCheckBox;
+    dbchkPRDS_INCENTIVADOR_CULTURAL: TcxDBCheckBox;
+    GroupBox3: TGroupBox;
+    dbedtPRDS_ALIQ_DEDUCAO: TJvDBCalcEdit;
+    pnlTopServico: TPanel;
+    btnAlterarLC116: TSpeedButton;
+    btnIncluirLC116: TSpeedButton;
+    Label8: TLabel;
+    Label10: TLabel;
+    Label19: TLabel;
+    btnAlterarNBS: TSpeedButton;
+    btnIncluirNBS: TSpeedButton;
+    Label22: TLabel;
+    Label23: TLabel;
+    Label74: TLabel;
+    Label75: TLabel;
+    Label116: TLabel;
+    Label127: TLabel;
+    dbedtPRDS_COD_NACIONAL: TJvDBComboEdit;
+    dbcbbPRDS_EXIGENCIA_ISS: TJvDBComboBox;
+    dbedtPRDS_NR_PROCESSO: TcxDBTextEdit;
+    edtDescLC116: TcxTextEdit;
+    dbedtPRDS_NBS: TJvDBComboEdit;
+    edtDescNBS: TcxTextEdit;
+    dbedtPRDS_COD_MUNICIPAL: TcxDBTextEdit;
+    dbcbbPRDS_RESP_RETENCAO: TJvDBComboBox;
+    dbedtPRDS_CNAE: TcxDBTextEdit;
+    dbcbbPRDS_CST_PIS_COFINS: TJvDBComboBox;
+    dbcbbPRDS_COD_SIT_TRIB: TJvDBComboBox;
+    pnlMarcador: TPanel;
+    GroupBox2: TGroupBox;
+    lbltIPO: TLabel;
+    cbbPRDS_TIPO_MARCADOR: TJvDBComboBox;
+    dbchkBoxCalcula_Automatico_Marcador: TcxDBCheckBox;
+    cxDBCheckBox3: TcxDBCheckBox;
+    grpReformaServico: TGroupBox;
+    Panel39: TPanel;
+    Label179: TLabel;
+    Label186: TLabel;
+    SpeedButton5: TSpeedButton;
+    SpeedButton6: TSpeedButton;
+    Label189: TLabel;
+    Label190: TLabel;
+    dbedtPRDT_REGRA_TRIBUTARIA_SERV: TJvDBComboEdit;
+    edtClassTribServ: TcxTextEdit;
+    edtCSTDescricaoServ: TcxTextEdit;
+    edtCSTRegraServ: TcxTextEdit;
+    mmoDescricaoRegraServ: TcxMemo;
+    Panel40: TPanel;
+    Label187: TLabel;
+    Label188: TLabel;
+    btnIncluirIndOp: TSpeedButton;
+    btnAlterarIndOp: TSpeedButton;
+    dbedtPRDS_IND_OPERACAO: TJvDBComboEdit;
+    edtIndOpDescricao: TcxTextEdit;
+    tsInformacoes: TcxTabSheet;
+    pnl27: TPanel;
+    Label177: TLabel;
+    edtPRD_INF_ADC_C177: TcxDBTextEdit;
+    dbmmoPRD_INFADPROD: TcxDBMemo;
+    JvDBCalcEdit1: TJvDBCalcEdit;
+    Label24: TLabel;
+    btnLincar: TcxButton;
+    cxDBCheckBox2: TcxDBCheckBox;
 //    Label4: TLabel;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -1029,6 +1119,15 @@ type
     procedure btniMendesClick(Sender: TObject);
     procedure dbimgPRD_IMAGEMDblClick(Sender: TObject);
     procedure dbimgPRD_IMAGEMPropertiesEditValueChanged(Sender: TObject);
+    procedure btnInccluirRegraClick(Sender: TObject);
+    procedure btnAlterarRegraClick(Sender: TObject);
+    procedure btnIncluirIndOpClick(Sender: TObject);
+    procedure btnAlterarIndOpClick(Sender: TObject);
+    procedure SpeedButton5Click(Sender: TObject);
+    procedure SpeedButton6Click(Sender: TObject);
+    procedure dbcbbPRD_TIPO_PRODUTOEnter(Sender: TObject);
+    procedure dbedtPRDS_COD_NACIONALButtonClick(Sender: TObject);
+    procedure btnLincarClick(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -1043,6 +1142,7 @@ type
     procedure CarregarDadoslocalPreparo();
     procedure CarregarDadosFornecedor;
     procedure CarregarDadosEmpresaTributo;
+    procedure CarregarDadosRegraTributaria;
 
     procedure AbrirFormularioConvUnidade();
     procedure AbrirFormularioProdGrade();
@@ -1070,7 +1170,15 @@ type
 
 var
   FrmManProduto: TFrmManProduto;
-  vAcaoChassi, vAcaoUnid, vAcaoGrade, vAcaoComposicao, vAcaoPromocao, vAcaoTabelaServ, vCodBalAnterior, vAcaoSetor: string;
+  vAcaoChassi: string;
+  vAcaoUnid: string;
+  vAcaoGrade: string;
+  vAcaoComposicao: string;
+  vAcaoPromocao: string;
+  vAcaoTabelaServ: string;
+  vCodBalAnterior: string;
+  vAcaoSetor: string;
+  vTipoProd: string;
 
 implementation
 
@@ -1081,8 +1189,9 @@ uses UDMProduto, UClassProduto, UClassGlobal, UClassAuditoria, UDMAuditoria,
   UManProdutoGrade, UClassProdSubGrupo, UManNCM,
   UManProdutoComposicao, UManProdutoPromocao, UDMBase, UClassGondola,
   UClassNaturezaOperacao, UClassNCMGrupo, UDMNCMGrupo, UManNCMGrupo, UClassCEST,
-  UManCEST, UDMCest, UClassExportaProdutoTXT, UClassNotaFiscalRecebida, UManNotaFiscalRecebida, UDMLocalPreparo, UClassLocalPreparo, UManLocalPreparo, UManProdutoComplemento, UClassFornecedor, UManSetorMov, UClassIMendesApi, UBuscarFotosWeb, UClassEmpresa,
-  UClassGrupoTributacao, UDMGrupoTributacao, UDMProdutoMed, UDMProdutoComb;
+  UManCEST, UDMCest, UClassExportaProdutoTXT, UClassNotaFiscalRecebida, UManNotaFiscalRecebida, UDMLocalPreparo,
+  UClassLocalPreparo, UManLocalPreparo, UManProdutoComplemento, UClassFornecedor, UManSetorMov, UClassIMendesApiNovo, UBuscarFotosWeb, UClassEmpresa,
+  UClassGrupoTributacao, UDMGrupoTributacao, UDMProdutoMed, UDMProdutoComb, UClassIMendesApi, UClassRegraTributaria, UClassIndOperacao, UClassProdutoServico, UManPesquisaIMendesNovo, UDMImendesNovo, USplash;
 
 procedure TFrmManProduto.AbrirFormularioComplemento(pAcao: string);
 var
@@ -1257,6 +1366,8 @@ begin
   grpPromocaoData.Enabled     := ((Acao = 'I') or (Acao = 'A'));
   btnIncluirPromocao.Enabled  := ((Acao = 'I') or (Acao = 'A'));
   btnExcluirPromocao.Enabled  := ((Acao = 'I') or (Acao = 'A'));
+  btnImendes.Visible := False;
+  btnLincar.Visible := False;
 
   grpDadosCompra.Visible := (TGlobal.GetInstance.UsuVerCusto <> 'N');
   lblMarkup.Visible      := (TGlobal.GetInstance.UsuVerCusto <> 'N');
@@ -1280,9 +1391,16 @@ begin
   btnIncluirUnidade.Enabled := ((Acao = 'I') or (Acao = 'A'));
   btnAlterarUnidade.Enabled := ((Acao = 'I') or (Acao = 'A'));
   btnExcluirUnidade.Enabled := ((Acao = 'I') or (Acao = 'A'));
-  tsConversaoUnidades.TabVisible := (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'N') or (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'G') or (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'P');
+
+  tsConversaoUnidades.TabVisible := (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'N') or
+                                    (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'G') or
+                                    (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B') or
+                                    (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'P');
+
   tsGrade.TabVisible             := (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'G');
   tsRestaurante.TabVisible       := (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'R');
+
+  tsServico.TabVisible           := (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'S');
 
   pgcObs.Visible := (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'C') or
                     (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'I');
@@ -1316,12 +1434,13 @@ begin
      pnlTributacaolTop.tag := 1;
   end;
 
-  pgcTrib.TabIndex := 0;
+  pgcTrib.ActivePageIndex  := 0;
 
   CarregarDadosEmpresaTributo;
   CarregarDadosGrupoTrib;
   CarregarDadoslocalPreparo;
   CarregarDadosFornecedor;
+  CarregarDadosRegraTributaria;
   HabilitarCamposTributacao;
 
   // Habilitar aba de auditoria se Usuário tiver acesso ao formulário de Movimentação de Auditoria
@@ -1380,18 +1499,6 @@ end;
 
 procedure TFrmManProduto.AtualizaStatus;
 begin
-  lblStatus.Caption := dbcbbPRD_STATUS.Text;
-  if (DMProduto.fdqryTB_PRODUTOPRD_STATUS.AsString = 'A') then
-    lblStatus.Color   := $0044E140
-  else
-  if (DMProduto.fdqryTB_PRODUTOPRD_STATUS.AsString = 'I') then
-    lblStatus.Color   := clRed
-  else
-  if (DMProduto.fdqryTB_PRODUTOPRD_STATUS.AsString = 'L') then
-    lblStatus.Color   := clSilver
-  else
-  if (DMProduto.fdqryTB_PRODUTOPRD_STATUS.AsString = 'P') then
-    lblStatus.Color   := $00FF8000;
 end;
 
 procedure TFrmManProduto.btnAlterarCestClick(Sender: TObject);
@@ -1564,6 +1671,19 @@ begin
     if (dbedtPRD_NCM.Enabled) then
       dbedtPRD_NCM.SetFocus;
   end;
+end;
+
+procedure TFrmManProduto.btnAlterarRegraClick(Sender: TObject);
+var
+  vAberturaRegra: TParametro;
+begin
+  inherited;
+  ActiveControl := nil;
+  if (not (DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.AsInteger > 0))then
+    Exit;
+  InitParametro(vAberturaRegra);
+  vAberturaRegra.pInteger01 := DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.AsInteger;
+  TRegraTRibutariaController.AbrirManutencao(Self, 'A', vAberturaRegra);
 end;
 
 procedure TFrmManProduto.btnAlterarSetorClick(Sender: TObject);
@@ -2170,91 +2290,178 @@ var
   vProduto:TProduto;
   vListaProdutos: TStringList;
   vTotReg, i: Integer;
-  vCodProduto, vCodIMendes, vDescProduto: String;
+  vCodProduto, vCodBarras, vCodIMendes, vDescProduto, vTipoCodigo, vRefeicao, vClassTrib: String;
+  vRegraTrib: TRegraTributaria;
 begin
   inherited;
   vListaProdutos := TStringList.Create;
   try
-    ConstruiSplash('Aguarde consultando Tributação iMendes', 'V', False);
-
-    vCodProduto := DMProduto.fdqryLISTA_CODIGO_BARRASPRDC_COD_BARRAS.AsString;
-    vCodIMendes := DMProduto.fdqryTB_PRODUTOPRD_CODIGO_IMENDES.AsString;
-    vDescProduto := TGlobal.GetInstance.SubstituirCaracterEspecial(UpperCase(Trim(DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString)), False);
-
-    if (DMProduto.fdqryTB_PRODUTOPRD_CODIGO_IMENDES.AsInteger > 0) then
-    begin
-      vListaProdutos.Add(vCodProduto + '|' +
-                         vCodIMendes + '|' +
-                         StringReplace(vDescProduto, '''', '', [rfReplaceAll, rfIgnoreCase]) + '|' +
-                         'N' + '|' +
-                         '2');
-
-      vTotReg := TIMendesApi.ConsultaProdutosIMendes(vListaProdutos, True, EmptyStr);
-    end
+    ConstruiSplash('Aguarde consultando Tributação no Zyon Sinc', 'V', False);
+    vCodBarras := EmptyStr;
+    if (DMProduto.fdqryLISTA_CODIGO_BARRAS.Locate('PRDC_PRINCIPAL', 'S')) then
+      vCodBarras := DMProduto.fdqryLISTA_CODIGO_BARRASPRDC_COD_BARRAS.AsString
     else
     if (DMProduto.fdqryLISTA_CODIGO_BARRAS.RecordCount > 0) then
     begin
-      vListaProdutos.Add(vCodProduto + '|' +
-                         StringReplace(vDescProduto, '''', '', [rfReplaceAll, rfIgnoreCase]) + '|' +
-                         'N'  + '|' +
-                         '0');
+      DMProduto.fdqryLISTA_CODIGO_BARRAS.First;
+      vCodBarras := DMProduto.fdqryLISTA_CODIGO_BARRASPRDC_COD_BARRAS.AsString
+    end;
 
-      vTotReg := TIMendesApi.ConsultaProdutosIMendes(vListaProdutos, True, EmptyStr);
+    vCodProduto := DMProduto.fdqryTB_PRODUTOPRD_ID.AsString;
+    vCodIMendes := DMProduto.fdqryTB_PRODUTOPRD_CODIGO_IMENDES.AsString;
+    vDescProduto := TGlobal.GetInstance.SubstituirCaracterEspecial(UpperCase(Trim(DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString)), true);
+    //Retiro apostofo
+    vDescProduto := StringReplace(vDescProduto, '''', '', [rfReplaceAll, rfIgnoreCase]);
+    vDescProduto := StringReplace(vDescProduto, '\', '', [rfReplaceAll, rfIgnoreCase]);
+
+    if not(vDescProduto = '') then
+    begin
+      if (vCodIMendes <> EmptyStr) then
+        vTipoCodigo := '2'
+      else
+      if (vCodBarras = '') then
+      begin
+        vCodProduto := TGlobal.GetInstance.EmpCNPJ + vCodProduto;
+        vTipoCodigo := '1'
+      end
+      else
+      if not(vCodBarras = '') then
+      begin
+        if (ValidarGTIN(vCodBarras) = EmptyStr) then
+        begin
+          vCodProduto := vCodBarras;
+          vTipoCodigo := '0'
+        end
+        else
+        begin
+          vCodProduto := TGlobal.GetInstance.EmpCNPJ + vCodProduto;
+          vTipoCodigo := '1';
+        end;
+      end
+    end;
+
+    if (vCodProduto = EmptyStr) then
+      vTipoCodigo := '1';
+
+    if (Trim(vDescProduto) = EmptyStr) then
+    begin
+      vCodProduto := TGlobal.GetInstance.EmpCNPJ + vCodProduto;
+      vTipoCodigo := '1';
+      vDescProduto := 'SEM DESCRICAO';
+    end;
+
+    vRefeicao := iif(DMProduto.fdqryTB_PRODUTOPRD_REFEICAO.AsString = 'S', 'S', 'N');
+
+    if (vCodIMendes <> EmptyStr) then
+    begin
+      vListaProdutos.Add(vCodProduto + '|' +
+                         vCodIMendes + '|' +
+                         vDescProduto + '|' +
+                         vRefeicao  + '|' +
+                         vTipoCodigo);
     end
     else
     begin
-      vListaProdutos.Add(TGlobal.GetInstance.EmpCNPJ + DMProduto.fdqryTB_PRODUTOPRD_ID.AsString + '|' +
-                         StringReplace(vDescProduto, '''', '', [rfReplaceAll, rfIgnoreCase]) + '|' +
-                         'N'  + '|' +
-                         '1');
-
-      vTotReg := TIMendesApi.ConsultaProdutosIMendes(vListaProdutos, True, EmptyStr);
+      vListaProdutos.Add(vCodProduto + '|' +
+                       vDescProduto + '|' +
+                       vRefeicao  + '|' +
+                       vTipoCodigo);
     end;
-      //MessageDlg('Produto não tem código de barras.', mtWarning, [mbOK], 0);
+
+    vTotReg := TIMendesApi.ConsultaProdutosIMendes(vListaProdutos, True, EmptyStr);
+
+
   finally
     DestruirSplash();
 
-    if (vTotReg = 0) then
-      MessageDlg('Produto não encontrado na base da iMendes.', mtWarning, [mbOK], 0)
-    else
+    if not(vTotReg = 0) then
     begin
-      for i := 0 to Pred(DMBase.DTImendesApi.RetornoTributos.Count) do
+      if (DMBase.DTImendesApi.RetornoTributos.Count > 0) then
       begin
-        DMProduto.fdqryTB_PRODUTOPRD_NCM.AsString := DMBase.DTImendesApi.RetornoTributos[i].Ncm;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CEST.AsString := DMBase.DTImendesApi.RetornoTributos[i].Cest;
+        DMProduto.fdqryTB_PRODUTOPRD_NCM.AsString := DMBase.DTImendesApi.RetornoTributos[0].Ncm;
+        if (DMBase.DTImendesApi.RetornoTributos[0].Cest <> EmptyStr) then
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CEST.AsString := DMBase.DTImendesApi.RetornoTributos[0].Cest;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_ENT.AsString := DMBase.DTImendesApi.RetornoTributos[i].CstPisCofinsEnt;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_SAI.AsString := DMBase.DTImendesApi.RetornoTributos[i].CstPisCofinsSai;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_ENT.AsString := DMBase.DTImendesApi.RetornoTributos[0].CstPisCofinsEnt;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_SAI.AsString := DMBase.DTImendesApi.RetornoTributos[0].CstPisCofinsSai;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_SAI.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].AliqPis;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_SAI.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].AliqCofins;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_SAI.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].AliqPis;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_SAI.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].AliqCofins;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_ENT.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].AliqPis;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].AliqCofins;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_ENT.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].AliqPis;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].AliqCofins;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_NAT.AsString := DMBase.DTImendesApi.RetornoTributos[i].CodEFD;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_NAT.AsString := DMBase.DTImendesApi.RetornoTributos[0].CodEFD;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST.AsString := DMBase.DTImendesApi.RetornoTributos[i].CstIPISai;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST_ENT.AsString := DMBase.DTImendesApi.RetornoTributos[i].CstIPIEnt;
+        if (Tglobal.GetInstance.EmpTipoEmpresa = 'I') then
+        begin
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST.AsString := DMBase.DTImendesApi.RetornoTributos[0].CstIPISai;
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST_ENT.AsString := DMBase.DTImendesApi.RetornoTributos[0].CstIPIEnt;
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].AliqIPI;
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ENQ.AsString := DMBase.DTImendesApi.RetornoTributos[0].CodEnqIPI;
+        end
+        else
+        begin
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST.AsString := '99';
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_CST_ENT.AsString := '49';
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ALIQ.Clear;
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ENQ.Clear;
+        end;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].AliqIPI;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_IPI_ENQ.AsString := DMBase.DTImendesApi.RetornoTributos[i].CodEnqIPI;
+        if (Trim(DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ORIGEM.AsString) = EmptyStr) then
+        begin
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ORIGEM.AsString := Copy(DMBase.DTImendesApi.RetornoTributos[0].Cst,1,1);
+        end;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ORIGEM.AsString := Copy(DMBase.DTImendesApi.RetornoTributos[i].Cst,1,1);
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_CST.AsString := Copy(DMBase.DTImendesApi.RetornoTributos[i].Cst,2,2);
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].AliqICMS;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_CSOSN.AsString := DMBase.DTImendesApi.RetornoTributos[i].CSOSN;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_CST.AsString := Copy(DMBase.DTImendesApi.RetornoTributos[0].Cst,2,2);
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_DIF_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].pDifer;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_COD_BENEF.AsString := DMBase.DTImendesApi.RetornoTributos[i].codBenef;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_BC.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].pICMSEfet;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].Fcp;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].AliqICMS - DMBase.DTImendesApi.RetornoTributos[0].Fcp;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_CSOSN.AsString := DMBase.DTImendesApi.RetornoTributos[0].CSOSN;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_RED_BC.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].reducaobcicmsst;
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[i].aliqicmsst;
+        if (DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_CST.AsString = '60') then
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ALIQ.AsFloat := 0;
 
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_AMPARO_LEGAL_IMENDES.AsString := DMBase.DTImendesApi.RetornoTributos[i].ampLegal;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_DIF_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].pDifer;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_COD_BENEF.AsString := DMBase.DTImendesApi.RetornoTributos[0].codBeneficio;
+
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_BC.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].reducaobcicms;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_RED_BC.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].reducaobcicms;
+
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_FCP_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].Fcp;
+
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_RED_BC.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].reducaobcicmsst;
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ST_ALIQ.AsFloat := DMBase.DTImendesApi.RetornoTributos[0].aliqicmsst;
+
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_AMPARO_LEGAL_IMENDES.AsString := DMBase.DTImendesApi.RetornoTributos[0].ampLegal;
+
+        vClassTrib := '';
+        if DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.AsInteger > 0 then
+        begin
+          vRegraTrib := TRegraTributariaController.RetornarDadosRegraTributaria(DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.AsInteger);
+          try
+            if (vRegraTrib.RtbID > 0) then
+            begin
+              vClassTrib := vRegraTrib.RtbClassTrib;
+            end;
+          finally
+            FreeAndNil(vRegraTrib);
+          end;
+        end;
+
+        if (DMBase.DTImendesApi.RetornoTributos[0].CBS_cClassTrib <> vClassTrib) then
+        begin
+          vRegraTrib := TRegraTributariaController.RetornarDadosRegraTributaria(0, DMBase.DTImendesApi.RetornoTributos[0].CBS_cClassTrib);
+          try
+            if (vRegraTrib.RtbID > 0) then
+            begin
+              DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.AsInteger := vRegraTrib.RtbID;
+              CarregarDadosRegraTributaria;
+            end;
+          finally
+            FreeAndNil(vRegraTrib);
+          end;
+        end;
       end;
     end;
 
@@ -2522,6 +2729,47 @@ begin
   end;
 end;
 
+procedure TFrmManProduto.CarregarDadosRegraTributaria;
+var
+  vRegra: TRegraTributaria;
+begin
+  mmoDescricaoRegraTrib.Clear;
+  mmoDescricaoRegraServ.Clear;
+  edtClassTrib.Clear;
+  edtClassTribServ.Clear;
+  edtCSTRegraServ.Clear;
+  edtCSTDescricaoServ.Clear;
+  if not(DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.AsInteger > 0) then
+  begin
+    if (Acao = 'I') or (Acao = 'A') then
+      DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.Clear;
+    Exit;
+  end;
+  vRegra := TRegraTributariaController.RetornarDadosRegraTributaria(DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.AsInteger);
+  try
+    if (Acao = 'I') or (Acao = 'A') then
+    begin
+      if (vRegra.RtbId = 0) then
+      begin
+        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.Clear;
+        if (pgcManutencao.ActivePage = tsServico) then
+          dbedtPRDT_REGRA_TRIBUTARIA_SERV.SetFocus
+        else
+          dbedtPRDT_REGRA_TRIBUTARIA.SetFocus;
+        raise Exception.Create('Regra Tributária informada não Existe');
+      end;
+    end;
+    mmoDescricaoRegraTrib.Lines.Text := vRegra.RtbDescricao;
+    edtClassTrib.Text := vRegra.RtbClassTrib;
+    mmoDescricaoRegraServ.Lines.Text := vRegra.RtbDescricao;
+    edtClassTribServ.Text := vRegra.RtbClassTrib;
+    edtCSTRegraServ.Text := vRegra.CST.CstCodigo;
+    edtCSTDescricaoServ.Text := vRegra.CST.CstDescricao;
+  finally
+    FreeAndnil(vRegra);
+  end;
+end;
+
 procedure TFrmManProduto.CarregarDadosGrupoTrib;
 var
   vGrupoTrib: TGrupoTrib;
@@ -2671,6 +2919,35 @@ begin
 
   if (pgcManutencao.ActivePage = tsBijouteria) then
     dbedtPRD_PRECO_VENDA1.SetFocus;
+end;
+
+procedure TFrmManProduto.btnLincarClick(Sender: TObject);
+var
+  pAberturaPesquisa: TParametro;
+  registro: TBookmark;
+begin
+  inherited;
+  DMImendesNovo.fdmtbRETORNO_PRODUTO.Open;
+  DMImendesNovo.fdmtbRETORNO_ALTERADOS.Open;
+  DMImendesNovo.fdmtbRETORNO_DEVOLVIDOS.Open;
+
+  pAberturaPesquisa.pString01 := DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString;
+
+  FrmManPesquisaIMendesNovo := TFrmManPesquisaIMendesNovo.Create(Self, 'A', pAberturaPesquisa);
+  try
+    if (FrmManPesquisaIMendesNovo.ShowModal = mrOk) then
+    begin
+      DMProduto.fdqryTB_PRODUTOPRD_CODIGO_IMENDES.AsInteger := DMImendesNovo.fdmtbRETORNO_PRODUTOIMENDES_ID.AsInteger;
+      btniMendes.Click;
+    end;
+  finally
+    DestruirSplash;
+    FrmManPesquisaIMendesNovo.Release;
+    DMImendesNovo.fdmtbRETORNO_PRODUTO.Close;
+    DMImendesNovo.fdmtbRETORNO_ALTERADOS.Close;
+    DMImendesNovo.fdmtbRETORNO_DEVOLVIDOS.Close;
+  end;
+
 end;
 
 procedure TFrmManProduto.cxgrdbtblvwAuditoriaColumnHeaderClick(
@@ -2857,12 +3134,32 @@ begin
   AtualizaStatus;
 end;
 
+procedure TFrmManProduto.dbcbbPRD_TIPO_PRODUTOEnter(Sender: TObject);
+begin
+  inherited;
+  vTipoProd := DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString;
+end;
+
 procedure TFrmManProduto.dbcbbPRD_TIPO_PRODUTOExit(Sender: TObject);
 begin
   inherited;
   // Definir Tipo Produto Tributos
   if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'S') then
-    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_TIPO_PRODUTO.AsString := '09'
+  begin
+    DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_TIPO_PRODUTO.AsString := '09';
+
+    TProdutoServico.AbrirQueryServico(ParametroAbertura);
+
+    if not(DMProduto.fdqryTB_PRODUTO_SERVICOPRDS_PRODUTO.AsInteger > 0) then
+    begin
+      if (MessageDlg('Confirma produto como Serviço?', mtConfirmation, mbYesNo, 0) <> mrYes) then
+      begin
+        DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString := vTipoProd;
+        Exit;
+      end;
+      TProdutoServico.IniciarCadastro(Acao, ParametroAbertura, TGlobal.GetInstance.EmpId);
+    end;
+  end
   else
   if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'M') then
     DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_TIPO_PRODUTO.AsString := '01'
@@ -2937,6 +3234,30 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmManProduto.dbedtPRDS_COD_NACIONALButtonClick(Sender: TObject);
+begin
+//  try
+//    UClassNCM.AbrirQueryPesquisa('S');
+//    FrmPesquisar := TFrmPesquisar.Create(Self, DMNCM.fdqryPESQUISA_NCM, 600, 400);
+//    try
+//      FrmPesquisar.Caption := FrmPesquisar.Caption + 'NBS / LC116';
+//      if (FrmPesquisar.ShowModal = mrOk) then
+//      begin
+//        DMProduto.fdqryTB_PRODUTO_SERVICOPRDS_COD_NACIONAL.AsString := DMNCM.fdqryPESQUISA_NCMNCM_CODIGO.AsString;
+//        CarregarDadosLC116;
+//      end;
+//    finally
+//      FrmPesquisar.Release;
+//      UClassNCM.FecharQueryPesquisa
+//    end;
+//  except
+//    on E: Exception do
+//    begin
+//      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+//    end;
+//  end;
 end;
 
 procedure TFrmManProduto.dbedtPRDT_CESTButtonClick(Sender: TObject);
@@ -3398,17 +3719,26 @@ begin
     else
     if (Key = VK_F3) and (btnAlterarBijouteria.Enabled) then
       btnAlterarBijouteria.Click;
+  end
+  else
+  if (pgcManutencao.ActivePage = tsDadosFiscais) then
+  begin
+    if (Key = VK_F10) and (btniMendes.Enabled) then
+      btniMendes.Click;
   end;
+
   if (pgcManutencao.ActivePage = tsMovimentacao) then
   begin
     if (Key = VK_F1) and (btnFiltrarMovDep.Enabled) then
       btnFiltrarMovDep.Click;
   end;
+
   if (pgcManutencao.ActivePage = tsMovimentacaoNF) then
   begin
     if (Key = VK_F1) and (btnFiltrarMovLoja.Enabled) then
       btnFiltrarMovLoja.Click;
   end;
+
   if (Key = VK_F7) and (btnGondola.Visible) then
     btnGondola.Click;
 end;
@@ -3810,12 +4140,13 @@ end;
 procedure TFrmManProduto.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  btniMendes.Visible := False;
+//  btniMendes.Visible := False;
 
   if (pgcManutencao.ActivePage = tsDadosFiscais) then
   begin
     tsCustos.TabVisible := ((TGlobal.GetInstance.EmpiMendesAtivo = 'S') and (Acao = 'A') or (Acao = 'I'));
     btniMendes.Visible := ((TGlobal.GetInstance.EmpiMendesAtivo = 'S') and (Acao = 'A') or (Acao = 'I'));
+    btnLincar.Visible := ((TGlobal.GetInstance.EmpiMendesAtivo = 'S') and (Acao = 'A') or (Acao = 'I'));
   end
   else
   if (pgcManutencao.ActivePage = tsAuditoria) then
@@ -3941,6 +4272,28 @@ begin
   end;
 end;
 
+procedure TFrmManProduto.SpeedButton5Click(Sender: TObject);
+var
+  vAberturaRegra: TParametro;
+begin
+  inherited;
+   InitParametro(vAberturaRegra);
+   TRegraTributariaController.AbrirManutencao(Self, 'I', vAberturaRegra);
+end;
+
+procedure TFrmManProduto.SpeedButton6Click(Sender: TObject);
+var
+  vAberturaRegra: TParametro;
+begin
+  inherited;
+  ActiveControl := nil;
+  if (not (DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.AsInteger > 0))then
+    Exit;
+  InitParametro(vAberturaRegra);
+  vAberturaRegra.pInteger01 := DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_REGRA_TRIBUTARIA.AsInteger;
+  TRegraTRibutariaController.AbrirManutencao(Self, 'A', vAberturaRegra);
+end;
+
 procedure TFrmManProduto.btnAlterarGrupoTribClick(Sender: TObject);
 var
   vAberturaGrupo: TParametro;
@@ -3957,6 +4310,19 @@ begin
     FrmManNCMGrupo.Release;
     dbedtPRDT_GRUPO_TRIB.SetFocus;
   end;
+end;
+
+procedure TFrmManProduto.btnAlterarIndOpClick(Sender: TObject);
+var
+  vAberturaRegra: TParametro;
+begin
+  inherited;
+  ActiveControl := nil;
+  if (DMProduto.fdqryTB_PRODUTO_SERVICOPRDS_IND_OPERACAO.AsString = EmptyStr) then
+    Exit;
+  InitParametro(vAberturaRegra);
+  vAberturaRegra.pString01 := DMProduto.fdqryTB_PRODUTO_SERVICOPRDS_IND_OPERACAO.AsString;
+  TIndOperacaoController.AbrirManutencao(Self, 'A', vAberturaRegra);
 end;
 
 procedure TFrmManProduto.btnAlterarBijouteriaClick(Sender: TObject);
@@ -3979,6 +4345,24 @@ begin
     FrmManNCMGrupo.Release;
     dbedtPRDT_GRUPO_TRIB.SetFocus;
   end;
+end;
+
+procedure TFrmManProduto.btnIncluirIndOpClick(Sender: TObject);
+var
+  vAberturaRegra: TParametro;
+begin
+  inherited;
+   InitParametro(vAberturaRegra);
+   TIndOperacaoController.AbrirManutencao(Self, 'I', vAberturaRegra);
+end;
+
+procedure TFrmManProduto.btnInccluirRegraClick(Sender: TObject);
+var
+  vAberturaRegra: TParametro;
+begin
+  inherited;
+   InitParametro(vAberturaRegra);
+   TRegraTributariaController.AbrirManutencao(Self, 'I', vAberturaRegra);
 end;
 
 procedure TFrmManProduto.btnIncluirBijouteriaClick(Sender: TObject);
@@ -4136,7 +4520,7 @@ begin
             begin
               mensagem := ' O campo obrigatório ALÍQUOTA ST está em branco! - VERIFIQUE';
               pgcManutencao.ActivePage := tsDadosFiscais;
-              pgcTrib.TabIndex := 0;
+              pgcTrib.ActivePageIndex  := 0;
               if (dbedtPRDT_ICMS_ST_ALIQ.Enabled) then
                 dbedtPRDT_ICMS_ST_ALIQ.SetFocus;
               Result := False;
@@ -4149,7 +4533,7 @@ begin
             begin
               mensagem := ' O campo obrigatório MVA(%) está em branco! - VERIFIQUE';
               pgcManutencao.ActivePage := tsDadosFiscais;
-              pgcTrib.TabIndex := 0;
+              pgcTrib.ActivePageIndex  := 0;
               if (dbedtPRDT_ICMS_MVA.Enabled) then
                 dbedtPRDT_ICMS_MVA.SetFocus;
               Result := False;
@@ -4184,7 +4568,7 @@ begin
             begin
               mensagem := ' O campo obrigatório ALÍQUOTA ICMS. está em branco! - VERIFIQUE';
               pgcManutencao.ActivePage := tsDadosFiscais;
-              pgcTrib.TabIndex := 0;
+              pgcTrib.ActivePageIndex  := 0;
               if (dbedtPRDT_ICMS_ALIQ.Enabled) then
                 dbedtPRDT_ICMS_ALIQ.SetFocus;
               Result := False;
@@ -4195,7 +4579,7 @@ begin
             begin
               mensagem := ' O campo obrigatório Redução BC. está em branco! - VERIFIQUE';
               pgcManutencao.ActivePage := tsDadosFiscais;
-              pgcTrib.TabIndex := 0;
+              pgcTrib.ActivePageIndex  := 0;
               if (dbedtPRDT_ICMS_RED_BC.Enabled) then
                 dbedtPRDT_ICMS_RED_BC.SetFocus;
               Result := False;
@@ -4206,7 +4590,7 @@ begin
             begin
               mensagem := ' O campo obrigatório ALÍQUOTA ST está em branco! - VERIFIQUE';
               pgcManutencao.ActivePage := tsDadosFiscais;
-              pgcTrib.TabIndex := 0;
+              pgcTrib.ActivePageIndex  := 0;
               if (dbedtPRDT_ICMS_ST_ALIQ.Enabled) then
                 dbedtPRDT_ICMS_ST_ALIQ.SetFocus;
               Result := False;
@@ -4217,7 +4601,7 @@ begin
             begin
               mensagem := ' O campo obrigatório MVA está em branco! - VERIFIQUE';
               pgcManutencao.ActivePage := tsDadosFiscais;
-              pgcTrib.TabIndex := 0;
+              pgcTrib.ActivePageIndex  := 0;
               if (dbedtPRDT_ICMS_MVA.Enabled) then
                 dbedtPRDT_ICMS_MVA.SetFocus;
               Result := False;

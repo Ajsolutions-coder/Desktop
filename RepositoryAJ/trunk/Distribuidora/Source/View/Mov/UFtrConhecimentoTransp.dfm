@@ -1,49 +1,52 @@
 ﻿inherited FrmFtrConhecimentoTransp: TFrmFtrConhecimentoTransp
   Caption = 'Filtro de Conhecimento de Transporte'
-  ClientHeight = 311
+  ClientHeight = 323
   ClientWidth = 640
-  ExplicitWidth = 646
-  ExplicitHeight = 340
-  PixelsPerInch = 96
+  ExplicitWidth = 656
+  ExplicitHeight = 362
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 265
+    Top = 263
     Width = 640
-    ExplicitTop = 265
+    ExplicitTop = 251
     ExplicitWidth = 640
-    inherited btnFechar: TBitBtn
-      Left = 508
-      ExplicitLeft = 508
+    inherited btnCancelar: TcxButton
+      Left = 335
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 335
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 507
-      ExplicitLeft = 507
+    inherited btnConfirmar: TcxButton
+      Left = 436
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 436
     end
-    inherited btnCancelar: TBitBtn
-      Left = 379
-      ExplicitLeft = 379
+    inherited btnFechar: TcxButton
+      Left = 537
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 537
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 640
-    Height = 265
+    Height = 263
     ExplicitWidth = 640
-    ExplicitHeight = 265
+    ExplicitHeight = 251
     inherited pgcManutencao: TPageControl
       Width = 636
-      Height = 261
+      Height = 259
       ExplicitWidth = 636
-      ExplicitHeight = 261
+      ExplicitHeight = 247
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 628
-        ExplicitHeight = 233
+        ExplicitHeight = 231
         inherited pnlDadosPrincipais: TPanel
           Width = 628
-          Height = 233
+          Height = 231
           ExplicitWidth = 628
-          ExplicitHeight = 233
+          ExplicitHeight = 219
           object pnl1: TPanel
             Left = 2
             Top = 2

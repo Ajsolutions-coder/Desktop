@@ -1,5 +1,5 @@
 inherited FrmMovCupomFiscal: TFrmMovCupomFiscal
-  Caption = 'Sistema de Gest'#227'o -  Fiscal'
+  Caption = 'Cupons Fiscais'
   ClientHeight = 623
   ClientWidth = 1051
   OnClose = FormClose
@@ -18,16 +18,19 @@ inherited FrmMovCupomFiscal: TFrmMovCupomFiscal
       ExplicitWidth = 1041
       inherited btnFiltrar: TBitBtn
         Left = 214
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 214
       end
       inherited btnVisualizar: TBitBtn
         Left = 317
+        DoubleBuffered = True
         ExplicitLeft = 317
       end
       inherited btnIncluir: TBitBtn
         Left = 10
         Top = 73
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 10
@@ -36,6 +39,7 @@ inherited FrmMovCupomFiscal: TFrmMovCupomFiscal
       inherited btnAlterar: TBitBtn
         Left = 845
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 845
@@ -44,6 +48,7 @@ inherited FrmMovCupomFiscal: TFrmMovCupomFiscal
       inherited btnExcluir: TBitBtn
         Left = 96
         Top = 73
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 96
@@ -52,6 +57,7 @@ inherited FrmMovCupomFiscal: TFrmMovCupomFiscal
       inherited btnCancelar: TBitBtn
         Left = 767
         Top = 73
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 767
@@ -59,10 +65,12 @@ inherited FrmMovCupomFiscal: TFrmMovCupomFiscal
       end
       inherited btnImprimir: TBitBtn
         Left = 420
+        DoubleBuffered = True
         ExplicitLeft = 420
       end
       inherited btnSair: TBitBtn
         Left = 725
+        DoubleBuffered = True
         ExplicitLeft = 725
       end
       inherited btnOpcoes: TcxButton
@@ -204,6 +212,7 @@ inherited FrmMovCupomFiscal: TFrmMovCupomFiscal
       Width = 1041
       Height = 456
       Images = DMBase.ilCirculosStatus
+      ExplicitTop = 5
       ExplicitWidth = 1041
       ExplicitHeight = 456
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

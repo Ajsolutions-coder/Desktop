@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxLookAndFeels,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics, cxLookAndFeels,
   cxLookAndFeelPainters, Vcl.Menus, dxSkinsCore, dxSkinBlack, dxSkinBlue,
   dxSkinBlueprint, dxSkinCaramel, dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide,
   dxSkinDevExpressDarkStyle, dxSkinDevExpressStyle, dxSkinFoggy,
@@ -34,10 +34,15 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses, UMovPadrao,
+  cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox,
+  cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovHospedagemPeriodo = class(TFrmMovPadrao)
+  TFrmMovHospedagemPeriodo = class(TFrmCadPadrao)
     cxgrdCadastroDBTableView1HOS_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1HOS_STATUS: TcxGridDBColumn;
     cxgrdCadastroDBTableView1HOS_DT_INICIO: TcxGridDBColumn;
@@ -73,12 +78,6 @@ type
     cxgrdCadastroDBTableView1HOS_CAIXA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1HOS_DIAS: TcxGridDBColumn;
     cxgrdCadastroDBTableView1CAX_DESCRICAO: TcxGridDBColumn;
-    img8: TImage;
-    lbl8: TLabel;
-    lblAberto: TLabel;
-    img5: TImage;
-    Label1: TLabel;
-    img1: TImage;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);
@@ -153,9 +152,6 @@ begin
   inherited;
   UClassHospedagem.FecharQueryListaPeriodo();
   DMHospedagem.fdqryLISTA_HOSPEDAGEM_PERIODO.SQL.Text := SqlPadrao;
-  FreeAndNil(frmFtrHospedagem);
-  FrmMovHospedagemPeriodo.Release;
-  FrmMovHospedagemPeriodo := nil;
 end;
 
 procedure TFrmMovHospedagemPeriodo.FormShow(Sender: TObject);
@@ -163,8 +159,6 @@ begin
   vAction:='act_Mov_Hospedagem_Periodo';
   inherited;
   // Guarda Sql Query
-  self.Height := 700;
-  self.Width := 1200;
   SqlPadrao := DMHospedagem.fdqryLISTA_HOSPEDAGEM_PERIODO.SQL.Text;
   Application.CreateForm(TfrmFtrHospedagem, frmFtrHospedagem);
   // Abrir a Query que apresenta os dados no GRID

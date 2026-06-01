@@ -2,7 +2,6 @@ inherited frmCadTransportador: TfrmCadTransportador
   Caption = 'Transportadores'
   ClientHeight = 598
   ClientWidth = 1143
-  OnClose = FormClose
   ExplicitWidth = 1159
   ExplicitHeight = 637
   TextHeight = 13
@@ -14,7 +13,8 @@ inherited frmCadTransportador: TfrmCadTransportador
     inherited pnlControles: TPanel
       Top = 492
       Width = 1133
-      ExplicitTop = 493
+      ExplicitTop = 492
+      ExplicitWidth = 1133
       object bvl1: TBevel [0]
         Left = 150
         Top = 1
@@ -56,6 +56,9 @@ inherited frmCadTransportador: TfrmCadTransportador
         LookAndFeel.SkinName = ''
         ExplicitLeft = 509
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 1133
@@ -72,6 +75,7 @@ inherited frmCadTransportador: TfrmCadTransportador
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1030
+        ExplicitLeft = 1030
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 357
@@ -80,17 +84,19 @@ inherited frmCadTransportador: TfrmCadTransportador
       inherited btnConfigura: TcxButton
         Left = 1090
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 1090
       end
       inherited btnFiltrar: TcxButton
         Left = 1050
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 1066
+        ExplicitLeft = 1050
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1133
-      Height = 414
-      ExplicitHeight = 387
+      Height = 390
+      ExplicitWidth = 1133
+      ExplicitHeight = 393
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMTransportador.dtsLISTA_TRANSPORTADOR
         DataController.Summary.FooterSummaryItems = <
@@ -156,10 +162,17 @@ inherited frmCadTransportador: TfrmCadTransportador
         ExplicitWidth = 1131
       end
     end
+    inherited pgbStatus: TcxProgressBar
+      Top = 441
+      ExplicitTop = 444
+      ExplicitWidth = 1133
+      Width = 1133
+    end
   end
   inherited pnlTitulo: TPanel
     Width = 1143
     Caption = 'Cadastro de Transportadores'
+    ExplicitWidth = 1143
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

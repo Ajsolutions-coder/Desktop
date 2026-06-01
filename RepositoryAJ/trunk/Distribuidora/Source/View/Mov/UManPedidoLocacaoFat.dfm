@@ -26,25 +26,26 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
       ExplicitLeft = 11
     end
     inherited btnCancelar: TcxButton
-      Left = 275
+      Left = 271
       LookAndFeel.SkinName = ''
       ExplicitLeft = 271
     end
     inherited btnConfirmar: TcxButton
-      Left = 376
+      Left = 372
       LookAndFeel.SkinName = ''
       ExplicitLeft = 372
     end
     inherited btnFechar: TcxButton
-      Left = 477
+      Left = 473
       LookAndFeel.SkinName = ''
       ExplicitLeft = 473
     end
     inherited btn1: TBitBtn
+      DoubleBuffered = True
       TabOrder = 4
     end
     object btnFinanceiro: TBitBtn
-      Left = 174
+      Left = 170
       Top = 2
       Width = 101
       Height = 56
@@ -171,7 +172,6 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
       ParentFont = False
       TabOrder = 3
       OnClick = btnFinanceiroClick
-      ExplicitLeft = 170
     end
   end
   inherited pnlDados: TPanel
@@ -179,25 +179,27 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
     Height = 596
     ExplicitWidth = 576
     ExplicitHeight = 596
-    inherited pgcManutencao: TPageControl
-      Width = 576
-      Height = 524
-      ActivePage = tsFinanceiro
+    inherited pgcManutencao: TcxPageControl
+      Width = 572
+      Height = 523
       ParentFont = False
       ExplicitWidth = 572
       ExplicitHeight = 523
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 568
-        ExplicitHeight = 496
+      ClientRectBottom = 523
+      ClientRectRight = 572
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 572
+        ExplicitHeight = 499
         inherited pnlDadosPrincipais: TPanel
-          Width = 568
-          Height = 496
+          Width = 572
+          Height = 499
           ExplicitWidth = 572
-          ExplicitHeight = 496
+          ExplicitHeight = 499
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
-            Width = 564
+            Width = 568
             Height = 116
             Align = alTop
             BevelOuter = bvNone
@@ -210,12 +212,11 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
             ParentFont = False
             ShowCaption = False
             TabOrder = 0
-            ExplicitWidth = 568
             object grpCabecalho: TGroupBox
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 327
+              Width = 331
               Height = 110
               Align = alClient
               Caption = '| Venda |'
@@ -226,7 +227,6 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 331
               object lbl11: TLabel
                 Left = 84
                 Top = 20
@@ -1208,7 +1208,7 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
             end
             object grpCalcular: TGroupBox
               AlignWithMargins = True
-              Left = 336
+              Left = 340
               Top = 3
               Width = 225
               Height = 110
@@ -1221,6 +1221,7 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
+              ExplicitLeft = 332
               DesignSize = (
                 225
                 110)
@@ -1424,8 +1425,8 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
           object pnlProdutos: TPanel
             Left = 2
             Top = 118
-            Width = 560
-            Height = 375
+            Width = 568
+            Height = 379
             Align = alClient
             BevelOuter = bvNone
             Caption = 'pnlProdutos'
@@ -1436,14 +1437,14 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 564
-            ExplicitHeight = 376
+            ExplicitWidth = 560
+            ExplicitHeight = 375
             object grpProdutos: TGroupBox
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 558
-              Height = 370
+              Width = 554
+              Height = 369
               Align = alClient
               BiDiMode = bdLeftToRight
               Caption = '| Produtos  |'
@@ -1461,7 +1462,7 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
               object pnl1: TPanel
                 Left = 5
                 Top = 15
-                Width = 548
+                Width = 544
                 Height = 32
                 Align = alTop
                 Alignment = taLeftJustify
@@ -1584,8 +1585,8 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
               object cxgrdItens: TcxGrid
                 Left = 5
                 Top = 47
-                Width = 548
-                Height = 318
+                Width = 544
+                Height = 317
                 Align = alClient
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
@@ -1744,555 +1745,554 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
           end
         end
       end
-      object tsFinanceiro: TTabSheet
-        Caption = 'Financeiro'
-        ImageIndex = 1
-        object pnlFinanceiro: TPanel
-          Left = 0
-          Top = 0
-          Width = 568
-          Height = 496
-          Align = alClient
+    end
+    object tsFinanceiro: TTabSheet
+      Caption = 'Financeiro'
+      ImageIndex = 1
+      ExplicitWidth = 0
+      ExplicitHeight = 0
+      object pnlFinanceiro: TPanel
+        Left = 0
+        Top = 0
+        Width = 564
+        Height = 495
+        Align = alClient
+        BevelInner = bvRaised
+        BevelOuter = bvLowered
+        Caption = 'pnlFinanceiro'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        Padding.Left = 3
+        Padding.Right = 3
+        Padding.Bottom = 3
+        ParentBackground = False
+        ParentFont = False
+        ShowCaption = False
+        TabOrder = 0
+        object grpAVista: TGroupBox
+          Left = 5
+          Top = 2
+          Width = 557
+          Height = 424
+          Align = alLeft
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 0
+          object pnlControleRec2: TPanel
+            Left = 2
+            Top = 47
+            Width = 553
+            Height = 375
+            Align = alBottom
+            BevelInner = bvRaised
+            BevelOuter = bvLowered
+            Caption = 'Recebimentos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -16
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentBackground = False
+            ParentFont = False
+            ShowCaption = False
+            TabOrder = 0
+            object cxgrdRecebimentos2: TcxGrid
+              Left = 2
+              Top = 2
+              Width = 549
+              Height = 371
+              Align = alClient
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+              TabOrder = 0
+              object cxgrdbtblvw2: TcxGridDBTableView
+                Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
+                DataController.DataSource = DMPedidoVenda.dsLISTA_RECEBIMENTO_2
+                DataController.Summary.DefaultGroupSummaryItems = <>
+                DataController.Summary.FooterSummaryItems = <
+                  item
+                    Format = ',0'
+                    Kind = skCount
+                    FieldName = 'REC_ID'
+                    Column = cxgrdbclmn1
+                  end
+                  item
+                    Format = ',0.00'
+                    Kind = skSum
+                    FieldName = 'REC_VALOR'
+                    Column = cxgrdbclmn4
+                  end
+                  item
+                    Format = ',0.00'
+                    Kind = skSum
+                    FieldName = 'VALOR_ABERTO'
+                    Column = cxgrdbclmn5
+                  end>
+                DataController.Summary.SummaryGroups = <>
+                OptionsData.CancelOnExit = False
+                OptionsData.Deleting = False
+                OptionsData.DeletingConfirmation = False
+                OptionsData.Inserting = False
+                OptionsView.Footer = True
+                OptionsView.GroupByBox = False
+                OptionsView.Indicator = True
+                Styles.Content = cxstylCor1
+                Styles.ContentEven = cxstylCor2
+                object cxgrdbclmn1: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_STATUS'
+                  PropertiesClassName = 'TcxImageComboBoxProperties'
+                  Properties.Images = ilFinanceiro
+                  Properties.Items = <
+                    item
+                      Description = 'ABERTO'
+                      ImageIndex = 0
+                      Value = 'AB'
+                    end
+                    item
+                      Description = 'CANCELADO'
+                      ImageIndex = 1
+                      Value = 'CN'
+                    end
+                    item
+                      Description = 'BAIXADO'
+                      ImageIndex = 2
+                      Value = 'BX'
+                    end
+                    item
+                      Description = 'PARCIALMENTE BAIXADO'
+                      ImageIndex = 10
+                      Value = 'PB'
+                    end
+                    item
+                      Description = 'PAGO NO CART'#195'O'
+                      ImageIndex = 11
+                      Value = 'PC'
+                    end>
+                  Properties.PopupAlignment = taCenter
+                  Properties.ShowDescriptions = False
+                  Options.Editing = False
+                  Width = 44
+                end
+                object cxgrdbclmncxgrdbtblvw2REC_ID: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_ID'
+                  Width = 73
+                end
+                object cxgrdbclmn2: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_DOCUMENTO'
+                  Options.Editing = False
+                  Width = 104
+                end
+                object cxgrdbclmn3: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_DT_VENCIMENTO'
+                  Width = 81
+                end
+                object cxgrdbclmn4: TcxGridDBColumn
+                  DataBinding.FieldName = 'REC_VALOR'
+                  Options.Editing = False
+                  Styles.Content = cxstylCor3
+                  Width = 82
+                end
+                object cxgrdbclmn5: TcxGridDBColumn
+                  Caption = 'Valor Comiss'#227'o'
+                  DataBinding.FieldName = 'REC_VALOR'
+                  Options.Editing = False
+                  Styles.Content = cxstylCor3
+                  Width = 81
+                end
+              end
+              object cxgrdlvl2: TcxGridLevel
+                GridView = cxgrdbtblvw2
+              end
+            end
+          end
+          object pnl2: TPanel
+            Left = 2
+            Top = 0
+            Width = 549
+            Height = 44
+            BevelOuter = bvNone
+            Enabled = False
+            TabOrder = 1
+            object lbl7: TLabel
+              Left = 10
+              Top = 5
+              Width = 87
+              Height = 13
+              Caption = 'Forma Pagamento'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object lbl8: TLabel
+              Left = 106
+              Top = 5
+              Width = 104
+              Height = 13
+              Caption = 'Descri'#231#227'o Forma Pgto'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object edtFormaPagto: TcxTextEdit
+              Left = 102
+              Top = 21
+              AutoSize = False
+              Enabled = False
+              ParentFont = False
+              Properties.AutoSelect = False
+              Properties.HideSelection = False
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clWindowText
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.IsFontAssigned = True
+              StyleDisabled.Color = clWindow
+              StyleDisabled.TextColor = clDefault
+              TabOrder = 0
+              Height = 21
+              Width = 443
+            end
+            object dbedtPEV_FORMA_PAGAMENTO: TJvDBComboEdit
+              Left = 9
+              Top = 21
+              Width = 89
+              Height = 21
+              DataField = 'PEV_FORMA_PAGAMENTO'
+              DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
+              Enabled = False
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              Glyph.Data = {
+                36030000424D3603000000000000360000002800000010000000100000000100
+                18000000000000030000120B0000120B00000000000000000000FF00FF4A667C
+                BE9596FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                FFFF00FFFF00FFFF00FF6B9CC31E89E84B7AA3C89693FF00FFFF00FFFF00FFFF
+                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF4BB4FE51B5FF
+                2089E94B7AA2C69592FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                FFFF00FFFF00FFFF00FFFF00FF51B7FE51B3FF1D87E64E7AA0CA9792FF00FFFF
+                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+                51B7FE4EB2FF1F89E64E7BA2B99497FF00FFFF00FFFF00FFFF00FFFF00FFFF00
+                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF52B8FE4BB1FF2787D95F6A76FF
+                00FFB0857FC09F94C09F96BC988EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+                FF00FFFF00FF55BDFFB5D6EDBF9D92BB9B8CE7DAC2FFFFE3FFFFE5FDFADAD8C3
+                B3B58D85FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFCEA795FD
+                EEBEFFFFD8FFFFDAFFFFDBFFFFE6FFFFFBEADDDCAE837FFF00FFFF00FFFF00FF
+                FF00FFFF00FFFF00FFFF00FFC1A091FBDCA8FEF7D0FFFFDBFFFFE3FFFFF8FFFF
+                FDFFFFFDC6A99CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1A091FEE3ACF1
+                C491FCF2CAFFFFDDFFFFE4FFFFF7FFFFF7FFFFE9EEE5CBB9948CFF00FFFF00FF
+                FF00FFFF00FFFF00FFC2A191FFE6AEEEB581F7DCAEFEFDD8FFFFDFFFFFE3FFFF
+                E4FFFFE0F3ECD2BB968EFF00FFFF00FFFF00FFFF00FFFF00FFBC978CFBE7B7F4
+                C791F2C994F8E5B9FEFCD8FFFFDDFFFFDCFFFFE0E2D2BAB68E86FF00FFFF00FF
+                FF00FFFF00FFFF00FFFF00FFD9C3A9FFFEE5F7DCB8F2C994F5D4A5FAE8BDFDF4
+                C9FDFBD6B69089FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB58D85E8
+                DEDDFFFEF2F9D8A3F4C48CF9D49FFDEAB8D0B49FB89086FF00FFFF00FFFF00FF
+                FF00FFFF00FFFF00FFFF00FFFF00FFAD827FC9AA9EEFE0B7EFDFB2E7CEACB890
+                86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+                00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
+              ParentFont = False
+              TabOrder = 1
+              OnButtonClick = dbedtPEV_FORMA_PAGAMENTOButtonClick
+              OnExit = dbedtPEV_FORMA_PAGAMENTOExit
+              DisabledTextColor = clDefault
+            end
+          end
+        end
+        object pnlControleRecebimentos: TPanel
+          Left = 5
+          Top = 454
+          Width = 562
+          Height = 64
+          Align = alBottom
           BevelInner = bvRaised
           BevelOuter = bvLowered
-          Caption = 'pnlFinanceiro'
+          Caption = 'pnlControleRecebimentos'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          Padding.Left = 3
-          Padding.Right = 3
-          Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
-          TabOrder = 0
-          ExplicitWidth = 564
-          ExplicitHeight = 495
-          object grpAVista: TGroupBox
-            Left = 5
-            Top = 2
-            Width = 557
-            Height = 425
-            Align = alLeft
+          TabOrder = 1
+          ExplicitTop = 426
+          ExplicitWidth = 554
+          object btnFaturar: TBitBtn
+            Left = 98
+            Top = 4
+            Width = 93
+            Height = 53
+            Caption = ' Faturar [F8]'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = clBlack
             Font.Height = -11
             Font.Name = 'Tahoma'
             Font.Style = [fsBold]
+            Glyph.Data = {
+              B60D0000424DB60D000000000000360000002800000030000000180000000100
+              180000000000800D0000120B0000120B00000000000000000000FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FF035C08035C08035807025206024D0502
+              4804014303014103014103014103014103014103014103014103014103014103
+              014103014103013802013802FF00FFFF00FFFF00FFFF00FF9090909090908F8F
+              8F8C8C8C8A8A8A88888886868685858585858585858585858585858585858585
+              8585858585858585858585848484828282828282FF00FFFF00FFFF00FF05750E
+              056B0C06781205750F04700D036C0B0368080264060263060263060263060263
+              06026306026306026306026306026306026406026406014E04013402013802FF
+              00FFFF00FF9A9A9A9797979B9B9B9A9A9A989898969696949494929292919191
+              9191919191919191919191919191919191919191919191919292929292928A8A
+              8A7F7F7F828282FF00FFFF00FF05750E0DA0280EAC2B0CA9230AA61E08A51A07
+              A31505A11103A10D03A00C03A00C03A00C03A00C03A00C03A00C03A00C03A00C
+              03A00C03A40C03970B024E04013802FF00FFFF00FF9A9A9AACACACB0B0B0AEAE
+              AEACACACAAAAAAA9A9A9A7A7A7A6A6A6A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5
+              A5A5A5A5A5A5A5A5A5A5A5A7A7A7A3A3A38A8A8A828282FF00FFFF00FF098817
+              12AD3611AF330EAB2B0CAA260AA92109A71C07A51705A31304A10FFFFFFF03A0
+              0C03A00C03A00C03A00C03A00C03A00C03A00C03A40C03A40C026406014103FF
+              00FFFF00FFA2A2A2B3B3B3B3B3B3B0B0B0AEAEAEADADADACACACAAAAAAA8A8A8
+              A7A7A7FFFFFFA5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A7A7A7A7A7
+              A7929292848484FF00FFFF00FF0A8F1A16AD3D13AF3911AB320FAA2C0DA7270C
+              A62209A41D08A31906A113FFFFFF039E0C039E0C039E0C039E0C039E0C039E0C
+              039E0C03A00C03A00C026406014103FF00FFFF00FFA5A5A5B4B4B4B3B3B3B1B1
+              B1B0B0B0AEAEAEADADADABABABAAAAAAA8A8A8FFFFFFA5A5A5A5A5A5A5A5A5A5
+              A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5929292858585FF00FFFF00FF0B961E
+              1AB04718B04316AC3B13AB3511AA3084D897B6E7C0FFFFFFFFFFFFFFFFFFC5ED
+              C98CD99516AA20039E0C039E0C039E0C039E0C03A00C03A00C026306014103FF
+              00FFFF00FFA7A7A7B7B7B7B6B6B6B4B4B4B3B3B3B1B1B1E9E9E9FCFCFCFFFFFF
+              FFFFFFFFFFFFFFFFFFECECECB3B3B3A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5
+              A5919191858585FF00FFFF00FF0C981F20B45220B4521CB14618AD3E14AC37FF
+              FFFFEDFAEF48C25F0BA621FFFFFF41BF53EBF8EDFFFFFF2EB539039E0B039E0C
+              039E0C03A00C03A00C026306014103FF00FFFF00FFA9A9A9BBBBBBBBBBBBB8B8
+              B8B5B5B5B3B3B3FFFFFFFFFFFFCFCFCFACACACFFFFFFCBCBCBFFFFFFFFFFFFC1
+              C1C1A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5919191858585FF00FFFF00FF0C981F
+              29B85A2ABA5D24B6541EB24A19B142FFFFFF88D99D0FA92E0DA728FFFFFF0AA5
+              1F7FD58CFFFFFFD8F2DA039E0D039E0C039E0C03A00C03A00C026306014103FF
+              00FFFF00FFA9A9A9C0C0C0C1C1C1BDBDBDBABABAB7B7B7FFFFFFEAEAEAB0B0B0
+              AEAEAEFFFFFFACACACE7E7E7FFFFFFFFFFFFA5A5A5A5A5A5A5A5A5A5A5A5A5A5
+              A5919191858585FF00FFFF00FF0C981F35BD6636BF682DBA5E24B7561FB44DFF
+              FFFF43C06713AB3510AA30FFFFFF0CA72581D791FFFFFFFFFFFF06A113039E0F
+              039E0C03A00C03A00C026306014103FF00FFFF00FFA9A9A9C6C6C6C7C7C7C2C2
+              C2BEBEBEBABABAFFFFFFCDCDCDB3B3B3B1B1B1FFFFFFAEAEAEE7E7E7FFFFFFFF
+              FFFFA8A8A8A5A5A5A5A5A5A5A5A5A5A5A5919191858585FF00FFFF00FF0C981F
+              47C57448C57635BD6625B75825B7584BC77623B55016AD3E13AC37FFFFFF3DBD
+              59EDFAEFFFFFFFFFFFFF08A31906A015059F1003A10D03A00C026306014103FF
+              00FFFF00FFA9A9A9CFCFCFCFCFCFC6C6C6BEBEBEBEBEBED2D2D2BCBCBCB4B4B4
+              B3B3B3FFFFFFC9C9C9FFFFFFFFFFFFFFFFFFAAAAAAA8A8A8A7A7A7A6A6A6A5A5
+              A5919191858585FF00FFFF00FF0C981F58CB8259CB8441C16E29B85A29B85A22
+              B5541CB24E54C77999E0B0FFFFFFFFFFFFFFFFFFFFFFFFEDFAEF0AA52009A41B
+              07A31605A31304A10D026406014203FF00FFFF00FFA9A9A9D7D7D7D7D7D7CCCC
+              CCC0C0C0C0C0C0BCBCBCB9B9B9D4D4D4F1F1F1FFFFFFFFFFFFFFFFFFFFFFFFFF
+              FFFFACACACAAAAAAA9A9A9A8A8A8A7A7A7929292858585FF00FFFF00FF0C981F
+              64CE8B66D08E47C5742DBA5E2DBA5D45C573CEF0DAFFFFFFFFFFFFFFFFFFFFFF
+              FFFFFFFFEDFAF04AC2650DA7270BA62109A41D07A51806A113036909024804FF
+              00FFFF00FFA9A9A9DBDBDBDDDDDDCFCFCFC2C2C2C2C2C2CFCFCFFFFFFFFFFFFF
+              FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCFCFCFAEAEAEACACACABABABAAAAAAA8A8
+              A8949494888888FF00FFFF00FF0C981F6BD0906DD3954DC67830BB602EBA5FC0
+              EDD1FFFFFFFFFFFFFFFFFFFFFFFFBBEACB6CD08B1EB14311AA330FA92E0DA728
+              0BA6230AA71F08A51A046E0C025005FF00FFFF00FFA9A9A9DFDFDFE0E0E0D2D2
+              D2C4C4C4C3C3C3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFEFEDFDFDFB9B9B9B1
+              B1B1B0B0B0AEAEAEACACACACACACAAAAAA9797978B8B8BFF00FFFF00FF0C981F
+              6FD39573D49852C77D34BC6434BC64FFFFFFFFFFFFEFFAF365CF8CFFFFFF1CB2
+              4E18B14716B04114AD3B12AD3510AA300EA92A0CAA260AA92105740F035807FF
+              00FFFF00FFA9A9A9E1E1E1E2E2E2D4D4D4C6C6C6C6C6C6FFFFFFFFFFFFFFFFFF
+              DCDCDCFFFFFFB9B9B9B7B7B7B5B5B5B3B3B3B3B3B3B1B1B1AFAFAFAEAEAEADAD
+              AD9999998F8F8FFF00FFFF00FF0C981F73D39678D59D58CB8238BF683CC06BFF
+              FFFFFFFFFF92DEAF20B452FFFFFF1FB2501DB250FFFFFF38BF6216AD3E13AC38
+              11AB320FAC2D0DA728067A11035F09FF00FFFF00FFA9A9A9E2E2E2E5E5E5D7D7
+              D7C8C8C8CACACAFFFFFFFFFFFFEFEFEFBBBBBBFFFFFFBABABAB9B9B9FFFFFFC8
+              C8C8B4B4B4B3B3B3B1B1B1B1B1B1AEAEAE9C9C9C929292FF00FFFF00FF0C981F
+              76D49980D8A163CE8A3EC06C48C575CAEFD8FFFFFFA6E5BF29B85AFFFFFF23B5
+              555ACB83FFFFFF4AC4751AB04716AF4014AD3B12AD3510AA3008801604680AFF
+              00FFFF00FFA9A9A9E3E3E3E7E7E7DBDBDBCBCBCBCFCFCFFFFFFFFFFFFFF7F7F7
+              C0C0C0FFFFFFBCBCBCD8D8D8FFFFFFD0D0D0B7B7B7B5B5B5B3B3B3B3B3B3B1B1
+              B19F9F9F959595FF00FFFF00FF0C981F79D59C87DAA772D39541C16E48C57556
+              CA81D5F3E1FFFFFF9AE1B5FFFFFF8CDCAAEFFAF3FFFFFF74D3971DB2501AB049
+              17AF4215AF3E13AC370A871A056F0CFF00FFFF00FFA9A9A9E5E5E5EAEAEAE2E2
+              E2CCCCCCCFCFCFD6D6D6FFFFFFFFFFFFF2F2F2FFFFFFECECECFFFFFFFFFFFFE2
+              E2E2B9B9B9B7B7B7B5B5B5B4B4B4B3B3B3A3A3A3989898FF00FFFF00FF0C981F
+              78D5998CDCAA87DAA558CB8252C77D4BC57742C2707FD7A092DEAFFFFFFF92DE
+              AF8CDCAA6BD1922BBA5C1FB2501DB2501AB24B18B14616AF400A8B1D05780DFF
+              00FFFF00FFA9A9A9E5E5E5ECECECEAEAEAD7D7D7D4D4D4D1D1D1CDCDCDE7E7E7
+              EFEFEFFFFFFFEFEFEFECECECDFDFDFC1C1C1BABABAB9B9B9B8B8B8B7B7B7B5B5
+              B5A4A4A49B9B9BFF00FFFF00FF0C981F6FD39589DCA993DEAF8CDCAA86DAA57F
+              D7A075D4986BD0905ECC87FFFFFF46C47337BD662BBA5C23B5551FB2501DB250
+              1CB44E1CB44E19B1490C932206810FFF00FFFF00FFA9A9A9E1E1E1ECECECEFEF
+              EFECECECEAEAEAE7E7E7E3E3E3DFDFDFD9D9D9FFFFFFCFCFCFC7C7C7C1C1C1BC
+              BCBCBABABAB9B9B9B9B9B9B9B9B9B7B7B7A7A7A79E9E9EFF00FFFF00FF0C991F
+              62CE8B7AD79F89DCA990DDAD90DDAD8CDCAA86DAA57AD79F6FD39560CE894FC7
+              7B3FC16E2FBB6325B8591FB6551EB5531CB4511EB5531CB5520E9826078911FF
+              00FFFF00FFAAAAAADBDBDBE5E5E5ECECECEEEEEEEEEEEEECECECEAEAEAE5E5E5
+              E1E1E1DBDBDBD3D3D3CBCBCBC4C4C4BFBFBFBBBBBBBABABAB9B9B9BABABABABA
+              BAAAAAAAA1A1A1FF00FFFF00FF0C991F17AB4060CE896ED19278D59979D59C79
+              D59C74D3976DD19263CE8A56C98048C5753ABF682DBA5D24B7561FB5521DB250
+              1CB44E1CB45118AD44099518078911FF00FFFF00FFAAAAAAB4B4B4DBDBDBE0E0
+              E0E5E5E5E5E5E5E5E5E5E2E2E2E0E0E0DBDBDBD6D6D6CFCFCFC8C8C8C2C2C2BE
+              BEBEBABABAB9B9B9B9B9B9B9B9B9B5B5B5A6A6A6A1A1A1FF00FFFF00FFFF00FF
+              0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C98
+              1F0C981F0C981F0C981F0C981F0D98200C981F0C981F089215089215FF00FFFF
+              00FFFF00FFFF00FFA9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9
+              A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9AAAAAAA9A9A9A9A9A9A5A5
+              A5A5A5A5FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+            Layout = blGlyphTop
+            NumGlyphs = 2
             ParentFont = False
             TabOrder = 0
-            ExplicitLeft = -27
-            ExplicitTop = 0
-            object pnlControleRec2: TPanel
-              Left = 2
-              Top = 48
-              Width = 553
-              Height = 375
-              Align = alBottom
-              BevelInner = bvRaised
-              BevelOuter = bvLowered
-              Caption = 'Recebimentos'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -16
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              ParentBackground = False
-              ParentFont = False
-              ShowCaption = False
-              TabOrder = 0
-              ExplicitTop = 47
-              object cxgrdRecebimentos2: TcxGrid
-                Left = 2
-                Top = 2
-                Width = 549
-                Height = 371
-                Align = alClient
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-                TabOrder = 0
-                object cxgrdbtblvw2: TcxGridDBTableView
-                  Navigator.Buttons.CustomButtons = <>
-                  ScrollbarAnnotations.CustomAnnotations = <>
-                  DataController.DataSource = DMPedidoVenda.dsLISTA_RECEBIMENTO_2
-                  DataController.Summary.DefaultGroupSummaryItems = <>
-                  DataController.Summary.FooterSummaryItems = <
-                    item
-                      Format = ',0'
-                      Kind = skCount
-                      FieldName = 'REC_ID'
-                      Column = cxgrdbclmn1
-                    end
-                    item
-                      Format = ',0.00'
-                      Kind = skSum
-                      FieldName = 'REC_VALOR'
-                      Column = cxgrdbclmn4
-                    end
-                    item
-                      Format = ',0.00'
-                      Kind = skSum
-                      FieldName = 'VALOR_ABERTO'
-                      Column = cxgrdbclmn5
-                    end>
-                  DataController.Summary.SummaryGroups = <>
-                  OptionsData.CancelOnExit = False
-                  OptionsData.Deleting = False
-                  OptionsData.DeletingConfirmation = False
-                  OptionsData.Inserting = False
-                  OptionsView.Footer = True
-                  OptionsView.GroupByBox = False
-                  OptionsView.Indicator = True
-                  Styles.Content = cxstylCor1
-                  Styles.ContentEven = cxstylCor2
-                  object cxgrdbclmn1: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_STATUS'
-                    PropertiesClassName = 'TcxImageComboBoxProperties'
-                    Properties.Images = ilFinanceiro
-                    Properties.Items = <
-                      item
-                        Description = 'ABERTO'
-                        ImageIndex = 0
-                        Value = 'AB'
-                      end
-                      item
-                        Description = 'CANCELADO'
-                        ImageIndex = 1
-                        Value = 'CN'
-                      end
-                      item
-                        Description = 'BAIXADO'
-                        ImageIndex = 2
-                        Value = 'BX'
-                      end
-                      item
-                        Description = 'PARCIALMENTE BAIXADO'
-                        ImageIndex = 10
-                        Value = 'PB'
-                      end
-                      item
-                        Description = 'PAGO NO CART'#195'O'
-                        ImageIndex = 11
-                        Value = 'PC'
-                      end>
-                    Properties.PopupAlignment = taCenter
-                    Properties.ShowDescriptions = False
-                    Options.Editing = False
-                    Width = 44
-                  end
-                  object cxgrdbclmncxgrdbtblvw2REC_ID: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_ID'
-                    Width = 73
-                  end
-                  object cxgrdbclmn2: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_DOCUMENTO'
-                    Options.Editing = False
-                    Width = 104
-                  end
-                  object cxgrdbclmn3: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_DT_VENCIMENTO'
-                    Width = 81
-                  end
-                  object cxgrdbclmn4: TcxGridDBColumn
-                    DataBinding.FieldName = 'REC_VALOR'
-                    Options.Editing = False
-                    Styles.Content = cxstylCor3
-                    Width = 82
-                  end
-                  object cxgrdbclmn5: TcxGridDBColumn
-                    Caption = 'Valor Comiss'#227'o'
-                    DataBinding.FieldName = 'REC_VALOR'
-                    Options.Editing = False
-                    Styles.Content = cxstylCor3
-                    Width = 81
-                  end
-                end
-                object cxgrdlvl2: TcxGridLevel
-                  GridView = cxgrdbtblvw2
-                end
-              end
-            end
-            object pnl2: TPanel
-              Left = 2
-              Top = 0
-              Width = 549
-              Height = 44
-              BevelOuter = bvNone
-              Enabled = False
-              TabOrder = 1
-              object lbl7: TLabel
-                Left = 10
-                Top = 5
-                Width = 87
-                Height = 13
-                Caption = 'Forma Pagamento'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-              end
-              object lbl8: TLabel
-                Left = 106
-                Top = 5
-                Width = 104
-                Height = 13
-                Caption = 'Descri'#231#227'o Forma Pgto'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clNavy
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = []
-                ParentFont = False
-              end
-              object edtFormaPagto: TcxTextEdit
-                Left = 102
-                Top = 21
-                AutoSize = False
-                Enabled = False
-                ParentFont = False
-                Properties.AutoSelect = False
-                Properties.HideSelection = False
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clWindowText
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.Color = clWindow
-                StyleDisabled.TextColor = clDefault
-                TabOrder = 0
-                Height = 21
-                Width = 443
-              end
-              object dbedtPEV_FORMA_PAGAMENTO: TJvDBComboEdit
-                Left = 9
-                Top = 21
-                Width = 89
-                Height = 21
-                DataField = 'PEV_FORMA_PAGAMENTO'
-                DataSource = DMPedidoVenda.dsTB_PEDIDO_VENDA
-                Enabled = False
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                Glyph.Data = {
-                  36030000424D3603000000000000360000002800000010000000100000000100
-                  18000000000000030000120B0000120B00000000000000000000FF00FF4A667C
-                  BE9596FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                  FFFF00FFFF00FFFF00FF6B9CC31E89E84B7AA3C89693FF00FFFF00FFFF00FFFF
-                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF4BB4FE51B5FF
-                  2089E94B7AA2C69592FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                  FFFF00FFFF00FFFF00FFFF00FF51B7FE51B3FF1D87E64E7AA0CA9792FF00FFFF
-                  00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                  51B7FE4EB2FF1F89E64E7BA2B99497FF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                  FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF52B8FE4BB1FF2787D95F6A76FF
-                  00FFB0857FC09F94C09F96BC988EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                  FF00FFFF00FF55BDFFB5D6EDBF9D92BB9B8CE7DAC2FFFFE3FFFFE5FDFADAD8C3
-                  B3B58D85FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFCEA795FD
-                  EEBEFFFFD8FFFFDAFFFFDBFFFFE6FFFFFBEADDDCAE837FFF00FFFF00FFFF00FF
-                  FF00FFFF00FFFF00FFFF00FFC1A091FBDCA8FEF7D0FFFFDBFFFFE3FFFFF8FFFF
-                  FDFFFFFDC6A99CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFC1A091FEE3ACF1
-                  C491FCF2CAFFFFDDFFFFE4FFFFF7FFFFF7FFFFE9EEE5CBB9948CFF00FFFF00FF
-                  FF00FFFF00FFFF00FFC2A191FFE6AEEEB581F7DCAEFEFDD8FFFFDFFFFFE3FFFF
-                  E4FFFFE0F3ECD2BB968EFF00FFFF00FFFF00FFFF00FFFF00FFBC978CFBE7B7F4
-                  C791F2C994F8E5B9FEFCD8FFFFDDFFFFDCFFFFE0E2D2BAB68E86FF00FFFF00FF
-                  FF00FFFF00FFFF00FFFF00FFD9C3A9FFFEE5F7DCB8F2C994F5D4A5FAE8BDFDF4
-                  C9FDFBD6B69089FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFB58D85E8
-                  DEDDFFFEF2F9D8A3F4C48CF9D49FFDEAB8D0B49FB89086FF00FFFF00FFFF00FF
-                  FF00FFFF00FFFF00FFFF00FFFF00FFAD827FC9AA9EEFE0B7EFDFB2E7CEACB890
-                  86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                  00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
-                ParentFont = False
-                TabOrder = 1
-                OnButtonClick = dbedtPEV_FORMA_PAGAMENTOButtonClick
-                OnExit = dbedtPEV_FORMA_PAGAMENTOExit
-                DisabledTextColor = clDefault
-              end
-            end
+            OnClick = btnFaturarClick
           end
-          object pnlControleRecebimentos: TPanel
-            Left = 5
-            Top = 426
-            Width = 554
-            Height = 64
-            Align = alBottom
-            BevelInner = bvRaised
-            BevelOuter = bvLowered
-            Caption = 'pnlControleRecebimentos'
+          object btnLimparFinanceiro: TBitBtn
+            Left = 4
+            Top = 4
+            Width = 93
+            Height = 53
+            Caption = ' Limpar [F7]'
             Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
+            Font.Color = clBlack
             Font.Height = -11
             Font.Name = 'Tahoma'
-            Font.Style = []
+            Font.Style = [fsBold]
+            Glyph.Data = {
+              B60D0000424DB60D000000000000360000002800000030000000180000000100
+              180000000000800D0000120B0000120B00000000000000000000FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FF1878EB1877E91674E11372DAFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFACACACAAAAAAA6A6A6A2A2A2FF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF1877E31878EB1776E61573
+              DE1370D8116ED10F6BCBFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA8A8A8
+              ACACACA9A9A9A4A4A4A1A1A19D9D9D999999FF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FF1574C91C7DE21877EA1675E31473DD136FD5116DCF0F6AC90D68C20C65BC
+              0A63B6FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FF9C9C9CAAAAAAABABABA7A7A7A3A3A39F9F9F9B9B9B97
+              97979494949090908C8C8CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FF116EC51F82D32E97E23AA6EE37A3F237A3
+              F22286E1106CCC0E69C60D67C00B64BA0A62B4085EAD065CA70559A0FF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF989898A6A6A6B6B6B6
+              C1C1C1C1C1C1C1C1C1AEAEAE9A9A9A9696969292928E8E8E8B8B8B8787878383
+              837F7F7FFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF19
+              7ACE2991DE37A3EB41B0F445B4F84CBDFE4DBFFF3AA6F22184D90F6AC10A63B7
+              0960B1075DAB065BA505599E035698035493FF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFA1A1A1B1B1B1BEBEBEC7C7C7CBCBCBD0D0D0D1D1D1C2C2C2AA
+              AAAA9494948D8D8D8989898585858181817D7D7D797979767676FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FF1473C7248AD9339EE73EACF23BA6EF2C8EDE41AC
+              F24CBDFF48B7FE3EA9F443B1FF2990E20B64B4075DA9055AA304589C03559603
+              5493FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9B9B9BACACACBABABAC4C4C4
+              C2C2C2B3B3B3C6C6C6D1D1D1CECECEC5C5C5CCCCCCB3B3B38C8C8C8484848080
+              807C7C7C787878767676FF00FFFF00FFFF00FFFF00FFFF00FF0B647801500A13
+              70CA36A0FA2F96E62483DA1B6DC44DBFFF43B1F82E95E53AA4F241AFFF3EAAFE
+              38A1F639A3FF3097F3116CB8035495035493FF00FFFF00FFFF00FFFF00FFFF00
+              FF7272725555559B9B9BC3C3C3B8B8B8ADADAD9E9E9ED1D1D1CACACAB7B7B7C2
+              C2C2CBCBCBC9C9C9C3C3C3C7C7C7BDBDBD929292777777767676FF00FFFF00FF
+              FF00FFFF00FF01500A0F6C652D659D01500A0A4BAA1978E1166AD43DAAFC43B1
+              F82687DD2582D742B0FF3EAAFC3097E938A3FC37A0FF37A0FF37A0FF2386D9FF
+              00FFFF00FFFF00FFFF00FFFF00FF7D7D7D707070999999555555878787A8A8A8
+              A1A1A1C8C8C8CACACAAFAFAFACACACCCCCCCC8C8C8B9B9B9C5C5C5C6C6C6C6C6
+              C6C6C6C6ABABABFF00FFFF00FFFF00FFFF00FF004D00096C10188940339EEB27
+              84DD2482E601500A01500A1357B51B79E11160C0379FF2349AF62486DD3096ED
+              38A1FF37A0FF37A0FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7B7B7B9393
+              93838383BCBCBCAFAFAFC2C2C27D7D7D7D7D7D929292BCBCBC969696C1C1C1C0
+              C0C0AEAEAEBBBBBBC6C6C6C6C6C6C6C6C6FF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FF08680D20A4383CDE6745F67821AA41198366288BC21C6DC93092F20150
+              0A01500A165CAF176DC41C77D3349AF437A0FE37A0FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FF909090949494BCBCBCCACACA9797979F9F9FBABABA
+              A1A1A1BDBDBD7D7D7D7D7D7D9292929B9B9BA4A4A4C0C0C0C5C5C5C6C6C6FF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FF06640C1F9F353ADA6546F67939E5632A
+              CF481BB82E0D9C16067B15167D733397DE267FDA2F95F42886E301500A2C8FEE
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF8D8D8D919191B9B9
+              B9CACACABDBDBDACACAC9999998F8F8F929292A0A0A0C7C7C7C0C0C0BDBDBDB2
+              B2B27D7D7DB9B9B9FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              1C9A3136D45E46F6793AE7652BD14A1CBA310FA41A048E070082000082000178
+              030C812921959960A7D31E7AD9FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FF8E8E8EB5B5B5CACACABEBEBEADADAD9B9B9B8F8F8F919191
+              9393939393938F8F8F777777909090CACACAA8A8A8FF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FF1890290C721321AA392DD34D1EBC3310
+              A61C05900800820000820001870409971518B43F1BB4450F8B26FF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686919191AFAF
+              AFC1C1C19D9D9D8F8F8F9191919393939393939292929191919696969797977E
+              7E7EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FF004B001AA62D11A71E06910A00820000810001870307951313AB
+              3218AB3E0F8B26FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FF7979799191918C8C8C919191939393939393
+              9292929191918F8F8F9292927E7E7EFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF004B0023AB3D32DA560FA41A00
+              8001005E00005C00026B04067611015503FF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF797979BCBC
+              BCB5B5B58888889393938282826F6F6F8282826D6D6D585858FF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              004B001A962D35DE5A13AA20018101005500FF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FF7979798A8A8AB8B8B88E8E8E6C6C6C7E7E7EFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FF004B0013842036E15E15AD23018202005500FF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7979797E7E7EBABABA9191
+              916D6D6D7E7E7EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08680D
+              38E36217B128028803005500FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FF8D8D8DBCBCBC9494947070707E7E7EFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FF02550335DA5B19B52B028904005F00FF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7F7F7FB7B7B79797977171718383
+              83FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF035C061BB82F
+              038B05005E00FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FF8686869999999B9B9B828282FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FF0F8B19037F06005100FF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7E7E7E9595957C7C7CFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
+              FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
+              FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
+              00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+            Layout = blGlyphTop
+            NumGlyphs = 2
             ParentFont = False
-            ShowCaption = False
             TabOrder = 1
-            object btnFaturar: TBitBtn
-              Left = 98
-              Top = 4
-              Width = 93
-              Height = 53
-              Caption = ' Faturar [F8]'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clBlack
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              Glyph.Data = {
-                B60D0000424DB60D000000000000360000002800000030000000180000000100
-                180000000000800D0000120B0000120B00000000000000000000FF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FF035C08035C08035807025206024D0502
-                4804014303014103014103014103014103014103014103014103014103014103
-                014103014103013802013802FF00FFFF00FFFF00FFFF00FF9090909090908F8F
-                8F8C8C8C8A8A8A88888886868685858585858585858585858585858585858585
-                8585858585858585858585848484828282828282FF00FFFF00FFFF00FF05750E
-                056B0C06781205750F04700D036C0B0368080264060263060263060263060263
-                06026306026306026306026306026306026406026406014E04013402013802FF
-                00FFFF00FF9A9A9A9797979B9B9B9A9A9A989898969696949494929292919191
-                9191919191919191919191919191919191919191919191919292929292928A8A
-                8A7F7F7F828282FF00FFFF00FF05750E0DA0280EAC2B0CA9230AA61E08A51A07
-                A31505A11103A10D03A00C03A00C03A00C03A00C03A00C03A00C03A00C03A00C
-                03A00C03A40C03970B024E04013802FF00FFFF00FF9A9A9AACACACB0B0B0AEAE
-                AEACACACAAAAAAA9A9A9A7A7A7A6A6A6A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5
-                A5A5A5A5A5A5A5A5A5A5A5A7A7A7A3A3A38A8A8A828282FF00FFFF00FF098817
-                12AD3611AF330EAB2B0CAA260AA92109A71C07A51705A31304A10FFFFFFF03A0
-                0C03A00C03A00C03A00C03A00C03A00C03A00C03A40C03A40C026406014103FF
-                00FFFF00FFA2A2A2B3B3B3B3B3B3B0B0B0AEAEAEADADADACACACAAAAAAA8A8A8
-                A7A7A7FFFFFFA5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A7A7A7A7A7
-                A7929292848484FF00FFFF00FF0A8F1A16AD3D13AF3911AB320FAA2C0DA7270C
-                A62209A41D08A31906A113FFFFFF039E0C039E0C039E0C039E0C039E0C039E0C
-                039E0C03A00C03A00C026406014103FF00FFFF00FFA5A5A5B4B4B4B3B3B3B1B1
-                B1B0B0B0AEAEAEADADADABABABAAAAAAA8A8A8FFFFFFA5A5A5A5A5A5A5A5A5A5
-                A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5929292858585FF00FFFF00FF0B961E
-                1AB04718B04316AC3B13AB3511AA3084D897B6E7C0FFFFFFFFFFFFFFFFFFC5ED
-                C98CD99516AA20039E0C039E0C039E0C039E0C03A00C03A00C026306014103FF
-                00FFFF00FFA7A7A7B7B7B7B6B6B6B4B4B4B3B3B3B1B1B1E9E9E9FCFCFCFFFFFF
-                FFFFFFFFFFFFFFFFFFECECECB3B3B3A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5
-                A5919191858585FF00FFFF00FF0C981F20B45220B4521CB14618AD3E14AC37FF
-                FFFFEDFAEF48C25F0BA621FFFFFF41BF53EBF8EDFFFFFF2EB539039E0B039E0C
-                039E0C03A00C03A00C026306014103FF00FFFF00FFA9A9A9BBBBBBBBBBBBB8B8
-                B8B5B5B5B3B3B3FFFFFFFFFFFFCFCFCFACACACFFFFFFCBCBCBFFFFFFFFFFFFC1
-                C1C1A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5919191858585FF00FFFF00FF0C981F
-                29B85A2ABA5D24B6541EB24A19B142FFFFFF88D99D0FA92E0DA728FFFFFF0AA5
-                1F7FD58CFFFFFFD8F2DA039E0D039E0C039E0C03A00C03A00C026306014103FF
-                00FFFF00FFA9A9A9C0C0C0C1C1C1BDBDBDBABABAB7B7B7FFFFFFEAEAEAB0B0B0
-                AEAEAEFFFFFFACACACE7E7E7FFFFFFFFFFFFA5A5A5A5A5A5A5A5A5A5A5A5A5A5
-                A5919191858585FF00FFFF00FF0C981F35BD6636BF682DBA5E24B7561FB44DFF
-                FFFF43C06713AB3510AA30FFFFFF0CA72581D791FFFFFFFFFFFF06A113039E0F
-                039E0C03A00C03A00C026306014103FF00FFFF00FFA9A9A9C6C6C6C7C7C7C2C2
-                C2BEBEBEBABABAFFFFFFCDCDCDB3B3B3B1B1B1FFFFFFAEAEAEE7E7E7FFFFFFFF
-                FFFFA8A8A8A5A5A5A5A5A5A5A5A5A5A5A5919191858585FF00FFFF00FF0C981F
-                47C57448C57635BD6625B75825B7584BC77623B55016AD3E13AC37FFFFFF3DBD
-                59EDFAEFFFFFFFFFFFFF08A31906A015059F1003A10D03A00C026306014103FF
-                00FFFF00FFA9A9A9CFCFCFCFCFCFC6C6C6BEBEBEBEBEBED2D2D2BCBCBCB4B4B4
-                B3B3B3FFFFFFC9C9C9FFFFFFFFFFFFFFFFFFAAAAAAA8A8A8A7A7A7A6A6A6A5A5
-                A5919191858585FF00FFFF00FF0C981F58CB8259CB8441C16E29B85A29B85A22
-                B5541CB24E54C77999E0B0FFFFFFFFFFFFFFFFFFFFFFFFEDFAEF0AA52009A41B
-                07A31605A31304A10D026406014203FF00FFFF00FFA9A9A9D7D7D7D7D7D7CCCC
-                CCC0C0C0C0C0C0BCBCBCB9B9B9D4D4D4F1F1F1FFFFFFFFFFFFFFFFFFFFFFFFFF
-                FFFFACACACAAAAAAA9A9A9A8A8A8A7A7A7929292858585FF00FFFF00FF0C981F
-                64CE8B66D08E47C5742DBA5E2DBA5D45C573CEF0DAFFFFFFFFFFFFFFFFFFFFFF
-                FFFFFFFFEDFAF04AC2650DA7270BA62109A41D07A51806A113036909024804FF
-                00FFFF00FFA9A9A9DBDBDBDDDDDDCFCFCFC2C2C2C2C2C2CFCFCFFFFFFFFFFFFF
-                FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCFCFCFAEAEAEACACACABABABAAAAAAA8A8
-                A8949494888888FF00FFFF00FF0C981F6BD0906DD3954DC67830BB602EBA5FC0
-                EDD1FFFFFFFFFFFFFFFFFFFFFFFFBBEACB6CD08B1EB14311AA330FA92E0DA728
-                0BA6230AA71F08A51A046E0C025005FF00FFFF00FFA9A9A9DFDFDFE0E0E0D2D2
-                D2C4C4C4C3C3C3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFEFEDFDFDFB9B9B9B1
-                B1B1B0B0B0AEAEAEACACACACACACAAAAAA9797978B8B8BFF00FFFF00FF0C981F
-                6FD39573D49852C77D34BC6434BC64FFFFFFFFFFFFEFFAF365CF8CFFFFFF1CB2
-                4E18B14716B04114AD3B12AD3510AA300EA92A0CAA260AA92105740F035807FF
-                00FFFF00FFA9A9A9E1E1E1E2E2E2D4D4D4C6C6C6C6C6C6FFFFFFFFFFFFFFFFFF
-                DCDCDCFFFFFFB9B9B9B7B7B7B5B5B5B3B3B3B3B3B3B1B1B1AFAFAFAEAEAEADAD
-                AD9999998F8F8FFF00FFFF00FF0C981F73D39678D59D58CB8238BF683CC06BFF
-                FFFFFFFFFF92DEAF20B452FFFFFF1FB2501DB250FFFFFF38BF6216AD3E13AC38
-                11AB320FAC2D0DA728067A11035F09FF00FFFF00FFA9A9A9E2E2E2E5E5E5D7D7
-                D7C8C8C8CACACAFFFFFFFFFFFFEFEFEFBBBBBBFFFFFFBABABAB9B9B9FFFFFFC8
-                C8C8B4B4B4B3B3B3B1B1B1B1B1B1AEAEAE9C9C9C929292FF00FFFF00FF0C981F
-                76D49980D8A163CE8A3EC06C48C575CAEFD8FFFFFFA6E5BF29B85AFFFFFF23B5
-                555ACB83FFFFFF4AC4751AB04716AF4014AD3B12AD3510AA3008801604680AFF
-                00FFFF00FFA9A9A9E3E3E3E7E7E7DBDBDBCBCBCBCFCFCFFFFFFFFFFFFFF7F7F7
-                C0C0C0FFFFFFBCBCBCD8D8D8FFFFFFD0D0D0B7B7B7B5B5B5B3B3B3B3B3B3B1B1
-                B19F9F9F959595FF00FFFF00FF0C981F79D59C87DAA772D39541C16E48C57556
-                CA81D5F3E1FFFFFF9AE1B5FFFFFF8CDCAAEFFAF3FFFFFF74D3971DB2501AB049
-                17AF4215AF3E13AC370A871A056F0CFF00FFFF00FFA9A9A9E5E5E5EAEAEAE2E2
-                E2CCCCCCCFCFCFD6D6D6FFFFFFFFFFFFF2F2F2FFFFFFECECECFFFFFFFFFFFFE2
-                E2E2B9B9B9B7B7B7B5B5B5B4B4B4B3B3B3A3A3A3989898FF00FFFF00FF0C981F
-                78D5998CDCAA87DAA558CB8252C77D4BC57742C2707FD7A092DEAFFFFFFF92DE
-                AF8CDCAA6BD1922BBA5C1FB2501DB2501AB24B18B14616AF400A8B1D05780DFF
-                00FFFF00FFA9A9A9E5E5E5ECECECEAEAEAD7D7D7D4D4D4D1D1D1CDCDCDE7E7E7
-                EFEFEFFFFFFFEFEFEFECECECDFDFDFC1C1C1BABABAB9B9B9B8B8B8B7B7B7B5B5
-                B5A4A4A49B9B9BFF00FFFF00FF0C981F6FD39589DCA993DEAF8CDCAA86DAA57F
-                D7A075D4986BD0905ECC87FFFFFF46C47337BD662BBA5C23B5551FB2501DB250
-                1CB44E1CB44E19B1490C932206810FFF00FFFF00FFA9A9A9E1E1E1ECECECEFEF
-                EFECECECEAEAEAE7E7E7E3E3E3DFDFDFD9D9D9FFFFFFCFCFCFC7C7C7C1C1C1BC
-                BCBCBABABAB9B9B9B9B9B9B9B9B9B7B7B7A7A7A79E9E9EFF00FFFF00FF0C991F
-                62CE8B7AD79F89DCA990DDAD90DDAD8CDCAA86DAA57AD79F6FD39560CE894FC7
-                7B3FC16E2FBB6325B8591FB6551EB5531CB4511EB5531CB5520E9826078911FF
-                00FFFF00FFAAAAAADBDBDBE5E5E5ECECECEEEEEEEEEEEEECECECEAEAEAE5E5E5
-                E1E1E1DBDBDBD3D3D3CBCBCBC4C4C4BFBFBFBBBBBBBABABAB9B9B9BABABABABA
-                BAAAAAAAA1A1A1FF00FFFF00FF0C991F17AB4060CE896ED19278D59979D59C79
-                D59C74D3976DD19263CE8A56C98048C5753ABF682DBA5D24B7561FB5521DB250
-                1CB44E1CB45118AD44099518078911FF00FFFF00FFAAAAAAB4B4B4DBDBDBE0E0
-                E0E5E5E5E5E5E5E5E5E5E2E2E2E0E0E0DBDBDBD6D6D6CFCFCFC8C8C8C2C2C2BE
-                BEBEBABABAB9B9B9B9B9B9B9B9B9B5B5B5A6A6A6A1A1A1FF00FFFF00FFFF00FF
-                0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C98
-                1F0C981F0C981F0C981F0C981F0D98200C981F0C981F089215089215FF00FFFF
-                00FFFF00FFFF00FFA9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9
-                A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9AAAAAAA9A9A9A9A9A9A5A5
-                A5A5A5A5FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
-              Layout = blGlyphTop
-              NumGlyphs = 2
-              ParentFont = False
-              TabOrder = 0
-              OnClick = btnFaturarClick
-            end
-            object btnLimparFinanceiro: TBitBtn
-              Left = 4
-              Top = 4
-              Width = 93
-              Height = 53
-              Caption = ' Limpar [F7]'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clBlack
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              Glyph.Data = {
-                B60D0000424DB60D000000000000360000002800000030000000180000000100
-                180000000000800D0000120B0000120B00000000000000000000FF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FF1878EB1877E91674E11372DAFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFACACACAAAAAAA6A6A6A2A2A2FF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF1877E31878EB1776E61573
-                DE1370D8116ED10F6BCBFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFA8A8A8
-                ACACACA9A9A9A4A4A4A1A1A19D9D9D999999FF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FF1574C91C7DE21877EA1675E31473DD136FD5116DCF0F6AC90D68C20C65BC
-                0A63B6FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FF9C9C9CAAAAAAABABABA7A7A7A3A3A39F9F9F9B9B9B97
-                97979494949090908C8C8CFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FF116EC51F82D32E97E23AA6EE37A3F237A3
-                F22286E1106CCC0E69C60D67C00B64BA0A62B4085EAD065CA70559A0FF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF989898A6A6A6B6B6B6
-                C1C1C1C1C1C1C1C1C1AEAEAE9A9A9A9696969292928E8E8E8B8B8B8787878383
-                837F7F7FFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF19
-                7ACE2991DE37A3EB41B0F445B4F84CBDFE4DBFFF3AA6F22184D90F6AC10A63B7
-                0960B1075DAB065BA505599E035698035493FF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFA1A1A1B1B1B1BEBEBEC7C7C7CBCBCBD0D0D0D1D1D1C2C2C2AA
-                AAAA9494948D8D8D8989898585858181817D7D7D797979767676FF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FF1473C7248AD9339EE73EACF23BA6EF2C8EDE41AC
-                F24CBDFF48B7FE3EA9F443B1FF2990E20B64B4075DA9055AA304589C03559603
-                5493FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF9B9B9BACACACBABABAC4C4C4
-                C2C2C2B3B3B3C6C6C6D1D1D1CECECEC5C5C5CCCCCCB3B3B38C8C8C8484848080
-                807C7C7C787878767676FF00FFFF00FFFF00FFFF00FFFF00FF0B647801500A13
-                70CA36A0FA2F96E62483DA1B6DC44DBFFF43B1F82E95E53AA4F241AFFF3EAAFE
-                38A1F639A3FF3097F3116CB8035495035493FF00FFFF00FFFF00FFFF00FFFF00
-                FF7272725555559B9B9BC3C3C3B8B8B8ADADAD9E9E9ED1D1D1CACACAB7B7B7C2
-                C2C2CBCBCBC9C9C9C3C3C3C7C7C7BDBDBD929292777777767676FF00FFFF00FF
-                FF00FFFF00FF01500A0F6C652D659D01500A0A4BAA1978E1166AD43DAAFC43B1
-                F82687DD2582D742B0FF3EAAFC3097E938A3FC37A0FF37A0FF37A0FF2386D9FF
-                00FFFF00FFFF00FFFF00FFFF00FF7D7D7D707070999999555555878787A8A8A8
-                A1A1A1C8C8C8CACACAAFAFAFACACACCCCCCCC8C8C8B9B9B9C5C5C5C6C6C6C6C6
-                C6C6C6C6ABABABFF00FFFF00FFFF00FFFF00FF004D00096C10188940339EEB27
-                84DD2482E601500A01500A1357B51B79E11160C0379FF2349AF62486DD3096ED
-                38A1FF37A0FF37A0FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7B7B7B9393
-                93838383BCBCBCAFAFAFC2C2C27D7D7D7D7D7D929292BCBCBC969696C1C1C1C0
-                C0C0AEAEAEBBBBBBC6C6C6C6C6C6C6C6C6FF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FF08680D20A4383CDE6745F67821AA41198366288BC21C6DC93092F20150
-                0A01500A165CAF176DC41C77D3349AF437A0FE37A0FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FF909090949494BCBCBCCACACA9797979F9F9FBABABA
-                A1A1A1BDBDBD7D7D7D7D7D7D9292929B9B9BA4A4A4C0C0C0C5C5C5C6C6C6FF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FF06640C1F9F353ADA6546F67939E5632A
-                CF481BB82E0D9C16067B15167D733397DE267FDA2F95F42886E301500A2C8FEE
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF8D8D8D919191B9B9
-                B9CACACABDBDBDACACAC9999998F8F8F929292A0A0A0C7C7C7C0C0C0BDBDBDB2
-                B2B27D7D7DB9B9B9FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                1C9A3136D45E46F6793AE7652BD14A1CBA310FA41A048E070082000082000178
-                030C812921959960A7D31E7AD9FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FF8E8E8EB5B5B5CACACABEBEBEADADAD9B9B9B8F8F8F919191
-                9393939393938F8F8F777777909090CACACAA8A8A8FF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FF1890290C721321AA392DD34D1EBC3310
-                A61C05900800820000820001870409971518B43F1BB4450F8B26FF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF868686919191AFAF
-                AFC1C1C19D9D9D8F8F8F9191919393939393939292929191919696969797977E
-                7E7EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FF004B001AA62D11A71E06910A00820000810001870307951313AB
-                3218AB3E0F8B26FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FF7979799191918C8C8C919191939393939393
-                9292929191918F8F8F9292927E7E7EFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF004B0023AB3D32DA560FA41A00
-                8001005E00005C00026B04067611015503FF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF797979BCBC
-                BCB5B5B58888889393938282826F6F6F8282826D6D6D585858FF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                004B001A962D35DE5A13AA20018101005500FF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FF7979798A8A8AB8B8B88E8E8E6C6C6C7E7E7EFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FF004B0013842036E15E15AD23018202005500FF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7979797E7E7EBABABA9191
-                916D6D6D7E7E7EFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF08680D
-                38E36217B128028803005500FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FF8D8D8DBCBCBC9494947070707E7E7EFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FF02550335DA5B19B52B028904005F00FF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7F7F7FB7B7B79797977171718383
-                83FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF035C061BB82F
-                038B05005E00FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FF8686869999999B9B9B828282FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FF0F8B19037F06005100FF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF7E7E7E9595957C7C7CFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-                FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
-              Layout = blGlyphTop
-              NumGlyphs = 2
-              ParentFont = False
-              TabOrder = 1
-              OnClick = btnLimparFinanceiroClick
-            end
+            OnClick = btnLimparFinanceiroClick
           end
         end
       end
@@ -2317,7 +2317,7 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
         AlignWithMargins = True
         Left = 3
         Top = 3
-        Width = 570
+        Width = 566
         Height = 63
         Align = alClient
         Caption = '| Totalizadores |'
@@ -2329,8 +2329,6 @@ inherited FrmManPedidoLocacaoFat: TFrmManPedidoLocacaoFat
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 0
-        ExplicitLeft = 2
-        ExplicitTop = 2
         object lbl3: TLabel
           Left = 153
           Top = 15

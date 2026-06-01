@@ -1,49 +1,52 @@
 inherited FrmFtrFechamentoCaixa: TFrmFtrFechamentoCaixa
   Caption = 'Filtro de Fechamento de PDV'
-  ClientHeight = 335
+  ClientHeight = 346
   ClientWidth = 609
-  ExplicitWidth = 615
-  ExplicitHeight = 364
-  PixelsPerInch = 96
+  ExplicitWidth = 625
+  ExplicitHeight = 385
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 289
+    Top = 286
     Width = 609
-    ExplicitTop = 289
+    ExplicitTop = 275
     ExplicitWidth = 609
-    inherited btnFechar: TBitBtn
-      Left = 477
-      ExplicitLeft = 477
+    inherited btnCancelar: TcxButton
+      Left = 304
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 304
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 476
-      ExplicitLeft = 476
+    inherited btnConfirmar: TcxButton
+      Left = 405
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 405
     end
-    inherited btnCancelar: TBitBtn
-      Left = 348
-      ExplicitLeft = 348
+    inherited btnFechar: TcxButton
+      Left = 506
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 506
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 609
-    Height = 289
+    Height = 286
     ExplicitWidth = 609
-    ExplicitHeight = 289
+    ExplicitHeight = 275
     inherited pgcManutencao: TPageControl
       Width = 605
-      Height = 285
+      Height = 282
       ExplicitWidth = 605
-      ExplicitHeight = 285
+      ExplicitHeight = 271
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 597
-        ExplicitHeight = 257
+        ExplicitHeight = 254
         inherited pnlDadosPrincipais: TPanel
           Width = 597
-          Height = 257
+          Height = 254
           ExplicitWidth = 597
-          ExplicitHeight = 257
+          ExplicitHeight = 243
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -55,7 +58,6 @@ inherited FrmFtrFechamentoCaixa: TFrmFtrFechamentoCaixa
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitTop = 3
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 120

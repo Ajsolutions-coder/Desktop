@@ -31,7 +31,7 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons;
+  cxButtons, dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmFtrOrcamento = class(TFrmManPadrao)
@@ -463,7 +463,7 @@ end;
 procedure TFrmFtrOrcamento.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsRecebimentos) then
+  if (pgcManutencao.ActivePage.Name = 'tsRecebimentos') then
     edtCodigoEscolha.SetFocus;
 end;
 

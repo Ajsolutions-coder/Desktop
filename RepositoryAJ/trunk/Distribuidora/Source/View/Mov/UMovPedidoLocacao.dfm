@@ -30,35 +30,35 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 1015
+        ExplicitLeft = 914
       end
       inherited btnCancelar: TcxButton
         Left = 611
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 712
+        ExplicitLeft = 611
       end
       inherited btnImprimir: TcxButton
         LookAndFeel.SkinName = ''
         TabOrder = 6
         OnClick = btnImprimirClick
-        ExplicitLeft = 611
       end
       inherited btnOpcoes: TcxButton
         Left = 712
         Width = 101
         TabOrder = 7
-        ExplicitLeft = 813
+        ExplicitLeft = 712
         ExplicitWidth = 101
       end
       inherited btnSair: TcxButton
         Left = 813
         LookAndFeel.SkinName = ''
         TabOrder = 8
-        ExplicitLeft = 914
+        ExplicitLeft = 813
       end
       inherited btn1: TBitBtn
         Left = 1162
         Top = 34
+        DoubleBuffered = True
         TabOrder = 5
         ExplicitLeft = 1162
         ExplicitTop = 34
@@ -104,7 +104,6 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
         Font.Style = [fsBold]
         ParentFont = False
         OnClick = btnFaturarClick
-        ExplicitLeft = 510
       end
     end
     inherited pnlFiltro: TPanel
@@ -119,7 +118,8 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1034
-        ExplicitLeft = 1038
+        ExplicitLeft = 1034
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 448
@@ -140,11 +140,10 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1220
-      Height = 373
+      Height = 349
       ExplicitWidth = 1220
-      ExplicitHeight = 373
+      ExplicitHeight = 349
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
-        OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMPedidoVenda.dsLISTA_PEDIDO_VENDA
         DataController.Summary.FooterSummaryItems = <
@@ -178,7 +177,7 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
             end
             item
               Description = 'FATURADO'
-              ImageIndex = 40
+              ImageIndex = 53
               Value = 'F'
             end
             item
@@ -187,8 +186,8 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
               Value = 'C'
             end
             item
-              Description = 'EM CARGA'
-              ImageIndex = 47
+              Description = 'MATERIAL LOCADO'
+              ImageIndex = 53
               Value = 'G'
             end
             item
@@ -200,6 +199,11 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
               Description = 'BLOQUEADO'
               ImageIndex = 17
               Value = 'B'
+            end
+            item
+              Description = 'MATERIAL DEVOLVIDO'
+              ImageIndex = 30
+              Value = 'E'
             end>
           Properties.ShowDescriptions = False
           Width = 44
@@ -213,6 +217,7 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
           Width = 77
         end
         object cxgrdCadastroDBTableView1PEV_DT_ENTREGA: TcxGridDBColumn
+          Caption = 'Dt. Delolu'#231#227'o'
           DataBinding.FieldName = 'PEV_DT_ENTREGA'
           Width = 77
         end
@@ -279,10 +284,10 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
       end
     end
     inherited pnlButoon: TPanel
-      Top = 424
+      Top = 400
       Width = 1220
       Height = 30
-      ExplicitTop = 424
+      ExplicitTop = 400
       ExplicitWidth = 1220
       ExplicitHeight = 30
       inherited acttb1: TActionToolBar
@@ -292,6 +297,13 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
         ExplicitWidth = 1218
         ExplicitHeight = 28
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 430
+      ExplicitTop = 430
+      ExplicitWidth = 1220
+      ExplicitHeight = 24
+      Width = 1220
     end
   end
   object statPrincipal: TStatusBar [1]
@@ -311,7 +323,7 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
     ExplicitWidth = 1230
     object btnConfiguracao: TBitBtn
       AlignWithMargins = True
-      Left = 1196
+      Left = 1192
       Top = 5
       Width = 33
       Height = 31
@@ -398,7 +410,6 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      ExplicitLeft = 1192
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository
@@ -426,6 +437,11 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
       Caption = 'Enviar Loca'#231#227'o pelo WhatssApp'
       ImageIndex = 78
       OnClick = mntmEnviarLocaopeloWhatssApp1Click
+    end
+    object mntmRetornoMaterialLocado1: TMenuItem
+      Caption = 'Retorno Material Locado'
+      ImageIndex = 31
+      OnClick = mntmRetornoMaterialLocado1Click
     end
   end
   inherited dxComponentPrinter: TdxComponentPrinter
@@ -995,8 +1011,8 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
   end
   object tmrAtualizar: TTimer
     OnTimer = tmrAtualizarTimer
-    Left = 360
-    Top = 96
+    Left = 416
+    Top = 232
   end
   object actnmngrLegenda: TActionManager
     ActionBars = <
@@ -1054,7 +1070,12 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
           item
             Action = actFaturado
             Caption = '&Faturado'
-            ImageIndex = 40
+            ImageIndex = 53
+          end
+          item
+            Action = actEntregue
+            Caption = '&Material Devolvido'
+            ImageIndex = 30
           end
           item
             Action = actCancelado
@@ -1079,7 +1100,7 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
     end
     object actFaturado: TAction
       Caption = 'Faturado'
-      ImageIndex = 40
+      ImageIndex = 53
       OnExecute = actFaturadoExecute
     end
     object actCancelado: TAction
@@ -1101,6 +1122,11 @@ inherited FrmMovPedidoLocacao: TFrmMovPedidoLocacao
       Caption = 'Bloqueado'
       ImageIndex = 17
       OnExecute = actBloqueadoExecute
+    end
+    object actEntregue: TAction
+      Caption = 'Material Devolvido'
+      ImageIndex = 30
+      OnExecute = actEntregueExecute
     end
   end
 end

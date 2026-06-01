@@ -81,6 +81,10 @@ begin
     DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_USUARIO.AsInteger        := TGlobal.GetInstance.UsuId;
     DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_ESTOQUE_NOVO.AsCurrency  := 0;
     DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRECO_VENDA_NOVO.AsCurrency  := 0;
+
+    if (pAbertura.pInteger02 > 0) then
+       DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRODUTO.AsInteger := pAbertura.pInteger02;
+
   end;
   if (Acao = 'A') then
   begin
@@ -130,7 +134,8 @@ begin
             ParametroAbertura.pInteger01 := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRODUTO.AsInteger;
 
             UClassProduto.IniciarCadastro('A', ParametroAbertura);
-              DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsCurrency := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRECO_VENDA_NOVO.AsCurrency;
+
+            DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsCurrency := DMAcertoEstoque.fdqryTB_ACERTO_ESTOQUEACE_PRECO_VENDA_NOVO.AsCurrency;
 
             UClassProduto.FinalizarCadastro('CON', 'A');
           end;

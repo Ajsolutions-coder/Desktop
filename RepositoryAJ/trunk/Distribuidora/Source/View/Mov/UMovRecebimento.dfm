@@ -3,7 +3,8 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
   ClientHeight = 592
   ClientWidth = 1234
   OnClose = FormClose
-  ExplicitWidth = 1246
+  ExplicitWidth = 1250
+  ExplicitHeight = 631
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1234
@@ -13,45 +14,54 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
     inherited pnlControles: TPanel
       Top = 486
       Width = 1224
-      ExplicitTop = 485
+      ExplicitTop = 486
       ExplicitWidth = 1224
       inherited btnIncluir: TcxButton
+        Left = 190
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 190
       end
       inherited btnAlterar: TcxButton
+        Left = 291
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 291
       end
       inherited btnVisualizar: TcxButton
+        Left = 89
         LookAndFeel.SkinName = ''
+        ExplicitLeft = 89
       end
       inherited btnExcluir: TcxButton
-        Left = 509
+        Left = 694
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 509
+        ExplicitLeft = 694
       end
       inherited btnCancelar: TcxButton
-        Left = 610
+        Left = 795
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 610
+        ExplicitLeft = 795
       end
       inherited btnImprimir: TcxButton
-        Left = 408
+        Left = 492
         Enabled = False
         LookAndFeel.SkinName = ''
         TabOrder = 9
         Visible = False
-        ExplicitLeft = 408
+        ExplicitLeft = 492
       end
       inherited btnOpcoes: TcxButton
-        Left = 711
+        Left = 896
         TabOrder = 7
-        ExplicitLeft = 711
+        ExplicitLeft = 896
       end
       inherited btnSair: TcxButton
-        Left = 811
+        Left = 996
         LookAndFeel.SkinName = ''
         TabOrder = 5
-        ExplicitLeft = 811
+        ExplicitLeft = 996
+      end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
       end
       object btnPromissoria: TBitBtn
         Left = 1083
@@ -185,7 +195,7 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
         OnClick = btnPromissoriaClick
       end
       object btnBoleto: TcxButton
-        Left = 308
+        Left = 392
         Top = 2
         Width = 100
         Height = 53
@@ -203,6 +213,295 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
         ParentFont = False
         OnClick = btnBoletoClick
       end
+      object btnReceber: TcxButton
+        Left = 593
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Receber [F9]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = 'UserSkin'
+        OptionsImage.Glyph.SourceDPI = 96
+        OptionsImage.Glyph.Data = {
+          424D361200000000000036000000280000003000000018000000010020000000
+          000000000000C40E0000C40E00000000000000000000FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00B5C9
+          DDFF3B6A9BFF3B6A9BFF3B6A9BFF3B6A9BFF3B6A9BFF3F6FA0FFB5C9DDFFFFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00D8D8
+          D8FF9A9A9AFF9A9A9AFF9A9A9AFF9A9A9AFF9A9A9AFF9B9B9BFFD8D8D8FFFFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF004676
+          A8FF628FBDFF78A4D1FF7AA6D3FF729ECCFF628FBDFF4D7BABFF3E6EA3FFB5C9
+          DDFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF009D9D
+          9DFFA3A3A3FFA9A9A9FFA9A9A9FFA7A7A7FFA3A3A3FF9E9E9EFF9B9B9BFFD8D8
+          D8FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF004676A8FF628F
+          BDFF78A4D1FF78A4D1FF78A4D1FF78A4D1FF78A4D1FF84AEDAFF3E6EA3FF3E6E
+          A3FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF009D9D9DFFA3A3
+          A3FFA9A9A9FFA9A9A9FFA9A9A9FFA9A9A9FFA9A9A9FFABABABFF9B9B9BFF9B9B
+          9BFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF004676A8FF78A4
+          D1FF78A4D1FF95BCE5FF95BCE5FF95BCE5FF95BCE5FF95BCE5FF78A4D1FF3E6E
+          A3FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF009D9D9DFFA9A9
+          A9FFA9A9A9FFAFAFAFFFAFAFAFFFAFAFAFFFAFAFAFFFAFAFAFFFA9A9A9FF9B9B
+          9BFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF003E6EA3FF78A4D1FFA8CA
+          EDFF95BCE5FF95BCE5FF95BCE5FF95BCE5FF96BDE5FF9BC0E7FF86AFD8FF3E6E
+          A3FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF009B9B9BFFA9A9A9FFB2B2
+          B2FFAFAFAFFFAFAFAFFFAFAFAFFFAFAFAFFFAFAFAFFFB0B0B0FFABABABFF9B9B
+          9BFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF0019905CFF18905CFF19905CFF19905CFF3E6EA3FFA8CAEDFF4C7C
+          ACFF9CC2E9FFA1C5EAFF9DC2EAFFA1C5EAFFA2C5EBFFA2C5EBFFA1C5EAFF3F6F
+          A4FF198F5CFF198F5CFF18905CFF19905CFFFFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00959595FF959595FF959595FF959595FF9B9B9BFFB2B2B2FF9F9F
+          9FFFB0B0B0FFB1B1B1FFB0B0B0FFB1B1B1FFB1B1B1FFB1B1B1FFB1B1B1FF9C9C
+          9CFF959595FF959595FF959595FF959595FFFFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF0019925EFF32BC7EFF32BC7EFF4474A7FFA8CAEDFFA8CAEDFF4E7F
+          ADFFA8CAEDFFBFD8F2FFAECEEEFFBFD8F2FFA9CBEDFFB9D5F0FFA4C8ECFF406F
+          A5FF32BC7EFF32BC7EFF32BC7EFF1A925EFFFFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00969696FF9E9E9EFF9E9E9EFF9D9D9DFFB2B2B2FFB2B2B2FF9F9F
+          9FFFB2B2B2FFB6B6B6FFB3B3B3FFB6B6B6FFB2B2B2FFB5B5B5FFB2B2B2FF9C9C
+          9CFF9E9E9EFF9E9E9EFF9E9E9EFF969696FFFFFFFF00FFFFFF00FFFFFF001990
+          5CFF18905CFF19905CFF19905CFF198F5CFF4474A7FFA8CAEDFF4676A8FF5181
+          AFFFABCEEFFFABCEEFFFACCEEFFFABCEEFFFABCEEFFFABCEEFFFAACDEFFF3B6B
+          A1FF18905CFF19905CFF40C188FF1A945FFFFFFFFF00FFFFFF00FFFFFF009595
+          95FF959595FF959595FF959595FF959595FF9D9D9DFFB2B2B2FF9D9D9DFFA0A0
+          A0FFB3B3B3FFB3B3B3FFB3B3B3FFB3B3B3FFB3B3B3FFB3B3B3FFB3B3B3FF9B9B
+          9BFF959595FF959595FFA0A0A0FF969696FFFFFFFF00FFFFFF00FFFFFF001992
+          5EFF32BC7EFF32BC7EFF32BC7EFF32BC7EFF3AA08FFF4474A7FF3AA08FFF5383
+          B0FFB3D3F2FF4B7AADFFB0D2F3FF3A69A0FFB0D2F3FF3F6EA3FFAACDEFFF4171
+          A5FF32BC7EFF1A925EFF52C793FF1B9761FFFFFFFF00FFFFFF00FFFFFF009696
+          96FF9E9E9EFF9E9E9EFF9E9E9EFF9E9E9EFF9E9E9EFF9D9D9DFF9E9E9EFFA0A0
+          A0FFB4B4B4FF9E9E9EFFB4B4B4FF9A9A9AFFB4B4B4FF9C9C9CFFB3B3B3FF9C9C
+          9CFF9E9E9EFF969696FFA3A3A3FF969696FFFFFFFF00FFFFFF00FFFFFF001A95
+          5FFF40C188FF2DAB74FF2DAB74FF2DAB74FF2DAB74FF2DAB74FF2EAB74FF5586
+          B2FFB7D7F6FF4676A8FFB0D2F3FF3A69A0FFB0D2F3FF3F6EA3FFAACDEFFF3E6E
+          A3FF40C188FF1A945FFF65CEA0FF1C9A63FFFFFFFF00FFFFFF00FFFFFF009696
+          96FFA0A0A0FF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFFA1A1
+          A1FFB5B5B5FF9D9D9DFFB4B4B4FF9A9A9AFFB4B4B4FF9C9C9CFFB3B3B3FF9B9B
+          9BFFA0A0A0FF969696FFA6A6A6FF979797FFFFFFFF00FFFFFF00FFFFFF001C97
+          61FF52C793FF37AF7AFF52C793FF52C793FF52C793FF52C793FF52C793FF5787
+          B3FFBDDBF9FF4676A8FFB0D2F3FF3A69A0FFB0D2F3FF3A69A0FF5282B0FF3D98
+          8CFF52C793FF1B9761FF79D5ADFF1D9D66FFFFFFFF00FFFFFF00FFFFFF009797
+          97FFA3A3A3FF9D9D9DFFA3A3A3FFA3A3A3FFA3A3A3FFA3A3A3FFA3A3A3FFA1A1
+          A1FFB6B6B6FF9D9D9DFFB4B4B4FF9A9A9AFFB4B4B4FF9A9A9AFFA0A0A0FF9D9D
+          9DFFA3A3A3FF969696FFAAAAAAFF989898FFFFFFFF00FFFFFF00FFFFFF001C9A
+          63FF65CEA0FF41B482FF65CEA0FF65CEA0FF19905CFF65CEA0FF65CEA0FF598A
+          B5FFC9E2FBFF4878A9FFB0D2F3FF32619AFFAACDEFFF2D5D97FF65CEA0FF41B4
+          82FF65CEA0FF1C9A63FF8EDDBBFF1FA067FFFFFFFF00FFFFFF00FFFFFF009797
+          97FFA6A6A6FF9F9F9FFFA6A6A6FFA6A6A6FF959595FFA6A6A6FFA6A6A6FFA2A2
+          A2FFB8B8B8FF9E9E9EFFB4B4B4FF999999FFB3B3B3FF989898FFA6A6A6FF9F9F
+          9FFFA6A6A6FF979797FFADADADFF989898FFFFFFFF00FFFFFF00FFFFFF001D9D
+          65FF79D5ADFF4CB989FF79D5ADFF79D5ADFF19905CFF79D5ADFF19905CFF5B8C
+          B6FFD0E4F3FF4271A5FFB7D7F6FF4676A8FF497AAAFF65AFABFF79D5ADFF4CB9
+          89FF79D5ADFF1D9D66FFA1E4C8FF20A46AFFFFFFFF00FFFFFF00FFFFFF009797
+          97FFAAAAAAFFA1A1A1FFAAAAAAFFAAAAAAFF959595FFAAAAAAFF959595FFA2A2
+          A2FFB8B8B8FF9C9C9CFFB5B5B5FF9D9D9DFF9E9E9EFFA5A5A5FFAAAAAAFFA1A1
+          A1FFAAAAAAFF989898FFB1B1B1FF999999FFFFFFFF00FFFFFF00FFFFFF001FA0
+          68FF8EDDBBFF57BF91FF8EDDBBFF19905CFF19905CFF8EDDBBFF19905CFF71B4
+          B3FF4676A8FF4473A6FFB7D7F6FF5886B4FF8EDDBBFF8EDDBBFF8EDDBBFF57BF
+          92FF8EDDBBFF1FA067FFB3EAD3FF21A86CFFFFFFFF00FFFFFF00FFFFFF009898
+          98FFADADADFFA3A3A3FFADADADFF959595FF959595FFADADADFF959595FFA7A7
+          A7FF9D9D9DFF9D9D9DFFB5B5B5FFA1A1A1FFADADADFFADADADFFADADADFFA3A3
+          A3FFADADADFF989898FFB4B4B4FF999999FFFFFFFF00FFFFFF00FFFFFF0020A4
+          6AFFA1E4C8FF61C49AFFA1E4C8FFA1E4C8FF19905CFFA1E4C8FFA1E4C8FF1990
+          5CFF19905CFFA1E4C8FF497AAAFF7DB8BBFFA1E4C8FFA1E4C8FFA1E4C8FF61C4
+          9AFFA1E4C8FF20A46AFFC1EFDDFF23AB6EFFFFFFFF00FFFFFF00FFFFFF009999
+          99FFB1B1B1FFA5A5A5FFB1B1B1FFB1B1B1FF959595FFB1B1B1FFB1B1B1FF9595
+          95FF959595FFB1B1B1FF9E9E9EFFA9A9A9FFB1B1B1FFB1B1B1FFB1B1B1FFA5A5
+          A5FFB1B1B1FF999999FFB6B6B6FF9A9A9AFFFFFFFF00FFFFFF00FFFFFF0022A7
+          6CFFB3EAD3FF6BC9A1FFB3EAD3FFB3EAD3FFB3EAD3FFB3EAD3FFB3EAD3FFB3EA
+          D3FFB3EAD3FFB3EAD3FFB3EAD3FFB3EAD3FFB3EAD3FFB3EAD3FFB3EAD3FF6BC9
+          A0FFB3EAD3FF21A86CFFCCF3E4FF23AE71FFFFFFFF00FFFFFF00FFFFFF009999
+          99FFB4B4B4FFA7A7A7FFB4B4B4FFB4B4B4FFB4B4B4FFB4B4B4FFB4B4B4FFB4B4
+          B4FFB4B4B4FFB4B4B4FFB4B4B4FFB4B4B4FFB4B4B4FFB4B4B4FFB4B4B4FFA7A7
+          A7FFB4B4B4FF999999FFB8B8B8FF9A9A9AFFFFFFFF00FFFFFF00FFFFFF0022AA
+          6EFFC1EFDDFF73CDA6FF72CDA7FF73CDA6FF73CDA7FF73CDA6FF73CDA6FF72CD
+          A6FF72CDA7FF73CDA7FF73CDA7FF73CDA7FF72CDA7FF72CDA7FF73CDA7FF72CD
+          A7FFC1EFDDFF23AB6EFF25B273FF25B173FFFFFFFF00FFFFFF00FFFFFF009A9A
+          9AFFB6B6B6FFA8A8A8FFA8A8A8FFA8A8A8FFA8A8A8FFA8A8A8FFA8A8A8FFA8A8
+          A8FFA8A8A8FFA8A8A8FFA8A8A8FFA8A8A8FFA8A8A8FFA8A8A8FFA8A8A8FFA8A8
+          A8FFB6B6B6FF9A9A9AFF9B9B9BFF9B9B9BFFFFFFFF00FFFFFF00FFFFFF0024AE
+          70FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3
+          E4FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3E4FFCCF3
+          E4FFCCF3E4FF23AE71FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF009A9A
+          9AFFB8B8B8FFB8B8B8FFB8B8B8FFB8B8B8FFB8B8B8FFB8B8B8FFB8B8B8FFB8B8
+          B8FFB8B8B8FFB8B8B8FFB8B8B8FFB8B8B8FFB8B8B8FFB8B8B8FFB8B8B8FFB8B8
+          B8FFB8B8B8FF9A9A9AFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF0025B1
+          73FF25B173FF25B173FF25B173FF25B173FF25B173FF25B173FF25B173FF25B1
+          73FF25B173FF25B273FF25B173FF25B173FF25B173FF25B173FF25B173FF25B1
+          73FF25B273FF25B173FFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF009B9B
+          9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B
+          9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B9BFF9B9B
+          9BFF9B9B9BFF9B9B9BFFFFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00}
+        OptionsImage.Layout = blGlyphTop
+        OptionsImage.NumGlyphs = 2
+        TabOrder = 11
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnReceberClick
+      end
+      object grpMarcar: TGroupBox
+        AlignWithMargins = True
+        Left = 8
+        Top = 2
+        Width = 78
+        Height = 50
+        Margins.Top = 0
+        Align = alLeft
+        Caption = ' Selecionar '
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 12
+        object btnDesmarcar: TBitBtn
+          Left = 40
+          Top = 22
+          Width = 25
+          Height = 21
+          Hint = 'Desmarcar Todos'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clNavy
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          Glyph.Data = {
+            36040000424D3604000000000000360000002800000010000000100000000100
+            2000000000000004000000000000000000000000000000000000000000000000
+            0000000000020000000C05031A46110852AB190C76E31D0E89FF1C0E89FF190C
+            76E4120852AD06031B4D0000000E000000030000000000000000000000000000
+            000301010519130A55A9211593FF2225AEFF2430C2FF2535CBFF2535CCFF2430
+            C3FF2225AFFF211594FF140B58B20101051E0000000400000000000000020101
+            03151C1270CD2522A6FF2D3DCCFF394BD3FF3445D1FF2939CDFF2839CDFF3344
+            D0FF394AD4FF2D3CCDFF2523A8FF1C1270D20101051D00000003000000091912
+            5BA72A27AAFF2F41D0FF3541C7FF2726ABFF3137BCFF384AD3FF384BD3FF3137
+            BCFF2726ABFF3540C7FF2E40D0FF2927ACFF1A115EB10000000D08061C3D3129
+            A2FD2C3CCCFF3842C6FF5F5DBDFFEDEDF8FF8B89CEFF3337B9FF3437B9FF8B89
+            CEFFEDEDF8FF5F5DBDFF3741C6FF2B3ACDFF3028A4FF0907204A1E185F9F373B
+            BCFF3042D0FF2621A5FFECE7ECFFF5EBE4FFF8F2EEFF9491D1FF9491D1FFF8F1
+            EDFFF3E9E2FFECE6EBFF2621A5FF2E3FCFFF343ABEFF201A66B0312A92E03542
+            CBFF3446D1FF2C2FB5FF8070ADFFEBDBD3FFF4EAE4FFF7F2EDFFF8F1EDFFF4E9
+            E2FFEADAD1FF7F6FACFF2B2EB5FF3144D0FF3040CBFF312A95E53E37AEFA3648
+            D0FF374AD3FF3A4ED5FF3234B4FF8A7FB9FFF6ECE7FFF5ECE6FFF4EBE5FFF6EB
+            E5FF897DB8FF3233B4FF384BD3FF3547D2FF3446D1FF3E37AEFA453FB4FA4557
+            D7FF3B50D5FF4C5FDAFF4343B7FF9189C7FFF7EFE9FFF6EEE9FFF6EFE8FFF7ED
+            E8FF9087C5FF4242B7FF495DD8FF394CD4FF3F52D4FF443FB3FA403DA1DC5967
+            DAFF5B6EDDFF4F4DBAFF8F89CAFFFBF6F4FFF7F1ECFFEDE1D9FFEDE0D9FFF7F0
+            EAFFFAF5F2FF8F89CAFF4E4DB9FF576ADCFF5765D9FF403EA4E12E2D70987C85
+            DDFF8798E8FF291D9BFFE5DADEFFF6EEEBFFEDDFDAFF816EA9FF816EA9FFEDDF
+            D8FFF4ECE7FFE5D9DCFF291D9BFF8494E7FF7A81DDFF33317BAC111125356768
+            D0FC9EACEDFF686FCEFF5646A1FFCCB6BCFF7A68A8FF4C4AB6FF4D4BB7FF7A68
+            A8FFCBB5BCFF5646A1FF666DCCFF9BAAEEFF696CD0FD1212273F000000043B3B
+            79977D84DFFFA5B6F1FF6D74D0FF2D219BFF5151B9FF8EA2ECFF8EA1ECFF5252
+            BBFF2D219BFF6B72D0FFA2B3F0FF8086E0FF404183A700000008000000010303
+            050C4E509DBC8087E2FFAEBDF3FFA3B6F1FF9DAFF0FF95A9EEFF95A8EEFF9BAD
+            EFFFA2B3F0FFACBCF3FF838AE3FF4F52A0C10303051100000002000000000000
+            000100000005323464797378D9F8929CEAFFA1AEEFFFB0BFF3FFB0BFF4FFA2AE
+            EFFF939DE9FF7479DAF83234647D000000080000000200000000000000000000
+            000000000000000000031213232D40437D935D61B5D07378DFFC7378DFFC5D61
+            B5D040437D951212223000000004000000010000000000000000}
+          ParentFont = False
+          ParentShowHint = False
+          ShowHint = True
+          TabOrder = 0
+          OnClick = btnDesmarcarClick
+        end
+        object btnMarcar: TBitBtn
+          Left = 13
+          Top = 22
+          Width = 25
+          Height = 21
+          Hint = 'Marcar Todos'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -16
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          Glyph.Data = {
+            36040000424D3604000000000000360000002800000010000000100000000100
+            2000000000000004000000000000000000000000000000000000000000000000
+            00000000000000000002000000070000000C0000001000000012000000110000
+            000E000000080000000200000000000000000000000000000000000000000000
+            000100000004000101120D2A1D79184E36C6216B4BFF216B4BFF216C4BFF1A53
+            3AD20F2F21840001011500000005000000010000000000000000000000000000
+            0005050F0A351C5B40DC24805CFF29AC7EFF2CC592FF2DC894FF2DC693FF2AAE
+            80FF258560FF1A563DD405110C3D00000007000000010000000000000003040E
+            0A31206548ED299D74FF2FC896FF2EC996FF56D4ACFF68DAB5FF3BCD9DFF30C9
+            96FF32CA99FF2BA479FF227050F805110C3D00000005000000000000000A1A57
+            3DD02EA57CFF33CA99FF2EC896FF4CD2A8FF20835CFF00673BFF45BE96FF31CB
+            99FF31CB98FF34CC9CFF31AD83FF1B5C41D300010113000000020B23185E2E8A
+            66FF3BCD9EFF30CA97FF4BD3A9FF349571FF87AF9DFFB1CFC1FF238A60FF45D3
+            A8FF36CF9FFF33CD9BFF3ED0A3FF319470FF0F32237F00000007184D37B63DB3
+            8CFF39CD9FFF4BD5A9FF43A382FF699782FFF8F1EEFFF9F3EEFF357F5DFF56C4
+            A1FF43D5A8FF3ED3A4FF3CD1A4FF41BC95FF1B5C43CD0000000B1C6446DF4BCA
+            A4FF44D2A8FF4FB392FF4E826AFFF0E9E6FFC0C3B5FFEFE3DDFFCEDDD4FF1B75
+            4FFF60DCB8FF48D8ACFF47D6AAFF51D4ACFF247A58F80000000E217050F266D9
+            B8FF46D3A8FF0B6741FFD2D2CBFF6A8F77FF116B43FF73967EFFF1E8E3FF72A2
+            8BFF46A685FF5EDFBAFF4CD9AFFF6BE2C2FF278460FF020604191E684ADC78D9
+            BEFF52DAB1FF3DBA92FF096941FF2F9C76FF57DEB8FF2D9973FF73967EFFF0EA
+            E7FF4F886CFF5ABB9AFF5BDEB9FF7FE2C7FF27835FF80000000C19523BAB77C8
+            B0FF62E0BCFF56DDB7FF59DFBAFF5CE1BDFF5EE2BEFF5FE4C1FF288C67FF698E
+            76FFE6E1DCFF176B47FF5FD8B4FF83D5BDFF1E674CC60000000909201747439C
+            7BFF95ECD6FF5ADFBAFF5EE2BDFF61E4BFFF64E6C1FF67E6C5FF67E8C7FF39A1
+            7EFF1F6D4AFF288B64FF98EFD9FF4DAC8CFF1036286D00000004000000041C5F
+            46B578C6ADFF9AEED9FF65E5C0FF64E7C3FF69E7C6FF6BE8C8FF6CE9C9FF6BEA
+            C9FF5ED6B6FF97EDD7FF86D3BBFF237759D20102010C0000000100000001030A
+            0718247B5BDA70C1A8FFB5F2E3FF98F0DAFF85EDD4FF75EBCEFF88EFD6FF9CF2
+            DDFFBAF4E7FF78CDB3FF2A906DEA0615102E0000000200000000000000000000
+            0001030A07171E694FB844AB87FF85D2BBFFA8E6D6FFC5F4EBFFABE9D8FF89D8
+            C1FF4BB692FF237F60CB05130E27000000030000000000000000000000000000
+            000000000001000000030A241B411B60489D258464CF2C9D77EE258867CF1F71
+            56B00E3226560000000600000002000000000000000000000000}
+          ParentFont = False
+          ParentShowHint = False
+          ShowHint = True
+          TabOrder = 1
+          OnClick = btnMarcarClick
+        end
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 1224
@@ -212,7 +511,7 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
         Width = 303
       end
       inherited chkTodaParte: TcxCheckBox
-        ExplicitLeft = 1030
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 452
@@ -221,29 +520,59 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
       inherited btnConfigura: TcxButton
         Left = 1181
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 1177
+        OnClick = btnConfiguraClick
+        ExplicitLeft = 1181
       end
       inherited btnFiltrar: TcxButton
         Left = 1141
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1137
+        ExplicitLeft = 1141
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1224
-      Height = 408
-      ExplicitWidth = 1220
-      ExplicitHeight = 405
+      Height = 335
+      ExplicitWidth = 1224
+      ExplicitHeight = 335
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
-        OnCustomDrawCell = cxgrdCadastroDBTableView1CustomDrawCell
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
+        OnSelectionChanged = cxgrdCadastroDBTableView1SelectionChanged
         DataController.DataSource = DMRecebimento.dsLISTA_RECEBIMENTO
+        DataController.Summary.DefaultGroupSummaryItems.BeginText = ''
+        DataController.Summary.DefaultGroupSummaryItems.EndText = ''
+        DataController.Summary.DefaultGroupSummaryItems.Separator = ''
         DataController.Summary.DefaultGroupSummaryItems = <
           item
             Format = ',0.00'
             FieldName = 'FC_VALOR_TOTAL'
             Column = cxgrdCadastroDBTableView1FC_VALOR_TOTAL
+          end
+          item
+            Format = ' ,0.00'
+            Kind = skSum
+            Position = spFooter
+            Column = cxgrdCadastroDBTableView1FC_VALOR_TOTAL
+          end
+          item
+            Format = ' ,0.00'
+            Kind = skSum
+            Position = spFooter
+            Column = cxgrdCadastroDBTableView1FC_VALOR_ABERTO
+          end
+          item
+            Format = ' ,0.00'
+            Column = cxgrdCadastroDBTableView1FC_VALOR_ABERTO
+          end
+          item
+            Format = ' ,0.00'
+            Kind = skSum
+            Position = spFooter
+            Column = cxgrdCadastroDBTableView1REC_VALOR
+          end
+          item
+            Format = ' ,0.00'
+            Column = cxgrdCadastroDBTableView1REC_VALOR
           end>
         DataController.Summary.FooterSummaryItems = <
           item
@@ -282,7 +611,13 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
             FieldName = 'REC_VALOR_MULTA'
             Column = cxgrdbclmnCadastroDBTableView1REC_VALOR_MULTA
           end>
+        OptionsSelection.MultiSelect = True
+        OptionsSelection.CheckBoxPosition = cbpIndicator
+        OptionsSelection.CheckBoxVisibility = [cbvDataRow, cbvGroupRow, cbvColumnHeader]
+        OptionsSelection.ShowCheckBoxesDynamically = True
         OptionsView.GroupFooterMultiSummaries = True
+        OptionsView.GroupFooters = gfAlwaysVisible
+        OnCustomDrawGroupCell = cxgrdCadastroDBTableView1CustomDrawGroupCell
         object cxgrdCadastroDBTableView1REC_STATUS: TcxGridDBColumn
           DataBinding.FieldName = 'REC_STATUS'
           PropertiesClassName = 'TcxImageComboBoxProperties'
@@ -325,7 +660,7 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
             end>
           Properties.PopupAlignment = taCenter
           Properties.ShowDescriptions = False
-          Width = 42
+          Width = 44
         end
         object cxgrdCadastroDBTableView1REC_TIPO: TcxGridDBColumn
           DataBinding.FieldName = 'REC_TIPO'
@@ -387,6 +722,8 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
         end
         object cxgrdCadastroDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_RSOCIAL_NOME'
+          SortIndex = 0
+          SortOrder = soAscending
           Width = 228
         end
         object cxgrdCadastroDBTableView1DATA_ULT_REC: TcxGridDBColumn
@@ -527,18 +864,301 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
     inherited pnlButoon: TPanel
       Top = 459
       Width = 1224
-      ExplicitTop = 516
-      ExplicitWidth = 1220
+      ExplicitTop = 459
+      ExplicitWidth = 1224
       inherited acttb1: TActionToolBar
         Width = 1222
-        ExplicitWidth = 1218
+        ExplicitWidth = 1222
+      end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 386
+      ExplicitTop = 386
+      ExplicitWidth = 1224
+      ExplicitHeight = 24
+      Width = 1224
+    end
+    object grpSelecionados: TGroupBox
+      AlignWithMargins = True
+      Left = 8
+      Top = 410
+      Width = 1218
+      Height = 46
+      Margins.Top = 0
+      Align = alBottom
+      Caption = 'TOTAL SELECIONADOS - Qtde: 0 Vlr: 0,00'
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clGreen
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+      Padding.Top = 3
+      Padding.Bottom = 6
+      ParentFont = False
+      TabOrder = 5
+      Visible = False
+      object Label9: TLabel
+        AlignWithMargins = True
+        Left = 426
+        Top = 18
+        Width = 80
+        Height = 20
+        Margins.Left = 6
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Caption = 'Qtde Cr'#233'ditos:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clOlive
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+        ExplicitHeight = 13
+      end
+      object lblQtCred_Selecionado: TLabel
+        AlignWithMargins = True
+        Left = 512
+        Top = 18
+        Width = 60
+        Height = 20
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Alignment = taCenter
+        AutoSize = False
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clOlive
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        Transparent = False
+        Layout = tlCenter
+        ExplicitLeft = 521
+      end
+      object Label11: TLabel
+        AlignWithMargins = True
+        Left = 581
+        Top = 18
+        Width = 82
+        Height = 20
+        Margins.Left = 6
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Caption = 'Total Cr'#233'ditos:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clOlive
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+        ExplicitHeight = 13
+      end
+      object lblTotalCred_Selecionado: TLabel
+        AlignWithMargins = True
+        Left = 669
+        Top = 18
+        Width = 98
+        Height = 20
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Alignment = taCenter
+        AutoSize = False
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clOlive
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        Transparent = False
+        Layout = tlCenter
+        ExplicitLeft = 670
+      end
+      object Label13: TLabel
+        AlignWithMargins = True
+        Left = 8
+        Top = 18
+        Width = 114
+        Height = 20
+        Margins.Left = 6
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Caption = 'Qtde Recebimentos:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clGreen
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+        ExplicitHeight = 13
+      end
+      object Label15: TLabel
+        AlignWithMargins = True
+        Left = 197
+        Top = 18
+        Width = 116
+        Height = 20
+        Margins.Left = 6
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Caption = 'Total Recebimentos:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clGreen
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+        ExplicitHeight = 13
+      end
+      object lblQtRecebimento_Selecionado: TLabel
+        AlignWithMargins = True
+        Left = 128
+        Top = 18
+        Width = 60
+        Height = 20
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Alignment = taCenter
+        AutoSize = False
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clGreen
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        Transparent = False
+        Layout = tlCenter
+      end
+      object lblTotalRecebimento_Selecionado: TLabel
+        AlignWithMargins = True
+        Left = 319
+        Top = 18
+        Width = 98
+        Height = 20
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Alignment = taCenter
+        AutoSize = False
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clGreen
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        Transparent = False
+        Layout = tlCenter
+      end
+      object Label6: TLabel
+        AlignWithMargins = True
+        Left = 776
+        Top = 18
+        Width = 64
+        Height = 20
+        Margins.Left = 6
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Caption = 'Qtde Juros:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+        ExplicitHeight = 13
+      end
+      object Label8: TLabel
+        AlignWithMargins = True
+        Left = 915
+        Top = 18
+        Width = 66
+        Height = 20
+        Margins.Left = 6
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Caption = 'Total Juros:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+        ExplicitHeight = 13
+      end
+      object lblQtdeJuros_Selecionado: TLabel
+        AlignWithMargins = True
+        Left = 846
+        Top = 18
+        Width = 60
+        Height = 20
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Alignment = taCenter
+        AutoSize = False
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        Transparent = False
+        Layout = tlCenter
+        ExplicitLeft = 864
+      end
+      object lblTotalJuros_Selecionado: TLabel
+        AlignWithMargins = True
+        Left = 987
+        Top = 18
+        Width = 99
+        Height = 20
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Alignment = taCenter
+        AutoSize = False
+        Color = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clMaroon
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+        Transparent = False
+        Layout = tlCenter
+        ExplicitLeft = 989
       end
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1234
     Caption = 'Movimenta'#231#227'o de Recebimentos'
-    ExplicitWidth = 1230
+    ExplicitWidth = 1234
     object btnConfiguracao: TBitBtn
       AlignWithMargins = True
       Left = 1198
@@ -628,8 +1248,6 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      OnClick = btnConfiguracaoClick
-      ExplicitLeft = 1194
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository
@@ -638,7 +1256,8 @@ inherited FrmMovRecebimento: TFrmMovRecebimento
     PixelsPerInch = 96
   end
   inherited ApplicationEvents: TApplicationEvents
-    Left = 264
+    Left = 416
+    Top = 296
   end
   inherited pmOpcoes: TPopupMenu
     Top = 312

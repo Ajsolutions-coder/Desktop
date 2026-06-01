@@ -1,5 +1,4 @@
 object DMNaturezaOperacao: TDMNaturezaOperacao
-  OldCreateOrder = False
   Height = 243
   Width = 445
   object fdtrnsNaturezaOperacao: TFDTransaction
@@ -11,28 +10,9 @@ object DMNaturezaOperacao: TDMNaturezaOperacao
     Connection = DMBase.fdconBase
     Transaction = fdtrnsNaturezaOperacao
     SQL.Strings = (
-      'select '
-      '    tb_natureza_operacao.nop_empresa,'
-      '    tb_natureza_operacao.nop_id,'
-      '    tb_natureza_operacao.nop_status,'
-      '    tb_natureza_operacao.nop_descricao,'
-      '    tb_natureza_operacao.nop_descricao_nf,'
-      '    tb_natureza_operacao.nop_tipo,'
-      '    tb_natureza_operacao.nop_cfop,'
-      '    tb_natureza_operacao.nop_cst,'
-      '    tb_natureza_operacao.nop_destinatario_remetente,'
-      '    tb_natureza_operacao.nop_gera_financeiro,'
-      '    tb_natureza_operacao.nop_movimenta_estoque,'
-      '    tb_natureza_operacao.nop_emitir_receber,'
-      '    tb_natureza_operacao.nop_mensagem,'
-      '    tb_natureza_operacao.nop_conta_credito_avista,'
-      '    tb_natureza_operacao.nop_conta_credito_aprazo,'
-      '    tb_natureza_operacao.nop_conta_credito_cartao,'
-      '    tb_natureza_operacao.nop_conta_debito_avista,'
-      '    tb_natureza_operacao.nop_conta_debito_aprazo,'
-      '    tb_natureza_operacao.nop_conta_debito_cartao,'
-      '    tb_cfop_grupo.cfopg_descricao,'
-      '    tb_natureza_operacao.nop_cfop_grupo'
+      'select  '
+      '    tb_natureza_operacao.*,'
+      '    tb_cfop_grupo.cfopg_descricao'
       'from tb_natureza_operacao'
       
         '   left outer join tb_cfop_grupo on (tb_natureza_operacao.nop_cf' +
@@ -170,37 +150,47 @@ object DMNaturezaOperacao: TDMNaturezaOperacao
       FieldName = 'NOP_CONTA_DEBITO_CARTAO'
       Origin = 'NOP_CONTA_DEBITO_CARTAO'
     end
+    object fdqryLISTA_NAT_OPNOP_CALCULA_ICMS: TStringField
+      FieldName = 'NOP_CALCULA_ICMS'
+      Origin = 'NOP_CALCULA_ICMS'
+      Size = 1
+    end
+    object fdqryLISTA_NAT_OPNOP_PADRAO: TStringField
+      DisplayLabel = 'Padr'#227'o'
+      FieldName = 'NOP_PADRAO'
+      Origin = 'NOP_PADRAO'
+      Size = 1
+    end
+    object fdqryLISTA_NAT_OPNOP_EXPORTAR: TStringField
+      DisplayLabel = 'Exportar'
+      FieldName = 'NOP_EXPORTAR'
+      Origin = 'NOP_EXPORTAR'
+      Size = 1
+    end
+    object fdqryLISTA_NAT_OPNOP_ALIQ_CREDITO_ICMS: TBCDField
+      DisplayLabel = 'Al'#237'q. Cr'#233'dito ICMS (%)'
+      FieldName = 'NOP_ALIQ_CREDITO_ICMS'
+      Origin = 'NOP_ALIQ_CREDITO_ICMS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_NAT_OPNOP_PEDIR_LIBERACAO: TStringField
+      DisplayLabel = 'Exigir Libera'#231#227'o'
+      FieldName = 'NOP_PEDIR_LIBERACAO'
+      Origin = 'NOP_PEDIR_LIBERACAO'
+      Size = 1
+    end
+    object fdqryLISTA_NAT_OPNOP_CALCULO_DOLLAR_NET: TStringField
+      FieldName = 'NOP_CALCULO_DOLLAR_NET'
+      Origin = 'NOP_CALCULO_DOLLAR_NET'
+      Size = 1
+    end
   end
   object fdqryTB_NAT_OP: TFDQuery
     Connection = DMBase.fdconBase
     Transaction = fdtrnsNaturezaOperacao
     SQL.Strings = (
-      'select '
-      '    tb_natureza_operacao.nop_empresa,'
-      '    tb_natureza_operacao.nop_id,'
-      '    tb_natureza_operacao.nop_status,'
-      '    tb_natureza_operacao.nop_descricao,'
-      '    tb_natureza_operacao.nop_descricao_nf,'
-      '    tb_natureza_operacao.nop_tipo,'
-      '    tb_natureza_operacao.nop_cfop,'
-      '    tb_natureza_operacao.nop_cfop_grupo,'
-      '    tb_natureza_operacao.nop_cst,'
-      '    tb_natureza_operacao.nop_destinatario_remetente,'
-      '    tb_natureza_operacao.nop_emitir_receber,'
-      '    tb_natureza_operacao.nop_gera_financeiro,'
-      '    tb_natureza_operacao.nop_movimenta_estoque,'
-      '    tb_natureza_operacao.nop_calcula_icms,'
-      '    tb_natureza_operacao.nop_mensagem,'
-      '    tb_natureza_operacao.nop_padrao,'
-      '    tb_natureza_operacao.nop_exportar,'
-      '    tb_natureza_operacao.nop_pedir_liberacao,'
-      '    tb_natureza_operacao.nop_aliq_credito_icms,'
-      '    tb_natureza_operacao.nop_conta_credito_avista,'
-      '    tb_natureza_operacao.nop_conta_credito_aprazo,'
-      '    tb_natureza_operacao.nop_conta_credito_cartao,'
-      '    tb_natureza_operacao.nop_conta_debito_avista,'
-      '    tb_natureza_operacao.nop_conta_debito_aprazo,'
-      '    tb_natureza_operacao.nop_conta_debito_cartao'
+      'select *'
       'from tb_natureza_operacao'
       'where '
       '   ('
@@ -368,6 +358,20 @@ object DMNaturezaOperacao: TDMNaturezaOperacao
       FieldName = 'NOP_CONTA_DEBITO_CARTAO'
       Origin = 'NOP_CONTA_DEBITO_CARTAO'
     end
+    object fdqryTB_NAT_OPNOP_CALCULO_DOLLAR_NET: TStringField
+      FieldName = 'NOP_CALCULO_DOLLAR_NET'
+      Origin = 'NOP_CALCULO_DOLLAR_NET'
+      Size = 1
+    end
+    object fdqryTB_NAT_OPNOP_SITUACAO_DOCUMENTO: TStringField
+      FieldName = 'NOP_SITUACAO_DOCUMENTO'
+      Origin = 'NOP_SITUACAO_DOCUMENTO'
+      Size = 2
+    end
+    object fdqryTB_NAT_OPNOP_REGRA_TRIBUTARIA: TIntegerField
+      FieldName = 'NOP_REGRA_TRIBUTARIA'
+      Origin = 'NOP_REGRA_TRIBUTARIA'
+    end
   end
   object dsLISTA_NAT_OP: TDataSource
     AutoEdit = False
@@ -400,6 +404,7 @@ object DMNaturezaOperacao: TDMNaturezaOperacao
       '                                       when '#39'S'#39' then '#39'SA'#205'DA'#39
       '                                       end as nop_tipo,'
       '    tb_natureza_operacao.nop_cfop,'
+      '    tb_natureza_operacao.nop_emitir_receber,'
       
         '    case tb_natureza_operacao.nop_destinatario_remetente when '#39'C' +
         #39' then '#39'CLIENTE'#39
@@ -528,6 +533,30 @@ object DMNaturezaOperacao: TDMNaturezaOperacao
       Visible = False
       FixedChar = True
       Size = 3
+    end
+    object fdqryPESQUISA_NAT_OPNOP_EMPRESA: TIntegerField
+      FieldName = 'NOP_EMPRESA'
+      Origin = 'NOP_EMPRESA'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+      Visible = False
+    end
+    object fdqryPESQUISA_NAT_OPNOP_STATUS: TStringField
+      FieldName = 'NOP_STATUS'
+      Origin = 'NOP_STATUS'
+      Visible = False
+      Size = 1
+    end
+    object fdqryPESQUISA_NAT_OPNOP_EMITIR_RECEBER: TStringField
+      FieldName = 'NOP_EMITIR_RECEBER'
+      Origin = 'NOP_EMITIR_RECEBER'
+      Visible = False
+      Size = 1
+    end
+    object fdqryPESQUISA_NAT_OPNOP_MENSAGEM: TBlobField
+      FieldName = 'NOP_MENSAGEM'
+      Origin = 'NOP_MENSAGEM'
+      Visible = False
     end
   end
 end

@@ -38,7 +38,7 @@ uses
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
   dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, System.JSON, dxSkinWXI,
-  dxUIAClasses;
+  dxUIAClasses, cxPC;
 
 type
   TFrmManProdutoLocacao = class(TFrmManPadrao)
@@ -118,8 +118,7 @@ type
     dbedtESTOQUE_RESERVADO: TcxDBTextEdit;
     edtEstoqueLoja: TJvCalcEdit;
     edtEstoqueDeposito: TJvCalcEdit;
-    dbedtESTOQUE_PRODUTO1: TcxDBTextEdit;
-    btnAlterarEstoque: TSpeedButton;
+    dbedtESTOQUE_PRODUTO: TcxDBTextEdit;
 //    Label4: TLabel;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -139,12 +138,14 @@ type
     procedure dbedtPRD_DESCRICAOExit(Sender: TObject);
     procedure dbedtPRD_MARCAButtonClick(Sender: TObject);
     procedure dbedtPRD_GRUPOButtonClick(Sender: TObject);
-    procedure btnAlterarEstoqueClick(Sender: TObject);
+    procedure dbedtESTOQUE_PRODUTO1ButtonClick(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
     procedure AjustarControlesTela();
     procedure CarregarImagemProduto;
+
+    procedure AbrirProdutoMov(pAcao: String);
   public
     { Public declarations }
   end;
@@ -157,7 +158,51 @@ implementation
 {$R *.dfm}
 
 uses UDMProduto, UClassProduto, UClassGlobal, UClassAuditoria, UDMAuditoria,
-  UManProdGrupo,  UDMBase, UClassExportaProdutoTXT, UManAcertoEstoque;
+  UManProdGrupo,  UDMBase, UClassExportaProdutoTXT, UManAcertoEstoque,
+  UManProdutoMovimento;
+
+procedure TFrmManProdutoLocacao.AbrirProdutoMov(pAcao: String);
+var
+  ParametroAberturaRel: TParametro;
+begin
+  try
+    if (DMProduto.fdqryLISTA_PRODUTO_MOV.RecordCount = 0) and (pAcao <> 'I') then
+      Exit;
+
+    if (DMProduto.fdqryLISTA_PRODUTO_MOVPRDM_ORIGEM_MOVIMENTO.AsString <> 'MANUAL') then
+    begin
+      if (pAcao = 'A') then
+        raise Exception.Create('Só é possível alterar movimento de origem MANUAL')
+      else if (pAcao = 'E') then
+        raise Exception.Create('Só é possível excluir movimento de origem MANUAL');
+    end;
+
+    try
+      ParametroAberturaRel.pInteger01 := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
+      ParametroAberturaRel.pInteger02 := DMProduto.fdqryLISTA_PRODUTO_MOVPRDM_SEQUENCIA.AsInteger;
+      FrmManProdutoMovimento := TFrmManProdutoMovimento.Create(Self, pAcao, ParametroAberturaRel);
+      if (FrmManProdutoMovimento.ShowModal = mrOk) then
+      begin
+        if (pAcao <> 'V') then
+        begin
+          if (DMProduto.fdqryTB_PRODUTO.State in [dsInsert, dsEdit]) then
+            DMProduto.fdqryTB_PRODUTO.Post;
+          DMProduto.fdqryTB_PRODUTO.Refresh;
+          DMProduto.fdqryTB_PRODUTO.Edit;
+        end;
+      end;
+    finally
+      FreeAndNil(FrmManProdutoMovimento);
+    end;
+
+    DMProduto.fdqryLISTA_PRODUTO_MOV.Refresh;
+  except
+    on E: Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMProduto.fdqryTB_PRODUTO), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
 
 procedure TFrmManProdutoLocacao.AjustarControlesTela;
 begin
@@ -180,27 +225,6 @@ begin
 
   if (Acao = 'A') then
     dbedtPRD_PRECO_VENDA.SetFocus;
-end;
-
-procedure TFrmManProdutoLocacao.btnAlterarEstoqueClick(Sender: TObject);
-var
-  ParametroAberturaRel: TParametro;
-begin
-  try
-    try
-      ParametroAberturaRel.pInteger02 := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
-      FrmManAcertoEstoque := TFrmManAcertoEstoque.Create(Self, 'I', ParametroAberturaRel);
-      if (FrmManAcertoEstoque.ShowModal = mrOk) then;
-        dbedtESTOQUE_PRODUTO1.Text := CurrToStr(FrmManAcertoEstoque.vEstoqueNovo);
-    finally
-      FreeAndNil(FrmManAcertoEstoque);
-    end;
-  except
-    on E: Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMProduto.fdqryTB_PRODUTO), mtWarning, [mbOK], 0);
-    end;
-  end;
 end;
 
 procedure TFrmManProdutoLocacao.btnAlterarGrupoClick(Sender: TObject);
@@ -392,6 +416,13 @@ begin
   end;
 end;
 
+procedure TFrmManProdutoLocacao.dbedtESTOQUE_PRODUTO1ButtonClick(
+  Sender: TObject);
+begin
+  inherited;
+  AbrirProdutoMov('I');
+end;
+
 procedure TFrmManProdutoLocacao.dbedtPRD_DESCRICAOExit(Sender: TObject);
 begin
   inherited;
@@ -504,7 +535,7 @@ end;
 procedure TFrmManProdutoLocacao.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_PRODUTO', DMProduto.fdqryTB_PRODUTOPRD_ID.AsString, DMProduto.fdtrnsProduto);

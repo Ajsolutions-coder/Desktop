@@ -1,29 +1,32 @@
 inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
   Caption = 'Filtro de Produtos'
-  ClientHeight = 345
+  ClientHeight = 344
   ClientWidth = 312
-  ExplicitWidth = 324
+  ExplicitWidth = 328
   ExplicitHeight = 383
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 285
+    Top = 284
     Width = 312
-    ExplicitTop = 284
-    ExplicitWidth = 496
+    ExplicitTop = 285
+    ExplicitWidth = 312
     inherited btnCancelar: TcxButton
       Left = 7
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 191
+      ExplicitLeft = 7
     end
     inherited btnConfirmar: TcxButton
       Left = 108
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 292
+      ExplicitLeft = 108
     end
     inherited btnFechar: TcxButton
       Left = 209
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 393
+      ExplicitLeft = 209
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
     object chkMostrarInativos: TcxCheckBox
       Left = 12
@@ -49,23 +52,23 @@ inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
   end
   inherited pnlDados: TPanel
     Width = 312
-    Height = 285
-    ExplicitWidth = 496
-    ExplicitHeight = 284
+    Height = 284
+    ExplicitWidth = 312
+    ExplicitHeight = 285
     inherited pgcManutencao: TPageControl
       Width = 308
-      Height = 281
-      ExplicitWidth = 492
-      ExplicitHeight = 280
+      Height = 280
+      ExplicitWidth = 308
+      ExplicitHeight = 281
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 300
-        ExplicitHeight = 253
+        ExplicitHeight = 252
         inherited pnlDadosPrincipais: TPanel
           Width = 300
-          Height = 253
+          Height = 252
           ParentFont = False
-          ExplicitWidth = 484
-          ExplicitHeight = 252
+          ExplicitWidth = 300
+          ExplicitHeight = 253
           object pnlDiversos: TPanel
             Left = 2
             Top = 2
@@ -77,7 +80,6 @@ inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 480
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -131,8 +133,6 @@ inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitTop = 8
-              ExplicitWidth = 333
               object edtCodigo: TcxTextEdit
                 Left = 10
                 Top = 32
@@ -161,7 +161,6 @@ inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 480
             object grpMarca: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -177,9 +176,6 @@ inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitLeft = 15
-              ExplicitTop = 14
-              ExplicitWidth = 232
               object edtCodigoMarca: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -274,7 +270,6 @@ inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 480
             object grpGrupo: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -290,8 +285,6 @@ inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitTop = 6
-              ExplicitWidth = 232
               object edtCodigoGrupo: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -387,7 +380,6 @@ inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
             Padding.Bottom = 3
             TabOrder = 3
             Visible = False
-            ExplicitWidth = 480
             object GroupBox1: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -403,7 +395,6 @@ inherited FrmFtrProdutoLocacao: TFrmFtrProdutoLocacao
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 466
               object edtCodigoFornecedor: TJvComboEdit
                 Left = 10
                 Top = 32

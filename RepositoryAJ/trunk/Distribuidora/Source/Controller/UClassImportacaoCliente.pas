@@ -2,7 +2,7 @@ unit UClassImportacaoCliente;
 
 interface
 
-  uses System.SysUtils, Vcl.Dialogs, Vcl.Forms, firedac.comp.client, Data.DB, System.StrUtils, UClassCliente;
+  uses System.SysUtils, Vcl.Dialogs, Vcl.Forms, firedac.comp.client, Data.DB, System.StrUtils, UClassCliente, UClassRecebimento;
 
   Type
     TClienteEndereco = Class
@@ -55,9 +55,11 @@ Published
   function IncluirEnderecoCliente(pObjEndereco: TClienteEndereco) : Integer;
   function IncluirCNPJCliente(objCliente: TCliente): Boolean;
 
+  function IncluirContasReceber(objRecebimento : TRecebimento) : boolean;
+
 implementation
 
-  uses UDMBase, UClassGlobal;
+  uses UDMBase, UClassGlobal, UDMRecebimento;
 
 function IncluirCliente(objCliente : TCliente) : boolean;
 var
@@ -100,6 +102,7 @@ begin
         ParamByName('cli_cep').AsString                    := objCliente.CliCep;
         ParamByName('cli_bairro').AsString                 := objCliente.CliBairro;
         ParamByName('cli_observacao').AsString             := objCliente.CliObservacao;
+        ParamByName('cli_contato').AsString                := objCliente.CliContato;
 
         if (objCliente.CliCidade.CidId > 0) then
           ParamByName('cli_cidade').AsInteger              := objCliente.CliCidade.CidId
@@ -110,7 +113,6 @@ begin
         ParamByName('cli_fax').AsString                    := objCliente.CliFax;
         ParamByName('cli_celular').AsString                := objCliente.CliCelular;
         ParamByName('cli_email').AsString                  := objCliente.CliEmail;
-        ParamByName('cli_contato').AsString                := EmptyStr;
         ParamByName('cli_dt_cadastro').AsDate              := objCliente.CliDtCadastro;
         ParamByName('cli_dt_nascimento').AsDate            := objCliente.CliDtNascimento;
         ParamByName('cli_status').AsString                 := objCliente.CliStatus;
@@ -121,6 +123,7 @@ begin
         ParamByName('cli_editado').AsString                := 'S';
         ParamByName('cli_prazo').AsInteger                 := 30;
         ParamByName('cli_comprador_autorizado_1').AsString := EmptyStr;
+        ParamByName('cli_comprador_autorizado_2').AsString := EmptyStr;
         ParamByName('cli_comprador_autorizado_2').AsString := EmptyStr;
 
         if (objCliente.CliGrupo > 0) then
@@ -296,4 +299,26 @@ begin
     FreeAndNil(Query);
   end;
 end;
+
+function IncluirContasReceber(objRecebimento : TRecebimento) : boolean;
+begin
+  Result := False;
+
+  try
+    UClassRecebimento.IncluirRecebimento(objRecebimento, DMbase.fdtrnsBase);
+  except
+    on E : Exception do
+    begin
+      Result := False;
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+      Exit;
+    end;
+  end;
+
+  if DMBase.fdtrnsBase.Active then
+    dmbase.fdtrnsBase.CommitRetaining;
+
+  Result := True;
+end;
+
 end.

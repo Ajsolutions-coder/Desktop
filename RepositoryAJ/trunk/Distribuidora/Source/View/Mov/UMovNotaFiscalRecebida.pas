@@ -42,7 +42,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovNotaFiscalRecebida = class(TFrmCadPadrao)
@@ -77,7 +78,6 @@ type
     N1: TMenuItem;
     procedure btnAlterarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
@@ -85,6 +85,7 @@ type
     procedure ImportarCTe1Click(Sender: TObject);
     procedure mniAtualizaNCMCESTnoProduto1Click(Sender: TObject);
     procedure btnConfiguraClick(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -204,8 +205,7 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovNotaFiscalRecebida.FormClose(Sender: TObject;
-  var Action: TCloseAction);
+procedure TFrmMovNotaFiscalRecebida.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassNotaFiscalRecebida.FecharQueryLista();

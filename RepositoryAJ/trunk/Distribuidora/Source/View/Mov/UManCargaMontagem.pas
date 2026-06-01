@@ -25,7 +25,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter;
+  dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxButtons;
 
 type
   TFrmManCargaMotagem = class(TFrmManPadrao)
@@ -117,8 +122,6 @@ type
     cxgrdItensDBTableView1PEVI_PESO_LIQUIDO: TcxGridDBColumn;
     cxgrdItensDBTableView1PEVI_METRAGEM: TcxGridDBColumn;
     cxgrdbtblvwItensPRODUTO_NEGATIVO: TcxGridDBColumn;
-    btnExcluirItem: TBitBtn;
-    btnAlterarPedido: TBitBtn;
     cxgrdbtblvwItensNOP_DESCRICAO: TcxGridDBColumn;
     cxgrdbtblvwItensPEV_DT_ENTREGA: TcxGridDBColumn;
     cxgrdbtblvwItensPEV_AJUSTE: TcxGridDBColumn;
@@ -134,6 +137,8 @@ type
     SalvarGrade1: TMenuItem;
     ResetarGrade1: TMenuItem;
     gridItensDBTableView1PEV_STATUS: TcxGridDBColumn;
+    btnAlterarPedido: TcxButton;
+    btnExcluirItem: TcxButton;
     procedure btnFiltrarClick(Sender: TObject);
     procedure cxgrdbclmnItensPEV_CARGA_ORDEMPropertiesChange(Sender: TObject);
     procedure cxgrdbclmnItensPEV_CARGA_ORDEMPropertiesEditValueChanged(

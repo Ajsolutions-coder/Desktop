@@ -1,15 +1,15 @@
 inherited FrmOrcamentoSuprimentoSangria: TFrmOrcamentoSuprimentoSangria
   Caption = 'Manuten'#231#227'o de Valores'
-  ClientHeight = 633
+  ClientHeight = 409
   ClientWidth = 726
-  ExplicitWidth = 738
-  ExplicitHeight = 671
+  ExplicitWidth = 742
+  ExplicitHeight = 448
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 573
+    Top = 349
     Width = 726
-    ExplicitTop = 341
-    ExplicitWidth = 722
+    ExplicitTop = 573
+    ExplicitWidth = 726
     object lblCaixaDestino: TLabel [0]
       AlignWithMargins = True
       Left = 5
@@ -32,39 +32,41 @@ inherited FrmOrcamentoSuprimentoSangria: TFrmOrcamentoSuprimentoSangria
     inherited btnCancelar: TcxButton
       Left = 421
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 417
     end
     inherited btnConfirmar: TcxButton
       Left = 522
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 518
+      ExplicitLeft = 522
     end
     inherited btnFechar: TcxButton
       Left = 623
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 619
+      ExplicitLeft = 623
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 726
-    Height = 573
-    ExplicitWidth = 722
-    ExplicitHeight = 341
+    Height = 349
+    ExplicitWidth = 726
+    ExplicitHeight = 573
     inherited pgcManutencao: TPageControl
       Width = 722
-      Height = 569
-      ExplicitWidth = 718
-      ExplicitHeight = 337
+      Height = 345
+      ExplicitWidth = 722
+      ExplicitHeight = 569
       inherited tsDadosPrincipais: TTabSheet
         TabVisible = False
         ExplicitTop = 6
         ExplicitWidth = 714
-        ExplicitHeight = 559
+        ExplicitHeight = 335
         inherited pnlDadosPrincipais: TPanel
           Width = 714
-          Height = 559
+          Height = 335
           ExplicitWidth = 714
-          ExplicitHeight = 328
+          ExplicitHeight = 559
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -96,7 +98,7 @@ inherited FrmOrcamentoSuprimentoSangria: TFrmOrcamentoSuprimentoSangria
             Left = 2
             Top = 64
             Width = 710
-            Height = 201
+            Height = 121
             Align = alTop
             TabOrder = 1
             object lbl1: TLabel
@@ -250,9 +252,10 @@ inherited FrmOrcamentoSuprimentoSangria: TFrmOrcamentoSuprimentoSangria
           object grpDescricao: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 308
+            Top = 188
             Width = 704
             Height = 69
+            Align = alTop
             Caption = '| Descri'#231#227'o da Opera'#231#227'o |'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -261,6 +264,7 @@ inherited FrmOrcamentoSuprimentoSangria: TFrmOrcamentoSuprimentoSangria
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitTop = 308
             object edtDescricao: TEdit
               Left = 10
               Top = 25
@@ -279,10 +283,10 @@ inherited FrmOrcamentoSuprimentoSangria: TFrmOrcamentoSuprimentoSangria
           object grpCaixaDestino: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 486
+            Top = 263
             Width = 704
             Height = 68
-            Align = alBottom
+            Align = alTop
             Caption = '| Caixa de Destino |'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -291,7 +295,7 @@ inherited FrmOrcamentoSuprimentoSangria: TFrmOrcamentoSuprimentoSangria
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
-            ExplicitTop = 255
+            ExplicitTop = 486
             DesignSize = (
               704
               68)

@@ -26,7 +26,12 @@ uses
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
   dxSkinscxPCPainter, UClassGlobal, dxSkinMetropolis, dxSkinMetropolisDark,
   dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, cxCustomData, cxFilter,
-  cxData, ACBrBase, ACBrEnterTab;
+  cxData, ACBrBase, ACBrEnterTab, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TFrmManFechamentoCaixaNFCe = class(TFrmManPadrao)
@@ -360,7 +365,7 @@ begin
     if (vSistema = 'F') then
     begin
       if (Acao = 'I') and (MessageDlg('Deseja Imprimir Fechamento?', mtConfirmation, mbYesNo, 0) = mrYes) then
-        UClassFechamentoCaixa.ImprimirFechamentoCaixa(vFechamento);
+        UClassFechamentoCaixa.ImprimirFechamentoCaixa(vFechamento, 0);
     end;
     ModalResult := mrOk;
     if (vDelivery = False) then
@@ -549,7 +554,7 @@ end;
 procedure TFrmManFechamentoCaixaNFCe.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_FECHAMENTO_CAIXA', DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsString, DMFechamentoCaixa.fdtrnsFechamentoCaixa);
@@ -560,7 +565,7 @@ function TFrmManFechamentoCaixaNFCe.ValidarCampos(var mensagem: string): Boolean
 begin
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'CAIXA DESTINO', dbedtFHC_CAIXA.Text)) then
   begin
-    pgcManutencao.ActivePage := tsDadosPrincipais;
+    pgcManutencao.ActivePageIndex := tsDadosPrincipais.PageIndex;
     dbedtFHC_CAIXA.SetFocus;
     Result := False;
     Exit;

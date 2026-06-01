@@ -21,7 +21,12 @@ uses
   dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic,
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
-  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue;
+  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, cxButtons;
 
 type
   TfrmManDevolucaoItem = class(TFrmManPadrao)
@@ -113,7 +118,8 @@ begin
 //      dbedtDEVI_REFERENCIA.Visible := False;
 //      dbedtDEVI_PRODUTO.Visible := True;
 //    end;
-
+
+
     if (DMDevolucao.fdqryTB_DEVOLUCAODEV_AVULSA.AsString = 'S') then
     begin
       if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
@@ -484,7 +490,7 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'R';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMDevolucao.fdqryTB_DEVOLUCAO_ITEMDEVI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMDevolucao.fdqryTB_DEVOLUCAO_ITEMDEVI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         CarregarDadosProduto;
         if (dbedtDEVI_QUANTIDADE.Enabled) then
           dbedtDEVI_QUANTIDADE.SetFocus;

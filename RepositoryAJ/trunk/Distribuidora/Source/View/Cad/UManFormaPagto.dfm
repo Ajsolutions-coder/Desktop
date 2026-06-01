@@ -1,54 +1,57 @@
 inherited FrmManFormaPagto: TFrmManFormaPagto
   Caption = 'Manuten'#231#227'o de Forma de Pagamento'
-  ClientHeight = 461
+  ClientHeight = 480
   ClientWidth = 990
-  ExplicitWidth = 1002
-  ExplicitHeight = 499
+  ExplicitWidth = 1006
+  ExplicitHeight = 519
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 401
+    Top = 420
     Width = 990
-    ExplicitTop = 400
-    ExplicitWidth = 986
+    ExplicitTop = 420
+    ExplicitWidth = 990
     inherited btnCancelar: TcxButton
       Left = 685
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 681
+      ExplicitLeft = 685
     end
     inherited btnConfirmar: TcxButton
       Left = 786
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 782
+      ExplicitLeft = 786
     end
     inherited btnFechar: TcxButton
       Left = 887
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 883
+      ExplicitLeft = 887
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 990
-    Height = 401
-    ExplicitWidth = 986
-    ExplicitHeight = 400
+    Height = 420
+    ExplicitWidth = 990
+    ExplicitHeight = 420
     inherited pgcManutencao: TPageControl
       Width = 986
-      Height = 397
-      ExplicitWidth = 982
-      ExplicitHeight = 396
+      Height = 416
+      ExplicitWidth = 986
+      ExplicitHeight = 416
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 978
-        ExplicitHeight = 369
+        ExplicitHeight = 388
         inherited pnlDadosPrincipais: TPanel
           Width = 978
-          Height = 369
-          ExplicitWidth = 974
-          ExplicitHeight = 368
+          Height = 388
+          ExplicitWidth = 978
+          ExplicitHeight = 388
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
             Width = 696
-            Height = 365
+            Height = 384
             Align = alLeft
             BevelInner = bvRaised
             BevelOuter = bvLowered
@@ -59,7 +62,6 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 364
             object Label1: TLabel
               Left = 10
               Top = 8
@@ -609,7 +611,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               Left = 10
               Top = 165
               Width = 271
-              Height = 68
+              Height = 85
               Caption = '| Despesas Acess'#243'rias |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -620,7 +622,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               TabOrder = 11
               object lbl7: TLabel
                 Left = 94
-                Top = 21
+                Top = 29
                 Width = 68
                 Height = 13
                 Caption = 'Valor Despesa'
@@ -633,7 +635,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               end
               object lbl8: TLabel
                 Left = 175
-                Top = 21
+                Top = 29
                 Width = 86
                 Height = 13
                 Caption = 'Valor M'#225'x. Pedido'
@@ -646,7 +648,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               end
               object lbl9: TLabel
                 Left = 8
-                Top = 22
+                Top = 30
                 Width = 82
                 Height = 13
                 Caption = 'Aplicar no pedido'
@@ -659,7 +661,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               end
               object dbcbbFPG_APLICAR_DESPESA: TJvDBComboBox
                 Left = 6
-                Top = 38
+                Top = 46
                 Width = 82
                 Height = 21
                 Style = csOwnerDrawFixed
@@ -688,7 +690,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               end
               object dbedtFPG_VALOR_DESPESA: TJvDBCalcEdit
                 Left = 94
-                Top = 37
+                Top = 45
                 Width = 75
                 Height = 21
                 Font.Charset = DEFAULT_CHARSET
@@ -704,7 +706,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               end
               object dbedtFPG_VALOR_PEDIDO_DESPESA: TJvDBCalcEdit
                 Left = 175
-                Top = 37
+                Top = 45
                 Width = 86
                 Height = 21
                 DisplayFormat = ',0.00'
@@ -783,7 +785,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               Left = 287
               Top = 165
               Width = 126
-              Height = 68
+              Height = 85
               Caption = '| Permiss'#245'es |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -792,6 +794,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 12
+              StyleElements = [seFont, seBorder]
               object dbchkFPG_AJUSTAR: TcxDBCheckBox
                 Left = 5
                 Top = 14
@@ -811,10 +814,11 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 0
+                Transparent = True
               end
               object dbchkFPG_APLICAR_ACRES_DESC: TcxDBCheckBox
                 Left = 5
-                Top = 30
+                Top = 36
                 Caption = 'Alterar Acr'#233's/Desc'
                 DataBinding.DataField = 'FPG_APLICAR_ACRES_DESC'
                 DataBinding.DataSource = DMFormaPagto.dsTB_FORMA_PAGTO
@@ -831,10 +835,11 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 1
+                Transparent = True
               end
               object dbchkFPG_EXPORTAR: TcxDBCheckBox
                 Left = 5
-                Top = 46
+                Top = 58
                 Caption = 'Exportar Tablet'
                 DataBinding.DataField = 'FPG_EXPORTAR'
                 DataBinding.DataSource = DMFormaPagto.dsTB_FORMA_PAGTO
@@ -851,13 +856,14 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 2
+                Transparent = True
               end
             end
             object grpUsarForma: TGroupBox
               Left = 419
               Top = 165
               Width = 153
-              Height = 68
+              Height = 85
               Caption = '| Usar a Forma |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -866,6 +872,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 13
+              StyleElements = [seFont, seBorder]
               object chckFPG_USAR_NFCE: TcxDBCheckBox
                 Left = 7
                 Top = 14
@@ -885,10 +892,11 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 0
+                Transparent = True
               end
               object chckFPG_PERMITIR_TROCO: TcxDBCheckBox
                 Left = 7
-                Top = 30
+                Top = 36
                 Caption = 'Permitir Troco'
                 DataBinding.DataField = 'FPG_PERMITIR_TROCO'
                 DataBinding.DataSource = DMFormaPagto.dsTB_FORMA_PAGTO
@@ -905,12 +913,13 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 1
+                Transparent = True
               end
-              object cxDBCheckBox1: TcxDBCheckBox
+              object chckFPG_USAR_CUPOM_EXPRESSO: TcxDBCheckBox
                 Left = 7
-                Top = 46
-                Caption = 'Imprime no Pedido?'
-                DataBinding.DataField = 'FPG_IMPRIME_NO_PEDIDO'
+                Top = 58
+                Caption = 'NFC-e Expresso'
+                DataBinding.DataField = 'FPG_USAR_CUPOM_EXPRESSO'
                 DataBinding.DataSource = DMFormaPagto.dsTB_FORMA_PAGTO
                 ParentFont = False
                 Properties.NullStyle = nssUnchecked
@@ -925,13 +934,14 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 2
+                Transparent = True
               end
             end
             object GroupBox1: TGroupBox
               Left = 578
               Top = 165
               Width = 107
-              Height = 68
+              Height = 85
               Caption = '| Ordem NFC-e |'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -940,9 +950,10 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 14
+              StyleElements = [seFont, seBorder]
               object dbedtFPG_ORDEM: TJvDBCalcEdit
                 Left = 7
-                Top = 15
+                Top = 20
                 Width = 87
                 Height = 21
                 DecimalPlaces = 0
@@ -960,7 +971,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               end
               object chckFPG_EMITIR_FINALIZAR: TcxDBCheckBox
                 Left = 7
-                Top = 34
+                Top = 39
                 Hint = 
                   'Marcando essa op'#231#227'o o sistema ir'#225' emitir o NFC-e ao finalizar a ' +
                   'venda'
@@ -982,6 +993,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 StyleDisabled.BorderColor = clWindowText
                 StyleDisabled.TextColor = clBtnText
                 TabOrder = 1
+                Transparent = True
                 Height = 38
                 Width = 100
               end
@@ -989,8 +1001,8 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
             object GroupBox6: TGroupBox
               AlignWithMargins = True
               Left = 10
-              Top = 239
-              Width = 562
+              Top = 256
+              Width = 552
               Height = 51
               Caption = '| Plano de Contas |'
               DoubleBuffered = False
@@ -1004,7 +1016,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               TabOrder = 15
               object edtDescPlanoContas: TcxTextEdit
                 Left = 180
-                Top = 23
+                Top = 20
                 Enabled = False
                 ParentFont = False
                 Properties.AutoSelect = False
@@ -1012,11 +1024,11 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 2
-                Width = 372
+                Width = 362
               end
               object dbedtFPG_PLANO_CONTAS: TJvDBComboEdit
                 Left = 10
-                Top = 23
+                Top = 20
                 Width = 66
                 Height = 21
                 DataField = 'FPG_PLANO_CONTAS'
@@ -1060,7 +1072,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               end
               object edtCodPlanoContas: TcxTextEdit
                 Left = 82
-                Top = 23
+                Top = 20
                 Enabled = False
                 ParentFont = False
                 Properties.Alignment.Horz = taCenter
@@ -1076,8 +1088,8 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
             object GroupBox2: TGroupBox
               AlignWithMargins = True
               Left = 10
-              Top = 296
-              Width = 562
+              Top = 313
+              Width = 552
               Height = 61
               Caption = '| Conta Banc'#225'ria |'
               DoubleBuffered = False
@@ -1193,7 +1205,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 Properties.HideSelection = False
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
-                Width = 280
+                Width = 270
               end
               object dbedtFPG_BANCO_AGENCIA: TcxDBTextEdit
                 Left = 108
@@ -1237,7 +1249,7 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
             object GroupBox3: TGroupBox
               AlignWithMargins = True
               Left = 568
-              Top = 240
+              Top = 257
               Width = 117
               Height = 117
               Margins.Top = 0
@@ -1274,12 +1286,10 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
                 Align = alClient
                 DataBinding.DataField = 'FPG_IMAGEM'
                 DataBinding.DataSource = DMFormaPagto.dsTB_FORMA_PAGTO
-                Properties.FitMode = ifmNormal
+                Properties.FitMode = ifmStretch
                 Properties.GraphicClassName = 'TdxPNGImage'
                 Properties.PopupMenuLayout.MenuItems = [pmiCut, pmiCopy, pmiPaste, pmiDelete, pmiLoad, pmiSave]
                 TabOrder = 0
-                ExplicitWidth = 676
-                ExplicitHeight = 133
                 Height = 84
                 Width = 107
               end
@@ -1289,16 +1299,14 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
             Left = 698
             Top = 2
             Width = 278
-            Height = 365
+            Height = 384
             Align = alClient
             TabOrder = 1
-            ExplicitLeft = 693
-            ExplicitTop = 4
             object cxgrdFormaPagto: TcxGrid
               Left = 1
               Top = 1
               Width = 276
-              Height = 363
+              Height = 382
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -1307,10 +1315,6 @@ inherited FrmManFormaPagto: TFrmManFormaPagto
               Font.Style = []
               ParentFont = False
               TabOrder = 0
-              ExplicitLeft = 700
-              ExplicitTop = 2
-              ExplicitWidth = 272
-              ExplicitHeight = 364
               object cxgrdFormaPagtoDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 ScrollbarAnnotations.CustomAnnotations = <>

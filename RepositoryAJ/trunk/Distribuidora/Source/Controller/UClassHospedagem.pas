@@ -18,7 +18,13 @@ Type
   procedure AbrirQueryLista();
   procedure FecharQueryLista();
   procedure FinalizarCadastro(Botao, Acao: string);
-  procedure FiltrarQuery(pNumero, pCliente: String; pData: TDate; pMostrarTudo: string = 'N');
+
+  procedure FiltrarQuery(pNumero, pCliente: String;
+                       pData: TDate;
+                       pMostrarTudo: String = 'N';
+                       pFiltroStatus: String = '';
+                       pFiltroAndar: Integer = 0);
+
   procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
   procedure AbrirQuery(pAbertura: TParametro);
   procedure FecharQuery;
@@ -110,6 +116,13 @@ Type
   procedure AbrirListaFormaPagto();
   procedure AtualizarPrevisaoSaida();
 
+  function VerificaSeJaExisteHospede(pId, pCliente: Integer): Boolean;
+
+  procedure AbrirQueryListaBloco();
+  procedure FecharQueryListaBloco();
+
+  function BuscarUltimaDiariaCliente(const AEmpresa, ACliente, AHospedagemAtual: Integer): Currency;
+
   var
     QryAnterior, QryNovo: TFDQuery;
     QryAnteriorHospede, QryNovoHospede: TFDQuery;
@@ -138,106 +151,36 @@ begin
   DMHospedagem.fdqryLISTA_RESERVADO.Refresh;
 end;
 
-procedure FiltrarQuery(pNumero, pCliente: String; pData: TDate; pMostrarTudo: string);
-var
-  SqlPadrao: String;
+procedure FiltrarQuery(pNumero, pCliente: String;
+                       pData: TDate;
+                       pMostrarTudo: String = 'N';
+                       pFiltroStatus: String = '';
+                       pFiltroAndar: Integer = 0);
 begin
+  // Valor padrão para data
+  if (pData = 0) then
+    pData := Date;
+
+  // Valor padrão de segurança caso venha string vazia explícita
+  if (pMostrarTudo = EmptyStr) then
+    pMostrarTudo := 'N';
+
   DMHospedagem.fdqryLISTA_HOSPEDAGEM.Close;
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Clear;
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add(' select                                                                                                          ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    case                                                                                                         ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('         when ((coalesce(tb_hospedagem.hos_id, 0) = 0) and (tb_apartamento.ap_status <> ''M'')) then ''L''       ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('         when ((coalesce(tb_hospedagem.hos_id, 0) = 0) and (tb_apartamento.ap_status = ''M'')) then ''M''        ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('         when (coalesce(tb_hospedagem.hos_id, 0) > 0) then tb_hospedagem.hos_status                              ');
 
-  if (pMostrarTudo = 'N') then
-  begin
-    DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('         when ((coalesce(tb_hospedagem.hos_id, 0) > 0) and (tb_hospedagem.hos_status = ''F'')) then tb_apartamento.ap_status ');
-    DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('         when ((coalesce(tb_hospedagem.hos_id, 0) > 0) and (tb_hospedagem.hos_status = ''R'')) then ''R''                    ');
-  end;
+  // Parâmetro fixo (empresa logada)
+  DMHospedagem.fdqryLISTA_HOSPEDAGEM.ParamByName('AP_EMPRESA').AsInteger    := TGlobal.GetInstance.EmpId;
 
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    end as status,                                                                                               ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_apartamento.ap_id,                                                                                        ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_apartamento.ap_descricao,                                                                                 ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_apartamento.ap_status,                                                                                    ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_tipo_ap.tap_abrev,                                                                                        ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_tipo_ap.tap_descricao,                                                                                    ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_empresa,                                                                                   ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_id,                                                                                        ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_status,                                                                                    ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_dt_inicio,                                                                                 ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_hr_inicio,                                                                                 ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_dt_termino,                                                                                ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_hr_termino,                                                                                ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_dt_chegada,                                                                                ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_hr_chegada,                                                                                ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_dt_saida,                                                                                  ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_hr_saida,                                                                                  ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_cliente,                                                                                   ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_apartamento,                                                                               ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_tipo_apartamento,                                                                          ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_convenio,                                                                                  ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_dt_lancamento,                                                                             ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_usuario,                                                                                   ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_pessoa_reservou,                                                                           ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_telefone_reservou,                                                                         ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_valor_diaria,                                                                              ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_desconto,                                                                                  ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_observacao,                                                                                ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_qtde_hospede,                                                                              ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_casal,                                                                                     ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_total_diaria,                                                                              ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_total_produtos,                                                                            ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_valor_total,                                                                               ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_valor_receber,                                                                             ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_valor_recebido,                                                                            ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_valor_dinheiro,                                                                            ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_valor_acrescimo,                                                                           ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_valor_desconto,                                                                            ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_tipo_acrescimo,                                                                            ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_tipo_desconto,                                                                             ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_acrescimo,                                                                                 ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_valor_diferenca,                                                                           ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_caixa,                                                                                     ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_placa,                                                                                     ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_dias,                                                                                      ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_hospedagem.hos_sub_total,                                                                                 ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_cliente.cli_rsocial_nome,                                                                                 ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_caixa.cax_descricao,                                                                                      ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    tb_usuario.usu_nome,                                                                                         ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('    (tb_apartamento.ap_status) as ap_situacao                                                                    ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add(' from tb_apartamento                                                                                             ');
+  // Data e flag "mostrar tudo do dia"
+  DMHospedagem.fdqryLISTA_HOSPEDAGEM.ParamByName('DATA').AsDate             := pData;
+  DMHospedagem.fdqryLISTA_HOSPEDAGEM.ParamByName('MOSTRAR_TUDO').AsString   := pMostrarTudo;
 
-  if (pMostrarTudo = 'N') then
-  begin
-    DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('   left outer join tb_hospedagem on (tb_apartamento.ap_empresa = tb_hospedagem.hos_empresa) and (tb_apartamento.ap_id = tb_hospedagem.hos_apartamento) and ');
-    DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('                                    ((:data between tb_hospedagem.hos_dt_chegada and tb_hospedagem.hos_dt_saida)) and (tb_hospedagem.hos_status <> ''F'') ');
-  end
-  else
-    DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('   left outer join tb_hospedagem on (tb_apartamento.ap_empresa = tb_hospedagem.hos_empresa) and (tb_apartamento.ap_id = tb_hospedagem.hos_apartamento) and ((:data between tb_hospedagem.hos_dt_chegada and tb_hospedagem.hos_dt_saida)) ');
+  // Filtros opcionais (0 ou string vazia = ignora o filtro)
+  DMHospedagem.fdqryLISTA_HOSPEDAGEM.ParamByName('AP_ID').AsInteger         := StrToIntDef(pNumero, 0);
+  DMHospedagem.fdqryLISTA_HOSPEDAGEM.ParamByName('CLIENTE').AsInteger       := StrToIntDef(pCliente, 0);
+  DMHospedagem.fdqryLISTA_HOSPEDAGEM.ParamByName('FILTRO_STATUS').AsString  := pFiltroStatus;
+  DMHospedagem.fdqryLISTA_HOSPEDAGEM.ParamByName('FILTRO_ANDAR').AsInteger  := pFiltroAndar;
 
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('   left outer join tb_cliente on (tb_hospedagem.hos_empresa = tb_cliente.cli_empresa) and (tb_hospedagem.hos_cliente = tb_cliente.cli_id) ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('   left outer join tb_usuario on (tb_hospedagem.hos_usuario = tb_usuario.usu_id)                                 ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('   left outer join tb_caixa on (tb_hospedagem.hos_empresa = tb_caixa.cax_empresa) and (tb_hospedagem.hos_caixa = tb_caixa.cax_id) ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('   left outer join tb_tipo_ap on (tb_apartamento.ap_empresa = tb_tipo_ap.tap_empresa) and (tb_apartamento.ap_tipo_ap = tb_tipo_ap.tap_id) ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('   where                                                                                        ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('      (                                                                                         ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('         (tb_apartamento.ap_empresa = :ap_empresa)                                              ');
-
-  if (pNumero <> EmptyStr) then
-    DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add(' and (tb_apartamento.ap_id = ' + pNumero + ')');
-
-  if (pCliente <> EmptyStr) then
-    DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add(' and (tb_hospedagem.hos_cliente = ' + pCliente + ')');
-
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('      )                                                                                         ');
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Add('   order by 2, 8                                                                                ');
-
-//  DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
-
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.ParamByName('ap_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.ParamByName('data').AsDate := pData;
-  DMHospedagem.fdqryLISTA_HOSPEDAGEM.Open();
+  DMHospedagem.fdqryLISTA_HOSPEDAGEM.Open;
 end;
 
 procedure AbrirQuery(pAbertura: TParametro);
@@ -699,6 +642,12 @@ begin
     DMHospedagem.fdqryTB_HOSP_HOSPEDEHHOS_HORA_CHEGADA.AsDateTime  := getNow;
     DMHospedagem.fdqryTB_HOSP_HOSPEDEHHOS_USUARIO.AsInteger        := TGlobal.GetInstance.UsuId;
     DMHospedagem.fdqryTB_HOSP_HOSPEDEHHOS_IMPRESSO.AsString        := 'N';
+
+    if pAbertura.pInteger03 > 0  then
+      DMHospedagem.fdqryTB_HOSP_HOSPEDEHHOS_CLIENTE.AsInteger := pAbertura.pInteger03;
+
+    if not(pAbertura.pString02 = EmptyStr) then
+      DMHospedagem.fdqryTB_HOSP_HOSPEDEHHOS_PLACA.AsString := pAbertura.pString02;
 
   end;
   if (Acao = 'A') then
@@ -2394,4 +2343,110 @@ begin
     DMHospedagem.fdqryLISTA_HOSPEDAGEM.Refresh;
   end;
 end;
+
+function VerificaSeJaExisteHospede(pId, pCliente: Integer): Boolean;
+var
+  QuerySel: TFDQuery;
+begin
+  QuerySel := TFDQuery.Create(nil);
+
+  try
+    QuerySel.Connection := DMBase.fdconBase;
+    QuerySel.Transaction := DMHospedagem.fdtrnsHospedagem;
+    QuerySel.Close;
+    QuerySel.SQL.Clear;
+    QuerySel.SQL.Add(' select                                         ');
+    QuerySel.SQL.Add('   h.hhos_cliente                               ');
+    QuerySel.SQL.Add('from TB_HOSP_HOSPEDE h                          ');
+    QuerySel.SQL.Add('where                                           ');
+    QuerySel.SQL.Add('      h.hhos_empresa     = :hhos_empresa        ');
+    QuerySel.SQL.Add('  and h.hhos_hospedagem = :hhos_hospedagem      ');
+    QuerySel.SQL.Add('  and h.hhos_cliente    = :hhos_cliente         ');
+    QuerySel.ParamByName('hhos_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    QuerySel.ParamByName('hhos_hospedagem').AsInteger := pId;
+    QuerySel.ParamByName('hhos_cliente').AsInteger := pCliente;
+    QuerySel.Open();
+    Result := (QuerySel.FieldByName('hhos_cliente').AsInteger > 0);
+  finally
+    FreeAndNil(QuerySel);
+  end;
+
+end;
+
+procedure AbrirQueryListaBloco();
+begin
+  DMHospedagem.fdqryLISTA_BLOCO.Close;
+  DMHospedagem.fdqryLISTA_BLOCO.ParamByName('ap_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMHospedagem.fdqryLISTA_BLOCO.Open();
+
+  DMHospedagem.fdqryLISTA_STATUS.Close;
+  DMHospedagem.fdqryLISTA_STATUS.ParamByName('ap_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+  DMHospedagem.fdqryLISTA_STATUS.Open();
+end;
+
+procedure FecharQueryListaBloco();
+begin
+  DMHospedagem.fdqryLISTA_BLOCO.Close;
+  DMHospedagem.fdqryLISTA_STATUS.Close;
+end;
+
+function BuscarUltimaDiariaCliente(const AEmpresa, ACliente, AHospedagemAtual: Integer): Currency;
+var
+  QuerySel: TFDQuery;
+begin
+  Result := 0;
+
+  QuerySel := TFDQuery.Create(nil);
+  try
+    with QuerySel do
+    begin
+      Connection := DMBase.fdconBase;
+      Transaction := DMHospedagem.fdtrnsHospedagem;
+
+      Close;
+      SQL.Clear;
+      SQL.Add(' SELECT FIRST 1 ');
+      SQL.Add('     H.HOS_VALOR_DIARIA ');
+      SQL.Add(' FROM TB_HOSPEDAGEM H ');
+
+      SQL.Add(' LEFT JOIN TB_CLIENTE C ');
+      SQL.Add('        ON C.CLI_EMPRESA = H.HOS_EMPRESA ');
+      SQL.Add('       AND C.CLI_ID      = H.HOS_CLIENTE ');
+
+      SQL.Add(' WHERE H.HOS_EMPRESA = :HOS_EMPRESA ');
+      SQL.Add('   AND H.HOS_STATUS  = ''F'' ');
+      SQL.Add('   AND H.HOS_ID     <> :HOS_ID_ATUAL ');
+      SQL.Add('   AND COALESCE(C.CLI_TIPO_PESSOA, '''') <> ''J'' ');
+
+      SQL.Add('   AND ( ');
+      SQL.Add('         H.HOS_CLIENTE = :HOS_CLIENTE ');
+
+      SQL.Add('         OR EXISTS ( ');
+      SQL.Add('             SELECT 1 ');
+      SQL.Add('             FROM TB_HOSP_HOSPEDE HH ');
+      SQL.Add('             WHERE HH.HHOS_EMPRESA    = H.HOS_EMPRESA ');
+      SQL.Add('               AND HH.HHOS_HOSPEDAGEM = H.HOS_ID ');
+      SQL.Add('               AND HH.HHOS_CLIENTE    = :HOS_CLIENTE ');
+      SQL.Add('         ) ');
+      SQL.Add('       ) ');
+
+      SQL.Add(' ORDER BY ');
+      SQL.Add('     H.HOS_DT_CHEGADA DESC, ');
+      SQL.Add('     H.HOS_HR_CHEGADA DESC, ');
+      SQL.Add('     H.HOS_ID DESC ');
+
+      ParamByName('HOS_EMPRESA').AsInteger   := AEmpresa;
+      ParamByName('HOS_CLIENTE').AsInteger   := ACliente;
+      ParamByName('HOS_ID_ATUAL').AsInteger  := AHospedagemAtual;
+
+      Open;
+
+      if not IsEmpty then
+        Result := FieldByName('HOS_VALOR_DIARIA').AsCurrency;
+    end;
+  finally
+    QuerySel.Free;
+  end;
+end;
+
 end.

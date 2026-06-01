@@ -36,7 +36,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, dxSkinWXI,
+  dxUIAClasses, cxProgressBar;
 
 type
   TFrmCadGondola = class(TFrmCadPadrao)
@@ -49,6 +50,9 @@ type
     cxgrdCadastroDBTableView1GDL_VALOR: TcxGridDBColumn;
     cxgrdCadastroDBTableView1GDL_UN: TcxGridDBColumn;
     cxgrdCadastroDBTableView1GDL_CODIGO_BARRAS: TcxGridDBColumn;
+    grpMarcar: TGroupBox;
+    btnMarcar: TcxButton;
+    btnDesmarcar: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
@@ -57,6 +61,8 @@ type
     procedure btnExcluirClick(Sender: TObject);
     procedure btnImprimirClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure btnMarcarClick(Sender: TObject);
+    procedure btnDesmarcarClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -104,6 +110,21 @@ procedure TFrmCadGondola.btnAlterarClick(Sender: TObject);
 begin
   inherited;
   AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadGondola.btnDesmarcarClick(Sender: TObject);
+begin
+  inherited;
+  try
+    UClassGondola.AlterarSelecao('N');
+    DMGondola.fdqryLISTA_GONDOLA.Refresh;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+
 end;
 
 procedure TFrmCadGondola.btnExcluirClick(Sender: TObject);
@@ -156,6 +177,20 @@ procedure TFrmCadGondola.btnIncluirClick(Sender: TObject);
 begin
   inherited;
   AbrirFormularioManutencao;
+end;
+
+procedure TFrmCadGondola.btnMarcarClick(Sender: TObject);
+begin
+  inherited;
+  try
+    UClassGondola.AlterarSelecao('S');
+    DMGondola.fdqryLISTA_GONDOLA.Refresh;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
 end;
 
 procedure TFrmCadGondola.btnVisualizarClick(Sender: TObject);

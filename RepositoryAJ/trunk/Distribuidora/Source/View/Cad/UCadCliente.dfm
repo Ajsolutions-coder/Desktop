@@ -2,20 +2,19 @@ inherited FrmCadCliente: TFrmCadCliente
   Caption = 'Clientes'
   ClientHeight = 599
   ClientWidth = 1144
-  OnDestroy = FormDestroy
-  ExplicitWidth = 1156
-  ExplicitHeight = 637
+  ExplicitWidth = 1160
+  ExplicitHeight = 638
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1144
     Height = 558
-    ExplicitWidth = 1140
-    ExplicitHeight = 557
+    ExplicitWidth = 1144
+    ExplicitHeight = 558
     inherited pnlControles: TPanel
       Top = 493
       Width = 1134
-      ExplicitTop = 492
-      ExplicitWidth = 1130
+      ExplicitTop = 493
+      ExplicitWidth = 1134
       object btnReceber: TcxButton [0]
         Left = 611
         Top = 2
@@ -73,49 +72,46 @@ inherited FrmCadCliente: TFrmCadCliente
         ExplicitLeft = 812
       end
       inherited btn1: TBitBtn
+        DoubleBuffered = True
         TabOrder = 9
       end
     end
     inherited pnlFiltro: TPanel
       Width = 1134
-      ExplicitWidth = 1130
+      ExplicitWidth = 1134
       DesignSize = (
         1134
         46)
-      inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 71
-      end
       inherited edtFiltro: TcxTextEdit
         Anchors = [akLeft, akTop, akRight]
-        ExplicitWidth = 537
+        ExplicitWidth = 541
         Width = 541
       end
       inherited chkTodaParte: TcxCheckBox
-        ExplicitLeft = 1030
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 155
+        ExplicitWidth = 159
         Width = 159
       end
       inherited btnConfigura: TcxButton
         Left = 1091
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1087
+        ExplicitLeft = 1091
       end
       inherited btnFiltrar: TcxButton
         Left = 1051
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1047
+        ExplicitLeft = 1051
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1134
-      Height = 415
-      ExplicitWidth = 1130
-      ExplicitHeight = 414
+      Height = 391
+      ExplicitWidth = 1134
+      ExplicitHeight = 391
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         FilterBox.Visible = fvNever
         FindPanel.InfoText = ''
@@ -170,75 +166,57 @@ inherited FrmCadCliente: TFrmCadCliente
         end
         object cxgrdCadastroDBTableView1CLI_IE_RG: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_IE_RG'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_ENDERECO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_ENDERECO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_COMPLEMENTO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_COMPLEMENTO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_NUMERO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_NUMERO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_BAIRRO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_BAIRRO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_CEP: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_CEP'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_TELEFONE: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_TELEFONE'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_FAX: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_FAX'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_CELULAR: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_CELULAR'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_EMAIL: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_EMAIL'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_CONTATO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_CONTATO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_DT_CADASTRO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_DT_CADASTRO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_DT_NASCIMENTO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_DT_NASCIMENTO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_LIMITE_CREDITO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_LIMITE_CREDITO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_VENDEDOR: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_VENDEDOR'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1EST_SIGLA: TcxGridDBColumn
           DataBinding.FieldName = 'EST_SIGLA'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_REGIAO: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_REGIAO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1REG_DESCRICAO: TcxGridDBColumn
           DataBinding.FieldName = 'REG_DESCRICAO'
-          Visible = False
         end
         object cxgrdCadastroDBTableView1CLI_TIPO_PESSOA: TcxGridDBColumn
           DataBinding.FieldName = 'CLI_TIPO_PESSOA'
@@ -285,21 +263,30 @@ inherited FrmCadCliente: TFrmCadCliente
     inherited pnlButoon: TPanel
       Top = 466
       Width = 1134
-      ExplicitTop = 465
-      ExplicitWidth = 1130
+      ExplicitTop = 466
+      ExplicitWidth = 1134
       inherited acttb1: TActionToolBar
-        Width = 1132
+        AlignWithMargins = True
+        Left = 4
+        Top = 4
+        Width = 1126
+        Height = 19
         ActionManager = actmgrLegenda
-        ExplicitLeft = 0
-        ExplicitTop = -2
         ExplicitWidth = 1132
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 442
+      ExplicitTop = 442
+      ExplicitWidth = 1134
+      ExplicitHeight = 24
+      Width = 1134
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1144
     Caption = 'Cadastro de Clientes'
-    ExplicitWidth = 1140
+    ExplicitWidth = 1144
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 40

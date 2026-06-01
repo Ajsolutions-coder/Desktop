@@ -1,57 +1,61 @@
 inherited FrmManCargaImprimir: TFrmManCargaImprimir
   Caption = 'Impress'#227'o de Carga'
-  ClientHeight = 239
+  ClientHeight = 256
   ClientWidth = 333
-  ExplicitWidth = 339
-  ExplicitHeight = 268
-  PixelsPerInch = 96
+  ExplicitWidth = 349
+  ExplicitHeight = 295
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 193
+    Top = 196
     Width = 333
-    ExplicitTop = 193
+    ExplicitTop = 179
     ExplicitWidth = 333
-    inherited btnFechar: TBitBtn
-      Left = 201
-      ExplicitLeft = 201
+    inherited btnCancelar: TcxButton
+      Left = 28
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 28
     end
-    inherited btnCancelar: TBitBtn
-      Left = 76
-      ExplicitLeft = 76
+    inherited btnConfirmar: TcxButton
+      Left = 129
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 129
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 200
-      ExplicitLeft = 200
+    inherited btnFechar: TcxButton
+      Left = 230
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 230
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 333
-    Height = 193
+    Height = 196
     ParentFont = False
     ExplicitWidth = 333
-    ExplicitHeight = 193
+    ExplicitHeight = 179
     inherited pgcManutencao: TPageControl
       Width = 329
-      Height = 189
+      Height = 192
       ExplicitWidth = 329
-      ExplicitHeight = 189
+      ExplicitHeight = 175
       inherited tsDadosPrincipais: TTabSheet
         TabVisible = False
-        ExplicitLeft = 4
         ExplicitTop = 6
         ExplicitWidth = 321
-        ExplicitHeight = 179
+        ExplicitHeight = 182
         inherited pnlDadosPrincipais: TPanel
           Width = 321
-          Height = 179
+          Height = 182
           ExplicitWidth = 321
-          ExplicitHeight = 179
+          ExplicitHeight = 165
           object grp2: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
             Width = 311
-            Height = 169
+            Height = 172
             Align = alClient
             Caption = '| Op'#231#245'es de impress'#227'o |'
             Font.Charset = DEFAULT_CHARSET
@@ -64,6 +68,7 @@ inherited FrmManCargaImprimir: TFrmManCargaImprimir
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 0
+            ExplicitHeight = 155
             object rdgrpOpcoes: TcxRadioGroup
               AlignWithMargins = True
               Left = 8
@@ -93,7 +98,8 @@ inherited FrmManCargaImprimir: TFrmManCargaImprimir
               Style.TextColor = clNavy
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 143
+              ExplicitHeight = 129
+              Height = 146
               Width = 295
               object chkValorTotal: TcxCheckBox
                 Left = 141
@@ -101,22 +107,20 @@ inherited FrmManCargaImprimir: TFrmManCargaImprimir
                 Caption = 'Valor Total'
                 Style.TextColor = clNavy
                 TabOrder = 3
-                Width = 77
               end
               object chkItens: TcxCheckBox
                 Left = 236
                 Top = 11
                 Caption = 'Itens'
                 Style.TextColor = clNavy
-                TabOrder = 4
-                Width = 55
+                TabOrder = 0
               end
               object edtAjuste: TJvCalcEdit
                 Left = 226
                 Top = 78
                 Width = 61
                 Height = 21
-                TabOrder = 5
+                TabOrder = 1
                 DecimalPlacesAlwaysShown = False
               end
               object chkAjuste: TcxCheckBox
@@ -124,8 +128,7 @@ inherited FrmManCargaImprimir: TFrmManCargaImprimir
                 Top = 78
                 Caption = 'Filtrar Ajuste'
                 Style.TextColor = clNavy
-                TabOrder = 6
-                Width = 85
+                TabOrder = 2
               end
             end
           end

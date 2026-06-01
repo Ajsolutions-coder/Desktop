@@ -13,7 +13,6 @@ uses
 
 type
   TDMVendedor = class(TDataModule)
-    fdtrnsVendedor: TFDTransaction;
     fdqryLISTA_VENDEDOR: TFDQuery;
     fdqryTB_VENDEDOR: TFDQuery;
     fdqryPESQUISA_VENDEDOR: TFDQuery;
@@ -377,6 +376,7 @@ type
     fdqryCOMISSAO_PARMASOFTRIT_DT_ACAO: TDateField;
     fdqryCOMISSAO_PARMASOFTRIT_VALOR: TBCDField;
     fdqryCOMISSAO_PARMASOFTVALOR_COMISSAO: TBCDField;
+    fdtrnsVendedor: TFDTransaction;
   private
     { Private declarations }
   public

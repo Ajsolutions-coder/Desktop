@@ -35,7 +35,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovMovimentoCaixa = class(TFrmCadPadrao)

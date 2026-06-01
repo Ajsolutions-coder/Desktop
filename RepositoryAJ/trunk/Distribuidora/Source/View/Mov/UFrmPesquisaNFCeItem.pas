@@ -21,7 +21,12 @@ uses
   cxClasses, Vcl.StdCtrls, cxGridLevel, cxGridCustomTableView, cxGridTableView,
   cxGridDBTableView, cxGridCustomView, cxGrid, Vcl.ExtCtrls, Vcl.Buttons, UClassGlobal,
   dxSkinMetropolis, dxSkinMetropolisDark, dxSkinOffice2013DarkGray,
-  dxSkinOffice2013LightGray, cxCustomData, cxFilter, cxData;
+  dxSkinOffice2013LightGray, cxCustomData, cxFilter, cxData, dxUIAClasses,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxDateRanges, dxScrollbarAnnotations;
 
 type
   TFrmPesquisaNFCeItem = class(TForm)
@@ -35,7 +40,6 @@ type
     cxStyle3: TcxStyle;
     cxStyle4: TcxStyle;
     cxStyle5: TcxStyle;
-    dxskncntrlr1: TdxSkinController;
     gridItensDBTableView1NFI_SEQUENCIA: TcxGridDBColumn;
     gridItensDBTableView1NFI_UNIDADE: TcxGridDBColumn;
     gridItensDBTableView1NFI_QUANTIDADE: TcxGridDBColumn;

@@ -1,38 +1,52 @@
 inherited frmftrBorderoCobranca: TfrmftrBorderoCobranca
   Caption = 'Filtro de Border'#244' de Cobran'#231'a'
-  ClientHeight = 165
+  ClientHeight = 178
   ClientWidth = 519
-  ExplicitWidth = 525
-  ExplicitHeight = 194
-  PixelsPerInch = 96
+  ExplicitWidth = 535
+  ExplicitHeight = 217
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 119
+    Top = 118
     Width = 519
-    inherited btnFechar: TBitBtn
-      Left = 387
+    ExplicitTop = 105
+    ExplicitWidth = 519
+    inherited btnCancelar: TcxButton
+      Left = 214
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 214
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 386
+    inherited btnConfirmar: TcxButton
+      Left = 315
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 315
     end
-    inherited btnCancelar: TBitBtn
-      Left = 258
+    inherited btnFechar: TcxButton
+      Left = 416
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 416
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 519
-    Height = 119
+    Height = 118
+    ExplicitWidth = 519
+    ExplicitHeight = 105
     inherited pgcManutencao: TPageControl
       Width = 515
-      Height = 115
+      Height = 114
+      ExplicitWidth = 515
+      ExplicitHeight = 101
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 362
+        ExplicitWidth = 507
+        ExplicitHeight = 86
         inherited pnlDadosPrincipais: TPanel
           Width = 507
-          Height = 87
+          Height = 86
+          ExplicitWidth = 507
+          ExplicitHeight = 73
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -44,9 +58,6 @@ inherited frmftrBorderoCobranca: TfrmftrBorderoCobranca
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitLeft = 4
-            ExplicitTop = 10
-            ExplicitWidth = 617
             object grpCodBordero: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -132,7 +143,6 @@ inherited frmftrBorderoCobranca: TfrmftrBorderoCobranca
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 3
-              ExplicitLeft = 479
               object edtAno: TcxTextEdit
                 Left = 10
                 Top = 32

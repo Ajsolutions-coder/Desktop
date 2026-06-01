@@ -1,5 +1,5 @@
 inherited FrmMovBorderoCompensarCartao: TFrmMovBorderoCompensarCartao
-  Caption = 'Sistema de Gest'#227'o - Financeiro'
+  Caption = 'Border'#244' Cart'#227'o de Cr'#233'dido'
   ClientHeight = 485
   ClientWidth = 914
   OnClose = FormClose
@@ -18,20 +18,24 @@ inherited FrmMovBorderoCompensarCartao: TFrmMovBorderoCompensarCartao
       ExplicitWidth = 904
       inherited btnFiltrar: TBitBtn
         Left = 93
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 93
       end
       inherited btnVisualizar: TBitBtn
         Left = 196
+        DoubleBuffered = True
         ExplicitLeft = 196
       end
       inherited btnIncluir: TBitBtn
         Left = 299
+        DoubleBuffered = True
         ExplicitLeft = 299
       end
       inherited btnAlterar: TBitBtn
         Left = 808
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 6
         Visible = False
@@ -41,6 +45,7 @@ inherited FrmMovBorderoCompensarCartao: TFrmMovBorderoCompensarCartao
       inherited btnExcluir: TBitBtn
         Left = 773
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 5
         Visible = False
@@ -49,16 +54,19 @@ inherited FrmMovBorderoCompensarCartao: TFrmMovBorderoCompensarCartao
       end
       inherited btnCancelar: TBitBtn
         Left = 402
+        DoubleBuffered = True
         TabOrder = 3
         ExplicitLeft = 402
       end
       inherited btnImprimir: TBitBtn
         Left = 505
+        DoubleBuffered = True
         TabOrder = 4
         ExplicitLeft = 505
       end
       inherited btnSair: TBitBtn
         Left = 709
+        DoubleBuffered = True
         ExplicitLeft = 709
       end
       inherited btnOpcoes: TcxButton
@@ -69,6 +77,7 @@ inherited FrmMovBorderoCompensarCartao: TFrmMovBorderoCompensarCartao
     inherited cxgrdCadastro: TcxGrid
       Width = 904
       Height = 318
+      ExplicitTop = 5
       ExplicitWidth = 904
       ExplicitHeight = 318
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

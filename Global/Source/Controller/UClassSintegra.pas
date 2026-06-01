@@ -93,12 +93,13 @@ function RetornarTotalizadores60A(pReducaoZ: Integer): TTotalizador60A;
 
 implementation
 
-uses UDMBase;
+uses UDMBase, USplash;
 
 
 Var
   DataInicial, DataFinal : TDate;
   vMes, vAno : Integer;
+  FSqlPadraoListaProduto, FSqlPadraoRegistro88EAN: string;
 
 procedure GerarSintegra(DtInicial, DtFinal, DtInventario: TDate; pMes, pAno: Integer; pFinalidade: string);
 begin
@@ -1316,38 +1317,59 @@ end;
 procedure GerarRegistro75;
 var
   wregistro75: TRegistro75;
+  i: integer;
 begin
   try
-    AbrirQueryProduto;
-    DMSintegra.fdqryLISTA_PRODUTO.First;
-    // Cria Registro 75
-    while (not (DMSintegra.fdqryLISTA_PRODUTO.Eof))do
-    begin
-      wregistro75             := TRegistro75.Create;
-      // Codigo Produto
-      wregistro75.Codigo      := Trim(DMSintegra.fdqryLISTA_PRODUTOPRD_ID.AsString);
-      // Data Inicial Sintegra
-      wregistro75.DataInicial := DataInicial;
-      // Data Final Sintegra
-      wregistro75.DataFinal   := DataFinal;
-      // Descrição Produto
-      wregistro75.Descricao   := Trim(DMSintegra.fdqryLISTA_PRODUTOPRD_DESCRICAO.AsString);
-      // Unidade Medida
-      wregistro75.Unidade     := Trim(DMSintegra.fdqryLISTA_PRODUTOPRD_UN_VENDA.AsString);
-      // NCM
-      if (Trim(DMSintegra.fdqryLISTA_PRODUTONCM_CODIGO.AsString) <> EmptyStr) then      
-        wregistro75.NCM := Trim(DMSintegra.fdqryLISTA_PRODUTONCM_CODIGO.AsString)
-      else  
-        wregistro75.NCM := '99999999';
+    try
 
-      //Adiciona Registro 75
-      DMSintegra.ACBrSintegra.Registros75.Add(wregistro75);
+      ConstruiSplash('Abrindo Registro 75.', 'V', True);
 
-      DMSintegra.fdqryLISTA_PRODUTO.Next;
+      AbrirQueryProduto;
+
+      DMSintegra.fdqryLISTA_PRODUTO.FetchAll;
+      DMSintegra.fdqryLISTA_PRODUTO.First;
+
+      FrmSplash.pbProgresso.Position := 1;
+      FrmSplash.pbProgresso.Properties.Min := 1;
+      FrmSplash.pbProgresso.Properties.Max := DMSintegra.fdqryLISTA_PRODUTO.RecordCount;
+
+      i := 0;
+
+      // Cria Registro 75
+      while (not (DMSintegra.fdqryLISTA_PRODUTO.Eof))do
+      begin
+        inc(i);
+        FrmSplash.pbProgresso.Position := i;
+        FrmSplash.pbProgresso.Refresh;
+
+        wregistro75             := TRegistro75.Create;
+        // Codigo Produto
+        wregistro75.Codigo      := Trim(DMSintegra.fdqryLISTA_PRODUTOPRD_ID.AsString);
+        // Data Inicial Sintegra
+        wregistro75.DataInicial := DataInicial;
+        // Data Final Sintegra
+        wregistro75.DataFinal   := DataFinal;
+        // Descrição Produto
+        wregistro75.Descricao   := Trim(DMSintegra.fdqryLISTA_PRODUTOPRD_DESCRICAO.AsString);
+        // Unidade Medida
+        wregistro75.Unidade     := Trim(DMSintegra.fdqryLISTA_PRODUTOPRD_UN_VENDA.AsString);
+        // NCM
+        if (Trim(DMSintegra.fdqryLISTA_PRODUTONCM_CODIGO.AsString) <> EmptyStr) then
+          wregistro75.NCM := Trim(DMSintegra.fdqryLISTA_PRODUTONCM_CODIGO.AsString)
+        else
+          wregistro75.NCM := '99999999';
+
+        //Adiciona Registro 75
+        DMSintegra.ACBrSintegra.Registros75.Add(wregistro75);
+
+        DMSintegra.fdqryLISTA_PRODUTO.Next;
+      end;
+    except
+      raise Exception.Create('Erro ao gerar registro 75');
     end;
+  finally
+    DestruirSplash;
     FecharQueryProduto;
-  except
-    raise Exception.Create('Erro ao gerar registro 75');
   end;
 end;
 
@@ -1355,33 +1377,38 @@ procedure GerarRegistro88EAN;
 var
   wregistro88: TRegistro88Ean;
 begin
+  ConstruiSplash('Abrindo Registro 88 EAN.', 'V', True);
   try
-    AbrirQueryRegistro88EAN(DataInicial, DataFinal);
-    DMSintegra.fdqryREGISTRO_88EAN.First;
-    while (not (DMSintegra.fdqryREGISTRO_88EAN.Eof))do
-    begin
-
-      if (Length(Trim(DMSintegra.fdqryREGISTRO_88EANPRDC_COD_BARRAS.AsString)) >= 8) Then
+    try
+      AbrirQueryRegistro88EAN(DataInicial, DataFinal);
+      DMSintegra.fdqryREGISTRO_88EAN.First;
+      while (not (DMSintegra.fdqryREGISTRO_88EAN.Eof))do
       begin
-        wregistro88 := TRegistro88Ean.Create;
-        //EAN padrão Indefinido
-        wregistro88.VersaoEan    := eanIndefinido;
-        case Length(Trim(DMSintegra.fdqryREGISTRO_88EANPRDC_COD_BARRAS.AsString)) of
-           8 : wregistro88.VersaoEan    := ean8;  //EAN TAMANHO 8
-          12 : wregistro88.VersaoEan    := ean12; //EAN TAMANHO 12
-          13 : wregistro88.VersaoEan    := ean13; //EAN TAMANHO 13
-          14 : wregistro88.VersaoEan    := ean14; //EAN TAMANHO 14
-        end;
-        wregistro88.Codigo       := DMSintegra.fdqryREGISTRO_88EANPRD_ID.AsInteger;
-        wregistro88.Descricao    := DMSintegra.fdqryREGISTRO_88EANPRD_DESCRICAO.AsString;
-        wregistro88.Unidade      := Trim(DMSintegra.fdqryREGISTRO_88EANPRD_UN_VENDA.AsString);
-        wregistro88.CodigoBarras := Trim(DMSintegra.fdqryREGISTRO_88EANPRDC_COD_BARRAS.AsString);
-        DMSintegra.ACBrSintegra.Registros88Ean.Add(wregistro88);
-      end;
 
-      DMSintegra.fdqryREGISTRO_88EAN.Next;
+        if (Length(Trim(DMSintegra.fdqryREGISTRO_88EANPRDC_COD_BARRAS.AsString)) >= 8) Then
+        begin
+          wregistro88 := TRegistro88Ean.Create;
+          //EAN padrão Indefinido
+          wregistro88.VersaoEan    := eanIndefinido;
+          case Length(Trim(DMSintegra.fdqryREGISTRO_88EANPRDC_COD_BARRAS.AsString)) of
+             8 : wregistro88.VersaoEan    := ean8;  //EAN TAMANHO 8
+            12 : wregistro88.VersaoEan    := ean12; //EAN TAMANHO 12
+            13 : wregistro88.VersaoEan    := ean13; //EAN TAMANHO 13
+            14 : wregistro88.VersaoEan    := ean14; //EAN TAMANHO 14
+          end;
+          wregistro88.Codigo       := DMSintegra.fdqryREGISTRO_88EANPRD_ID.AsInteger;
+          wregistro88.Descricao    := DMSintegra.fdqryREGISTRO_88EANPRD_DESCRICAO.AsString;
+          wregistro88.Unidade      := Trim(DMSintegra.fdqryREGISTRO_88EANPRD_UN_VENDA.AsString);
+          wregistro88.CodigoBarras := Trim(DMSintegra.fdqryREGISTRO_88EANPRDC_COD_BARRAS.AsString);
+          DMSintegra.ACBrSintegra.Registros88Ean.Add(wregistro88);
+        end;
+
+        DMSintegra.fdqryREGISTRO_88EAN.Next;
+      end;
+      FecharQueryRegistro88EAN;
+    finally
+      DestruirSplash;
     end;
-    FecharQueryRegistro88EAN;
   except
     raise Exception.Create('Erro ao gerar registro 88EAN');
   end;
@@ -1567,186 +1594,197 @@ begin
   DMSintegra.fdqryREGISTRO_60I.Open;
 end;
 
-procedure AbrirQueryRegistro88EAN(DataInicial, DataFinal : TDate);
-var
-  SqlPadrao : string;
+procedure AbrirQueryRegistro88EAN(DataInicial, DataFinal: TDate);
 begin
   DMSintegra.fdqryREGISTRO_88EAN.Close;
-  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMSintegra.fdqryREGISTRO_88EAN);
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Clear;
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add(SqlPadrao);
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add(' where (tb_produto.prd_empresa = :prd_empresa )                                           ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add(' and                                                                                      ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('    not(tb_prod_codigo_barras.prdc_cod_barras is null)                                    ');
 
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add(' and                                                                                      ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('     (tb_produto.prd_id in (                                                              ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             select distinct (tb_nota_fiscal_item.nfi_produto)            ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             from tb_nota_fiscal_item                                     ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             left outer join tb_nota_fiscal on (tb_nota_fiscal_item.nfi_empresa = tb_nota_fiscal.nf_empresa) and (tb_nota_fiscal_item.nfi_nota_fiscal = tb_nota_fiscal.nf_id)                   ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_natureza_operacao = tb_natureza_operacao.nop_id)     ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             where                                                                                                                                                                              ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                               tb_nota_fiscal_item.nfi_empresa = tb_produto.prd_empresa                                                                                                                         ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             and                                                                                                                                                                                ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                               (tb_nota_fiscal.nf_dt_emissao between :datainicial and :datafinal)                                                                                                               ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             and                                                                                                                                                                                ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                               (tb_nota_fiscal.nf_status <> ''C'')                                                                                                                                              ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             and                                                                                                                                                                                ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                               ((tb_nota_fiscal.nf_modelo = 55) or (tb_nota_fiscal.nf_modelo = 1))                                                                                                              ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             and                                                                                                                                                                                ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                               (                                                                                                                                                                                ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                                  (tb_natureza_operacao.nop_emitir_receber = ''E'') and ((tb_nota_fiscal.nf_status = ''T'') or (tb_nota_fiscal.nf_status = ''E'') or (tb_nota_fiscal.nf_status = ''C''))                                                     ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                                or                                                                                                                                                                              ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                                  (tb_natureza_operacao.nop_emitir_receber = ''R'')                                                                                                                               ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                                )                                                                                                                                                                               ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             order by tb_nota_fiscal.nf_dt_emissao, tb_nota_fiscal_item.nfi_nota_fiscal, tb_nota_fiscal_item.nfi_sequencia                                                                      ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                         )               ');
+  if Trim(FSqlPadraoRegistro88EAN) = '' then
+    FSqlPadraoRegistro88EAN := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMSintegra.fdqryREGISTRO_88EAN);
 
-  if ((DMSintegra.fdqryTB_SINTEGRASIN_CUPONS.AsString = 'S') or (DMSintegra.fdqryTB_SINTEGRASIN_CUPONS.AsString = EmptyStr)) then
+  with DMSintegra.fdqryREGISTRO_88EAN do
   begin
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('or                                       ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('    (tb_produto.prd_id in (                                                                                                                                                                            ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                            select distinct (tb_cupom_fiscal_item.cfii_produto)                                                                                                                        ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                            from tb_cupom_fiscal_item                                                                                                                                                  ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                            left outer join tb_cupom_fiscal on (tb_cupom_fiscal_item.cfii_empresa = tb_cupom_fiscal.cfi_empresa) and (tb_cupom_fiscal_item.cfii_cupom_fiscal = tb_cupom_fiscal.cfi_id) ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                            where                                                                                                                                                                      ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                              (tb_cupom_fiscal_item.cfii_empresa = tb_produto.prd_empresa)                                                                                                             ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                            and                                                                                                                                                                        ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                              (tb_cupom_fiscal_item.cfii_situacao <> ''C'')                                                                                                                            ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                            and                                                                                                                                                                        ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                              (tb_cupom_fiscal.cfi_dt_emissao between :datainicial and :datafinal)                                                                                                     ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                            and                                                                                                                                                                        ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                              (tb_cupom_fiscal.cfi_situacao <> ''C'')                                                                                                                                  ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                            order by tb_cupom_fiscal.cfi_dt_emissao, tb_cupom_fiscal_item.cfii_cupom_fiscal, tb_cupom_fiscal_item.cfii_sequencial                                                      ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                           )                                                                                                                                                                           ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                    )                                                                                                                                                                                  ');
+    SQL.Text := FSqlPadraoRegistro88EAN;
+
+    SQL.Add(' where (tb_produto.prd_empresa = :prd_empresa )');
+    SQL.Add('   and not (tb_prod_codigo_barras.prdc_cod_barras is null)');
+    SQL.Add('   and (');
+
+    SQL.Add('        tb_produto.prd_id in (');
+    SQL.Add('          select distinct tb_nota_fiscal_item.nfi_produto');
+    SQL.Add('            from tb_nota_fiscal_item');
+    SQL.Add('            left outer join tb_nota_fiscal');
+    SQL.Add('              on (tb_nota_fiscal_item.nfi_empresa = tb_nota_fiscal.nf_empresa)');
+    SQL.Add('             and (tb_nota_fiscal_item.nfi_nota_fiscal = tb_nota_fiscal.nf_id)');
+    SQL.Add('            left outer join tb_natureza_operacao');
+    SQL.Add('              on (tb_nota_fiscal.nf_natureza_operacao = tb_natureza_operacao.nop_id)');
+    SQL.Add('           where tb_nota_fiscal_item.nfi_empresa = tb_produto.prd_empresa');
+    SQL.Add('             and tb_nota_fiscal.nf_dt_emissao between :datainicial and :datafinal');
+    SQL.Add('             and tb_nota_fiscal.nf_status <> ''C''');
+    SQL.Add('             and ((tb_nota_fiscal.nf_modelo = 55) or (tb_nota_fiscal.nf_modelo = 1))');
+    SQL.Add('             and (');
+    SQL.Add('                  ((tb_natureza_operacao.nop_emitir_receber = ''E'') and');
+    SQL.Add('                   ((tb_nota_fiscal.nf_status = ''T'') or');
+    SQL.Add('                    (tb_nota_fiscal.nf_status = ''E'') or');
+    SQL.Add('                    (tb_nota_fiscal.nf_status = ''C'')))');
+    SQL.Add('                  or');
+    SQL.Add('                  (tb_natureza_operacao.nop_emitir_receber = ''R'')');
+    SQL.Add('                 )');
+    SQL.Add('        )');
+
+    if (DMSintegra.fdqryTB_SINTEGRASIN_CUPONS.AsString = 'S') or
+       (DMSintegra.fdqryTB_SINTEGRASIN_CUPONS.AsString = EmptyStr) then
+    begin
+      SQL.Add('        or tb_produto.prd_id in (');
+      SQL.Add('             select distinct tb_cupom_fiscal_item.cfii_produto');
+      SQL.Add('               from tb_cupom_fiscal_item');
+      SQL.Add('               left outer join tb_cupom_fiscal');
+      SQL.Add('                 on (tb_cupom_fiscal_item.cfii_empresa = tb_cupom_fiscal.cfi_empresa)');
+      SQL.Add('                and (tb_cupom_fiscal_item.cfii_cupom_fiscal = tb_cupom_fiscal.cfi_id)');
+      SQL.Add('              where tb_cupom_fiscal_item.cfii_empresa = tb_produto.prd_empresa');
+      SQL.Add('                and tb_cupom_fiscal_item.cfii_situacao <> ''C''');
+      SQL.Add('                and tb_cupom_fiscal.cfi_dt_emissao between :datainicial and :datafinal');
+      SQL.Add('                and tb_cupom_fiscal.cfi_situacao <> ''C''');
+      SQL.Add('        )');
+    end;
+
+    if DMSintegra.fdqryTB_SINTEGRASIN_COD_INVENTARIO.AsInteger > 0 then
+    begin
+      SQL.Add('        or tb_produto.prd_id in (');
+      SQL.Add('             select p.prd_id');
+      SQL.Add('               from tb_produto p');
+      SQL.Add('              where p.prd_empresa = :prd_empresa');
+      SQL.Add('                and ((select coalesce(produto_estoque, 0)');
+      SQL.Add('                        from sp_produto_estoque_nf(p.prd_empresa, p.prd_id, :data_inventario)) > 0)');
+      SQL.Add('        )');
+    end;
+
+    SQL.Add('       )');
+    SQL.Add(' order by tb_produto.prd_id');
+
+    ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    ParamByName('datainicial').AsDate := DataInicial;
+    ParamByName('datafinal').AsDate := DataFinal;
+
+    if DMSintegra.fdqryTB_SINTEGRASIN_COD_INVENTARIO.AsInteger > 0 then
+      ParamByName('data_inventario').AsDate :=
+        DMSintegra.fdqryTB_SINTEGRASIN_DATA_INVENTARIO.AsDateTime;
+
+    Open;
   end;
-
-  if (DMSintegra.fdqryTB_SINTEGRASIN_COD_INVENTARIO.AsInteger > 0) then
-  begin
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('or                                                          ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('   tb_produto.prd_id in (                                   ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                           select                           ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             tb_produto.prd_id              ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                           from tb_produto                  ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                           where                            ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             (tb_produto.prd_empresa = :prd_empresa)       ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                            and                                            ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                             ((select coalesce (produto_estoque, 0) from sp_produto_estoque_nf (tb_produto.prd_empresa, tb_produto.prd_id, :data_inventario))  > 0) ');
-    DMSintegra.fdqryREGISTRO_88EAN.SQL.Add('                           )                                ');
-  end;
-
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add(' )                                                          ');
-  DMSintegra.fdqryREGISTRO_88EAN.SQL.Add(' order by tb_produto.prd_id ');
-
-  DMSintegra.fdqryREGISTRO_88EAN.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMSintegra.fdqryREGISTRO_88EAN.ParamByName('datainicial').AsDate := DataInicial;
-  DMSintegra.fdqryREGISTRO_88EAN.ParamByName('datafinal').AsDate := DataFinal;
-
-  if (DMSintegra.fdqryTB_SINTEGRASIN_COD_INVENTARIO.AsInteger > 0) then
-    DMSintegra.fdqryREGISTRO_88EAN.ParamByName('data_inventario').AsDate := DMSintegra.fdqryTB_SINTEGRASIN_DATA_INVENTARIO.AsDateTime;
-
-//  DMSintegra.fdqryREGISTRO_88EAN.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql88EAN.txt');
-
-  DMSintegra.fdqryREGISTRO_88EAN.Open;
 end;
 
 procedure AbrirQueryProduto;
-var
-  SqlPadrao: string;
 begin
+  DMSintegra.fdqryLISTA_PRODUTO.Close;
+
+  if Trim(FSqlPadraoListaProduto) = '' then
+    FSqlPadraoListaProduto := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMSintegra.fdqryLISTA_PRODUTO);
+
   with DMSintegra.fdqryLISTA_PRODUTO do
   begin
-    Close;
+    SQL.Text := FSqlPadraoListaProduto;
 
-    SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMSintegra.fdqryLISTA_PRODUTO);
+    SQL.Add(' WHERE (tb_produto.prd_empresa = :prd_empresa)');
 
-    SQL.Clear;
-    SQL.Add(SqlPadrao);
-    SQL.Add(' where p.prd_empresa = :prd_empresa ');
-    SQL.Add('   and ( 1 = 0 '); // facilita ORs condicionais
-
-    { =========================
-      ENTRADAS / NF / NFC
-      ========================= }
     if (DMSintegra.fdqryTB_SINTEGRASIN_ENTRADA.AsString = 'S') or
        (DMSintegra.fdqryTB_SINTEGRASIN_ENTRADA.AsString = '')
     then
     begin
-      SQL.Add(' or exists ( ');
-      SQL.Add('     select 1 ');
-      SQL.Add('     from tb_nota_fiscal_item nfi ');
-      SQL.Add('     join tb_nota_fiscal nf ');
-      SQL.Add('       on nf.nf_empresa = nfi.nfi_empresa ');
-      SQL.Add('      and nf.nf_id      = nfi.nfi_nota_fiscal ');
-      SQL.Add('     left join tb_natureza_operacao nop ');
-      SQL.Add('       on nop.nop_empresa = nf.nf_empresa ');
-      SQL.Add('      and nop.nop_id      = nf.nf_natureza_operacao ');
-      SQL.Add('     left join tb_nota_fiscal_nfe nfe ');
-      SQL.Add('       on nfe.nfe_empresa     = nf.nf_empresa ');
-      SQL.Add('      and nfe.nfe_notafiscal  = nf.nf_id ');
-      SQL.Add('     where nfi.nfi_empresa = p.prd_empresa ');
-      SQL.Add('       and nfi.nfi_produto = p.prd_id ');
-      SQL.Add('       and nf.nf_dt_emissao between :datainicial and :datafinal ');
-      SQL.Add('       and nf.nf_status <> ''C'' ');
-      SQL.Add('       and nf.nf_modelo in (''55'',''01'',''04'',''06'',''22'',''29'',''65'') ');
-      SQL.Add('       and ( ');
-      SQL.Add('             (nop.nop_emitir_receber = ''E'' and nf.nf_status in (''T'',''E'',''C'')) ');
-      SQL.Add('          or (nop.nop_emitir_receber = ''R'') ');
-      SQL.Add('          or (nfe.nfe_forma_emissao = 9) ');
-      SQL.Add('           ) ');
-      SQL.Add(' ) ');
+      SQL.Add('AND (');
+      SQL.Add('  tb_produto.prd_id IN (');
+      SQL.Add('    SELECT DISTINCT nfi.nfi_produto');
+      SQL.Add('    FROM tb_nota_fiscal_item nfi');
+      SQL.Add('      LEFT JOIN tb_nota_fiscal nf');
+      SQL.Add('        ON nf.nf_empresa = nfi.nfi_empresa');
+      SQL.Add('       AND nf.nf_id = nfi.nfi_nota_fiscal');
+      SQL.Add('      LEFT JOIN tb_natureza_operacao nop');
+      SQL.Add('        ON nop.nop_empresa = nf.nf_empresa');
+      SQL.Add('       AND nop.nop_id = nf.nf_natureza_operacao');
+      SQL.Add('      LEFT JOIN tb_nota_fiscal_nfe nfe');
+      SQL.Add('        ON nfe.nfe_empresa = nf.nf_empresa');
+      SQL.Add('       AND nfe.nfe_notafiscal = nf.nf_id');
+      SQL.Add('    WHERE nfi.nfi_empresa = :prd_empresa');
+      SQL.Add('      AND nf.nf_dt_emissao BETWEEN :datainicial AND :datafinal');
+      SQL.Add('      AND nf.nf_status <> ''C''');
+      SQL.Add('      AND nf.nf_modelo IN (''55'',''01'',''04'',''06'',''22'',''29'',''65'')');
+      SQL.Add('      AND (');
+      SQL.Add('            (nop.nop_emitir_receber = ''E'' AND nf.nf_status IN (''T'',''E'',''C''))');
+      SQL.Add('         OR (nop.nop_emitir_receber = ''R'')');
+      SQL.Add('         OR (nfe.nfe_forma_emissao = 9)');
+      SQL.Add('          )');
+      SQL.Add('  )');
+
+      SQL.Add('  OR tb_produto.prd_id IN (');
+      SQL.Add('    SELECT DISTINCT nfci.nfci_produto');
+      SQL.Add('    FROM tb_nota_fiscal_consumidor_item nfci');
+      SQL.Add('      LEFT JOIN tb_nota_fiscal_consumidor nfc');
+      SQL.Add('        ON nfc.nfc_empresa = nfci.nfci_empresa');
+      SQL.Add('       AND nfc.nfc_id = nfci.nfci_numero_nota');
+      SQL.Add('    WHERE nfci.nfci_empresa = :prd_empresa');
+      SQL.Add('      AND nfc.nfc_dt_venda BETWEEN :datainicial AND :datafinal');
+
+      if TGlobal.GetInstance.EmpGerar61R = 'T' then
+        SQL.Add('      AND nfci.nfci_aliquota > 0');
+
+      SQL.Add('  )');
+      SQL.Add(')');
     end;
 
-    { =========================
-      CUPONS FISCAIS
-      ========================= }
     if (DMSintegra.fdqryTB_SINTEGRASIN_CUPONS.AsString = 'S') or
-       (DMSintegra.fdqryTB_SINTEGRASIN_CUPONS.AsString = '')
-    then
+       (DMSintegra.fdqryTB_SINTEGRASIN_CUPONS.AsString = '') then
     begin
-      SQL.Add(' or exists ( ');
-      SQL.Add('     select 1 ');
-      SQL.Add('     from tb_cupom_fiscal_item cfii ');
-      SQL.Add('     join tb_cupom_fiscal cfi ');
-      SQL.Add('       on cfi.cfi_empresa = cfii.cfii_empresa ');
-      SQL.Add('      and cfi.cfi_id      = cfii.cfii_cupom_fiscal ');
-      SQL.Add('     where cfii.cfii_empresa = p.prd_empresa ');
-      SQL.Add('       and cfii.cfii_produto = p.prd_id ');
-      SQL.Add('       and cfii.cfii_situacao <> ''C'' ');
-      SQL.Add('       and cfi.cfi_situacao  <> ''C'' ');
-      SQL.Add('       and cfi.cfi_dt_emissao between :datainicial and :datafinal ');
-      SQL.Add(' ) ');
+      if ((DMSintegra.fdqryTB_SINTEGRASIN_ENTRADA.AsString = 'S') or
+          (DMSintegra.fdqryTB_SINTEGRASIN_ENTRADA.AsString = '')) then
+        SQL.Add('OR ')
+      else
+        SQL.Add('AND ');
+
+      SQL.Add('  tb_produto.prd_id IN (');
+      SQL.Add('  SELECT DISTINCT cfii.cfii_produto');
+      SQL.Add('  FROM tb_cupom_fiscal_item cfii');
+      SQL.Add('    LEFT JOIN tb_cupom_fiscal cfi');
+      SQL.Add('      ON cfi.cfi_empresa = cfii.cfii_empresa');
+      SQL.Add('     AND cfi.cfi_id = cfii.cfii_cupom_fiscal');
+      SQL.Add('  WHERE cfii.cfii_empresa = :prd_empresa');
+      SQL.Add('    AND cfii.cfii_situacao <> ''C''');
+      SQL.Add('    AND cfi.cfi_situacao <> ''C''');
+      SQL.Add('    AND cfi.cfi_dt_emissao BETWEEN :datainicial AND :datafinal');
+      SQL.Add(')');
     end;
 
-    { =========================
-      INVENTÁRIO
-      ========================= }
-    if (DMSintegra.fdqryTB_SINTEGRASIN_COD_INVENTARIO.AsInteger > 0) then
+    if DMSintegra.fdqryTB_SINTEGRASIN_COD_INVENTARIO.AsInteger > 0 then
     begin
-      SQL.Add(' or exists ( ');
-      SQL.Add('     select 1 ');
-      SQL.Add('     from tb_inventario_item invi ');
-      SQL.Add('     where invi.invi_empresa     = p.prd_empresa ');
-      SQL.Add('       and invi.invi_produto     = p.prd_id ');
-      SQL.Add('       and invi.invi_inventario  = :invi_inventario ');
-      SQL.Add('       and invi.invi_qtde_calculado > 0 ');
-      SQL.Add(' ) ');
+      if ((DMSintegra.fdqryTB_SINTEGRASIN_ENTRADA.AsString = 'S') or
+          (DMSintegra.fdqryTB_SINTEGRASIN_CUPONS.AsString = 'S') or
+          (DMSintegra.fdqryTB_SINTEGRASIN_ENTRADA.AsString = '') or
+          (DMSintegra.fdqryTB_SINTEGRASIN_CUPONS.AsString = '')) then
+        SQL.Add(' OR ')
+      else
+        SQL.Add(' AND ');
+
+      SQL.Add(' tb_produto.prd_id IN (');
+      SQL.Add('  SELECT DISTINCT invi.invi_produto');
+      SQL.Add('  FROM tb_inventario_item invi');
+      SQL.Add('    LEFT JOIN tb_inventario inv');
+      SQL.Add('      ON inv.inv_empresa = invi.invi_empresa');
+      SQL.Add('     AND inv.inv_id = invi.invi_inventario');
+      SQL.Add('  WHERE invi.invi_empresa = :prd_empresa');
+      SQL.Add('    AND invi.invi_inventario = :invi_inventario');
+      SQL.Add('    AND invi.invi_qtde_calculado > 0');
+      SQL.Add(')');
     end;
 
-    SQL.Add(' ) ');
-    SQL.Add(' order by p.prd_id ');
+    SQL.Add(' ORDER BY tb_produto.prd_id');
 
     ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-    ParamByName('datainicial').AsDate   := DataInicial;
-    ParamByName('datafinal').AsDate     := DataFinal;
+    ParamByName('datainicial').AsDate := DataInicial;
+    ParamByName('datafinal').AsDate := DataFinal;
 
-    if (DMSintegra.fdqryTB_SINTEGRASIN_COD_INVENTARIO.AsInteger > 0) then
+    if DMSintegra.fdqryTB_SINTEGRASIN_COD_INVENTARIO.AsInteger > 0 then
       ParamByName('invi_inventario').AsInteger :=
         DMSintegra.fdqryTB_SINTEGRASIN_COD_INVENTARIO.AsInteger;
 
-    // Debug
-    //SQL.SaveToFile(ExtractFilePath(Application.ExeName) + 'sql.txt');
+    SQL.SaveToFile(ExtractFilePath(Application.ExeName) + 'sql.txt');
 
     Open;
   end;

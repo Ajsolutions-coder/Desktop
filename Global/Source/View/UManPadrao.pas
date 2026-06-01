@@ -31,14 +31,14 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light;
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, cxPC, dxBarBuiltInMenu;
 
 type
   TFrmManPadrao = class(TForm)
     pnlControles: TPanel;
     pnlDados: TPanel;
-    pgcManutencao: TPageControl;
-    tsDadosPrincipais: TTabSheet;
+    pgcManutencao: TcxPageControl;
+    tsDadosPrincipais: TcxTabSheet;
     pnlDadosPrincipais: TPanel;
     ACBrEnterTab: TACBrEnterTab;
     ApplicationEvents: TApplicationEvents;

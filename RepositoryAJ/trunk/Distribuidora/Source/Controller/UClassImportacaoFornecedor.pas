@@ -2,9 +2,11 @@ unit UClassImportacaoFornecedor;
 
 interface
 
-  uses System.SysUtils, Vcl.Dialogs, Vcl.Forms, firedac.comp.client, Data.DB, System.StrUtils, UClassFornecedor;
+  uses System.SysUtils, Vcl.Dialogs, Vcl.Forms, firedac.comp.client, Data.DB, System.StrUtils,
+  UClassFornecedor, UClassPagamento;
 
   function IncluirFornecedor(objFornecedor : TFornecedor) : boolean;
+  function IncluirContasPagar(objPagamento : TPagamento) : boolean;
 
 implementation
 
@@ -83,4 +85,24 @@ begin
   end;
 end;
 
+function IncluirContasPagar(objPagamento : TPagamento) : boolean;
+begin
+  Result := False;
+
+  try
+    UClassPagamento.IncluirPagamento(objPagamento, DMbase.fdtrnsBase);
+  except
+    on E : Exception do
+    begin
+      Result := False;
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+      Exit;
+    end;
+  end;
+
+  if DMBase.fdtrnsBase.Active then
+    dmbase.fdtrnsBase.CommitRetaining;
+
+  Result := True;
+end;
 end.

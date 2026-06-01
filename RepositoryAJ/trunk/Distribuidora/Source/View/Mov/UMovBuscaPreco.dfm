@@ -1,5 +1,5 @@
 inherited frmMovBuscaPreco: TfrmMovBuscaPreco
-  Caption = 'Sistema de Gest'#227'o - Busca Pre'#231'o'
+  Caption = 'Busca Pre'#231'o'
   ClientHeight = 561
   ClientWidth = 1094
   ExplicitWidth = 1110
@@ -18,6 +18,7 @@ inherited frmMovBuscaPreco: TfrmMovBuscaPreco
       inherited btnFiltrar: TBitBtn
         Left = 233
         Top = 68
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 233
@@ -27,6 +28,7 @@ inherited frmMovBuscaPreco: TfrmMovBuscaPreco
         Left = 301
         Top = 6
         Width = 160
+        DoubleBuffered = True
         ExplicitLeft = 301
         ExplicitTop = 6
         ExplicitWidth = 160
@@ -36,6 +38,7 @@ inherited frmMovBuscaPreco: TfrmMovBuscaPreco
         Top = 6
         Width = 160
         Caption = 'Carga Busca Pre'#231'o [F2]'
+        DoubleBuffered = True
         Glyph.Data = {
           F6060000424DF606000000000000360000002800000018000000180000000100
           180000000000C0060000530B0000530B00000000000000000000FF00FFFF00FF
@@ -101,6 +104,7 @@ inherited frmMovBuscaPreco: TfrmMovBuscaPreco
       inherited btnAlterar: TBitBtn
         Left = 491
         Top = 71
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 491
@@ -109,6 +113,7 @@ inherited frmMovBuscaPreco: TfrmMovBuscaPreco
       inherited btnExcluir: TBitBtn
         Left = 594
         Top = 71
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 594
@@ -116,12 +121,14 @@ inherited frmMovBuscaPreco: TfrmMovBuscaPreco
       end
       inherited btnCancelar: TBitBtn
         Top = 68
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitTop = 68
       end
       inherited btnImprimir: TBitBtn
         Top = 66
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitTop = 66
@@ -130,6 +137,7 @@ inherited frmMovBuscaPreco: TfrmMovBuscaPreco
         Left = 623
         Top = 6
         Width = 160
+        DoubleBuffered = True
         ExplicitLeft = 623
         ExplicitTop = 6
         ExplicitWidth = 160
@@ -144,6 +152,7 @@ inherited frmMovBuscaPreco: TfrmMovBuscaPreco
     inherited cxgrdCadastro: TcxGrid
       Width = 1084
       Height = 394
+      ExplicitTop = 5
       ExplicitWidth = 1084
       ExplicitHeight = 394
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

@@ -42,7 +42,7 @@ uses
   FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
   FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
   cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxTextEdit,
-  cxMaskEdit, cxDropDownEdit, UClassGlobal, cxCheckBox;
+  cxMaskEdit, cxDropDownEdit, UClassGlobal, cxCheckBox, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovBorderoPagamento = class(TFrmCadPadrao)
@@ -78,7 +78,7 @@ type
       Sender: TcxCustomGridTableView; APrevFocusedRecord,
       AFocusedRecord: TcxCustomGridRecord;
       ANewItemRecordFocusingChanged: Boolean);
-    procedure btnConfiguracaoClick(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -126,7 +126,7 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovBorderoPagamento.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovBorderoPagamento.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TfrmManBorderoPagamentoConf, frmManBorderoPagamentoConf);

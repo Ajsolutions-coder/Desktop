@@ -29,7 +29,7 @@ function RetornarDadosSQL(pCDArquivo: string): TRelatorio;
 
 implementation
 
-uses UDMBase, UPrincipal, UFrmConsultaSQL, UMsgAlerta;
+uses UDMBase, UPrincipal, UFrmConsultaSQL, UMsgAlerta, TDI;
 
 var
   FileName: string;

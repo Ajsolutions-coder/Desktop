@@ -11,6 +11,8 @@ procedure AbrirQueryRegistroUtilizado();
 procedure FecharRegistroUtilizado();
 function VerificarRegistro(pTabela, pRegistro, pAcao: string): Boolean;
 
+procedure ExcluirTodosRegistrosUtilizados;
+
 implementation
 
 uses UClassUsuario;
@@ -19,6 +21,12 @@ procedure IncluirRegistroUtilizado(pTabela, pRegistro, pAcao: string);
 var
   Query: TFDQuery;
 begin
+  if (pAcao = 'V') and (pRegistro <> '0') and (pRegistro <> '') then
+    exit;
+
+  if (pAcao <> 'I') and (pAcao <> 'A') and (pAcao <> 'E') and (pAcao <> 'C') then
+    pAcao := 'A';
+
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
@@ -169,5 +177,25 @@ begin
   end;
 end;
 
+procedure ExcluirTodosRegistrosUtilizados;
+var
+  Query: TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMRegistroUtilizado.fdtrnsRegistroUtilizado;
+    Query.Close;
+    Query.SQL.Clear;
+
+    Query.SQL.Add(' delete from TB_REGISTRO_UTILIZADO           ');
+    Query.ExecSQL;
+
+    if (DMRegistroUtilizado.fdtrnsRegistroUtilizado.Active) then
+      DMRegistroUtilizado.fdtrnsRegistroUtilizado.Commit;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
 
 end.

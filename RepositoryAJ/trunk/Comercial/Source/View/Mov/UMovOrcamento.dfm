@@ -1,39 +1,37 @@
 inherited FrmMovOrcamento: TFrmMovOrcamento
-  Caption = 'Pr'#233'-Venda'
+  Caption = 'Venda'
   ClientHeight = 665
-  ClientWidth = 1430
-  StyleElements = [seFont, seClient, seBorder]
+  ClientWidth = 1370
   OnClose = FormClose
   OnResize = FormResize
-  ExplicitWidth = 1446
+  ExplicitWidth = 1386
   ExplicitHeight = 704
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1430
+    Width = 1370
     Height = 603
-    StyleElements = [seFont, seClient, seBorder]
-    ExplicitWidth = 1430
+    ExplicitWidth = 1370
     ExplicitHeight = 603
     inherited pnlControles: TPanel
       Top = 531
-      Width = 1420
+      Width = 1360
       Height = 67
       TabOrder = 5
-      StyleElements = [seFont, seClient, seBorder]
       ExplicitTop = 531
-      ExplicitWidth = 1420
+      ExplicitWidth = 1360
       ExplicitHeight = 67
       object jvshp1: TJvShape [0]
         AlignWithMargins = True
-        Left = 1152
+        Left = 1092
         Top = 5
         Width = 264
         Height = 54
         Anchors = [akTop, akRight]
         Shape = stRoundRect
+        ExplicitLeft = 1152
       end
       object lbl1: TLabel [1]
-        Left = 1168
+        Left = 1108
         Top = 10
         Width = 36
         Height = 16
@@ -45,78 +43,79 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Font.Name = 'Tahoma'
         Font.Style = [fsBold]
         ParentFont = False
+        ExplicitLeft = 1168
       end
       inherited btnIncluir: TcxButton
-        Left = 149
+        Left = 192
         Width = 100
         Height = 60
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 149
+        ExplicitLeft = 192
         ExplicitWidth = 100
         ExplicitHeight = 60
       end
       inherited btnAlterar: TcxButton
-        Left = 249
+        Left = 292
         Width = 100
         Height = 60
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 249
+        ExplicitLeft = 292
         ExplicitWidth = 100
         ExplicitHeight = 60
       end
       inherited btnVisualizar: TcxButton
-        Left = 49
+        Left = 92
         Width = 100
         Height = 60
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 49
+        ExplicitLeft = 92
         ExplicitWidth = 100
         ExplicitHeight = 60
       end
       inherited btnExcluir: TcxButton
-        Left = 549
+        Left = 592
         Height = 60
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 549
+        ExplicitLeft = 592
         ExplicitHeight = 60
       end
       inherited btnCancelar: TcxButton
-        Left = 750
+        Left = 793
         Width = 100
         Height = 60
         LookAndFeel.SkinName = ''
         TabOrder = 5
-        ExplicitLeft = 750
+        ExplicitLeft = 793
         ExplicitWidth = 100
         ExplicitHeight = 60
       end
       inherited btnImprimir: TcxButton
-        Left = 650
+        Left = 693
         Width = 100
         Height = 60
         LookAndFeel.SkinName = ''
         TabOrder = 4
         OnClick = btnImprimirClick
-        ExplicitLeft = 650
+        ExplicitLeft = 693
         ExplicitWidth = 100
         ExplicitHeight = 60
       end
       inherited btnOpcoes: TcxButton
-        Left = 850
+        Left = 893
         Height = 60
         TabOrder = 8
-        ExplicitLeft = 850
+        ExplicitLeft = 893
         ExplicitHeight = 60
       end
       inherited btnSair: TcxButton
-        Left = 950
+        Left = 993
         Width = 100
         Height = 60
         LookAndFeel.SkinName = ''
         TabOrder = 6
-        ExplicitLeft = 950
+        ExplicitLeft = 993
         ExplicitWidth = 100
         ExplicitHeight = 60
       end
@@ -125,7 +124,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         TabOrder = 7
       end
       object btnConsultarPreco: TcxButton
-        Left = 349
+        Left = 392
         Top = 2
         Width = 100
         Height = 60
@@ -146,7 +145,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         OnClick = btnConsultarPrecoClick
       end
       object btnNFe: TcxButton
-        Left = 449
+        Left = 492
         Top = 2
         Width = 100
         Height = 60
@@ -254,43 +253,6 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         ParentFont = False
         OnClick = btnNFeClick
       end
-      object GroupBox2: TGroupBox
-        AlignWithMargins = True
-        Left = 13
-        Top = 8
-        Width = 33
-        Height = 51
-        Margins.Left = 8
-        Margins.Top = 6
-        Align = alLeft
-        Font.Charset = DEFAULT_CHARSET
-        Font.Color = clNavy
-        Font.Height = -11
-        Font.Name = 'Tahoma'
-        Font.Style = [fsBold]
-        ParentFont = False
-        TabOrder = 11
-        object chkSelecionarXml: TcxCheckBox
-          Left = 10
-          Top = 15
-          Margins.Left = 0
-          Margins.Top = 0
-          Margins.Right = 0
-          Margins.Bottom = 0
-          ParentFont = False
-          Properties.ValueChecked = 'S'
-          Properties.ValueUnchecked = 'N'
-          Properties.OnEditValueChanged = chkSelecionarXmlPropertiesEditValueChanged
-          Style.Font.Charset = DEFAULT_CHARSET
-          Style.Font.Color = clNavy
-          Style.Font.Height = -11
-          Style.Font.Name = 'Tahoma'
-          Style.Font.Style = [fsBold]
-          Style.TransparentBorder = False
-          Style.IsFontAssigned = True
-          TabOrder = 0
-        end
-      end
       object dblblORC_VALOR_TROCO: TcxDBLabel
         Left = 1152
         Top = 27
@@ -307,60 +269,104 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Style.Font.Style = [fsBold]
         Style.TextColor = clGreen
         Style.IsFontAssigned = True
-        TabOrder = 12
+        TabOrder = 11
         Transparent = True
         Height = 27
         Width = 236
         AnchorX = 1270
         AnchorY = 41
       end
+      object grpMarcar: TGroupBox
+        AlignWithMargins = True
+        Left = 8
+        Top = 2
+        Width = 81
+        Height = 60
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Caption = ' Selecionar '
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 12
+        object btnMarcar: TcxButton
+          Left = 9
+          Top = 24
+          Width = 28
+          Height = 25
+          Hint = 'Marcar Todos'
+          OptionsImage.ImageIndex = 30
+          OptionsImage.Images = DMBase.ilImagens
+          TabOrder = 0
+          OnClick = btnMarcarClick
+        end
+        object btnDesmarcar: TcxButton
+          Left = 43
+          Top = 24
+          Width = 28
+          Height = 25
+          Hint = 'Desmarcar Todos'
+          OptionsImage.ImageIndex = 31
+          OptionsImage.Images = DMBase.ilImagens
+          TabOrder = 1
+          OnClick = btnDesmarcarClick
+        end
+      end
     end
     inherited pnlFiltro: TPanel
-      Width = 1420
+      Width = 1360
       Height = 58
-      StyleElements = [seFont, seClient, seBorder]
-      ExplicitWidth = 1420
+      ExplicitWidth = 1360
       ExplicitHeight = 58
       DesignSize = (
-        1420
+        1360
         58)
       inherited lb2: TLabel
-        StyleElements = [seFont, seClient, seBorder]
+        Top = 10
+        ExplicitTop = 10
       end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 445
-        Width = 445
+        ExplicitWidth = 385
+        Width = 385
+      end
+      inherited edtFiltro: TcxTextEdit
+        Top = 26
+        ExplicitTop = 26
       end
       inherited chkTodaParte: TcxCheckBox
-        Left = 966
-        ExplicitLeft = 966
+        Left = 906
+        ExplicitLeft = 906
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         Top = 62
         ExplicitTop = 62
-        ExplicitWidth = 594
-        Width = 594
+        ExplicitWidth = 534
+        Width = 534
       end
       inherited btnConfigura: TcxButton
-        Left = 1337
+        Left = 1317
         Height = 52
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1337
+        ExplicitLeft = 1317
         ExplicitHeight = 52
       end
       inherited btnFiltrar: TcxButton
-        Left = 1377
+        Left = 1277
         Height = 52
         LookAndFeel.SkinName = ''
         TabOrder = 7
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1377
+        ExplicitLeft = 1277
         ExplicitHeight = 52
       end
       object grpNumPreVenda: TGroupBox
-        Left = 970
+        Left = 910
         Top = 3
         Width = 134
         Height = 52
@@ -386,7 +392,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
       end
       object grpStatusSefaz: TGroupBox
         AlignWithMargins = True
-        Left = 1266
+        Left = 1206
         Top = 6
         Width = 68
         Height = 46
@@ -403,9 +409,8 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         object imgVerde: TImage
           Left = 2
           Top = 15
-          Width = 31
+          Width = 32
           Height = 29
-          Align = alLeft
           Center = True
           Picture.Data = {
             0B546478504E47496D61676589504E470D0A1A0A0000000D4948445200000012
@@ -448,11 +453,10 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           Proportional = True
         end
         object imgVermelho: TImage
-          Left = 33
+          Left = 2
           Top = 15
-          Width = 23
+          Width = 32
           Height = 29
-          Align = alLeft
           Center = True
           Picture.Data = {
             0B546478504E47496D61676589504E470D0A1A0A0000000D4948445200000012
@@ -492,11 +496,12 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
           Proportional = True
         end
         object btnStatus: TBitBtn
-          Left = 56
-          Top = 15
+          Left = 39
+          Top = 18
           Width = 25
-          Height = 29
-          Align = alLeft
+          Height = 23
+          Margins.Top = 0
+          Margins.Bottom = 0
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
           Font.Height = -11
@@ -543,7 +548,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         end
       end
       object dbrdEMPN_GERAL_FORMA_EMISSAO_NFCE: TDBRadioGroup
-        Left = 1104
+        Left = 1044
         Top = 3
         Width = 159
         Height = 52
@@ -565,14 +570,15 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         Values.Strings = (
           '1'
           '9')
+        OnClick = dbrdEMPN_GERAL_FORMA_EMISSAO_NFCEClick
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Top = 63
-      Width = 1420
+      Width = 1360
       Height = 417
       ExplicitTop = 63
-      ExplicitWidth = 1420
+      ExplicitWidth = 1360
       ExplicitHeight = 417
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
@@ -605,27 +611,32 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
         object cxgrdCadastroDBTableView1ORC_STATUS: TcxGridDBColumn
           DataBinding.FieldName = 'ORC_STATUS'
           PropertiesClassName = 'TcxImageComboBoxProperties'
-          Properties.Images = DMBase.ilCirculosStatus
+          Properties.Images = DMBase.ilImagens
           Properties.Items = <
             item
               Description = 'DIGITADO'
-              ImageIndex = 0
+              ImageIndex = 30
               Value = 'D'
             end
             item
               Description = 'FECHADO'
-              ImageIndex = 1
+              ImageIndex = 55
               Value = 'F'
             end
             item
               Description = 'IMPORTADO'
-              ImageIndex = 4
+              ImageIndex = 50
               Value = 'I'
             end
             item
               Description = 'CANCELADO'
-              ImageIndex = 2
+              ImageIndex = 31
               Value = 'C'
+            end
+            item
+              Description = 'ORCAMENTO'
+              ImageIndex = 46
+              Value = 'O'
             end>
           Properties.ShowDescriptions = False
           FooterAlignmentHorz = taCenter
@@ -644,7 +655,11 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
             end
             item
               Description = 'OR'#199'AMENTO'
-              Value = 'O'
+              Value = 0
+            end
+            item
+              Description = 'MOBILE'
+              Value = 'M'
             end>
           Options.Editing = False
           Width = 101
@@ -963,21 +978,21 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     end
     inherited pnlButoon: TPanel
       Top = 504
-      Width = 1420
-      StyleElements = [seFont, seClient, seBorder]
+      Width = 1360
       ExplicitTop = 504
-      ExplicitWidth = 1420
+      ExplicitWidth = 1360
       inherited acttb1: TActionToolBar
-        Width = 1418
-        ExplicitWidth = 1418
+        Width = 1358
+        ActionManager = actnmngrLegenda
+        ExplicitWidth = 1358
       end
     end
     inherited pgbStatus: TcxProgressBar
       Top = 480
       ExplicitTop = 480
-      ExplicitWidth = 1420
+      ExplicitWidth = 1360
       ExplicitHeight = 24
-      Width = 1420
+      Width = 1360
     end
     object pnlPendencia: TPanel
       Left = 41
@@ -1017,7 +1032,7 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
   object statPrincipal: TStatusBar [1]
     Left = 0
     Top = 644
-    Width = 1430
+    Width = 1370
     Height = 21
     Panels = <
       item
@@ -1026,10 +1041,9 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     Visible = False
   end
   inherited pnlTitulo: TPanel
-    Width = 1430
+    Width = 1370
     Caption = 'Movimenta'#231#227'o de Pr'#233'-Venda'
-    StyleElements = [seFont, seClient, seBorder]
-    ExplicitWidth = 1430
+    ExplicitWidth = 1370
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     Left = 56
@@ -1050,28 +1064,28 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     end
     object FechamentodeCaixa1: TMenuItem
       Caption = '[CTRL + F] - Fechamento de Caixa Pr'#233'_Venda'
-      ImageIndex = 12
+      ImageIndex = 73
       OnClick = FechamentodeCaixa1Click
     end
     object CTRLNFechamentodeCaixaNFCe1: TMenuItem
       Caption = '[CTRL + N] - Fechamento de Caixa NFC-e'
-      ImageIndex = 22
+      ImageIndex = 79
       Visible = False
       OnClick = CTRLNFechamentodeCaixaNFCe1Click
     end
     object CTRLRSangria1: TMenuItem
       Caption = '[CTRL + R] - Sangria'
-      ImageIndex = 16
+      ImageIndex = 110
       OnClick = CTRLRSangria1Click
     end
     object CTRLSSuprimento1: TMenuItem
       Caption = '[CTRL + S] - Suprimento'
-      ImageIndex = 15
+      ImageIndex = 109
       OnClick = CTRLSSuprimento1Click
     end
     object CTRlAAlterarStatusDelivery1: TMenuItem
       Caption = '[CTRL + D] - Alterar Status Delivery'
-      ImageIndex = 23
+      ImageIndex = 76
     end
     object mniCTRLXIniciaroCaixa1: TMenuItem
       Caption = '[CTRL+ X] - Iniciar o Caixa'
@@ -1101,27 +1115,27 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     end
     object F9NFCe1: TMenuItem
       Caption = '[F9] - NFC-e'
-      ImageIndex = 19
+      ImageIndex = 12
       OnClick = F9NFCe1Click
     end
     object F12Exportar1: TMenuItem
-      Caption = '[F12] - Selecionar Produtos (Exportar)'
-      ImageIndex = 20
+      Caption = '[F12] - NFC-e Expresso'
+      ImageIndex = 119
       OnClick = F12Exportar1Click
     end
     object mniCTRLAInutilizarNFCeAutomtico1: TMenuItem
       Caption = '[CTRL + A] - Inutilizar NFC-e duplicado'
-      ImageIndex = 24
+      ImageIndex = 120
       OnClick = mniCTRLAInutilizarNFCeAutomtico1Click
     end
     object CTRLIInutilizarNFCe1: TMenuItem
       Caption = '[CTRL + I] - Inutilizar NFC-e'
-      ImageIndex = 21
+      ImageIndex = 120
       OnClick = CTRLIInutilizarNFCe1Click
     end
     object CTRLF10ExcluirVendasporPerodo1: TMenuItem
       Caption = '[CTRL + F10] - Excluir Vendas por Per'#237'odo'
-      ImageIndex = 6
+      ImageIndex = 83
       OnClick = CTRLF10ExcluirVendasporPerodo1Click
     end
     object mniN4: TMenuItem
@@ -2177,5 +2191,110 @@ inherited FrmMovOrcamento: TFrmMovOrcamento
     OnTimer = tmrAberturaTimer
     Left = 720
     Top = 344
+  end
+  object actnmngrLegenda: TActionManager
+    ActionBars = <
+      item
+      end
+      item
+        Items = <
+          item
+            Caption = '&Arquivo'
+          end
+          item
+            Caption = '&Exportar'
+          end
+          item
+            Caption = '&Legenda'
+          end>
+      end
+      item
+      end
+      item
+        Items = <
+          item
+            Caption = '&Arquivo'
+          end
+          item
+            Caption = '&Exportar'
+          end
+          item
+            Caption = '&Legenda'
+          end>
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+        Items = <
+          item
+            Action = actAberto
+            Caption = '&Aberto'
+            ImageIndex = 30
+          end
+          item
+            Action = actFaturado
+            Caption = '&Faturado'
+            ImageIndex = 55
+          end
+          item
+            Action = actCancelado
+            Caption = '&Cancelado'
+            ImageIndex = 31
+          end
+          item
+            Action = actEmCarga
+            Caption = '&Importado'
+            ImageIndex = 50
+          end
+          item
+            Action = actOrcamento
+            Caption = '&Or'#231'amento'
+            ImageIndex = 46
+          end>
+        ActionBar = acttb1
+      end>
+    Images = DMBase.ilImagens
+    Left = 848
+    Top = 288
+    StyleName = 'Platform Default'
+    object actAberto: TAction
+      Caption = 'Aberto'
+      ImageIndex = 30
+      OnExecute = actAbertoExecute
+    end
+    object actFaturado: TAction
+      Caption = 'Faturado'
+      ImageIndex = 55
+      OnExecute = actFaturadoExecute
+    end
+    object actCancelado: TAction
+      Caption = 'Cancelado'
+      ImageIndex = 31
+      OnExecute = actCanceladoExecute
+    end
+    object actEmCarga: TAction
+      Caption = 'Importado'
+      ImageIndex = 50
+      OnExecute = actEmCargaExecute
+    end
+    object actOrcamento: TAction
+      Caption = 'Or'#231'amento'
+      ImageIndex = 46
+      OnExecute = actOrcamentoExecute
+    end
   end
 end

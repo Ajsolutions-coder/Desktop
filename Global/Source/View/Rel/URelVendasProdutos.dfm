@@ -3,14 +3,14 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
   ClientHeight = 589
   ClientWidth = 920
   OnClose = FormClose
-  ExplicitWidth = 932
-  ExplicitHeight = 627
+  ExplicitWidth = 936
+  ExplicitHeight = 628
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 529
     Width = 920
-    ExplicitTop = 528
-    ExplicitWidth = 916
+    ExplicitTop = 529
+    ExplicitWidth = 920
     object lblOutrasDespesas: TLabel [0]
       Left = 2
       Top = 2
@@ -30,7 +30,8 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
     inherited btnCancelar: TBitBtn
       Left = 650
       Width = 134
-      ExplicitLeft = 646
+      DoubleBuffered = True
+      ExplicitLeft = 650
       ExplicitTop = 2
       ExplicitWidth = 134
       ExplicitHeight = 56
@@ -38,8 +39,9 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
     inherited btnConfirmar: TBitBtn
       Left = 784
       Width = 134
+      DoubleBuffered = True
       OnClick = btnConfirmarClick
-      ExplicitLeft = 780
+      ExplicitLeft = 784
       ExplicitTop = 2
       ExplicitWidth = 134
       ExplicitHeight = 56
@@ -117,29 +119,26 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
       ParentFont = False
       TabOrder = 2
       OnClick = btnMatricialClick
-      ExplicitLeft = 510
-      ExplicitTop = 8
-      ExplicitHeight = 30
     end
   end
   inherited pnlDados: TPanel
     Width = 920
     Height = 529
-    ExplicitWidth = 916
-    ExplicitHeight = 528
+    ExplicitWidth = 920
+    ExplicitHeight = 529
     inherited pgcManutencao: TPageControl
       Width = 916
       Height = 525
-      ExplicitWidth = 912
-      ExplicitHeight = 524
+      ExplicitWidth = 916
+      ExplicitHeight = 525
       inherited tsFiltros: TTabSheet
         ExplicitWidth = 908
         ExplicitHeight = 497
         inherited pnlFiltros: TPanel
           Width = 908
           Height = 497
-          ExplicitWidth = 904
-          ExplicitHeight = 496
+          ExplicitWidth = 908
+          ExplicitHeight = 497
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -153,7 +152,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 900
             object grpRelatorio: TGroupBox
               AlignWithMargins = True
               Left = 186
@@ -269,7 +267,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 5
-              ExplicitWidth = 192
               object lbl1: TLabel
                 Left = 10
                 Top = 22
@@ -517,7 +514,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 900
             object grpGrupo: TGroupBox
               AlignWithMargins = True
               Left = 242
@@ -635,7 +631,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 3
-              ExplicitWidth = 236
               DesignSize = (
                 240
                 67)
@@ -720,7 +715,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBlack
                 TabOrder = 1
-                ExplicitWidth = 153
                 Width = 157
               end
             end
@@ -942,7 +936,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 900
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 8
@@ -1103,7 +1096,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 799
               object cbbEstado: TcxLookupComboBox
                 Left = 10
                 Top = 32
@@ -1141,7 +1133,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 4
-            ExplicitWidth = 900
             object grpNatOperacao: TGroupBox
               AlignWithMargins = True
               Left = 8
@@ -1388,7 +1379,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 5
-              ExplicitLeft = 790
               object cbbCusto: TJvComboBox
                 Left = 10
                 Top = 33
@@ -1472,7 +1462,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 3
-            ExplicitWidth = 900
             object GroupBox1: TGroupBox
               AlignWithMargins = True
               Left = 459
@@ -1693,7 +1682,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 5
-            ExplicitWidth = 900
             object grpBairro: TGroupBox
               AlignWithMargins = True
               Left = 585
@@ -1713,7 +1701,6 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 581
               DesignSize = (
                 312
                 69)
@@ -2361,8 +2348,8 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
     UpdateOptions.CheckRequired = False
     UpdateOptions.AutoCommitUpdates = True
     StoreDefs = True
-    Left = 467
-    Top = 237
+    Left = 387
+    Top = 533
     object fdqrySelecaoSEL_CODIGO: TStringField
       FieldName = 'SEL_CODIGO'
       Size = 2
@@ -2375,7 +2362,7 @@ inherited frmRelVendasProdutos: TfrmRelVendasProdutos
   object dsSelecao: TDataSource
     AutoEdit = False
     DataSet = fdmSelecao
-    Left = 523
-    Top = 237
+    Left = 483
+    Top = 549
   end
 end

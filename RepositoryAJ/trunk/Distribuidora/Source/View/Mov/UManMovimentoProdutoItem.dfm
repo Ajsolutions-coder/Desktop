@@ -2,46 +2,49 @@ inherited FrmManMovimentoProdutoItem: TFrmManMovimentoProdutoItem
   Caption = 'Manuten'#231#227'o de Movimentos de Produtos Item'
   ClientHeight = 286
   ClientWidth = 564
-  ExplicitWidth = 570
-  ExplicitHeight = 315
-  PixelsPerInch = 96
+  ExplicitWidth = 580
+  ExplicitHeight = 325
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 240
+    Top = 226
     Width = 564
     ExplicitTop = 240
     ExplicitWidth = 564
-    inherited btnFechar: TBitBtn
-      Left = 432
-      ExplicitLeft = 432
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 303
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 303
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 431
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 431
+    end
+    inherited btnFechar: TcxButton
+      Left = 432
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 432
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 564
-    Height = 240
+    Height = 226
     ExplicitWidth = 564
     ExplicitHeight = 240
     inherited pgcManutencao: TPageControl
       Width = 560
-      Height = 236
+      Height = 222
       ExplicitWidth = 560
       ExplicitHeight = 236
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 552
-        ExplicitHeight = 208
+        ExplicitHeight = 194
         inherited pnlDadosPrincipais: TPanel
           Width = 552
-          Height = 208
+          Height = 194
           ExplicitWidth = 552
           ExplicitHeight = 208
           object lbl1: TLabel
@@ -552,7 +555,7 @@ inherited FrmManMovimentoProdutoItem: TFrmManMovimentoProdutoItem
           object grpObservacao: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 95
+            Top = 81
             Width = 542
             Height = 108
             Align = alBottom
@@ -568,6 +571,7 @@ inherited FrmManMovimentoProdutoItem: TFrmManMovimentoProdutoItem
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 8
+            ExplicitTop = 95
             object dbmmoMVPI_OBSERVACAO: TcxDBMemo
               Left = 5
               Top = 18

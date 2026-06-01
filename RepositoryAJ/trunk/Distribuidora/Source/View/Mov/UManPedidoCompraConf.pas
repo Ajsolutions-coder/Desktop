@@ -29,7 +29,13 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter, Vcl.ExtDlgs, JvExStdCtrls, JvCombobox, JvDBCombobox, cxCheckBox;
+  dxSkinscxPCPainter, Vcl.ExtDlgs, JvExStdCtrls, JvCombobox, JvDBCombobox, cxCheckBox,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations, cxButtons,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManPedidoCompraConf = class(TFrmManPadrao)
@@ -88,11 +94,6 @@ type
     tsCaminhoArquivo: TTabSheet;
     Panel1: TPanel;
     dlgOpenPicPicture: TOpenPictureDialog;
-    pnl1: TPanel;
-    grpImpressao: TGroupBox;
-    lbl13: TLabel;
-    dbedtPDCC_CAMINHO_ARQUIVO_IMPRESSAO: TcxDBTextEdit;
-    btnArquivo: TBitBtn;
     pnl2: TPanel;
     grpImpressaoConfig: TGroupBox;
     lbl12: TLabel;
@@ -105,6 +106,7 @@ type
     dbcbbPDCC_MOSTRAR_ABERTAS: TJvDBComboBox;
     chckPDCC_EMAIL_SSL: TcxDBCheckBox;
     chckPDCC_EMAIL_TSL: TcxDBCheckBox;
+    chckPDCC_REPETIR_PRODUTO: TcxDBCheckBox;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -205,13 +207,13 @@ procedure TFrmManPedidoCompraConf.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
   try
-    if (pgcManutencao.ActivePage = tsAuditoria) then
+    if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
     begin
       // Abrir Query Auditoria
       UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_PEDIDO_COMPRA_CONF', DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_CONFPDCC_EMPRESA.AsString, DMPedidoCompra.fdtrnsPedidoCompra);
     end
     else
-    if (pgcManutencao.ActivePage = tsCaminhoArquivo) then
+    if (pgcManutencao.ActivePage.Name = 'tsCaminhoArquivo') then
     begin
       dbcbbPDCC_ALTERAR_PRECO_UNITARIO.SetFocus;
     end;
@@ -225,7 +227,7 @@ end;
 
 function TFrmManPedidoCompraConf.ValidarCampos(var mensagem: string): Boolean;
 begin
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'HOST', DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_CONFPDCC_HOST.AsString)) then
     begin

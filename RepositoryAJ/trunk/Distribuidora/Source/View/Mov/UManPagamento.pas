@@ -31,11 +31,16 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter;
+  dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus, dxDateRanges,
+  dxScrollbarAnnotations, cxButtons, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManPagamento = class(TFrmManPadrao)
-    tsMovPagamento: TTabSheet;
+    tsMovPagamento: TcxTabSheet;
     pnlMovRecebimento: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdCadastroDBTableView1: TcxGridDBTableView;
@@ -70,19 +75,6 @@ type
     dbedtPAG_DT_EMISSAO: TJvDBDateEdit;
     dbedtPAG_DT_VENCIMENTO: TJvDBDateEdit;
     dbedtPAG_ID_ORIGEM: TcxDBTextEdit;
-    grpValores: TGroupBox;
-    Label4: TLabel;
-    Label5: TLabel;
-    Label7: TLabel;
-    Label8: TLabel;
-    Label10: TLabel;
-    dbedtPAG_VALOR: TJvDBCalcEdit;
-    dbedtFC_VALOR_TOTAL: TJvDBCalcEdit;
-    dbedtVALOR_ABERTO: TJvDBCalcEdit;
-    dbedtPAG_VALOR_ACRESCIMO: TJvDBCalcEdit;
-    dbedtPAG_VALOR_DESCONTO: TJvDBCalcEdit;
-    GroupBox1: TGroupBox;
-    dbmmoPAG_OBSERVACAO: TcxDBMemo;
     cxgrdCadastroDBTableView1PIT_ACAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PIT_VALOR: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PIT_HISTORICO: TcxGridDBColumn;
@@ -92,7 +84,7 @@ type
     cxgrdCadastroDBTableView1PIT_USUARIO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1USU_NOME: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PIT_DT_ACAO: TcxGridDBColumn;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -123,9 +115,8 @@ type
     btnAlterarPlanoConta: TSpeedButton;
     btnIncluirPlanoConta: TSpeedButton;
     edtDescricaoPlanoContas: TcxTextEdit;
-    dbchkPAG_SISTEMA: TcxDBCheckBox;
     cxgrdbclmnCadastroDBTableView1PIT_ESPECIE_MOEDA: TcxGridDBColumn;
-    tsPlanoContas: TTabSheet;
+    tsPlanoContas: TcxTabSheet;
     pnlPlanoContas: TPanel;
     Label83: TLabel;
     Label84: TLabel;
@@ -143,7 +134,7 @@ type
     Label19: TLabel;
     dbedtPAG_PLANO_CONTAS: TJvDBComboEdit;
     edtCodigoPlanoContas: TcxTextEdit;
-    tsReplicar: TTabSheet;
+    tsReplicar: TcxTabSheet;
     pnlReplicar: TPanel;
     cxGrid2: TcxGrid;
     cxGridDBTableView1: TcxGridDBTableView;
@@ -159,20 +150,55 @@ type
     cxgrdCadastroDBTableView1PAG_ORIGEM: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PAG_ID_ORIGEM: TcxGridDBColumn;
     cxGridLevel2: TcxGridLevel;
-    Label20: TLabel;
-    Label23: TLabel;
-    btnGerarParcelas: TBitBtn;
     cxGridDBTableView1PAG_VALOR: TcxGridDBColumn;
     Label24: TLabel;
     dbedtPAG_PARCELA: TcxDBTextEdit;
     dbedtPAG_NR_PARCELAS: TcxDBTextEdit;
     lblHifem: TLabel;
     cxGridDBTableView1PARCELA: TcxGridDBColumn;
-    dbedtPAG_QTDE_REPLICAR: TJvDBCalcEdit;
-    dbedtPAG_INTERVALO_DIAS: TJvDBCalcEdit;
     dbedtPAG_ORIGEM: TcxDBTextEdit;
     dbcbbPAG_STATUS_DUPLICATA: TJvDBComboBox;
     Label25: TLabel;
+    pnlTopo: TPanel;
+    btnGerarParcelas: TcxButton;
+    Label20: TLabel;
+    Label23: TLabel;
+    dbedtPAG_QTDE_REPLICAR: TJvDBCalcEdit;
+    dbedtPAG_INTERVALO_DIAS: TJvDBCalcEdit;
+    pnlValoresRec: TPanel;
+    grpValores: TGroupBox;
+    lbl13: TLabel;
+    lbl14: TLabel;
+    lbl15: TLabel;
+    lbl16: TLabel;
+    lbl18: TLabel;
+    lbl22: TLabel;
+    lbl23: TLabel;
+    lbl8: TLabel;
+    dbedtPAG_VALOR: TJvDBCalcEdit;
+    dbedtFC_VALOR_TOTAL: TJvDBCalcEdit;
+    dbedtVALOR_ABERTO: TJvDBCalcEdit;
+    dbedtPAG_VALOR_ACRESCIMO: TJvDBCalcEdit;
+    dbedtPAG_VALOR_DESCONTO: TJvDBCalcEdit;
+    dbedtVALOR_JUROS: TJvDBCalcEdit;
+    dbedtPAG_VALOR_MULTA: TJvDBCalcEdit;
+    dbedtPAG_VALOR_JUROS: TJvDBCalcEdit;
+    grpMulta: TGroupBox;
+    lbl25: TLabel;
+    lbl36: TLabel;
+    dbedtREC_MULTA: TJvDBCalcEdit;
+    dbcbbREC_TIPO_MULTA: TJvDBComboBox;
+    grpJuros: TGroupBox;
+    lbl38: TLabel;
+    Label28: TLabel;
+    dbcbbPAG_TIPO_JUROS: TJvDBComboBox;
+    dbedtPAG_JUROS: TJvDBCalcEdit;
+    GroupBox1: TGroupBox;
+    dbmmoPAG_OBSERVACAO: TcxDBMemo;
+    grpOpcoes: TGroupBox;
+    pnlObsEsq: TPanel;
+    dbchkREC_SISTEMA: TcxDBCheckBox;
+    dbchkREC_COBRAR_JUROS: TcxDBCheckBox;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -203,6 +229,11 @@ type
     procedure btnGerarParcelasClick(Sender: TObject);
     procedure cxGridDBTableView1PAG_VALORPropertiesEditValueChanged(
       Sender: TObject);
+    procedure dbcbbREC_TIPO_MULTAExit(Sender: TObject);
+    procedure dbchkREC_COBRAR_JUROSClick(Sender: TObject);
+    procedure dbedtREC_MULTAExit(Sender: TObject);
+    procedure dbcbbPAG_TIPO_JUROSExit(Sender: TObject);
+    procedure dbedtPAG_JUROSExit(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -362,11 +393,15 @@ procedure TFrmManPagamento.btnConfirmarClick(Sender: TObject);
 begin
   inherited;
   try
-    UClassPagamento.CalcularValorPagamento(Acao);
+    if ((Acao = 'I') or (Acao = 'A')) then
+      UClassPagamento.CalcularValorPagamento(Acao);
+
     if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem)))   then
       raise Exception.Create(mensagem);
+
     if ((Acao = 'E')and (MessageDlg('Deseja excluir o Pagamento?', mtConfirmation, mbYesNo, 0) = mrNo)) then
         Exit;
+
     UClassPagamento.FinalizarCadastro('CON', Acao);
     Self.Close;
   except
@@ -381,18 +416,37 @@ procedure TFrmManPagamento.btnGerarParcelasClick(Sender: TObject);
 begin
   inherited;
   try
-    if not(DMPagamento.fdqryTB_PAGAMENTOPAG_PARCELA.AsInteger > 0) then
+    if not (DMPagamento.fdqryTB_PAGAMENTOPAG_PARCELA.AsInteger > 0) then
       DMPagamento.fdqryTB_PAGAMENTOPAG_PARCELA.AsInteger := 1;
-    if not(DMPagamento.fdqryTB_PAGAMENTOPAG_NR_PARCELAS.AsInteger > 0) then
-      DMPagamento.fdqryTB_PAGAMENTOPAG_NR_PARCELAS.AsInteger := (DMPagamento.fdqryTB_PAGAMENTOPAG_QTDE_REPLICAR.AsInteger + 1);
-    // Replicar Pagamentos
-    UClassPagamento.ReplicarPagamentos;
-    if (DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Active) then
-      DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Refresh;
-  except
-    on E : Exception do
+
+    if not (DMPagamento.fdqryTB_PAGAMENTOPAG_NR_PARCELAS.AsInteger > 0) then
+      DMPagamento.fdqryTB_PAGAMENTOPAG_NR_PARCELAS.AsInteger := DMPagamento.fdqryTB_PAGAMENTOPAG_QTDE_REPLICAR.AsInteger + 1;
+
+    if DMPagamento.fdqryTB_PAGAMENTO.State in [dsInsert, dsEdit] then
     begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMPagamento.fdqryTB_PAGAMENTO), mtWarning, [mbOK], 0);
+      DMPagamento.fdqryTB_PAGAMENTO.Post;
+      DMPagamento.fdqryTB_PAGAMENTO.Edit;
+    end;
+
+    UClassPagamento.ReplicarPagamentos(ParametroAbertura.pTransacao);
+
+    if DMPagamento.fdtrnsPagamento.Active then
+      DMPagamento.fdtrnsPagamento.CommitRetaining;
+
+    DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Refresh;
+
+    if not DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.IsEmpty then
+      DMPagamento.fdqryLISTA_PAGAMENTO_REPLICADOS.Last;
+
+  except
+    on E: Exception do
+    begin
+      MessageDlg(
+        TGlobal.GetInstance.TraduzirErro(E.Message, DMPagamento.fdqryTB_PAGAMENTO),
+        mtWarning,
+        [mbOK],
+        0
+      );
     end;
   end;
 end;
@@ -528,6 +582,9 @@ begin
       end;
 
       //alimento o plano de contas
+      if (TGlobal.GetInstance.EmpcPagPlanoContas > 0) then
+        DMPagamento.fdqryTB_PAGAMENTOPAG_PLANO_CONTAS.AsInteger := TGlobal.GetInstance.EmpcPagPlanoContas;
+
       if (vFornecedor.ForPlanoContas > 0) then
         DMPagamento.fdqryTB_PAGAMENTOPAG_PLANO_CONTAS.AsInteger := vFornecedor.ForPlanoContas;
 
@@ -594,6 +651,24 @@ procedure TFrmManPagamento.dbcbbPAG_TIPOExit(Sender: TObject);
 begin
   inherited;
   AlimentarContas;
+end;
+
+procedure TFrmManPagamento.dbcbbPAG_TIPO_JUROSExit(Sender: TObject);
+begin
+  inherited;
+  UClassPagamento.CalcularValorPagamento(Acao);
+end;
+
+procedure TFrmManPagamento.dbcbbREC_TIPO_MULTAExit(Sender: TObject);
+begin
+  inherited;
+  UClassPagamento.CalcularValorPagamento(Acao);
+end;
+
+procedure TFrmManPagamento.dbchkREC_COBRAR_JUROSClick(Sender: TObject);
+begin
+  inherited;
+  UClassPagamento.CalcularValorPagamento(Acao);
 end;
 
 procedure TFrmManPagamento.dbedtPAG_CONTA_CREDITOButtonClick(Sender: TObject);
@@ -706,6 +781,12 @@ begin
     dbedtPAG_FORNECEDORButtonClick(self);
 end;
 
+procedure TFrmManPagamento.dbedtPAG_JUROSExit(Sender: TObject);
+begin
+  inherited;
+  UClassPagamento.CalcularValorPagamento(Acao);
+end;
+
 procedure TFrmManPagamento.dbedtPAG_PLANO_CONTASButtonClick(Sender: TObject);
 begin
   inherited;
@@ -751,6 +832,12 @@ begin
 end;
 
 procedure TFrmManPagamento.dbedtPAG_VALOR_DESCONTOExit(Sender: TObject);
+begin
+  inherited;
+  UClassPagamento.CalcularValorPagamento(Acao);
+end;
+
+procedure TFrmManPagamento.dbedtREC_MULTAExit(Sender: TObject);
 begin
   inherited;
   UClassPagamento.CalcularValorPagamento(Acao);
@@ -828,25 +915,27 @@ end;
 procedure TFrmManPagamento.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_PAGAMENTO', DMPagamento.fdqryTB_PAGAMENTOPAG_ID.AsString, DMPagamento.fdtrnsPagamento);
   end
   else
-  if (pgcManutencao.ActivePage = tsPlanoContas) then
+  if (pgcManutencao.ActivePage.Name = 'tsPlanoContas') then
   begin
     CarregarDadosContaDebito;
     CarregarDadosContaCredito;
   end
   else
-  if (pgcManutencao.ActivePage = tsReplicar) then
+  if (pgcManutencao.ActivePage.Name = 'tsReplicar') then
   begin
     try
       if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem)))   then
         raise Exception.Create(mensagem);
+
       if ((Acao = 'I') or (Acao = 'A')) and not(DMPagamento.fdqryTB_PAGAMENTOPAG_QTDE_REPLICAR.AsInteger > 0) then
         DMPagamento.fdqryTB_PAGAMENTOPAG_QTDE_REPLICAR.AsInteger := (DMPagamento.fdqryTB_PAGAMENTOPAG_NR_PARCELAS.AsInteger - DMPagamento.fdqryTB_PAGAMENTOPAG_PARCELA.AsInteger);
+
       UClassPagamento.AbrirQueryReplicados;
     except
       on E : Exception do

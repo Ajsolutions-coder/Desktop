@@ -41,7 +41,8 @@ uses
   dxSkinWhiteprint, dxSkinXmas2008Blue, dxScrollbarAnnotations,
   cxSchedulerStorage, cxSchedulerCustomControls, cxSchedulerDateNavigator,
   cxDateNavigator, JvExExtCtrls, JvExtComponent, JvRollOut, System.ImageList,
-  Vcl.ImgList, cxImageList, cxProgressBar, Vcl.Buttons, cxCheckBox;
+  Vcl.ImgList, cxImageList, cxProgressBar, Vcl.Buttons, cxCheckBox, dxSkinWXI,
+  dxUIAClasses;
 
 type
   TFrmMovCotacao = class(TFrmCadPadrao)

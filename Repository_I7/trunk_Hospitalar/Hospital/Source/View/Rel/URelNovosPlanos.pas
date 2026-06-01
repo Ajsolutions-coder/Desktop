@@ -18,6 +18,7 @@ type
     edtDataFinal: TJvDateEdit;
     grpTipoData: TGroupBox;
     cbbTipo: TJvComboBox;
+    chkDependentes: TCheckBox;
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
   private
@@ -31,7 +32,7 @@ type
 var
   frmRelNovosPlanos: TfrmRelNovosPlanos;
   vDataInicial, vDataFinal: TDate;
-  vFiltro, vTipo: string;
+  vFiltro, vTipo, vDependente: string;
 
 implementation
 
@@ -57,9 +58,11 @@ begin
         raise Exception.Create('Data Final não pode ser menor que a Data Inicial - VERIFIQUE!!!');
       end;
 
-      UClassCliente.RelatorioNovosClientes(vTipo, vDataInicial, vDataFinal);
+      UClassCliente.RelatorioNovosClientes(vTipo, vDependente, vDataInicial, vDataFinal);
 
-      if (DMClienteRelatorios.fdqryRelatorioNovosClientes.RecordCount > 0) then
+      if ((DMClienteRelatorios.fdqryRelatorioNovosClientes.RecordCount +
+          DMClienteRelatorios.fdqryRelatorioNovosDependentes.RecordCount) > 0)
+      then
         GerarRelatorio
       else
         MessageDlg('Nenhum registro encontrado.', mtInformation, [mbOK], 0);
@@ -106,6 +109,7 @@ begin
   vDataInicial := 0;
   vDataFinal   := 0;
   vTipo        := EmptyStr;
+  vDependente  := EmptyStr;
 
   vDataInicial := edtDataInicial.Date;
   vDataFinal   := edtDataFinal.Date;
@@ -114,6 +118,11 @@ begin
     0 : vTipo := 'P';
     1 : vTipo := 'E';
   end;
+
+  if chkDependentes.Checked then
+    vDependente := 'S'
+  else
+    vDependente := 'N';
 
   vFiltro := 'Período: ' + edtDataInicial.Text + ' até ' + edtDataFinal.Text;
   vFiltro := vFiltro + ' \ Tipo: ' + cbbTipo.Text;

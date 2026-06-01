@@ -2,55 +2,63 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
   Caption = 'Manuten'#231#227'o de Border'#244' de Pagamento'
   ClientHeight = 621
   ClientWidth = 1193
-  ExplicitWidth = 1199
-  ExplicitHeight = 650
-  PixelsPerInch = 96
+  ExplicitWidth = 1209
+  ExplicitHeight = 660
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 575
+    Top = 561
     Width = 1193
-    ExplicitTop = 575
+    ExplicitTop = 561
     ExplicitWidth = 1193
-    inherited btnFechar: TBitBtn
-      Left = 1061
-      ExplicitLeft = 1061
+    inherited btnCancelar: TcxButton
+      Left = 888
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 888
     end
-    inherited btnCancelar: TBitBtn
-      Left = 932
-      ExplicitLeft = 932
+    inherited btnConfirmar: TcxButton
+      Left = 989
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 989
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 1060
-      ExplicitLeft = 1060
+    inherited btnFechar: TcxButton
+      Left = 1090
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1090
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1193
-    Height = 575
+    Height = 561
     ExplicitWidth = 1193
-    ExplicitHeight = 575
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 561
+    inherited pgcManutencao: TcxPageControl
       Width = 1189
-      Height = 571
+      Height = 557
       ParentFont = False
+      ExplicitTop = 2
       ExplicitWidth = 1189
-      ExplicitHeight = 571
-      inherited tsDadosPrincipais: TTabSheet
+      ExplicitHeight = 557
+      ClientRectBottom = 557
+      ClientRectRight = 1189
+      inherited tsDadosPrincipais: TcxTabSheet
         ParentFont = False
         ParentShowHint = False
-        ExplicitLeft = 4
         ExplicitTop = 24
-        ExplicitWidth = 1181
-        ExplicitHeight = 543
+        ExplicitWidth = 1189
+        ExplicitHeight = 533
         inherited pnlDadosPrincipais: TPanel
-          Width = 1181
-          Height = 543
-          ExplicitWidth = 1181
-          ExplicitHeight = 543
+          Width = 1189
+          Height = 533
+          ExplicitTop = 0
+          ExplicitWidth = 1189
+          ExplicitHeight = 533
           object pnlTotais: TPanel
             Left = 2
-            Top = 457
-            Width = 1177
+            Top = 447
+            Width = 1185
             Height = 84
             Align = alBottom
             BevelInner = bvRaised
@@ -154,7 +162,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
               AlignWithMargins = True
               Left = 237
               Top = 8
-              Width = 932
+              Width = 940
               Height = 68
               Align = alClient
               Caption = '| Totalizadores |'
@@ -418,7 +426,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
-            Width = 1177
+            Width = 1185
             Height = 51
             Align = alTop
             BevelInner = bvRaised
@@ -427,7 +435,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
             ShowCaption = False
             TabOrder = 0
             DesignSize = (
-              1177
+              1185
               51)
             object Label3: TLabel
               Left = 363
@@ -702,12 +710,11 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
               Width = 309
             end
           end
-          object pgcItens: TPageControl
+          object pgcItens: TcxPageControl
             Left = 2
             Top = 53
-            Width = 1177
-            Height = 404
-            ActivePage = tsPagamentos
+            Width = 1185
+            Height = 394
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -716,7 +723,12 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            object tsPagamentos: TTabSheet
+            Properties.ActivePage = tsPagamentos
+            Properties.CustomButtons.Buttons = <>
+            ClientRectBottom = 394
+            ClientRectRight = 1185
+            ClientRectTop = 24
+            object tsPagamentos: TcxTabSheet
               Caption = 'Pagamentos'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -727,8 +739,8 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
               object Panel1: TPanel
                 Left = 0
                 Top = 0
-                Width = 1169
-                Height = 376
+                Width = 1185
+                Height = 370
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -737,15 +749,14 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object cxgrdPagamentos: TcxGrid
                   Left = 2
                   Top = 2
-                  Width = 1165
-                  Height = 328
+                  Width = 1181
+                  Height = 322
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -756,6 +767,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                   TabOrder = 0
                   object cxgrdPagamentosDBTableView1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMBorderoPagamento.dsLISTA_BORDERO_PAG_ITEM
                     DataController.Summary.DefaultGroupSummaryItems = <>
                     DataController.Summary.FooterSummaryItems = <>
@@ -878,8 +890,8 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 end
                 object pnlControleRecebimentos: TPanel
                   Left = 2
-                  Top = 330
-                  Width = 1165
+                  Top = 324
+                  Width = 1181
                   Height = 44
                   Align = alBottom
                   BevelInner = bvRaised
@@ -888,10 +900,10 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                   ShowCaption = False
                   TabOrder = 1
                   DesignSize = (
-                    1165
+                    1181
                     44)
                   object Label13: TLabel
-                    Left = 1042
+                    Left = 1058
                     Top = 5
                     Width = 101
                     Height = 13
@@ -907,7 +919,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 932
                   end
                   object Label12: TLabel
-                    Left = 812
+                    Left = 828
                     Top = 4
                     Width = 71
                     Height = 13
@@ -923,7 +935,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 702
                   end
                   object Label14: TLabel
-                    Left = 927
+                    Left = 943
                     Top = 4
                     Width = 61
                     Height = 13
@@ -939,7 +951,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 817
                   end
                   object dbtxtFC_QTDE_CREDITO: TDBText
-                    Left = 812
+                    Left = 828
                     Top = 20
                     Width = 109
                     Height = 17
@@ -959,7 +971,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 702
                   end
                   object dbtxtFC_QTDE_JUROS: TDBText
-                    Left = 927
+                    Left = 943
                     Top = 20
                     Width = 109
                     Height = 17
@@ -979,7 +991,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 817
                   end
                   object dbtxtBDP_QUANTIDADE_PAGAMENTO: TDBText
-                    Left = 1042
+                    Left = 1058
                     Top = 21
                     Width = 109
                     Height = 17
@@ -1259,14 +1271,14 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 end
               end
             end
-            object tsChequeEmitido: TTabSheet
+            object tsChequeEmitido: TcxTabSheet
               Caption = 'Cheques Emitidos'
               ImageIndex = 1
               object Panel2: TPanel
                 Left = 0
                 Top = 0
-                Width = 1169
-                Height = 376
+                Width = 1185
+                Height = 370
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -1275,15 +1287,14 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object cxgrdChequesEmitidos: TcxGrid
                   Left = 2
                   Top = 2
-                  Width = 1165
-                  Height = 328
+                  Width = 1181
+                  Height = 322
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -1294,6 +1305,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                   TabOrder = 0
                   object cxGridDBTableView2: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMBorderoPagamento.dsLISTA_CHEQUE_EMITIDO
                     DataController.Summary.DefaultGroupSummaryItems = <>
                     DataController.Summary.FooterSummaryItems = <>
@@ -1376,8 +1388,8 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 end
                 object Panel4: TPanel
                   Left = 2
-                  Top = 330
-                  Width = 1165
+                  Top = 324
+                  Width = 1181
                   Height = 44
                   Align = alBottom
                   Caption = 'pnlControlesCheque'
@@ -1390,10 +1402,10 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                   ShowCaption = False
                   TabOrder = 1
                   DesignSize = (
-                    1165
+                    1181
                     44)
                   object Label16: TLabel
-                    Left = 927
+                    Left = 943
                     Top = 3
                     Width = 78
                     Height = 13
@@ -1409,7 +1421,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 817
                   end
                   object dbtxtBDP_QTDE_CHEQUE_EMITIDO: TDBText
-                    Left = 927
+                    Left = 943
                     Top = 19
                     Width = 109
                     Height = 17
@@ -1429,7 +1441,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 817
                   end
                   object Label17: TLabel
-                    Left = 1042
+                    Left = 1058
                     Top = 3
                     Width = 80
                     Height = 13
@@ -1445,7 +1457,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 932
                   end
                   object dbtxtFC_VALOR_CHEQUE_EMI: TDBText
-                    Left = 1042
+                    Left = 1058
                     Top = 19
                     Width = 109
                     Height = 17
@@ -1983,14 +1995,14 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 end
               end
             end
-            object tsChequeRecebido: TTabSheet
+            object tsChequeRecebido: TcxTabSheet
               Caption = 'Cheques Recebidos'
               ImageIndex = 1
               object pnlChequeRecebidos: TPanel
                 Left = 0
                 Top = 0
-                Width = 1169
-                Height = 376
+                Width = 1185
+                Height = 370
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -1999,15 +2011,14 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object cxgrdChequesRecebidos: TcxGrid
                   Left = 2
                   Top = 2
-                  Width = 1165
-                  Height = 328
+                  Width = 1181
+                  Height = 322
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -2018,6 +2029,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                   TabOrder = 0
                   object cxGridDBTableView1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMBorderoPagamento.dsLISTA_BORDERO_PAG_CHEQUE
                     DataController.Summary.DefaultGroupSummaryItems = <>
                     DataController.Summary.FooterSummaryItems = <>
@@ -2146,8 +2158,8 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 end
                 object pnlControlesCheque: TPanel
                   Left = 2
-                  Top = 330
-                  Width = 1165
+                  Top = 324
+                  Width = 1181
                   Height = 44
                   Align = alBottom
                   Caption = 'pnlControlesCheque'
@@ -2160,10 +2172,10 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                   ShowCaption = False
                   TabOrder = 1
                   DesignSize = (
-                    1165
+                    1181
                     44)
                   object Label15: TLabel
-                    Left = 927
+                    Left = 943
                     Top = 4
                     Width = 78
                     Height = 13
@@ -2179,7 +2191,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 817
                   end
                   object dbtxtBDP_QTDE_CHEQUE_REC: TDBText
-                    Left = 927
+                    Left = 943
                     Top = 20
                     Width = 109
                     Height = 17
@@ -2199,7 +2211,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 817
                   end
                   object Label18: TLabel
-                    Left = 1042
+                    Left = 1058
                     Top = 4
                     Width = 80
                     Height = 13
@@ -2215,7 +2227,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                     ExplicitLeft = 932
                   end
                   object dbtxtFC_VALOR_CHEQUE_REC: TDBText
-                    Left = 1042
+                    Left = 1058
                     Top = 20
                     Width = 109
                     Height = 17
@@ -2624,14 +2636,14 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 end
               end
             end
-            object tsTransfBancaria: TTabSheet
+            object tsTransfBancaria: TcxTabSheet
               Caption = 'Transfer'#234'ncias Banc'#225'rias'
               ImageIndex = 3
               object pnlTransfBancaria: TPanel
                 Left = 0
                 Top = 0
-                Width = 1169
-                Height = 376
+                Width = 1185
+                Height = 370
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2640,14 +2652,13 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnl1: TPanel
                   Left = 2
-                  Top = 330
-                  Width = 1165
+                  Top = 324
+                  Width = 1181
                   Height = 44
                   Align = alBottom
                   BevelInner = bvRaised
@@ -2662,7 +2673,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                   ShowCaption = False
                   TabOrder = 0
                   DesignSize = (
-                    1165
+                    1181
                     44)
                   object btnIncluirContaMov: TBitBtn
                     Left = 120
@@ -3184,8 +3195,8 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 object cxgrdMovBancaria: TcxGrid
                   Left = 2
                   Top = 2
-                  Width = 1165
-                  Height = 328
+                  Width = 1181
+                  Height = 322
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -3196,6 +3207,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                   TabOrder = 1
                   object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataSource = DMBorderoPagamento.dsLISTA_CONTA_BANCARIA_MOV
                     DataController.Summary.DefaultGroupSummaryItems = <>
                     DataController.Summary.FooterSummaryItems = <
@@ -3291,14 +3303,14 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 end
               end
             end
-            object tsMovimentoPlanoContas: TTabSheet
+            object tsMovimentoPlanoContas: TcxTabSheet
               Caption = 'Movimentos Plano de Contas'
               ImageIndex = 4
               object Panel3: TPanel
                 Left = 0
                 Top = 0
-                Width = 1169
-                Height = 376
+                Width = 1185
+                Height = 370
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -3314,8 +3326,8 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 object cxgrdCadastro: TcxGrid
                   Left = 2
                   Top = 2
-                  Width = 1165
-                  Height = 372
+                  Width = 1181
+                  Height = 366
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clWindowText
@@ -3327,6 +3339,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                   object cxgrdCadastroDBTableView1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataModeController.SmartRefresh = True
                     DataController.DataSource = DMBorderoPagamento.dsLISTA_MOVIMENTO_CONTA
                     DataController.Filter.Options = [fcoCaseInsensitive]
@@ -3456,14 +3469,14 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 end
               end
             end
-            object tsPlanoContas: TTabSheet
+            object tsPlanoContas: TcxTabSheet
               Caption = 'Plano de Contas'
               ImageIndex = 5
               object pnl2: TPanel
                 Left = 0
                 Top = 0
-                Width = 1169
-                Height = 376
+                Width = 1185
+                Height = 370
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -3471,15 +3484,14 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
                 Padding.Left = 3
                 Padding.Right = 3
                 Padding.Bottom = 3
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object grp1: TGroupBox
                   AlignWithMargins = True
                   Left = 8
                   Top = 5
-                  Width = 1153
-                  Height = 363
+                  Width = 1169
+                  Height = 357
                   Align = alClient
                   Caption = '| Dados |'
                   DoubleBuffered = False
@@ -3998,7 +4010,7 @@ inherited FrmManBorderoPagamento: TFrmManBorderoPagamento
     Left = 384
     Top = 232
     Bitmap = {
-      494C01010E001800F00010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010E001800040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000004000000001002000000000000040
       000000000000000000000000000000000000383838FF2F2F2FFF2F2F2FFF2F2F
       2FFF2F2F2FFF2F2F2FFF2F2F2FFF2F2F2FFF2F2F2FFF2F2F2FFF2F2F2FFF2F2F

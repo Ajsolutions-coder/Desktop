@@ -1,5 +1,7 @@
 unit UManEmpresa;
+
 interface
+
 uses
   System.SysUtils, System.Variants, System.Classes,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UManPadrao,
@@ -30,7 +32,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, ACBrNFSeXConversao;
 type
   TFrmManEmpresa = class(TFrmManPadrao)
     grpEmpresa: TGroupBox;
@@ -74,25 +77,19 @@ type
     Label19: TLabel;
     lbCodMunicipio: TLabel;
     dbedtEMP_DT_INSTITUICAO: TJvDBDateEdit;
-    tsConfNFe: TTabSheet;
+    tsConfNFe: TcxTabSheet;
     pnlConfNFe: TPanel;
-    grpCertificado: TGroupBox;
-    Label25: TLabel;
-    Label24: TLabel;
-    Label23: TLabel;
-    dbedtEMPN_CERTIFICADO_CAMINHO: TJvDBComboEdit;
     grpWebService: TGroupBox;
     Label26: TLabel;
     Label27: TLabel;
     dbcbbEMPN_WS_AMBIENTE: TJvDBComboBox;
     dbcbbEMPN_WS_UF: TJvDBComboBox;
-    dbedtEMPN_CERTIFICADO_SENHA: TcxDBTextEdit;
     dlgOpen: TOpenDialog;
     Label32: TLabel;
     dbcbbEMP_CRT: TJvDBComboBox;
     dbcbbEMP_TIPO: TJvDBComboBox;
     Label33: TLabel;
-    tsDadosContador: TTabSheet;
+    tsDadosContador: TcxTabSheet;
     pnlDadosContabilidade: TPanel;
     GroupBox1: TGroupBox;
     Label36: TLabel;
@@ -132,9 +129,9 @@ type
     grp1: TGroupBox;
     lbl3: TLabel;
     dbedtEMP_CAMINHO_DOC_FISCAIS: TJvDBComboEdit;
-    tsConfiguracoesCadastros: TTabSheet;
+    tsConfiguracoesCadastros: TcxTabSheet;
     pnlConfCadastros: TPanel;
-    tsConfFinanceiro: TTabSheet;
+    tsConfFinanceiro: TcxTabSheet;
     pnlConfFinanceiro: TPanel;
     grpPagamentos: TGroupBox;
     Label41: TLabel;
@@ -236,7 +233,7 @@ type
     edtCaixaPadrao: TcxTextEdit;
     dbedtEMPC_CAIXA_PADRAO: TJvDBComboEdit;
     dbchkEMPC_VALIDAR_CAIXA: TcxDBCheckBox;
-    tsPlanoContas: TTabSheet;
+    tsPlanoContas: TcxTabSheet;
     Panel1: TPanel;
     GroupBox5: TGroupBox;
     Label75: TLabel;
@@ -332,7 +329,6 @@ type
     Label103: TLabel;
     dbedtEMPC_CAMINHO_FOTOS_PROD: TJvDBComboEdit;
     dbchkEMPC_INFORMAR_COD_PRODUTO: TcxDBCheckBox;
-    dbedtEMPN_CERTIFICADO_SERIAL: TJvDBComboEdit;
     tsCTe: TcxTabSheet;
     Panel2: TPanel;
     GroupBox7: TGroupBox;
@@ -434,7 +430,7 @@ type
     chckECON_AUT_XML: TcxDBCheckBox;
     lbl21: TLabel;
     dbcbbEMPN_TIPO_CARGA_MDFE: TJvDBComboBox;
-    tsHerdar: TTabSheet;
+    tsHerdar: TcxTabSheet;
     pnlReplicar: TPanel;
     grpCadastros: TGroupBox;
     lbl4: TLabel;
@@ -471,9 +467,6 @@ type
     Label148: TLabel;
     Label149: TLabel;
     dbcbbEMPN_CERTIFICADO_SSLXMLSIGNLIB: TJvDBComboBox;
-    Label150: TLabel;
-    dbedtEMPN_CERTIFICADO_TIMEOUT: TJvDBCalcEdit;
-    chckEMPC_EXLCUIR_ICMS_BC: TcxDBCheckBox;
     dbedtEMPC_PERC_ATACADO_SEMIJOIAS: TJvDBCalcEdit;
     Label151: TLabel;
     dbedtEMPC_PERC_VAREJO_SEMIJOIAS: TJvDBCalcEdit;
@@ -495,7 +488,7 @@ type
     dbcbbEMPC_BUSCA_CEP: TJvDBComboBox;
     lbl20: TLabel;
     btnConsultarCNPJCPF: TSpeedButton;
-    tsWhatsApp: TTabSheet;
+    tsWhatsApp: TcxTabSheet;
     pnl4: TPanel;
     lbl10: TLabel;
     lbl11: TLabel;
@@ -521,6 +514,96 @@ type
     dbcbbEMPN_VERSAO_NFE: TJvDBComboBox;
     lbl18: TLabel;
     chckEMPN_ASSINCRONO_SINCRONO: TcxDBCheckBox;
+    dbedtEMP_CNAE: TcxDBTextEdit;
+    Label183: TLabel;
+    tsiMendes: TcxTabSheet;
+    Panel11: TPanel;
+    grpConfiguracoesIMendes: TGroupBox;
+    Label108: TLabel;
+    dbcbbEMPI_ATIVAR: TJvDBComboBox;
+    pnlIMendes: TPanel;
+    Label129: TLabel;
+    Label140: TLabel;
+    Label155: TLabel;
+    lblRegimeTrib: TLabel;
+    btnConsultarServico: TcxButton;
+    dbcbbEMPI_AMBIENTE: TJvDBComboBox;
+    dbedtEMPI_CNPJ: TcxDBTextEdit;
+    dbcbbEMPI_TIPO_REGIME_NORMAL: TJvDBComboBox;
+    grpOutrasIMendes: TGroupBox;
+    Label156: TLabel;
+    Label158: TLabel;
+    Label181: TLabel;
+    dbcbbEMPI_REGIME_ESPECIAL: TJvDBComboBox;
+    dbcbbEMPI_QTDE_REG: TJvDBComboBox;
+    JvDBDateEdit1: TJvDBDateEdit;
+    Memo1: TMemo;
+    Label159: TLabel;
+    dbedtEMPC_TOKEN_HUBDEV: TcxDBTextEdit;
+    chckEMPI_REDUCAO_BC_ICMS: TcxDBCheckBox;
+    chckEMPC_CLI_FOR_UNIFICADOS: TcxDBCheckBox;
+    GroupBox25: TGroupBox;
+    Label160: TLabel;
+    dbedtEMPC_REC_CARENCIA_DIAS: TJvDBCalcEdit;
+    tsNFSe: TcxTabSheet;
+    pnl5: TPanel;
+    Label161: TLabel;
+    Label162: TLabel;
+    Label163: TLabel;
+    Label164: TLabel;
+    Label165: TLabel;
+    Label176: TLabel;
+    Label177: TLabel;
+    dbedtEMPN_ARQUIVO_RESPOSTA_NFSE: TJvDBComboEdit;
+    dbedtEMPN_ARQ_SCHEMA_NFSE: TJvDBComboEdit;
+    dbchkEMPN_SALVAR_RESPOSTA_NFSE: TcxDBCheckBox;
+    dbedtEMPN_WS_USUARIO_NFSE: TcxDBTextEdit;
+    dbedtEMPN_WS_FRASE_NFSE: TcxDBTextEdit;
+    dbedtEMPN_WS_SENHA_NFSE: TcxDBTextEdit;
+    dbedtEMPN_WS_CHAVE_ACESSO_NFSE: TcxDBTextEdit;
+    dbedtEMPN_WS_CHAVE_AUT_NFSE: TcxDBTextEdit;
+    cxTabSheet1: TcxTabSheet;
+    pnl6: TPanel;
+    grpCertificado: TGroupBox;
+    Label25: TLabel;
+    Label24: TLabel;
+    Label23: TLabel;
+    Label150: TLabel;
+    dbedtEMPN_CERTIFICADO_CAMINHO: TJvDBComboEdit;
+    dbedtEMPN_CERTIFICADO_SENHA: TcxDBTextEdit;
+    dbedtEMPN_CERTIFICADO_SERIAL: TJvDBComboEdit;
+    dbedtEMPN_CERTIFICADO_TIMEOUT: TJvDBCalcEdit;
+    dbedtEMP_INSC_MUNICIPAL: TcxDBTextEdit;
+    Label166: TLabel;
+    pgcNFSe: TcxPageControl;
+    tsConfNFSe: TcxTabSheet;
+    Panel10: TPanel;
+    lblArq: TLabel;
+    btnVerificarProvedor: TSpeedButton;
+    Label174: TLabel;
+    Label175: TLabel;
+    lblProv: TLabel;
+    lblSchemas: TLabel;
+    lblVer: TLabel;
+    lblVersaoSchemas: TLabel;
+    dbedtEMPN_ARQ_INI_NFSE: TJvDBComboEdit;
+    dbcbbEMPN_TIPO_NFSE: TJvDBComboBox;
+    dbcbbEMPN_TIPO_ENVIO: TJvDBComboBox;
+    cxdbchkEMPN_DESTACAR_VALOR_SS_SN: TcxDBCheckBox;
+    cxDBCheckBox11: TcxDBCheckBox;
+    tsImp: TcxTabSheet;
+    pnlImpNFSe: TPanel;
+    Label167: TLabel;
+    Label168: TLabel;
+    Label169: TLabel;
+    Label170: TLabel;
+    dbedtEMPN_ARQ_REPORT_NFSE: TJvDBComboEdit;
+    dbchkEMPN_PREVIEW_NFSE: TcxDBCheckBox;
+    dbchkEMPN_DIALOG_NFSE: TcxDBCheckBox;
+    dbedtEMPN_NR_VIAS_NFSE: TJvDBCalcEdit;
+    dbedtEMPN_PREFEITURA_NFSE: TcxDBTextEdit;
+    dbedtEMPN_PREFEITURA_LOGO: TJvDBComboEdit;
+    chckEMP_VALIDAR_LICENCA1: TcxDBCheckBox;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -616,6 +699,14 @@ type
     procedure dbcbbEMP_TIPO_EMPRESAChange(Sender: TObject);
     procedure btnConsultarCNPJCPFClick(Sender: TObject);
     procedure pgcManutencaoChange(Sender: TObject);
+    procedure dbcbbEMPI_ATIVARChange(Sender: TObject);
+    procedure btnConsultarServicoClick(Sender: TObject);
+    procedure dbedtEMPN_ARQUIVO_RESPOSTA_NFSEButtonClick(Sender: TObject);
+    procedure dbedtEMPN_ARQ_SCHEMA_NFSEButtonClick(Sender: TObject);
+    procedure btnVerificarProvedorClick(Sender: TObject);
+    procedure dbedtEMPN_ARQ_INI_NFSEButtonClick(Sender: TObject);
+    procedure dbedtEMPN_ARQ_REPORT_NFSEButtonClick(Sender: TObject);
+    procedure dbedtEMPN_PREFEITURA_LOGOButtonClick(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -656,7 +747,7 @@ var
 implementation
 {$R *.dfm}
 uses UDMEmpresa, UClassCidade, UClassCaixa, UClassPlanoContas, UntPesquisar,
-  UDMCaixa, UDMPlanoContas, UManPlanoContas, UDMBase, UDMNaturezaOperacao, UManNaturezaOperacao, UClassNaturezaOperacao, UDMCidade, UManConsultaCNPJ;
+  UDMCaixa, UDMPlanoContas, UManPlanoContas, UDMBase, UDMNaturezaOperacao, UManNaturezaOperacao, UClassNaturezaOperacao, UDMCidade, UManConsultaCNPJ, DTImendes, UPrincipalNovo;
 procedure TFrmManEmpresa.AjustarControlesTela(pSituacao: string);
 begin
   if (pSituacao = 'SHOW') then
@@ -835,7 +926,10 @@ begin
       vHintNFe := TGlobal.GetInstance.MensagemAviso('ATUALIZANDO PARAMETROS DO SISTEMA...', 1000);
       try
         TGlobal.GetInstance.CarregarParametrosSistema(vEmpresaLogada, TGlobal.GetInstance.UsuId);
-        FrmPrincipal.CarregarParametrosSistema();
+        if (TGlobal.GetInstance.TipoMenu = 0) then
+          frmPrincipal.CarregarParametrosSistema()
+        else
+          frmPrincipalNovo.CarregarParametrosSistema();
       finally
         FreeAndNil(vHintNFe);
       end;
@@ -848,6 +942,7 @@ begin
     end;
   end;
 end;
+
 procedure TFrmManEmpresa.btnConsultarCNPJCPFClick(Sender: TObject);
 var
   vCidade: TCidade;
@@ -894,6 +989,42 @@ begin
 
 end;
 
+procedure TFrmManEmpresa.btnConsultarServicoClick(Sender: TObject);
+begin
+  inherited;
+  DmBase.DTImendesApi.CNPJ             := DMEmpresa.fdqryTB_EMP_CONF_IMENDESEMPI_CNPJ.AsString;
+  DmBase.DTImendesApi.CNAE             := '';
+  DmBase.DTImendesApi.UF               := lbUF.Caption;
+
+  case DMEmpresa.fdqryTB_EMPRESAEMP_CRT.AsInteger of
+    1: DmBase.DTImendesApi.RegimeTributario := SimplesNacional;
+    2: DmBase.DTImendesApi.RegimeTributario := LucroPresumido;
+    3: DmBase.DTImendesApi.RegimeTributario := LucroPresumido;
+    4: DmBase.DTImendesApi.RegimeTributario := SimplesNacional;
+  end;
+
+  case DMEmpresa.fdqryTB_EMP_CONF_IMENDESEMPI_AMBIENTE.AsInteger of
+    0: DmBase.DTImendesApi.Ambiente :=  Producao;
+    1: DmBase.DTImendesApi.Ambiente :=  Homologacao;
+  end;
+
+  if not(DMEmpresa.fdqryTB_EMP_CONF_IMENDESEMPI_LOGIN.AsString = EmptyStr) then
+  begin
+    DmBase.DTImendesApi.Login := DMEmpresa.fdqryTB_EMP_CONF_IMENDESEMPI_LOGIN.AsString;
+    DmBase.DTImendesApi.Senha := DMEmpresa.fdqryTB_EMP_CONF_IMENDESEMPI_SENHA.AsString;
+  end
+  else
+  begin
+    DmBase.DTImendesApi.Login := '34263469000135';
+    DmBase.DTImendesApi.Senha := 'lXENLR8bz6r4';
+  end;
+
+  DmBase.DTImendesApi.ConsultaStatusCliente;
+  Memo1.Lines.Clear;
+  Memo1.Lines.Add('Status: ' + DmBase.DTImendesApi.retorno.StatusCode.ToString);
+  Memo1.Lines.Add('Mensagem: ' + DmBase.DTImendesApi.retorno. Mensagem);
+end;
+
 procedure TFrmManEmpresa.btnIncluirNatOpClick(Sender: TObject);
 var
   vAberturaNatOp: TParametro;
@@ -938,6 +1069,56 @@ begin
     FreeAndNil(Query);
   end;
 end;
+procedure TFrmManEmpresa.btnVerificarProvedorClick(Sender: TObject);
+var
+  NomeArqParams: String;
+  IniParams: TMemIniFile;
+  provedor: String;
+  vCidade: TCidade;
+begin
+  try
+    if (dbcbbEMPN_TIPO_NFSE.ItemIndex > 0) then
+    begin
+      UClassEmpresa.CarregarProvedorNFSe;
+      lblSchemas.Caption := DMEmpresa.ACBrNFSeX.Configuracoes.Geral.xProvedor;
+      lblVersaoSchemas.Caption := VersaoNFSeToStr(DMEmpresa.ACBrNFSeX.Configuracoes.Geral.Versao);
+    end
+    else
+    begin
+      NomeArqParams := DMEmpresa.fdqryTB_EMP_CONF_NFEEMPN_ARQ_INI_NFSE.AsString +
+        '\Cidades.ini';
+      if not FileExists(NomeArqParams) then
+        raise Exception.Create('Arquivo de Parâmetro não encontrado: ' +
+          NomeArqParams);
+
+      IniParams := TMemIniFile.Create(NomeArqParams);
+      vCidade := UClassCidade.RetornarDadosCidade
+        (DMEmpresa.fdqryTB_EMPRESAEMP_CIDADE.AsInteger);
+      try
+        provedor := IniParams.ReadString(vCidade.CidCodMunicipio, 'Provedor', '');
+        if (Trim(provedor) = EmptyStr) then
+          provedor := 'NÃO ENCONTRADO';
+
+        lblSchemas.Caption := provedor;
+
+
+        MessageDlg('Cidade: ' + vCidade.CidNome + sLineBreak + 'Provedor: ' +
+          provedor, mtInformation, [mbOK], 0);
+      finally
+        IniParams.Free;
+        FreeAndNil(vCidade);
+      end;
+    end;
+  except
+    on E: Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message,
+        DMEmpresa.fdqryTB_EMPRESA), mtWarning, [mbOK], 0);
+    end;
+  end;
+
+end;
+
 procedure TFrmManEmpresa.CarregarDadosCaixaPadrao;
 var
   vCaixa: TCaixa;
@@ -1840,6 +2021,29 @@ begin
     INI.Free ;
   end;
 end;
+procedure TFrmManEmpresa.dbcbbEMPI_ATIVARChange(Sender: TObject);
+begin
+  inherited;
+  if dbcbbEMPI_ATIVAR.ItemIndex = 0 then
+  begin
+    Memo1.Visible := True;
+    grpOutrasIMendes.Visible := True;
+    pnlIMendes.Visible := True;
+    dbcbbEMPI_AMBIENTE.ItemIndex := 0;
+    dbcbbEMPI_TIPO_REGIME_NORMAL.Visible := (DMEmpresa.fdqryTB_EMPRESAEMP_CRT.AsInteger = 3);
+    lblRegimeTrib.Visible := (DMEmpresa.fdqryTB_EMPRESAEMP_CRT.AsInteger = 3);
+  end
+  else
+  begin
+    Memo1.Visible := False;
+    grpOutrasIMendes.Visible := False;
+    pnlIMendes.Visible := False;
+    dbcbbEMPI_AMBIENTE.ItemIndex := -1;
+    dbcbbEMPI_TIPO_REGIME_NORMAL.Visible := False;
+    lblRegimeTrib.Visible := False;
+  end;
+end;
+
 procedure TFrmManEmpresa.dbcbbEMPN_GERAL_FORMA_EMISSAOChange(Sender: TObject);
 begin
   inherited;
@@ -2494,12 +2698,49 @@ begin
     end;
   end;
 end;
+procedure TFrmManEmpresa.dbedtEMPN_ARQUIVO_RESPOSTA_NFSEButtonClick(
+  Sender: TObject);
+begin
+  inherited;
+  JvSelectDirectory1.InitialDir := ExtractFileDir(Application.ExeName);
+  if (JvSelectDirectory1.Execute) then
+    DMEmpresa.fdqryTB_EMP_CONF_NFEEMPN_ARQUIVO_RESPOSTA_NFSE.AsString :=
+      JvSelectDirectory1.Directory;
+end;
+
+procedure TFrmManEmpresa.dbedtEMPN_ARQ_INI_NFSEButtonClick(Sender: TObject);
+begin
+  inherited;
+  JvSelectDirectory1.InitialDir := ExtractFileDir(Application.ExeName);
+  if (JvSelectDirectory1.Execute) then
+    DMEmpresa.fdqryTB_EMP_CONF_NFEEMPN_ARQ_INI_NFSE.AsString :=
+      JvSelectDirectory1.Directory;
+end;
+
+procedure TFrmManEmpresa.dbedtEMPN_ARQ_REPORT_NFSEButtonClick(Sender: TObject);
+begin
+  inherited;
+  dlgOpen.Title := 'Selecione o report para NF-e';
+  dlgOpen.InitialDir := ExtractFileDir(Application.ExeName);
+  if dlgOpen.Execute then
+    dbedtEMPN_ARQ_REPORT_NFSE.Text := dlgOpen.FileName;
+end;
+
 procedure TFrmManEmpresa.dbedtEMPN_ARQ_RESPOSTA_CTEButtonClick(Sender: TObject);
 begin
   inherited;
   if (JvSelectDirectory1.Execute) then
     DMEmpresa.fdqryTB_EMP_CONF_NFEEMPN_ARQ_RESPOSTA_CTE.AsString :=  JvSelectDirectory1.Directory;
 end;
+procedure TFrmManEmpresa.dbedtEMPN_ARQ_SCHEMA_NFSEButtonClick(Sender: TObject);
+begin
+  inherited;
+  JvSelectDirectory1.InitialDir := ExtractFileDir(Application.ExeName);
+  if (JvSelectDirectory1.Execute) then
+    DMEmpresa.fdqryTB_EMP_CONF_NFEEMPN_ARQ_SCHEMA_NFSE.AsString :=
+      JvSelectDirectory1.Directory;
+end;
+
 procedure TFrmManEmpresa.dbedtEMPN_CAMINHO_XML_RECEBIDOButtonClick(
   Sender: TObject);
 begin
@@ -2589,6 +2830,15 @@ begin
     dbedtEMPN_GERAL_LOGO.Text := dlgOpen.FileName;
   end;
 end;
+procedure TFrmManEmpresa.dbedtEMPN_PREFEITURA_LOGOButtonClick(Sender: TObject);
+begin
+  inherited;
+  dlgOpen.Title := 'Selecione o report para NFS-e';
+  dlgOpen.InitialDir := ExtractFileDir(Application.ExeName);
+  if dlgOpen.Execute then
+    dbedtEMPN_PREFEITURA_LOGO.Text := dlgOpen.FileName;
+end;
+
 procedure TFrmManEmpresa.dbedtEMP_BAIRROKeyPress(Sender: TObject;
   var Key: Char);
 begin
@@ -2844,7 +3094,7 @@ end;
 procedure TFrmManEmpresa.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsWhatsApp) then
+  if (pgcManutencao.ActivePage.Name = 'tsWhatsApp') then
   begin
     DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_TIPO.AsString := 'N';
 
@@ -2856,7 +3106,10 @@ begin
 
     if (DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_PORTA.AsString = EmptyStr) then
       DMEmpresa.fdqryTB_EMP_CONF_CADASTROSEMPC_WHATSUP_PORTA.AsString := '7079';
-  end;
+  end
+  else
+  if (pgcManutencao.ActivePage.Name = 'tsIMendes') then
+    dbcbbEMPI_ATIVARChange(Self);
 end;
 
 procedure TFrmManEmpresa.VerificarContigencia;
@@ -2924,7 +3177,7 @@ begin
      not(TGlobal.GetInstance.ValidarCampos(mensagem, 'MOTIVO ENTRADA EM CONTIGÊNCIA', dbedtEMPN_MOTIVO_CONT.Text))
   then
   begin
-    pgcManutencao.ActivePage := tsConfNFe;
+    pgcManutencao.ActivePageIndex := tsConfNFe.PageIndex;
     dbedtEMPN_MOTIVO_CONT.SetFocus;
     Result := False;
     Exit;

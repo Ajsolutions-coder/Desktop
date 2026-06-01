@@ -37,7 +37,8 @@ uses
   dxBarBuiltInMenu, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
   FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
   FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  cxImageList, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls;
+  cxImageList, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, dxSkinWXI, dxUIAClasses,
+  cxProgressBar;
 
 type
   TfrmCadPermissoesECF = class(TFrmCadPadrao)

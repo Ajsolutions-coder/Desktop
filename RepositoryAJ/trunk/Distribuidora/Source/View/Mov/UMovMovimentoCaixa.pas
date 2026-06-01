@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, dxSkinsCore, dxSkinBlack,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, dxSkinsCore, dxSkinBlack,
   dxSkinBlue, dxSkinBlueprint, dxSkinCaramel, dxSkinCoffee, dxSkinDarkRoom,
   dxSkinDarkSide, dxSkinDevExpressDarkStyle, dxSkinDevExpressStyle, dxSkinFoggy,
   dxSkinGlassOceans, dxSkinHighContrast, dxSkiniMaginary, dxSkinLilian,
@@ -33,10 +33,15 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses,
+  UMovPadrao, cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet,
+  FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
+  cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovMovimentoCaixa = class(TFrmMovPadrao)
+  TFrmMovMovimentoCaixa = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1MOV_ID: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1MOV_DEBITO_CREDITO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1MOV_DT_EMISSAO: TcxGridDBColumn;
@@ -47,12 +52,6 @@ type
     cxgrdbclmnCadastroDBTableView1MOV_STATUS: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PLC_CODIGO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PLC_DESCRICAO: TcxGridDBColumn;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
-    lblAberto: TLabel;
-    img4: TImage;
     ilMovimentoCaixa: TImageList;
     cxgrdbclmnCadastroDBTableView1MOV_CAIXA: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1MOV_USUARIO: TcxGridDBColumn;
@@ -190,17 +189,12 @@ begin
   inherited;
   UClassMovimentoCaixa.FecharQueryLista();
   DMMovimentoCaixa.fdqryLISTA_MOVIMENTO_CAIXA.SQL.Text := SqlPadrao;
-  FreeAndNil(FrmFtrMovimentoCaixa);
-  FrmMovMovimentoCaixa.Release;
-  FrmMovMovimentoCaixa := nil;
 end;
 
 procedure TFrmMovMovimentoCaixa.FormShow(Sender: TObject);
 begin
   vAction:='act_Mov_Movimento_Caixa';
   inherited;
-  Self.Height := 600;
-  Self.Width := 1100;
   // Guarda Sql Query
   SqlPadrao := DMMovimentoCaixa.fdqryLISTA_MOVIMENTO_CAIXA.SQL.Text;
   // Criar tela de filtro

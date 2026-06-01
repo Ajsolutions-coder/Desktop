@@ -14,8 +14,8 @@ inherited FrmMovBorderoPagamento: TFrmMovBorderoPagamento
     inherited pnlControles: TPanel
       Top = 523
       Width = 1216
-      ExplicitTop = 524
-      ExplicitWidth = 1220
+      ExplicitTop = 523
+      ExplicitWidth = 1216
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -26,8 +26,7 @@ inherited FrmMovBorderoPagamento: TFrmMovBorderoPagamento
         LookAndFeel.SkinName = ''
         TabOrder = 5
         Visible = False
-        ExplicitLeft = 769
-        ExplicitTop = -6
+        ExplicitLeft = 681
         ExplicitWidth = 65
       end
       inherited btnVisualizar: TcxButton
@@ -66,6 +65,9 @@ inherited FrmMovBorderoPagamento: TFrmMovBorderoPagamento
         LookAndFeel.SkinName = ''
         TabOrder = 4
         ExplicitLeft = 509
+      end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
       end
       object btnComprovante: TBitBtn
         Left = 856
@@ -148,7 +150,8 @@ inherited FrmMovBorderoPagamento: TFrmMovBorderoPagamento
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1034
-        ExplicitWidth = 121
+        ExplicitLeft = 1034
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 444
@@ -157,20 +160,21 @@ inherited FrmMovBorderoPagamento: TFrmMovBorderoPagamento
       inherited btnConfigura: TcxButton
         Left = 1173
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 1138
+        OnClick = btnConfiguraClick
+        ExplicitLeft = 1173
       end
       inherited btnFiltrar: TcxButton
         Left = 1133
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1137
+        ExplicitLeft = 1133
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1216
-      Height = 445
-      ExplicitWidth = 1220
-      ExplicitHeight = 416
+      Height = 421
+      ExplicitWidth = 1216
+      ExplicitHeight = 421
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMBorderoPagamento.dsLISTA_BORDERO_PAG
@@ -345,21 +349,28 @@ inherited FrmMovBorderoPagamento: TFrmMovBorderoPagamento
     inherited pnlButoon: TPanel
       Top = 496
       Width = 1216
-      ExplicitTop = 497
-      ExplicitWidth = 1220
+      ExplicitTop = 496
+      ExplicitWidth = 1216
       inherited acttb1: TActionToolBar
-        Width = 1222
-        ExplicitWidth = 1218
+        Width = 1214
+        ExplicitWidth = 1214
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 472
+      ExplicitTop = 472
+      ExplicitWidth = 1216
+      ExplicitHeight = 24
+      Width = 1216
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1226
     Caption = 'Movimenta'#231#227'o de Border'#244's de Pagamentos'
-    ExplicitWidth = 1230
+    ExplicitWidth = 1226
     object btnConfiguracao: TBitBtn
       AlignWithMargins = True
-      Left = 1196
+      Left = 1188
       Top = 5
       Width = 33
       Height = 31
@@ -446,8 +457,6 @@ inherited FrmMovBorderoPagamento: TFrmMovBorderoPagamento
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      OnClick = btnConfiguracaoClick
-      ExplicitLeft = 1192
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository

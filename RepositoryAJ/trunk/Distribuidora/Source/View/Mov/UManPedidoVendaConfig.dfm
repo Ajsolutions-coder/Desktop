@@ -2,8 +2,9 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
   Caption = 'Configura'#231#227'o de Pedido de Venda'
   ClientHeight = 684
   ClientWidth = 534
-  ExplicitWidth = 546
-  ExplicitHeight = 722
+  OnClose = FormClose
+  ExplicitWidth = 550
+  ExplicitHeight = 723
   TextHeight = 13
   object lbl7: TLabel [0]
     Left = 264
@@ -28,8 +29,8 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
   inherited pnlControles: TPanel
     Top = 624
     Width = 534
-    ExplicitTop = 560
-    ExplicitWidth = 530
+    ExplicitTop = 624
+    ExplicitWidth = 534
     object lbl8: TLabel [0]
       Left = 2
       Top = 2
@@ -48,37 +49,40 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
     inherited btnCancelar: TcxButton
       Left = 229
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 225
+      ExplicitLeft = 229
     end
     inherited btnConfirmar: TcxButton
       Left = 330
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 326
+      ExplicitLeft = 330
     end
     inherited btnFechar: TcxButton
       Left = 431
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 427
+      ExplicitLeft = 431
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 534
     Height = 624
-    ExplicitWidth = 530
-    ExplicitHeight = 560
+    ExplicitWidth = 534
+    ExplicitHeight = 624
     inherited pgcManutencao: TPageControl
       Width = 530
       Height = 620
-      ExplicitWidth = 526
-      ExplicitHeight = 556
+      ExplicitWidth = 530
+      ExplicitHeight = 620
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 522
         ExplicitHeight = 592
         inherited pnlDadosPrincipais: TPanel
           Width = 522
           Height = 592
-          ExplicitWidth = 518
-          ExplicitHeight = 528
+          ExplicitWidth = 522
+          ExplicitHeight = 592
           object grpConfiguracoes: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -361,6 +365,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Destacar Transp. na NF'
               DataBinding.DataField = 'PVC_DESTACA_TRANSPORTADOR_NF'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -381,6 +386,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Gerar Ordem Produ'#231#227'o'
               DataBinding.DataField = 'PVC_GERAR_OP'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -401,6 +407,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Importar Pedido Compra'
               DataBinding.DataField = 'PVC_IMPORTAR_ITENS'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -421,6 +428,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Entregar Parcial'
               DataBinding.DataField = 'PVC_ENTREGAR_PARCIAL'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -441,6 +449,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Bloquear Pend'#234'ncias Financeiras'
               DataBinding.DataField = 'PVC_BLOQUEAR_FINANCEIRO'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -461,6 +470,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Bloquear Estoque Negativo'
               DataBinding.DataField = 'PVC_BLOQUEAR_ESTOQUE'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -479,6 +489,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Left = 10
               Top = 167
               Caption = 'Mostrar Todos os Pedidos'
+              ParentBackground = False
               ParentFont = False
               Properties.DisplayChecked = 'S'
               Properties.DisplayUnchecked = 'N'
@@ -495,6 +506,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Left = 10
               Top = 299
               Caption = 'Filtrar Pedidos pelo usu'#225'rio logado'
+              ParentBackground = False
               ParentFont = False
               Properties.DisplayChecked = 'S'
               Properties.DisplayUnchecked = 'N'
@@ -528,6 +540,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Incluir Item sem Tabela de Pre'#231'o'
               DataBinding.DataField = 'PVC_INCLUIR_TABELA_SEM_ITEM'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -548,6 +561,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Alterar Tabela de Pre'#231'o no Item'
               DataBinding.DataField = 'PVC_ALTERAR_TABELA_NO_ITEM'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -568,6 +582,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Bloquear Pre'#231'o Venda menor que Custo no Item'
               DataBinding.DataField = 'PVC_VENDA_MENOR_CUSTO'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -588,6 +603,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Validar Financeiro ao Gravar'
               DataBinding.DataField = 'PVC_VALIDAR_FINANCA_GRAVAR'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -608,6 +624,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Visualiza Bot'#227'o Impress'#227'o OS'
               DataBinding.DataField = 'PVC_BOTAO_IMPRESSAO_OS'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -656,6 +673,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Alterar descri'#231#227'o do item'
               DataBinding.DataField = 'PVC_ALTERA_DESCRICAO_ITEM'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -676,6 +694,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Liberar Desconto Item de Promo'#231#227'o'
               DataBinding.DataField = 'PVC_DESCONTO_PROMOCAO'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -696,6 +715,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Liberar aplicar desconto na Capa e no Item'
               DataBinding.DataField = 'PVC_DESCONTO_CAPA_ITEM'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -744,6 +764,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Gerar NF-e separado do faturamento'
               DataBinding.DataField = 'PVC_GERAR_NOTA_DEPOIS'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -764,6 +785,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Liberar repetir produto. '
               DataBinding.DataField = 'PVC_REPETIR_PRODUTO'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -784,6 +806,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Alterar Quantidade do Item'
               DataBinding.DataField = 'USU_PEDIDO_QUANTIDADE'
               DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentBackground = False
               ParentFont = False
               Properties.ValueChecked = 'S'
               Properties.ValueUnchecked = 'N'
@@ -797,7 +820,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 26
-              Transparent = True
             end
             object cxDBCheckBox5: TcxDBCheckBox
               Left = 278
@@ -805,6 +827,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Alterar Valor Unit'#225'rio do Item'
               DataBinding.DataField = 'USU_PEDIDO_VALOR_UNITARIO'
               DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -819,7 +842,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 27
-              Transparent = True
             end
             object chckUSU_PEDIDO_ALTERAR_VEND: TcxDBCheckBox
               Left = 278
@@ -827,6 +849,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Alterar Vendedor '
               DataBinding.DataField = 'USU_PEDIDO_ALTERAR_VEND'
               DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -841,7 +864,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 28
-              Transparent = True
             end
             object chckUSU_PEDIDO_COMISSAO: TcxDBCheckBox
               Left = 278
@@ -849,6 +871,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Alterar Comiss'#227'o Vendedor'
               DataBinding.DataField = 'USU_PEDIDO_COMISSAO'
               DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -863,7 +886,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 29
-              Transparent = True
             end
             object chckUSU_PEDIDO_FORMA_PGTO: TcxDBCheckBox
               Left = 278
@@ -871,6 +893,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'Alterar Forma de Pagamento'
               DataBinding.DataField = 'USU_PEDIDO_FORMA_PGTO'
               DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -885,7 +908,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 30
-              Transparent = True
             end
           end
           object grpImpressao: TGroupBox
@@ -903,7 +925,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 508
             object lbl5: TLabel
               Left = 9
               Top = 21
@@ -1102,6 +1123,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Caption = 'N'#227'o mostrar dados empresa'
               DataBinding.DataField = 'PVC_OCULTAR_EMPRESA'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -1111,6 +1133,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.Font.Height = -11
               Style.Font.Name = 'Tahoma'
               Style.Font.Style = []
+              Style.TextColor = clWindowText
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
@@ -1118,11 +1141,12 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
             end
             object chckPVC_MOSTRAR_IMPRESSAO: TcxDBCheckBox
               Left = 9
-              Top = 102
+              Top = 100
               AutoSize = False
               Caption = 'Mostrar preview impress'#227'o'
               DataBinding.DataField = 'PVC_MOSTRAR_IMPRESSAO'
               DataBinding.DataSource = DMPedidoVenda.dsPEDIDO_VENDA_CONFIG
+              ParentBackground = False
               ParentFont = False
               Properties.NullStyle = nssUnchecked
               Properties.ValueChecked = 'S'
@@ -1132,6 +1156,8 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               Style.Font.Height = -11
               Style.Font.Name = 'Tahoma'
               Style.Font.Style = []
+              Style.TextColor = clWindowText
+              Style.TransparentBorder = True
               Style.IsFontAssigned = True
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
@@ -1231,8 +1257,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 2
-            ExplicitTop = 455
-            ExplicitHeight = 68
             object lbl1: TLabel
               Left = 9
               Top = 20
@@ -1339,9 +1363,6 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 3
-            ExplicitLeft = 383
-            ExplicitTop = 458
-            ExplicitHeight = 65
             object lbl11: TLabel
               Left = 10
               Top = 20
@@ -1385,8 +1406,9 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
         object pnlIncricaoST: TPanel
           Left = 0
           Top = 0
-          Width = 720
-          Height = 465
+          Width = 522
+          Height = 592
+          Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
           Padding.Left = 3
@@ -1399,8 +1421,8 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
             AlignWithMargins = True
             Left = 8
             Top = 80
-            Width = 704
-            Height = 377
+            Width = 506
+            Height = 504
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1452,7 +1474,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
           object pnl4: TPanel
             Left = 5
             Top = 2
-            Width = 710
+            Width = 512
             Height = 75
             Align = alTop
             TabOrder = 1
@@ -1460,7 +1482,7 @@ inherited FrmManPedidoVendaConfig: TFrmManPedidoVendaConfig
               AlignWithMargins = True
               Left = 4
               Top = 4
-              Width = 702
+              Width = 504
               Height = 67
               Align = alClient
               Caption = '| Informar as Formas de Pagamento que n'#227'o ser'#227'o bloqueadas |'

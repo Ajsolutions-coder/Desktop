@@ -32,7 +32,9 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses, System.Actions, Vcl.ActnList,
+  Vcl.PlatformDefaultStyleActnCtrls;
 
 type
   TFrmCadNaturezaOperacao = class(TFrmCadPadrao)
@@ -41,15 +43,30 @@ type
     cxgrdCadastroDBTableView1NOP_CFOP: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NOP_DESCRICAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NOP_STATUS: TcxGridDBColumn;
-    ilNatOp: TImageList;
     bvl1: TBevel;
-    grp1: TGroupBox;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    img1: TImage;
-    img2: TImage;
     cxgrdCadastroDBTableView1CFOPG_DESCRICAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1NOP_DESCRICAO_NF: TcxGridDBColumn;
+    actnmngrLegenda: TActionManager;
+    actAtivo: TAction;
+    actInativo: TAction;
+    cxgrdCadastroDBTableView1NOP_EMITIR_RECEBER: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_DESTINATARIO_REMETENTE: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_CST: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_GERA_FINANCEIRO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_MOVIMENTA_ESTOQUE: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_MENSAGEM: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_CFOP_GRUPO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_CONTA_CREDITO_AVISTA: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_CONTA_CREDITO_APRAZO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_CONTA_CREDITO_CARTAO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_CONTA_DEBITO_AVISTA: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_CONTA_DEBITO_APRAZO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_CONTA_DEBITO_CARTAO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_CALCULA_ICMS: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_PADRAO: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_EXPORTAR: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_ALIQ_CREDITO_ICMS: TcxGridDBColumn;
+    cxgrdCadastroDBTableView1NOP_PEDIR_LIBERACAO: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure edtFiltroPropertiesChange(Sender: TObject);
@@ -58,6 +75,8 @@ type
     procedure btnIncluirClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
+    procedure actAtivoExecute(Sender: TObject);
+    procedure actInativoExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -73,7 +92,7 @@ implementation
 {$R *.dfm}
 
 uses UDMNaturezaOperacao, UClassNaturezaOperacao, UManNaturezaOperacao,
-  UClassRegistroUtilizado;
+  UClassRegistroUtilizado, UDMBase;
 
 procedure TFrmCadNaturezaOperacao.AbrirFormularioManutencao;
 begin
@@ -100,6 +119,18 @@ begin
   end;
   DMNaturezaOperacao.fdqryLISTA_NAT_OP.Refresh;
   edtFiltro.SetFocus;
+end;
+
+procedure TFrmCadNaturezaOperacao.actAtivoExecute(Sender: TObject);
+begin
+  inherited;
+  //
+end;
+
+procedure TFrmCadNaturezaOperacao.actInativoExecute(Sender: TObject);
+begin
+  inherited;
+  //
 end;
 
 procedure TFrmCadNaturezaOperacao.btnAlterarClick(Sender: TObject);

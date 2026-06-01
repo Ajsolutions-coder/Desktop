@@ -28,7 +28,8 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light;
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, cxMaskEdit,
+  cxDropDownEdit, cxLookupEdit, cxDBLookupEdit, cxDBLookupComboBox;
 
 type
   TFrmManNaturezaOperacao = class(TFrmManPadrao)
@@ -38,8 +39,6 @@ type
     dbedtNOP_ID: TcxDBTextEdit;
     dbedtNOP_DESCRICAO: TcxDBTextEdit;
     dbcbbNOP_STATUS: TJvDBComboBox;
-    grpMsgFiscal: TGroupBox;
-    dbmmoNOP_MENSAGEM: TcxDBMemo;
     Label2: TLabel;
     dbcbbNOP_TIPO: TJvDBComboBox;
     Label3: TLabel;
@@ -50,17 +49,12 @@ type
     dbedtNOP_CFOP: TJvDBComboEdit;
     Label10: TLabel;
     dbcbbNOP_EMITIR_RECEBER: TJvDBComboBox;
-    dbchkNOP_PADRAO: TcxDBCheckBox;
     lbl49: TLabel;
     lbl50: TLabel;
     dbedtNOP_CFOP_GRUPO: TJvDBComboEdit;
     edtDescricaoGrupo: TcxTextEdit;
-    dbchkNOP_GERA_FINANCEIRO: TcxDBCheckBox;
-    dbchkNOP_MOVIMENTA_ESTOQUE: TcxDBCheckBox;
-    dbchkNOP_EXPORTAR: TcxDBCheckBox;
     Label39: TLabel;
     dbedtNOP_ALIQ_CREDITO_ICMS: TJvDBCalcEdit;
-    dbchkNOP_PEDIR_LIBERACAO: TcxDBCheckBox;
     tsPlanoContas: TTabSheet;
     pnlPlanoContas: TPanel;
     grpAVista: TGroupBox;
@@ -114,6 +108,27 @@ type
     edtDescCredCartao: TcxTextEdit;
     dbedtNOP_CONTA_CREDITO_CARTAO: TJvDBComboEdit;
     edtCodCredCartao: TcxTextEdit;
+    pnlRodape: TPanel;
+    grpMsgFiscal: TGroupBox;
+    dbmmoNOP_MENSAGEM: TcxDBMemo;
+    pnlLeft: TPanel;
+    dbchkNOP_PADRAO: TcxDBCheckBox;
+    dbchkNOP_GERA_FINANCEIRO: TcxDBCheckBox;
+    dbchkNOP_MOVIMENTA_ESTOQUE: TcxDBCheckBox;
+    dbchkNOP_PEDIR_LIBERACAO: TcxDBCheckBox;
+    dbchkNOP_EXPORTAR: TcxDBCheckBox;
+    Label36: TLabel;
+    Label178: TLabel;
+    btnAlterarRegra: TSpeedButton;
+    btnInccluirRegra: TSpeedButton;
+    Label179: TLabel;
+    Label40: TLabel;
+    Label41: TLabel;
+    JvDBComboBox1: TJvDBComboBox;
+    dbedtNOP_REGRA_TRIBUTARIA: TJvDBComboEdit;
+    edtDescricaoRegra: TcxTextEdit;
+    edtRegraCST: TcxTextEdit;
+    edtRegracClassTrib: TcxTextEdit;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -138,6 +153,10 @@ type
     procedure dbedtNOP_CONTA_CREDITO_APRAZOExit(Sender: TObject);
     procedure dbedtNOP_CONTA_DEBITO_CARTAOExit(Sender: TObject);
     procedure dbedtNOP_CONTA_CREDITO_CARTAOExit(Sender: TObject);
+    procedure dbedtNOP_REGRA_TRIBUTARIAButtonClick(Sender: TObject);
+    procedure dbedtNOP_REGRA_TRIBUTARIAExit(Sender: TObject);
+    procedure btnInccluirRegraClick(Sender: TObject);
+    procedure btnAlterarRegraClick(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
@@ -151,6 +170,7 @@ type
     procedure CarregarDadosContaDebitoAPrazo;
     procedure CarregarDadosContaDebitoAVista;
     procedure CarregarDadosContaDebitoCartao;
+    procedure CarregarDadosRegraTributaria;
     function VerificarNatOpPadrao(var mensagem: string): Boolean;
   public
     { Public declarations }
@@ -164,7 +184,7 @@ implementation
 {$R *.dfm}
 
 uses UDMNaturezaOperacao, UClassGlobal, UClassNaturezaOperacao, UClassCFOPGrupo,
-  UDMCfopGrupo, UDMCfop, UClassPlanoContas, UDMPlanoContas;
+  UDMCfopGrupo, UDMCfop, UClassPlanoContas, UDMPlanoContas, UClassRegraTributaria;
 
 { TFrmManNaturezaOperacao }
 
@@ -190,15 +210,30 @@ begin
   CarregarDadosContaDebitoAVista;
   CarregarDadosContaCreditoCartao;
   CarregarDadosContaDebitoCartao;
+  CarregarDadosRegraTributaria;
 end;
 
+
+procedure TFrmManNaturezaOperacao.btnAlterarRegraClick(Sender: TObject);
+var
+  vAberturaRegra: TParametro;
+begin
+  inherited;
+  ActiveControl := nil;
+  if (not (DMNaturezaOperacao.fdqryTB_NAT_OPNOP_REGRA_TRIBUTARIA.AsInteger > 0))then
+    Exit;
+  InitParametro(vAberturaRegra);
+  vAberturaRegra.pInteger01 := DMNaturezaOperacao.fdqryTB_NAT_OPNOP_REGRA_TRIBUTARIA.AsInteger;
+  TRegraTRibutariaController.AbrirManutencao(Self, 'A', vAberturaRegra);
+end;
 
 procedure TFrmManNaturezaOperacao.btnCancelarClick(Sender: TObject);
 begin
   inherited;
   try
     if (((Acao = 'A') or (Acao = 'I'))
-    and (MessageDlg('Deseja cancelar '+TGlobal.GetInstance.iif((Acao = 'A'), 'Alteração', 'Inclusão')+' na Natureza de Operação?', mtConfirmation, mbYesNo, 0) = mrNo)) then
+      and (MessageDlg('Deseja cancelar '+TGlobal.GetInstance.iif((Acao = 'A'), 'Alteração', 'Inclusão')+' na Natureza de Operação?', mtConfirmation, mbYesNo, 0) = mrNo))
+    then
         Exit;
 
     UClassNaturezaOperacao.FinalizarCadastro('CAN', Acao);
@@ -227,6 +262,15 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMNaturezaOperacao.fdqryTB_NAT_OP), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmManNaturezaOperacao.btnInccluirRegraClick(Sender: TObject);
+var
+  vAberturaRegra: TParametro;
+begin
+  inherited;
+   InitParametro(vAberturaRegra);
+   TRegraTributariaController.AbrirManutencao(Self, 'I', vAberturaRegra);
 end;
 
 procedure TFrmManNaturezaOperacao.CarregarDadosCFOP;
@@ -502,6 +546,36 @@ begin
     edtDescDebCartao.Text := vPlanoContas.pDescricao;
   finally
 //    FreeAndNil(vPlanoContas);
+  end;
+end;
+
+procedure TFrmManNaturezaOperacao.CarregarDadosRegraTributaria;
+var
+  vRegra: TRegraTributaria;
+begin
+  edtDescricaoRegra.Clear;
+  if (DMNaturezaOperacao.fdqryTB_NAT_OPNOP_REGRA_TRIBUTARIA.AsInteger = 0) then
+  begin
+    if (Acao = 'I') or (Acao = 'A') then
+      DMNaturezaOperacao.fdqryTB_NAT_OPNOP_REGRA_TRIBUTARIA.Clear;
+    Exit;
+  end;
+  vRegra := TRegraTributariaController.RetornarDadosRegraTributaria(DMNaturezaOperacao.fdqryTB_NAT_OPNOP_REGRA_TRIBUTARIA.AsInteger);
+  try
+    if (Acao = 'I') or (Acao = 'A') then
+    begin
+      if (vRegra.RtbId = 0) then
+      begin
+        DMNaturezaOperacao.fdqryTB_NAT_OPNOP_REGRA_TRIBUTARIA.Clear;
+        dbedtNOP_REGRA_TRIBUTARIA.SetFocus;
+        raise Exception.Create('Regra Tributária informada não Existe');
+      end;
+    end;
+    edtDescricaoRegra.Text := vRegra.RtbDescricao;
+    edtRegraCST.Text := vRegra.RtbCSTCBSIBS;
+    edtRegracClassTrib.Text := vRegra.RtbClassTrib;
+  finally
+    FreeAndnil(vRegra);
   end;
 end;
 
@@ -811,6 +885,35 @@ begin
     begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMNaturezaOperacao.fdqryTB_NAT_OP), mtWarning, [mbOK], 0);
       Self.Close;
+    end;
+  end;
+end;
+
+procedure TFrmManNaturezaOperacao.dbedtNOP_REGRA_TRIBUTARIAButtonClick(
+  Sender: TObject);
+begin
+  inherited;
+  try
+    DmNaturezaOperacao.fdqryTB_NAT_OPNOP_REGRA_TRIBUTARIA.Asinteger := TRegraTRibutariaController.AbrirTelaPesquisa(Self);
+    CarregarDadosRegraTributaria();
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TFrmManNaturezaOperacao.dbedtNOP_REGRA_TRIBUTARIAExit(
+  Sender: TObject);
+begin
+  inherited;
+  try
+    CarregarDadosRegraTributaria();
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
 end;

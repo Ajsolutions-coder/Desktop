@@ -5,7 +5,7 @@ interface
 uses UClassGlobal, System.SysUtils, FireDAC.Comp.Client, UDMBase, DB,
      System.Classes, ACBrMDFe, ACBrMDFeDAMDFeClass, ACBrMail, ACBrBase, ACBrDFe,
      pcnConversao, ShellApi, pmdfeConversaoMDFe, pcnAuxiliar, StrUtils,
-  UClassSeguradora, UClassCliente, blcksock;
+     UClassSeguradora, UClassCliente, blcksock, ACBrDFeSSL, Forms;
 
   procedure AbrirQueryLista;
   procedure AbrirListaPercurso(pAbertura: TParametro);
@@ -1630,6 +1630,28 @@ begin
     DMManifestoEletronico.ACBrMDFe.Configuracoes.WebServices.ProxyPass                := TGlobal.GetInstance.EmpnWsProxySenha;
     DMManifestoEletronico.ACBrMDFe.Configuracoes.WebServices.Salvar                   := True;
 
+    // Versão Nota Fiscal
+    if (TGlobal.GetInstance.EmpnCertificadoSSLLib > -1) then
+      DMManifestoEletronico.ACBrMDFe.Configuracoes.Geral.SSLLib := TSSLLib(TGlobal.GetInstance.EmpnCertificadoSSLLib)
+    else
+      DMManifestoEletronico.ACBrMDFe.Configuracoes.Geral.SSLLib := libCustom;
+
+    if (TGlobal.GetInstance.EmpnCertificadoSSLCryptLib > -1) then
+      DMManifestoEletronico.ACBrMDFe.Configuracoes.Geral.SSLCryptLib := TSSLCryptLib(TGlobal.GetInstance.EmpnCertificadoSSLCryptLib)
+    else
+      DMManifestoEletronico.ACBrMDFe.Configuracoes.Geral.SSLCryptLib := cryWinCrypt;
+
+    if (TGlobal.GetInstance.EmpnCertificadoSSLHttpLib > -1) then
+      DMManifestoEletronico.ACBrMDFe.Configuracoes.Geral.SSLHttpLib := TSSLHttpLib(TGlobal.GetInstance.EmpnCertificadoSSLHttpLib)
+    else
+      DMManifestoEletronico.ACBrMDFe.Configuracoes.Geral.SSLHttpLib := httpWinHttp;
+
+    if (TGlobal.GetInstance.EmpnCertificadoSSLXmlSignLib > -1) then
+      DMManifestoEletronico.ACBrMDFe.Configuracoes.Geral.SSLXmlSignLib := TSSLXmlSignLib(TGlobal.GetInstance.EmpnCertificadoSSLXmlSignLib)
+    else
+      DMManifestoEletronico.ACBrMDFe.Configuracoes.Geral.SSLXmlSignLib := xsMsXml;
+
+
     if (UpperCase(TGlobal.GetInstance.EmpnWsSSLType) = UpperCase('LT_all')) then
       DMManifestoEletronico.ACBrMDFe.Configuracoes.WebServices.SSLType := LT_all
     else
@@ -1684,7 +1706,7 @@ begin
       // Mostrar Preview ao transmitir a MDFe
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.MostraPreview := True;
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.VersaoDAMDFe   := '3.0';
-      DMManifestoEletronico.ACBrMDFeDAMDFEFast.Sistema        := 'AJ Solution - Simplificando a gestão, acelerando seus resultados.';
+      DMManifestoEletronico.ACBrMDFeDAMDFEFast.Sistema        := 'Desenvolvido por AJ Solutions (32)98712-1992';
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.Logo           := TGlobal.GetInstance.EmpnGeralLogo;
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.PathPDF        := TGlobal.GetInstance.EmpnCaminhoPDFMDFe;
       DMManifestoEletronico.ACBrMDFeDAMDFEFast.FastFile       := TGlobal.GetInstance.EmpnGeralArquivosRespostaMDFe + '\Report\DAMDFe_Retrato.fr3';
@@ -1981,6 +2003,7 @@ begin
     DMManifestoEletronico.fdqryTB_MANIFESTO_MDF.Edit;
   // Salvar apenas Arquivo sem caminho
   pArq := DMManifestoEletronico.ACBrMDFe.Manifestos.Items[0].NomeArq;
+  DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_XML.AsString := DMManifestoEletronico.ACBrMDFe.Manifestos.Items[0].XML;
   DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.AsString := TGlobal.GetInstance.RemovePalavra(pArq, TGlobal.GetInstance.EmpnCaminhoLOGMDFe);
   DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CHAVE_ACESSO.AsString := TGlobal.GetInstance.RemovePalavra(UpperCase(DMManifestoEletronico.ACBrMDFe.Manifestos.Items[0].MDFe.infMDFe.ID), 'MDFE');
   DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_USUARIO.AsInteger := TGlobal.GetInstance.UsuId;
@@ -2018,62 +2041,50 @@ var
   vCodigoRetorno: Integer;
   vDataHora: TDateTime;
 begin
-  if (not(DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.IsNull)) then
+ if (not(DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.IsNull)) then
   begin
     DMManifestoEletronico.ACBrMDFe.Manifestos.Clear;
-    DMManifestoEletronico.ACBrMDFe.Manifestos.LoadFromFile(Trim(TGlobal.GetInstance.EmpnCaminhoLOGMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.AsString));
+    DMManifestoEletronico.ACBrMDFe.Manifestos.LoadFromString(DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_XML.AsString);
     try
       try
-        DMManifestoEletronico.ACBrMDFe.Enviar(DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_MANIFESTO.AsString,
-                                              False,
-                                              True);
-
+        DMManifestoEletronico.ACBrMDFe.Enviar(DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_MANIFESTO.AsString, false, true);
         // Grava Chave NFe
         vCodigoRetorno := DMManifestoEletronico.ACBrMDFe.WebServices.Enviar.cStat;
         vMsgRetorno    := DMManifestoEletronico.ACBrMDFe.WebServices.Enviar.xMotivo;
         vChaveMDFe     := DMManifestoEletronico.ACBrMDFe.Manifestos[0].MDFe.procMDFe.chDFe;
         vProcolo       := DMManifestoEletronico.ACBrMDFe.Manifestos[0].MDFe.procMDFe.nProt;
-        vRecibo        := DMManifestoEletronico.ACBrMDFe.WebServices.Retorno.MDFeRetorno.nRec;
+        vRecibo        := DMManifestoEletronico.ACBrMDFe.WebServices.Enviar.Recibo;
         vCaminhoXML    := DMManifestoEletronico.ACBrMDFe.Manifestos[0].NomeArq;
-        vDataHora      := DMManifestoEletronico.ACBrMDFe.Manifestos[0].MDFe.procMDFe.dhRecbto;
+        vDataHora      := DMManifestoEletronico.ACBrMDFe.WebServices.Enviar.dhRecbto;
 
         if not(DMManifestoEletronico.fdqryTB_MANIFESTO_MDF.State in [dsEdit, dsInsert]) then
           DMManifestoEletronico.fdqryTB_MANIFESTO_MDF.Edit;
-
         DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_COD_RETORNO.AsInteger      := vCodigoRetorno;
         DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_MSG_RETORNO.AsString       := vMsgRetorno;
         DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CHAVE_ACESSO.AsString      := vChaveMDFe;
         DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_PROTOCOLO_AUT.AsString     := vProcolo;
         DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_RECIBO.AsString            := vRecibo;
         DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString   := (FormatDateTime('yyyymm',getNow) + '\MDFe\' + ExtractFileName(vCaminhoXML));
+        DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.AsString := ExtractFileName(vCaminhoXML);
         DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_DATA_HORA_TRANS.AsDateTime := vDataHora;
-
         // Salvar XML
         if not(DirectoryExists(TGlobal.GetInstance.EmpnCaminhoMDFe + FormatDateTime('yyyymm',getNow) + '\MDFe\')) then
           CreateDir(TGlobal.GetInstance.EmpnCaminhoMDFe + FormatDateTime('yyyymm',getNow) + '\MDFe\');
-
         DMManifestoEletronico.ACBrMDFe.Manifestos.GravarXML(TGlobal.GetInstance.EmpnCaminhoMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString);
-
         // Atualizar Status MDFe
         UClassManifestoEletronico.AtualizarStatusManifesto('T');
         DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_PDF.AsString := vChaveMDFe + '.PDF';
-
          // Salvar PDF
         DMManifestoEletronico.ACBrMDFe.Manifestos.ImprimirPDF;
       except
         on E: Exception do
         begin
           // Gravar Codigo erro
-          try
-            if not(DMManifestoEletronico.fdqryTB_MANIFESTO_MDF.State in [dsEdit, dsInsert]) then
-              DMManifestoEletronico.fdqryTB_MANIFESTO_MDF.Edit;
-            DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_COD_RETORNO.AsInteger := DMManifestoEletronico.ACBrMDFe.WebServices.Retorno.MDFeRetorno.ProtDFe.Items[0].cStat;
-            DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_MSG_RETORNO.AsString  := DMManifestoEletronico.ACBrMDFe.WebServices.Retorno.MDFeRetorno.ProtDFe.Items[0].xMotivo;
-          except
-
-          end;
-
-          raise Exception.Create(E.Message);
+          if not(DMManifestoEletronico.fdqryTB_MANIFESTO_MDF.State in [dsEdit, dsInsert]) then
+            DMManifestoEletronico.fdqryTB_MANIFESTO_MDF.Edit;
+          DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_COD_RETORNO.AsInteger := DMManifestoEletronico.ACBrMDFe.WebServices.Enviar.cStat;
+          DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_MSG_RETORNO.AsString  := DMManifestoEletronico.ACBrMDFe.WebServices.Enviar.xMotivo;
+           raise Exception.Create(E.Message);
         end;
       end;
     finally // em caso de erro garante que grave no banco os dados que já foram obtidos
@@ -2128,7 +2139,7 @@ begin
 //  DMManifestoEletronico.ACBrMDFe.Manifestos.LoadFromFile(Trim(TGlobal.GetInstance.EmpnCaminhoMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString));
   ObjCidade := UClassCidade.RetornarDadosCidade(DMManifestoEletronico.fdqryTB_MANIFESTOMAN_CIDADE_ENCERRAMENTO.AsInteger, '');
   try
-    with DMManifestoEletronico.ACBrMDFe.EventoMDFe.Evento.Add do
+    with DMManifestoEletronico.ACBrMDFe.EventoMDFe.Evento.New do
      begin
        infEvento.chMDFe := DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CHAVE_ACESSO.AsString;
        infEvento.CNPJCPF  := TGlobal.GetInstance.EmpCnpj;
@@ -2220,7 +2231,7 @@ begin
       // Salvar PDF
       DMManifestoEletronico.ACBrMDFe.Manifestos.LoadFromFile(TGlobal.GetInstance.EmpnCaminhoLOGMDFe + DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML.AsString);
       DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_PDF.AsString := DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.MDFeChave + '-mdfe.PDF';
-      DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString := FormatDateTime('yyyymm', DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.DhRecbto) + '\' + DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.MDFeChave + '.XML';
+      DMManifestoEletronico.fdqryTB_MANIFESTO_MDFMEM_CAMINHO_XML_AUT.AsString := FormatDateTime('yyyymm', DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.DhRecbto)+'\'+ DMManifestoEletronico.ACBrMDFe.WebServices.Consulta.MDFeChave + '.XML';
 
     end
     else
@@ -2259,7 +2270,7 @@ begin
   DMManifestoEletronico.ACBrMDFe.Manifestos.LoadFromFile(Trim(pCaminhoXML));
   DMManifestoEletronico.ACBrMDFe.EventoMDFe.Evento.Clear;
   DMManifestoEletronico.ACBrMDFe.EventoMDFe.idLote := 1;
-  with DMManifestoEletronico.ACBrMDFe.EventoMDFe.Evento.Add do
+  with DMManifestoEletronico.ACBrMDFe.EventoMDFe.Evento.New do
   begin
     infEvento.dhEvento := getNow;
     infEvento.tpEvento := teCancelamento;
@@ -2726,14 +2737,11 @@ begin
   DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Clear;
   DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add(SqlPadrao);
   DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add(' where (tb_nota_fiscal.nf_empresa = ' + IntToStr(TGLobal.GetInstance.EmpId) + ')        ');
-  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('    and                                                                                 ');
-  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('       (tb_nota_fiscal.nf_status in (''T'', ''E''))                                     ');
-  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('    and                                                                                 ');
-  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('       (                                                                                ');
-  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('          (tb_natureza_operacao.nop_emitir_receber = ''E'')                             ');
-  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('       or                                                                               ');
-  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('          (tb_natureza_operacao.nop_emitir_receber is null )                            ');
-  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('       )                                                                                ');
+  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('    and                                                                                             ');
+  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('       (((tb_nota_fiscal.nf_entrada_saida = ''S'') and tb_nota_fiscal.nf_status in (''T'', ''E''))  ');
+  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('    or                                                                                              ');
+  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('       ((tb_nota_fiscal.nf_entrada_saida = ''E'') and tb_nota_fiscal.nf_status in (''D'', ''S'')))  ');
+
   DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('    and                                                                                 ');
   DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('       not(coalesce(tb_nota_fiscal_nfe.nfe_chave_acesso, '''') = '''')                  ');
   DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add('    and                                                                                 ');
@@ -2755,6 +2763,7 @@ begin
 
   DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add(' and (tb_nota_fiscal.nf_dt_emissao between ' + TGlobal.GetInstance.DataSQL(pEmissaoInicial) + ' and ' + TGlobal.GetInstance.DataSQL(pEmissaoFinal) + '   )');
   DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.Add(' order by tb_nota_fiscal.nf_carga desc, tb_nota_fiscal.nf_carga_ordem');
+  DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
   DMManifestoEletronico.fdqrySEL_NOTA_FISCAL.Open();
 end;
 

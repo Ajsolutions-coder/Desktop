@@ -33,11 +33,12 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, dxSkinWXI,
+  dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TfrmManOrcamentoConfig = class(TFrmManPadrao)
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdCadastroDBTableView1: TcxGridDBTableView;
@@ -70,8 +71,8 @@ type
     dbedtECF_DATA_CADASTRO: TJvDBDateEdit;
     dbcbbECF_STATUS: TJvDBComboBox;
     dbedtECF_DESCRICAO: TcxDBTextEdit;
-    pgcECF: TPageControl;
-    tsConfiguracao: TTabSheet;
+    pgcECF: TcxPageControl;
+    tsConfiguracao: TcxTabSheet;
     pnlConfiguracao: TPanel;
     ilConectado: TImageList;
     imgOnline: TImage;
@@ -81,7 +82,7 @@ type
     Label1: TLabel;
     btnIncluirCliente: TSpeedButton;
     btnAlterarCliente: TSpeedButton;
-    tsBalanca: TTabSheet;
+    tsBalanca: TcxTabSheet;
     pnlBalanca: TPanel;
     btnTestarBalanca: TBitBtn;
     btnLerPeso: TBitBtn;
@@ -122,7 +123,7 @@ type
     dbedtECF_QTDE_MAX_FRACIONADO: TcxDBCurrencyEdit;
     chckECF_LANCAR_CHEQUE: TcxDBCheckBox;
     chckECF_LIBERAR_PARCELA: TcxDBCheckBox;
-    tsConfigOrcamento: TTabSheet;
+    tsConfigOrcamento: TcxTabSheet;
     pnlImpressao03: TPanel;
     dlgOpenPicPicture: TOpenPictureDialog;
     chckECF_TIPO_PROMISSORIA: TcxDBCheckBox;
@@ -131,7 +132,7 @@ type
     dbcbbECF_QUAL_ESTOQUE_BAIXAR: TJvDBComboBox;
     lbl22: TLabel;
     chckECF_GERAR_MOVIMENTACAO_ITEM: TcxDBCheckBox;
-    tsRestaurante: TTabSheet;
+    tsRestaurante: TcxTabSheet;
     pnlRestaurante: TPanel;
     pnl5: TPanel;
     grpRestaurante: TGroupBox;
@@ -170,7 +171,7 @@ type
     dbedtECF_CAMINHO_IMAGENS: TJvDBComboEdit;
     JvSelectDirectory1: TJvSelectDirectory;
     grpComidaKG: TGroupBox;
-    tsDelivery: TTabSheet;
+    tsDelivery: TcxTabSheet;
     pnlDelivery: TPanel;
     Panel2: TPanel;
     grpHabilitaDelivery: TGroupBox;
@@ -198,10 +199,10 @@ type
     GroupBox1: TGroupBox;
     Label24: TLabel;
     dbcbbECF_CONTROLA_MESA: TJvDBComboBox;
-    pgcTipoImpressao: TPageControl;
-    tsRdPrint: TTabSheet;
+    pgcTipoImpressao: TcxPageControl;
+    tsRdPrint: TcxTabSheet;
     pnl4: TPanel;
-    tsFastReport: TTabSheet;
+    tsFastReport: TcxTabSheet;
     grpEscPos: TGroupBox;
     lbl6: TLabel;
     lbl9: TLabel;
@@ -243,7 +244,7 @@ type
     dbcbbECF_ORCAMENTO_IMP_BOBINA: TJvDBComboBox;
     dbcbbECF_ORCAMENTO_VENDA_CONTINUA: TJvDBComboBox;
     dbcbbECF_ORCAMENTO_TIPO_FOLHA: TJvDBComboBox;
-    tsGaveta: TTabSheet;
+    tsGaveta: TcxTabSheet;
     pnlGaveta: TPanel;
     GroupBox2: TGroupBox;
     Label25: TLabel;
@@ -255,7 +256,7 @@ type
     dbcbbECF_MOSTRAR_QUAL_ESTOQUE: TJvDBComboBox;
     chckECF_FC_CX_IMPORTADO: TcxDBCheckBox;
     cxDBCheckBox1: TcxDBCheckBox;
-    tsTEF: TTabSheet;
+    tsTEF: TcxTabSheet;
     pnl1: TPanel;
     pnlTEF: TPanel;
     grpTEF: TGroupBox;
@@ -279,7 +280,7 @@ type
     dbedtTEF_PIN_VISOR_LIN2: TcxDBTextEdit;
     dbcbbECF_PORTA: TJvDBComboBox;
     lblPorta: TLabel;
-    tsCaixa: TTabSheet;
+    tsCaixa: TcxTabSheet;
     Panel1: TPanel;
     Panel5: TPanel;
     Label30: TLabel;
@@ -292,14 +293,14 @@ type
     chckECF_HABILITAR_CANCELAR_FAT: TcxDBCheckBox;
     chckECF_HABILITAR_CAIXA_RECEBER: TcxDBCheckBox;
     chckECF_TROCA_EMISSAO_AUTOMATICA: TcxDBCheckBox;
-    tsPrintMode: TTabSheet;
+    tsPrintMode: TcxTabSheet;
     Panel4: TPanel;
     GroupBox3: TGroupBox;
     dbcbbECF_IMPRIMIR_PRINT_MODE: TJvDBComboBox;
     Label29: TLabel;
     dbedtECF_TEMPO_ATUALIZACAO1: TJvDBCalcEdit;
     chckECF_IMPRIMIR_SEM_PAGAMENTO: TcxDBCheckBox;
-    tsSemiJoias: TTabSheet;
+    tsSemiJoias: TcxTabSheet;
     pnlSemijoias: TPanel;
     Panel7: TPanel;
     cxdbrdgrp1: TcxDBRadioGroup;
@@ -314,7 +315,7 @@ type
     chckECF_MOSTRAR_ESTOQUE_POSITIVO: TcxDBCheckBox;
     chckECF_PERMITIR_MUDAR_PRECO: TcxDBCheckBox;
     chckECF_PERMITIR_ALTERAR_PARCELAS: TcxDBCheckBox;
-    tsExportar: TTabSheet;
+    tsExportar: TcxTabSheet;
     pnlEspecial: TPanel;
     pnlEspecialConf: TPanel;
     GroupBox5: TGroupBox;
@@ -322,22 +323,22 @@ type
     dbcbbECF_HABILITAR_VENDA_AGRUPADA: TJvDBComboBox;
     lbl30: TLabel;
     pnlFastReport: TPanel;
-    pgcFastReport: TPageControl;
-    tsTicket: TTabSheet;
+    pgcFastReport: TcxPageControl;
+    tsTicket: TcxTabSheet;
     pnl6: TPanel;
     grpArquivoImpressao: TGroupBox;
     dbedtECF_ARQUIVO_IMPRESSAO: TcxDBTextEdit;
     btnArquivo: TBitBtn;
     grp4: TGroupBox;
     cbbImpressoraPadrao: TComboBox;
-    tsSangria: TTabSheet;
+    tsSangria: TcxTabSheet;
     pnl7: TPanel;
     grp1: TGroupBox;
     dbedtECF_ARQUIVO_SAN_SUP: TcxDBTextEdit;
     btnSansup: TBitBtn;
-    tsPromissoria: TTabSheet;
+    tsPromissoria: TcxTabSheet;
     pnl2: TPanel;
-    tsCozinha: TTabSheet;
+    tsCozinha: TcxTabSheet;
     pnl3: TPanel;
     chckECF_IMPRIMIR_COZINHA_VALORES: TcxDBCheckBox;
     grpArquivoSangriaSuprimento: TGroupBox;
@@ -354,6 +355,10 @@ type
     btnArquivoCozinha: TBitBtn;
     chckECF_PERGUNTAR_LOCAL_VENDA: TcxDBCheckBox;
     cxDBCheckBox2: TcxDBCheckBox;
+    edtdbECF_PGTO_TOUCH_LINHA: TcxDBCurrencyEdit;
+    Label32: TLabel;
+    edtdbECF_PGTO_TOUCH_COLUNA: TcxDBCurrencyEdit;
+    Label33: TLabel;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -1313,13 +1318,14 @@ var
   ArquivoINI : TIniFile;
 begin
   inherited;
-  try
+//  try
     UClassOrcamentoConfig.IniciarCadastro(Acao, ParametroAbertura);
     AjustarControlesTela();
-    if (Acao = 'I') then
+
+    if (Acao = 'I') and dbedtECF_NFCE_SERIE.CanFocus then
       dbedtECF_NFCE_SERIE.SetFocus;
 
-    if (Acao = 'A') then
+    if (Acao = 'A') and dbedtECF_DESCRICAO.CanFocus then
       dbedtECF_DESCRICAO.SetFocus;
 
    if (DMOrcamentoConfig.fdqryTB_ECFECF_DELIVERY.AsString = 'S') then
@@ -1350,13 +1356,13 @@ begin
     finally
       ArquivoINI.Free;
     end;
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMOrcamentoConfig.fdqryTB_ECF), mtWarning, [mbOK], 0);
-      Self.Close;
-    end;
-  end;
+//  except
+//    on E : Exception do
+//    begin
+//      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMOrcamentoConfig.fdqryTB_ECF), mtWarning, [mbOK], 0);
+//      Self.Close;
+//    end;
+//  end;
 end;
 
 procedure TfrmManOrcamentoConfig.GravarConfigOrcamento();
@@ -1576,37 +1582,53 @@ end;
 procedure TfrmManOrcamentoConfig.pgcECFChange(Sender: TObject);
 begin
   inherited;
+
   if (Acao <> 'V') then
   begin
-    if (pgcECF.TabIndex = 0) then
-      dbcbbECF_QUAL_ESTOQUE_BAIXAR.SetFocus
+    if (pgcECF.ActivePageIndex = 0) then
+    begin
+      if dbcbbECF_QUAL_ESTOQUE_BAIXAR.CanFocus then
+        dbcbbECF_QUAL_ESTOQUE_BAIXAR.SetFocus;
+    end
     else
-    if (pgcECF.TabIndex = 1) then
+    if (pgcECF.ActivePageIndex = 1) then
     begin
       if (vEcfConectado) then
       begin
         pnlBalanca.Enabled := True;
-        dbcbbECF_BAL_MODELO.SetFocus;
+
+        if dbcbbECF_BAL_MODELO.CanFocus then
+          dbcbbECF_BAL_MODELO.SetFocus;
       end
-     else
+      else
         pnlBalanca.Enabled := False;
     end;
   end;
+
   MontaEtiquetaBalanca;
 end;
 
 procedure TfrmManOrcamentoConfig.pgcTipoImpressaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcTipoImpressao.TabIndex = 0) then
-    dbcbbECF_ORCAMENTO_MODELO1.SetFocus
-  else
-  if (pgcTipoImpressao.TabIndex = 1) then
-    dbedtECF_ARQUIVO_IMPRESSAO.SetFocus
-  else
-  if (pgcTipoImpressao.TabIndex = 2) then
+
+  if (pgcTipoImpressao.ActivePageIndex = 0) then
   begin
-    dbcbbECF_IMPRIMIR_PRINT_MODE.SetFocus;
+    if dbcbbECF_ORCAMENTO_MODELO1.CanFocus then
+      dbcbbECF_ORCAMENTO_MODELO1.SetFocus;
+  end
+  else
+  if (pgcTipoImpressao.ActivePageIndex = 1) then
+  begin
+    if dbedtECF_ARQUIVO_IMPRESSAO.CanFocus then
+      dbedtECF_ARQUIVO_IMPRESSAO.SetFocus;
+  end
+  else
+  if (pgcTipoImpressao.ActivePageIndex = 2) then
+  begin
+    if dbcbbECF_IMPRIMIR_PRINT_MODE.CanFocus then
+      dbcbbECF_IMPRIMIR_PRINT_MODE.SetFocus;
+
     if (DMOrcamentoConfig.fdqryTB_ECFECF_IMPRIMIR_PRINT_MODE.AsString = EmptyStr) then
       DMOrcamentoConfig.fdqryTB_ECFECF_IMPRIMIR_PRINT_MODE.AsString := '0';
   end;
@@ -1671,7 +1693,7 @@ function TfrmManOrcamentoConfig.ValidarCampos(var mensagem: string): Boolean;
 begin
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'ESTOQUE', dbcbbECF_QUAL_ESTOQUE_BAIXAR.Text)) then
   begin
-    pgcECF.TabIndex := 0;
+    pgcECF.ActivePageIndex  := 0;
     pgcManutencao.ActivePage := tsDadosPrincipais;
     dbcbbECF_QUAL_ESTOQUE_BAIXAR.SetFocus;
     Result := False;
@@ -1679,7 +1701,7 @@ begin
   end;
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'TIPO PRE-VENDA', dbcbbECF_PRE_VENDA.Text)) then
   begin
-    pgcECF.TabIndex := 0;
+    pgcECF.ActivePageIndex  := 0;
     pgcManutencao.ActivePage := tsDadosPrincipais;
     dbcbbECF_PRE_VENDA.SetFocus;
     Result := False;

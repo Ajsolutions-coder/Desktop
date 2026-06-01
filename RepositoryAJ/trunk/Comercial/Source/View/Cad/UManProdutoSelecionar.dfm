@@ -2,48 +2,55 @@ inherited FrmManProdutoSelecionar: TFrmManProdutoSelecionar
   Caption = 'Selecionar Produtos'
   ClientHeight = 541
   ClientWidth = 1257
-  ExplicitWidth = 1263
-  ExplicitHeight = 570
-  PixelsPerInch = 96
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 1273
+  ExplicitHeight = 580
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 495
+    Top = 481
     Width = 1257
-    ExplicitTop = 495
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 481
     ExplicitWidth = 1257
-    inherited btnFechar: TBitBtn
-      Left = 1124
-      ExplicitLeft = 1124
+    inherited btnCancelar: TcxButton
+      Left = 952
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 952
     end
-    inherited btnCancelar: TBitBtn
-      Left = 999
-      ExplicitLeft = 999
+    inherited btnConfirmar: TcxButton
+      Left = 1053
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1053
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 1124
-      ExplicitLeft = 1124
+    inherited btnFechar: TcxButton
+      Left = 1154
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1154
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1257
-    Height = 495
+    Height = 481
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 1257
-    ExplicitHeight = 495
+    ExplicitHeight = 481
     inherited pgcManutencao: TPageControl
       Width = 1253
-      Height = 491
+      Height = 477
       ExplicitWidth = 1253
-      ExplicitHeight = 491
+      ExplicitHeight = 477
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 1245
-        ExplicitHeight = 463
+        ExplicitHeight = 449
         inherited pnlDadosPrincipais: TPanel
           Width = 1245
-          Height = 463
+          Height = 449
+          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 1245
-          ExplicitHeight = 463
+          ExplicitHeight = 449
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -678,7 +685,7 @@ inherited FrmManProdutoSelecionar: TFrmManProdutoSelecionar
             Left = 2
             Top = 62
             Width = 1241
-            Height = 399
+            Height = 385
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -690,6 +697,7 @@ inherited FrmManProdutoSelecionar: TFrmManProdutoSelecionar
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataModeController.GridModeBufferCount = 50
               DataController.DataSource = DMProduto.dsLISTA_PRODUTO_ALTERAR
               DataController.Filter.Options = [fcoCaseInsensitive]

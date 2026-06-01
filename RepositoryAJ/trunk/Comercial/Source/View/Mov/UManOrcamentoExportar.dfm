@@ -1,50 +1,54 @@
 inherited FrmManOrcamentoExportar: TFrmManOrcamentoExportar
+  BorderIcons = [biMaximize]
   Caption = 'Exportar Itens Or'#231'amento'
   ClientHeight = 608
   ClientWidth = 1079
-  ExplicitTop = -86
-  ExplicitWidth = 1085
-  ExplicitHeight = 637
-  PixelsPerInch = 96
+  WindowState = wsMaximized
+  ExplicitWidth = 1095
+  ExplicitHeight = 647
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 562
+    Top = 548
     Width = 1079
-    ExplicitTop = 562
+    ExplicitTop = 548
     ExplicitWidth = 1079
-    inherited btnFechar: TBitBtn
-      Left = 947
-      ExplicitLeft = 947
+    inherited btnCancelar: TcxButton
+      Left = 774
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 774
     end
-    inherited btnCancelar: TBitBtn
-      Left = 818
-      ExplicitLeft = 818
+    inherited btnConfirmar: TcxButton
+      Left = 875
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 875
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 946
-      ExplicitLeft = 946
+    inherited btnFechar: TcxButton
+      Left = 976
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 976
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1079
-    Height = 562
+    Height = 548
     ExplicitWidth = 1079
-    ExplicitHeight = 562
+    ExplicitHeight = 548
     inherited pgcManutencao: TPageControl
       Width = 1075
-      Height = 558
+      Height = 544
       ExplicitWidth = 1075
-      ExplicitHeight = 558
+      ExplicitHeight = 544
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 1067
-        ExplicitHeight = 530
+        ExplicitHeight = 516
         inherited pnlDadosPrincipais: TPanel
           Width = 1067
-          Height = 530
+          Height = 516
           ExplicitWidth = 1067
-          ExplicitHeight = 530
+          ExplicitHeight = 516
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
@@ -365,7 +369,7 @@ inherited FrmManOrcamentoExportar: TFrmManOrcamentoExportar
             Left = 2
             Top = 77
             Width = 1063
-            Height = 451
+            Height = 437
             Align = alClient
             BevelOuter = bvNone
             Caption = 'pnlProdutos'
@@ -381,7 +385,7 @@ inherited FrmManOrcamentoExportar: TFrmManOrcamentoExportar
               Left = 3
               Top = 3
               Width = 1057
-              Height = 445
+              Height = 431
               Align = alClient
               BiDiMode = bdLeftToRight
               Caption = '| Produtos  |'
@@ -647,7 +651,7 @@ inherited FrmManOrcamentoExportar: TFrmManOrcamentoExportar
                 Left = 5
                 Top = 47
                 Width = 1047
-                Height = 393
+                Height = 379
                 Align = alClient
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
@@ -658,6 +662,7 @@ inherited FrmManOrcamentoExportar: TFrmManOrcamentoExportar
                 TabOrder = 0
                 object cxgrdbtblvwItens: TcxGridDBTableView
                   Navigator.Buttons.CustomButtons = <>
+                  ScrollbarAnnotations.CustomAnnotations = <>
                   OnCustomDrawCell = cxgrdbtblvwItensCustomDrawCell
                   DataController.DataSource = DMOrcamento.dsEXPORTAR_ORCAMENTO_ITEM
                   DataController.Options = [dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding, dcoImmediatePost]
@@ -739,7 +744,7 @@ inherited FrmManOrcamentoExportar: TFrmManOrcamentoExportar
                     Caption = 'Descri'#231#227'o do Produto'
                     DataBinding.FieldName = 'PRD_DESCRICAO'
                     Options.Editing = False
-                    Width = 252
+                    Width = 596
                   end
                   object cxgrdbtblvwItensORCI_UNIDADE: TcxGridDBColumn
                     Caption = 'Und.'

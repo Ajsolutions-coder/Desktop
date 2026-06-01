@@ -3,53 +3,60 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
   ClientHeight = 494
   ClientWidth = 1097
   OnClose = FormClose
-  ExplicitWidth = 1103
-  ExplicitHeight = 523
-  PixelsPerInch = 96
+  ExplicitWidth = 1113
+  ExplicitHeight = 533
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 448
+    Top = 434
     Width = 1097
-    ExplicitTop = 448
+    ExplicitTop = 434
     ExplicitWidth = 1097
-    inherited btnFechar: TBitBtn
-      Left = 965
-      ExplicitLeft = 965
+    inherited btnCancelar: TcxButton
+      Left = 792
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 792
     end
-    inherited btnCancelar: TBitBtn
-      Left = 836
-      ExplicitLeft = 836
+    inherited btnConfirmar: TcxButton
+      Left = 893
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 893
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 964
-      ExplicitLeft = 964
+    inherited btnFechar: TcxButton
+      Left = 994
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 994
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1097
-    Height = 448
+    Height = 434
     ExplicitWidth = 1097
-    ExplicitHeight = 448
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 434
+    inherited pgcManutencao: TcxPageControl
       Width = 1093
-      Height = 444
-      ActivePage = tsValoresFinanceiro
+      Height = 430
+      ExplicitTop = 2
       ExplicitWidth = 1093
-      ExplicitHeight = 444
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ExplicitHeight = 430
+      ClientRectBottom = 430
+      ClientRectRight = 1093
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 1085
-        ExplicitHeight = 416
+        ExplicitWidth = 1093
+        ExplicitHeight = 406
         inherited pnlDadosPrincipais: TPanel
-          Width = 1085
-          Height = 416
-          ExplicitWidth = 1085
-          ExplicitHeight = 416
+          Width = 1093
+          Height = 406
+          ExplicitTop = 0
+          ExplicitWidth = 1093
+          ExplicitHeight = 406
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
-            Width = 1081
+            Width = 1089
             Height = 46
             Align = alTop
             BevelInner = bvRaised
@@ -58,10 +65,10 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
             ShowCaption = False
             TabOrder = 0
             DesignSize = (
-              1081
+              1089
               46)
             object lbl3: TLabel
-              Left = 763
+              Left = 779
               Top = 3
               Width = 94
               Height = 13
@@ -73,9 +80,10 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
+              ExplicitLeft = 763
             end
             object lbl4: TLabel
-              Left = 869
+              Left = 885
               Top = 3
               Width = 89
               Height = 13
@@ -87,6 +95,7 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
+              ExplicitLeft = 869
             end
             object lbl1: TLabel
               Left = 91
@@ -115,7 +124,7 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
               ParentFont = False
             end
             object edtVenctoInicial: TJvDateEdit
-              Left = 763
+              Left = 779
               Top = 18
               Width = 103
               Height = 21
@@ -132,7 +141,7 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
               OnExit = edtVenctoInicialExit
             end
             object edtVenctoFinal: TJvDateEdit
-              Left = 869
+              Left = 885
               Top = 18
               Width = 95
               Height = 21
@@ -149,9 +158,9 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
             end
             object btnFiltrar: TBitBtn
               AlignWithMargins = True
-              Left = 970
+              Left = 986
               Top = 5
-              Width = 106
+              Width = 98
               Height = 36
               Align = alRight
               Caption = 'Filtrar [F1]'
@@ -287,7 +296,7 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 3
-              Width = 559
+              Width = 575
             end
             object edtCodCliente: TJvComboEdit
               Left = 91
@@ -424,8 +433,8 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
           object cxgrdOSFaturar: TcxGrid
             Left = 2
             Top = 48
-            Width = 1081
-            Height = 301
+            Width = 1089
+            Height = 291
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -436,6 +445,7 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
             TabOrder = 1
             object cxgrdOSFaturarDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMOrdemServico.dsSEL_OS_FATURAR
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Filter.OnChanged = cxgrdRecebimentosDBTableView1DataControllerFilterChanged
@@ -544,8 +554,8 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
           end
           object pnlRodape: TPanel
             Left = 2
-            Top = 349
-            Width = 1081
+            Top = 339
+            Width = 1089
             Height = 65
             Align = alBottom
             BevelInner = bvRaised
@@ -556,7 +566,7 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
             object gpbSelecionados: TGroupBox
               Left = 2
               Top = 2
-              Width = 1077
+              Width = 1085
               Height = 61
               Align = alClient
               Caption = 'TOTAL SELECIONADOS: '
@@ -568,10 +578,10 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
               ParentFont = False
               TabOrder = 0
               DesignSize = (
-                1077
+                1085
                 61)
               object lbl7: TLabel
-                Left = 765
+                Left = 781
                 Top = 15
                 Width = 134
                 Height = 14
@@ -583,9 +593,10 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
                 Font.Name = 'Tahoma'
                 Font.Style = [fsBold]
                 ParentFont = False
+                ExplicitLeft = 765
               end
               object lbl8: TLabel
-                Left = 924
+                Left = 940
                 Top = 15
                 Width = 134
                 Height = 14
@@ -597,9 +608,10 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
                 Font.Name = 'Tahoma'
                 Font.Style = [fsBold]
                 ParentFont = False
+                ExplicitLeft = 924
               end
               object lblQtdOS_Selecionado: TLabel
-                Left = 765
+                Left = 781
                 Top = 34
                 Width = 134
                 Height = 16
@@ -616,9 +628,10 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
                 ParentFont = False
                 Transparent = False
                 Layout = tlCenter
+                ExplicitLeft = 765
               end
               object lblTotalOS_Selecionado: TLabel
-                Left = 924
+                Left = 940
                 Top = 34
                 Width = 134
                 Height = 16
@@ -635,30 +648,30 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
                 ParentFont = False
                 Transparent = False
                 Layout = tlCenter
+                ExplicitLeft = 924
               end
             end
           end
         end
       end
-      object tsValoresFinanceiro: TTabSheet
+      object tsValoresFinanceiro: TcxTabSheet
         Caption = 'Valores Gerar Financeiro'
         ImageIndex = 1
         object Panel1: TPanel
           Left = 0
           Top = 0
-          Width = 1085
-          Height = 416
+          Width = 1093
+          Height = 406
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
           object cxGrid1: TcxGrid
             Left = 2
             Top = 48
-            Width = 1081
-            Height = 366
+            Width = 1089
+            Height = 356
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -669,6 +682,7 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
             TabOrder = 0
             object cxGridDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMOrdemServico.dsVALORES_FATURAR
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Filter.OnChanged = cxgrdRecebimentosDBTableView1DataControllerFilterChanged
@@ -731,7 +745,7 @@ inherited FrmManOrdemServicoFat: TFrmManOrdemServicoFat
           object Panel2: TPanel
             Left = 2
             Top = 2
-            Width = 1081
+            Width = 1089
             Height = 46
             Align = alTop
             BevelInner = bvRaised

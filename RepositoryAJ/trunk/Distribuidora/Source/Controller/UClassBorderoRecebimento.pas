@@ -98,6 +98,8 @@ function RetornarValorAberto(pRecebimento: integer): Currency;
 procedure AtualizarVencimentoRecebimento(pRecebimento: Integer; vVencimento: TDate);
 procedure AtualizarCobrarJurosCliente(pRecebimento: integer; pValor: string);
 
+procedure IncluirBorderoRecebimentoItemNovo(pRecebimento: Integer; pValor, pValorMulta, pValorJuros: Currency);
+
 var
   vAcaoConf, vDescRecebimento: string;
   QryAnteriorConf, QryNovoConf: TFDQuery;
@@ -1607,8 +1609,8 @@ begin
     DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.First;
     while not(DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.Eof) do
     begin
-      pAberturaMovBancaria.pInteger01 :=
-        DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID.AsInteger;
+      pAberturaMovBancaria.pTransacao := DMBorderoRecebimento.fdtrnsBorderoRecebimento;
+      pAberturaMovBancaria.pInteger01 := DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID.AsInteger;
       UClassContaBancaria.IniciarCadastroMov('C', pAberturaMovBancaria);
       UClassContaBancaria.FinalizarCadastroMov('CON', 'C');
 
@@ -1627,8 +1629,8 @@ begin
     DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.First;
     while not(DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOV.Eof) do
     begin
-      pAberturaMovBancaria.pInteger01 :=
-        DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID.AsInteger;
+      pAberturaMovBancaria.pTransacao := DMBorderoRecebimento.fdtrnsBorderoRecebimento;
+      pAberturaMovBancaria.pInteger01 := DMBorderoRecebimento.fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID.AsInteger;
       UClassContaBancaria.IniciarCadastroMov('E', pAberturaMovBancaria);
       UClassContaBancaria.FinalizarCadastroMov('CON', 'E');
 
@@ -1761,23 +1763,18 @@ begin
           ObjRecebimentoItem := TRecebimentoItem.Create;
           try
             // Alimentar Objeto para passar por parametro
-            ObjRecebimentoItem.RitRecebimento :=
-              DMBorderoRecebimento.
-              fdqryLISTA_BORDERO_REC_ITEMBRI_RECEBIMENTO.AsInteger;
+            ObjRecebimentoItem.RitRecebimento := DMBorderoRecebimento.fdqryLISTA_BORDERO_REC_ITEMBRI_RECEBIMENTO.AsInteger;
             ObjRecebimentoItem.RitAcao := 'CN';
             ObjRecebimentoItem.RitDtAcao := getDate;
             ObjRecebimentoItem.RitDtLancamento := getNow();
             ObjRecebimentoItem.RitValor := ValorRecebidoMoeda;
-            ObjRecebimentoItem.RitHistorico := 'CANCELADO PELO BORDERÔ NR: ' +
-              DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsString;
+            ObjRecebimentoItem.RitHistorico := 'CANCELADO PELO BORDERÔ NR: ' +  DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsString;
             ObjRecebimentoItem.RitOrigemMovimento := 'BD.REC';
-            ObjRecebimentoItem.RitOrigemNumero :=
-              DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsInteger;
+            ObjRecebimentoItem.RitOrigemNumero := DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsInteger;
             ObjRecebimentoItem.RitUsuario := TGlobal.GetInstance.UsuId;
             ObjRecebimentoItem.RitEspecieMoeda := vObjTipoMoeda[j].EspMoeda;
             // Lançar Baixa no Recebimento
-            UClassRecebimento.LancarBaixaRecebimento(ObjRecebimentoItem,
-              DMBorderoRecebimento.fdtrnsBorderoRecebimento);
+            UClassRecebimento.LancarBaixaRecebimento(ObjRecebimentoItem, DMBorderoRecebimento.fdtrnsBorderoRecebimento);
           finally
             FreeAndNil(ObjRecebimentoItem);
           end;
@@ -3209,6 +3206,37 @@ begin
     Query.ParamByName('rec_id').AsInteger := pRecebimento;
     Query.ParamByName('pValor').AsString := pValor;
     Query.ExecSQL;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
+procedure IncluirBorderoRecebimentoItemNovo(pRecebimento: Integer; pValor, pValorMulta, pValorJuros: Currency);
+var
+  Query: TFDQuery;
+begin
+  // Incluir Recebimento no Borderô
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DmBase.fdconBase;
+    Query.Transaction := DMBorderoRecebimento.fdtrnsBorderoRecebimento;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('insert into tb_bordero_recebimento_item (bri_empresa, bri_bordero_recebimento, bri_sequencial, bri_recebimento,                                               ');
+    Query.SQL.Add('                                          bri_valor_aberto, bri_valor_recebido, bri_valor_juros, bri_valor_multa)                       ');
+    Query.SQL.Add('values (:bri_empresa, :bri_bordero_recebimento, :bri_sequencial, :bri_recebimento,                                                     ');
+    Query.SQL.Add('        :bri_valor_aberto, :bri_valor_recebido, :bri_valor_juros, :bri_valor_multa)                                                                           ');
+    Query.ParamByName('bri_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('bri_bordero_recebimento').AsInteger := DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsInteger;
+    Query.ParamByName('bri_sequencial').AsInteger := SequencialBorderoRecebimentoItem(DMBorderoRecebimento.fdqryTB_BORDERO_RECBDR_ID.AsInteger);
+    Query.ParamByName('bri_recebimento').AsInteger := pRecebimento;
+    //Query.ParamByName('bri_valor_recebimento').AsFloat := pValor;
+    Query.ParamByName('bri_valor_aberto').AsFloat := pValor;
+    Query.ParamByName('bri_valor_juros').AsFloat := pValorJuros;
+    Query.ParamByName('bri_valor_multa').AsFloat := pValorMulta;
+    Query.ParamByName('bri_valor_recebido').AsFloat := 0;
+    Query.ExecSQL;
+    Query.Close;
   finally
     FreeAndNil(Query);
   end;

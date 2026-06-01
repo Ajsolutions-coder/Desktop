@@ -23,7 +23,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter;
+  dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TFrmManManifestoEletronicoImpDoc = class(TFrmManPadrao)
@@ -209,10 +214,10 @@ begin
   try
     if (not(ValidarCampos(mensagem))) then
       raise Exception.Create(mensagem);
-    if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+    if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
       UClassManifestoEletronico.ImportarNotasFiscais
     else
-    if (pgcManutencao.ActivePage = tsCTe) then
+    if (pgcManutencao.ActivePage.Name = 'tsCTe') then
       UClassManifestoEletronico.ImportarCTes;
 
     ModalResult := mrOk;
@@ -353,10 +358,10 @@ begin
   inherited;
   if (key = vk_F1) then
   begin
-    if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+    if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
       btnFiltrarNFe.Click
     else
-    if (pgcManutencao.ActivePage = tsCTe) then
+    if (pgcManutencao.ActivePage.Name = 'tsCTe') then
       btnFiltrarCte.Click;
   end;
 end;

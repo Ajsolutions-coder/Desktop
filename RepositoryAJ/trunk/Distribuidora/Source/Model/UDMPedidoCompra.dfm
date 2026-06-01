@@ -21,6 +21,7 @@ object DMPedidoCompra: TDMPedidoCompra
       '    tb_pedido_compra.pdc_usuario,'
       '    tb_pedido_compra.pdc_valor_total,'
       '    tb_pedido_compra.pdc_valor_recebido,'
+      '    tb_pedido_compra.pdc_valor_pedido,'
       '    tb_pedido_compra.pdc_dt_envio,'
       '    tb_pedido_compra.pdc_dt_recebimento,   '
       '    tb_fornecedor.for_rsocial_nome,'
@@ -204,6 +205,14 @@ object DMPedidoCompra: TDMPedidoCompra
       FieldName = 'PDC_COTACAO'
       Origin = 'PDC_COTACAO'
     end
+    object fdqryLISTA_PEDIDO_COMPRAPDC_VALOR_PEDIDO: TBCDField
+      FieldName = 'PDC_VALOR_PEDIDO'
+      Origin = 'PDC_VALOR_PEDIDO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
   end
   object fdqryLISTA_PEDIDO_COMPRA_ITEM: TFDQuery
     OnCalcFields = fdqryLISTA_PEDIDO_COMPRA_ITEMCalcFields
@@ -211,26 +220,7 @@ object DMPedidoCompra: TDMPedidoCompra
     Transaction = fdtrnsPedidoCompra
     SQL.Strings = (
       'select '
-      '    tb_pedido_compra_item.pdci_empresa,'
-      '    tb_pedido_compra_item.pdci_pedido_compra,'
-      '    tb_pedido_compra_item.pdci_status,'
-      '    tb_pedido_compra_item.pdci_sequencia,'
-      '    tb_pedido_compra_item.pdci_grade,'
-      '    tb_pedido_compra_item.pdci_produto,'
-      '    tb_pedido_compra_item.pdci_descricao,'
-      '    tb_pedido_compra_item.pdci_quantidade,'
-      '    tb_pedido_compra_item.pdci_qtde_recebida,'
-      '    tb_pedido_compra_item.pdci_valor_unitario,'
-      '    tb_pedido_compra_item.pdci_valor_unit_recebido,'
-      '    tb_pedido_compra_item.pdci_valor_total,'
-      '    tb_pedido_compra_item.pdci_valor_total_recebido,'
-      '    tb_pedido_compra_item.pdci_unidade,'
-      '    tb_pedido_compra_item.pdci_referencia,'
-      '    tb_pedido_compra_item.pdci_tipo_produto,'
-      '    tb_pedido_compra_item.pdci_qtde_estoque,'
-      '    tb_pedido_compra_item.pdci_caixa_master,'
-      '    tb_pedido_compra_item.pdci_valor_ipi,'
-      '    tb_pedido_compra_item.pdci_setor_mov,'
+      '    tb_pedido_compra_item.*,'
       
         '    coalesce(tb_pedido_compra_item.pdci_qtde_conversao, 1) as pd' +
         'ci_qtde_conversao,'
@@ -624,9 +614,90 @@ object DMPedidoCompra: TDMPedidoCompra
       ProviderFlags = []
       ReadOnly = True
     end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_OBSERVACAO: TStringField
+      FieldName = 'PDCI_OBSERVACAO'
+      Origin = 'PDCI_OBSERVACAO'
+      Size = 2000
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_PEDIDO: TBCDField
+      FieldName = 'PDCI_VALOR_PEDIDO'
+      Origin = 'PDCI_VALOR_PEDIDO'
+      Precision = 18
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_RECEBIDO: TBCDField
+      FieldName = 'PDCI_VALOR_RECEBIDO'
+      Origin = 'PDCI_VALOR_RECEBIDO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UN_RECEBIDO: TFMTBCDField
+      FieldName = 'PDCI_VALOR_UN_RECEBIDO'
+      Origin = 'PDCI_VALOR_UN_RECEBIDO'
+      Precision = 18
+      Size = 10
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VOLUME_ITEM: TIntegerField
+      FieldName = 'PDCI_VOLUME_ITEM'
+      Origin = 'PDCI_VOLUME_ITEM'
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_FATOR_VOLUME: TStringField
+      FieldName = 'PDCI_FATOR_VOLUME'
+      Origin = 'PDCI_FATOR_VOLUME'
+      Size = 1
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VOLUME: TIntegerField
+      FieldName = 'PDCI_VOLUME'
+      Origin = 'PDCI_VOLUME'
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_DESCONTO: TBCDField
+      FieldName = 'PDCI_DESCONTO'
+      Origin = 'PDCI_DESCONTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_ST: TBCDField
+      FieldName = 'PDCI_VALOR_ST'
+      Origin = 'PDCI_VALOR_ST'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_CONVERSAO_1: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PDCI_QTDE_CONVERSAO_1'
+      Origin = 'PDCI_QTDE_CONVERSAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_FATOR_CONVERSAO_1: TStringField
+      FieldName = 'PDCI_FATOR_CONVERSAO_1'
+      Origin = 'PDCI_FATOR_CONVERSAO'
+      ProviderFlags = []
+      Size = 1
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_CATALOGO_1: TIntegerField
+      FieldName = 'PDCI_CATALOGO_1'
+      Origin = 'PDCI_CATALOGO'
+      ProviderFlags = []
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_PESO_BRUTO: TBCDField
+      FieldName = 'PDCI_PESO_BRUTO'
+      Origin = 'PDCI_PESO_BRUTO'
+      Precision = 18
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_PESO_LIQUIDO: TBCDField
+      FieldName = 'PDCI_PESO_LIQUIDO'
+      Origin = 'PDCI_PESO_LIQUIDO'
+      Precision = 18
+    end
+    object fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_METRAGEM: TBCDField
+      FieldName = 'PDCI_METRAGEM'
+      Origin = 'PDCI_METRAGEM'
+      Precision = 18
+    end
   end
   object fdqryTB_PEDIDO_COMPRA: TFDQuery
-    OnCalcFields = fdqryTB_PEDIDO_COMPRACalcFields
     Connection = DMBase.fdconBase
     Transaction = fdtrnsPedidoCompra
     SQL.Strings = (
@@ -752,6 +823,8 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRAPDC_VALOR_TOTAL: TBCDField
       FieldName = 'PDC_VALOR_TOTAL'
       Origin = 'PDC_VALOR_TOTAL'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -790,12 +863,16 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRAPDC_VALOR_DESCONTO: TBCDField
       FieldName = 'PDC_VALOR_DESCONTO'
       Origin = 'PDC_VALOR_DESCONTO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
     object fdqryTB_PEDIDO_COMPRAPDC_VALOR_FRETE: TBCDField
       FieldName = 'PDC_VALOR_FRETE'
       Origin = 'PDC_VALOR_FRETE'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -845,6 +922,8 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRAPDC_VALOR_RECEBIDO: TBCDField
       FieldName = 'PDC_VALOR_RECEBIDO'
       Origin = 'PDC_VALOR_RECEBIDO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -872,6 +951,8 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRAPDC_VALOR_PEDIDO: TBCDField
       FieldName = 'PDC_VALOR_PEDIDO'
       Origin = 'PDC_VALOR_PEDIDO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -904,6 +985,28 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRAPDC_VOLUME: TIntegerField
       FieldName = 'PDC_VOLUME'
       Origin = 'PDC_VOLUME'
+    end
+    object fdqryTB_PEDIDO_COMPRAFC_PESO_BRUTO: TCurrencyField
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_PESO_BRUTO'
+    end
+    object fdqryTB_PEDIDO_COMPRAFC_PESO_LIQUIDO: TCurrencyField
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_PESO_LIQUIDO'
+    end
+    object fdqryTB_PEDIDO_COMPRAFC_METRAGEM_CUBICA: TCurrencyField
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_METRAGEM_CUBICA'
+    end
+    object fdqryTB_PEDIDO_COMPRAFC_VOLUME: TCurrencyField
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_VOLUME'
+    end
+    object fdqryTB_PEDIDO_COMPRAPDC_CUSTO_TOTAL: TBCDField
+      FieldName = 'PDC_CUSTO_TOTAL'
+      Origin = 'PDC_CUSTO_TOTAL'
+      Precision = 18
+      Size = 2
     end
   end
   object fdqryTB_PEDIDO_COMPRA_ITEM: TFDQuery
@@ -984,6 +1087,8 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL: TBCDField
       FieldName = 'PDCI_VALOR_TOTAL'
       Origin = 'PDCI_VALOR_TOTAL'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -1057,6 +1162,8 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL_RECEBIDO: TBCDField
       FieldName = 'PDCI_VALOR_TOTAL_RECEBIDO'
       Origin = 'PDCI_VALOR_TOTAL_RECEBIDO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
       Size = 2
     end
@@ -1077,6 +1184,8 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_RECEBIDO: TBCDField
       FieldName = 'PDCI_VALOR_RECEBIDO'
       Origin = 'PDCI_VALOR_RECEBIDO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
       Precision = 18
     end
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UN_RECEBIDO: TFMTBCDField
@@ -1097,6 +1206,33 @@ object DMPedidoCompra: TDMPedidoCompra
     object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VOLUME: TIntegerField
       FieldName = 'PDCI_VOLUME'
       Origin = 'PDCI_VOLUME'
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_DESCONTO: TBCDField
+      FieldName = 'PDCI_DESCONTO'
+      Origin = 'PDCI_DESCONTO'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_ST: TBCDField
+      FieldName = 'PDCI_VALOR_ST'
+      Origin = 'PDCI_VALOR_ST'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_PESO_BRUTO: TBCDField
+      FieldName = 'PDCI_PESO_BRUTO'
+      Origin = 'PDCI_PESO_BRUTO'
+      Precision = 18
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_PESO_LIQUIDO: TBCDField
+      FieldName = 'PDCI_PESO_LIQUIDO'
+      Origin = 'PDCI_PESO_LIQUIDO'
+      Precision = 18
+    end
+    object fdqryTB_PEDIDO_COMPRA_ITEMPDCI_METRAGEM: TBCDField
+      FieldName = 'PDCI_METRAGEM'
+      Origin = 'PDCI_METRAGEM'
+      Precision = 18
     end
   end
   object dsLISTA_PEDIDO_COMPRA: TDataSource
@@ -1122,7 +1258,7 @@ object DMPedidoCompra: TDMPedidoCompra
     Top = 176
   end
   object frxrprtPedidoCompra: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -14618,6 +14754,11 @@ object DMPedidoCompra: TDMPedidoCompra
       Origin = 'PDCC_EMAIL_TSL'
       Size = 1
     end
+    object fdqryTB_PEDIDO_COMPRA_CONFPDCC_REPETIR_PRODUTO: TStringField
+      FieldName = 'PDCC_REPETIR_PRODUTO'
+      Origin = 'PDCC_REPETIR_PRODUTO'
+      Size = 1
+    end
   end
   object dsPEDIDO_COMPRA_CONF: TDataSource
     DataSet = fdqryTB_PEDIDO_COMPRA_CONF
@@ -14955,7 +15096,7 @@ object DMPedidoCompra: TDMPedidoCompra
     Top = 81
   end
   object frxRelItensComprados: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]

@@ -12,10 +12,10 @@ inherited FrmCadAgencia: TFrmCadAgencia
     ExplicitWidth = 1143
     ExplicitHeight = 428
     inherited pnlControles: TPanel
-      Top = 363
+      Top = 339
       Width = 1133
-      ExplicitTop = 363
-      ExplicitWidth = 1137
+      ExplicitTop = 339
+      ExplicitWidth = 1133
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -53,6 +53,9 @@ inherited FrmCadAgencia: TFrmCadAgencia
         LookAndFeel.SkinName = ''
         ExplicitLeft = 610
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 1133
@@ -67,23 +70,24 @@ inherited FrmCadAgencia: TFrmCadAgencia
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1030
+        ExplicitLeft = 1030
       end
       inherited btnConfigura: TcxButton
         Left = 1090
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 1051
+        ExplicitLeft = 1090
       end
       inherited btnFiltrar: TcxButton
         Left = 1050
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 969
+        ExplicitLeft = 1050
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1133
-      Height = 285
+      Height = 261
       ExplicitWidth = 1133
-      ExplicitHeight = 255
+      ExplicitHeight = 261
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMAgencia.dsLISTA_AGENCIA
         DataController.Summary.FooterSummaryItems = <
@@ -111,14 +115,18 @@ inherited FrmCadAgencia: TFrmCadAgencia
       end
     end
     inherited pnlButoon: TPanel
-      Top = 336
+      Top = 312
       Width = 1133
       ExplicitTop = 312
       ExplicitWidth = 1133
       inherited acttb1: TActionToolBar
-        Width = 1135
-        ExplicitWidth = 1135
+        Width = 1131
+        ExplicitWidth = 1131
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 399
+      Width = 1133
     end
   end
   inherited pnlTitulo: TPanel

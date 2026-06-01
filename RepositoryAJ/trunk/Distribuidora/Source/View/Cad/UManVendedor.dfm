@@ -3,54 +3,62 @@ inherited FrmManVendedor: TFrmManVendedor
   ClientHeight = 546
   ClientWidth = 720
   OnClose = FormClose
-  ExplicitWidth = 732
-  ExplicitHeight = 584
+  ExplicitWidth = 736
+  ExplicitHeight = 585
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 486
     Width = 720
-    ExplicitTop = 485
-    ExplicitWidth = 716
+    ExplicitTop = 486
+    ExplicitWidth = 720
     inherited btnCancelar: TcxButton
       Left = 415
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 411
+      ExplicitLeft = 415
     end
     inherited btnConfirmar: TcxButton
       Left = 516
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 512
+      ExplicitLeft = 516
     end
     inherited btnFechar: TcxButton
       Left = 617
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 613
+      ExplicitLeft = 617
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 720
     Height = 486
-    ExplicitWidth = 716
-    ExplicitHeight = 485
-    inherited pgcManutencao: TPageControl
+    ExplicitWidth = 720
+    ExplicitHeight = 486
+    inherited pgcManutencao: TcxPageControl
       Width = 716
       Height = 482
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 712
-      ExplicitHeight = 481
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 708
-        ExplicitHeight = 454
+      ExplicitTop = 2
+      ExplicitWidth = 716
+      ExplicitHeight = 482
+      ClientRectBottom = 482
+      ClientRectRight = 716
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 716
+        ExplicitHeight = 458
         inherited pnlDadosPrincipais: TPanel
-          Width = 708
-          Height = 454
-          ExplicitWidth = 704
-          ExplicitHeight = 453
+          Width = 716
+          Height = 458
+          ExplicitTop = 0
+          ExplicitWidth = 716
+          ExplicitHeight = 458
           object grpCliente: TGroupBox
             Left = 2
             Top = 2
-            Width = 704
+            Width = 712
             Height = 191
             Align = alTop
             Caption = '| Vendedor |'
@@ -63,7 +71,7 @@ inherited FrmManVendedor: TFrmManVendedor
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 700
+            StyleElements = [seFont, seBorder]
             object Label1: TLabel
               Left = 10
               Top = 18
@@ -213,7 +221,7 @@ inherited FrmManVendedor: TFrmManVendedor
               ParentFont = False
             end
             object Label25: TLabel
-              Left = 509
+              Left = 590
               Top = 144
               Width = 30
               Height = 13
@@ -407,10 +415,10 @@ inherited FrmManVendedor: TFrmManVendedor
               ParentFont = False
               Properties.CharCase = ecUpperCase
               TabOrder = 11
-              Width = 135
+              Width = 216
             end
             object dbedtVDR_SENHA: TcxDBTextEdit
-              Left = 509
+              Left = 590
               Top = 160
               DataBinding.DataField = 'VDR_SENHA'
               DataBinding.DataSource = DMVendedor.dsTB_VENDEDOR
@@ -428,39 +436,6 @@ inherited FrmManVendedor: TFrmManVendedor
               Style.IsFontAssigned = True
               TabOrder = 12
               Width = 104
-            end
-            object grpSupervisor: TGroupBox
-              Left = 619
-              Top = 144
-              Width = 75
-              Height = 38
-              Caption = 'Supervisor'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = [fsBold]
-              ParentFont = False
-              TabOrder = 13
-              object dbchkVDR_SUPERVISOR: TcxDBCheckBox
-                Left = 26
-                Top = 14
-                DataBinding.DataField = 'VDR_SUPERVISOR'
-                DataBinding.DataSource = DMVendedor.dsTB_VENDEDOR
-                ParentFont = False
-                Properties.NullStyle = nssUnchecked
-                Properties.ValueChecked = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clBtnText
-                TabOrder = 0
-              end
             end
             object dbmskVDR_CNPJ_CPF: TcxDBMaskEdit
               Left = 10
@@ -493,11 +468,33 @@ inherited FrmManVendedor: TFrmManVendedor
               OnExit = dbcbbVDR_CIDADEExit
               Width = 143
             end
+            object dbchkVDR_SUPERVISOR: TcxDBCheckBox
+              Left = 623
+              Top = 57
+              Caption = 'Supervisor'
+              DataBinding.DataField = 'VDR_SUPERVISOR'
+              DataBinding.DataSource = DMVendedor.dsTB_VENDEDOR
+              ParentFont = False
+              Properties.NullStyle = nssUnchecked
+              Properties.ValueChecked = 'S'
+              Properties.ValueUnchecked = 'N'
+              Style.Font.Charset = DEFAULT_CHARSET
+              Style.Font.Color = clNavy
+              Style.Font.Height = -11
+              Style.Font.Name = 'Tahoma'
+              Style.Font.Style = []
+              Style.TransparentBorder = False
+              Style.IsFontAssigned = True
+              StyleDisabled.BorderColor = clWindowText
+              StyleDisabled.TextColor = clBtnText
+              TabOrder = 13
+              Transparent = True
+            end
           end
           object grpEndereco: TGroupBox
             Left = 2
             Top = 193
-            Width = 704
+            Width = 712
             Height = 152
             Align = alTop
             Caption = '| Endere'#231'o |'
@@ -508,7 +505,6 @@ inherited FrmManVendedor: TFrmManVendedor
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 700
             object Label7: TLabel
               Left = 113
               Top = 20
@@ -592,8 +588,8 @@ inherited FrmManVendedor: TFrmManVendedor
               ParentFont = False
             end
             object Label18: TLabel
-              Left = 361
-              Top = 104
+              Left = 519
+              Top = 106
               Width = 13
               Height = 13
               Caption = 'UF'
@@ -605,8 +601,8 @@ inherited FrmManVendedor: TFrmManVendedor
               ParentFont = False
             end
             object lbUF: TLabel
-              Left = 361
-              Top = 120
+              Left = 519
+              Top = 122
               Width = 34
               Height = 21
               Alignment = taCenter
@@ -623,8 +619,8 @@ inherited FrmManVendedor: TFrmManVendedor
               Layout = tlCenter
             end
             object Label19: TLabel
-              Left = 401
-              Top = 104
+              Left = 559
+              Top = 106
               Width = 79
               Height = 13
               Caption = 'C'#243'digo Municipio'
@@ -636,8 +632,8 @@ inherited FrmManVendedor: TFrmManVendedor
               ParentFont = False
             end
             object lbCodMunicipio: TLabel
-              Left = 401
-              Top = 120
+              Left = 559
+              Top = 122
               Width = 135
               Height = 21
               AutoSize = False
@@ -712,7 +708,7 @@ inherited FrmManVendedor: TFrmManVendedor
               Properties.ListSource = DMCidade.dsLISTA_CIDADE
               TabOrder = 5
               OnExit = dbcbbVDR_CIDADEExit
-              Width = 345
+              Width = 503
             end
             object dbmskVDR_CEP: TcxDBMaskEdit
               Left = 10
@@ -738,8 +734,8 @@ inherited FrmManVendedor: TFrmManVendedor
           object grpContato: TGroupBox
             Left = 2
             Top = 345
-            Width = 704
-            Height = 107
+            Width = 712
+            Height = 111
             Align = alClient
             Caption = '| Contato |'
             Font.Charset = DEFAULT_CHARSET
@@ -749,11 +745,9 @@ inherited FrmManVendedor: TFrmManVendedor
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 700
-            ExplicitHeight = 106
             object Label13: TLabel
               Left = 10
-              Top = 62
+              Top = 65
               Width = 42
               Height = 13
               Caption = 'Telefone'
@@ -766,8 +760,8 @@ inherited FrmManVendedor: TFrmManVendedor
               ParentFont = False
             end
             object Label14: TLabel
-              Left = 255
-              Top = 62
+              Left = 240
+              Top = 65
               Width = 18
               Height = 13
               Caption = 'Fax'
@@ -780,8 +774,8 @@ inherited FrmManVendedor: TFrmManVendedor
               ParentFont = False
             end
             object Label15: TLabel
-              Left = 501
-              Top = 62
+              Left = 470
+              Top = 65
               Width = 33
               Height = 13
               Caption = 'Celular'
@@ -823,33 +817,33 @@ inherited FrmManVendedor: TFrmManVendedor
             end
             object dbedtVDR_TELEFONE: TcxDBTextEdit
               Left = 10
-              Top = 78
+              Top = 81
               DataBinding.DataField = 'VDR_TELEFONE'
               DataBinding.DataSource = DMVendedor.dsTB_VENDEDOR
               ParentFont = False
               Properties.CharCase = ecUpperCase
               TabOrder = 2
-              Width = 193
+              Width = 224
             end
             object dbedtVDR_FAX: TcxDBTextEdit
-              Left = 255
-              Top = 78
+              Left = 240
+              Top = 81
               DataBinding.DataField = 'VDR_FAX'
               DataBinding.DataSource = DMVendedor.dsTB_VENDEDOR
               ParentFont = False
               Properties.CharCase = ecUpperCase
               TabOrder = 3
-              Width = 193
+              Width = 224
             end
             object dbedtVDR_CELULAR: TcxDBTextEdit
-              Left = 501
-              Top = 78
+              Left = 470
+              Top = 81
               DataBinding.DataField = 'VDR_CELULAR'
               DataBinding.DataSource = DMVendedor.dsTB_VENDEDOR
               ParentFont = False
               Properties.CharCase = ecUpperCase
               TabOrder = 4
-              Width = 193
+              Width = 224
             end
             object dbedtVDR_EMAIL: TcxDBTextEdit
               Left = 361
@@ -874,14 +868,14 @@ inherited FrmManVendedor: TFrmManVendedor
           end
         end
       end
-      object tsObejetivo: TTabSheet
+      object tsObejetivo: TcxTabSheet
         Caption = 'Objetivo de Vendas'
         ImageIndex = 3
         object pnl4: TPanel
           Left = 0
           Top = 0
-          Width = 708
-          Height = 454
+          Width = 716
+          Height = 458
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -889,14 +883,13 @@ inherited FrmManVendedor: TFrmManVendedor
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
           object pnl3: TPanel
             AlignWithMargins = True
             Left = 8
             Top = 8
-            Width = 692
+            Width = 700
             Height = 76
             Align = alTop
             TabOrder = 0
@@ -982,7 +975,7 @@ inherited FrmManVendedor: TFrmManVendedor
               AlignWithMargins = True
               Left = 361
               Top = 4
-              Width = 327
+              Width = 335
               Height = 68
               Align = alClient
               Caption = '| Adimpl'#234'ncia |'
@@ -1061,7 +1054,7 @@ inherited FrmManVendedor: TFrmManVendedor
             AlignWithMargins = True
             Left = 8
             Top = 90
-            Width = 692
+            Width = 700
             Height = 76
             Align = alTop
             TabOrder = 1
@@ -1069,7 +1062,7 @@ inherited FrmManVendedor: TFrmManVendedor
               AlignWithMargins = True
               Left = 4
               Top = 4
-              Width = 684
+              Width = 692
               Height = 68
               Align = alClient
               Caption = '| Fornecedor Associado |'
@@ -1301,7 +1294,7 @@ inherited FrmManVendedor: TFrmManVendedor
             AlignWithMargins = True
             Left = 8
             Top = 172
-            Width = 692
+            Width = 700
             Height = 69
             Align = alTop
             Caption = '| Saldo Flex |'
@@ -1314,9 +1307,10 @@ inherited FrmManVendedor: TFrmManVendedor
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 2
+            StyleElements = [seFont, seBorder]
             object lbl5: TLabel
-              Left = 335
-              Top = 11
+              Left = 14
+              Top = 18
               Width = 100
               Height = 13
               Caption = 'Valor Saldo Flex (R$)'
@@ -1328,8 +1322,8 @@ inherited FrmManVendedor: TFrmManVendedor
               ParentFont = False
             end
             object JvDBCalcEdit1: TJvDBCalcEdit
-              Left = 335
-              Top = 30
+              Left = 14
+              Top = 34
               Width = 121
               Height = 21
               DisplayFormat = ',0.00'
@@ -1345,22 +1339,23 @@ inherited FrmManVendedor: TFrmManVendedor
               DataSource = DMVendedor.dsTB_VENDEDOR
             end
             object cxDBCheckBox2: TcxDBCheckBox
-              Left = 96
-              Top = 30
+              Left = 94
+              Top = -3
               Caption = 'Utilizar saldo flex'
               TabOrder = 1
+              Transparent = True
             end
           end
         end
       end
-      object tsValorServico: TTabSheet
+      object tsValorServico: TcxTabSheet
         Caption = 'Valor Servi'#231'o'
         ImageIndex = 2
         object pnl1: TPanel
           Left = 0
           Top = 0
-          Width = 708
-          Height = 454
+          Width = 716
+          Height = 458
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1369,13 +1364,12 @@ inherited FrmManVendedor: TFrmManVendedor
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          ParentBackground = False
           ParentFont = False
           TabOrder = 0
           object pnl2: TPanel
             Left = 2
-            Top = 406
-            Width = 704
+            Top = 410
+            Width = 712
             Height = 46
             Align = alBottom
             BevelInner = bvRaised
@@ -1391,7 +1385,7 @@ inherited FrmManVendedor: TFrmManVendedor
             ParentFont = False
             TabOrder = 0
             DesignSize = (
-              704
+              712
               46)
             object btnIncluirTabelaServ: TBitBtn
               Left = 123
@@ -1908,14 +1902,14 @@ inherited FrmManVendedor: TFrmManVendedor
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         ImageIndex = 1
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 708
-          Height = 468
+          Width = 716
+          Height = 458
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1928,14 +1922,13 @@ inherited FrmManVendedor: TFrmManVendedor
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object pnlLegenda: TPanel
             Left = 5
-            Top = 407
-            Width = 698
+            Top = 397
+            Width = 706
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -1948,13 +1941,13 @@ inherited FrmManVendedor: TFrmManVendedor
             Padding.Left = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             ParentFont = False
             TabOrder = 0
+            ExplicitTop = 398
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 688
+              Width = 696
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -2207,8 +2200,8 @@ inherited FrmManVendedor: TFrmManVendedor
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
-            Width = 698
-            Height = 402
+            Width = 706
+            Height = 392
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText

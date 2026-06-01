@@ -36,7 +36,8 @@ uses
   FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet,
   FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
   cxTextEdit, cxMaskEdit, cxDropDownEdit, cxCheckBox,
-  Vcl.PlatformDefaultStyleActnCtrls, System.Actions, Vcl.ActnList;
+  Vcl.PlatformDefaultStyleActnCtrls, System.Actions, Vcl.ActnList, dxSkinWXI,
+  dxUIAClasses;
 
 type
   TFrmMovPedidoLocacao = class(TFrmCadPadrao)
@@ -75,6 +76,8 @@ type
     btnDuplicar: TcxButton;
     btnFaturar: TcxButton;
     mntmEnviarLocaopeloWhatssApp1: TMenuItem;
+    actEntregue: TAction;
+    mntmRetornoMaterialLocado1: TMenuItem;
     procedure btnIncluirClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -109,6 +112,9 @@ type
     procedure actBloqueadoExecute(Sender: TObject);
     procedure btnDuplicarClick(Sender: TObject);
     procedure mntmEnviarLocaopeloWhatssApp1Click(Sender: TObject);
+    procedure actLocadoExecute(Sender: TObject);
+    procedure actEntregueExecute(Sender: TObject);
+    procedure mntmRetornoMaterialLocado1Click(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -259,7 +265,19 @@ begin
 //
 end;
 
+procedure TFrmMovPedidoLocacao.actEntregueExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
 procedure TFrmMovPedidoLocacao.actFaturadoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoLocacao.actLocadoExecute(Sender: TObject);
 begin
   inherited;
 //
@@ -360,7 +378,7 @@ begin
   end;
 
   UClassPedidoVenda.FecharQueryLista;
-  UClassPedidoVenda.AbrirQueryLista('N');
+  UClassPedidoVenda.AbrirQueryLista('N', 1);
   cxgrdcadastro.SetFocus;
 end;
 
@@ -471,7 +489,7 @@ begin
 //    tmrAtualizar.Enabled := True;
 
   UClassPedidoVenda.FecharQueryLista;
-  UClassPedidoVenda.AbrirQueryLista('N');
+  UClassPedidoVenda.AbrirQueryLista('N', 1);
   DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh;
   cxgrdcadastro.SetFocus;
 end;
@@ -640,7 +658,7 @@ begin
   Application.CreateForm(TFrmFtrPedidoLocacao, FrmFtrPedidoLocacao);
   // Abrir a Query que apresenta os dados no GRID
   UClassPedidoVenda.FecharQueryLista;
-  UClassPedidoVenda.AbrirQueryLista('N');
+  UClassPedidoVenda.AbrirQueryLista('N', 1);
   cxgrdcadastro.SetFocus;
 
   // Carregar Configuação do ini
@@ -718,6 +736,32 @@ begin
      email := DMPedidoVenda.fdqryLISTA_PEDIDO_VENDACLI_EMAIL.asstring;
 
   EnviarEmailImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, email);
+end;
+
+procedure TFrmMovPedidoLocacao.mntmRetornoMaterialLocado1Click(Sender: TObject);
+var
+  vAbertura: TParametro;
+begin
+  inherited;
+  if (MessageDlg('Tem certeza que deseja informar o retornar do material alocado para o estoque?', mtConfirmation, mbYesNo, 0) = mrNo) then
+    Exit;
+
+  try
+    UClassPedidoVenda.AtualizaStatusPedido(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, 'E', DMPedidoVenda.fdtrnsPedidoVenda);
+
+    vAbertura.pInteger01 := DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger;
+
+    UClassPedidoVenda.IniciarCadastro('V', vAbertura);
+      UClassPedidoVenda.MovimentarEstoque('K', True);
+    UClassPedidoVenda.FinalizarCadastro('CON', 'V');
+
+    DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA.Refresh;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
 end;
 
 procedure TFrmMovPedidoLocacao.tmrAtualizarTimer(Sender: TObject);

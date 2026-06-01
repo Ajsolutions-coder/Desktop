@@ -37,7 +37,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations;
+  dxScrollbarAnnotations, dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManFornecedor = class(TFrmManPadrao)
@@ -83,7 +83,7 @@ type
     Label20: TLabel;
     dbedtFOR_EMAIL: TcxDBTextEdit;
     dbedtFOR_CONTATO: TcxDBTextEdit;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -108,10 +108,10 @@ type
     cxgrdbclmnCadastroDBTableView2AUDI_VALOR_NOVO: TcxGridDBColumn;
     cxgrdCadastroLevel1: TcxGridLevel;
     cxgrdlvlCadastroLevel2: TcxGridLevel;
-    tsFinanceiro: TTabSheet;
+    tsFinanceiro: TcxTabSheet;
     pnlFinanceiro: TPanel;
-    pgcFinanceiro: TPageControl;
-    tsPagamentosAbertos: TTabSheet;
+    pgcFinanceiro: TcxPageControl;
+    tsPagamentosAbertos: TcxTabSheet;
     pnlPagamentosAbertos: TPanel;
     pnlLegendaRec: TPanel;
     grp2: TGroupBox;
@@ -139,7 +139,7 @@ type
     cxgrdPagAbertos: TcxGrid;
     cxgrdbtblvw1: TcxGridDBTableView;
     cxgrdlvl1: TcxGridLevel;
-    tsPagamentosBaixados: TTabSheet;
+    tsPagamentosBaixados: TcxTabSheet;
     pnlPagamentosBaixados: TPanel;
     pnl2: TPanel;
     grp1: TGroupBox;
@@ -165,7 +165,7 @@ type
     cxgrdPagBaixados: TcxGrid;
     cxgrdbtblvw2: TcxGridDBTableView;
     cxgrdlvl2: TcxGridLevel;
-    tsChequesEmitidos: TTabSheet;
+    tsChequesEmitidos: TcxTabSheet;
     pnlChequesEmitidos: TPanel;
     pnl4: TPanel;
     grp4: TGroupBox;
@@ -213,7 +213,7 @@ type
     img16: TImage;
     lbl33: TLabel;
     edtTotalChequeEmitido: TcxCurrencyEdit;
-    tsContatos: TTabSheet;
+    tsContatos: TcxTabSheet;
     pnlContato: TPanel;
     pnlControlesItens: TPanel;
     btnIncluirContato: TBitBtn;
@@ -228,7 +228,7 @@ type
     cxgrdbclmnCadastroDBTableView1CON_CARGO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CON_EMAIL: TcxGridDBColumn;
     cxGridLevel5: TcxGridLevel;
-    tsObservacao: TTabSheet;
+    tsObservacao: TcxTabSheet;
     pnlObservacao: TPanel;
     grp3: TGroupBox;
     dbmmoFOR_OBSERVACAO: TcxDBMemo;
@@ -879,6 +879,7 @@ end;
 procedure TFrmManFornecedor.dbedtFOR_PLANO_CONTASButtonClick(Sender: TObject);
 begin
   inherited;
+
   try
     UClassPlanoContas.AbrirQueryPesquisa('D', 'S');
     FrmPesquisar := TFrmPesquisar.Create(Self, DmPlanoContas.fdqryPESQUISAR_PLANO_CONTAS, 600, 400);
@@ -1036,7 +1037,7 @@ procedure TFrmManFornecedor.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsContatos) then
+  if (pgcManutencao.ActivePage.Name = 'tsContatos') then
   begin
     if (Key = VK_F2) and (btnIncluirContato.Enabled) then
       btnIncluirContato.Click
@@ -1085,13 +1086,13 @@ procedure TFrmManFornecedor.pgcFinanceiroChange(Sender: TObject);
 begin
   inherited;
   // se acessar a Aba de Recebimentos Baixados e Query ainda não estiver aberta abre a query
-  if (pgcFinanceiro.ActivePage = tsPagamentosBaixados) and not(DMFornecedor.fdqryLISTA_PAG_BAIXADO.Active) then
+  if (pgcFinanceiro.ActivePage.Name = 'tsPagamentosBaixados') and not(DMFornecedor.fdqryLISTA_PAG_BAIXADO.Active) then
   begin
     UClassFornecedor.AbrirQueryPagamentosBaixados(DMFornecedor.fdqryTB_FORNECEDORFOR_ID.AsInteger);
     CalcularTotalPagamentosBaixados;
   end
   else
-  if (pgcFinanceiro.ActivePage = tsChequesEmitidos) and not(DMFornecedor.fdqryLISTA_CHEQUE_EMITIDO.Active) then
+  if (pgcFinanceiro.ActivePage.Name = 'tsChequesEmitidos') and not(DMFornecedor.fdqryLISTA_CHEQUE_EMITIDO.Active) then
   begin
     UClassFornecedor.AbrirQueryCheques(DMFornecedor.fdqryTB_FORNECEDORFOR_ID.AsInteger);
     CalcularTotalChequesEmitidos;
@@ -1101,13 +1102,13 @@ end;
 procedure TFrmManFornecedor.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_FORNECEDOR', DMFornecedor.fdqryTB_FORNECEDORFOR_ID.AsString, DMFornecedor.fdtrnsFornecedor);
   end
   else
-  if (pgcManutencao.ActivePage = tsFinanceiro) then
+  if (pgcManutencao.ActivePage.Name = 'tsFinanceiro') then
   begin
     pgcFinanceiro.ActivePage := tsPagamentosAbertos;
     // Abrir Query Recebimentos Abertos
@@ -1115,7 +1116,7 @@ begin
     CalcularTotalPagamentosAbertos;
   end
   else
-  if (pgcManutencao.ActivePage = tsContatos) then
+  if (pgcManutencao.ActivePage.Name = 'tsContatos') then
   begin
     // Abrir Query Contatos
     UClassFornecedor.AbrirQueryContato(DMFornecedor.fdqryTB_FORNECEDORFOR_ID.AsInteger);

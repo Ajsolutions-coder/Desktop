@@ -94,6 +94,7 @@ uses UClassCliente, UClassTecnico, UClassRecebimento, UClassChequeRecebido,
 
 procedure AbrirQueryLista;
 begin
+  DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.Close;
   DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.ParamByName('os_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.ParamByName('os_dt_emissao').AsDate := getDate;
   DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.Open();
@@ -110,10 +111,12 @@ procedure FiltrarQueryOrdemServico(pStatus, pNumeroOs, pCliente, pTecnico, pQual
 var
   SqlPadrao: String;
 begin
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMOrdemServico.fdqryLISTA_ORDEM_SERVICO);
+
   DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.Close;
-  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSql(DMOrdemServico.fdqryLISTA_ORDEM_SERVICO);
   DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.SQL.Clear;
-  DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.SQL.Add(SqlPadrao);
+  DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.SQL.Text := SqlPadrao;
+
   DMOrdemServico.fdqryLISTA_ORDEM_SERVICO.SQL.Add(' where (tb_ordem_servico.os_empresa = ' + IntToStr(TGlobal.GetInstance.EmpId) + ' )');
 
   if (pStatus <> EmptyStr) then

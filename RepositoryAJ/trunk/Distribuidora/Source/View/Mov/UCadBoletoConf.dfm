@@ -13,37 +13,37 @@ inherited FrmCadBoletoConf: TFrmCadBoletoConf
     inherited pnlControles: TPanel
       Top = 492
       Width = 1010
-      ExplicitTop = 493
-      ExplicitWidth = 1014
+      ExplicitTop = 492
+      ExplicitWidth = 1010
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 207
       end
       inherited btnAlterar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 308
       end
       inherited btnVisualizar: TcxButton
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 106
       end
       inherited btnExcluir: TcxButton
-        Left = 510
+        Left = 409
         LookAndFeel.SkinName = ''
         ExplicitLeft = 409
       end
       inherited btnCancelar: TcxButton
-        Left = 5
+        Left = 308
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 5
+        ExplicitLeft = 308
       end
       inherited btnImprimir: TcxButton
         LookAndFeel.SkinName = ''
       end
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
+      end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
       end
     end
     inherited pnlFiltro: TPanel
@@ -60,6 +60,8 @@ inherited FrmCadBoletoConf: TFrmCadBoletoConf
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1030
+        ExplicitLeft = 1030
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 357
@@ -68,20 +70,20 @@ inherited FrmCadBoletoConf: TFrmCadBoletoConf
       inherited btnConfigura: TcxButton
         Left = 967
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 932
+        ExplicitLeft = 967
       end
       inherited btnFiltrar: TcxButton
         Left = 927
         LookAndFeel.SkinName = ''
         WordWrap = True
-        ExplicitLeft = 106
+        ExplicitLeft = 927
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1010
-      Height = 414
-      ExplicitWidth = 1014
-      ExplicitHeight = 388
+      Height = 390
+      ExplicitWidth = 1010
+      ExplicitHeight = 390
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMBoleto.dsLISTA_BOLETO_CONF
         object cxgrdCadastroDBTableView1BOLC_PADRAO: TcxGridDBColumn
@@ -132,24 +134,25 @@ inherited FrmCadBoletoConf: TFrmCadBoletoConf
     inherited pnlButoon: TPanel
       Top = 465
       Width = 1010
-      ExplicitTop = 466
-      ExplicitWidth = 1014
+      ExplicitTop = 465
+      ExplicitWidth = 1010
       inherited acttb1: TActionToolBar
-        Width = 1012
-        ExplicitWidth = 1012
+        Width = 1008
+        ExplicitWidth = 1008
       end
     end
-    object pgbStatus: TcxProgressBar
-      Left = 0
-      Top = 445
-      TabOrder = 4
-      Width = 1014
+    inherited pgbStatus: TcxProgressBar
+      Top = 441
+      ExplicitTop = 441
+      ExplicitWidth = 1010
+      ExplicitHeight = 24
+      Width = 1010
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1020
     Caption = 'Configura'#231#245'es de Boletos Banc'#225'rios'
-    ExplicitWidth = 1024
+    ExplicitWidth = 1020
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

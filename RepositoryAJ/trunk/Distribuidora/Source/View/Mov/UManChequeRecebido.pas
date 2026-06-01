@@ -31,7 +31,12 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter, cxCheckBox;
+  dxSkinscxPCPainter, cxCheckBox, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TFrmManChequeRecebido = class(TFrmManPadrao)
@@ -278,7 +283,8 @@ begin
     else
     if (Acao = 'D') then
     begin
-      pgcManutencao.ActivePage := tsDevolucao;
+      //pgcManutencao.ActivePage := tsDevolucao;
+      pgcManutencao.ActivePageIndex := tsDevolucao.PageIndex;
       cbbAlinea.SetFocus;
     end
   end;
@@ -912,13 +918,13 @@ end;
 procedure TFrmManChequeRecebido.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_CHEQUE_RECEBIDO', DMChequeRecebido.fdqryTB_CHEQUE_RECEBIDOCHR_ID.AsString, DMChequeRecebido.fdtrnsChequeRecebido);
   end
   else
-  if (pgcManutencao.ActivePage = tsPlanoContas) then
+  if (pgcManutencao.ActivePage.Name = 'tsPlanoContas') then
   begin
     CarregarDadosContaDebito;
     CarregarDadosContaCredito;
@@ -1117,14 +1123,15 @@ begin
   begin
     if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'CONTA DÉBITO', dbedtCHR_CONTA_DEBITO.Text)) then
     begin
-      pgcManutencao.ActivePage := tsPlanoContas;
+      pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
       dbedtCHR_CONTA_DEBITO.SetFocus;
       Result := False;
       Exit;
     end;
     if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'CONTA CRÉDITO', dbedtCHR_CONTA_CREDITO.Text)) then
     begin
-      pgcManutencao.ActivePage := tsPlanoContas;
+      pgcManutencao.ActivePageIndex := tsPlanoContas.PageIndex;
+
       dbedtCHR_CONTA_CREDITO.SetFocus;
       Result := False;
       Exit;

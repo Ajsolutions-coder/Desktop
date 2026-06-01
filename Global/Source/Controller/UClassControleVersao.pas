@@ -68,6 +68,12 @@ begin
     Query.SQL.Add('                                         :CTR_VERSAO,         ');
     Query.SQL.Add('                                         :CTR_SCRIPT,         ');
     Query.SQL.Add('                                         :CTR_DT_LANCAMENTO) ');
+
+    // Depois
+    Query.ParamByName('CTR_VERSAO').DataType := ftString;
+    Query.ParamByName('CTR_VERSAO').Size     := 20;
+    Query.ParamByName('CTR_VERSAO').AsString := pVersao;
+
     Query.ParamByName('CTR_ID').AsInteger              := ProximoID;
     Query.ParamByName('CTR_ACAO').AsString             := pAcao;
     Query.ParamByName('CTR_STATUS').AsString           := 'P';
@@ -136,6 +142,7 @@ begin
         vArqScript  := ExtractFilePath(Application.ExeName) + DMControleVersao.fdqryLISTA_CONTROLE_VERSAOCTR_ACAO.AsString + '.sql';
         DMControleVersao.fdqryLISTA_CONTROLE_VERSAOCTR_SCRIPT.SaveToFile(vArqScript);
         DMControleVersao.fdscrptATUALIZAR.ExecuteFile(vArqScript);
+
         if (DMControleVersao.vErro.Text = EmptyStr) then
           vStatus := 'A'
         else
@@ -161,24 +168,6 @@ begin
   end;
 end;
 
-procedure AtualizarScript();
-var
-  i: integer;
-begin
-  // Abrir Query
-  DMControleVersao.fdqryLISTA_CONTROLE_VERSAO.Open();
-  try
-    // Varrer Ações e incluir as que não existir na Query
-    for I := 0 to (DMControleVersao.actlstScripts.ActionCount - 1) do
-    begin
-      if not(DMControleVersao.fdqryLISTA_CONTROLE_VERSAO.Locate('ctr_acao', DMControleVersao.actlstScripts.Actions[i].Caption, [])) then
-        DMControleVersao.actlstScripts.Actions[i].Execute;
-    end;
-    DMControleVersao.fdqryLISTA_CONTROLE_VERSAO.Refresh;
-  finally
-    DMControleVersao.fdqryLISTA_CONTROLE_VERSAO.Close;
-  end;
-end;
 
 function VerificarAtualizacaoPendente(): boolean;
 begin
@@ -189,6 +178,94 @@ begin
       Result := True
   finally
     DMControleVersao.fdqryLISTA_CONTROLE_VERSAO.Close;
+  end;
+end;
+
+procedure AtualizarScript();
+var
+  i, idxReset: Integer;
+  sNomeReset: string;
+  Qry: TFDQuery;
+
+  function ExisteControleVersao(const AAcao: string): Boolean;
+  begin
+    Result := False;
+
+    Qry.Close;
+    Qry.SQL.Clear;
+    Qry.SQL.Add('select first 1 CTR_ID');
+    Qry.SQL.Add('from TB_CONTROLE_VERSAO');
+    Qry.SQL.Add('where CTR_ACAO = :CTR_ACAO');
+    Qry.ParamByName('CTR_ACAO').AsString := AAcao;
+    Qry.Open;
+
+    Result := not Qry.IsEmpty;
+  end;
+
+begin
+  sNomeReset := 'Resetar';
+  idxReset := -1;
+
+  Qry := TFDQuery.Create(nil);
+  try
+    Qry.Connection := DMControleVersao.fdqryLISTA_CONTROLE_VERSAO.Connection;
+
+    // 1. Achar o índice da Action "Resetar"
+    for i := 0 to DMControleVersao.actlstScripts.ActionCount - 1 do
+    begin
+      if SameText(DMControleVersao.actlstScripts.Actions[i].Caption, sNomeReset) then
+      begin
+        idxReset := i;
+        Break;
+      end;
+    end;
+
+    if idxReset = -1 then
+      Exit;
+
+    // 2. Apaga SOMENTE as ações que estão ANTES do Resetar na ActionList
+    // Não usa CTR_ID, para não apagar atualizações novas indevidamente
+    if not Qry.Connection.InTransaction then
+      Qry.Connection.StartTransaction;
+
+    try
+      for i := 0 to idxReset - 1 do
+      begin
+        Qry.Close;
+        Qry.SQL.Clear;
+        Qry.SQL.Add('delete from TB_CONTROLE_VERSAO');
+        Qry.SQL.Add('where CTR_ACAO = :CTR_ACAO');
+        Qry.ParamByName('CTR_ACAO').AsString :=
+          DMControleVersao.actlstScripts.Actions[i].Caption;
+        Qry.ExecSQL;
+      end;
+
+      Qry.Connection.Commit;
+    except
+      on E: Exception do
+      begin
+        if Qry.Connection.InTransaction then
+          Qry.Connection.Rollback;
+
+        raise Exception.Create('Erro ao limpar scripts anteriores ao Resetar: ' + E.Message);
+      end;
+    end;
+
+    // 3. Executa do Resetar para frente somente se ainda não existir no banco
+    for i := idxReset to DMControleVersao.actlstScripts.ActionCount - 1 do
+    begin
+      if not ExisteControleVersao(DMControleVersao.actlstScripts.Actions[i].Caption) then
+      begin
+        DMControleVersao.actlstScripts.Actions[i].Execute;
+      end;
+    end;
+
+    // 4. Atualiza a query/listagem
+    DMControleVersao.fdqryLISTA_CONTROLE_VERSAO.Close;
+    DMControleVersao.fdqryLISTA_CONTROLE_VERSAO.Open;
+
+  finally
+    FreeAndNil(Qry);
   end;
 end;
 

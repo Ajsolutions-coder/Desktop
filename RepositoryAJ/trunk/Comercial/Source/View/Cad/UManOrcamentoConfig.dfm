@@ -3,14 +3,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
   ClientHeight = 613
   ClientWidth = 663
   OnClose = FormClose
-  ExplicitWidth = 675
-  ExplicitHeight = 651
+  ExplicitWidth = 679
+  ExplicitHeight = 652
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 553
     Width = 663
-    ExplicitTop = 552
-    ExplicitWidth = 659
+    ExplicitTop = 553
+    ExplicitWidth = 663
     object imgOnline: TImage [0]
       Left = 15
       Top = 21
@@ -201,19 +201,20 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
     inherited btnCancelar: TcxButton
       Left = 358
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 354
+      ExplicitLeft = 358
     end
     inherited btnConfirmar: TcxButton
       Left = 459
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 455
+      ExplicitLeft = 459
     end
     inherited btnFechar: TcxButton
       Left = 560
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 556
+      ExplicitLeft = 560
     end
     inherited btn1: TBitBtn
+      DoubleBuffered = True
       TabOrder = 4
     end
     object btnConectar: TBitBtn
@@ -344,32 +345,36 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
       ParentFont = False
       TabOrder = 3
       OnClick = btnConectarClick
-      ExplicitLeft = 232
     end
   end
   inherited pnlDados: TPanel
     Width = 663
     Height = 553
-    ExplicitWidth = 659
-    ExplicitHeight = 552
-    inherited pgcManutencao: TPageControl
+    ExplicitWidth = 663
+    ExplicitHeight = 553
+    inherited pgcManutencao: TcxPageControl
       Width = 659
       Height = 549
-      ExplicitWidth = 655
-      ExplicitHeight = 548
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 651
-        ExplicitHeight = 521
+      ExplicitTop = 2
+      ExplicitWidth = 659
+      ExplicitHeight = 549
+      ClientRectBottom = 549
+      ClientRectRight = 659
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 659
+        ExplicitHeight = 525
         inherited pnlDadosPrincipais: TPanel
-          Width = 651
-          Height = 521
-          ExplicitWidth = 647
-          ExplicitHeight = 520
+          Width = 659
+          Height = 525
+          ExplicitTop = 0
+          ExplicitWidth = 659
+          ExplicitHeight = 525
           object grpECF: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 641
+            Width = 649
             Height = 64
             Align = alTop
             DoubleBuffered = False
@@ -381,7 +386,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 637
+            StyleElements = [seFont, seBorder]
             object lblCodigoECF: TLabel
               Left = 10
               Top = 20
@@ -821,14 +826,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 6
+              Transparent = True
             end
           end
-          object pgcECF: TPageControl
+          object pgcECF: TcxPageControl
             Left = 2
             Top = 72
-            Width = 647
-            Height = 447
-            ActivePage = tsConfiguracao
+            Width = 655
+            Height = 451
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -837,24 +842,24 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            Properties.ActivePage = tsConfiguracao
+            Properties.CustomButtons.Buttons = <>
             OnChange = pgcECFChange
-            ExplicitWidth = 643
-            ExplicitHeight = 446
-            object tsConfiguracao: TTabSheet
+            ClientRectBottom = 451
+            ClientRectRight = 655
+            ClientRectTop = 24
+            object tsConfiguracao: TcxTabSheet
               Caption = 'Configura'#231#227'o'
               object pnlConfiguracao: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitWidth = 635
-                ExplicitHeight = 418
                 object Label8: TLabel
                   Left = 10
                   Top = 53
@@ -1006,6 +1011,32 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Font.Style = []
                   ParentFont = False
                 end
+                object Label32: TLabel
+                  Left = 507
+                  Top = 53
+                  Width = 50
+                  Height = 13
+                  Caption = 'Linha Pgto'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
+                object Label33: TLabel
+                  Left = 571
+                  Top = 53
+                  Width = 58
+                  Height = 13
+                  Caption = 'Coluna Pgto'
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentFont = False
+                end
                 object dbedtECF_MENSAGEM_CUPOM: TcxDBTextEdit
                   Left = 10
                   Top = 69
@@ -1016,7 +1047,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   StyleFocused.BorderColor = clWindowFrame
                   StyleFocused.BorderStyle = ebs3D
                   TabOrder = 6
-                  Width = 619
+                  Width = 491
                 end
                 object chckECF_VENDER_ESTOQUE_NEGATIVO: TcxDBCheckBox
                   Left = 9
@@ -1036,7 +1067,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 11
+                  TabOrder = 13
+                  Transparent = True
                 end
                 object chckECF_IMPRIMIR_DEBITO: TcxDBCheckBox
                   Left = 9
@@ -1056,7 +1088,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 12
+                  TabOrder = 14
+                  Transparent = True
                 end
                 object chckECF_IMPRIMIR_VENDEDOR: TcxDBCheckBox
                   Left = 9
@@ -1076,7 +1109,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 13
+                  TabOrder = 15
+                  Transparent = True
                 end
                 object chckECF_PEDIR_LIBERACAO: TcxDBCheckBox
                   Left = 9
@@ -1096,7 +1130,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 14
+                  TabOrder = 16
+                  Transparent = True
                 end
                 object dbedtECF_QTDE_MAX_FRACIONADO: TcxDBCurrencyEdit
                   Left = 291
@@ -1127,7 +1162,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 16
+                  TabOrder = 18
+                  Transparent = True
                 end
                 object chckECF_LIBERAR_PARCELA: TcxDBCheckBox
                   Left = 9
@@ -1147,7 +1183,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 17
+                  TabOrder = 19
+                  Transparent = True
                 end
                 object chckECF_TIPO_PROMISSORIA: TcxDBCheckBox
                   Left = 269
@@ -1168,7 +1205,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 23
+                  TabOrder = 25
+                  Transparent = True
                   OnClick = chckECF_TIPO_PROMISSORIAClick
                   OnExit = chckECF_TIPO_PROMISSORIAExit
                 end
@@ -1185,7 +1223,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Font.Style = []
                   ParentFont = False
                   ShowButton = False
-                  TabOrder = 24
+                  TabOrder = 26
                   Value = 1.000000000000000000
                   DecimalPlacesAlwaysShown = False
                   DataField = 'ECF_QTDE_VIAS_PRAZO'
@@ -1210,7 +1248,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 19
+                  TabOrder = 21
+                  Transparent = True
                 end
                 object dbcbbECF_QUAL_ESTOQUE_BAIXAR: TJvDBComboBox
                   Left = 10
@@ -1260,7 +1299,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 15
+                  TabOrder = 17
+                  Transparent = True
                 end
                 object chckECF_CANCELAR_SEM_ITEM: TcxDBCheckBox
                   Left = 9
@@ -1280,7 +1320,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 18
+                  TabOrder = 20
+                  Transparent = True
                 end
                 object chckECF_CONTROLAR_CARTAO_CREDITO: TcxDBCheckBox
                   Left = 9
@@ -1301,7 +1342,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 20
+                  TabOrder = 22
+                  Transparent = True
                 end
                 object dbedtECF_CAMINHO_IMAGENS: TJvDBComboEdit
                   Left = 9
@@ -1318,7 +1360,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Font.Style = []
                   ImageKind = ikEllipsis
                   ParentFont = False
-                  TabOrder = 7
+                  TabOrder = 9
                   OnButtonClick = dbedtECF_CAMINHO_IMAGENSButtonClick
                 end
                 object dbcbbECF_PRE_VENDA: TJvDBComboBox
@@ -1366,7 +1408,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                     'CUSTO'
                     'VENDA')
                   ParentFont = False
-                  TabOrder = 8
+                  TabOrder = 10
                   UpdateFieldImmediatelly = True
                   Values.Strings = (
                     'C'
@@ -1396,7 +1438,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 25
+                  TabOrder = 27
+                  Transparent = True
                 end
                 object dbcbbECF_MOSTRAR_QUAL_ESTOQUE: TJvDBComboBox
                   Left = 103
@@ -1447,7 +1490,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 26
+                  TabOrder = 28
+                  Transparent = True
                 end
                 object cxDBCheckBox1: TcxDBCheckBox
                   Left = 9
@@ -1468,7 +1512,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 21
+                  TabOrder = 23
+                  Transparent = True
                 end
                 object dbcbbECF_PORTA: TJvDBComboBox
                   Left = 456
@@ -1502,7 +1547,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                     'c:\temp\ecf.txt'
                     '/tmp/ecf.txt')
                   ParentFont = False
-                  TabOrder = 9
+                  TabOrder = 11
                   UpdateFieldImmediatelly = True
                   Values.Strings = (
                     'Nenhum'
@@ -1547,7 +1592,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 28
+                  TabOrder = 30
+                  Transparent = True
                 end
                 object dbedtECF_TABELA_PRECO: TJvDBComboEdit
                   Left = 549
@@ -1614,7 +1660,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                     00FFFF00FFA2A2A2A3A3A39F9F9FFF00FFFF00FFFF00FFFF00FF}
                   NumGlyphs = 2
                   ParentFont = False
-                  TabOrder = 10
+                  TabOrder = 12
                   OnButtonClick = dbedtECF_TABELA_PRECOButtonClick
                 end
                 object chckECF_HABILITAR_DESCONTO_UNITARIO: TcxDBCheckBox
@@ -1636,7 +1682,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 29
+                  TabOrder = 31
+                  Transparent = True
                 end
                 object chckECF_HABILITAR_CANCELAR_FAT: TcxDBCheckBox
                   Left = 269
@@ -1657,7 +1704,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 30
+                  TabOrder = 32
+                  Transparent = True
                 end
                 object chckECF_TROCA_EMISSAO_AUTOMATICA: TcxDBCheckBox
                   Left = 269
@@ -1678,7 +1726,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 31
+                  TabOrder = 33
+                  Transparent = True
                 end
                 object chckECF_IMPRIMIR_SEM_PAGAMENTO: TcxDBCheckBox
                   Left = 269
@@ -1699,7 +1748,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 32
+                  TabOrder = 34
+                  Transparent = True
                 end
                 object chckECF_MOSTRAR_DEB_VCTO: TcxDBCheckBox
                   Left = 269
@@ -1720,7 +1770,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 34
+                  TabOrder = 36
+                  Transparent = True
                 end
                 object chckECF_PERMITIR_DESCONTO_TABELA: TcxDBCheckBox
                   Left = 269
@@ -1741,7 +1792,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 27
+                  TabOrder = 29
+                  Transparent = True
                 end
                 object dbedtECF_DESCONTO_MAXIMO: TcxDBCurrencyEdit
                   Left = 386
@@ -1784,7 +1836,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 22
+                  TabOrder = 24
+                  Transparent = True
                 end
                 object chckECF_PERMITIR_MUDAR_PRECO: TcxDBCheckBox
                   Left = 269
@@ -1805,7 +1858,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 33
+                  TabOrder = 35
+                  Transparent = True
                 end
                 object chckECF_PERMITIR_ALTERAR_PARCELAS: TcxDBCheckBox
                   Left = 269
@@ -1826,22 +1880,44 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Style.IsFontAssigned = True
                   StyleDisabled.BorderColor = clWindowText
                   StyleDisabled.TextColor = clBtnText
-                  TabOrder = 35
+                  TabOrder = 37
+                  Transparent = True
+                end
+                object edtdbECF_PGTO_TOUCH_LINHA: TcxDBCurrencyEdit
+                  Left = 507
+                  Top = 69
+                  DataBinding.DataField = 'ECF_PGTO_TOUCH_LINHA'
+                  DataBinding.DataSource = DMOrcamentoConfig.dsTB_ECF
+                  Properties.Alignment.Horz = taCenter
+                  Properties.DecimalPlaces = 0
+                  Properties.DisplayFormat = ',0'
+                  TabOrder = 7
+                  Width = 58
+                end
+                object edtdbECF_PGTO_TOUCH_COLUNA: TcxDBCurrencyEdit
+                  Left = 571
+                  Top = 69
+                  DataBinding.DataField = 'ECF_PGTO_TOUCH_COLUNA'
+                  DataBinding.DataSource = DMOrcamentoConfig.dsTB_ECF
+                  Properties.Alignment.Horz = taCenter
+                  Properties.DecimalPlaces = 0
+                  Properties.DisplayFormat = ',0'
+                  TabOrder = 8
+                  Width = 58
                 end
               end
             end
-            object tsBalanca: TTabSheet
+            object tsBalanca: TcxTabSheet
               Caption = 'Balan'#231'a'
               ImageIndex = 2
               object pnlBalanca: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object lblPesoTeste: TLabel
@@ -3036,14 +3112,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 end
               end
             end
-            object tsConfigOrcamento: TTabSheet
+            object tsConfigOrcamento: TcxTabSheet
               Caption = 'Impress'#227'o'
               ImageIndex = 3
               object pnlImpressao03: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -3052,35 +3128,37 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
-                object pgcTipoImpressao: TPageControl
+                object pgcTipoImpressao: TcxPageControl
                   Left = 2
                   Top = 150
-                  Width = 635
-                  Height = 267
-                  ActivePage = tsRdPrint
+                  Width = 651
+                  Height = 275
                   Align = alClient
                   TabOrder = 2
+                  Properties.ActivePage = tsRdPrint
+                  Properties.CustomButtons.Buttons = <>
                   OnChange = pgcTipoImpressaoChange
-                  object tsRdPrint: TTabSheet
+                  ClientRectBottom = 275
+                  ClientRectRight = 651
+                  ClientRectTop = 24
+                  object tsRdPrint: TcxTabSheet
                     Caption = 'Configura'#231#227'o RdPrint'
                     ImageIndex = 1
                     object pnl4: TPanel
                       Left = 0
                       Top = 0
-                      Width = 627
-                      Height = 239
+                      Width = 651
+                      Height = 251
                       Align = alClient
-                      ParentBackground = False
                       TabOrder = 0
                       object grpEscPos: TGroupBox
                         AlignWithMargins = True
                         Left = 4
                         Top = 4
-                        Width = 619
+                        Width = 643
                         Height = 65
                         Align = alTop
                         Caption = ' | Configura'#231#227'oes Impress'#227'o Matricial | '
@@ -3184,7 +3262,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                         AlignWithMargins = True
                         Left = 4
                         Top = 75
-                        Width = 619
+                        Width = 643
                         Height = 65
                         Align = alTop
                         Caption = ' | Configura'#231#227'oes Impress'#227'o Promiss'#243'ria Formul'#225'rio Cont'#237'nuo | '
@@ -3288,31 +3366,35 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                       end
                     end
                   end
-                  object tsFastReport: TTabSheet
+                  object tsFastReport: TcxTabSheet
                     Caption = 'Configura'#231#227'o FastReport'
                     object pnlFastReport: TPanel
                       Left = 0
                       Top = 0
-                      Width = 627
-                      Height = 239
+                      Width = 651
+                      Height = 251
                       Align = alClient
                       ParentBackground = False
                       TabOrder = 0
-                      object pgcFastReport: TPageControl
+                      object pgcFastReport: TcxPageControl
                         Left = 1
                         Top = 1
-                        Width = 625
-                        Height = 237
-                        ActivePage = tsTicket
+                        Width = 649
+                        Height = 249
                         Align = alClient
                         TabOrder = 0
-                        object tsTicket: TTabSheet
+                        Properties.ActivePage = tsTicket
+                        Properties.CustomButtons.Buttons = <>
+                        ClientRectBottom = 249
+                        ClientRectRight = 649
+                        ClientRectTop = 24
+                        object tsTicket: TcxTabSheet
                           Caption = 'Impress'#227'o Ticket'
                           object pnl6: TPanel
                             Left = 0
                             Top = 0
-                            Width = 617
-                            Height = 209
+                            Width = 649
+                            Height = 225
                             Align = alClient
                             ParentBackground = False
                             TabOrder = 0
@@ -3320,7 +3402,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                               AlignWithMargins = True
                               Left = 4
                               Top = 4
-                              Width = 609
+                              Width = 641
                               Height = 46
                               Align = alTop
                               Caption = ' | Arquivo de Impress'#227'o Ticket | '
@@ -3390,7 +3472,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                               AlignWithMargins = True
                               Left = 4
                               Top = 56
-                              Width = 609
+                              Width = 641
                               Height = 46
                               Align = alTop
                               Caption = ' | Impressora Padr'#227'o | '
@@ -3417,14 +3499,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                             end
                           end
                         end
-                        object tsSangria: TTabSheet
+                        object tsSangria: TcxTabSheet
                           Caption = 'Impress'#227'o Sangria'
                           ImageIndex = 1
                           object pnl7: TPanel
                             Left = 0
                             Top = 0
-                            Width = 617
-                            Height = 209
+                            Width = 649
+                            Height = 225
                             Align = alClient
                             ParentBackground = False
                             TabOrder = 0
@@ -3432,7 +3514,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                               AlignWithMargins = True
                               Left = 4
                               Top = 4
-                              Width = 609
+                              Width = 641
                               Height = 46
                               Align = alTop
                               Caption = ' | Arquivo de Impress'#227'o Sangria e Suprimento| '
@@ -3502,7 +3584,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                               AlignWithMargins = True
                               Left = 4
                               Top = 56
-                              Width = 609
+                              Width = 641
                               Height = 46
                               Align = alTop
                               Caption = ' | Impressora Padr'#227'o | '
@@ -3529,14 +3611,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                             end
                           end
                         end
-                        object tsPromissoria: TTabSheet
+                        object tsPromissoria: TcxTabSheet
                           Caption = 'Impress'#227'o Promiss'#243'ria'
                           ImageIndex = 2
                           object pnl2: TPanel
                             Left = 0
                             Top = 0
-                            Width = 617
-                            Height = 209
+                            Width = 649
+                            Height = 225
                             Align = alClient
                             ParentBackground = False
                             TabOrder = 0
@@ -3544,7 +3626,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                               AlignWithMargins = True
                               Left = 4
                               Top = 4
-                              Width = 609
+                              Width = 641
                               Height = 46
                               Align = alTop
                               Caption = ' | Arquivo de Impress'#227'o Promiss'#243'ria| '
@@ -3614,7 +3696,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                               AlignWithMargins = True
                               Left = 4
                               Top = 56
-                              Width = 609
+                              Width = 641
                               Height = 46
                               Align = alTop
                               Caption = ' | Impressora Padr'#227'o | '
@@ -3641,14 +3723,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                             end
                           end
                         end
-                        object tsCozinha: TTabSheet
+                        object tsCozinha: TcxTabSheet
                           Caption = 'Impress'#227'o Cozinha'
                           ImageIndex = 3
                           object pnl3: TPanel
                             Left = 0
                             Top = 0
-                            Width = 617
-                            Height = 209
+                            Width = 649
+                            Height = 225
                             Align = alClient
                             ParentBackground = False
                             TabOrder = 0
@@ -3674,13 +3756,13 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                               StyleDisabled.TextColor = clBtnText
                               TabOrder = 0
                               Height = 32
-                              Width = 615
+                              Width = 647
                             end
                             object grp43: TGroupBox
                               AlignWithMargins = True
                               Left = 4
                               Top = 88
-                              Width = 609
+                              Width = 641
                               Height = 46
                               Align = alTop
                               Caption = ' | Impressora Padr'#227'o | '
@@ -3709,7 +3791,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                               AlignWithMargins = True
                               Left = 4
                               Top = 36
-                              Width = 609
+                              Width = 641
                               Height = 46
                               Align = alTop
                               Caption = ' | Arquivo de Impress'#227'o Cozinha | '
@@ -3780,14 +3862,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                       end
                     end
                   end
-                  object tsPrintMode: TTabSheet
+                  object tsPrintMode: TcxTabSheet
                     Caption = 'Print Mode'
                     ImageIndex = 2
                     object Panel4: TPanel
                       Left = 0
                       Top = 0
-                      Width = 627
-                      Height = 239
+                      Width = 651
+                      Height = 251
                       Align = alClient
                       ParentBackground = False
                       TabOrder = 0
@@ -3795,7 +3877,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                         AlignWithMargins = True
                         Left = 4
                         Top = 4
-                        Width = 619
+                        Width = 643
                         Height = 65
                         Align = alTop
                         Caption = ' | Escolha a op'#231#227'o | '
@@ -3845,7 +3927,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 object pnlOrdemImpressao: TPanel
                   Left = 2
                   Top = 76
-                  Width = 635
+                  Width = 651
                   Height = 74
                   Align = alTop
                   Padding.Left = 3
@@ -4115,7 +4197,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 object pnlImpressoraPadrao: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 651
                   Height = 74
                   Align = alTop
                   Padding.Left = 3
@@ -4127,7 +4209,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                     AlignWithMargins = True
                     Left = 7
                     Top = 7
-                    Width = 621
+                    Width = 637
                     Height = 60
                     Align = alTop
                     Caption = ' | Configura'#231#245'es de Impress'#227'o Padr'#227'o | '
@@ -4315,14 +4397,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 end
               end
             end
-            object tsRestaurante: TTabSheet
+            object tsRestaurante: TcxTabSheet
               Caption = 'Restaurante'
               ImageIndex = 4
               object pnlRestaurante: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -4331,14 +4413,13 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnl5: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 651
                   Height = 77
                   Align = alTop
                   BevelInner = bvRaised
@@ -4657,7 +4738,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 object Panel3: TPanel
                   Left = 2
                   Top = 79
-                  Width = 635
+                  Width = 651
                   Height = 77
                   Align = alTop
                   BevelInner = bvRaised
@@ -4747,14 +4828,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 end
               end
             end
-            object tsDelivery: TTabSheet
+            object tsDelivery: TcxTabSheet
               Caption = 'Delivery'
               ImageIndex = 5
               object pnlDelivery: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -4763,14 +4844,13 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object Panel2: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 651
                   Height = 77
                   Align = alTop
                   BevelOuter = bvNone
@@ -4827,7 +4907,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                     AlignWithMargins = True
                     Left = 294
                     Top = 6
-                    Width = 335
+                    Width = 351
                     Height = 65
                     Align = alClient
                     Caption = ' | Local Arquivo do Plugin da Bina| '
@@ -4985,7 +5065,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 object pnlProcTelefone: TPanel
                   Left = 2
                   Top = 79
-                  Width = 635
+                  Width = 651
                   Height = 95
                   Align = alTop
                   BevelOuter = bvNone
@@ -4993,7 +5073,6 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Padding.Top = 3
                   Padding.Right = 3
                   Padding.Bottom = 3
-                  ParentBackground = False
                   TabOrder = 1
                   object Label20: TLabel
                     Left = 118
@@ -5441,14 +5520,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 end
               end
             end
-            object tsGaveta: TTabSheet
+            object tsGaveta: TcxTabSheet
               Caption = 'Gaveta'
               ImageIndex = 5
               object pnlGaveta: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -5457,7 +5536,6 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
@@ -5465,7 +5543,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   AlignWithMargins = True
                   Left = 5
                   Top = 5
-                  Width = 629
+                  Width = 645
                   Height = 65
                   Align = alTop
                   Caption = ' | Configura'#231#227'oes Abrir Gaveta | '
@@ -5567,14 +5645,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 end
               end
             end
-            object tsTEF: TTabSheet
+            object tsTEF: TcxTabSheet
               Caption = 'TEF'
               ImageIndex = 6
               object pnl1: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -5583,14 +5661,13 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object pnlTEF: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 651
                   Height = 77
                   Align = alTop
                   BevelOuter = bvNone
@@ -5603,7 +5680,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                     AlignWithMargins = True
                     Left = 6
                     Top = 6
-                    Width = 623
+                    Width = 639
                     Height = 65
                     Align = alClient
                     Caption = '| Configura'#231#245'es |'
@@ -5795,7 +5872,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 object pnlPinPad: TPanel
                   Left = 2
                   Top = 79
-                  Width = 635
+                  Width = 651
                   Height = 119
                   Align = alTop
                   BevelOuter = bvNone
@@ -5808,7 +5885,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                     AlignWithMargins = True
                     Left = 6
                     Top = 6
-                    Width = 623
+                    Width = 639
                     Height = 107
                     Align = alClient
                     Caption = '| Mensagem Visor Pin Pad |'
@@ -5877,14 +5954,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 end
               end
             end
-            object tsCaixa: TTabSheet
+            object tsCaixa: TcxTabSheet
               Caption = 'Cx Padr'#227'o/Temporizador'
               ImageIndex = 7
               object Panel1: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -5893,21 +5970,19 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object Panel5: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 651
                   Height = 79
                   Align = alTop
                   Padding.Left = 3
                   Padding.Top = 3
                   Padding.Right = 3
                   Padding.Bottom = 3
-                  ParentBackground = False
                   TabOrder = 0
                   object Label30: TLabel
                     Left = 10
@@ -6012,6 +6087,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                     StyleDisabled.BorderColor = clWindowText
                     StyleDisabled.TextColor = clBtnText
                     TabOrder = 0
+                    Transparent = True
                   end
                   object dbedtECF_TEMPO_ATUALIZACAO1: TJvDBCalcEdit
                     Left = 560
@@ -6037,14 +6113,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 end
               end
             end
-            object tsSemiJoias: TTabSheet
+            object tsSemiJoias: TcxTabSheet
               Caption = 'Semijoias'
               ImageIndex = 8
               object pnlSemijoias: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -6053,14 +6129,13 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
                 object Panel7: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 651
                   Height = 83
                   Align = alTop
                   BevelOuter = bvNone
@@ -6068,7 +6143,6 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                   Padding.Top = 3
                   Padding.Right = 3
                   Padding.Bottom = 3
-                  ParentBackground = False
                   TabOrder = 0
                   object cxdbrdgrp1: TcxDBRadioGroup
                     Left = 3
@@ -6101,14 +6175,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 end
               end
             end
-            object tsExportar: TTabSheet
+            object tsExportar: TcxTabSheet
               Caption = 'Exportar'
               ImageIndex = 9
               object pnlEspecial: TPanel
                 Left = 0
                 Top = 0
-                Width = 639
-                Height = 419
+                Width = 655
+                Height = 427
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -6117,7 +6191,6 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 Font.Height = -11
                 Font.Name = 'Tahoma'
                 Font.Style = []
-                ParentBackground = False
                 ParentFont = False
                 ShowCaption = False
                 TabOrder = 0
@@ -6142,7 +6215,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                 object pnlEspecialConf: TPanel
                   Left = 2
                   Top = 2
-                  Width = 635
+                  Width = 651
                   Height = 77
                   Align = alTop
                   BevelOuter = bvNone
@@ -6155,7 +6228,7 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
                     AlignWithMargins = True
                     Left = 6
                     Top = 6
-                    Width = 623
+                    Width = 639
                     Height = 65
                     Align = alClient
                     Caption = '| Configura'#231#245'es |'
@@ -6214,14 +6287,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         ImageIndex = 1
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 651
-          Height = 521
+          Width = 659
+          Height = 525
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -6234,15 +6307,14 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
-            Width = 641
-            Height = 455
+            Width = 649
+            Height = 459
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -6358,8 +6430,8 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
           end
           object pnlLegenda: TPanel
             Left = 5
-            Top = 460
-            Width = 641
+            Top = 464
+            Width = 649
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -6372,13 +6444,12 @@ inherited frmManOrcamentoConfig: TfrmManOrcamentoConfig
             Padding.Left = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             ParentFont = False
             TabOrder = 1
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 631
+              Width = 639
               Height = 49
               Align = alClient
               Caption = '| Legenda |'

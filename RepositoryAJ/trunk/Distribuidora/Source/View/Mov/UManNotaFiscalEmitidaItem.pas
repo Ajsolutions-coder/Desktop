@@ -6,7 +6,7 @@ uses
   Winapi.Windows, System.SysUtils, System.Classes,
   Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UManPadrao,
   Vcl.ComCtrls, Vcl.StdCtrls, Vcl.Buttons,
-  Vcl.ExtCtrls,
+  Vcl.ExtCtrls, System.StrUtils,
   cxContainer, cxEdit, cxTextEdit, Vcl.Mask,
   JvDBControls, cxDBEdit,
   JvDBCombobox,
@@ -30,7 +30,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons,
+  dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManNotaFiscalEmitidaItem = class(TFrmManPadrao)
@@ -75,7 +76,7 @@ type
     dbedtNFI_VALOR_FRETE: TJvDBCalcEdit;
     dbedtNFI_VALOR_SEGURO: TJvDBCalcEdit;
     dbchkNFI_CALCULA_IMPOSTO: TcxDBCheckBox;
-    tsImportacao: TTabSheet;
+    tsImportacao: TcxTabSheet;
     Panel4: TPanel;
     Label24: TLabel;
     dbedtNFDI_NUMERO: TcxDBTextEdit;
@@ -107,10 +108,10 @@ type
     dbedtNFDI_VALOR_DESC: TJvDBCalcEdit;
     Label38: TLabel;
     cxDBTextEdit7: TcxDBTextEdit;
-    pgcTributacao: TPageControl;
-    tsICMS: TTabSheet;
-    pgcICMS: TPageControl;
-    tsSimplesNacional: TTabSheet;
+    pgcTributacao: TcxPageControl;
+    tsICMS: TcxTabSheet;
+    pgcICMS: TcxPageControl;
+    tsSimplesNacional: TcxTabSheet;
     pnlTributacaoSN: TPanel;
     Label58: TLabel;
     Label59: TLabel;
@@ -130,7 +131,7 @@ type
     dbedtNFI_ICMS_RED_BC1: TJvDBCalcEdit;
     dbedtNFI_CEST_2: TJvDBComboEdit;
     dbcbbNFI_ICMS_ORIGEM: TJvDBComboBox;
-    tsRegimeNormal: TTabSheet;
+    tsRegimeNormal: TcxTabSheet;
     pnlTributacaoNormal: TPanel;
     Label13: TLabel;
     Label14: TLabel;
@@ -158,7 +159,7 @@ type
     dbedtNFI_ICMS_DIF_VALOR: TJvDBCalcEdit;
     dbedtNFI_ICMS_DIF_ALIQ: TJvDBCalcEdit;
     dbedtNFI_ICMS_VALOR_OP: TJvDBCalcEdit;
-    tsICMSST: TTabSheet;
+    tsICMSST: TcxTabSheet;
     pnlICMSST: TPanel;
     lbl20: TLabel;
     lbl21: TLabel;
@@ -176,7 +177,7 @@ type
     dbedtNFI_ICMS_ST_VALOR_RET: TJvDBCalcEdit;
     dbedtNFI_ICMS_ST_BC_RET: TJvDBCalcEdit;
     dbedtNFI_ICMS_SUBSTITUO: TJvDBCalcEdit;
-    tsFCP: TTabSheet;
+    tsFCP: TcxTabSheet;
     pnlFCP: TPanel;
     Label68: TLabel;
     Label69: TLabel;
@@ -198,7 +199,7 @@ type
     dbedtNFI_FCP_ST_RET_VALOR: TJvDBCalcEdit;
     dbedtNFI_FCP_ST_RET_ALIQ: TJvDBCalcEdit;
     dbedtNFI_PERC_ST: TJvDBCalcEdit;
-    tsIPI: TTabSheet;
+    tsIPI: TcxTabSheet;
     pnlIPI: TPanel;
     Label17: TLabel;
     Label16: TLabel;
@@ -208,7 +209,7 @@ type
     dbedtNFI_IPI_VALOR: TJvDBCalcEdit;
     dbcbbNFI_IPI_CST: TJvDBComboBox;
     dbedtNFI_IPI_BC: TJvDBCalcEdit;
-    tsPIS: TTabSheet;
+    tsPIS: TcxTabSheet;
     pnlPIS: TPanel;
     Label18: TLabel;
     Label51: TLabel;
@@ -220,7 +221,7 @@ type
     dbedtNFI_PIS_VALOR: TJvDBCalcEdit;
     dbedtNFI_PIS_ALIQ: TJvDBCalcEdit;
     dbedtNFI_PIS_NAT_REC: TcxDBTextEdit;
-    tsCONFINS: TTabSheet;
+    tsCONFINS: TcxTabSheet;
     Panel1: TPanel;
     Label21: TLabel;
     Label54: TLabel;
@@ -232,7 +233,7 @@ type
     dbedtNFI_CONFINS_ALIQ: TJvDBCalcEdit;
     dbcbbNFI_CONFINS_CST: TJvDBComboBox;
     dbedtNFI_CONFINS_NAT_REC: TcxDBTextEdit;
-    tsPartIcms: TTabSheet;
+    tsPartIcms: TcxTabSheet;
     Panel3: TPanel;
     Label8: TLabel;
     Label10: TLabel;
@@ -252,7 +253,7 @@ type
     dbedtNFI_FCP_VALOR: TJvDBCalcEdit;
     dbedtNFI_ICMS_VALOR_UF_ORIGEM: TJvDBCalcEdit;
     dbedtNFI_ICMS_VALOR_UF_DEST: TJvDBCalcEdit;
-    tsImportacaoValor: TTabSheet;
+    tsImportacaoValor: TcxTabSheet;
     Panel5: TPanel;
     Label44: TLabel;
     Label43: TLabel;
@@ -264,19 +265,19 @@ type
     dbedtNFI_VALOR_II: TJvDBCalcEdit;
     dbedtNFI_ALIQ_II: TJvDBCalcEdit;
     dbedtNFI_DESP_ADUANEIRAS: TJvDBCalcEdit;
-    tsFCI: TTabSheet;
+    tsFCI: TcxTabSheet;
     pnlFCI: TPanel;
     Label46: TLabel;
     Label47: TLabel;
     dbedtNFI_CONTEUDO_IMPORTACAO: TJvDBCalcEdit;
     dbedtNFI_CODIGO_FCI: TcxDBTextEdit;
-    tsOutros: TTabSheet;
+    tsOutros: TcxTabSheet;
     pnl1: TPanel;
     lbl13: TLabel;
     lbl14: TLabel;
     dbedtNFI_PEDIDO: TDBEdit;
     dbedtNFI_PEDIDO_ITEM: TDBEdit;
-    tsIRRF: TTabSheet;
+    tsIRRF: TcxTabSheet;
     Panel2: TPanel;
     Label49: TLabel;
     Label66: TLabel;
@@ -331,7 +332,7 @@ type
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string): Boolean;
-    procedure CarregarDadosProduto();
+    procedure CarregarDadosProduto(pAtualizar: Boolean = False);
     procedure CarregarDadosNCM();
     procedure CarregarDadosCEST();
     procedure CarregarDadosCFOP();
@@ -457,6 +458,8 @@ begin
       dbedtNFI_PRODUTO.SetFocus
     else
       dbedtNFI_DESCRICAO.SetFocus;
+
+    CarregarDadosProduto(True);
   end;
 end;
 
@@ -598,7 +601,7 @@ begin
   end;
 end;
 
-procedure TFrmManNotaFiscalEmitidaItem.CarregarDadosProduto;
+procedure TFrmManNotaFiscalEmitidaItem.CarregarDadosProduto(pAtualizar: Boolean);
 var
   vProduto: TProduto;
   vObjNCMTributacao: TNCMTributo;
@@ -609,10 +612,11 @@ var
 begin
   if (dbedtNFI_PRODUTO.Text = EmptyStr) then
     Exit;
+
   vProduto := UClassProduto.RetornarDadosProduto(DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger);
   try
     edtDescricaoProduto.Text := vProduto.PrdDescricao;
-    if (Acao = 'I') then
+    if (Acao = 'I') or (pAtualizar) then
     begin
       if (vProduto.PrdID = 0) then
       begin
@@ -643,12 +647,16 @@ begin
       // Carregar Dados Produtos
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_DESCRICAO.AsString         := vProduto.PrdDescricao;
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_TIPO_PRODUTO.AsString      := vProduto.PrdTipoProduto;
-      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_UNIDADE.AsString           := vProduto.PrdUNVenda;
 
-      if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger > 0) then
-        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat     := vProduto.PrdPrecoCusto
-      else
-        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat     := vProduto.PrdPrecoVenda;
+      if (Acao = 'I') then
+      begin
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_UNIDADE.AsString  := vProduto.PrdUNVenda;
+
+        if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_FORNECEDOR.AsInteger > 0) then
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat     := vProduto.PrdPrecoCusto
+        else
+          DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsFloat     := vProduto.PrdPrecoVenda;
+      end;
 
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CUSTO.AsCurrency           := vProduto.PrdPrecoCusto;
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_NCM.AsString               := vProduto.PrdNCM;
@@ -656,7 +664,12 @@ begin
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PESO_BRUTO.AsCurrency      := vProduto.PrdPesoBruto;
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_METRAGEM_CUBICA.AsCurrency := vProduto.PrdMetragemCubica;
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ICMS_CST.AsString          := vProduto.PrdProdTributo.PrdtIcmsCst;
-      DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CEST.AsString              := vProduto.PrdProdTributo.PrdtCEST;
+
+      if MatchText(vProduto.PrdProdTributo.PrdtIcmsCst, ['10', '30', '60', '70', '201', '202', '203', '500']) then
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CEST.AsString := vProduto.PrdProdTributo.PrdtCEST
+      else
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CEST.Clear;
+
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PIS_NAT_REC.AsString       := vProduto.PrdProdTributo.PrdtPisNat;
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_CONFINS_NAT_REC.AsString   := vProduto.PrdProdTributo.PrdtConfinsNat;
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_ALIQ_IRRF.AsCurrency       := vProduto.PrdProdTributo.PrdtIRRFAliq;
@@ -679,7 +692,6 @@ begin
       finally
 
       end;
-
 
       UClassNotaFiscalEmitida.CalcularValorNotaFiscalItem(Acao);
 
@@ -966,7 +978,7 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'F';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMNotaFiscalEmitida.fdqryTB_NOTA_FISCAL_ITEMNFI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         CarregarDadosProduto;
       end
       else

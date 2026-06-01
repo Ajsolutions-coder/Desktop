@@ -31,7 +31,12 @@ uses
   dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
   dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter, System.ImageList,
   dxSkinMetropolis, dxSkinMetropolisDark, dxSkinOffice2013DarkGray,
-  dxSkinOffice2013LightGray, FireDAC.Comp.Client;
+  dxSkinOffice2013LightGray, FireDAC.Comp.Client, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus, dxDateRanges,
+  dxScrollbarAnnotations, cxButtons, cxPC, dxBarBuiltInMenu;
 
 type
   TFrmManBorderoPagamento = class(TFrmManPadrao)
@@ -61,8 +66,8 @@ type
     dbedtBDP_ID: TcxDBTextEdit;
     dbedtBDP_DT_EMISSAO: TJvDBDateEdit;
     ilBorderoPagamento: TImageList;
-    pgcItens: TPageControl;
-    tsPagamentos: TTabSheet;
+    pgcItens: TcxPageControl;
+    tsPagamentos: TcxTabSheet;
     Panel1: TPanel;
     cxgrdPagamentos: TcxGrid;
     cxgrdPagamentosDBTableView1: TcxGridDBTableView;
@@ -86,7 +91,7 @@ type
     dbtxtBDP_QUANTIDADE_PAGAMENTO: TDBText;
     btnExcluirPagamento: TBitBtn;
     btnSelecionarPagamentos: TBitBtn;
-    tsChequeEmitido: TTabSheet;
+    tsChequeEmitido: TcxTabSheet;
     Panel2: TPanel;
     cxgrdChequesEmitidos: TcxGrid;
     cxGridDBTableView2: TcxGridDBTableView;
@@ -110,7 +115,7 @@ type
     btnAlterarChequeEmi: TBitBtn;
     btnExcluirChequeEmi: TBitBtn;
     btnVisualizarChequeEmi: TBitBtn;
-    tsChequeRecebido: TTabSheet;
+    tsChequeRecebido: TcxTabSheet;
     pnlChequeRecebidos: TPanel;
     cxgrdChequesRecebidos: TcxGrid;
     cxGridDBTableView1: TcxGridDBTableView;
@@ -141,7 +146,7 @@ type
     Label19: TLabel;
     edtFor_Nome_RazaoSocial: TcxTextEdit;
     btnSelChequeCMC7: TBitBtn;
-    tsTransfBancaria: TTabSheet;
+    tsTransfBancaria: TcxTabSheet;
     pnlTransfBancaria: TPanel;
     pnl1: TPanel;
     btnIncluirContaMov: TBitBtn;
@@ -164,7 +169,7 @@ type
     lbl17: TLabel;
     dbedtBDP_CAIXA: TJvDBComboEdit;
     edtNomeCaixa: TcxTextEdit;
-    tsMovimentoPlanoContas: TTabSheet;
+    tsMovimentoPlanoContas: TcxTabSheet;
     Panel3: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdCadastroDBTableView1: TcxGridDBTableView;
@@ -192,7 +197,7 @@ type
     cxgrdPagamentosDBTableView1PAG_VALOR_DESCONTO: TcxGridDBColumn;
     cxgrdPagamentosDBTableView1PAG_VALOR_ACRESCIMO: TcxGridDBColumn;
     cxgrdPagamentosDBTableView1PAG_PARCELA: TcxGridDBColumn;
-    tsPlanoContas: TTabSheet;
+    tsPlanoContas: TcxTabSheet;
     pnl2: TPanel;
     grp1: TGroupBox;
     lbl2: TLabel;
@@ -290,9 +295,8 @@ procedure TFrmManBorderoPagamento.AbrirFormularioMovimentacaoConta;
 var
   vAberturaMov: TParametro;
 begin
-  //if (TGlobal.GetInstance.EmpcTipoPlanoContas = 'R') and
   if (DMBorderoPagamento.fdqryBORDERO_PAGAMENTO_CONFIGBPC_LOCAL_PLANO_CONTAS.AsString = 'B') and
-      not(DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_PAG_PLANO_CONTAS_TRANSF.AsInteger > 0)
+     not (DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_PAG_PLANO_CONTAS_TRANSF.AsInteger > 0)
   then
   begin
     MessageDlg('Plano de Contas não informado.', mtWarning, [mbOK], 0);
@@ -303,65 +307,96 @@ begin
 
   if (DMBorderoPagamento.fdqryLISTA_CONTA_BANCARIA_MOV.RecordCount = 0) and (vAcaoMov <> 'I') then
     Exit;
+
+  InitParametro(vAberturaMov);
+
   try
-    vAberturaMov.pInteger01 := DMBorderoPagamento.fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID.AsInteger;
+    vAberturaMov.pTransacao := DMBorderoPagamento.fdtrnsBorderoPagamento;
+
+    if vAcaoMov = 'I' then
+      vAberturaMov.pInteger01 := 0
+    else
+      vAberturaMov.pInteger01 := DMBorderoPagamento.fdqryLISTA_CONTA_BANCARIA_MOVCBCM_ID.AsInteger;
+
+    vAberturaMov.pInteger02 := DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_ID.AsInteger;
     vAberturaMov.pInteger03 := 0;
     vAberturaMov.pInteger04 := DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_FORNECEDOR.AsInteger;
-    vAberturaMov.pString01  := 'BD.PAG';
-    vAberturaMov.pString02  := 'D';
-    vAberturaMov.pString03  := 'DEBITO REF BR.PAG:' + DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_ID.AsString;
-    vAberturaMov.pInteger02 := DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_ID.AsInteger;
 
-    if (DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_CONTA.AsInteger > 0) then
+    if DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_CONTA.AsInteger > 0 then
       vAberturaMov.pInteger05 := DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_CONTA.AsInteger
     else
       vAberturaMov.pInteger05 := 0;
+
+    vAberturaMov.pString01 := 'BD.PAG';
+    vAberturaMov.pString02 := 'D';
+    vAberturaMov.pString03 := 'DEBITO REF BR.PAG:' + DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_ID.AsString;
+
     FrmManMovimentoContaBancaria := TFrmManMovimentoContaBancaria.Create(Self, vAcaoMov, vAberturaMov);
-    FrmManMovimentoContaBancaria.ShowModal;
-  finally
-    FrmManMovimentoContaBancaria.Release;
+    try
+      FrmManMovimentoContaBancaria.ShowModal;
+    finally
+      FreeAndNil(FrmManMovimentoContaBancaria);
+    end;
+
+    // Garante que a transação do borderô enxergue o movimento lançado
+    if DMBorderoPagamento.fdtrnsBorderoPagamento.Active then
+      DMBorderoPagamento.fdtrnsBorderoPagamento.CommitRetaining;
+
+    // Não use Refresh aqui. Fecha e abre para buscar registro novo.
+    DMBorderoPagamento.fdqryLISTA_CONTA_BANCARIA_MOV.Close;
+    UClassBorderoPagamento.AbrirQueryMovBancaria(ParametroAbertura);
+
+    UClassBorderoPagamento.CalcularValorBordero(Acao);
+
+    AjustarControlesTela('CONF.CABECALHO');
+
+    if DMBorderoPagamento.fdqryLISTA_CONTA_BANCARIA_MOV.Active and
+       not DMBorderoPagamento.fdqryLISTA_CONTA_BANCARIA_MOV.IsEmpty
+    then
+      DMBorderoPagamento.fdqryLISTA_CONTA_BANCARIA_MOV.Last;
+
+    cxgrdMovBancaria.SetFocus;
+
+  except
+    on E: Exception do
+    begin
+      MessageDlg(
+        TGlobal.GetInstance.TraduzirErro(E.Message, nil),
+        mtWarning,
+        [mbOK],
+        0
+      );
+    end;
   end;
-  // Comita transação da conta bancaria garantir que movimentos vão aparecer
-  if (DMContaBancaria.fdtrnsContaBancaria.Active) then
-    DMContaBancaria.fdtrnsContaBancaria.Commit;
-  if (vAcaoMov = 'I') then
-    UClassBorderoPagamento.AbrirQueryMovBancaria(ParametroAbertura)
-  else
-    DMBorderoPagamento.fdqryLISTA_CONTA_BANCARIA_MOV.Refresh;
-  // Calcular Bordero
-  UClassBorderoPagamento.CalcularValorBordero(Acao);
-  // Ajustar Controles Tela
-  AjustarControlesTela('CONF.CABECALHO');
-  cxgrdMovBancaria.SetFocus;
 end;
 
 procedure TFrmManBorderoPagamento.AjustarControlesTela(pSituacao: String);
 begin
   pnlDados.Enabled := True;
   // Habilitar Cabeçalho
-  pnlCabecalho.Enabled := (Acao = 'I');
+  pnlCabecalho.Enabled := (Acao = 'I') or (Acao = 'A');
 
   // Habilitar Botoes Seleção Recebimentos
-  btnSelecionarPagamentos.Enabled := (Acao = 'I');
-  btnExcluirPagamento.Enabled := (Acao = 'I');
+  btnSelecionarPagamentos.Enabled := (Acao = 'I') or (Acao = 'A');
+  btnExcluirPagamento.Enabled := (Acao = 'I') or (Acao = 'A');
 
   // Habilitar Botoes Seleção Cheque Recebidos
-  btnSelChequeRec.Enabled := (Acao = 'I');
-  btnSelChequeCMC7.Enabled := (Acao = 'I');
-  btnExcluirChequeRec.Enabled := (Acao = 'I');
+  btnSelChequeRec.Enabled := (Acao = 'I') or (Acao = 'A');
+  btnSelChequeCMC7.Enabled := (Acao = 'I') or (Acao = 'A');
+  btnExcluirChequeRec.Enabled := (Acao = 'I') or (Acao = 'A');
 
   // Habilitar Botoes Manutenção Cheque Emitido
-  btnIncluirChequeEmi.Enabled    := (Acao = 'I');
-  btnAlterarChequeEmi.Enabled    := (Acao = 'I');
-  btnExcluirChequeEmi.Enabled    := (Acao = 'I');
+  btnIncluirChequeEmi.Enabled    := (Acao = 'I') or (Acao = 'A');
+  btnAlterarChequeEmi.Enabled    := (Acao = 'I') or (Acao = 'A');
+  btnExcluirChequeEmi.Enabled    := (Acao = 'I') or (Acao = 'A');
 
   // Habilitar Botoes Manutenção Mov Bancaria
-  btnIncluirContaMov.Enabled    := (Acao = 'I');
-  btnAlterarContaMov.Enabled    := (Acao = 'I');
-  btnExcluirContaMov.Enabled    := (Acao = 'I');
+  btnIncluirContaMov.Enabled    := (Acao = 'I') or (Acao = 'A');
+  btnAlterarContaMov.Enabled    := (Acao = 'I') or (Acao = 'A');
+  btnExcluirContaMov.Enabled    := (Acao = 'I') or (Acao = 'A');
 
   // Habilitar Group Pagar Em
-  grpPagar.Enabled := (Acao = 'I');
+  grpPagar.Enabled := (Acao = 'I') or (Acao = 'A');
 
   CarregarDadosFornecedor;
   CarregarDadosCaixa;
@@ -1360,6 +1395,10 @@ begin
     UClassBorderoPagamento.IniciarCadastro(Acao, ParametroAbertura);
     ParametroAbertura.pInteger01 := DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_ID.AsInteger;
     AjustarControlesTela('SHOW');
+
+    if ((Acao = 'I') or (Acao = 'A')) then
+      UClassBorderoPagamento.CalcularValorBordero(Acao);
+
   except
     on E : Exception do
     begin

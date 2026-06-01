@@ -29,7 +29,7 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter, cxGridBandedTableView, cxCheckBox, dxPSGlbl, dxPSUtl,
+  dxSkinscxPCPainter, cxPC, cxGridBandedTableView, cxCheckBox, dxPSGlbl, dxPSUtl,
   dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
   dxPSFillPatterns, dxPSEdgePatterns, dxPSPDFExportCore, dxPSPDFExport,
   cxDrawTextUtils, dxPSPrVwStd, dxPSPrVwAdv, dxPSPrVwRibbon,
@@ -45,7 +45,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu;
+  dxBarBuiltInMenu, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManPedidoVenda = class(TFrmManPadrao)
@@ -54,7 +54,7 @@ type
     lbl13: TLabel;
     dbedtFC_TOTAL_NOTA: TcxDBCurrencyEdit;
     grpInformacoes: TGroupBox;
-    tsItens: TTabSheet;
+    tsItens: TcxTabSheet;
     pnlItens: TPanel;
     pnlTituloItens: TPanel;
     dbedtNFI_PRODUTO: TcxDBTextEdit;
@@ -105,7 +105,7 @@ type
     cxgrdbclmnItensPEVI_DESCRICAO: TcxGridDBColumn;
     cxgrdbclmnItensPEVI_VALOR_ACRESCIMO: TcxGridDBColumn;
     cxgrdbtblvwItensPEVI_VALOR_TOTAL: TcxGridDBColumn;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -117,7 +117,7 @@ type
     Label2: TLabel;
     Label3: TLabel;
     Label4: TLabel;
-    tsFinanceiro: TTabSheet;
+    tsFinanceiro: TcxTabSheet;
     pnlFinanceiro: TPanel;
     grpAVista: TGroupBox;
     pnlControleRec2: TPanel;
@@ -188,7 +188,7 @@ type
     cxgrdbtblvwItensPEVI_PESO_LIQUIDO: TcxGridDBColumn;
     cxgrdbtblvwItensPEVI_METRAGEM: TcxGridDBColumn;
     cxgrdbndtblvwItensPedidoBandedTableView1: TcxGridBandedTableView;
-    tsOrdensProducao: TTabSheet;
+    tsOrdensProducao: TcxTabSheet;
     Panel1: TPanel;
     Panel2: TPanel;
     dbedtOP_PRODUTO: TcxDBTextEdit;
@@ -266,7 +266,7 @@ type
     cxgrdbtblvwOPOP_NR_CONTROLE: TcxGridDBColumn;
     edtPEV_DESP_ACESSORIA: TJvDBCalcEdit;
     lbl61: TLabel;
-    tsMovPlanoContas: TTabSheet;
+    tsMovPlanoContas: TcxTabSheet;
     Panel4: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdCadastroDBTableView1: TcxGridDBTableView;
@@ -327,16 +327,16 @@ type
     cxStyleRepository1: TcxStyleRepository;
     cxStyle1: TcxStyle;
     cxgrdbtblvwItensPRD_REFERENCIA: TcxGridDBColumn;
-    pgcInformacoes: TPageControl;
-    tsOutrasInformacoes: TTabSheet;
+    pgcInformacoes: TcxPageControl;
+    tsOutrasInformacoes: TcxTabSheet;
     pnlOutrasInformacoes: TPanel;
-    tsObservacao: TTabSheet;
+    tsObservacao: TcxTabSheet;
     pnlObservacoes: TPanel;
     dbmmoPEV_OBSERVACAO: TcxDBMemo;
-    tsObsNFe: TTabSheet;
+    tsObsNFe: TcxTabSheet;
     pnlObsNotaFiscal: TPanel;
     dbmmoPEV_OBS_NOTA: TcxDBMemo;
-    tsMsgBloqueio: TTabSheet;
+    tsMsgBloqueio: TcxTabSheet;
     Panel5: TPanel;
     grpDadosLiberacao: TGroupBox;
     Label13: TLabel;
@@ -350,8 +350,8 @@ type
     cxgrdbtblvwItensPEVI_FATOR_VOLUME: TcxGridDBColumn;
     cxgrdbtblvwItensPEVI_VOLUME: TcxGridDBColumn;
     cxgrdbtblvwItensPEVI_VOLUME_ITEM: TcxGridDBColumn;
-    pgcCliente: TPageControl;
-    tsCliente: TTabSheet;
+    pgcCliente: TcxPageControl;
+    tsCliente: TcxTabSheet;
     pnlCliente: TPanel;
     lbl17: TLabel;
     btnAlterarCliente: TSpeedButton;
@@ -365,7 +365,7 @@ type
     dbedtPEV_LIMITE_UTILIZADO: TcxDBCurrencyEdit;
     dbedtPEV_LIMITE_DISPONIVEL: TcxDBCurrencyEdit;
     dbcbbPEV_PRECO_VENDA_CUSTO: TJvDBComboBox;
-    tsLocalEntrega: TTabSheet;
+    tsLocalEntrega: TcxTabSheet;
     pnlLocalEntrega: TPanel;
     Label33: TLabel;
     Label34: TLabel;
@@ -420,10 +420,10 @@ type
     edtNomeSupervisor: TcxTextEdit;
     dbedtPEV_COMISSAO_SUPERVISOR: TJvDBCalcEdit;
     cxgrdbtblvwItensPEVI_VALOR_COMISSAO_SUPERVISOR: TcxGridDBColumn;
-    TabSheet1: TTabSheet;
+    TabSheet1: TcxTabSheet;
     Panel6: TPanel;
     dbmmoPEV_RELATO_CLIENTE: TcxDBMemo;
-    TabSheet2: TTabSheet;
+    TabSheet2: TcxTabSheet;
     lbl23: TLabel;
     lbl24: TLabel;
     lbl25: TLabel;
@@ -459,7 +459,7 @@ type
     SpeedButton2: TSpeedButton;
     cxTextEdit2: TcxTextEdit;
     JvDBComboEdit2: TJvDBComboEdit;
-    tsIntermediador: TTabSheet;
+    tsIntermediador: TcxTabSheet;
     Panel8: TPanel;
     grp1: TGroupBox;
     lbl1: TLabel;
@@ -523,7 +523,7 @@ type
     lbl2: TLabel;
     cxgrdbclmnPRDT_ICMS_CST: TcxGridDBColumn;
     dbcbbPEV_STATUS1: TJvDBComboBox;
-    tsSeparador: TTabSheet;
+    tsSeparador: TcxTabSheet;
     Panel9: TPanel;
     GroupBox1: TGroupBox;
     Label21: TLabel;
@@ -3648,6 +3648,7 @@ begin
     Result := False;
     Exit;
   end;
+
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'NATUREZA OPERAÇÃO', dbedtPEV_NATUREZA_OPERACAO.Text)) then
   begin
     pgcManutencao.ActivePage := tsDadosPrincipais;
@@ -3655,6 +3656,7 @@ begin
     Result := False;
     Exit;
   end;
+
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'CLIENTE', dbedtPEV_CLIENTE.Text)) then
   begin
     pgcManutencao.ActivePage := tsDadosPrincipais;
@@ -3662,6 +3664,7 @@ begin
     Result := False;
     Exit;
   end;
+
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'VENDEDOR', dbedtPEV_VENDEDOR.Text)) then
   begin
     pgcManutencao.ActivePage := tsDadosPrincipais;
@@ -3669,7 +3672,8 @@ begin
     Result := False;
     Exit;
   end;
-  if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_BOTAO_IMPRESSAO_OS.AsString <> 'S') then
+
+  if not(DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_BOTAO_IMPRESSAO_OS.AsString = 'S') then
   begin
     if (vNaturezaOperacao.NopGeraFinanceiro = 'S') and not(TGlobal.GetInstance.ValidarCampos(mensagem, 'FORMA DE PGTO', dbedtPEV_FORMA_PAGAMENTO.Text)) then
     begin
@@ -3679,6 +3683,7 @@ begin
       Exit;
     end;
   end;
+
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'TIPO FRETE', dbcbbPEV_TIPO_FRETE.Text)) then
   begin
     pgcManutencao.ActivePage := tsDadosPrincipais;
@@ -3687,9 +3692,10 @@ begin
     Result := False;
     Exit;
   end;
+
   if (pSituacao = 'GRAVAR') then
   begin
-    if (DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_BOTAO_IMPRESSAO_OS.AsString <> 'S') then
+    if not(DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_BOTAO_IMPRESSAO_OS.AsString = 'S') then
     begin
       if not(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDA_ITEM.RecordCount > 0) then
       begin
@@ -3706,6 +3712,7 @@ begin
       end;
     end;
   end;
+
   if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
   begin
     if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'SETOR MOVIMENTAÇÃO', dbedtPEV_SETOR_MOV.Text)) then

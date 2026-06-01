@@ -26,7 +26,8 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
+  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons, dxSkinWXI, dxUIAClasses,
+  cxCheckBox;
 
 type
   TFrmManProdutoAlterar = class(TFrmManPadrao)
@@ -159,6 +160,7 @@ type
     GroupBox4: TGroupBox;
     Label17: TLabel;
     dbedtPRDT_IRRF_ALIQ: TJvDBCalcEdit;
+    cxDBCheckBox2: TcxDBCheckBox;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnCancelarClick(Sender: TObject);

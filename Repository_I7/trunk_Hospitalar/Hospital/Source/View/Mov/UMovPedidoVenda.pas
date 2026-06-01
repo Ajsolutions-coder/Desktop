@@ -32,7 +32,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovPedidoVenda = class(TFrmCadPadrao)
@@ -64,6 +64,7 @@ type
     cxgrdbclmnCadastroDBTableView1PEV_PARCELAMENTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PEV_NOME_EMPRESA: TcxGridDBColumn;
     tmrAtualizacao: TTimer;
+    lbl1: TLabel;
     procedure btnIncluirClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);

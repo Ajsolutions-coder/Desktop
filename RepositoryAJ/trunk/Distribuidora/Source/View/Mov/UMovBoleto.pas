@@ -41,7 +41,7 @@ uses
   FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
   FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
   Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit,
-  cxDropDownEdit;
+  cxDropDownEdit, dxSkinWXI, dxUIAClasses, cxProgressBar;
 
 type
   TFrmMovBoleto = class(TFrmCadPadrao)
@@ -73,7 +73,6 @@ type
     btnRemessa: TcxButton;
     btnBaixarBoleta: TcxButton;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -85,6 +84,7 @@ type
     procedure btnBaixarBoletaClick(Sender: TObject);
     procedure btnVoltarDescontoClick(Sender: TObject);
     procedure btnConfiguraClick(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
 
@@ -381,12 +381,11 @@ begin
   end;
 end;
 
-procedure TFrmMovBoleto.FormClose(Sender: TObject; var Action: TCloseAction);
+procedure TFrmMovBoleto.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassBoleto.FecharQueryLista();
   UClassBoleto.FecharQueryBoletoConf;
-  DMBoleto.fdqryLISTA_BOLETO.SQL.Text := SqlPadrao;
 end;
 
 procedure TFrmMovBoleto.FormKeyDown(Sender: TObject; var Key: Word;
@@ -402,7 +401,7 @@ begin
   vAction:='act_Mov_Boleto';
   inherited;
   // Guarda Sql Query
-  SqlPadrao := DMBoleto.fdqryLISTA_BOLETO.SQL.Text;
+  DefinirQueryPadrao(DMBoleto.fdqryLISTA_BOLETO);
   // Criar tela de filtro
   Application.CreateForm(TFrmFtrBoleto, FrmFtrBoleto);
   // Abrir a Query que apresenta os dados no GRID

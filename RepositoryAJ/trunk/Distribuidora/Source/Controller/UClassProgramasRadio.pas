@@ -10,10 +10,30 @@ TProgramasRadio = Class
     FPrgEmpresa      : Integer;
     FPrglId          : Integer;
     FPrgDescricao    : String;
+    FPrgHrInicial    : TTime;
+    FPrgHrFinal      : TTime;
+    FPrgDomingo      : Boolean;
+    FPrgSegunda      : Boolean;
+    FPrgTerca        : Boolean;
+    FPrgQuarta       : Boolean;
+    FPrgQuinta       : Boolean;
+    FPrgSexta        : Boolean;
+    FPrgSabado       : Boolean;
+
   Published
     property PrgEmpresa     : integer  read FPrgEmpresa      write FPrgEmpresa;
     property PrglId         : integer  read FPrglId          write FPrglId;
     property PrgDescricao   : String   read FPrgDescricao    write FPrgDescricao;
+    property PrgHrInicial   : TTime    read FPrgHrInicial    write FPrgHrInicial;
+    property PrgHrFinal     : TTime    read FPrgHrFinal      write FPrgHrFinal;
+
+    property PrgDomingo     : Boolean  read FPrgDomingo      write FPrgDomingo;
+    property PrgSegunda     : Boolean  read FPrgSegunda      write FPrgSegunda;
+    property PrgTerca       : Boolean  read FPrgTerca        write FPrgTerca;
+    property PrgQuarta      : Boolean  read FPrgQuarta       write FPrgQuarta;
+    property PrgQuinta      : Boolean  read FPrgQuinta       write FPrgQuinta;
+    property PrgSexta       : Boolean  read FPrgSexta        write FPrgSexta;
+    property PrgSabado      : Boolean  read FPrgSabado       write FPrgSabado;
   End;
 
   procedure AbrirQueryLista();
@@ -199,9 +219,22 @@ begin
     begin
       vProgramas.PrglId       := Query.FieldByName('grr_id').AsInteger;
       vProgramas.PrgDescricao := Trim(Query.FieldByName('grr_descricao').AsString);
+      vProgramas.PrgHrInicial := Query.FieldByName('grr_hor_ini').AsDateTime;
+      vProgramas.PrgHrFinal   := Query.FieldByName('grr_hor_fin').AsDateTime;
+      vProgramas.PrgDomingo := Query.FieldByName('grr_domingo').AsInteger = 1;
+      vProgramas.PrgSegunda := Query.FieldByName('grr_segunda_feira').AsInteger = 1;
+      vProgramas.PrgTerca   := Query.FieldByName('grr_terca_feira').AsInteger = 1;
+      vProgramas.PrgQuarta  := Query.FieldByName('grr_quarta_feira').AsInteger = 1;
+      vProgramas.PrgQuinta  := Query.FieldByName('grr_quinta_feira').AsInteger = 1;
+      vProgramas.PrgSexta   := Query.FieldByName('grr_sexta_feira').AsInteger = 1;
+      vProgramas.PrgSabado  := Query.FieldByName('grr_sabado').AsInteger = 1;
     end
     else
+    begin
       vProgramas.PrglId := 0;
+      vProgramas.PrgHrInicial := 0;
+      vProgramas.PrgHrFinal := 0;
+    end;
 
     Query.Close;
   finally

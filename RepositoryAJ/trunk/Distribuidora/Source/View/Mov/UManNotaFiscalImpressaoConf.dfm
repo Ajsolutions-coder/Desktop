@@ -1,34 +1,41 @@
 inherited frmManNotaFiscalImpressaoConf: TfrmManNotaFiscalImpressaoConf
   Caption = 'Configurar Impress'#227'o NF-e'
-  ClientHeight = 183
-  ExplicitWidth = 639
-  ExplicitHeight = 212
-  PixelsPerInch = 96
+  ClientHeight = 198
+  ExplicitHeight = 237
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 137
-    ExplicitTop = 106
+    Top = 138
+    ExplicitTop = 123
+    inherited btnCancelar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnConfirmar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnFechar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
-    Height = 137
-    ExplicitHeight = 106
+    Height = 138
+    ExplicitHeight = 123
     inherited pgcManutencao: TPageControl
-      Height = 133
-      ExplicitHeight = 102
+      Height = 134
+      ExplicitHeight = 119
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 74
+        ExplicitHeight = 106
         inherited pnlDadosPrincipais: TPanel
-          Height = 105
-          ExplicitHeight = 74
+          Height = 106
+          ExplicitHeight = 91
           object grpImpressora: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 611
-            Height = 95
+            Width = 607
+            Height = 96
             Align = alClient
             Caption = '| Impressora Padr'#227'o NF-e |'
             Font.Charset = DEFAULT_CHARSET
@@ -38,7 +45,7 @@ inherited frmManNotaFiscalImpressaoConf: TfrmManNotaFiscalImpressaoConf
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 64
+            ExplicitHeight = 81
             object cbbImpressoras: TJvComboBox
               Left = 10
               Top = 31
@@ -66,7 +73,6 @@ inherited frmManNotaFiscalImpressaoConf: TfrmManNotaFiscalImpressaoConf
     Properties.ValueUnchecked = 'N'
     State = cbsGrayed
     TabOrder = 2
-    Width = 316
   end
   inherited ACBrEnterTab: TACBrEnterTab
     Left = 80

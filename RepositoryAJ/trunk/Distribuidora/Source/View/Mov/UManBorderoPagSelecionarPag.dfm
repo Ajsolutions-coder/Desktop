@@ -3,53 +3,56 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
   ClientHeight = 650
   ClientWidth = 1193
   OnClose = FormClose
-  ExplicitWidth = 1199
-  ExplicitHeight = 679
-  PixelsPerInch = 96
+  ExplicitWidth = 1209
+  ExplicitHeight = 689
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 604
+    Top = 590
     Width = 1193
-    ExplicitTop = 445
-    ExplicitWidth = 1077
-    inherited btnFechar: TBitBtn
-      Left = 1061
-      ExplicitLeft = 945
+    ExplicitTop = 590
+    ExplicitWidth = 1193
+    inherited btnCancelar: TcxButton
+      Left = 888
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 888
     end
-    inherited btnCancelar: TBitBtn
-      Left = 932
-      ExplicitLeft = 816
+    inherited btnConfirmar: TcxButton
+      Left = 989
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 989
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 1060
-      ExplicitLeft = 944
+    inherited btnFechar: TcxButton
+      Left = 1090
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1090
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1193
-    Height = 604
-    ExplicitWidth = 1077
-    ExplicitHeight = 445
+    Height = 590
+    ExplicitWidth = 1193
+    ExplicitHeight = 590
     inherited pgcManutencao: TPageControl
       Width = 1189
-      Height = 600
-      ExplicitWidth = 1073
-      ExplicitHeight = 441
+      Height = 586
+      ExplicitWidth = 1189
+      ExplicitHeight = 586
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 1065
-        ExplicitHeight = 413
+        ExplicitWidth = 1181
+        ExplicitHeight = 558
         inherited pnlDadosPrincipais: TPanel
           Width = 1181
-          Height = 572
-          ExplicitWidth = 1065
-          ExplicitHeight = 413
+          Height = 558
+          ExplicitWidth = 1181
+          ExplicitHeight = 558
           object cxgrdPagamentos: TcxGrid
             Left = 2
             Top = 48
             Width = 1177
-            Height = 457
+            Height = 443
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -58,10 +61,9 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitWidth = 1061
-            ExplicitHeight = 298
             object cxgrdPagamentosDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMBorderoPagamento.dsSEL_PAGAMENTOS
               DataController.Filter.Options = [fcoCaseInsensitive]
               DataController.Filter.OnChanged = cxgrdPagamentosDBTableView1DataControllerFilterChanged
@@ -245,7 +247,6 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
             Caption = 'pnlCabecalho'
             ShowCaption = False
             TabOrder = 1
-            ExplicitWidth = 1061
             DesignSize = (
               1177
               46)
@@ -321,7 +322,6 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
               ShowNullDate = False
               TabOrder = 0
               OnExit = edtVenctoInicialExit
-              ExplicitLeft = 702
             end
             object edtVenctoFinal: TJvDateEdit
               Left = 945
@@ -338,7 +338,6 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
               ParentFont = False
               ShowNullDate = False
               TabOrder = 1
-              ExplicitLeft = 829
             end
             object btnFiltrar: TBitBtn
               AlignWithMargins = True
@@ -469,7 +468,6 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
               Spacing = 2
               TabOrder = 2
               OnClick = btnFiltrarClick
-              ExplicitLeft = 957
             end
             object edtRazaoSocial: TcxTextEdit
               Left = 195
@@ -482,7 +480,6 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 3
-              ExplicitWidth = 501
               Width = 617
             end
             object edtCodFornecedor: TJvComboEdit
@@ -618,7 +615,7 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
           end
           object pnlRodape: TPanel
             Left = 2
-            Top = 505
+            Top = 491
             Width = 1177
             Height = 65
             Align = alBottom
@@ -627,8 +624,6 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
             Caption = 'pnlCabecalho'
             ShowCaption = False
             TabOrder = 2
-            ExplicitTop = 346
-            ExplicitWidth = 1061
             object grpSelecionados: TGroupBox
               Left = 2
               Top = 2
@@ -643,7 +638,6 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 1057
               object Label9: TLabel
                 Left = 78
                 Top = 17
@@ -854,7 +848,7 @@ inherited FrmManBorderoPagSelecionarPag: TFrmManBorderoPagSelecionarPag
     Left = 392
     Top = 288
     Bitmap = {
-      494C010107001800500010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C010107001800040010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000002000000001002000000000000020
       000000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFFFFFF
       FFFFB5B5B5FF909090FF424242FF424242FF424242FF434343FF909090FFB5B5

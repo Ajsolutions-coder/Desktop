@@ -3,12 +3,15 @@ inherited FrmManOrcamento: TFrmManOrcamento
   Caption = 'Venda'
   ClientHeight = 802
   ClientWidth = 1660
+  WindowState = wsMaximized
+  StyleName = 'Windows'
   OnClose = FormClose
   OnCreate = FormCreate
   OnResize = FormResize
   OnShortCut = FormShortCut
-  ExplicitWidth = 1672
-  ExplicitHeight = 840
+  ExplicitTop = -168
+  ExplicitWidth = 1676
+  ExplicitHeight = 841
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 802
@@ -16,140 +19,11 @@ inherited FrmManOrcamento: TFrmManOrcamento
     Height = 0
     BevelInner = bvNone
     BevelOuter = bvNone
-    ExplicitTop = 801
-    ExplicitWidth = 1656
+    ParentBackground = False
+    ExplicitTop = 802
+    ExplicitWidth = 1660
     ExplicitHeight = 0
-    object btnParcelas: TBitBtn [0]
-      Left = 1358
-      Top = 0
-      Width = 120
-      Height = 0
-      Align = alRight
-      Caption = 'Parcelas [F4]'
-      Font.Charset = DEFAULT_CHARSET
-      Font.Color = clWindowText
-      Font.Height = -11
-      Font.Name = 'Tahoma'
-      Font.Style = [fsBold]
-      Glyph.Data = {
-        B60D0000424DB60D000000000000360000002800000030000000180000000100
-        180000000000800D0000120B0000120B00000000000000000000FF00FFFF00FF
-        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-        FFFF00FFFF00FFFF00FFFF00FFFF00FF035C08035C08035807025206024D0502
-        4804014303014103014103014103014103014103014103014103014103014103
-        014103014103013802013802FF00FFFF00FFFF00FFFF00FF9090909090908F8F
-        8F8C8C8C8A8A8A88888886868685858585858585858585858585858585858585
-        8585858585858585858585848484828282828282FF00FFFF00FFFF00FF05750E
-        056B0C06781205750F04700D036C0B0368080264060263060263060263060263
-        06026306026306026306026306026306026406026406014E04013402013802FF
-        00FFFF00FF9A9A9A9797979B9B9B9A9A9A989898969696949494929292919191
-        9191919191919191919191919191919191919191919191919292929292928A8A
-        8A7F7F7F828282FF00FFFF00FF05750E0DA0280EAC2B0CA9230AA61E08A51A07
-        A31505A11103A10D03A00C03A00C03A00C03A00C03A00C03A00C03A00C03A00C
-        03A00C03A40C03970B024E04013802FF00FFFF00FF9A9A9AACACACB0B0B0AEAE
-        AEACACACAAAAAAA9A9A9A7A7A7A6A6A6A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5
-        A5A5A5A5A5A5A5A5A5A5A5A7A7A7A3A3A38A8A8A828282FF00FFFF00FF098817
-        12AD3611AF330EAB2B0CAA260AA92109A71C07A51705A31304A10FFFFFFF03A0
-        0C03A00C03A00C03A00C03A00C03A00C03A00C03A40C03A40C026406014103FF
-        00FFFF00FFA2A2A2B3B3B3B3B3B3B0B0B0AEAEAEADADADACACACAAAAAAA8A8A8
-        A7A7A7FFFFFFA5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A7A7A7A7A7
-        A7929292848484FF00FFFF00FF0A8F1A16AD3D13AF3911AB320FAA2C0DA7270C
-        A62209A41D08A31906A113FFFFFF039E0C039E0C039E0C039E0C039E0C039E0C
-        039E0C03A00C03A00C026406014103FF00FFFF00FFA5A5A5B4B4B4B3B3B3B1B1
-        B1B0B0B0AEAEAEADADADABABABAAAAAAA8A8A8FFFFFFA5A5A5A5A5A5A5A5A5A5
-        A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5929292858585FF00FFFF00FF0B961E
-        1AB04718B04316AC3B13AB3511AA3084D897B6E7C0FFFFFFFFFFFFFFFFFFC5ED
-        C98CD99516AA20039E0C039E0C039E0C039E0C03A00C03A00C026306014103FF
-        00FFFF00FFA7A7A7B7B7B7B6B6B6B4B4B4B3B3B3B1B1B1E9E9E9FCFCFCFFFFFF
-        FFFFFFFFFFFFFFFFFFECECECB3B3B3A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5
-        A5919191858585FF00FFFF00FF0C981F20B45220B4521CB14618AD3E14AC37FF
-        FFFFEDFAEF48C25F0BA621FFFFFF41BF53EBF8EDFFFFFF2EB539039E0B039E0C
-        039E0C03A00C03A00C026306014103FF00FFFF00FFA9A9A9BBBBBBBBBBBBB8B8
-        B8B5B5B5B3B3B3FFFFFFFFFFFFCFCFCFACACACFFFFFFCBCBCBFFFFFFFFFFFFC1
-        C1C1A5A5A5A5A5A5A5A5A5A5A5A5A5A5A5919191858585FF00FFFF00FF0C981F
-        29B85A2ABA5D24B6541EB24A19B142FFFFFF88D99D0FA92E0DA728FFFFFF0AA5
-        1F7FD58CFFFFFFD8F2DA039E0D039E0C039E0C03A00C03A00C026306014103FF
-        00FFFF00FFA9A9A9C0C0C0C1C1C1BDBDBDBABABAB7B7B7FFFFFFEAEAEAB0B0B0
-        AEAEAEFFFFFFACACACE7E7E7FFFFFFFFFFFFA5A5A5A5A5A5A5A5A5A5A5A5A5A5
-        A5919191858585FF00FFFF00FF0C981F35BD6636BF682DBA5E24B7561FB44DFF
-        FFFF43C06713AB3510AA30FFFFFF0CA72581D791FFFFFFFFFFFF06A113039E0F
-        039E0C03A00C03A00C026306014103FF00FFFF00FFA9A9A9C6C6C6C7C7C7C2C2
-        C2BEBEBEBABABAFFFFFFCDCDCDB3B3B3B1B1B1FFFFFFAEAEAEE7E7E7FFFFFFFF
-        FFFFA8A8A8A5A5A5A5A5A5A5A5A5A5A5A5919191858585FF00FFFF00FF0C981F
-        47C57448C57635BD6625B75825B7584BC77623B55016AD3E13AC37FFFFFF3DBD
-        59EDFAEFFFFFFFFFFFFF08A31906A015059F1003A10D03A00C026306014103FF
-        00FFFF00FFA9A9A9CFCFCFCFCFCFC6C6C6BEBEBEBEBEBED2D2D2BCBCBCB4B4B4
-        B3B3B3FFFFFFC9C9C9FFFFFFFFFFFFFFFFFFAAAAAAA8A8A8A7A7A7A6A6A6A5A5
-        A5919191858585FF00FFFF00FF0C981F58CB8259CB8441C16E29B85A29B85A22
-        B5541CB24E54C77999E0B0FFFFFFFFFFFFFFFFFFFFFFFFEDFAEF0AA52009A41B
-        07A31605A31304A10D026406014203FF00FFFF00FFA9A9A9D7D7D7D7D7D7CCCC
-        CCC0C0C0C0C0C0BCBCBCB9B9B9D4D4D4F1F1F1FFFFFFFFFFFFFFFFFFFFFFFFFF
-        FFFFACACACAAAAAAA9A9A9A8A8A8A7A7A7929292858585FF00FFFF00FF0C981F
-        64CE8B66D08E47C5742DBA5E2DBA5D45C573CEF0DAFFFFFFFFFFFFFFFFFFFFFF
-        FFFFFFFFEDFAF04AC2650DA7270BA62109A41D07A51806A113036909024804FF
-        00FFFF00FFA9A9A9DBDBDBDDDDDDCFCFCFC2C2C2C2C2C2CFCFCFFFFFFFFFFFFF
-        FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCFCFCFAEAEAEACACACABABABAAAAAAA8A8
-        A8949494888888FF00FFFF00FF0C981F6BD0906DD3954DC67830BB602EBA5FC0
-        EDD1FFFFFFFFFFFFFFFFFFFFFFFFBBEACB6CD08B1EB14311AA330FA92E0DA728
-        0BA6230AA71F08A51A046E0C025005FF00FFFF00FFA9A9A9DFDFDFE0E0E0D2D2
-        D2C4C4C4C3C3C3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFEFEDFDFDFB9B9B9B1
-        B1B1B0B0B0AEAEAEACACACACACACAAAAAA9797978B8B8BFF00FFFF00FF0C981F
-        6FD39573D49852C77D34BC6434BC64FFFFFFFFFFFFEFFAF365CF8CFFFFFF1CB2
-        4E18B14716B04114AD3B12AD3510AA300EA92A0CAA260AA92105740F035807FF
-        00FFFF00FFA9A9A9E1E1E1E2E2E2D4D4D4C6C6C6C6C6C6FFFFFFFFFFFFFFFFFF
-        DCDCDCFFFFFFB9B9B9B7B7B7B5B5B5B3B3B3B3B3B3B1B1B1AFAFAFAEAEAEADAD
-        AD9999998F8F8FFF00FFFF00FF0C981F73D39678D59D58CB8238BF683CC06BFF
-        FFFFFFFFFF92DEAF20B452FFFFFF1FB2501DB250FFFFFF38BF6216AD3E13AC38
-        11AB320FAC2D0DA728067A11035F09FF00FFFF00FFA9A9A9E2E2E2E5E5E5D7D7
-        D7C8C8C8CACACAFFFFFFFFFFFFEFEFEFBBBBBBFFFFFFBABABAB9B9B9FFFFFFC8
-        C8C8B4B4B4B3B3B3B1B1B1B1B1B1AEAEAE9C9C9C929292FF00FFFF00FF0C981F
-        76D49980D8A163CE8A3EC06C48C575CAEFD8FFFFFFA6E5BF29B85AFFFFFF23B5
-        555ACB83FFFFFF4AC4751AB04716AF4014AD3B12AD3510AA3008801604680AFF
-        00FFFF00FFA9A9A9E3E3E3E7E7E7DBDBDBCBCBCBCFCFCFFFFFFFFFFFFFF7F7F7
-        C0C0C0FFFFFFBCBCBCD8D8D8FFFFFFD0D0D0B7B7B7B5B5B5B3B3B3B3B3B3B1B1
-        B19F9F9F959595FF00FFFF00FF0C981F79D59C87DAA772D39541C16E48C57556
-        CA81D5F3E1FFFFFF9AE1B5FFFFFF8CDCAAEFFAF3FFFFFF74D3971DB2501AB049
-        17AF4215AF3E13AC370A871A056F0CFF00FFFF00FFA9A9A9E5E5E5EAEAEAE2E2
-        E2CCCCCCCFCFCFD6D6D6FFFFFFFFFFFFF2F2F2FFFFFFECECECFFFFFFFFFFFFE2
-        E2E2B9B9B9B7B7B7B5B5B5B4B4B4B3B3B3A3A3A3989898FF00FFFF00FF0C981F
-        78D5998CDCAA87DAA558CB8252C77D4BC57742C2707FD7A092DEAFFFFFFF92DE
-        AF8CDCAA6BD1922BBA5C1FB2501DB2501AB24B18B14616AF400A8B1D05780DFF
-        00FFFF00FFA9A9A9E5E5E5ECECECEAEAEAD7D7D7D4D4D4D1D1D1CDCDCDE7E7E7
-        EFEFEFFFFFFFEFEFEFECECECDFDFDFC1C1C1BABABAB9B9B9B8B8B8B7B7B7B5B5
-        B5A4A4A49B9B9BFF00FFFF00FF0C981F6FD39589DCA993DEAF8CDCAA86DAA57F
-        D7A075D4986BD0905ECC87FFFFFF46C47337BD662BBA5C23B5551FB2501DB250
-        1CB44E1CB44E19B1490C932206810FFF00FFFF00FFA9A9A9E1E1E1ECECECEFEF
-        EFECECECEAEAEAE7E7E7E3E3E3DFDFDFD9D9D9FFFFFFCFCFCFC7C7C7C1C1C1BC
-        BCBCBABABAB9B9B9B9B9B9B9B9B9B7B7B7A7A7A79E9E9EFF00FFFF00FF0C991F
-        62CE8B7AD79F89DCA990DDAD90DDAD8CDCAA86DAA57AD79F6FD39560CE894FC7
-        7B3FC16E2FBB6325B8591FB6551EB5531CB4511EB5531CB5520E9826078911FF
-        00FFFF00FFAAAAAADBDBDBE5E5E5ECECECEEEEEEEEEEEEECECECEAEAEAE5E5E5
-        E1E1E1DBDBDBD3D3D3CBCBCBC4C4C4BFBFBFBBBBBBBABABAB9B9B9BABABABABA
-        BAAAAAAAA1A1A1FF00FFFF00FF0C991F17AB4060CE896ED19278D59979D59C79
-        D59C74D3976DD19263CE8A56C98048C5753ABF682DBA5D24B7561FB5521DB250
-        1CB44E1CB45118AD44099518078911FF00FFFF00FFAAAAAAB4B4B4DBDBDBE0E0
-        E0E5E5E5E5E5E5E5E5E5E2E2E2E0E0E0DBDBDBD6D6D6CFCFCFC8C8C8C2C2C2BE
-        BEBEBABABAB9B9B9B9B9B9B9B9B9B5B5B5A6A6A6A1A1A1FF00FFFF00FFFF00FF
-        0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C981F0C98
-        1F0C981F0C981F0C981F0C981F0D98200C981F0C981F089215089215FF00FFFF
-        00FFFF00FFFF00FFA9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9
-        A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9A9AAAAAAA9A9A9A9A9A9A5A5
-        A5A5A5A5FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-        FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00
-        FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-        00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
-      Layout = blGlyphTop
-      NumGlyphs = 2
-      ParentFont = False
-      TabOrder = 7
-      OnClick = btnParcelasClick
-      ExplicitLeft = 1354
-    end
-    object btnSair: TBitBtn [1]
+    object btnSair: TBitBtn [0]
       Left = 1540
       Top = 0
       Width = 120
@@ -182,9 +56,8 @@ inherited FrmManOrcamento: TFrmManOrcamento
       NumGlyphs = 2
       ParentFont = False
       Spacing = 0
-      TabOrder = 8
+      TabOrder = 7
       OnClick = btnSairClick
-      ExplicitLeft = 1536
     end
     inherited btnCancelar: TcxButton
       Left = 1478
@@ -195,12 +68,12 @@ inherited FrmManOrcamento: TFrmManOrcamento
       LookAndFeel.SkinName = ''
       Visible = False
       Font.Height = -13
-      ExplicitLeft = 1474
+      ExplicitLeft = 1478
       ExplicitTop = 0
       ExplicitWidth = 62
       ExplicitHeight = 0
     end
-    object btnLimparFiltro: TBitBtn [3]
+    object btnLimparFiltro: TBitBtn [2]
       Left = 1060
       Top = 0
       Width = 120
@@ -276,7 +149,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
       Visible = False
       OnClick = btnLimparFiltroClick
     end
-    object btnFiltraItem: TBitBtn [4]
+    object btnFiltraItem: TBitBtn [3]
       Left = 1300
       Top = 0
       Width = 120
@@ -348,8 +221,8 @@ inherited FrmManOrcamento: TFrmManOrcamento
       Visible = False
       OnClick = btnFiltraItemClick
     end
-    object btnExcluiCodBarras: TBitBtn [5]
-      Left = 1238
+    object btnExcluiCodBarras: TBitBtn [4]
+      Left = 1358
       Top = 0
       Width = 120
       Height = 0
@@ -398,10 +271,9 @@ inherited FrmManOrcamento: TFrmManOrcamento
       Spacing = 0
       TabOrder = 5
       OnClick = btnExcluiCodBarrasClick
-      ExplicitLeft = 1234
     end
-    object btnExcluirItemSel: TBitBtn [6]
-      Left = 1118
+    object btnExcluirItemSel: TBitBtn [5]
+      Left = 1238
       Top = 0
       Width = 120
       Height = 0
@@ -468,37 +340,39 @@ inherited FrmManOrcamento: TFrmManOrcamento
       Layout = blGlyphTop
       ParentFont = False
       Spacing = 0
-      TabOrder = 13
+      TabOrder = 12
       WordWrap = True
       OnClick = btnExcluirItemSelClick
-      ExplicitLeft = 1114
     end
-    inherited btnFechar: TcxButton [7]
-      Left = 998
+    inherited btnFechar: TcxButton [6]
+      Left = 1118
       Top = 0
       Width = 120
       Height = 0
       LookAndFeel.SkinName = ''
       OptionsImage.Spacing = 0
-      ExplicitLeft = 994
+      ExplicitLeft = 1118
       ExplicitTop = 0
       ExplicitWidth = 120
       ExplicitHeight = 0
     end
-    inherited btnConfirmar: TcxButton [8]
-      Left = 878
+    inherited btnConfirmar: TcxButton [7]
+      Left = 998
       Top = 0
       Width = 120
       Height = 0
       Caption = 'Gravar [F12]'
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 874
+      ExplicitLeft = 998
       ExplicitTop = 0
       ExplicitWidth = 120
       ExplicitHeight = 0
     end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
     object btnDevolucao: TBitBtn
-      Left = 758
+      Left = 878
       Top = 0
       Width = 120
       Height = 0
@@ -624,13 +498,12 @@ inherited FrmManOrcamento: TFrmManOrcamento
       NumGlyphs = 2
       ParentFont = False
       Spacing = 0
-      TabOrder = 9
+      TabOrder = 8
       Visible = False
       OnClick = btnDevolucaoClick
-      ExplicitLeft = 754
     end
     object btnFinalizar: TBitBtn
-      Left = 638
+      Left = 758
       Top = 0
       Width = 120
       Height = 0
@@ -755,12 +628,11 @@ inherited FrmManOrcamento: TFrmManOrcamento
       Layout = blGlyphTop
       NumGlyphs = 2
       ParentFont = False
-      TabOrder = 10
+      TabOrder = 9
       OnClick = btnFinalizarClick
-      ExplicitLeft = 634
     end
     object btnComanda: TBitBtn
-      Left = 518
+      Left = 638
       Top = 0
       Width = 120
       Height = 0
@@ -848,12 +720,11 @@ inherited FrmManOrcamento: TFrmManOrcamento
         0000000000000000000000000000000000000000000000000000}
       Layout = blGlyphTop
       ParentFont = False
-      TabOrder = 11
+      TabOrder = 10
       OnClick = btnComandaClick
-      ExplicitLeft = 514
     end
     object btnPesoRapido: TBitBtn
-      Left = 398
+      Left = 518
       Top = 0
       Width = 120
       Height = 0
@@ -941,39 +812,44 @@ inherited FrmManOrcamento: TFrmManOrcamento
         0101000000000000000000000000000000000000000000000000}
       Layout = blGlyphTop
       ParentFont = False
-      TabOrder = 12
+      TabOrder = 11
       OnClick = btnPesoRapidoClick
-      ExplicitLeft = 394
     end
   end
   inherited pnlDados: TPanel
     Width = 1660
     Height = 802
-    ExplicitWidth = 1656
-    ExplicitHeight = 801
-    inherited pgcManutencao: TPageControl
+    ParentBackground = False
+    ExplicitWidth = 1660
+    ExplicitHeight = 802
+    inherited pgcManutencao: TcxPageControl
       Width = 1656
       Height = 798
-      ActivePage = nil
+      ParentBackground = False
       ParentFont = False
-      ExplicitWidth = 1652
-      ExplicitHeight = 797
-      inherited tsDadosPrincipais: TTabSheet
+      ExplicitTop = 2
+      ExplicitWidth = 1656
+      ExplicitHeight = 798
+      ClientRectBottom = 798
+      ClientRectRight = 1656
+      ClientRectTop = 0
+      inherited tsDadosPrincipais: TcxTabSheet
         ParentFont = False
         TabVisible = False
-        ExplicitTop = 6
-        ExplicitWidth = 1648
-        ExplicitHeight = 788
+        ExplicitWidth = 1656
+        ExplicitHeight = 798
         inherited pnlDadosPrincipais: TPanel
-          Width = 1648
-          Height = 788
-          ExplicitWidth = 1648
-          ExplicitHeight = 788
+          Width = 1656
+          Height = 798
+          ParentBackground = False
+          ExplicitTop = 0
+          ExplicitWidth = 1656
+          ExplicitHeight = 798
           object jvgrdnt1: TJvGradient
             Left = 2
             Top = 2
-            Width = 1644
-            Height = 784
+            Width = 1652
+            Height = 794
             StartColor = clBtnFace
             EndColor = clSilver
             ExplicitLeft = 48
@@ -984,16 +860,17 @@ inherited FrmManOrcamento: TFrmManOrcamento
           object pnlCentral: TPanel
             Left = 2
             Top = 2
-            Width = 1644
-            Height = 784
+            Width = 1652
+            Height = 794
             Align = alClient
             BevelOuter = bvNone
+            ParentBackground = False
             TabOrder = 0
             object pnlCupom: TPanel
               Left = 0
               Top = 97
-              Width = 1644
-              Height = 655
+              Width = 1652
+              Height = 697
               Align = alClient
               BevelOuter = bvNone
               Caption = 'pnlCupom'
@@ -1002,22 +879,25 @@ inherited FrmManOrcamento: TFrmManOrcamento
               Font.Height = -19
               Font.Name = 'Tahoma'
               Font.Style = []
+              ParentBackground = False
               ParentFont = False
               ShowCaption = False
               TabOrder = 0
+              ExplicitHeight = 665
               object pnl1: TPanel
                 Left = 0
                 Top = 0
-                Width = 1155
-                Height = 655
+                Width = 1163
+                Height = 697
                 Align = alClient
                 TabOrder = 0
+                ExplicitHeight = 665
                 object gridItens: TcxGrid
                   AlignWithMargins = True
                   Left = 4
                   Top = 89
-                  Width = 1147
-                  Height = 459
+                  Width = 1155
+                  Height = 474
                   Align = alClient
                   BevelInner = bvLowered
                   Font.Charset = DEFAULT_CHARSET
@@ -1027,14 +907,18 @@ inherited FrmManOrcamento: TFrmManOrcamento
                   Font.Style = []
                   ParentFont = False
                   TabOrder = 0
+                  ExplicitLeft = 5
+                  ExplicitHeight = 469
                   object gridItensDBTableView1: TcxGridDBTableView
                     OnKeyDown = gridItensDBTableView1KeyDown
                     Navigator.Buttons.CustomButtons = <>
                     ScrollbarAnnotations.CustomAnnotations = <>
                     OnCustomDrawCell = gridItensDBTableView1CustomDrawCell
+                    OnEditing = gridItensDBTableView1Editing
                     OnFocusedRecordChanged = gridItensDBTableView1FocusedRecordChanged
                     OnGetCellHeight = gridItensDBTableView1GetCellHeight
                     DataController.DataSource = DMOrcamento.dsLISTA_ORCAMENTO_ITEM
+                    DataController.Options = [dcoCaseInsensitive, dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding]
                     DataController.Summary.DefaultGroupSummaryItems = <>
                     DataController.Summary.FooterSummaryItems = <
                       item
@@ -1060,14 +944,11 @@ inherited FrmManOrcamento: TFrmManOrcamento
                         Column = cxgrdbclmnItensDBTableView1ORCI_SUB_TOTAL
                       end>
                     DataController.Summary.SummaryGroups = <>
-                    OptionsCustomize.ColumnHiding = True
                     OptionsCustomize.ColumnsQuickCustomization = True
                     OptionsData.CancelOnExit = False
                     OptionsData.Deleting = False
                     OptionsData.DeletingConfirmation = False
-                    OptionsData.Editing = False
                     OptionsData.Inserting = False
-                    OptionsSelection.CellSelect = False
                     OptionsView.NoDataToDisplayInfoText = 'N'#227'o h'#225' dados a serem exibidos.'
                     OptionsView.CellAutoHeight = True
                     OptionsView.Footer = True
@@ -1081,41 +962,41 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     object gridItensDBTableView1ORCI_STATUS: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_STATUS'
                       PropertiesClassName = 'TcxImageComboBoxProperties'
-                      Properties.Images = DMBase.ilCirculosStatus
+                      Properties.Images = DMBase.ilImagens
                       Properties.Items = <
                         item
                           Description = 'NORMAL'
-                          ImageIndex = 0
+                          ImageIndex = 30
                           Value = 'A'
                         end
                         item
                           Description = 'PROMO'#199#195'O'
-                          ImageIndex = 1
+                          ImageIndex = 37
                           Value = 'P'
                         end
                         item
                           Description = 'PROMO'#199#195'O QUANTIDADE'
-                          ImageIndex = 5
+                          ImageIndex = 60
                           Value = 'Q'
                         end
                         item
                           Description = 'DESCONTO'
-                          ImageIndex = 6
+                          ImageIndex = 62
                           Value = 'D'
                         end
                         item
                           Description = 'N'#195'O APLICA DESCONTO'
-                          ImageIndex = 3
+                          ImageIndex = 61
                           Value = 'N'
                         end
                         item
                           Description = 'PRE'#199'O ALTERADO'
-                          ImageIndex = 4
+                          ImageIndex = 23
                           Value = 'L'
                         end
                         item
                           Description = 'PRE'#199'O ALTERADO NAO APLICA DESCONTO'
-                          ImageIndex = 4
+                          ImageIndex = 23
                           Value = 'X'
                         end
                         item
@@ -1124,74 +1005,108 @@ inherited FrmManOrcamento: TFrmManOrcamento
                           Value = 'R'
                         end>
                       Properties.ShowDescriptions = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 50
                     end
                     object gridItensDBTableView1ORCI_SEQUENCIAL: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_SEQUENCIAL'
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 58
                     end
                     object gridItensDBTableView1ORCI_PRODUTO_DIGITADO: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_PRODUTO_DIGITADO'
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 110
                     end
                     object gridItensDBTableView1ORCI_PRODUTO: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_PRODUTO'
                       Visible = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 91
                     end
                     object cxgrdbclmnPRD_COD_BARRAS: TcxGridDBColumn
                       DataBinding.FieldName = 'PRD_COD_BARRAS'
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 141
                     end
                     object gridItensDBTableView1PRD_DESCRICAO: TcxGridDBColumn
                       DataBinding.FieldName = 'PRD_DESCRICAO'
+                      Options.Editing = False
                       Width = 563
                     end
                     object gridItensDBTableView1ORCI_QUANTIDADE: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_QUANTIDADE'
+                      PropertiesClassName = 'TcxCalcEditProperties'
+                      Properties.ImmediatePost = True
+                      Properties.OnValidate = gridItensDBTableView1ORCI_QUANTIDADEPropertiesValidate
+                      Options.EditAutoHeight = ieahNone
                       Width = 82
                     end
                     object gridItensDBTableView1ORCI_VALOR_UNITARIO: TcxGridDBColumn
                       Caption = 'Unit'#225'rio'
                       DataBinding.FieldName = 'ORCI_VALOR_UNITARIO'
+                      PropertiesClassName = 'TcxCalcEditProperties'
+                      Properties.ImmediatePost = True
+                      Properties.OnValidate = gridItensDBTableView1ORCI_VALOR_UNITARIOPropertiesValidate
+                      Options.EditAutoHeight = ieahNone
                       Styles.Content = cxstylCor3
                       Width = 71
                     end
                     object gridItensDBTableView1ORCI_VALOR_TOTAL: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_VALOR_TOTAL'
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 83
                     end
                     object gridItensDBTableView1ORCI_VALOR_DESCONTO: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_VALOR_DESCONTO'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 65
                     end
                     object gridItensDBTableView1ORCI_VALOR_ACRESCIMO: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_VALOR_ACRESCIMO'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 66
                     end
                     object gridItensDBTableView1ORCI_OBS_ITEM: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_OBS_ITEM'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 520
                     end
                     object cxgrdbclmnItensDBTableView1ORCI_UNIDADE: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_UNIDADE'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object cxgrdbclmnItensDBTableView1ORCI_SUB_TOTAL: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_SUB_TOTAL'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 106
                     end
                     object cxgrdbclmnItensDBTableView1ORCI_TRIBUTACAO: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_TRIBUTACAO'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object cxgrdbclmnItensDBTableView1ORCI_ALIQUOTA: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_ALIQUOTA'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 101
                     end
                     object cxgrdbclmnItensDBTableView1PRD_APLICA_DESCONTO: TcxGridDBColumn
@@ -1208,68 +1123,101 @@ inherited FrmManOrcamento: TFrmManOrcamento
                           Value = 'N'
                         end>
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 118
                     end
                     object gridItensDBTableView1ORCI_DESCONTO_RATEADO: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_DESCONTO_RATEADO'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object gridItensDBTableView1ORCI_ACRESCIMO_RATEADO: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_ACRESCIMO_RATEADO'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object gridItensDBTableView1ORCI_COMISSAO: TcxGridDBColumn
                       DataBinding.FieldName = 'ORCI_COMISSAO'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object gridItensDBTableView1PRD_COMISSAO_PERC: TcxGridDBColumn
                       DataBinding.FieldName = 'PRD_COMISSAO_PERC'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object gridItensDBTableView1PRD_CALCULA_COMISSAO: TcxGridDBColumn
                       DataBinding.FieldName = 'PRD_CALCULA_COMISSAO'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object gridItensDBTableView1ORCI_VENDEDOR: TcxGridDBColumn
                       Caption = 'Vend.'
                       DataBinding.FieldName = 'ORCI_VENDEDOR'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 42
                     end
                     object gridItensDBTableView1PRDT_ICMS_CSOSN: TcxGridDBColumn
                       DataBinding.FieldName = 'PRDT_ICMS_CSOSN'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 40
                     end
                     object cxgrdbclmnNCM_STATUS: TcxGridDBColumn
                       DataBinding.FieldName = 'NCM_STATUS'
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                       Width = 62
                     end
                     object cxgrdbclmnItensDBTableView1PRD_REFERENCIA: TcxGridDBColumn
                       Caption = 'Refer'#234'ncia'
                       DataBinding.FieldName = 'PRD_REFERENCIA'
+                      DataBinding.IsNullValueType = True
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object cxgrdbclmnItensDBTableView1ESTOQUE_PRODUTO: TcxGridDBColumn
                       Caption = 'Est. Dep'#243'sito'
                       DataBinding.FieldName = 'ESTOQUE_PRODUTO'
+                      DataBinding.IsNullValueType = True
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object cxgrdbclmnItensDBTableView1PRD_ESTOQUE_MINIMO: TcxGridDBColumn
                       Caption = 'Min. Dep'#243'sito'
                       DataBinding.FieldName = 'PRD_ESTOQUE_MINIMO'
+                      DataBinding.IsNullValueType = True
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object cxgrdbclmnItensDBTableView1ESTOQUE_PRODUTO_NF: TcxGridDBColumn
                       Caption = 'Estoque Loja'
                       DataBinding.FieldName = 'ESTOQUE_PRODUTO_NF'
+                      DataBinding.IsNullValueType = True
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                     object cxgrdbclmnItensDBTableView1PRD_ESTOQUE_MINIMO_NF: TcxGridDBColumn
                       Caption = 'Min. Loja'
                       DataBinding.FieldName = 'PRD_ESTOQUE_MINIMO_NF'
+                      DataBinding.IsNullValueType = True
                       Visible = False
+                      Options.Editing = False
+                      Options.EditAutoHeight = ieahNone
                     end
                   end
                   object gridItensLevel1: TcxGridLevel
@@ -1278,14 +1226,15 @@ inherited FrmManOrcamento: TFrmManOrcamento
                 end
                 object Panel1: TPanel
                   Left = 1
-                  Top = 592
-                  Width = 1153
+                  Top = 634
+                  Width = 1161
                   Height = 62
                   Align = alBottom
                   Anchors = []
                   BevelOuter = bvNone
                   TabOrder = 1
-                  object btnCancelar1: TcxButton
+                  ExplicitTop = 602
+                  object btnExcluirItem: TcxButton
                     Left = 0
                     Top = 0
                     Width = 77
@@ -1307,7 +1256,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     WordWrap = True
                     OnClick = btnExcluiCodBarrasClick
                   end
-                  object btnCancelar2: TcxButton
+                  object btnExcluirItemSelecionado: TcxButton
                     Left = 77
                     Top = 0
                     Width = 77
@@ -1329,7 +1278,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     WordWrap = True
                     OnClick = btnExcluirItemSelClick
                   end
-                  object btnCancelar3: TcxButton
+                  object btnSuprimento: TcxButton
                     Left = 154
                     Top = 0
                     Width = 77
@@ -1349,9 +1298,9 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Font.Style = [fsBold]
                     ParentFont = False
                     WordWrap = True
-                    OnClick = btnExcluirItemSelClick
+                    OnClick = btnSuprimentoClick
                   end
-                  object btnCancelar4: TcxButton
+                  object btnSangria: TcxButton
                     Left = 231
                     Top = 0
                     Width = 77
@@ -1371,9 +1320,9 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Font.Style = [fsBold]
                     ParentFont = False
                     WordWrap = True
-                    OnClick = btnCancelarClick
+                    OnClick = btnSangriaClick
                   end
-                  object cxButton1: TcxButton
+                  object btnFinalizar1: TcxButton
                     Left = 308
                     Top = 0
                     Width = 77
@@ -1393,7 +1342,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Font.Style = [fsBold]
                     ParentFont = False
                     WordWrap = True
-                    OnClick = btnCancelarClick
+                    OnClick = btnFinalizar1Click
                   end
                   object cxButton2: TcxButton
                     Left = 462
@@ -1415,7 +1364,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Font.Style = [fsBold]
                     ParentFont = False
                     WordWrap = True
-                    OnClick = btnCancelarClick
+                    OnClick = btnConfirmarClick
                   end
                   object btnOpcoes: TcxButton
                     Left = 539
@@ -1439,7 +1388,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     ParentFont = False
                     WordWrap = True
                   end
-                  object cxButton3: TcxButton
+                  object btnSair1: TcxButton
                     Left = 385
                     Top = 0
                     Width = 77
@@ -1459,13 +1408,35 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Font.Style = [fsBold]
                     ParentFont = False
                     WordWrap = True
-                    OnClick = btnCancelarClick
+                    OnClick = btnSair1Click
+                  end
+                  object btnParcelas: TcxButton
+                    Left = 616
+                    Top = 0
+                    Width = 77
+                    Height = 62
+                    Align = alLeft
+                    Caption = 'Parcelas [F4]'
+                    LookAndFeel.NativeStyle = True
+                    LookAndFeel.SkinName = ''
+                    OptionsImage.ImageIndex = 59
+                    OptionsImage.Images = DMBase.ilControles
+                    OptionsImage.Layout = blGlyphTop
+                    TabOrder = 8
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clWindowText
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = [fsBold]
+                    ParentFont = False
+                    WordWrap = True
+                    OnClick = btnParcelasClick
                   end
                 end
                 object pnlDadosProduto: TPanel
                   Left = 1
                   Top = 1
-                  Width = 1153
+                  Width = 1161
                   Height = 85
                   Align = alTop
                   BevelOuter = bvNone
@@ -1525,7 +1496,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     AlignWithMargins = True
                     Left = 304
                     Top = 3
-                    Width = 846
+                    Width = 854
                     Height = 79
                     Align = alClient
                     BevelOuter = bvNone
@@ -1533,7 +1504,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     object jvshp7: TJvShape
                       Left = 0
                       Top = 0
-                      Width = 846
+                      Width = 854
                       Height = 79
                       Align = alClient
                       Shape = stRoundRect
@@ -1562,24 +1533,25 @@ inherited FrmManOrcamento: TFrmManOrcamento
                       Text = 'EDTPRODUTOID'
                       OnKeyDown = edtProdutoIDKeyDown
                       OnKeyPress = edtProdutoIDKeyPress
-                      Width = 840
+                      Width = 848
                     end
                   end
                 end
                 object pnl2: TPanel
                   Left = 1
-                  Top = 551
-                  Width = 1153
+                  Top = 593
+                  Width = 1161
                   Height = 41
                   Align = alBottom
                   BevelOuter = bvNone
                   Color = 16311004
                   ParentBackground = False
                   TabOrder = 3
+                  ExplicitTop = 561
                   object jvshp5: TJvShape
                     Left = 0
                     Top = 0
-                    Width = 1153
+                    Width = 1161
                     Height = 41
                     Align = alClient
                     Brush.Color = 16311004
@@ -1611,24 +1583,237 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Width = 1134
                   end
                 end
+                object pnlTotais: TPanel
+                  Left = 1
+                  Top = 566
+                  Width = 1161
+                  Height = 27
+                  Align = alBottom
+                  Anchors = []
+                  ParentBackground = False
+                  TabOrder = 4
+                  ExplicitLeft = -4
+                  ExplicitTop = 495
+                  object pnl3: TPanel
+                    Left = 636
+                    Top = 85
+                    Width = 400
+                    Height = 66
+                    BevelOuter = bvNone
+                    TabOrder = 0
+                    Visible = False
+                    DesignSize = (
+                      400
+                      66)
+                    object lbl3: TLabel
+                      Left = 150
+                      Top = 6
+                      Width = 120
+                      Height = 19
+                      Anchors = [akRight]
+                      Caption = 'Total Pr'#233'-Venda'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -16
+                      Font.Name = 'Arial'
+                      Font.Style = [fsBold]
+                      ParentFont = False
+                      Transparent = True
+                    end
+                    object lbl2: TLabel
+                      Left = 0
+                      Top = 6
+                      Width = 77
+                      Height = 19
+                      Anchors = [akRight]
+                      Caption = 'Qtde Itens'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -16
+                      Font.Name = 'Arial'
+                      Font.Style = [fsBold]
+                      ParentFont = False
+                      Transparent = True
+                    end
+                    object dbedtORC_VALOR_TOTAL: TcxDBCurrencyEdit
+                      Left = 150
+                      Top = 27
+                      Anchors = [akRight]
+                      DataBinding.DataField = 'ORC_VALOR_TOTAL'
+                      DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+                      Enabled = False
+                      ParentFont = False
+                      Properties.Alignment.Horz = taRightJustify
+                      Properties.DisplayFormat = ',0.00'
+                      Properties.EditFormat = ',0.00'
+                      Properties.ReadOnly = True
+                      Style.Font.Charset = DEFAULT_CHARSET
+                      Style.Font.Color = clNavy
+                      Style.Font.Height = -21
+                      Style.Font.Name = 'Tahoma'
+                      Style.Font.Style = [fsBold]
+                      Style.TextStyle = [fsBold]
+                      Style.IsFontAssigned = True
+                      StyleDisabled.TextColor = clNavy
+                      TabOrder = 0
+                      Width = 242
+                    end
+                    object dbedtORC_NR_ITENS: TcxDBCurrencyEdit
+                      Left = 0
+                      Top = 27
+                      Anchors = [akRight]
+                      DataBinding.DataField = 'ORC_NR_ITENS'
+                      DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+                      Enabled = False
+                      ParentFont = False
+                      Properties.Alignment.Horz = taCenter
+                      Properties.DecimalPlaces = 0
+                      Properties.DisplayFormat = ',0'
+                      Properties.EditFormat = ',0'
+                      Properties.ReadOnly = True
+                      Style.Font.Charset = DEFAULT_CHARSET
+                      Style.Font.Color = clNavy
+                      Style.Font.Height = -21
+                      Style.Font.Name = 'Tahoma'
+                      Style.Font.Style = [fsBold]
+                      Style.TextStyle = [fsBold]
+                      Style.IsFontAssigned = True
+                      StyleDisabled.TextColor = clNavy
+                      TabOrder = 1
+                      Width = 144
+                    end
+                  end
+                  object pnl4: TPanel
+                    Left = 3
+                    Top = 99
+                    Width = 803
+                    Height = 76
+                    BevelOuter = bvNone
+                    TabOrder = 1
+                    Visible = False
+                    DesignSize = (
+                      803
+                      76)
+                    object Label9: TLabel
+                      Left = 12
+                      Top = 6
+                      Width = 86
+                      Height = 19
+                      Caption = 'Cliente [F8]'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -16
+                      Font.Name = 'Arial'
+                      Font.Style = [fsBold]
+                      ParentFont = False
+                      Transparent = True
+                    end
+                    object lblMensagem: TLabel
+                      Left = 495
+                      Top = 11
+                      Width = 110
+                      Height = 23
+                      Caption = 'lblMensagem'
+                      Visible = False
+                    end
+                    object Label11: TLabel
+                      Left = 561
+                      Top = 6
+                      Width = 102
+                      Height = 19
+                      Anchors = [akTop, akRight]
+                      Caption = 'CPF [Ctrl+F9]'
+                      Font.Charset = DEFAULT_CHARSET
+                      Font.Color = clWindowText
+                      Font.Height = -16
+                      Font.Name = 'Arial'
+                      Font.Style = [fsBold]
+                      ParentFont = False
+                      Transparent = True
+                      ExplicitLeft = 996
+                    end
+                    object dbedtORC_CLIENTE: TcxDBTextEdit
+                      Left = 12
+                      Top = 27
+                      TabStop = False
+                      DataBinding.DataField = 'ORC_CLIENTE'
+                      DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+                      ParentFont = False
+                      Properties.CharCase = ecUpperCase
+                      Style.Font.Charset = DEFAULT_CHARSET
+                      Style.Font.Color = clWindowText
+                      Style.Font.Height = -21
+                      Style.Font.Name = 'Tahoma'
+                      Style.Font.Style = []
+                      Style.IsFontAssigned = True
+                      TabOrder = 0
+                      Width = 109
+                    end
+                    object cxdbmskdtORC_CLIENTE_CNPJ_CPF: TcxDBMaskEdit
+                      Left = 561
+                      Top = 27
+                      Anchors = [akTop, akRight]
+                      DataBinding.DataField = 'ORC_CLIENTE_CNPJ_CPF'
+                      DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
+                      ParentFont = False
+                      Properties.AlwaysShowBlanksAndLiterals = True
+                      Properties.IgnoreMaskBlank = True
+                      Properties.EditMask = '000\.000\.000\-00;0;_'
+                      Style.Font.Charset = DEFAULT_CHARSET
+                      Style.Font.Color = clWindowText
+                      Style.Font.Height = -21
+                      Style.Font.Name = 'Tahoma'
+                      Style.Font.Style = []
+                      Style.TextStyle = []
+                      Style.IsFontAssigned = True
+                      TabOrder = 1
+                      OnKeyDown = cxdbmskdtORC_CLIENTE_CNPJ_CPFKeyDown
+                      Width = 238
+                    end
+                  end
+                  object acttb1: TActionToolBar
+                    Left = 1
+                    Top = 1
+                    Width = 1159
+                    Height = 25
+                    ActionManager = actnmngrLegenda
+                    Align = alClient
+                    Caption = 'acttb1'
+                    Color = clMenuBar
+                    ColorMap.DisabledFontColor = 10461087
+                    ColorMap.HighlightColor = clWhite
+                    ColorMap.BtnSelectedFont = clBlack
+                    ColorMap.UnusedColor = clWhite
+                    Font.Charset = DEFAULT_CHARSET
+                    Font.Color = clBlack
+                    Font.Height = -11
+                    Font.Name = 'Tahoma'
+                    Font.Style = []
+                    ParentFont = False
+                    Spacing = 0
+                    ExplicitLeft = 7
+                    ExplicitTop = -15
+                  end
+                end
               end
               object pnlLateralDireita: TPanel
-                Left = 1155
+                Left = 1163
                 Top = 0
                 Width = 489
-                Height = 655
+                Height = 697
                 Align = alRight
                 BevelOuter = bvNone
                 Color = 16311004
                 ParentBackground = False
                 TabOrder = 1
                 StyleElements = [seFont, seBorder]
+                ExplicitHeight = 665
                 object pgcFotoObservacao: TPageControl
                   AlignWithMargins = True
                   Left = 3
                   Top = 3
                   Width = 483
-                  Height = 410
+                  Height = 452
                   ActivePage = tsFoto
                   Align = alClient
                   Font.Charset = DEFAULT_CHARSET
@@ -1639,13 +1824,14 @@ inherited FrmManOrcamento: TFrmManOrcamento
                   ParentFont = False
                   TabOrder = 0
                   StyleElements = [seFont, seBorder]
+                  ExplicitHeight = 420
                   object tsFoto: TTabSheet
                     Caption = 'Imagem do Produto'
                     object pnlFotoProduto: TPanel
                       Left = 0
                       Top = 0
                       Width = 475
-                      Height = 382
+                      Height = 424
                       Align = alClient
                       BevelInner = bvLowered
                       Caption = 'pnlFotoProduto'
@@ -1657,11 +1843,12 @@ inherited FrmManOrcamento: TFrmManOrcamento
                       ParentFont = False
                       ShowCaption = False
                       TabOrder = 0
+                      ExplicitHeight = 392
                       object imgProduto: TImage
                         Left = 2
                         Top = 2
                         Width = 471
-                        Height = 378
+                        Height = 420
                         Align = alClient
                         Center = True
                         Picture.Data = {
@@ -49483,8 +49670,9 @@ inherited FrmManOrcamento: TFrmManOrcamento
                           D5DECDCDE77C185A4DB861708C68F5AC3DB3102DA56218A263AE7B052973F5CD
                           87ADB74C0FF18724FDFF970B265473A1C2A80000000049454E44AE426082}
                         Stretch = True
-                        ExplicitWidth = 1024
-                        ExplicitHeight = 1024
+                        ExplicitLeft = -1
+                        ExplicitTop = 5
+                        ExplicitHeight = 378
                       end
                     end
                   end
@@ -49499,14 +49687,15 @@ inherited FrmManOrcamento: TFrmManOrcamento
                       DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
                       Properties.CharCase = ecUpperCase
                       TabOrder = 0
-                      Height = 382
+                      ExplicitHeight = 392
+                      Height = 424
                       Width = 475
                     end
                   end
                 end
                 object pFooterItens: TPanel
                   Left = 0
-                  Top = 416
+                  Top = 458
                   Width = 489
                   Height = 239
                   Align = alBottom
@@ -49515,6 +49704,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                   ParentBackground = False
                   TabOrder = 1
                   StyleElements = [seFont, seBorder]
+                  ExplicitTop = 426
                   object jvshp1: TJvShape
                     AlignWithMargins = True
                     Left = 3
@@ -49627,6 +49817,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Style.Font.Name = 'Tahoma'
                     Style.Font.Style = [fsBold]
                     Style.IsFontAssigned = True
+                    TabOrder = 0
                     Transparent = True
                     Height = 35
                     Width = 202
@@ -49643,6 +49834,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Style.Font.Name = 'Tahoma'
                     Style.Font.Style = [fsBold]
                     Style.IsFontAssigned = True
+                    TabOrder = 1
                     Transparent = True
                     Height = 35
                     Width = 202
@@ -49659,6 +49851,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Style.Font.Name = 'Tahoma'
                     Style.Font.Style = [fsBold]
                     Style.IsFontAssigned = True
+                    TabOrder = 2
                     Transparent = True
                     Height = 35
                     Width = 202
@@ -49675,6 +49868,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
                     Style.Font.Name = 'Tahoma'
                     Style.Font.Style = [fsBold]
                     Style.IsFontAssigned = True
+                    TabOrder = 3
                     Transparent = True
                     Height = 45
                     Width = 234
@@ -49682,217 +49876,32 @@ inherited FrmManOrcamento: TFrmManOrcamento
                 end
               end
             end
-            object pnlTotais: TPanel
-              Left = 0
-              Top = 752
-              Width = 1644
-              Height = 32
-              Align = alBottom
-              Anchors = []
-              TabOrder = 1
-              Visible = False
-              object pnl3: TPanel
-                Left = 636
-                Top = 85
-                Width = 400
-                Height = 66
-                BevelOuter = bvNone
-                TabOrder = 0
-                Visible = False
-                DesignSize = (
-                  400
-                  66)
-                object lbl3: TLabel
-                  Left = 150
-                  Top = 6
-                  Width = 120
-                  Height = 19
-                  Anchors = [akRight]
-                  Caption = 'Total Pr'#233'-Venda'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -16
-                  Font.Name = 'Arial'
-                  Font.Style = [fsBold]
-                  ParentFont = False
-                  Transparent = True
-                end
-                object lbl2: TLabel
-                  Left = 0
-                  Top = 6
-                  Width = 77
-                  Height = 19
-                  Anchors = [akRight]
-                  Caption = 'Qtde Itens'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -16
-                  Font.Name = 'Arial'
-                  Font.Style = [fsBold]
-                  ParentFont = False
-                  Transparent = True
-                end
-                object dbedtORC_VALOR_TOTAL: TcxDBCurrencyEdit
-                  Left = 150
-                  Top = 27
-                  Anchors = [akRight]
-                  DataBinding.DataField = 'ORC_VALOR_TOTAL'
-                  DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
-                  Enabled = False
-                  ParentFont = False
-                  Properties.Alignment.Horz = taRightJustify
-                  Properties.DisplayFormat = ',0.00'
-                  Properties.EditFormat = ',0.00'
-                  Properties.ReadOnly = True
-                  Style.Font.Charset = DEFAULT_CHARSET
-                  Style.Font.Color = clNavy
-                  Style.Font.Height = -21
-                  Style.Font.Name = 'Tahoma'
-                  Style.Font.Style = [fsBold]
-                  Style.TextStyle = [fsBold]
-                  Style.IsFontAssigned = True
-                  StyleDisabled.TextColor = clNavy
-                  TabOrder = 0
-                  Width = 242
-                end
-                object dbedtORC_NR_ITENS: TcxDBCurrencyEdit
-                  Left = 0
-                  Top = 27
-                  Anchors = [akRight]
-                  DataBinding.DataField = 'ORC_NR_ITENS'
-                  DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
-                  Enabled = False
-                  ParentFont = False
-                  Properties.Alignment.Horz = taCenter
-                  Properties.DecimalPlaces = 0
-                  Properties.DisplayFormat = ',0'
-                  Properties.EditFormat = ',0'
-                  Properties.ReadOnly = True
-                  Style.Font.Charset = DEFAULT_CHARSET
-                  Style.Font.Color = clNavy
-                  Style.Font.Height = -21
-                  Style.Font.Name = 'Tahoma'
-                  Style.Font.Style = [fsBold]
-                  Style.TextStyle = [fsBold]
-                  Style.IsFontAssigned = True
-                  StyleDisabled.TextColor = clNavy
-                  TabOrder = 1
-                  Width = 144
-                end
-              end
-              object pnl4: TPanel
-                Left = 3
-                Top = 99
-                Width = 803
-                Height = 76
-                BevelOuter = bvNone
-                TabOrder = 1
-                Visible = False
-                DesignSize = (
-                  803
-                  76)
-                object Label9: TLabel
-                  Left = 12
-                  Top = 6
-                  Width = 86
-                  Height = 19
-                  Caption = 'Cliente [F8]'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -16
-                  Font.Name = 'Arial'
-                  Font.Style = [fsBold]
-                  ParentFont = False
-                  Transparent = True
-                end
-                object lblMensagem: TLabel
-                  Left = 495
-                  Top = 11
-                  Width = 61
-                  Height = 13
-                  Caption = 'lblMensagem'
-                  Visible = False
-                end
-                object Label11: TLabel
-                  Left = 561
-                  Top = 6
-                  Width = 102
-                  Height = 19
-                  Anchors = [akTop, akRight]
-                  Caption = 'CPF [Ctrl+F9]'
-                  Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
-                  Font.Height = -16
-                  Font.Name = 'Arial'
-                  Font.Style = [fsBold]
-                  ParentFont = False
-                  Transparent = True
-                  ExplicitLeft = 996
-                end
-                object dbedtORC_CLIENTE: TcxDBTextEdit
-                  Left = 12
-                  Top = 27
-                  TabStop = False
-                  DataBinding.DataField = 'ORC_CLIENTE'
-                  DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
-                  ParentFont = False
-                  Properties.CharCase = ecUpperCase
-                  Style.Font.Charset = DEFAULT_CHARSET
-                  Style.Font.Color = clWindowText
-                  Style.Font.Height = -21
-                  Style.Font.Name = 'Tahoma'
-                  Style.Font.Style = []
-                  Style.IsFontAssigned = True
-                  TabOrder = 0
-                  Width = 109
-                end
-                object cxdbmskdtORC_CLIENTE_CNPJ_CPF: TcxDBMaskEdit
-                  Left = 561
-                  Top = 27
-                  Anchors = [akTop, akRight]
-                  DataBinding.DataField = 'ORC_CLIENTE_CNPJ_CPF'
-                  DataBinding.DataSource = DMOrcamento.dsTB_ORCAMENTO
-                  ParentFont = False
-                  Properties.AlwaysShowBlanksAndLiterals = True
-                  Properties.IgnoreMaskBlank = True
-                  Properties.EditMask = '000\.000\.000\-00;0;_'
-                  Style.Font.Charset = DEFAULT_CHARSET
-                  Style.Font.Color = clWindowText
-                  Style.Font.Height = -21
-                  Style.Font.Name = 'Tahoma'
-                  Style.Font.Style = []
-                  Style.TextStyle = []
-                  Style.IsFontAssigned = True
-                  TabOrder = 1
-                  OnKeyDown = cxdbmskdtORC_CLIENTE_CNPJ_CPFKeyDown
-                  Width = 238
-                end
-              end
-            end
             object Panel2: TPanel
               Left = 0
               Top = 0
-              Width = 1644
+              Width = 1652
               Height = 97
               Align = alTop
               BevelOuter = bvNone
-              TabOrder = 2
+              ParentBackground = False
+              TabOrder = 1
               object jvshp8: TJvShape
                 AlignWithMargins = True
                 Left = 3
                 Top = 3
-                Width = 1638
+                Width = 1646
                 Height = 91
                 Align = alClient
                 Brush.Color = 16311004
                 Shape = stRoundRect
                 ExplicitTop = 1
+                ExplicitWidth = 1638
               end
               object lblProduto: TLabel
                 AlignWithMargins = True
                 Left = 3
                 Top = 3
-                Width = 1638
+                Width = 1646
                 Height = 91
                 Align = alClient
                 Alignment = taCenter
@@ -49945,7 +49954,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
       Font.Style = [fsBold]
     end
     inherited cxstylCor3: TcxStyle
-      Font.Height = -13
+      Font.Height = -19
     end
     object cxStyle1: TcxStyle
       AssignedValues = [svFont]
@@ -49970,7 +49979,7 @@ inherited FrmManOrcamento: TFrmManOrcamento
       Color = clGradientInactiveCaption
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
-      Font.Height = -13
+      Font.Height = -19
       Font.Name = 'Tahoma'
       Font.Style = []
       TextColor = clBlack
@@ -50687,6 +50696,144 @@ inherited FrmManOrcamento: TFrmManOrcamento
       ImageIndex = 116
       ShortCut = 115
       OnClick = mntmPesquisarProduto1Click
+    end
+  end
+  object actnmngrLegenda: TActionManager
+    ActionBars = <
+      item
+      end
+      item
+        Items = <
+          item
+            Caption = '&Arquivo'
+          end
+          item
+            Caption = '&Exportar'
+          end
+          item
+            Caption = '&Legenda'
+          end>
+      end
+      item
+      end
+      item
+        Items = <
+          item
+            Caption = '&Arquivo'
+          end
+          item
+            Caption = '&Exportar'
+          end
+          item
+            Caption = '&Legenda'
+          end>
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+      end
+      item
+        Items = <
+          item
+            Action = actNormal
+            Caption = '&Normal'
+            ImageIndex = 30
+          end
+          item
+            Action = actPromocao
+            Caption = '&Promo'#231#227'o'
+            ImageIndex = 37
+          end
+          item
+            Action = actPromQtde
+            Caption = 'P&rom. Qtde'
+            ImageIndex = 60
+          end
+          item
+            Action = actDesconto
+            Caption = '&Desconto'
+            ImageIndex = 62
+          end>
+      end
+      item
+        Items = <
+          item
+            Action = actNormal
+            Caption = '&Normal'
+            ImageIndex = 30
+          end
+          item
+            Action = actPromocao
+            Caption = '&Promo'#231#227'o'
+            ImageIndex = 37
+          end
+          item
+            Action = actPromQtde
+            Caption = 'P&rom. Qtde'
+            ImageIndex = 60
+          end
+          item
+            Action = actDesconto
+            Caption = '&Desconto'
+            ImageIndex = 62
+          end
+          item
+            Action = act1
+            Caption = 'N'#227'&o Aplica Desc.'
+            ImageIndex = 61
+          end
+          item
+            Action = actAlterado
+            Caption = 'Pr&c Alterado'
+            ImageIndex = 23
+          end>
+        ActionBar = acttb1
+      end>
+    Images = DMBase.ilImagens
+    Left = 848
+    Top = 288
+    StyleName = 'Platform Default'
+    object actNormal: TAction
+      Caption = 'Normal'
+      ImageIndex = 30
+      OnExecute = actNormalExecute
+    end
+    object actPromocao: TAction
+      Caption = 'Promo'#231#227'o'
+      ImageIndex = 37
+      OnExecute = actPromocaoExecute
+    end
+    object actPromQtde: TAction
+      Caption = 'Prom. Qtde'
+      ImageIndex = 60
+      OnExecute = actPromQtdeExecute
+    end
+    object actDesconto: TAction
+      Caption = 'Desconto'
+      ImageIndex = 62
+      OnExecute = actDescontoExecute
+    end
+    object act1: TAction
+      Caption = 'N'#227'o Aplica Desc.'
+      ImageIndex = 61
+      OnExecute = act1Execute
+    end
+    object actAlterado: TAction
+      Caption = 'Prc Alterado'
+      ImageIndex = 23
+      OnExecute = actAlteradoExecute
     end
   end
 end

@@ -43,7 +43,7 @@ uses
   dxSkinVisualStudio2013Light, dxScrollbarAnnotations, cxMemo,
   cxSchedulerStorage, cxSchedulerCustomControls, cxSchedulerDateNavigator,
   cxDateNavigator, JvExExtCtrls, JvExtComponent, JvRollOut, cxImageList,
-  Vcl.Buttons;
+  Vcl.Buttons, dxSkinWXI, dxUIAClasses, cxProgressBar;
 
 type
   TFrmMovManifestacaoDestinatario = class(TFrmCadPadrao)

@@ -28,7 +28,12 @@ uses
   cxGridLevel, cxGridCustomTableView, cxGridTableView, cxGridDBTableView,
   cxGridCustomView, cxGrid, UManTabelaPrecoItem, UClassFormaPagto, UntPesquisar,
   UManFormaPagto, cxImageComboBox, dxGDIPlusClasses, UClassAuditoria,
-  dxSkinscxPCPainter;
+  dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TfrmManTabelaPreco = class(TFrmManPadrao)
@@ -383,7 +388,7 @@ end;
 procedure TfrmManTabelaPreco.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_TABELA_PRECO', DMTabelaPreco.fdqryTB_TABELA_PRECOTBP_ID.AsString, DMTabelaPreco.fdtrnsctnTABELA_PRECO);
 end;
 

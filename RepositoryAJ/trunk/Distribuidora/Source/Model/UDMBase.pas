@@ -45,7 +45,9 @@ uses
   dxSkinXmas2008Blue, cxClasses, cxLookAndFeels, IdIOHandler, IdIOHandlerSocket,
   IdIOHandlerStack, frxClass, frxExportMail, DTImendes, System.ImageList,
   Vcl.ImgList, Vcl.Controls, ACBrSocket, IdBaseComponent, IdComponent,
-  IdTCPConnection, IdTCPClient, IdExplicitTLSClientServerBase, dxSkinWXI;
+  IdTCPConnection, IdTCPClient, IdExplicitTLSClientServerBase, dxSkinWXI,
+  FireDAC.Stan.Param, FireDAC.DatS, FireDAC.DApt.Intf, FireDAC.DApt,
+  FireDAC.Comp.DataSet, cxLocalization;
 
 type
   TDMBase = class(TDataModule)
@@ -61,8 +63,6 @@ type
     IdHTTP1: TIdHTTP;
     IdSSLIOHandlerSocketOpenSSL1: TIdSSLIOHandlerSocketOpenSSL;
     conWhatsUp: TDSRestConnection;
-    DTImendesApi: TDTImendes;
-    dxskncntrlr1: TdxSkinController;
     dlgPntEscolher: TPrintDialog;
     cxmglstBancos24: TcxImageList;
     ilControles32: TcxImageList;
@@ -75,6 +75,61 @@ type
     ilBotoesFlat: TcxImageList;
     ilImagensGrandesPrincipal: TcxImageList;
     ilImagensPrincipal: TcxImageList;
+    DTImendesApi: TDTImendes;
+    fdqryUSU_CONF: TFDQuery;
+    fdqryUSU_CONFUSU_ID: TIntegerField;
+    fdqryUSU_CONFUSU_NOME: TStringField;
+    fdqryUSU_CONFUSU_LOGIN: TStringField;
+    fdqryUSU_CONFUSU_SENHA: TStringField;
+    fdqryUSU_CONFUSU_PERFIL: TIntegerField;
+    fdqryUSU_CONFUSU_PRIVILEGIO_ADMINISTRADOR: TStringField;
+    fdqryUSU_CONFUSU_VER_CUSTO: TStringField;
+    fdqryUSU_CONFUSU_FINALIZAR_ORCAMENTO: TStringField;
+    fdqryUSU_CONFUSU_DEMO: TStringField;
+    fdqryUSU_CONFUSU_FILTRAR_FINANCEIRO: TStringField;
+    fdqryUSU_CONFUSU_FILTRAR_ORCAMENTO: TStringField;
+    fdqryUSU_CONFUSU_PROD_ACABADO: TStringField;
+    fdqryUSU_CONFUSU_MAT_PRIMA: TStringField;
+    fdqryUSU_CONFUSU_EMBALAGEM: TStringField;
+    fdqryUSU_CONFUSU_USO_CONSUMO: TStringField;
+    fdqryUSU_CONFUSU_BALANCA: TStringField;
+    fdqryUSU_CONFUSU_SERVICO: TStringField;
+    fdqryUSU_CONFUSU_PEDIDO_QUANTIDADE: TStringField;
+    fdqryUSU_CONFUSU_PEDIDO_VALOR_UNITARIO: TStringField;
+    fdqryUSU_CONFUSU_PEDIDO_COMISSAO: TStringField;
+    fdqryUSU_CONFUSU_PEDIDO_FORMA_PGTO: TStringField;
+    fdqryUSU_CONFUSU_CLIENTE_F6: TStringField;
+    fdqryUSU_CONFUSU_CLIENTE_STATUS: TStringField;
+    fdqryUSU_CONFUSU_SIMULAR_TABLET: TStringField;
+    fdqryUSU_CONFUSU_VENDEDOR: TIntegerField;
+    fdqryUSU_CONFUSU_VER_CUSTO_PRE_VENDA: TStringField;
+    fdqryUSU_CONFUSU_PEDIDO_ALTERAR_VEND: TStringField;
+    fdqryUSU_CONFUSU_SETOR_MOV: TIntegerField;
+    fdqryUSU_CONFUSU_PRE_VENDA_F6: TStringField;
+    fdqryUSU_CONFUSU_PRE_VENDA_CAN_ITEM: TStringField;
+    fdqryUSU_CONFUSU_PRE_VENDA_SEL_VARIAS: TStringField;
+    fdqryUSU_CONFUSU_STATUS: TStringField;
+    fdqryUSU_CONFUSU_IMPRESSORA: TIntegerField;
+    fdqryUSU_CONFUSU_EMAIL_HOST: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_PORTA: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_LOGIN: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_NOME: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_SENHA: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_ASSUNTO: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_SSL: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_TSL: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_CONFIRMA: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_THREAD: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_REPLAY: TStringField;
+    fdqryUSU_CONFUSU_EMAIL_REPLAY_NOME: TStringField;
+    fdqryUSU_CONFUSU_SKIN: TStringField;
+    fdqryUSU_CONFUSU_STYLE: TIntegerField;
+    fdqryUSU_CONFUSU_APENAS_RIBBON: TStringField;
+    fdqryUSU_CONFUSU_DESABILITAR_AERO: TStringField;
+    fdqryUSU_CONFUSU_MENU: TBlobField;
+    fdqryUSU_CONFUSU_DASHBOARD: TStringField;
+    dxskncntrlr1: TdxSkinController;
+    cxLocalizer: TcxLocalizer;
 
     procedure DataModuleCreate(Sender: TObject);
     procedure fdconBaseError(ASender: TObject;
@@ -82,6 +137,7 @@ type
   private
     procedure AbrirConfEstacao;
     procedure ConectarBancoDados;
+    procedure TraduzirDexExpress();
   public
     caminhoINI: string;
     WhatsUpIp, WhatsUpPorta, WhatsUpPasta, WhatsUPTipo, LinkNews: string;
@@ -99,11 +155,15 @@ uses UConfEstacao;
 procedure TDMBase.DataModuleCreate(Sender: TObject);
 begin
   caminhoINI := ExtractFilePath(Application.ExeName) + 'Conf.ini';
+  dxskncntrlr1.NativeStyle := True;
+
+  TraduzirDexExpress;
 
   if not FileExists(caminhoINI) then
     AbrirConfEstacao
   else
     ConectarBancoDados;
+
 end;
 
 procedure TDMBase.AbrirConfEstacao;
@@ -210,6 +270,19 @@ begin
       mtError, [mbOK], 0
     );
   end;
+end;
+
+procedure TDMBase.TraduzirDexExpress;
+begin
+  //  Arquivo de tradução
+  if FileExists(ExtractFilePath(Application.ExeName)+'\AJBr.ini') then // VERIFICA SE EXISTE O ARQUIVO DENTRO DA PASTA
+  begin
+    cxLocalizer.LoadFromFile(ExtractFilePath(Application.ExeName) + '\AJBr.ini');
+    cxLocalizer.LanguageIndex := 1; // MUDA DE LINGUAGEM
+    cxLocalizer.Active := TRUE;     // ATIVA O COMPONENTE
+  end
+  else
+     cxLocalizer.Active := False;
 end;
 
 end.

@@ -1,32 +1,39 @@
 inherited FrmFtrOsBalanca: TFrmFtrOsBalanca
   Caption = 'Filtro de Ordem de Servi'#231'o de Balan'#231'a'
-  ClientHeight = 330
-  ExplicitWidth = 639
-  ExplicitHeight = 359
-  PixelsPerInch = 96
+  ClientHeight = 346
+  ExplicitHeight = 385
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 284
-    ExplicitTop = 284
+    Top = 286
+    ExplicitTop = 270
+    inherited btnCancelar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnConfirmar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnFechar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
-    Height = 284
-    ExplicitHeight = 284
+    Height = 286
+    ExplicitHeight = 270
     inherited pgcManutencao: TPageControl
-      Height = 280
-      ExplicitHeight = 280
+      Height = 282
+      ExplicitHeight = 266
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 362
+        ExplicitHeight = 254
         inherited pnlDadosPrincipais: TPanel
-          Height = 252
-          ExplicitHeight = 252
+          Height = 254
+          ExplicitHeight = 238
           object pnl1: TPanel
             Left = 2
             Top = 2
-            Width = 617
+            Width = 613
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -34,7 +41,6 @@ inherited FrmFtrOsBalanca: TFrmFtrOsBalanca
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitTop = 3
             object grpQualData: TGroupBox
               AlignWithMargins = True
               Left = 274
@@ -88,8 +94,6 @@ inherited FrmFtrOsBalanca: TFrmFtrOsBalanca
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitLeft = -48
-              ExplicitTop = 8
               object edtCodigoServico: TcxTextEdit
                 Left = 8
                 Top = 32
@@ -121,7 +125,6 @@ inherited FrmFtrOsBalanca: TFrmFtrOsBalanca
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 7
               object cbbStatus: TJvComboBox
                 Left = 10
                 Top = 32
@@ -151,7 +154,7 @@ inherited FrmFtrOsBalanca: TFrmFtrOsBalanca
               AlignWithMargins = True
               Left = 403
               Top = 7
-              Width = 207
+              Width = 203
               Height = 69
               Align = alClient
               Caption = '| Informe o Per'#237'odo |'
@@ -223,7 +226,7 @@ inherited FrmFtrOsBalanca: TFrmFtrOsBalanca
           object pnl2: TPanel
             Left = 2
             Top = 85
-            Width = 617
+            Width = 613
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -231,12 +234,11 @@ inherited FrmFtrOsBalanca: TFrmFtrOsBalanca
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 610
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 603
+              Width = 599
               Height = 69
               Align = alClient
               Caption = '| Cliente |'
@@ -314,7 +316,7 @@ inherited FrmFtrOsBalanca: TFrmFtrOsBalanca
           object pnl3: TPanel
             Left = 2
             Top = 168
-            Width = 617
+            Width = 613
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -322,12 +324,11 @@ inherited FrmFtrOsBalanca: TFrmFtrOsBalanca
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 610
             object grpFornecedor: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 603
+              Width = 599
               Height = 69
               Align = alClient
               Caption = '| T'#233'cnico |'

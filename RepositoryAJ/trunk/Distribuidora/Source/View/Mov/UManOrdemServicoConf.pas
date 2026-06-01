@@ -20,7 +20,12 @@ uses
   dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic,
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
-  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue, Vcl.Mask, JvExMask, JvToolEdit, JvBaseEdits, JvDBControls, cxMaskEdit, cxDropDownEdit, cxCalc;
+  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue, Vcl.Mask, JvExMask, JvToolEdit, JvBaseEdits, JvDBControls, cxMaskEdit, cxDropDownEdit, cxCalc,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, cxButtons, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManOrdemServicoConf = class(TFrmManPadrao)
@@ -48,7 +53,7 @@ type
     JvDBComboBox2: TJvDBComboBox;
     dbcbbOSC_FATURAR_POR_SETOR: TJvDBComboBox;
     Label1: TLabel;
-    tsBalanca: TTabSheet;
+    tsBalanca: TcxTabSheet;
     pnlOutros: TPanel;
     grpTempo: TGroupBox;
     lbl18: TLabel;
@@ -132,14 +137,14 @@ begin
   inherited;
   if (ParametroAbertura.pString01 = 'BALANCA') then
   begin
-    pgcManutencao.ActivePage := tsBalanca;
+    pgcManutencao.ActivePageIndex := tsBalanca.PageIndex;
     tsBalanca.TabVisible := True;
     tsDadosPrincipais.TabVisible := False;
     dbedtOSC_DIAS1.SetFocus;
   end
   else
   begin
-    pgcManutencao.ActivePage := tsDadosPrincipais;
+    pgcManutencao.ActivePageIndex := tsDadosPrincipais.PageIndex;
     tsBalanca.TabVisible := False;
     tsDadosPrincipais.TabVisible := True;
     dbcbbPVC_TIPO_IMPRESSAO.SetFocus;

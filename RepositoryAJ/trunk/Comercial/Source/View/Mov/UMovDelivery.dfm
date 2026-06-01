@@ -1,5 +1,5 @@
 inherited FrmMovDelivery: TFrmMovDelivery
-  Caption = 'Sistema de Gest'#227'o - Comercial'
+  Caption = 'Delivery'
   ClientHeight = 671
   ClientWidth = 1134
   WindowState = wsMaximized
@@ -21,6 +21,7 @@ inherited FrmMovDelivery: TFrmMovDelivery
       inherited btnFiltrar: TBitBtn
         Left = 108
         Width = 100
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 108
         ExplicitWidth = 100
@@ -28,24 +29,28 @@ inherited FrmMovDelivery: TFrmMovDelivery
       inherited btnVisualizar: TBitBtn
         Left = 209
         Width = 100
+        DoubleBuffered = True
         ExplicitLeft = 209
         ExplicitWidth = 100
       end
       inherited btnIncluir: TBitBtn
         Left = 310
         Width = 100
+        DoubleBuffered = True
         ExplicitLeft = 310
         ExplicitWidth = 100
       end
       inherited btnAlterar: TBitBtn
         Left = 411
         Width = 100
+        DoubleBuffered = True
         ExplicitLeft = 411
         ExplicitWidth = 100
       end
       inherited btnExcluir: TBitBtn
         Left = 1100
         Top = 67
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 7
         Visible = False
@@ -55,6 +60,7 @@ inherited FrmMovDelivery: TFrmMovDelivery
       inherited btnCancelar: TBitBtn
         Left = 613
         Width = 100
+        DoubleBuffered = True
         TabOrder = 4
         ExplicitLeft = 613
         ExplicitWidth = 100
@@ -62,6 +68,7 @@ inherited FrmMovDelivery: TFrmMovDelivery
       inherited btnImprimir: TBitBtn
         Left = 714
         Width = 100
+        DoubleBuffered = True
         TabOrder = 5
         ExplicitLeft = 714
         ExplicitWidth = 100
@@ -69,6 +76,7 @@ inherited FrmMovDelivery: TFrmMovDelivery
       inherited btnSair: TBitBtn
         Left = 916
         Width = 100
+        DoubleBuffered = True
         TabOrder = 6
         ExplicitLeft = 916
         ExplicitWidth = 100
@@ -212,6 +220,7 @@ inherited FrmMovDelivery: TFrmMovDelivery
       Width = 1124
       Height = 427
       TabOrder = 3
+      ExplicitTop = 5
       ExplicitWidth = 1124
       ExplicitHeight = 427
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

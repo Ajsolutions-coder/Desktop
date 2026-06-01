@@ -21,7 +21,12 @@ uses
   dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven, dxSkinSevenClassic,
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
-  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue;
+  dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, cxButtons, JvBaseEdits;
 
 type
   TFrmManCidade = class(TFrmManPadrao)
@@ -47,6 +52,13 @@ type
     dbcbbCID_ESTADO: TcxDBLookupComboBox;
     dbedtCID_REGIAO: TJvDBComboEdit;
     edtRegiao: TcxTextEdit;
+    GroupBox2: TGroupBox;
+    Label5: TLabel;
+    Label6: TLabel;
+    dbedtCID_IBS: TJvDBCalcEdit;
+    dbedtCID_GOV_REDUTOR: TJvDBCalcEdit;
+    cxDBTextEdit1: TcxDBTextEdit;
+    Label1: TLabel;
     procedure FormShow(Sender: TObject);
     procedure dbedtCID_REGIAOExit(Sender: TObject);
     procedure dbedtCID_REGIAOButtonClick(Sender: TObject);

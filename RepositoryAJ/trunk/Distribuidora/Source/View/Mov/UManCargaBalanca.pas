@@ -26,7 +26,8 @@ uses
   dxSkinTheBezier, dxSkinsDefaultPainters, dxSkinValentine,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, Vcl.Menus, cxButtons;
+  dxSkinXmas2008Blue, Vcl.Menus, cxButtons, dxSkinWXI, dxUIAClasses,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManCargaBalanca = class(TFrmManPadrao)

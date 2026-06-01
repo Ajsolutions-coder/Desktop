@@ -290,7 +290,8 @@ begin
     Query.SQL.Add('   and                                                    ');
     Query.SQL.Add('      (tb_nota_fiscal.nf_numero = :nf_numero)             ');
     Query.SQL.Add('   and                                                    ');
-    Query.SQL.Add('      (tb_nota_fiscal.nf_emitir_receber = ''E'')          ');
+    //ery.SQL.Add('      (tb_nota_fiscal.nf_emitir_receber = ''E'')          ');
+    Query.SQL.Add('      (tb_nota_fiscal.nf_entrada_saida = ''S'')           ');
     Query.SQL.Add('   and                                                    ');
     Query.SQL.Add('      (tb_nota_fiscal_nfe.nfe_ambiente = :nfe_ambiente)    ');
     Query.SQL.Add('   order by tb_nota_fiscal.nf_id desc                     ');
@@ -402,7 +403,8 @@ begin
     if (trim(TGlobal.GetInstance.EmpnVersaoQRCode) = '0')
        or (trim(TGlobal.GetInstance.EmpnVersaoQRCode) = '1')
        or (trim(TGlobal.GetInstance.EmpnVersaoQRCode) = '2')
-       or (trim(TGlobal.GetInstance.EmpnVersaoQRCode) = '3') then
+       or (trim(TGlobal.GetInstance.EmpnVersaoQRCode) = '3')
+    then
       DMNFe.ACBrNFeNota.Configuracoes.Geral.VersaoQRCode          := StrToVersaoQrCode(ok, TGlobal.GetInstance.EmpnVersaoQRCode)
     else
       DMNFe.ACBrNFeNota.Configuracoes.Geral.VersaoQRCode          := StrToVersaoQrCode(ok, '3');
@@ -449,49 +451,18 @@ begin
       SalvarEvento       := True;
       SepararPorCNPJ     := False;
       SepararPorModelo   := True;
-      PathSalvar         := Trim(TGlobal.GetInstance.EmpnCaminhoLOGNFCe);
-      PathSchemas        := Trim(TGlobal.GetInstance.EmpnGeralArquivosSchema);
+      PathSalvar         := TGlobal.GetInstance.EmpnGeralArquivosResposta + '\XML\LOG';
+      PathSchemas        := TGlobal.GetInstance.EmpnGeralArquivosSchema + '\NFE';
       PathNFe            := Trim(TGlobal.GetInstance.EmpnCaminhoNFCe);
       PathInu            := Trim(TGlobal.GetInstance.EmpnCaminhoInu);
       PathEvento         := Trim(TGlobal.GetInstance.EmpnCaminhoEVENTONFCe);
     end;
 
-//    // tempo de retorno
-//    if (TGlobal.GetInstance.EmpnWsAjustarAguardar = 'S') or (TGlobal.GetInstance.EmpnWsAjustarAguardar = 'N') then
-//    begin
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.AjustaAguardaConsultaRet := (TGlobal.GetInstance.EmpnWsAjustarAguardar = 'S');
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := TGlobal.GetInstance.EmpnWsAguardarCons;
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.IntervaloTentativas := TGlobal.GetInstance.EmpnWsIntervalo;
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.Tentativas          := TGlobal.GetInstance.EmpnWsTentativas;
-//    end
-//    else
-//    begin
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.AjustaAguardaConsultaRet := True;
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := 4000;
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.IntervaloTentativas := 1000;
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.Tentativas          := 1000;
-//    end;
+    DMNFe.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := 1000;
+    DMNFe.ACBrNFeNota.Configuracoes.WebServices.IntervaloTentativas := 1000;
+    DMNFe.ACBrNFeNota.Configuracoes.WebServices.Tentativas          := 5;
 
-//    DMNFe.ACBrNFeNota.Configuracoes.WebServices.AjustaAguardaConsultaRet := (TGlobal.GetInstance.EmpnWsAjustarAguardar = 'S');
-//    if (TGlobal.GetInstance.EmpnWsAguardarCons > 0) then
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := TGlobal.GetInstance.EmpnWsAguardarCons
-//    else
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.AguardarConsultaRet := 1000;
-
-//    if (TGlobal.GetInstance.EmpnWsIntervalo > 0) then
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.IntervaloTentativas := TGlobal.GetInstance.EmpnWsIntervalo
-//    else
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.IntervaloTentativas := 1000;
-
-//    if (TGlobal.GetInstance.EmpnWsTentativas > 0) then
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.Tentativas          := TGlobal.GetInstance.EmpnWsTentativas
-//    else
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.Tentativas          := 5;
-
-//    if (TGlobal.GetInstance.EmpnWsTimeOut > 0) then
-//      DMNFe.ACBrNFeNota.Configuracoes.WebServices.TimeOut := TGlobal.GetInstance.EmpnWsTimeOut
-//    else
-      DMNFe.ACBrNFeNota.Configuracoes.WebServices.TimeOut := 5000;
+    DMNFe.ACBrNFeNota.Configuracoes.WebServices.TimeOut := 5000;
 
     // Danfe
     DMNFe.ACBrNFeNota.DANFE := DMNFe.ACBrNFeDANFCEFR;
@@ -511,12 +482,11 @@ begin
         DMNFe.ACBrNFeDANFCEFR.NumCopias := TGlobal.GetInstance.EmpnNFeNrVias
     end;
 
-//    DMNFe.ACBrNFeDANFCEFR.ExibeResumoCanhoto := True;
     // Logo
     DMNFe.ACBrNFeDANFCEFR.Logo    := TGlobal.GetInstance.EmpnGeralLogo;
     DMNFe.ACBrNFeDANFCEFR.PathPDF := TGlobal.GetInstance.EmpnCaminhoPDFNFCe;
     DMNFe.ACBrNFeDANFCEFR.Impressora := TGlobal.GetInstance.RetornarNomeImpressoraPadrao;
-    DMNFe.ACBrNFeDANFCEFR.Sistema    := 'AJ Solutions (32) 98712-1992';
+    DMNFe.ACBrNFeDANFCEFR.Sistema    := 'Desenvolvido por AJ Solutions (32) 98712-1992';
 
     if (TGlobal.GetInstance.EmpnGeralArquivosRespostaNFCe <> EmptyStr) then
     begin
@@ -668,7 +638,7 @@ begin
     // Logo
     DMNFe.ACBrNFeDANFEFast.Logo    := TGlobal.GetInstance.EmpnGeralLogo;
     DMNFe.ACBrNFeDANFEFast.PathPDF := TGlobal.GetInstance.EmpnCaminhoPDF;
-    DMNFe.ACBrNFeDANFEFast.Sistema        := 'Aj Solutions';
+    DMNFe.ACBrNFeDANFEFast.Sistema := 'Desenvolvido por AJ Solutions (32) 98712-1992';
     DMNFe.ACBrNFeDANFEFast.Impressora := TGlobal.GetInstance.RetornarNomeImpressoraPadrao;
 
     if (TGlobal.GetInstance.EmpnGeralArquivosResposta <> EmptyStr) then

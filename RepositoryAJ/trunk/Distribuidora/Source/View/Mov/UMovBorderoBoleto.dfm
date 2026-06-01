@@ -1,18 +1,21 @@
 inherited FrmMovBorderoBoleto: TFrmMovBorderoBoleto
-  Caption = 'Sistema de Gest'#227'o - Financeiro'
+  Caption = 'Border'#244' de Boletos'
   ClientWidth = 1184
   OnClose = FormClose
-  ExplicitWidth = 1196
+  ExplicitWidth = 1200
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1184
     ExplicitWidth = 1184
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
       Width = 1174
+      ExplicitTop = 399
       ExplicitWidth = 1174
       inherited btnFiltrar: TBitBtn
         Left = 5
         Top = 6
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 5
         ExplicitTop = 6
@@ -20,24 +23,28 @@ inherited FrmMovBorderoBoleto: TFrmMovBorderoBoleto
       inherited btnVisualizar: TBitBtn
         Left = 108
         Top = 6
+        DoubleBuffered = True
         ExplicitLeft = 108
         ExplicitTop = 6
       end
       inherited btnIncluir: TBitBtn
         Left = 211
         Top = 6
+        DoubleBuffered = True
         ExplicitLeft = 211
         ExplicitTop = 6
       end
       inherited btnAlterar: TBitBtn
         Left = 314
         Top = 6
+        DoubleBuffered = True
         ExplicitLeft = 314
         ExplicitTop = 6
       end
       inherited btnExcluir: TBitBtn
         Left = 623
         Top = 6
+        DoubleBuffered = True
         TabOrder = 6
         ExplicitLeft = 623
         ExplicitTop = 6
@@ -45,6 +52,7 @@ inherited FrmMovBorderoBoleto: TFrmMovBorderoBoleto
       inherited btnCancelar: TBitBtn
         Left = 726
         Top = 6
+        DoubleBuffered = True
         TabOrder = 8
         ExplicitLeft = 726
         ExplicitTop = 6
@@ -52,6 +60,7 @@ inherited FrmMovBorderoBoleto: TFrmMovBorderoBoleto
       inherited btnImprimir: TBitBtn
         Left = 829
         Top = 6
+        DoubleBuffered = True
         TabOrder = 10
         ExplicitLeft = 829
         ExplicitTop = 6
@@ -59,6 +68,7 @@ inherited FrmMovBorderoBoleto: TFrmMovBorderoBoleto
       inherited btnSair: TBitBtn
         Left = 1033
         Top = 6
+        DoubleBuffered = True
         TabOrder = 9
         ExplicitLeft = 1033
         ExplicitTop = 6
@@ -333,6 +343,7 @@ inherited FrmMovBorderoBoleto: TFrmMovBorderoBoleto
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1174
+      ExplicitTop = 5
       ExplicitWidth = 1174
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
@@ -424,6 +435,7 @@ inherited FrmMovBorderoBoleto: TFrmMovBorderoBoleto
     end
     inherited pnlLegenda: TPanel
       Width = 1174
+      ExplicitTop = 343
       ExplicitWidth = 1174
       inherited grpLegenda: TGroupBox
         Width = 1164

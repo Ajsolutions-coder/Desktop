@@ -27,13 +27,19 @@ uses
   cxDBEdit, JvExStdCtrls, JvCombobox, JvDBCombobox, cxMaskEdit, cxSpinEdit,
   cxTimeEdit, UManHospedagemProduto, UManHospedes, cxImageComboBox, cxMemo,
   cxCurrencyEdit, cxCheckBox, UDMBase, UManChequeRecebido, UDMContaBancaria,
-  UClassContaBancaria, UManHospedagemPrazo, cxDropDownEdit, cxCalc, dxGDIPlusClasses;
+  UClassContaBancaria, UManHospedagemPrazo, cxDropDownEdit, cxCalc, dxGDIPlusClasses,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations, cxButtons,
+  UClassGlobal, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManHospedagem = class(TFrmManPadrao)
-    pgcDetalhes: TPageControl;
-    tsHospedes: TTabSheet;
-    tsProdutos: TTabSheet;
+    pgcDetalhes: TcxPageControl;
+    tsHospedes: TcxTabSheet;
+    tsProdutos: TcxTabSheet;
     pnlItens: TPanel;
     cxgrdHospedes: TcxGrid;
     cxgrdbtblvwHospedes: TcxGridDBTableView;
@@ -102,11 +108,11 @@ type
     cxgrdbtblvwProdutosUSU_NOME: TcxGridDBColumn;
     Label18: TLabel;
     dbedtHOS_VALOR_DIARIA: TJvDBCalcEdit;
-    tsObservacao: TTabSheet;
+    tsObservacao: TcxTabSheet;
     Panel3: TPanel;
     dbedtHOS_OBSERVACAO: TcxDBMemo;
     gridItensDBTableViewHospedesHHOS_PLACA: TcxGridDBColumn;
-    tsFinalizar: TTabSheet;
+    tsFinalizar: TcxTabSheet;
     pnlFinalizarCupom: TPanel;
     pnlPgtoDigitacao: TPanel;
     pnlPagamento: TPanel;
@@ -149,13 +155,13 @@ type
     dbedtHOS_CLIENTE2: TcxDBTextEdit;
     dbchkHOS_TIPO_DESCONTO: TcxDBCheckBox;
     dbchkHOS_TIPO_ACRESCIMO: TcxDBCheckBox;
-    pgcFinanceiro: TPageControl;
-    tsRecebimentos: TTabSheet;
+    pgcFinanceiro: TcxPageControl;
+    tsRecebimentos: TcxTabSheet;
     pnlRecebimento: TPanel;
     cxgrdRecebimentos: TcxGrid;
     cxgrdRecebimentosDBTableView1: TcxGridDBTableView;
     cxgrdRecebimentosLevel1: TcxGridLevel;
-    tsChequeRecebido: TTabSheet;
+    tsChequeRecebido: TcxTabSheet;
     pnlChequeRecebidos: TPanel;
     cxgrdCheques: TcxGrid;
     cxGridDBTableView1: TcxGridDBTableView;
@@ -201,7 +207,7 @@ type
     dbedtHOS_VALOR_DIARIA2: TJvDBCalcEdit;
     cxgrdRecebimentosDBTableView1REC_ESPECIE_MOEDA: TcxGridDBColumn;
     edtDiferenca: TJvCalcEdit;
-    tsMovCaixa: TTabSheet;
+    tsMovCaixa: TcxTabSheet;
     pnl1: TPanel;
     cxgrdMovCaixa: TcxGrid;
     cxgrdbtblvwMovCaixa: TcxGridDBTableView;
@@ -221,7 +227,6 @@ type
     cxgrdbclmnMovCaixaMOV_ORIGEM: TcxGridDBColumn;
     cxgrdbclmnMovCaixaMOV_ID_ORIGEM: TcxGridDBColumn;
     cxGridLevel3: TcxGridLevel;
-    btnLimparFinanceiro: TBitBtn;
     pnlDetalhes: TPanel;
     grpReserva: TGroupBox;
     Label6: TLabel;
@@ -252,15 +257,14 @@ type
     dbedtHOS_USUARIO: TcxDBTextEdit;
     edtNomeUsuarioBloqueio: TcxTextEdit;
     dbedtHOS_DT_LANCAMENTO: TcxDBTextEdit;
-    btnImprimirParcial: TBitBtn;
-    tsValorDiaria: TTabSheet;
+    tsValorDiaria: TcxTabSheet;
     Panel4: TPanel;
     Panel5: TPanel;
     btnVisualizarValores: TBitBtn;
     btnIncluirValores: TBitBtn;
     btnAlterarValores: TBitBtn;
     btnExcluirValores: TBitBtn;
-    tsValores: TTabSheet;
+    tsValores: TcxTabSheet;
     Panel6: TPanel;
     cxGrid1: TcxGrid;
     cxGridDBTableView2: TcxGridDBTableView;
@@ -276,7 +280,7 @@ type
     gridItensDBTableViewGridDBTableView3HOSV_DATA_VALOR: TcxGridDBColumn;
     gridItensDBTableViewGridDBTableView3HOSV_NOVO_VALOR: TcxGridDBColumn;
     gridItensDBTableViewGridDBTableView3HOSV_QTDE_HOSPEDE: TcxGridDBColumn;
-    tsHospAnterior: TTabSheet;
+    tsHospAnterior: TcxTabSheet;
     pnl2: TPanel;
     cxgrdHistorico: TcxGrid;
     cxgrdbtblvwHistorico: TcxGridDBTableView;
@@ -289,7 +293,7 @@ type
     gridItensDBTableViewHistoricoHOS_HR_CHEGADA: TcxGridDBColumn;
     gridItensDBTableViewHistoricoHOS_HR_SAIDA: TcxGridDBColumn;
     gridItensDBTableViewHistoricoHOS_VALOR_TOTAL: TcxGridDBColumn;
-    tsLigacoes: TTabSheet;
+    tsLigacoes: TcxTabSheet;
     cxgrdLigacoes: TcxGrid;
     cxgrdbtblvwLigacoes: TcxGridDBTableView;
     cxgrdbndtblvw2: TcxGridBandedTableView;
@@ -312,7 +316,11 @@ type
     img2: TImage;
     lbl5: TLabel;
     img1: TImage;
-    btnReceberParcial: TBitBtn;
+    btnLimparFinanceiro: TcxButton;
+    btnImprimirParcial: TcxButton;
+    btnReceberParcial: TcxButton;
+    Label43: TLabel;
+    edtUltimaDiaria: TcxCurrencyEdit;
     procedure dbedtHOS_APARTAMENTOButtonClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -400,6 +408,8 @@ type
     procedure CarregarDadosCaixa();
     procedure EfetuarPagamento();
 
+    procedure CarregarUltimaDiariaCliente;
+
   public
     { Public declarations }
   end;
@@ -412,7 +422,7 @@ var
 implementation
 
 uses
-  UDMHospedagem, UClassHospedagem, UDMApto, UClassApto, UntPesquisar, UClassGlobal, UManApto, UDMCliente, UClassCliente, UClassTipoApto, UDMUsuario, UClassUsuario, UManCliente,
+  UDMHospedagem, UClassHospedagem, UDMApto, UClassApto, UntPesquisar, UManApto, UDMCliente, UClassCliente, UClassTipoApto, UDMUsuario, UClassUsuario, UManCliente,
   UClassCaixa, UDMCaixa, URelOpcaoHospedagem, UManHospedagemValores, UClassTabelaPrecoApto, UDMTabelaPrecoApto, UManRecebimentoHotel;
 
 {$R *.dfm}
@@ -440,14 +450,17 @@ begin
 end;
 
 procedure TFrmManHospedagem.AbrirManutencaoHospede;
+var
+  vAberturaHospede: TParametro;
 begin
   if (DMHospedagem.fdqryLISTA_HOSP_HOSPEDE.RecordCount = 0) and (vAcaoHospede <> 'I') then
     Exit;
   try
-    ParametroAbertura.pInteger01 := DMHospedagem.fdqryTB_HOSPEDAGEMHOS_ID.AsInteger;
-    ParametroAbertura.pInteger02 := DMHospedagem.fdqryLISTA_HOSP_HOSPEDEHHOS_SEQUENCIA.AsInteger;
-    ParametroAbertura.pString01  := 'HOSPEDE';
-    FrmManHospedes := TFrmManHospedes.Create(Self, vAcaoHospede, ParametroAbertura);
+    InitParametro(vAberturaHospede);
+    vAberturaHospede.pInteger01 := DMHospedagem.fdqryTB_HOSPEDAGEMHOS_ID.AsInteger;
+    vAberturaHospede.pInteger02 := DMHospedagem.fdqryLISTA_HOSP_HOSPEDEHHOS_SEQUENCIA.AsInteger;
+    vAberturaHospede.pString01  := 'HOSPEDE';
+    FrmManHospedes := TFrmManHospedes.Create(Self, vAcaoHospede, vAberturaHospede);
     FrmManHospedes.ShowModal;
   finally
     FrmManHospedes.Release;
@@ -564,8 +577,8 @@ begin
     begin
       CarregarDadosCaixa;
       //UClassHospedagem.AbrirFormasPagto();
-      pgcManutencao.ActivePage := tsFinalizar;
-      pgcFinanceiro.ActivePage := tsRecebimentos;
+      pgcManutencao.ActivePageIndex := tsFinalizar.PageIndex;
+      pgcFinanceiro.ActivePageIndex := tsRecebimentos.PageIndex;
 
       if (DMHospedagem.fdqryTB_HOSPEDAGEMHOS_DT_TERMINO.AsDateTime = 0) then
         DMHospedagem.fdqryTB_HOSPEDAGEMHOS_DT_TERMINO.AsDateTime := getDate;
@@ -595,7 +608,7 @@ begin
     //Calcula os valores
     UClassHospedagem.CalcularValorHospedagem(Acao);
 
-    pgcManutencao.ActivePage := tsFinalizar;
+    pgcManutencao.ActivePageIndex := tsFinalizar.PageIndex;
     pnlTopo.Enabled := (Acao = 'F');
     pnlPgtoDigitacao.Enabled := (Acao = 'F');
 
@@ -943,6 +956,7 @@ end;
 procedure TFrmManHospedagem.CarregarDadosCliente;
 var
   vCliente: TCliente;
+  vHospede: TParametro;
 begin
   edtNomeCliente.Clear;
   if (DMHospedagem.fdqryTB_HOSPEDAGEMHOS_CLIENTE.AsString = EmptyStr) then
@@ -965,9 +979,34 @@ begin
     edtNomeCliente.Text := vCliente.CliRSocialNome;
     edtNomeCliente2.Text := edtNomeCliente.Text;
 
+    if (DMHospedagem.fdqryTB_HOSPEDAGEMHOS_DT_SAIDA.AsDateTime > 0) then
+    begin
+      if (not(vCliente.CliTipoPessoa = 'J') and
+         (Acao = 'G'))
+      then
+      begin
+        if not(VerificaSeJaExisteHospede(DMHospedagem.fdqryTB_HOSPEDAGEMHOS_ID.AsInteger,
+                                         DMHospedagem.fdqryTB_HOSPEDAGEMHOS_CLIENTE.AsInteger))
+        then
+        begin
+          InitParametro(vHospede);
+          vHospede.pInteger01 := DMHospedagem.fdqryTB_HOSPEDAGEMHOS_ID.AsInteger;
+          vHospede.pInteger03 := DMHospedagem.fdqryTB_HOSPEDAGEMHOS_CLIENTE.AsInteger;
+
+          UClassHospedagem.IniciarCadastroHospede('I', vHospede);
+          UClassHospedagem.FinalizarCadastroHospede('CON', 'I');
+
+          DMHospedagem.fdqryLISTA_HOSP_HOSPEDE.Refresh;
+        end;
+      end;
+    end;
+
     UClassHospedagem.AbrirQueryHistorico(DMHospedagem.fdqryTB_HOSPEDAGEMHOS_CLIENTE.AsInteger);
 
     btnReceberParcial.Enabled := (DMHospedagem.fdqryTB_HOSPEDAGEMHOS_CLIENTE.AsInteger > 0);
+
+    CarregarUltimaDiariaCliente;
+
   finally
     FreeAndNil(vCliente);
   end;
@@ -1018,6 +1057,19 @@ begin
   finally
     vUsuario.Free;
   end;
+end;
+
+procedure TFrmManHospedagem.CarregarUltimaDiariaCliente;
+var
+  vUltimaDiaria: Currency;
+begin
+  vUltimaDiaria := UClassHospedagem.BuscarUltimaDiariaCliente(
+    TGlobal.GetInstance.EmpId,
+    DMHospedagem.dsTB_HOSPEDAGEM.DataSet.FieldByName('HOS_CLIENTE').AsInteger,
+    DMHospedagem.dsTB_HOSPEDAGEM.DataSet.FieldByName('HOS_ID').AsInteger
+  );
+
+  edtUltimaDiaria.Value := vUltimaDiaria;
 end;
 
 procedure TFrmManHospedagem.cxgrdbtblvwFormasPagamentoDBTableView1KeyDown(
@@ -1552,13 +1604,13 @@ end;
 procedure TFrmManHospedagem.pgcDetalhesChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsHospedes) then
+  if (pgcManutencao.ActivePage.Name = 'tsHospedes') then
     cxgrdHospedes.SetFocus
   else
-  if (pgcManutencao.ActivePage = tsProdutos) then
+  if (pgcManutencao.ActivePage.Name = 'tsProdutos') then
     cxgrdProdutos.SetFocus
   else
-  if (pgcManutencao.ActivePage = tsObservacao) then
+  if (pgcManutencao.ActivePage.Name = 'tsObservacao') then
     dbedtHOS_OBSERVACAO.SetFocus;
 end;
 
@@ -1571,7 +1623,7 @@ end;
 procedure TFrmManHospedagem.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsFinalizar) then
+  if (pgcManutencao.ActivePage.Name = 'tsFinalizar') then
     AjustarControlesTela('RECEBER');
 end;
 

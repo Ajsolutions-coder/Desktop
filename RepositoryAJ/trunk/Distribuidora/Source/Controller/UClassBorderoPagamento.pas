@@ -87,6 +87,8 @@ uses UClassGlobal, UDMBorderoPagamento, System.SysUtils, DB, FireDAC.Comp.Client
   procedure IniciarCadastroConf();
   procedure FinalizarCadastroConf(Botao: string);
 
+  procedure IncluirBorderoPagamentoItemNovo(pPagamento: Integer; pValor, pValorMulta, pValorJuros: Currency);
+
 implementation
 
 uses UClassFornecedor, UClassPagamento, UClassChequeEmitido, UDMChequeRecebido,
@@ -146,7 +148,7 @@ begin
   begin
     vBorderoID   := DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_ID.AsString;
     vBorderoDesc := 'PAGO P/: ' + UClassFornecedor.RetornarDadosFornecedor(DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_FORNECEDOR.AsInteger).ForRSocialNome;
-    if (Acao = 'I') then
+    if (Acao = 'I') or (Acao = 'A') then
     begin
       // Calcular totais Bordero
       UClassBorderoPagamento.CalcularValorBordero(Acao);
@@ -230,7 +232,7 @@ begin
   end;
   if (Botao = 'CAN') then
   begin
-    if (Acao = 'I') then
+    if (Acao = 'I') or (Acao = 'A') then
     begin
       if (not(DMBorderoPagamento.fdqryTB_BORDERO_PAG.Active)) then
         Exit;
@@ -2072,6 +2074,37 @@ begin
   end;
   DMBorderoPagamento.fdqryBORDERO_PAGAMENTO_CONFIG.Close;
   UClassAuditoria.FecharQueryAuditoriaRegistro;
+end;
+
+procedure IncluirBorderoPagamentoItemNovo(pPagamento: Integer; pValor, pValorMulta, pValorJuros: Currency);
+var
+  Query: TFDQuery;
+begin
+  // Incluir Recebimento no Borderô
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DmBase.fdconBase;
+    Query.Transaction := DMBorderoPagamento.fdtrnsBorderoPagamento;
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('insert into tb_bordero_pagamento_item (bpi_empresa, bpi_bordero_pagamento, bpi_sequencial, bpi_pagamento,                                                              ');
+    Query.SQL.Add('                                          bpi_valor_aberto, bpi_valor_pago)                                      ');
+    Query.SQL.Add('values (:bpi_empresa, :bpi_bordero_pagamento, :bpi_sequencial, :bpi_pagamento,                                                                ');
+    Query.SQL.Add('        :bpi_valor_aberto, :bpi_valor_pago)                                                                                      ');
+    Query.ParamByName('bpi_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('bpi_bordero_pagamento').AsInteger := DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_ID.AsInteger;
+    Query.ParamByName('bpi_sequencial').AsInteger := UClassBorderoPagamento.SequencialBorderoPagamentoItem(DMBorderoPagamento.fdqryTB_BORDERO_PAGBDP_ID.AsInteger);
+    Query.ParamByName('bpi_pagamento').AsInteger := pPagamento;
+
+    Query.ParamByName('bpi_valor_aberto').AsFloat := pValor;
+    //Query.ParamByName('bpi_valor_juros').AsFloat := pValorJuros;
+    //Query.ParamByName('bpi_valor_multa').AsFloat := pValorMulta;
+    //Query.ParamByName('bpi_valor_pago').AsFloat := 0;
+    Query.ExecSQL;
+    Query.Close;
+  finally
+    FreeAndNil(Query);
+  end;
 end;
 
 end.

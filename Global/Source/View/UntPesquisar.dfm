@@ -23,8 +23,6 @@ object FrmPesquisar: TFrmPesquisar
     Height = 60
     Align = alBottom
     TabOrder = 1
-    ExplicitTop = 496
-    ExplicitWidth = 778
     object btnCancelar: TcxButton
       Left = 579
       Top = 1
@@ -45,7 +43,6 @@ object FrmPesquisar: TFrmPesquisar
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnCancelarClick
-      ExplicitLeft = 575
     end
     object btnConfirmar: TcxButton
       Left = 680
@@ -67,7 +64,6 @@ object FrmPesquisar: TFrmPesquisar
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnConfirmarClick
-      ExplicitLeft = 676
     end
   end
   object pnlResultado: TPanel
@@ -90,8 +86,6 @@ object FrmPesquisar: TFrmPesquisar
     Padding.Bottom = 3
     ParentFont = False
     TabOrder = 0
-    ExplicitWidth = 778
-    ExplicitHeight = 496
     object grpFiltro: TGroupBox
       Left = 5
       Top = 5
@@ -106,7 +100,6 @@ object FrmPesquisar: TFrmPesquisar
       Font.Style = [fsBold]
       ParentFont = False
       TabOrder = 0
-      ExplicitWidth = 768
       DesignSize = (
         772
         74)
@@ -153,7 +146,6 @@ object FrmPesquisar: TFrmPesquisar
         TabOrder = 0
         OnKeyDown = edtFiltroKeyDown
         OnKeyUp = edtFiltroKeyUp
-        ExplicitWidth = 747
         Width = 751
       end
       object chkTodaParte: TcxCheckBox
@@ -178,7 +170,6 @@ object FrmPesquisar: TFrmPesquisar
         StyleHot.TextStyle = []
         TabOrder = 2
         Visible = False
-        ExplicitLeft = 684
       end
       object cbbFiltro: TcxComboBox
         Left = 503
@@ -212,8 +203,6 @@ object FrmPesquisar: TFrmPesquisar
       Font.Style = []
       ParentFont = False
       TabOrder = 1
-      ExplicitWidth = 768
-      ExplicitHeight = 412
       object cxgrdbtblvwGridDBPesquisa: TcxGridDBTableView
         Navigator.Buttons.CustomButtons = <>
         FilterBox.Visible = fvNever

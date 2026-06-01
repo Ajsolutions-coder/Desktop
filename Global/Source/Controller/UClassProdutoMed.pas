@@ -99,7 +99,8 @@ begin
                                      QryMedAnterior,
                                      QryMedNovo,
                                      DMProduto.fdtrnsProduto,
-                                     TGlobal.GetInstance.UsuId, '0');
+                                     TGlobal.GetInstance.UsuId,
+                                     '0');
       end;
     end;
   end;

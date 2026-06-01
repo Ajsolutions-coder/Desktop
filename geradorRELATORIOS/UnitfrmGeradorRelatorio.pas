@@ -3,32 +3,205 @@ unit UnitfrmGeradorRelatorio;
 interface
 
 uses
-  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, ImgList, DB, ExtCtrls, ComCtrls, StdCtrls,
-  TDBXtreerelatorio, FMTBcd, DBClient, Provider, SqlExpr,
-  System.ImageList, FireDAC.Comp.Client, FireDAC.Stan.Intf,
-  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
-  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
-  FireDAC.Comp.DataSet, ACBrBase, ACBrEnterTab, UnitfrmNovaPastaRel, UnitfrmNovoRelatorio,
-  UPrincipal, cxGraphics, cxLookAndFeels, cxLookAndFeelPainters, Vcl.Menus,
-  dxSkinsCore, dxSkinBlack, dxSkinBlue, dxSkinBlueprint, dxSkinCaramel,
-  dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide, dxSkinDevExpressDarkStyle,
-  dxSkinDevExpressStyle, dxSkinFoggy, dxSkinGlassOceans, dxSkinHighContrast,
-  dxSkiniMaginary, dxSkinLilian, dxSkinLiquidSky, dxSkinLondonLiquidSky,
-  dxSkinMcSkin, dxSkinMetropolis, dxSkinMetropolisDark, dxSkinMoneyTwins,
-  dxSkinOffice2007Black, dxSkinOffice2007Blue, dxSkinOffice2007Green,
-  dxSkinOffice2007Pink, dxSkinOffice2007Silver, dxSkinOffice2010Black,
-  dxSkinOffice2010Blue, dxSkinOffice2010Silver, dxSkinOffice2013DarkGray,
-  dxSkinOffice2013LightGray, dxSkinOffice2013White, dxSkinPumpkin, dxSkinSeven,
-  dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
-  dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
-  dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, cxButtons, dxSkinBasic, dxSkinOffice2016Colorful,
-  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
-  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
-  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light;
+  Winapi.Windows,
+  Winapi.Messages,
+  Winapi.ShellAPI,
 
+  System.SysUtils,
+  System.Variants,
+  System.Classes,
+  System.ImageList,
+  System.Actions,
+  System.UITypes,
+  DateUtils,
+  IniFiles,
+
+  Vcl.Graphics,
+  Vcl.Controls,
+  Vcl.Forms,
+  Vcl.Dialogs,
+  Vcl.ImgList,
+
+  Vcl.ExtCtrls,
+  Vcl.ComCtrls,
+  Vcl.StdCtrls,
+  Vcl.Menus,
+  Vcl.Buttons,
+  Vcl.AppEvnts,
+  Vcl.ActnList,
+  Vcl.PlatformDefaultStyleActnCtrls,
+  Vcl.ActnMan,
+  Vcl.ActnMenus,
+  Vcl.Mask,
+  Vcl.HtmlHelpViewer,
+  Vcl.ToolWin,
+  Vcl.ActnCtrls,
+
+  Data.DB,
+
+  FMTBcd,
+  Provider,
+  SqlExpr,
+  ClipBrd,
+
+  FireDAC.Comp.Client,
+  FireDAC.Comp.DataSet,
+  FireDAC.Stan.Intf,
+  FireDAC.Stan.Option,
+  FireDAC.Stan.Param,
+  FireDAC.Stan.Error,
+  FireDAC.DatS,
+  FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf,
+  FireDAC.Stan.Async,
+  FireDAC.DApt,
+
+  ACBrBase,
+  ACBrEnterTab,
+
+  cxGraphics,
+  cxLookAndFeels,
+  cxLookAndFeelPainters,
+  cxButtons,
+  cxStyles,
+  cxPC,
+  cxGridLevel,
+  cxGridCustomTableView,
+  cxGridDBTableView,
+  cxGrid,
+  cxTextEdit,
+  cxControls,
+  cxContainer,
+  cxEdit,
+  cxCustomData,
+  cxDBData,
+  cxClasses,
+  cxGridCustomView,
+  cxGridTableView,
+  cxGridCustomPopupMenu,
+  cxGridPopupMenu,
+  cxGridExportLink,
+  cxFilter,
+  cxData,
+  cxDataStorage,
+  cxNavigator,
+  cxDrawTextUtils,
+  cxMaskEdit,
+  cxDropDownEdit,
+  cxDBEdit,
+  cxLookupEdit,
+  cxDBLookupEdit,
+  cxDBLookupComboBox,
+  cxImageList,
+  cxCheckBox,
+  cxProgressBar,
+
+  dxCore,
+  dxSkinsCore,
+  dxSkinsDefaultPainters,
+  dxSkinscxPCPainter,
+  dxSkinsdxBarPainter,
+  dxSkinsdxRibbonPainter,
+  dxBarBuiltInMenu,
+  dxDateRanges,
+  dxScrollbarAnnotations,
+  dxUIAClasses,
+
+  dxSkinBasic,
+  dxSkinBlack,
+  dxSkinBlue,
+  dxSkinBlueprint,
+  dxSkinCaramel,
+  dxSkinCoffee,
+  dxSkinDarkRoom,
+  dxSkinDarkSide,
+  dxSkinDevExpressDarkStyle,
+  dxSkinDevExpressStyle,
+  dxSkinFoggy,
+  dxSkinGlassOceans,
+  dxSkinHighContrast,
+  dxSkiniMaginary,
+  dxSkinLilian,
+  dxSkinLiquidSky,
+  dxSkinLondonLiquidSky,
+  dxSkinMcSkin,
+  dxSkinMetropolis,
+  dxSkinMetropolisDark,
+  dxSkinMoneyTwins,
+  dxSkinOffice2007Black,
+  dxSkinOffice2007Blue,
+  dxSkinOffice2007Green,
+  dxSkinOffice2007Pink,
+  dxSkinOffice2007Silver,
+  dxSkinOffice2010Black,
+  dxSkinOffice2010Blue,
+  dxSkinOffice2010Silver,
+  dxSkinOffice2013DarkGray,
+  dxSkinOffice2013LightGray,
+  dxSkinOffice2013White,
+  dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark,
+  dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White,
+  dxSkinPumpkin,
+  dxSkinSeven,
+  dxSkinSevenClassic,
+  dxSkinSharp,
+  dxSkinSharpPlus,
+  dxSkinSilver,
+  dxSkinSpringTime,
+  dxSkinStardust,
+  dxSkinSummer2008,
+  dxSkinTheAsphaltWorld,
+  dxSkinTheBezier,
+  dxSkinValentine,
+  dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light,
+  dxSkinVS2010,
+  dxSkinWhiteprint,
+  dxSkinWXI,
+  dxSkinXmas2008Blue,
+
+  dxPScxGridLnk,
+  dxPSCore,
+  dxPScxCommon,
+  dxPSGlbl,
+  dxPSUtl,
+  dxPSEngn,
+  dxPrnPg,
+  dxBkgnd,
+  dxWrap,
+  dxPrnDev,
+  dxPSCompsProvider,
+  dxPSFillPatterns,
+  dxPSEdgePatterns,
+  dxPSPDFExportCore,
+  dxPSPDFExport,
+  dxPSPrVwStd,
+  dxPSPrVwAdv,
+  dxPSPrVwRibbon,
+  dxPScxPageControlProducer,
+  dxPScxGridLayoutViewLnk,
+  dxPScxEditorProducers,
+  dxPScxExtEditorProducers,
+
+  JvExMask,
+  JvToolEdit,
+  JvExStdCtrls,
+  JvCombobox,
+
+  TDBXtreerelatorio,
+  UnitfrmNovaPastaRel,
+  UnitfrmNovoRelatorio,
+  UPrincipal,
+  UClassGlobal,
+  UClassImpressoes,
+  UDMImpressoes,
+  UManImpressoesTela,
+  UGeradorRelatorio;
 type
   TfrmGeradorRelatorio = class(TForm)
     pnlPrincipal: TPanel;
@@ -75,9 +248,9 @@ type
     procedure btnAlteraPastaClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure btnNovoApartirOutroClick(Sender: TObject);
-    procedure btnFecharClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure lvRelatoriosClick(Sender: TObject);
+    procedure btnFecharClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -91,7 +264,7 @@ var
 implementation
 
 uses UnitfrmReconcileError, UnitfrmGeradorRelatorioDesigner, UnitfrmAlteraPasta,
-  UDMBase, UDMGeradorRelatorios, UGeradorRelatorio, UClassGlobal, UFrmHome;
+  UDMBase, UDMGeradorRelatorios, UFrmHome, UManRelatorios;
 
 {$R *.dfm}
 
@@ -164,7 +337,7 @@ begin
     begin
       ModificouRelatorios := true;
       MostraRelatorios(Sender);
-      FrmHome.ConstruirArvoreRelatorios;
+      //frmManRelatorios.ConstruirArvoreRelatorios;
     end;
   finally
     FreeAndNil(frmAlteraPasta);
@@ -226,7 +399,7 @@ begin
       begin
         ModificouRelatorios := true;
         MostraRelatorios(Sender);
-        FrmHome.ConstruirArvoreRelatorios;
+        //frmManRelatorios.ConstruirArvoreRelatorios;
       end;
     end;
   finally
@@ -251,7 +424,7 @@ begin
   begin
     Tree_PastaRelatorio.DeletaConta(Tree_PastaRelatorio.Selected);
     ModificouRelatorios := true;
-    FrmHome.ConstruirArvoreRelatorios;
+    //frmManRelatorios.ConstruirArvoreRelatorios;
   end;
 
 end;
@@ -277,16 +450,36 @@ begin
     end;
     ModificouRelatorios := true;
     MostraRelatorios(Sender);
-    FrmHome.ConstruirArvoreRelatorios;
+    //frmManRelatorios.ConstruirArvoreRelatorios;
   end;
 
 end;
 
 procedure TfrmGeradorRelatorio.btnFecharClick(Sender: TObject);
 begin
-  self.close;
-//  keybd_event(27, 0, KEYEVENTF_EXTENDEDKEY, 0);
-//  keybd_event(27, 0, KEYEVENTF_KEYUP, 0);
+  // BUG #7 corrigido: usa 'is' em vez de comparar ClassName por string,
+  // alem de verificar se Parent esta atribuido.
+  try
+    if Assigned(Self.Parent) and (Self.Parent is TcxTabSheet) then
+    begin
+      keybd_event(27, 0, KEYEVENTF_EXTENDEDKEY, 0);
+      keybd_event(27, 0, KEYEVENTF_KEYUP, 0);
+    end
+    else
+      Close;
+  except
+    Close;
+  end;
+
+end;
+
+procedure TfrmGeradorRelatorio.FormClose(Sender: TObject;
+  var Action: TCloseAction);
+begin
+  tmr_VerificaRel.Enabled := False;
+
+  frmGeradorRelatorio := nil;
+  Action := caFree;
 end;
 
 procedure TfrmGeradorRelatorio.btnNovoApartirOutroClick(Sender: TObject);
@@ -380,7 +573,7 @@ begin
       begin
         ModificouRelatorios := true;
         MostraRelatorios(Sender);
-        FrmHome.ConstruirArvoreRelatorios;
+        //frmManRelatorios.ConstruirArvoreRelatorios;
       end;
     end;
   finally
@@ -416,7 +609,7 @@ begin
     begin
       Tree_PastaRelatorio.InsereConta(inttostr(NovoTag),'12',frmNovaPastaRel.edt_nome.Text,frmNovaPastaRel.edt_descricao.text, iif(frmNovaPastaRel.chkInvisivel.Checked, 'S', 'N'));
       ModificouRelatorios := true;
-      FrmHome.ConstruirArvoreRelatorios;
+
     end;
   finally
     FreeAndNil(frmNovaPastaRel);
@@ -528,7 +721,7 @@ begin
       begin
         ModificouRelatorios := true;
         MostraRelatorios(Sender);
-        FrmHome.ConstruirArvoreRelatorios;
+        //frmManRelatorios.ConstruirArvoreRelatorios;
       end;
     end;
   finally
@@ -554,7 +747,7 @@ begin
     begin
       Tree_PastaRelatorio.RenomeiaConta(Tree_PastaRelatorio.Selected,frmNovaPastaRel.edt_nome.text,frmNovaPastaRel.edt_descricao.text, iif(frmNovaPastaRel.chkInvisivel.Checked, 'S', 'N'));
       ModificouRelatorios := true;
-      FrmHome.ConstruirArvoreRelatorios;
+      //frmManRelatorios.ConstruirArvoreRelatorios;
     end;
   finally
     FreeAndNil(frmNovaPastaRel);
@@ -652,7 +845,7 @@ begin
       begin
         ModificouRelatorios := true;
         MostraRelatorios(Sender);
-        FrmHome.ConstruirArvoreRelatorios;
+        //frmManRelatorios.ConstruirArvoreRelatorios;
       end;
     end;
   finally
@@ -730,19 +923,13 @@ begin
       PastaMae := Tree_PastaRelatorio.PegaCdPasta(Tree_PastaRelatorio.selected);
       Tree_PastaRelatorio.InsereConta(inttostr(NovoTag),PastaMae,frmNovaPastaRel.edt_nome.Text,frmNovaPastaRel.edt_descricao.text, iif(frmNovaPastaRel.chkInvisivel.Checked, 'S', 'N'));
       ModificouRelatorios := true;
-      FrmHome.ConstruirArvoreRelatorios;
+      //frmManRelatorios.ConstruirArvoreRelatorios;
     end;
   finally
     FreeAndNil(frmNovaPastaRel);
   end;
 end;
 
-procedure TfrmGeradorRelatorio.FormClose(Sender: TObject;
-  var Action: TCloseAction);
-begin
-  Action := Cafree;
-  FrmHome.ConstruirArvoreRelatorios;
-end;
 
 procedure TfrmGeradorRelatorio.FormCreate(Sender: TObject);
 begin

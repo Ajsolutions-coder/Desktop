@@ -1,49 +1,52 @@
 inherited FrmFtrBorderoBoleto: TFrmFtrBorderoBoleto
   Caption = 'Filtro de Border'#244' de Boletos'
-  ClientHeight = 252
+  ClientHeight = 263
   ClientWidth = 617
-  ExplicitWidth = 623
-  ExplicitHeight = 281
-  PixelsPerInch = 96
+  ExplicitWidth = 633
+  ExplicitHeight = 302
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 206
+    Top = 203
     Width = 617
-    ExplicitTop = 206
+    ExplicitTop = 192
     ExplicitWidth = 617
-    inherited btnFechar: TBitBtn
-      Left = 485
-      ExplicitLeft = 485
+    inherited btnCancelar: TcxButton
+      Left = 312
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 312
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 484
-      ExplicitLeft = 484
+    inherited btnConfirmar: TcxButton
+      Left = 413
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 413
     end
-    inherited btnCancelar: TBitBtn
-      Left = 356
-      ExplicitLeft = 356
+    inherited btnFechar: TcxButton
+      Left = 514
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 514
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 617
-    Height = 206
+    Height = 203
     ExplicitWidth = 617
-    ExplicitHeight = 206
+    ExplicitHeight = 192
     inherited pgcManutencao: TPageControl
       Width = 613
-      Height = 202
+      Height = 199
       ExplicitWidth = 613
-      ExplicitHeight = 202
+      ExplicitHeight = 188
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 605
-        ExplicitHeight = 174
+        ExplicitHeight = 171
         inherited pnlDadosPrincipais: TPanel
           Width = 605
-          Height = 174
+          Height = 171
           ExplicitWidth = 605
-          ExplicitHeight = 174
+          ExplicitHeight = 160
           object pnl1: TPanel
             Left = 2
             Top = 2

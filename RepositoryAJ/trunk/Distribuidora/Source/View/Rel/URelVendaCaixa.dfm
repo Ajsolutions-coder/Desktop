@@ -1,47 +1,48 @@
 inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
   Caption = 'Relat'#243'rio de Vendas por Caixas'
-  ClientHeight = 422
   ClientWidth = 620
+  StyleElements = [seFont, seClient, seBorder]
   ExplicitWidth = 636
-  ExplicitHeight = 461
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 362
     Width = 620
-    ExplicitWidth = 628
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 362
+    ExplicitWidth = 620
     inherited btnCancelar: TBitBtn
-      Left = 370
-      Top = 6
-      ExplicitLeft = 370
-      ExplicitTop = 6
+      Left = 374
+      DoubleBuffered = True
+      ExplicitLeft = 374
+      ExplicitTop = 2
     end
     inherited btnConfirmar: TBitBtn
-      Left = 498
-      Top = 6
+      Left = 496
+      DoubleBuffered = True
       OnClick = btnConfirmarClick
-      ExplicitLeft = 498
-      ExplicitTop = 6
+      ExplicitLeft = 496
+      ExplicitTop = 2
     end
   end
   inherited pnlDados: TPanel
     Width = 620
-    Height = 362
-    ExplicitWidth = 628
-    ExplicitHeight = 363
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 620
+    ExplicitHeight = 362
     inherited pgcManutencao: TPageControl
-      Width = 620
-      Height = 359
-      ExplicitWidth = 624
+      Width = 616
+      ExplicitWidth = 616
+      ExplicitHeight = 358
       inherited tsFiltros: TTabSheet
-        ExplicitWidth = 612
-        ExplicitHeight = 331
+        ExplicitWidth = 608
         inherited pnlFiltros: TPanel
-          Width = 612
-          ExplicitWidth = 616
+          Width = 608
+          Height = 330
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 608
           object pnlTopo: TPanel
             Left = 2
             Top = 2
-            Width = 608
+            Width = 604
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -49,7 +50,6 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 612
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -136,7 +136,6 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 4
-              ExplicitWidth = 232
               object lbl1: TLabel
                 Left = 10
                 Top = 17
@@ -281,12 +280,11 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 612
             object grpCaixa: TGroupBox
               AlignWithMargins = True
               Left = 350
               Top = 7
-              Width = 255
+              Width = 247
               Height = 69
               Align = alClient
               Caption = '| Caixa |'
@@ -361,8 +359,7 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
-                ExplicitWidth = 141
-                Width = 133
+                Width = 125
               end
             end
             object grpVendedor: TGroupBox
@@ -459,12 +456,11 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 3
-            ExplicitWidth = 612
             object grpProduto: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 478
+              Width = 474
               Height = 69
               Align = alClient
               Caption = '| Usu'#225'rio |'
@@ -475,7 +471,6 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 482
               DesignSize = (
                 474
                 69)
@@ -540,7 +535,6 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
                 StyleDisabled.Color = clWindow
                 StyleDisabled.TextColor = clBackground
                 TabOrder = 1
-                ExplicitWidth = 366
                 Width = 358
               end
             end
@@ -559,7 +553,6 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 495
               object cbbResumo: TJvComboBox
                 Left = 10
                 Top = 32
@@ -594,12 +587,11 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 612
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 598
+              Width = 590
               Height = 69
               Align = alClient
               Caption = '| Cliente |'
@@ -703,6 +695,7 @@ inherited FrmRelVendaCaixa: TFrmRelVendaCaixa
         ExplicitWidth = 608
         inherited pnlConfRDPrint: TPanel
           Width = 616
+          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 616
         end
       end

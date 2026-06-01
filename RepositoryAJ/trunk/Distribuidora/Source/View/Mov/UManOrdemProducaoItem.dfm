@@ -2,46 +2,49 @@ inherited FrmManOrdemProducaoItem: TFrmManOrdemProducaoItem
   Caption = 'Manuten'#231#227'o de Itens da Ordem de Produ'#231#227'o'
   ClientHeight = 212
   ClientWidth = 643
-  ExplicitWidth = 649
-  ExplicitHeight = 241
-  PixelsPerInch = 96
+  ExplicitWidth = 659
+  ExplicitHeight = 251
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 166
+    Top = 152
     Width = 643
     ExplicitTop = 166
     ExplicitWidth = 643
-    inherited btnFechar: TBitBtn
-      Left = 511
-      ExplicitLeft = 511
+    inherited btnCancelar: TcxButton
+      Left = 382
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 382
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 510
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 510
     end
-    inherited btnCancelar: TBitBtn
-      Left = 382
-      ExplicitLeft = 382
+    inherited btnFechar: TcxButton
+      Left = 511
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 511
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 643
-    Height = 166
+    Height = 152
     ExplicitWidth = 643
     ExplicitHeight = 166
     inherited pgcManutencao: TPageControl
       Width = 639
-      Height = 162
+      Height = 148
       ExplicitWidth = 639
       ExplicitHeight = 162
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 631
-        ExplicitHeight = 134
+        ExplicitHeight = 120
         inherited pnlDadosPrincipais: TPanel
           Width = 631
-          Height = 134
+          Height = 120
           ExplicitWidth = 631
           ExplicitHeight = 134
           object grpItem: TGroupBox
@@ -49,7 +52,7 @@ inherited FrmManOrdemProducaoItem: TFrmManOrdemProducaoItem
             Left = 5
             Top = 5
             Width = 621
-            Height = 124
+            Height = 110
             Align = alClient
             Caption = '| Dados Produto / Servi'#231'o |'
             Font.Charset = DEFAULT_CHARSET
@@ -59,6 +62,7 @@ inherited FrmManOrdemProducaoItem: TFrmManOrdemProducaoItem
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
+            ExplicitHeight = 124
             object lbl1: TLabel
               Left = 10
               Top = 19

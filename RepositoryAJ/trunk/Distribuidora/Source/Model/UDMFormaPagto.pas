@@ -87,6 +87,10 @@ type
     fdqryTB_FORMA_PAGTOFPG_USAR_IMPORTADOS: TStringField;
     fdqryTB_FORMA_PAGTOFPG_FOTO: TStringField;
     fdqryTB_FORMA_PAGTOFPG_IMAGEM: TBlobField;
+    fdqryTB_FORMA_PAGTOFPG_USAR_CUPOM_EXPRESSO: TStringField;
+    fdqryLISTA_FORMA_PAGTOFPG_USAR_NFE: TStringField;
+    fdqryLISTA_FORMA_PAGTOFPG_USAR_AUTO: TStringField;
+    fdqryLISTA_FORMA_PAGTOFPG_USAR_CUPOM_EXPRESSO: TStringField;
   private
     { Private declarations }
   public

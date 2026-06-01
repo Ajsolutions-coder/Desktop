@@ -1,5 +1,4 @@
 object DMBorderoPagamento: TDMBorderoPagamento
-  OldCreateOrder = False
   Height = 564
   Width = 1052
   object fdtrnsBorderoPagamento: TFDTransaction
@@ -263,38 +262,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
     Connection = DMBase.fdconBase
     Transaction = fdtrnsBorderoPagamento
     SQL.Strings = (
-      'select '
-      '    tb_bordero_pagamento.bdp_empresa,'
-      '    tb_bordero_pagamento.bdp_id,'
-      '    tb_bordero_pagamento.bdp_fornecedor,'
-      '    tb_bordero_pagamento.bdp_dt_lancamento,'
-      '    tb_bordero_pagamento.bdp_dt_emissao,'
-      '    tb_bordero_pagamento.bdp_qtde_cheque_emitido,'
-      '    tb_bordero_pagamento.bdp_valor_cheque_emitido,'
-      '    tb_bordero_pagamento.bdp_quantidade_pagamento,'
-      '    tb_bordero_pagamento.bdp_valor_pagamento,'
-      '    tb_bordero_pagamento.bdp_quantidade_credito,'
-      '    tb_bordero_pagamento.bdp_valor_credito,'
-      '    tb_bordero_pagamento.bdp_quantidade_juros,'
-      '    tb_bordero_pagamento.bdp_valor_juros,'
-      '    tb_bordero_pagamento.bdp_valor_total_pagar,'
-      '    tb_bordero_pagamento.bdp_valor_mov_bancaria,'
-      '    tb_bordero_pagamento.bdp_valor_pago_dinheiro,'
-      '    tb_bordero_pagamento.bdp_valor_pago_cartao,'
-      '    tb_bordero_pagamento.bdp_valor_pago_cartao_deb,'
-      '    tb_bordero_pagamento.bdp_qtde_cheque_rec,'
-      '    tb_bordero_pagamento.bdp_valor_pago_cheque_rec,'
-      '    tb_bordero_pagamento.bdp_valor_pago_total,'
-      '    tb_bordero_pagamento.bdp_usuario,'
-      '    tb_bordero_pagamento.bdp_status,'
-      '    tb_bordero_pagamento.bdp_caixa,'
-      '    tb_bordero_pagamento.bdp_conta,'
-      '    tb_bordero_pagamento.bdp_ecf,'
-      '    tb_bordero_pagamento.bdp_pag_plano_contas_dinheiro,'
-      '    tb_bordero_pagamento.bdp_pag_plano_contas_cheque,'
-      '    tb_bordero_pagamento.bdp_pag_plano_contas_transf,'
-      '    tb_bordero_pagamento.bdp_pag_plano_contas_cartao,'
-      '    tb_bordero_pagamento.bdp_pag_plano_contas_cartao_deb'
+      'select *'
       'from tb_bordero_pagamento'
       'where '
       '   ('
@@ -606,13 +574,21 @@ object DMBorderoPagamento: TDMBorderoPagamento
       Precision = 18
       Size = 2
     end
+    object fdqryTB_BORDERO_PAGBDP_FECHAMENTO: TIntegerField
+      FieldName = 'BDP_FECHAMENTO'
+      Origin = 'BDP_FECHAMENTO'
+    end
+    object fdqryTB_BORDERO_PAGBDP_ECF_FECHAMENTO: TIntegerField
+      FieldName = 'BDP_ECF_FECHAMENTO'
+      Origin = 'BDP_ECF_FECHAMENTO'
+    end
     object fdqryTB_BORDERO_PAGBDP_PAG_PLANO_CONTAS_DINHEIRO: TBCDField
       FieldName = 'BDP_PAG_PLANO_CONTAS_DINHEIRO'
       Origin = 'BDP_PAG_PLANO_CONTAS_DINHEIRO'
       Precision = 18
       Size = 2
     end
-    object fdqryTB_BORDERO_PAGBDP_PAG_PLANO_CONTAS_CHEQUE: TLargeintField
+    object fdqryTB_BORDERO_PAGBDP_PAG_PLANO_CONTAS_CHEQUE: TIntegerField
       FieldName = 'BDP_PAG_PLANO_CONTAS_CHEQUE'
       Origin = 'BDP_PAG_PLANO_CONTAS_CHEQUE'
     end
@@ -622,11 +598,11 @@ object DMBorderoPagamento: TDMBorderoPagamento
       Precision = 18
       Size = 2
     end
-    object fdqryTB_BORDERO_PAGBDP_PAG_PLANO_CONTAS_CARTAO: TLargeintField
+    object fdqryTB_BORDERO_PAGBDP_PAG_PLANO_CONTAS_CARTAO: TIntegerField
       FieldName = 'BDP_PAG_PLANO_CONTAS_CARTAO'
       Origin = 'BDP_PAG_PLANO_CONTAS_CARTAO'
     end
-    object fdqryTB_BORDERO_PAGBDP_PAG_PLANO_CONTAS_CARTAO_DEB: TLargeintField
+    object fdqryTB_BORDERO_PAGBDP_PAG_PLANO_CONTAS_CARTAO_DEB: TIntegerField
       FieldName = 'BDP_PAG_PLANO_CONTAS_CARTAO_DEB'
       Origin = 'BDP_PAG_PLANO_CONTAS_CARTAO_DEB'
     end
@@ -1877,6 +1853,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
       'FOR_RSOCIAL_NOME=FOR_RSOCIAL_NOME')
     DataSet = fdqryREL_BORDERO_PAG_ITEM
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 904
     Top = 87
   end
@@ -1903,6 +1880,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
       'CLI_RSOCIAL_NOME=CLI_RSOCIAL_NOME')
     DataSet = fdqryREL_BORDERO_PAG_CHEQUE
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 904
     Top = 134
   end
@@ -1923,11 +1901,12 @@ object DMBorderoPagamento: TDMBorderoPagamento
       'BCO_NOME_BANCO=BCO_NOME_BANCO')
     DataSet = fdqryREL_BORDERO_PAG_CH_EMITIDO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 904
     Top = 181
   end
   object frxrprtREL_BORDERO_PAGAMENTO: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -2032,6 +2011,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -2041,6 +2021,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -2050,6 +2031,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -2059,6 +2041,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -2067,6 +2050,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -2075,6 +2059,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -2089,12 +2074,20 @@ object DMBorderoPagamento: TDMBorderoPagamento
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 145.511811023622000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Top = 85.842610000000000000
           Width = 1046.929810000000000000
           Height = 58.582677165354300000
@@ -2107,6 +2100,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.125850000000000000
           Top = 3.779530000000000000
           Width = 374.173470000000000000
@@ -2116,11 +2110,13 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.125850000000000000
           Top = 34.015770000000000000
           Width = 374.173470000000000000
@@ -2130,6 +2126,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
@@ -2137,6 +2134,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.125850000000000000
           Top = 61.031540000000000000
           Width = 374.173470000000000000
@@ -2147,6 +2145,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: [Date] Hora: [Time]     P'#225'gina: [Page]')
           ParentFont = False
@@ -2158,6 +2157,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
             end>
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 394.630167800000000000
           Top = 3.779530000000000000
           Width = 359.055118110000000000
@@ -2167,6 +2167,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -16
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -2174,6 +2175,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.125850000000000000
           Top = 86.929190000000000000
           Width = 752.126470000000000000
@@ -2183,11 +2185,13 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Dt. Emiss'#227'o: [frxDBDatasetREL_BORDERO_PAG."BDP_DT_EMISSAO"]')
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.125850000000000000
           Top = 105.929190000000000000
           Width = 752.126470000000000000
@@ -2197,11 +2201,13 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Status: [frxDBDatasetREL_BORDERO_PAG."BDP_STATUS"]')
           ParentFont = False
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.125850000000000000
           Top = 124.606370000000000000
           Width = 752.126470000000000000
@@ -2211,6 +2217,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             
               'Fornecedor: [<frxDBDatasetREL_BORDERO_PAG."BDP_FORNECEDOR">] - [' +
@@ -2220,6 +2227,11 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 306.141930000000000000
         Width = 755.906000000000000000
@@ -2229,6 +2241,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2243,6 +2256,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_ITEMPAG_STATUS: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.716760000000000000
           Top = 1.889763780000010000
           Width = 56.692879210000000000
@@ -2255,6 +2269,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_ITEM."PAG_STATUS"]')
@@ -2263,6 +2278,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_ITEMPAG_TIPO: TfrxMemoView
+          AllowVectorExport = True
           Left = 60.385900000000000000
           Top = 1.889763780000010000
           Width = 26.456656300000000000
@@ -2275,6 +2291,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_ITEM."PAG_TIPO"]')
@@ -2283,6 +2300,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_ITEMPAG_DOCUMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 88.756030000000000000
           Top = 1.889763780000010000
           Width = 83.149660000000000000
@@ -2295,6 +2313,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_ITEM."PAG_DOCUMENTO"]')
@@ -2303,6 +2322,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_ITEMPAG_DT_EMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 174.055350000000000000
           Top = 1.889763780000010000
           Width = 60.472426300000000000
@@ -2315,6 +2335,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_ITEM."PAG_DT_EMISSAO"]')
@@ -2323,6 +2344,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_ITEMPAG_DT_VENCIMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 236.984540000000000000
           Top = 1.889763780000010000
           Width = 60.472440940000000000
@@ -2335,6 +2357,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_ITEM."PAG_DT_VENCIMENTO"]')
@@ -2343,6 +2366,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_ITEMVALOR_DOCUMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 298.913730000000000000
           Top = 1.889763780000010000
           Width = 94.488250000000000000
@@ -2357,6 +2381,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_ITEM."BPI_VALOR_ABERTO"]')
@@ -2365,6 +2390,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 395.409710000000000000
           Top = 1.889763780000000000
           Width = 360.944881890000000000
@@ -2376,6 +2402,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetREL_BORDERO_PAG_ITEM."PAG_FORNECEDOR"] - [frxDBData' +
@@ -2392,12 +2419,18 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object GroupHeader1: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 55.354360000000000000
         Top = 226.771800000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetREL_BORDERO_PAG_ITEM."BPI_EMPRESA"'
         object Memo25: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 55.354360000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2409,6 +2442,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           ParentFont = False
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.905511811024000000
           Height = 34.015770000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2424,6 +2458,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.716760000000000000
           Top = 36.456710000000000000
           Width = 56.692950000000000000
@@ -2435,12 +2470,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Status')
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 60.385900000000000000
           Top = 36.456710000000000000
           Width = 26.456710000000000000
@@ -2452,12 +2489,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Tipo')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
+          AllowVectorExport = True
           Left = 88.756030000000000000
           Top = 36.456710000000000000
           Width = 83.149660000000000000
@@ -2469,12 +2508,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'N'#186' Documento')
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 174.055350000000000000
           Top = 36.456710000000000000
           Width = 60.472426300000000000
@@ -2486,12 +2527,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Emiss'#227'o')
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Left = 236.984540000000000000
           Top = 36.456710000000000000
           Width = 60.472440940000000000
@@ -2503,12 +2546,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data Vcto')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Left = 298.913730000000000000
           Top = 36.456710000000000000
           Width = 94.488250000000000000
@@ -2520,12 +2565,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Documento')
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 395.409710000000000000
           Top = 36.456710000000000000
           Width = 360.944881890000000000
@@ -2535,6 +2582,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Fornecedor')
           ParentFont = False
@@ -2542,12 +2590,18 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 58.582677170000000000
         Top = 393.071120000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetREL_BORDERO_PAG_CH_EMITIDO."CHE_EMPRESA"'
         object Memo31: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 58.582677170000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2561,6 +2615,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.905511810000000000
           Height = 34.015748030000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2576,6 +2631,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.716760000000000000
           Top = 36.283464570000000000
           Width = 56.692950000000000000
@@ -2587,6 +2643,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Status')
@@ -2594,6 +2651,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Left = 60.385900000000000000
           Top = 36.283464570000000000
           Width = 60.472426300000000000
@@ -2605,6 +2663,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'N'#186' Cheque')
@@ -2612,6 +2671,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo34: TfrxMemoView
+          AllowVectorExport = True
           Left = 122.756030000000000000
           Top = 36.283464570000000000
           Width = 109.606306540000000000
@@ -2623,12 +2683,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Ag'#234'ncia / N'#186' Conta')
           ParentFont = False
           VAlign = vaCenter
         end
         object Memo36: TfrxMemoView
+          AllowVectorExport = True
           Left = 234.055350000000000000
           Top = 36.283464570000000000
           Width = 60.472426300000000000
@@ -2640,6 +2702,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Emiss'#227'o')
@@ -2647,6 +2710,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Left = 296.504020000000000000
           Top = 36.283464570000000000
           Width = 60.472440940000000000
@@ -2658,6 +2722,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data Vcto')
@@ -2665,6 +2730,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 358.590910000000000000
           Top = 36.283464570000000000
           Width = 94.488188980000000000
@@ -2676,6 +2742,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Cheque')
@@ -2683,6 +2750,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo39: TfrxMemoView
+          AllowVectorExport = True
           Left = 454.614410000000000000
           Top = 36.283464570000000000
           Width = 300.472450710000000000
@@ -2694,6 +2762,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Banco')
           ParentFont = False
@@ -2702,6 +2771,11 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object MasterData2: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637795275600000
         Top = 476.220780000000000000
         Width = 755.906000000000000000
@@ -2711,6 +2785,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         RowCount = 0
         object mmoLinha2: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637795275600000
           Font.Charset = DEFAULT_CHARSET
@@ -2724,6 +2799,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_CH_EMITIDOCHE_STATUS: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.716760000000000000
           Top = 1.889763780000010000
           Width = 56.692950000000000000
@@ -2735,6 +2811,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CH_EMITIDO."CHE_STATUS"]')
@@ -2743,6 +2820,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_CH_EMITIDOCHE_NUMERO_CHEQUE: TfrxMemoView
+          AllowVectorExport = True
           Left = 60.385900000000000000
           Top = 1.889763780000010000
           Width = 60.472426300000000000
@@ -2754,6 +2832,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CH_EMITIDO."CHE_NUMERO_CHEQUE"]')
@@ -2762,6 +2841,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_CH_EMITIDOCHE_CONTA_BANCARIA: TfrxMemoView
+          AllowVectorExport = True
           Left = 122.756030000000000000
           Top = 1.889763780000010000
           Width = 109.606306540000000000
@@ -2773,6 +2853,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetREL_BORDERO_PAG_CH_EMITIDO."CHE_BANCO_AGENCIA"] / [' +
@@ -2782,6 +2863,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_CH_EMITIDOCHE_DT_EMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 234.055350000000000000
           Top = 1.889763780000010000
           Width = 60.472426300000000000
@@ -2794,6 +2876,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CH_EMITIDO."CHE_DT_EMISSAO"]')
@@ -2802,6 +2885,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_CH_EMITIDOCHE_DT_VENCIMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 296.504020000000000000
           Top = 1.889763780000010000
           Width = 60.472440940000000000
@@ -2814,6 +2898,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CH_EMITIDO."CHE_DT_VENCIMENTO"]')
@@ -2822,6 +2907,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_CH_EMITIDOCHE_VALOR_CHEQUE: TfrxMemoView
+          AllowVectorExport = True
           Left = 358.590910000000000000
           Top = 1.889763780000010000
           Width = 94.488188980000000000
@@ -2836,6 +2922,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CH_EMITIDO."CHE_VALOR_CHEQUE"]')
@@ -2844,6 +2931,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo45: TfrxMemoView
+          AllowVectorExport = True
           Left = 454.614410000000000000
           Top = 1.889763780000010000
           Width = 300.472450710000000000
@@ -2853,6 +2941,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[<frxDBDatasetREL_BORDERO_PAG_CH_EMITIDO."CHE_BANCO">] - [<frxDB' +
@@ -2864,11 +2953,17 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 347.716760000000000000
         Width = 755.906000000000000000
         object Memo30: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2880,6 +2975,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           ParentFont = False
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.716760000000000000
           Top = 3.000000000000000000
           Width = 90.708720000000000000
@@ -2889,11 +2985,13 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde registro(s):')
           ParentFont = False
         end
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Left = 95.165430000000000000
           Top = 3.000000000000000000
           Width = 79.370130000000000000
@@ -2903,11 +3001,13 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             '[COUNT(MasterData1)]')
           ParentFont = False
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Left = 181.409648980000000000
           Top = 3.000000000000000000
           Width = 109.606370000000000000
@@ -2917,12 +3017,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Pagamento(s):')
           ParentFont = False
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 291.354735910000000000
           Top = 3.000000000000000000
           Width = 102.047244090000000000
@@ -2934,6 +3036,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -2944,11 +3047,17 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object GroupFooter2: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 517.795610000000000000
         Width = 755.906000000000000000
         object Memo40: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2960,6 +3069,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           ParentFont = False
         end
         object Memo41: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.716760000000000000
           Top = 3.000000000000110000
           Width = 90.708720000000000000
@@ -2969,11 +3079,13 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde registro(s):')
           ParentFont = False
         end
         object Memo42: TfrxMemoView
+          AllowVectorExport = True
           Left = 92.165430000000000000
           Top = 3.000000000000110000
           Width = 94.488250000000000000
@@ -2983,11 +3095,13 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             '[COUNT(MasterData2)]')
           ParentFont = False
         end
         object Memo43: TfrxMemoView
+          AllowVectorExport = True
           Left = 199.850286300000000000
           Top = 3.000000000000110000
           Width = 147.401670000000000000
@@ -2997,12 +3111,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Cheque(s) Emitido(s):')
           ParentFont = False
         end
         object Memo44: TfrxMemoView
+          AllowVectorExport = True
           Left = 347.252327330000000000
           Top = 3.000000000000110000
           Width = 105.826771650000000000
@@ -3014,6 +3130,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -3024,12 +3141,18 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object GroupHeader3: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 58.582677170000000000
         Top = 563.149970000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetREL_BORDERO_PAG_CHEQUE."BPIC_EMPRESA"'
         object Memo46: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 58.582677170000000000
           Font.Charset = DEFAULT_CHARSET
@@ -3043,6 +3166,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo47: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.905511810000000000
           Height = 34.015748030000000000
           Font.Charset = DEFAULT_CHARSET
@@ -3058,6 +3182,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo48: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.716760000000000000
           Top = 36.283464570000000000
           Width = 56.692950000000000000
@@ -3069,6 +3194,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Status')
@@ -3076,6 +3202,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo49: TfrxMemoView
+          AllowVectorExport = True
           Left = 60.385900000000000000
           Top = 36.283464570000000000
           Width = 60.472426300000000000
@@ -3087,6 +3214,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'N'#186' Cheque')
@@ -3094,6 +3222,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo50: TfrxMemoView
+          AllowVectorExport = True
           Left = 122.756030000000000000
           Top = 36.283464570000000000
           Width = 109.606306540000000000
@@ -3105,12 +3234,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Ag'#234'ncia / N'#186' Conta')
           ParentFont = False
           VAlign = vaCenter
         end
         object Memo52: TfrxMemoView
+          AllowVectorExport = True
           Left = 234.055350000000000000
           Top = 36.283464570000000000
           Width = 60.472426300000000000
@@ -3122,6 +3253,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Emiss'#227'o')
@@ -3129,6 +3261,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo53: TfrxMemoView
+          AllowVectorExport = True
           Left = 296.504020000000000000
           Top = 36.283464570000000000
           Width = 60.472440940000000000
@@ -3140,6 +3273,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data Vcto')
@@ -3147,6 +3281,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo54: TfrxMemoView
+          AllowVectorExport = True
           Left = 358.590910000000000000
           Top = 36.283464570000000000
           Width = 94.488188980000000000
@@ -3158,6 +3293,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Cheque')
@@ -3165,6 +3301,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo55: TfrxMemoView
+          AllowVectorExport = True
           Left = 454.614410000000000000
           Top = 36.283464570000000000
           Width = 124.724490000000000000
@@ -3176,12 +3313,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Banco')
           ParentFont = False
           VAlign = vaCenter
         end
         object Memo70: TfrxMemoView
+          AllowVectorExport = True
           Left = 580.906000000000000000
           Top = 36.283464570000000000
           Width = 173.858380000000000000
@@ -3191,6 +3330,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Cliente')
           ParentFont = False
@@ -3199,6 +3339,11 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object MasterData3: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 646.299630000000000000
         Width = 755.906000000000000000
@@ -3208,6 +3353,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         RowCount = 0
         object mmoLinha3: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -3219,6 +3365,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           ParentFont = False
         end
         object Memo57: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.716760000000000000
           Top = 1.889763779999950000
           Width = 56.692950000000000000
@@ -3230,6 +3377,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CHEQUE."CHR_STATUS"]')
@@ -3238,6 +3386,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo58: TfrxMemoView
+          AllowVectorExport = True
           Left = 60.385900000000000000
           Top = 1.889763779999950000
           Width = 60.472426300000000000
@@ -3249,6 +3398,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CHEQUE."CHR_NUMERO_CHEQUE"]')
@@ -3257,6 +3407,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo59: TfrxMemoView
+          AllowVectorExport = True
           Left = 122.756030000000000000
           Top = 1.889763779999950000
           Width = 109.606306540000000000
@@ -3268,6 +3419,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetREL_BORDERO_PAG_CHEQUE."CHR_NUMERO_AGENCIA"] / [frx' +
@@ -3277,6 +3429,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo61: TfrxMemoView
+          AllowVectorExport = True
           Left = 234.055350000000000000
           Top = 1.889763779999950000
           Width = 60.472426300000000000
@@ -3288,6 +3441,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CHEQUE."CHR_DT_EMISSAO"]')
@@ -3296,6 +3450,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo62: TfrxMemoView
+          AllowVectorExport = True
           Left = 296.504020000000000000
           Top = 1.889763779999950000
           Width = 60.472440940000000000
@@ -3307,6 +3462,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CHEQUE."CHR_DT_VENCIMENTO"]')
@@ -3315,6 +3471,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo63: TfrxMemoView
+          AllowVectorExport = True
           Left = 358.590910000000000000
           Top = 1.889763779999950000
           Width = 94.488188980000000000
@@ -3328,6 +3485,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG_CHEQUE."CHR_VALOR_CHEQUE"]')
@@ -3336,6 +3494,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo64: TfrxMemoView
+          AllowVectorExport = True
           Left = 454.614410000000000000
           Top = 1.889763779999950000
           Width = 124.724389920000000000
@@ -3345,6 +3504,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[<frxDBDatasetREL_BORDERO_PAG_CHEQUE."CHR_BANCO">] - [<frxDBData' +
@@ -3354,6 +3514,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object frxDBDatasetREL_BORDERO_PAG_CHEQUECHR_CLIENTE: TfrxMemoView
+          AllowVectorExport = True
           Left = 580.906000000000000000
           Top = 1.889763779999950000
           Width = 173.858380000000000000
@@ -3365,6 +3526,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -9
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[<frxDBDatasetREL_BORDERO_PAG_CHEQUE."CHR_CLIENTE">] - [<frxDBDa' +
@@ -3381,11 +3543,17 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object GroupFooter3: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 687.874460000000000000
         Width = 755.906000000000000000
         object Memo65: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -3397,6 +3565,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           ParentFont = False
         end
         object Memo66: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.716760000000000000
           Top = 3.000000000000000000
           Width = 90.708720000000000000
@@ -3406,11 +3575,13 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde registro(s):')
           ParentFont = False
         end
         object Memo67: TfrxMemoView
+          AllowVectorExport = True
           Left = 92.165430000000000000
           Top = 3.000000000000000000
           Width = 94.488250000000000000
@@ -3420,11 +3591,13 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             '[COUNT(MasterData3)]')
           ParentFont = False
         end
         object Memo68: TfrxMemoView
+          AllowVectorExport = True
           Left = 191.732166300000000000
           Top = 3.000000000000000000
           Width = 154.960730000000000000
@@ -3434,12 +3607,14 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Cheque(s) Recebido(s):')
           ParentFont = False
         end
         object Memo69: TfrxMemoView
+          AllowVectorExport = True
           Left = 347.252327330000000000
           Top = 3.000000000000000000
           Width = 105.826771650000000000
@@ -3451,6 +3626,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -3461,10 +3637,16 @@ object DMBorderoPagamento: TDMBorderoPagamento
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 75.590600000000000000
         Top = 771.024120000000000000
         Width = 755.906000000000000000
         object frxDBDatasetREL_BORDERO_PAGBDP_VALOR_TOTAL_PAGAR: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.716760000000000000
           Top = 55.692950000000000000
           Width = 94.488188980000000000
@@ -3478,6 +3660,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG."BDP_VALOR_TOTAL_PAGAR"]')
@@ -3486,6 +3669,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo75: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.716760000000000000
           Top = 36.795300000000000000
           Width = 94.488188980000000000
@@ -3495,6 +3679,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Total '#224' Pagar')
@@ -3503,6 +3688,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo76: TfrxMemoView
+          AllowVectorExport = True
           Left = 95.346630000000000000
           Top = 36.795300000000000000
           Width = 79.370078740157500000
@@ -3512,6 +3698,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Pago Dinheiro')
@@ -3520,6 +3707,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo77: TfrxMemoView
+          AllowVectorExport = True
           Left = 175.346630000000000000
           Top = 36.795300000000000000
           Width = 79.370078740000000000
@@ -3529,6 +3717,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Pago Cart'#227'o')
@@ -3537,6 +3726,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo78: TfrxMemoView
+          AllowVectorExport = True
           Left = 95.346630000000000000
           Top = 55.692950000000000000
           Width = 79.370078740157500000
@@ -3550,6 +3740,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG."BDP_VALOR_PAGO_DINHEIRO"]')
@@ -3558,6 +3749,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo79: TfrxMemoView
+          AllowVectorExport = True
           Left = 175.346630000000000000
           Top = 55.692950000000000000
           Width = 79.370078740000000000
@@ -3571,6 +3763,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG."BDP_VALOR_PAGO_CARTAO"]')
@@ -3579,6 +3772,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo80: TfrxMemoView
+          AllowVectorExport = True
           Left = 255.260050000000000000
           Top = 55.692950000000000000
           Width = 79.370078740000000000
@@ -3592,6 +3786,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             
@@ -3602,6 +3797,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo81: TfrxMemoView
+          AllowVectorExport = True
           Left = 255.260050000000000000
           Top = 36.795300000000000000
           Width = 79.370078740000000000
@@ -3611,6 +3807,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Pago Cheque')
@@ -3619,6 +3816,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo82: TfrxMemoView
+          AllowVectorExport = True
           Left = 335.307360000000000000
           Top = 36.795300000000000000
           Width = 79.370078740000000000
@@ -3628,6 +3826,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Acr'#233'scimo')
@@ -3636,6 +3835,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo83: TfrxMemoView
+          AllowVectorExport = True
           Left = 493.236550000000000000
           Top = 36.795300000000000000
           Width = 79.370078740000000000
@@ -3645,6 +3845,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Cr'#233'dito BX')
@@ -3653,6 +3854,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo84: TfrxMemoView
+          AllowVectorExport = True
           Left = 335.307360000000000000
           Top = 55.692950000000000000
           Width = 79.370078740000000000
@@ -3666,6 +3868,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG."BDP_VALOR_JUROS"]')
@@ -3674,6 +3877,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo85: TfrxMemoView
+          AllowVectorExport = True
           Left = 493.236550000000000000
           Top = 55.692950000000000000
           Width = 79.370078740000000000
@@ -3687,6 +3891,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG."BDP_VALOR_CREDITO"]')
@@ -3695,6 +3900,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo86: TfrxMemoView
+          AllowVectorExport = True
           Left = 572.739979290000000000
           Top = 55.692950000000000000
           Width = 94.488188980000000000
@@ -3708,6 +3914,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG."BDP_VALOR_PAGO_TOTAL"]')
@@ -3716,6 +3923,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo87: TfrxMemoView
+          AllowVectorExport = True
           Left = 572.739979290000000000
           Top = 36.795300000000000000
           Width = 94.488188980000000000
@@ -3725,6 +3933,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Total Pago')
@@ -3733,6 +3942,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object mmTituloDif: TfrxMemoView
+          AllowVectorExport = True
           Left = 667.425872990000000000
           Top = 36.795300000000000000
           Width = 86.929138740000000000
@@ -3743,6 +3953,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Diferen'#231'a')
@@ -3751,6 +3962,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object mmTotalDif: TfrxMemoView
+          AllowVectorExport = True
           Left = 667.425872990000000000
           Top = 55.692950000000000000
           Width = 86.929138740000000000
@@ -3764,6 +3976,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             
@@ -3775,6 +3988,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
         end
         object Memo73: TfrxMemoView
           Align = baWidth
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 34.015748030000000000
           Font.Charset = DEFAULT_CHARSET
@@ -3790,6 +4004,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 414.527830000000000000
           Top = 36.795300000000000000
           Width = 79.370078740000000000
@@ -3799,6 +4014,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Desconto')
@@ -3807,6 +4023,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           VAlign = vaCenter
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 414.527830000000000000
           Top = 55.692950000000000000
           Width = 79.370078740000000000
@@ -3820,6 +4037,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetREL_BORDERO_PAG."BDP_VALOR_DESCONTO"]')
@@ -4055,6 +4273,7 @@ object DMBorderoPagamento: TDMBorderoPagamento
       'BDP_VALOR_DESCONTO=BDP_VALOR_DESCONTO')
     DataSet = fdqryREL_BORDERO_PAG
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 904
     Top = 40
   end

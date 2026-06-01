@@ -1,5 +1,5 @@
 inherited FrmMovBorderoDeposito: TFrmMovBorderoDeposito
-  Caption = 'Sistema de Gest'#227'o - Financeiro'
+  Caption = 'Border'#244' de Dep'#243'sito'
   ClientHeight = 561
   ClientWidth = 1234
   OnClose = FormClose
@@ -18,29 +18,35 @@ inherited FrmMovBorderoDeposito: TFrmMovBorderoDeposito
       ExplicitWidth = 1224
       inherited btnSair: TBitBtn [0]
         Left = 956
+        DoubleBuffered = True
         TabOrder = 9
         ExplicitLeft = 956
       end
       inherited btnFiltrar: TBitBtn [1]
         Left = 134
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 134
       end
       inherited btnVisualizar: TBitBtn [2]
         Left = 237
+        DoubleBuffered = True
         ExplicitLeft = 237
       end
       inherited btnIncluir: TBitBtn [3]
         Left = 340
+        DoubleBuffered = True
         ExplicitLeft = 340
       end
       inherited btnAlterar: TBitBtn [4]
         Left = 443
+        DoubleBuffered = True
         ExplicitLeft = 443
       end
       inherited btnExcluir: TBitBtn [5]
         Left = 1117
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 5
         Visible = False
@@ -49,11 +55,13 @@ inherited FrmMovBorderoDeposito: TFrmMovBorderoDeposito
       end
       inherited btnCancelar: TBitBtn [6]
         Left = 649
+        DoubleBuffered = True
         TabOrder = 6
         ExplicitLeft = 649
       end
       inherited btnImprimir: TBitBtn [7]
         Left = 752
+        DoubleBuffered = True
         TabOrder = 8
         ExplicitLeft = 752
       end
@@ -196,6 +204,7 @@ inherited FrmMovBorderoDeposito: TFrmMovBorderoDeposito
     inherited cxgrdCadastro: TcxGrid
       Width = 1224
       Height = 394
+      ExplicitTop = 5
       ExplicitWidth = 1224
       ExplicitHeight = 394
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -215,6 +224,7 @@ inherited FrmMovBorderoDeposito: TFrmMovBorderoDeposito
           end>
         object cxgrdCadastroDBTableView1BDD_STATUS: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_STATUS'
+          DataBinding.IsNullValueType = True
           PropertiesClassName = 'TcxImageComboBoxProperties'
           Properties.Images = ilBorderoDepositado
           Properties.Items = <
@@ -238,64 +248,78 @@ inherited FrmMovBorderoDeposito: TFrmMovBorderoDeposito
         end
         object cxgrdCadastroDBTableView1BDD_ID: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_ID'
+          DataBinding.IsNullValueType = True
           Width = 62
         end
         object cxgrdCadastroDBTableView1BDD_DT_EMISSAO: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_DT_EMISSAO'
+          DataBinding.IsNullValueType = True
           Width = 72
         end
         object cxgrdCadastroDBTableView1BDD_CONTA: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_CONTA'
+          DataBinding.IsNullValueType = True
           Width = 88
         end
         object cxgrdCadastroDBTableView1BDD_BANCO_AGENCIA: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_BANCO_AGENCIA'
+          DataBinding.IsNullValueType = True
           Width = 75
         end
         object cxgrdCadastroDBTableView1BDD_BANCO: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_BANCO'
+          DataBinding.IsNullValueType = True
           Width = 48
         end
         object cxgrdCadastroDBTableView1BCO_NOME_BANCO: TcxGridDBColumn
           DataBinding.FieldName = 'BCO_NOME_BANCO'
+          DataBinding.IsNullValueType = True
           Width = 200
         end
         object cxgrdCadastroDBTableView1BDD_QUANTIDADE_CHEQUE: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_QUANTIDADE_CHEQUE'
+          DataBinding.IsNullValueType = True
           Width = 76
         end
         object cxgrdCadastroDBTableView1BDD_VALOR_CHEQUE: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_VALOR_CHEQUE'
+          DataBinding.IsNullValueType = True
           Styles.Content = cxstylCor3
           Width = 99
         end
         object cxgrdbclmnCadastroDBTableView1BDD_VALOR_DINHEIRO: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_VALOR_DINHEIRO'
+          DataBinding.IsNullValueType = True
           Styles.Content = cxstylCor3
           Width = 86
         end
         object cxgrdbclmnCadastroDBTableView1BDD_VALOR_DEPOSITO: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_VALOR_DEPOSITO'
+          DataBinding.IsNullValueType = True
           Styles.Content = cxstylCor3
           Width = 93
         end
         object cxgrdbclmnCadastroDBTableView1BDD_DESCONTO: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_DESCONTO'
+          DataBinding.IsNullValueType = True
           Styles.Content = cxstylCor3
           Width = 77
         end
         object cxgrdbclmnCadastroDBTableView1BDD_VALOR_DESCONTO: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_VALOR_DESCONTO'
+          DataBinding.IsNullValueType = True
           Styles.Content = cxstylCor3
           Width = 87
         end
         object cxgrdbclmnCadastroDBTableView1BDD_VALOR_TOTAL: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_VALOR_TOTAL'
+          DataBinding.IsNullValueType = True
           Styles.Content = cxstylCor3
           Width = 85
         end
         object cxgrdbclmnCadastroDBTableView1BDD_CAIXA: TcxGridDBColumn
           DataBinding.FieldName = 'BDD_CAIXA'
+          DataBinding.IsNullValueType = True
           Visible = False
           Width = 48
         end

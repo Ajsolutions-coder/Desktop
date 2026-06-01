@@ -1,15 +1,13 @@
 inherited FrmCadVendedor: TFrmCadVendedor
   Caption = 'Vendedores'
   ClientWidth = 823
-  OnClose = FormClose
-  ExplicitWidth = 835
+  ExplicitWidth = 839
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 823
     ExplicitWidth = 823
     inherited pnlControles: TPanel
       Width = 813
-      ExplicitTop = 485
       ExplicitWidth = 813
       object bvl1: TBevel [0]
         Left = 101
@@ -50,10 +48,13 @@ inherited FrmCadVendedor: TFrmCadVendedor
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 813
-      ExplicitWidth = 809
+      ExplicitWidth = 813
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'RAZ'#195'O SOCIAL / NOME'
@@ -61,12 +62,15 @@ inherited FrmCadVendedor: TFrmCadVendedor
           'C'#211'DIGO'
           'CNPJ / CPF')
         Text = 'RAZ'#195'O SOCIAL / NOME'
-        ExplicitWidth = 156
+        ExplicitWidth = 160
         Width = 160
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 541
         Width = 541
+      end
+      inherited chkTodaParte: TcxCheckBox
+        ExplicitWidth = 121
       end
       inherited btnConfigura: TcxButton
         Left = 770
@@ -82,8 +86,9 @@ inherited FrmCadVendedor: TFrmCadVendedor
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 813
+      Height = 386
       ExplicitWidth = 813
-      ExplicitHeight = 407
+      ExplicitHeight = 383
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMVendedor.dsLISTA_VENDEDOR
         DataController.Summary.FooterSummaryItems = <
@@ -131,13 +136,18 @@ inherited FrmCadVendedor: TFrmCadVendedor
     end
     inherited pnlButoon: TPanel
       Width = 813
-      ExplicitTop = 458
       ExplicitWidth = 813
       inherited acttb1: TActionToolBar
         Width = 811
         ActionManager = actmgrLegenda
-        ExplicitWidth = 807
+        ExplicitWidth = 811
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 437
+      ExplicitWidth = 813
+      ExplicitHeight = 21
+      Width = 813
     end
   end
   inherited pnlTitulo: TPanel

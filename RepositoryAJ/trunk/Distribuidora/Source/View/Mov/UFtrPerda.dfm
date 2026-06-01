@@ -1,53 +1,56 @@
 inherited FrmFtrPerda: TFrmFtrPerda
   Caption = 'Filtro de Perda(Quebra/Uso Consumo)'
-  ClientHeight = 250
+  ClientHeight = 266
   ClientWidth = 516
-  ExplicitWidth = 522
-  ExplicitHeight = 279
-  PixelsPerInch = 96
+  ExplicitWidth = 532
+  ExplicitHeight = 305
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 204
+    Top = 206
     Width = 516
-    ExplicitTop = 204
+    ExplicitTop = 190
     ExplicitWidth = 516
-    inherited btnFechar: TBitBtn
-      Left = 384
-      ExplicitLeft = 384
+    inherited btnCancelar: TcxButton
+      Left = 211
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 211
     end
-    inherited btnCancelar: TBitBtn
-      Left = 258
-      ExplicitLeft = 258
+    inherited btnConfirmar: TcxButton
+      Left = 312
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 312
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 383
-      ExplicitLeft = 383
+    inherited btnFechar: TcxButton
+      Left = 413
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 413
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 516
-    Height = 204
+    Height = 206
     ExplicitWidth = 516
-    ExplicitHeight = 204
+    ExplicitHeight = 190
     inherited pgcManutencao: TPageControl
       Width = 512
-      Height = 200
+      Height = 202
       ExplicitWidth = 512
-      ExplicitHeight = 200
+      ExplicitHeight = 186
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 504
-        ExplicitHeight = 172
+        ExplicitHeight = 174
         inherited pnlDadosPrincipais: TPanel
           Width = 504
-          Height = 172
+          Height = 174
           Padding.Left = 3
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
           ExplicitWidth = 504
-          ExplicitHeight = 172
+          ExplicitHeight = 158
           object pnlTop: TPanel
             Left = 5
             Top = 5

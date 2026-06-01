@@ -3,7 +3,7 @@ unit UClassPedidoCompra;
 interface
 
 uses UClassGlobal, UDMPedidoCompra, UClassFornecedor, System.SysUtils, FireDAC.Comp.Client, UDMBase, DB, System.Classes,
-       Messages, Variants, Dialogs, ComObj, Vcl.Forms, Vcl.Controls, System.Math;
+     Messages, Variants, Dialogs, ComObj, Vcl.Forms, Vcl.Controls, System.Math, CxGridDBTableView;
 
   procedure AbrirQueryLista;
   procedure FecharQueryLista();
@@ -89,7 +89,7 @@ uses UClassGlobal, UDMPedidoCompra, UClassFornecedor, System.SysUtils, FireDAC.C
 
   //Gerar novo pedido com quantidades faltantes no pedido recebido
   procedure GerarPedidoExcedente(pAbertura : TParametro);
-  procedure IncluirPedidoExcedenteMestre(pAbertura: TParametro);
+  function IncluirPedidoExcedenteMestre(pAbertura: TParametro): integer;
 
   // Selecionar Recebimentos
   procedure AbrirQuerySelecionarProdutos(pAbertura: TParametro);
@@ -98,8 +98,10 @@ uses UClassGlobal, UDMPedidoCompra, UClassFornecedor, System.SysUtils, FireDAC.C
   procedure FiltrarQuerySelecionarProdutos(pTipoProd, pQualEstoque, pOpcoes, pPosicao: string; pDias, pGrupo, pMarca: Integer; pDtInicial, pDtFinal: TDate);
   procedure ImportarItensPedidoCompra();
 
+  procedure AlterarStatusPedidoCompra(pStatus: string; pID: Integer);
   function AbrirManutencao(AOwner: TComponent; pAcao: String; pAbertura: TParametro): integer;
 
+  procedure OnCalcFields();
 
   var
   // Querys para Lançar a Auditoria
@@ -237,7 +239,6 @@ begin
     // 5 - Aplicar um commit não cíclico
     if (DMPedidoCompra.fdqryTB_PEDIDO_COMPRA.State in [dsEdit, dsInsert]) then
       DMPedidoCompra.fdqryTB_PEDIDO_COMPRA.Post;
-
     if (DMPedidoCompra.fdtrnsPedidoCompra.Active) then
       DMPedidoCompra.fdtrnsPedidoCompra.CommitRetaining;
 
@@ -470,21 +471,61 @@ begin
 end;
 
 procedure CalcularValorPedidoCompra(Acao: string);
+var
+  vVALOR_PEDIDO: Currency;
+  vVALOR_RECEBIDO: Currency;
+  vPESO_BRUTO: Currency;
+  vPESO_LIQUIDO: Currency;
+  vMETRAGEM_CUBICA: Currency;
+  vVOLUME: Currency;
+  vCUSTO_TOTAL: Currency;
 begin
-  if ((Acao = 'I') or (Acao = 'A') or (Acao = 'R') or (Acao = 'N')) then
+  if ((Acao = 'I') or (Acao = 'A') or (Acao = 'R')) then
   begin
     // Calcular Valor Pedido
-    DMPedidoCompra.fdqryTB_PEDIDO_COMPRA.OnCalcFields(DMPedidoCompra.fdqryTB_PEDIDO_COMPRA);
+    UClassPedidoCompra.OnCalcFields();
 
-    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_TOTAL.AsCurrency := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency;
+    vVALOR_PEDIDO := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency;
+    vVALOR_RECEBIDO := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency;
+    vPESO_BRUTO := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_PESO_BRUTO.AsCurrency, 2);
+    vPESO_LIQUIDO := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_PESO_LIQUIDO.AsCurrency, 2);
+    vMETRAGEM_CUBICA := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_METRAGEM_CUBICA.AsCurrency, 2);
+    vVOLUME := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_VOLUME.AsCurrency, 2);
+    vCUSTO_TOTAL := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_RECEBIDO.AsCurrency +
+                                                                      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_CUSTO_ADICIONAL.AsCurrency;
 
-    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_RECEBIDO.AsCurrency := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency;
+
+    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_PEDIDO.AsCurrency  := vVALOR_PEDIDO;
+    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_RECEBIDO.AsCurrency := vVALOR_RECEBIDO;
+
+    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_PESO_BRUTO.AsCurrency := vPESO_BRUTO;
+    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_PESO_LIQUIDO.AsCurrency := vPESO_LIQUIDO;
+    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_METRAGEM_CUBICA.AsCurrency := vMETRAGEM_CUBICA;
+    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VOLUME.AsCurrency := vVOLUME;
+
     // Custo Total
-    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_TOTAL_CUSTO.AsCurrency := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_CUSTO.AsCurrency;
-    // Custo total recebido
-    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_TOTAL_CUSTO_RECEBIDO.AsCurrency := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_CUSTO_RECEBIDO.AsCurrency
-                                                                               + DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_CUSTO_ADICIONAL.AsCurrency;
+    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_CUSTO_TOTAL.AsCurrency := vCUSTO_TOTAL;
   end;
+
+//
+//
+//  if ((Acao = 'I') or (Acao = 'A') or (Acao = 'R') or (Acao = 'N')) then
+//  begin
+//    // Calcular Valor Pedido
+//    //DMPedidoCompra.fdqryTB_PEDIDO_COMPRA.OnCalcFields(DMPedidoCompra.fdqryTB_PEDIDO_COMPRA);
+//
+//
+//
+//
+//    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_TOTAL.AsCurrency := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency;
+//
+//    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_RECEBIDO.AsCurrency := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency;
+//    // Custo Total
+//    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_TOTAL_CUSTO.AsCurrency := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_CUSTO.AsCurrency;
+//    // Custo total recebido
+//    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_TOTAL_CUSTO_RECEBIDO.AsCurrency := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_CUSTO_RECEBIDO.AsCurrency
+//                                                                               + DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_CUSTO_ADICIONAL.AsCurrency;
+//  end;
 end;
 
 // Itens
@@ -586,8 +627,6 @@ begin
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_IPI.AsFloat              := 0;
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL.AsFloat            := 0;
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL_RECEBIDO.AsFloat   := 0;
-
-
   end;
   if (Acao = 'A') then
   begin
@@ -720,17 +759,19 @@ procedure CalcularValorPedidoCompraItem(Acao: string);
 begin
   if ((Acao = 'I') or (Acao = 'A')) then
   begin
-    DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsFloat *
-                                                                                                            DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsFloat) +
-                                                                                                            DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_IPI.AsFloat, 2);
-
     // Calcular Valor Produtos ou SubTotal (Qtde * Unitário)
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_PEDIDO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsFloat
                                                                                                             * DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsFloat), 2);
-
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_RECEBIDO.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsFloat
                                                                                                              * DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UN_RECEBIDO.AsFloat)
-                                                                                                             + DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_IPI.AsFloat, 2);
+                                                                                                             - DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_DESCONTO.AsFloat
+                                                                                                             + DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_IPI.AsFloat
+                                                                                                             + DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_ST.AsFloat, 2);
+
+//    Comentado por Diego 27-09-2016 ao fazer Fator de cnversão
+//    if (DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE.AsCurrency > 0) then
+//    DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE.AsCurrency := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsCurrency * DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_CAIXA_MASTER.AsCurrency, 4);
+
 
     // Calcular Qtde que irá movimentar o estoque
     // Se ainda não foi recebido utiliza Qtde Pedido
@@ -1253,64 +1294,40 @@ begin
 end;
 
 // Receber Pedido de Compra Total
+// Receber Pedido de Compra Total
 procedure ReceberTudo(pPedidoCompra: Integer);
 var
-  registro: TBookmark;
+  Query: TFDQuery;
 begin
-  registro := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.GetBookmark;
-  DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.DisableControls;
+  Query := TFDQuery.Create(nil);
   try
-    DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.First;
-    while not(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Eof) do
-    begin
-
-      DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Edit;
-        DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_STATUS.AsString := 'R';
-        DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsCurrency := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsCurrency;
-        DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNIT_RECEBIDO.AsCurrency := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL.AsCurrency /
-                                                                                                                         (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsCurrency *
-                                                                                                                          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_CAIXA_MASTER.AsCurrency), 4);
-        // Calcular Valor Produtos ou SubTotal (Qtde * Unitário)
-        DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL.AsCurrency := TGlobal.GetInstance.Arredondar((DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsFloat *
-                                                                                                                   DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsFloat) +
-                                                                                                                   DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_IPI.AsFloat, 2);
-
-        // Calcular Valor Recebido dos Produtos (Qtde_Recebida * Unit_Recebido)
-        DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL_RECEBIDO.AsCurrency := TGlobal.GetInstance.Arredondar(((DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsFloat *
-                                                                                                                          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_CONVERSAO.AsFloat) *
-                                                                                                                          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNIT_RECEBIDO.AsFloat) +
-                                                                                                                          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_IPI.AsFloat, 2);
-        // Comentado por Diego 27-09-2016 ao fazer Fator de cnversão
-        if (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE.AsCurrency > 0) then
-        begin
-          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNIT_RECEBIDO.AsCurrency := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL.AsCurrency /
-                                                                                                                        (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsCurrency *
-                                                                                                                         DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_CAIXA_MASTER.AsCurrency), 4);
-        end;
-
-        // Calcular Qtde que irá movimentar o estoque
-        // Se fator de conversão for Multiplicar
-        if (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_FATOR_CONVERSAO.AsString = 'M') then
-          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE.AsFloat := (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsFloat
-                                                                                      * DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_CONVERSAO.AsFloat)
-        else // Se for Dividir
-        if (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_FATOR_CONVERSAO.AsString = 'D') then
-          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE.AsFloat := (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsFloat
-                                                                                      / DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_CONVERSAO.AsFloat)
-        else
-          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE.AsFloat := (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsFloat);
-
-      DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Post;
-
-      DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Next;
-    end;
+    Query.Connection  := DMBase.fdconBase;
+    Query.Transaction := TFDTransaction(DMPedidoCompra.fdqryTB_PEDIDO_COMPRA.Transaction);
+    Query.Close;
+    //Aplicando a diferença no total do desconto
+    Query.SQL.Clear;
+    Query.SQL.Add(' UPDATE tb_pedido_compra_item                                                                                                       ');
+    Query.SQL.Add(' SET tb_pedido_compra_item.pdci_qtde_recebida = tb_pedido_compra_item.pdci_quantidade,                                              ');
+    Query.SQL.Add('     tb_pedido_compra_item.pdci_valor_un_recebido = tb_pedido_compra_item.pdci_valor_unitario,                                              ');
+    Query.SQL.Add('     tb_pedido_compra_item.pdci_valor_recebido = tb_pedido_compra_item.pdci_valor_pedido,                                              ');
+    Query.SQL.Add('     tb_pedido_compra_item.pdci_valor_ipi = 0,                                              ');
+    Query.SQL.Add('     tb_pedido_compra_item.pdci_valor_st = 0,                                              ');
+    Query.SQL.Add('     tb_pedido_compra_item.pdci_qtde_estoque = (case tb_pedido_compra_item.pdci_fator_conversao when ''M'' then (tb_pedido_compra_item.pdci_quantidade * tb_pedido_compra_item.pdci_qtde_conversao) ');
+    Query.SQL.Add('                                                                                                when ''D'' then (tb_pedido_compra_item.pdci_quantidade / tb_pedido_compra_item.pdci_qtde_conversao) ');
+    Query.SQL.Add('                                                                                                else tb_pedido_compra_item.pdci_quantidade                                                          ');
+    Query.SQL.Add('                                                                                                                                                                                                    ');
+    Query.SQL.Add('                                                end),                                                                                                                                               ');
+    Query.SQL.Add('     tb_pedido_compra_item.pdci_status       = ''R''                                                                                ');
+    Query.SQL.Add(' where                                                                                                                              ');
+    Query.SQL.Add('    (tb_pedido_compra_item.pdci_empresa = :pdci_empresa)                                                                            ');
+    Query.SQL.Add('     and                                                                                                                            ');
+    Query.SQL.Add('    (tb_pedido_compra_item.pdci_pedido_compra = :pdci_id)                                                                           ');
+    Query.ParamByName('pdci_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('pdci_id').AsInteger := pPedidoCompra;
+    Query.ExecSQL;
+    Query.Close;
   finally
-    if (Registro <> nil) and (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.RecordCount > 0) then
-    begin
-      DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.GotoBookmark(Registro);
-      DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.FreeBookmark(Registro);
-    end;
-    DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.EnableControls;
+    FreeAndNil(Query);
   end;
 end;
 
@@ -1597,7 +1614,7 @@ begin
       DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.SQL.Add('      and (tb_pedido_compra.pdc_dt_envio between :dt_inicial and :dt_final) ');
     DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.SQL.Add('    group by COD_QUEBRA, DESC_QUEBRA, tb_pedido_compra_item.pdci_empresa, tb_pedido_compra_item.pdci_produto, tb_produto.prd_descricao, tb_pedido_compra_item.pdci_unidade, tb_produto.prd_un_venda ');
     DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.SQL.Add('    order by DESC_QUEBRA, tb_produto.prd_descricao            ');
-//    DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/relpedcompra.txt');
+    DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/relpedcompra.txt');
   end
   else
   begin
@@ -1647,7 +1664,7 @@ begin
 
     DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.SQL.Add('    group by COD_QUEBRA, DESC_QUEBRA, tb_nota_fiscal_item.nfi_empresa, tb_nota_fiscal_item.nfi_produto, tb_produto.prd_descricao, tb_nota_fiscal_item.nfi_unidade, tb_produto.prd_un_venda ');
     DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.SQL.Add('    order by DESC_QUEBRA, tb_produto.prd_descricao            ');
-//    DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/relpedcompra.txt');
+    DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/relpedcompra.txt');
   end;
 
   DMPedidoCompra.fdqryREL_ITENS_COMPRADOS.ParamByName('empresa').AsInteger := TGlobal.GetInstance.EmpId;
@@ -1752,78 +1769,78 @@ end;
 
 procedure IncluirCustoProdutos();
 var
-
   objProdutCusto: TProdutoCusto;
-
+  vPrecoCustoNovo: Currency;
+  vValorRecebido: Currency;
+  vQtdeEstoque: Currency;
 begin
-
   UClassPedidoCompra.ExcluirCustoProduto(DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger);
 
-  // Percorre Itens para lançar movimentação
   DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Refresh;
   DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.DisableControls;
   try
     DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.First;
-    while not(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Eof) do
+
+    while not DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Eof do
     begin
-      if (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsCurrency > 0) then
+      if DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsCurrency > 0 then
       begin
-        // Incluir Produto Custo
         objProdutCusto := TProdutoCusto.Create;
         try
-          objProdutCusto.PrdcProduto          := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_PRODUTO.AsInteger;
-          objProdutCusto.PrdcDtMovimento      := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_DT_EMISSAO.AsDateTime;
-          objProdutCusto.PrdcFornecedor       := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_FORNECEDOR.AsInteger;
-          objProdutCusto.PrdcPrecoCusto       := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsCurrency;
-          objProdutCusto.PrdcCustoAdicional   := 0;
-          objProdutCusto.PrdcPrecoNota        := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL.AsCurrency /
-                                                                                DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsCurrency, 4);
+          vQtdeEstoque :=
+            DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE.AsCurrency;
 
-//          objProdutCusto.PrdcCxMaster := 1;
-//
-//          if (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_CAIXA_MASTER.AsCurrency > 0) then
-//            objProdutCusto.PrdcCxMaster := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_CAIXA_MASTER.AsCurrency;
+          if vQtdeEstoque <= 0 then
+          begin
+            DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Next;
+            Continue;
+          end;
 
-          objProdutCusto.PrdcLucro            := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPRD_LUCRO.AsCurrency;
-          objProdutCusto.PrdcLucroNovo        := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPRD_LUCRO.AsCurrency;
-          objProdutCusto.PrdcPrecoVenda       := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPRD_PRECO_VENDA.AsCurrency;
-          objProdutCusto.PrdcOrigem           := 'COMPRA';
-          objProdutCusto.PrdcOrigemID         := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger;
-          objProdutCusto.PrdcOrigemItem       := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_SEQUENCIA.AsInteger;
-          // Valores novos
-          objProdutCusto.PrdcAlterarVenda     := 'N';
-          objProdutCusto.PrdcSelecionado      := 'N';
-          objProdutCusto.PrdcGondola          := 'N';
-          objProdutCusto.PrdcPrecoVendaNovo   := objProdutCusto.PrdcPrecoCustoNovo + (objProdutCusto.PrdcPrecoCustoNovo * objProdutCusto.PrdcLucroNovo /100);
-//          objProdutCusto.PrdcPrecoCustoNovo   := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL_RECEBIDO.AsCurrency /
-//                                                                                DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_RECEBIDA.AsCurrency, 4);
+          // Verifique se no seu dataset o campo correto é PDCI_VALOR_RECEBIDO
+          // ou PDCI_VALOR_TOTAL_RECEBIDO.
+          vValorRecebido := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_RECEBIDO.AsCurrency;
+          vPrecoCustoNovo := TGlobal.GetInstance.Arredondar(vValorRecebido / vQtdeEstoque, 4);
+          objProdutCusto.PrdcProduto := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_PRODUTO.AsInteger;
+          objProdutCusto.PrdcDtMovimento := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_DT_EMISSAO.AsDateTime;
+          objProdutCusto.PrdcFornecedor := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_FORNECEDOR.AsInteger;
+          objProdutCusto.PrdcPrecoCusto := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsCurrency;
+          objProdutCusto.PrdcCustoAdicional := 0;
+          objProdutCusto.PrdcPrecoNota := vPrecoCustoNovo;
+          objProdutCusto.PrdcLucro := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPRD_LUCRO.AsCurrency;
+          objProdutCusto.PrdcLucroNovo := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPRD_LUCRO.AsCurrency;
+          objProdutCusto.PrdcPrecoVenda := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPRD_PRECO_VENDA.AsCurrency;
+          objProdutCusto.PrdcOrigem := 'COMPRA';
+          objProdutCusto.PrdcOrigemID := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger;
+          objProdutCusto.PrdcOrigemItem := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_SEQUENCIA.AsInteger;
+          objProdutCusto.PrdcAlterarVenda := 'N';
+          objProdutCusto.PrdcSelecionado  := 'N';
+          objProdutCusto.PrdcGondola      := 'N';
+          // Primeiro calcula o custo novo
+          objProdutCusto.PrdcPrecoCustoNovo := vPrecoCustoNovo;
+          // Depois calcula preço de venda novo
+          objProdutCusto.PrdcPrecoVendaNovo := objProdutCusto.PrdcPrecoCustoNovo +
+                                               (objProdutCusto.PrdcPrecoCustoNovo *
+                                               objProdutCusto.PrdcLucroNovo / 100);
 
-          objProdutCusto.PrdcPrecoCustoNovo   := TGlobal.GetInstance.Arredondar(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL_RECEBIDO.AsCurrency /
-                                                                               DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_ESTOQUE.AsCurrency, 4);;
+          objProdutCusto.PrdcPrecoCustoLiq := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNIT_RECEBIDO.AsCurrency;
+          objProdutCusto.PrdcPrecoVendaSug := objProdutCusto.PrdcPrecoCustoNovo +
+                                              (objProdutCusto.PrdcPrecoCustoNovo *
+                                              objProdutCusto.PrdcLucroNovo / 100);
 
-//          objProdutCusto.PrdcPrecoCustoLiq    := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNIT_RECEBIDO.AsCurrency;
-//          objProdutCusto.PrdcPrecoVendaSug    := objProdutCusto.PrdcPrecoCustoNovo + (objProdutCusto.PrdcPrecoCustoNovo * objProdutCusto.PrdcLucroNovo /100);
-
-          objProdutCusto.PrdcPrecoCustoLiq    := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsCurrency;
-          objProdutCusto.PrdcPrecoVendaSug    := objProdutCusto.PrdcPrecoCustoNovo + (objProdutCusto.PrdcPrecoCustoNovo * objProdutCusto.PrdcLucroNovo /100);
-
-//
-//          objProdutCusto.PrdcPrecoCustoLiq    := DMNotaFiscalRecebida.fdqryLISTA_NOTA_FISCAL_ITEMNFI_VALOR_UNITARIO.AsCurrency;
-//          objProdutCusto.PrdcPrecoVendaSug    := objProdutCusto.PrdcPrecoCustoNovo + (objProdutCusto.PrdcPrecoCustoNovo * objProdutCusto.PrdcLucroNovo /100);
-
-          // Incluir Movimentação para o Recebimento
           UClassProduto.IncluirProdutoCusto(objProdutCusto, DMPedidoCompra.fdtrnsPedidoCompra);
+
         finally
           FreeAndNil(objProdutCusto);
         end;
       end;
+
       DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Next;
     end;
+
   finally
     DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.EnableControls;
   end;
 end;
-
 
 procedure ExcluirCustoProduto(pPedidoCompra: integer);
 var
@@ -2228,9 +2245,6 @@ begin
           pAberturaItem.pInteger01 := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger;
           DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Refresh;
           DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Last;
-
-          UClassPedidoCompra.CalcularValorPedidoCompra('I');
-
           Query.Next;
         end;
       finally
@@ -2241,6 +2255,7 @@ begin
     end;
 
     // Chamar o finalizar cadastro
+    UClassPedidoCompra.CalcularValorPedidoCompra('I');
     UClassPedidoCompra.FinalizarCadastro('CON', 'I');
   finally
     FreeAndNil(Query);
@@ -2248,7 +2263,7 @@ begin
   end;
 end;
 
-procedure IncluirPedidoExcedenteMestre(pAbertura: TParametro);
+function IncluirPedidoExcedenteMestre(pAbertura: TParametro): integer;
 var
   Query : TFDQuery;
 begin
@@ -2286,6 +2301,7 @@ begin
 
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_PEDIDO_COMPRA');
+    pAbertura.pInteger01 := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger;
 
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_STATUS.AsString           := 'A';
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_FORNECEDOR.AsInteger      := Query.FieldByName('pdc_fornecedor').AsInteger;
@@ -2306,6 +2322,7 @@ begin
       DMPedidoCompra.fdtrnsPedidoCompra.CommitRetaining;
 
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA.Edit;
+    UClassPedidoCompra.AbrirQueryListaItens(pAbertura);
   finally
     FreeAndNil(Query);
   end;
@@ -2419,7 +2436,10 @@ begin
       DMPedidoCompra.fdqrySEL_PRODUTO.SQL.Add(' and ((select coalesce (produto_estoque, 0) from sp_produto_estoque_nf (tb_produto.prd_empresa, tb_produto.prd_id, :data)) = 0) ')
     else
     if (pPosicao = 'N') then
-      DMPedidoCompra.fdqrySEL_PRODUTO.SQL.Add(' and ((select coalesce (produto_estoque, 0) from sp_produto_estoque_nf (tb_produto.prd_empresa, tb_produto.prd_id, :data)) < 0) ');
+      DMPedidoCompra.fdqrySEL_PRODUTO.SQL.Add(' and ((select coalesce (produto_estoque, 0) from sp_produto_estoque_nf (tb_produto.prd_empresa, tb_produto.prd_id, :data)) < 0) ')
+    else
+    if (pPosicao = 'A') then
+      DMPedidoCompra.fdqrySEL_PRODUTO.SQL.Add(' and ((select coalesce (produto_estoque, 0) from sp_produto_estoque_nf (tb_produto.prd_empresa, tb_produto.prd_id, :data)) < tb_produto.prd_estoque_minimo_nf) ');
   end
   else
   begin
@@ -2430,10 +2450,11 @@ begin
       DMPedidoCompra.fdqrySEL_PRODUTO.SQL.Add(' and ((select coalesce (produto_estoque, 0) from sp_produto_estoque (tb_produto.prd_empresa, tb_produto.prd_id, :data)) = 0) ')
     else
     if (pPosicao = 'N') then
-      DMPedidoCompra.fdqrySEL_PRODUTO.SQL.Add(' and ((select coalesce (produto_estoque, 0) from sp_produto_estoque (tb_produto.prd_empresa, tb_produto.prd_id, :data)) < 0) ');
+      DMPedidoCompra.fdqrySEL_PRODUTO.SQL.Add(' and ((select coalesce (produto_estoque, 0) from sp_produto_estoque (tb_produto.prd_empresa, tb_produto.prd_id, :data)) < 0) ')
+    else
+    if (pPosicao = 'A') then
+      DMPedidoCompra.fdqrySEL_PRODUTO.SQL.Add(' and ((select coalesce (produto_estoque, 0) from sp_produto_estoque(tb_produto.prd_empresa, tb_produto.prd_id, :data)) < tb_produto.prd_estoque_minimo) ');
   end;
-
-
 
   DMPedidoCompra.fdqrySEL_PRODUTO.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMPedidoCompra.fdqrySEL_PRODUTO.ParamByName('QualEstoque').AsString  := pQualEstoque;
@@ -2443,7 +2464,7 @@ begin
   DMPedidoCompra.fdqrySEL_PRODUTO.ParamByName('dt_final').AsDate       := pDtFinal;
   DMPedidoCompra.fdqrySEL_PRODUTO.Open();
 
-//  DMPedidoCompra.fdqrySEL_PRODUTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sqlcompra.txt');
+  DMPedidoCompra.fdqrySEL_PRODUTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sqlcompra.txt');
 
   DMPedidoCompra.fdqrySEL_PRODUTO.Filtered := False;
 
@@ -2493,6 +2514,26 @@ begin
   end;
 end;
 
+procedure AlterarStatusPedidoCompra(pStatus: string; pID: Integer);
+var
+   Query : TFDQuery;
+begin
+  Query := TFDQuery.Create(nil);
+  Query.Connection := DMBase.fdconBase;
+  Query.Transaction := DMPedidoCompra.fdtrnsPedidoCompra;
+  try
+    Query.Close;
+    Query.SQL.Clear;
+    Query.SQL.Add('update TB_PEDIDO_COMPRA set PDC_STATUS = :PDC_STATUS where (PDC_EMPRESA = :PDC_EMPRESA) and (PDC_ID = :PDC_ID)');
+    Query.ParamByName('PDC_EMPRESA').AsInteger := tglobal.GetInstance.EmpId;
+    Query.ParamByName('PDC_ID').AsInteger  := pId;
+    Query.ParamByName('PDC_STATUS').AsString  := pStatus;
+    Query.ExecSQL;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
+
 function AbrirManutencao(AOwner: TComponent; pAcao: String;
   pAbertura: TParametro): integer;
 var
@@ -2509,7 +2550,6 @@ begin
 
   if not(UClassRegistroUtilizado.VerificarRegistro('COMPRA', IntToStr(pAbertura.pInteger01), pAcao)) then
     Exit;
-
   try
     FrmManPedidoCompra := TFrmManPedidoCompra.Create(AOwner, pAcao, pAbertura);
     if (FrmManPedidoCompra.ShowModal = mrOk) then
@@ -2520,6 +2560,86 @@ begin
     FreeAndNil(FrmManPedidoCompra);
   end;
 
+end;
+
+procedure OnCalcFields();
+var
+  registro: TBookmark;
+begin
+  DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency := 0;
+  DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency := 0;
+  DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_IPI.AsCurrency    := 0;
+  DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_VALOR_VENDA.AsCurrency  := 0;
+  DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_PESO_BRUTO.AsFloat := 0;
+  DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_PESO_LIQUIDO.AsFloat := 0;
+  DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_METRAGEM_CUBICA.AsFloat := 0;
+  DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_VOLUME.AsFloat := 0;
+  registro := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.GetBookmark;
+  DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.DisableControls;
+  try
+    DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.First;
+    while not(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Eof) do
+    begin
+      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency +
+                                                          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_PEDIDO.AsCurrency);
+
+      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency +
+                                                          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_RECEBIDO.AsCurrency);
+
+      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_IPI.AsCurrency    := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_IPI.AsCurrency +
+                                                          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_IPI.AsCurrency);
+
+      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_VALOR_VENDA.AsCurrency  := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_VALOR_VENDA.AsCurrency +
+                                                         (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPRD_PRECO_VENDA.AsCurrency *
+                                                          DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsCurrency));
+
+      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_PESO_BRUTO.AsFloat := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_PESO_BRUTO.AsFloat
+                                                   + (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_PESO_BRUTO.AsFloat * DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsFloat));
+
+      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_PESO_LIQUIDO.AsFloat := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_PESO_LIQUIDO.AsFloat
+                                                   + (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_PESO_LIQUIDO.AsFloat * DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsFloat));
+
+      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_METRAGEM_CUBICA.AsFloat := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_METRAGEM_CUBICA.AsFloat
+                                                        + (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_METRAGEM.AsFloat * DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsFloat));
+
+      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_VOLUME.AsInteger := DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_VOLUME.AsInteger + DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VOLUME_ITEM.AsInteger;
+
+      DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.Next;
+    end;
+    //Calculo total do pedido
+    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency := ((DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency +
+                                                                      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_FRETE.AsCurrency +
+                                                                      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_DESPESAS.AsCurrency) -
+                                                                      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_DESCONTO.AsCurrency);
+  finally
+    if (Registro <> nil) and (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.RecordCount > 0) then
+    begin
+      DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.GotoBookmark(Registro);
+      DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.FreeBookmark(Registro);
+    end;
+    DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEM.EnableControls;
+  end;
+
+  DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_FINANCEIRO.AsCurrency := 0;
+  registro := DMPedidoCompra.fdqryLISTA_PAGAMENTO.GetBookmark;
+  DMPedidoCompra.fdqryLISTA_PAGAMENTO.DisableControls;
+  try
+    DMPedidoCompra.fdqryLISTA_PAGAMENTO.First;
+    while not(DMPedidoCompra.fdqryLISTA_PAGAMENTO.Eof) do
+    begin
+      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_FINANCEIRO.AsCurrency := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_FINANCEIRO.AsCurrency
+                                                      + DMPedidoCompra.fdqryLISTA_PAGAMENTOPAG_VALOR.AsCurrency);
+
+      DMPedidoCompra.fdqryLISTA_PAGAMENTO.Next;
+    end;
+  finally
+    if (Registro <> nil) and (DMPedidoCompra.fdqryLISTA_PAGAMENTO.RecordCount > 0) then
+    begin
+      DMPedidoCompra.fdqryLISTA_PAGAMENTO.GotoBookmark(Registro);
+      DMPedidoCompra.fdqryLISTA_PAGAMENTO.FreeBookmark(Registro);
+    end;
+    DMPedidoCompra.fdqryLISTA_PAGAMENTO.EnableControls;
+  end;
 end;
 
 end.

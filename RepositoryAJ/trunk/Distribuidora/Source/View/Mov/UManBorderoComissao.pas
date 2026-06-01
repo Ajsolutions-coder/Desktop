@@ -27,7 +27,12 @@ uses
   JvExStdCtrls, JvCombobox, JvDBCombobox, Vcl.Mask, JvExMask, JvToolEdit,
   UClassBorderoComissao, UDMBorderoComissao, UClassGlobal, UClassVendedor,
   UntPesquisar, UDMVendedor, cxCheckBox, UDMBase, cxCalc, UClassPedidoVenda,
-  UManPagamento;
+  UManPagamento, dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, dxBarBuiltInMenu, dxDateRanges,
+  dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TFrmManBorderoComissao = class(TFrmManPadrao)
@@ -625,12 +630,12 @@ begin
   inherited;
   if (key = vk_F1) and (btnFiltrar.Visible) and (btnFiltrar.Enabled) then
     btnFiltrar.Click;
-  if (pgcManutencao.ActivePage = tsVendas) then
+  if (pgcManutencao.ActivePage.Name = 'tsVendas') then
   begin
     if (key = vk_F9) and (btnAlterarComissao.Visible) and (btnAlterarComissao.Enabled) then
       btnAlterarComissao.Click;
   end;
-  if (pgcManutencao.ActivePage = tsGerarComissao) then
+  if (pgcManutencao.ActivePage.Name = 'tsGerarComissao') then
   begin
     if (key = vk_F9) and (btnGerarPagamento.Visible) and (btnGerarPagamento.Enabled) then
       btnGerarPagamento.Click;

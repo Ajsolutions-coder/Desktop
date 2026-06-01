@@ -1,46 +1,56 @@
 inherited FrmMovBorderoComissao: TFrmMovBorderoComissao
-  Caption = 'Sistema de Gest'#227'o - Financeiro'
+  Caption = 'Border'#244's de Comiss'#227'o'
   ClientWidth = 1128
   OnClose = FormClose
-  ExplicitWidth = 1140
+  ExplicitWidth = 1144
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1128
     ExplicitWidth = 1128
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
       Width = 1118
+      ExplicitTop = 399
       ExplicitWidth = 1118
       inherited btnFiltrar: TBitBtn
         Left = 97
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 97
       end
       inherited btnVisualizar: TBitBtn
         Left = 200
+        DoubleBuffered = True
         ExplicitLeft = 200
       end
       inherited btnIncluir: TBitBtn
         Left = 303
+        DoubleBuffered = True
         ExplicitLeft = 303
       end
       inherited btnAlterar: TBitBtn
         Left = 406
+        DoubleBuffered = True
         ExplicitLeft = 406
       end
       inherited btnExcluir: TBitBtn
         Left = 509
+        DoubleBuffered = True
         ExplicitLeft = 509
       end
       inherited btnCancelar: TBitBtn
         Left = 612
+        DoubleBuffered = True
         ExplicitLeft = 612
       end
       inherited btnImprimir: TBitBtn
         Left = 715
+        DoubleBuffered = True
         ExplicitLeft = 715
       end
       inherited btnSair: TBitBtn
         Left = 919
+        DoubleBuffered = True
         ExplicitLeft = 919
       end
       inherited btnOpcoes: TcxButton
@@ -50,6 +60,7 @@ inherited FrmMovBorderoComissao: TFrmMovBorderoComissao
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1118
+      ExplicitTop = 5
       ExplicitWidth = 1118
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMBorderoComissao.dsLISTA_BORDERO_COMISSAO
@@ -131,6 +142,7 @@ inherited FrmMovBorderoComissao: TFrmMovBorderoComissao
         end
         object cxgrdCadastroDBTableView1BDC_TIPO_DESC: TcxGridDBColumn
           DataBinding.FieldName = 'BDC_TIPO_DESC'
+          DataBinding.IsNullValueType = True
           Visible = False
           Width = 89
         end
@@ -140,6 +152,7 @@ inherited FrmMovBorderoComissao: TFrmMovBorderoComissao
         end
         object cxgrdCadastroDBTableView1BDC_TIPO_ACREC: TcxGridDBColumn
           DataBinding.FieldName = 'BDC_TIPO_ACREC'
+          DataBinding.IsNullValueType = True
           Visible = False
           Width = 88
         end
@@ -160,6 +173,7 @@ inherited FrmMovBorderoComissao: TFrmMovBorderoComissao
     end
     inherited pnlLegenda: TPanel
       Width = 1118
+      ExplicitTop = 343
       ExplicitWidth = 1118
       inherited grpLegenda: TGroupBox
         Width = 1108

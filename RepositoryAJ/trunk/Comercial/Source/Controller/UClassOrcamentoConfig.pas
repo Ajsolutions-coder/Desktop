@@ -230,10 +230,33 @@ end;
 
 procedure AbrirQuery(pAbertura: TParametro);
 begin
-  DMOrcamentoConfig.fdqryTB_ECF.Close;
-  DMOrcamentoConfig.fdqryTB_ECF.ParamByName('ecf_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMOrcamentoConfig.fdqryTB_ECF.ParamByName('ecf_id').AsInteger := pAbertura.pInteger01;
-  DMOrcamentoConfig.fdqryTB_ECF.Open;
+  try
+    DMOrcamentoConfig.fdqryTB_ECF.Close;
+
+    DMOrcamentoConfig.fdqryTB_ECF.ParamByName('ecf_empresa').AsInteger :=
+      TGlobal.GetInstance.EmpId;
+
+    DMOrcamentoConfig.fdqryTB_ECF.ParamByName('ecf_id').AsInteger :=
+      pAbertura.pInteger01;
+
+    DMOrcamentoConfig.fdqryTB_ECF.Open;
+
+    if DMOrcamentoConfig.fdqryTB_ECF.IsEmpty then
+      raise Exception.Create(
+        'Configuração ECF não encontrada.' + sLineBreak +
+        'Empresa: ' + IntToStr(TGlobal.GetInstance.EmpId) + sLineBreak +
+        'ECF ID: ' + IntToStr(pAbertura.pInteger01)
+      );
+
+  except
+    on E: Exception do
+      raise Exception.Create(
+        'Erro ao abrir TB_ECF.' + sLineBreak +
+        'Empresa: ' + IntToStr(TGlobal.GetInstance.EmpId) + sLineBreak +
+        'ECF ID: ' + IntToStr(pAbertura.pInteger01) + sLineBreak +
+        'Erro: ' + E.Message
+      );
+  end;
 end;
 
 //Unidades Fracionadas

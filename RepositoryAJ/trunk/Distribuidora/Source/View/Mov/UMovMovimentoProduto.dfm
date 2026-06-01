@@ -1,46 +1,56 @@
 inherited FrmMovMovimentoProduto: TFrmMovMovimentoProduto
-  Caption = 'Sistema de Gest'#227'o - Estoque'
+  Caption = 'Movimenta'#231#227'o de Produtos'
   ClientWidth = 1114
   OnClose = FormClose
-  ExplicitWidth = 1126
+  ExplicitWidth = 1130
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1114
     ExplicitWidth = 1114
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
       Width = 1104
+      ExplicitTop = 399
       ExplicitWidth = 1104
       inherited btnFiltrar: TBitBtn
         Left = 90
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 90
       end
       inherited btnVisualizar: TBitBtn
         Left = 193
+        DoubleBuffered = True
         ExplicitLeft = 193
       end
       inherited btnIncluir: TBitBtn
         Left = 296
+        DoubleBuffered = True
         ExplicitLeft = 296
       end
       inherited btnAlterar: TBitBtn
         Left = 399
+        DoubleBuffered = True
         ExplicitLeft = 399
       end
       inherited btnExcluir: TBitBtn
         Left = 502
+        DoubleBuffered = True
         ExplicitLeft = 502
       end
       inherited btnCancelar: TBitBtn
         Left = 605
+        DoubleBuffered = True
         ExplicitLeft = 605
       end
       inherited btnImprimir: TBitBtn
         Left = 708
+        DoubleBuffered = True
         ExplicitLeft = 708
       end
       inherited btnSair: TBitBtn
         Left = 912
+        DoubleBuffered = True
         ExplicitLeft = 912
       end
       inherited btnOpcoes: TcxButton
@@ -50,6 +60,7 @@ inherited FrmMovMovimentoProduto: TFrmMovMovimentoProduto
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1104
+      ExplicitTop = 5
       ExplicitWidth = 1104
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMMovProduto.dsLISTA_MOV_PRODUTO
@@ -138,6 +149,7 @@ inherited FrmMovMovimentoProduto: TFrmMovMovimentoProduto
     end
     inherited pnlLegenda: TPanel
       Width = 1104
+      ExplicitTop = 343
       ExplicitWidth = 1104
       inherited grpLegenda: TGroupBox
         Width = 1094

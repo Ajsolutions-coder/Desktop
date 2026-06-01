@@ -26,11 +26,16 @@ uses
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
   dxSkinscxPCPainter, UClassGlobal, dxSkinMetropolis, dxSkinMetropolisDark,
   dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray, cxCustomData, cxFilter,
-  cxData, ACBrBase, ACBrEnterTab;
+  cxData, ACBrBase, ACBrEnterTab, System.StrUtils, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TFrmManFechamentoCaixa = class(TFrmManPadrao)
-    tsOrcamento: TTabSheet;
+    tsOrcamento: TcxTabSheet;
     pnlOrcamento: TPanel;
     cxGrid1: TcxGrid;
     cxgrdbtblvwOrcamento: TcxGridDBTableView;
@@ -75,7 +80,7 @@ type
     Label13: TLabel;
     dbedtFHC_VALOR_DIFERENCA: TcxDBCurrencyEdit;
     Label16: TLabel;
-    tsSupSang: TTabSheet;
+    tsSupSang: TcxTabSheet;
     Panel1: TPanel;
     cxGrid2: TcxGrid;
     cxgrdbtblvwSupSan: TcxGridDBTableView;
@@ -87,8 +92,8 @@ type
     cxgrdbtblvwSupSanORCS_TIPO: TcxGridDBColumn;
     cxgrdbtblvwSupSanUSU_NOME: TcxGridDBColumn;
     cxStyle2: TcxStyle;
-    tsCupomFiscal: TTabSheet;
-    tsCupomSanSun: TTabSheet;
+    tsCupomFiscal: TcxTabSheet;
+    tsCupomSanSun: TcxTabSheet;
     cxGrid3: TcxGrid;
     cxGridDBTableView1: TcxGridDBTableView;
     cxGridDBColumn1: TcxGridDBColumn;
@@ -108,7 +113,7 @@ type
     cxGrid4: TcxGrid;
     cxGridDBTableView3: TcxGridDBTableView;
     cxGridLevel5: TcxGridLevel;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -168,7 +173,7 @@ type
     lbl9: TLabel;
     dbedtFHC_CAIXA: TJvDBComboEdit;
     edtNomeCaixaDestino: TcxTextEdit;
-    tsChequeRecebido: TTabSheet;
+    tsChequeRecebido: TcxTabSheet;
     pnl4: TPanel;
     cxgrdChequeRecebido: TcxGrid;
     cxgrdbtblvwCadastroDBTableView3: TcxGridDBTableView;
@@ -191,8 +196,8 @@ type
     Label1: TLabel;
     dbedtFHC_DT_FECHAMENTO: TJvDBDateEdit;
     lbl3: TLabel;
-    tsRecebimentos: TTabSheet;
-    tsPagamentos: TTabSheet;
+    tsRecebimentos: TcxTabSheet;
+    tsPagamentos: TcxTabSheet;
     pnl3: TPanel;
     cxgrd1: TcxGrid;
     cxGridDBTableView4: TcxGridDBTableView;
@@ -236,7 +241,7 @@ type
     gridItensDBTableView1FHCI_VALOR_REC: TcxGridDBColumn;
     dbedtFHC_VALOR_REC: TcxDBCurrencyEdit;
     Label3: TLabel;
-    tsOS: TTabSheet;
+    tsOS: TcxTabSheet;
     cxgrd2: TcxGrid;
     cxgrdbtblvw: TcxGridDBTableView;
     cxgrdbclmnOS_STATUS: TcxGridDBColumn;
@@ -251,6 +256,16 @@ type
     cxgrdbclmn9: TcxGridDBColumn;
     cxgrdbclmn10: TcxGridDBColumn;
     cxgrdlvl: TcxGridLevel;
+    tsGeladeira: TcxTabSheet;
+    cxgrd: TcxGrid;
+    cxgrdbtblvwGrid1DBTableView1: TcxGridDBTableView;
+    cxgrdbclmnGrid1DBTableView1PRD_ID: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1PRD_DESCRICAO: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1VITI_QTDE: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1QUANTIDADE_VENDIDA: TcxGridDBColumn;
+    cxgrdbclmnGrid1DBTableView1QUANTIDADE_DISPONIVEL: TcxGridDBColumn;
+    cxgrdlvlGrid1Level1: TcxGridLevel;
+    cxgrdbclmnGridDBTableView4BDR_VALOR_RECEBIDO_PIX: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -269,6 +284,9 @@ type
       Sender: TcxCustomGridTableView; APrevFocusedRecord,
       AFocusedRecord: TcxCustomGridRecord;
       ANewItemRecordFocusingChanged: Boolean);
+    procedure cxGridDBTableView5CustomDrawCell(Sender: TcxCustomGridTableView;
+      ACanvas: TcxCanvas; AViewInfo: TcxGridTableDataCellViewInfo;
+      var ADone: Boolean);
   private
     { Private declarations }
     procedure CarregarDadosCaixa();
@@ -297,7 +315,8 @@ implementation
 
 uses UDMFechamentoCaixa, UClassFechamentoCaixa,
   UClassECF, UClassAuditoria, UClassCupomFiscal, UClassCaixa, UntPesquisar,
-  UDMCaixa, UManFxCaixaItem, UClassOrcamento, UDMOrcamento;
+  UDMCaixa, UManFxCaixaItem, UClassOrcamento, UDMOrcamento,
+  UManFechamentoCaixaConfig;
 
 procedure TFrmManFechamentoCaixa.AbrirFormularioManutencao;
 begin
@@ -340,6 +359,7 @@ begin
     tsSupSang.TabVisible     := (DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_SISTEMA.AsString = 'N');
     tsCupomFiscal.TabVisible := (DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_SISTEMA.AsString = 'S');
     tsCupomSanSun.TabVisible := (DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_SISTEMA.AsString = 'S');
+    tsGeladeira.TabVisible := (TGlobal.GetInstance.EmpTipoEmpresa = 'R');
 
     grpCaixaDestino.Enabled := not(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_CONTROLAR_SALDO_INICIAL.AsString = 'S');
 
@@ -405,12 +425,13 @@ end;
 procedure TFrmManFechamentoCaixa.btnConfirmarClick(Sender: TObject);
 var
   vFechamento: Integer; // Armazenar id do fechamento para imprimir
-  vSistema: string;     // Armazenar se é SISTEMA = S ou N para impressao
+  vSistema, vEcf: string;     // Armazenar se é SISTEMA = S ou N para impressao
 begin
   inherited;
   try
     vFechamento := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ID.AsInteger;
     vSistema := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_SISTEMA.AsString;
+    vEcf := DMFechamentoCaixa.fdqryTB_FECHAMENTO_CAIXAFHC_ECF.AsString;
 
     if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem)))   then
       raise Exception.Create(mensagem);
@@ -422,12 +443,17 @@ begin
     UClassFechamentoCaixa.FinalizarCadastro('CON', Acao);
     if (vSistema = 'N') then
     begin
-      if (Acao = 'I') and (MessageDlg('Deseja Imprimir Fechamento?', mtConfirmation, mbYesNo, 0) = mrYes) then
-        UClassFechamentoCaixa.ImprimirFechamentoCaixa(vFechamento);
+      if (ifthen(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_POR_DATA.AsString = 'S', 'S', 'N') = 'N') then
+      begin
+        if (Acao = 'I') and (MessageDlg('Deseja Imprimir Fechamento?', mtConfirmation, mbYesNo, 0) = mrYes) then
+          UClassFechamentoCaixa.ImprimirFechamentoCaixa(vFechamento, 0, vEcf);
+      end;
     end;
     ModalResult := mrOk;
-    //if (vDelivery = False) then
-      //Self.Close;
+
+    if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_ABRIR_GAVETA.AsString = 'S' ) then
+      AbrirGaveta(True);
+
   except
     on E : Exception do
     begin
@@ -471,7 +497,7 @@ begin
   try
     if (Acao = 'I') and (vCaixa.PCaxId = 0) then
     begin
-      MessageDlg('Caixa não encontrada, verifique!', mtWarning, [mbOk], 0);
+      MessageDlg('Caixa não encontrado, verifique!', mtWarning, [mbOk], 0);
       dbedtFHC_CAIXA.Clear;
       dbedtFHC_CAIXA.SetFocus;
       Exit;
@@ -484,6 +510,18 @@ end;
 
 procedure TFrmManFechamentoCaixa.CarregarDadosUsuario;
 begin
+end;
+
+procedure TFrmManFechamentoCaixa.cxGridDBTableView5CustomDrawCell(
+  Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+begin
+  inherited;
+  if (AViewInfo.GridRecord.Values[cxGridDBTableView5FHCI_ESPECIE_MOEDA.Index] = 'TR') then
+  begin
+    ACanvas.Canvas.Font.Color := $00C993FF;
+  end;
+
 end;
 
 procedure TFrmManFechamentoCaixa.cxGridDBTableView5EditValueChanged(
@@ -597,7 +635,7 @@ begin
     if (DMFechamentoCaixa.fdqryTB_FX_CX_CONFIG.RecordCount = 0) then
       UClassFechamentoCaixa.AbrirQueryConf;
 
-    //Carrogo as configurações da pre-venda
+    //Carrego as configurações da pre-venda
     UClassOrcamento.CarregarConfiguracaoECF;
 
     UClassFechamentoCaixa.IniciarCadastro(Acao, ParametroAbertura);

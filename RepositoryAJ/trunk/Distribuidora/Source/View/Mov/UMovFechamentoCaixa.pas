@@ -29,18 +29,17 @@ uses
   dxSkinSharp, dxSkinSharpPlus, dxSkinSilver, dxSkinSpringTime, dxSkinStardust,
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinsDefaultPainters,
   dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint, dxSkinXmas2008Blue,
-  dxSkinscxPCPainter, dxSkinsdxBarPainter, dxSkinsdxRibbonPainter, cxButtons,
+  dxSkinscxPCPainter, dxSkinsdxBarPainter, dxSkinsdxRibbonPainter, cxButtons, System.StrUtils,
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, UMovPadrao,
-  cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
-  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
-  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
-  Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit,
-  cxDropDownEdit, System.Actions, Vcl.ActnList,
-  Vcl.PlatformDefaultStyleActnCtrls;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, dxDateRanges, dxScrollbarAnnotations, dxBarBuiltInMenu,
+  cxImageList, UMovPadrao, cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet,
+  FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
+  cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
   TFrmMovFechamentoCaixa = class(TFrmCadPadrao)
@@ -58,12 +57,6 @@ type
     cxgrdCadastroDBTableView1FHC_VALOR_GAVETA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1FHC_VALOR_DIFERENCA: TcxGridDBColumn;
     btnConfiguracao: TBitBtn;
-    Panel1: TPanel;
-    ActionToolBar1: TActionToolBar;
-    actnmngrLegenda: TActionManager;
-    actTodos: TAction;
-    actAtivo: TAction;
-    actInativo: TAction;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
@@ -73,9 +66,6 @@ type
       Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
       AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
     procedure btnImprimirClick(Sender: TObject);
-    procedure actTodosExecute(Sender: TObject);
-    procedure actAtivoExecute(Sender: TObject);
-    procedure actInativoExecute(Sender: TObject);
     procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
@@ -92,7 +82,7 @@ implementation
 {$R *.dfm}
 
 uses UDMFechamentoCaixa, UClassFechamentoCaixa, UFtrFechamentoCaixa,
-  UManFechamentoCaixa, UClassGlobal, UDMBase, UManFechamentoCaixaConfig;
+  UManFechamentoCaixa, UClassGlobal, UDMBase, UManFechamentoCaixaConfig, URelFxCaixaPorData;
 
 procedure TFrmMovFechamentoCaixa.AbrirFormularioManutencao();
 begin
@@ -114,24 +104,6 @@ begin
   end;
 end;
 
-procedure TFrmMovFechamentoCaixa.actAtivoExecute(Sender: TObject);
-begin
-  inherited;
-  //
-end;
-
-procedure TFrmMovFechamentoCaixa.actInativoExecute(Sender: TObject);
-begin
-  inherited;
-  //
-end;
-
-procedure TFrmMovFechamentoCaixa.actTodosExecute(Sender: TObject);
-begin
-  inherited;
-  //
-end;
-
 procedure TFrmMovFechamentoCaixa.btnCancelarClick(Sender: TObject);
 begin
   inherited;
@@ -150,6 +122,7 @@ begin
 
   // Abrir Query Configuração
   UClassFechamentoCaixa.AbrirQueryConf;
+
 end;
 
 procedure TFrmMovFechamentoCaixa.btnFiltrarClick(Sender: TObject);
@@ -161,9 +134,21 @@ end;
 procedure TFrmMovFechamentoCaixa.btnImprimirClick(Sender: TObject);
 begin
   inherited;
-  if (DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXAFHC_ID.AsInteger > 0) then
+  if (ifthen(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_POR_DATA.AsString = 'S', 'S', 'N') = 'S') then
   begin
-    UClassFechamentoCaixa.ImprimirFechamentoCaixa(DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXAFHC_ID.AsInteger);
+    Application.CreateForm(TfrmRelFxCaixaPorData, frmRelFxCaixaPorData);
+    try
+      frmRelFxCaixaPorData.ShowModal;
+    finally
+      FreeAndNil(frmRelFxCaixaPorData);
+    end;
+  end
+  else
+  begin
+    if (DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXAFHC_ID.AsInteger > 0) then
+      UClassFechamentoCaixa.ImprimirFechamentoCaixa(DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXAFHC_ID.AsInteger,
+                                                    0,
+                                                    DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXAFHC_ECF.AsString);
   end;
 end;
 
@@ -190,7 +175,6 @@ begin
   inherited;
   UClassFechamentoCaixa.FecharQueryLista();
   DMFechamentoCaixa.fdqryLISTA_FECHAMENTO_CAIXA.SQL.Text := SqlPadrao;
-  FreeAndNil(FrmFtrFechamentoCaixa);
   UClassFechamentoCaixa.FecharQueryConf;
 end;
 

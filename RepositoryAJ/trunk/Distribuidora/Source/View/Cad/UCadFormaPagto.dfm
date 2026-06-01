@@ -2,17 +2,14 @@ inherited FrmCadFormaPagto: TFrmCadFormaPagto
   Caption = 'Forma de Pagamento'
   ClientWidth = 1010
   OnClose = FormClose
-  ExplicitWidth = 1022
-  ExplicitHeight = 628
+  ExplicitWidth = 1026
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1010
-    ExplicitWidth = 1006
-    ExplicitHeight = 548
+    ExplicitWidth = 1010
     inherited pnlControles: TPanel
       Width = 1000
-      ExplicitTop = 483
-      ExplicitWidth = 996
+      ExplicitWidth = 1000
       object bvl1: TBevel [0]
         Left = 150
         Top = 1
@@ -56,46 +53,42 @@ inherited FrmCadFormaPagto: TFrmCadFormaPagto
         ExplicitLeft = 509
       end
       inherited btn1: TBitBtn
+        DoubleBuffered = True
         TabOrder = 7
       end
     end
     inherited pnlFiltro: TPanel
       Width = 1000
-      ExplicitWidth = 996
+      ExplicitWidth = 1000
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'Descri'#231#227'o'
           'C'#243'digo')
         Text = 'Descri'#231#227'o'
-        ExplicitWidth = 208
       end
       inherited edtFiltro: TcxTextEdit
         ExplicitWidth = 756
         Width = 756
       end
       inherited chkTodaParte: TcxCheckBox
-        ExplicitLeft = 1030
         ExplicitWidth = 77
-      end
-      inherited edtPesquisaRapida: TcxTextEdit
-        Properties.OnChange = nil
-        ExplicitWidth = 357
       end
       inherited btnConfigura: TcxButton
         Left = 957
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 953
+        ExplicitLeft = 957
       end
       inherited btnFiltrar: TcxButton
         Left = 917
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 913
+        ExplicitLeft = 917
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1000
-      ExplicitWidth = 996
-      ExplicitHeight = 405
+      Height = 383
+      ExplicitWidth = 1000
+      ExplicitHeight = 386
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMFormaPagto.dsLISTA_FORMA_PAGTO
         DataController.Options = [dcoAssignGroupingValues, dcoAssignMasterDetailKeys, dcoSaveExpanding, dcoImmediatePost]
@@ -307,19 +300,22 @@ inherited FrmCadFormaPagto: TFrmCadFormaPagto
     end
     inherited pnlButoon: TPanel
       Width = 1000
-      ExplicitTop = 456
-      ExplicitWidth = 996
+      ExplicitWidth = 1000
       inherited acttb1: TActionToolBar
         Width = 998
         ActionManager = actmgrLegenda
-        ExplicitWidth = 994
+        ExplicitWidth = 998
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 434
+      Width = 1000
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1010
     Caption = 'Cadastro de Formas de Pagamento'
-    ExplicitWidth = 1006
+    ExplicitWidth = 1010
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

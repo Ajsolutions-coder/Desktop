@@ -34,24 +34,22 @@ uses
   FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
   FireDAC.Comp.DataSet, FireDAC.Comp.Client, Vcl.ToolWin, Vcl.ActnMan,
-  Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit;
+  Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit, dxSkinWXI,
+  dxUIAClasses, cxProgressBar, System.Actions, Vcl.ActnList,
+  Vcl.PlatformDefaultStyleActnCtrls;
 
 type
   TFrmMovPedidoCompra = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1PDC_ID: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PDC_DT_EMISSAO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PDC_STATUS: TcxGridDBColumn;
-    cxgrdbclmnCadastroDBTableView1PDC_VALOR_TOTAL: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1PDC_VALOR_PEDIDO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PDC_FORNECEDOR: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1FOR_RSOCIAL_NOME: TcxGridDBColumn;
     ilPedido: TImageList;
-    btnEnviar: TBitBtn;
-    btnConfiguracao: TBitBtn;
-    btnReceber: TBitBtn;
     cxgrdbclmnCadastroDBTableView1PDC_DT_ENVIO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1PDC_DT_RECEBIMENTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1NF_NUMERO: TcxGridDBColumn;
-    btnGerarPedidoNovaQtd: TBitBtn;
     ilBotoes: TImageList;
     cxgrdCadastroDBTableView1PDC_VALOR_RECEBIDO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PDC_VALOR_DESCONTO: TcxGridDBColumn;
@@ -61,13 +59,22 @@ type
     N1: TMenuItem;
     Anlisedecompras1: TMenuItem;
     cxgrdbclmnCadastroDBTableView1PDC_COTACAO: TcxGridDBColumn;
+    mntmSaldoRestante1: TMenuItem;
+    btnReceber: TcxButton;
+    btnEnviar: TcxButton;
+    actmgrLegenda: TActionManager;
+    actTodos: TAction;
+    actAtivo: TAction;
+    actInativo: TAction;
+    actInativo1: TAction;
+    actInativo2: TAction;
+    actInativo3: TAction;
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
     procedure btnEnviarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -77,13 +84,20 @@ type
       Sender: TcxCustomGridTableView; APrevFocusedRecord,
       AFocusedRecord: TcxCustomGridRecord;
       ANewItemRecordFocusingChanged: Boolean);
-    procedure btnGerarPedidoNovaQtdClick(Sender: TObject);
     procedure Anlisedecompras1Click(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
+    procedure mntmSaldoRestante1Click(Sender: TObject);
+    procedure actAtivoExecute(Sender: TObject);
+    procedure actInativo1Execute(Sender: TObject);
+    procedure actInativo2Execute(Sender: TObject);
+    procedure actInativo3Execute(Sender: TObject);
+    procedure actInativoExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
     procedure AbrirFormularioEnviarPedido();
     procedure GerarRelatorio;
+    procedure EnviarPedidoRestante;
   public
     { Public declarations }
   end;
@@ -96,7 +110,7 @@ implementation
 {$R *.dfm}
 
 uses UDMPedidoCompra, UFtrPedidoCompra, UManPedidoCompra, UClassPedidoCompra,
-  UClassRegistroUtilizado, UManPedidoCompraEnviar, UClassGlobal, MaskUtils, UManPedidoCompraConf;
+  UClassRegistroUtilizado, UManPedidoCompraEnviar, UClassGlobal, MaskUtils, UManPedidoCompraConf, UDMBase;
 
 procedure TFrmMovPedidoCompra.AbrirFormularioEnviarPedido;
 begin
@@ -148,6 +162,36 @@ begin
   end;
   DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA.Refresh;
   cxgrdCadastro.SetFocus;
+end;
+
+procedure TFrmMovPedidoCompra.actAtivoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoCompra.actInativo1Execute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoCompra.actInativo2Execute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoCompra.actInativo3Execute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovPedidoCompra.actInativoExecute(Sender: TObject);
+begin
+  inherited;
+//
 end;
 
 procedure TFrmMovPedidoCompra.Anlisedecompras1Click(Sender: TObject);
@@ -202,7 +246,7 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovPedidoCompra.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovPedidoCompra.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TFrmManPedidoCompraConf, FrmManPedidoCompraConf);
@@ -217,6 +261,7 @@ begin
   // Abrir a Query que apresenta os dados no GRID
   UClassPedidoCompra.FecharQueryLista;
   UClassPedidoCompra.AbrirQueryLista();
+
 end;
 
 procedure TFrmMovPedidoCompra.btnEnviarClick(Sender: TObject);
@@ -228,7 +273,7 @@ begin
     begin
       if (MessageDlg('Envio do Pedido de Compra não Configurado, deseja configura-lo?', mtConfirmation, mbYesNo, 0) = mrYes) then
       begin
-        btnConfiguracao.Click;
+        btnConfigura.Click;
       end;
     end;
     vAcaoManutencao := 'A';
@@ -244,47 +289,18 @@ begin
   FrmFtrPedidoCompra.ShowModal;
 end;
 
-procedure TFrmMovPedidoCompra.btnGerarPedidoNovaQtdClick(Sender: TObject);
-var
-  pAbertura : TParametro;
-begin
-  inherited;
-  try
-    if (MessageDlg('Tem certeza que desejar incluir um novo Pedido de compra com as quantidades não recebida do pedido selecionado?', mtConfirmation, [mbYes, mbNo], 0) = mrYes)  then
-    begin
-      vHint := TGlobal.GetInstance.MensagemAviso('AGUARDE... GERANDO NOVO PEDIDO DE COMPRA...', 0);
-      try
-        vAcaoManutencao := 'I';
-        pAbertura.pInteger01 := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRAPDC_ID.AsInteger;
-        UClassPedidoCompra.GerarPedidoExcedente(pAbertura);
-      finally
-        FreeAndNil(vHint);
-      end;
-    end;
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-    end;
-  end;
-end;
-
 procedure TFrmMovPedidoCompra.btnImprimirClick(Sender: TObject);
 begin
   inherited;
-  try
-    try
-      UClassPedidoCompra.AbrirQueryRelPedidoCompra(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRAPDC_ID.AsInteger);
-      GerarRelatorio;
-    finally
-      UClassPedidoCompra.FecharQueryRelPedidoCompra();
-    end;
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-    end;
+  if (UClassRegistroUtilizado.VerificarRegistroUtilizado(vMensagem, 'PEDIDO COMPRA', DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRAPDC_ID.AsString)) then
+  begin
+    MessageDlg(vMensagem, mtWarning, [mbOK], 0);
+    Exit;
   end;
+
+  inherited;
+
+  AbrirImpressao(DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRAPDC_ID.AsInteger);
 end;
 
 procedure TFrmMovPedidoCompra.btnIncluirClick(Sender: TObject);
@@ -336,12 +352,7 @@ procedure TFrmMovPedidoCompra.cxgrdCadastroDBTableView1FocusedRecordChanged(
   AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
 begin
   inherited;
-  btnGerarPedidoNovaQtd.Enabled := (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRAPDC_STATUS.AsString = 'P');
-
-  if btnGerarPedidoNovaQtd.Enabled then
-    ilBotoes.GetBitmap(0, btnGerarPedidoNovaQtd.Glyph)
-  else
-    ilBotoes.GetBitmap(1, btnGerarPedidoNovaQtd.Glyph);
+  mntmSaldoRestante1.Enabled := (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRAPDC_STATUS.AsString = 'P');
 
   btnEnviar.Enabled  := (DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRAPDC_STATUS.AsString = 'A');
 
@@ -359,6 +370,31 @@ begin
     btnCancelar.Caption := 'Cancelar Pedido';
 end;
 
+procedure TFrmMovPedidoCompra.EnviarPedidoRestante;
+var
+  pAbertura : TParametro;
+begin
+  inherited;
+  try
+    if (MessageDlg('Tem certeza que desejar incluir um novo Pedido de compra com as quantidades não recebida do pedido selecionado?', mtConfirmation, [mbYes, mbNo], 0) = mrYes)  then
+    begin
+      vHint := TGlobal.GetInstance.MensagemAviso('AGUARDE... GERANDO NOVO PEDIDO DE COMPRA...', 0);
+      try
+        vAcaoManutencao := 'I';
+        pAbertura.pInteger01 := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRAPDC_ID.AsInteger;
+        UClassPedidoCompra.GerarPedidoExcedente(pAbertura);
+      finally
+        FreeAndNil(vHint);
+      end;
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
 procedure TFrmMovPedidoCompra.FormClose(Sender: TObject;
   var Action: TCloseAction);
 begin
@@ -367,8 +403,6 @@ begin
   DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_CONF.Close;
   DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA.SQL.Text := SqlPadrao;
   FreeAndNil(FrmFtrPedidoCompra);
-  FrmMovPedidoCompra.Release;
-  FrmMovPedidoCompra := nil;
 end;
 
 procedure TFrmMovPedidoCompra.FormKeyDown(Sender: TObject; var Key: Word;
@@ -376,7 +410,7 @@ procedure TFrmMovPedidoCompra.FormKeyDown(Sender: TObject; var Key: Word;
 begin
   inherited;
   if (Key = VK_F5) then
-    btnGerarPedidoNovaQtd.Click
+    EnviarPedidoRestante
   else
   if (Key = VK_F6) then
     btnOpcoes.Click
@@ -392,8 +426,6 @@ procedure TFrmMovPedidoCompra.FormShow(Sender: TObject);
 begin
   vAction := 'act_Mov_Pedido_Compra';
   inherited;
-  Self.Height := 600;
-  Self.Width := 1205;
   // Guarda Sql Query
   SqlPadrao := DMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA.SQL.Text;
   // Criar tela de filtro
@@ -405,7 +437,7 @@ begin
   begin
     if (MessageDlg('Pedido de Compra não Configurado, deseja configura-lo?', mtConfirmation, mbYesNo, 0) = mrYes) then
     begin
-      btnConfiguracao.Click;
+      btnConfigura.Click;
     end;
   end;
 
@@ -451,6 +483,12 @@ begin
       raise Exception.Create('Erro ao Montar Impressao: ' + E.Message);
     end;
   end;
+end;
+
+procedure TFrmMovPedidoCompra.mntmSaldoRestante1Click(Sender: TObject);
+begin
+  inherited;
+  EnviarPedidoRestante;
 end;
 
 end.

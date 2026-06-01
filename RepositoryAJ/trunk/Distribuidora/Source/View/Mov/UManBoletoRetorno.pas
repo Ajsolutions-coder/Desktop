@@ -35,7 +35,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
-  dxDateRanges, dxScrollbarAnnotations, cxButtons;
+  dxDateRanges, dxScrollbarAnnotations, cxButtons, dxSkinWXI, dxUIAClasses,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManBoletoRetorno = class(TFrmManPadrao)
@@ -55,7 +56,7 @@ type
     ilRecebimento: TImageList;
     dxComponentPrinter: TdxComponentPrinter;
     dxComponentPrinterLink1: TdxGridReportLink;
-    tsRetornoBoletos: TTabSheet;
+    tsRetornoBoletos: TcxTabSheet;
     Panel1: TPanel;
     GroupBox2: TGroupBox;
     cxgrdCadastro: TcxGrid;
@@ -75,7 +76,7 @@ type
     cxgrdbclmnCadastroDBTableView1BOLR_NOME_ARQUIVO_RETORNO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BOLR_SITUACAO: TcxGridDBColumn;
     cxgrdlvlCadastroLevel1: TcxGridLevel;
-    tsNaoEncontrados: TTabSheet;
+    tsNaoEncontrados: TcxTabSheet;
     Panel2: TPanel;
     GroupBox1: TGroupBox;
     cxgrdNaoEncontrado: TcxGrid;
@@ -355,21 +356,21 @@ end;
 procedure TFrmManBoletoRetorno.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsRetornoBoletos) then
+  if (pgcManutencao.ActivePage.Name = 'tsRetornoBoletos') then
   begin
     btnImprimir.Visible := False;
     btnBaixarBoletas.Visible := False;
     UClassBoleto.AbrirListaBoletoRetorno(True);
   end;
 
-  if (pgcManutencao.ActivePage = tsNaoEncontrados) then
+  if (pgcManutencao.ActivePage.Name = 'tsNaoEncontrados') then
   begin
     btnImprimir.Visible := False;
     btnBaixarBoletas.Visible := False;
     UClassBoleto.AbrirListaBoletoRetorno(False);
   end;
 
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     btnImprimir.Visible := True;
     btnBaixarBoletas.Visible := True;

@@ -34,7 +34,7 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons, cxImage;
+  cxButtons, cxImage, dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TfrmManColaborador = class(TFrmManPadrao)
@@ -443,7 +443,7 @@ procedure TfrmManColaborador.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsOcorrencia) then
+  if (pgcManutencao.ActivePage.Name = 'tsOcorrencia') then
   begin
     if (key = vk_F2) and (btnIncluirOcorrencia.Enabled) then
       btnIncluirOcorrencia.Click
@@ -458,7 +458,7 @@ begin
       btnExcluirOcorrencia.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsFolhasPagamentos) then
+  if (pgcManutencao.ActivePage.Name = 'tsFolhasPagamentos') then
   begin
     if (key = vk_F2) and (btnIncluirFolhaPagto.Enabled) then
       btnIncluirFolhaPagto.Click
@@ -505,19 +505,19 @@ end;
 procedure TfrmManColaborador.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsOcorrencia) then
+  if (pgcManutencao.ActivePage.Name = 'tsOcorrencia') then
   begin
     // Abrir Query Auditoria
     UClassColaborador.AbrirQueryListaOcorrencia(ParametroAbertura);
   end
   else
-  if (pgcManutencao.ActivePage = tsFolhasPagamentos) then
+  if (pgcManutencao.ActivePage.Name = 'tsFolhasPagamentos') then
   begin
     // Abrir Query Auditoria
     UClassColaborador.AbrirQueryListaFolhaPagto(ParametroAbertura);
   end
   else
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_COLABORADOR', DMColaborador.fdqryTB_COLABORADORCOL_ID.AsString, DMColaborador.transColaborador);
@@ -540,7 +540,7 @@ begin
       begin
         edtNomeBanco.Clear;
         DMColaborador.fdqryTB_COLABORADORCOL_BANCO.Clear;
-        pgcManutencao.ActivePage := tsFolhasPagamentos;
+        pgcManutencao.ActivePageIndex := tsFolhasPagamentos.PageIndex;
         dbedtCOL_BANCO.SetFocus;
         raise Exception.Create('Banco informado não Existe');
       end;

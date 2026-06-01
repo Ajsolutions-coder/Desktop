@@ -3,40 +3,43 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
   ClientHeight = 589
   ClientWidth = 1194
   OnClose = FormClose
-  ExplicitWidth = 1206
-  ExplicitHeight = 627
+  ExplicitWidth = 1210
+  ExplicitHeight = 628
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 529
     Width = 1194
-    ExplicitTop = 528
-    ExplicitWidth = 1190
+    ExplicitTop = 529
+    ExplicitWidth = 1194
     inherited btnCancelar: TcxButton
       Left = 889
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 885
+      ExplicitLeft = 889
     end
     inherited btnConfirmar: TcxButton
       Left = 990
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 986
+      ExplicitLeft = 990
     end
     inherited btnFechar: TcxButton
       Left = 1091
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1087
+      ExplicitLeft = 1091
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1194
     Height = 529
-    ExplicitWidth = 1190
-    ExplicitHeight = 528
+    ExplicitWidth = 1194
+    ExplicitHeight = 529
     inherited pgcManutencao: TPageControl
       Width = 1190
       Height = 525
-      ExplicitWidth = 1186
-      ExplicitHeight = 524
+      ExplicitWidth = 1190
+      ExplicitHeight = 525
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Selecionar Recebimentos'
         ExplicitWidth = 1182
@@ -44,8 +47,8 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
         inherited pnlDadosPrincipais: TPanel
           Width = 1182
           Height = 497
-          ExplicitWidth = 1178
-          ExplicitHeight = 496
+          ExplicitWidth = 1182
+          ExplicitHeight = 497
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
@@ -57,7 +60,6 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
             Caption = 'pnlCabecalho'
             ShowCaption = False
             TabOrder = 0
-            ExplicitWidth = 1174
             DesignSize = (
               1178
               46)
@@ -133,7 +135,6 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
               ShowNullDate = False
               TabOrder = 0
               OnExit = edtVenctoInicialExit
-              ExplicitLeft = 812
             end
             object edtVenctoFinal: TJvDateEdit
               Left = 943
@@ -150,7 +151,6 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
               ParentFont = False
               ShowNullDate = False
               TabOrder = 1
-              ExplicitLeft = 939
             end
             object btnFiltrar: TBitBtn
               AlignWithMargins = True
@@ -280,7 +280,6 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
               ParentFont = False
               TabOrder = 2
               OnClick = btnFiltrarClick
-              ExplicitLeft = 1063
             end
             object edtRazaoSocial: TcxTextEdit
               Left = 197
@@ -293,7 +292,6 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
               StyleDisabled.Color = clWindow
               StyleDisabled.TextColor = clBackground
               TabOrder = 3
-              ExplicitWidth = 608
               Width = 612
             end
             object edtCodCliente: TJvComboEdit
@@ -439,8 +437,6 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
             Caption = 'pnlCabecalho'
             ShowCaption = False
             TabOrder = 1
-            ExplicitTop = 429
-            ExplicitWidth = 1174
             object grpSelecionados: TGroupBox
               Left = 2
               Top = 2
@@ -455,7 +451,6 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 1170
               object Label9: TLabel
                 Left = 174
                 Top = 17
@@ -657,8 +652,7 @@ inherited FrmManBorderoRecSelecionarRec: TFrmManBorderoRecSelecionarRec
             Font.Style = []
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 1174
-            ExplicitHeight = 381
+            ExplicitTop = 47
             object cxgrdRecebimentosDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>

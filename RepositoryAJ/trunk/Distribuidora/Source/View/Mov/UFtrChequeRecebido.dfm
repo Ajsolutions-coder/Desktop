@@ -1,53 +1,56 @@
 inherited FrmFtrChequeRecebido: TFrmFtrChequeRecebido
   Caption = 'Filtro de Cheques Recebidos'
-  ClientHeight = 415
+  ClientHeight = 428
   ClientWidth = 658
   OnClose = FormClose
-  ExplicitWidth = 664
-  ExplicitHeight = 444
-  PixelsPerInch = 96
+  ExplicitWidth = 674
+  ExplicitHeight = 467
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 369
+    Top = 368
     Width = 658
-    ExplicitTop = 285
+    ExplicitTop = 355
     ExplicitWidth = 658
-    inherited btnFechar: TBitBtn
-      Left = 526
-      ExplicitLeft = 526
+    inherited btnCancelar: TcxButton
+      Left = 353
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 353
     end
-    inherited btnCancelar: TBitBtn
-      Left = 397
-      ExplicitLeft = 397
+    inherited btnConfirmar: TcxButton
+      Left = 454
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 454
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 525
-      ExplicitLeft = 525
+    inherited btnFechar: TcxButton
+      Left = 555
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 555
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 658
-    Height = 369
+    Height = 368
     ExplicitWidth = 658
-    ExplicitHeight = 285
+    ExplicitHeight = 355
     inherited pgcManutencao: TPageControl
       Width = 654
-      Height = 365
+      Height = 364
       ExplicitWidth = 654
-      ExplicitHeight = 281
+      ExplicitHeight = 351
       inherited tsDadosPrincipais: TTabSheet
         Caption = 'Filtros'
         ParentFont = False
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 646
-        ExplicitHeight = 253
+        ExplicitHeight = 336
         inherited pnlDadosPrincipais: TPanel
           Width = 646
-          Height = 337
+          Height = 336
           ParentFont = False
           ExplicitWidth = 646
-          ExplicitHeight = 253
+          ExplicitHeight = 323
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -643,7 +646,6 @@ inherited FrmFtrChequeRecebido: TFrmFtrChequeRecebido
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 3
-            ExplicitTop = 265
             object GroupBox2: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -659,8 +661,6 @@ inherited FrmFtrChequeRecebido: TFrmFtrChequeRecebido
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitLeft = 135
-              ExplicitWidth = 500
               object edtCodigoCaixa: TJvComboEdit
                 Left = 10
                 Top = 32

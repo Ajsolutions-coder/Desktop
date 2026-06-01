@@ -1,54 +1,57 @@
 inherited frmManRecebimentoConf: TfrmManRecebimentoConf
   Caption = 'Configura'#231#227'o de Recebimento'
-  ClientHeight = 174
-  ClientWidth = 834
-  ExplicitWidth = 840
-  ExplicitHeight = 203
-  PixelsPerInch = 96
+  ClientHeight = 243
+  ClientWidth = 745
+  ExplicitWidth = 761
+  ExplicitHeight = 282
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 128
-    Width = 834
-    ExplicitTop = 128
-    ExplicitWidth = 834
-    inherited btnFechar: TBitBtn
-      Left = 701
-      ExplicitLeft = 701
+    Top = 183
+    Width = 745
+    ExplicitTop = 265
+    ExplicitWidth = 745
+    inherited btnCancelar: TcxButton
+      Left = 440
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 440
     end
-    inherited btnCancelar: TBitBtn
-      Left = 576
-      ExplicitLeft = 576
+    inherited btnConfirmar: TcxButton
+      Left = 541
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 541
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 701
-      ExplicitLeft = 701
+    inherited btnFechar: TcxButton
+      Left = 642
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 642
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
-    Width = 834
-    Height = 128
-    ExplicitWidth = 834
-    ExplicitHeight = 128
+    Width = 745
+    Height = 183
+    ExplicitWidth = 745
+    ExplicitHeight = 265
     inherited pgcManutencao: TPageControl
-      Width = 830
-      Height = 124
-      ExplicitWidth = 830
-      ExplicitHeight = 124
+      Width = 741
+      Height = 179
+      ExplicitWidth = 741
+      ExplicitHeight = 261
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 822
-        ExplicitHeight = 96
+        ExplicitWidth = 733
+        ExplicitHeight = 151
         inherited pnlDadosPrincipais: TPanel
-          Width = 822
-          Height = 96
-          ExplicitWidth = 822
-          ExplicitHeight = 96
+          Width = 733
+          Height = 151
+          ExplicitWidth = 733
+          ExplicitHeight = 233
           object Panel4: TPanel
             Left = 2
             Top = 2
-            Width = 818
-            Height = 92
+            Width = 729
+            Height = 147
             Align = alClient
             Padding.Left = 3
             Padding.Top = 3
@@ -56,40 +59,42 @@ inherited frmManRecebimentoConf: TfrmManRecebimentoConf
             Padding.Bottom = 3
             ParentBackground = False
             TabOrder = 0
-            object pnl2: TPanel
-              Left = 4
+            ExplicitHeight = 229
+            object pnlInfProduto: TGroupBox
+              AlignWithMargins = True
+              Left = 7
               Top = 4
-              Width = 810
-              Height = 83
-              Align = alTop
-              Padding.Left = 3
-              Padding.Top = 3
-              Padding.Right = 3
-              Padding.Bottom = 3
+              Width = 715
+              Height = 139
+              Margins.Top = 0
+              Margins.Bottom = 0
+              Align = alClient
+              Caption = '| Configura'#231#227'o grupo da grid |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
               TabOrder = 0
-              object grpImpressao: TGroupBox
+              ExplicitTop = 87
+              ExplicitHeight = 138
+              object grp1: TGroupBox
                 AlignWithMargins = True
-                Left = 7
-                Top = 7
-                Width = 796
-                Height = 69
-                Align = alClient
-                Caption = '| Reimpress'#227'o |'
-                Font.Charset = DEFAULT_CHARSET
-                Font.Color = clWindowText
-                Font.Height = -11
-                Font.Name = 'Tahoma'
-                Font.Style = [fsBold]
-                ParentFont = False
+                Left = 5
+                Top = 18
+                Width = 287
+                Height = 116
+                Align = alLeft
+                Caption = '| Quebra |'
                 TabOrder = 0
-                object lbl6: TLabel
+                ExplicitHeight = 115
+                object Label2: TLabel
                   Left = 10
-                  Top = 21
-                  Width = 536
+                  Top = 20
+                  Width = 59
                   Height = 13
-                  Caption = 
-                    'Caminho do Arquivo (ReimpressaoTicketRecebimento.Fr3(tipo bobina' +
-                    ') / PromissoriaValorAberto.Fr3(tipo raz'#227'o))'
+                  Caption = 'Quebrar por'
                   Font.Charset = DEFAULT_CHARSET
                   Font.Color = clNavy
                   Font.Height = -11
@@ -97,59 +102,175 @@ inherited frmManRecebimentoConf: TfrmManRecebimentoConf
                   Font.Style = []
                   ParentFont = False
                 end
-                object dbedtRCO_CAMINHO_REIMPRESSAO: TcxDBTextEdit
+                object Label7: TLabel
                   Left = 10
-                  Top = 37
-                  DataBinding.DataField = 'RCO_CAMINHO_REIMPRESSAO'
-                  DataBinding.DataSource = DMRecebimento.dsRECEBIMENTO_CONFIG
-                  ParentFont = False
-                  Properties.CharCase = ecUpperCase
-                  StyleFocused.BorderColor = clWindowFrame
-                  StyleFocused.BorderStyle = ebs3D
-                  TabOrder = 0
-                  Width = 752
-                end
-                object btnArquivo: TBitBtn
-                  Left = 762
-                  Top = 35
-                  Width = 25
-                  Height = 25
+                  Top = 68
+                  Width = 72
+                  Height = 13
+                  Caption = 'Grid expandida'
                   Font.Charset = DEFAULT_CHARSET
-                  Font.Color = clWindowText
+                  Font.Color = clNavy
                   Font.Height = -11
                   Font.Name = 'Tahoma'
-                  Font.Style = [fsBold]
-                  Glyph.Data = {
-                    36030000424D3603000000000000360000002800000010000000100000000100
-                    18000000000000030000120B0000120B00000000000000000000FF00FF078DBE
-                    078DBE078DBE078DBE078DBE078DBE078DBE078DBE078DBE078DBE078DBE078D
-                    BE078DBEFF00FFFF00FF078DBE25A1D172C7E785D7FA66CDF965CDF965CDF965
-                    CDF965CDF865CDF965CDF866CEF939ADD8078DBEFF00FFFF00FF078DBE4CBCE7
-                    39A8D1A0E2FB6FD4FA6FD4F96ED4FA6FD4F96FD4FA6FD4FA6FD4FA6ED4F93EB1
-                    D984D7EB078DBEFF00FF078DBE72D6FA078DBEAEEAFC79DCFB79DCFB79DCFB79
-                    DCFB79DCFB7ADCFB79DCFA79DCFA44B5D9AEF1F9078DBEFF00FF078DBE79DDFB
-                    1899C79ADFF392E7FB84E4FB83E4FC83E4FC84E4FC83E4FC83E4FB84E5FC48B9
-                    DAB3F4F9078DBEFF00FF078DBE82E3FC43B7DC65C3E0ACF0FD8DEBFC8DEBFC8D
-                    EBFD8DEBFD8DEBFC8DEBFD0C85184CBBDAB6F7F96DCAE0078DBE078DBE8AEAFC
-                    77DCF3229CC6FDFFFFC8F7FEC9F7FEC9F7FEC9F7FEC8F7FE0C85183CBC5D0C85
-                    18DEF9FBD6F6F9078DBE078DBE93F0FE93F0FD1697C5078DBE078DBE078DBE07
-                    8DBE078DBE0C851852D97F62ED9741C4650C8518078DBE078DBE078DBE9BF5FE
-                    9AF6FE9AF6FE9BF5FD9BF6FE9AF6FE9BF5FE0C851846CE6C59E48858E18861EB
-                    9440C1650C8518FF00FF078DBEFEFEFEA0FBFFA0FBFEA0FBFEA1FAFEA1FBFE0C
-                    85180C85180C85180C851856E18447CD6E0C85180C85180C8518FF00FF078DBE
-                    FEFEFEA5FEFFA5FEFFA5FEFF078CB643B7DC43B7DC43B7DC0C85184EDD7936BA
-                    540C8518FF00FFFF00FFFF00FFFF00FF078DBE078DBE078DBE078DBEFF00FFFF
-                    00FFFF00FFFF00FF0C851840D0650C8518FF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0C85182AB7432DBA490C85
-                    18FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
-                    00FFFF00FF0C851821B5380C8518FF00FFFF00FFFF00FFFF00FFFF00FFFF00FF
-                    FF00FFFF00FFFF00FFFF00FFFF00FF0C85180C85180C85180C8518FF00FFFF00
-                    FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF0C85180C85180C
-                    85180C8518FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FF}
+                  Font.Style = []
                   ParentFont = False
-                  Spacing = 2
+                end
+                object dbcbbRCO_QUEBRAR: TJvDBComboBox
+                  Left = 10
+                  Top = 36
+                  Width = 263
+                  Height = 21
+                  Style = csOwnerDrawFixed
+                  DataField = 'RCO_QUEBRAR'
+                  DataSource = DMRecebimento.dsRECEBIMENTO_CONFIG
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clBlack
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ItemHeight = 15
+                  Items.Strings = (
+                    'PADRAO'
+                    'CLIENTE'
+                    'DATA EMISSAO'
+                    'DATA VENCIMENTO')
+                  ParentFont = False
+                  TabOrder = 0
+                  UpdateFieldImmediatelly = True
+                  Values.Strings = (
+                    '0'
+                    '1'
+                    '2'
+                    '3')
+                  ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+                  ListSettings.OutfilteredValueFont.Color = clRed
+                  ListSettings.OutfilteredValueFont.Height = -11
+                  ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+                  ListSettings.OutfilteredValueFont.Style = []
+                end
+                object dbcbbRCO_EXPANDIR: TJvDBComboBox
+                  Left = 10
+                  Top = 84
+                  Width = 91
+                  Height = 21
+                  Style = csOwnerDrawFixed
+                  DataField = 'RCO_EXPANDIR'
+                  DataSource = DMRecebimento.dsRECEBIMENTO_CONFIG
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clBlack
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ItemHeight = 15
+                  Items.Strings = (
+                    'SIM'
+                    'NAO')
+                  ParentFont = False
                   TabOrder = 1
-                  OnClick = btnArquivoClick
+                  UpdateFieldImmediatelly = True
+                  Values.Strings = (
+                    'S'
+                    'N')
+                  ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+                  ListSettings.OutfilteredValueFont.Color = clRed
+                  ListSettings.OutfilteredValueFont.Height = -11
+                  ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+                  ListSettings.OutfilteredValueFont.Style = []
+                end
+              end
+              object grp2: TGroupBox
+                AlignWithMargins = True
+                Left = 298
+                Top = 18
+                Width = 412
+                Height = 116
+                Align = alClient
+                Caption = '| Cores |'
+                TabOrder = 1
+                ExplicitHeight = 115
+                object Label1: TLabel
+                  Left = 10
+                  Top = 20
+                  Width = 115
+                  Height = 13
+                  Caption = 'Cor do fundo da quebra'
+                  Color = clBtnFace
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentColor = False
+                  ParentFont = False
+                end
+                object Label3: TLabel
+                  Left = 10
+                  Top = 68
+                  Width = 115
+                  Height = 13
+                  Caption = 'Cor da Fonte da quebra'
+                  Color = clBtnFace
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentColor = False
+                  ParentFont = False
+                end
+                object Label4: TLabel
+                  Left = 207
+                  Top = 20
+                  Width = 124
+                  Height = 13
+                  Caption = 'Cor do fonte de destaque'
+                  Color = clBtnFace
+                  Font.Charset = DEFAULT_CHARSET
+                  Font.Color = clNavy
+                  Font.Height = -11
+                  Font.Name = 'Tahoma'
+                  Font.Style = []
+                  ParentColor = False
+                  ParentFont = False
+                end
+                object cxDBColorComboBox2: TcxDBColorComboBox
+                  Left = 10
+                  Top = 36
+                  DataBinding.DataField = 'RCO_FUNDO_QUEBRA_COR'
+                  DataBinding.DataSource = DMRecebimento.dsRECEBIMENTO_CONFIG
+                  Properties.AllowSelectColor = True
+                  Properties.ColorDialogShowFull = True
+                  Properties.CustomColors = <>
+                  Properties.DropDownListStyle = lsEditList
+                  Properties.ImmediatePost = True
+                  TabOrder = 0
+                  Width = 191
+                end
+                object cxDBColorComboBox1: TcxDBColorComboBox
+                  Left = 10
+                  Top = 84
+                  DataBinding.DataField = 'RCO_FONTE_QUEBRA_COR'
+                  DataBinding.DataSource = DMRecebimento.dsRECEBIMENTO_CONFIG
+                  Properties.AllowSelectColor = True
+                  Properties.ColorDialogShowFull = True
+                  Properties.CustomColors = <>
+                  Properties.DropDownListStyle = lsEditList
+                  Properties.ImmediatePost = True
+                  TabOrder = 1
+                  Width = 191
+                end
+                object cxDBColorComboBox3: TcxDBColorComboBox
+                  Left = 207
+                  Top = 36
+                  DataBinding.DataField = 'RCO_FONTE_DESTAQUE_COR'
+                  DataBinding.DataSource = DMRecebimento.dsRECEBIMENTO_CONFIG
+                  Properties.AllowSelectColor = True
+                  Properties.ColorDialogShowFull = True
+                  Properties.CustomColors = <>
+                  Properties.DropDownListStyle = lsEditList
+                  Properties.ImmediatePost = True
+                  TabOrder = 2
+                  Width = 191
                 end
               end
             end
@@ -158,12 +279,22 @@ inherited frmManRecebimentoConf: TfrmManRecebimentoConf
       end
     end
   end
+  inherited ACBrEnterTab: TACBrEnterTab
+    Left = 432
+    Top = 408
+  end
+  inherited ApplicationEvents: TApplicationEvents
+    Left = 280
+    Top = 408
+  end
   inherited cxstylrpstryCores: TcxStyleRepository
+    Left = 352
+    Top = 408
     PixelsPerInch = 96
   end
   object dlgOpenPicPicture: TOpenPictureDialog
     Filter = 'All (*.fr3)|*.fr3'
     Left = 466
-    Top = 114
+    Top = 434
   end
 end

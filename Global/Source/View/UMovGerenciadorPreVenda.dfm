@@ -1,26 +1,26 @@
 inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
-  Caption = 'Sistema de Gest'#227'o - Comercial'
+  Caption = 'Movimenta'#231#227'o de Pr'#233'-Venda'
   ClientHeight = 671
-  ClientWidth = 1134
+  ClientWidth = 1413
   WindowState = wsMaximized
   OnClose = FormClose
-  ExplicitWidth = 1150
+  ExplicitWidth = 1429
   ExplicitHeight = 710
-  PixelsPerInch = 96
   TextHeight = 13
   inherited pnlDados: TPanel
-    Width = 1134
-    Height = 671
+    Width = 1413
+    Height = 630
     ExplicitWidth = 1134
-    ExplicitHeight = 671
+    ExplicitHeight = 630
     inherited pnlControles: TPanel
-      Top = 606
-      Width = 1124
-      ExplicitTop = 606
+      Top = 565
+      Width = 1403
+      ExplicitTop = 565
       ExplicitWidth = 1124
       inherited btnFiltrar: TBitBtn
         Left = 360
         Width = 100
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 360
         ExplicitWidth = 100
@@ -28,6 +28,7 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
       inherited btnVisualizar: TBitBtn
         Left = 461
         Width = 100
+        DoubleBuffered = True
         ExplicitLeft = 461
         ExplicitWidth = 100
       end
@@ -35,6 +36,7 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
         Left = 209
         Top = 84
         Width = 100
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 209
@@ -45,6 +47,7 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
         Left = 310
         Top = 84
         Width = 100
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 310
@@ -54,6 +57,7 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
       inherited btnExcluir: TBitBtn
         Left = 1027
         Top = 85
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 7
         Visible = False
@@ -64,6 +68,7 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
         Left = 512
         Top = 84
         Width = 100
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 4
         Visible = False
@@ -75,6 +80,7 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
         Left = 622
         Top = 85
         Width = 100
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 5
         Visible = False
@@ -85,6 +91,7 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
       inherited btnSair: TBitBtn
         Left = 663
         Width = 100
+        DoubleBuffered = True
         TabOrder = 6
         ExplicitLeft = 663
         ExplicitWidth = 100
@@ -96,8 +103,9 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      Width = 1124
+      Width = 1403
       Height = 504
+      ExplicitTop = 5
       ExplicitWidth = 1124
       ExplicitHeight = 504
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -228,15 +236,10 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
         end
       end
     end
-    inherited pnlTitulo: TPanel
-      Width = 1124
-      Caption = 'Movimenta'#231#227'o de Pr'#233'-Venda'
-      ExplicitWidth = 1124
-    end
     inherited pnlLegenda: TPanel
-      Top = 550
-      Width = 1124
-      ExplicitTop = 550
+      Top = 509
+      Width = 1403
+      ExplicitTop = 509
       ExplicitWidth = 1124
       inherited grpLegenda: TGroupBox
         Width = 788
@@ -467,7 +470,7 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
       object grpTroco: TGroupBox
         Left = 793
         Top = 2
-        Width = 326
+        Width = 605
         Height = 49
         Align = alClient
         Caption = '| Troco |'
@@ -478,6 +481,7 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 1
+        ExplicitWidth = 326
         object dbedtORC_VALOR_TROCO: TcxDBCurrencyEdit
           AlignWithMargins = True
           Left = 5
@@ -503,10 +507,16 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
           Style.IsFontAssigned = True
           StyleDisabled.TextColor = clRed
           TabOrder = 0
-          Width = 316
+          ExplicitWidth = 316
+          Width = 595
         end
       end
     end
+  end
+  inherited pnlTitulo: TPanel
+    Width = 1413
+    Caption = 'Movimenta'#231#227'o de Pr'#233'-Venda'
+    ExplicitWidth = 1134
   end
   inherited ApplicationEvents: TApplicationEvents
     Left = 264
@@ -523,9 +533,10 @@ inherited frmMovGerenciadorPreVenda: TfrmMovGerenciadorPreVenda
     PixelsPerInch = 96
   end
   inherited dxComponentPrinter: TdxComponentPrinter
+    PixelsPerInch = 96
     inherited dxComponentPrinterLink1: TdxGridReportLink
       ReportDocument.CreationDate = 42999.364911111110000000
-      AssignedFormatValues = [fvDate, fvTime, fvPageNumber]
+      PixelsPerInch = 96
       BuiltInReportLink = True
     end
   end

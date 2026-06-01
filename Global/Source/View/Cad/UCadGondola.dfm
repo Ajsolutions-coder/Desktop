@@ -2,8 +2,7 @@ inherited FrmCadGondola: TFrmCadGondola
   Caption = 'G'#244'ndola'
   ClientWidth = 998
   OnClose = FormClose
-  ExplicitWidth = 1010
-  ExplicitHeight = 628
+  ExplicitWidth = 1014
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 998
@@ -12,36 +11,85 @@ inherited FrmCadGondola: TFrmCadGondola
       Width = 988
       ExplicitWidth = 988
       inherited btnIncluir: TcxButton
+        Left = 193
         LookAndFeel.SkinName = ''
       end
       inherited btnAlterar: TcxButton
+        Left = 294
         LookAndFeel.SkinName = ''
       end
       inherited btnVisualizar: TcxButton
+        Left = 92
         LookAndFeel.SkinName = ''
       end
       inherited btnExcluir: TcxButton
+        Left = 395
         LookAndFeel.SkinName = ''
       end
       inherited btnCancelar: TcxButton
-        Left = 610
+        Left = 697
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
         ExplicitLeft = 610
       end
       inherited btnImprimir: TcxButton
-        Left = 409
+        Left = 496
         LookAndFeel.SkinName = ''
         OnClick = btnImprimirClick
         ExplicitLeft = 409
       end
       inherited btnOpcoes: TcxButton
-        Left = 510
+        Left = 597
         ExplicitLeft = 510
       end
       inherited btnSair: TcxButton
+        Left = 798
         LookAndFeel.SkinName = ''
+      end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
+      object grpMarcar: TGroupBox
+        AlignWithMargins = True
+        Left = 8
+        Top = 2
+        Width = 81
+        Height = 53
+        Margins.Top = 0
+        Margins.Bottom = 0
+        Align = alLeft
+        Caption = ' Selecionar '
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 9
+        ExplicitHeight = 60
+        object btnMarcar: TcxButton
+          Left = 9
+          Top = 20
+          Width = 28
+          Height = 25
+          Hint = 'Marcar Todos'
+          OptionsImage.ImageIndex = 30
+          OptionsImage.Images = DMBase.ilImagens
+          TabOrder = 0
+          OnClick = btnMarcarClick
+        end
+        object btnDesmarcar: TcxButton
+          Left = 43
+          Top = 20
+          Width = 28
+          Height = 25
+          Hint = 'Desmarcar Todos'
+          OptionsImage.ImageIndex = 31
+          OptionsImage.Images = DMBase.ilImagens
+          TabOrder = 1
+          OnClick = btnDesmarcarClick
+        end
       end
     end
     inherited pnlFiltro: TPanel
@@ -64,25 +112,24 @@ inherited FrmCadGondola: TFrmCadGondola
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 900
-        ExplicitLeft = 896
-      end
-      inherited edtPesquisaRapida: TcxTextEdit
-        Properties.OnChange = nil
+        ExplicitLeft = 900
+        ExplicitWidth = 77
       end
       inherited btnConfigura: TcxButton
         Left = 945
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 941
+        ExplicitLeft = 945
       end
       inherited btnFiltrar: TcxButton
         Left = 905
         LookAndFeel.SkinName = ''
-        ExplicitLeft = 901
+        ExplicitLeft = 905
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 988
-      ExplicitWidth = 984
+      Height = 383
+      ExplicitWidth = 988
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMGondola.dsLISTA_GONDOLA
         DataController.Summary.FooterSummaryItems = <
@@ -151,17 +198,23 @@ inherited FrmCadGondola: TFrmCadGondola
     end
     inherited pnlButoon: TPanel
       Width = 988
-      ExplicitWidth = 984
+      ExplicitWidth = 988
       inherited acttb1: TActionToolBar
         Width = 986
-        ExplicitWidth = 982
+        ExplicitWidth = 986
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 434
+      ExplicitWidth = 988
+      ExplicitHeight = 24
+      Width = 988
     end
   end
   inherited pnlTitulo: TPanel
     Width = 998
     Caption = 'Impress'#227'o de G'#244'ndola'
-    ExplicitWidth = 994
+    ExplicitWidth = 998
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

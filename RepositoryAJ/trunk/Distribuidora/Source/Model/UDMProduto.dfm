@@ -12,300 +12,159 @@ object DMProduto: TDMProduto
     Transaction = fdtrnsProduto
     FetchOptions.AssignedValues = [evMode]
     SQL.Strings = (
-      
-        ' select                                                         ' +
-        '                       '
-      
-        '     tb_produto.prd_empresa,                                    ' +
-        '                       '
-      
-        '     tb_produto.prd_id,                                         ' +
-        '                       '
-      
-        '     tb_produto.prd_referencia,                                 ' +
-        '                       '
-      
-        '     tb_produto.prd_status,                                     ' +
-        '                       '
-      
-        '     tb_produto.prd_selecionado,                                ' +
-        '                       '
-      
-        '     (select first 1 tb_prod_codigo_barras.prdc_cod_barras from ' +
-        'tb_prod_codigo_barras  '
-      
-        '         where (tb_prod_codigo_barras.prdc_empresa = :prd_empres' +
-        'a)                     '
-      
-        '            and (tb_prod_codigo_barras.prdc_produto = tb_produto' +
-        '.prd_id)               '
-      
-        '            and (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')   ' +
-        '                     '
-      
-        '      ) as prd_cod_barras,                                      ' +
-        '                       '
-      
-        '     tb_produto.prd_descricao,                                  ' +
-        '                       '
-      
-        '     tb_produto.prd_limite_desconto,                            ' +
-        '                       '
-      
-        '     tb_produto.prd_grupo,                                      ' +
-        '                       '
-      
-        '     tb_produto.prd_subgrupo,                                   ' +
-        '                       '
-      
-        '     tb_produto.prd_marca,                                      ' +
-        '                       '
-      
-        '     tb_produto.prd_un_compra,                                  ' +
-        '                       '
-      
-        '     tb_produto.prd_preco_custo,                                ' +
-        '                       '
-      
-        '     tb_produto.prd_un_venda,                                   ' +
-        '                       '
-      
-        '     tb_produto.prd_lucro,                                      ' +
-        '                       '
-      
-        '     tb_produto.prd_preco_venda,                                ' +
-        '                       '
-      
-        '     tb_produto.prd_exportar,                                   ' +
-        '                       '
-      
-        '     tb_produto.prd_foto,                                       ' +
-        '                       '
-      
-        '     tb_produto.prd_ncm,                                        ' +
-        '                       '
-      
-        '     tb_produto.prd_ligacao,                                    ' +
-        '                       '
-      
-        '     tb_produto.prd_peso_liquido,                               ' +
-        '                       '
-      
-        '     tb_produto.prd_peso_bruto,                                 ' +
-        '                       '
-      
-        '     tb_produto.prd_metragem_cubica,                            ' +
-        '                       '
-      
-        '     tb_produto.prd_fator_volume,                               ' +
-        '                       '
-      
-        '     tb_produto.prd_volume,                                     ' +
-        '                       '
-      
-        '     tb_produto.prd_controla_estoque,                           ' +
-        '                       '
-      
-        '     tb_produto.prd_caixa_master,                               ' +
-        '                       '
-      
-        '     case tb_produto.prd_controla_estoque when '#39'N'#39' then 0       ' +
-        '                     '
-      
-        '                                              else tb_produto.pr' +
-        'd_estoque_nf           '
-      
-        '     end as prd_estoque_nf,                                     ' +
-        '                       '
-      
-        '     case tb_produto.prd_controla_estoque when '#39'N'#39' then 0       ' +
-        '                     '
-      
-        '                                          else tb_produto.prd_es' +
-        'toque                  '
-      
-        '     end as prd_estoque,                                        ' +
-        '                       '
-      
-        '     tb_produto.prd_estoque_minimo,                             ' +
-        '                       '
-      
-        '     tb_produto.prd_tipo_produto,                               ' +
-        '                       '
-      
-        '     tb_produto.prd_balanca_tecla,                              ' +
-        '                       '
-      
-        '     tb_produto.prd_balanca_tipo,                               ' +
-        '                       '
-      
-        '     tb_produto.prd_balanca_codigo,                             ' +
-        '                       '
-      
-        '     tb_prod_grupo.pgru_descricao,                              ' +
-        '                       '
-      
-        '     tb_prod_marca.pmar_descricao,                              ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_cest,                              ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_icms_cst,                          ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_icms_csosn,                        ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_icms_aliq,                         ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_grupo_trib,                        ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_tipo_produto,                      ' +
-        '                       '
-      
-        '     tb_prod_ligacao.plig_descricao,                            ' +
-        '                       '
-      
-        '     tb_unidade_medida.un_descricao,                            ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_pis_nat,                           ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_confins_nat,                       ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_pis_cst_sai,                       ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_pis_aliq_sai,                      ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_pis_cst_ent,                       ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_pis_aliq_ent,                      ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_confins_cst_sai,                   ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_confins_aliq_sai,                  ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_confins_cst_ent,                   ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_confins_aliq_ent,                  ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_fcp_st_aliq,                       ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_fcp_aliq,                          ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_fcp_st_bc_ret,                     ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_fcp_st_valor_ret,                  ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_st_bc_ret,                         ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_st_valor_ret,                      ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_icms_valor_ret,                    ' +
-        '                       '
-      
-        '     tb_produto_tributo.prdt_fcp_st_aliq_ret,                   ' +
-        '                       '
-      '     tb_ncm.ncm_status,'
-      
-        '     case when tb_tabela_preco.tbp_tipo = '#39'A'#39' then cast(tb_produ' +
-        'to.prd_preco_venda + (tb_produto.prd_preco_venda * (tb_tabela_pr' +
-        'eco.tbp_desconto_acrescimo / 100)) as numeric(15,4))'
-      
-        '          when tb_tabela_preco.tbp_tipo = '#39'D'#39' then cast(tb_produ' +
-        'to.prd_preco_venda - (tb_produto.prd_preco_venda * (tb_tabela_pr' +
-        'eco.tbp_desconto_acrescimo / 100)) as numeric(15,4))'
-      '     end as prd_preco_tabela,'
-      
-        '     case when (tb_tabela_preco.tbp_tipo = '#39'A'#39') and (coalesce(tb' +
-        '_produto.prd_preco_custo, 0) > 0) then cast((((cast(tb_produto.p' +
-        'rd_preco_venda + (tb_produto.prd_preco_venda * (tb_tabela_preco.' +
-        'tbp_desconto_acrescimo / 100)) as numeric(15,4))'
-      
-        '                                                                ' +
-        '                                        - tb_produto.prd_preco_c' +
-        'usto) / tb_produto.prd_preco_custo * 100)) as numeric(15,2))'
-      
-        '          when (tb_tabela_preco.tbp_tipo = '#39'D'#39') and (coalesce(tb' +
-        '_produto.prd_preco_custo, 0) > 0) then cast((((cast(tb_produto.p' +
-        'rd_preco_venda - (tb_produto.prd_preco_venda * (tb_tabela_preco.' +
-        'tbp_desconto_acrescimo / 100)) as numeric(15,4))'
-      
-        '                                                                ' +
-        '                                        - tb_produto.prd_preco_c' +
-        'usto) / tb_produto.prd_preco_custo * 100)) as numeric(15,2))'
-      '          else 0'
-      '     end as prd_markup_tabela,'
-      '     coalesce(tb_produto.prd_especial, '#39'N'#39') as prd_especial,'
-      '     tb_produto.prd_preco_venda_atacado,'
-      '     tb_produto.prd_preco_venda_varejo,'
-      '     tb_produto.prd_preco_venda_shopping,'
-      '     tb_produto.prd_valor_prom,'
-      '     tb_produto.prd_custo1,'
-      '     tb_produto.prd_custo2,'
-      '     tb_produto.prd_fornecedor,'
-      '     tb_produto.prd_codigo_imendes,'
-      '     tb_fornecedor.for_rsocial_nome'
-      '  from tb_produto'
-      
-        '    left outer join tb_prod_grupo on (tb_produto.prd_grupo = tb_' +
-        'prod_grupo.pgru_id) and (tb_produto.prd_empresa = tb_prod_grupo.' +
-        'pgru_empresa) '
-      
-        '    left outer join tb_prod_marca on (tb_produto.prd_marca = tb_' +
-        'prod_marca.pmar_id) and (tb_produto.prd_empresa = tb_prod_marca.' +
-        'pmar_empresa) '
-      
-        '    left outer join tb_produto_tributo on (tb_produto.prd_empres' +
-        'a = tb_produto_tributo.prdt_empresa) and (tb_produto.prd_id = tb' +
-        '_produto_tributo.prdt_produto) '
-      
-        '    left outer join tb_prod_ligacao on (tb_produto.prd_empresa =' +
-        ' tb_prod_ligacao.plig_empresa) and (tb_produto.prd_ligacao = tb_' +
-        'prod_ligacao.plig_id) '
-      
-        '    left outer join tb_tabela_preco on (tb_tabela_preco.tbp_empr' +
-        'esa = :prd_empresa) and (tb_tabela_preco.tbp_id = cast(:pTabela ' +
-        'as integer))'
-      
-        '    left outer join tb_ncm on (tb_produto.prd_ncm = tb_ncm.ncm_c' +
-        'odigo)                                                          ' +
-        '            '
-      
-        '    left outer join tb_unidade_medida on (tb_produto.prd_un_vend' +
-        'a = tb_unidade_medida.un_sigla)                                 ' +
-        '            '
-      
-        '    left outer join tb_fornecedor on (tb_produto.prd_empresa = t' +
-        'b_fornecedor.for_empresa) and (tb_produto.prd_fornecedor = tb_fo' +
-        'rnecedor.for_id)'
-      ' where '
-      
-        '     (tb_produto.prd_empresa = :prd_empresa)                    ' +
-        '                                                                ' +
-        '          '
-      '   and '
-      '     (tb_produto.prd_status <> '#39'I'#39') '
-      ' order by tb_produto.prd_descricao')
+      'select'
+      '    p.prd_empresa,'
+      '    p.prd_id,'
+      '    p.prd_referencia,'
+      '    p.prd_status,'
+      '    p.prd_selecionado,'
+      '    pcb.prdc_cod_barras as prd_cod_barras,'
+      '    p.prd_descricao,'
+      '    p.prd_limite_desconto,'
+      '    p.prd_grupo,'
+      '    p.prd_subgrupo,'
+      '    p.prd_marca,'
+      '    p.prd_un_compra,'
+      '    p.prd_preco_custo,'
+      '    p.prd_un_venda,'
+      '    p.prd_lucro,'
+      '    p.prd_preco_venda,'
+      '    p.prd_exportar,'
+      '    p.prd_foto,'
+      '    p.prd_ncm,'
+      '    p.prd_ligacao,'
+      '    p.prd_peso_liquido,'
+      '    p.prd_peso_bruto,'
+      '    p.prd_metragem_cubica,'
+      '    p.prd_fator_volume,'
+      '    p.prd_volume,'
+      '    p.prd_controla_estoque,'
+      '    p.prd_caixa_master,'
+      
+        '    case when p.prd_controla_estoque = '#39'N'#39' then 0 else coalesce(' +
+        'p.prd_estoque_nf, 0) end as prd_estoque_nf,'
+      
+        '    case when p.prd_controla_estoque = '#39'N'#39' then 0 else coalesce(' +
+        'p.prd_estoque, 0) end as prd_estoque,    p.prd_estoque_minimo,'
+      '    p.prd_estoque_minimo,'
+      '    p.prd_estoque_minimo_nf,'
+      '    p.prd_tipo_produto,'
+      '    p.prd_balanca_tecla,'
+      '    p.prd_balanca_tipo,'
+      '    p.prd_balanca_codigo,'
+      '    g.pgru_descricao,'
+      '    m.pmar_descricao,'
+      '    pt.prdt_cest,'
+      '    pt.prdt_icms_cst,'
+      '    pt.prdt_icms_csosn,'
+      '    pt.prdt_icms_aliq,'
+      '    pt.prdt_grupo_trib,'
+      '    pt.prdt_tipo_produto,'
+      '    l.plig_descricao,'
+      '    um.un_descricao,'
+      '    pt.prdt_pis_nat,'
+      '    pt.prdt_confins_nat,'
+      '    pt.prdt_pis_cst_sai,'
+      '    pt.prdt_pis_aliq_sai,'
+      '    pt.prdt_pis_cst_ent,'
+      '    pt.prdt_pis_aliq_ent,'
+      '    pt.prdt_confins_cst_sai,'
+      '    pt.prdt_confins_aliq_sai,'
+      '    pt.prdt_confins_cst_ent,'
+      '    pt.prdt_confins_aliq_ent,'
+      '    pt.prdt_fcp_st_aliq,'
+      '    pt.prdt_fcp_aliq,'
+      '    pt.prdt_fcp_st_bc_ret,'
+      '    pt.prdt_fcp_st_valor_ret,'
+      '    pt.prdt_st_bc_ret,'
+      '    pt.prdt_st_valor_ret,'
+      '    pt.prdt_icms_valor_ret,'
+      '    pt.prdt_fcp_st_aliq_ret,'
+      '    n.ncm_status,'
+      '    case'
+      '      when tp.tbp_tipo = '#39'A'#39' then'
+      
+        '        cast(p.prd_preco_venda + (p.prd_preco_venda * (tp.tbp_de' +
+        'sconto_acrescimo / 100)) as numeric(15,4))'
+      '      when tp.tbp_tipo = '#39'D'#39' then'
+      
+        '        cast(p.prd_preco_venda - (p.prd_preco_venda * (tp.tbp_de' +
+        'sconto_acrescimo / 100)) as numeric(15,4))'
+      '    end as prd_preco_tabela,'
+      '    case'
+      
+        '      when (tp.tbp_tipo = '#39'A'#39') and (coalesce(p.prd_preco_custo, ' +
+        '0) > 0) then'
+      
+        '        cast((((cast(p.prd_preco_venda + (p.prd_preco_venda * (t' +
+        'p.tbp_desconto_acrescimo / 100)) as numeric(15,4))'
+      
+        '          - p.prd_preco_custo) / p.prd_preco_custo) * 100) as nu' +
+        'meric(15,2))'
+      
+        '      when (tp.tbp_tipo = '#39'D'#39') and (coalesce(p.prd_preco_custo, ' +
+        '0) > 0) then'
+      
+        '        cast((((cast(p.prd_preco_venda - (p.prd_preco_venda * (t' +
+        'p.tbp_desconto_acrescimo / 100)) as numeric(15,4))'
+      
+        '          - p.prd_preco_custo) / p.prd_preco_custo) * 100) as nu' +
+        'meric(15,2))'
+      '      else 0'
+      '    end as prd_markup_tabela,'
+      '    coalesce(p.prd_especial, '#39'N'#39') as prd_especial,'
+      '    p.prd_preco_venda_atacado,'
+      '    p.prd_preco_venda_varejo,'
+      '    p.prd_preco_venda_shopping,'
+      '    p.prd_valor_prom,'
+      '    p.prd_custo1,'
+      '    p.prd_custo2,'
+      '    p.prd_fornecedor,'
+      '    p.prd_codigo_imendes,'
+      '    f.for_rsocial_nome,'
+      '    (select coalesce(estoque_reservado, 0)'
+      
+        '       from sp_produto_estoque_reservado(p.prd_empresa, p.prd_id' +
+        ', current_date)) as estoque_reservado'
+      'from tb_produto p'
+      'left join tb_prod_codigo_barras pcb'
+      '  on pcb.prdc_empresa = p.prd_empresa'
+      '  and pcb.prdc_produto = p.prd_id'
+      '  and pcb.prdc_principal = '#39'S'#39
+      '  /* Adicione esta condi'#231#227'o abaixo para evitar a duplica'#231#227'o */'
+      '  and pcb.prdc_cod_barras = ('
+      '      select max(pcb2.prdc_cod_barras) '
+      '      from tb_prod_codigo_barras pcb2 '
+      '      where pcb2.prdc_empresa = p.prd_empresa '
+      '        and pcb2.prdc_produto = p.prd_id '
+      '        and pcb2.prdc_principal = '#39'S'#39
+      '  )'
+      'left join tb_prod_grupo g'
+      '       on g.pgru_empresa = p.prd_empresa'
+      '      and g.pgru_id      = p.prd_grupo'
+      'left join tb_prod_marca m'
+      '       on m.pmar_empresa = p.prd_empresa'
+      '      and m.pmar_id      = p.prd_marca'
+      'left join tb_produto_tributo pt'
+      '       on pt.prdt_empresa = p.prd_empresa'
+      '      and pt.prdt_produto = p.prd_id'
+      'left join tb_prod_ligacao l'
+      '       on l.plig_empresa = p.prd_empresa'
+      '      and l.plig_id      = p.prd_ligacao'
+      'left join tb_tabela_preco tp'
+      '       on tp.tbp_empresa = :prd_empresa'
+      '      and tp.tbp_id      = cast(:pTabela as integer)'
+      'left join tb_ncm n'
+      '       on n.ncm_codigo = p.prd_ncm'
+      'left join tb_unidade_medida um'
+      '       on um.un_sigla = p.prd_un_venda'
+      'left join tb_fornecedor f'
+      '       on f.for_empresa = p.prd_empresa'
+      '      and f.for_id      = p.prd_fornecedor'
+      'where'
+      '    p.prd_empresa = :prd_empresa'
+      'and p.prd_status <> '#39'I'#39
+      'order by p.prd_descricao')
     Left = 85
     Top = 74
     ParamData = <
@@ -473,7 +332,7 @@ object DMProduto: TDMProduto
       Size = 1
     end
     object fdqryLISTA_PRODUTOPRD_ESTOQUE_MINIMO: TIntegerField
-      DisplayLabel = 'Estoque M'#237'nimo'
+      DisplayLabel = 'Estoque M'#237'n. Dep'#243'sito'
       FieldName = 'PRD_ESTOQUE_MINIMO'
       Origin = 'PRD_ESTOQUE_MINIMO'
       DisplayFormat = ',0.000'
@@ -591,10 +450,9 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_PIS_ALIQ_SAI'
       ProviderFlags = []
       ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
+      DisplayFormat = ',0.00##'
+      EditFormat = ',0.00##'
       Precision = 18
-      Size = 2
     end
     object fdqryLISTA_PRODUTOPRDT_PIS_CST_ENT: TStringField
       Alignment = taCenter
@@ -613,10 +471,9 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_PIS_ALIQ_ENT'
       ProviderFlags = []
       ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
+      DisplayFormat = ',0.00##'
+      EditFormat = ',0.00##'
       Precision = 18
-      Size = 2
     end
     object fdqryLISTA_PRODUTOPRDT_CONFINS_CST_SAI: TStringField
       Alignment = taCenter
@@ -635,10 +492,9 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_CONFINS_ALIQ_SAI'
       ProviderFlags = []
       ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
+      DisplayFormat = ',0.00##'
+      EditFormat = ',0.00##'
       Precision = 18
-      Size = 2
     end
     object fdqryLISTA_PRODUTOPRDT_CONFINS_CST_ENT: TStringField
       Alignment = taCenter
@@ -657,10 +513,9 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_CONFINS_ALIQ_ENT'
       ProviderFlags = []
       ReadOnly = True
-      DisplayFormat = ',0.00'
-      EditFormat = ',0.00'
+      DisplayFormat = ',0.00##'
+      EditFormat = ',0.00##'
       Precision = 18
-      Size = 2
     end
     object fdqryLISTA_PRODUTOPRDT_ICMS_CSOSN: TStringField
       AutoGenerateValue = arDefault
@@ -912,13 +767,37 @@ object DMProduto: TDMProduto
       FieldName = 'PRD_CODIGO_IMENDES'
       Origin = 'PRD_CODIGO_IMENDES'
     end
+    object fdqryLISTA_PRODUTOESTOQUE_RESERVADO: TBCDField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Estoque Reservado'
+      FieldName = 'ESTOQUE_RESERVADO'
+      Origin = 'ESTOQUE_RESERVADO'
+      ProviderFlags = []
+      ReadOnly = True
+      DisplayFormat = ',0.0000'
+      EditFormat = ',0.0000'
+      Precision = 18
+    end
+    object fdqryLISTA_PRODUTOPRD_ESTOQUE_MINIMO_NF: TBCDField
+      DisplayLabel = 'Estoque Min. Loja'
+      FieldName = 'PRD_ESTOQUE_MINIMO_NF'
+      Origin = 'PRD_ESTOQUE_MINIMO_NF'
+      Precision = 18
+      Size = 2
+    end
   end
   object fdqryTB_PRODUTO: TFDQuery
     OnCalcFields = fdqryTB_PRODUTOCalcFields
     Connection = DMBase.fdconBase
     Transaction = fdtrnsProduto
     SQL.Strings = (
-      'select tb_produto.*,'
+      'select '
+      '    tb_produto.prd_dt_consulta_imendes as prd_dt_consulta_zyon,'
+      '    tb_produto.prd_hr_consulta_imendes as prd_hr_consulta_zyon,'
+      
+        '    tb_produto.prd_status_consulta_imendes as prd_status_consult' +
+        'a_zyon,'
+      '    tb_produto.*,'
       
         '    (coalesce(tb_produto.prd_preco_custo, 0) * coalesce(tb_produ' +
         'to.prd_caixa_master, 1)) as prd_custo_cx_master,'
@@ -1915,6 +1794,34 @@ object DMProduto: TDMProduto
       ReadOnly = True
       Precision = 18
     end
+    object fdqryTB_PRODUTOPRD_DT_CONSULTA_ZYON: TDateField
+      FieldName = 'PRD_DT_CONSULTA_ZYON'
+      Origin = 'PRD_DT_CONSULTA_IMENDES'
+    end
+    object fdqryTB_PRODUTOPRD_HR_CONSULTA_ZYON: TTimeField
+      FieldName = 'PRD_HR_CONSULTA_ZYON'
+      Origin = 'PRD_HR_CONSULTA_IMENDES'
+    end
+    object fdqryTB_PRODUTOPRD_STATUS_CONSULTA_ZYON: TStringField
+      FieldName = 'PRD_STATUS_CONSULTA_ZYON'
+      Origin = 'PRD_STATUS_CONSULTA_IMENDES'
+      Size = 2000
+    end
+    object fdqryTB_PRODUTOPRD_PROD_FORNCEDOR: TStringField
+      FieldName = 'PRD_PROD_FORNCEDOR'
+      Origin = 'PRD_PROD_FORNCEDOR'
+      Size = 30
+    end
+    object fdqryTB_PRODUTOPRD_PROD_NOME_FORNECEDOR: TStringField
+      FieldName = 'PRD_PROD_NOME_FORNECEDOR'
+      Origin = 'PRD_PROD_NOME_FORNECEDOR'
+      Size = 255
+    end
+    object fdqryTB_PRODUTOPRD_CUPOM_EXPRESSO: TStringField
+      FieldName = 'PRD_CUPOM_EXPRESSO'
+      Origin = 'PRD_CUPOM_EXPRESSO'
+      Size = 1
+    end
   end
   object fdqryLISTA_PRODUTO_MOV: TFDQuery
     Connection = DMBase.fdconBase
@@ -2168,72 +2075,87 @@ object DMProduto: TDMProduto
     Transaction = fdtrnsProduto
     FetchOptions.AssignedValues = [evMode, evRecsMax, evRecordCountMode, evCursorKind]
     SQL.Strings = (
-      'select  '
-      '    tb_produto.prd_empresa,'
-      '    tb_produto.prd_id,'
-      '    tb_produto.prd_referencia,'
+      ' select  '
+      '    p.prd_empresa,'
+      '    p.prd_id,'
+      '    p.prd_referencia,'
       
         '    (select first 1 tb_prod_codigo_barras.prdc_cod_barras from t' +
         'b_prod_codigo_barras   '
       
         '        where (tb_prod_codigo_barras.prdc_empresa = :prd_empresa' +
         ')                  '
-      
-        '           and (tb_prod_codigo_barras.prdc_produto = tb_produto.' +
-        'prd_id)'
+      '           and (tb_prod_codigo_barras.prdc_produto = p.prd_id)'
       '           and (tb_prod_codigo_barras.prdc_principal =  '#39'S'#39')'
       '     ) as prd_cod_barras,'
-      '    tb_produto.prd_descricao,'
-      '    tb_produto.prd_grupo,'
-      '    tb_produto.prd_subgrupo,'
-      '    tb_produto.prd_marca,'
-      '    tb_produto.prd_un_compra,'
-      '    tb_produto.prd_preco_custo,'
-      '    tb_produto.prd_un_venda,'
-      
-        '    case when tb_produto.prd_status = '#39'P'#39' then tb_produto.prd_va' +
-        'lor_prom'
-      
-        '                                          else tb_produto.prd_pr' +
-        'eco_venda'
+      '    p.prd_descricao,'
+      '    p.prd_grupo,'
+      '    p.prd_subgrupo,'
+      '    p.prd_marca,'
+      '    p.prd_un_compra,'
+      '    p.prd_preco_custo,'
+      '    p.prd_un_venda,'
+      '    case when p.prd_status = '#39'P'#39' then p.prd_valor_prom'
+      '                                 else p.prd_preco_venda'
       '    end as prd_preco_venda,'
-      '    tb_produto.prd_utilizar_grade,    '
-      '    case tb_produto.prd_tipo_produto when '#39'N'#39' then '#39'NORMAL'#39
-      '                                     when '#39'V'#39' then '#39'VE'#205'CULO'#39
-      '                                     when '#39'S'#39' then '#39'SERVI'#199'O'#39
+      '    p.prd_utilizar_grade,'
+      '    case p.prd_tipo_produto when '#39'N'#39' then '#39'NORMAL'#39
+      '                                     when '#39'V'#39' then '#39'VE CULO'#39
+      '                                     when '#39'S'#39' then '#39'SERVI O'#39
       '                                     when '#39'G'#39' then '#39'GRADE'#39
       
         '                                     when '#39'M'#39' then '#39'MATERIA PRIM' +
         'A'#39
-      '                                     when '#39'B'#39' then '#39'BALAN'#199'A'#39
+      '                                     when '#39'B'#39' then '#39'BALAN A'#39
       
         '                                     when '#39'P'#39' then '#39'PROD. ACABAD' +
         'O'#39
       
         '                                     when '#39'U'#39' then '#39'USO E CONSUM' +
         'O'#39
+      
+        '                                     when '#39'P'#39' then '#39'USO E CONSUM' +
+        'O'#39
+      '                                     when '#39'R'#39' then '#39'RESTAURANTE'#39
+      
+        '                                     when '#39'C'#39' then '#39'G S/COMBUST ' +
+        'VEL'#39
+      
+        '                                     when '#39'I'#39' then '#39'MEDICAMENTOS' +
+        #39
       '                                     end as prd_tipo_produto,'
       '   '
-      '    tb_produto.prd_status,'
-      '    case tb_produto.prd_controla_estoque when '#39'N'#39' then 0    '
+      '    p.prd_status,'
+      '    case p.prd_controla_estoque when '#39'N'#39' then 0    '
       
-        '                                         else tb_produto.prd_est' +
-        'oque_nf                '
+        '                                         else p.prd_estoque_nf  ' +
+        '              '
       '    end as estoque_produto,'
-      '    case tb_produto.prd_controla_estoque when '#39'N'#39' then 0    '
-      
-        '                                         else tb_produto.prd_est' +
-        'oque'
+      '    case p.prd_controla_estoque when '#39'N'#39' then 0    '
+      '                                         else p.prd_estoque'
       '    end as estoque_deposito,'
-      '    tb_produto.prd_especial,'
-      '    tb_produto.prd_preco_venda_atacado,'
-      '    tb_produto.prd_preco_venda_varejo'
-      'from tb_produto'
-      'where'
-      '  (tb_produto.prd_empresa = :prd_empresa)'
+      '    p.prd_especial,'
+      '    p.prd_preco_venda_atacado,'
+      '    p.prd_preco_venda_varejo,'
+      '    p.prd_lucro,'
+      '    tb_prod_grupo.pgru_descricao,'
+      '    tb_prod_marca.pmar_descricao'
+      'from tb_produto p'
+      
+        '    left outer join tb_prod_grupo on (p.prd_grupo = tb_prod_grup' +
+        'o.pgru_id) and (p.prd_empresa = tb_prod_grupo.pgru_empresa) '
+      
+        '    left outer join tb_prod_marca on (p.prd_marca = tb_prod_marc' +
+        'a.pmar_id) and (p.prd_empresa = tb_prod_marca.pmar_empresa)'
+      ' '
+      ' where (p.prd_empresa = :prd_empresa)'
       ' and '
-      '  (tb_produto.prd_status <> '#39'I'#39')  '
-      'order by tb_produto.prd_descricao')
+      '  (p.prd_status <> '#39'I'#39')'
+      ' and'
+      
+        '  ((:prd_tipo_produto is Null) or (p.prd_tipo_produto = Cast(:pr' +
+        'd_tipo_produto as varchar(100))))'
+      'order by p.prd_descricao')
     Left = 1168
     Top = 24
     ParamData = <
@@ -2242,6 +2164,11 @@ object DMProduto: TDMProduto
         DataType = ftInteger
         ParamType = ptInput
         Value = Null
+      end
+      item
+        Name = 'PRD_TIPO_PRODUTO'
+        DataType = ftFixedChar
+        ParamType = ptInput
       end>
     object fdqryPESQUISA_PRODUTOPRD_ID: TIntegerField
       DisplayLabel = 'C'#243'digo'
@@ -2267,13 +2194,12 @@ object DMProduto: TDMProduto
     object fdqryPESQUISA_PRODUTOPRD_TIPO_PRODUTO: TStringField
       AutoGenerateValue = arDefault
       DisplayLabel = 'Tipo Produto'
-      DisplayWidth = 12
+      DisplayWidth = 20
       FieldName = 'PRD_TIPO_PRODUTO'
       Origin = 'PRD_TIPO_PRODUTO'
       ProviderFlags = []
       ReadOnly = True
       FixedChar = True
-      Size = 7
     end
     object fdqryPESQUISA_PRODUTOPRD_UN_VENDA: TStringField
       DisplayLabel = 'UN '
@@ -2333,6 +2259,8 @@ object DMProduto: TDMProduto
       FieldName = 'PRD_PRECO_CUSTO'
       Origin = 'PRD_PRECO_CUSTO'
       Visible = False
+      DisplayFormat = ',0.00####'
+      EditFormat = ',0.00####'
       Precision = 18
     end
     object fdqryPESQUISA_PRODUTOPRD_UTILIZAR_GRADE: TStringField
@@ -2357,12 +2285,16 @@ object DMProduto: TDMProduto
       FieldName = 'PRD_PRECO_VENDA_ATACADO'
       Origin = 'PRD_PRECO_VENDA_ATACADO'
       Visible = False
+      DisplayFormat = ',0.00####'
+      EditFormat = ',0.00####'
       Precision = 18
     end
     object fdqryPESQUISA_PRODUTOPRD_PRECO_VENDA_VAREJO: TBCDField
       FieldName = 'PRD_PRECO_VENDA_VAREJO'
       Origin = 'PRD_PRECO_VENDA_VAREJO'
       Visible = False
+      DisplayFormat = ',0.00####'
+      EditFormat = ',0.00####'
       Precision = 18
     end
     object fdqryPESQUISA_PRODUTOESTOQUE_DEPOSITO: TBCDField
@@ -2376,6 +2308,33 @@ object DMProduto: TDMProduto
       DisplayFormat = ',0.000'
       EditFormat = ',0.000'
       Precision = 18
+    end
+    object fdqryPESQUISA_PRODUTOPGRU_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Descri'#231#227'o do Grupo'
+      FieldName = 'PGRU_DESCRICAO'
+      Origin = 'PGRU_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryPESQUISA_PRODUTOPMAR_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Descri'#231#227'o da Marca'
+      FieldName = 'PMAR_DESCRICAO'
+      Origin = 'PMAR_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 100
+    end
+    object fdqryPESQUISA_PRODUTOPRD_LUCRO: TBCDField
+      DisplayLabel = 'Markup'
+      FieldName = 'PRD_LUCRO'
+      Origin = 'PRD_LUCRO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
     end
   end
   object dsPESQUISA_PRODUTO: TDataSource
@@ -2460,21 +2419,9 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_PIS_NAT'
       Size = 3
     end
-    object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_SAI: TBCDField
-      FieldName = 'PRDT_PIS_ALIQ_SAI'
-      Origin = 'PRDT_PIS_ALIQ_SAI'
-      Precision = 18
-      Size = 2
-    end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_CST_ENT: TStringField
       FieldName = 'PRDT_PIS_CST_ENT'
       Origin = 'PRDT_PIS_CST_ENT'
-      Size = 2
-    end
-    object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_ENT: TBCDField
-      FieldName = 'PRDT_PIS_ALIQ_ENT'
-      Origin = 'PRDT_PIS_ALIQ_ENT'
-      Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_SAI: TStringField
@@ -2487,21 +2434,9 @@ object DMProduto: TDMProduto
       Origin = 'PRDT_CONFINS_NAT'
       Size = 3
     end
-    object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_SAI: TBCDField
-      FieldName = 'PRDT_CONFINS_ALIQ_SAI'
-      Origin = 'PRDT_CONFINS_ALIQ_SAI'
-      Precision = 18
-      Size = 2
-    end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_ENT: TStringField
       FieldName = 'PRDT_CONFINS_CST_ENT'
       Origin = 'PRDT_CONFINS_CST_ENT'
-      Size = 2
-    end
-    object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT: TBCDField
-      FieldName = 'PRDT_CONFINS_ALIQ_ENT'
-      Origin = 'PRDT_CONFINS_ALIQ_ENT'
-      Precision = 18
       Size = 2
     end
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_ORIGEM: TStringField
@@ -2744,6 +2679,26 @@ object DMProduto: TDMProduto
     object fdqryTB_PRODUTO_TRIBUTOPRDT_ICMS_MOD_BC: TIntegerField
       FieldName = 'PRDT_ICMS_MOD_BC'
       Origin = 'PRDT_ICMS_MOD_BC'
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_SAI: TBCDField
+      FieldName = 'PRDT_PIS_ALIQ_SAI'
+      Origin = 'PRDT_PIS_ALIQ_SAI'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_PIS_ALIQ_ENT: TBCDField
+      FieldName = 'PRDT_PIS_ALIQ_ENT'
+      Origin = 'PRDT_PIS_ALIQ_ENT'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_SAI: TBCDField
+      FieldName = 'PRDT_CONFINS_ALIQ_SAI'
+      Origin = 'PRDT_CONFINS_ALIQ_SAI'
+      Precision = 18
+    end
+    object fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT: TBCDField
+      FieldName = 'PRDT_CONFINS_ALIQ_ENT'
+      Origin = 'PRDT_CONFINS_ALIQ_ENT'
+      Precision = 18
     end
   end
   object dsTB_PRODUTO_TRIBUTO: TDataSource
@@ -6027,6 +5982,11 @@ object DMProduto: TDMProduto
       DisplayFormat = ',0.00'
       EditFormat = ',0.00'
     end
+    object fdmtbPRODUTO_ALTERARPRD_CUPOM_EXPRESSO: TStringField
+      FieldKind = fkInternalCalc
+      FieldName = 'PRD_CUPOM_EXPRESSO'
+      Size = 1
+    end
   end
   object dsPRODUTO_ALTERAR: TDataSource
     DataSet = fdmtbPRODUTO_ALTERAR
@@ -6933,7 +6893,7 @@ object DMProduto: TDMProduto
     Top = 558
   end
   object frxTabela_Preco: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -14569,6 +14529,7 @@ object DMProduto: TDMProduto
     ParamData = <
       item
         Name = 'PRDS_EMPRESA'
+        DataType = ftLargeint
         ParamType = ptInput
       end
       item
@@ -14754,6 +14715,11 @@ object DMProduto: TDMProduto
       FieldName = 'PRDS_ALIQ_ISS'
       Origin = 'PRDS_ALIQ_ISS'
       Precision = 18
+    end
+    object fdqryTB_PRODUTO_SERVICOPRDS_IND_OPERACAO: TStringField
+      FieldName = 'PRDS_IND_OPERACAO'
+      Origin = 'PRDS_IND_OPERACAO'
+      Size = 6
     end
   end
   object dsTB_PRODUTO_SERVICO: TDataSource

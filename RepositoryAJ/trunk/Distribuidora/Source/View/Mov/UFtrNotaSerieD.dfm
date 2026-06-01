@@ -1,49 +1,52 @@
 inherited frmFtrNotaSerieD: TfrmFtrNotaSerieD
   Caption = 'Filtros de Notas S'#233'rie D'
-  ClientHeight = 165
+  ClientHeight = 181
   ClientWidth = 455
-  ExplicitWidth = 461
-  ExplicitHeight = 194
-  PixelsPerInch = 96
+  ExplicitWidth = 471
+  ExplicitHeight = 220
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 119
+    Top = 121
     Width = 455
-    ExplicitTop = 119
+    ExplicitTop = 105
     ExplicitWidth = 455
-    inherited btnFechar: TBitBtn
-      Left = 323
-      ExplicitLeft = 323
+    inherited btnCancelar: TcxButton
+      Left = 150
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 150
     end
-    inherited btnCancelar: TBitBtn
-      Left = 197
-      ExplicitLeft = 197
+    inherited btnConfirmar: TcxButton
+      Left = 251
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 251
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 322
-      ExplicitLeft = 322
+    inherited btnFechar: TcxButton
+      Left = 352
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 352
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 455
-    Height = 119
+    Height = 121
     ExplicitWidth = 455
-    ExplicitHeight = 119
+    ExplicitHeight = 105
     inherited pgcManutencao: TPageControl
       Width = 451
-      Height = 115
+      Height = 117
       ExplicitWidth = 451
-      ExplicitHeight = 115
+      ExplicitHeight = 101
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 443
-        ExplicitHeight = 87
+        ExplicitHeight = 89
         inherited pnlDadosPrincipais: TPanel
           Width = 443
-          Height = 87
+          Height = 89
           ExplicitWidth = 443
-          ExplicitHeight = 87
+          ExplicitHeight = 73
           object pnlDiversos: TPanel
             Left = 2
             Top = 2

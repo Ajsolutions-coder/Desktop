@@ -38,7 +38,8 @@ uses
   dxSkinSummer2008, dxSkinTheAsphaltWorld, dxSkinTheBezier,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinVS2010,
-  dxSkinWhiteprint, dxSkinXmas2008Blue, Vcl.Menus, cxButtons;
+  dxSkinWhiteprint, dxSkinXmas2008Blue, Vcl.Menus, cxButtons, dxSkinWXI,
+  dxUIAClasses;
 
 type
   TFrmFtrAcertoEstoque = class(TFrmManPadrao)

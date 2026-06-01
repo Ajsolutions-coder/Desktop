@@ -1,17 +1,20 @@
 inherited frmMovNCMUsados: TfrmMovNCMUsados
-  Caption = 'Sistema de Gest'#227'o - NCM'
+  Caption = 'NCM Usados'
   ClientWidth = 831
   ExplicitWidth = 847
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 831
     ExplicitWidth = 831
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
       Width = 821
+      ExplicitTop = 399
       ExplicitWidth = 821
       inherited btnFiltrar: TBitBtn
         Left = 2
         Top = 80
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 2
@@ -19,40 +22,47 @@ inherited frmMovNCMUsados: TfrmMovNCMUsados
       end
       inherited btnVisualizar: TBitBtn
         Top = 79
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitTop = 79
       end
       inherited btnIncluir: TBitBtn
         Top = 79
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitTop = 79
       end
       inherited btnAlterar: TBitBtn
         Left = 258
+        DoubleBuffered = True
         ExplicitLeft = 258
       end
       inherited btnExcluir: TBitBtn
         Top = 79
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitTop = 79
       end
       inherited btnCancelar: TBitBtn
         Top = 79
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitTop = 79
       end
       inherited btnImprimir: TBitBtn
         Top = 79
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitTop = 79
       end
       inherited btnSair: TBitBtn
         Left = 462
+        DoubleBuffered = True
         ExplicitLeft = 462
       end
       inherited btnOpcoes: TcxButton
@@ -62,9 +72,10 @@ inherited frmMovNCMUsados: TfrmMovNCMUsados
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 821
-      Height = 336
+      Height = 335
+      ExplicitTop = 5
       ExplicitWidth = 821
-      ExplicitHeight = 336
+      ExplicitHeight = 335
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMNCM.dsLISTA_NCM_USADOS
         object gridItensDBTableViewInventarioDBTableView1CadastroDBTableView1NCM_STATUS: TcxGridDBColumn
@@ -98,10 +109,10 @@ inherited frmMovNCMUsados: TfrmMovNCMUsados
       end
     end
     inherited pnlLegenda: TPanel
-      Top = 341
+      Top = 340
       Width = 821
       Height = 59
-      ExplicitTop = 341
+      ExplicitTop = 340
       ExplicitWidth = 821
       ExplicitHeight = 59
       inherited grpLegenda: TGroupBox

@@ -2,7 +2,6 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
   Caption = 'Manifesta'#231#227'o do Destinat'#225'rio'
   ClientHeight = 634
   ClientWidth = 1309
-  OnDestroy = FormDestroy
   ExplicitWidth = 1325
   ExplicitHeight = 673
   TextHeight = 13
@@ -314,6 +313,9 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
         ExplicitLeft = 793
         ExplicitWidth = 118
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
       object btnDownloadXML: TcxButton
         Left = 337
         Top = 2
@@ -527,9 +529,9 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1299
-      Height = 447
+      Height = 423
       ExplicitWidth = 1299
-      ExplicitHeight = 447
+      ExplicitHeight = 426
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMManifestacaoDestinatario.dsLISTA_NOTA_DESTINADA
         DataController.Summary.FooterSummaryItems = <
@@ -739,6 +741,10 @@ inherited FrmMovManifestacaoDestinatario: TFrmMovManifestacaoDestinatario
         ParentFont = False
         Spacing = 0
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 474
+      Width = 1299
     end
   end
   inherited pnlTitulo: TPanel

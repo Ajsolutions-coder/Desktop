@@ -1,38 +1,52 @@
 inherited FrmFtrFechamentoCxFin: TFrmFtrFechamentoCxFin
   Caption = 'Filtro de Fechamento de Caixa Financeiro'
-  ClientHeight = 331
+  ClientHeight = 346
   ClientWidth = 513
-  ExplicitWidth = 519
-  ExplicitHeight = 360
-  PixelsPerInch = 96
+  ExplicitWidth = 529
+  ExplicitHeight = 385
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 285
+    Top = 286
     Width = 513
-    inherited btnFechar: TBitBtn
-      Left = 381
+    ExplicitTop = 271
+    ExplicitWidth = 513
+    inherited btnCancelar: TcxButton
+      Left = 208
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 208
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 380
+    inherited btnConfirmar: TcxButton
+      Left = 309
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 309
     end
-    inherited btnCancelar: TBitBtn
-      Left = 252
+    inherited btnFechar: TcxButton
+      Left = 410
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 410
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 513
-    Height = 285
+    Height = 286
+    ExplicitWidth = 513
+    ExplicitHeight = 271
     inherited pgcManutencao: TPageControl
       Width = 509
-      Height = 281
+      Height = 282
+      ExplicitWidth = 509
+      ExplicitHeight = 267
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 362
+        ExplicitWidth = 501
+        ExplicitHeight = 254
         inherited pnlDadosPrincipais: TPanel
           Width = 501
-          Height = 253
+          Height = 254
+          ExplicitWidth = 501
+          ExplicitHeight = 239
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -44,9 +58,6 @@ inherited FrmFtrFechamentoCxFin: TFrmFtrFechamentoCxFin
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitLeft = 4
-            ExplicitTop = 10
-            ExplicitWidth = 617
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 120
@@ -131,8 +142,6 @@ inherited FrmFtrFechamentoCxFin: TFrmFtrFechamentoCxFin
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 351
-              ExplicitWidth = 259
               object lbl1: TLabel
                 Left = 10
                 Top = 17
@@ -202,7 +211,6 @@ inherited FrmFtrFechamentoCxFin: TFrmFtrFechamentoCxFin
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 593
             object grpCaixa: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -218,7 +226,6 @@ inherited FrmFtrFechamentoCxFin: TFrmFtrFechamentoCxFin
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 603
               DesignSize = (
                 483
                 69)
@@ -298,7 +305,6 @@ inherited FrmFtrFechamentoCxFin: TFrmFtrFechamentoCxFin
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 593
             object grpProduto: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -314,7 +320,6 @@ inherited FrmFtrFechamentoCxFin: TFrmFtrFechamentoCxFin
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 603
               DesignSize = (
                 483
                 69)

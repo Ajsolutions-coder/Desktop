@@ -333,13 +333,42 @@ type
     fdqryTB_PEDIDO_COMPRAPDC_PESO_LIQUIDO: TBCDField;
     fdqryTB_PEDIDO_COMPRAPDC_METRAGEM_CUBICA: TBCDField;
     fdqryTB_PEDIDO_COMPRAPDC_VOLUME: TIntegerField;
-    procedure fdqryTB_PEDIDO_COMPRACalcFields(DataSet: TDataSet);
+    fdqryTB_PEDIDO_COMPRA_ITEMPDCI_DESCONTO: TBCDField;
+    fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_ST: TBCDField;
+    fdqryTB_PEDIDO_COMPRAFC_PESO_BRUTO: TCurrencyField;
+    fdqryTB_PEDIDO_COMPRAFC_PESO_LIQUIDO: TCurrencyField;
+    fdqryTB_PEDIDO_COMPRAFC_METRAGEM_CUBICA: TCurrencyField;
+    fdqryTB_PEDIDO_COMPRAFC_VOLUME: TCurrencyField;
+    fdqryTB_PEDIDO_COMPRAPDC_CUSTO_TOTAL: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_OBSERVACAO: TStringField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_PEDIDO: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_RECEBIDO: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_UN_RECEBIDO: TFMTBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VOLUME_ITEM: TIntegerField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_FATOR_VOLUME: TStringField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VOLUME: TIntegerField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_DESCONTO: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_ST: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QTDE_CONVERSAO_1: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_FATOR_CONVERSAO_1: TStringField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_CATALOGO_1: TIntegerField;
+    fdqryTB_PEDIDO_COMPRA_ITEMPDCI_PESO_BRUTO: TBCDField;
+    fdqryTB_PEDIDO_COMPRA_ITEMPDCI_PESO_LIQUIDO: TBCDField;
+    fdqryTB_PEDIDO_COMPRA_ITEMPDCI_METRAGEM: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_PESO_BRUTO: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_PESO_LIQUIDO: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_METRAGEM: TBCDField;
+    fdqryLISTA_PEDIDO_COMPRAPDC_VALOR_PEDIDO: TBCDField;
+    fdqryTB_PEDIDO_COMPRA_CONFPDCC_REPETIR_PRODUTO: TStringField;
     procedure fdqryLISTA_PEDIDO_COMPRA_ITEMCalcFields(DataSet: TDataSet);
     procedure fdqrySEL_PRODUTOCalcFields(DataSet: TDataSet);
     procedure fdqrySEL_PRODUTOFilterRecord(DataSet: TDataSet;
-      var Accept: Boolean);
+
+    var
+      Accept: Boolean);
   private
     { Private declarations }
+
   public
     { Public declarations }
   end;
@@ -360,8 +389,8 @@ uses UDMBase;
 procedure TDMPedidoCompra.fdqryLISTA_PEDIDO_COMPRA_ITEMCalcFields(
   DataSet: TDataSet);
 begin
-  fdqryLISTA_PEDIDO_COMPRA_ITEMFC_ESTOQUE_DIPONIVEL.AsCurrency := 0;
-  fdqryLISTA_PEDIDO_COMPRA_ITEMFC_ESTOQUE_DIPONIVEL.AsCurrency :=  fdqryLISTA_PEDIDO_COMPRA_ITEMESTOQUE_PRODUTO.AsCurrency - fdqryLISTA_PEDIDO_COMPRA_ITEMESTOQUE_RESERVADO.AsCurrency;
+  //fdqryLISTA_PEDIDO_COMPRA_ITEMFC_ESTOQUE_DIPONIVEL.AsCurrency := 0;
+  //fdqryLISTA_PEDIDO_COMPRA_ITEMFC_ESTOQUE_DIPONIVEL.AsCurrency :=  fdqryLISTA_PEDIDO_COMPRA_ITEMESTOQUE_PRODUTO.AsCurrency - fdqryLISTA_PEDIDO_COMPRA_ITEMESTOQUE_RESERVADO.AsCurrency;
 
 end;
 
@@ -401,120 +430,5 @@ begin
   Accept := (DMPedidoCompra.fdqrySEL_PRODUTOFC_QTDE_COMPRAR.AsCurrency > 0);
 end;
 
-procedure TDMPedidoCompra.fdqryTB_PEDIDO_COMPRACalcFields(DataSet: TDataSet);
-var
-  registro: TBookmark;
-begin
-  fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency   := 0;
-  fdqryTB_PEDIDO_COMPRAFC_TOTAL_IPI.AsCurrency      := 0;
-  fdqryTB_PEDIDO_COMPRAFC_VALOR_VENDA.AsCurrency    := 0;
-  fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency := 0;
-
-  registro := fdqryLISTA_PEDIDO_COMPRA_ITEM.GetBookmark;
-  fdqryLISTA_PEDIDO_COMPRA_ITEM.DisableControls;
-  try
-    fdqryLISTA_PEDIDO_COMPRA_ITEM.First;
-    while not(fdqryLISTA_PEDIDO_COMPRA_ITEM.Eof) do
-    begin
-      fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency := (fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency +
-                                                          fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL.AsCurrency);
-
-      //total recebido de fato
-      fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency := (fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency +
-                                                          fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_TOTAL_RECEBIDO.AsCurrency);
-
-      fdqryTB_PEDIDO_COMPRAFC_TOTAL_IPI.AsCurrency    := (fdqryTB_PEDIDO_COMPRAFC_TOTAL_IPI.AsCurrency +
-                                                          fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_VALOR_IPI.AsCurrency);
-
-      fdqryTB_PEDIDO_COMPRAFC_VALOR_VENDA.AsCurrency  := (fdqryTB_PEDIDO_COMPRAFC_VALOR_VENDA.AsCurrency +
-                                                          fdqryLISTA_PEDIDO_COMPRA_ITEMPRD_QTDE_ARMOL.AsCurrency  *
-                                                         (fdqryLISTA_PEDIDO_COMPRA_ITEMPRD_PRECO_VENDA.AsCurrency *
-                                                          fdqryLISTA_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsCurrency));
-
-      fdqryLISTA_PEDIDO_COMPRA_ITEM.Next;
-    end;
-    //Calculo total do pedido
-    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency +
-                                                                      DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_VALOR_FRETE.AsCurrency);
-    //Calculo total do pedido (do que foi recebido)
-//    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency := ((DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency +
-    DMPedidoCompra.fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency := ((fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency +
-                                                                          fdqryTB_PEDIDO_COMPRAPDC_VALOR_FRETE.AsCurrency +
-                                                                          fdqryTB_PEDIDO_COMPRAPDC_VALOR_DESPESAS.AsCurrency) -
-                                                                          fdqryTB_PEDIDO_COMPRAPDC_VALOR_DESCONTO.AsCurrency);
-
-  finally
-    if (Registro <> nil) and (fdqryLISTA_PEDIDO_COMPRA_ITEM.RecordCount > 0) then
-    begin
-      fdqryLISTA_PEDIDO_COMPRA_ITEM.GotoBookmark(Registro);
-      fdqryLISTA_PEDIDO_COMPRA_ITEM.FreeBookmark(Registro);
-    end;
-    fdqryLISTA_PEDIDO_COMPRA_ITEM.EnableControls;
-  end;
-
-  // Financeiro
-  fdqryTB_PEDIDO_COMPRAFC_TOTAL_FINANCEIRO.AsCurrency := 0;
-  fdqryTB_PEDIDO_COMPRAFC_TOTAL_PAGAR.AsCurrency     := 0;
-  // Pagamentos
-  registro := fdqryLISTA_PAGAMENTO.GetBookmark;
-  fdqryLISTA_PAGAMENTO.DisableControls;
-  try
-    fdqryLISTA_PAGAMENTO.First;
-    while not(fdqryLISTA_PAGAMENTO.Eof) do
-    begin
-      fdqryTB_PEDIDO_COMPRAFC_TOTAL_FINANCEIRO.AsCurrency := (fdqryTB_PEDIDO_COMPRAFC_TOTAL_FINANCEIRO.AsCurrency
-                                                      + fdqryLISTA_PAGAMENTOPAG_VALOR.AsCurrency);
-
-      fdqryTB_PEDIDO_COMPRAFC_TOTAL_PAGAR.AsCurrency := (fdqryTB_PEDIDO_COMPRAFC_TOTAL_PAGAR.AsCurrency
-                                                      + fdqryLISTA_PAGAMENTOVALOR_ABERTO.AsCurrency);
-
-
-      fdqryLISTA_PAGAMENTO.Next;
-    end;
-  finally
-    if (Registro <> nil) and (fdqryLISTA_PAGAMENTO.RecordCount > 0) then
-    begin
-      fdqryLISTA_PAGAMENTO.GotoBookmark(Registro);
-      fdqryLISTA_PAGAMENTO.FreeBookmark(Registro);
-    end;
-    fdqryLISTA_PAGAMENTO.EnableControls;
-  end;
-
-  // Custo
-  fdqryTB_PEDIDO_COMPRAFC_CUSTO_ADICIONAL_UNIT.AsCurrency := 0;
-  fdqryTB_PEDIDO_COMPRAFC_CUSTO_ADICIONAL.AsCurrency := 0;
-  fdqryTB_PEDIDO_COMPRAFC_TOTAL_CUSTO_RECEBIDO.AsCurrency := 0;
-
-  // Custo
-  registro := fdqryLISTA_PRODUTO_CUSTO.GetBookmark;
-  fdqryLISTA_PRODUTO_CUSTO.DisableControls;
-  try
-    fdqryLISTA_PRODUTO_CUSTO.First;
-    while not(fdqryLISTA_PRODUTO_CUSTO.Eof) do
-    begin
-      //Custo adicional unitário total = custo adicional unitário + custo adicional unitário.
-      fdqryTB_PEDIDO_COMPRAFC_CUSTO_ADICIONAL_UNIT.AsCurrency := fdqryTB_PEDIDO_COMPRAFC_CUSTO_ADICIONAL_UNIT.AsCurrency
-                                                                 + fdqryLISTA_PRODUTO_CUSTOPRDC_CUSTO_ADICIONAL.AsCurrency;
-
-      fdqryTB_PEDIDO_COMPRAFC_CUSTO_ADICIONAL.AsCurrency :=  (fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_CUSTO_NOVO.AsCurrency
-                                                              - fdqryLISTA_PRODUTO_CUSTOPRDC_PRECO_NOTA.AsCurrency)
-                                                             + fdqryTB_PEDIDO_COMPRAFC_CUSTO_ADICIONAL_UNIT.AsCurrency;
-
-      fdqryTB_PEDIDO_COMPRAFC_TOTAL_CUSTO.AsCurrency := fdqryTB_PEDIDO_COMPRAFC_TOTAL_PEDIDO.AsCurrency;
-
-      fdqryTB_PEDIDO_COMPRAFC_TOTAL_CUSTO_RECEBIDO.AsCurrency := fdqryTB_PEDIDO_COMPRAFC_TOTAL_RECEBIDO.AsCurrency
-                                                                 + fdqryTB_PEDIDO_COMPRAFC_CUSTO_ADICIONAL.AsCurrency;
-
-      fdqryLISTA_PRODUTO_CUSTO.Next;
-    end;
-  finally
-    if (Registro <> nil) and (fdqryLISTA_PRODUTO_CUSTO.RecordCount > 0) then
-    begin
-      fdqryLISTA_PRODUTO_CUSTO.GotoBookmark(Registro);
-      fdqryLISTA_PRODUTO_CUSTO.FreeBookmark(Registro);
-    end;
-    fdqryLISTA_PRODUTO_CUSTO.EnableControls;
-  end;
-end;
 
 end.

@@ -183,6 +183,9 @@ Type
 
   function RetornarDadosEmpresa(pEmpresa: Integer): TEmpresa;
 
+  procedure AlterarUltimoNumeroNFSe(pSerie: string; pEmpresa, pNumero, pAmbiente: Integer);
+  procedure CarregarProvedorNFSe();
+
 var
     QryAnterior,QryAnteriorConf, QryAnteriorCad, QryAnterioriMendes: TFDQuery;
     QryNovo, QryNovoConf, QryNovoCad, QryNovoiMendes: TFDQuery;
@@ -1164,6 +1167,85 @@ begin
   Result := vEmpresa;
 end;
 
+procedure CarregarProvedorNFSe();
+var
+  ok: Boolean;
+  PathMensal: string;
+  vCodMun: integer;
+  vCidade: TCidade;
+begin
+  try
+    DMEmpresa.ACBrNFSeX.LerCidades;
+    with DMEmpresa.ACBrNFSeX.Configuracoes do
+    begin
+      with Certificados do
+      begin
+        // Repassa Dados para componente AcBrNFe
+        ArquivoPFX  := DMEmpresa.fdqryTB_EMP_CONF_NFEEMPN_CERTIFICADO_CAMINHO.Asstring;
+        NumeroSerie := DMEmpresa.fdqryTB_EMP_CONF_NFEEMPN_CERTIFICADO_SERIAL.AsString;
+        Senha       := DMEmpresa.fdqryTB_EMP_CONF_NFEEMPN_CERTIFICADO_SENHA.AsString;
+        VerificarValidade := True;
+      end;
+
+      DMEmpresa.ACBrNFSeX.SSL.DescarregarCertificado;
+
+
+     // A propriedade CodigoMunicipio tem que ser a ultima a receber o seu valor
+      // Pois ela se utiliza das demais configurações
+      with DMEmpresa.ACBrNFSeX.Configuracoes.Geral do
+      begin
+        vCidade := UClassCidade.RetornarDadosCidade(DMEmpresa.fdqryTB_EMPRESAEMP_CIDADE.Asinteger);
+        try
+          vCodMun := StrToIntDef(vCidade.CidCodMunicipio, 0);
+          CodigoMunicipio := vCodMun;
+        finally
+          FreeAndNil(vCidade);
+        end;
+      end;
+    end;
+
+  except
+    on E: Exception do
+    begin
+      raise Exception.Create(E.Message);
+    end;
+  end;
+end;
+
+// Configurações NFSe
+procedure AlterarUltimoNumeroNFSe(pSerie: string; pEmpresa, pNumero, pAmbiente: Integer);
+var
+  Query: TFDQuery;
+  vProximoNumero: Integer;
+begin
+  Query := TFDQuery.Create(nil);
+  try
+    Query.Connection := DMBase.fdconBase;
+    Query.Transaction := DMEmpresa.fdtrnsEmpresa;
+    Query.Close;
+
+    // Atualizar TB_NOTA_FISCAL_NUMERO
+    Query.SQL.Clear;
+    Query.SQL.Add(' update or insert into tb_nota_servico_num (nsn_empresa,         ');
+    Query.SQL.Add('                                    nsn_serie,           ');
+    Query.SQL.Add('                                    nsn_numero,          ');
+    Query.SQL.Add('                                    nsn_ambiente)        ');
+    Query.SQL.Add('                            values (:nsn_empresa,        ');
+    Query.SQL.Add('                                    :nsn_serie,          ');
+    Query.SQL.Add('                                    :nsn_numero,         ');
+    Query.SQL.Add('                                    :nsn_ambiente)       ');
+    Query.SQL.Add(' matching(nsn_empresa, nsn_serie, nsn_ambiente)       ');
+
+
+    Query.ParamByName('nsn_empresa').AsInteger  := pEmpresa;
+    Query.ParamByName('nsn_serie').AsString    := pSerie;
+    Query.ParamByName('nsn_numero').AsInteger   := pNumero;
+    Query.ParamByName('nsn_ambiente').AsInteger := pAmbiente;
+    Query.ExecSQL;
+  finally
+    FreeAndNil(Query);
+  end;
+end;
 
 end.
 

@@ -31,7 +31,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TFrmCadVendedor = class(TFrmCadPadrao)
@@ -46,7 +47,6 @@ type
     actAtivo: TAction;
     actInativo: TAction;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
     procedure btnAlterarClick(Sender: TObject);
@@ -148,13 +148,6 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmCadVendedor.FormClose(Sender: TObject; var Action: TCloseAction);
-begin
-  inherited;
-  UClassVendedor.FecharQueryLista();
-  DMVendedor.fdqryLISTA_VENDEDOR.SQL.Text := SqlPadrao;
-end;
-
 procedure TFrmCadVendedor.FormShow(Sender: TObject);
 begin
   vAction:='act_Cad_Vendedor';
@@ -168,7 +161,7 @@ begin
     btnExcluir.Enabled := False;
   end;
   // Guarda Sql Query
-  SqlPadrao := DMVendedor.fdqryLISTA_VENDEDOR.SQL.Text;
+  DefinirQueryPadrao(DMVendedor.fdqryLISTA_VENDEDOR);
   // Criar tela de filtro
   Application.CreateForm(TfrmFtrVendedor, frmFtrVendedor);
   // Abrir a Query que apresenta os dados no GRID

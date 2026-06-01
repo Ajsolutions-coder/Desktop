@@ -30,7 +30,12 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, dxSkinscxPCPainter;
+  dxSkinXmas2008Blue, dxSkinscxPCPainter, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, dxDateRanges, dxScrollbarAnnotations, cxPC, cxButtons;
 
 type
   TFrmManOSBalanca = class(TFrmManPadrao)
@@ -360,14 +365,14 @@ begin
     CarregarDadosCliente;
     CarregarDadosTecnico;
     CarregarDadosFormaPagto;
-    pgcManutencao.ActivePage := tsDadosPrincipais;
+    pgcManutencao.ActivePageIndex := tsDadosPrincipais.PageIndex;
     if ((Acao = 'I') or (Acao = 'A')) then
       dbedtOSB_DT_EMISSAO.SetFocus;
   end
   else
   if (pSituacao = 'FINANCEIRO') then
   begin
-    pgcManutencao.ActivePage := tsFinanceiro;
+    pgcManutencao.ActivePageIndex := tsFinanceiro.PageIndex;
     tsFinanceiro.TabVisible  := True;
     CarregarDadosFormaPagto2;
     CarregarDadosCaixa;
@@ -1180,7 +1185,7 @@ begin
   if (Key = VK_F8) and (btnLancarFinanceiro.Enabled) and (btnLancarFinanceiro.Visible)  then
     btnLancarFinanceiro.Click;
 
-  if (pgcManutencao.ActivePage = tsFinanceiro) then
+  if (pgcManutencao.ActivePage.Name = 'tsFinanceiro') then
   begin
     if (Key = VK_F2) and (btnIncluirCheque.Enabled) and (btnIncluirCheque.Visible)  then
       btnIncluirCheque.Click
@@ -1201,7 +1206,7 @@ begin
       btnLimparFinanceiro.Click;
   end
   else
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     if (Key = VK_F2) and (btnIncluirItem.Enabled) and (btnIncluirItem.Visible)  then
       btnIncluirItem.Click
@@ -1260,7 +1265,7 @@ end;
 procedure TFrmManOSBalanca.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsFinanceiro) then
+  if (pgcManutencao.ActivePage.Name = 'tsFinanceiro') then
   begin
     try
       if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem, 'FINANCEIRO')))   then

@@ -36,7 +36,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TfrmCadApto = class(TFrmCadPadrao)
@@ -48,11 +49,13 @@ type
     gridItensDBTableViewCadastroDBTableView1TAP_DESCRICAO: TcxGridDBColumn;
     gridItensDBTableViewCadastroDBTableView1TAP_ABREV: TcxGridDBColumn;
     gridItensDBTableViewCadastroDBTableView1AP_STATUS: TcxGridDBColumn;
-    gridItensDBTableView1CadastroDBTableView1Column1: TcxGridDBColumn;
+    gridItensDBTableView1CadastroDBTableView1AP_OCUPACAO: TcxGridDBColumn;
     actmgrLegenda: TActionManager;
     actLivre: TAction;
     actOcupado: TAction;
     actManutencao: TAction;
+    gridItensDBTableView1CadastroDBTableView1AP_BLOCO: TcxGridDBColumn;
+    gridItensDBTableView1CadastroDBTableView1BLOCO_DESCRICAO: TcxGridDBColumn;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
@@ -92,7 +95,7 @@ begin
     UClassRegistroUtilizado.ExcluirRegistroUtilizado('APARTAMENTO', DMApto.fdqryLISTA_APTOAP_ID.AsString);
   end;
   DMApto.fdqryLISTA_APTO.Refresh;
-  edtFiltro.SetFocus;
+  cxgrdCadastro.SetFocus;
 end;
 
 procedure TfrmCadApto.actLivreExecute(Sender: TObject);

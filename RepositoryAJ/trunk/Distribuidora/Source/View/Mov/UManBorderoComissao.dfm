@@ -3,52 +3,59 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
   ClientHeight = 597
   ClientWidth = 1239
   OnClose = FormClose
-  ExplicitWidth = 1245
-  ExplicitHeight = 626
-  PixelsPerInch = 96
+  ExplicitWidth = 1255
+  ExplicitHeight = 636
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 551
+    Top = 537
     Width = 1239
     ExplicitTop = 551
     ExplicitWidth = 1239
-    inherited btnFechar: TBitBtn
-      Left = 1106
-      ExplicitLeft = 1106
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 981
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 981
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 1106
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 1106
+    end
+    inherited btnFechar: TcxButton
+      Left = 1106
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 1106
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 1239
-    Height = 551
+    Height = 537
     ExplicitWidth = 1239
     ExplicitHeight = 551
-    inherited pgcManutencao: TPageControl
+    inherited pgcManutencao: TcxPageControl
       Width = 1235
-      Height = 547
+      Height = 533
       ExplicitWidth = 1235
       ExplicitHeight = 547
-      inherited tsDadosPrincipais: TTabSheet
+      ClientRectBottom = 533
+      ClientRectRight = 1235
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitLeft = 4
         ExplicitTop = 24
         ExplicitWidth = 1227
         ExplicitHeight = 519
         inherited pnlDadosPrincipais: TPanel
-          Width = 1227
-          Height = 519
+          Width = 1235
+          Height = 509
           ExplicitWidth = 1227
           ExplicitHeight = 519
           object pnlCabecalho: TPanel
             Left = 2
             Top = 2
-            Width = 1223
+            Width = 1231
             Height = 51
             Align = alTop
             BevelInner = bvRaised
@@ -56,6 +63,7 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
             Caption = 'pnlCabecalho'
             ShowCaption = False
             TabOrder = 0
+            ExplicitWidth = 1223
             object Label3: TLabel
               Left = 299
               Top = 7
@@ -316,7 +324,7 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
             end
             object btnFiltrar: TBitBtn
               AlignWithMargins = True
-              Left = 1114
+              Left = 1122
               Top = 5
               Width = 104
               Height = 41
@@ -442,6 +450,7 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
               ParentFont = False
               TabOrder = 9
               OnClick = btnFiltrarClick
+              ExplicitLeft = 1114
             end
             object dbedtBDC_DT_INICIAL: TJvDBDateEdit
               Left = 915
@@ -511,8 +520,8 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
           object pgcItens: TPageControl
             Left = 2
             Top = 53
-            Width = 1223
-            Height = 464
+            Width = 1231
+            Height = 454
             ActivePage = tsVendas
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
@@ -522,6 +531,8 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
             Font.Style = []
             ParentFont = False
             TabOrder = 1
+            ExplicitWidth = 1223
+            ExplicitHeight = 464
             object tsVendas: TTabSheet
               Caption = 'Vendas'
               Font.Charset = DEFAULT_CHARSET
@@ -563,6 +574,7 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
                   object cxgrdbtblvwPedido: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataModeController.SmartRefresh = True
                     DataController.DataSource = DMBorderoComissao.dsLISTA_PEDIDO_VENDA
                     DataController.Filter.Options = [fcoCaseInsensitive]
@@ -1263,7 +1275,7 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
                     Left = 55
                     Top = 5
                     Width = 252
-                    Height = 26
+                    Height = 13
                     Align = alLeft
                     Alignment = taCenter
                     Caption = '      Aplicar nova comiss'#227'o aos pedido selecionados:  '
@@ -1274,13 +1286,12 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
                     Font.Style = []
                     ParentFont = False
                     Layout = tlCenter
-                    ExplicitHeight = 13
                   end
                   object lbl60: TLabel
                     Left = 310
                     Top = 2
                     Width = 5
-                    Height = 32
+                    Height = 19
                     Align = alLeft
                     Font.Charset = DEFAULT_CHARSET
                     Font.Color = clNavy
@@ -1288,7 +1299,6 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
                     Font.Name = 'Tahoma'
                     Font.Style = [fsBold]
                     ParentFont = False
-                    ExplicitHeight = 19
                   end
                   object btnDesmarcar: TBitBtn
                     AlignWithMargins = True
@@ -1562,6 +1572,7 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
                   object cxgrdCadastroDBTableView1: TcxGridDBTableView
                     Navigator.Buttons.CustomButtons = <>
                     FilterBox.Visible = fvNever
+                    ScrollbarAnnotations.CustomAnnotations = <>
                     DataController.DataModeController.SmartRefresh = True
                     DataController.DataSource = DMBorderoComissao.dsLISTA_DEVOLUCAO
                     DataController.Filter.Options = [fcoCaseInsensitive]
@@ -1732,8 +1743,8 @@ inherited FrmManBorderoComissao: TFrmManBorderoComissao
               object pnlTotais: TPanel
                 Left = 0
                 Top = 0
-                Width = 1215
-                Height = 436
+                Width = 1223
+                Height = 426
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered

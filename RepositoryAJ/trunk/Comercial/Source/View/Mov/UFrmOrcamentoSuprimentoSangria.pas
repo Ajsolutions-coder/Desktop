@@ -25,7 +25,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TFrmOrcamentoSuprimentoSangria = class(TFrmManPadrao)
@@ -233,14 +234,14 @@ begin
   begin
     grpCaixaDestino.Enabled := False;
     grpCaixaDestino.Visible := False;
-    Self.Height := 361;
+    Self.Height := 370;
   end
   else
   if not(DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_INFORMAR_CX_SANGRIA.AsString = 'S') then
   begin
     grpCaixaDestino.Enabled := False;
     grpCaixaDestino.Visible := False;
-    Self.Height := 361;
+    Self.Height := 370;
   end;
 
   if (ParametroAbertura.pString01 = 'Suprimento') then

@@ -35,12 +35,14 @@ Type
 
   procedure AbrirQueryRelatorioManutencao();
 
+  procedure AbrirQueryLookup;
+
   var
     QryAnterior, QryNovo: TFDQuery;
 
 implementation
 
-uses UClassAuditoria;
+uses UClassAuditoria, UClassBlocoApto;
 
 procedure AbrirQueryLista;
 begin
@@ -52,9 +54,9 @@ end;
 procedure FecharQueryLista;
 begin
   DMApto.fdqryLISTA_APTO.Close;
+
   if (DMApto.fdtrnsApto.Active) then
     DMApto.fdtrnsApto.Commit;
-
 end;
 
 procedure FiltrarQuery(pCampo, pValor: String; pTodaParte: Boolean);
@@ -78,6 +80,8 @@ begin
   DMApto.fdqryTB_APTO.ParamByName('ap_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMApto.fdqryTB_APTO.ParamByName('ap_id').AsInteger := pAbertura.pInteger01;
   DMApto.fdqryTB_APTO.Open;
+
+  AbrirQueryLookup;
 end;
 
 procedure FinalizarCadastro(Botao, Acao: string);
@@ -231,5 +235,9 @@ begin
   DMApto.fdqryREL_MANUTENCAO.Open();
 end;
 
+procedure AbrirQueryLookup;
+begin
+  UClassBlocoApto.AbrirQueryLista;
+end;
 
 end.

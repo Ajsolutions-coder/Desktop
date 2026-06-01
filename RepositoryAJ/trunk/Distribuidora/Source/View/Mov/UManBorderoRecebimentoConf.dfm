@@ -1,10 +1,9 @@
 inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
   Caption = 'Configura'#231#227'o de Border'#244' de Recebimentos'
-  ClientHeight = 503
+  ClientHeight = 517
   ClientWidth = 834
-  ExplicitWidth = 840
-  ExplicitHeight = 532
-  PixelsPerInch = 96
+  ExplicitWidth = 850
+  ExplicitHeight = 556
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 457
@@ -15,7 +14,7 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
       Left = 2
       Top = 2
       Width = 527
-      Height = 42
+      Height = 56
       Align = alLeft
       Alignment = taCenter
       AutoSize = False
@@ -27,18 +26,25 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
       ParentFont = False
       Layout = tlCenter
       WordWrap = True
+      ExplicitHeight = 42
     end
-    inherited btnFechar: TBitBtn
-      Left = 702
-      ExplicitLeft = 702
+    inherited btnCancelar: TcxButton
+      Left = 529
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 529
     end
-    inherited btnCancelar: TBitBtn
-      Left = 573
-      ExplicitLeft = 573
+    inherited btnConfirmar: TcxButton
+      Left = 630
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 630
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 701
-      ExplicitLeft = 701
+    inherited btnFechar: TcxButton
+      Left = 731
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 731
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
@@ -46,29 +52,32 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
     Height = 457
     ExplicitWidth = 834
     ExplicitHeight = 457
-    inherited pgcManutencao: TPageControl
+    inherited pgcManutencao: TcxPageControl
       Width = 830
       Height = 453
+      ExplicitTop = 2
       ExplicitWidth = 830
       ExplicitHeight = 453
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ClientRectBottom = 453
+      ClientRectRight = 830
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 822
-        ExplicitHeight = 425
+        ExplicitWidth = 830
+        ExplicitHeight = 429
         inherited pnlDadosPrincipais: TPanel
-          Width = 822
-          Height = 425
+          Width = 830
+          Height = 429
           Padding.Left = 3
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ExplicitWidth = 822
-          ExplicitHeight = 425
+          ExplicitTop = 0
+          ExplicitWidth = 830
+          ExplicitHeight = 429
           object pnl1: TPanel
             Left = 5
             Top = 5
-            Width = 812
+            Width = 820
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -91,7 +100,6 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 281
               object lbl11: TLabel
                 Left = 10
                 Top = 21
@@ -190,7 +198,6 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 3
-              ExplicitLeft = 455
               object lbl1: TLabel
                 Left = 261
                 Top = 21
@@ -393,7 +400,6 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
               ParentColor = False
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 214
               object lbl10: TLabel
                 Left = 8
                 Top = 21
@@ -442,7 +448,7 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
           object pnl2: TPanel
             Left = 5
             Top = 88
-            Width = 812
+            Width = 820
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -454,7 +460,7 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 798
+              Width = 806
               Height = 69
               Align = alClient
               Caption = '| Arquivo do Recibo |'
@@ -537,7 +543,7 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
           object pnl3: TPanel
             Left = 5
             Top = 171
-            Width = 812
+            Width = 820
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -549,7 +555,7 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 798
+              Width = 806
               Height = 69
               Align = alClient
               Caption = '| Arquivo de Itens Comprados |'
@@ -632,7 +638,7 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
           object pnl4: TPanel
             Left = 5
             Top = 254
-            Width = 812
+            Width = 820
             Height = 83
             Align = alTop
             Padding.Left = 3
@@ -644,7 +650,7 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 798
+              Width = 806
               Height = 69
               Align = alClient
               Caption = '| Arquivo do Restante |'
@@ -727,21 +733,20 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
           object Panel4: TPanel
             Left = 5
             Top = 337
-            Width = 812
-            Height = 83
+            Width = 820
+            Height = 87
             Align = alClient
             Padding.Left = 3
             Padding.Top = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             TabOrder = 4
             object GroupBox3: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
               Width = 381
-              Height = 69
+              Height = 73
               Align = alLeft
               Caption = ' | Configura'#231#227'o de Impress'#227'o Extra | '
               Font.Charset = DEFAULT_CHARSET
@@ -802,7 +807,7 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
               Left = 394
               Top = 7
               Width = 255
-              Height = 69
+              Height = 73
               Align = alLeft
               Caption = '| Descri'#231#227'o restante das notinhas |'
               Font.Charset = DEFAULT_CHARSET
@@ -828,8 +833,8 @@ inherited frmManBorderoRecebimentoConf: TfrmManBorderoRecebimentoConf
               AlignWithMargins = True
               Left = 655
               Top = 7
-              Width = 150
-              Height = 69
+              Width = 158
+              Height = 73
               Align = alClient
               Caption = '| Plano de Contas | '
               Font.Charset = DEFAULT_CHARSET

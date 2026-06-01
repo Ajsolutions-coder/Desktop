@@ -8,11 +8,8 @@ inherited frmManNFCe: TfrmManNFCe
   WindowState = wsMaximized
   OnClose = FormClose
   OnCreate = FormCreate
-  ExplicitLeft = -473
-  ExplicitTop = -260
   ExplicitWidth = 1403
   ExplicitHeight = 733
-  PixelsPerInch = 96
   TextHeight = 13
   inherited pnlDados: TPanel [0]
     Width = 1387
@@ -30,7 +27,6 @@ inherited frmManNFCe: TfrmManNFCe
       ExplicitWidth = 1383
       ExplicitHeight = 622
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
         ExplicitTop = 30
         ExplicitWidth = 1375
         ExplicitHeight = 588
@@ -71,6 +67,7 @@ inherited frmManNFCe: TfrmManNFCe
               TabStop = False
               object gridItensDBTableView1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
                 OnCellDblClick = gridItensDBTableView1CellDblClick
                 DataController.DataSource = DMNotaFiscalEmitida.dsLISTA_NOTA_FISCAL_ITEM
                 DataController.Summary.DefaultGroupSummaryItems = <>
@@ -103,9 +100,9 @@ inherited frmManNFCe: TfrmManNFCe
                 OptionsView.Indicator = True
                 Styles.Content = cxstylCor1
                 Styles.ContentEven = cxstylCor2
+                Styles.Header = cxstyl1
                 Styles.Inactive = cxstyl2
                 Styles.Selection = cxstyl3
-                Styles.Header = cxstyl1
                 object gridItensDBTableView1NFI_STATUS: TcxGridDBColumn
                   DataBinding.FieldName = 'NFI_STATUS'
                   PropertiesClassName = 'TcxImageComboBoxProperties'
@@ -164,41 +161,42 @@ inherited frmManNFCe: TfrmManNFCe
                       Caption = 'actAlterarProduto'
                       Default = True
                       ImageIndex = 0
+                      Glyph.SourceDPI = 96
                       Glyph.Data = {
-                        36040000424D3604000000000000360000002800000010000000100000000100
-                        2000000000000004000000000000000000000000000000000000000000000000
-                        0000000000000000000000000000000000D70106089D00000000000000000000
+                        424D360400000000000036000000280000001000000010000000010020000000
+                        000000000000C40E0000C40E0000000000000000000000000000000000000000
+                        00000000000000000000000000D70106089D0000000000000000000000000000
                         0000000000000000000000000000000000000000000000000000000000000000
-                        0000000000000000000000000000000509A303537BFF054466F6081E2A9D0000
-                        0000000000000000000000000000000000000000000000000000230B013A571B
-                        0292581C02935C1C02935F1C0293431D0BA906567BFF035A87FF4D3D43FF522D
-                        2CD2000000000000000000000000000000000000000000000000892A02E8B637
-                        0EFFDD4327FFE6442CFFE9492FFFF34825FF5A3939FF525967FFCF9391FF985F
-                        5FFF4F2C2CD600000000000000000000000000000000000000008F2C02F0C63C
-                        16FFEF4832FFF8563FFFFF6A4AFFD76238FFBB4728FFAC6662FFF4DEE1FFD0A1
-                        A1FF965C5CFF4C2B2BD101000002000000000000000000000000922D03EED13F
-                        1CFFF3593DFFFF7450FFE95B33FFD9A98FFFE3A484FFC94427FFA36A66FFF4DD
-                        E0FFD1A3A3FF965C5CFF4F2C2CD60100000200000000000000005A1B0196CE41
-                        1CFFFF704FFFFF6B41FFE27245FFFFFFFFFFEAAB8CFFF8633BFF9F381AFF9D69
-                        60FFF6DEE0FFCFA0A0FF985E5EFF572B28D50001010200000000000000004A18
-                        0280B3451DF9844636FF5D728AFF799FC2FF9C6D5AFFF25E32FFC2410FFC3D15
-                        078E8D676BF8FCE2E2FFD4928FFF4D5260FF027EA6DA0000000000000000050C
-                        116D103A6CF90F5DD1FF0C59D7FF094EC6FF0D48B1FF273143ED100702260000
-                        0000160C0C469A6564FA6C7786FF11B6DEFF069DDDFF000971D0000912590435
-                        6BFF1C7EFAFF2083FEFF1F81F7FF1C79F3FF186BEDFF094DBAFF000C16430000
-                        000000000000120D0F451195BDF81BAFE2FF0018ACFF000197FF001B30E51A6E
-                        CBFF2B99FFFF2992FAFF2891FAFF258CFBFF2082FAFF1768DDFF011F3AA00000
-                        0000000000000000000000202F4100179FF90005B2FF000164BC012542FD1C6D
-                        BCFF2788DEFF2F9AFBFF2E9AFBFF2C96FBFF2790FCFF1D7BF0FF022546B10000
-                        00000000000000000000000000000001213E00003C7700000000012C4DFE0233
-                        58FF06365DFF339FFBFF35A5FFFF309DFEFF2D98FFFF1F7FEAFF01192D7F0000
-                        0000000000000000000000000000000000000000000000000000012743EC0152
-                        84FF03406AFF1E6CADFF2D91E3FF319CF7FF2E9AFEFF11569BFA000305120000
-                        00000000000000000000000000000000000000000000000000000009104F013F
-                        66FC015383FF01355CFF04345AFF083F6BFF073B67FF011A30D7000000000000
-                        0000000000000000000000000000000000000000000000000000000000000006
-                        0C38011F36D1012C4CFA012B4DFE012644F900182CC800030519000000000000
-                        0000000000000000000000000000000000000000000000000000}
+                        00000000000000000000000509A303537BFF054466F6081E2A9D000000000000
+                        00000000000000000000000000000000000000000000230B013A571B0292581C
+                        02935C1C02935F1C0293431D0BA906567BFF035A87FF4D3D43FF522D2CD20000
+                        00000000000000000000000000000000000000000000892A02E8B6370EFFDD43
+                        27FFE6442CFFE9492FFFF34825FF5A3939FF525967FFCF9391FF985F5FFF4F2C
+                        2CD600000000000000000000000000000000000000008F2C02F0C63C16FFEF48
+                        32FFF8563FFFFF6A4AFFD76238FFBB4728FFAC6662FFF4DEE1FFD0A1A1FF965C
+                        5CFF4C2B2BD101000002000000000000000000000000922D03EED13F1CFFF359
+                        3DFFFF7450FFE95B33FFD9A98FFFE3A484FFC94427FFA36A66FFF4DDE0FFD1A3
+                        A3FF965C5CFF4F2C2CD60100000200000000000000005A1B0196CE411CFFFF70
+                        4FFFFF6B41FFE27245FFFFFFFFFFEAAB8CFFF8633BFF9F381AFF9D6960FFF6DE
+                        E0FFCFA0A0FF985E5EFF572B28D50001010200000000000000004A180280B345
+                        1DF9844636FF5D728AFF799FC2FF9C6D5AFFF25E32FFC2410FFC3D15078E8D67
+                        6BF8FCE2E2FFD4928FFF4D5260FF027EA6DA0000000000000000050C116D103A
+                        6CF90F5DD1FF0C59D7FF094EC6FF0D48B1FF273143ED1007022600000000160C
+                        0C469A6564FA6C7786FF11B6DEFF069DDDFF000971D00009125904356BFF1C7E
+                        FAFF2083FEFF1F81F7FF1C79F3FF186BEDFF094DBAFF000C1643000000000000
+                        0000120D0F451195BDF81BAFE2FF0018ACFF000197FF001B30E51A6ECBFF2B99
+                        FFFF2992FAFF2891FAFF258CFBFF2082FAFF1768DDFF011F3AA0000000000000
+                        00000000000000202F4100179FF90005B2FF000164BC012542FD1C6DBCFF2788
+                        DEFF2F9AFBFF2E9AFBFF2C96FBFF2790FCFF1D7BF0FF022546B1000000000000
+                        000000000000000000000001213E00003C7700000000012C4DFE023358FF0636
+                        5DFF339FFBFF35A5FFFF309DFEFF2D98FFFF1F7FEAFF01192D7F000000000000
+                        00000000000000000000000000000000000000000000012743EC015284FF0340
+                        6AFF1E6CADFF2D91E3FF319CF7FF2E9AFEFF11569BFA00030512000000000000
+                        000000000000000000000000000000000000000000000009104F013F66FC0153
+                        83FF01355CFF04345AFF083F6BFF073B67FF011A30D700000000000000000000
+                        000000000000000000000000000000000000000000000000000000060C38011F
+                        36D1012C4CFA012B4DFE012644F900182CC80003051900000000000000000000
+                        00000000000000000000000000000000000000000000}
                       Kind = bkGlyph
                     end>
                   Properties.CharCase = ecUpperCase
@@ -3246,41 +3244,42 @@ inherited frmManNFCe: TfrmManNFCe
       Font.Style = []
       ParentFont = False
     end
-    inherited btnFechar: TBitBtn
-      Left = 1143
+    inherited btnCancelar: TcxButton
+      Left = 1286
       Top = 0
       Height = 49
-      Align = alRight
-      Layout = blGlyphTop
-      Spacing = 0
-      ExplicitLeft = 1143
+      LookAndFeel.SkinName = ''
+      OptionsImage.Spacing = 0
+      ExplicitLeft = 1286
       ExplicitTop = 0
       ExplicitHeight = 49
     end
-    inherited btnCancelar: TBitBtn
-      Left = 1265
+    inherited btnConfirmar: TcxButton
+      Left = 1084
       Top = 0
       Height = 49
-      Align = alRight
-      Layout = blGlyphTop
-      Spacing = 0
-      ExplicitLeft = 1265
+      LookAndFeel.SkinName = ''
+      OptionsImage.Spacing = 0
+      ExplicitLeft = 1084
       ExplicitTop = 0
       ExplicitHeight = 49
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 1021
+    inherited btnFechar: TcxButton
+      Left = 1185
       Top = 0
       Height = 49
-      Align = alRight
-      Layout = blGlyphTop
-      Spacing = 0
-      ExplicitLeft = 1021
+      LookAndFeel.SkinName = ''
+      OptionsImage.Spacing = 0
+      ExplicitLeft = 1185
       ExplicitTop = 0
       ExplicitHeight = 49
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+      TabOrder = 5
     end
     object btnParcelas: TBitBtn
-      Left = 899
+      Left = 962
       Top = 0
       Width = 122
       Height = 49
@@ -3410,7 +3409,7 @@ inherited frmManNFCe: TfrmManNFCe
       OnClick = btnParcelasClick
     end
     object btnAtualizaNCM: TBitBtn
-      Left = 777
+      Left = 840
       Top = 0
       Width = 122
       Height = 49

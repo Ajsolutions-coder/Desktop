@@ -2,18 +2,18 @@ inherited FrmManCargaBalanca: TFrmManCargaBalanca
   Caption = 'Manuten'#231#227'o de Carga para Balan'#231'a'
   ClientHeight = 285
   ClientWidth = 518
-  ExplicitWidth = 530
-  ExplicitHeight = 323
+  ExplicitWidth = 534
+  ExplicitHeight = 324
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 225
     Width = 518
-    ExplicitTop = 212
-    ExplicitWidth = 514
+    ExplicitTop = 225
+    ExplicitWidth = 518
     inherited btnCancelar: TcxButton
       Left = 314
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 310
+      ExplicitLeft = 314
     end
     inherited btnConfirmar: TcxButton
       Left = 166
@@ -95,15 +95,16 @@ inherited FrmManCargaBalanca: TFrmManCargaBalanca
         FF00FF00FF00FF00FF00DAA27EFFDEAD8EFFDAA482FFDAA482FFDAA482FFDAA4
         82FFDAA482FFDAA482FFDAA482FFDAA482FFDAA482FFDAA482FFDAA482FFB381
         75FFFBAB37FFFF00FF00FF00FF00FF00FF00FF00FF00}
-      ExplicitLeft = 162
+      ExplicitLeft = 166
       ExplicitWidth = 148
     end
     inherited btnFechar: TcxButton
       Left = 415
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 411
+      ExplicitLeft = 415
     end
     inherited btn1: TBitBtn
+      DoubleBuffered = True
       TabOrder = 4
     end
     object btnGerarArquivo: TBitBtn
@@ -164,30 +165,28 @@ inherited FrmManCargaBalanca: TFrmManCargaBalanca
       ParentFont = False
       TabOrder = 3
       OnClick = btnGerarArquivoClick
-      ExplicitLeft = 31
-      ExplicitTop = 6
-      ExplicitHeight = 30
     end
   end
   inherited pnlDados: TPanel
     Width = 518
     Height = 225
-    ExplicitWidth = 514
-    ExplicitHeight = 212
-    inherited pgcManutencao: TPageControl
+    ExplicitWidth = 518
+    ExplicitHeight = 225
+    inherited pgcManutencao: TcxPageControl
       Width = 514
       Height = 221
-      ExplicitWidth = 510
-      ExplicitHeight = 208
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 506
-        ExplicitHeight = 193
+      ExplicitWidth = 514
+      ExplicitHeight = 221
+      ClientRectBottom = 221
+      ClientRectRight = 514
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitWidth = 514
+        ExplicitHeight = 197
         inherited pnlDadosPrincipais: TPanel
-          Width = 506
-          Height = 193
-          ParentFont = False
-          ExplicitWidth = 502
-          ExplicitHeight = 180
+          Width = 514
+          Height = 197
+          ExplicitWidth = 514
+          ExplicitHeight = 197
           object lblStatus: TLabel
             Left = 10
             Top = 146

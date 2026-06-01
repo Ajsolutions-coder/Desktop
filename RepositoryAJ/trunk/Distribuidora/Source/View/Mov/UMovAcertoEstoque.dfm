@@ -1,9 +1,10 @@
 inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
-  Caption = 'Sistema de Gest'#227'o - Movimenta'#231#227'o'
+  Caption = 'Acerto de Estoque'
   ClientHeight = 592
   ClientWidth = 1197
   OnClose = FormClose
-  ExplicitWidth = 1209
+  ExplicitWidth = 1213
+  ExplicitHeight = 631
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1197
@@ -13,6 +14,7 @@ inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
     inherited pnlControles: TPanel
       Top = 486
       Width = 1187
+      ExplicitTop = 486
       ExplicitWidth = 1187
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
@@ -57,6 +59,9 @@ inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
         LookAndFeel.SkinName = ''
         TabOrder = 9
         ExplicitLeft = 509
+      end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
       end
       object btnAcertarEstoque: TBitBtn
         Left = 485
@@ -143,7 +148,7 @@ inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
       inherited chkTodaParte: TcxCheckBox
         Left = 1084
         ExplicitLeft = 1084
-        ExplicitWidth = 121
+        ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 411
@@ -158,13 +163,14 @@ inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
         Left = 1104
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1100
+        ExplicitLeft = 1104
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1187
-      Height = 408
-      ExplicitWidth = 1183
+      Height = 384
+      ExplicitWidth = 1187
+      ExplicitHeight = 387
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMAcertoEstoque.dsLISTA_ACERTO_ESTOQUE
         object cxgrdbclmnCadastroDBTableView1ACE_STATUS: TcxGridDBColumn
@@ -224,17 +230,25 @@ inherited FrmMovAcertoEstoque: TFrmMovAcertoEstoque
     inherited pnlButoon: TPanel
       Top = 459
       Width = 1187
+      ExplicitTop = 459
       ExplicitWidth = 1187
       inherited acttb1: TActionToolBar
         Width = 1185
         ExplicitWidth = 1185
       end
     end
+    inherited pgbStatus: TcxProgressBar
+      Top = 435
+      ExplicitTop = 438
+      ExplicitWidth = 1187
+      ExplicitHeight = 24
+      Width = 1187
+    end
   end
   inherited pnlTitulo: TPanel
     Width = 1197
     Caption = 'Movimenta'#231#227'o de Acerto de Estoque'
-    ExplicitWidth = 1193
+    ExplicitWidth = 1197
   end
   inherited cxstylrpstryCores: TcxStyleRepository
     PixelsPerInch = 96

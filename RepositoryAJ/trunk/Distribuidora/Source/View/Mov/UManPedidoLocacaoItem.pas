@@ -27,19 +27,10 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
-  dxDateRanges, dxScrollbarAnnotations, cxButtons;
+  dxDateRanges, dxScrollbarAnnotations, cxButtons, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmManPedidoLocacaoItem = class(TFrmManPadrao)
-    grpItem: TGroupBox;
-    lbl1: TLabel;
-    lbl2: TLabel;
-    lbl3: TLabel;
-    btnAlterarProduto: TSpeedButton;
-    btnIncluirProduto: TSpeedButton;
-    dbedtPEVI_SEQUENCIA: TcxDBTextEdit;
-    dbedtPEVI_PRODUTO: TJvDBComboEdit;
-    edtDescricaoProduto: TcxTextEdit;
     pnlDescAcresc: TPanel;
     grpDesconto: TGroupBox;
     lbl17: TLabel;
@@ -70,6 +61,17 @@ type
     dbedtPEVI_SUB_TOTAL: TcxDBCurrencyEdit;
     dbedtPEVI_VALOR_ACRESCIMO: TcxDBCurrencyEdit;
     dbedtPEVI_VALOR_DESCONTO: TcxDBCurrencyEdit;
+    dbedtPEVI_VALOR_TOTAL1: TJvDBCalcEdit;
+    lbl61: TLabel;
+    grpItem: TGroupBox;
+    lbl1: TLabel;
+    lbl2: TLabel;
+    lbl3: TLabel;
+    btnAlterarProduto: TSpeedButton;
+    btnIncluirProduto: TSpeedButton;
+    dbedtPEVI_SEQUENCIA: TcxDBTextEdit;
+    dbedtPEVI_PRODUTO: TJvDBComboEdit;
+    edtDescricaoProduto: TcxTextEdit;
     dbedtPEVI_REFERENCIA: TJvDBComboEdit;
     procedure FormShow(Sender: TObject);
     procedure dbedtPEVI_PRODUTOButtonClick(Sender: TObject);
@@ -343,7 +345,7 @@ begin
         Exit;
     UClassPedidoVenda.FinalizarCadastroItem('CAN',
                                             Acao,
-                                            DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                            'L');
     Self.Close;
   except
     on E : Exception do
@@ -387,7 +389,7 @@ begin
 
     UClassPedidoVenda.FinalizarCadastroItem('CON',
                                             Acao,
-                                            DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                            'L');
     Self.Close;
   except
     on E : Exception do
@@ -568,7 +570,9 @@ begin
       //Calculo o total do produto
       if (dbedtPEVI_QUANTIDADE.Text <> EmptyStr)  then
         UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                                  DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                                  DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                                  'N',
+                                                  True);
     end;
   finally
     FreeAndNil(vProduto);
@@ -838,7 +842,9 @@ begin
       //Calculo o total do produto
       if (dbedtPEVI_QUANTIDADE.Text <> EmptyStr)  then
         UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                                  DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                                  DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                                  'N',
+                                                  True);
     end;
   finally
     FreeAndNil(vProduto);
@@ -856,7 +862,9 @@ begin
     PedirLiberacaoDesconto;
 
   UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                            DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                            DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                            'N',
+                                            True);
 
   if not(DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString = 'M') then
   begin
@@ -866,7 +874,9 @@ begin
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_DESCONTO.AsCurrency := 0;
       DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_DESCONTO.AsCurrency := 0;
       UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                                DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                                DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                                'N',
+                                                True);
     end;
   end
   else
@@ -892,7 +902,9 @@ procedure TFrmManPedidoLocacaoItem.dbedtPEVI_ACRESCIMOExit(Sender: TObject);
 begin
   inherited;
   UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                            DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                            DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                            'N',
+                                            True);
 
   if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency < 0) then
   begin
@@ -900,7 +912,9 @@ begin
     DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_ACRESCIMO.AsCurrency := 0;
     DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_ACRESCIMO.AsCurrency := 0;
     UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                              'N',
+                                              True);
   end;
 end;
 
@@ -909,7 +923,9 @@ begin
   inherited;
   try
     UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                              'N',
+                                              True);
   except
     on E : Exception do
     begin
@@ -924,7 +940,9 @@ begin
   inherited;
   try
     UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                              'N',
+                                              True);
   except
     on E : Exception do
     begin
@@ -943,10 +961,10 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'R';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         CarregarDadosProduto;
-        if (dbedtPEVI_QUANTIDADE.Enabled) then
-          dbedtPEVI_QUANTIDADE.SetFocus;
+        if (dbedtPEVI_VALOR_TOTAL1.Enabled) then
+          dbedtPEVI_VALOR_TOTAL1.SetFocus;
       end
       else
         dbedtPEVI_PRODUTO.SetFocus;
@@ -990,7 +1008,9 @@ begin
   try
     CarregarDadosProdutoUnitario;
     UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                              'N',
+                                              True);
   except
     on E : Exception do
     begin
@@ -1013,7 +1033,7 @@ begin
         CarregarDadosReferencia;
       end
       else
-        dbedtPEVI_QUANTIDADE.SetFocus;
+        dbedtPEVI_VALOR_TOTAL1.SetFocus;
     finally
       FrmPesquisar.Release;
       UClassProduto.FecharQueryPesquisa
@@ -1051,7 +1071,9 @@ begin
   inherited;
   try
     UClassPedidoVenda.CalcularValorPedidoItem(Acao,
-                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString);
+                                              DMPedidoVenda.fdqryPEDIDO_VENDA_CONFIGPVC_OPCAO_DESCONTO_ITEM.AsString,
+                                              'N',
+                                              True);
   except
     on E : Exception do
     begin

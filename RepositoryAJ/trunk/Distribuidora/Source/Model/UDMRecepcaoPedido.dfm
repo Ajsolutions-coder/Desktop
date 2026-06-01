@@ -2450,7 +2450,7 @@ object DMRecepcaoPedido: TDMRecepcaoPedido
     Top = 190
   end
   object frxrprtREL_GEOLOCALIZACAO_PEDIDO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     ParentReport = 'Repositorio\Minas Rio\Source\View\Rel\RelatorioPadraoRetrato.fr3'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'

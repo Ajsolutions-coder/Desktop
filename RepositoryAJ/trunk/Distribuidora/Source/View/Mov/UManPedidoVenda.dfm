@@ -2,8 +2,8 @@
   Caption = 'Manuten'#231#227'o de Pedido de Venda'
   ClientHeight = 640
   ClientWidth = 1122
-  ExplicitWidth = 1134
-  ExplicitHeight = 678
+  ExplicitWidth = 1138
+  ExplicitHeight = 679
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 580
@@ -12,14 +12,14 @@
     Padding.Top = 3
     Padding.Right = 3
     Padding.Bottom = 3
-    ExplicitTop = 634
-    ExplicitWidth = 1118
+    ExplicitTop = 580
+    ExplicitWidth = 1122
     inherited btnCancelar: TcxButton
       Left = 814
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 810
+      ExplicitLeft = 814
       ExplicitTop = 5
       ExplicitHeight = 50
     end
@@ -28,7 +28,7 @@
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 911
+      ExplicitLeft = 915
       ExplicitTop = 5
       ExplicitHeight = 50
     end
@@ -37,9 +37,12 @@
       Top = 5
       Height = 50
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 1012
+      ExplicitLeft = 1016
       ExplicitTop = 5
       ExplicitHeight = 50
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
     object btnLancarItens: TcxButton
       Left = 410
@@ -61,7 +64,6 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnLancarItensClick
-      ExplicitLeft = 406
     end
     object btnDesbloquear: TcxButton
       Left = 511
@@ -83,7 +85,6 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnDesbloquearClick
-      ExplicitLeft = 507
     end
     object btnAplicarDesconto: TcxButton
       Left = 612
@@ -105,7 +106,6 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAplicarDescontoClick
-      ExplicitLeft = 608
     end
     object btnAplicaAcrescimo: TcxButton
       Left = 713
@@ -127,36 +127,39 @@
       Font.Style = [fsBold]
       ParentFont = False
       OnClick = btnAplicaAcrescimoClick
-      ExplicitLeft = 709
     end
   end
   inherited pnlDados: TPanel
     Width = 1122
     Height = 580
-    ExplicitWidth = 1118
-    ExplicitHeight = 634
-    inherited pgcManutencao: TPageControl
+    ExplicitWidth = 1122
+    ExplicitHeight = 580
+    inherited pgcManutencao: TcxPageControl
       Width = 1118
       Height = 508
-      ActivePage = tsItens
       ParentFont = False
       OnChange = pgcManutencaoChange
-      ExplicitWidth = 1114
-      ExplicitHeight = 562
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 1110
-        ExplicitHeight = 480
+      ExplicitTop = 2
+      ExplicitWidth = 1118
+      ExplicitHeight = 508
+      ClientRectBottom = 508
+      ClientRectRight = 1118
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 1118
+        ExplicitHeight = 484
         inherited pnlDadosPrincipais: TPanel
-          Width = 1110
-          Height = 480
-          ExplicitWidth = 1110
-          ExplicitHeight = 535
+          Width = 1118
+          Height = 484
+          ExplicitTop = 0
+          ExplicitWidth = 1118
+          ExplicitHeight = 484
           object grpInformacoes: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 245
-            Width = 601
-            Height = 230
+            Width = 609
+            Height = 234
             Align = alClient
             Caption = '| Informa'#231#245'es Complementares |'
             DoubleBuffered = False
@@ -168,7 +171,6 @@
             ParentDoubleBuffered = False
             ParentFont = False
             TabOrder = 2
-            ExplicitHeight = 285
             object lbl8: TLabel
               Left = 9
               Top = 59
@@ -1632,7 +1634,7 @@
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 1100
+            Width = 1108
             Height = 68
             Align = alTop
             Caption = '| Cabe'#231'alho |'
@@ -2252,7 +2254,8 @@
                 'EM CARGA'
                 'CANCELADO'
                 'CONSIGNADO'
-                'BLOQUEADO')
+                'BLOQUEADO'
+                'ASSIST'#202'NCIA')
               ParentFont = False
               TabOrder = 2
               UpdateFieldImmediatelly = True
@@ -2262,7 +2265,8 @@
                 'G'
                 'C'
                 'O'
-                'B')
+                'B'
+                'T')
               ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
               ListSettings.OutfilteredValueFont.Color = clRed
               ListSettings.OutfilteredValueFont.Height = -11
@@ -2270,12 +2274,11 @@
               ListSettings.OutfilteredValueFont.Style = []
             end
           end
-          object pgcInformacoes: TPageControl
-            Left = 609
+          object pgcInformacoes: TcxPageControl
+            Left = 617
             Top = 242
             Width = 499
-            Height = 236
-            ActivePage = tsObservacao
+            Height = 240
             Align = alRight
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -2284,22 +2287,24 @@
             Font.Style = []
             ParentFont = False
             TabOrder = 3
-            ExplicitHeight = 291
-            object tsObservacao: TTabSheet
+            Properties.ActivePage = tsSeparador
+            Properties.CustomButtons.Buttons = <>
+            ClientRectBottom = 240
+            ClientRectRight = 499
+            ClientRectTop = 24
+            object tsObservacao: TcxTabSheet
               Caption = 'Observa'#231#245'es'
               object pnlObservacoes: TPanel
                 Left = 0
                 Top = 0
-                Width = 491
-                Height = 208
+                Width = 499
+                Height = 216
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlObservacoes'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 263
                 object dbmmoPEV_OBSERVACAO: TcxDBMemo
                   Left = 2
                   Top = 2
@@ -2315,24 +2320,21 @@
                   Style.Font.Style = []
                   Style.IsFontAssigned = True
                   TabOrder = 0
-                  ExplicitHeight = 202
-                  Height = 147
-                  Width = 487
+                  Height = 155
+                  Width = 495
                 end
                 object Panel7: TPanel
                   Left = 2
-                  Top = 149
-                  Width = 487
+                  Top = 157
+                  Width = 495
                   Height = 57
                   Align = alBottom
                   BevelInner = bvRaised
                   BevelOuter = bvLowered
                   Caption = 'pnlObservacoes'
-                  ParentBackground = False
                   ShowCaption = False
                   TabOrder = 1
                   Visible = False
-                  ExplicitTop = 204
                   object Label12: TLabel
                     Left = 10
                     Top = 9
@@ -2658,14 +2660,14 @@
                 end
               end
             end
-            object tsObsNFe: TTabSheet
+            object tsObsNFe: TcxTabSheet
               Caption = 'Obs. NF-e'
               ImageIndex = 3
               object pnlObsNotaFiscal: TPanel
                 Left = 0
                 Top = 0
-                Width = 491
-                Height = 208
+                Width = 499
+                Height = 216
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -2673,7 +2675,6 @@
                 ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 263
                 object dbmmoPEV_OBS_NOTA: TcxDBMemo
                   Left = 2
                   Top = 2
@@ -2689,33 +2690,30 @@
                   Style.Font.Style = []
                   Style.IsFontAssigned = True
                   TabOrder = 0
-                  ExplicitHeight = 259
-                  Height = 204
-                  Width = 487
+                  Height = 212
+                  Width = 495
                 end
               end
             end
-            object tsMsgBloqueio: TTabSheet
+            object tsMsgBloqueio: TcxTabSheet
               Caption = 'Mensagem Bloqueio'
               ImageIndex = 4
               object Panel5: TPanel
                 Left = 0
                 Top = 0
-                Width = 491
-                Height = 208
+                Width = 499
+                Height = 216
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlObservacoes'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 263
                 object grpDadosLiberacao: TGroupBox
                   AlignWithMargins = True
                   Left = 5
-                  Top = 145
-                  Width = 481
+                  Top = 153
+                  Width = 489
                   Height = 58
                   Margins.Top = 0
                   Align = alBottom
@@ -2727,7 +2725,6 @@
                   Font.Style = [fsBold]
                   ParentFont = False
                   TabOrder = 0
-                  ExplicitTop = 200
                   object Label13: TLabel
                     Left = 76
                     Top = 16
@@ -2849,39 +2846,35 @@
                   Style.IsFontAssigned = True
                   StyleDisabled.TextColor = clRed
                   TabOrder = 1
-                  ExplicitHeight = 198
-                  Height = 143
-                  Width = 487
+                  Height = 151
+                  Width = 495
                 end
               end
             end
-            object tsOutrasInformacoes: TTabSheet
+            object tsOutrasInformacoes: TcxTabSheet
               Caption = 'Outras Informa'#231#245'es'
               ImageIndex = 2
               object pnlOutrasInformacoes: TPanel
                 Left = 0
                 Top = 0
-                Width = 491
-                Height = 208
+                Width = 499
+                Height = 216
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlObservacoes'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 263
                 object pnlVazio2: TPanel
                   Left = 2
                   Top = 112
-                  Width = 487
-                  Height = 94
+                  Width = 495
+                  Height = 102
                   Align = alClient
                   BevelOuter = bvNone
                   Caption = 'pnlVazio2'
                   ShowCaption = False
                   TabOrder = 0
-                  ExplicitHeight = 149
                   object lbl4: TLabel
                     Left = 8
                     Top = 4
@@ -3289,7 +3282,7 @@
                 object pnlOutras: TPanel
                   Left = 2
                   Top = 2
-                  Width = 487
+                  Width = 495
                   Height = 110
                   Align = alTop
                   BevelOuter = bvNone
@@ -3311,6 +3304,7 @@
                     ParentDoubleBuffered = False
                     ParentFont = False
                     TabOrder = 1
+                    StyleElements = [seFont, seBorder]
                     object Label23: TLabel
                       Left = 13
                       Top = 58
@@ -3475,10 +3469,12 @@
                       Style.Font.Height = -11
                       Style.Font.Name = 'Tahoma'
                       Style.Font.Style = []
+                      Style.TransparentBorder = True
                       Style.IsFontAssigned = True
                       StyleDisabled.BorderColor = clWindowText
                       StyleDisabled.TextColor = clBtnText
                       TabOrder = 0
+                      Transparent = True
                       OnClick = dbchkPEV_ALTERAR_VOLUMEClick
                     end
                     object dbedtPEV_METRAGEM_CUBICA: TJvDBCalcEdit
@@ -3648,27 +3644,25 @@
                 end
               end
             end
-            object tsIntermediador: TTabSheet
+            object tsIntermediador: TcxTabSheet
               Caption = 'Intermediador'
               ImageIndex = 4
               object Panel8: TPanel
                 Left = 0
                 Top = 0
-                Width = 491
-                Height = 208
+                Width = 499
+                Height = 216
                 Align = alClient
                 BevelOuter = bvNone
                 Caption = 'pnlVazio2'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 263
                 object grp1: TGroupBox
                   AlignWithMargins = True
                   Left = 3
                   Top = 3
-                  Width = 485
-                  Height = 202
+                  Width = 493
+                  Height = 210
                   Align = alClient
                   Caption = '| Dados do Intermediador |'
                   DoubleBuffered = False
@@ -3680,7 +3674,6 @@
                   ParentDoubleBuffered = False
                   ParentFont = False
                   TabOrder = 0
-                  ExplicitHeight = 257
                   object lbl1: TLabel
                     Left = 10
                     Top = 24
@@ -3851,26 +3844,24 @@
                 end
               end
             end
-            object tsSeparador: TTabSheet
+            object tsSeparador: TcxTabSheet
               Caption = 'Separador'
               ImageIndex = 5
               object Panel9: TPanel
                 Left = 0
                 Top = 0
-                Width = 491
-                Height = 208
+                Width = 499
+                Height = 216
                 Align = alClient
                 BevelOuter = bvNone
                 Caption = 'pnlVazio2'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
-                ExplicitHeight = 263
                 object GroupBox1: TGroupBox
                   AlignWithMargins = True
                   Left = 3
                   Top = 3
-                  Width = 485
+                  Width = 493
                   Height = 70
                   Align = alTop
                   Caption = '| Separador Loja |'
@@ -3919,7 +3910,7 @@
                   AlignWithMargins = True
                   Left = 3
                   Top = 79
-                  Width = 485
+                  Width = 493
                   Height = 70
                   Align = alTop
                   Caption = '| Separador Deposito |'
@@ -3967,12 +3958,11 @@
               end
             end
           end
-          object pgcCliente: TPageControl
+          object pgcCliente: TcxPageControl
             Left = 2
             Top = 76
-            Width = 1106
+            Width = 1114
             Height = 166
-            ActivePage = tsCliente
             Align = alTop
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -3981,7 +3971,12 @@
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            object tsCliente: TTabSheet
+            Properties.ActivePage = tsCliente
+            Properties.CustomButtons.Buttons = <>
+            ClientRectBottom = 166
+            ClientRectRight = 1114
+            ClientRectTop = 24
+            object tsCliente: TcxTabSheet
               Caption = 'Dados Cliente'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -3992,13 +3987,12 @@
               object pnlCliente: TPanel
                 Left = 0
                 Top = 0
-                Width = 1098
-                Height = 138
+                Width = 1114
+                Height = 142
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlCliente'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
                 object lbl17: TLabel
@@ -4583,21 +4577,22 @@
                 end
               end
             end
-            object tsLocalEntrega: TTabSheet
+            object tsLocalEntrega: TcxTabSheet
               Caption = 'Local Entrega'
               ImageIndex = 1
               object pnlLocalEntrega: TPanel
                 Left = 0
                 Top = 0
-                Width = 1098
-                Height = 138
+                Width = 1114
+                Height = 142
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
                 Caption = 'pnlEndereco'
-                ParentBackground = False
                 ShowCaption = False
                 TabOrder = 0
+                ExplicitLeft = 1
+                ExplicitTop = -3
                 object Label33: TLabel
                   Left = 14
                   Top = 47
@@ -5030,14 +5025,14 @@
                 end
               end
             end
-            object TabSheet1: TTabSheet
+            object TabSheet1: TcxTabSheet
               Caption = 'Observa'#231#227'o Cliente'
               ImageIndex = 2
               object Panel6: TPanel
                 Left = 0
                 Top = 0
-                Width = 1098
-                Height = 138
+                Width = 1114
+                Height = 142
                 Align = alClient
                 BevelInner = bvRaised
                 BevelOuter = bvLowered
@@ -5060,25 +5055,24 @@
                   Style.Font.Style = []
                   Style.IsFontAssigned = True
                   TabOrder = 0
-                  Height = 134
-                  Width = 1094
+                  Height = 138
+                  Width = 1110
                 end
               end
             end
-            object TabSheet2: TTabSheet
+            object TabSheet2: TcxTabSheet
               Caption = 'Observa'#231#227'o T'#233'cnico'
               ImageIndex = 3
               object pnl3: TPanel
                 Left = 0
                 Top = 0
-                Width = 1098
-                Height = 138
+                Width = 1114
+                Height = 142
                 Align = alClient
-                ParentBackground = False
                 TabOrder = 0
                 DesignSize = (
-                  1098
-                  138)
+                  1114
+                  142)
                 object btnAlterarTecnico: TSpeedButton
                   Left = 124
                   Top = 25
@@ -5330,14 +5324,14 @@
           end
         end
       end
-      object tsItens: TTabSheet
+      object tsItens: TcxTabSheet
         Caption = 'Itens do Pedido'
         ImageIndex = 2
         object pnlItens: TPanel
           Left = 0
           Top = 0
-          Width = 1110
-          Height = 480
+          Width = 1118
+          Height = 484
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -5346,16 +5340,14 @@
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 535
           object pnlTituloItens: TPanel
             Tag = 50
             Left = 2
             Top = 2
-            Width = 1106
+            Width = 1114
             Height = 33
             Align = alTop
             Alignment = taLeftJustify
@@ -5441,10 +5433,10 @@
               Style.IsFontAssigned = True
               StyleDisabled.TextColor = clWindowText
               TabOrder = 1
-              Width = 561
+              Width = 569
             end
             object edtEstoqueReservado: TcxTextEdit
-              Left = 871
+              Left = 879
               Top = 5
               Align = alRight
               Enabled = False
@@ -5460,7 +5452,7 @@
               Width = 72
             end
             object edtEstoqueIndisponivel: TcxTextEdit
-              Left = 1022
+              Left = 1030
               Top = 5
               Align = alRight
               Enabled = False
@@ -5476,7 +5468,7 @@
               Width = 79
             end
             object edt1: TcxTextEdit
-              Left = 943
+              Left = 951
               Top = 5
               Align = alRight
               Enabled = False
@@ -5567,8 +5559,8 @@
           object cxgrdItensPedido: TcxGrid
             Left = 2
             Top = 35
-            Width = 1106
-            Height = 405
+            Width = 1114
+            Height = 409
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -5578,7 +5570,6 @@
             ParentFont = False
             PopupMenu = pmOpcoes
             TabOrder = 0
-            ExplicitHeight = 460
             object cxgrdbtblvwItens: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -5691,32 +5682,39 @@
                 Properties.Alignment.Horz = taCenter
                 Properties.Items = <
                   item
-                    Description = 'NORMAL'
+                    Description = 'VE'#205'CULO'
                     ImageIndex = 0
-                    Value = 'N'
+                    Value = 'V'
                   end
                   item
                     Description = 'SERVI'#199'O'
+                    ImageIndex = 0
                     Value = 'S'
                   end
                   item
-                    Description = 'PROD.ACABADO'
-                    Value = 'P'
+                    Description = 'GRADE'
+                    ImageIndex = 0
+                    Value = 'G'
+                  end
+                  item
+                    Description = 'NORMAL'
+                    ImageIndex = 0
+                    Value = 'N'
                   end
                   item
                     Description = 'MAT. PRIMA'
                     Value = 'M'
                   end
                   item
-                    Description = 'GRADE'
-                    Value = 'G'
-                  end
-                  item
                     Description = 'BALAN'#199'A'
                     Value = 'B'
                   end
                   item
-                    Description = 'USO E CONSUMO'
+                    Description = 'PROD. AC.'
+                    Value = 'B'
+                  end
+                  item
+                    Description = 'USO CONS.'
                     Value = 'U'
                   end>
                 Options.Editing = False
@@ -5978,8 +5976,8 @@
           end
           object pnlControlesItens: TPanel
             Left = 2
-            Top = 440
-            Width = 1106
+            Top = 444
+            Width = 1114
             Height = 38
             Align = alBottom
             Caption = 'pnlControlesItens'
@@ -5995,7 +5993,6 @@
             ParentFont = False
             ShowCaption = False
             TabOrder = 2
-            ExplicitTop = 495
             object btnExcluirEntrega: TBitBtn
               Left = 893
               Top = 4
@@ -6909,7 +6906,7 @@
           end
         end
       end
-      object tsOrdensProducao: TTabSheet
+      object tsOrdensProducao: TcxTabSheet
         Caption = 'Ordens Produ'#231#227'o'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -6921,8 +6918,8 @@
         object Panel1: TPanel
           Left = 0
           Top = 0
-          Width = 1110
-          Height = 480
+          Width = 1118
+          Height = 484
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -6931,16 +6928,14 @@
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 535
           object Panel2: TPanel
             Tag = 50
             Left = 2
             Top = 2
-            Width = 1106
+            Width = 1114
             Height = 33
             Align = alTop
             Alignment = taLeftJustify
@@ -6954,10 +6949,10 @@
             ParentFont = False
             TabOrder = 1
             DesignSize = (
-              1106
+              1114
               33)
             object img8: TImage
-              Left = 910
+              Left = 918
               Top = 8
               Width = 18
               Height = 18
@@ -6996,9 +6991,10 @@
                 42747C87EF2A148AEF20969F9F9F80C93F4AD22F5F5FDF201F1F9F208EBDCE95
                 6AB55AF1B50720FD0589EB4C83E89D66B70000000049454E44AE426082}
               Proportional = True
+              ExplicitLeft = 910
             end
             object lbl58: TLabel
-              Left = 932
+              Left = 940
               Top = 11
               Width = 74
               Height = 13
@@ -7010,9 +7006,10 @@
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
+              ExplicitLeft = 932
             end
             object lblAberto: TLabel
-              Left = 857
+              Left = 865
               Top = 11
               Width = 40
               Height = 13
@@ -7024,9 +7021,10 @@
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
+              ExplicitLeft = 857
             end
             object lbl59: TLabel
-              Left = 1036
+              Left = 1044
               Top = 11
               Width = 60
               Height = 13
@@ -7038,9 +7036,10 @@
               Font.Name = 'Tahoma'
               Font.Style = []
               ParentFont = False
+              ExplicitLeft = 1036
             end
             object img4: TImage
-              Left = 835
+              Left = 843
               Top = 8
               Width = 18
               Height = 18
@@ -7169,9 +7168,10 @@
                 4E44AE426082}
               Proportional = True
               Stretch = True
+              ExplicitLeft = 835
             end
             object img5: TImage
-              Left = 1014
+              Left = 1022
               Top = 8
               Width = 18
               Height = 18
@@ -7296,6 +7296,7 @@
                 FB74EDC63B4485F520FCA87B1353A2EE80295DD7875F4B7AF27B4937954AD595
                 AFF99B66FDBF3B18FB2764058D11FDD060610000000049454E44AE426082}
               Proportional = True
+              ExplicitLeft = 1014
             end
             object dbedtOP_PRODUTO: TcxDBTextEdit
               Left = 129
@@ -7332,14 +7333,14 @@
               Style.IsFontAssigned = True
               StyleDisabled.TextColor = clWindowText
               TabOrder = 1
-              Width = 575
+              Width = 583
             end
           end
           object cxgrdOP: TcxGrid
             Left = 2
             Top = 35
-            Width = 1106
-            Height = 405
+            Width = 1114
+            Height = 409
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -7348,7 +7349,6 @@
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 460
             object cxgrdbtblvwOP: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -7629,8 +7629,8 @@
           end
           object Panel3: TPanel
             Left = 2
-            Top = 440
-            Width = 1106
+            Top = 444
+            Width = 1114
             Height = 38
             Align = alBottom
             Caption = 'pnlControlesItens'
@@ -7646,7 +7646,6 @@
             ParentFont = False
             ShowCaption = False
             TabOrder = 2
-            ExplicitTop = 495
             object btnAlterarOP: TBitBtn
               Left = 138
               Top = 4
@@ -8255,14 +8254,14 @@
           end
         end
       end
-      object tsFinanceiro: TTabSheet
+      object tsFinanceiro: TcxTabSheet
         Caption = 'Financeiro'
         ImageIndex = 3
         object pnlFinanceiro: TPanel
           Left = 0
           Top = 0
-          Width = 1110
-          Height = 480
+          Width = 1118
+          Height = 484
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -8275,16 +8274,14 @@
           Padding.Left = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 535
           object grpAVista: TGroupBox
-            Left = 558
+            Left = 566
             Top = 2
             Width = 547
-            Height = 409
+            Height = 413
             Align = alRight
             Caption = '| Receber '#224' Vista |'
             Font.Charset = DEFAULT_CHARSET
@@ -8294,12 +8291,11 @@
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 464
             object pnlControleRec2: TPanel
               Left = 2
               Top = 62
               Width = 543
-              Height = 345
+              Height = 349
               Align = alClient
               BevelInner = bvRaised
               BevelOuter = bvLowered
@@ -8313,12 +8309,11 @@
               ParentFont = False
               ShowCaption = False
               TabOrder = 0
-              ExplicitHeight = 400
               object cxgrdRecebimentos2: TcxGrid
                 Left = 2
                 Top = 2
                 Width = 539
-                Height = 341
+                Height = 345
                 Align = alClient
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
@@ -8327,7 +8322,6 @@
                 Font.Style = []
                 ParentFont = False
                 TabOrder = 0
-                ExplicitHeight = 396
                 object cxgrdbtblvw2: TcxGridDBTableView
                   Navigator.Buttons.CustomButtons = <>
                   ScrollbarAnnotations.CustomAnnotations = <>
@@ -8635,7 +8629,7 @@
             Left = 5
             Top = 2
             Width = 547
-            Height = 409
+            Height = 413
             Align = alLeft
             Caption = '| Recebimentos |'
             Font.Charset = DEFAULT_CHARSET
@@ -8645,7 +8639,6 @@
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 464
             object btnAlterarMarca: TSpeedButton
               Left = 270
               Top = 172
@@ -8780,7 +8773,7 @@
               Left = 2
               Top = 62
               Width = 543
-              Height = 345
+              Height = 349
               Align = alClient
               BevelInner = bvRaised
               BevelOuter = bvLowered
@@ -8793,12 +8786,11 @@
               ParentFont = False
               ShowCaption = False
               TabOrder = 0
-              ExplicitHeight = 400
               object cxgrdRecebimentos: TcxGrid
                 Left = 2
                 Top = 2
                 Width = 539
-                Height = 341
+                Height = 345
                 Align = alClient
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
@@ -8807,7 +8799,6 @@
                 Font.Style = []
                 ParentFont = False
                 TabOrder = 0
-                ExplicitHeight = 396
                 object cxgrdbtblvwRecebimentosDBTableView1: TcxGridDBTableView
                   Navigator.Buttons.CustomButtons = <>
                   ScrollbarAnnotations.CustomAnnotations = <>
@@ -9019,8 +9010,8 @@
           end
           object pnlControleRecebimentos: TPanel
             Left = 5
-            Top = 411
-            Width = 1100
+            Top = 415
+            Width = 1108
             Height = 64
             Align = alBottom
             BevelInner = bvRaised
@@ -9034,7 +9025,6 @@
             ParentFont = False
             ShowCaption = False
             TabOrder = 2
-            ExplicitTop = 466
             object lbl43: TLabel
               Left = 207
               Top = 9
@@ -9298,7 +9288,7 @@
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clWindowText
@@ -9310,8 +9300,8 @@
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 1110
-          Height = 480
+          Width = 1118
+          Height = 484
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -9324,16 +9314,13 @@
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitWidth = 1106
-          ExplicitHeight = 534
           object pnlLegenda: TPanel
             Left = 5
-            Top = 419
-            Width = 1100
+            Top = 423
+            Width = 1108
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -9346,15 +9333,12 @@
             Padding.Left = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             ParentFont = False
             TabOrder = 0
-            ExplicitTop = 473
-            ExplicitWidth = 1096
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 1090
+              Width = 1098
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -9364,11 +9348,9 @@
               Font.Height = -11
               Font.Name = 'Tahoma'
               Font.Style = [fsBold]
-              ParentBackground = False
               ParentColor = False
               ParentFont = False
               TabOrder = 0
-              ExplicitWidth = 1086
               object img7: TImage
                 Left = 666
                 Top = 13
@@ -9608,8 +9590,8 @@
           object cxGrid1: TcxGrid
             Left = 5
             Top = 84
-            Width = 1100
-            Height = 335
+            Width = 1108
+            Height = 339
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -9618,8 +9600,6 @@
             Font.Style = []
             ParentFont = False
             TabOrder = 1
-            ExplicitWidth = 1096
-            ExplicitHeight = 389
             object cxgrdbtblvw1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               ScrollbarAnnotations.CustomAnnotations = <>
@@ -9736,7 +9716,7 @@
           object gpbDadosLocalizacao: TGroupBox
             Left = 5
             Top = 5
-            Width = 1100
+            Width = 1108
             Height = 79
             Align = alTop
             Caption = ' Dados de localiza'#231#227'o geogr'#225'fica do envio do pedido '
@@ -9747,7 +9727,6 @@
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
-            ExplicitWidth = 1096
             object lbl62: TLabel
               Left = 7
               Top = 19
@@ -9919,14 +9898,14 @@
           end
         end
       end
-      object tsMovPlanoContas: TTabSheet
+      object tsMovPlanoContas: TcxTabSheet
         Caption = 'Movimentos Plano de Contas'
         ImageIndex = 5
         object Panel4: TPanel
           Left = 0
           Top = 0
-          Width = 1110
-          Height = 480
+          Width = 1118
+          Height = 484
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -9939,12 +9918,11 @@
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitHeight = 535
           object cxgrdCadastro: TcxGrid
             Left = 2
             Top = 2
-            Width = 1106
-            Height = 476
+            Width = 1114
+            Height = 480
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -9953,7 +9931,6 @@
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 531
             object cxgrdCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
               FilterBox.Visible = fvNever
@@ -10096,6 +10073,7 @@
       Align = alBottom
       BevelOuter = bvNone
       Caption = 'pnlTotais'
+      DoubleBuffered = False
       Font.Charset = DEFAULT_CHARSET
       Font.Color = clWindowText
       Font.Height = -11
@@ -10104,11 +10082,11 @@
       Padding.Left = 3
       Padding.Right = 3
       Padding.Bottom = 3
+      ParentColor = True
+      ParentDoubleBuffered = False
       ParentFont = False
       ShowCaption = False
       TabOrder = 1
-      ExplicitTop = 564
-      ExplicitWidth = 1114
       object grpTotalizadores: TGroupBox
         Left = 3
         Top = 0
@@ -10124,7 +10102,6 @@
         Font.Style = [fsBold]
         ParentFont = False
         TabOrder = 0
-        ExplicitWidth = 1108
         object lbl13: TLabel
           Left = 839
           Top = 15

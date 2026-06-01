@@ -2,20 +2,19 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
   Caption = 'Manuten'#231#227'o de Boletos - Configura'#231#227'o'
   ClientHeight = 638
   ClientWidth = 791
-  ExplicitWidth = 797
-  ExplicitHeight = 667
-  PixelsPerInch = 96
+  ExplicitWidth = 807
+  ExplicitHeight = 677
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 592
+    Top = 578
     Width = 791
-    ExplicitTop = 592
+    ExplicitTop = 578
     ExplicitWidth = 791
     object lblNomeBoleto: TLabel [0]
       Left = 2
       Top = 2
       Width = 380
-      Height = 42
+      Height = 56
       Align = alLeft
       AutoSize = False
       FocusControl = dbedtBOLC_LOCAL_PAG
@@ -27,50 +26,58 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
       ParentFont = False
       Layout = tlCenter
       WordWrap = True
+      ExplicitHeight = 42
     end
-    inherited btnFechar: TBitBtn
-      Left = 659
-      ExplicitLeft = 659
+    inherited btnCancelar: TcxButton
+      Left = 486
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 486
     end
-    inherited btnCancelar: TBitBtn
-      Left = 530
-      ExplicitLeft = 530
+    inherited btnConfirmar: TcxButton
+      Left = 587
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 587
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 658
-      ExplicitLeft = 658
+    inherited btnFechar: TcxButton
+      Left = 688
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 688
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 791
-    Height = 592
+    Height = 578
     ParentFont = False
     ExplicitWidth = 791
-    ExplicitHeight = 592
-    inherited pgcManutencao: TPageControl
+    ExplicitHeight = 578
+    inherited pgcManutencao: TcxPageControl
       Width = 787
-      Height = 588
-      ActivePage = tsSicredi
+      Height = 574
       ParentFont = False
       OnChange = pgcManutencaoChange
+      ExplicitTop = 2
       ExplicitWidth = 787
-      ExplicitHeight = 588
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
+      ExplicitHeight = 574
+      ClientRectBottom = 574
+      ClientRectRight = 787
+      inherited tsDadosPrincipais: TcxTabSheet
         ExplicitTop = 24
-        ExplicitWidth = 779
-        ExplicitHeight = 560
+        ExplicitWidth = 787
+        ExplicitHeight = 550
         inherited pnlDadosPrincipais: TPanel
-          Width = 779
-          Height = 560
-          ParentFont = False
-          ExplicitWidth = 779
-          ExplicitHeight = 560
+          Width = 787
+          Height = 550
+          ExplicitTop = 0
+          ExplicitWidth = 787
+          ExplicitHeight = 550
           object grpConvenio: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 769
+            Width = 777
             Height = 102
             Align = alTop
             Caption = '| Conv'#234'nio |'
@@ -636,7 +643,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             AlignWithMargins = True
             Left = 5
             Top = 179
-            Width = 769
+            Width = 777
             Height = 101
             Align = alTop
             Caption = '| Endere'#231'o |'
@@ -832,8 +839,8 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             AlignWithMargins = True
             Left = 5
             Top = 286
-            Width = 331
-            Height = 158
+            Width = 769
+            Height = 148
             Align = alLeft
             Caption = '| Mensagem Boleto |'
             Font.Charset = DEFAULT_CHARSET
@@ -861,21 +868,8 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
               Font.Style = []
               ParentFont = False
             end
-            object lbl6: TLabel
-              Left = 221
-              Top = 20
-              Width = 53
-              Height = 13
-              Caption = 'Tipo Boleto'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
             object lbl27: TLabel
-              Left = 10
+              Left = 11
               Top = 62
               Width = 99
               Height = 13
@@ -891,7 +885,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             object dbmmoBOLC_MENSAGEM: TcxDBMemo
               AlignWithMargins = True
               Left = 10
-              Top = 79
+              Top = 81
               Margins.Left = 5
               Margins.Right = 5
               Margins.Bottom = 1
@@ -907,8 +901,8 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 73
-              Width = 311
+              Height = 61
+              Width = 749
             end
             object dbedtBOLC_LOCAL_PAG: TcxDBTextEdit
               Left = 9
@@ -925,262 +919,13 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 1
-              Width = 207
-            end
-            object dbcbbBOLC_TIPO: TJvDBComboBox
-              Left = 221
-              Top = 35
-              Width = 100
-              Height = 21
-              Style = csOwnerDrawFixed
-              DataField = 'BOLC_TIPO'
-              DataSource = DMBoleto.dsTB_BOLETO_CONF
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ItemHeight = 15
-              Items.Strings = (
-                'A4'
-                'CARN'#202
-                'FATURA'
-                'FATURA 2'
-                'NOVO'
-                'ALPHA'
-                'PAG F'#193'CIL')
-              ParentFont = False
-              TabOrder = 2
-              UpdateFieldImmediatelly = True
-              Values.Strings = (
-                'A'
-                'C'
-                'F'
-                'R'
-                'N'
-                'L'
-                'P')
-              ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-              ListSettings.OutfilteredValueFont.Color = clRed
-              ListSettings.OutfilteredValueFont.Height = -11
-              ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-              ListSettings.OutfilteredValueFont.Style = []
-              OnChange = dbcbbBOLC_TIPOChange
-            end
-          end
-          object grpCaminho: TGroupBox
-            AlignWithMargins = True
-            Left = 342
-            Top = 286
-            Width = 432
-            Height = 158
-            Align = alClient
-            Caption = '| Patch |'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            ParentFont = False
-            TabOrder = 4
-            DesignSize = (
-              432
-              158)
-            object lbl28: TLabel
-              Left = 9
-              Top = 21
-              Width = 87
-              Height = 13
-              Caption = 'Caminho Remessa'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl29: TLabel
-              Left = 9
-              Top = 63
-              Width = 83
-              Height = 13
-              Caption = 'Caminho Retorno'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object lbl30: TLabel
-              Left = 9
-              Top = 105
-              Width = 90
-              Height = 13
-              Caption = 'Caminho Logotipos'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object Label8: TLabel
-              Left = 350
-              Top = 63
-              Width = 63
-              Height = 13
-              Anchors = [akTop, akRight]
-              Caption = #218'lt. Remessa'
-              FocusControl = dbedtBOLC_ULT_REMESSA
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object Label14: TLabel
-              Left = 390
-              Top = 20
-              Width = 20
-              Height = 13
-              Anchors = [akTop, akRight]
-              Caption = 'Ext.'
-              FocusControl = dbedtBOLC_EXT_REMESSA
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object Label15: TLabel
-              Left = 310
-              Top = 20
-              Width = 73
-              Height = 13
-              Caption = 'Nome Remessa'
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clNavy
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ParentFont = False
-            end
-            object dbedtBOLC_CAMINHO_REMESSA: TJvDBComboEdit
-              Left = 9
-              Top = 36
-              Width = 295
-              Height = 21
-              CharCase = ecUpperCase
-              DataField = 'BOLC_CAMINHO_REMESSA'
-              DataSource = DMBoleto.dsTB_BOLETO_CONF
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ImageKind = ikEllipsis
-              Anchors = [akLeft, akTop, akRight]
-              ParentFont = False
-              TabOrder = 0
-              OnButtonClick = dbedtBOLC_CAMINHO_REMESSAButtonClick
-            end
-            object dbedtBOLC_CAMINHO_RETORNO: TJvDBComboEdit
-              Left = 9
-              Top = 79
-              Width = 335
-              Height = 21
-              CharCase = ecUpperCase
-              DataField = 'BOLC_CAMINHO_RETORNO'
-              DataSource = DMBoleto.dsTB_BOLETO_CONF
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ImageKind = ikEllipsis
-              Anchors = [akLeft, akTop, akRight]
-              ParentFont = False
-              TabOrder = 3
-              OnButtonClick = dbedtBOLC_CAMINHO_RETORNOButtonClick
-            end
-            object dbedtBOLC_CAMINHO_LOGO: TJvDBComboEdit
-              Left = 9
-              Top = 121
-              Width = 410
-              Height = 21
-              CharCase = ecUpperCase
-              DataField = 'BOLC_CAMINHO_LOGO'
-              DataSource = DMBoleto.dsTB_BOLETO_CONF
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ImageKind = ikEllipsis
-              Anchors = [akLeft, akTop, akRight]
-              ParentFont = False
-              TabOrder = 5
-              OnButtonClick = dbedtBOLC_CAMINHO_LOGOButtonClick
-            end
-            object dbedtBOLC_ULT_REMESSA: TcxDBTextEdit
-              Left = 350
-              Top = 79
-              Anchors = [akTop, akRight]
-              DataBinding.DataField = 'BOLC_ULT_REMESSA'
-              DataBinding.DataSource = DMBoleto.dsTB_BOLETO_CONF
-              ParentFont = False
-              Properties.CharCase = ecUpperCase
-              Properties.ReadOnly = False
-              TabOrder = 4
-              Width = 69
-            end
-            object dbedtBOLC_EXT_REMESSA: TcxDBTextEdit
-              Left = 390
-              Top = 36
-              Anchors = [akTop, akRight]
-              DataBinding.DataField = 'BOLC_EXT_REMESSA'
-              DataBinding.DataSource = DMBoleto.dsTB_BOLETO_CONF
-              ParentFont = False
-              Properties.ReadOnly = False
-              TabOrder = 2
-              Width = 29
-            end
-            object dbcbbBOLC_NOME_REMESSA: TJvDBComboBox
-              Left = 310
-              Top = 36
-              Width = 74
-              Height = 21
-              Style = csOwnerDrawFixed
-              DataField = 'BOLC_NOME_REMESSA'
-              DataSource = DMBoleto.dsTB_BOLETO_CONF
-              Font.Charset = DEFAULT_CHARSET
-              Font.Color = clWindowText
-              Font.Height = -11
-              Font.Name = 'Tahoma'
-              Font.Style = []
-              ItemHeight = 15
-              Items.Strings = (
-                'PADR'#195'O'
-                'CC M'#202'S DIA')
-              ParentFont = False
-              TabOrder = 1
-              Values.Strings = (
-                'P'
-                'C')
-              ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
-              ListSettings.OutfilteredValueFont.Color = clRed
-              ListSettings.OutfilteredValueFont.Height = -11
-              ListSettings.OutfilteredValueFont.Name = 'Tahoma'
-              ListSettings.OutfilteredValueFont.Style = []
+              Width = 749
             end
           end
           object pnlValores: TPanel
             Left = 2
-            Top = 447
-            Width = 775
+            Top = 437
+            Width = 783
             Height = 111
             Align = alBottom
             BevelOuter = bvNone
@@ -1192,11 +937,11 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Font.Style = []
             ParentFont = False
             ShowCaption = False
-            TabOrder = 5
+            TabOrder = 4
             object Panel1: TPanel
               Left = 589
               Top = 0
-              Width = 186
+              Width = 194
               Height = 111
               Align = alClient
               BevelOuter = bvNone
@@ -1207,7 +952,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
                 AlignWithMargins = True
                 Left = 3
                 Top = 3
-                Width = 180
+                Width = 188
                 Height = 56
                 Align = alTop
                 Caption = '| Multa |'
@@ -1320,7 +1065,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
                 AlignWithMargins = True
                 Left = 3
                 Top = 65
-                Width = 180
+                Width = 188
                 Height = 43
                 Align = alClient
                 Caption = '| Visualizar |'
@@ -1703,14 +1448,14 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           object pnlCedente: TPanel
             Left = 2
             Top = 110
-            Width = 775
+            Width = 783
             Height = 66
             Align = alTop
             BevelOuter = bvNone
             TabOrder = 1
             object grpConta: TGroupBox
               AlignWithMargins = True
-              Left = 380
+              Left = 388
               Top = 3
               Width = 392
               Height = 60
@@ -1900,7 +1645,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
               AlignWithMargins = True
               Left = 3
               Top = 3
-              Width = 371
+              Width = 379
               Height = 60
               Align = alClient
               Caption = '| Cedente |'
@@ -1971,14 +1716,259 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           end
         end
       end
-      object tsConfEMail: TTabSheet
+      object tsDiretorios: TcxTabSheet
+        Caption = 'Diret'#243'rios'
+        ImageIndex = 5
+        object grpCaminho: TGroupBox
+          AlignWithMargins = True
+          Left = 3
+          Top = 3
+          Width = 781
+          Height = 198
+          Align = alTop
+          Caption = '| Informe |'
+          Font.Charset = DEFAULT_CHARSET
+          Font.Color = clWindowText
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          ParentFont = False
+          TabOrder = 0
+          DesignSize = (
+            781
+            198)
+          object lbl28: TLabel
+            Left = 9
+            Top = 21
+            Width = 87
+            Height = 13
+            Caption = 'Caminho Remessa'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl29: TLabel
+            Left = 9
+            Top = 63
+            Width = 83
+            Height = 13
+            Caption = 'Caminho Retorno'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl30: TLabel
+            Left = 9
+            Top = 105
+            Width = 90
+            Height = 13
+            Caption = 'Caminho Logotipos'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl46: TLabel
+            Left = 693
+            Top = 63
+            Width = 63
+            Height = 13
+            Anchors = [akTop, akRight]
+            Caption = #218'lt. Remessa'
+            FocusControl = dbedtBOLC_ULT_REMESSA
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl47: TLabel
+            Left = 733
+            Top = 21
+            Width = 20
+            Height = 13
+            Anchors = [akTop, akRight]
+            Caption = 'Ext.'
+            FocusControl = dbedtBOLC_EXT_REMESSA
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object lbl48: TLabel
+            Left = 653
+            Top = 21
+            Width = 73
+            Height = 13
+            Caption = 'Nome Remessa'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object Label8: TLabel
+            Left = 9
+            Top = 148
+            Width = 105
+            Height = 13
+            Caption = 'Arquivo de Impress'#227'o'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clNavy
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ParentFont = False
+          end
+          object dbedtBOLC_CAMINHO_REMESSA: TJvDBComboEdit
+            Left = 9
+            Top = 36
+            Width = 638
+            Height = 21
+            CharCase = ecUpperCase
+            DataField = 'BOLC_CAMINHO_REMESSA'
+            DataSource = DMBoleto.dsTB_BOLETO_CONF
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ImageKind = ikEllipsis
+            Anchors = [akLeft, akTop, akRight]
+            ParentFont = False
+            TabOrder = 0
+            OnButtonClick = dbedtBOLC_CAMINHO_REMESSAButtonClick
+          end
+          object dbedtBOLC_CAMINHO_RETORNO: TJvDBComboEdit
+            Left = 9
+            Top = 79
+            Width = 678
+            Height = 21
+            CharCase = ecUpperCase
+            DataField = 'BOLC_CAMINHO_RETORNO'
+            DataSource = DMBoleto.dsTB_BOLETO_CONF
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ImageKind = ikEllipsis
+            Anchors = [akLeft, akTop, akRight]
+            ParentFont = False
+            TabOrder = 3
+            OnButtonClick = dbedtBOLC_CAMINHO_RETORNOButtonClick
+          end
+          object dbedtBOLC_CAMINHO_LOGO: TJvDBComboEdit
+            Left = 9
+            Top = 121
+            Width = 753
+            Height = 21
+            CharCase = ecUpperCase
+            DataField = 'BOLC_CAMINHO_LOGO'
+            DataSource = DMBoleto.dsTB_BOLETO_CONF
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ImageKind = ikEllipsis
+            Anchors = [akLeft, akTop, akRight]
+            ParentFont = False
+            TabOrder = 5
+            OnButtonClick = dbedtBOLC_CAMINHO_LOGOButtonClick
+          end
+          object dbedtBOLC_ULT_REMESSA: TcxDBTextEdit
+            Left = 693
+            Top = 78
+            Anchors = [akTop, akRight]
+            DataBinding.DataField = 'BOLC_ULT_REMESSA'
+            DataBinding.DataSource = DMBoleto.dsTB_BOLETO_CONF
+            ParentFont = False
+            Properties.CharCase = ecUpperCase
+            Properties.ReadOnly = False
+            TabOrder = 4
+            Width = 69
+          end
+          object dbedtBOLC_EXT_REMESSA: TcxDBTextEdit
+            Left = 733
+            Top = 35
+            Anchors = [akTop, akRight]
+            DataBinding.DataField = 'BOLC_EXT_REMESSA'
+            DataBinding.DataSource = DMBoleto.dsTB_BOLETO_CONF
+            ParentFont = False
+            Properties.ReadOnly = False
+            TabOrder = 2
+            Width = 29
+          end
+          object dbcbbBOLC_NOME_REMESSA: TJvDBComboBox
+            Left = 653
+            Top = 36
+            Width = 74
+            Height = 21
+            Style = csOwnerDrawFixed
+            DataField = 'BOLC_NOME_REMESSA'
+            DataSource = DMBoleto.dsTB_BOLETO_CONF
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ItemHeight = 15
+            Items.Strings = (
+              'PADR'#195'O'
+              'CC M'#202'S DIA')
+            ParentFont = False
+            TabOrder = 1
+            Values.Strings = (
+              'P'
+              'C')
+            ListSettings.OutfilteredValueFont.Charset = DEFAULT_CHARSET
+            ListSettings.OutfilteredValueFont.Color = clRed
+            ListSettings.OutfilteredValueFont.Height = -11
+            ListSettings.OutfilteredValueFont.Name = 'Tahoma'
+            ListSettings.OutfilteredValueFont.Style = []
+          end
+          object dbedtBOLC_CAMINHO_REPORT: TJvDBComboEdit
+            Left = 9
+            Top = 164
+            Width = 753
+            Height = 21
+            CharCase = ecUpperCase
+            DataField = 'BOLC_CAMINHO_REPORT'
+            DataSource = DMBoleto.dsTB_BOLETO_CONF
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = []
+            ImageKind = ikEllipsis
+            Anchors = [akLeft, akTop, akRight]
+            ParentFont = False
+            TabOrder = 6
+            OnButtonClick = dbedtBOLC_CAMINHO_REPORTButtonClick
+          end
+        end
+      end
+      object tsConfEMail: TcxTabSheet
         Caption = 'Configura'#231#245'es de E-mail'
         ImageIndex = 2
         object pnlConfEmail: TPanel
           Left = 0
           Top = 0
-          Width = 779
-          Height = 560
+          Width = 787
+          Height = 550
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -1987,7 +1977,6 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
@@ -2045,24 +2034,6 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Font.Style = []
             ParentFont = False
           end
-          object Panel5: TPanel
-            Left = 2
-            Top = 493
-            Width = 775
-            Height = 65
-            Align = alBottom
-            Anchors = [akLeft, akRight]
-            BevelOuter = bvNone
-            Caption = 'pnl1'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            ShowCaption = False
-            TabOrder = 0
-          end
           object dbedtBOLC_HOST: TcxDBTextEdit
             Left = 10
             Top = 23
@@ -2077,7 +2048,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Style.Font.Name = 'Tahoma'
             Style.Font.Style = []
             Style.IsFontAssigned = True
-            TabOrder = 1
+            TabOrder = 0
             Width = 475
           end
           object dbedtBOLC_PORTA: TJvDBCalcEdit
@@ -2088,7 +2059,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Alignment = taCenter
             DecimalPlaceRound = True
             DecimalPlaces = 0
-            DisplayFormat = ',0'
+            DisplayFormat = '0'
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
@@ -2096,7 +2067,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Font.Style = []
             ParentFont = False
             ShowButton = False
-            TabOrder = 2
+            TabOrder = 1
             DecimalPlacesAlwaysShown = True
             DataField = 'BOLC_PORTA'
             DataSource = DMBoleto.dsTB_BOLETO_CONF
@@ -2116,7 +2087,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Style.Font.Name = 'Tahoma'
             Style.Font.Style = []
             Style.IsFontAssigned = True
-            TabOrder = 3
+            TabOrder = 2
             Width = 475
           end
           object dbedtBOLC_SENHA: TcxDBTextEdit
@@ -2129,15 +2100,15 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Properties.CharCase = ecUpperCase
             Properties.EchoMode = eemPassword
             Properties.PasswordChar = '*'
-            TabOrder = 4
+            TabOrder = 3
             Width = 98
           end
           object GroupBox1: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 90
-            Width = 769
-            Height = 400
+            Top = 96
+            Width = 777
+            Height = 449
             Align = alBottom
             Caption = '| Mensagem E-mail |'
             Font.Charset = DEFAULT_CHARSET
@@ -2146,7 +2117,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Font.Name = 'Tahoma'
             Font.Style = [fsBold]
             ParentFont = False
-            TabOrder = 5
+            TabOrder = 4
             object dbmmoBOLC_MSG_EMAIL: TcxDBMemo
               AlignWithMargins = True
               Left = 5
@@ -2163,16 +2134,16 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
               Style.Font.Style = []
               Style.IsFontAssigned = True
               TabOrder = 0
-              Height = 377
-              Width = 759
+              Height = 426
+              Width = 767
             end
           end
           object grpOpcoesEnvio: TGroupBox
             AlignWithMargins = True
-            Left = 599
+            Left = 607
             Top = 2
             Width = 175
-            Height = 82
+            Height = 88
             Margins.Top = 0
             Align = alRight
             Caption = '| Op'#231#245'es de Envio |'
@@ -2183,7 +2154,8 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Font.Style = [fsBold]
             Padding.Top = 5
             ParentFont = False
-            TabOrder = 6
+            TabOrder = 5
+            StyleElements = [seFont, seBorder]
             object chckBOLC_EMAIL_SSL: TcxDBCheckBox
               AlignWithMargins = True
               Left = 5
@@ -2206,7 +2178,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clBtnText
               TabOrder = 0
-              Width = 165
+              Transparent = True
             end
             object chckBOLC_EMAIL_TSL: TcxDBCheckBox
               AlignWithMargins = True
@@ -2231,19 +2203,19 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
               StyleDisabled.BorderColor = clWindowText
               StyleDisabled.TextColor = clNavy
               TabOrder = 1
-              Width = 165
+              Transparent = True
             end
           end
         end
       end
-      object tsPagFacil: TTabSheet
+      object tsPagFacil: TcxTabSheet
         Caption = 'Configura'#231#227'o Pag F'#225'cil'
         ImageIndex = 3
         object Panel2: TPanel
           Left = 0
           Top = 0
-          Width = 779
-          Height = 560
+          Width = 787
+          Height = 550
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2252,14 +2224,13 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object Panel3: TPanel
             Left = 2
-            Top = 493
-            Width = 775
+            Top = 483
+            Width = 783
             Height = 65
             Align = alBottom
             Anchors = [akLeft, akRight]
@@ -2277,7 +2248,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           object pnl1: TPanel
             Left = 2
             Top = 2
-            Width = 775
+            Width = 783
             Height = 68
             Align = alTop
             TabOrder = 1
@@ -2349,7 +2320,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
                 Height = 21
                 DecimalPlaceRound = True
                 DecimalPlaces = 0
-                DisplayFormat = ',0'
+                DisplayFormat = '0'
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
                 Font.Height = -11
@@ -2411,14 +2382,14 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           end
         end
       end
-      object tsSicredi: TTabSheet
+      object tsSicredi: TcxTabSheet
         Caption = 'Configura'#231#227'o Sicredi'
         ImageIndex = 4
         object Panel4: TPanel
           Left = 0
           Top = 0
-          Width = 779
-          Height = 560
+          Width = 787
+          Height = 550
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2427,17 +2398,13 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
-          ExplicitTop = 16
-          ExplicitWidth = 725
-          ExplicitHeight = 544
           object Panel6: TPanel
             Left = 2
-            Top = 493
-            Width = 775
+            Top = 483
+            Width = 783
             Height = 65
             Align = alBottom
             Anchors = [akLeft, akRight]
@@ -2455,7 +2422,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           object Panel7: TPanel
             Left = 2
             Top = 2
-            Width = 775
+            Width = 783
             Height = 68
             Align = alTop
             TabOrder = 1
@@ -2480,7 +2447,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
               object Label18: TLabel
                 Left = 10
                 Top = 15
-                Width = 78
+                Width = 22
                 Height = 13
                 Caption = 'Byte'
                 Font.Charset = DEFAULT_CHARSET
@@ -2497,7 +2464,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
                 Height = 21
                 DecimalPlaceRound = True
                 DecimalPlaces = 0
-                DisplayFormat = ',0'
+                DisplayFormat = '0'
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
                 Font.Height = -11
@@ -2515,14 +2482,14 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           end
         end
       end
-      object tsAuditoria: TTabSheet
+      object tsAuditoria: TcxTabSheet
         Caption = 'Auditoria'
         ImageIndex = 1
         object pnlAuditoria: TPanel
           Left = 0
           Top = 0
-          Width = 779
-          Height = 560
+          Width = 787
+          Height = 550
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -2535,15 +2502,14 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           Padding.Top = 3
           Padding.Right = 3
           Padding.Bottom = 3
-          ParentBackground = False
           ParentFont = False
           ShowCaption = False
           TabOrder = 0
           object cxgrdCadastro: TcxGrid
             Left = 5
             Top = 5
-            Width = 769
-            Height = 494
+            Width = 777
+            Height = 484
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -2554,6 +2520,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             TabOrder = 0
             object cxgrdbtblvwCadastroDBTableView1: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO
               DataController.Summary.DefaultGroupSummaryItems = <>
               DataController.Summary.FooterSummaryItems = <
@@ -2619,6 +2586,7 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             end
             object cxgrdbtblvwCadastroDBTableView2: TcxGridDBTableView
               Navigator.Buttons.CustomButtons = <>
+              ScrollbarAnnotations.CustomAnnotations = <>
               DataController.DataSource = DMAuditoria.dsAUDITORIA_REGISTRO_ITEM
               DataController.DetailKeyFieldNames = 'AUDI_AUDITORIA'
               DataController.KeyFieldNames = 'AUDI_AUDITORIA'
@@ -2657,8 +2625,8 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
           end
           object pnlLegenda: TPanel
             Left = 5
-            Top = 499
-            Width = 769
+            Top = 489
+            Width = 777
             Height = 56
             Align = alBottom
             BevelInner = bvRaised
@@ -2671,13 +2639,12 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
             Padding.Left = 3
             Padding.Right = 3
             Padding.Bottom = 3
-            ParentBackground = False
             ParentFont = False
             TabOrder = 1
             object grpLegenda: TGroupBox
               Left = 5
               Top = 2
-              Width = 759
+              Width = 767
               Height = 49
               Align = alClient
               Caption = '| Legenda |'
@@ -2948,5 +2915,9 @@ inherited FrmManBoletoConf: TFrmManBoletoConf
     ClassicDialog = False
     Left = 784
     Top = 477
+  end
+  object dlgOpen: TOpenDialog
+    Left = 216
+    Top = 440
   end
 end

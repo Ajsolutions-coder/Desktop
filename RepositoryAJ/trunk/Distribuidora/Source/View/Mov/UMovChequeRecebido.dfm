@@ -1,5 +1,5 @@
 inherited FrmMovChequeRecebido: TFrmMovChequeRecebido
-  Caption = 'Sistema de Gest'#227'o - Financeiro'
+  Caption = 'Cheques Recebidos'
   ClientHeight = 621
   ClientWidth = 984
   OnClose = FormClose
@@ -18,28 +18,34 @@ inherited FrmMovChequeRecebido: TFrmMovChequeRecebido
       ExplicitWidth = 974
       inherited btnFiltrar: TBitBtn
         Left = 9
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 9
       end
       inherited btnVisualizar: TBitBtn
         Left = 112
+        DoubleBuffered = True
         ExplicitLeft = 112
       end
       inherited btnIncluir: TBitBtn
         Left = 215
+        DoubleBuffered = True
         ExplicitLeft = 215
       end
       inherited btnAlterar: TBitBtn
         Left = 318
+        DoubleBuffered = True
         ExplicitLeft = 318
       end
       inherited btnExcluir: TBitBtn
         Left = 522
+        DoubleBuffered = True
         TabOrder = 6
         ExplicitLeft = 522
       end
       inherited btnCancelar: TBitBtn
         Left = 625
+        DoubleBuffered = True
         ExplicitLeft = 625
       end
       inherited btnImprimir: TBitBtn
@@ -47,6 +53,7 @@ inherited FrmMovChequeRecebido: TFrmMovChequeRecebido
         Top = 42
         Width = 28
         Height = 31
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 9
         Visible = False
@@ -54,6 +61,9 @@ inherited FrmMovChequeRecebido: TFrmMovChequeRecebido
         ExplicitTop = 42
         ExplicitWidth = 28
         ExplicitHeight = 31
+      end
+      inherited btnSair: TBitBtn
+        DoubleBuffered = True
       end
       object btnDevolucao: TBitBtn
         Left = 421
@@ -147,6 +157,7 @@ inherited FrmMovChequeRecebido: TFrmMovChequeRecebido
     inherited cxgrdCadastro: TcxGrid
       Width = 974
       Height = 451
+      ExplicitTop = 5
       ExplicitWidth = 974
       ExplicitHeight = 451
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

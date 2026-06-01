@@ -1,5 +1,5 @@
 inherited FrmMovAuditoria: TFrmMovAuditoria
-  Caption = 'Sistema de Gest'#227'o - Auditoria'
+  Caption = 'Auditoria'
   ClientWidth = 914
   OnClose = FormClose
   ExplicitWidth = 930
@@ -7,12 +7,15 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
   inherited pnlDados: TPanel
     Width = 914
     ExplicitWidth = 914
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
       Width = 904
+      ExplicitTop = 399
       ExplicitWidth = 904
       inherited btnFiltrar: TBitBtn
         Left = 248
         Top = 6
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 248
         ExplicitTop = 6
@@ -20,6 +23,7 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
       inherited btnVisualizar: TBitBtn
         Left = 724
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 724
@@ -28,6 +32,7 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
       inherited btnIncluir: TBitBtn
         Left = 832
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 4
         Visible = False
@@ -37,6 +42,7 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
       inherited btnAlterar: TBitBtn
         Left = 799
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 5
         Visible = False
@@ -46,6 +52,7 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
       inherited btnExcluir: TBitBtn
         Left = 762
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 6
         Visible = False
@@ -55,6 +62,7 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
       inherited btnCancelar: TBitBtn
         Left = 832
         Top = 1
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 8
         Visible = False
@@ -64,6 +72,7 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
       inherited btnImprimir: TBitBtn
         Left = 555
         Top = 6
+        DoubleBuffered = True
         TabOrder = 3
         ExplicitLeft = 555
         ExplicitTop = 6
@@ -71,6 +80,7 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
       inherited btnSair: TBitBtn
         Left = 351
         Top = 6
+        DoubleBuffered = True
         TabOrder = 2
         ExplicitLeft = 351
         ExplicitTop = 6
@@ -84,6 +94,7 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 904
+      ExplicitTop = 5
       ExplicitWidth = 904
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMAuditoria.dsLISTA_AUDITORIA
@@ -185,6 +196,7 @@ inherited FrmMovAuditoria: TFrmMovAuditoria
     end
     inherited pnlLegenda: TPanel
       Width = 904
+      ExplicitTop = 343
       ExplicitWidth = 904
       inherited grpLegenda: TGroupBox
         Width = 894

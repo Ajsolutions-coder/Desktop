@@ -1,40 +1,47 @@
 inherited FrmMovMovimentoConta: TFrmMovMovimentoConta
   Caption = 'Sistema de Gest'#227'o - Financeiro'
   ClientWidth = 1084
+  StyleElements = [seFont, seClient, seBorder]
   OnClose = FormClose
   ExplicitWidth = 1100
-  ExplicitHeight = 545
-  PixelsPerInch = 96
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1084
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitTop = 41
     ExplicitWidth = 1084
-    ExplicitHeight = 465
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
+      Top = 399
       Width = 1074
+      StyleElements = [seFont, seClient, seBorder]
       ExplicitTop = 400
       ExplicitWidth = 1074
       inherited btnFiltrar: TBitBtn
         Left = 126
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 126
       end
       inherited btnVisualizar: TBitBtn
         Left = 229
+        DoubleBuffered = True
         ExplicitLeft = 229
       end
       inherited btnIncluir: TBitBtn
         Left = 332
+        DoubleBuffered = True
         ExplicitLeft = 332
       end
       inherited btnAlterar: TBitBtn
         Left = 435
+        DoubleBuffered = True
         ExplicitLeft = 435
       end
       inherited btnExcluir: TBitBtn
         Left = 947
         Top = 6
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 947
@@ -42,14 +49,17 @@ inherited FrmMovMovimentoConta: TFrmMovMovimentoConta
       end
       inherited btnCancelar: TBitBtn
         Left = 538
+        DoubleBuffered = True
         ExplicitLeft = 538
       end
       inherited btnImprimir: TBitBtn
         Left = 641
+        DoubleBuffered = True
         ExplicitLeft = 641
       end
       inherited btnSair: TBitBtn
         Left = 845
+        DoubleBuffered = True
         ExplicitLeft = 845
       end
       inherited btnOpcoes: TcxButton
@@ -59,6 +69,7 @@ inherited FrmMovMovimentoConta: TFrmMovMovimentoConta
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1074
+      Height = 338
       ExplicitWidth = 1074
       ExplicitHeight = 339
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
@@ -167,7 +178,9 @@ inherited FrmMovMovimentoConta: TFrmMovMovimentoConta
       end
     end
     inherited pnlLegenda: TPanel
+      Top = 343
       Width = 1074
+      StyleElements = [seFont, seClient, seBorder]
       ExplicitTop = 344
       ExplicitWidth = 1074
       inherited grpLegenda: TGroupBox
@@ -434,6 +447,7 @@ inherited FrmMovMovimentoConta: TFrmMovMovimentoConta
   inherited pnlTitulo: TPanel
     Width = 1084
     Caption = 'Movimentos de Contas'
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitLeft = 0
     ExplicitTop = 0
     ExplicitWidth = 1084
@@ -446,9 +460,10 @@ inherited FrmMovMovimentoConta: TFrmMovMovimentoConta
     PixelsPerInch = 96
   end
   inherited dxComponentPrinter: TdxComponentPrinter
+    PixelsPerInch = 96
     inherited dxComponentPrinterLink1: TdxGridReportLink
       ReportDocument.CreationDate = 42790.439940231480000000
-      AssignedFormatValues = []
+      PixelsPerInch = 96
       BuiltInReportLink = True
     end
   end

@@ -8,42 +8,45 @@ inherited FrmManHospedagemProduto: TFrmManHospedagemProduto
   inherited pnlControles: TPanel
     Top = 296
     Width = 567
-    ExplicitTop = 311
-    ExplicitWidth = 571
+    ExplicitTop = 296
+    ExplicitWidth = 567
     inherited btnCancelar: TcxButton
-      Left = 313
+      Left = 262
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 313
+      ExplicitLeft = 262
     end
     inherited btnConfirmar: TcxButton
-      Left = 438
+      Left = 363
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 438
+      ExplicitLeft = 363
     end
     inherited btnFechar: TcxButton
-      Left = 438
+      Left = 464
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 438
+      ExplicitLeft = 464
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 567
     Height = 296
-    ExplicitWidth = 571
-    ExplicitHeight = 311
+    ExplicitWidth = 567
+    ExplicitHeight = 296
     inherited pgcManutencao: TPageControl
-      Width = 567
-      Height = 293
-      ExplicitWidth = 567
-      ExplicitHeight = 307
+      Width = 563
+      Height = 292
+      ExplicitWidth = 563
+      ExplicitHeight = 292
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 559
-        ExplicitHeight = 265
+        ExplicitWidth = 555
+        ExplicitHeight = 264
         inherited pnlDadosPrincipais: TPanel
-          Width = 559
-          Height = 265
-          ExplicitWidth = 559
-          ExplicitHeight = 279
+          Width = 555
+          Height = 264
+          ExplicitWidth = 555
+          ExplicitHeight = 264
           object lbl2: TLabel
             Left = 96
             Top = 7
@@ -391,6 +394,7 @@ inherited FrmManHospedagemProduto: TFrmManHospedagemProduto
             TabOrder = 1
             OnButtonClick = dbedtHPRD_PRODUTOButtonClick
             OnExit = dbedtHPRD_PRODUTOExit
+            OnKeyDown = dbedtHPRD_PRODUTOKeyDown
           end
           object edtDescricaoProduto: TcxTextEdit
             Left = 255
@@ -597,8 +601,6 @@ inherited FrmManHospedagemProduto: TFrmManHospedagemProduto
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 11
-            ExplicitTop = 134
-            ExplicitWidth = 549
             object dbmmoHPRD_OBSERVACAO: TcxDBMemo
               AlignWithMargins = True
               Left = 5

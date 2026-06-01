@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxLookAndFeels,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics, cxLookAndFeels,
   cxLookAndFeelPainters, Vcl.Menus, dxSkinsCore, dxSkinBlack, dxSkinBlue,
   dxSkinBlueprint, dxSkinCaramel, dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide,
   dxSkinDevExpressDarkStyle, dxSkinDevExpressStyle, dxSkinFoggy,
@@ -29,10 +29,20 @@ uses
   cxGridCustomPopupMenu, cxGridPopupMenu, cxClasses, ACBrBase, ACBrEnterTab,
   Vcl.AppEvnts, Vcl.StdCtrls, cxGridLevel, cxGridCustomView,
   cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGrid, cxButtons,
-  Vcl.Buttons, Vcl.ExtCtrls, dxGDIPlusClasses, cxImageComboBox, UClassGlobal, UDMBase;
+  Vcl.Buttons, Vcl.ExtCtrls, dxGDIPlusClasses, cxImageComboBox, UClassGlobal, UDMBase,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, dxDateRanges, dxScrollbarAnnotations, dxBarBuiltInMenu,
+  cxImageList, UMovPadrao, cxContainer, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet,
+  FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
+  cxCheckBox, cxTextEdit, cxMaskEdit, cxDropDownEdit;
 
 type
-  TfrmMovInventario = class(TFrmMovPadrao)
+  TfrmMovInventario = class(TFrmCadPadrao)
     cxgrdCadastroDBTableView1INV_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1INV_DT_LANCAMENTO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1INV_DATA: TcxGridDBColumn;
@@ -45,10 +55,6 @@ type
     N1: TMenuItem;
     FinalizarInventrio1: TMenuItem;
     cxgrdCadastroDBTableView1INV_STATUS: TcxGridDBColumn;
-    img2: TImage;
-    lbl1: TLabel;
-    img5: TImage;
-    lbl4: TLabel;
     gridItensDBTableView1INV_PERC_PRECO: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
@@ -161,16 +167,12 @@ procedure TfrmMovInventario.FormClose(Sender: TObject;
 begin
   inherited;
   UClassInventario.FecharQueryLista();
-  frmMovInventario.Release;
-  frmMovInventario := nil;
 end;
 
 procedure TfrmMovInventario.FormShow(Sender: TObject);
 begin
   vAction := 'act_Gerar_Inventario';
   inherited;
-  Self.Height := 645;
-  Self.Width := 970;
   // Guarda Sql Query
   SqlPadrao := DMInventario.fdqryLISTA_INVENTARIO.SQL.Text;
   UClassInventario.FecharQueryLista;

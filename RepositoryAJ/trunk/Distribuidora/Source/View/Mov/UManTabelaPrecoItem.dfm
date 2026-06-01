@@ -2,9 +2,8 @@ inherited FrmManTabelaPrecoItem: TFrmManTabelaPrecoItem
   Caption = 'Manuten'#231#227'o de Item da Tabela de Pre'#231'o'
   ClientHeight = 172
   ClientWidth = 411
-  ExplicitWidth = 417
-  ExplicitHeight = 201
-  PixelsPerInch = 96
+  ExplicitWidth = 427
+  ExplicitHeight = 211
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 132
@@ -13,29 +12,32 @@ inherited FrmManTabelaPrecoItem: TFrmManTabelaPrecoItem
     ExplicitTop = 132
     ExplicitWidth = 411
     ExplicitHeight = 40
-    inherited btnFechar: TBitBtn
-      AlignWithMargins = True
-      Left = 284
-      Top = 5
-      Align = alRight
-      ExplicitLeft = 284
-      ExplicitTop = 5
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       AlignWithMargins = True
       Left = 28
       Top = 5
-      Align = alRight
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 28
       ExplicitTop = 5
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       AlignWithMargins = True
       Left = 156
       Top = 5
-      Align = alRight
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 156
       ExplicitTop = 5
+    end
+    inherited btnFechar: TcxButton
+      AlignWithMargins = True
+      Left = 284
+      Top = 5
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 284
+      ExplicitTop = 5
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
@@ -49,8 +51,6 @@ inherited FrmManTabelaPrecoItem: TFrmManTabelaPrecoItem
       ExplicitWidth = 407
       ExplicitHeight = 128
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 399
         ExplicitHeight = 100
         inherited pnlDadosPrincipais: TPanel

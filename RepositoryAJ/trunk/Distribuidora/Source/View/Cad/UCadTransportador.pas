@@ -29,7 +29,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, cxProgressBar,
+  dxSkinWXI, dxUIAClasses;
 
 type
   TfrmCadTransportador = class(TFrmCadPadrao)
@@ -50,10 +51,10 @@ type
     procedure btnAlterarClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure actTodosExecute(Sender: TObject);
     procedure actAtivoExecute(Sender: TObject);
     procedure actInativoExecute(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -141,11 +142,10 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TfrmCadTransportador.FormClose(Sender: TObject; var Action: TCloseAction);
+procedure TfrmCadTransportador.FormDestroy(Sender: TObject);
 begin
   inherited;
   UClassTransportador.FecharQueryLista();
-  DMTransportador.fdqryLISTA_TRANSPORTADOR.SQL.Text := SqlPadrao;
 end;
 
 procedure TfrmCadTransportador.FormShow(Sender: TObject);
@@ -161,10 +161,8 @@ begin
     btnExcluir.Enabled := False;
   end;
 
- // Self.Height := 500;
-//  Self.Width := 1064;
   // Guarda Sql Query
-  SqlPadrao := DMTransportador.fdqryLISTA_TRANSPORTADOR.SQL.Text;
+  DefinirQueryPadrao(DMTransportador.fdqryLISTA_TRANSPORTADOR);
   // Abrir a Query que apresenta os dados no GRID
   UClassTransportador.FecharQueryLista;
   UClassTransportador.AbrirQueryLista();

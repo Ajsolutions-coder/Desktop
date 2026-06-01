@@ -117,8 +117,6 @@ type
     grpNumPreVenda: TGroupBox;
     edtNumeroVenda: TJvCalcEdit;
     btnNFe: TcxButton;
-    GroupBox2: TGroupBox;
-    chkSelecionarXml: TcxCheckBox;
     grpStatusSefaz: TGroupBox;
     imgVerde: TImage;
     imgVermelho: TImage;
@@ -128,6 +126,15 @@ type
     jvshp1: TJvShape;
     dblblORC_VALOR_TROCO: TcxDBLabel;
     lbl1: TLabel;
+    grpMarcar: TGroupBox;
+    btnMarcar: TcxButton;
+    btnDesmarcar: TcxButton;
+    actnmngrLegenda: TActionManager;
+    actAberto: TAction;
+    actFaturado: TAction;
+    actCancelado: TAction;
+    actEmCarga: TAction;
+    actOrcamento: TAction;
     procedure btnIncluirClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -174,9 +181,14 @@ type
     procedure mniF7LimparFiltro1Click(Sender: TObject);
     procedure btnLimparFiltroClick(Sender: TObject);
     procedure btnConfiguraClick(Sender: TObject);
-    procedure chkSelecionarXmlPropertiesEditValueChanged(Sender: TObject);
     procedure tmrAberturaTimer(Sender: TObject);
     procedure FormResize(Sender: TObject);
+    procedure dbrdEMPN_GERAL_FORMA_EMISSAO_NFCEClick(Sender: TObject);
+    procedure actAbertoExecute(Sender: TObject);
+    procedure actFaturadoExecute(Sender: TObject);
+    procedure actCanceladoExecute(Sender: TObject);
+    procedure actEmCargaExecute(Sender: TObject);
+    procedure actOrcamentoExecute(Sender: TObject);
 
   private
     { Private declarations }
@@ -233,7 +245,7 @@ uses UDMOrcamento, UManOrcamento, UClassOrcamento,
   UFrmManTecladoComandaTouch, UFrmManAlteraStatusDelivery,
   UManOrcamentoExportar, UManNotaFiscalEmitida, UManNotaFiscalInutilizada, UDMPedidoVenda, UClassPedidoVenda,
   UManPedidoVendaFat, UClassNotaFiscalEmitida, ULoadingNFe, UDMNotaFiscalEmitida, UClassEmpresa, UDMEmpresa, UPrincipal,
-  UManExcluindoDadosOrcamento, UManNFCe, UDMNFCe, UManInutilizacaoAutomarica, ULoadingNFCe, UManDevolucaoProduto, UManOrcamentoDadosFiscais, UClassBorderoRecebimento, UDMBorderoRecebimento, UManInicioDia, UFrmManPDV;
+  UManExcluindoDadosOrcamento, UManNFCe, UDMNFCe, UManInutilizacaoAutomarica, ULoadingNFCe, UManDevolucaoProduto, UManOrcamentoDadosFiscais, UClassBorderoRecebimento, UDMBorderoRecebimento, UManInicioDia, UFrmManPDV, UManCupomExpresso;
 
 { TFrmMovOrcamento }
 
@@ -500,6 +512,36 @@ begin
 //  end;
 end;
 
+procedure TFrmMovOrcamento.actAbertoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovOrcamento.actCanceladoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovOrcamento.actEmCargaExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovOrcamento.actFaturadoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmMovOrcamento.actOrcamentoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
 procedure TFrmMovOrcamento.btnAlterarClick(Sender: TObject);
 begin
   inherited;
@@ -681,7 +723,10 @@ begin
     if (DMOrcamento.fdqryTB_ECFECF_TEMPO_ATUALIZACAO.AsInteger > 0) then
       tmrAtualizar.Enabled := False;
 
+    // Criar tela de filtro
+    Application.CreateForm(TFrmFtrOrcamento, FrmFtrOrcamento);
     FrmFtrOrcamento.ShowModal;
+
     UClassOrcamento.AlterarSelecaoNFCe('N');
     DMOrcamento.fdqryLISTA_ORCAMENTO.Refresh;
     //Habilita pendencias
@@ -988,23 +1033,6 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovOrcamento.chkSelecionarXmlPropertiesEditValueChanged(
-  Sender: TObject);
-begin
-  inherited;
-  try
-    if chkSelecionarXml.Checked then
-      UClassOrcamento.AlterarSelecaoNFCe('S')
-    else
-      UClassOrcamento.AlterarSelecaoNFCe('N');
-  except
-    on E : Exception do
-    begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-    end;
-  end;
-end;
-
 procedure TFrmMovOrcamento.CTRLF10ExcluirVendasporPerodo1Click(Sender: TObject);
 begin
   inherited;
@@ -1130,6 +1158,25 @@ begin
 
     DMOrcamento.fdqryLISTA_ORCAMENTO.Post;
   end;
+end;
+
+procedure TFrmMovOrcamento.dbrdEMPN_GERAL_FORMA_EMISSAO_NFCEClick(
+  Sender: TObject);
+
+begin
+  inherited;
+  ConstruiSplash('Aguarde!!! Atualizando parâmetros do sistema.', 'V', False);
+  try
+    if (DMEmpresa.fdqryTB_EMP_CONF_NFE.State in [dsEdit, dsInsert]) then
+      DMEmpresa.fdqryTB_EMP_CONF_NFE.Post;
+
+    TGlobal.GetInstance.CarregarParametrosSistema(TGlobal.GetInstance.EmpId, TGlobal.GetInstance.UsuId);
+    vComponenteConfigurado := False;
+    btnStatusClick(Self);
+  finally
+    DestruirSplash;
+  end;
+
 end;
 
 procedure TFrmMovOrcamento.edtNumeroVendaKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -1345,7 +1392,7 @@ begin
   if ((Shift = [ssCtrl]) and (Key = Ord('G'))) then
   begin
     if (UClassOrcamento.VerificarPermissao('Abrir Gaveta')) then
-      UClassOrcamento.AbrirGaveta;
+      UClassOrcamento.AbrirGaveta(True);
     Exit;
   end;
   if ((Shift = [ssCtrl]) and (Key = Ord('R'))) then
@@ -1813,93 +1860,21 @@ begin
     Exit;
   end;
 
-  //Carrega configuração nfc-E
-  UClassNotaFiscalEmitida.CarregarConfiguracaoNFCe;
-  vSerieNFCe := DMNFCe.fdqryTB_NFCeECF_NFCE_SERIE.AsInteger;
-  vCodNFCe := DMNFCe.fdqryTB_NFCeECF_NFCE_SERIE.AsInteger;
-  vQtdeViasPrazoNFCe := DMNFCe.fdqryTB_NFCeECF_QTDE_VIAS_PRAZO.AsInteger;
-
-  vQtdeVias := 1;
-  i := 0;
-
   try
+    InitParametro(vParametroExportar);
     vParametroExportar.pInteger01 := DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsInteger;
-    FrmManOrcamentoExportar := TFrmManOrcamentoExportar.Create(Self, 'A', vParametroExportar);
-    if (FrmManOrcamentoExportar.ShowModal = mrOk) then
+    vParametroExportar.pInteger02 := DMOrcamento.fdqryLISTA_ORCAMENTOORC_VENDEDOR.AsInteger;
+    vParametroExportar.pCurrency01 := DMOrcamento.fdqryLISTA_ORCAMENTOORC_VALOR_TOTAL.AsCurrency;
+
+    frmManCupomExpresso := TfrmManCupomExpresso.Create(Self, 'I', vParametroExportar);
+    if (frmManCupomExpresso.ShowModal = mrOk) then
     begin
-      if (vCodNFCe > 0) then
-      begin
-        try
-          if (vQtdeViasPrazoNFCe > 0) then
-            vQtdeVias := vQtdeViasPrazoNFCe;
 
-          vIdNFCe := UClassOrcamento.GerarNotaFiscal(DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsInteger,
-                                                     -1,
-                                                     DMOrcamento.fdqryTB_ECFECF_NFCE_SERIE.AsInteger,
-                                                     'I');
-          vAberturaNF.pInteger01 := vIdNFCe;
-          vAberturaNF.pString10 := 'N';
-          frmManNFCe := TfrmManNFCe.Create(nil, 'A', vAberturaNF);
-          frmManNFCe.ShowModal;
-        finally
-          frmManNFCe.Release;
-        end;
-
-        try
-          if (vIdNFCe > 0) then
-          begin
-            try
-              //Carrega configuração nfc-e
-              UClassNotaFiscalEmitida.CarregarConfiguracaoNFCe;
-
-              vAberturaNF.pInteger01 := vIdNFCe;
-              FrmManNotaFiscalEmitida := TFrmManNotaFiscalEmitida.Create(nil, 'NFE', vAberturaNF);
-              UClassNotaFiscalEmitida.IniciarCadastro('NFE', vAberturaNF);
-              FrmManNotaFiscalEmitida.btnGerarClick(nil);
-            finally
-              FrmManNotaFiscalEmitida.Release;
-              if not(FrmLoadingNFe = nil) then
-                FrmLoadingNFe.Close;
-              FreeAndNil(FrmLoadingNFe);
-            end;
-
-            if ((UClassNotaFiscalEmitida.RetornaStatusUltimaNFCe(vIdNFCe) = 'T') or
-               (UClassNotaFiscalEmitida.RetornaTipoEmissaoUltimaNFCe(vIdNFCe) = '9'))
-            then
-            begin
-              if (UClassNotaFiscalEmitida.VerificarSeNFCeTemPgto(vIdNFCe, 'PZ') > 0) then
-              begin
-                if (MessageDlg('Deseja Imprimir Notinhas do Cliente?', mtConfirmation, mbYesNo, 0) = mrYes) then
-                begin
-                  for i := 1 to vQtdeVias do
-                    GerarImpressaoPromissoria(vIdNFCe);
-                end;
-              end;
-            end;
-          end;
-
-          //Incluir comanda
-          UClassNotaFiscalEmitida.IncluirNFCePreVenda(vIdNFCe,
-                                                      DMOrcamento.fdqryLISTA_ORCAMENTOORC_ID.AsInteger,
-                                                      0,
-                                                      'F');
-        finally
-//          FrmManNotaFiscalEmitida.Release;
-          if not(FrmLoadingNFe = nil) then
-            FrmLoadingNFe.Close;
-          FreeAndNil(FrmLoadingNFe);
-        end;
-      end;
     end;
   finally
-    FrmManOrcamentoExportar.Release;
+    frmManCupomExpresso.Release;
+    DMOrcamento.fdqryLISTA_ORCAMENTO.Refresh;
   end;
-  DMOrcamento.fdqryLISTA_ORCAMENTO.Refresh;
-  cxgrdCadastro.SetFocus;
-  vSerieNFCe := 0;
-  vCodNFCe := 0;
-  if (DMOrcamento.fdqryTB_ECFECF_NFCE_SERIE.AsInteger > 0) then
-    vSerieNFCe := DMOrcamento.fdqryTB_ECFECF_NFCE_SERIE.AsInteger;
 end;
 
 function TFrmMovOrcamento.SelecionarProdutosNFCe: Boolean;
@@ -1941,8 +1916,6 @@ begin
   if (DMOrcamento.fdqryTB_ECFECF_NFCE_SERIE.AsInteger > 0) then
     vSerieNFCe := DMOrcamento.fdqryTB_ECFECF_NFCE_SERIE.AsInteger;
 
-  // Criar tela de filtro
-  Application.CreateForm(TFrmFtrOrcamento, FrmFtrOrcamento);
 
   // Abrir a Query que apresenta os dados no GRID
   UClassOrcamento.FecharQueryLista;

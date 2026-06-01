@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, System.SysUtils, System.Classes,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao,
   Data.DB,
   Vcl.StdCtrls,
   cxGridDBTableView,
@@ -33,10 +33,15 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxBarBuiltInMenu, cxImageList, dxSkinWXI, dxUIAClasses, UMovPadrao,
+  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxTextEdit,
+  cxMaskEdit, cxDropDownEdit;
 
 type
-  TFrmMovRecepcaoPedido = class(TFrmMovPadrao)
+  TFrmMovRecepcaoPedido = class(TFrmCadPadrao)
     cxgrdbclmnCadastroDBTableView1RECP_ID: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1RECP_CLIENTE: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn;
@@ -44,21 +49,10 @@ type
     cxgrdbclmnCadastroDBTableView1RECP_TOTAL_VENDA: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1RECP_DT_LANCAMENTO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1VDR_RSOCIAL_NOME: TcxGridDBColumn;
-    lbl1: TLabel;
-    img7: TImage;
-    img4: TImage;
-    lblAberto: TLabel;
-    lbl2: TLabel;
-    img5: TImage;
-    lbl3: TLabel;
     cxgrdbclmnCadastroDBTableView1RECP_IMPRESSO: TcxGridDBColumn;
-    btnAtualizaPedido: TBitBtn;
-    lbl4: TLabel;
-    img1: TImage;
     cxgrdbclmnCadastroDBTableView1USU_NOME_IMPRESSAO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1RECP_DT_IMPRESSAO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1USU_NOME_DESBLOQUEIO: TcxGridDBColumn;
-    btnExportarPedido: TBitBtn;
     cxgrdCadastroDBTableView1FPG_DESCRICAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1RECP_DESCONTO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1RECP_ACRESCIMO: TcxGridDBColumn;
@@ -73,16 +67,10 @@ type
     cxgrdCadastroDBTableView1NOP_DESCRICAO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1RECP_DT_ENTREGA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1RECP_SELECIONADO: TcxGridDBColumn;
-    grpMarcar: TGroupBox;
-    btnDesmarcar: TBitBtn;
-    btnMarcar: TBitBtn;
     chkImprimir: TcxCheckBox;
     cxgrdCadastroDBTableView1PEV_ID: TcxGridDBColumn;
-    Image1: TImage;
     cxgrdCadastroDBTableView1CLI_REGIAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1REG_DESCRICAO: TcxGridDBColumn;
-    img2: TImage;
-    lbl7: TLabel;
     cxgrdCadastroDBTableView1CID_NOME: TcxGridDBColumn;
     cxgrdCadastroDBTableView1EST_SIGLA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1CLI_TELEFONE: TcxGridDBColumn;
@@ -90,9 +78,12 @@ type
     cxgrdCadastroDBTableView1CLI_FANTASIA_APELIDO: TcxGridDBColumn;
     N1: TMenuItem;
     ConferirTablet1: TMenuItem;
-    img3: TImage;
-    lbl5: TLabel;
     btnConfiguracao: TBitBtn;
+    btnAtualizaPedido: TcxButton;
+    btnExportarPedido: TcxButton;
+    grp1: TGroupBox;
+    btnDesmarcar: TcxButton;
+    btnMarcar: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
@@ -109,7 +100,7 @@ type
     procedure btnMarcarClick(Sender: TObject);
     procedure btnDesmarcarClick(Sender: TObject);
     procedure ConferirTablet1Click(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -129,7 +120,7 @@ implementation
 
 uses UDMRecepcaoPedido, UClassRecepcaoPedido, UManRecepcaoPedido,
   UFtrRecepcaoPedido, UClassGlobal, UClassRegistroUtilizado,
-  UManRecepcaoPedidoExportar, UManConferePedidoTablet, UManLiberacaoSenha, UManRecepcaoPedidoConfig;
+  UManRecepcaoPedidoExportar, UManConferePedidoTablet, UManLiberacaoSenha, UManRecepcaoPedidoConfig, USplash;
 
 procedure TFrmMovRecepcaoPedido.AbrirFormularioManutencao;
 begin
@@ -244,10 +235,10 @@ begin
   end;
 end;
 
-procedure TFrmMovRecepcaoPedido.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovRecepcaoPedido.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
- if (Assigned(FrmManLiberacaoSenha)) then
+  if (Assigned(FrmManLiberacaoSenha)) then
     Exit;
 
   Application.CreateForm(TFrmManLiberacaoSenha, FrmManLiberacaoSenha);
@@ -411,14 +402,15 @@ begin
   inherited;
   if (DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.State in [dsEdit]) then
     DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.Post;
+
   DesmarcarTodosPedidos();
+
   cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := False;
+
   UClassRecepcaoPedido.FecharQueryLista();
   UClassRecepcaoPedido.FecharQueryConf;
+
   DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.SQL.Text := SqlPadrao;
-  FreeAndNil(FrmFtrRecepcaoPedido);
-  FrmMovRecepcaoPedido.Release;
-  FrmMovRecepcaoPedido := nil;
 end;
 
 procedure TFrmMovRecepcaoPedido.FormKeyDown(Sender: TObject; var Key: Word;
@@ -438,8 +430,6 @@ begin
   vAction:='act_Mov_Recepcao_Pedido';
   cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := True;
   inherited;
-  Self.Height := 660;
-  Self.Width := 1250;
   // Guarda Sql Query
   SqlPadrao := DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.SQL.Text;
   // Criar tela de filtro
@@ -454,7 +444,7 @@ begin
   UClassRecepcaoPedido.FecharQueryLista;
   UClassRecepcaoPedido.AbrirQueryLista();
   // Recalculo os descontos
-  RecalcularPedidoVenda;
+  //RecalcularPedidoVenda;
   cxgrdcadastro.SetFocus;
 end;
 
@@ -519,12 +509,13 @@ begin
     DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.Filter := 'recp_selecionado = ''S''';
     DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.Filtered := True;
     try
+      ConstruiSplash('Exportando Pedido Nº: ' + DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDORECP_ID.AsString, 'V', False);
+
       DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.First;
       while not(DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.Eof) do
       begin
         ParametroAbertura.pInteger01 := DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDORECP_VENDEDOR.AsInteger;
         ParametroAbertura.pInteger02 := DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDORECP_ID.AsInteger;
-        vHint := TGlobal.GetInstance.MensagemAviso('EXPORTANDO PEDIDO Nº: ' + DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDORECP_ID.AsString, 0);
         try
           UClassRecepcaoPedido.AtualizarLocalizacaoPedido(ParametroAbertura.pInteger02, ParametroAbertura.pInteger01, DMRecepcaoPedido.fdtrnsRecepcaoPedido);
 
@@ -547,13 +538,6 @@ begin
                                                        DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDORECP_VENDEDOR.AsInteger,
                                                        DMRecepcaoPedido.fdtrnsRecepcaoPedido,
                                                        DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDORECP_STATUS.AsString);
-
-//          if not(vBloqueado) and (chkImprimir.Checked = True) then
-//          begin
-//            //Se for impressão do RdPrint
-//            if (DMRecepcaoPedido.fdqryPEDIDO_VENDA_CONFIGPVC_TIPO_IMPRESSAO.AsString = 'R') then
-//              UClassRecepcaoPedido.ImprimePedidoTablet(ParametroAbertura);
-//          end;
         finally
           FreeAndNil(vHint);
         end;
@@ -576,9 +560,9 @@ begin
         end;
       DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.Refresh;
       DMRecepcaoPedido.fdqryLISTA_RECEPCAO_PEDIDO.EnableControls;
-//      if (DMRecepcaoPedido.Print_A4.EstaAberto) then
-//        DMRecepcaoPedido.Print_A4.Fechar;
+      DestruirSplash;
     end;
+
     if (vPedidoExportados) then
       MessageDlg('Pedidos exportados com Sucesso!',  mtInformation, [mbOK], 0);
 

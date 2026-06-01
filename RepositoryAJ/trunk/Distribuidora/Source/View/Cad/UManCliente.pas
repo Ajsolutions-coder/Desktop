@@ -38,7 +38,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxSkinWXI, dxUIAClasses;
+  dxScrollbarAnnotations, dxSkinWXI, dxUIAClasses, cxPC, dxBarBuiltInMenu;
 
 type
   TFrmManCliente = class(TFrmManPadrao)
@@ -71,8 +71,8 @@ type
     dbedtCLI_DT_NASCIMENTO: TJvDBDateEdit;
     Label22: TLabel;
     dbcbbCLI_TIPO_PESSOA: TJvDBComboBox;
-    tsDadosComerciais: TTabSheet;
-    tsAuditoria: TTabSheet;
+    tsDadosComerciais: TcxTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdCadastroDBTableView1: TcxGridDBTableView;
@@ -92,13 +92,13 @@ type
     lbl3: TLabel;
     lbl4: TLabel;
     btnConsultarCNPJCPF: TSpeedButton;
-    tsFinanceiro: TTabSheet;
+    tsFinanceiro: TcxTabSheet;
     pnlFinanceiro: TPanel;
-    pgcFinanceiro: TPageControl;
-    tsRecebimentosBaixados: TTabSheet;
+    pgcFinanceiro: TcxPageControl;
+    tsRecebimentosBaixados: TcxTabSheet;
     pnlRecebimentosBaixados: TPanel;
-    tsChequesAbertos: TTabSheet;
-    tsChequesBaixados: TTabSheet;
+    tsChequesAbertos: TcxTabSheet;
+    tsChequesBaixados: TcxTabSheet;
     pnl2: TPanel;
     grp1: TGroupBox;
     lbl23: TLabel;
@@ -164,7 +164,7 @@ type
     lbl7: TLabel;
     lbl6: TLabel;
     lbl5: TLabel;
-    tsRecebimentosAbertos: TTabSheet;
+    tsRecebimentosAbertos: TcxTabSheet;
     pnlRecebimentosAbertos: TPanel;
     pnlLegendaRec: TPanel;
     lbl36: TLabel;
@@ -193,7 +193,7 @@ type
     cxgrdbclmnCadastroDBTableView2AUDI_CAMPO_DESC: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView2AUDI_VALOR_ANTIGO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView2AUDI_VALOR_NOVO: TcxGridDBColumn;
-    tsContatos: TTabSheet;
+    tsContatos: TcxTabSheet;
     pnlContato: TPanel;
     pnlControlesItens: TPanel;
     btnIncluirContato: TBitBtn;
@@ -208,7 +208,7 @@ type
     cxgrdbclmnCadastroDBTableView1CON_CARGO: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1CON_CPF: TcxGridDBColumn;
     cxGridLevel5: TcxGridLevel;
-    tsObservacao: TTabSheet;
+    tsObservacao: TcxTabSheet;
     pnlObservacao: TPanel;
     grp3: TGroupBox;
     dbmmoCLI_OBSERVACAO: TcxDBMemo;
@@ -221,10 +221,10 @@ type
     btnExportar: TBitBtn;
     ilFinanceiro: TImageList;
     pnlDadosComerciais: TPanel;
-    pgcDadosComerciais: TPageControl;
-    tsDadosGerais: TTabSheet;
+    pgcDadosComerciais: TcxPageControl;
+    tsDadosGerais: TcxTabSheet;
     pnlDadosComeciais: TPanel;
-    tsPrecoExclusivo: TTabSheet;
+    tsPrecoExclusivo: TcxTabSheet;
     Panel1: TPanel;
     Panel2: TPanel;
     btnIncluirProdLicitacao: TBitBtn;
@@ -260,30 +260,14 @@ type
     ExpandirAgrupamentos1: TMenuItem;
     FecharGrupos1: TMenuItem;
     ilImagem: TImageList;
-    tsMensalidade: TTabSheet;
-    Panel4: TPanel;
-    pnlDadosMensalistas: TPanel;
-    pnlMensalista: TPanel;
-    grpBoleto: TGroupBox;
-    lbl61: TLabel;
-    lbl63: TLabel;
-    dbedtCLI_VCTO_BOLETO: TJvDBCalcEdit;
-    dbcbbCLI_GERAR_BOLETOS: TJvDBComboBox;
-    grpMensalidade: TGroupBox;
-    lbl62: TLabel;
-    lbl64: TLabel;
-    grpInicioAtividade: TGroupBox;
-    dbedtCLI_DT_INICIO: TJvDBDateEdit;
-    lbl65: TLabel;
-    dbedtCLI_PORCENTAGEM_MENSALIDADE: TJvDBCalcEdit;
-    dbedtCLI_VALOR_MENSALIDADE: TJvDBCalcEdit;
+    tsMensalidade: TcxTabSheet;
     cxgrdbtblvwRecBxREC_VALOR: TcxGridDBColumn;
-    tsCompras: TTabSheet;
-    tsProdutosVendidos: TTabSheet;
+    tsCompras: TcxTabSheet;
+    tsProdutosVendidos: TcxTabSheet;
     pnlVendas: TPanel;
-    pgcVendas: TPageControl;
-    tsPedidosVenda: TTabSheet;
-    tsCupons: TTabSheet;
+    pgcVendas: TcxPageControl;
+    tsPedidosVenda: TcxTabSheet;
+    tsCupons: TcxTabSheet;
     Panel5: TPanel;
     Panel7: TPanel;
     cxgrdProdutosVendidos: TcxGrid;
@@ -305,9 +289,6 @@ type
     cxGridDBTableView4PEVI_QUANTIDADE: TcxGridDBColumn;
     cxGridDBTableView4PEVI_VALOR_TOTAL: TcxGridDBColumn;
     cxGridDBTableView4PEVI_MARGEM: TcxGridDBColumn;
-    grp6: TGroupBox;
-    lbl68: TLabel;
-    dbedtCLI_COMISSAO_PREPOSTO: TJvDBCalcEdit;
     cxGridDBTableViewCoresPRPL_ID: TcxGridDBColumn;
     cxGridDBTableView1DIAS_ATRASO: TcxGridDBColumn;
     cxGridDBTableView2DIAS_ATRASO: TcxGridDBColumn;
@@ -382,8 +363,8 @@ type
     GroupBox2: TGroupBox;
     dbmmoCLI_MENSAGEM_ALERTA: TcxDBMemo;
     dbmskCLI_CNPJ_CPF: TcxDBMaskEdit;
-    pgcEndereco: TPageControl;
-    tsEndereco: TTabSheet;
+    pgcEndereco: TcxPageControl;
+    tsEndereco: TcxTabSheet;
     pnlEndereco: TPanel;
     Label7: TLabel;
     Label8: TLabel;
@@ -400,7 +381,7 @@ type
     dbmskCLI_CEP: TcxDBMaskEdit;
     edtUF: TcxTextEdit;
     edtCodMunicipio: TcxTextEdit;
-    tsLocalEntrega: TTabSheet;
+    tsLocalEntrega: TcxTabSheet;
     pnlLocalEntrega: TPanel;
     Label33: TLabel;
     Label34: TLabel;
@@ -423,7 +404,7 @@ type
     edtEntCodMunicipio: TcxTextEdit;
     edtEntCEP: TcxTextEdit;
     edtEntCNPJ: TcxTextEdit;
-    tsLocalCobranca: TTabSheet;
+    tsLocalCobranca: TcxTabSheet;
     pnlLocalCobranca: TPanel;
     Label39: TLabel;
     Label41: TLabel;
@@ -448,9 +429,6 @@ type
     edtCobCNPJ: TcxTextEdit;
     btnAlterarPreco: TBitBtn;
     btnImpirmir: TBitBtn;
-    grp7: TGroupBox;
-    lbl70: TLabel;
-    dbcbbCLI_GERAR_13: TJvDBComboBox;
     Label32: TLabel;
     Label49: TLabel;
     dbedtCLI_SUPERVISOR: TJvDBComboEdit;
@@ -461,7 +439,7 @@ type
     edtNomeRedespacho: TcxTextEdit;
     dbcbbCLI_TIPO_FRETE_RED: TJvDBComboBox;
     dbcbbCLI_CIDADE: TcxDBLookupComboBox;
-    C1: TTabSheet;
+    C1: TcxTabSheet;
     pnlRedeCliente: TPanel;
     gpb1: TGroupBox;
     btnIncluirRede: TSpeedButton;
@@ -503,19 +481,9 @@ type
     dbedtLIMITE_DISPONIVEL: TJvDBCalcEdit;
     dbedtLIMITE_UTILIZADO: TJvDBCalcEdit;
     pnl1: TPanel;
-    lbl10: TLabel;
-    lbl11: TLabel;
-    lbl20: TLabel;
-    lbl21: TLabel;
-    lbl67: TLabel;
-    edtRecAbertoDebito: TcxCurrencyEdit;
-    edtRecAbertoJuros: TcxCurrencyEdit;
-    edtRecAbertoCredito: TcxCurrencyEdit;
-    edtRecAbertoTotal: TcxCurrencyEdit;
     grpMarcar: TGroupBox;
     btnDesmarcar: TBitBtn;
     btnMarcar: TBitBtn;
-    edtTotalSelecionado: TcxCurrencyEdit;
     pnl6: TPanel;
     lbl9: TLabel;
     lbl13: TLabel;
@@ -525,7 +493,7 @@ type
     edtCheque1Devolucao: TcxCurrencyEdit;
     edtCheque2Devolucao: TcxCurrencyEdit;
     edtTotalChequeAberto: TcxCurrencyEdit;
-    tsLocalTrabalho: TTabSheet;
+    tsLocalTrabalho: TcxTabSheet;
     pnlLocalTrabalho: TPanel;
     Label54: TLabel;
     Label55: TLabel;
@@ -547,26 +515,130 @@ type
     cxDBTextEdit9: TcxDBTextEdit;
     grpGerarFinanceiro: TGroupBox;
     dbcbbCLI_BLOQUEADO1: TJvDBComboBox;
+    cxgrdbclmnPRPL_IDENTIFICACAO: TcxGridDBColumn;
+    Label64: TLabel;
+    dbedtCLI_LATITUDE: TJvDBCalcEdit;
+    dbedtCLI_LONGITUDE: TJvDBCalcEdit;
+    Label63: TLabel;
+    lblLatitude: TLabel;
+    grpSelecionados: TGroupBox;
+    Label66: TLabel;
+    lblTotalCred_Selecionado: TLabel;
+    Label67: TLabel;
+    Label68: TLabel;
+    lblQtRecebimento_Selecionado: TLabel;
+    lblTotalRecebimento_Selecionado: TLabel;
+    Label70: TLabel;
+    lblTotalJuros_Selecionado: TLabel;
+    lbl10: TLabel;
+    lbl11: TLabel;
+    lbl20: TLabel;
+    lbl21: TLabel;
+    edtRecAbertoDebito: TcxCurrencyEdit;
+    edtRecAbertoJuros: TcxCurrencyEdit;
+    edtRecAbertoCredito: TcxCurrencyEdit;
+    edtRecAbertoTotal: TcxCurrencyEdit;
+    lblIM: TLabel;
+    dbedtCLI_INSC_MUNICIPAL: TcxDBTextEdit;
+    tsServico: TcxTabSheet;
+    pnlServico: TPanel;
+    Label65: TLabel;
+    btnAlterarProduto: TSpeedButton;
+    btnIncluirProduto: TSpeedButton;
+    pnlTopServico: TPanel;
+    Label146: TLabel;
+    Label141: TLabel;
+    Label142: TLabel;
+    dbcbbCLI_SERV_RESP_RETENCAO: TJvDBComboBox;
+    dbcbbCLI_SERV_EXIGENCIA_ISS: TJvDBComboBox;
+    dbedtCLI_SERV_NR_PROCESSO: TcxDBTextEdit;
+    dbchkCLI_INCENTIVADOR_CULTURAL: TcxDBCheckBox;
+    dbchkCLI_SERV_BUSCAR: TcxDBCheckBox;
+    Panel25: TPanel;
+    grpISS: TGroupBox;
+    dbedtCLI_SERV_ALIQ_ISS: TJvDBCalcEdit;
+    dbchkCLI_SERV_ISS_RETIDO: TcxDBCheckBox;
+    grpPISServ: TGroupBox;
+    dbedtCLI_SERV_ALIQ_PIS: TJvDBCalcEdit;
+    dbchkCLI_SERV_PIS_RETIDO: TcxDBCheckBox;
+    grpCOFINSServ: TGroupBox;
+    dbedtCLI_SERV_ALIQ_COFINS: TJvDBCalcEdit;
+    dbchkCLI_SERV_COFINS_RETIDO: TcxDBCheckBox;
+    grpCSLL: TGroupBox;
+    dbedtCLI_SERV_ALIQ_CSLL: TJvDBCalcEdit;
+    dbchkCLI_SERV_CSLL_RETIDO: TcxDBCheckBox;
+    grpINSS: TGroupBox;
+    dbedtCLI_SERV_ALIQ_INSS: TJvDBCalcEdit;
+    dbchkCLI_SERV_INSS_RETIDO: TcxDBCheckBox;
+    grpIR: TGroupBox;
+    dbedtCLI_SERV_ALIQ_IR: TJvDBCalcEdit;
+    dbchkCLI_SERV_IR_RETIDO: TcxDBCheckBox;
+    GroupBox24: TGroupBox;
+    dbedtCLI_SERV_ALIQ_DEDUCAO: TJvDBCalcEdit;
+    edtDescricaoProduto: TcxTextEdit;
+    edtCodProduto: TJvComboEdit;
     cxgrdRecAbertos: TcxGrid;
     cxGridDBTableView3: TcxGridDBTableView;
-    cxgrdGridDBTableViewSelecionado: TcxGridDBColumn;
-    cxgrdbclmn9: TcxGridDBColumn;
-    cxgrdbclmn10: TcxGridDBColumn;
-    cxgrdbclmn11: TcxGridDBColumn;
-    cxgrdbclmn12: TcxGridDBColumn;
-    cxgrdbclmn13: TcxGridDBColumn;
+    cxGridDBTableView3REC_STATUS: TcxGridDBColumn;
+    cxGridDBTableView3REC_TIPO: TcxGridDBColumn;
+    cxGridDBTableView3REC_ID: TcxGridDBColumn;
+    cxGridDBTableView3REC_DOCUMENTO: TcxGridDBColumn;
+    cxGridDBTableView3REC_DT_EMISSAO: TcxGridDBColumn;
     cxGridDBTableView3REC_DT_VENCIMENTO: TcxGridDBColumn;
     cxGridDBTableView3DIAS_ATRASO: TcxGridDBColumn;
-    cxGridDBTableView3REC_VALOR: TcxGridDBColumn;
+    cxGridDBTableView3FC_REC_VALOR: TcxGridDBColumn;
     cxGridDBTableView3VALOR_JUROS: TcxGridDBColumn;
     cxGridDBTableView3FC_VALOR_DOCUMENTO: TcxGridDBColumn;
     cxGridDBTableView3FC_VALOR_ABERTO: TcxGridDBColumn;
     cxGridDBTableView3REC_COBRAR_JUROS: TcxGridDBColumn;
     cxGridDBTableView3REC_VALOR_DESCONTO: TcxGridDBColumn;
     cxGridDBTableView3REC_VALOR_ACRESCIMO: TcxGridDBColumn;
-    gridItensDBTableViewGridDBTableView3REC_OBSERVACAO: TcxGridDBColumn;
-    cxGridLevel3: TcxGridLevel;
-    cxgrdbclmnPRPL_IDENTIFICACAO: TcxGridDBColumn;
+    cxGridDBTableView3REC_OBSERVACAO: TcxGridDBColumn;
+    cxgrdlvl1: TcxGridLevel;
+    cxGridDBTableView3JUROS_ABERTO: TcxGridDBColumn;
+    cxGridDBTableView3REC_VALOR_MULTA: TcxGridDBColumn;
+    pnlDadosMensalistas: TPanel;
+    pnlMensalista: TPanel;
+    grpBoleto: TGroupBox;
+    lbl61: TLabel;
+    lbl63: TLabel;
+    dbedtCLI_VCTO_BOLETO: TJvDBCalcEdit;
+    dbcbbCLI_GERAR_BOLETOS: TJvDBComboBox;
+    grpMensalidade: TGroupBox;
+    lbl62: TLabel;
+    lbl64: TLabel;
+    dbedtCLI_PORCENTAGEM_MENSALIDADE: TJvDBCalcEdit;
+    dbedtCLI_VALOR_MENSALIDADE: TJvDBCalcEdit;
+    grpInicioAtividade: TGroupBox;
+    lbl65: TLabel;
+    dbedtCLI_DT_INICIO: TJvDBDateEdit;
+    grp6: TGroupBox;
+    lbl68: TLabel;
+    dbedtCLI_COMISSAO_PREPOSTO: TJvDBCalcEdit;
+    grp7: TGroupBox;
+    lbl70: TLabel;
+    dbcbbCLI_GERAR_13: TJvDBComboBox;
+    Panel3: TPanel;
+    Panel4: TPanel;
+    GroupBox3: TGroupBox;
+    Label69: TLabel;
+    Label71: TLabel;
+    JvDBCalcEdit1: TJvDBCalcEdit;
+    JvDBComboBox1: TJvDBComboBox;
+    GroupBox4: TGroupBox;
+    Label72: TLabel;
+    Label73: TLabel;
+    JvDBCalcEdit2: TJvDBCalcEdit;
+    JvDBCalcEdit3: TJvDBCalcEdit;
+    GroupBox6: TGroupBox;
+    Label74: TLabel;
+    JvDBDateEdit1: TJvDBDateEdit;
+    GroupBox7: TGroupBox;
+    Label77: TLabel;
+    JvDBCalcEdit4: TJvDBCalcEdit;
+    GroupBox8: TGroupBox;
+    Label78: TLabel;
+    JvDBComboBox2: TJvDBComboBox;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -614,7 +686,7 @@ type
       Shift: TShiftState);
     procedure btnIncluirMarcaClick(Sender: TObject);
     procedure btnAlterarMarcaClick(Sender: TObject);
-    procedure cxGridDBTableView3CustomDrawCell(Sender: TcxCustomGridTableView;
+    procedure cxGridDBTableView31CustomDrawCell(Sender: TcxCustomGridTableView;
       ACanvas: TcxCanvas; AViewInfo: TcxGridTableDataCellViewInfo;
       var ADone: Boolean);
     procedure cxGridDBTableView1CustomDrawCell(Sender: TcxCustomGridTableView;
@@ -675,6 +747,18 @@ type
     procedure cxGridDBTableView2CustomDrawCell(Sender: TcxCustomGridTableView; ACanvas: TcxCanvas; AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
     procedure cxGridDBTableView3REC_COBRAR_JUROSPropertiesChange(Sender: TObject);
     procedure dbmskCLI_CEPExit(Sender: TObject);
+    procedure dbedtCLI_ENDERECOExit(Sender: TObject);
+    procedure dbedtCLI_NUMEROExit(Sender: TObject);
+    procedure dbedtCLI_COMPLEMENTOExit(Sender: TObject);
+    procedure dbedtCLI_BAIRROExit(Sender: TObject);
+    procedure cxGridDBTableView31SelectionChanged(
+      Sender: TcxCustomGridTableView);
+    procedure edtCodProdutoButtonClick(Sender: TObject);
+    procedure cxGridDBTableView3CustomDrawCell(Sender: TcxCustomGridTableView;
+      ACanvas: TcxCanvas; AViewInfo: TcxGridTableDataCellViewInfo;
+      var ADone: Boolean);
+    procedure cxGridDBTableView3SelectionChanged(
+      Sender: TcxCustomGridTableView);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string; pCodigoCidade: string = ''): Boolean;
@@ -700,6 +784,7 @@ type
     function PodeImprimir(): Boolean;
     procedure TotalizarSelecao();
     procedure DesmarcarCobrarJuros();
+    procedure PreencherLatitudeLongitude();
   public
     { Public declarations }
   end;
@@ -723,7 +808,8 @@ uses UClassGlobal, UClassCliente, UClassCidade,
   UManProdPrecoLicitacao, UDMCidade, UManAlterarPrecoTabelaCliente,
   UDMClienteRede, UClassClienteRede, UManClienteRede, UClassExportaClienteTXT, UManBorderoRecebimento,
   UManImpressorasSistema, UClassBorderoRecebimento, UClassUsuario, UDMUsuario, UClassPedidoVenda, UDMFormaPagto,
-  UClassPlanoContas, UDMPlanoContas, UDMBorderoRecebimento, UDMBase;
+  UClassPlanoContas, UDMPlanoContas, UDMBorderoRecebimento, UDMBase, uHubDevCPF, UClassGeocodificacao, UClassRecebimento, UClassProduto,
+  UFrmPesquisarProduto;
 
 { TFrmManCliente }
 
@@ -778,6 +864,7 @@ begin
   CarregarClienteRede;
   CarregarSupervisor;
   CarregarDadosPlanoContas;
+  PreencherLatitudeLongitude;
 
   btnIncluirContato.Enabled := (Acao = 'I') or (Acao = 'A');
   btnAlterarContato.Enabled := (Acao = 'I') or (Acao = 'A');
@@ -954,50 +1041,26 @@ procedure TFrmManCliente.btnBorderoRecClick(Sender: TObject);
 begin
   inherited;
 
-  TotalizarSelecao;
-
-  if (edtTotalSelecionado.Value = 0) then
-  begin
-    MessageDlg('Nenhum recebimento selecionado.', mtWarning, [mbOK], 0);
-    Exit;
-  end;
   try
-    //Incluo o bordero
-    UClassCliente.IncluirBorderoRecebimento;
-    //Mostro o resultado na tela
-    ParametroAbertura.pInteger01 := UClassCliente.vBorderoRecebimento;
-    FrmManBorderoRecebimento := TFrmManBorderoRecebimento.Create(Self, 'A', ParametroAbertura);
-    FrmManBorderoRecebimento.ShowModal;
-  finally
-    if (UClassCliente.vBorderoRecebimento > 0) then
+    UClassCliente.VerificarSelecao('RECEBER', cxGridDBTableView3);
+    UClassCliente.IncluirBorderoRecebimentoNovo(cxGridDBTableView3);
+
+    cxGridDBTableView3.Controller.ClearSelection;
+    TotalizarSelecao;
+  except
+    on E: Exception do
     begin
-      try
-        try
-          //Abrir Query Filtrando
-          UClassBorderoRecebimento.AbrirQueryReciboPagamento(UClassCliente.vBorderoRecebimento,
-                                                             DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);
-          //Gerar Relatório
-          if (DMBorderoRecebimento.fdqryReciboPagamento.RecordCount > 0) then
-            UClassBorderoRecebimento.ImprimirReciboPagamentoFast;
-
-        finally
-          UClassBorderoRecebimento.FecharQueryReciboPagamento;
-          DMBorderoRecebimento.fdqryTB_ECF.Close;
-        end;
-      except
-        on E : Exception do
-        begin
-          MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-        end;
-      end;
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
     end;
-
-    UClassCliente.vBorderoRecebimento := 0;
-    FrmManBorderoRecebimento.Release;
-
-    //UClassCliente.AbrirQueryRecebimentosAbertos(DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);
-    DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
   end;
+
+  // Comitar
+  if (DMCliente.fdtrnsCliente.Active) then
+    DMCliente.fdtrnsCliente.Commit;
+
+  UClassCliente.AbrirQueryRecebimentosAbertos(DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger);
+  DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
+
 end;
 
 procedure TFrmManCliente.btnCancelarClick(Sender: TObject);
@@ -1009,7 +1072,8 @@ begin
       Exit;
 
     UClassCliente.FinalizarCadastro('CAN', Acao);
-    Self.Close;
+    podeFechar := True;
+    ModalResult := mrCancel;
   except
     on E : Exception do
     begin
@@ -1029,15 +1093,19 @@ begin
 
     if ((Acao = 'I') or (Acao = 'A')) and (DMCliente.fdqryTB_CLIENTECLI_STATUS.AsString <> 'I') and (not(ValidarCampos(mensagem, edtUF.Text)))   then
       raise Exception.Create(mensagem);
+
     if ((Acao = 'E')and (MessageDlg('Deseja excluir o Cliente?', mtConfirmation, mbYesNo, 0) = mrNo)) then
         Exit;
+
     if (Acao = 'A') and (DMCliente.fdqryTB_CLIENTECLI_MENSAGEM_ALERTA.AsString <> EmptyStr) then
         Application.MessageBox(PWideChar(DMCliente.fdqryTB_CLIENTECLI_MENSAGEM_ALERTA.AsString), 'Mensagem de Alerta do Cliente', mb_iconinformation + mb_ok);
+
+     PreencherLatitudeLongitude;
 
     UClassCliente.FinalizarCadastro('CON', Acao);
 
     podeFechar := True;
-    Self.Close;
+    ModalResult := mrOk;
   except
     on E : Exception do
     begin
@@ -1049,6 +1117,7 @@ end;
 procedure TFrmManCliente.btnConsultarCNPJCPFClick(Sender: TObject);
 Var
   vCidade: TCidade;
+  Pessoa: THubPessoaPF;
 begin
   inherited;
 
@@ -1091,7 +1160,29 @@ begin
       end;
     finally
       FrmManConsultaCNPJ.Release;
+    end;
+  end
+  else
+  begin
+    if not(TGlobal.GetInstance.TokenHubDev = EmptyStr) then
+    begin
+      ConstruiSplash('Aguarde... Consultando CPF!', 'V', False);
 
+      try
+        if ConsultarCadastroPF(TGlobal.GetInstance.RemoveMascara(Trim(dbmskCLI_CNPJ_CPF.Text)), TGlobal.GetInstance.TokenHubDev, Pessoa) then
+        begin
+          DMCliente.fdqryTB_CLIENTECLI_RSOCIAL_NOME.AsString     := Pessoa.NomeCompleto;
+          DMCliente.fdqryTB_CLIENTECLI_NUMERO.AsString           := Pessoa.Enderecos[0].Numero;
+          DMCliente.fdqryTB_CLIENTECLI_COMPLEMENTO.AsString      := Pessoa.Enderecos[0].Complemento;
+          DMCliente.fdqryTB_CLIENTECLI_CEP.AsString              := TGlobal.GetInstance.RemoveMascara(Pessoa.Enderecos[0].Cep);
+
+          dbmskCLI_CEPExit(Sender);
+        end
+        else
+          ShowMessage('CPF não encontrado');
+      finally
+        DestruirSplash;
+      end;
     end;
   end;
 end;
@@ -1100,7 +1191,7 @@ procedure TFrmManCliente.btnDesmarcarClick(Sender: TObject);
 begin
   inherited;
   try
-    UClassCliente.MarcarRecebimentos('N');
+    cxGridDBTableView3.Controller.ClearSelection;
     TotalizarSelecao;
   except
     on E : Exception do
@@ -1187,9 +1278,10 @@ end;
 procedure TFrmManCliente.btnImprimirItensClick(Sender: TObject);
 begin
   inherited;
+
   TotalizarSelecao;
 
-  if (edtTotalSelecionado.Value = 0) then
+  if not(cxGridDBTableView3.Controller.SelectedRecordCount > 0) then
   begin
     MessageDlg('Nenhum recebimento selecionado.', mtWarning, [mbOK], 0);
     Exit;
@@ -1198,19 +1290,15 @@ begin
   try
     //Abrir query configuração
     UClassCliente.AbrirQueryConf;
-    if DMCliente.fdqryCLIENTE_CONFIGCLIC_TIPO_IMPRESSAO.AsString = 'R' then
+
+    if UClassCliente.VerificarSelecao('RECEBER', cxGridDBTableView3, True) then
     begin
-      if (PodeImprimir = True) then
-      begin
-        if (UClassCliente.SelecionaItensComprasRecebimentos(DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger) > 0) then
-          UClassCliente.ImprimirRecebimentoClienteItens(DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger);
-      end;
-    end
-    else
-    begin
-      if (UClassCliente.SelecionaItensComprasRecebimentos(DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger) > 0) then
+      if (UClassCliente.SelecionaItensComprasRecebimentos(DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger,
+                                                          cxGridDBTableView3) > 0)
+      then
         UClassCliente.ImprimirRecebimentoClienteItensFast();
     end;
+
   finally
     DMCliente.fdqryIMPRIMIR_RECEBIMENTO.Close;
   end;
@@ -1221,7 +1309,7 @@ begin
   inherited;
   TotalizarSelecao;
 
-  if (edtTotalSelecionado.Value = 0) then
+  if not(cxGridDBTableView3.Controller.SelectedRecordCount > 0) then
   begin
     MessageDlg('Nenhum recebimento selecionado.', mtWarning, [mbOK], 0);
     Exit;
@@ -1230,13 +1318,8 @@ begin
   try
     //Abrir query configuração
     UClassCliente.AbrirQueryConf;
-    if DMCliente.fdqryCLIENTE_CONFIGCLIC_TIPO_IMPRESSAO.AsString = 'R' then
-    begin
-      if (PodeImprimir = True) then
-        UClassCliente.ImprimirRecebimentoCliente(DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger);
-    end
-    else
-      UClassCliente.ImprimirRecebimentoClienteFast(DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger);
+    if UClassCliente.VerificarSelecao('RECEBER', cxGridDBTableView3, True) then
+      UClassCliente.ImprimirRecebimentoClienteFast(DMCliente.fdqryLISTA_CLIENTECLI_ID.AsInteger, cxGridDBTableView3);
   finally
     DMCliente.fdqryIMPRIMIR_RECEBIMENTO.Close;
   end;
@@ -1356,7 +1439,7 @@ procedure TFrmManCliente.btnMarcarClick(Sender: TObject);
 begin
   inherited;
   try
-    UClassCliente.MarcarRecebimentos('S');
+    cxGridDBTableView3.DataController.SelectAll;
     TotalizarSelecao;
   except
     on E : Exception do
@@ -2019,7 +2102,7 @@ begin
     ACanvas.Canvas.Font.Color := $00408000;
 end;
 
-procedure TFrmManCliente.cxGridDBTableView3CustomDrawCell(
+procedure TFrmManCliente.cxGridDBTableView31CustomDrawCell(
   Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
   AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
 begin
@@ -2054,6 +2137,29 @@ begin
   DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
 end;
 
+procedure TFrmManCliente.cxGridDBTableView3SelectionChanged(
+  Sender: TcxCustomGridTableView);
+begin
+  inherited;
+  TotalizarSelecao;
+end;
+
+procedure TFrmManCliente.cxGridDBTableView31SelectionChanged(
+  Sender: TcxCustomGridTableView);
+begin
+  inherited;
+  TotalizarSelecao;
+end;
+
+procedure TFrmManCliente.cxGridDBTableView3CustomDrawCell(
+  Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+begin
+  inherited;
+  if (AViewInfo.GridRecord.Values[cxGridDBTableView3REC_DT_VENCIMENTO.Index] < getDate)then
+    ACanvas.Canvas.Font.Color := $000000B9;
+end;
+
 procedure TFrmManCliente.dbcbbCLI_AJUSTARChange(Sender: TObject);
 begin
   inherited;
@@ -2074,6 +2180,7 @@ begin
   try
     CarregarDadosCidade();
     CarregarDadosRegiao();
+    PreencherLatitudeLongitude;
   except
     on E : Exception do
     begin
@@ -2213,6 +2320,12 @@ begin
     dbmskCLI_CNPJ_CPF.Properties.EditMask := '000\.000\.000\-00;0;_';
 end;
 
+procedure TFrmManCliente.dbedtCLI_BAIRROExit(Sender: TObject);
+begin
+  inherited;
+  PreencherLatitudeLongitude;
+end;
+
 procedure TFrmManCliente.dbedtCLI_BAIRROKeyPress(Sender: TObject;
   var Key: Char);
 begin
@@ -2236,6 +2349,12 @@ begin
     key := #0;
 end;
 
+procedure TFrmManCliente.dbedtCLI_COMPLEMENTOExit(Sender: TObject);
+begin
+  inherited;
+  PreencherLatitudeLongitude;
+end;
+
 procedure TFrmManCliente.dbedtCLI_COMPLEMENTOKeyPress(Sender: TObject;
   var Key: Char);
 begin
@@ -2250,6 +2369,12 @@ begin
   inherited;
   if (TGlobal.GetInstance.VerificarCaracterEspecial(key)) then
     key := #0;
+end;
+
+procedure TFrmManCliente.dbedtCLI_ENDERECOExit(Sender: TObject);
+begin
+  inherited;
+  PreencherLatitudeLongitude;
 end;
 
 procedure TFrmManCliente.dbedtCLI_ENDERECOKeyPress(Sender: TObject;
@@ -2342,6 +2467,12 @@ begin
   inherited;
   if (TGlobal.GetInstance.VerificarCaracterEspecial(key)) then
     key := #0;
+end;
+
+procedure TFrmManCliente.dbedtCLI_NUMEROExit(Sender: TObject);
+begin
+  inherited;
+  PreencherLatitudeLongitude;
 end;
 
 procedure TFrmManCliente.dbedtCLI_NUMEROKeyPress(Sender: TObject;
@@ -2659,7 +2790,9 @@ begin
             DMCliente.fdqryTB_CLIENTECLI_CIDADE.AsInteger := DMCidade.fdqryLISTA_CIDADECID_ID.AsInteger;
             CarregarDadosCidade;
           end;
-        end
+        end;
+
+        PreencherLatitudeLongitude;
       end;
     finally
       FreeAndNil(vHint);
@@ -2733,6 +2866,29 @@ begin
     DMCliente.fdqryLISTA_REC_ABERTO.EnableControls;
   end;
   DMCliente.fdqryLISTA_REC_ABERTO.Refresh;
+end;
+
+procedure TFrmManCliente.edtCodProdutoButtonClick(Sender: TObject);
+begin
+  inherited;
+  try
+    try
+      if uClassProduto.AbrirPesquisaProduto('R', '', 0,'(''S'')') > 0  then
+       begin
+        DMCliente.fdqryTB_CLIENTECLI_SERV_PRODUTO.AsInteger := FrmPesquisarProdutos.vIDProduto;
+        CarregarDadosProduto;
+       end
+      else
+        edtCodProduto.SetFocus;
+    finally
+
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
 end;
 
 procedure TFrmManCliente.dbedtCLI_REDEButtonClick(Sender: TObject);
@@ -2987,6 +3143,8 @@ begin
 
   try
     UClassCliente.IniciarCadastro(Acao, ParametroAbertura);
+
+    ParametroAbertura.pInteger01 := DMCliente.fdqryTB_CLIENTECLI_ID.AsInteger;
 
     AjustarControlesTela();
 
@@ -3269,18 +3427,74 @@ begin
   end;
 end;
 
+procedure TfrmManCliente.PreencherLatitudeLongitude;
+var
+  Lat, Lon: Double;
+  Msg: string;
+  Endereco: string;
+begin
+  Endereco :=
+    Trim(DMCliente.fdqryTB_CLIENTECLI_ENDERECO.AsString);
+
+  if Trim(DMCliente.fdqryTB_CLIENTECLI_NUMERO.AsString) <> '' then
+    Endereco := Endereco + ', ' + Trim(DMCliente.fdqryTB_CLIENTECLI_NUMERO.AsString);
+
+  if Trim(DMCliente.fdqryTB_CLIENTECLI_BAIRRO.AsString) <> '' then
+    Endereco := Endereco + ', ' + Trim(DMCliente.fdqryTB_CLIENTECLI_BAIRRO.AsString);
+
+  if Trim(dbcbbCLI_CIDADE.Text) <> '' then
+    Endereco := Endereco + ', ' + Trim(dbcbbCLI_CIDADE.Text);
+
+  if Trim(edtUF.Text) <> '' then
+    Endereco := Endereco + ', ' + Trim(edtUF.Text);
+
+  if Trim(DMCliente.fdqryTB_CLIENTECLI_CEP.AsString) <> '' then
+    Endereco := Endereco + ', ' + Trim(DMCliente.fdqryTB_CLIENTECLI_CEP.AsString);
+
+  Endereco := Endereco + ', Brasil';
+
+  Endereco := StringReplace(Endereco, ', ,', ',', [rfReplaceAll]);
+  Endereco := StringReplace(Endereco, '  ', ' ', [rfReplaceAll]);
+  Endereco := Trim(Endereco);
+
+  if (Acao = 'A') or (Acao = 'I') then
+  begin
+    try
+      if UClassGeocodificacao.ObterLatLonPorEndereco(Endereco, Lat, Lon, Msg) then
+      begin
+        DMCliente.fdqryTB_CLIENTECLI_LATITUDE.AsFloat := Lat;
+        DMCliente.fdqryTB_CLIENTECLI_LONGITUDE.AsFloat := Lon;
+        lblLatitude.Caption := '';
+        lblLatitude.Refresh;
+      end
+      else
+      begin
+        if ((DMCliente.fdqryTB_CLIENTECLI_LATITUDE.AsString = EmptyStr) or
+           (DMCliente.fdqryTB_CLIENTECLI_LONGITUDE.AsString = EmptyStr))
+        then
+        begin
+          lblLatitude.Caption := 'Geolocalização não encontrada:' + sLineBreak + Endereco + '.';
+          lblLatitude.Refresh;
+        end
+        else
+        begin
+          lblLatitude.Caption := '';
+          lblLatitude.Refresh;
+        end;
+      end;
+    except
+      on E: Exception do
+        ShowMessage('Erro ao buscar coordenadas: ' + E.Message);
+    end;
+  end;
+end;
+
 procedure TFrmManCliente.TotalizarSelecao;
 var
-  qtCredSelecionado, qtRecSelecionado, qtJurosSelecionado, qtSel: Integer;
+  qtCredSelecionado, qtRecSelecionado, qtJurosSelecionado, qtSel, I: Integer;
   vlCredSelecionado, vlRecSelecionado, vlJurosSelecionado: Real;
-  reg: TBookmark;
+  vValue, vTipo, vJuros, vValorJuros, vMulta, vDias: Variant;
 begin
-  //Aqui apelei
-  CalcularTotalRecebimentosAbertos;
-
-  if not(DMCliente.fdqryLISTA_REC_ABERTO.Active) then
-    Exit;
-
   // Atualizar dados rodapé
   qtCredSelecionado := 0;
   qtRecSelecionado := 0;
@@ -3289,67 +3503,82 @@ begin
   vlCredSelecionado := 0;
   vlRecSelecionado := 0;
   vlJurosSelecionado := 0;
-  reg := DMCliente.fdqryLISTA_REC_ABERTO.GetBookmark;
-  DMCliente.fdqryLISTA_REC_ABERTO.DisableControls;
-  try
-    DMCliente.fdqryLISTA_REC_ABERTO.First;
-    while (not (DMCliente.fdqryLISTA_REC_ABERTO.Eof)) do
-    begin
-      // Verificar se o titulo está selecionado
-      if (DMCliente.fdqryLISTA_REC_ABERTOREC_SELECIONADO.AsString = 'S') then
-      begin
-        if (DMCliente.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'CR') then
-        begin
-          inc(qtCredSelecionado);
-          vlCredSelecionado := vlCredSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
-        end
-        else
-        if (DMCliente.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'DP') then
-        begin
-          if (DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat > (DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat + TGlobal.GetInstance.iif(DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0))) then
-          begin
-            inc(qtRecSelecionado);
-            if (DMCliente.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') then
-              //vlRecSelecionado := vlRecSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat - DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat - TGlobal.GetInstance.iif(DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0)
-              vlRecSelecionado := vlRecSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_DOCUMENTO.AsFloat
-            else
-              vlRecSelecionado := vlRecSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
 
-            if (DMCliente.fdqryLISTA_REC_ABERTOREC_COBRAR_JUROS.AsString = 'S') and (DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat +  TGlobal.GetInstance.iif(DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0) > 0) then
-            begin
-              inc(qtJurosSelecionado);
-              vlJurosSelecionado := vlJurosSelecionado + DMCliente.fdqryLISTA_REC_ABERTOJUROS_ABERTO.AsFloat + TGlobal.GetInstance.iif(DMCliente.fdqryLISTA_REC_ABERTODIAS_ATRASO.AsInteger > 0, DMCliente.fdqryLISTA_REC_ABERTOREC_VALOR_MULTA.AsFloat, 0);
-            end
-          end
-          else
-          begin
-            inc(qtJurosSelecionado);
-            vlJurosSelecionado := vlJurosSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
-          end;
-        end
+  CalcularTotalRecebimentosAbertos;
+
+  if not(cxGridDBTableView3.Controller.SelectedRecordCount > 1) then
+  begin
+    grpSelecionados.Visible := False;
+    Exit;
+  end;
+
+  grpSelecionados.Visible := True;
+
+  for I := 0 to cxGridDBTableView3.Controller.SelectedRecordCount - 1 do
+  begin
+    vValue := cxGridDBTableView3.DataController.Values[cxGridDBTableView3.Controller.SelectedRecords[I].RecordIndex,
+      cxGridDBTableView3.GetColumnByFieldName('FC_VALOR_ABERTO').Index];
+    vTipo := cxGridDBTableView3.DataController.Values[cxGridDBTableView3.Controller.SelectedRecords[I].RecordIndex,
+      cxGridDBTableView3.GetColumnByFieldName('REC_TIPO').Index];
+    vJuros := cxGridDBTableView3.DataController.Values[cxGridDBTableView3.Controller.SelectedRecords[I].RecordIndex,
+      cxGridDBTableView3.GetColumnByFieldName('REC_COBRAR_JUROS').Index];
+    vValorJuros := cxGridDBTableView3.DataController.Values[cxGridDBTableView3.Controller.SelectedRecords[I].RecordIndex,
+      cxGridDBTableView3.GetColumnByFieldName('JUROS_ABERTO').Index];
+    vMulta := cxGridDBTableView3.DataController.Values[cxGridDBTableView3.Controller.SelectedRecords[I].RecordIndex,
+      cxGridDBTableView3.GetColumnByFieldName('REC_VALOR_MULTA').Index];
+    vDias := cxGridDBTableView3.DataController.Values[cxGridDBTableView3.Controller.SelectedRecords[I].RecordIndex,
+      cxGridDBTableView3.GetColumnByFieldName('DIAS_ATRASO').Index];
+
+    if (vDias <= TGlobal.Getinstance.EmpcRecCarenciaDias) then
+       vJuros := 'N';
+
+    // Verificar se o titulo está selecionado
+    if ((VarToStrDef(vTipo, '')) = 'CR') then
+    begin
+      inc(qtCredSelecionado);
+      vlCredSelecionado := vlCredSelecionado + Currency(vValue);
+    end
+    else if ((VarToStrDef(vTipo, '')) = 'JR') then
+    begin
+      inc(qtJurosSelecionado);
+      vlJurosSelecionado := vlJurosSelecionado + Currency(vValue);
+    end
+    else
+    // if (DMBorderoRecebimento.fdqrySEL_RECEBIMENTOSREC_TIPO.AsString = 'DP') then
+    begin
+      if (Currency(vValue) > (Currency(vValorJuros) + iif(Integer(vDias) > 0, Currency(vMulta), 0))) then
+      begin
+        inc(qtRecSelecionado);
+        if (VarToStrDef(vJuros, 'N') = 'S') then
+          vlRecSelecionado := vlRecSelecionado + Currency(vValue) - Currency(vValorJuros) - iif(Integer(vDias) > 0, Currency(vMulta), 0)
         else
-        if (DMCliente.fdqryLISTA_REC_ABERTOREC_TIPO.AsString = 'JR') then
+          vlRecSelecionado := vlRecSelecionado + Currency(vValue);
+
+        if (VarToStrDef(vJuros, 'N') = 'S') and (Currency(vValorJuros) + iif(Integer(vDias) > 0, Currency(vMulta), 0) > 0) then
         begin
           inc(qtJurosSelecionado);
-          vlJurosSelecionado := vlJurosSelecionado + DMCliente.fdqryLISTA_REC_ABERTOFC_VALOR_ABERTO.AsFloat;
-        end;
-        inc(qtSel);
+          vlJurosSelecionado := vlJurosSelecionado + Currency(vValorJuros) + iif(Integer(vDias) > 0, Currency(vMulta), 0);
+        end
+      end
+      else
+      begin
+        inc(qtJurosSelecionado);
+        vlJurosSelecionado := vlJurosSelecionado + Currency(vValue);
       end;
+    end;
 
-      DMCliente.fdqryLISTA_REC_ABERTO.Next;
-    end;
-  finally
-    if (reg <> nil) and (DMCliente.fdqryLISTA_REC_ABERTO.RecordCount > 0) then
-    begin
-       DMCliente.fdqryLISTA_REC_ABERTO.GotoBookmark(reg);
-       DMCliente.fdqryLISTA_REC_ABERTO.FreeBookmark(reg);
-    end;
-    DMCliente.fdqryLISTA_REC_ABERTO.EnableControls;
+    inc(qtSel);
   end;
 
   // Atualizar Labels
-  edtTotalSelecionado.Text := FormatFloat('#,###,##0.00', vlRecSelecionado);
-  edtTotalSelecionado.Refresh;
+
+  // Atualizar Labels
+  grpSelecionados.Caption := 'TOTAL SELECIONADOS - QUANTIDADE:  ' + IntToStr(qtSel) + '     -     VALOR:   ' +
+    FormatFloat('#,###,##0.00', vlRecSelecionado + vlJurosSelecionado + vlCredSelecionado);
+  lblQtRecebimento_Selecionado.Caption := IntToStr(qtRecSelecionado);
+  lblTotalCred_Selecionado.Caption := FormatFloat('#,###,##0.00', vlCredSelecionado);
+  lblTotalJuros_Selecionado.Caption := FormatFloat('#,###,##0.00', vlJurosSelecionado);
+  lblTotalRecebimento_Selecionado.Caption := FormatFloat('#,###,##0.00', vlRecSelecionado);
 end;
 
 end.

@@ -1,33 +1,40 @@
 inherited frmManCargaConfig: TfrmManCargaConfig
   Caption = 'Configura'#231#227'o de Carga'
-  ClientHeight = 307
-  ExplicitWidth = 639
-  ExplicitHeight = 336
-  PixelsPerInch = 96
+  ClientHeight = 328
+  ExplicitHeight = 367
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 261
-    ExplicitTop = 221
+    Top = 268
+    ExplicitTop = 247
+    inherited btnCancelar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnConfirmar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btnFechar: TcxButton
+      LookAndFeel.SkinName = ''
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+    end
   end
   inherited pnlDados: TPanel
-    Height = 261
-    ExplicitHeight = 221
+    Height = 268
+    ExplicitHeight = 247
     inherited pgcManutencao: TPageControl
-      Height = 257
-      ExplicitHeight = 217
+      Height = 264
+      ExplicitHeight = 243
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
-        ExplicitWidth = 621
-        ExplicitHeight = 189
+        ExplicitHeight = 236
         inherited pnlDadosPrincipais: TPanel
-          Height = 229
-          ExplicitHeight = 189
+          Height = 236
+          ExplicitHeight = 215
           object grpImpressao: TGroupBox
             AlignWithMargins = True
             Left = 5
             Top = 5
-            Width = 611
+            Width = 607
             Height = 111
             Align = alTop
             Caption = '| Impress'#227'o |'
@@ -192,8 +199,8 @@ inherited frmManCargaConfig: TfrmManCargaConfig
             AlignWithMargins = True
             Left = 5
             Top = 122
-            Width = 611
-            Height = 102
+            Width = 607
+            Height = 109
             Align = alClient
             Caption = ' | Configura'#231#245'es Gerais | '
             Font.Charset = DEFAULT_CHARSET
@@ -203,7 +210,7 @@ inherited frmManCargaConfig: TfrmManCargaConfig
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 1
-            ExplicitHeight = 62
+            ExplicitHeight = 88
             object Label9: TLabel
               Left = 9
               Top = 19

@@ -2,8 +2,8 @@ inherited FrmMovBoleto: TFrmMovBoleto
   Caption = 'Boleto'
   ClientHeight = 592
   ClientWidth = 1490
-  OnClose = FormClose
-  ExplicitWidth = 1502
+  ExplicitWidth = 1506
+  ExplicitHeight = 631
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1490
@@ -13,14 +13,14 @@ inherited FrmMovBoleto: TFrmMovBoleto
     inherited pnlControles: TPanel
       Top = 459
       Width = 1480
-      ExplicitTop = 457
-      ExplicitWidth = 1476
+      ExplicitTop = 459
+      ExplicitWidth = 1480
       inherited btnIncluir: TcxButton
         Left = 869
         Enabled = False
         LookAndFeel.SkinName = ''
         Visible = False
-        ExplicitLeft = 978
+        ExplicitLeft = 869
       end
       inherited btnAlterar: TcxButton
         Left = 768
@@ -28,7 +28,7 @@ inherited FrmMovBoleto: TFrmMovBoleto
         LookAndFeel.SkinName = ''
         TabOrder = 5
         Visible = False
-        ExplicitLeft = 877
+        ExplicitLeft = 768
       end
       inherited btnVisualizar: TcxButton
         Width = 109
@@ -42,14 +42,14 @@ inherited FrmMovBoleto: TFrmMovBoleto
         LookAndFeel.SkinName = ''
         TabOrder = 8
         Visible = False
-        ExplicitLeft = 1079
+        ExplicitLeft = 970
       end
       inherited btnCancelar: TcxButton
         Left = 441
         Width = 109
         LookAndFeel.SkinName = ''
         TabOrder = 7
-        ExplicitLeft = 550
+        ExplicitLeft = 441
         ExplicitWidth = 109
       end
       inherited btnImprimir: TcxButton
@@ -58,13 +58,13 @@ inherited FrmMovBoleto: TFrmMovBoleto
         LookAndFeel.SkinName = ''
         TabOrder = 6
         Visible = False
-        ExplicitLeft = 1180
+        ExplicitLeft = 1071
       end
       inherited btnOpcoes: TcxButton
         Left = 550
         Width = 109
         TabOrder = 2
-        ExplicitLeft = 659
+        ExplicitLeft = 550
         ExplicitWidth = 109
       end
       inherited btnSair: TcxButton
@@ -72,10 +72,11 @@ inherited FrmMovBoleto: TFrmMovBoleto
         Width = 109
         LookAndFeel.SkinName = ''
         TabOrder = 9
-        ExplicitLeft = 768
+        ExplicitLeft = 659
         ExplicitWidth = 109
       end
       inherited btn1: TBitBtn
+        DoubleBuffered = True
         TabOrder = 4
       end
       object btnVoltarDesconto: TBitBtn
@@ -212,7 +213,9 @@ inherited FrmMovBoleto: TFrmMovBoleto
         Font.Name = 'Tahoma'
         Font.Style = [fsBold]
         ParentFont = False
-        OnClick = btnCancelarClick
+        OnClick = btnRemessaClick
+        ExplicitLeft = 217
+        ExplicitTop = 1
       end
       object btnBaixarBoleta: TcxButton
         Left = 332
@@ -248,7 +251,7 @@ inherited FrmMovBoleto: TFrmMovBoleto
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1373
-        ExplicitLeft = 1369
+        ExplicitLeft = 1373
       end
       inherited edtPesquisaRapida: TcxTextEdit
         ExplicitWidth = 700
@@ -258,20 +261,20 @@ inherited FrmMovBoleto: TFrmMovBoleto
         Left = 1437
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1433
+        ExplicitLeft = 1437
       end
       inherited btnFiltrar: TcxButton
         Left = 1397
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1393
+        ExplicitLeft = 1397
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1480
-      Height = 408
-      ExplicitWidth = 1476
-      ExplicitHeight = 407
+      Height = 384
+      ExplicitWidth = 1480
+      ExplicitHeight = 384
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMBoleto.dsLISTA_BOLETO
         DataController.Summary.FooterSummaryItems = <
@@ -411,18 +414,24 @@ inherited FrmMovBoleto: TFrmMovBoleto
     inherited pnlButoon: TPanel
       Top = 519
       Width = 1480
-      ExplicitTop = 517
-      ExplicitWidth = 1476
+      ExplicitTop = 519
+      ExplicitWidth = 1480
       inherited acttb1: TActionToolBar
         Width = 1478
-        ExplicitWidth = 1474
+        ExplicitWidth = 1478
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 435
+      ExplicitTop = 435
+      ExplicitWidth = 1480
+      Width = 1480
     end
   end
   inherited pnlTitulo: TPanel
     Width = 1490
     Caption = 'Movimenta'#231#227'o de Boletas Banc'#225'rias'
-    ExplicitWidth = 1486
+    ExplicitWidth = 1490
     object btnConfiguracao: TBitBtn
       AlignWithMargins = True
       Left = 1452
@@ -512,7 +521,6 @@ inherited FrmMovBoleto: TFrmMovBoleto
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      ExplicitLeft = 1448
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository

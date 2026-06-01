@@ -3,26 +3,32 @@ inherited FrmManPedidoVendaImportarCompra: TFrmManPedidoVendaImportarCompra
   ClientHeight = 537
   ClientWidth = 1111
   OnClose = FormClose
-  ExplicitWidth = 1117
-  ExplicitHeight = 566
-  PixelsPerInch = 96
+  ExplicitWidth = 1127
+  ExplicitHeight = 576
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 491
+    Top = 477
     Width = 1111
     ExplicitTop = 491
     ExplicitWidth = 1111
-    inherited btnFechar: TBitBtn
-      Left = 979
-      ExplicitLeft = 979
-    end
-    inherited btnCancelar: TBitBtn
+    inherited btnCancelar: TcxButton
       Left = 850
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 850
     end
-    inherited btnConfirmar: TBitBtn
+    inherited btnConfirmar: TcxButton
       Left = 978
+      LookAndFeel.SkinName = ''
       ExplicitLeft = 978
+    end
+    inherited btnFechar: TcxButton
+      Left = 979
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 979
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+      TabOrder = 4
     end
     object btnAbrirProdutos: TBitBtn
       Left = 722
@@ -100,19 +106,17 @@ inherited FrmManPedidoVendaImportarCompra: TFrmManPedidoVendaImportarCompra
   end
   inherited pnlDados: TPanel
     Width = 1111
-    Height = 491
+    Height = 477
     ExplicitWidth = 1111
     ExplicitHeight = 491
     inherited pgcManutencao: TPageControl
       Width = 1107
-      Height = 487
+      Height = 473
       ExplicitWidth = 1107
       ExplicitHeight = 487
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 1099
-        ExplicitHeight = 459
+        ExplicitHeight = 445
         inherited pnlDadosPrincipais: TPanel
           Width = 1099
           Height = 459
@@ -209,6 +213,7 @@ inherited FrmManPedidoVendaImportarCompra: TFrmManPedidoVendaImportarCompra
               TabOrder = 1
               object cxgrdbtblvw1: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
+                ScrollbarAnnotations.CustomAnnotations = <>
                 OnEditKeyDown = cxgrdbtblvw1EditKeyDown
                 DataController.DataSource = DMPedidoVenda.dsPEDIDO_COMPRA_ITENS
                 DataController.Summary.DefaultGroupSummaryItems = <>

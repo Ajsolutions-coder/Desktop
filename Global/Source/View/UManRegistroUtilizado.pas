@@ -4,21 +4,9 @@ interface
 
 uses
   Winapi.Windows, System.SysUtils, System.Classes,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UManPadrao,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao,
   Vcl.StdCtrls, Vcl.Buttons,
   Vcl.ExtCtrls,
-
-
-
-
-
-
-
-
-
-
-
-
   Data.DB, cxGridLevel,
   cxGridDBTableView,
   cxGrid, cxGraphics, cxControls, cxLookAndFeels, cxLookAndFeelPainters,
@@ -42,38 +30,50 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, dxSkinWXI,
+  dxUIAClasses, UManPadrao, cxContainer, dxBarBuiltInMenu, dxPSGlbl, dxPSUtl,
+  dxPSEngn, dxPrnPg, dxBkgnd, dxWrap, dxPrnDev, dxPSCompsProvider,
+  dxPSFillPatterns, dxPSEdgePatterns, dxPSPDFExportCore, dxPSPDFExport,
+  cxDrawTextUtils, dxPSPrVwStd, dxPSPrVwAdv, dxPSPrVwRibbon,
+  dxPScxPageControlProducer, dxPScxGridLnk, dxPScxGridLayoutViewLnk,
+  dxPScxEditorProducers, dxPScxExtEditorProducers, FireDAC.Stan.Intf,
+  FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt,
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client, cxImageList, dxPSCore,
+  dxPScxCommon, cxGridCustomPopupMenu, cxGridPopupMenu, cxProgressBar,
+  Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxCheckBox, cxTextEdit, cxMaskEdit,
+  cxDropDownEdit, System.Actions, Vcl.ActnList,
+  Vcl.PlatformDefaultStyleActnCtrls;
 
 type
-  TFrmManRegistroUtilizado = class(TFrmManPadrao)
-    cxgrdRegUtilizado: TcxGrid;
-    cxgrdbtblvw1: TcxGridDBTableView;
-    cxgrdlvl1: TcxGridLevel;
-    cxgrdbclmncxgrdbtblvw1REG_TABELA: TcxGridDBColumn;
-    cxgrdbclmncxgrdbtblvw1REG_ID_REGISTRO: TcxGridDBColumn;
-    cxgrdbclmncxgrdbtblvw1REG_USUARIO: TcxGridDBColumn;
-    cxgrdbclmncxgrdbtblvw1USU_NOME: TcxGridDBColumn;
-    cxgrdbclmncxgrdbtblvw1REG_ACAO: TcxGridDBColumn;
-    cxgrdbclmncxgrdbtblvw1REG_DT_LANCAMENTO: TcxGridDBColumn;
-    pnlLegenda: TPanel;
-    grpLegenda: TGroupBox;
-    img7: TImage;
-    img1: TImage;
-    img3: TImage;
-    lbl2: TLabel;
-    lbl3: TLabel;
-    lbl4: TLabel;
+  TFrmManRegistroUtilizado = class(TFrmCadPadrao)
     ilRegUtilizado: TImageList;
-    img2: TImage;
-    lbl1: TLabel;
     btnDesbloquear: TcxButton;
     btnAtualizar: TcxButton;
+    mntmN1: TMenuItem;
+    mntmDesbloqueartodososregistros1: TMenuItem;
+    actnmngrLegenda: TActionManager;
+    act: TAction;
+    act3: TAction;
+    act1: TAction;
+    act2: TAction;
+    cxgrdbclmnCadastroDBTableView1REG_TABELA: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1REG_ID_REGISTRO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1REG_USUARIO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1USU_NOME: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1REG_ACAO: TcxGridDBColumn;
+    cxgrdbclmnCadastroDBTableView1REG_DT_LANCAMENTO: TcxGridDBColumn;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFecharClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnAtualizarClick(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure mntmDesbloqueartodososregistros1Click(Sender: TObject);
+    procedure actExecute(Sender: TObject);
+    procedure act3Execute(Sender: TObject);
+    procedure act1Execute(Sender: TObject);
+    procedure act2Execute(Sender: TObject);
   private
     { Private declarations }
   public
@@ -87,7 +87,31 @@ implementation
 
 {$R *.dfm}
 
-uses UDMRegistroUtilizado, UClassRegistroUtilizado, UClassGlobal;
+uses UDMRegistroUtilizado, UClassRegistroUtilizado, UClassGlobal, UDMBase;
+
+procedure TFrmManRegistroUtilizado.act1Execute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmManRegistroUtilizado.act2Execute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmManRegistroUtilizado.act3Execute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmManRegistroUtilizado.actExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
 
 procedure TFrmManRegistroUtilizado.btnAtualizarClick(Sender: TObject);
 begin
@@ -156,9 +180,9 @@ procedure TFrmManRegistroUtilizado.FormShow(Sender: TObject);
 begin
   inherited;
   try
-    btnConfirmar.Visible := False;
-    btnCancelar.Visible  := False;
-    btnFechar.Visible    := True;
+    //btnConfirmar.Visible := False;
+    //btnCancelar.Visible  := False;
+    //btnFechar.Visible    := True;
     // Abrir Query
     UClassRegistroUtilizado.AbrirQueryRegistroUtilizado();
   except
@@ -167,6 +191,29 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmManRegistroUtilizado.mntmDesbloqueartodososregistros1Click(
+  Sender: TObject);
+begin
+  inherited;
+  try
+    if (cxgrdCadastro.ActiveLevel = cxgrdCadastroLevel1) then
+    begin
+      if (MessageDlg('Deseja desbloquear todos registros?', mtConfirmation, mbYesNo, 0) = mrYes) then
+      begin
+        UClassRegistroUtilizado.ExcluirTodosRegistrosUtilizados;
+        UClassRegistroUtilizado.FecharRegistroUtilizado;
+        UClassRegistroUtilizado.AbrirQueryRegistroUtilizado;
+      end;
+    end;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+
 end;
 
 end.

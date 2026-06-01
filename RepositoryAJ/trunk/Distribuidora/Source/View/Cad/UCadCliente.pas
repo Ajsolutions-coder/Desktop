@@ -41,7 +41,7 @@ uses
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList, cxProgressBar;
+  dxBarBuiltInMenu, cxImageList, cxProgressBar, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmCadCliente = class(TFrmCadPadrao)
@@ -305,7 +305,6 @@ begin
   cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := False;
   UClassCliente.FecharQueryLista();
   UClassCliente.FecharQueryPermissaoUsuario();
-  DMCliente.fdqryLISTA_CLIENTE.SQL.Text := SqlPadrao;
 end;
 
 procedure TFrmCadCliente.FormKeyDown(Sender: TObject; var Key: Word;
@@ -343,7 +342,7 @@ begin
  // Self.Height := 500;
   //Self.Width := 1150;
   // Guarda Sql Query
-  SqlPadrao := DMCliente.fdqryLISTA_CLIENTE.SQL.Text;
+  DefinirQueryPadrao(DMCliente.fdqryLISTA_CLIENTE);
   // Criar tela de filtro
   Application.CreateForm(TFrmFtrCliente, FrmFtrCliente);
   // Abrir a Query que apresenta os dados no GRID

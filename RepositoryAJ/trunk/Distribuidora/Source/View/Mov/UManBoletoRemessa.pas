@@ -23,7 +23,13 @@ uses
   dxSkinTheAsphaltWorld, dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010,
   dxSkinWhiteprint, dxSkinXmas2008Blue, dxSkinscxPCPainter, System.ImageList,
   cxCheckBox, Vcl.Mask, JvExMask, JvToolEdit, dxSkinMetropolis,
-  dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray;
+  dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations, cxButtons,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManBoletoRemessa = class(TFrmManPadrao)
@@ -39,8 +45,7 @@ type
     cxgrdbclmnCadastroDBTableView1BOL_SACADO_NOME: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1BOL_SACADO_CNPJ_CPF: TcxGridDBColumn;
     cxgrdlvlCadastroLevel1: TcxGridLevel;
-    tsArquivosGerados: TTabSheet;
-    btnGerarRemessa: TBitBtn;
+    tsArquivosGerados: TcxTabSheet;
     pnl1: TPanel;
     grp1: TGroupBox;
     cxgrdArquivosRemessa: TcxGrid;
@@ -62,8 +67,6 @@ type
     img7: TImage;
     lbl5: TLabel;
     img2: TImage;
-    btnCancelarRemessa: TBitBtn;
-    btnConfEnvio: TBitBtn;
     cxgrdbtblvw1BOLC_BANCO: TcxGridDBColumn;
     cxgrdbtblvw1BOLC_BANCO_NOME: TcxGridDBColumn;
     cxgrdbtblvw1BOLC_CEDENTE_AGENCIA: TcxGridDBColumn;
@@ -85,6 +88,9 @@ type
     edtDataInicial: TJvDateEdit;
     btnFiltrar: TBitBtn;
     cxgrdbtblvw1BLTR_NR_REMESSA: TcxGridDBColumn;
+    btnConfEnvio: TcxButton;
+    btnCancelarRemessa: TcxButton;
+    btnGerarRemessa: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure btnFecharClick(Sender: TObject);
     procedure btnGerarRemessaClick(Sender: TObject);
@@ -130,12 +136,12 @@ begin
   end
   else
   begin
-    btnGerarRemessa.Visible    := pgcManutencao.ActivePage = tsDadosPrincipais;
-    btnGerarRemessa.Enabled    := pgcManutencao.ActivePage = tsDadosPrincipais;
-    btnConfEnvio.Visible       := pgcManutencao.ActivePage = tsArquivosGerados;
-    btnConfEnvio.Enabled       := pgcManutencao.ActivePage = tsArquivosGerados;
-    btnCancelarRemessa.Visible := pgcManutencao.ActivePage = tsArquivosGerados;
-    btnCancelarRemessa.Enabled := pgcManutencao.ActivePage = tsArquivosGerados;
+    btnGerarRemessa.Visible    := pgcManutencao.ActivePageIndex = tsDadosPrincipais.PageIndex;
+    btnGerarRemessa.Enabled    := pgcManutencao.ActivePageIndex = tsDadosPrincipais.PageIndex;
+    btnConfEnvio.Visible       := pgcManutencao.ActivePageIndex = tsArquivosGerados.PageIndex;
+    btnConfEnvio.Enabled       := pgcManutencao.ActivePageIndex = tsArquivosGerados.PageIndex;
+    btnCancelarRemessa.Visible := pgcManutencao.ActivePageIndex = tsArquivosGerados.PageIndex;
+    btnCancelarRemessa.Enabled := pgcManutencao.ActivePageIndex = tsArquivosGerados.PageIndex;
   end;
 end;
 

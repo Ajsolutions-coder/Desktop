@@ -1,49 +1,56 @@
 inherited FrmManHospedes: TFrmManHospedes
   Caption = 'Manuten'#231#227'o de H'#243'spedes'
-  ClientHeight = 363
+  ClientHeight = 380
   ClientWidth = 549
-  ExplicitWidth = 555
-  ExplicitHeight = 392
-  PixelsPerInch = 96
+  StyleElements = [seFont, seClient, seBorder]
+  ExplicitWidth = 565
+  ExplicitHeight = 419
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 317
+    Top = 320
     Width = 549
-    ExplicitTop = 317
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 303
     ExplicitWidth = 549
-    inherited btnFechar: TBitBtn
-      Left = 416
-      ExplicitLeft = 416
+    inherited btnCancelar: TcxButton
+      Left = 244
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 244
     end
-    inherited btnCancelar: TBitBtn
-      Left = 291
-      ExplicitLeft = 291
+    inherited btnConfirmar: TcxButton
+      Left = 345
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 345
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 416
-      ExplicitLeft = 416
+    inherited btnFechar: TcxButton
+      Left = 446
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 446
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 549
-    Height = 317
+    Height = 320
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 549
-    ExplicitHeight = 317
+    ExplicitHeight = 303
     inherited pgcManutencao: TPageControl
       Width = 545
-      Height = 313
+      Height = 316
       ExplicitWidth = 545
-      ExplicitHeight = 313
+      ExplicitHeight = 299
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 537
-        ExplicitHeight = 285
+        ExplicitHeight = 288
         inherited pnlDadosPrincipais: TPanel
           Width = 537
-          Height = 285
+          Height = 288
+          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 537
-          ExplicitHeight = 285
+          ExplicitHeight = 271
           object Label8: TLabel
             Left = 185
             Top = 7
@@ -545,7 +552,7 @@ inherited FrmManHospedes: TFrmManHospedes
           object grpObservacao: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 160
+            Top = 163
             Width = 527
             Height = 123
             Margins.Top = 0
@@ -563,6 +570,7 @@ inherited FrmManHospedes: TFrmManHospedes
             Padding.Bottom = 3
             ParentFont = False
             TabOrder = 9
+            ExplicitTop = 146
             object dbmmoPEV_OBSERVACAO: TcxDBMemo
               Left = 5
               Top = 18

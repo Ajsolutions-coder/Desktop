@@ -36,7 +36,8 @@ uses
   dxSkinSpringtime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinTheBezier, dxSkinValentine, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinVS2010,
-  dxSkinWhiteprint, dxSkinXmas2008Blue, dxScrollbarAnnotations;
+  dxSkinWhiteprint, dxSkinXmas2008Blue, dxScrollbarAnnotations, dxSkinWXI,
+  dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManCotacao = class(TFrmManPadrao)
@@ -797,7 +798,7 @@ begin
     TCotacao.AbrirPedidoCompra(DMCotacao.fdqryTB_COTACAOCOT_ID.Asinteger);
     AjustarControleTela('SHOW');
     TCotacao.CalcularValor(vAcaoManutencao);
-    pgcManutencao.ActivePage := tsPedidosCompras;
+    pgcManutencao.ActivePageIndex := tsPedidosCompras.PageIndex;
   except
     on E : Exception do
     begin
@@ -1252,7 +1253,7 @@ procedure TFrmManCotacao.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     if (Key = VK_F1) and (btnImportar.Enabled) and (btnImportar.Visible) then
       btnImportar.Click
@@ -1273,7 +1274,7 @@ begin
       edtPesquisa.SetFocus;
   end
   else
-  if (pgcManutencao.ActivePage = tsPropostas) then
+  if (pgcManutencao.ActivePage.Name = 'tsPropostas') then
   begin
     if (Key = VK_F1) and (btnImportarPropostas.Enabled) and (btnImportarPropostas.Visible) then
       btnImportarPropostas.Click
@@ -1288,7 +1289,7 @@ begin
       edtPesquisarPropostas.SetFocus;
   end
   else
-  if (pgcManutencao.ActivePage = tsFornecedor) then
+  if (pgcManutencao.ActivePage.Name = 'tsFornecedor') then
   begin
     if (Key = VK_F2) and (btnIncluirFornecedores.Enabled) and (btnIncluirFornecedores.Visible) then
       btnIncluirFornecedores.Click
@@ -1309,7 +1310,7 @@ begin
       edtPesquisarForn.SetFocus;
   end
   else
-  if (pgcManutencao.ActivePage = tsPedidosCompras) then
+  if (pgcManutencao.ActivePage.Name = 'tsPedidosCompras') then
   begin
     if (Key = VK_F4) and (btnVisualizarCompra.Enabled) and (btnVisualizarCompra.Visible) then
       btnVisualizarCompra.Click
@@ -1485,23 +1486,23 @@ end;
 procedure TFrmManCotacao.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsDadosPrincipais) then
+  if (pgcManutencao.ActivePage.Name = 'tsDadosPrincipais') then
   begin
     DMCotacao.fdqryLISTA_COTACAO_ITEM.Refresh;
     DMCotacao.fdqryLISTA_COTACAO_PROPOSTA.Refresh;
   end
   else
-  if (pgcManutencao.ActivePage = tsFornecedor) then
+  if (pgcManutencao.ActivePage.Name = 'tsFornecedor') then
   begin
     TCotacaoFornecedor.AbrirQueryLista(ParametroAbertura);
   end
   else
-  if (pgcManutencao.ActivePage = tsPropostas) then
+  if (pgcManutencao.ActivePage.Name = 'tsPropostas') then
   begin
     AbrirFornecedores;
   end
   else
-  if (pgcManutencao.ActivePage = tsPedidosCompras) then
+  if (pgcManutencao.ActivePage.Name = 'tsPedidosCompras') then
   begin
     TCotacao.AbrirPedidoCompra(DMCotacao.fdqryTB_COTACAOCOT_ID.Asinteger);
   end;

@@ -2306,7 +2306,6 @@ object FrmPrincipal: TFrmPrincipal
     Top = 0
     Width = 1370
     Height = 25
-    UseSystemFont = False
     ActionManager = Acoes
     Caption = 'ActionMainMenuBar'
     Color = clMenuBar
@@ -2316,7 +2315,7 @@ object FrmPrincipal: TFrmPrincipal
     ColorMap.UnusedColor = clWhite
     EdgeInner = esNone
     Font.Charset = DEFAULT_CHARSET
-    Font.Color = clBlack
+    Font.Color = clWindowText
     Font.Height = -12
     Font.Name = 'Segoe UI'
     Font.Style = []
@@ -2339,11 +2338,11 @@ object FrmPrincipal: TFrmPrincipal
       end
       item
         Alignment = taCenter
-        Width = 200
+        Width = 220
       end
       item
         Alignment = taCenter
-        Width = 150
+        Width = 130
       end
       item
         Alignment = taCenter
@@ -2378,6 +2377,7 @@ object FrmPrincipal: TFrmPrincipal
     ShowHint = True
     TabOrder = 2
     Transparent = False
+    Visible = False
     object btnGrafico: TToolButton
       Left = 0
       Top = 0
@@ -2473,6 +2473,11 @@ object FrmPrincipal: TFrmPrincipal
                     ImageIndex = 7
                   end
                   item
+                    Action = act_Cad_Situacao
+                    Caption = '&Situa'#231#227'o'
+                    ImageIndex = 179
+                  end
+                  item
                     Action = act_Cad_Devolucao_Motivo
                     Caption = '&Motivo de Devolu'#231#227'o'
                     ImageIndex = 135
@@ -2510,6 +2515,7 @@ object FrmPrincipal: TFrmPrincipal
                   item
                     Action = act_Cad_Unidade_Medida
                     Caption = '&Unidades de Medida'
+                    ImageIndex = 171
                   end
                   item
                     Action = act_Exportacao_Busca_Preco
@@ -2559,6 +2565,7 @@ object FrmPrincipal: TFrmPrincipal
                   item
                     Action = act_Cad_Grupo_Tributos
                     Caption = '&Grupos de Tributos'
+                    ImageIndex = 78
                   end
                   item
                     Action = act_Cad_CFOP
@@ -2591,9 +2598,14 @@ object FrmPrincipal: TFrmPrincipal
                     ImageIndex = 53
                   end
                   item
-                    Action = act_Cad_Permissao_Usuario
+                    Action = act_Cad_Permissoes_ECF
                     Caption = 'Pe&rmiss'#245'es dos Usu'#225'rios Pr'#233'-venda'
                     ImageIndex = 119
+                  end
+                  item
+                    Action = act_Conf_Formulario
+                    Caption = '&Formul'#225'rios Sistema'
+                    ImageIndex = 87
                   end
                   item
                     Action = act_Cad_Senha_Liberacao
@@ -2661,15 +2673,17 @@ object FrmPrincipal: TFrmPrincipal
               item
                 Action = act_Mov_Recepcao_Pedido
                 Caption = '&Recep'#231#227'o de Pedidos'
+                ImageIndex = 132
               end
               item
                 Action = act_Mov_Pedido_Compra
                 Caption = 'P&edidos de Compra'
-                ImageIndex = 27
+                ImageIndex = 192
               end
               item
                 Action = act_Mov_Carga
                 Caption = '&Montagem de Carga'
+                ImageIndex = 142
               end
               item
                 Action = act_Mov_Devolucao
@@ -2685,11 +2699,6 @@ object FrmPrincipal: TFrmPrincipal
                 Action = act_Gerar_Inventario
                 Caption = '&Invent'#225'rio de Estoque'
                 ImageIndex = 42
-              end
-              item
-                Action = act_Mov_Acerto_Estoque
-                Caption = 'A&certo de Estoque'
-                ImageIndex = 29
               end
               item
                 Action = act_Mov_Ficha_Producao
@@ -2772,6 +2781,7 @@ object FrmPrincipal: TFrmPrincipal
               item
                 Action = act_Mov_Bordero_Negociacao
                 Caption = 'Border'#244' de &Negocia'#231#227'o'
+                ImageIndex = 118
               end
               item
                 Action = act_Mov_Bordero_Comp_Cartao
@@ -3072,15 +3082,42 @@ object FrmPrincipal: TFrmPrincipal
               item
                 Action = act_Mov_Auditoria
                 Caption = '&Auditoria'
-                ImageIndex = 60
+                ImageIndex = 186
               end
               item
                 Action = act_Sis_Registro_Utilizado
                 Caption = '&Registros Utilizados'
+                ImageIndex = 185
               end
               item
                 Action = act_Fast_Report
                 Caption = '&FastReport'
+                ImageIndex = 184
+              end
+              item
+                Action = act_Conf_Importacao_Wgestor
+                Caption = '&Importa'#231#227'o Dados Outos Sistemas'
+                ImageIndex = 153
+              end
+              item
+                Action = act_Rel_Gerador
+                Caption = '&Gerador de Relat'#243'rios'
+                ImageIndex = 81
+              end
+              item
+                Action = act_Sis_Impressoes
+                Caption = '&Controle Impress'#245'es'
+                ImageIndex = 95
+              end
+              item
+                Action = act_Man_Controle_Sequencial
+                Caption = 'C&ontrole Sequencial'
+                ImageIndex = 135
+              end
+              item
+                Action = act_Skin
+                Caption = 'S&kins do Sistema'
+                ImageIndex = 48
               end
               item
                 Action = act_Sis_Logoff
@@ -3099,10 +3136,12 @@ object FrmPrincipal: TFrmPrincipal
               item
                 Action = act_Conf_Formulario
                 Caption = '&Formul'#225'rios Sistema'
+                ImageIndex = 87
               end
               item
                 Action = act_Conf_Importacao_Wgestor
-                Caption = '&Importar dados do WGestor'
+                Caption = '&Importa'#231#227'o Dados Outos Sistemas'
+                ImageIndex = 153
               end>
             Caption = 'C&onfigura'#231#245'es'
           end>
@@ -3156,6 +3195,21 @@ object FrmPrincipal: TFrmPrincipal
             Action = act_Mov_Orcamento
             Caption = 'P&r'#233'-Venda'
             ImageIndex = 22
+          end
+          item
+            Action = act_Mov_Nota_Fiscal_Servico
+            Caption = 'Not&as Fiscais Servi'#231'o - NFS-e'
+            ImageIndex = 189
+          end
+          item
+            Action = act_Mov_Hospedagem
+            Caption = 'Contro&le Hospedagem'
+            ImageIndex = 191
+          end
+          item
+            Action = act_Mov_Pedido_Compra
+            Caption = 'Pe&didos de Compra'
+            ImageIndex = 192
           end>
         ActionBar = BarraPadrao
       end>
@@ -3227,8 +3281,9 @@ object FrmPrincipal: TFrmPrincipal
       OnExecute = act_Cad_CidadeExecute
     end
     object act_Conf_Formulario: TAction
-      Category = 'Configura'#231#245'es'
+      Category = 'Sistema'
       Caption = 'Formul'#225'rios Sistema'
+      ImageIndex = 87
       OnExecute = act_Conf_FormularioExecute
     end
     object act_Sis_Logoff: TAction
@@ -3495,15 +3550,16 @@ object FrmPrincipal: TFrmPrincipal
       OnExecute = act_Rel_Contas_ReceberExecute
     end
     object act_Conf_Importacao_Wgestor: TAction
-      Category = 'Configura'#231#245'es'
-      Caption = 'Importar dados do WGestor'
+      Category = 'Sistema'
+      Caption = 'Importa'#231#227'o Dados Outos Sistemas'
+      ImageIndex = 153
       OnExecute = act_Conf_Importacao_WgestorExecute
     end
     object act_Mov_Auditoria: TAction
-      Category = 'Documentos Fiscais'
+      Category = 'Sistema'
       Caption = 'Auditoria'
       Hint = 'Auditoria'
-      ImageIndex = 60
+      ImageIndex = 186
       OnExecute = act_Mov_AuditoriaExecute
     end
     object act_Rel_Nota_Fiscal: TAction
@@ -3552,12 +3608,6 @@ object FrmPrincipal: TFrmPrincipal
       ImageIndex = 86
       OnExecute = act_Cad_ColaboradorExecute
     end
-    object act_Mov_Acerto_Estoque: TAction
-      Category = 'Movimenta'#231#245'es'
-      Caption = 'Acerto de Estoque'
-      ImageIndex = 29
-      OnExecute = act_Mov_Acerto_EstoqueExecute
-    end
     object act_Mov_Pedido_Venda: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Pedidos de Venda'
@@ -3573,7 +3623,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Sis_Registro_Utilizado: TAction
       Category = 'Sistema'
       Caption = 'Registros Utilizados'
-      ImageIndex = 104
+      ImageIndex = 185
       OnExecute = act_Sis_Registro_UtilizadoExecute
     end
     object act_Mov_Recepcao_Pedido: TAction
@@ -3586,7 +3636,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Pedido_Compra: TAction
       Category = 'Movimenta'#231#245'es'
       Caption = 'Pedidos de Compra'
-      ImageIndex = 27
+      ImageIndex = 192
       OnExecute = act_Mov_Pedido_CompraExecute
     end
     object act_Mov_Boleto: TAction
@@ -3960,7 +4010,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Sis_Gerenciamento: TAction
       Category = 'Sistema'
       Caption = 'Gerenciamento'
-      ImageIndex = 105
+      ImageIndex = 183
       OnExecute = act_Sis_GerenciamentoExecute
     end
     object act_Mov_Movimento_Conta: TAction
@@ -3977,7 +4027,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Fast_Report: TAction
       Category = 'Sistema'
       Caption = 'FastReport'
-      ImageIndex = 101
+      ImageIndex = 184
       OnExecute = act_Fast_ReportExecute
     end
     object act_Cad_Estado: TAction
@@ -4190,11 +4240,11 @@ object FrmPrincipal: TFrmPrincipal
       ImageIndex = 97
       OnExecute = act_Mov_NFCeExecute
     end
-    object act_Cad_Permissao_Usuario: TAction
+    object act_Cad_Permissoes_ECF: TAction
       Category = 'Cadastro'
       Caption = 'Permiss'#245'es dos Usu'#225'rios Pr'#233'-venda'
       ImageIndex = 119
-      OnExecute = act_Cad_Permissao_UsuarioExecute
+      OnExecute = act_Cad_Permissoes_ECFExecute
     end
     object act_Rel_Historico_Preco_Produto: TAction
       Category = 'Relat'#243'rios'
@@ -4202,7 +4252,7 @@ object FrmPrincipal: TFrmPrincipal
       OnExecute = act_Rel_Historico_Preco_ProdutoExecute
     end
     object act_Controle_Versao: TAction
-      Category = 'Sistema'
+      Category = 'Restaurante'
       Caption = 'Controle de Vers'#245'es'
       ImageIndex = 102
       OnExecute = act_Controle_VersaoExecute
@@ -4215,7 +4265,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Cad_Apto: TAction
       Category = 'Hotel'
       Caption = 'Apartamento'
-      ImageIndex = 97
+      ImageIndex = 190
       OnExecute = act_Cad_AptoExecute
     end
     object act_Cad_Tipo_Apto: TAction
@@ -4223,6 +4273,7 @@ object FrmPrincipal: TFrmPrincipal
       Caption = 'Tipo Apartamento'
       ImageIndex = 98
       Visible = False
+      OnExecute = act_Cad_Tipo_AptoExecute
     end
     object act_Caixa_E_mail: TAction
       Category = 'Hotel'
@@ -4233,7 +4284,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Mov_Hospedagem: TAction
       Category = 'Hotel'
       Caption = 'Controle Hospedagem'
-      ImageIndex = 99
+      ImageIndex = 191
       OnExecute = act_Mov_HospedagemExecute
     end
     object act_Mov_Fechamento_Cx_Hotel: TAction
@@ -4311,7 +4362,7 @@ object FrmPrincipal: TFrmPrincipal
     object act_Skin: TAction
       Category = 'Sistema'
       Caption = 'Skins do Sistema'
-      ImageIndex = 116
+      ImageIndex = 48
       OnExecute = act_SkinExecute
     end
     object act_Cad_Adm_Cartao: TAction
@@ -4452,7 +4503,43 @@ object FrmPrincipal: TFrmPrincipal
     object act_Gerar_Incursao: TAction
       Category = 'R'#225'dio'
       Caption = 'Gerar Incurs'#245'es'
+      ImageIndex = 180
       OnExecute = act_Gerar_IncursaoExecute
+    end
+    object act_Painel_iMendes: TAction
+      Category = 'Cadastro'
+      Caption = 'Zyon Sync IA'
+      ImageIndex = 178
+      OnExecute = act_Painel_iMendesExecute
+    end
+    object act_Cad_Situacao: TAction
+      Category = 'Cadastro'
+      Caption = 'Situa'#231#227'o'
+      ImageIndex = 179
+      OnExecute = act_Cad_SituacaoExecute
+    end
+    object act_Mov_Grade_Programacao: TAction
+      Category = 'R'#225'dio'
+      Caption = 'Painel de Programa'#231#227'o'
+      OnExecute = act_Mov_Grade_ProgramacaoExecute
+    end
+    object act_Man_NFCe_Expresso: TAction
+      Category = 'Movimenta'#231#245'es'
+      Caption = 'NFC-e Expresso'
+      ImageIndex = 182
+      OnExecute = act_Man_NFCe_ExpressoExecute
+    end
+    object act_Mov_Nota_Fiscal_Servico: TAction
+      Category = 'Documentos Fiscais'
+      Caption = 'Notas Fiscais Servi'#231'o - NFS-e'
+      ImageIndex = 189
+      OnExecute = act_Mov_Nota_Fiscal_ServicoExecute
+    end
+    object act_Man_Controle_Sequencial: TAction
+      Category = 'Sistema'
+      Caption = 'Controle Sequencial'
+      ImageIndex = 135
+      OnExecute = act_Man_Controle_SequencialExecute
     end
   end
   object CustomizeDlg: TCustomizeDlg
@@ -4478,7 +4565,6 @@ object FrmPrincipal: TFrmPrincipal
     Kind = lfOffice11
     NativeStyle = False
     SkinName = 'UserSkin'
-    UseSkins = False
     Left = 448
     Top = 136
   end

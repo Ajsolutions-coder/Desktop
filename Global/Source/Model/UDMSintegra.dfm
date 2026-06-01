@@ -13,10 +13,11 @@ object DMSintegra: TDMSintegra
       'select '
       '    tb_nota_fiscal_item.nfi_nota_fiscal,'
       '    tb_nota_fiscal_item.nfi_cfop,'
+      '    case '
       
-        '    case when (:pTipo = '#39'N'#39') then coalesce(tb_nota_fiscal_item.n' +
-        'fi_icms_aliq, 0)'
-      '         when (:pTipo = '#39'S'#39') then 0'
+        '        when (:pTipo = '#39'N'#39') then coalesce(tb_nota_fiscal_item.nf' +
+        'i_icms_aliq, 0)'
+      '        when (:pTipo = '#39'S'#39') then 0'
       '    end as nfi_icms_aliq,'
       '    tb_nota_fiscal.nf_entrada_saida,'
       '    tb_nota_fiscal.nf_numero,'
@@ -40,105 +41,120 @@ object DMSintegra: TDMSintegra
       '    tb_cliente.cli_rsocial_nome,'
       '    tb_natureza_operacao.nop_destinatario_remetente,'
       '    tb_natureza_operacao.nop_emitir_receber,'
-      '    tb_estado_cli.est_sigla est_sigla_cli,'
-      '    tb_estado_for.est_sigla est_sigla_for,'
+      '    tb_estado_cli.est_sigla as est_sigla_cli,'
+      '    tb_estado_for.est_sigla as est_sigla_for,'
       '    tb_nota_fiscal.nf_status,'
+      ''
+      '    cast(sum(coalesce(tb_nota_fiscal_item.nfi_valor_total, 0)) '
+      '        as numeric(15,2)) as VALOR_TOTAL,'
+      ''
       
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_valor_total,0)) as Val' +
-        'or_total,'
+        '    cast(sum(coalesce(tb_nota_fiscal_item.nfi_valor_sub_total, 0' +
+        ')) '
+      '        as numeric(15,2)) as VALOR_SUB_TOTAL,'
+      ''
+      '    cast(sum('
+      '        coalesce(tb_nota_fiscal_item.nfi_icms_valor, 0) +'
+      '        coalesce(tb_nota_fiscal_item.nfi_fcp_icms_valor, 0)'
+      '    ) as numeric(15,2)) as VALOR_ICMS,'
+      ''
+      '    cast(sum('
+      '        coalesce(tb_nota_fiscal_item.nfi_icms_bc, 0) +'
+      '        coalesce(tb_nota_fiscal_item.nfi_fcp_icms_bc, 0)'
+      '    ) as numeric(15,2)) as VALOR_BC_ICMS,'
+      ''
+      '    cast(sum('
+      '        coalesce(tb_nota_fiscal_item.nfi_icms_st_valor, 0) +'
+      '        coalesce(tb_nota_fiscal_item.nfi_fcp_st_valor, 0)'
+      '    ) as numeric(15,2)) as VALOR_ST,'
+      ''
       
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_valor_sub_total,0)) as' +
-        ' Valor_Sub_total,'
+        '    cast(sum(coalesce(tb_nota_fiscal_item.nfi_valor_despesas, 0)' +
+        ') '
+      '        as numeric(15,2)) as VALOR_DESPESAS,'
+      ''
       
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_icms_valor,0)+coalesce' +
-        '(tb_nota_fiscal_item.nfi_fcp_icms_valor,0)) as Valor_icms,'
-      
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_icms_bc,0)+coalesce(tb' +
-        '_nota_fiscal_item.nfi_fcp_icms_bc,0)) as Valor_bc_icms,'
-      
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_icms_st_valor,0)+coale' +
-        'sce(tb_nota_fiscal_item.nfi_fcp_st_valor,0)) as Valor_ST,'
-      
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_valor_despesas,0)) as ' +
-        'Valor_Despesas,'
-      
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_valor_desconto,0)) as ' +
-        'Valor_Desconto,'
-      
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_valor_frete,0)) as Val' +
-        'or_Frete,'
-      
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_valor_seguro,0)) as Va' +
-        'lor_Seguro,'
-      
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_ipi_valor,0)) as Valor' +
-        '_IPI'
+        '    cast(sum(coalesce(tb_nota_fiscal_item.nfi_valor_desconto, 0)' +
+        ') '
+      '        as numeric(15,2)) as VALOR_DESCONTO,'
+      ''
+      '    cast(sum(coalesce(tb_nota_fiscal_item.nfi_valor_frete, 0)) '
+      '        as numeric(15,2)) as VALOR_FRETE,'
+      ''
+      '    cast(sum(coalesce(tb_nota_fiscal_item.nfi_valor_seguro, 0)) '
+      '        as numeric(15,2)) as VALOR_SEGURO,'
+      ''
+      '    cast(sum(coalesce(tb_nota_fiscal_item.nfi_ipi_valor, 0)) '
+      '        as numeric(15,2)) as VALOR_IPI'
+      ''
       'from tb_nota_fiscal_item'
+      '   left outer join tb_nota_fiscal '
       
-        '   left outer join tb_nota_fiscal on (tb_nota_fiscal_item.nfi_em' +
-        'presa = tb_nota_fiscal.nf_empresa) and (tb_nota_fiscal_item.nfi_' +
-        'nota_fiscal = tb_nota_fiscal.nf_id)'
+        '        on tb_nota_fiscal_item.nfi_empresa = tb_nota_fiscal.nf_e' +
+        'mpresa'
       
-        '   left outer join tb_fornecedor on (tb_nota_fiscal.nf_empresa =' +
-        ' tb_fornecedor.for_empresa) and (tb_nota_fiscal.nf_fornecedor = ' +
-        'tb_fornecedor.for_id)   '
+        '       and tb_nota_fiscal_item.nfi_nota_fiscal = tb_nota_fiscal.' +
+        'nf_id'
+      ''
+      '   left outer join tb_fornecedor '
+      '        on tb_nota_fiscal.nf_empresa = tb_fornecedor.for_empresa'
       
-        '   left outer join tb_natureza_operacao on (tb_nota_fiscal.nf_em' +
-        'presa = tb_natureza_operacao.nop_empresa) and (tb_nota_fiscal.nf' +
-        '_natureza_operacao = tb_natureza_operacao.nop_id)'
+        '       and tb_nota_fiscal.nf_fornecedor = tb_fornecedor.for_id  ' +
+        ' '
+      ''
+      '   left outer join tb_natureza_operacao '
       
-        '   left outer join tb_cidade tb_cidade_for on (tb_fornecedor.for' +
-        '_cidade = tb_cidade_for.cid_id)'
+        '        on tb_nota_fiscal.nf_empresa = tb_natureza_operacao.nop_' +
+        'empresa'
       
-        '   left outer join tb_estado tb_estado_for on (tb_cidade_for.cid' +
-        '_estado = tb_estado_for.est_id)'
+        '       and tb_nota_fiscal.nf_natureza_operacao = tb_natureza_ope' +
+        'racao.nop_id'
+      ''
+      '   left outer join tb_cidade tb_cidade_for '
+      '        on tb_fornecedor.for_cidade = tb_cidade_for.cid_id'
+      ''
+      '   left outer join tb_estado tb_estado_for '
+      '        on tb_cidade_for.cid_estado = tb_estado_for.est_id'
+      ''
+      '   left outer join tb_cliente '
+      '        on tb_nota_fiscal.nf_empresa = tb_cliente.cli_empresa'
+      '       and tb_nota_fiscal.nf_cliente = tb_cliente.cli_id'
+      ''
+      '   left outer join tb_cidade tb_cidade_cli '
+      '        on tb_cliente.cli_cidade = tb_cidade_cli.cid_id'
+      ''
+      '   left outer join tb_estado tb_estado_cli '
+      '        on tb_cidade_cli.cid_estado = tb_estado_cli.est_id   '
+      ''
+      '   left outer join tb_nota_fiscal_nfe '
       
-        '   left outer join tb_cliente on (tb_nota_fiscal.nf_empresa = tb' +
-        '_cliente.cli_empresa) and (tb_nota_fiscal.nf_cliente = tb_client' +
-        'e.cli_id)'
+        '        on tb_nota_fiscal.nf_empresa = tb_nota_fiscal_nfe.nfe_em' +
+        'presa'
       
-        '   left outer join tb_cidade tb_cidade_cli on (tb_cliente.cli_ci' +
-        'dade = tb_cidade_cli.cid_id)'
-      
-        '   left outer join tb_estado tb_estado_cli on (tb_cidade_cli.cid' +
-        '_estado = tb_estado_cli.est_id)   '
-      
-        '   left outer join tb_nota_fiscal_nfe on (tb_nota_fiscal.nf_empr' +
-        'esa = tb_nota_fiscal_nfe.nfe_empresa) and (tb_nota_fiscal.nf_id ' +
-        '= tb_nota_fiscal_nfe.nfe_notafiscal)'
+        '       and tb_nota_fiscal.nf_id = tb_nota_fiscal_nfe.nfe_notafis' +
+        'cal'
+      ''
       'where '
-      '   ('
-      '      (tb_nota_fiscal_item.nfi_empresa = :nfi_empresa)'
-      '   and '
+      '      tb_nota_fiscal_item.nfi_empresa = :nfi_empresa'
       
-        '      (tb_nota_fiscal.nf_dt_emissao between :data_inicial and :d' +
-        'ata_final)'
-      '   and '
+        '  and tb_nota_fiscal.nf_dt_emissao between :data_inicial and :da' +
+        'ta_final'
       
-        '      ((tb_nota_fiscal.nf_modelo = '#39'55'#39') or (tb_nota_fiscal.nf_m' +
-        'odelo = '#39'01'#39') or (tb_nota_fiscal.nf_modelo = '#39'04'#39') or (tb_nota_f' +
-        'iscal.nf_modelo = '#39'06'#39') or (tb_nota_fiscal.nf_modelo = '#39'22'#39') or ' +
-        '(tb_nota_fiscal.nf_modelo = '#39'29'#39'))'
-      '   and '
-      '      ('
-      '         ('
-      '            (tb_natureza_operacao.nop_emitir_receber = '#39'E'#39')'
-      '         and '
-      '            ('
-      '               (tb_nota_fiscal.nf_status = '#39'T'#39')'
-      '            or '
-      '               (tb_nota_fiscal.nf_status = '#39'E'#39')'
-      '            or '
-      '               (tb_nota_fiscal.nf_status = '#39'C'#39')'
-      '            or'
-      '               (tb_nota_fiscal_nfe.nfe_forma_emissao = 9)'
+        '  and tb_nota_fiscal.nf_modelo in ('#39'55'#39','#39'01'#39','#39'04'#39','#39'06'#39','#39'22'#39','#39'29'#39 +
+        ')'
+      '  and ('
+      '        ('
+      '            tb_natureza_operacao.nop_emitir_receber = '#39'E'#39
+      '            and ('
+      '                   tb_nota_fiscal.nf_status in ('#39'T'#39','#39'E'#39','#39'C'#39')'
+      '                or tb_nota_fiscal_nfe.nfe_forma_emissao = 9'
       '            )'
-      '         )'
-      '      or '
-      '         (tb_natureza_operacao.nop_emitir_receber = '#39'R'#39')'
-      '      )   '
-      '   )'
-      '   group by tb_nota_fiscal_item.nfi_nota_fiscal, '
+      '        )'
+      '        or tb_natureza_operacao.nop_emitir_receber = '#39'R'#39
+      '      )'
+      ''
+      'group by '
+      '    tb_nota_fiscal_item.nfi_nota_fiscal, '
       '    tb_nota_fiscal_item.nfi_cfop, '
       '    nfi_icms_aliq,'
       '    tb_nota_fiscal.nf_entrada_saida,'
@@ -165,7 +181,8 @@ object DMSintegra: TDMSintegra
       '    tb_natureza_operacao.nop_emitir_receber,'
       '    est_sigla_cli,'
       '    est_sigla_for,'
-      '    tb_nota_fiscal.nf_status')
+      '    tb_nota_fiscal.nf_status;'
+      '')
     Left = 336
     Top = 32
     ParamData = <
@@ -202,6 +219,15 @@ object DMSintegra: TDMSintegra
       FieldName = 'NFI_CFOP'
       Origin = 'NFI_CFOP'
       Size = 4
+    end
+    object fdqryLISTA_NOTA_FISCALNFI_ICMS_ALIQ: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'NFI_ICMS_ALIQ'
+      Origin = 'NFI_ICMS_ALIQ'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
     end
     object fdqryLISTA_NOTA_FISCALNF_ENTRADA_SAIDA: TStringField
       AutoGenerateValue = arDefault
@@ -372,7 +398,7 @@ object DMSintegra: TDMSintegra
     object fdqryLISTA_NOTA_FISCALEST_SIGLA_CLI: TStringField
       AutoGenerateValue = arDefault
       FieldName = 'EST_SIGLA_CLI'
-      Origin = 'EST_SIGLA_CLI'
+      Origin = 'EST_SIGLA'
       ProviderFlags = []
       ReadOnly = True
       Size = 2
@@ -380,7 +406,7 @@ object DMSintegra: TDMSintegra
     object fdqryLISTA_NOTA_FISCALEST_SIGLA_FOR: TStringField
       AutoGenerateValue = arDefault
       FieldName = 'EST_SIGLA_FOR'
-      Origin = 'EST_SIGLA_FOR'
+      Origin = 'EST_SIGLA'
       ProviderFlags = []
       ReadOnly = True
       Size = 2
@@ -400,6 +426,7 @@ object DMSintegra: TDMSintegra
       ProviderFlags = []
       ReadOnly = True
       Precision = 18
+      Size = 2
     end
     object fdqryLISTA_NOTA_FISCALVALOR_SUB_TOTAL: TBCDField
       AutoGenerateValue = arDefault
@@ -408,6 +435,7 @@ object DMSintegra: TDMSintegra
       ProviderFlags = []
       ReadOnly = True
       Precision = 18
+      Size = 2
     end
     object fdqryLISTA_NOTA_FISCALVALOR_ICMS: TBCDField
       AutoGenerateValue = arDefault
@@ -443,6 +471,7 @@ object DMSintegra: TDMSintegra
       ProviderFlags = []
       ReadOnly = True
       Precision = 18
+      Size = 2
     end
     object fdqryLISTA_NOTA_FISCALVALOR_DESCONTO: TBCDField
       AutoGenerateValue = arDefault
@@ -451,6 +480,7 @@ object DMSintegra: TDMSintegra
       ProviderFlags = []
       ReadOnly = True
       Precision = 18
+      Size = 2
     end
     object fdqryLISTA_NOTA_FISCALVALOR_FRETE: TBCDField
       AutoGenerateValue = arDefault
@@ -474,15 +504,6 @@ object DMSintegra: TDMSintegra
       AutoGenerateValue = arDefault
       FieldName = 'VALOR_IPI'
       Origin = 'VALOR_IPI'
-      ProviderFlags = []
-      ReadOnly = True
-      Precision = 18
-      Size = 2
-    end
-    object fdqryLISTA_NOTA_FISCALNFI_ICMS_ALIQ: TBCDField
-      AutoGenerateValue = arDefault
-      FieldName = 'NFI_ICMS_ALIQ'
-      Origin = 'NFI_ICMS_ALIQ'
       ProviderFlags = []
       ReadOnly = True
       Precision = 18
@@ -977,67 +998,25 @@ object DMSintegra: TDMSintegra
     Connection = DMBase.fdconBase
     Transaction = fdtrnsSintegra
     SQL.Strings = (
-      'select'
-      '    p.prd_empresa,'
-      '    p.prd_id,'
-      '    p.prd_descricao,'
-      '    p.prd_un_venda,'
-      '    pcb.prdc_cod_barras,'
-      '    n.ncm_codigo'
-      'from tb_produto p'
-      'left join tb_prod_codigo_barras pcb'
-      '       on pcb.prdc_empresa = p.prd_empresa'
-      '      and pcb.prdc_produto = p.prd_id'
-      'left join tb_produto_tributo pt'
-      '       on pt.prdt_empresa = p.prd_empresa'
-      '      and pt.prdt_produto = p.prd_id'
-      'left join tb_ncm n'
-      '       on n.ncm_codigo = p.prd_ncm'
+      'select distinct'
+      '    tb_produto.prd_empresa,'
+      '    tb_produto.prd_id,'
+      '    tb_produto.prd_descricao,'
+      '    tb_produto.prd_un_venda,'
+      '    tb_prod_codigo_barras.prdc_cod_barras,'
+      '    tb_ncm.ncm_codigo'
+      'from tb_produto'
+      
+        '  left join tb_prod_codigo_barras on (tb_produto.prd_empresa = t' +
+        'b_prod_codigo_barras.prdc_empresa) and (tb_produto.prd_id = tb_p' +
+        'rod_codigo_barras.prdc_produto)'
+      
+        '  left join tb_produto_tributo on (tb_produto.prd_empresa = tb_p' +
+        'roduto_tributo.prdt_empresa) and (tb_produto.prd_id = tb_produto' +
+        '_tributo.prdt_produto)'
+      '  left join tb_ncm on (tb_produto.prd_ncm = tb_ncm.ncm_codigo)'
       'where'
-      '    p.prd_empresa = :prd_empresa'
-      'and'
-      '('
-      '    /* NF-e / NF */'
-      '    exists ('
-      '        select 1'
-      '        from tb_nota_fiscal_item nfi'
-      '        join tb_nota_fiscal nf'
-      '             on nf.nf_empresa = nfi.nfi_empresa'
-      '            and nf.nf_id = nfi.nfi_nota_fiscal'
-      '        left join tb_natureza_operacao nop'
-      '             on nop.nop_empresa = nf.nf_empresa'
-      '            and nop.nop_id = nf.nf_natureza_operacao'
-      '        left join tb_nota_fiscal_nfe nfe'
-      '             on nfe.nfe_empresa = nf.nf_empresa'
-      '            and nfe.nfe_notafiscal = nf.nf_id'
-      '        where'
-      '            nfi.nfi_empresa = p.prd_empresa'
-      '        and nfi.nfi_produto = p.prd_id'
-      '        and nf.nf_dt_emissao between :datainicial and :datafinal'
-      '        and nf.nf_status <> '#39'C'#39
-      '        and nf.nf_modelo in ('#39'55'#39','#39'01'#39','#39'04'#39','#39'06'#39','#39'22'#39','#39'29'#39','#39'65'#39')'
-      '        and ('
-      '                (nop.nop_emitir_receber = '#39'E'#39
-      '                 and nf.nf_status in ('#39'T'#39','#39'E'#39','#39'C'#39'))'
-      '             or (nop.nop_emitir_receber = '#39'R'#39')'
-      '             or (nfe.nfe_forma_emissao = 9)'
-      '            )'
-      '    )'
-      ''
-      '    /* NFC-e */'
-      '    or exists ('
-      '        select 1'
-      '        from tb_nota_fiscal_consumidor_item nfci'
-      '        join tb_nota_fiscal_consumidor nfc'
-      '             on nfc.nfc_empresa = nfci.nfci_empresa'
-      '            and nfc.nfc_id = nfci.nfci_numero_nota'
-      '        where'
-      '            nfci.nfci_empresa = p.prd_empresa'
-      '        and nfci.nfci_produto = p.prd_id'
-      '        and nfc.nfc_dt_venda between :datainicial and :datafinal'
-      '    )'
-      ')'
-      'order by p.prd_id;'
+      '    (tb_produto.prd_empresa = :prd_empresa)'
       '')
     Left = 540
     Top = 32
@@ -1047,16 +1026,6 @@ object DMSintegra: TDMSintegra
         DataType = ftInteger
         ParamType = ptInput
         Value = Null
-      end
-      item
-        Name = 'DATAINICIAL'
-        DataType = ftDate
-        ParamType = ptInput
-      end
-      item
-        Name = 'DATAFINAL'
-        DataType = ftDate
-        ParamType = ptInput
       end>
     object fdqryLISTA_PRODUTOPRD_EMPRESA: TIntegerField
       FieldName = 'PRD_EMPRESA'
@@ -2601,101 +2570,12 @@ object DMSintegra: TDMSintegra
       '    tb_prod_codigo_barras.prdc_cod_barras'
       'from tb_produto'
       
-        '   left outer join tb_prod_codigo_barras on (tb_produto.prd_empr' +
-        'esa = tb_prod_codigo_barras.prdc_empresa) and (tb_produto.prd_id' +
-        ' = tb_prod_codigo_barras.prdc_produto)'
+        '   left join tb_prod_codigo_barras on (tb_produto.prd_empresa = ' +
+        'tb_prod_codigo_barras.prdc_empresa) and (tb_produto.prd_id = tb_' +
+        'prod_codigo_barras.prdc_produto)'
       'where'
       '    (tb_produto.prd_empresa = :prd_empresa)'
-      'and'
-      '    not(tb_prod_codigo_barras.prdc_cod_barras is null)'
-      'and'
-      '    (tb_produto.prd_id in ('
-      
-        '                            select distinct (tb_nota_fiscal_item' +
-        '.nfi_produto)'
-      '                            from tb_nota_fiscal_item'
-      
-        '                            left outer join tb_nota_fiscal on (t' +
-        'b_nota_fiscal_item.nfi_empresa = tb_nota_fiscal.nf_empresa) and ' +
-        '(tb_nota_fiscal_item.nfi_nota_fiscal = tb_nota_fiscal.nf_id)'
-      
-        '                            left outer join tb_natureza_operacao' +
-        ' on (tb_nota_fiscal_item.nfi_empresa = tb_natureza_operacao.nop_' +
-        'empresa) and (tb_nota_fiscal_item.nfi_cfop = tb_natureza_operaca' +
-        'o.nop_cfop)'
-      '                            where'
-      
-        '                              tb_nota_fiscal_item.nfi_empresa = ' +
-        'tb_produto.prd_empresa'
-      '                            and'
-      
-        '                              (tb_nota_fiscal.nf_dt_emissao betw' +
-        'een :datainicial and :datafinal)'
-      '                            and '
-      
-        '                              ((tb_nota_fiscal.nf_modelo = 55) o' +
-        'r (tb_nota_fiscal.nf_modelo = 1))'
-      '                            and '
-      '                              ( '
-      
-        '                                 (tb_natureza_operacao.nop_emiti' +
-        'r_receber = '#39'E'#39') and ((tb_nota_fiscal.nf_status = '#39'T'#39') or (tb_no' +
-        'ta_fiscal.nf_status = '#39'C'#39') or (tb_nota_fiscal.nf_status = '#39'E'#39')) '
-      '                               or'
-      
-        '                                 (tb_natureza_operacao.nop_emiti' +
-        'r_receber = '#39'R'#39')'
-      '                               )'
-      
-        '                            order by tb_nota_fiscal.nf_dt_emissa' +
-        'o, tb_nota_fiscal_item.nfi_nota_fiscal, tb_nota_fiscal_item.nfi_' +
-        'sequencia'
-      '                          )'
-      ''
-      'or'
-      '    (tb_produto.prd_id in ('
-      
-        '                            select distinct (tb_cupom_fiscal_ite' +
-        'm.cfii_produto)'
-      '                            from tb_cupom_fiscal_item'
-      
-        '                            left outer join tb_cupom_fiscal on (' +
-        'tb_cupom_fiscal_item.cfii_empresa = tb_cupom_fiscal.cfi_empresa)' +
-        ' and (tb_cupom_fiscal_item.cfii_cupom_fiscal = tb_cupom_fiscal.c' +
-        'fi_id)'
-      '                            where'
-      
-        '                              tb_cupom_fiscal_item.cfii_empresa ' +
-        '= tb_produto.prd_empresa'
-      '                            and'
-      
-        '                              (tb_cupom_fiscal.cfi_dt_emissao be' +
-        'tween :datainicial and :datafinal)'
-      ''
-      
-        '                            order by tb_cupom_fiscal.cfi_dt_emis' +
-        'sao, tb_cupom_fiscal_item.cfii_cupom_fiscal, tb_cupom_fiscal_ite' +
-        'm.cfii_sequencial'
-      '                          )'
-      'or'
-      '   tb_produto.prd_id in ('
-      '                           select'
-      '                             tb_produto.prd_id'
-      '                           from tb_produto'
-      '                           where'
-      
-        '                             (tb_produto.prd_empresa = :prd_empr' +
-        'esa)'
-      '                            and'
-      
-        '                             ((select coalesce (produto_estoque,' +
-        ' 0) from sp_produto_estoque (tb_produto.prd_empresa, tb_produto.' +
-        'prd_id, :data_inventario))  > 0)'
-      '                           )'
-      '               )'
-      ''
-      '   )'
-      'order by tb_produto.prd_id')
+      '')
     Left = 700
     Top = 253
     ParamData = <
@@ -2704,21 +2584,6 @@ object DMSintegra: TDMSintegra
         DataType = ftInteger
         ParamType = ptInput
         Value = Null
-      end
-      item
-        Name = 'DATAINICIAL'
-        DataType = ftDate
-        ParamType = ptInput
-      end
-      item
-        Name = 'DATAFINAL'
-        DataType = ftDate
-        ParamType = ptInput
-      end
-      item
-        Name = 'DATA_INVENTARIO'
-        DataType = ftDate
-        ParamType = ptInput
       end>
     object fdqryREGISTRO_88EANPRD_EMPRESA: TIntegerField
       FieldName = 'PRD_EMPRESA'
@@ -3166,11 +3031,11 @@ object DMSintegra: TDMSintegra
       '    tb_nota_fiscal.nf_dt_emissao,'
       '    tb_nota_fiscal.nf_data_saida,'
       
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_valor_total,0)) as Val' +
-        'or_total,'
+        '    CAST(sum(coalesce(tb_nota_fiscal_item.nfi_valor_total,0)) AS' +
+        ' NUMERIC(15,2)) as Valor_total,'
       
-        '    sum (coalesce(tb_nota_fiscal_item.nfi_ipi_valor,0)) as Valor' +
-        '_IPI'
+        '    CAST(sum(coalesce(tb_nota_fiscal_item.nfi_ipi_valor,0)) AS N' +
+        'UMERIC(15,2)) as Valor_IPI'
       'from tb_nota_fiscal_item'
       
         '   left outer join tb_nota_fiscal on (tb_nota_fiscal_item.nfi_em' +
@@ -3342,14 +3207,6 @@ object DMSintegra: TDMSintegra
       ProviderFlags = []
       ReadOnly = True
     end
-    object fdqryLISTA_REGISTRO_51VALOR_TOTAL: TBCDField
-      AutoGenerateValue = arDefault
-      FieldName = 'VALOR_TOTAL'
-      Origin = 'VALOR_TOTAL'
-      ProviderFlags = []
-      ReadOnly = True
-      Precision = 18
-    end
     object fdqryLISTA_REGISTRO_51VALOR_IPI: TBCDField
       AutoGenerateValue = arDefault
       FieldName = 'VALOR_IPI'
@@ -3374,6 +3231,15 @@ object DMSintegra: TDMSintegra
       ProviderFlags = []
       ReadOnly = True
       Size = 1
+    end
+    object fdqryLISTA_REGISTRO_51VALOR_TOTAL: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_TOTAL'
+      Origin = 'VALOR_TOTAL'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
     end
   end
   object fdqryLISTA_REGISTRO_53: TFDQuery

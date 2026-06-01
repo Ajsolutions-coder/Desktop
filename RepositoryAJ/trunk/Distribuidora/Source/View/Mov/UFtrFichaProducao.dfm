@@ -1,49 +1,52 @@
 inherited FrmFtrFichaProducao: TFrmFtrFichaProducao
   Caption = 'Filtro de Ficha de Produ'#231#227'o'
-  ClientHeight = 310
+  ClientHeight = 317
   ClientWidth = 575
-  ExplicitWidth = 581
-  ExplicitHeight = 339
-  PixelsPerInch = 96
+  ExplicitWidth = 591
+  ExplicitHeight = 356
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 264
+    Top = 257
     Width = 575
-    ExplicitTop = 264
+    ExplicitTop = 250
     ExplicitWidth = 575
-    inherited btnFechar: TBitBtn
-      Left = 443
-      ExplicitLeft = 443
+    inherited btnCancelar: TcxButton
+      Left = 270
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 270
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 442
-      ExplicitLeft = 442
+    inherited btnConfirmar: TcxButton
+      Left = 371
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 371
     end
-    inherited btnCancelar: TBitBtn
-      Left = 314
-      ExplicitLeft = 314
+    inherited btnFechar: TcxButton
+      Left = 472
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 472
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 575
-    Height = 264
+    Height = 257
     ExplicitWidth = 575
-    ExplicitHeight = 264
+    ExplicitHeight = 250
     inherited pgcManutencao: TPageControl
       Width = 571
-      Height = 260
+      Height = 253
       ExplicitWidth = 571
-      ExplicitHeight = 260
+      ExplicitHeight = 246
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 563
-        ExplicitHeight = 232
+        ExplicitHeight = 225
         inherited pnlDadosPrincipais: TPanel
           Width = 563
-          Height = 232
+          Height = 225
           ExplicitWidth = 563
-          ExplicitHeight = 232
+          ExplicitHeight = 218
           object grpCliente: TGroupBox
             AlignWithMargins = True
             Left = 5
@@ -127,7 +130,7 @@ inherited FrmFtrFichaProducao: TFrmFtrFichaProducao
             Left = 5
             Top = 157
             Width = 553
-            Height = 70
+            Height = 63
             Align = alClient
             Caption = '| Produto |'
             Font.Charset = DEFAULT_CHARSET
@@ -137,6 +140,7 @@ inherited FrmFtrFichaProducao: TFrmFtrFichaProducao
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 2
+            ExplicitHeight = 56
             object edtProduto: TJvComboEdit
               Left = 12
               Top = 32

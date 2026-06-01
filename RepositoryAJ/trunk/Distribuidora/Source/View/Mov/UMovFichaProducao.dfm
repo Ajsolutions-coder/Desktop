@@ -1,5 +1,5 @@
 inherited FrmMovFichaProducao: TFrmMovFichaProducao
-  Caption = 'Sistema de Gest'#227'o - Produ'#231#227'o'
+  Caption = 'Ficha de Produ'#231#227'o'
   ClientHeight = 621
   ClientWidth = 974
   OnClose = FormClose
@@ -18,37 +18,45 @@ inherited FrmMovFichaProducao: TFrmMovFichaProducao
       ExplicitWidth = 964
       inherited btnFiltrar: TBitBtn
         Left = 20
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 20
       end
       inherited btnVisualizar: TBitBtn
         Left = 123
+        DoubleBuffered = True
         ExplicitLeft = 123
       end
       inherited btnIncluir: TBitBtn
         Left = 226
+        DoubleBuffered = True
         ExplicitLeft = 226
       end
       inherited btnAlterar: TBitBtn
         Left = 329
+        DoubleBuffered = True
         ExplicitLeft = 329
       end
       inherited btnExcluir: TBitBtn
         Left = 842
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 842
       end
       inherited btnCancelar: TBitBtn
         Left = 432
+        DoubleBuffered = True
         ExplicitLeft = 432
       end
       inherited btnImprimir: TBitBtn
         Left = 535
+        DoubleBuffered = True
         ExplicitLeft = 535
       end
       inherited btnSair: TBitBtn
         Left = 739
+        DoubleBuffered = True
         ExplicitLeft = 739
       end
       inherited btnOpcoes: TcxButton
@@ -59,6 +67,7 @@ inherited FrmMovFichaProducao: TFrmMovFichaProducao
     inherited cxgrdCadastro: TcxGrid
       Width = 964
       Height = 454
+      ExplicitTop = 5
       ExplicitWidth = 964
       ExplicitHeight = 454
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

@@ -25,13 +25,17 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, cxPC, cxButtons;
 
 type
   TfrmManFechamentoCaixaConfig = class(TFrmManPadrao)
     grpImpressao: TGroupBox;
     lbl5: TLabel;
+    lbl6: TLabel;
     dbcbbFCG_TIPO_IMPRESSAO: TJvDBComboBox;
+    dbedtFCG_ARQUIVO_IMPRESSAO: TcxDBTextEdit;
+    btnArquivo: TBitBtn;
     lbl11: TLabel;
     dbcbbFCG_MOSTRAR_PREVIEW: TJvDBComboBox;
     dbcbbFCG_MOSTRAR_IMP: TJvDBComboBox;
@@ -51,6 +55,13 @@ type
     Label3: TLabel;
     chckFCG_SOMAR_PRE_VENDA: TcxDBCheckBox;
     chckFCG_SOMAR_OS: TcxDBCheckBox;
+    chckFCG_POR_DATA: TcxDBCheckBox;
+    lbl1: TLabel;
+    chckFCG_ABRIR_GAVETA: TcxDBCheckBox;
+    Label2: TLabel;
+    dbedtFCG_CONTA_CAIXA: TJvDBComboEdit;
+    edtNomeContaCx: TcxTextEdit;
+    chckFCG_CAIXA_FILIAL: TcxDBCheckBox;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
@@ -59,11 +70,14 @@ type
     procedure dbedtFCG_CX_PADRAO_SUPRIMENTOExit(Sender: TObject);
     procedure dbedtFCG_CX_PADRAO_SANGRIAExit(Sender: TObject);
     procedure dbedtFCG_CX_PADRAO_SANGRIAButtonClick(Sender: TObject);
+    procedure dbedtFCG_CONTA_CAIXAButtonClick(Sender: TObject);
+    procedure dbedtFCG_CONTA_CAIXAExit(Sender: TObject);
 
   private
     { Private declarations }
     procedure CarregarDadosCaixaSuprimento();
     procedure CarregarDadosCaixaSangria();
+    procedure CarregarDadosContaCaixa();
   public
     { Public declarations }
   end;
@@ -164,6 +178,64 @@ begin
   end;
 end;
 
+procedure TfrmManFechamentoCaixaConfig.CarregarDadosContaCaixa;
+var
+  vCaixa: TCaixa;
+begin
+  if (dbedtFCG_CONTA_CAIXA.Text = EmptyStr) then
+  begin
+    edtNomeContaCx.Clear;
+    Exit;
+  end;
+  vCaixa := UClassCaixa.RetornaDadosCaixa(StrToInt(dbedtFCG_CONTA_CAIXA.Text));
+  try
+    if (Acao = 'I') and (vCaixa.PCaxId = 0) then
+    begin
+      MessageDlg('Caixa não encontrado, verifique!', mtWarning, [mbOk], 0);
+      dbedtFCG_CONTA_CAIXA.Clear;
+      dbedtFCG_CONTA_CAIXA.SetFocus;
+      Exit;
+    end;
+    edtNomeContaCx.Text := vCaixa.PCaxNome;
+  finally
+    FreeAndNil(vCaixa);
+  end;
+end;
+
+procedure TfrmManFechamentoCaixaConfig.dbedtFCG_CONTA_CAIXAButtonClick(
+  Sender: TObject);
+begin
+  inherited;
+  try
+    FrmPesquisar := TFrmPesquisar.Create(Self, UClassCaixa.RetornarQueryPesquisa('T'), 900, 400);
+    FrmPesquisar.Caption := FrmPesquisar.Caption + 'Caixas';
+    if (FrmPesquisar.ShowModal = mrOk) then
+    begin
+      DMFechamentoCaixa.fdqryTB_FX_CX_CONFIGFCG_CONTA_CAIXA.AsInteger := DMCaixa.fdqryPESQUISA_CAIXACAX_ID.AsInteger;
+      CarregarDadosContaCaixa;
+      dbedtFCG_CONTA_CAIXA.SetFocus;
+    end;
+  finally
+    FrmPesquisar.Release;
+    UClassCaixa.FecharQueryPesquisa;
+  end;
+
+end;
+
+procedure TfrmManFechamentoCaixaConfig.dbedtFCG_CONTA_CAIXAExit(
+  Sender: TObject);
+begin
+  inherited;
+  try
+    CarregarDadosContaCaixa;
+  except
+    on E : Exception do
+    begin
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
 procedure TfrmManFechamentoCaixaConfig.dbedtFCG_CX_PADRAO_SANGRIAButtonClick(
   Sender: TObject);
 begin
@@ -238,6 +310,7 @@ begin
     dbcbbFCG_TIPO_IMPRESSAO.SetFocus;
     CarregarDadosCaixaSuprimento;
     CarregarDadosCaixaSangria;
+    CarregarDadosContaCaixa;
   except
     on E : Exception do
     begin

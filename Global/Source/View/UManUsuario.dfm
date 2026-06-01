@@ -1,51 +1,59 @@
 inherited FrmManUsuario: TFrmManUsuario
   Caption = 'Manuten'#231#227'o de Usu'#225'rio'
-  ClientHeight = 564
-  ClientWidth = 806
-  ExplicitWidth = 818
-  ExplicitHeight = 602
+  ClientHeight = 497
+  ClientWidth = 884
+  ExplicitWidth = 900
+  ExplicitHeight = 536
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 504
-    Width = 806
-    ExplicitTop = 503
-    ExplicitWidth = 802
+    Top = 437
+    Width = 884
+    ExplicitTop = 437
+    ExplicitWidth = 884
     inherited btnCancelar: TcxButton
-      Left = 602
+      Left = 680
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 497
+      ExplicitLeft = 680
     end
     inherited btnConfirmar: TcxButton
-      Left = 703
+      Left = 781
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 598
+      ExplicitLeft = 781
     end
     inherited btnFechar: TcxButton
-      Left = 501
+      Left = 579
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 365
-      ExplicitTop = 6
+      ExplicitLeft = 579
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
-    Width = 806
-    Height = 504
-    ExplicitWidth = 802
-    ExplicitHeight = 503
-    inherited pgcManutencao: TPageControl
-      Width = 802
-      Height = 500
+    Width = 884
+    Height = 437
+    ExplicitWidth = 884
+    ExplicitHeight = 437
+    inherited pgcManutencao: TcxPageControl
+      Width = 880
+      Height = 433
       ParentFont = False
-      ExplicitWidth = 798
-      ExplicitHeight = 499
-      inherited tsDadosPrincipais: TTabSheet
-        ExplicitWidth = 794
-        ExplicitHeight = 472
+      Properties.ActivePage = tsAcessos
+      ExplicitTop = 2
+      ExplicitWidth = 880
+      ExplicitHeight = 433
+      ClientRectBottom = 433
+      ClientRectRight = 880
+      inherited tsDadosPrincipais: TcxTabSheet
+        ExplicitTop = 24
+        ExplicitWidth = 880
+        ExplicitHeight = 409
         inherited pnlDadosPrincipais: TPanel
-          Width = 794
-          Height = 472
-          ExplicitWidth = 790
-          ExplicitHeight = 471
+          Width = 880
+          Height = 409
+          ExplicitTop = 0
+          ExplicitWidth = 880
+          ExplicitHeight = 409
           object Label1: TLabel
             Left = 17
             Top = 18
@@ -75,7 +83,7 @@ inherited FrmManUsuario: TFrmManUsuario
           end
           object Label3: TLabel
             Left = 17
-            Top = 102
+            Top = 103
             Width = 25
             Height = 13
             Caption = 'Login'
@@ -88,8 +96,8 @@ inherited FrmManUsuario: TFrmManUsuario
             ParentFont = False
           end
           object Label4: TLabel
-            Left = 17
-            Top = 144
+            Left = 212
+            Top = 102
             Width = 30
             Height = 13
             Caption = 'Senha'
@@ -103,7 +111,7 @@ inherited FrmManUsuario: TFrmManUsuario
           end
           object Label5: TLabel
             Left = 17
-            Top = 186
+            Top = 145
             Width = 24
             Height = 13
             Caption = 'Perfil'
@@ -115,8 +123,8 @@ inherited FrmManUsuario: TFrmManUsuario
             ParentFont = False
           end
           object lblAssociar: TLabel
-            Left = 536
-            Top = 60
+            Left = 403
+            Top = 533
             Width = 89
             Height = 13
             Caption = 'Associar Vendedor'
@@ -140,28 +148,9 @@ inherited FrmManUsuario: TFrmManUsuario
             Font.Style = []
             ParentFont = False
           end
-          object lbl3: TLabel
-            Left = 20
-            Top = 417
-            Width = 510
-            Height = 56
-            Alignment = taCenter
-            AutoSize = False
-            Caption = 
-              'Para as altera'#231#245'es surtirem efeito sem fazer LOGOFF, basta ir no' +
-              ' cadastro de empresar, apertar [F3] e logo em seguida [F12].'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clRed
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = []
-            ParentFont = False
-            Layout = tlCenter
-            WordWrap = True
-          end
           object Label6: TLabel
-            Left = 359
-            Top = 60
+            Left = 403
+            Top = 491
             Width = 98
             Height = 13
             Caption = 'Setor Movimenta'#231#227'o'
@@ -193,21 +182,21 @@ inherited FrmManUsuario: TFrmManUsuario
             Properties.CharCase = ecUpperCase
             Properties.ReadOnly = False
             TabOrder = 4
-            Width = 336
+            Width = 383
           end
           object dbedtUSU_LOGIN: TcxDBTextEdit
             Left = 17
-            Top = 118
+            Top = 119
             DataBinding.DataField = 'USU_LOGIN'
             DataBinding.DataSource = DMUsuario.dsTB_USUARIO
             Properties.CharCase = ecUpperCase
             Properties.ReadOnly = False
-            TabOrder = 9
-            Width = 192
+            TabOrder = 7
+            Width = 189
           end
           object dbedtUSU_SENHA: TcxDBTextEdit
-            Left = 17
-            Top = 160
+            Left = 212
+            Top = 119
             DataBinding.DataField = 'USU_SENHA'
             DataBinding.DataSource = DMUsuario.dsTB_USUARIO
             ParentFont = False
@@ -223,7 +212,7 @@ inherited FrmManUsuario: TFrmManUsuario
             Style.Font.Style = []
             Style.IsFontAssigned = True
             TabOrder = 10
-            Width = 192
+            Width = 188
           end
           object cxDBTextEdit4: TcxDBTextEdit
             Left = 17
@@ -245,7 +234,7 @@ inherited FrmManUsuario: TFrmManUsuario
           end
           object dbcbbUSU_PERFIL: TcxDBLookupComboBox
             Left = 17
-            Top = 202
+            Top = 161
             DataBinding.DataField = 'USU_PERFIL'
             DataBinding.DataSource = DMUsuario.dsTB_USUARIO
             Properties.CharCase = ecUpperCase
@@ -257,289 +246,12 @@ inherited FrmManUsuario: TFrmManUsuario
             Properties.ListOptions.ShowHeader = False
             Properties.ListSource = DMUsuarioPerfil.dsTB_USU_PERFIL_PESQUISA
             TabOrder = 11
-            Width = 513
-          end
-          object grpOpcoes: TGroupBox
-            AlignWithMargins = True
-            Left = 17
-            Top = 241
-            Width = 254
-            Height = 170
-            Caption = '| Op'#231#245'es |'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            ParentFont = False
-            TabOrder = 12
-            object chckUSU_FINALIZAR_ORCAMENTO: TcxDBCheckBox
-              Left = 3
-              Top = 25
-              Caption = 'Finalizar Pr'#233'-Venda'
-              DataBinding.DataField = 'USU_FINALIZAR_ORCAMENTO'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clBtnText
-              TabOrder = 0
-            end
-            object chckUSU_VER_CUSTO: TcxDBCheckBox
-              Left = 3
-              Top = 71
-              Caption = 'Visualizar Custo Produto'
-              DataBinding.DataField = 'USU_VER_CUSTO'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ReadOnly = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueGrayed = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clNavy
-              TabOrder = 2
-            end
-            object chckUSU_FILTRAR_FINANCEIRO: TcxDBCheckBox
-              Left = 3
-              Top = 94
-              Caption = 'Filtrar Financeiro'
-              DataBinding.DataField = 'USU_FILTRAR_FINANCEIRO'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ReadOnly = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueGrayed = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clNavy
-              TabOrder = 3
-            end
-            object chckUSU_FILTRAR_ORCAMENTO: TcxDBCheckBox
-              Left = 3
-              Top = 117
-              Caption = 'Filtrar Venda'
-              DataBinding.DataField = 'USU_FILTRAR_ORCAMENTO'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ReadOnly = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueGrayed = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clNavy
-              TabOrder = 4
-            end
-            object cxDBCheckBox7: TcxDBCheckBox
-              Left = 3
-              Top = 140
-              Caption = 'Alterar Data Border'#244' de Pagamento'
-              DataBinding.DataField = 'USU_FILTRAR_ORCAMENTO'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ReadOnly = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueGrayed = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clNavy
-              TabOrder = 5
-              Visible = False
-            end
-            object chckUSU_VER_CUSTO_PRE_VENDA: TcxDBCheckBox
-              Left = 3
-              Top = 48
-              Caption = 'Visualizar Custo (CTRL+P) Pr'#233'-Venda'
-              DataBinding.DataField = 'USU_VER_CUSTO_PRE_VENDA'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clBtnText
-              TabOrder = 1
-            end
-          end
-          object GroupBox1: TGroupBox
-            AlignWithMargins = True
-            Left = 277
-            Top = 241
-            Width = 253
-            Height = 170
-            Caption = '| Visualizar Produtos |'
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            ParentFont = False
-            TabOrder = 13
-            object dbchkUSU_PROD_ACABADO: TcxDBCheckBox
-              Left = 2
-              Top = 25
-              Caption = 'Produtos Acabados'
-              DataBinding.DataField = 'USU_PROD_ACABADO'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clBtnText
-              TabOrder = 0
-            end
-            object dbchkUSU_MAT_PRIMA: TcxDBCheckBox
-              Left = 2
-              Top = 48
-              Caption = 'Mat'#233'ria Prima'
-              DataBinding.DataField = 'USU_MAT_PRIMA'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ReadOnly = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueGrayed = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clNavy
-              TabOrder = 1
-            end
-            object cxDBCheckBox3: TcxDBCheckBox
-              Left = 2
-              Top = 71
-              Caption = 'Embalagem'
-              DataBinding.DataField = 'USU_EMBALAGEM'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ReadOnly = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueGrayed = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clNavy
-              TabOrder = 2
-            end
-            object dbchkUSU_USO_CONSUMO: TcxDBCheckBox
-              Left = 2
-              Top = 94
-              Caption = 'Uso Consumo'
-              DataBinding.DataField = 'USU_USO_CONSUMO'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ReadOnly = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueGrayed = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clNavy
-              TabOrder = 3
-            end
-            object cxDBCheckBox1: TcxDBCheckBox
-              Left = 2
-              Top = 117
-              Caption = 'Balan'#231'a'
-              DataBinding.DataField = 'USU_BALANCA'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ReadOnly = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueGrayed = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clNavy
-              TabOrder = 4
-            end
-            object cxDBCheckBox2: TcxDBCheckBox
-              Left = 2
-              Top = 140
-              Caption = 'Servi'#231'o'
-              DataBinding.DataField = 'USU_SERVICO'
-              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-              ParentFont = False
-              Properties.ReadOnly = False
-              Properties.ValueChecked = 'S'
-              Properties.ValueGrayed = 'S'
-              Properties.ValueUnchecked = 'N'
-              Style.Font.Charset = DEFAULT_CHARSET
-              Style.Font.Color = clNavy
-              Style.Font.Height = -11
-              Style.Font.Name = 'Tahoma'
-              Style.Font.Style = []
-              Style.IsFontAssigned = True
-              StyleDisabled.BorderColor = clWindowText
-              StyleDisabled.TextColor = clNavy
-              TabOrder = 5
-            end
+            Width = 383
           end
           object chckUSU_PRIVILEGIO_ADMINISTRADOR: TcxDBCheckBox
-            Left = 215
+            Left = 246
             Top = 35
-            Caption = 'Conceder privil'#233'gios de Administrador'
+            Caption = 'Privil'#233'gios de administrador'
             DataBinding.DataField = 'USU_PRIVILEGIO_ADMINISTRADOR'
             DataBinding.DataSource = DMUsuario.dsTB_USUARIO
             ParentFont = False
@@ -556,11 +268,12 @@ inherited FrmManUsuario: TFrmManUsuario
             TabOrder = 2
           end
           object chckUSU_SIMULAR_TABLET: TcxDBCheckBox
-            Left = 429
-            Top = 35
+            Left = 244
+            Top = 507
             Caption = 'Trabalhar simulando Tablet'
             DataBinding.DataField = 'USU_SIMULAR_TABLET'
             DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+            Enabled = False
             ParentFont = False
             Properties.ValueChecked = 'S'
             Properties.ValueUnchecked = 'N'
@@ -577,12 +290,13 @@ inherited FrmManUsuario: TFrmManUsuario
             Visible = False
           end
           object dbedtUSU_VENDEDOR: TJvDBComboEdit
-            Left = 536
-            Top = 76
+            Left = 403
+            Top = 549
             Width = 61
             Height = 21
             DataField = 'USU_VENDEDOR'
             DataSource = DMUsuario.dsTB_USUARIO
+            Enabled = False
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
@@ -616,32 +330,33 @@ inherited FrmManUsuario: TFrmManUsuario
               86B89086FF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFF
               00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
             ParentFont = False
-            TabOrder = 7
+            TabOrder = 8
             Visible = False
             OnButtonClick = dbedtUSU_VENDEDORButtonClick
             OnExit = dbedtUSU_VENDEDORExit
             OnKeyDown = dbedtUSU_VENDEDORKeyDown
           end
           object edtVendedor: TcxTextEdit
-            Left = 599
-            Top = 76
+            Left = 466
+            Top = 549
             Enabled = False
             ParentFont = False
             Properties.AutoSelect = False
             Properties.HideSelection = False
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
-            TabOrder = 8
+            TabOrder = 9
             Visible = False
             Width = 108
           end
           object dbedtUSU_SETOR_MOV: TJvDBComboEdit
-            Left = 359
-            Top = 76
+            Left = 403
+            Top = 507
             Width = 61
             Height = 21
             DataField = 'USU_SETOR_MOV'
             DataSource = DMUsuario.dsTB_USUARIO
+            Enabled = False
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
             Font.Height = -11
@@ -676,12 +391,13 @@ inherited FrmManUsuario: TFrmManUsuario
               00FFFF00FFBA968ABB988CB79188FF00FFFF00FFFF00FFFF00FF}
             ParentFont = False
             TabOrder = 5
+            Visible = False
             OnButtonClick = dbedtUSU_SETOR_MOVButtonClick
             OnExit = dbedtUSU_SETOR_MOVExit
           end
           object edtNomeSetor: TcxTextEdit
-            Left = 422
-            Top = 76
+            Left = 466
+            Top = 507
             Enabled = False
             ParentFont = False
             Properties.AutoSelect = False
@@ -689,12 +405,13 @@ inherited FrmManUsuario: TFrmManUsuario
             StyleDisabled.Color = clWindow
             StyleDisabled.TextColor = clBackground
             TabOrder = 6
+            Visible = False
             Width = 108
           end
           object dbcbbUSU_STATUS: TJvDBComboBox
             Left = 87
             Top = 35
-            Width = 122
+            Width = 153
             Height = 22
             Style = csOwnerDrawVariable
             DataField = 'USU_STATUS'
@@ -718,15 +435,885 @@ inherited FrmManUsuario: TFrmManUsuario
             ListSettings.OutfilteredValueFont.Name = 'Tahoma'
             ListSettings.OutfilteredValueFont.Style = []
           end
+          object grpConfEmail: TGroupBox
+            AlignWithMargins = True
+            Left = 5
+            Top = 191
+            Width = 395
+            Height = 210
+            Caption = '| Configura'#231#227'o de email |'
+            Font.Charset = DEFAULT_CHARSET
+            Font.Color = clWindowText
+            Font.Height = -11
+            Font.Name = 'Tahoma'
+            Font.Style = [fsBold]
+            ParentFont = False
+            TabOrder = 12
+            object Label56: TLabel
+              Left = 10
+              Top = 15
+              Width = 22
+              Height = 13
+              Caption = 'Host'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label57: TLabel
+              Left = 143
+              Top = 15
+              Width = 26
+              Height = 13
+              Caption = 'Porta'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label58: TLabel
+              Left = 10
+              Top = 56
+              Width = 28
+              Height = 13
+              Caption = 'E-mail'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label59: TLabel
+              Left = 199
+              Top = 56
+              Width = 30
+              Height = 13
+              Caption = 'Senha'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label60: TLabel
+              Left = 199
+              Top = 99
+              Width = 76
+              Height = 13
+              Caption = 'E-mail Resposta'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label10: TLabel
+              Left = 199
+              Top = 15
+              Width = 58
+              Height = 13
+              Caption = 'Nome e-mail'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object Label11: TLabel
+              Left = 10
+              Top = 99
+              Width = 103
+              Height = 13
+              Caption = 'Nome e-mail resposta'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clNavy
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = []
+              ParentFont = False
+            end
+            object dbedtUSU_EMAIL_HOST: TcxDBTextEdit
+              Left = 10
+              Top = 31
+              DataBinding.DataField = 'USU_EMAIL_HOST'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              TabOrder = 0
+              Width = 127
+            end
+            object dbedtUSU_EMAIL_PORTA: TcxDBTextEdit
+              Left = 143
+              Top = 31
+              DataBinding.DataField = 'USU_EMAIL_PORTA'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              Properties.CharCase = ecUpperCase
+              TabOrder = 1
+              Width = 50
+            end
+            object dbedtUSU_EMAIL_LOGIN: TcxDBTextEdit
+              Left = 10
+              Top = 72
+              DataBinding.DataField = 'USU_EMAIL_LOGIN'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              TabOrder = 3
+              Width = 183
+            end
+            object dbedtUSU_EMAIL_SENHA: TcxDBTextEdit
+              Left = 199
+              Top = 72
+              DataBinding.DataField = 'USU_EMAIL_SENHA'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              Properties.EchoMode = eemPassword
+              TabOrder = 4
+              Width = 183
+            end
+            object dbedtUSU_EMAIL_REPLAY: TcxDBTextEdit
+              Left = 199
+              Top = 115
+              DataBinding.DataField = 'USU_EMAIL_REPLAY'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              TabOrder = 6
+              Width = 183
+            end
+            object grpOpcoesEnvio: TGroupBox
+              AlignWithMargins = True
+              Left = 5
+              Top = 141
+              Width = 385
+              Height = 64
+              Align = alBottom
+              Caption = '| Op'#231#245'es de Envio |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 7
+              object pnlTopoEmail: TPanel
+                Left = 2
+                Top = 15
+                Width = 181
+                Height = 47
+                Align = alLeft
+                BevelOuter = bvNone
+                Caption = 'pnlTopoEmail'
+                ShowCaption = False
+                TabOrder = 0
+                object dbchkUSU_EMAIL_SSL: TcxDBCheckBox
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 0
+                  Margins.Top = 0
+                  Margins.Bottom = 0
+                  Align = alTop
+                  Caption = 'SSL - Conex'#227'o Segura'
+                  DataBinding.DataField = 'USU_EMAIL_SSL'
+                  DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                  ParentFont = False
+                  Properties.ImmediatePost = True
+                  Properties.NullStyle = nssUnchecked
+                  Properties.ValueChecked = 'S'
+                  Properties.ValueUnchecked = 'N'
+                  Style.Font.Charset = DEFAULT_CHARSET
+                  Style.Font.Color = clNavy
+                  Style.Font.Height = -11
+                  Style.Font.Name = 'Tahoma'
+                  Style.Font.Style = []
+                  Style.TransparentBorder = False
+                  Style.IsFontAssigned = True
+                  StyleDisabled.BorderColor = clWindowText
+                  StyleDisabled.TextColor = clBtnText
+                  TabOrder = 0
+                end
+                object dbchkUSU_EMAIL_TSL: TcxDBCheckBox
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 17
+                  Margins.Top = 0
+                  Margins.Bottom = 0
+                  Align = alTop
+                  Caption = 'TLS - Transporte Seguro'
+                  DataBinding.DataField = 'USU_EMAIL_TSL'
+                  DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                  ParentFont = False
+                  Properties.ImmediatePost = True
+                  Properties.NullStyle = nssUnchecked
+                  Properties.ReadOnly = False
+                  Properties.ValueChecked = 'S'
+                  Properties.ValueUnchecked = 'N'
+                  Style.Font.Charset = DEFAULT_CHARSET
+                  Style.Font.Color = clNavy
+                  Style.Font.Height = -11
+                  Style.Font.Name = 'Tahoma'
+                  Style.Font.Style = []
+                  Style.TransparentBorder = False
+                  Style.IsFontAssigned = True
+                  StyleDisabled.BorderColor = clWindowText
+                  StyleDisabled.TextColor = clNavy
+                  TabOrder = 1
+                end
+              end
+              object Panel3: TPanel
+                Left = 183
+                Top = 15
+                Width = 200
+                Height = 47
+                Align = alClient
+                BevelOuter = bvNone
+                Caption = 'pnlTopoEmail'
+                ShowCaption = False
+                TabOrder = 1
+                object dbchkUSU_EMAIL_THREAD: TcxDBCheckBox
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 0
+                  Margins.Top = 0
+                  Margins.Bottom = 0
+                  Align = alTop
+                  Caption = 'Usar Thread'
+                  DataBinding.DataField = 'USU_EMAIL_THREAD'
+                  DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                  ParentFont = False
+                  Properties.ImmediatePost = True
+                  Properties.NullStyle = nssUnchecked
+                  Properties.ReadOnly = False
+                  Properties.ValueChecked = 'S'
+                  Properties.ValueUnchecked = 'N'
+                  Style.Font.Charset = DEFAULT_CHARSET
+                  Style.Font.Color = clNavy
+                  Style.Font.Height = -11
+                  Style.Font.Name = 'Tahoma'
+                  Style.Font.Style = []
+                  Style.TransparentBorder = False
+                  Style.IsFontAssigned = True
+                  StyleDisabled.BorderColor = clWindowText
+                  StyleDisabled.TextColor = clBtnText
+                  TabOrder = 0
+                end
+                object dbchkUSU_EMAIL_CONFIRMA: TcxDBCheckBox
+                  AlignWithMargins = True
+                  Left = 3
+                  Top = 17
+                  Margins.Top = 0
+                  Margins.Bottom = 0
+                  Align = alTop
+                  Caption = 'Confirmacao Leitura'
+                  DataBinding.DataField = 'USU_EMAIL_CONFIRMA'
+                  DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                  ParentFont = False
+                  Properties.ImmediatePost = True
+                  Properties.NullStyle = nssUnchecked
+                  Properties.ReadOnly = False
+                  Properties.ValueChecked = 'S'
+                  Properties.ValueUnchecked = 'N'
+                  Style.Font.Charset = DEFAULT_CHARSET
+                  Style.Font.Color = clNavy
+                  Style.Font.Height = -11
+                  Style.Font.Name = 'Tahoma'
+                  Style.Font.Style = []
+                  Style.TransparentBorder = False
+                  Style.IsFontAssigned = True
+                  StyleDisabled.BorderColor = clWindowText
+                  StyleDisabled.TextColor = clNavy
+                  TabOrder = 1
+                end
+              end
+            end
+            object dbedtUSU_EMAIL_NOME: TcxDBTextEdit
+              Left = 199
+              Top = 31
+              DataBinding.DataField = 'USU_EMAIL_NOME'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              TabOrder = 2
+              Width = 183
+            end
+            object dbedtUSU_EMAIL_REPLAY_NOME: TcxDBTextEdit
+              Left = 10
+              Top = 115
+              DataBinding.DataField = 'USU_EMAIL_REPLAY_NOME'
+              DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+              ParentFont = False
+              TabOrder = 5
+              Width = 183
+            end
+          end
+          object pnl1: TPanel
+            AlignWithMargins = True
+            Left = 413
+            Top = 5
+            Width = 228
+            Height = 399
+            Align = alRight
+            BevelOuter = bvNone
+            TabOrder = 13
+            object grpCensuraPedidoVenda: TGroupBox
+              AlignWithMargins = True
+              Left = 3
+              Top = 174
+              Width = 222
+              Height = 142
+              Align = alTop
+              Caption = '| Pedido de Venda |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 0
+              StyleElements = [seFont, seBorder]
+              object chckUSU_PEDIDO_FORMA_PGTO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 110
+                Align = alTop
+                Caption = 'Alterar Forma de Pagamento'
+                DataBinding.DataField = 'USU_PEDIDO_FORMA_PGTO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 0
+                Transparent = True
+              end
+              object chckUSU_PEDIDO_ALTERAR_VEND: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 64
+                Align = alTop
+                Caption = 'Alterar Vendedor '
+                DataBinding.DataField = 'USU_PEDIDO_ALTERAR_VEND'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 2
+                Transparent = True
+              end
+              object chckUSU_PEDIDO_VALOR_UNITARIO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 41
+                Align = alTop
+                Caption = 'Alterar Valor Unit'#225'rio do Item'
+                DataBinding.DataField = 'USU_PEDIDO_VALOR_UNITARIO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 3
+                Transparent = True
+              end
+              object chckUSU_PEDIDO_QUANTIDADE: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 18
+                Align = alTop
+                Caption = 'Alterar Quantidade do Item'
+                DataBinding.DataField = 'USU_PEDIDO_QUANTIDADE'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 4
+                Transparent = True
+              end
+              object chckUSU_PEDIDO_COMISSAO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 87
+                Align = alTop
+                Caption = 'Alterar Comiss'#227'o Vendedor'
+                DataBinding.DataField = 'USU_PEDIDO_COMISSAO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 1
+                Transparent = True
+              end
+            end
+            object grpOpcoes: TGroupBox
+              AlignWithMargins = True
+              Left = 3
+              Top = 3
+              Width = 222
+              Height = 165
+              Align = alTop
+              Caption = '| Op'#231#245'es |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 1
+              StyleElements = [seFont, seBorder]
+              object chckUSU_FINALIZAR_ORCAMENTO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 18
+                Align = alTop
+                Caption = 'Finalizar Pr'#233'-Venda'
+                DataBinding.DataField = 'USU_FINALIZAR_ORCAMENTO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 0
+                Transparent = True
+              end
+              object chckUSU_VER_CUSTO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 64
+                Align = alTop
+                Caption = 'Visualizar Custo Produto'
+                DataBinding.DataField = 'USU_VER_CUSTO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 2
+                Transparent = True
+              end
+              object chckUSU_FILTRAR_FINANCEIRO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 87
+                Align = alTop
+                Caption = 'Filtrar Financeiro'
+                DataBinding.DataField = 'USU_FILTRAR_FINANCEIRO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 3
+                Transparent = True
+              end
+              object chckUSU_FILTRAR_ORCAMENTO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 110
+                Align = alTop
+                Caption = 'Filtrar Venda'
+                DataBinding.DataField = 'USU_FILTRAR_ORCAMENTO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 4
+                Transparent = True
+              end
+              object chckUSU_FILTRAR_ORCAMENTO1: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 133
+                Align = alTop
+                Caption = 'Alterar Data Border'#244' de Pagamento'
+                DataBinding.DataField = 'USU_FILTRAR_ORCAMENTO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 5
+                Transparent = True
+                Visible = False
+              end
+              object chckUSU_VER_CUSTO_PRE_VENDA: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 41
+                Align = alTop
+                Caption = 'Visualizar Custo (CTRL+P) Pr'#233'-Venda'
+                DataBinding.DataField = 'USU_VER_CUSTO_PRE_VENDA'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 1
+                Transparent = True
+              end
+            end
+            object grpCensuraCliente: TGroupBox
+              AlignWithMargins = True
+              Left = 3
+              Top = 322
+              Width = 222
+              Height = 74
+              Align = alTop
+              Caption = '| Cadastro Clientes |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 2
+              StyleElements = [seFont, seBorder]
+              object chckUSU_CLIENTE_STATUS: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 41
+                Align = alTop
+                Caption = 'Alterar Status'
+                DataBinding.DataField = 'USU_CLIENTE_STATUS'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 0
+                Transparent = True
+              end
+              object chckUSU_CLIENTE_F6: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 18
+                Align = alTop
+                Caption = 'Visualizar [Op'#231#245'es - F6]'
+                DataBinding.DataField = 'USU_CLIENTE_F6'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 1
+                Transparent = True
+              end
+            end
+          end
+          object pnl2: TPanel
+            AlignWithMargins = True
+            Left = 647
+            Top = 5
+            Width = 228
+            Height = 399
+            Align = alRight
+            BevelOuter = bvNone
+            TabOrder = 14
+            object grp2: TGroupBox
+              AlignWithMargins = True
+              Left = 3
+              Top = 3
+              Width = 222
+              Height = 160
+              Align = alTop
+              Caption = '| Visualizar Produtos |'
+              Font.Charset = DEFAULT_CHARSET
+              Font.Color = clWindowText
+              Font.Height = -11
+              Font.Name = 'Tahoma'
+              Font.Style = [fsBold]
+              ParentFont = False
+              TabOrder = 0
+              StyleElements = [seFont, seBorder]
+              object chckUSU_PROD_ACABADO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 18
+                Align = alTop
+                Caption = 'Produtos Acabados'
+                DataBinding.DataField = 'USU_PROD_ACABADO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clBtnText
+                TabOrder = 0
+                Transparent = True
+              end
+              object chckUSU_MAT_PRIMA: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 41
+                Align = alTop
+                Caption = 'Mat'#233'ria Prima'
+                DataBinding.DataField = 'USU_MAT_PRIMA'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 1
+                Transparent = True
+              end
+              object chckUSU_EMBALAGEM: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 64
+                Align = alTop
+                Caption = 'Embalagem'
+                DataBinding.DataField = 'USU_EMBALAGEM'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 2
+                Transparent = True
+              end
+              object chckUSU_USO_CONSUMO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 87
+                Align = alTop
+                Caption = 'Uso Consumo'
+                DataBinding.DataField = 'USU_USO_CONSUMO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 3
+                Transparent = True
+              end
+              object chckUSU_BALANCA: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 110
+                Align = alTop
+                Caption = 'Balan'#231'a'
+                DataBinding.DataField = 'USU_BALANCA'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 4
+                Transparent = True
+              end
+              object chckUSU_SERVICO: TcxDBCheckBox
+                AlignWithMargins = True
+                Left = 5
+                Top = 133
+                Align = alTop
+                Caption = 'Servi'#231'o'
+                DataBinding.DataField = 'USU_SERVICO'
+                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
+                ParentFont = False
+                Properties.ReadOnly = False
+                Properties.ValueChecked = 'S'
+                Properties.ValueGrayed = 'S'
+                Properties.ValueUnchecked = 'N'
+                Style.Font.Charset = DEFAULT_CHARSET
+                Style.Font.Color = clNavy
+                Style.Font.Height = -11
+                Style.Font.Name = 'Tahoma'
+                Style.Font.Style = []
+                Style.TransparentBorder = False
+                Style.IsFontAssigned = True
+                StyleDisabled.BorderColor = clWindowText
+                StyleDisabled.TextColor = clNavy
+                TabOrder = 5
+                Transparent = True
+              end
+            end
+          end
         end
       end
-      object tsPermissoes: TTabSheet
+      object tsPermissoes: TcxTabSheet
         Caption = 'Permiss'#245'es'
         ImageIndex = 1
         object pnlControlePermissoes: TPanel
           Left = 0
-          Top = 435
-          Width = 794
+          Top = 372
+          Width = 880
           Height = 37
           Align = alBottom
           BevelInner = bvRaised
@@ -895,8 +1482,8 @@ inherited FrmManUsuario: TFrmManUsuario
         object pnlPermissoes: TPanel
           Left = 0
           Top = 0
-          Width = 794
-          Height = 435
+          Width = 880
+          Height = 372
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
@@ -907,8 +1494,8 @@ inherited FrmManUsuario: TFrmManUsuario
           object cxgrdPermissoes: TcxGrid
             Left = 2
             Top = 2
-            Width = 790
-            Height = 431
+            Width = 876
+            Height = 368
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -951,7 +1538,7 @@ inherited FrmManUsuario: TFrmManUsuario
               end
               object GridAcessoDBTableViewFORM_DESCRICAO: TcxGridDBColumn
                 DataBinding.FieldName = 'FORM_DESCRICAO'
-                Width = 386
+                Width = 623
               end
               object GridAcessoDBTableViewUPER_INCLUIR: TcxGridDBColumn
                 DataBinding.FieldName = 'UPER_INCLUIR'
@@ -999,27 +1586,33 @@ inherited FrmManUsuario: TFrmManUsuario
               OptionsView.Indicator = True
               object cxgrdbclmnAcessoDBTableView1FLkpEmpresa: TcxGridDBColumn
                 DataBinding.FieldName = 'FLkpEmpresa'
+                DataBinding.IsNullValueType = True
                 Visible = False
                 GroupIndex = 0
               end
               object cxgrdbclmnAcessoDBTableView1ACESSO_FORM: TcxGridDBColumn
                 DataBinding.FieldName = 'ACESSO_FORM'
+                DataBinding.IsNullValueType = True
               end
               object cxgrdbclmnAcessoDBTableView1FLkpForm: TcxGridDBColumn
                 DataBinding.FieldName = 'FLkpForm'
+                DataBinding.IsNullValueType = True
               end
               object cxgrdbclmnAcessoDBTableView1ACESSO_INCLUIR: TcxGridDBColumn
                 DataBinding.FieldName = 'ACESSO_INCLUIR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
                 Properties.ValueChecked = 'V'
                 Properties.ValueUnchecked = 'F'
               end
               object cxgrdbclmnAcessoDBTableView1ACESSO_EXCLUIR: TcxGridDBColumn
                 DataBinding.FieldName = 'ACESSO_EXCLUIR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
               end
               object cxgrdbclmnAcessoDBTableView1ACESSO_ALTERAR: TcxGridDBColumn
                 DataBinding.FieldName = 'ACESSO_ALTERAR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
               end
             end
@@ -1044,29 +1637,35 @@ inherited FrmManUsuario: TFrmManUsuario
               OptionsView.Indicator = True
               object cxgrdbclmnAcessoDBTableView2FLkpEmpresa: TcxGridDBColumn
                 DataBinding.FieldName = 'FLkpEmpresa'
+                DataBinding.IsNullValueType = True
                 Visible = False
                 GroupIndex = 0
               end
               object cxgrdbclmnAcessoDBTableView2ACESSO_FORM: TcxGridDBColumn
                 DataBinding.FieldName = 'ACE_FORM'
+                DataBinding.IsNullValueType = True
               end
               object cxgrdbclmnAcessoDBTableView2FLkpForm: TcxGridDBColumn
                 DataBinding.FieldName = 'FLkpForm'
+                DataBinding.IsNullValueType = True
               end
               object cxgrdbclmnAcessoDBTableView2ACESSO_INCLUIR: TcxGridDBColumn
                 DataBinding.FieldName = 'ACE_INCLUIR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
                 Properties.ValueChecked = 'V'
                 Properties.ValueUnchecked = 'F'
               end
               object cxgrdbclmnAcessoDBTableView2ACESSO_EXCLUIR: TcxGridDBColumn
                 DataBinding.FieldName = 'ACE_EXCLUIR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
                 Properties.ValueChecked = 'V'
                 Properties.ValueUnchecked = 'F'
               end
               object cxgrdbclmnAcessoDBTableView2ACESSO_ALTERAR: TcxGridDBColumn
                 DataBinding.FieldName = 'ACE_ALTERAR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
                 Properties.ValueChecked = 'V'
                 Properties.ValueUnchecked = 'F'
@@ -1078,26 +1677,25 @@ inherited FrmManUsuario: TFrmManUsuario
           end
         end
       end
-      object tsAcessos: TTabSheet
+      object tsAcessos: TcxTabSheet
         Caption = 'Logins no Sistema'
         ImageIndex = 2
         object pnlLogins: TPanel
           Left = 0
           Top = 0
-          Width = 794
-          Height = 472
+          Width = 880
+          Height = 409
           Align = alClient
           BevelInner = bvRaised
           BevelOuter = bvLowered
           Caption = 'pnlLogins'
-          ParentBackground = False
           ShowCaption = False
           TabOrder = 0
           object cxgrdLogins: TcxGrid
             Left = 2
             Top = 2
-            Width = 790
-            Height = 438
+            Width = 876
+            Height = 375
             Align = alClient
             Font.Charset = DEFAULT_CHARSET
             Font.Color = clWindowText
@@ -1106,7 +1704,6 @@ inherited FrmManUsuario: TFrmManUsuario
             Font.Style = []
             ParentFont = False
             TabOrder = 0
-            ExplicitHeight = 412
             object cxGridDBTableView1: TcxGridDBTableView
               PopupMenu = pmCancelar
               Navigator.Buttons.CustomButtons = <>
@@ -1198,27 +1795,33 @@ inherited FrmManUsuario: TFrmManUsuario
               OptionsView.Indicator = True
               object cxGridDBColumn8: TcxGridDBColumn
                 DataBinding.FieldName = 'FLkpEmpresa'
+                DataBinding.IsNullValueType = True
                 Visible = False
                 GroupIndex = 0
               end
               object cxGridDBColumn9: TcxGridDBColumn
                 DataBinding.FieldName = 'ACESSO_FORM'
+                DataBinding.IsNullValueType = True
               end
               object cxGridDBColumn10: TcxGridDBColumn
                 DataBinding.FieldName = 'FLkpForm'
+                DataBinding.IsNullValueType = True
               end
               object cxGridDBColumn11: TcxGridDBColumn
                 DataBinding.FieldName = 'ACESSO_INCLUIR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
                 Properties.ValueChecked = 'V'
                 Properties.ValueUnchecked = 'F'
               end
               object cxGridDBColumn12: TcxGridDBColumn
                 DataBinding.FieldName = 'ACESSO_EXCLUIR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
               end
               object cxGridDBColumn13: TcxGridDBColumn
                 DataBinding.FieldName = 'ACESSO_ALTERAR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
               end
             end
@@ -1243,29 +1846,35 @@ inherited FrmManUsuario: TFrmManUsuario
               OptionsView.Indicator = True
               object cxGridDBColumn14: TcxGridDBColumn
                 DataBinding.FieldName = 'FLkpEmpresa'
+                DataBinding.IsNullValueType = True
                 Visible = False
                 GroupIndex = 0
               end
               object cxGridDBColumn15: TcxGridDBColumn
                 DataBinding.FieldName = 'ACE_FORM'
+                DataBinding.IsNullValueType = True
               end
               object cxGridDBColumn16: TcxGridDBColumn
                 DataBinding.FieldName = 'FLkpForm'
+                DataBinding.IsNullValueType = True
               end
               object cxGridDBColumn17: TcxGridDBColumn
                 DataBinding.FieldName = 'ACE_INCLUIR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
                 Properties.ValueChecked = 'V'
                 Properties.ValueUnchecked = 'F'
               end
               object cxGridDBColumn18: TcxGridDBColumn
                 DataBinding.FieldName = 'ACE_EXCLUIR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
                 Properties.ValueChecked = 'V'
                 Properties.ValueUnchecked = 'F'
               end
               object cxGridDBColumn19: TcxGridDBColumn
                 DataBinding.FieldName = 'ACE_ALTERAR'
+                DataBinding.IsNullValueType = True
                 PropertiesClassName = 'TcxCheckBoxProperties'
                 Properties.ValueChecked = 'V'
                 Properties.ValueUnchecked = 'F'
@@ -1277,8 +1886,8 @@ inherited FrmManUsuario: TFrmManUsuario
           end
           object pnlLegenda: TPanel
             Left = 2
-            Top = 440
-            Width = 790
+            Top = 377
+            Width = 876
             Height = 30
             Align = alBottom
             BevelInner = bvRaised
@@ -1288,16 +1897,13 @@ inherited FrmManUsuario: TFrmManUsuario
             Font.Height = -11
             Font.Name = 'Tahoma'
             Font.Style = []
-            Padding.Left = 3
-            Padding.Right = 3
-            Padding.Bottom = 3
             ParentFont = False
             TabOrder = 1
             object actntlbracttb1: TActionToolBar
-              Left = 5
+              Left = 2
               Top = 2
-              Width = 780
-              Height = 23
+              Width = 872
+              Height = 26
               ActionManager = actnmngrLegenda
               Align = alClient
               Caption = 'actntlbracttb1'
@@ -1313,197 +1919,9 @@ inherited FrmManUsuario: TFrmManUsuario
               Font.Style = []
               ParentFont = False
               Spacing = 0
-              ExplicitWidth = 1218
-              ExplicitHeight = 25
-            end
-          end
-        end
-      end
-      object tsPedidoVenda: TTabSheet
-        Caption = 'Censuras do Usu'#225'rio'
-        ImageIndex = 3
-        object Panel1: TPanel
-          Left = 0
-          Top = 3
-          Width = 788
-          Height = 483
-          BevelInner = bvRaised
-          BevelOuter = bvLowered
-          ParentBackground = False
-          ShowCaption = False
-          TabOrder = 0
-          object grp1: TGroupBox
-            AlignWithMargins = True
-            Left = 5
-            Top = 5
-            Width = 778
-            Height = 473
-            Align = alClient
-            Font.Charset = DEFAULT_CHARSET
-            Font.Color = clWindowText
-            Font.Height = -11
-            Font.Name = 'Tahoma'
-            Font.Style = [fsBold]
-            ParentFont = False
-            TabOrder = 0
-            object grpCensuraPedidoVenda: TGroupBox
-              Left = 12
-              Top = 8
-              Width = 184
-              Height = 144
-              Caption = '| Pedido de Venda |'
-              TabOrder = 0
-              object chckUSU_PEDIDO_FORMA_PGTO: TcxDBCheckBox
-                Left = 10
-                Top = 112
-                Caption = 'Alterar Forma de Pagamento'
-                DataBinding.DataField = 'USU_PEDIDO_FORMA_PGTO'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ReadOnly = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueGrayed = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clNavy
-                TabOrder = 0
-              end
-              object chckUSU_PEDIDO_ALTERAR_VEND: TcxDBCheckBox
-                Left = 10
-                Top = 68
-                Caption = 'Alterar Vendedor '
-                DataBinding.DataField = 'USU_PEDIDO_ALTERAR_VEND'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ReadOnly = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueGrayed = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clNavy
-                TabOrder = 2
-              end
-              object cxDBCheckBox5: TcxDBCheckBox
-                Left = 10
-                Top = 46
-                Caption = 'Alterar Valor Unit'#225'rio do Item'
-                DataBinding.DataField = 'USU_PEDIDO_VALOR_UNITARIO'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ReadOnly = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueGrayed = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clNavy
-                TabOrder = 3
-              end
-              object cxDBCheckBox4: TcxDBCheckBox
-                Left = 10
-                Top = 24
-                Caption = 'Alterar Quantidade do Item'
-                DataBinding.DataField = 'USU_PEDIDO_QUANTIDADE'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clBtnText
-                TabOrder = 4
-              end
-              object chckUSU_PEDIDO_COMISSAO: TcxDBCheckBox
-                Left = 10
-                Top = 90
-                Caption = 'Alterar Comiss'#227'o Vendedor'
-                DataBinding.DataField = 'USU_PEDIDO_COMISSAO'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ReadOnly = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueGrayed = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clNavy
-                TabOrder = 1
-              end
-            end
-            object grpCensuraCliente: TGroupBox
-              Left = 202
-              Top = 8
-              Width = 184
-              Height = 144
-              Caption = '| Cadastro Clientes |'
-              TabOrder = 1
-              object chckUSU_CLIENTE_STATUS: TcxDBCheckBox
-                Left = 10
-                Top = 24
-                Caption = 'Alterar Status'
-                DataBinding.DataField = 'USU_CLIENTE_STATUS'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clBtnText
-                TabOrder = 0
-              end
-              object chckUSU_CLIENTE_F6: TcxDBCheckBox
-                Left = 10
-                Top = 46
-                Caption = 'Visualizar [Op'#231#245'es - F6]'
-                DataBinding.DataField = 'USU_CLIENTE_F6'
-                DataBinding.DataSource = DMUsuario.dsTB_USUARIO
-                ParentFont = False
-                Properties.ReadOnly = False
-                Properties.ValueChecked = 'S'
-                Properties.ValueGrayed = 'S'
-                Properties.ValueUnchecked = 'N'
-                Style.Font.Charset = DEFAULT_CHARSET
-                Style.Font.Color = clNavy
-                Style.Font.Height = -11
-                Style.Font.Name = 'Tahoma'
-                Style.Font.Style = []
-                Style.IsFontAssigned = True
-                StyleDisabled.BorderColor = clWindowText
-                StyleDisabled.TextColor = clNavy
-                TabOrder = 1
-              end
+              ExplicitLeft = 5
+              ExplicitWidth = 866
+              ExplicitHeight = 23
             end
           end
         end
@@ -1529,8 +1947,8 @@ inherited FrmManUsuario: TFrmManUsuario
     Top = 312
   end
   object pmCancelar: TPopupMenu
-    Left = 648
-    Top = 328
+    Left = 696
+    Top = 552
     object Cancelar1: TMenuItem
       Caption = 'Cancelar'
       OnClick = Cancelar1Click
@@ -1704,8 +2122,8 @@ inherited FrmManUsuario: TFrmManUsuario
         ActionBar = actntlbracttb1
       end>
     Images = DMBase.ilImagens
-    Left = 576
-    Top = 224
+    Left = 696
+    Top = 552
     StyleName = 'Platform Default'
     object actAtivo: TAction
       Category = 'Legenda'

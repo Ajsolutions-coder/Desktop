@@ -2,13 +2,11 @@ inherited frmCadPermissoesECF: TfrmCadPermissoesECF
   Caption = 'Permiss'#245'es Pr'#233'-Venda'
   ClientWidth = 1356
   OnClose = FormClose
-  ExplicitWidth = 1368
-  ExplicitHeight = 628
+  ExplicitWidth = 1372
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1356
-    ExplicitWidth = 1352
-    ExplicitHeight = 548
+    ExplicitWidth = 1356
     inherited pnlControles: TPanel
       Width = 1346
       ExplicitTop = 483
@@ -41,16 +39,19 @@ inherited frmCadPermissoesECF: TfrmCadPermissoesECF
       inherited btnSair: TcxButton
         LookAndFeel.SkinName = ''
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 1346
-      ExplicitWidth = 1342
+      ExplicitWidth = 1346
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'C'#211'DIGO'
           'NOME')
         Text = ''
-        ExplicitWidth = 333
+        ExplicitWidth = 337
         Width = 337
       end
       inherited edtFiltro: TcxTextEdit
@@ -64,7 +65,7 @@ inherited frmCadPermissoesECF: TfrmCadPermissoesECF
         ExplicitWidth = 77
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 619
+        ExplicitWidth = 623
         Width = 623
       end
       inherited btnConfigura: TcxButton
@@ -414,6 +415,9 @@ inherited frmCadPermissoesECF: TfrmCadPermissoesECF
         Width = 1344
         ExplicitWidth = 1340
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Width = 1346
     end
   end
   inherited pnlTitulo: TPanel

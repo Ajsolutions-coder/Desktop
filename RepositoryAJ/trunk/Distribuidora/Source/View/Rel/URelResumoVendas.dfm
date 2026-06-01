@@ -2,46 +2,52 @@ inherited frmRelResumoVendas: TfrmRelResumoVendas
   Caption = 'Relat'#243'rio Resumo de Vendas(Pr'#233'-Venda/Pedidos)'
   ClientHeight = 332
   ClientWidth = 558
+  StyleElements = [seFont, seClient, seBorder]
   ExplicitWidth = 574
   ExplicitHeight = 371
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 272
     Width = 558
-    ExplicitTop = 287
-    ExplicitWidth = 562
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 272
+    ExplicitWidth = 558
     inherited btnCancelar: TBitBtn
-      Left = 301
-      ExplicitLeft = 301
+      Left = 312
+      DoubleBuffered = True
+      ExplicitLeft = 312
     end
     inherited btnConfirmar: TBitBtn
-      Left = 429
+      Left = 434
+      DoubleBuffered = True
       OnClick = btnConfirmarClick
-      ExplicitLeft = 429
+      ExplicitLeft = 434
     end
   end
   inherited pnlDados: TPanel
     Width = 558
     Height = 272
-    ExplicitWidth = 562
-    ExplicitHeight = 287
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 558
+    ExplicitHeight = 272
     inherited pgcManutencao: TPageControl
-      Width = 558
-      Height = 269
-      ExplicitWidth = 558
-      ExplicitHeight = 283
+      Width = 554
+      Height = 268
+      ExplicitWidth = 554
+      ExplicitHeight = 268
       inherited tsFiltros: TTabSheet
-        ExplicitWidth = 550
-        ExplicitHeight = 241
+        ExplicitWidth = 546
+        ExplicitHeight = 240
         inherited pnlFiltros: TPanel
-          Width = 550
-          Height = 241
-          ExplicitWidth = 550
-          ExplicitHeight = 255
+          Width = 546
+          Height = 240
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 546
+          ExplicitHeight = 240
           object pnlOpcoes: TPanel
             Left = 2
             Top = 2
-            Width = 546
+            Width = 542
             Height = 83
             Align = alTop
             BevelInner = bvRaised
@@ -232,7 +238,6 @@ inherited frmRelResumoVendas: TfrmRelResumoVendas
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 546
             object GroupBox1: TGroupBox
               AlignWithMargins = True
               Left = 8
@@ -353,7 +358,6 @@ inherited frmRelResumoVendas: TfrmRelResumoVendas
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 546
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 8
@@ -469,6 +473,7 @@ inherited frmRelResumoVendas: TfrmRelResumoVendas
         inherited pnlConfRDPrint: TPanel
           Width = 550
           Height = 255
+          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 550
           ExplicitHeight = 255
         end

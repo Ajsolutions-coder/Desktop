@@ -337,7 +337,6 @@ type
     fdqryRECEBIMENTO_CONFIG: TFDQuery;
     dsRECEBIMENTO_CONFIG: TDataSource;
     fdqryRECEBIMENTO_CONFIGRCO_EMPRESA: TIntegerField;
-    fdqryRECEBIMENTO_CONFIGRCO_CAMINHO_REIMPRESSAO: TStringField;
     frxReimpressao: TfrxReport;
     fdqryPromissoriasPRO_VALOR_ABERTO: TCurrencyField;
     fdqryIMP_PROMISSORIASVALOR_ABERTO: TBCDField;
@@ -365,6 +364,12 @@ type
     frxRelContasRecMEAnalitico: TfrxReport;
     frxRelContasRecMEAnaliticoQuebra: TfrxReport;
     fdqryRel_Contas_Receber_AnaliticoEMP_FANTASIA: TStringField;
+    fdqryRECEBIMENTO_CONFIGRCO_CLIENTES_DIFERENTES: TStringField;
+    fdqryRECEBIMENTO_CONFIGRCO_QUEBRAR: TIntegerField;
+    fdqryRECEBIMENTO_CONFIGRCO_EXPANDIR: TStringField;
+    fdqryRECEBIMENTO_CONFIGRCO_FUNDO_QUEBRA_COR: TStringField;
+    fdqryRECEBIMENTO_CONFIGRCO_FONTE_QUEBRA_COR: TStringField;
+    fdqryRECEBIMENTO_CONFIGRCO_FONTE_DESTAQUE_COR: TStringField;
     procedure fdqryTB_RECEBIMENTOCalcFields(DataSet: TDataSet);
     procedure fdqryLISTA_RECEBIMENTOCalcFields(DataSet: TDataSet);
   private

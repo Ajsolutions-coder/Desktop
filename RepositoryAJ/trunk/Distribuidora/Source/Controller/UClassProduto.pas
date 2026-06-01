@@ -208,6 +208,7 @@ Type
     FPrdPrecoCusto  : Currency;
     FPrdUNVenda     : string;
     FPrdPrecoVenda  : Currency;
+    FPrdPrecoPrazo  : Currency;
     FPrdLucro       : Currency;
     FPrdPesoLiquido : Currency;
     FPrdPesoBruto   : Currency;
@@ -256,6 +257,8 @@ Type
     FPrdCodigo : String;
     FPrdCodBalanca : Integer;
 
+    FPrdInfAdProd: string;
+
   Published
     property PrdID                 : Integer  read FPrdID                   write FPrdID;
     property PrdCodBarras          : string   read FPrdCodBarras            write FPrdCodBarras;
@@ -268,6 +271,7 @@ Type
     property PrdPrecoCusto         : Currency read FPrdPrecoCusto           write FPrdPrecoCusto;
     property PrdUNVenda            : string   read FPrdUNVenda              write FPrdUNVenda;
     property PrdPrecoVenda         : Currency read FPrdPrecoVenda           write FPrdPrecoVenda;
+    property PrdPrecoPrazo         : Currency read FPrdPrecoPrazo           write FPrdPrecoPrazo;
     property PrdLucro              : Currency read FPrdLucro                write FPrdLucro;
     property PrdPesoLiquido        : Currency read FPrdPesoLiquido          write FPrdPesoLiquido;
     property PrdPesoBruto          : Currency read FPrdPesoBruto            write FPrdPesoBruto;
@@ -317,6 +321,8 @@ Type
     property PrdCodigo             : string read FPrdCodigo                 write FPrdCodigo;
 
     property PrdCodBalanca         : Integer read FPrdCodBalanca            write FPrdCodBalanca;
+
+    property PrdInfAdProd          : string  read FPrdInfAdProd             write FPrdInfAdProd;
   End;
 
   TProdutoItem = Class
@@ -738,6 +744,8 @@ Type
 
   function ConsultarGTIN(pCodBarras: String; pAletarBarras: Boolean; pMostrarMsg: Boolean; pMostrarMsgFrente: Boolean): String;
 
+  function GetTransacaoSeguro(pTransacao: TFDTransaction): TFDTransaction;
+
   var
     // Querys para Lançar a Auditoria
     QryAnterior, QryNovo: TFDQuery;
@@ -754,133 +762,34 @@ Type
     vTipoEstoque, vCodProduto, vTipoProduto: string;
     vNatOp, vIDProduto, vCarga, vCliente: Integer;
     vObjProduto: TProduto;
-
+    vTransacao: TFDTransaction;
 
 implementation
 
 uses UClassAuditoria, UClassUnidadeMedida, UClassGrade, UClassExportarCadastro,
-  UClassEmpresa, UDMEmpresa, UClassCliente, UClassGondola, UClassSetorMov, UDMAcertoEstoque, UClassAcertoEstoque, UClassRegistroUtilizado, UManProduto, USplash, UClassGTIN;
+  UClassEmpresa, UDMEmpresa, UClassCliente, UClassGondola, UClassSetorMov, UDMAcertoEstoque, UClassAcertoEstoque, UClassRegistroUtilizado, UManProduto, USplash, UClassGTIN, UClassProdutoServico;
 
 procedure AbrirQueryLista;
+var
+  SqlPadrao: string;
 begin
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMProduto.fdqryLISTA_PRODUTO);
+
   DMProduto.fdqryLISTA_PRODUTO.Close;
   DMProduto.fdqryLISTA_PRODUTO.SQL.Clear;
-  DMProduto.fdqryLISTA_PRODUTO.Close;
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Clear;
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' select                                                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_empresa,                                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_id,                                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_referencia,                                                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_status,                                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_selecionado,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     (select first 1 tb_prod_codigo_barras.prdc_cod_barras from tb_prod_codigo_barras  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('         where (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('            and (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('            and (tb_prod_codigo_barras.prdc_principal =  ''S'')                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('      ) as prd_cod_barras,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_descricao,                                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_limite_desconto,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_grupo,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_subgrupo,                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_marca,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_un_compra,                                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_custo,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_un_venda,                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_lucro,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_exportar,                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_foto,                                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_ncm,                                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_ligacao,                                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_peso_liquido,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_peso_bruto,                                                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_metragem_cubica,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_fator_volume,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_volume,                                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_controla_estoque,                                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_caixa_master,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case tb_produto.prd_controla_estoque when ''N'' then 0                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                              else tb_produto.prd_estoque_nf           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_estoque_nf,                                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case tb_produto.prd_controla_estoque when ''N'' then 0                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                          else tb_produto.prd_estoque                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_estoque,                                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_estoque_minimo,                                                    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_tipo_produto,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_balanca_tecla,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_balanca_tipo,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_balanca_codigo,                                                    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_prod_grupo.pgru_descricao,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_prod_marca.pmar_descricao,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_cest,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_cst,                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_csosn,                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_aliq,                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_grupo_trib,                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_tipo_produto,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_prod_ligacao.plig_descricao,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_unidade_medida.un_descricao,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_nat,                                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_nat,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_cst_sai,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_aliq_sai,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_cst_ent,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_aliq_ent,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_cst_sai,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_aliq_sai,                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_cst_ent,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_aliq_ent,                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_aliq,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_aliq,                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_bc_ret,                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_valor_ret,                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_st_bc_ret,                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_st_valor_ret,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_valor_ret,                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_aliq_ret,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_aliq_ret,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_ncm.ncm_status,                                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case when tb_tabela_preco.tbp_tipo = ''A'' then cast(tb_produto.prd_preco_venda + (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          when tb_tabela_preco.tbp_tipo = ''D'' then cast(tb_produto.prd_preco_venda - (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          else 0                                                                                                                                                                                                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_preco_tabela,                                                                                                                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case when (tb_tabela_preco.tbp_tipo = ''A'') and (coalesce(tb_produto.prd_preco_custo, 0) > 0) then cast((((cast(tb_produto.prd_preco_venda + (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                                                                                        - tb_produto.prd_preco_custo) / tb_produto.prd_preco_custo * 100)) as numeric(15,2))                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          when (tb_tabela_preco.tbp_tipo = ''D'') and (coalesce(tb_produto.prd_preco_custo, 0) > 0) then cast((((cast(tb_produto.prd_preco_venda - (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                                                                                        - tb_produto.prd_preco_custo) / tb_produto.prd_preco_custo * 100)) as numeric(15,2))                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          else 0                                                                                                                                                                                                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_markup_tabela,                                                                                                                                                                                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     coalesce(tb_produto.prd_especial, ''N'') as prd_especial,                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda_atacado,                                                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda_shopping,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda_varejo,                                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_valor_prom,                                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_custo1,                                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_custo2,                                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_fornecedor,                                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_codigo_imendes,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_fornecedor.for_rsocial_nome                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  from tb_produto                                                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_prod_grupo on (tb_produto.prd_grupo = tb_prod_grupo.pgru_id) and (tb_produto.prd_empresa = tb_prod_grupo.pgru_empresa)    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_prod_marca on (tb_produto.prd_marca = tb_prod_marca.pmar_id) and (tb_produto.prd_empresa = tb_prod_marca.pmar_empresa)    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_produto_tributo on (tb_produto.prd_empresa = tb_produto_tributo.prdt_empresa) and (tb_produto.prd_id = tb_produto_tributo.prdt_produto) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_prod_ligacao on (tb_produto.prd_empresa = tb_prod_ligacao.plig_empresa) and (tb_produto.prd_ligacao = tb_prod_ligacao.plig_id) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_ncm on (tb_produto.prd_ncm = tb_ncm.ncm_codigo)                                                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_unidade_medida on (tb_produto.prd_un_venda = tb_unidade_medida.un_sigla)                                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_tabela_preco on (tb_tabela_preco.tbp_empresa = :prd_empresa) and (tb_tabela_preco.tbp_id = cast(:pTabela as integer))     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_fornecedor on (tb_produto.prd_empresa = tb_fornecedor.for_empresa) and (tb_produto.prd_fornecedor = tb_fornecedor.for_id) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  where                                                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('      (tb_produto.prd_empresa = :prd_empresa)                                                       ');
+  DMProduto.fdqryLISTA_PRODUTO.SQL.Text := SqlPadrao;
+
+  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' where p.prd_empresa = :prd_empresa ');
   DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    and                                                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('      (tb_produto.prd_status <> ''I'')                                                              ');
+  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('      (p.prd_status <> ''I'')                                                              ');
   DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                                                                                    ');
 
   if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  order by tb_produto.prd_id desc, tb_produto.prd_descricao ')
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  order by p.prd_id desc, p.prd_descricao ')
   else
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  order by tb_produto.prd_descricao ');
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  order by p.prd_descricao ');
 
-  DMProduto.fdqryLISTA_PRODUTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
+  //DMProduto.fdqryLISTA_PRODUTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sql.txt');
 
   DMProduto.fdqryLISTA_PRODUTO.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
   DMProduto.fdqryLISTA_PRODUTO.Open();
@@ -915,134 +824,20 @@ procedure FiltrarQuery(pCampo, pValor: String; pTodaParte, pInativos: Boolean; p
 var
   SqlPadrao: String;
 begin
-  DMProduto.fdqryLISTA_PRODUTO.Close;
+ if (SqlPadrao = EmptyStr) then
+    SqlPadrao := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMProduto.fdqryLISTA_PRODUTO);
+
   DMProduto.fdqryLISTA_PRODUTO.SQL.Clear;
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' select                                                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_empresa,                                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_id,                                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_referencia,                                                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_status,                                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_selecionado,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     (select first 1 tb_prod_codigo_barras.prdc_cod_barras from tb_prod_codigo_barras  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('         where (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('            and (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('            and (tb_prod_codigo_barras.prdc_principal =  ''S'')                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('      ) as prd_cod_barras,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_descricao,                                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_limite_desconto,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_grupo,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_subgrupo,                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_marca,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_un_compra,                                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_custo,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_un_venda,                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_lucro,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_exportar,                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_foto,                                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_ncm,                                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_ligacao,                                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_peso_liquido,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_peso_bruto,                                                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_metragem_cubica,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_fator_volume,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_volume,                                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_controla_estoque,                                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_caixa_master,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case tb_produto.prd_controla_estoque when ''N'' then 0                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                              else tb_produto.prd_estoque_nf           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_estoque_nf,                                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case tb_produto.prd_controla_estoque when ''N'' then 0                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                          else tb_produto.prd_estoque                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_estoque,                                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_estoque_minimo,                                                    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_tipo_produto,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_balanca_tecla,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_balanca_tipo,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_balanca_codigo,                                                    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_prod_grupo.pgru_descricao,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_prod_marca.pmar_descricao,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_cest,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_cst,                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_csosn,                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_aliq,                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_grupo_trib,                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_tipo_produto,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_prod_ligacao.plig_descricao,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_unidade_medida.un_descricao,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_nat,                                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_nat,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_cst_sai,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_aliq_sai,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_cst_ent,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_aliq_ent,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_cst_sai,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_aliq_sai,                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_cst_ent,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_aliq_ent,                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_aliq,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_aliq,                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_bc_ret,                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_valor_ret,                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_st_bc_ret,                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_st_valor_ret,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_valor_ret,                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_aliq_ret,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_aliq_ret,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_ncm.ncm_status,                                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case when tb_tabela_preco.tbp_tipo = ''A'' then cast(tb_produto.prd_preco_venda + (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          when tb_tabela_preco.tbp_tipo = ''D'' then cast(tb_produto.prd_preco_venda - (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          else 0                                                                                                                                                                                                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_preco_tabela,                                                                                                                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case when (tb_tabela_preco.tbp_tipo = ''A'') and (coalesce(tb_produto.prd_preco_custo, 0) > 0) then cast((((cast(tb_produto.prd_preco_venda + (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                                                                                        - tb_produto.prd_preco_custo) / tb_produto.prd_preco_custo * 100)) as numeric(15,2))                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          when (tb_tabela_preco.tbp_tipo = ''D'') and (coalesce(tb_produto.prd_preco_custo, 0) > 0) then cast((((cast(tb_produto.prd_preco_venda - (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                                                                                        - tb_produto.prd_preco_custo) / tb_produto.prd_preco_custo * 100)) as numeric(15,2))                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          else 0                                                                                                                                                                                                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_markup_tabela,                                                                                                                                                                                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     coalesce(tb_produto.prd_especial, ''N'') as prd_especial,                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda_atacado,                                                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda_shopping,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda_varejo,                                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_valor_prom,                                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_custo1,                                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_custo2,                                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_fornecedor,                                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_codigo_imendes,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_fornecedor.for_rsocial_nome                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  from tb_produto                                                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_prod_grupo on (tb_produto.prd_grupo = tb_prod_grupo.pgru_id) and (tb_produto.prd_empresa = tb_prod_grupo.pgru_empresa)    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_prod_marca on (tb_produto.prd_marca = tb_prod_marca.pmar_id) and (tb_produto.prd_empresa = tb_prod_marca.pmar_empresa)    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_produto_tributo on (tb_produto.prd_empresa = tb_produto_tributo.prdt_empresa) and (tb_produto.prd_id = tb_produto_tributo.prdt_produto) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_prod_ligacao on (tb_produto.prd_empresa = tb_prod_ligacao.plig_empresa) and (tb_produto.prd_ligacao = tb_prod_ligacao.plig_id) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_ncm on (tb_produto.prd_ncm = tb_ncm.ncm_codigo)                                                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_unidade_medida on (tb_produto.prd_un_venda = tb_unidade_medida.un_sigla)                                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_tabela_preco on (tb_tabela_preco.tbp_empresa = :prd_empresa) and (tb_tabela_preco.tbp_id = cast(:pTabela as integer))     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_fornecedor on (tb_produto.prd_empresa = tb_fornecedor.for_empresa) and (tb_produto.prd_fornecedor = tb_fornecedor.for_id) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' where (tb_produto.prd_empresa = :prd_empresa)                                                                                                   ');
+  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(SqlPadrao);
+  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' where (p.prd_empresa = :prd_empresa) ');
 
   if not(pInativos) then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_status <> ''I'') ');
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (p.prd_status <> ''I'') ');
 
    if (pValor <> EmptyStr) then
      DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (UPPER(prd_status) = ' + QuotedStr(pValor) + ')');
 
-//  if (pValor <> EmptyStr) then
-//  begin
-////    if (pCampo = 'prd_cod_barras') then
-////    begin
-//      DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  and ((tb_produto.prd_id in ');
-//      DMProduto.fdqryLISTA_PRODUTO.SQL.Add('       (select tb_prod_codigo_barras.prdc_produto from tb_prod_codigo_barras ');
-//      DMProduto.fdqryLISTA_PRODUTO.SQL.Add('         where (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                      ');
-//      DMProduto.fdqryLISTA_PRODUTO.SQL.Add('         and (tb_prod_codigo_barras.prdc_cod_barras  like ' + QuotedStr(Trim(TGlobal.GetInstance.iif(pTodaParte, '%' + pValor, pValor)) + '%') + ')))');
-////    end
-////    else
-//      DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  or (UPPER(prd_descricao) like ' + QuotedStr(Trim(TGlobal.GetInstance.iif(pTodaParte, '%' + pValor, pValor)) + '%') + ')');
-//      DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  or (UPPER(prd_id) like ' + QuotedStr(Trim(TGlobal.GetInstance.iif(pTodaParte, '%' + pValor, pValor)) + '%') + ')');
-//      DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  or (UPPER(prd_referencia) like ' + QuotedStr(Trim(TGlobal.GetInstance.iif(pTodaParte, '%' + pValor, pValor)) + '%') + '))');
-//  end;
-
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' order by tb_produto.prd_descricao');
+  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' order by p.prd_descricao');
 
 //  DMProduto.fdqryLISTA_PRODUTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sqlconsultaproduto.txt');
 
@@ -1052,176 +847,113 @@ begin
   DMProduto.fdqryLISTA_PRODUTO.Open();
 end;
 
-procedure FiltrarQueryProduto(pCodigo, pStatus, pGrupo, pSubGrupo, pMarca, pTipoProd, pChassi, pFornecedor :string; pInativos: Boolean; pDataInicial, pDataFinal: TDate);
+procedure FiltrarQueryProduto(
+  pCodigo, pStatus, pGrupo, pSubGrupo, pMarca, pTipoProd, pChassi, pFornecedor: string;
+  pInativos: Boolean;
+  pDataInicial, pDataFinal: TDate
+);
 var
-  SqlPadrao: String;
+  SqlPadrao: string;
 begin
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMProduto.fdqryLISTA_PRODUTO);
+
   DMProduto.fdqryLISTA_PRODUTO.Close;
   DMProduto.fdqryLISTA_PRODUTO.SQL.Clear;
-  DMProduto.fdqryLISTA_PRODUTO.Close;
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Clear;
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' select                                                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_empresa,                                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_id,                                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_referencia,                                                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_status,                                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_selecionado,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     (select first 1 tb_prod_codigo_barras.prdc_cod_barras from tb_prod_codigo_barras  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('         where (tb_prod_codigo_barras.prdc_empresa = :prd_empresa)                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('            and (tb_prod_codigo_barras.prdc_produto = tb_produto.prd_id)               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('            and (tb_prod_codigo_barras.prdc_principal =  ''S'')                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('      ) as prd_cod_barras,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_descricao,                                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_limite_desconto,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_grupo,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_subgrupo,                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_marca,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_un_compra,                                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_custo,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_un_venda,                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_lucro,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_exportar,                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_foto,                                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_ncm,                                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_ligacao,                                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_peso_liquido,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_peso_bruto,                                                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_metragem_cubica,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_fator_volume,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_volume,                                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_controla_estoque,                                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_caixa_master,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case tb_produto.prd_controla_estoque when ''N'' then 0                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                              else tb_produto.prd_estoque_nf           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_estoque_nf,                                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case tb_produto.prd_controla_estoque when ''N'' then 0                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                          else tb_produto.prd_estoque                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_estoque,                                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_estoque_minimo,                                                    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_tipo_produto,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_balanca_tecla,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_balanca_tipo,                                                      ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_balanca_codigo,                                                    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_prod_grupo.pgru_descricao,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_prod_marca.pmar_descricao,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_cest,                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_cst,                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_csosn,                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_aliq,                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_grupo_trib,                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_tipo_produto,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_prod_ligacao.plig_descricao,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_unidade_medida.un_descricao,                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_nat,                                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_nat,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_cst_sai,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_aliq_sai,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_cst_ent,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_pis_aliq_ent,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_cst_sai,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_aliq_sai,                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_cst_ent,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_confins_aliq_ent,                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_aliq,                                              ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_aliq,                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_bc_ret,                                            ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_valor_ret,                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_st_bc_ret,                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_st_valor_ret,                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_icms_valor_ret,                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_aliq_ret,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto_tributo.prdt_fcp_st_aliq_ret,                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_ncm.ncm_status,                                                                ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case when tb_tabela_preco.tbp_tipo = ''A'' then cast(tb_produto.prd_preco_venda + (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          when tb_tabela_preco.tbp_tipo = ''D'' then cast(tb_produto.prd_preco_venda - (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          else 0                                                                                                                                                                                                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_preco_tabela,                                                                                                                                                          ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     case when (tb_tabela_preco.tbp_tipo = ''A'') and (coalesce(tb_produto.prd_preco_custo, 0) > 0) then cast((((cast(tb_produto.prd_preco_venda + (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                                                                                        - tb_produto.prd_preco_custo) / tb_produto.prd_preco_custo * 100)) as numeric(15,2))                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          when (tb_tabela_preco.tbp_tipo = ''D'') and (coalesce(tb_produto.prd_preco_custo, 0) > 0) then cast((((cast(tb_produto.prd_preco_venda - (tb_produto.prd_preco_venda * (tb_tabela_preco.tbp_desconto_acrescimo / 100)) as numeric(15,4)) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                                                                                        - tb_produto.prd_preco_custo) / tb_produto.prd_preco_custo * 100)) as numeric(15,2))                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          else 0                                                                                                                                                                                                                                   ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     end as prd_markup_tabela,                                                                                                                                                                                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     coalesce(tb_produto.prd_especial, ''N'') as prd_especial,                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda_atacado,                                                        ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda_shopping,                                                       ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_preco_venda_varejo,                                                         ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_valor_prom,                                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_custo1,                                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_custo2,                                                                     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_fornecedor,                                                                 ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_produto.prd_codigo_imendes,                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     tb_fornecedor.for_rsocial_nome                                                             ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('  from tb_produto                                                                               ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_prod_grupo on (tb_produto.prd_grupo = tb_prod_grupo.pgru_id) and (tb_produto.prd_empresa = tb_prod_grupo.pgru_empresa)    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_prod_marca on (tb_produto.prd_marca = tb_prod_marca.pmar_id) and (tb_produto.prd_empresa = tb_prod_marca.pmar_empresa)    ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_produto_tributo on (tb_produto.prd_empresa = tb_produto_tributo.prdt_empresa) and (tb_produto.prd_id = tb_produto_tributo.prdt_produto) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_prod_ligacao on (tb_produto.prd_empresa = tb_prod_ligacao.plig_empresa) and (tb_produto.prd_ligacao = tb_prod_ligacao.plig_id) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_ncm on (tb_produto.prd_ncm = tb_ncm.ncm_codigo)                                                                           ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_unidade_medida on (tb_produto.prd_un_venda = tb_unidade_medida.un_sigla)                                                  ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_tabela_preco on (tb_tabela_preco.tbp_empresa = :prd_empresa) and (tb_tabela_preco.tbp_id = cast(:pTabela as integer))     ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add('    left outer join tb_fornecedor on (tb_produto.prd_empresa = tb_fornecedor.for_empresa) and (tb_produto.prd_fornecedor = tb_fornecedor.for_id) ');
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' where (tb_produto.prd_empresa = :prd_empresa)                                                                                                                        ');
+  DMProduto.fdqryLISTA_PRODUTO.SQL.Text := SqlPadrao;
 
-  if (pCodigo <> EmptyStr) then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_id = ' + pCodigo + ')' );
+  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' where p.prd_empresa = :prd_empresa ');
 
-  if (pStatus <> EmptyStr) then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_status = ' + QuotedStr(pStatus) + ')');
+  if Trim(pCodigo) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and p.prd_id = :pCodigo ');
 
-  if not(pInativos) then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_status <> ''I'') ');
+  if Trim(pStatus) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and p.prd_status = :pStatus ');
 
-  if (pGrupo <> EmptyStr) then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_grupo = ' + pGrupo + ')' );
+  if not pInativos then
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and p.prd_status <> ''I'' ');
 
-  if (pSubGrupo <> EmptyStr) then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_subgrupo = ' + pSubGrupo + ')' );
+  if Trim(pGrupo) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and p.prd_grupo = :pGrupo ');
 
-  if (pMarca <> EmptyStr) then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_marca = ' + pMarca + ')' );
+  if Trim(pSubGrupo) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and p.prd_subgrupo = :pSubGrupo ');
 
-  if (pTipoProd <> EmptyStr) then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_tipo_produto = ' + QuotedStr(pTipoProd) + ')' );
+  if Trim(pMarca) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and p.prd_marca = :pMarca ');
 
-  if (pFornecedor <> EmptyStr) then
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_fornecedor = ' + QuotedStr(pFornecedor) + ')' );
+  if Trim(pTipoProd) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and p.prd_tipo_produto = :pTipoProd ');
 
-  if (pChassi <> EmptyStr) then
+  if Trim(pFornecedor) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and p.prd_fornecedor = :pFornecedor ');
+
+  if Trim(pChassi) <> '' then
   begin
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_id in (select tb_produto_veic_chassi.pvch_produto ');
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                             from tb_produto_veic_chassi               ');
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                            where (tb_produto_veic_chassi.pvch_empresa = tb_produto.prd_empresa) ');
-    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                               and (tb_produto_veic_chassi.pvch_chassi = ' + QuotedStr(pChassi) + ' )))');
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and exists ( ');
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('       select 1 ');
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('         from tb_produto_veic_chassi vc ');
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('        where vc.pvch_empresa = p.prd_empresa ');
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          and vc.pvch_produto = p.prd_id ');
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('          and vc.pvch_chassi = :pChassi ');
+    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('     ) ');
   end;
 
-//  if (pDataInicial > 0) and (pDataFinal > 0) then
-//  begin
-//    DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' and (tb_produto.prd_id in (select first 1 tb_produto_movimento.prdm_produto                                  ');
-//    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                            from tb_produto_movimento                                                         ');
-//    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                            where                                                                             ');
-//    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                                (tb_produto_movimento.prdm_empresa = tb_produto.prd_empresa)                  ');
-//    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                            and (tb_produto_movimento.prdm_produto = tb_produto.prd_id)                       ');
-//    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                            and (tb_produto_movimento.prdm_dt_movimento between :datainicial and :datafinal)  ');
-//    DMProduto.fdqryLISTA_PRODUTO.SQL.Add('                           order by tb_produto_movimento.prdm_dt_movimento desc))                             ');
-//  end;
+  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' order by p.prd_descricao ');
 
-
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Add(' order by tb_produto.prd_descricao');
   DMProduto.fdqryLISTA_PRODUTO.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
 
-//  DMProduto.fdqryLISTA_PRODUTO.SQL.SaveToFile(ExtractFilePath(Application.ExeName) + '/sqlfiltro.txt');
+  if Trim(pCodigo) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.ParamByName('pCodigo').AsInteger := StrToIntDef(Trim(pCodigo), 0);
 
-  DMProduto.fdqryLISTA_PRODUTO.Open();
+  if Trim(pStatus) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.ParamByName('pStatus').AsString := Trim(pStatus);
+
+  if Trim(pGrupo) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.ParamByName('pGrupo').AsInteger := StrToIntDef(Trim(pGrupo), 0);
+
+  if Trim(pSubGrupo) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.ParamByName('pSubGrupo').AsInteger := StrToIntDef(Trim(pSubGrupo), 0);
+
+  if Trim(pMarca) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.ParamByName('pMarca').AsInteger := StrToIntDef(Trim(pMarca), 0);
+
+  if Trim(pTipoProd) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.ParamByName('pTipoProd').AsString := Trim(pTipoProd);
+
+  if Trim(pFornecedor) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.ParamByName('pFornecedor').AsInteger := StrToIntDef(Trim(pFornecedor), 0);
+
+  if Trim(pChassi) <> '' then
+    DMProduto.fdqryLISTA_PRODUTO.ParamByName('pChassi').AsString := Trim(pChassi);
+
+  DMProduto.fdqryLISTA_PRODUTO.Open;
 end;
 
 procedure FiltrarQueryPesquisaProduto(pValor: string; pMostrarInativo: Boolean = False);
+var
+  SqlPadrao: String;
 begin
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.Close;
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.ParamByName('incluir_inativos').AsInteger := ifthen(pMostrarInativo = False, 0, 1);
-  DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUE.Open();
+  SqlPadrao := TGlobal.GetInstance.RetornarCorpoSqlNovo(DMProduto.fdqryPESQUISA_PRODUTO);
+
+  DMProduto.fdqryPESQUISA_PRODUTO.Close;
+  DMProduto.fdqryPESQUISA_PRODUTO.SQL.Clear;
+  DMProduto.fdqryPESQUISA_PRODUTO.SQL.Add(SqlPadrao);
+
+  DMProduto.fdqryPESQUISA_PRODUTO.SQL.Add(' where (p.prd_empresa = :prd_empresa) ');
+
+  if not pMostrarInativo then
+  begin
+    DMProduto.fdqryPESQUISA_PRODUTO.SQL.Add(' and ');
+    DMProduto.fdqryPESQUISA_PRODUTO.SQL.Add(' (p.prd_status <> ''I'') ');
+  end;
+
+  if pValor <> EmptyStr then
+    DMProduto.fdqryPESQUISA_PRODUTO.SQL.Add(pValor);
+
+  DMProduto.fdqryPESQUISA_PRODUTO.SQL.Add(' order by p.prd_descricao ');
+  DMProduto.fdqryPESQUISA_PRODUTO.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
+
+  DMProduto.fdqryPESQUISA_PRODUTO.Open;
 end;
 
 procedure AbrirQuery(pAbertura: TParametro);
@@ -1261,6 +993,9 @@ begin
   // Bijouteria
   UclassProduto.AbrirQueryListaSetorEstoque(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
 
+  // Abrir Query Serviço
+  TProdutoServico.AbrirQueryServico(pAbertura);
+
   // Abrir Query Movimentação Produtos
 //  UclassProduto.AbrirQueryMov(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
 
@@ -1293,245 +1028,316 @@ begin
   UClassProduto.FecharQueryLookup;
 end;
 
-procedure FinalizarCadastro(Botao, Acao: string; pEstoqueLoja: Currency = 0; pEstoqueDeposito: Currency = 0; pImportando: Boolean = False);
+procedure FinalizarCadastro(Botao, Acao: string; pEstoqueLoja: Currency = 0;
+  pEstoqueDeposito: Currency = 0; pImportando: Boolean = False);
 var
-  vProdutoID, vProdutoDescricao: string; // Variavel para armazenar ID e Nome para Auditoria
+  vProdutoID, vProdutoDescricao: string;
   vIdProduto, vUltId: Integer;
   objProdutoMov: TProdutoItem;
+  vUsaTransacaoExterna: Boolean;
 begin
   vIdProduto := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
-  if (Botao = 'CON') then
-  begin
-    vProdutoID := DMProduto.fdqryTB_PRODUTOPRD_ID.AsString;
-    vProdutoDescricao := DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString;
-    if (Acao = 'I') or (Acao = 'A') or (Acao = 'V') or (Acao = 'N') then
-    begin
-      if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
-      begin
-        if (DMProduto.fdqryTB_PRODUTO.Modified) then
-          DMProduto.fdqryTB_PRODUTOPRD_EDITADO.AsString := 'S';
 
-        if (pImportando = False) then
+  if not Assigned(vTransacao) then
+    vTransacao := DMProduto.fdtrnsProduto;
+
+  vUsaTransacaoExterna := (vTransacao <> DMProduto.fdtrnsProduto);
+
+  try
+    if (Botao = 'CON') then
+    begin
+      vProdutoID := DMProduto.fdqryTB_PRODUTOPRD_ID.AsString;
+      vProdutoDescricao := DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString;
+
+      if (Acao = 'I') or (Acao = 'A') or (Acao = 'V') or (Acao = 'N') then
+      begin
+        if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
         begin
-          DMProduto.fdqryTB_PRODUTOPRD_ESTOQUE.AsCurrency := UClassProduto.RetornarEstoqueProduto(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-          DMProduto.fdqryTB_PRODUTOPRD_ESTOQUE_NF.AsCurrency := UClassProduto.RetornarEstoqueProdutoNF(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+          if (DMProduto.fdqryTB_PRODUTO.Modified) then
+            DMProduto.fdqryTB_PRODUTOPRD_EDITADO.AsString := 'S';
+
+          if (pImportando = False) then
+          begin
+            DMProduto.fdqryTB_PRODUTOPRD_ESTOQUE.AsCurrency :=
+              UClassProduto.RetornarEstoqueProduto(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+            DMProduto.fdqryTB_PRODUTOPRD_ESTOQUE_NF.AsCurrency :=
+              UClassProduto.RetornarEstoqueProdutoNF(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+          end;
+
+          DMProduto.fdqryTB_PRODUTO.Post;
         end;
 
-        DMProduto.fdqryTB_PRODUTO.Post;
-      end;
-      // Gravar Tributos
-      // Se os campos de chave pimaria não estivem preenchidos preenche-los
-      if not(DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_EMPRESA.AsInteger > 0) then
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+        if not (DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_EMPRESA.AsInteger > 0) then
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
 
-      if not(DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger > 0) then
-        DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
+        if not (DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger > 0) then
+          DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger :=
+            DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
 
-      if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.State in [dsEdit, dsInsert]) then
-        DMProduto.fdqryTB_PRODUTO_TRIBUTO.Post;
+        if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.State in [dsEdit, dsInsert]) then
+          DMProduto.fdqryTB_PRODUTO_TRIBUTO.Post;
 
-      // Gravar Nutricional
-      if (DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.State in [dsEdit, dsInsert]) then
-        DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Post;
+        // Gravar Serviço
+        if (DMProduto.fdqryTB_PRODUTO_SERVICO.State in [dsEdit, dsInsert]) then
+          TProdutoServico.FinalizarCadastro(Botao, Acao);
 
-      if (Acao = 'I') or (Acao = 'A') then
-      begin
-        vUltId := TGlobal.GetInstance.UltimoSequencial('TB_PRODUTO');
-        if (DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger > vUltId) then
+        if Assigned(DMProduto.fdqryTB_PRODUTO_NUTRICIONAL) then
         begin
-          TGlobal.GetInstance.AtualizarSequencia('TB_PRODUTO', DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger, True);
-          //vIdProduto := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
+          if (DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.State in [dsEdit, dsInsert]) then
+            DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Post;
+        end;
+
+        if (Acao = 'I') or (Acao = 'A') then
+        begin
+          vUltId := TGlobal.GetInstance.UltimoSequencial('TB_PRODUTO');
+          if (DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger > vUltId) then
+            TGlobal.GetInstance.AtualizarSequencia(
+              'TB_PRODUTO',
+              DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger,
+              True
+            );
+        end;
+
+        if (Acao = 'I') or (Acao = 'A') or (Acao = 'N') then
+        begin
+          UClassProduto.AbrirQueryProdutoHeranca(StrToInt(vProdutoID));
+          UClassProduto.ExportarProdutoEmpresasHeranca(StrToInt(vProdutoID));
+          UClassProduto.ExportarCodigoBarrasEmpresasHeranca;
+          UClassProduto.ExportarProdTributosEmpresasHeranca;
+        end;
+      end
+      else if (Acao = 'E') then
+      begin
+        UClassProduto.ExcluirProdTributoEmpresaHeranca;
+        UClassProduto.ExcluirCodigoBarrasEmpresasHeranca(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+        UClassProduto.ExcluirProdutoEmpresaHeranca;
+
+        UClassProduto.ExcluirProdutoMov(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+        UClassProduto.ExcluirProdutoMovNF(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+        UClassProduto.ExcluirCodigoBarrasProduto(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+
+        if Assigned(DMProduto.fdqryTB_PRODUTO_NUTRICIONAL) then
+        begin
+          if (DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Active) then
+            DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Delete;
+        end;
+
+        if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.Active) and
+           (DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger =
+            DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger) then
+          DMProduto.fdqryTB_PRODUTO_TRIBUTO.Delete;
+
+        DMProduto.fdqryTB_PRODUTO.Delete;
+      end;
+
+      if (Acao <> 'V') then
+      begin
+        QryNovo := DMProduto.fdqryTB_PRODUTO;
+        UClassAuditoria.AuditarQuery(
+          'TB_PRODUTO',
+          'PRODUTOS',
+          vProdutoID,
+          vProdutoDescricao,
+          Acao,
+          GetNow,
+          QryAnterior,
+          QryNovo,
+          vTransacao,
+          TGlobal.GetInstance.UsuId
+        );
+
+        if (Acao = 'A') then
+        begin
+          QryTributosNovo := DMProduto.fdqryTB_PRODUTO_TRIBUTO;
+          UClassAuditoria.AuditarQuery(
+            'TB_PRODUTO',
+            'PRODUTOS TRIBUTOS',
+            vProdutoID,
+            vProdutoDescricao,
+            Acao,
+            GetNow,
+            QryTributosAnterior,
+            QryTributosNovo,
+            vTransacao,
+            TGlobal.GetInstance.UsuId
+          );
+
+          if Assigned(DMProduto.fdqryTB_PRODUTO_NUTRICIONAL) and
+             (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B') then
+          begin
+            QryVeiculoNovo := DMProduto.fdqryTB_PRODUTO_NUTRICIONAL;
+            UClassAuditoria.AuditarQuery(
+              'TB_PRODUTO',
+              'PRODUTO NUTRICIONAL',
+              vProdutoID,
+              vProdutoDescricao,
+              Acao,
+              GetNow,
+              QryVeiculoAnterior,
+              QryVeiculoNovo,
+              vTransacao,
+              TGlobal.GetInstance.UsuId
+            );
+          end;
         end;
       end;
 
-      // Exportar Empresasm que herdam
-      if (Acao = 'I') or (Acao = 'A') or (Acao = 'N') then
+      UClassProduto.FecharQueryMovimentacao;
+      UClassProduto.FecharQueryMovimentacaoNF;
+
+      if (not pImportando) and ((Acao = 'I') or (Acao = 'N')) then
       begin
-        //Abro a tabela com os dados
-        UClassProduto.AbrirQueryProdutoHeranca(StrToInt(vProdutoID));
-        UClassProduto.ExportarProdutoEmpresasHeranca(StrToInt(vProdutoID));
-        UClassProduto.ExportarCodigoBarrasEmpresasHeranca();
-        UClassProduto.ExportarProdTributosEmpresasHeranca();
-      end;
+        objProdutoMov := TProdutoItem.Create;
+        try
+          objProdutoMov.PrdmProduto         := vIdProduto;
+          objProdutoMov.PrdmTipo            := 'IN';
+          objProdutoMov.PrdmDtMovimento     := GetDate;
+          objProdutoMov.PrdmHistorico       := 'INCLUSAO DO PRODUTO';
+          objProdutoMov.PrdmDtLancamento    := GetNow();
+          objProdutoMov.PrdmOrigemMovimento := 'CADASTRO';
+          objProdutoMov.PrdmOrigemNumero    := vIdProduto;
+          objProdutoMov.PrdmUsuario         := TGlobal.GetInstance.UsuId;
 
-    end
-    else
-    if (Acao = 'E') then
-    begin
-      UClassProduto.ExcluirProdTributoEmpresaHeranca();
-      UClassProduto.ExcluirCodigoBarrasEmpresasHeranca(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-      UClassProduto.ExcluirProdutoEmpresaHeranca();
-     //.......................................................................
+          if not vTransacao.Active then
+            vTransacao.StartTransaction;
 
-      // Excluir Movimentações Produto
-      UClassProduto.ExcluirProdutoMov(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-      UClassProduto.ExcluirProdutoMovNF(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+          objProdutoMov.PrdmQuantidade := pEstoqueDeposito;
+          UClassProduto.IncluirMovimentacaoProduto(objProdutoMov, vTransacao);
 
-      UClassProduto.ExcluirCodigoBarrasProduto(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-
-      // Deletar Nutricional
-      if (DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Active) then
-        DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Delete;
-
-      // Deletar Tributos
-      if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.Active) and (DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger = DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger)then
-        DMProduto.fdqryTB_PRODUTO_TRIBUTO.Delete;
-
-      // Deletar Produto
-      DMProduto.fdqryTB_PRODUTO.Delete;
-    end;
-
-    // Auditar se for diferente de Visualizar
-    if (Acao <> 'V') then
-    begin
-      QryNovo := DMProduto.fdqryTB_PRODUTO;
-      UClassAuditoria.AuditarQuery('TB_PRODUTO', 'PRODUTOS', vProdutoID, vProdutoDescricao, Acao, getNow, QryAnterior, QryNovo, DMProduto.fdtrnsProduto, TGlobal.GetInstance.UsuId);
-      // Se Ação for igual ALTERAR Auditar Tabela de Tributos e de Veiculo se o produto for do tipo Veículo
-      if (Acao = 'A') then
-      begin
-        QryTributosNovo := DMProduto.fdqryTB_PRODUTO_TRIBUTO;
-        UClassAuditoria.AuditarQuery('TB_PRODUTO', 'PRODUTOS TRIBUTOS', vProdutoID, vProdutoDescricao, Acao, getNow, QryTributosAnterior, QryTributosNovo, DMProduto.fdtrnsProduto, TGlobal.GetInstance.UsuId);
-
-        if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B') then
-        begin
-          QryVeiculoNovo := DMProduto.fdqryTB_PRODUTO_NUTRICIONAL;
-          UClassAuditoria.AuditarQuery('TB_PRODUTO', 'PRODUTO NUTRICIONAL', vProdutoID, vProdutoDescricao, Acao, getNow, QryVeiculoAnterior, QryVeiculoNovo, DMProduto.fdtrnsProduto, TGlobal.GetInstance.UsuId);
+          objProdutoMov.PrdmQuantidade := pEstoqueLoja;
+          UClassProduto.IncluirMovimentacaoProdutoNF(objProdutoMov, vTransacao);
+        finally
+          FreeAndNil(objProdutoMov);
         end;
       end;
+
+      if (not vUsaTransacaoExterna) and vTransacao.Active then
+        vTransacao.Commit;
     end;
-    UClassProduto.FecharQueryMovimentacao;
-    UClassProduto.FecharQueryMovimentacaoNF;
-    // Comitar
-    if (DMProduto.fdtrnsProduto.Active) then
-      DMProduto.fdtrnsProduto.Commit;
-  end;
-  if (Botao = 'CAN') then
-  begin
-    if (Acao = 'I') then
+
+    if (Botao = 'CAN') then
     begin
-      UClassProduto.ExcluirProdTributoEmpresaHeranca();
-      UClassProduto.ExcluirProdutoEmpresaHeranca();
-     //.......................................................................
-      UClassProduto.ExcluirCodigoBarrasProduto(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+      if (Acao = 'I') then
+      begin
+        UClassProduto.ExcluirProdTributoEmpresaHeranca;
+        UClassProduto.ExcluirProdutoEmpresaHeranca;
+        UClassProduto.ExcluirCodigoBarrasProduto(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
 
-      // Deletar Nutricional
-      if (DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Active) then
-        DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Delete;
-      // Excluir Movimentações Produto
-      UClassProduto.ExcluirProdutoMov(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-      UClassProduto.ExcluirProdutoMovNF(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+        if Assigned(DMProduto.fdqryTB_PRODUTO_NUTRICIONAL) then
+        begin
+          if (DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Active) then
+            DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Delete;
+        end;
 
-      // Deletar Tributos
-      try
-        DMProduto.fdqryTB_PRODUTO_TRIBUTO.Delete;
-      except
-      end;
+        UClassProduto.ExcluirProdutoMov(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+        UClassProduto.ExcluirProdutoMovNF(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
 
-      DMProduto.fdqryTB_PRODUTO.Delete;
+        try
+          DMProduto.fdqryTB_PRODUTO_TRIBUTO.Delete;
+        except
+        end;
 
-      UClassProduto.FecharQuery();
-      if (DMProduto.fdtrnsProduto.Active) then
-        DMProduto.fdtrnsProduto.Commit;
+        DMProduto.fdqryTB_PRODUTO.Delete;
 
-      TGlobal.GetInstance.DeletarID('TB_PRODUTO', vIdProduto)
-    end
-    else
-    begin
-      // Cancelar Nutricional
-      if (DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.State in [dsEdit, dsInsert]) then
-        DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Cancel;
-      // Cancelar Tributos
-      if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.State in [dsEdit, dsInsert]) then
-        DMProduto.fdqryTB_PRODUTO_TRIBUTO.Cancel;
-      // Cancelar Produto
-      if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
-        DMProduto.fdqryTB_PRODUTO.Cancel;
-      // Cancelar Movimentações
-      if (DMProduto.fdqryLISTA_PRODUTO_MOV.State in [dsEdit, dsInsert]) then
-        DMProduto.fdqryLISTA_PRODUTO_MOV.Cancel;
-      if (DMProduto.fdqryLISTA_PRODUTO_MOV_NF.State in [dsEdit, dsInsert]) then
-        DMProduto.fdqryLISTA_PRODUTO_MOV_NF.Cancel;
+        UClassProduto.FecharQuery;
 
-      UClassProduto.FecharQuery();
-      if (DMProduto.fdtrnsProduto.Active) then
-        DMProduto.fdtrnsProduto.Rollback;
-    end;
-  end;
-  UClassProduto.FecharQuery();
-  // Fehar Query que mostra auditoria do registro
-  UClassAuditoria.FecharQueryAuditoriaRegistro;
+        if (not vUsaTransacaoExterna) and vTransacao.Active then
+          vTransacao.Commit;
 
-  // Incluir Movimentação de inclusão
-  if (pImportando = False) then
-  begin
-    if ((Botao = 'CON') and ((Acao = 'I') or (Acao = 'N'))) then
-    begin
-      // Alimentar Objeto RecebimentoItem para inclusão do registro de Movimentação
-      objProdutoMov := TProdutoItem.Create;
-      try
-        objProdutoMov.PrdmProduto          := vIdProduto;
-        objProdutoMov.PrdmTipo             := 'IN';
-        objProdutoMov.PrdmDtMovimento      := getDate;
-        objProdutoMov.PrdmHistorico        := 'INCLUSAO DO PRODUTO';
-        objProdutoMov.PrdmDtLancamento     := getNow();
-        objProdutoMov.PrdmOrigemMovimento  := 'CADASTRO';
-        objProdutoMov.PrdmOrigemNumero     := vIdProduto;
-        objProdutoMov.PrdmUsuario          := TGlobal.GetInstance.UsuId;
+        TGlobal.GetInstance.DeletarID('TB_PRODUTO', vIdProduto);
+      end
+      else
+      begin
+        if Assigned(DMProduto.fdqryTB_PRODUTO_NUTRICIONAL) then
+        begin
+          if (DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.State in [dsEdit, dsInsert]) then
+            DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Cancel;
+        end;
 
-        // Incluir Movimentação para o Recebimento
-        objProdutoMov.PrdmQuantidade := pEstoqueDeposito;
-        UClassProduto.IncluirMovimentacaoProduto(objProdutoMov, DMProduto.fdtrnsProduto);
+        if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.State in [dsEdit, dsInsert]) then
+          DMProduto.fdqryTB_PRODUTO_TRIBUTO.Cancel;
 
-        objProdutoMov.PrdmQuantidade := pEstoqueLoja;
-        UClassProduto.IncluirMovimentacaoProdutoNF(objProdutoMov, DMProduto.fdtrnsProduto);
-      finally
-        FreeAndNil(objProdutoMov);
+        if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
+          DMProduto.fdqryTB_PRODUTO.Cancel;
+
+        if (DMProduto.fdqryLISTA_PRODUTO_MOV.State in [dsEdit, dsInsert]) then
+          DMProduto.fdqryLISTA_PRODUTO_MOV.Cancel;
+
+        if (DMProduto.fdqryLISTA_PRODUTO_MOV_NF.State in [dsEdit, dsInsert]) then
+          DMProduto.fdqryLISTA_PRODUTO_MOV_NF.Cancel;
+
+        UClassProduto.FecharQuery;
+
+        if (not vUsaTransacaoExterna) and vTransacao.Active then
+          vTransacao.Rollback;
       end;
     end;
+
+    UClassProduto.FecharQuery;
+    UClassAuditoria.FecharQueryAuditoriaRegistro;
+
+  finally
+    FreeAndNil(QryAnterior);
+    FreeAndNil(QryTributosAnterior);
+    FreeAndNil(QryVeiculoAnterior);
   end;
 end;
 
 procedure IniciarCadastro(Acao: string; pAbertura: TParametro; pIdProduto: Integer = 0);
 var
-  objProdutoMov : TProdutoItem;
-  vCodigoProduto: integer;
+  vCodigoProduto: Integer;
+  vUsaTransacaoExterna: Boolean;
 begin
-  while (DMProduto.fdtrnsProduto.Active) do
+  FreeAndNil(QryAnterior);
+  FreeAndNil(QryTributosAnterior);
+  FreeAndNil(QryVeiculoAnterior);
+
+  if Assigned(pAbertura.pTransacao) then
+  begin
+    if Pos('fdt', LowerCase(pAbertura.pTransacao.Name)) = 1 then
+      vTransacao := pAbertura.pTransacao
+    else
+      vTransacao := DMProduto.fdtrnsProduto;
+  end
+  else
+    vTransacao := DMProduto.fdtrnsProduto;
+
+  DMProduto.fdqryTB_PRODUTO.Transaction := vTransacao;
+  DMProduto.fdqryTB_PRODUTO_TRIBUTO.Transaction := vTransacao;
+
+  if Assigned(DMProduto.fdqryTB_PRODUTO_NUTRICIONAL) then
+    DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Transaction := vTransacao;
+
+  if (not vUsaTransacaoExterna) and DMProduto.fdtrnsProduto.Active then
     DMProduto.fdtrnsProduto.Commit;
 
-  DMProduto.fdtrnsProduto.StartTransaction;
+  if not vTransacao.Active then
+    vTransacao.StartTransaction;
+
   DMProduto.fdqryTB_PRODUTO.Close;
 
   if (Acao = 'I') then
   begin
-    // 1 - Abrir o dataset
-    if not(pIdProduto > 0) then
+    if not (pIdProduto > 0) then
     begin
-      if not(TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
+      if not (TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
         pAbertura.pInteger01 := 0;
     end;
 
     UClassProduto.AbrirQuery(pAbertura);
 
-    // 2 - Incluir o novo registro
     DMProduto.fdqryTB_PRODUTO.Insert;
-
-    // 3 - Buscar o ultimo sequencial
     DMProduto.fdqryTB_PRODUTOPRD_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
+
     if (pIdProduto > 0) then
-    begin
-      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := pIdProduto;
-    end
-    else
-    if (TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
-      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger :=  pAbertura.pInteger01
+      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := pIdProduto
+    else if (TGlobal.GetInstance.EmpcInformarCodProduto = 'S') then
+      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := pAbertura.pInteger01
     else
       DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger := TGlobal.GetInstance.proximoID('TB_PRODUTO');
 
-    //Guardo para herança
     vCodigoProduto := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
 
-    // 4 - Preecher os campos chave
     DMProduto.fdqryTB_PRODUTOPRD_STATUS.AsString           := 'A';
     DMProduto.fdqryTB_PRODUTOPRD_CONTROLA_ESTOQUE.AsString := 'S';
     DMProduto.fdqryTB_PRODUTOPRD_CALCULA_COMISSAO.AsString := 'S';
@@ -1541,6 +1347,7 @@ begin
     DMProduto.fdqryTB_PRODUTOPRD_PRECO_VENDA.AsFloat       := 0;
     DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString        := 'UN';
     DMProduto.fdqryTB_PRODUTOPRD_UN_VENDA.AsString         := 'UN';
+    DMProduto.fdqryTB_PRODUTOPRD_CUPOM_EXPRESSO.AsString   := 'S';
     DMProduto.fdqryTB_PRODUTOPRD_PESO_LIQUIDO.AsFloat      := 0;
     DMProduto.fdqryTB_PRODUTOPRD_PESO_BRUTO.AsFloat        := 0;
     DMProduto.fdqryTB_PRODUTOPRD_METRAGEM_CUBICA.AsFloat   := 0;
@@ -1551,44 +1358,30 @@ begin
     DMProduto.fdqryTB_PRODUTOPRD_FATOR_VOLUME.AsString     := 'M';
     DMProduto.fdqryTB_PRODUTOPRD_VOLUME.AsInteger          := 1;
 
-    // Descrição
     if (pAbertura.pString01 <> EmptyStr) then
       DMProduto.fdqryTB_PRODUTOPRD_DESCRICAO.AsString := pAbertura.pString01;
 
-    // NCM
     if (pAbertura.pString02 <> EmptyStr) then
       DMProduto.fdqryTB_PRODUTOPRD_NCM.AsString := pAbertura.pString02;
 
-    // UN Medida
     if (pAbertura.pString03 <> EmptyStr) then
       DMProduto.fdqryTB_PRODUTOPRD_UN_COMPRA.AsString := pAbertura.pString03;
 
-    // Custo do produto
     if (pAbertura.pCurrency01 > 0) then
       DMProduto.fdqryTB_PRODUTOPRD_PRECO_CUSTO.AsCurrency := pAbertura.pCurrency01;
 
-    // Comitar Produto para gravar no banco (pode ser chave estrangeira para cores, veiculo entre outras tabelas)
     if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
       DMProduto.fdqryTB_PRODUTO.Post;
 
-    // Código barras
     if (pAbertura.pString04 <> EmptyStr) then
       UClassProduto.IncluirCodigoBarras(pAbertura.pString04);
 
-    // Comitar Produto para gravar no banco (pode ser chave estrangeira para cores, veiculo entre outras tabelas)
-    if (DMProduto.fdqryTB_PRODUTO.State in [dsEdit, dsInsert]) then
-      DMProduto.fdqryTB_PRODUTO.Post;
-
     try
-      //Abro a tabela com os dados
       UClassProduto.AbrirQueryProdutoHeranca(vCodigoProduto);
-      // Gravar cabeçalho do produto nas outras empresas
-      UClassProduto.ExportarProdutoEmpresasHeranca();
+      UClassProduto.ExportarProdutoEmpresasHeranca;
     except
-      //Tava dando erro na importação de xml, como não preciso no momento da importação resolvi tratar o erro
     end;
 
-    // Incluir registro Produto Tributos
     DMProduto.fdqryTB_PRODUTO_TRIBUTO.Insert;
     DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_EMPRESA.AsInteger := TGlobal.GetInstance.EmpId;
     DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_PRODUTO.AsInteger := DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger;
@@ -1611,87 +1404,83 @@ begin
     DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_CST_ENT.AsString    := TGlobal.GetInstance.EmpcCofinsCstEnt;
     DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CONFINS_ALIQ_ENT.AsCurrency := TGlobal.GetInstance.EmpcCofinsAliqEnt;
 
-    // CEST
     if (pAbertura.pString05 <> EmptyStr) then
       DMProduto.fdqryTB_PRODUTO_TRIBUTOPRDT_CEST.AsString := pAbertura.pString05;
 
-    // Comitar Produto Tributo para gravar no banco
     if (DMProduto.fdqryTB_PRODUTO_TRIBUTO.State in [dsEdit, dsInsert]) then
       DMProduto.fdqryTB_PRODUTO_TRIBUTO.Post;
 
-    if (DMProduto.fdtrnsProduto.Active) then
-      DMProduto.fdtrnsProduto.CommitRetaining;
+    if (not vUsaTransacaoExterna) and vTransacao.Active then
+      vTransacao.CommitRetaining;
 
-    // Colocar Query em edição
     DMProduto.fdqryTB_PRODUTO.Edit;
     DMProduto.fdqryTB_PRODUTO_TRIBUTO.Edit;
 
+    UClassProduto.AbrirQueryMov(
+      DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger,
+      StartOfTheMonth(GetDate),
+      EndOfTheMonth(GetDate)
+    );
 
-    UclassProduto.AbrirQueryMov(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger, StartOfTheMonth(getDate), EndOfTheMonth(getDate));
-
-    // Abrir Query Código Baras
-    UclassProduto.AbrirQueryCodBarras(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-
-    // Abrir Query Promocao
-    UclassProduto.AbrirQueryListaPromocao(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-
-    // Abrir Query Unidades
-    UclassProduto.AbrirQueryListaUnidades(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
-
-    // Abrir Query Grades
-    UclassProduto.AbrirQueryListaGrade(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+    UClassProduto.AbrirQueryCodBarras(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+    UClassProduto.AbrirQueryListaPromocao(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+    UClassProduto.AbrirQueryListaUnidades(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
+    UClassProduto.AbrirQueryListaGrade(DMProduto.fdqryTB_PRODUTOPRD_ID.AsInteger);
   end;
+
   if (Acao = 'A') then
   begin
-    // 1 - Abrir o dataset
     AbrirQuery(pAbertura);
-    // 2 - Colocar o dataset em modo de edição
+
     DMProduto.fdqryTB_PRODUTO.Edit;
-    // 3 - Colocar o dataset em modo de edição
     DMProduto.fdqryTB_PRODUTO_TRIBUTO.Edit;
-    // 4 - Colocar o dataset em modo de edição
-    if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B') then
+
+    if Assigned(DMProduto.fdqryTB_PRODUTO_NUTRICIONAL) and
+       (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B')
+    then
       DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.Edit;
 
-    // Copiar Query para Auditar
+    if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'S') then
+      TProdutoServico.IniciarCadastro(Acao, pAbertura, TGlobal.GetInstance.EmpId);
+
     QryAnterior := TFDQuery.Create(nil);
     QryAnterior.Connection := DMBase.fdconBase;
-    QryAnterior.Transaction := DMProduto.fdtrnsProduto;
-    QryAnterior.Close;
-    QryAnterior.SQL.Clear;
+    QryAnterior.Transaction := vTransacao;
+    QryAnterior.FetchOptions.Mode := fmOnDemand;
     QryAnterior.SQL.Text := DMProduto.fdqryTB_PRODUTO.SQL.Text;
     QryAnterior.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
     QryAnterior.ParamByName('prd_id').AsInteger := pAbertura.pInteger01;
     QryAnterior.Open;
 
-    // Copiar Query Tributos para Auditar
     QryTributosAnterior := TFDQuery.Create(nil);
     QryTributosAnterior.Connection := DMBase.fdconBase;
-    QryTributosAnterior.Transaction := DMProduto.fdtrnsProduto;
-    QryTributosAnterior.Close;
-    QryTributosAnterior.SQL.Clear;
+    QryTributosAnterior.Transaction := vTransacao;
+    QryTributosAnterior.FetchOptions.Mode := fmOnDemand;
     QryTributosAnterior.SQL.Text := DMProduto.fdqryTB_PRODUTO_TRIBUTO.SQL.Text;
     QryTributosAnterior.ParamByName('prdt_empresa').AsInteger := TGlobal.GetInstance.EmpId;
     QryTributosAnterior.ParamByName('prdt_produto').AsInteger := pAbertura.pInteger01;
     QryTributosAnterior.Open;
 
-    if (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B') then
+    if Assigned(DMProduto.fdqryTB_PRODUTO_NUTRICIONAL) and
+       (DMProduto.fdqryTB_PRODUTOPRD_TIPO_PRODUTO.AsString = 'B')
+    then
     begin
       QryVeiculoAnterior := TFDQuery.Create(nil);
       QryVeiculoAnterior.Connection := DMBase.fdconBase;
-      QryVeiculoAnterior.Transaction := DMProduto.fdtrnsProduto;
-      QryVeiculoAnterior.Close;
-      QryVeiculoAnterior.SQL.Clear;
+      QryVeiculoAnterior.Transaction := vTransacao;
+      QryVeiculoAnterior.FetchOptions.Mode := fmOnDemand;
       QryVeiculoAnterior.SQL.Text := DMProduto.fdqryTB_PRODUTO_NUTRICIONAL.SQL.Text;
       QryVeiculoAnterior.ParamByName('prdn_empresa').AsInteger := TGlobal.GetInstance.EmpId;
       QryVeiculoAnterior.ParamByName('prdn_produto').AsInteger := pAbertura.pInteger01;
       QryVeiculoAnterior.Open;
     end;
   end;
+
   if (Acao = 'E') or (Acao = 'V') then
   begin
-    // 1 - Abrir o dataset
     AbrirQuery(pAbertura);
+
+    TProdutoServico.IniciarCadastro(Acao, pAbertura, TGlobal.GetInstance.EmpId);
   end;
 end;
 
@@ -1852,17 +1641,28 @@ end;
 procedure AtualizarEstoqueProdutos();
 var
   vRegistro: TBookmark;
-  vHint: THintWindow;
   vAberturaPedido: TParametro;
+  i: integer;
 begin
-  vHint := Tglobal.GetInstance.MensagemAviso('Atualizando estoque dos produtos.', 0);
+  ConstruiSplash('Atualizando estoque dos produtos.', 'V', True);
   vRegistro := DMProduto.fdqryLISTA_PRODUTO.GetBookmark;
   DMProduto.fdqryLISTA_PRODUTO.DisableControls;
+
+  FrmSplash.pbProgresso.Position := 1;
+  FrmSplash.pbProgresso.Properties.Min := 1;
+  FrmSplash.pbProgresso.Properties.Max := DMProduto.fdqryLISTA_PRODUTO.Recordcount;
+  i := 0;
+
   try
     DMProduto.fdqryLISTA_PRODUTO.First;
     while not(DMProduto.fdqryLISTA_PRODUTO.Eof) do
     begin
+      Inc(i);
+      FrmSplash.pbProgresso.Position := I;
+      FrmSplash.pbProgresso.Refresh;
+
       vAberturaPedido.pInteger01 := DMProduto.fdqryLISTA_PRODUTOPRD_ID.AsInteger;
+
       UClassProduto.AbrirQuery(vAberturaPedido);
       DMProduto.fdqryTB_PRODUTO.Edit;
       try
@@ -1883,6 +1683,7 @@ begin
     end;
     DMProduto.fdqryLISTA_PRODUTO.EnableControls;
     DMProduto.fdqryLISTA_PRODUTO.Refresh;
+    DestruirSplash();
   end;
 end;
 
@@ -1969,6 +1770,7 @@ begin
     Query.SQL.Add('    tb_produto.prd_calcula_comissao,                              ');
     Query.SQL.Add('    tb_produto.prd_fator_volume,                                  ');
     Query.SQL.Add('    tb_produto.prd_volume,                                        ');
+    Query.SQL.Add('    tb_produto.prd_infadprod,                                     ');
     Query.SQL.Add('    coalesce(tb_produto.prd_balanca_validade, 0) as prd_balanca_validade,          ');
     Query.SQL.Add('    coalesce(tb_produto.prd_preco_venda_varejo, 0) as prd_preco_venda_varejo,      ');
     Query.SQL.Add('    coalesce(tb_produto.prd_preco_venda_atacado, 0) as prd_preco_venda_atacado,    ');
@@ -1983,12 +1785,14 @@ begin
     if (pRetornaEstoque = True) then
     begin
       Query.SQL.Add('    tb_produto.prd_estoque_minimo,                                           ');
+      Query.SQL.Add('    tb_produto.prd_estoque_minimo_nf,                                        ');
       Query.SQL.Add('    (select coalesce (produto_estoque, 0) from sp_produto_estoque (tb_produto.prd_empresa, tb_produto.prd_id, current_date)) as Estoque_Deposito, ');
       Query.SQL.Add('    (select coalesce (produto_estoque, 0) from sp_produto_estoque_nf (tb_produto.prd_empresa, tb_produto.prd_id, current_date)) as Estoque_Loja ');
     end
     else
     begin
       Query.SQL.Add('    tb_produto.prd_estoque_minimo,                                           ');
+      Query.SQL.Add('    tb_produto.prd_estoque_minimo_nf,                                        ');
       Query.SQL.Add('    (tb_produto.prd_estoque) as Estoque_Deposito, ');
       Query.SQL.Add('    (tb_produto.prd_estoque_nf) as Estoque_Loja ');
     end;
@@ -2058,8 +1862,10 @@ begin
         vProduto.PrdCalculaComissao    :=   Query.FieldByName('prd_calcula_comissao').AsString;
         vProduto.PrdTipoProduto        :=   Query.FieldByName('prd_tipo_produto').AsString;
         vProduto.PrdCaixaMaster        :=   Query.FieldByName('prd_caixa_master').AsCurrency;
+
         if (vProduto.PrdCaixaMaster <= 0) then
           vProduto.PrdCaixaMaster := 1;
+
         vProduto.PrdEstoqueMinimo      :=   Query.FieldByName('prd_estoque_minimo').AsCurrency;
         vProduto.PrdDtIniProm          :=   Query.FieldByName('prd_dt_ini_prom').AsCurrency;
         vProduto.PrdDtFimProm          :=   Query.FieldByName('prd_dt_fim_prom').AsCurrency;
@@ -2067,7 +1873,7 @@ begin
         vProduto.PrdCalculaComissao    :=   Query.FieldByName('prd_calcula_comissao').AsString;
         vProduto.PrdPercentualComissao :=   Query.FieldByName('prd_comissao_perc').AsCurrency;
         vProduto.PrdAplicaDesconto     :=   Query.FieldByName('prd_aplica_desconto').AsString;
-        vProduto.PrdProdTributo := UClassProduto.RetornarDadosProdutoTributo(Query.FieldByName('prd_id').AsInteger);
+        vProduto.PrdProdTributo        := UClassProduto.RetornarDadosProdutoTributo(Query.FieldByName('prd_id').AsInteger);
         vProduto.PrdAplicaDesconto     :=   Query.FieldByName('prd_aplica_desconto').AsString;
         vProduto.PrdLimiteDesconto     :=   Query.FieldByName('prd_limite_desconto').AsCurrency;
         vProduto.PrdEstoqueDeposito    :=   Query.FieldByName('estoque_deposito').AsCurrency;
@@ -2076,7 +1882,9 @@ begin
         vProduto.PrdPrecoVarejo        :=   Query.FieldByName('prd_preco_venda_varejo').AsCurrency;
         vProduto.PrdPrecoAtacado       :=   Query.FieldByName('prd_preco_venda_atacado').AsCurrency;
         vProduto.PrdPrecoShopping      :=   Query.FieldByName('prd_preco_venda_shopping').AsCurrency;
+        vProduto.PrdPrecoPrazo         :=   Query.FieldByName('prd_preco_venda_shopping').AsCurrency;
         vProduto.PrdValidade           :=   Query.FieldByName('prd_balanca_validade').AsInteger;
+        vProduto.PrdInfAdProd          :=   Query.FieldByName('prd_infadprod').AsString;
       end
       else
         vProduto.PrdID := 0;
@@ -3012,35 +2820,31 @@ end;
 procedure RecalcularEstoqueNF(pProduto: integer; pTransacao: TFDTransaction);
 var
   Query: TFDQuery;
+  vEstoqueCalculado: Currency;
 begin
+  // 1. Primeiro pegamos o valor e garantimos que a leitura terminou
+  vEstoqueCalculado := UClassProduto.RetornarEstoqueProdutoNF(pProduto, pTransacao);
+
+  // 2. Agora criamos a query de escrita
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMBase.fdtrnsBase;
+    Query.Transaction := pTransacao;
+
+    Query.SQL.Text := 'UPDATE TB_PRODUTO SET PRD_ESTOQUE_NF = :QUANTIDADE ' +
+                      'WHERE (PRD_EMPRESA = :PRD_EMPRESA) AND (PRD_ID = :PRD_ID)';
+
+    Query.ParamByName('PRD_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('PRD_ID').AsInteger := pProduto;
+    Query.ParamByName('QUANTIDADE').AsCurrency := vEstoqueCalculado;
+
+    // Se o erro der aqui agora, é certeza que o registro está travado por OUTRA transação
     try
-      Query.Close;
-      Query.SQL.Clear;
-      Query.SQL.Add('update tb_produto set ');
-      Query.SQL.Add('  tb_produto.prd_estoque_nf =  :quantidade ');
-      Query.SQL.Add('where                                                              ');
-      Query.SQL.Add('  (tb_produto.prd_empresa = :prd_empresa) and                     ');
-      Query.SQL.Add('  (tb_produto.prd_id = :prd_id)                                    ');
-      Query.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-      Query.ParamByName('prd_id').AsInteger := pProduto;
-      Query.ParamByName('quantidade').AsCurrency := UClassProduto.RetornarEstoqueProdutoNF(pProduto, pTransacao);
       Query.ExecSQL;
-      if (DMBase.fdtrnsBase.Active) then
-        DMBase.fdtrnsBase.Commit;
     except
-      on E : Exception do
-      begin
-        if (DMBase.fdtrnsBase.Active) then
-          DMBase.fdtrnsBase.Rollback;
-        raise Exception.Create(E.Message);
-      end;
+
     end;
   finally
-    Query.Close;
     FreeAndNil(Query);
   end;
 end;
@@ -3048,43 +2852,37 @@ end;
 procedure AtualizarEstoqueProdutoNF(pTipoMov: string; pProduto: integer; pQuantidade: currency; pTransacao: TFDTransaction);
 var
   Query: TFDQuery;
-  proximo_id: Integer;
 begin
   Query := TFDQuery.Create(nil);
   try
     Query.Connection := DMBase.fdconBase;
-    Query.Transaction := DMBase.fdtrnsBase;
+    Query.Transaction := pTransacao; // Usa a transação passada por parâmetro
+
+    Query.SQL.Add('UPDATE TB_PRODUTO SET ');
+    if (pTipoMov = 'ENT') then
+      Query.SQL.Add(' PRD_ESTOQUE_NF = (PRD_ESTOQUE_NF + :QUANTIDADE) ')
+    else if (pTipoMov = 'SAI') then
+      Query.SQL.Add(' PRD_ESTOQUE_NF = (PRD_ESTOQUE_NF - :QUANTIDADE) ')
+    else
+      Query.SQL.Add(' PRD_ESTOQUE_NF = :QUANTIDADE ');
+
+    Query.SQL.Add('WHERE (PRD_EMPRESA = :PRD_EMPRESA) AND (PRD_ID = :PRD_ID)');
+
+    Query.ParamByName('PRD_EMPRESA').AsInteger := TGlobal.GetInstance.EmpId;
+    Query.ParamByName('PRD_ID').AsInteger := pProduto;
+    Query.ParamByName('QUANTIDADE').AsCurrency := pQuantidade;
+
     try
-      Query.Close;
-      Query.SQL.Clear;
-      Query.SQL.Add('update tb_produto set ');
-      if (pTipoMov = 'ENT') then
-        Query.SQL.Add('  tb_produto.prd_estoque_nf =  (tb_produto.prd_estoque_nf + :quantidade) ')
-      else
-      if (pTipoMov = 'SAI') then
-        Query.SQL.Add('  tb_produto.prd_estoque_nf =  (tb_produto.prd_estoque_nf - :quantidade) ')
-      else
-        Query.SQL.Add('  tb_produto.prd_estoque_nf =  :quantidade ');
-      Query.SQL.Add('where                                                              ');
-      Query.SQL.Add('  (tb_produto.prd_empresa = :prd_empresa) and                      ');
-      Query.SQL.Add('  (tb_produto.prd_id = :prd_id)                                    ');
-      Query.ParamByName('prd_empresa').AsInteger := TGlobal.GetInstance.EmpId;
-      Query.ParamByName('prd_id').AsInteger := pProduto;
-      Query.ParamByName('quantidade').AsCurrency := pQuantidade;
       Query.ExecSQL;
-      if (DMBase.fdtrnsBase.Active) then
-        DMBase.fdtrnsBase.Commit;
     except
-      on E : Exception do
-      begin
-        if (DMBase.fdtrnsBase.Active) then
-          DMBase.fdtrnsBase.Rollback;
-        raise Exception.Create(E.Message);
-      end;
+
     end;
+
+    // REMOVIDO: DMBase.fdtrnsBase.Commit;
+    // REMOVIDO: DMBase.fdtrnsBase.Rollback;
+
   finally
-    Query.Close;
-    FreeAndNil(Query);
+    FreeAndNil(Query); // Não precisa de Query.Close antes de FreeAndNil
   end;
 end;
 
@@ -3489,17 +3287,12 @@ var
   vSetorMov: TSetorMov;
   vSeq: Integer;
 
-  procedure InserirMovimento(
-    AEmpresa: Integer;
-    ATipo: string
-  );
+  procedure InserirMovimento(AEmpresa: Integer; ATipo: string);
   begin
-    // 🔒 Sequencial protegido pela mesma transação
-    vSeq :=
-      UClassProduto.SequencialProdutoMov(
-        pProdutoMov.PrdmProduto,
-        pTransacao
-      );
+    vSeq := UClassProduto.SequencialProdutoMov(
+      pProdutoMov.PrdmProduto,
+      pTransacao
+    );
 
     Query.SQL.Text :=
       'insert into TB_PRODUTO_MOVIMENTO ( ' +
@@ -3513,22 +3306,20 @@ var
       ' :CUSTODIA, :CUSTODIATOT, :ORIGNUM, :ORIGITEM, :ORIGMOV, ' +
       ' :DTLAN, :USR, :COR, :GRADE, :SETOR, :HIST )';
 
-    Query.ParamByName('EMP').AsInteger    := AEmpresa;
-    Query.ParamByName('PROD').AsInteger   := pProdutoMov.PrdmProduto;
-    Query.ParamByName('SEQ').AsInteger    := vSeq;
-    Query.ParamByName('TIPO').AsString    := ATipo;
-    Query.ParamByName('DTMOV').AsDate     := pProdutoMov.PrdmDtMovimento;
-    Query.ParamByName('QTD').AsFloat      := pProdutoMov.PrdmQuantidade;
-    Query.ParamByName('CUSTODIA').AsFloat := pProdutoMov.PrdmCustoDia;
-    Query.ParamByName('CUSTODIATOT').AsFloat :=
-      pProdutoMov.PrdmQuantidade * pProdutoMov.PrdmCustoDia;
-
-    Query.ParamByName('ORIGNUM').AsInteger := pProdutoMov.PrdmOrigemNumero;
-    Query.ParamByName('ORIGMOV').AsString  := pProdutoMov.PrdmOrigemMovimento;
-    Query.ParamByName('DTLAN').AsDateTime  := pProdutoMov.PrdmDtLancamento;
-    Query.ParamByName('USR').AsInteger     := pProdutoMov.PrdmUsuario;
-    Query.ParamByName('SETOR').AsInteger   := pProdutoMov.PrdmSetor;
-    Query.ParamByName('HIST').AsString     := pProdutoMov.PrdmHistorico;
+    Query.ParamByName('EMP').AsInteger       := AEmpresa;
+    Query.ParamByName('PROD').AsInteger      := pProdutoMov.PrdmProduto;
+    Query.ParamByName('SEQ').AsInteger       := vSeq;
+    Query.ParamByName('TIPO').AsString       := ATipo;
+    Query.ParamByName('DTMOV').AsDate        := pProdutoMov.PrdmDtMovimento;
+    Query.ParamByName('QTD').AsFloat         := pProdutoMov.PrdmQuantidade;
+    Query.ParamByName('CUSTODIA').AsFloat    := pProdutoMov.PrdmCustoDia;
+    Query.ParamByName('CUSTODIATOT').AsFloat := pProdutoMov.PrdmQuantidade * pProdutoMov.PrdmCustoDia;
+    Query.ParamByName('ORIGNUM').AsInteger   := pProdutoMov.PrdmOrigemNumero;
+    Query.ParamByName('ORIGMOV').AsString    := pProdutoMov.PrdmOrigemMovimento;
+    Query.ParamByName('DTLAN').AsDateTime    := pProdutoMov.PrdmDtLancamento;
+    Query.ParamByName('USR').AsInteger       := pProdutoMov.PrdmUsuario;
+    Query.ParamByName('SETOR').AsInteger     := pProdutoMov.PrdmSetor;
+    Query.ParamByName('HIST').AsString       := pProdutoMov.PrdmHistorico;
 
     if pProdutoMov.PrdmOrigemItem > 0 then
       Query.ParamByName('ORIGITEM').AsInteger := pProdutoMov.PrdmOrigemItem
@@ -3545,7 +3336,6 @@ var
     else
       Query.ParamByName('GRADE').Clear;
 
-    // 🔹 Custo médio
     if pProdutoMov.PrdmCustoUN <= 0 then
       pProdutoMov.PrdmCustoUN :=
         UClassProduto.RetornarCustoMedio(
@@ -3553,30 +3343,26 @@ var
           pProdutoMov.PrdmDtMovimento
         );
 
-    Query.ParamByName('CUSTOUN').AsFloat :=
-      pProdutoMov.PrdmCustoUN;
-    Query.ParamByName('CUSTO').AsFloat :=
-      pProdutoMov.PrdmQuantidade * pProdutoMov.PrdmCustoUN;
+    Query.ParamByName('CUSTOUN').AsFloat := pProdutoMov.PrdmCustoUN;
+    Query.ParamByName('CUSTO').AsFloat   := pProdutoMov.PrdmQuantidade * pProdutoMov.PrdmCustoUN;
 
     Query.ExecSQL;
   end;
 
 begin
   if not Assigned(pTransacao) then
-    raise Exception.Create('Transação obrigatória em Incluir Movimentação do Produto');
+    raise Exception.Create('Transação obrigatória em IncluirMovimentacaoProduto');
 
   Query := TFDQuery.Create(nil);
   try
-    Query.Connection := DMBase.fdconBase;
+    Query.Connection  := DMBase.fdconBase;
     Query.Transaction := pTransacao;
 
-    // 🔹 Movimento principal
     InserirMovimento(
       TGlobal.GetInstance.EmpId,
       pProdutoMov.PrdmTipo
     );
 
-    // 🔹 Atualiza estoque (MESMA transação)
     UClassProduto.AtualizarEstoqueProduto(
       pProdutoMov.PrdmTipo,
       pProdutoMov.PrdmProduto,
@@ -3584,13 +3370,9 @@ begin
       pTransacao
     );
 
-    // 🔹 Empresa cópia
     if TGlobal.GetInstance.EmpTipoEmpresa = 'B' then
     begin
-      vSetorMov :=
-        UClassSetorMov.RetornarDadosSetorMov(
-          pProdutoMov.PrdmSetor
-        );
+      vSetorMov := UClassSetorMov.RetornarDadosSetorMov(pProdutoMov.PrdmSetor);
       try
         if vSetorMov.SetorEmpCopia > 0 then
         begin
@@ -4901,11 +4683,11 @@ begin
       QueryLigProd.SQL.Add('    PRD_LUCRO = :PRD_LUCRO,                     ');
       QueryLigProd.SQL.Add('    PRD_PRECO_VENDA = :PRD_PRECO_VENDA          ');
       QueryLigProd.SQL.Add(' where (PRD_EMPRESA = :PRD_EMPRESA) and         ');
-      QueryLigProd.SQL.Add('      (PRD_ID = :PRD_ID) and                    ');
+//      QueryLigProd.SQL.Add('      (PRD_ID = :PRD_ID) and                    ');
       QueryLigProd.SQL.Add('      (PRD_LIGACAO = :PRD_LIGACAO)              ');
 
       QueryLigProd.ParamByName('PRD_EMPRESA').AsInteger          := TGlobal.GetInstance.EmpId;
-      QueryLigProd.ParamByName('PRD_ID').AsInteger               := pProdutoCusto.PrdcProduto;
+//      QueryLigProd.ParamByName('PRD_ID').AsInteger               := pProdutoCusto.PrdcProduto;
       QueryLigProd.ParamByName('PRD_LIGACAO').AsInteger          := pCodLigacao;
       QueryLigProd.ParamByName('PRD_PRECO_CUSTO').AsCurrency     := pProdutoCusto.PrdcPrecoCustoNovo + pProdutoCusto.PrdcCustoAdicional;
       QueryLigProd.ParamByName('PRD_PRECO_CUSTO_LIQ').AsCurrency := pProdutoCusto.PrdcPrecoCustoLiq;
@@ -5357,7 +5139,7 @@ begin
     Query.SQL.Add('                                  PRD_URL_BBIMG, PRD_APLICAR_TX_SERVICO, PRD_TIPO_VARIACAO, PRD_ID_MELI, PRD_SKU,           ');
     Query.SQL.Add('                                  PRD_ULTIMO_ENVIO_ECOMMERCE, PRD_IFOOD_SERVES, PRD_QTD_MAX_SENHA, PRD_PRECO_COMPRA,        ');
     Query.SQL.Add('                                  PRD_CUSTO_AQUISICAO, PRD_CUSTO_CONTABIL, PRD_INF_ADC_C177, PRD_CESTA_BASICA,              ');
-    Query.SQL.Add('                                  PRD_REFEICAO)                                                                             ');
+    Query.SQL.Add('                                  PRD_REFEICAO, PRD_PROD_FORNCEDOR, PRD_PROD_NOME_FORNECEDOR)                               ');
     Query.SQL.Add(' values (:PRD_EMPRESA, :PRD_ID, :PRD_STATUS, :PRD_COD_BARRAS, :PRD_DESCRICAO, :PRD_GRUPO, :PRD_SUBGRUPO, :PRD_MARCA,        ');
     Query.SQL.Add('        :PRD_UN_COMPRA, :PRD_PRECO_CUSTO, :PRD_UN_VENDA, :PRD_LUCRO, :PRD_PRECO_VENDA, :PRD_FOTO, :PRD_NCM,                 ');
     Query.SQL.Add('        :PRD_LIGACAO, :PRD_PESO_LIQUIDO, :PRD_PESO_BRUTO, :PRD_CONTROLA_ESTOQUE, :PRD_ESTOQUE_MINIMO, :PRD_TIPO_PRODUTO,    ');
@@ -5390,7 +5172,7 @@ begin
     Query.SQL.Add('        :PRD_SOLICITA_COD_DEV_VASILHAME, :PRD_AREA_CAIXA, :PRD_ID_WORDPRESS, :PRD_URL_BBIMG, :PRD_APLICAR_TX_SERVICO,       ');
     Query.SQL.Add('        :PRD_TIPO_VARIACAO, :PRD_ID_MELI, :PRD_SKU, :PRD_ULTIMO_ENVIO_ECOMMERCE, :PRD_IFOOD_SERVES, :PRD_QTD_MAX_SENHA,     ');
     Query.SQL.Add('        :PRD_PRECO_COMPRA, :PRD_CUSTO_AQUISICAO, :PRD_CUSTO_CONTABIL, :PRD_INF_ADC_C177, :PRD_CESTA_BASICA,                 ');
-    Query.SQL.Add('        :PRD_REFEICAO)                                                                                                      ');
+    Query.SQL.Add('        :PRD_REFEICAO, :PRD_PROD_FORNCEDOR, :PRD_PROD_NOME_FORNECEDOR)                                                      ');
     Query.SQL.Add(' matching (PRD_EMPRESA, PRD_ID)                                                                                             ');
 
     // Abrir Query de empresas que herdam dessa
@@ -5996,6 +5778,7 @@ begin
       vProduto.PrdPrecoVarejo     :=   Query.FieldByName('prd_preco_venda_varejo').AsCurrency;
       vProduto.PrdPrecoAtacado    :=   Query.FieldByName('prd_preco_venda_atacado').AsCurrency;
       vProduto.PrdPrecoShopping   :=   Query.FieldByName('prd_preco_venda_shopping').AsCurrency;
+      vProduto.PrdPrecoPrazo      :=   Query.FieldByName('prd_preco_venda_shopping').AsCurrency;
       vProduto.PrdValidade        :=   Query.FieldByName('prd_balanca_validade').AsInteger;
       vProduto.PrdGrupoExportar   :=   Query.FieldByName('pgru_exportar').AsString;
       vProduto.PrdProdTributo     := UClassProduto.RetornarDadosProdutoTributoFrenteFiscal(Query.FieldByName('prd_id').AsInteger);
@@ -6232,8 +6015,7 @@ function AlterarProdutosSelecionados(): Integer;
 var
   registro: Integer;
   vParametro: TParametro;
-  vHint: THintWindow;
-  vNumeroAlterados: Integer;
+  vNumeroAlterados, i: Integer;
   procedure PreencherCamposAlterados();
   begin
     // Status
@@ -6356,6 +6138,9 @@ var
     // Markup
     if (DMProduto.fdmtbPRODUTO_ALTERARPRD_MARKUP.AsCurrency > 0) then
       DMProduto.fdqryTB_PRODUTOPRD_LUCRO.AsCurrency := DMProduto.fdmtbPRODUTO_ALTERARPRD_MARKUP.AsCurrency;
+    // Cupom Expresso
+    if (DMProduto.fdmtbPRODUTO_ALTERARPRD_CUPOM_EXPRESSO.AsString <> EmptyStr) then
+      DMProduto.fdqryTB_PRODUTOPRD_CUPOM_EXPRESSO.AsString := DMProduto.fdmtbPRODUTO_ALTERARPRD_CUPOM_EXPRESSO.AsString;
 
     if (DMProduto.fdmtbPRODUTO_ALTERARPRD_MARKUP.AsCurrency > 0) then
     begin
@@ -6427,37 +6212,52 @@ var
     end;
   end;
 begin
+
   if not(DMProduto.fdqryLISTA_PRODUTO_ALTERAR.Active) then
     Exit;
 
   registro := DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_ID.AsInteger;
   DMProduto.fdqryLISTA_PRODUTO_ALTERAR.DisableControls;
 
+  ConstruiSplash('Aguarde... Filtrando registros.', 'V', True);
+  FrmSplash.pbProgresso.Position := 1;
+  FrmSplash.pbProgresso.Properties.Min := 1;
+  FrmSplash.pbProgresso.Properties.Max := DMProduto.fdqryLISTA_PRODUTO_ALTERAR.RecordCount;
+  i := 0;
+
   try
     vNumeroAlterados := 0;
     DMProduto.fdqryLISTA_PRODUTO_ALTERAR.First;
     while not(DMProduto.fdqryLISTA_PRODUTO_ALTERAR.Eof) do
     begin
+      inc(i);
+      FrmSplash.pbProgresso.Position := i;
+      FrmSplash.pbProgresso.Refresh;
+
+      FrmSplash.lblMsg.Caption := 'Alterando Produto: ' +
+                                  DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_ID.AsString +
+                                  ' - ' +
+                                  DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_DESCRICAO.AsString;
+
+      Application.ProcessMessages;
+
+
       if (DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_SELECIONADO.AsString = 'S') then
       begin
-        vHint := TGlobal.GetInstance.MensagemAviso('Alterando Produto: ' + DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_ID.AsString + ' - ' + DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_DESCRICAO.AsString, 500);
+        vNumeroAlterados := vNumeroAlterados + 1;
+
+        vParametro.pInteger01 := DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_ID.AsInteger;
+        UClassProduto.IniciarCadastro('A', vParametro);
         try
-          vNumeroAlterados := vNumeroAlterados + 1;
-          vParametro.pInteger01 := DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_ID.AsInteger;
-          UClassProduto.IniciarCadastro('A', vParametro);
-          try
-            PreencherCamposAlterados;
-            DMProduto.fdqryTB_PRODUTOPRD_SELECIONADO.AsString := 'N';
-            UClassProduto.FinalizarCadastro('CON', 'A');
-          except
-            on E : Exception do
-            begin
-              UClassProduto.FinalizarCadastro('CAN', 'A');
-              raise Exception.Create('Erro ao alterar Produto: ' + DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_ID.AsString + ' - ' + DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_DESCRICAO.AsString + sLineBreak + E.Message);
-            end;
+          PreencherCamposAlterados;
+          DMProduto.fdqryTB_PRODUTOPRD_SELECIONADO.AsString := 'N';
+          UClassProduto.FinalizarCadastro('CON', 'A');
+        except
+          on E : Exception do
+          begin
+            UClassProduto.FinalizarCadastro('CAN', 'A');
+            raise Exception.Create('Erro ao alterar Produto: ' + DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_ID.AsString + ' - ' + DMProduto.fdqryLISTA_PRODUTO_ALTERARPRD_DESCRICAO.AsString + sLineBreak + E.Message);
           end;
-        finally
-          FreeAndNil(vHint);
         end;
       end;
       DMProduto.fdqryLISTA_PRODUTO_ALTERAR.Next;
@@ -6466,9 +6266,11 @@ begin
   finally
     if (registro > 0) and (DMProduto.fdqryLISTA_PRODUTO_ALTERAR.RecordCount > 0) then
       DMProduto.fdqryLISTA_PRODUTO_ALTERAR.Locate('prd_id', registro);
+
     DMProduto.fdqryLISTA_PRODUTO_ALTERAR.Refresh;
     DMProduto.fdqryLISTA_PRODUTO_ALTERAR.EnableControls;
     DMProduto.fdqryLISTA_PRODUTO_ALTERAR.Refresh;
+    DestruirSplash;
   end;
 end;
 
@@ -8421,6 +8223,18 @@ begin
       Result := UpperCase(Trim(vGTIN.DescricaoProduto));
   finally
     FreeAndNil(vGTIN);
+  end;
+end;
+
+function GetTransacaoSeguro(pTransacao: TFDTransaction): TFDTransaction;
+begin
+  try
+    if Assigned(pTransacao) then
+      Result := pTransacao
+    else
+      Result := DMProduto.fdtrnsProduto;
+  except
+    Result := DMProduto.fdtrnsProduto;
   end;
 end;
 

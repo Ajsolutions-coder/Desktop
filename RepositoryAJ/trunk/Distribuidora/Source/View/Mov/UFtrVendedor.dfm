@@ -1,35 +1,52 @@
 inherited frmFtrVendedor: TfrmFtrVendedor
   Caption = 'Filtro de Vendedor'
-  ClientHeight = 248
+  ClientHeight = 261
   ClientWidth = 614
-  ExplicitWidth = 620
-  ExplicitHeight = 277
-  PixelsPerInch = 96
+  ExplicitWidth = 630
+  ExplicitHeight = 300
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 202
+    Top = 201
     Width = 614
-    inherited btnFechar: TBitBtn
-      Left = 482
+    ExplicitTop = 188
+    ExplicitWidth = 614
+    inherited btnCancelar: TcxButton
+      Left = 309
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 309
     end
-    inherited btnCancelar: TBitBtn
-      Left = 356
-      ExplicitLeft = 356
+    inherited btnConfirmar: TcxButton
+      Left = 410
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 410
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 481
+    inherited btnFechar: TcxButton
+      Left = 511
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 511
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 614
-    Height = 202
+    Height = 201
+    ExplicitWidth = 614
+    ExplicitHeight = 188
     inherited pgcManutencao: TPageControl
       Width = 610
-      Height = 198
+      Height = 197
+      ExplicitWidth = 610
+      ExplicitHeight = 184
       inherited tsDadosPrincipais: TTabSheet
+        ExplicitWidth = 602
+        ExplicitHeight = 169
         inherited pnlDadosPrincipais: TPanel
           Width = 602
-          Height = 170
+          Height = 169
+          ExplicitWidth = 602
+          ExplicitHeight = 156
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -41,9 +58,6 @@ inherited frmFtrVendedor: TfrmFtrVendedor
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitLeft = 4
-            ExplicitTop = 10
-            ExplicitWidth = 617
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -97,7 +111,6 @@ inherited frmFtrVendedor: TfrmFtrVendedor
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 144
               object cbbTipoPessoa: TJvComboBox
                 Left = 10
                 Top = 32
@@ -167,7 +180,6 @@ inherited frmFtrVendedor: TfrmFtrVendedor
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 3
-              ExplicitLeft = 414
               object edtIeRg: TcxTextEdit
                 Left = 10
                 Top = 32
@@ -242,7 +254,6 @@ inherited frmFtrVendedor: TfrmFtrVendedor
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitLeft = 277
               object cbbCidade: TcxLookupComboBox
                 Left = 10
                 Top = 29

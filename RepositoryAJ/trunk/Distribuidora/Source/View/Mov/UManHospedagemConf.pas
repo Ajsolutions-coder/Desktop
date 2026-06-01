@@ -23,7 +23,11 @@ uses
   cxTextEdit, cxMaskEdit, cxDropDownEdit, cxLookupEdit, cxDBLookupEdit,
   cxDBLookupComboBox, Vcl.Mask, JvExMask, JvToolEdit, JvBaseDlg,
   JvSelectDirectory, Vcl.ExtDlgs, cxDBEdit, cxSpinEdit, cxTimeEdit, JvDBControls,
-  cxCheckBox;
+  cxCheckBox, dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, cxButtons, cxImage;
 
 type
   TFrmManHospedagemConf = class(TFrmManPadrao)
@@ -56,6 +60,25 @@ type
     dbedtHSPC_CAMINHO_FICHA_HOSP: TcxDBTextEdit;
     btnFicha: TBitBtn;
     cxDBCheckBox1: TcxDBCheckBox;
+    tsImagens: TTabSheet;
+    GroupBox3: TGroupBox;
+    Label13: TLabel;
+    dbimgPGRU_IMAGEM: TcxDBImage;
+    GroupBox1: TGroupBox;
+    Label7: TLabel;
+    imgHSPC_IMAGEM_RESERVADO: TcxDBImage;
+    GroupBox2: TGroupBox;
+    Label8: TLabel;
+    dbimgHSPC_IMAGEM_OCUPADO: TcxDBImage;
+    GroupBox4: TGroupBox;
+    Label9: TLabel;
+    dbimgHSPC_IMAGEM_MANUTENCAO: TcxDBImage;
+    GroupBox5: TGroupBox;
+    Label10: TLabel;
+    dbimgHSPC_IMAGEM_FINALIZADO: TcxDBImage;
+    GroupBox6: TGroupBox;
+    Label11: TLabel;
+    cxDBImage1: TcxDBImage;
     procedure btnIncluirContaClick(Sender: TObject);
     procedure btnAlterarContaClick(Sender: TObject);
     procedure FormShow(Sender: TObject);

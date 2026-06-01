@@ -37,7 +37,8 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, dxSkinWXI,
+  dxUIAClasses;
 
 type
   TFrmManCliente = class(TFrmManPadrao)
@@ -462,6 +463,7 @@ type
     chckCLI_ESPECIAL: TcxDBCheckBox;
     chckCLI_FIM_CONTRATO: TcxDBCheckBox;
     chckCLI_BLOQUEADO2: TcxDBCheckBox;
+    btnAlterarStatus: TSpeedButton;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -549,6 +551,7 @@ type
     procedure btnExcluirCarneClick(Sender: TObject);
     procedure btnBoletoClick(Sender: TObject);
     procedure btnImprimirCarneClick(Sender: TObject);
+    procedure btnAlterarStatusClick(Sender: TObject);
   private
     { Private declarations }
     function ValidarCampos(var mensagem: string; pCodigoCidade: string = ''): Boolean;
@@ -744,7 +747,18 @@ begin
   end;
 end;
 
-
+procedure TFrmManCliente.btnAlterarStatusClick(Sender: TObject);
+begin
+  inherited;
+  if (DMCliente.fdqryTB_CLIENTECLI_STATUS.AsString = 'I') then
+  begin
+    DMCliente.fdqryTB_CLIENTECLI_STATUS.AsString := 'A';
+    if (MessageDlg('Deseja alterar a data de inclusão?', mtConfirmation, mbYesNo, 0) = mrYes) then
+      DMCliente.fdqryTB_CLIENTECLI_DT_CADASTRO.AsDateTime := Now;
+  end
+  else
+    DMCliente.fdqryTB_CLIENTECLI_STATUS.AsString := 'I';
+end;
 
 procedure TFrmManCliente.btnBoletoClick(Sender: TObject);
 var

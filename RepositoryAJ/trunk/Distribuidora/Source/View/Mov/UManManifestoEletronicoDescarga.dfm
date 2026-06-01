@@ -1,43 +1,49 @@
 inherited FrmManManifestoEletronicoDescarga: TFrmManManifestoEletronicoDescarga
   Caption = 'Manuten'#231#227'o de Cidades de Descarga '
+  ClientHeight = 452
   ClientWidth = 691
   OnClose = FormClose
-  ExplicitWidth = 703
-  ExplicitHeight = 476
+  ExplicitWidth = 707
+  ExplicitHeight = 491
   TextHeight = 13
   inherited pnlControles: TPanel
+    Top = 392
     Width = 691
-    ExplicitWidth = 687
+    ExplicitWidth = 691
     inherited btnCancelar: TcxButton
       Left = 386
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 382
+      ExplicitLeft = 386
     end
     inherited btnConfirmar: TcxButton
       Left = 487
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 483
+      ExplicitLeft = 487
     end
     inherited btnFechar: TcxButton
       Left = 588
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 584
+      ExplicitLeft = 588
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 691
-    ExplicitWidth = 687
+    Height = 392
+    ExplicitWidth = 691
     inherited pgcManutencao: TPageControl
       Width = 687
-      Height = 374
-      ExplicitWidth = 683
+      Height = 388
+      ExplicitWidth = 687
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 679
-        ExplicitHeight = 346
+        ExplicitHeight = 360
         inherited pnlDadosPrincipais: TPanel
           Width = 679
-          Height = 346
-          ExplicitWidth = 675
+          Height = 360
+          ExplicitWidth = 679
           object Label4: TLabel
             Left = 79
             Top = 10
@@ -177,7 +183,7 @@ inherited FrmManManifestoEletronicoDescarga: TFrmManManifestoEletronicoDescarga
           object grpDocumentos: TGroupBox
             AlignWithMargins = True
             Left = 5
-            Top = 41
+            Top = 55
             Width = 669
             Height = 300
             Align = alBottom
@@ -189,8 +195,7 @@ inherited FrmManManifestoEletronicoDescarga: TFrmManManifestoEletronicoDescarga
             Font.Style = [fsBold]
             ParentFont = False
             TabOrder = 4
-            ExplicitTop = 40
-            ExplicitWidth = 665
+            ExplicitTop = 42
             object Panel1: TPanel
               Left = 2
               Top = 15
@@ -212,7 +217,6 @@ inherited FrmManManifestoEletronicoDescarga: TFrmManManifestoEletronicoDescarga
               ParentFont = False
               ShowCaption = False
               TabOrder = 0
-              ExplicitWidth = 661
               object Label2: TLabel
                 Left = 7
                 Top = 3
@@ -405,7 +409,6 @@ inherited FrmManManifestoEletronicoDescarga: TFrmManManifestoEletronicoDescarga
                 Spacing = 2
                 TabOrder = 5
                 OnClick = btnIncluirClick
-                ExplicitLeft = 596
               end
               object btnExcluir: TBitBtn
                 Left = 630
@@ -534,7 +537,6 @@ inherited FrmManManifestoEletronicoDescarga: TFrmManManifestoEletronicoDescarga
                 Spacing = 2
                 TabOrder = 6
                 OnClick = btnExcluirClick
-                ExplicitLeft = 626
               end
               object cbbTipoDoc: TJvComboBox
                 Left = 7
@@ -602,7 +604,6 @@ inherited FrmManManifestoEletronicoDescarga: TFrmManManifestoEletronicoDescarga
               Font.Style = []
               ParentFont = False
               TabOrder = 1
-              ExplicitWidth = 661
               object cxgrdbtblvw2: TcxGridDBTableView
                 Navigator.Buttons.CustomButtons = <>
                 ScrollbarAnnotations.CustomAnnotations = <>

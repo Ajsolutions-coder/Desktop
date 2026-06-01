@@ -27,7 +27,8 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus,
-  dxDateRanges, dxScrollbarAnnotations, cxButtons;
+  dxDateRanges, dxScrollbarAnnotations, cxButtons, dxSkinWXI, dxUIAClasses,
+  dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManPedidoVendaItem = class(TFrmManPadrao)
@@ -1272,13 +1273,14 @@ procedure TFrmManPedidoVendaItem.dbedtPEVI_PRODUTOButtonClick(Sender: TObject);
 begin
   inherited;
   try
-    UClassProduto.FiltrarQueryPesquisaProduto(EmptyStr);
+    //UClassProduto.FiltrarQueryPesquisaProduto('N');
     Application.CreateForm(TFrmPesquisarProdutos, FrmPesquisarProdutos);
     try
       FrmPesquisarProdutos.vTipoEstoque := 'R';
+      FrmPesquisarProdutos.vTipoProduto := 'N';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
         CarregarDadosProduto;
         if (dbedtPEVI_QUANTIDADE.Enabled) then
           dbedtPEVI_QUANTIDADE.SetFocus;
@@ -1589,6 +1591,7 @@ begin
     Result := False;
     Exit;
   end;
+
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'UNIDADE MEDIDA', DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_UN_VENDA.AsString)) then
   begin
     pgcManutencao.ActivePage := tsDadosPrincipais;
@@ -1627,6 +1630,7 @@ begin
     Result := False;
     Exit;
   end;
+
   if (DMPedidoVenda.fdqryTB_PEDIDO_VENDA_ITEMPEVI_VALOR_UNITARIO.AsCurrency <= 0) then
   begin
     mensagem := 'VALOR UNITÁRIO não pode ser menor ou igual a zero - VERIFIQUE';

@@ -1,50 +1,53 @@
 inherited FrmFtrBorderoResiduo: TFrmFtrBorderoResiduo
   Caption = 'Filtro de Border'#244' de Res'#237'duos'
-  ClientHeight = 242
+  ClientHeight = 257
   ClientWidth = 747
-  ExplicitWidth = 753
-  ExplicitHeight = 271
-  PixelsPerInch = 96
+  ExplicitWidth = 763
+  ExplicitHeight = 296
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 196
+    Top = 197
     Width = 747
-    ExplicitTop = 196
+    ExplicitTop = 182
     ExplicitWidth = 747
-    inherited btnFechar: TBitBtn
-      Left = 615
-      ExplicitLeft = 615
+    inherited btnCancelar: TcxButton
+      Left = 442
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 442
     end
-    inherited btnCancelar: TBitBtn
-      Left = 488
-      ExplicitLeft = 488
+    inherited btnConfirmar: TcxButton
+      Left = 543
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 543
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 615
-      ExplicitLeft = 615
+    inherited btnFechar: TcxButton
+      Left = 644
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 644
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 747
-    Height = 196
+    Height = 197
     ExplicitWidth = 747
-    ExplicitHeight = 196
+    ExplicitHeight = 182
     inherited pgcManutencao: TPageControl
       Width = 743
-      Height = 192
+      Height = 193
       ExplicitWidth = 743
-      ExplicitHeight = 192
+      ExplicitHeight = 178
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 735
-        ExplicitHeight = 164
+        ExplicitHeight = 165
         inherited pnlDadosPrincipais: TPanel
           Width = 735
-          Height = 164
+          Height = 165
           ParentFont = False
           ExplicitWidth = 735
-          ExplicitHeight = 164
+          ExplicitHeight = 150
           object pnlCliente: TPanel
             Left = 2
             Top = 85
@@ -493,7 +496,6 @@ inherited FrmFtrBorderoResiduo: TFrmFtrBorderoResiduo
     Top = 440
   end
   inherited ApplicationEvents: TApplicationEvents
-    Left = 48
     Top = 440
   end
   inherited cxstylrpstryCores: TcxStyleRepository

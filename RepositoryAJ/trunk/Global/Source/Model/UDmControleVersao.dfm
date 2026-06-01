@@ -16,11 +16,14 @@ object DMControleVersao: TDMControleVersao
       '    tb_controle_versao.ctr_script,'
       '    tb_controle_versao.ctr_log,'
       '    tb_controle_versao.ctr_erros,'
-      '    tb_controle_versao.ctr_dt_lancamento,'
-      '    tb_controle_versao.ctr_dt_atualizacao'
+      
+        '    cast(tb_controle_versao.ctr_dt_lancamento as timestamp) as c' +
+        'tr_dt_lancamento,'
+      
+        '    cast(tb_controle_versao.ctr_dt_atualizacao as timestamp) as ' +
+        'ctr_dt_atualizacao'
       'from tb_controle_versao'
-      'order by ctr_id desc'
-      '')
+      'order by ctr_id desc')
     Left = 72
     Top = 104
     object fdqryLISTA_CONTROLE_VERSAOCTR_ID: TIntegerField
@@ -34,7 +37,6 @@ object DMControleVersao: TDMControleVersao
       DisplayLabel = 'Vers'#227'o Software'
       FieldName = 'CTR_VERSAO'
       Origin = 'CTR_VERSAO'
-      Size = 10
     end
     object fdqryLISTA_CONTROLE_VERSAOCTR_STATUS: TStringField
       DisplayLabel = 'Status'
@@ -52,11 +54,6 @@ object DMControleVersao: TDMControleVersao
       FieldName = 'CTR_DT_ATUALIZACAO'
       Origin = 'CTR_DT_ATUALIZACAO'
     end
-    object fdqryLISTA_CONTROLE_VERSAOCTR_DT_LANCAMENTO: TSQLTimeStampField
-      DisplayLabel = 'Data hora lan'#231'amento'
-      FieldName = 'CTR_DT_LANCAMENTO'
-      Origin = 'CTR_DT_LANCAMENTO'
-    end
     object fdqryLISTA_CONTROLE_VERSAOCTR_ACAO: TStringField
       DisplayLabel = 'Acao'
       FieldName = 'CTR_ACAO'
@@ -71,6 +68,14 @@ object DMControleVersao: TDMControleVersao
       DisplayLabel = 'Erros'
       FieldName = 'CTR_ERROS'
       Origin = 'CTR_ERROS'
+    end
+    object fdqryLISTA_CONTROLE_VERSAOCTR_DT_LANCAMENTO: TSQLTimeStampField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Data hora lan'#231'amento'
+      FieldName = 'CTR_DT_LANCAMENTO'
+      Origin = 'CTR_DT_LANCAMENTO'
+      ProviderFlags = []
+      ReadOnly = True
     end
   end
   object fdtrnsControleVersao: TFDTransaction
@@ -106,17 +111,53 @@ object DMControleVersao: TDMControleVersao
   object actlstScripts: TActionList
     Left = 304
     Top = 32
-    object actVersao1012: TAction
-      Caption = 'actVersao1012'
-      OnExecute = actVersao1012Execute
+    object actResetar: TAction
+      Caption = 'Resetar'
+      OnExecute = actResetarExecute
     end
-    object actVersao1011: TAction
-      Caption = 'actVersao1011'
-      OnExecute = actVersao1011Execute
+    object act260509_1: TAction
+      Caption = 'Vers'#227'o 260509_1'
+      OnExecute = act260509_1Execute
     end
-    object actVersao1010: TAction
-      Caption = 'actVersao1010'
-      OnExecute = actVersao1010Execute
+    object act260511_1: TAction
+      Caption = 'Vers'#227'o 260511_1'
+      OnExecute = act260511_1Execute
+    end
+    object act260512_1: TAction
+      Caption = 'Vers'#227'o 260512_1'
+      OnExecute = act260512_1Execute
+    end
+    object act260513_1: TAction
+      Caption = 'Vers'#227'o 260513_1'
+      OnExecute = act260513_1Execute
+    end
+    object act260514_1: TAction
+      Caption = 'Vers'#227'o 260514_1'
+      OnExecute = act260514_1Execute
+    end
+    object act260515_1: TAction
+      Caption = 'Vers'#227'o 260515_1'
+      OnExecute = act260515_1Execute
+    end
+    object act260519_1: TAction
+      Caption = 'Vers'#227'o 260519_1'
+      OnExecute = act260519_1Execute
+    end
+    object act260521_1: TAction
+      Caption = 'Vers'#227'o 260521_1'
+      OnExecute = act260521_1Execute
+    end
+    object act260522_1: TAction
+      Caption = 'Vers'#227'o 260521_1'
+      OnExecute = act260522_1Execute
+    end
+    object act260524_1: TAction
+      Caption = 'Vers'#227'o 260524_1'
+      OnExecute = act260524_1Execute
+    end
+    object act260528_1: TAction
+      Caption = 'Vers'#227'o 260528_1'
+      OnExecute = act260528_1Execute
     end
   end
   object FDGUIxScriptDialog1: TFDGUIxScriptDialog
@@ -139,73 +180,89 @@ object DMControleVersao: TDMControleVersao
     FormatOptions.AssignedValues = [fvMaxBcdPrecision]
     FormatOptions.MaxBcdPrecision = 20
     SQL.Strings = (
-      'select * from mon$attachments '
-      'where mon$attachment_id <> current_connection')
+      'SELECT'
+      '    MON$ATTACHMENT_ID,'
+      
+        '    MON$ATTACHMENT_NAME                       AS NOME_BANCO_DADO' +
+        'S,'
+      
+        '    upper(MON$USER)                           AS USUARIO_FIREBIR' +
+        'D,'
+      
+        '    MON$REMOTE_PROTOCOL                       AS PROTOCOLO_CONEX' +
+        'AO,'
+      
+        '    CAST(MON$TIMESTAMP AS TIMESTAMP)          AS DATA_HORA_CONEX' +
+        'AO,'
+      
+        '    MON$REMOTE_PROCESS                        AS PROCESSO_REMOTO' +
+        ','
+      '    upper(MON$REMOTE_HOST)                    AS HOST_REMOTO,'
+      
+        '    upper(MON$REMOTE_OS_USER)                 AS USUARIO_SO_REMO' +
+        'TO'
+      'FROM MON$ATTACHMENTS'
+      'WHERE MON$ATTACHMENT_ID <> CURRENT_CONNECTION;'
+      '')
     Left = 413
     Top = 106
     object fdqryConexoesMONATTACHMENT_ID: TIntegerField
       FieldName = 'MON$ATTACHMENT_ID'
       Origin = 'MON$ATTACHMENT_ID'
     end
-    object fdqryConexoesMONSERVER_PID: TIntegerField
-      FieldName = 'MON$SERVER_PID'
-      Origin = 'MON$SERVER_PID'
-    end
-    object ConexoesMONSTATE: TSmallintField
-      FieldName = 'MON$STATE'
-      Origin = 'MON$STATE'
-    end
-    object fdqryConexoesMONATTACHMENT_NAME: TStringField
-      FieldName = 'MON$ATTACHMENT_NAME'
+    object fdqryConexoesNOME_BANCO_DADOS: TStringField
+      DisplayLabel = 'Banco de Dados'
+      FieldName = 'NOME_BANCO_DADOS'
       Origin = 'MON$ATTACHMENT_NAME'
       Size = 255
     end
-    object fdqryConexoesMONUSER: TStringField
-      FieldName = 'MON$USER'
-      Origin = 'MON$USER'
+    object fdqryConexoesUSUARIO_FIREBIRD: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Usu'#225'rio Firebird'
+      FieldName = 'USUARIO_FIREBIRD'
+      Origin = 'USUARIO_FIREBIRD'
+      ProviderFlags = []
+      ReadOnly = True
       FixedChar = True
-      Size = 31
+      Size = 63
     end
-    object fdqryConexoesMONROLE: TStringField
-      FieldName = 'MON$ROLE'
-      Origin = 'MON$ROLE'
-      FixedChar = True
-      Size = 31
-    end
-    object fdqryConexoesMONREMOTE_PROTOCOL: TStringField
-      FieldName = 'MON$REMOTE_PROTOCOL'
+    object fdqryConexoesPROTOCOLO_CONEXAO: TStringField
+      DisplayLabel = 'Protocolo'
+      FieldName = 'PROTOCOLO_CONEXAO'
       Origin = 'MON$REMOTE_PROTOCOL'
       Size = 10
     end
-    object fdqryConexoesMONREMOTE_ADDRESS: TStringField
-      FieldName = 'MON$REMOTE_ADDRESS'
-      Origin = 'MON$REMOTE_ADDRESS'
-      Size = 255
+    object fdqryConexoesDATA_HORA_CONEXAO: TSQLTimeStampField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Data Hora Conex'#227'o'
+      FieldName = 'DATA_HORA_CONEXAO'
+      Origin = 'DATA_HORA_CONEXAO'
+      ProviderFlags = []
+      ReadOnly = True
     end
-    object fdqryConexoesMONREMOTE_PID: TIntegerField
-      FieldName = 'MON$REMOTE_PID'
-      Origin = 'MON$REMOTE_PID'
-    end
-    object ConexoesMONCHARACTER_SET_ID: TSmallintField
-      FieldName = 'MON$CHARACTER_SET_ID'
-      Origin = 'MON$CHARACTER_SET_ID'
-    end
-    object fdqryConexoesMONTIMESTAMP: TSQLTimeStampField
-      FieldName = 'MON$TIMESTAMP'
-      Origin = 'MON$TIMESTAMP'
-    end
-    object ConexoesMONGARBAGE_COLLECTION: TSmallintField
-      FieldName = 'MON$GARBAGE_COLLECTION'
-      Origin = 'MON$GARBAGE_COLLECTION'
-    end
-    object fdqryConexoesMONREMOTE_PROCESS: TStringField
-      FieldName = 'MON$REMOTE_PROCESS'
+    object fdqryConexoesPROCESSO_REMOTO: TStringField
+      DisplayLabel = 'Processo Remoto'
+      FieldName = 'PROCESSO_REMOTO'
       Origin = 'MON$REMOTE_PROCESS'
       Size = 255
     end
-    object fdqryConexoesMONSTAT_ID: TIntegerField
-      FieldName = 'MON$STAT_ID'
-      Origin = 'MON$STAT_ID'
+    object fdqryConexoesHOST_REMOTO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Host Remoto'
+      FieldName = 'HOST_REMOTO'
+      Origin = 'HOST_REMOTO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 255
+    end
+    object fdqryConexoesUSUARIO_SO_REMOTO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Usu'#225'rio Logado'
+      FieldName = 'USUARIO_SO_REMOTO'
+      Origin = 'USUARIO_SO_REMOTO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 255
     end
   end
   object qryExcluirSql: TFDQuery

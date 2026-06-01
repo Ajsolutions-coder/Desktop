@@ -98,7 +98,6 @@ type
     btnGondola: TcxButton;
     btnDanfe: TcxButton;
     procedure FormShow(Sender: TObject);
-    procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnFiltrarClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
@@ -118,6 +117,8 @@ type
     procedure btnConfiguraClick(Sender: TObject);
     procedure btnGondolaClick(Sender: TObject);
     procedure btnDanfeClick(Sender: TObject);
+    procedure FormActivate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -138,7 +139,7 @@ implementation
 
 uses UDMNotaFiscalEmitida, UFtrNotaFiscalEmitida, UClassNotaFiscalEmitida,
   UManNotaFiscalEmitida, UClassGlobal, UManNotaFiscalEmitidaEmail,
-  UManNotaFiscalImportarXML, UManNotaFiscalImpressaoConf, UClassNotaFiscalEmitidaXML, UManEnviarNFeGondola, UClassImpressoras;
+  UManNotaFiscalImportarXML, UManNotaFiscalImpressaoConf, UClassNotaFiscalEmitidaXML, UManEnviarNFeGondola, UClassImpressoras, UDMBase;
 
 procedure TFrmMovNotaFiscalEmitida.AbrirFormularioManutencao;
 begin
@@ -385,8 +386,17 @@ begin
 
 end;
 
-procedure TFrmMovNotaFiscalEmitida.FormClose(Sender: TObject;
-  var Action: TCloseAction);
+procedure TFrmMovNotaFiscalEmitida.FormActivate(Sender: TObject);
+begin
+  inherited;
+  if (cxgrdCadastroDBTableView1.DataController.DataSource.DataSet.Active) and (Self.HelpContext = 999) then
+  begin
+    cxgrdCadastroDBTableView1.DataController.DataSource.DataSet.Refresh;
+    Self.HelpContext := 0;
+  end;
+end;
+
+procedure TFrmMovNotaFiscalEmitida.FormDestroy(Sender: TObject);
 begin
   inherited;
   cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := False;

@@ -1,5 +1,4 @@
 object DMApto: TDMApto
-  OldCreateOrder = False
   Height = 474
   Width = 861
   object fdtrnsApto: TFDTransaction
@@ -11,25 +10,32 @@ object DMApto: TDMApto
     Connection = DMBase.fdconBase
     Transaction = fdtrnsApto
     SQL.Strings = (
-      ' select'
-      '    tb_apartamento.ap_empresa,'
-      '    tb_apartamento.ap_id,'
-      '    tb_apartamento.ap_descricao,'
-      '    tb_apartamento.ap_tipo_ap,'
-      '    tb_apartamento.ap_valor_diaria,'
-      '    tb_apartamento.ap_ramal,'
-      '    tb_apartamento.ap_status,'
-      '    tb_apartamento.ap_ocupacao,'
-      '    tb_tipo_ap.tap_descricao,'
-      '    tb_tipo_ap.tap_abrev'
-      ' from tb_apartamento'
-      
-        '    left outer join tb_tipo_ap on (tb_apartamento.ap_empresa = t' +
-        'b_tipo_ap.tap_empresa) and (tb_apartamento.ap_tipo_ap = tb_tipo_' +
-        'ap.tap_id)'
-      ' where'
-      '     (tb_apartamento.ap_empresa = :ap_empresa)'
-      'order by tb_apartamento.ap_descricao')
+      'select'
+      '    ap.ap_empresa,'
+      '    ap.ap_id,'
+      '    ap.ap_descricao,'
+      '    ap.ap_tipo_ap,'
+      '    ap.ap_valor_diaria,'
+      '    ap.ap_ramal,'
+      '    ap.ap_status,'
+      '    ap.ap_ocupacao,'
+      '    ap.ap_bloco,  '
+      '    coalesce(tap.tap_descricao, '#39#39') as tap_descricao,'
+      '    coalesce(tap.tap_abrev, '#39#39')      as tap_abrev,'
+      '    coalesce(bap.bap_descricao, '#39#39') as bloco_descricao'
+      'from tb_apartamento ap'
+      ''
+      'left join tb_tipo_ap tap'
+      '       on tap.tap_empresa = ap.ap_empresa'
+      '      and tap.tap_id      = ap.ap_tipo_ap'
+      ''
+      'left join tb_bloco_apto bap'
+      '       on bap.bap_empresa = ap.ap_empresa'
+      '      and bap.bap_bloco   = ap.ap_bloco'
+      ''
+      'where ap.ap_empresa = :ap_empresa'
+      ''
+      'order by ap.ap_id;')
     Left = 76
     Top = 104
     ParamData = <
@@ -99,21 +105,26 @@ object DMApto: TDMApto
       FieldName = 'AP_OCUPACAO'
       Origin = 'AP_OCUPACAO'
     end
+    object fdqryLISTA_APTOAP_BLOCO: TIntegerField
+      DisplayLabel = 'Bloco'
+      FieldName = 'AP_BLOCO'
+      Origin = 'AP_BLOCO'
+    end
+    object fdqryLISTA_APTOBLOCO_DESCRICAO: TStringField
+      AutoGenerateValue = arDefault
+      DisplayLabel = 'Bloco Descri'#231#227'o'
+      FieldName = 'BLOCO_DESCRICAO'
+      Origin = 'BLOCO_DESCRICAO'
+      ProviderFlags = []
+      ReadOnly = True
+      Size = 50
+    end
   end
   object fdqryTB_APTO: TFDQuery
     Connection = DMBase.fdconBase
     Transaction = fdtrnsApto
     SQL.Strings = (
-      ' select'
-      '    tb_apartamento.ap_empresa,'
-      '    tb_apartamento.ap_id,'
-      '    tb_apartamento.ap_descricao,'
-      '    tb_apartamento.ap_tipo_ap,'
-      '    tb_apartamento.ap_valor_diaria,'
-      '    tb_apartamento.ap_ramal,'
-      '    tb_apartamento.ap_detalhes,'
-      '    tb_apartamento.ap_status,'
-      '    tb_apartamento.ap_ocupacao'
+      ' select *'
       ' from tb_apartamento'
       ' where'
       '     (tb_apartamento.ap_empresa = :ap_empresa)'
@@ -126,6 +137,7 @@ object DMApto: TDMApto
         Name = 'AP_EMPRESA'
         DataType = ftInteger
         ParamType = ptInput
+        Value = Null
       end
       item
         Name = 'AP_ID'
@@ -178,6 +190,15 @@ object DMApto: TDMApto
       FieldName = 'AP_OCUPACAO'
       Origin = 'AP_OCUPACAO'
     end
+    object fdqryTB_APTOAP_NUMERO: TStringField
+      FieldName = 'AP_NUMERO'
+      Origin = 'AP_NUMERO'
+      Size = 10
+    end
+    object fdqryTB_APTOAP_BLOCO: TIntegerField
+      FieldName = 'AP_BLOCO'
+      Origin = 'AP_BLOCO'
+    end
   end
   object dsLISTA_APTO: TDataSource
     DataSet = fdqryLISTA_APTO
@@ -197,28 +218,28 @@ object DMApto: TDMApto
   object fdqryPESQUISA_APTO: TFDQuery
     Connection = DMBase.fdconBase
     SQL.Strings = (
-      ' select'
-      '    tb_apartamento.ap_empresa,'
-      '    tb_apartamento.ap_id,'
-      '    tb_apartamento.ap_descricao,    '
-      '    tb_apartamento.ap_valor_diaria,'
-      '    tb_apartamento.ap_ramal,'
-      '    tb_apartamento.ap_tipo_ap,'
-      '    tb_tipo_ap.tap_descricao,'
-      '    tb_tipo_ap.tap_abrev'
-      ' from tb_apartamento'
-      
-        '    left outer join tb_tipo_ap on (tb_apartamento.ap_empresa = t' +
-        'b_tipo_ap.tap_empresa) and (tb_apartamento.ap_tipo_ap = tb_tipo_' +
-        'ap.tap_id)'
-      ' where'
-      '     (tb_apartamento.ap_empresa = :ap_empresa)'
-      'order by tb_apartamento.ap_descricao')
+      'select'
+      '    ap.ap_empresa,'
+      '    ap.ap_id,'
+      '    ap.ap_descricao,'
+      '    ap.ap_valor_diaria,'
+      '    ap.ap_ramal,'
+      '    ap.ap_tipo_ap,'
+      '    ap.ap_bloco,'
+      '    tap.tap_descricao,'
+      '    tap.tap_abrev'
+      'from tb_apartamento ap'
+      'left join tb_tipo_ap tap'
+      '       on tap.tap_empresa = ap.ap_empresa'
+      '      and tap.tap_id      = ap.ap_tipo_ap'
+      'where ap.ap_empresa = :ap_empresa'
+      'order by ap.ap_descricao;')
     Left = 372
     Top = 104
     ParamData = <
       item
         Name = 'AP_EMPRESA'
+        DataType = ftLargeint
         ParamType = ptInput
       end>
     object fdqryPESQUISA_APTOAP_ID: TIntegerField
@@ -275,6 +296,11 @@ object DMApto: TDMApto
       Origin = 'TAP_ABREV'
       ProviderFlags = []
       ReadOnly = True
+    end
+    object fdqryPESQUISA_APTOAP_BLOCO: TIntegerField
+      FieldName = 'AP_BLOCO'
+      Origin = 'AP_BLOCO'
+      Visible = False
     end
   end
   object fdqryREL_MANUTENCAO: TFDQuery
@@ -377,11 +403,12 @@ object DMApto: TDMApto
       'TAP_ABREV=TAP_ABREV')
     DataSet = fdqryREL_MANUTENCAO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 537
     Top = 156
   end
   object frxREL_MANUTENCAO: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -444,6 +471,7 @@ object DMApto: TDMApto
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -453,6 +481,7 @@ object DMApto: TDMApto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -462,6 +491,7 @@ object DMApto: TDMApto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -471,6 +501,7 @@ object DMApto: TDMApto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -479,6 +510,7 @@ object DMApto: TDMApto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -487,6 +519,7 @@ object DMApto: TDMApto
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -501,8 +534,15 @@ object DMApto: TDMApto
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.897650000000000000
         Top = 177.637910000000000000
         Width = 755.906000000000000000
@@ -512,6 +552,7 @@ object DMApto: TDMApto
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.897650000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -519,9 +560,11 @@ object DMApto: TDMApto
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 3.889610000000000000
           Width = 39.488250000000000000
@@ -534,12 +577,14 @@ object DMApto: TDMApto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetRelManutencao."AP_ID"]')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 43.000000000000000000
           Top = 3.889610000000000000
           Width = 543.488250000000000000
@@ -551,6 +596,7 @@ object DMApto: TDMApto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetRelManutencao."AP_DESCRICAO"] - [frxDBDatasetRelMan' +
@@ -560,23 +606,32 @@ object DMApto: TDMApto
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 23.456710000000000000
         Top = 260.787570000000000000
         Width = 755.906000000000000000
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.000000000000000000
           Width = 664.000000000000000000
           Height = 18.897650000000000000
           AutoWidth = True
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 1.000000000000000000
           Width = 75.590600000000000000
           Height = 18.897650000000000000
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -584,10 +639,16 @@ object DMApto: TDMApto
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 99.504020000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Top = 75.826840000000000000
           Width = 755.906000000000000000
           Height = 22.677180000000000000
@@ -600,6 +661,7 @@ object DMApto: TDMApto
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 3.779530000000000000
           Width = 494.173470000000000000
@@ -609,11 +671,13 @@ object DMApto: TDMApto
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 37.015770000000000000
           Width = 491.338900000000000000
@@ -623,12 +687,14 @@ object DMApto: TDMApto
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.559060000000000000
           Top = 58.031540000000000000
           Width = 60.472480000000000000
@@ -639,12 +705,14 @@ object DMApto: TDMApto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 153.519790000000000000
           Top = 58.031583940000000000
           Width = 37.795300000000000000
@@ -655,12 +723,14 @@ object DMApto: TDMApto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 66.590600000000000000
           Top = 58.031583940000000000
           Width = 79.370130000000000000
@@ -671,12 +741,14 @@ object DMApto: TDMApto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 498.630167800000000000
           Top = 3.779530000000000000
           Width = 253.228278110000000000
@@ -686,6 +758,7 @@ object DMApto: TDMApto
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -693,6 +766,7 @@ object DMApto: TDMApto
           VAlign = vaCenter
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 58.031540000000000000
           Width = 94.488250000000000000
@@ -703,12 +777,14 @@ object DMApto: TDMApto
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.000000000000000000
           Top = 79.606370000000000000
           Width = 39.488250000000000000
@@ -718,12 +794,14 @@ object DMApto: TDMApto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Apto')
           ParentFont = False
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 43.000000000000000000
           Top = 80.102350000000000000
           Width = 543.488250000000000000
@@ -733,6 +811,7 @@ object DMApto: TDMApto
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Descri'#231#227'o Apto')
           ParentFont = False

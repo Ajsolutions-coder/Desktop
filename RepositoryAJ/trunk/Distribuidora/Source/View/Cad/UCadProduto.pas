@@ -90,7 +90,7 @@ type
     cxgrdCadastroDBTableView1PRDT_CONFINS_NAT: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PRD_ESTOQUE: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PRD_ESTOQUE_NF: TcxGridDBColumn;
-    AjustarEstoque1: TMenuItem;
+    mntmRecalcularEstoque1: TMenuItem;
     cxgrdCadastroDBTableView1PRDT_FCP_ST_ALIQ: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PRDT_FCP_ALIQ: TcxGridDBColumn;
     cxgrdCadastroDBTableView1PRD_LIMITE_DESCONTO: TcxGridDBColumn;
@@ -132,7 +132,6 @@ type
     actPromocao: TAction;
     actLigacao: TAction;
     actTodos: TAction;
-    btniMendes: TcxButton;
     cxgrdbclmnCadastroDBTableView1PRD_CODIGO_IMENDES: TcxGridDBColumn;
     cbbInativo: TcxComboBox;
     Label4: TLabel;
@@ -140,6 +139,8 @@ type
     Label3: TLabel;
     cbbTipo: TcxComboBox;
     Label5: TLabel;
+    cxgrdCadastroDBTableView1PRD_ESTOQUE_MINIMO_NF: TcxGridDBColumn;
+    btnEstoque: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure btnIncluirClick(Sender: TObject);
@@ -154,7 +155,7 @@ type
     procedure GondolaClick(Sender: TObject);
     procedure DuplicarProdutoClick(Sender: TObject);
     procedure AlterarVariosClick(Sender: TObject);
-    procedure AjustarEstoque1Click(Sender: TObject);
+    procedure mntmRecalcularEstoque1Click(Sender: TObject);
     procedure AtualizarGrupoRepasseICMS1Click(Sender: TObject);
     procedure ExportaProdutosSite1Click(Sender: TObject);
     procedure edtCodigoTabelaButtonClick(Sender: TObject);
@@ -176,6 +177,16 @@ type
     procedure edtFiltroPropertiesChange(Sender: TObject);
     procedure tmrPesquisaTimer(Sender: TObject);
     procedure cbbCamposPropertiesChange(Sender: TObject);
+    procedure cxgrdCadastroDBTableView1PRD_ESTOQUECustomDrawCell(
+      Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+      AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+    procedure cxgrdCadastroDBTableView1PRD_ESTOQUE_NFCustomDrawCell(
+      Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+      AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+    procedure btnEstoqueClick(Sender: TObject);
+
+    protected
+      function CampoPermiteHighlight(const ACampo: string): Boolean; override;
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -201,7 +212,8 @@ implementation
 uses UDMProduto, UClassProduto, UManProduto, UFtrProduto,
   UClassRegistroUtilizado, UClassGlobal, UDMBase, UClassGondola,
   UManProdutoAlterarVarios, UManExportaProdutoTXT, UDMTabelaPreco,
-  UntPesquisar, UClassTabelaPreco, UDMEmpresa, UClassEmpresa, UClassIMendesApi;
+  UntPesquisar, UClassTabelaPreco, UDMEmpresa, UClassEmpresa, UClassIMendesApiNovo, UManAcertarEstoque,
+  UManAcertoEstoque;
 
 procedure TFrmCadProduto.AbrirFormularioManutencao;
 var
@@ -240,37 +252,16 @@ var
  vAberturaProduto: TParametro;
 begin
   inherited;
-//  try
-//    if cxgrdCadastroDBTableView1.OptionsSelection.MultiSelect then
-//    begin
-//      if (cxgrdCadastroDBTableView1.Controller.SelectedRecordCount > 0) then
-//      begin
-//        vAberturaProduto.pInteger01 := TGlobal.GetInstance.proximoID('iMENDES', False);
-//
-//        TIMendesApi.AtualizarTributacaoLoteIMendes(cxgrdCadastroDBTableView1,
-//                                                   vAberturaProduto.pInteger01,
-//                                                   DMProduto.fdtrnsProduto);
-//      end;
-//    end;
-//
-//    TIMendesApi.AbrirManutencao(Self, 'V', vAberturaProduto);
-//    DMProduto.fdqryLISTA_PRODUTO.Refresh;
-//  except
-//    on E : Exception do
-//    begin
-//      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
-//    end;
-//  end;
 
   try
     if cxgrdCadastroDBTableView1.OptionsSelection.MultiSelect then
     begin
       if (cxgrdCadastroDBTableView1.Controller.SelectedRecordCount > 0) then
       begin
-        TIMendesApi.ConsultarTributacaoLoteIMendes(cxgrdCadastroDBTableView1);
+        TIMendesApiNovo.ConsultarTributacaoLoteIMendes(cxgrdCadastroDBTableView1);
       end;
     end;
-    TIMendesApi.AbrirManutencao(Self, 'V', vAberturaProduto);
+    TIMendesApiNovo.AbrirManutencao(Self, 'V', vAberturaProduto);
     DMProduto.fdqryLISTA_PRODUTO.Refresh;
   except
     on E : Exception do
@@ -340,7 +331,7 @@ begin
 
 end;
 
-procedure TFrmCadProduto.AjustarEstoque1Click(Sender: TObject);
+procedure TFrmCadProduto.mntmRecalcularEstoque1Click(Sender: TObject);
 begin
   inherited;
   try
@@ -390,6 +381,19 @@ begin
   AbrirFormularioManutencao;
 end;
 
+procedure TFrmCadProduto.btnEstoqueClick(Sender: TObject);
+begin
+  inherited;
+  ParametroAbertura.pInteger02 := DMProduto.fdqryLISTA_PRODUTOPRD_ID.AsInteger;
+  try
+    FrmManAcertoEstoque := TFrmManAcertoEstoque.Create(Self, 'I', ParametroAbertura);
+    FrmManAcertoEstoque.ShowModal;
+  finally
+    FreeAndNil(FrmManAcertoEstoque);
+    DMProduto.fdqryLISTA_PRODUTO.Refresh;
+  end;
+end;
+
 procedure TFrmCadProduto.btnExcluirClick(Sender: TObject);
 begin
   inherited;
@@ -418,6 +422,11 @@ procedure TFrmCadProduto.btnVisualizarClick(Sender: TObject);
 begin
   inherited;
   AbrirFormularioManutencao;
+end;
+
+function TFrmCadProduto.CampoPermiteHighlight(const ACampo: string): Boolean;
+begin
+  Result := True;
 end;
 
 procedure TFrmCadProduto.CarregarDadosTabelaPreco;
@@ -495,6 +504,66 @@ procedure TFrmCadProduto.cxgrdCadastroDBTableView1ColumnHeaderClick(
 begin
   inherited;
   cxgrdCadastroDBTableView1.DataController.DataModeController.GridMode := False;
+end;
+
+procedure TFrmCadProduto.cxgrdCadastroDBTableView1PRD_ESTOQUECustomDrawCell(
+  Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+begin
+  inherited;
+  if (AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE.Index] > AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE_MINIMO.Index]) then
+  begin
+    // Maior que o minimo deposito
+    ACanvas.Canvas.Brush.Color := $00D1FFA4;
+    ACanvas.Canvas.Font.Color := clBlack;
+    ACanvas.Canvas.Font.Style := [fsBold];
+  end
+  else
+  if (AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE.Index] = AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE_MINIMO.Index]) then
+  begin
+    // Igual o minimo deposito
+    ACanvas.Canvas.Brush.Color := $0000EAEA;
+    ACanvas.Canvas.Font.Color := clBlack;
+    ACanvas.Canvas.Font.Style := [fsBold];
+  end
+  else
+  if (AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE.Index] < AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE_MINIMO.Index]) then
+  begin
+    // Menor que o minimo deposito
+    ACanvas.Canvas.Brush.Color := $00CECEFF;
+    ACanvas.Canvas.Font.Color := clBlack;
+    ACanvas.Canvas.Font.Style := [fsBold];
+  end;
+end;
+
+procedure TFrmCadProduto.cxgrdCadastroDBTableView1PRD_ESTOQUE_NFCustomDrawCell(
+  Sender: TcxCustomGridTableView; ACanvas: TcxCanvas;
+  AViewInfo: TcxGridTableDataCellViewInfo; var ADone: Boolean);
+begin
+  inherited;
+  if (AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE_NF.Index] > AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE_MINIMO_NF.Index]) then
+  begin
+    // Maior que o minimo deposito
+    ACanvas.Canvas.Brush.Color := $00D1FFA4;
+    ACanvas.Canvas.Font.Color := clBlack;
+    ACanvas.Canvas.Font.Style := [fsBold];
+  end
+  else
+  if (AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE_NF.Index] = AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE_MINIMO_NF.Index]) then
+  begin
+    // Igual o minimo deposito
+    ACanvas.Canvas.Brush.Color := $0000EAEA;
+    ACanvas.Canvas.Font.Color := clBlack;
+    ACanvas.Canvas.Font.Style := [fsBold];
+  end
+  else
+  if (AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE_NF.Index] < AViewInfo.GridRecord.Values[cxgrdCadastroDBTableView1PRD_ESTOQUE_MINIMO_NF.Index]) then
+  begin
+    // Menor que o minimo deposito
+    ACanvas.Canvas.Brush.Color := $00CECEFF;
+    ACanvas.Canvas.Font.Color := clBlack;
+    ACanvas.Canvas.Font.Style := [fsBold];
+  end;
 end;
 
 procedure TFrmCadProduto.cxgrdCadastroDBTableView1PRD_LUCROCustomDrawCell(
@@ -645,7 +714,6 @@ begin
   cxgrdCadastroDBTableView1.DataController.Filter.AutoDataSetFilter := False;
   UClassProduto.FecharQueryLista();
   UClassProduto.FecharQueryLista;
-  DMProduto.fdqryLISTA_PRODUTO.SQL.Text := SqlPadrao;
   FreeAndNil(FrmFtrProduto);
   GravarConfigConsulta;
 end;
@@ -656,7 +724,7 @@ begin
   inherited;
   if key = vk_F7 then
   begin
-    AbrirTelaManutencaoIMendes();
+    btnEstoque.Click;
   end;
 end;
 
@@ -683,20 +751,6 @@ begin
     //Configurar servidor remoto
     ParametroAbertura.pInteger01 := TGlobal.GetInstance.EmpId;
 
-  //  //UClassEmpresa.AbrirQueryConfServidorRemoto(ParametroAbertura);
-  //
-  //  if(DMEmpresa.fdqryTB_EMP_SERVIDOR_REMOTOEMSR_SINC_DADOS_PRODUTO.AsString = 'S')then
-  //  begin
-  //    try
-  //      vHint := TGlobal.GetInstance.MensagemAviso('CARREGANDO DADOS DO SERVIDOR REMOTO. AGUARDE...', 2000);
-  //      UClassProduto.GetProdutoApi();
-  //    finally
-  //      FreeAndNil(vHint);
-  //    end;
-  //  end;
-  //
-  //  UClassEmpresa.FecharQueryConfServidorRemoto();
-
     // se Empresa herda de outra empresa então não pode Alterar nem Incluir nem Excluir
     if (TGlobal.GetInstance.EmpcHerda = 'S') and (TGlobal.GetInstance.EmpcHerdaProduto = 'S') then
     begin
@@ -720,7 +774,7 @@ begin
     end;
 
     // Guarda Sql Query
-    SqlPadrao := DMProduto.fdqryLISTA_PRODUTO.SQL.Text;
+    DefinirQueryPadrao(DMProduto.fdqryLISTA_PRODUTO);
 
     // Criar tela de filtro
     Application.CreateForm(TFrmFtrProduto, FrmFtrProduto);
@@ -733,7 +787,7 @@ begin
     gridItensDBTableView1PRD_MARKUP_TABELA.Visible := False;
     edtFiltro.SetFocus;
     vPodeFiltrar := True;
-    cbbInativoPropertiesChange(Self);
+    //cbbInativoPropertiesChange(Self);
     //cbbCamposPropertiesChange(Self);
   finally
     DestruirSplash;
@@ -886,12 +940,18 @@ end;
 
 procedure TFrmCadProduto.BuscarNaGrid;
 var
-  Campo, Padrao: string;
+  Campo, Padrao, TextoBusca: string;
 begin
-  if Trim(edtFiltro.Text) = '' then
+  TextoBusca := Trim(edtFiltro.Text);
+
+  if TextoBusca = '' then
   begin
     DMProduto.fdqryLISTA_PRODUTO.Filtered := False;
     DMProduto.fdqryLISTA_PRODUTO.Filter   := '';
+
+    cxgrdCadastroDBTableView1.FindPanel.HighlightSearchResults := True;
+    cxgrdCadastroDBTableView1.FindPanel.UseExtendedSyntax := False;
+    cxgrdCadastroDBTableView1.DataController.FindCriteria.Text := '';
     Exit;
   end;
 
@@ -902,18 +962,26 @@ begin
     3: Campo := 'PRD_BALANCA_CODIGO';
     4: Campo := 'PGRU_DESCRICAO';
     5: Campo := 'PMAR_DESCRICAO';
+  else
+    Campo := 'PRD_DESCRICAO';
   end;
 
   // Escolhe o padrão
   case cbbTipo.ItemIndex of
-    0: Padrao := Format('%%%s%%', [edtFiltro.Text]); // em toda parte
-    1: Padrao := Format('%s%%',   [edtFiltro.Text]); // começa com
+    0: Padrao := Format('%%%s%%', [TextoBusca]); // em toda parte
+    1: Padrao := Format('%s%%',   [TextoBusca]); // começa com
   else
-    Padrao := Format('%s%%', [edtFiltro.Text]);
+    Padrao := Format('%%%s%%', [TextoBusca]);
   end;
 
+  // Aplica filtro no dataset
   DMProduto.fdqryLISTA_PRODUTO.Filter := Format('%s LIKE ''%s''', [Campo, Padrao]);
   DMProduto.fdqryLISTA_PRODUTO.Filtered := True;
+
+  // Aplica highlight na grid também
+  cxgrdCadastroDBTableView1.FindPanel.HighlightSearchResults := True;
+  cxgrdCadastroDBTableView1.FindPanel.UseExtendedSyntax := False;
+  cxgrdCadastroDBTableView1.DataController.FindCriteria.Text := TextoBusca;
 end;
 
 procedure TFrmCadProduto.tmrPesquisaTimer(Sender: TObject);

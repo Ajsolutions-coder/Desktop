@@ -1,5 +1,4 @@
 object DMCidade: TDMCidade
-  OldCreateOrder = False
   Height = 255
   Width = 675
   object fdtrnsCidade: TFDTransaction
@@ -11,13 +10,7 @@ object DMCidade: TDMCidade
     Connection = DMBase.fdconBase
     Transaction = fdtrnsCidade
     SQL.Strings = (
-      'select '
-      '    tb_cidade.cid_id,'
-      '    tb_cidade.cid_nome,'
-      '    tb_cidade.cid_codigo_municipio,'
-      '    tb_cidade.cid_cep,'
-      '    tb_cidade.cid_estado,'
-      '    tb_cidade.cid_regiao'
+      'select *'
       'from tb_cidade'
       'where'
       '  (tb_cidade.cid_id = :cid_id)'
@@ -60,6 +53,23 @@ object DMCidade: TDMCidade
       DisplayLabel = 'Regi'#227'o'
       FieldName = 'CID_REGIAO'
       Origin = 'CID_REGIAO'
+    end
+    object fdqryTB_CIDADECID_COD_NFSE: TStringField
+      FieldName = 'CID_COD_NFSE'
+      Origin = 'CID_COD_NFSE'
+      Size = 10
+    end
+    object fdqryTB_CIDADECID_IBS: TBCDField
+      FieldName = 'CID_IBS'
+      Origin = 'CID_IBS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_CIDADECID_GOV_REDUTOR: TBCDField
+      FieldName = 'CID_GOV_REDUTOR'
+      Origin = 'CID_GOV_REDUTOR'
+      Precision = 18
+      Size = 2
     end
   end
   object fdqryLISTA_CIDADE: TFDQuery

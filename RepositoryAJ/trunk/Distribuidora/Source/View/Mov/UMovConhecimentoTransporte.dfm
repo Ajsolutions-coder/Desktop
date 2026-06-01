@@ -2,40 +2,47 @@ inherited FrmMovConhecimentoTransporte: TFrmMovConhecimentoTransporte
   Caption = 'Sistema de Gest'#227'o - Documentos Fiscais'
   ClientWidth = 1184
   OnClose = FormClose
-  ExplicitWidth = 1196
+  ExplicitWidth = 1200
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1184
     ExplicitWidth = 1184
+    ExplicitHeight = 464
     inherited pnlControles: TPanel
       Width = 1174
+      ExplicitTop = 399
       ExplicitWidth = 1174
       inherited btnFiltrar: TBitBtn
         Width = 105
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitWidth = 105
       end
       inherited btnVisualizar: TBitBtn
         Left = 113
         Width = 105
+        DoubleBuffered = True
         ExplicitLeft = 113
         ExplicitWidth = 105
       end
       inherited btnIncluir: TBitBtn
         Left = 219
         Width = 105
+        DoubleBuffered = True
         ExplicitLeft = 219
         ExplicitWidth = 105
       end
       inherited btnAlterar: TBitBtn
         Left = 325
         Width = 105
+        DoubleBuffered = True
         ExplicitLeft = 325
         ExplicitWidth = 105
       end
       inherited btnExcluir: TBitBtn
         Left = 431
         Width = 105
+        DoubleBuffered = True
         ExplicitLeft = 431
         ExplicitWidth = 105
       end
@@ -43,6 +50,7 @@ inherited FrmMovConhecimentoTransporte: TFrmMovConhecimentoTransporte
         Left = 1083
         Top = 6
         Width = 105
+        DoubleBuffered = True
         Enabled = False
         TabOrder = 10
         Visible = False
@@ -53,6 +61,7 @@ inherited FrmMovConhecimentoTransporte: TFrmMovConhecimentoTransporte
       inherited btnImprimir: TBitBtn
         Left = 747
         Width = 105
+        DoubleBuffered = True
         TabOrder = 9
         ExplicitLeft = 747
         ExplicitWidth = 105
@@ -60,6 +69,7 @@ inherited FrmMovConhecimentoTransporte: TFrmMovConhecimentoTransporte
       inherited btnSair: TBitBtn
         Left = 954
         Width = 105
+        DoubleBuffered = True
         ExplicitLeft = 954
         ExplicitWidth = 105
       end
@@ -335,6 +345,7 @@ inherited FrmMovConhecimentoTransporte: TFrmMovConhecimentoTransporte
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1174
+      ExplicitTop = 5
       ExplicitWidth = 1174
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMConhecimentoTransp.dsLISTA_CONHECIMENTO_TRANSPORTE
@@ -848,6 +859,7 @@ inherited FrmMovConhecimentoTransporte: TFrmMovConhecimentoTransporte
     end
     inherited pnlLegenda: TPanel
       Width = 1174
+      ExplicitTop = 343
       ExplicitWidth = 1174
       inherited grpLegenda: TGroupBox
         Width = 1164
@@ -1188,7 +1200,7 @@ inherited FrmMovConhecimentoTransporte: TFrmMovConhecimentoTransporte
   end
   inherited pnlTitulo: TPanel
     Width = 1184
-    Caption = 'Movimenta'#231#227'o Conhecimento Transporte'
+    Caption = 'CT-e'
     ExplicitWidth = 1184
     object grpMarcar: TGroupBox
       AlignWithMargins = True

@@ -7,10 +7,59 @@ object DMPagamento: TDMPagamento
     Top = 40
   end
   object fdqryLISTA_PAGAMENTO: TFDQuery
+    OnCalcFields = fdqryLISTA_PAGAMENTOCalcFields
     Connection = DMBase.fdconBase
     Transaction = fdtrnsPagamento
     SQL.Strings = (
       'select '
+      
+        '    --(coalesce(tb_pagamento.pag_valor, 0) - coalesce(tb_pagamen' +
+        'to.pag_valor_desconto, 0) + coalesce(tb_pagamento.pag_valor_acre' +
+        'scimo, 0) ) as VALOR_DOCUMENTO,'
+      
+        '    (coalesce(tb_pagamento.pag_valor, 0) - coalesce(tb_pagamento' +
+        '.pag_valor_desconto, 0) + coalesce(tb_pagamento.pag_valor_acresc' +
+        'imo, 0) + coalesce(tb_pagamento.pag_valor_juros, 0) ) as VALOR_D' +
+        'OCUMENTO,'
+      ''
+      
+        '    --(select coalesce(valor_aberto, 0) from sp_pagamento_aberto' +
+        '(tb_pagamento.pag_empresa, tb_pagamento.pag_id, current_date)) a' +
+        's VALOR_ABERTO,'
+      
+        '    case tb_pagamento.pag_aberto when '#39'S'#39' then (select coalesce(' +
+        'valor_aberto, 0) from sp_pagamento_aberto(tb_pagamento.pag_empre' +
+        'sa, tb_pagamento.pag_id, current_date))'
+      '                                   else 0 end as VALOR_ABERTO,'
+      ''
+      
+        '    case tb_pagamento.pag_aberto when '#39'S'#39' then (select coalesce(' +
+        'valor_juros, 0) from sp_pag_juros_aberto(tb_pagamento.pag_empres' +
+        'a, tb_pagamento.pag_id, current_date))'
+      
+        '                                   else 0 end as JUROS_ABERTO,  ' +
+        ' '
+      ''
+      
+        '    (coalesce(tb_pagamento.pag_valor_juros, 0) + (select coalesc' +
+        'e(valor_juros, 0) from sp_pag_juros_aberto(tb_pagamento.pag_empr' +
+        'esa, tb_pagamento.pag_id, current_date))) as JUROS_TOTAL,'
+      ''
+      
+        '    coalesce(tb_pagamento.pag_valor_juros, 0) as pag_valor_juros' +
+        ','
+      
+        '    coalesce(tb_pagamento.pag_valor_multa, 0) as pag_valor_multa' +
+        ','
+      ''
+      
+        '    case tb_pagamento.pag_aberto when '#39'S'#39' then (current_date - (' +
+        'select(DATA) from SP_PROXIMO_DIA_UTIL(tb_pagamento.pag_dt_vencim' +
+        'ento)))'
+      
+        '                                 when '#39'N'#39' then (tb_pagamento.pag' +
+        '_dias_atraso)'
+      '    end as pag_dias_atraso,'
       '    tb_pagamento.pag_id,'
       '    tb_pagamento.pag_empresa,'
       '    tb_pagamento.pag_tipo,'
@@ -26,14 +75,6 @@ object DMPagamento: TDMPagamento
       '    tb_pagamento.pag_valor,'
       '    tb_pagamento.pag_valor_desconto,'
       '    tb_pagamento.pag_valor_acrescimo,'
-      
-        '    ( coalesce(tb_pagamento.pag_valor, 0) - coalesce(tb_pagament' +
-        'o.pag_valor_desconto, 0) + coalesce(tb_pagamento.pag_valor_acres' +
-        'cimo, 0) ) as VALOR_DOCUMENTO,'
-      
-        '    (select coalesce(valor_aberto, 0) from sp_pagamento_aberto(t' +
-        'b_pagamento.pag_empresa, tb_pagamento.pag_id, current_date)) as ' +
-        'VALOR_ABERTO,'
       
         '    ( coalesce(tb_pagamento.pag_valor, 0) - coalesce(tb_pagament' +
         'o.pag_valor_desconto, 0) + coalesce(tb_pagamento.pag_valor_acres' +
@@ -54,6 +95,7 @@ object DMPagamento: TDMPagamento
       '    tb_pagamento.pag_conta_debito,'
       '    tb_pagamento.pag_conta_credito,'
       '    tb_pagamento.pag_id_origem,    '
+      '    tb_pagamento.pag_cobrar_juros,'
       '    (select first 1 tb_pagamento_item.pit_dt_acao'
       '    from tb_pagamento_item'
       '    where '
@@ -82,12 +124,10 @@ object DMPagamento: TDMPagamento
         '   left outer join tb_fornecedor on (tb_pagamento.pag_empresa = ' +
         'tb_fornecedor.for_empresa) and (tb_pagamento.pag_fornecedor = tb' +
         '_fornecedor.for_id)'
-      'where '
-      '   ('
+      'where'
       '      (tb_pagamento.pag_empresa = :pag_empresa)'
       '   and '
-      '      (tb_pagamento.pag_dt_emissao = :pag_dt_emissao)'
-      '   )'
+      '      (tb_pagamento.pag_dt_vencimento = :pag_dt_emissao)'
       'order by tb_pagamento.pag_id desc')
     Left = 94
     Top = 88
@@ -318,6 +358,77 @@ object DMPagamento: TDMPagamento
       Origin = 'PAG_STATUS_DUPLICATA'
       Size = 1
     end
+    object fdqryLISTA_PAGAMENTOJUROS_ABERTO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'JUROS_ABERTO'
+      Origin = 'JUROS_ABERTO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_PAGAMENTOJUROS_TOTAL: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'JUROS_TOTAL'
+      Origin = 'JUROS_TOTAL'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_PAGAMENTOPAG_VALOR_JUROS: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PAG_VALOR_JUROS'
+      Origin = 'PAG_VALOR_JUROS'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_PAGAMENTOPAG_VALOR_MULTA: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'PAG_VALOR_MULTA'
+      Origin = 'PAG_VALOR_MULTA'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_PAGAMENTOPAG_DIAS_ATRASO: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'PAG_DIAS_ATRASO'
+      Origin = 'PAG_DIAS_ATRASO'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryLISTA_PAGAMENTOPAG_COBRAR_JUROS: TStringField
+      FieldName = 'PAG_COBRAR_JUROS'
+      Origin = 'PAG_COBRAR_JUROS'
+      Size = 1
+    end
+    object fdqryLISTA_PAGAMENTOFC_VALOR_ABERTO: TCurrencyField
+      Tag = 1
+      DisplayLabel = 'Valor Aberto'
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_VALOR_ABERTO'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdqryLISTA_PAGAMENTOFC_VALOR_TOTAL: TCurrencyField
+      Tag = 1
+      DisplayLabel = 'Valor Total'
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_VALOR_TOTAL'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
+    object fdqryLISTA_PAGAMENTOFC_DIAS_ATRASO: TIntegerField
+      Tag = 1
+      Alignment = taCenter
+      DisplayLabel = 'Dias Atraso'
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_DIAS_ATRASO'
+    end
   end
   object fdqryTB_PAGAMENTO: TFDQuery
     OnCalcFields = fdqryTB_PAGAMENTOCalcFields
@@ -325,16 +436,23 @@ object DMPagamento: TDMPagamento
     Transaction = fdtrnsPagamento
     SQL.Strings = (
       'select '
-      '    tb_pagamento.pag_id,'
-      '    tb_pagamento.pag_empresa,'
-      '    tb_pagamento.pag_tipo,'
-      '    tb_pagamento.pag_status,'
-      '    tb_pagamento.pag_sistema,'
-      '    tb_pagamento.pag_fornecedor,'
-      '    tb_pagamento.pag_dt_emissao,'
-      '    tb_pagamento.pag_dt_vencimento,'
-      '    tb_pagamento.pag_dt_lancamento,'
-      '    tb_pagamento.pag_documento,'
+      
+        '    case tb_pagamento.pag_aberto when '#39'S'#39' then (current_date - (' +
+        'select(DATA) from SP_PROXIMO_DIA_UTIL(tb_pagamento.pag_dt_vencim' +
+        'ento))) '
+      
+        '                                   when '#39'N'#39' then (tb_pagamento.p' +
+        'ag_dias_atraso) '
+      '                                  end as pag_dias_atraso,   '
+      ''
+      
+        '    case tb_pagamento.pag_aberto when '#39'S'#39' then (select coalesce(' +
+        'valor_juros, 0) from sp_pag_juros_aberto(tb_pagamento.pag_empres' +
+        'a, tb_pagamento.pag_id, current_date)) '
+      
+        '                                          else 0 end as VALOR_JU' +
+        'ROS,'
+      '    tb_pagamento.*,'
       
         '    ( coalesce(tb_pagamento.pag_valor, 0) - coalesce(tb_pagament' +
         'o.pag_valor_desconto, 0) + coalesce(tb_pagamento.pag_valor_acres' +
@@ -342,25 +460,7 @@ object DMPagamento: TDMPagamento
       
         '    (select coalesce(valor_aberto, 0) from sp_pagamento_aberto(t' +
         'b_pagamento.pag_empresa, tb_pagamento.pag_id, current_date)) as ' +
-        'VALOR_ABERTO,'
-      '    tb_pagamento.pag_valor,'
-      '    tb_pagamento.pag_valor_desconto,'
-      '    tb_pagamento.pag_valor_acrescimo,'
-      '    tb_pagamento.pag_usuario,'
-      '    tb_pagamento.pag_aberto,'
-      '    tb_pagamento.pag_selecionado,'
-      '    tb_pagamento.pag_observacao,'
-      '    tb_pagamento.pag_origem,'
-      '    tb_pagamento.pag_plano_contas,'
-      '    tb_pagamento.pag_caixa,'
-      '    tb_pagamento.pag_conta_debito,'
-      '    tb_pagamento.pag_conta_credito,'
-      '    tb_pagamento.pag_id_origem,'
-      '    tb_pagamento.pag_intervalo_dias,'
-      '    tb_pagamento.pag_qtde_replicar,'
-      '    tb_pagamento.pag_parcela,'
-      '    tb_pagamento.pag_nr_parcelas,'
-      '    tb_pagamento.pag_status_duplicata'
+        'VALOR_ABERTO'
       ''
       'from tb_pagamento'
       'where '
@@ -383,6 +483,13 @@ object DMPagamento: TDMPagamento
         DataType = ftInteger
         ParamType = ptInput
       end>
+    object fdqryTB_PAGAMENTOFC_VALOR_MULTA: TCurrencyField
+      DisplayLabel = 'Valor Multa'
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_VALOR_MULTA'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+    end
     object fdqryTB_PAGAMENTOPAG_ID: TIntegerField
       DisplayLabel = 'C'#243'digo'
       FieldName = 'PAG_ID'
@@ -579,6 +686,64 @@ object DMPagamento: TDMPagamento
       Alignment = taCenter
       FieldName = 'PAG_STATUS_DUPLICATA'
       Origin = 'PAG_STATUS_DUPLICATA'
+      Size = 1
+    end
+    object fdqryTB_PAGAMENTOPAG_COBRAR_JUROS: TStringField
+      FieldName = 'PAG_COBRAR_JUROS'
+      Origin = 'PAG_COBRAR_JUROS'
+      Size = 1
+    end
+    object fdqryTB_PAGAMENTOPAG_VALOR_JUROS: TBCDField
+      FieldName = 'PAG_VALOR_JUROS'
+      Origin = 'PAG_VALOR_JUROS'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PAGAMENTOPAG_TIPO_JUROS: TStringField
+      FieldName = 'PAG_TIPO_JUROS'
+      Origin = 'PAG_TIPO_JUROS'
+      Size = 1
+    end
+    object fdqryTB_PAGAMENTOPAG_VALOR_MULTA: TBCDField
+      FieldName = 'PAG_VALOR_MULTA'
+      Origin = 'PAG_VALOR_MULTA'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PAGAMENTOPAG_JUROS: TBCDField
+      FieldName = 'PAG_JUROS'
+      Origin = 'PAG_JUROS'
+      Precision = 18
+    end
+    object fdqryTB_PAGAMENTOPAG_MULTA: TBCDField
+      FieldName = 'PAG_MULTA'
+      Origin = 'PAG_MULTA'
+      Precision = 18
+    end
+    object fdqryTB_PAGAMENTOFC_DIAS_ATRASO: TIntegerField
+      DisplayLabel = 'Dias Atraso'
+      FieldKind = fkInternalCalc
+      FieldName = 'FC_DIAS_ATRASO'
+    end
+    object fdqryTB_PAGAMENTOPAG_DIAS_ATRASO: TIntegerField
+      AutoGenerateValue = arDefault
+      FieldName = 'PAG_DIAS_ATRASO'
+      Origin = 'PAG_DIAS_ATRASO'
+      ProviderFlags = []
+      ReadOnly = True
+    end
+    object fdqryTB_PAGAMENTOVALOR_JUROS: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'VALOR_JUROS'
+      Origin = 'VALOR_JUROS'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryTB_PAGAMENTOPAG_TIPO_MULTA: TStringField
+      FieldName = 'PAG_TIPO_MULTA'
+      Origin = 'PAG_TIPO_MULTA'
       Size = 1
     end
   end
@@ -858,7 +1023,7 @@ object DMPagamento: TDMPagamento
     Top = 88
   end
   object frxrprtRELATORIO_PGTO_SINTETICO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -1867,7 +2032,7 @@ object DMPagamento: TDMPagamento
     Top = 88
   end
   object frxrprtRELATORIO_PGTO_ANALITICO: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -3638,7 +3803,7 @@ object DMPagamento: TDMPagamento
     Top = 233
   end
   object frxReciboLancamento: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -4132,7 +4297,7 @@ object DMPagamento: TDMPagamento
     end
   end
   object frxRELATORIO_PGTO_ANAL_ME: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -5520,7 +5685,7 @@ object DMPagamento: TDMPagamento
     end
   end
   object frxRELATORIO_PGTO_SINT_ME: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -6288,5 +6453,190 @@ object DMPagamento: TDMPagamento
         end
       end
     end
+  end
+  object fdqryPAGAMENTO_CONFIG: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsPagamento
+    SQL.Strings = (
+      'select *'
+      'from tb_pagamento_config'
+      'where '
+      '   ('
+      '      (tb_pagamento_config.pgc_empresa = :pgc_empresa)'
+      '   )')
+    Left = 894
+    Top = 371
+    ParamData = <
+      item
+        Name = 'PGC_EMPRESA'
+        DataType = ftLargeint
+        ParamType = ptInput
+      end>
+    object fdqryPAGAMENTO_CONFIGPGC_EMPRESA: TIntegerField
+      FieldName = 'PGC_EMPRESA'
+      Origin = 'PGC_EMPRESA'
+    end
+    object fdqryPAGAMENTO_CONFIGPGC_FORN_DIFERENTES: TStringField
+      FieldName = 'PGC_FORN_DIFERENTES'
+      Origin = 'PGC_FORN_DIFERENTES'
+      Size = 1
+    end
+    object fdqryPAGAMENTO_CONFIGPGC_QUEBRAR: TIntegerField
+      FieldName = 'PGC_QUEBRAR'
+      Origin = 'PGC_QUEBRAR'
+    end
+    object fdqryPAGAMENTO_CONFIGPGC_EXPANDIR: TStringField
+      FieldName = 'PGC_EXPANDIR'
+      Origin = 'PGC_EXPANDIR'
+      Size = 1
+    end
+    object fdqryPAGAMENTO_CONFIGPGC_FUNDO_QUEBRA_COR: TStringField
+      FieldName = 'PGC_FUNDO_QUEBRA_COR'
+      Origin = 'PGC_FUNDO_QUEBRA_COR'
+    end
+    object fdqryPAGAMENTO_CONFIGPGC_FONTE_QUEBRA_COR: TStringField
+      FieldName = 'PGC_FONTE_QUEBRA_COR'
+      Origin = 'PGC_FONTE_QUEBRA_COR'
+    end
+    object fdqryPAGAMENTO_CONFIGPGC_FONTE_DESTAQUE_COR: TStringField
+      FieldName = 'PGC_FONTE_DESTAQUE_COR'
+      Origin = 'PGC_FONTE_DESTAQUE_COR'
+    end
+  end
+  object dsPAGAMENTO_CONFIG: TDataSource
+    AutoEdit = False
+    DataSet = fdqryPAGAMENTO_CONFIG
+    Left = 894
+    Top = 435
+  end
+  object fdmtbPAGAMENTO: TFDMemTable
+    FieldOptions.UpdatePersistent = True
+    FetchOptions.AssignedValues = [evMode]
+    FetchOptions.Mode = fmAll
+    FormatOptions.AssignedValues = [fvMaxBcdPrecision]
+    FormatOptions.MaxBcdPrecision = 20
+    ResourceOptions.AssignedValues = [rvSilentMode]
+    ResourceOptions.SilentMode = True
+    UpdateOptions.AssignedValues = [uvCheckRequired, uvAutoCommitUpdates]
+    UpdateOptions.CheckRequired = False
+    UpdateOptions.AutoCommitUpdates = True
+    Left = 912
+    Top = 48
+    object fdmtbPAGAMENTOPAG_DT_EMISSAO: TDateField
+      DisplayLabel = 'Data Emiss'#227'o'
+      FieldName = 'PAG_DT_EMISSAO'
+      Origin = 'PAG_DT_EMISSAO'
+    end
+    object fdmtbPAGAMENTOPAG_DOCUMENTO: TStringField
+      DisplayLabel = 'Documento'
+      FieldName = 'PAG_DOCUMENTO'
+      Origin = 'PAG_DOCUMENTO'
+    end
+    object fdmtbPAGAMENTOPAG_OBSERVACAO: TBlobField
+      DisplayLabel = 'Observa'#231#227'o'
+      FieldName = 'PAG_OBSERVACAO'
+      Origin = 'PAG_OBSERVACAO'
+    end
+    object fdmtbPAGAMENTOPAG_PLANO_CONTAS: TIntegerField
+      DisplayLabel = 'Plano de Contas'
+      FieldName = 'PAG_PLANO_CONTAS'
+      Origin = 'PAG_PLANO_CONTAS'
+    end
+    object fdmtbPAGAMENTOPAG_SISTEMA: TStringField
+      DisplayLabel = 'Sistema'
+      FieldName = 'PAG_SISTEMA'
+      Origin = 'PAG_SISTEMA'
+      Size = 1
+    end
+    object fdmtbPAGAMENTOPAG_PESSOA: TIntegerField
+      DisplayLabel = 'Favorecido'
+      FieldName = 'PAG_PESSOA'
+      Origin = 'PAG_PESSOA'
+    end
+    object fdmtbPAGAMENTOPAG_ORIGEM: TStringField
+      DisplayLabel = 'Origem'
+      FieldName = 'PAG_ORIGEM'
+      Origin = 'PAG_ORIGEM'
+      Size = 30
+    end
+    object fdmtbPAGAMENTOPAG_ID_ORIGEM: TIntegerField
+      DisplayLabel = 'C'#243'digo Origem'
+      FieldName = 'PAG_ID_ORIGEM'
+      Origin = 'PAG_ID_ORIGEM'
+    end
+    object fdmtbPAGAMENTOPAG_ESPECIE_MOEDA: TIntegerField
+      DisplayLabel = 'Tipo Documento'
+      FieldName = 'PAG_ESPECIE_MOEDA'
+      Origin = 'PAG_ESPECIE_MOEDA'
+    end
+    object fdmtbPAGAMENTOPAG_ORIGEM_ITEM: TIntegerField
+      FieldName = 'PAG_ORIGEM_ITEM'
+    end
+    object fdmtbPAGAMENTOPAG_CENTRO_CUSTO: TIntegerField
+      FieldName = 'PAG_CENTRO_CUSTO'
+    end
+  end
+  object dsPAGAMENTO: TDataSource
+    DataSet = fdmtbPAGAMENTO
+    Left = 912
+    Top = 96
+  end
+  object fdmtbPARCELAS: TFDMemTable
+    FieldOptions.UpdatePersistent = True
+    IndexFieldNames = 'PAG_PARCELA'
+    FetchOptions.AssignedValues = [evMode]
+    FetchOptions.Mode = fmAll
+    FormatOptions.AssignedValues = [fvMaxBcdPrecision]
+    FormatOptions.MaxBcdPrecision = 20
+    ResourceOptions.AssignedValues = [rvSilentMode]
+    ResourceOptions.SilentMode = True
+    UpdateOptions.AssignedValues = [uvCheckRequired, uvAutoCommitUpdates]
+    UpdateOptions.CheckRequired = False
+    UpdateOptions.AutoCommitUpdates = True
+    Left = 912
+    Top = 144
+    object fdmtbPARCELASPAG_DT_EMISSAO: TDateField
+      DisplayLabel = 'Data Emiss'#227'o'
+      FieldName = 'PAG_DT_EMISSAO'
+      Origin = 'PAG_DT_EMISSAO'
+    end
+    object fdmtbPARCELASPAG_DT_VENCIMENTO: TDateField
+      DisplayLabel = 'Vencimento'
+      FieldName = 'PAG_DT_VENCIMENTO'
+      Origin = 'PAG_DT_VENCIMENTO'
+    end
+    object fdmtbPARCELASPAG_DOCUMENTO: TStringField
+      DisplayLabel = 'Documento'
+      FieldName = 'PAG_DOCUMENTO'
+      Origin = 'PAG_DOCUMENTO'
+    end
+    object fdmtbPARCELASPAG_VALOR: TBCDField
+      DisplayLabel = 'Valor'
+      FieldName = 'PAG_VALOR'
+      Origin = 'PAG_VALOR'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdmtbPARCELASPAG_PARCELA: TIntegerField
+      DisplayLabel = 'Parcela'
+      FieldName = 'PAG_PARCELA'
+      Origin = 'PAG_PARCELA'
+    end
+    object fdmtbPARCELASPAG_NR_PARCELAS: TIntegerField
+      DisplayLabel = 'Nr. Parcelas'
+      FieldName = 'PAG_NR_PARCELAS'
+      Origin = 'PAG_NR_PARCELAS'
+    end
+    object fdmtbPARCELASPAG_DIAS: TIntegerField
+      DisplayLabel = 'Dias'
+      FieldName = 'PAG_DIAS'
+    end
+  end
+  object dsPARCELAS: TDataSource
+    DataSet = fdmtbPARCELAS
+    Left = 912
+    Top = 192
   end
 end

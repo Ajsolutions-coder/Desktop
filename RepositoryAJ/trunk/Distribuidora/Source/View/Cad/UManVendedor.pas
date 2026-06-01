@@ -35,7 +35,8 @@ uses
   dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
   dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
   dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations, dxSkinWXI,
+  dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManVendedor = class(TFrmManPadrao)
@@ -86,7 +87,7 @@ type
     dbedtVDR_CONTATO: TcxDBTextEdit;
     dbedtVDR_COMISSAO: TJvDBCalcEdit;
     Label23: TLabel;
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     pnlLegenda: TPanel;
     grpLegenda: TGroupBox;
@@ -114,17 +115,15 @@ type
     dbedtVDR_LOGIN: TcxDBTextEdit;
     Label25: TLabel;
     dbedtVDR_SENHA: TcxDBTextEdit;
-    tsValorServico: TTabSheet;
+    tsValorServico: TcxTabSheet;
     pnl1: TPanel;
     pnl2: TPanel;
     btnIncluirTabelaServ: TBitBtn;
     btnAlterarTabelaServ: TBitBtn;
     btnVisualizarTabelaServ: TBitBtn;
     btnExcluirTabelaServ: TBitBtn;
-    tsObejetivo: TTabSheet;
+    tsObejetivo: TcxTabSheet;
     pnl4: TPanel;
-    grpSupervisor: TGroupBox;
-    dbchkVDR_SUPERVISOR: TcxDBCheckBox;
     dbmskVDR_CNPJ_CPF: TcxDBMaskEdit;
     dbmskVDR_CEP: TcxDBMaskEdit;
     dbcbbVDR_SUPERVISOR: TcxDBLookupComboBox;
@@ -152,6 +151,7 @@ type
     lbl5: TLabel;
     JvDBCalcEdit1: TJvDBCalcEdit;
     cxDBCheckBox2: TcxDBCheckBox;
+    dbchkVDR_SUPERVISOR: TcxDBCheckBox;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -583,7 +583,7 @@ procedure TFrmManVendedor.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsValorServico) then
+  if (pgcManutencao.ActivePage.Name = 'tsValorServico') then
   begin
     if (Key = VK_F4) and (btnVisualizarTabelaServ.Enabled) then
       btnVisualizarTabelaServ.Click
@@ -630,10 +630,10 @@ end;
 procedure TFrmManVendedor.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_VENDEDOR', DMVendedor.fdqryTB_VENDEDORVDR_ID.AsString, DMVendedor.fdtrnsVendedor)
   else
-  if (pgcManutencao.ActivePage = tsValorServico) then
+  if (pgcManutencao.ActivePage.Name = 'tsValorServico') then
     UClassVendedor.AbrirQueryListaTabelaServ(DMVendedor.fdqryTB_VENDEDORVDR_ID.AsInteger);
 end;
 

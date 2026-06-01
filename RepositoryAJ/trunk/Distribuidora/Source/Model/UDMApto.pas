@@ -61,6 +61,11 @@ type
     fdqryLISTA_TABELA_APTOTPA_QTDE_HOSPEDES: TIntegerField;
     fdqryLISTA_TABELA_APTOTPA_VALOR: TBCDField;
     dsLISTA_TABELA_APTO: TDataSource;
+    fdqryTB_APTOAP_NUMERO: TStringField;
+    fdqryLISTA_APTOBLOCO_DESCRICAO: TStringField;
+    fdqryLISTA_APTOAP_BLOCO: TIntegerField;
+    fdqryTB_APTOAP_BLOCO: TIntegerField;
+    fdqryPESQUISA_APTOAP_BLOCO: TIntegerField;
   private
     { Private declarations }
   public

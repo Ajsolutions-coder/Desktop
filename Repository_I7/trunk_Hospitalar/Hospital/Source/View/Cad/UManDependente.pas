@@ -33,7 +33,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses;
 
 type
   TfrmManDependente = class(TFrmManPadrao)
@@ -121,6 +122,7 @@ type
     procedure mniNovoParentescoClick(Sender: TObject);
     procedure mniEditarProfissaoClick(Sender: TObject);
     procedure mniNovoProfissaoClick(Sender: TObject);
+    procedure dbedtDEP_CARTEIRAExit(Sender: TObject);
   private
     { Private declarations }
   procedure CarregarDadosCidade;
@@ -138,7 +140,7 @@ implementation
 {$R *.dfm}
 
 uses UDMDependente, UClassDependente, UClassGlobal, UClassCidade, UDMAuditoria,
-  UntPesquisar, UDMBase, UDMCliente, UDMCidade, UManEstadoCivil, UDMDiversos, UClassDiversos, UManParentesco, UManProfissao;
+  UntPesquisar, UDMBase, UDMCliente, UDMCidade, UManEstadoCivil, UDMDiversos, UClassDiversos, UManParentesco, UManProfissao, UClassSequencial;
 
 procedure TfrmManDependente.AjustarControlesTela;
 begin
@@ -397,6 +399,21 @@ begin
     on E : Exception do
     begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMDependente.fdqryTB_Dependente), mtWarning, [mbOK], 0);
+    end;
+  end;
+end;
+
+procedure TfrmManDependente.dbedtDEP_CARTEIRAExit(Sender: TObject);
+begin
+  inherited;
+  if (DMDependente.fdqryTB_DependenteDEP_CARTEIRA.AsString = EmptyStr)  then
+  begin
+    DMDependente.fdqryTB_DependenteDEP_CARTEIRA.AsInteger := TGlobal.GetInstance.proximoID('TB_CARTEIRINHA');
+
+    while VerificarExistenciaIDCarteirinha(DMDependente.fdqryTB_DependenteDEP_CARTEIRA.AsInteger) do
+    begin
+      DMDependente.fdqryTB_DependenteDEP_CARTEIRA.AsInteger := UClassSequencial.RetornarID('TB_CARTEIRINHA', 0) + 1;
+      TGlobal.GetInstance.AtualizarSequencia('TB_CARTEIRINHA', DMDependente.fdqryTB_DependenteDEP_CARTEIRA.AsInteger, True);
     end;
   end;
 end;

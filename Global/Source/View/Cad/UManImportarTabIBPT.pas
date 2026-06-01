@@ -20,7 +20,12 @@ uses
   dxSkinSevenClassic, dxSkinSharp, dxSkinSharpPlus, dxSkinSilver,
   dxSkinSpringTime, dxSkinStardust, dxSkinSummer2008, dxSkinTheAsphaltWorld,
   dxSkinsDefaultPainters, dxSkinValentine, dxSkinVS2010, dxSkinWhiteprint,
-  dxSkinXmas2008Blue, cxProgressBar, cxGroupBox, cxRadioGroup, ComObj;
+  dxSkinXmas2008Blue, cxProgressBar, cxGroupBox, cxRadioGroup, ComObj,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, cxButtons, ACBrIBPTax;
 
 type
   TfrmManImportarTabIBPT = class(TFrmManPadrao)
@@ -116,6 +121,7 @@ begin
           Query.SQL.Add(' UPDATE OR INSERT INTO tb_ncm       ');
           Query.SQL.Add('            (ncm_codigo,            ');
           Query.SQL.Add('             ncm_descricao,         ');
+          Query.SQL.Add('             ncm_tipo,              ');
           Query.SQL.Add('             ncm_aliq_nac,          ');
           Query.SQL.Add('             ncm_aliq_imp,          ');
           Query.SQL.Add('             ncm_aliq_est,          ');
@@ -123,6 +129,7 @@ begin
           Query.SQL.Add('             ncm_aliq_mun)          ');
           Query.SQL.Add('     VALUES (:ncm_codigo,           ');
           Query.SQL.Add('             :ncm_descricao,        ');
+          Query.SQL.Add('             :ncm_tipo,             ');
           Query.SQL.Add('             :ncm_aliq_nac,         ');
           Query.SQL.Add('             :ncm_aliq_imp,         ');
           Query.SQL.Add('             :ncm_aliq_est,         ');
@@ -130,12 +137,13 @@ begin
           Query.SQL.Add('             :ncm_aliq_mun)         ');
           Query.SQL.Add('     MATCHING (ncm_codigo)          ');
           Query.ParamByName('ncm_codigo').AsString        := DMNCM.AcBrIBPT.Itens[I].NCM;
-          Query.ParamByName('ncm_descricao').AsString     := UpperCase(Copy(DMNCM.AcBrIBPT.Itens[I].Descricao, 1, 100));
+          Query.ParamByName('ncm_descricao').AsString     := Copy(UpperCase(DMNCM.AcBrIBPT.Itens[I].Descricao), 1, 2000);
           Query.ParamByName('ncm_aliq_nac').AsString      := StringReplace(FloatToStr(DMNCM.AcBrIBPT.Itens[I].FederalNacional), ',','.', [rfReplaceAll, rfIgnoreCase]);
           Query.ParamByName('ncm_aliq_imp').AsString      := StringReplace(FloatToStr(DMNCM.AcBrIBPT.Itens[I].FederalImportado), ',','.', [rfReplaceAll, rfIgnoreCase]);
           Query.ParamByName('ncm_aliq_est').AsString      := StringReplace(FloatToStr(DMNCM.AcBrIBPT.Itens[I].Estadual), ',','.', [rfReplaceAll, rfIgnoreCase]);
           Query.ParamByName('ncm_status').AsString        := 'A';
           Query.ParamByName('ncm_aliq_mun').AsString      := StringReplace(FloatToStr(DMNCM.AcBrIBPT.Itens[I].Municipal), ',','.', [rfReplaceAll, rfIgnoreCase]);
+          Query.ParamByName('ncm_tipo').AsString          := TabelaToString(DMNCM.AcBrIBPT.Itens[I].Tabela);
           Query.ExecSQL;
         end;
         pbStatus.Position := x;

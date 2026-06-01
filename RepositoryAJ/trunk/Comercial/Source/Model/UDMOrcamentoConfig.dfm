@@ -651,9 +651,9 @@ object DMOrcamentoConfig: TDMOrcamentoConfig
       Origin = 'ECF_ARQUIVO_IMPRESSAO_COZINHA'
       Size = 255
     end
-    object fdqryTB_ECFECF_PERGUNTAR_LOCAL_VENDA: TStringField
-      FieldName = 'ECF_PERGUNTAR_LOCAL_VENDA'
-      Origin = 'ECF_PERGUNTAR_LOCAL_VENDA'
+    object fdqryTB_ECFECF_BUSCAR_VEND_CADASTRO: TStringField
+      FieldName = 'ECF_BUSCAR_VEND_CADASTRO'
+      Origin = 'ECF_BUSCAR_VEND_CADASTRO'
       Size = 1
     end
     object fdqryTB_ECFECF_BAIXAR_COMPOSICAO: TStringField
@@ -661,9 +661,9 @@ object DMOrcamentoConfig: TDMOrcamentoConfig
       Origin = 'ECF_BAIXAR_COMPOSICAO'
       Size = 1
     end
-    object fdqryTB_ECFECF_BUSCAR_VEND_CADASTRO: TStringField
-      FieldName = 'ECF_BUSCAR_VEND_CADASTRO'
-      Origin = 'ECF_BUSCAR_VEND_CADASTRO'
+    object fdqryTB_ECFECF_PERGUNTAR_LOCAL_VENDA: TStringField
+      FieldName = 'ECF_PERGUNTAR_LOCAL_VENDA'
+      Origin = 'ECF_PERGUNTAR_LOCAL_VENDA'
       Size = 1
     end
     object fdqryTB_ECFECF_ITEM_KG: TIntegerField
@@ -688,6 +688,14 @@ object DMOrcamentoConfig: TDMOrcamentoConfig
       FieldName = 'ECF_PDV_NOVO'
       Origin = 'ECF_PDV_NOVO'
       Size = 1
+    end
+    object fdqryTB_ECFECF_PGTO_TOUCH_LINHA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_LINHA'
+      Origin = 'ECF_PGTO_TOUCH_LINHA'
+    end
+    object fdqryTB_ECFECF_PGTO_TOUCH_COLUNA: TIntegerField
+      FieldName = 'ECF_PGTO_TOUCH_COLUNA'
+      Origin = 'ECF_PGTO_TOUCH_COLUNA'
     end
   end
   object fdqryLISTA_ECF: TFDQuery

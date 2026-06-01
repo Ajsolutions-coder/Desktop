@@ -23,7 +23,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, Vcl.Menus, cxButtons,
+  dxSkinWXI, dxUIAClasses, cxCalc;
 
 type
   TFrmManPedidoCompraItem = class(TFrmManPadrao)
@@ -35,51 +36,51 @@ type
     lbl13: TLabel;
     lbl8: TLabel;
     lbl4: TLabel;
-    lbl5: TLabel;
-    lbl6: TLabel;
     lbl7: TLabel;
     lbl14: TLabel;
-    lbl15: TLabel;
     lbl10: TLabel;
-    lbl1: TLabel;
     lbl2: TLabel;
-    lbl9: TLabel;
-    lbl16: TLabel;
-    lbl17: TLabel;
     edtDescricaoProduto: TcxTextEdit;
     edtEstoque: TcxTextEdit;
     edtMinimo: TcxTextEdit;
     dbedtPDCI_PRODUTO: TJvDBComboEdit;
-    dbedtPDCI_QTDE_ESTOQUE: TJvDBCalcEdit;
-    dbedtPDCI_VALOR_UNITARIO: TJvDBCalcEdit;
     dbedtPDCI_DESCRICAO: TcxDBTextEdit;
     dbcbbPRD_UN_COMPRA: TcxDBLookupComboBox;
     dbedtPDCI_GRADE: TJvDBComboEdit;
     edtDescricaoGrade: TcxTextEdit;
     dbcbbPDCI_TIPO_PRODUTO: TJvDBComboBox;
-    dbedtPDCI_VALOR_TOTAL: TJvDBCalcEdit;
     dbedtPDCI_CAIXA_MASTER: TcxDBTextEdit;
     dbedtPDCI_SEQUENCIA: TcxDBTextEdit;
-    dbedtPDCI_QUANTIDADE: TJvDBCalcEdit;
-    dbedtPDCI_QTDE_RECEBIDA: TJvDBCalcEdit;
-    dbedtPDCI_VALOR_IPI: TJvDBCalcEdit;
     lblQtdeConversao: TLabel;
     lbl26: TLabel;
     lblFatorConv: TLabel;
     dbedtPDCI_QTDE_CONVERSAO: TJvDBCalcEdit;
     dbcbbPDCI_FATOR_CONVERSAO: TJvDBComboBox;
     cbbConverterUnidade: TJvComboBox;
-    Label1: TLabel;
+    grpQtdePedido: TGroupBox;
+    lbl1: TLabel;
+    dbedtPDCI_VALOR_UNITARIO: TJvDBCalcEdit;
+    lbl6: TLabel;
+    dbedtPDCI_QUANTIDADE: TJvDBCalcEdit;
+    lbl9: TLabel;
+    grp1: TGroupBox;
+    lbl5: TLabel;
+    dbedtPDCI_QTDE_ESTOQUE: TcxDBCalcEdit;
+    dbedtPDCI_QTDE_RECEBIDA: TJvDBCalcEdit;
+    lbl16: TLabel;
     dbedtPDCI_VALOR_UNIT_RECEBIDO: TJvDBCalcEdit;
-    dbedtPDCI_VALOR_TOTAL_RECEBIDO: TJvDBCalcEdit;
+    Label1: TLabel;
     Label2: TLabel;
+    lbl17: TLabel;
+    dbedtPDCI_VALOR_PEDIDO: TcxDBCalcEdit;
+    dbedtPDCI_VALOR_RECEBIDO: TcxDBCalcEdit;
+    dbedtPDCI_VALOR_IPI: TcxDBCalcEdit;
     dbedtPDCI_REFERENCIA: TJvDBComboEdit;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure btnIncluirProdutoClick(Sender: TObject);
     procedure btnAlterarProdutoClick(Sender: TObject);
-    procedure dbedtPDCI_QTDE_ESTOQUEExit(Sender: TObject);
     procedure dbcbbPDCI_GRADEExit(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnPesquisarGradeClick(Sender: TObject);
@@ -89,7 +90,6 @@ type
       Shift: TShiftState);
     procedure dbedtPDCI_GRADEButtonClick(Sender: TObject);
     procedure dbedtPDCI_GRADEExit(Sender: TObject);
-    procedure dbedtPDCI_VALOR_UNITARIOExit(Sender: TObject);
     procedure dbedtPDCI_VALOR_TOTALExit(Sender: TObject);
     procedure dbedtPDCI_QUANTIDADEExit(Sender: TObject);
     procedure cbbConverterUnidadeChange(Sender: TObject);
@@ -100,6 +100,9 @@ type
     procedure dbedtPDCI_REFERENCIAButtonClick(Sender: TObject);
     procedure dbedtPDCI_REFERENCIAExit(Sender: TObject);
     procedure dbedtPDCI_REFERENCIAKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure dbedtPDCI_QTDE_ESTOQUEExit(Sender: TObject);
+    procedure dbedtPDCI_VALOR_IPIExit(Sender: TObject);
+    procedure dbedtPDCI_VALOR_UNITARIOExit(Sender: TObject);
   private
     { Private declarations }
     vObjProduto: TProduto;
@@ -126,23 +129,24 @@ uses UClassGrade;
 
 procedure TFrmManPedidoCompraItem.AjustarcontrolesTela(pSituacao: string);
 begin
+  dbedtPDCI_REFERENCIA.Visible := False;
   if (pSituacao = 'SHOW') then
   begin
     CarregarDadosProduto();
     if (Acao = 'I') then
     begin
-      if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
-      begin
-        dbedtPDCI_REFERENCIA.Visible := True;
-        dbedtPDCI_PRODUTO.Visible := False;
-        dbedtPDCI_REFERENCIA.SetFocus
-      end
-      else
-      begin
+//      if (TGlobal.GetInstance.EmpTipoEmpresa = 'B') then
+//      begin
+//        dbedtPDCI_REFERENCIA.Visible := True;
+//        dbedtPDCI_PRODUTO.Visible := False;
+//        dbedtPDCI_REFERENCIA.SetFocus
+//      end
+//      else
+//      begin
         dbedtPDCI_REFERENCIA.Visible := False;
         dbedtPDCI_PRODUTO.Visible := True;
         dbedtPDCI_PRODUTO.SetFocus;
-      end;
+//      end;
     end
     else
     if (Acao = 'A') then
@@ -162,7 +166,7 @@ begin
       dbedtPDCI_QTDE_RECEBIDA.Enabled        := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_DT_RECEBIMENTO.AsDateTime <> 0);
 
     dbedtPDCI_VALOR_UNIT_RECEBIDO.Enabled  := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_DT_RECEBIMENTO.AsDateTime <> 0);
-    dbedtPDCI_VALOR_TOTAL_RECEBIDO.Enabled := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_DT_RECEBIMENTO.AsDateTime <> 0);
+    //dbedtPDCI_VALOR_TOTAL_RECEBIDO.Enabled := (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_DT_RECEBIMENTO.AsDateTime <> 0);
 
     if (DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_FATOR_CONVERSAO.AsString <> EmptyStr) then
       cbbConverterUnidade.ItemIndex := 1
@@ -223,8 +227,10 @@ begin
   try
     if ((Acao = 'I') or (Acao = 'A')) and (not(ValidarCampos(mensagem)))   then
       raise Exception.Create(mensagem);
+
     if ((Acao = 'E')and (MessageDlg('Deseja excluir o Item do Pedido de Compra?', mtConfirmation, mbYesNo, 0) = mrNo)) then
         Exit;
+
     UClassPedidoCompra.FinalizarCadastroItem('CON', Acao);
     Self.Close;
   except
@@ -308,7 +314,7 @@ begin
   if (dbedtPDCI_PRODUTO.Text = EmptyStr) then
     Exit;
 
-    vObjProduto := UClassProduto.RetornarDadosProduto(StrToInt(dbedtPDCI_PRODUTO.text));
+  vObjProduto := UClassProduto.RetornarDadosProduto(StrToInt(dbedtPDCI_PRODUTO.text));
 
   edtDescricaoProduto.Text := vObjProduto.PrdDescricao;
   if (Acao = 'I') then
@@ -331,7 +337,8 @@ begin
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_PRODUTO.AsInteger  := vObjProduto.PrdID;
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_DESCRICAO.AsString := vObjProduto.PrdDescricao;
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_UNIDADE.AsString   := vObjProduto.PrdUNCompra;
-    DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsCurrency   := (vObjProduto.PrdPrecoCusto * vObjProduto.PrdCaixaMaster);
+    //DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsCurrency   := (vObjProduto.PrdPrecoCusto * vObjProduto.PrdCaixaMaster);
+    DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsCurrency   := vObjProduto.PrdPrecoCusto;
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_CAIXA_MASTER.AsCurrency := vObjProduto.PrdCaixaMaster;
     DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_TIPO_PRODUTO.AsString := vObjProduto.PrdTipoProduto;
 
@@ -442,6 +449,12 @@ begin
   UClassPedidoCompra.CalcularValorPedidoCompraItem(Acao);
 end;
 
+procedure TFrmManPedidoCompraItem.dbedtPDCI_VALOR_IPIExit(Sender: TObject);
+begin
+  inherited;
+  UClassPedidoCompra.CalcularValorPedidoCompraItem(Acao);
+end;
+
 procedure TFrmManPedidoCompraItem.dbcbbPDCI_GRADEExit(Sender: TObject);
 begin
   inherited;
@@ -453,6 +466,12 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmManPedidoCompraItem.dbedtPDCI_QTDE_ESTOQUEExit(Sender: TObject);
+begin
+  inherited;
+  UClassPedidoCompra.CalcularValorPedidoCompraItem(Acao);
 end;
 
 procedure TFrmManPedidoCompraItem.dbedtPDCI_GRADEButtonClick(Sender: TObject);
@@ -548,12 +567,6 @@ begin
   UClassPedidoCompra.CalcularValorPedidoCompraItem(Acao);
 end;
 
-procedure TFrmManPedidoCompraItem.dbedtPDCI_QTDE_ESTOQUEExit(Sender: TObject);
-begin
-  inherited;
-  UClassPedidoCompra.CalcularValorPedidoCompraItem(Acao);
-end;
-
 procedure TFrmManPedidoCompraItem.dbedtPDCI_QTDE_RECEBIDAExit(Sender: TObject);
 begin
   inherited;
@@ -625,6 +638,8 @@ begin
   UClassPedidoCompra.CalcularValorUnitario();
 end;
 
+
+
 procedure TFrmManPedidoCompraItem.dbedtPDCI_VALOR_UNITARIOExit(Sender: TObject);
 begin
   inherited;
@@ -688,32 +703,28 @@ begin
     Exit;
   end;
 
-//  if (DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_DT_RECEBIMENTO.AsDateTime <> 0) and (dbedtPDCI_QTDE_RECEBIDA.Value <= 0) then
-//  begin
-//    mensagem := 'QTDE RECEBIDA deve ser maior que zero - VERIFIQUE';
-//    pgcManutencao.ActivePage := tsDadosPrincipais;
-//    dbedtPDCI_QTDE_RECEBIDA.SetFocus;
-//    Result := False;
-//    Exit;
-//  end;
-
-//  if (dbedtPDCI_GRADE.Enabled) and not(TGlobal.GetInstance.ValidarCampos(mensagem, 'GRADE', DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_GRADE.AsString)) then
-//  begin
-//    pgcManutencao.ActivePage := tsDadosPrincipais;
-//    dbedtPDCI_GRADE.SetFocus;
-//    Result := False;
-//    Exit;
-//  end;
-  if (Acao = 'I') and (UClassPedidoCompra.VerificaExistenciaProduto(DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger,
-                                                                    DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_PRODUTO.AsInteger,
-                                                                    DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_GRADE.AsInteger))
-  then
+  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'UNIDADE', DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_UNIDADE.AsString)) then
   begin
     pgcManutencao.ActivePage := tsDadosPrincipais;
-    mensagem :=  'Produto já existe nesse Pedido de Compra..';
+    dbcbbPRD_UN_COMPRA.SetFocus;
     Result := False;
     Exit;
   end;
+
+  if not(DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_CONFPDCC_REPETIR_PRODUTO.AsString = 'S') then
+  begin
+    if (Acao = 'I') and (UClassPedidoCompra.VerificaExistenciaProduto(DMPedidoCompra.fdqryTB_PEDIDO_COMPRAPDC_ID.AsInteger,
+                                                                      DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_PRODUTO.AsInteger,
+                                                                      DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_GRADE.AsInteger))
+    then
+    begin
+      pgcManutencao.ActivePage := tsDadosPrincipais;
+      mensagem :=  'Produto já existe nesse Pedido de Compra..';
+      Result := False;
+      Exit;
+    end;
+  end;
+
   if (DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsFloat <= 0) then
   begin
     mensagem := 'QUANTIDADE não pode ser menor ou igual a zero - VERIFIQUE';
@@ -722,6 +733,7 @@ begin
     Result := False;
     Exit;
   end;
+
   if (DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_VALOR_UNITARIO.AsCurrency <= 0) then
   begin
     mensagem := 'VALOR DE COMPRA não pode ser menor ou igual a zero - VERIFIQUE';
@@ -730,16 +742,6 @@ begin
     Exit;
   end;
 
-//  vQtde := trunc(DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsCurrency / vObjProduto.PrdCaixaMaster);
-//  vResto := DMPedidoCompra.fdqryTB_PEDIDO_COMPRA_ITEMPDCI_QUANTIDADE.AsCurrency - (vQtde * vObjProduto.PrdCaixaMaster);
-//  if (vResto > 0) then
-//  begin
-//    mensagem := 'QUANTIDADE informada não esta de acordo com a CAIXA MASTER do Fornecedor - VERIFIQUE!';
-//    pgcManutencao.ActivePage := tsDadosPrincipais;
-//    dbedtPDCI_QUANTIDADE.SetFocus;
-//    Result := False;
-//    Exit;
-//  end;
   Result := True;
 end;
 

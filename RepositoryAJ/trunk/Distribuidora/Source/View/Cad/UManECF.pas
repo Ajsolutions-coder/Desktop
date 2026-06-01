@@ -29,11 +29,16 @@ uses
   cxCurrencyEdit, Vcl.DBCtrls, JvDBCheckBox, dxSkinMetropolis,
   dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
   System.ImageList, Vcl.ExtDlgs, cxGroupBox, cxRadioGroup, Printers, JvBaseDlg,
-  JvSelectDirectory;
+  JvSelectDirectory, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus, dxDateRanges,
+  dxScrollbarAnnotations, cxButtons, dxBarBuiltInMenu, cxPC;
 
 type
   TfrmManECF = class(TFrmManPadrao)
-    tsAuditoria: TTabSheet;
+    tsAuditoria: TcxTabSheet;
     pnlAuditoria: TPanel;
     cxgrdCadastro: TcxGrid;
     cxgrdCadastroDBTableView1: TcxGridDBTableView;
@@ -58,14 +63,14 @@ type
     lbl3: TLabel;
     lbl4: TLabel;
     grpECF: TGroupBox;
-    pgcECF: TPageControl;
-    tsConfiguracao: TTabSheet;
+    pgcECF: TcxPageControl;
+    tsConfiguracao: TcxTabSheet;
     pnlConfiguracao: TPanel;
     ilConectado: TImageList;
     imgOnline: TImage;
     lblStatusConectado: TLabel;
     imgOffLine: TImage;
-    tsBalanca: TTabSheet;
+    tsBalanca: TcxTabSheet;
     pnlBalanca: TPanel;
     Label4: TLabel;
     Label6: TLabel;
@@ -123,7 +128,7 @@ type
     chckECF_LIBERAR_PARCELA: TcxDBCheckBox;
     dlgOpenPicPicture: TOpenPictureDialog;
     chckECF_TIPO_PROMISSORIA: TcxDBCheckBox;
-    tsTEF: TTabSheet;
+    tsTEF: TcxTabSheet;
     pnl4: TPanel;
     pnlTEF: TPanel;
     grpTEF: TGroupBox;
@@ -143,7 +148,7 @@ type
     chckECF_TIPO_CONSULTA: TcxDBCheckBox;
     dbcbbECF_QUAL_ESTOQUE_BAIXAR: TJvDBComboBox;
     lbl22: TLabel;
-    tsRestaurante: TTabSheet;
+    tsRestaurante: TcxTabSheet;
     Panel2: TPanel;
     Panel3: TPanel;
     grpRestaurante: TGroupBox;
@@ -178,7 +183,7 @@ type
     lbl10: TLabel;
     dbedtECF_CAMINHO_IMAGENS: TJvDBComboEdit;
     JvSelectDirectory1: TJvSelectDirectory;
-    tsHotel: TTabSheet;
+    tsHotel: TcxTabSheet;
     pnl1: TPanel;
     pnl3: TPanel;
     grp2: TGroupBox;
@@ -192,7 +197,6 @@ type
     chckECF_PERMITIR_DESCONTO_PROMOCAO: TcxDBCheckBox;
     Label25: TLabel;
     dbcbbECF_ORCAMENTO_PORTA_REDE: TJvDBComboBox;
-    btnConectar: TBitBtn;
     lblCodigoECF: TLabel;
     lblDataCadastro: TLabel;
     lblStatus: TLabel;
@@ -207,9 +211,9 @@ type
     dbedtECF_DESCRICAO: TcxDBTextEdit;
     dbedtECF_CODIGO_CONSUMIDOR: TJvDBComboEdit;
     dbedtECF_NFCE_SERIE: TJvDBComboEdit;
-    tsImpressao: TTabSheet;
+    tsImpressao: TcxTabSheet;
     pnlImpressao03: TPanel;
-    pgcTipoImpressao: TPageControl;
+    pgcTipoImpressao: TcxPageControl;
     pnl6: TPanel;
     chckECF_MOSTRAR_VENDAS: TcxDBCheckBox;
     pnlOrdemImpressao: TPanel;
@@ -227,6 +231,11 @@ type
     Label27: TLabel;
     chckECF_TROCA_EMISSAO_AUTOMATICA: TcxDBCheckBox;
     chckECF_PERMITIR_DESCONTO_TABELA: TcxDBCheckBox;
+    btnConectar: TBitBtn;
+    edtdbECF_PGTO_TOUCH_LINHA: TcxDBCurrencyEdit;
+    Label32: TLabel;
+    edtdbECF_PGTO_TOUCH_COLUNA: TcxDBCurrencyEdit;
+    Label33: TLabel;
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -1072,10 +1081,10 @@ begin
   inherited;
   if (Acao <> 'V') then
   begin
-    if (pgcECF.TabIndex = 0) then
+    if (pgcECF.ActivePageIndex  = 0) then
       dbcbbECF_QUAL_ESTOQUE_BAIXAR.SetFocus
     else
-    if (pgcECF.TabIndex = 3) then
+    if (pgcECF.ActivePageIndex  = 3) then
     begin
       if (vEcfConectado) then
       begin
@@ -1085,12 +1094,12 @@ begin
      else
         pnlBalanca.Enabled := False;
     end;
-    if (pgcECF.TabIndex = 4) then
+    if (pgcECF.ActivePageIndex  = 4) then
     begin
       if (vEcfConectado) then
         dbcbbECF_TEM_TEF.SetFocus;
     end;
-    if (pgcECF.TabIndex = 5) then
+    if (pgcECF.ActivePageIndex  = 5) then
     begin
       if (vEcfConectado) then
         dbcbbECF_RESTAURANTE.SetFocus;
@@ -1153,7 +1162,7 @@ function TfrmManECF.ValidarCampos(var mensagem: string): Boolean;
 begin
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'PRECO PADRAO', dbcbbECF_PRECO_PADRAO.Text)) then
   begin
-    pgcECF.TabIndex := 0;
+    pgcECF.ActivePageIndex  := 0;
     pgcManutencao.ActivePage := tsDadosPrincipais;
     dbcbbECF_PRECO_PADRAO.SetFocus;
     Result := False;
@@ -1161,7 +1170,7 @@ begin
   end;
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'LER PESO', DMECF.fdqryTB_ECFECF_BAL_BUSCA_PESO.AsString)) then
   begin
-    pgcECF.TabIndex := 0;
+    pgcECF.ActivePageIndex  := 2;
     pgcManutencao.ActivePage := tsDadosPrincipais;
     cbbECF_BAL_BUSCA_PESO.SetFocus;
     Result := False;
@@ -1170,20 +1179,13 @@ begin
 
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'ARREDENDAR QTDE', DMECF.fdqryTB_ECFECF_TRUNCAR_BALANCA.AsString)) then
   begin
-    pgcECF.TabIndex := 3;
+    pgcECF.ActivePageIndex  := 2;
     pgcManutencao.ActivePage := tsDadosPrincipais;
     dbcbbECF_TRUNCAR_BALANCA.SetFocus;
     Result := False;
     Exit;
   end;
-  if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'LER PESO', DMECF.fdqryTB_ECFECF_BAL_BUSCA_PESO.AsString)) then
-  begin
-    pgcECF.TabIndex := 3;
-    pgcManutencao.ActivePage := tsDadosPrincipais;
-    cbbECF_BAL_BUSCA_PESO.SetFocus;
-    Result := False;
-    Exit;
-  end;
+
   Result := True;
 end;
 

@@ -1,6 +1,6 @@
 object DMFechamentoCaixa: TDMFechamentoCaixa
   Height = 617
-  Width = 1146
+  Width = 1350
   object fdtrnsFechamentoCaixa: TFDTransaction
     Connection = DMBase.fdconBase
     Left = 96
@@ -46,11 +46,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         'f_id)'
       'where '
       '   ('
-      '      (tb_fechamento_caixa.fhc_empresa = :fhc_empresa)'
-      '   and '
-      
-        '      (tb_fechamento_caixa.fhc_dt_fechamento = :fhc_dt_fechament' +
-        'o)'
+      '      (tb_fechamento_caixa.fhc_empresa = :fhc_empresa)   '
       '   )'
       'order by tb_fechamento_caixa.fhc_id desc ')
     Left = 96
@@ -61,11 +57,6 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         DataType = ftInteger
         ParamType = ptInput
         Value = Null
-      end
-      item
-        Name = 'FHC_DT_FECHAMENTO'
-        DataType = ftDate
-        ParamType = ptInput
       end>
     object fdqryLISTA_FECHAMENTO_CAIXAFHC_EMPRESA: TIntegerField
       FieldName = 'FHC_EMPRESA'
@@ -1511,39 +1502,69 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
     Connection = DMBase.fdconBase
     Transaction = fdtrnsFechamentoCaixa
     SQL.Strings = (
-      'select '
-      '    tb_fechamento_caixa.fhc_empresa,'
-      '    tb_fechamento_caixa.fhc_id,'
-      '    tb_fechamento_caixa.fhc_ecf,'
-      '    tb_fechamento_caixa.fhc_usuario,'
-      '    tb_fechamento_caixa.fhc_dt_lancamento,'
-      '    tb_fechamento_caixa.fhc_dt_fechamento,'
-      '    tb_fechamento_caixa.fhc_sistema,'
-      '    tb_fechamento_caixa.fhc_status,'
-      '    tb_fechamento_caixa.fhc_valor_total,'
-      '    tb_fechamento_caixa.fhc_valor_gaveta,'
-      '    tb_fechamento_caixa.fhc_valor_diferenca,'
-      '    tb_fechamento_caixa.fhc_valor_venda,'
-      '    tb_fechamento_caixa.fhc_valor_sup,'
-      '    tb_fechamento_caixa.fhc_valor_san,'
-      '    tb_fechamento_caixa.fhc_qtde_venda,'
-      '    tb_fechamento_caixa.fhc_valor_taxa,'
-      '    tb_usuario.usu_nome,'
-      '    tb_ecf.ecf_descricao'
-      'from tb_fechamento_caixa'
+      'WITH RECURSIVE CTE_R AS ('
+      '    SELECT '
+      '        tb_fechamento_caixa.fhc_usuario,'
+      '        tb_fechamento_caixa.fhc_dt_fechamento,'
+      '        tb_fechamento_caixa.fhc_dt_lancamento,'
+      '        tb_fechamento_caixa.fhc_sistema,'
+      '        tb_fechamento_caixa.fhc_status,'
+      '        tb_usuario.usu_nome,'
+      '        tb_ecf.ecf_id,'
+      '        tb_ecf.ecf_descricao,'
       
-        '   left outer join tb_usuario on (tb_fechamento_caixa.fhc_usuari' +
-        'o = tb_usuario.usu_id)'
+        '        SUM(tb_fechamento_caixa.fhc_valor_total) AS fhc_valor_to' +
+        'tal,'
       
-        '   left outer join tb_ecf on (tb_fechamento_caixa.fhc_empresa = ' +
-        'tb_ecf.ecf_empresa) and (tb_fechamento_caixa.fhc_ecf = tb_ecf.ec' +
-        'f_id)'
-      'where '
-      '   ('
-      '      (tb_fechamento_caixa.fhc_empresa = :fhc_empresa)'
-      '   and '
-      '      (tb_fechamento_caixa.fhc_id = :fhc_id)'
-      '   )')
+        '        SUM(tb_fechamento_caixa.fhc_valor_gaveta) AS fhc_valor_g' +
+        'aveta,'
+      
+        '        SUM(tb_fechamento_caixa.fhc_valor_diferenca) AS fhc_valo' +
+        'r_diferenca,'
+      
+        '        SUM(tb_fechamento_caixa.fhc_valor_venda) AS fhc_valor_ve' +
+        'nda,'
+      '        SUM(tb_fechamento_caixa.fhc_valor_sup) AS fhc_valor_sup,'
+      '        SUM(tb_fechamento_caixa.fhc_valor_san) AS fhc_valor_san,'
+      
+        '        SUM(tb_fechamento_caixa.fhc_qtde_venda) AS fhc_qtde_vend' +
+        'a,'
+      
+        '        SUM(tb_fechamento_caixa.fhc_valor_taxa) AS fhc_valor_tax' +
+        'a'
+      '    FROM '
+      '        tb_fechamento_caixa'
+      '    LEFT OUTER JOIN '
+      
+        '        tb_usuario ON tb_fechamento_caixa.fhc_usuario = tb_usuar' +
+        'io.usu_id'
+      '    LEFT OUTER JOIN '
+      
+        '        tb_ecf ON tb_fechamento_caixa.fhc_empresa = tb_ecf.ecf_e' +
+        'mpresa and tb_fechamento_caixa.fhc_ecf = tb_ecf.ecf_id'
+      ''
+      '    WHERE '
+      '        tb_fechamento_caixa.fhc_empresa = :fhc_empresa'
+      '        AND ('
+      '            tb_fechamento_caixa.fhc_id = :fhc_id OR'
+      
+        '            tb_fechamento_caixa.fhc_dt_fechamento = :fhc_dt_fech' +
+        'amento'
+      '            )'
+      '        AND'
+      '            tb_fechamento_caixa.fhc_status <> '#39'C'#39
+      '    GROUP BY '
+      '        tb_fechamento_caixa.fhc_usuario,'
+      '        tb_fechamento_caixa.fhc_dt_fechamento,'
+      '        tb_fechamento_caixa.fhc_dt_lancamento,'
+      '        tb_fechamento_caixa.fhc_sistema,'
+      '        tb_fechamento_caixa.fhc_status,'
+      '        tb_usuario.usu_nome,'
+      '        tb_ecf.ecf_id,'
+      '        tb_ecf.ecf_descricao'
+      ')'
+      ''
+      'SELECT * FROM CTE_R;')
     Left = 1028
     Top = 24
     ParamData = <
@@ -1557,34 +1578,23 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         Name = 'FHC_ID'
         DataType = ftInteger
         ParamType = ptInput
+      end
+      item
+        Name = 'FHC_DT_FECHAMENTO'
+        DataType = ftDate
+        ParamType = ptInput
       end>
-    object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_EMPRESA: TIntegerField
-      FieldName = 'FHC_EMPRESA'
-      Origin = 'FHC_EMPRESA'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_ID: TIntegerField
-      FieldName = 'FHC_ID'
-      Origin = 'FHC_ID'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_ECF: TIntegerField
-      FieldName = 'FHC_ECF'
-      Origin = 'FHC_ECF'
-    end
     object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_USUARIO: TIntegerField
       FieldName = 'FHC_USUARIO'
       Origin = 'FHC_USUARIO'
     end
-    object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_DT_LANCAMENTO: TSQLTimeStampField
-      FieldName = 'FHC_DT_LANCAMENTO'
-      Origin = 'FHC_DT_LANCAMENTO'
-    end
     object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_DT_FECHAMENTO: TDateField
       FieldName = 'FHC_DT_FECHAMENTO'
       Origin = 'FHC_DT_FECHAMENTO'
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_DT_LANCAMENTO: TSQLTimeStampField
+      FieldName = 'FHC_DT_LANCAMENTO'
+      Origin = 'FHC_DT_LANCAMENTO'
     end
     object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_SISTEMA: TStringField
       FieldName = 'FHC_SISTEMA'
@@ -1595,6 +1605,20 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       FieldName = 'FHC_STATUS'
       Origin = 'FHC_STATUS'
       Size = 1
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_CAIXAUSU_NOME: TStringField
+      FieldName = 'USU_NOME'
+      Origin = 'USU_NOME'
+      Size = 80
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_CAIXAECF_ID: TIntegerField
+      FieldName = 'ECF_ID'
+      Origin = 'ECF_ID'
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_CAIXAECF_DESCRICAO: TStringField
+      FieldName = 'ECF_DESCRICAO'
+      Origin = 'ECF_DESCRICAO'
+      Size = 50
     end
     object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_VALOR_TOTAL: TBCDField
       FieldName = 'FHC_VALOR_TOTAL'
@@ -1636,22 +1660,6 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       FieldName = 'FHC_QTDE_VENDA'
       Origin = 'FHC_QTDE_VENDA'
     end
-    object fdqryIMPRIMIR_FECHAMENTO_CAIXAUSU_NOME: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'USU_NOME'
-      Origin = 'USU_NOME'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 80
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_CAIXAECF_DESCRICAO: TStringField
-      AutoGenerateValue = arDefault
-      FieldName = 'ECF_DESCRICAO'
-      Origin = 'ECF_DESCRICAO'
-      ProviderFlags = []
-      ReadOnly = True
-      Size = 50
-    end
     object fdqryIMPRIMIR_FECHAMENTO_CAIXAFHC_VALOR_TAXA: TBCDField
       FieldName = 'FHC_VALOR_TAXA'
       Origin = 'FHC_VALOR_TAXA'
@@ -1663,58 +1671,73 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
     Connection = DMBase.fdconBase
     Transaction = fdtrnsFechamentoCaixa
     SQL.Strings = (
-      'select '
-      '    tb_fechamento_caixa_item.fhci_empresa,'
-      '    tb_fechamento_caixa_item.fhci_fechamento,'
+      'SELECT '
+      '    CASE tb_fechamento_caixa_item.fhci_especie_moeda '
+      '        WHEN '#39'DN'#39' THEN '#39'DINHEIRO'#39' '
+      '        WHEN '#39'CC'#39' THEN '#39'CARTAO CREDITO'#39
+      '        WHEN '#39'CH'#39' THEN '#39'CHEQUE'#39
+      '        WHEN '#39'PZ'#39' THEN '#39'PRAZO'#39
+      '        WHEN '#39'CD'#39' THEN '#39'CARTAO DEBITO'#39
+      '        WHEN '#39'BG'#39' THEN '#39'BIGOU'#39
+      '        WHEN '#39'SD'#39' THEN '#39'SOLUCAO DELIVERY'#39
+      '        WHEN '#39'PX'#39' THEN '#39'PIX'#39
+      '        WHEN '#39'FT'#39' THEN '#39'FATURA'#39
+      '        WHEN '#39'PS'#39' THEN '#39'PIX SAQUE'#39
+      '        WHEN '#39'TR'#39' THEN '#39'TROCA'#39
       
-        '    case tb_fechamento_caixa_item.fhci_especie_moeda when '#39'DN'#39' t' +
-        'hen '#39'DINHEIRO'#39' '
+        '        ELSE '#39'OUTRO'#39' -- Opcional: para capturar valores n'#227'o espe' +
+        'cificados'
+      '    END AS fhci_especie_moeda,'
+      '    '
       
-        '                                                     when '#39'CC'#39' t' +
-        'hen '#39'CARTAO CREDITO'#39
+        '    SUM(tb_fechamento_caixa_item.fhci_valor_moeda) AS fhci_valor' +
+        '_moeda,'
       
-        '                                                     when '#39'CH'#39' t' +
-        'hen '#39'CHEQUE'#39
+        '    SUM(tb_fechamento_caixa_item.fhci_valor_gaveta) AS fhci_valo' +
+        'r_gaveta,'
       
-        '                                                     when '#39'PZ'#39' t' +
-        'hen '#39'PRAZO'#39
+        '    SUM(tb_fechamento_caixa_item.fhci_diferenca) AS fhci_diferen' +
+        'ca,'
       
-        '                                                     when '#39'CD'#39' t' +
-        'hen '#39'CARTAO DEBITO'#39
+        '    SUM(tb_fechamento_caixa_item.fhci_valor_sangria) AS fhci_val' +
+        'or_sangria,'
       
-        '                                                     when '#39'BG'#39' t' +
-        'hen '#39'BIGOU'#39
+        '    SUM(tb_fechamento_caixa_item.fhci_total_moeda) AS fhci_total' +
+        '_moeda,'
       
-        '                                                     when '#39'SD'#39' t' +
-        'hen '#39'SOLUCAO DELIVERY'#39
+        '    SUM(tb_fechamento_caixa_item.fhci_valor_suprimento) AS fhci_' +
+        'valor_suprimento'
+      ''
+      'FROM '
+      '    tb_fechamento_caixa_item'
+      'LEFT JOIN '
       
-        '                                                     when '#39'PX'#39' t' +
-        'hen '#39'PIX'#39
+        '    tb_fechamento_caixa ON tb_fechamento_caixa_item.fhci_empresa' +
+        ' = tb_fechamento_caixa.fhc_empresa '
       
-        '                                                     when '#39'FT'#39' t' +
-        'hen '#39'FATURA'#39
+        '                         AND tb_fechamento_caixa_item.fhci_fecha' +
+        'mento = tb_fechamento_caixa.fhc_id'
+      ''
+      'WHERE '
+      '    tb_fechamento_caixa_item.fhci_empresa = :fhci_empresa'
+      '    AND ('
       
-        '                                                     when '#39'PS'#39' t' +
-        'hen '#39'PIX SAQUE'#39
-      '    end as fhci_especie_moeda,'
-      '    tb_fechamento_caixa_item.fhci_valor_moeda,'
-      '    tb_fechamento_caixa_item.fhci_valor_gaveta,'
-      '    tb_fechamento_caixa_item.fhci_diferenca,'
-      '    tb_fechamento_caixa_item.fhci_valor_sangria,'
-      '    tb_fechamento_caixa_item.fhci_total_moeda,'
-      '    tb_fechamento_caixa_item.fhci_valor_suprimento'
-      'from tb_fechamento_caixa_item'
-      'where '
-      '   ('
-      '      (tb_fechamento_caixa_item.fhci_empresa = :fhci_empresa)'
-      '   and '
+        '        tb_fechamento_caixa_item.fhci_fechamento = :fhci_fechame' +
+        'nto_caixa '
       
-        '      (tb_fechamento_caixa_item.fhci_fechamento = :fhci_fechamen' +
-        'to_caixa)'
-      '   )'
-      'order by tb_fechamento_caixa_item.fhci_valor_moeda desc')
+        '        OR tb_fechamento_caixa.fhc_dt_fechamento = :fhc_dt_fecha' +
+        'mento'
+      '        )'
+      '    AND'
+      '        tb_fechamento_caixa.fhc_status <> '#39'C'#39
+      ''
+      'GROUP BY '
+      '    tb_fechamento_caixa_item.fhci_especie_moeda'
+      ''
+      'ORDER BY '
+      '    fhci_valor_moeda DESC;')
     Left = 1028
-    Top = 74
+    Top = 66
     ParamData = <
       item
         Name = 'FHCI_EMPRESA'
@@ -1726,63 +1749,74 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         Name = 'FHCI_FECHAMENTO_CAIXA'
         DataType = ftInteger
         ParamType = ptInput
+      end
+      item
+        Name = 'FHC_DT_FECHAMENTO'
+        DataType = ftDate
+        ParamType = ptInput
       end>
-    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_EMPRESA: TIntegerField
-      FieldName = 'FHCI_EMPRESA'
-      Origin = 'FHCI_EMPRESA'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_FECHAMENTO: TIntegerField
-      FieldName = 'FHCI_FECHAMENTO'
-      Origin = 'FHCI_FECHAMENTO'
-      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-      Required = True
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_VALOR_MOEDA: TBCDField
-      FieldName = 'FHCI_VALOR_MOEDA'
-      Origin = 'FHCI_VALOR_MOEDA'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_VALOR_GAVETA: TBCDField
-      FieldName = 'FHCI_VALOR_GAVETA'
-      Origin = 'FHCI_VALOR_GAVETA'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_DIFERENCA: TBCDField
-      FieldName = 'FHCI_DIFERENCA'
-      Origin = 'FHCI_DIFERENCA'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_VALOR_SANGRIA: TBCDField
-      FieldName = 'FHCI_VALOR_SANGRIA'
-      Origin = 'FHCI_VALOR_SANGRIA'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_TOTAL_MOEDA: TBCDField
-      FieldName = 'FHCI_TOTAL_MOEDA'
-      Origin = 'FHCI_TOTAL_MOEDA'
-      Precision = 18
-      Size = 2
-    end
-    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_VALOR_SUPRIMENTO: TBCDField
-      FieldName = 'FHCI_VALOR_SUPRIMENTO'
-      Origin = 'FHCI_VALOR_SUPRIMENTO'
-      Precision = 18
-      Size = 2
-    end
     object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_ESPECIE_MOEDA: TStringField
       AutoGenerateValue = arDefault
-      DisplayWidth = 20
       FieldName = 'FHCI_ESPECIE_MOEDA'
       Origin = 'FHCI_ESPECIE_MOEDA'
       ProviderFlags = [pfInKey]
       ReadOnly = True
       FixedChar = True
+      Size = 16
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_VALOR_MOEDA: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'FHCI_VALOR_MOEDA'
+      Origin = 'FHCI_VALOR_MOEDA'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_VALOR_GAVETA: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'FHCI_VALOR_GAVETA'
+      Origin = 'FHCI_VALOR_GAVETA'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_DIFERENCA: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'FHCI_DIFERENCA'
+      Origin = 'FHCI_DIFERENCA'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_VALOR_SANGRIA: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'FHCI_VALOR_SANGRIA'
+      Origin = 'FHCI_VALOR_SANGRIA'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_TOTAL_MOEDA: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'FHCI_TOTAL_MOEDA'
+      Origin = 'FHCI_TOTAL_MOEDA'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
+    end
+    object fdqryIMPRIMIR_FECHAMENTO_ITEMFHCI_VALOR_SUPRIMENTO: TBCDField
+      AutoGenerateValue = arDefault
+      FieldName = 'FHCI_VALOR_SUPRIMENTO'
+      Origin = 'FHCI_VALOR_SUPRIMENTO'
+      ProviderFlags = []
+      ReadOnly = True
+      Precision = 18
+      Size = 2
     end
   end
   object fdqryRel_Fechamento_Caixa: TFDQuery
@@ -2488,14 +2522,11 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
     UserName = 'frxDBDatasetFX_CAPA'
     CloseDataSource = False
     FieldAliases.Strings = (
-      'FHC_EMPRESA=FHC_EMPRESA'
-      'FHC_ID=FHC_ID'
-      'FHC_ECF=FHC_ECF'
       'FHC_USUARIO=FHC_USUARIO'
-      'FHC_DT_LANCAMENTO=FHC_DT_LANCAMENTO'
       'FHC_DT_FECHAMENTO=FHC_DT_FECHAMENTO'
       'FHC_SISTEMA=FHC_SISTEMA'
       'FHC_STATUS=FHC_STATUS'
+      'USU_NOME=USU_NOME'
       'FHC_VALOR_TOTAL=FHC_VALOR_TOTAL'
       'FHC_VALOR_GAVETA=FHC_VALOR_GAVETA'
       'FHC_VALOR_DIFERENCA=FHC_VALOR_DIFERENCA'
@@ -2503,9 +2534,10 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       'FHC_VALOR_SUP=FHC_VALOR_SUP'
       'FHC_VALOR_SAN=FHC_VALOR_SAN'
       'FHC_QTDE_VENDA=FHC_QTDE_VENDA'
-      'USU_NOME=USU_NOME'
-      'ECF_DESCRICAO=ECF_DESCRICAO'
-      'FHC_VALOR_TAXA=FHC_VALOR_TAXA')
+      'FHC_VALOR_TAXA=FHC_VALOR_TAXA'
+      'FHC_DT_LANCAMENTO=FHC_DT_LANCAMENTO'
+      'ECF_ID=ECF_ID'
+      'ECF_DESCRICAO=ECF_DESCRICAO')
     DataSet = fdqryIMPRIMIR_FECHAMENTO_CAIXA
     BCDToCurrency = False
     DataSetOptions = []
@@ -2516,15 +2548,13 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
     UserName = 'frxDBDatasetFX_ITENS'
     CloseDataSource = False
     FieldAliases.Strings = (
-      'FHCI_EMPRESA=FHCI_EMPRESA'
-      'FHCI_FECHAMENTO=FHCI_FECHAMENTO'
+      'FHCI_ESPECIE_MOEDA=FHCI_ESPECIE_MOEDA'
       'FHCI_VALOR_MOEDA=FHCI_VALOR_MOEDA'
       'FHCI_VALOR_GAVETA=FHCI_VALOR_GAVETA'
       'FHCI_DIFERENCA=FHCI_DIFERENCA'
       'FHCI_VALOR_SANGRIA=FHCI_VALOR_SANGRIA'
       'FHCI_TOTAL_MOEDA=FHCI_TOTAL_MOEDA'
-      'FHCI_VALOR_SUPRIMENTO=FHCI_VALOR_SUPRIMENTO'
-      'FHCI_ESPECIE_MOEDA=FHCI_ESPECIE_MOEDA')
+      'FHCI_VALOR_SUPRIMENTO=FHCI_VALOR_SUPRIMENTO')
     DataSet = fdqryIMPRIMIR_FECHAMENTO_ITEM
     BCDToCurrency = False
     DataSetOptions = []
@@ -2532,7 +2562,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
     Top = 325
   end
   object frxIMPRIME_FX_CAIXA: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -2541,11 +2571,13 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
     PrintOptions.PrintMode = pmSplit
     PrintOptions.PrintOnSheet = 0
     ReportOptions.CreateDate = 42425.726429004600000000
-    ReportOptions.LastChange = 45447.674575138890000000
+    ReportOptions.LastChange = 46112.411265601860000000
     ScriptLanguage = 'PascalScript'
     ScriptText.Strings = (
       'var'
-      '  vTotalDinheiro, vTotalSuprimento, vTotalSangria: double;'
+      
+        '  vTotalDinheiro, vTotalSuprimento, vTotalSangria, vTotalCartao:' +
+        ' double;'
       '                                          '
       'procedure ItensFxCaixaOnBeforePrint(Sender: TfrxComponent);'
       'begin'
@@ -2554,20 +2586,33 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         'then'
       
         '    vTotalDinheiro := vTotalDinheiro + <frxDBDatasetFX_ITENS."FH' +
-        'CI_TOTAL_MOEDA">;                                               ' +
-        '                                                        '
+        'CI_VALOR_MOEDA">;'
+      ''
+      
+        '  if ((<frxDBDatasetFX_ITENS."FHCI_ESPECIE_MOEDA"> = '#39'CARTAO CRE' +
+        'DITO'#39') or'
+      
+        '     (<frxDBDatasetFX_ITENS."FHCI_ESPECIE_MOEDA"> = '#39'CARTAO DEBI' +
+        'TO'#39'))                          '
+      '  then'
+      
+        '    vTotalCartao := vTotalCartao + <frxDBDatasetFX_ITENS."FHCI_V' +
+        'ALOR_MOEDA">;        '
       'end;'
       ''
       'procedure ReportSummary1OnBeforePrint(Sender: TfrxComponent);'
       'begin'
       
         '    mmTotalCaixa.Text :=  FormatFloat('#39'##,##0.00'#39' , ((vTotaldinh' +
-        'eiro + vTotalsuprimento) - vTotalsangria));  '
-      '  '
+        'eiro + vTotalsuprimento) - vTotalsangria));'
+      ''
+      
+        '    mmTotalCartao.Text :=  FormatFloat('#39'##,##0.00'#39' , vTotalCarta' +
+        'o);        '
       '  '
       
-        '  if (<frxDBDatasetFX_CAPA."FHC_VALOR_TAXA"> > 0) then          ' +
-        '                               '
+        '{  if (<frxDBDatasetFX_CAPA."FHC_VALOR_TAXA"> > 0) then         ' +
+        '                                '
       
         '    mmTotalDinheiro.Text :=  FormatFloat('#39'##,##0.00'#39' , ((vTotald' +
         'inheiro + vTotalsuprimento) -'
@@ -2576,8 +2621,8 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         'atasetFX_CAPA."FHC_VALOR_TAXA"> + vTotalsangria)))  '
       '  else'
       
-        '    mmTotalDinheiro.Text := '#39'0,00'#39';                             ' +
-        '     '
+        '    mmTotalDinheiro.Text := '#39'0,00'#39';}                            ' +
+        '            '
       '               '
       'end;'
       ''
@@ -2606,27 +2651,36 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         '_VALOR">;  '
       'end;'
       ''
+      'procedure ReportTitle1OnBeforePrint(Sender: TfrxComponent);'
+      'begin'
+      '  if (<vNumId> = '#39#39') Then'
+      
+        '    ReportTitle1.Height := 10;                                  ' +
+        '    '
+      'end;'
+      ''
       'begin'
       ''
       '  vTotaldinheiro := 0;'
       '  vTotalsuprimento := 0;'
-      '  vTotalsangria := 0;      '
+      '  vTotalsangria := 0;'
+      '  vTotalCartao := 0;           '
       '       '
       'end.')
     Left = 1028
-    Top = 518
+    Top = 566
     Datasets = <
       item
         DataSet = frxdbdtstIMPRIME_FX_CAPA
         DataSetName = 'frxDBDatasetFX_CAPA'
       end
       item
-        DataSet = frxdbdtstIMPRIME_FX_ITENS
-        DataSetName = 'frxDBDatasetFX_ITENS'
+        DataSet = frxdbdtstIMPRIME_GELADEIRA
+        DataSetName = 'frxDBDatasetFX_GELADEIRA'
       end
       item
-        DataSet = frxdbdtstIMPRIME_FECHAMENTO_OS
-        DataSetName = 'frxDBDatasetFX_OS'
+        DataSet = frxdbdtstIMPRIME_FX_ITENS
+        DataSetName = 'frxDBDatasetFX_ITENS'
       end
       item
         DataSet = frxdbdtstIMPRIME_FX_SANGRIA
@@ -2656,14 +2710,22 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       item
         Name = 'vMostraVendedor'
         Value = Null
+      end
+      item
+        Name = 'vNumId'
+        Value = Null
+      end
+      item
+        Name = 'vCaixa'
+        Value = Null
       end>
     Style = <>
     object Data: TfrxDataPage
       Height = 1000.000000000000000000
       Width = 1000.000000000000000000
     end
-    object ImpressaoTicketFechamentoCaixaComOS: TfrxReportPage
-      PaperWidth = 79.000000000000000000
+    object RelTicketOrcamento: TfrxReportPage
+      PaperWidth = 72.000000000000000000
       PaperHeight = 10000.000000000000000000
       PaperSize = 256
       LeftMargin = 1.000000000000000000
@@ -2681,13 +2743,14 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Height = 19.653543310000000000
-        Top = 177.637910000000000000
-        Width = 287.244280000000000000
+        Height = 41.574803149606300000
+        Top = 158.740260000000000000
+        Width = 260.787570000000000000
         OnBeforePrint = 'CabecalhoItensOnBeforePrint'
         object Memo24: TfrxMemoView
           AllowVectorExport = True
-          Width = 274.015750470000000000
+          Top = 20.000000000000000000
+          Width = 258.897637795276000000
           Height = 19.653543310000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
@@ -2696,11 +2759,12 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Style = []
           Frame.Typ = [ftTop, ftBottom]
           ParentFont = False
+          VAlign = vaCenter
         end
         object Memo25: TfrxMemoView
           AllowVectorExport = True
           Left = 0.921259840000000000
-          Top = 2.000699470000001000
+          Top = 22.000699470000000000
           Width = 75.968503940000000000
           Height = 15.118120000000000000
           Font.Charset = ANSI_CHARSET
@@ -2717,7 +2781,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         object Memo26: TfrxMemoView
           AllowVectorExport = True
           Left = 145.206974120000000000
-          Top = 2.000699470000001000
+          Top = 22.000699470000000000
           Width = 67.275590550000000000
           Height = 15.118120000000000000
           Font.Charset = ANSI_CHARSET
@@ -2735,7 +2799,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         object Memo27: TfrxMemoView
           AllowVectorExport = True
           Left = 77.364705900000000000
-          Top = 2.000699470000001000
+          Top = 22.000699470000000000
           Width = 67.275590550000000000
           Height = 15.118120000000000000
           Font.Charset = ANSI_CHARSET
@@ -2752,9 +2816,9 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         end
         object Memo28: TfrxMemoView
           AllowVectorExport = True
-          Left = 212.850018740000000000
-          Top = 2.000699470000001000
-          Width = 58.960629920000000000
+          Left = 213.448441500000000000
+          Top = 22.000699470000000000
+          Width = 45.770078740157500000
           Height = 15.118120000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
@@ -2764,9 +2828,33 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            'DIFERENCA')
+            'DIFER.')
           ParentFont = False
           VAlign = vaCenter
+        end
+        object Memo1: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.952380950000000000
+          Top = 2.647804290000010000
+          Width = 258.897637800000000000
+          Height = 17.007874020000000000
+          DataSet = DMOrcamento.frxDBDtsCupom
+          DataSetName = 'frxDBDtsCupom'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'USUARIO: [frxDBDatasetFX_CAPA."USU_NOME"]')
+          ParentFont = False
+          WordWrap = False
+          Formats = <
+            item
+            end
+            item
+            end>
         end
       end
       object ReportTitle1: TfrxReportTitle
@@ -2776,26 +2864,14 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Height = 97.133863150000100000
+        Height = 78.236213150000000000
         Top = 18.897650000000000000
-        Width = 287.244280000000000000
-        object Memo6: TfrxMemoView
-          AllowVectorExport = True
-          Width = 274.015750470000000000
-          Height = 97.133863150000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = []
-          Frame.Typ = [ftBottom]
-          ParentFont = False
-          WordWrap = False
-        end
+        Width = 260.787570000000000000
+        OnBeforePrint = 'ReportTitle1OnBeforePrint'
         object Memo2: TfrxMemoView
           AllowVectorExport = True
           Left = 1.052631580000000000
-          Width = 270.236220470000000000
+          Width = 258.897637795276000000
           Height = 26.456710000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
@@ -2813,16 +2889,18 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           AllowVectorExport = True
           Left = 0.921259840000000000
           Top = 44.016122990000000000
-          Width = 270.236220470000000000
+          Width = 258.897630470000000000
           Height = 17.007874020000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
-            'NUMERO: [frxDBDatasetFX_CAPA."FHC_ID"]')
+            
+              'Caixa: [frxDBDatasetFX_CAPA."ECF_ID"] - [frxDBDatasetFX_CAPA."EC' +
+              'F_DESCRICAO"]')
           ParentFont = False
           WordWrap = False
         end
@@ -2830,68 +2908,18 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           AllowVectorExport = True
           Left = 0.921259840000000000
           Top = 26.968503940000000000
-          Width = 270.236220470000000000
+          Width = 258.897630470000000000
           Height = 17.007874020000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
-            'DATA: [frxDBDatasetFX_CAPA."FHC_DT_LANCAMENTO"]')
+            'DATA: [frxDBDatasetFX_CAPA."FHC_DT_FECHAMENTO"]')
           ParentFont = False
           WordWrap = False
-        end
-        object mmVendedor: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.921259840000000000
-          Top = 61.197588100000000000
-          Width = 270.236220470000000000
-          Height = 17.007874020000000000
-          DataSet = DMOrcamento.frxDBDtsCupom
-          DataSetName = 'frxDBDtsCupom'
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            
-              'CAIXA: [<frxDBDatasetFX_CAPA."FHC_ECF">] - [<frxDBDatasetFX_CAPA' +
-              '."ECF_DESCRICAO">]')
-          ParentFont = False
-          WordWrap = False
-          Formats = <
-            item
-            end
-            item
-            end>
-        end
-        object Memo1: TfrxMemoView
-          AllowVectorExport = True
-          Left = 0.952380950000000000
-          Top = 78.388064290000000000
-          Width = 270.236220470000000000
-          Height = 17.007874020000000000
-          DataSet = DMOrcamento.frxDBDtsCupom
-          DataSetName = 'frxDBDtsCupom'
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = []
-          Frame.Typ = []
-          Memo.UTF8W = (
-            'USUARIO: [frxDBDatasetFX_CAPA."USU_NOME"]')
-          ParentFont = False
-          WordWrap = False
-          Formats = <
-            item
-            end
-            item
-            end>
         end
       end
       object ItensFxCaixa: TfrxMasterData
@@ -2902,24 +2930,25 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677165350000000000
-        Top = 219.212740000000000000
-        Width = 287.244280000000000000
+        Top = 222.992270000000000000
+        Width = 260.787570000000000000
         OnBeforePrint = 'ItensFxCaixaOnBeforePrint'
         DataSet = frxdbdtstIMPRIME_FX_ITENS
         DataSetName = 'frxDBDatasetFX_ITENS'
         RowCount = 0
         object Memo8: TfrxMemoView
           AllowVectorExport = True
-          Width = 274.015750470000000000
+          Width = 258.897637795276000000
           Height = 22.677165350000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = [ftTop, ftBottom]
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo10: TfrxMemoView
           AllowVectorExport = True
@@ -2929,7 +2958,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Height = 18.897637800000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -8
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
@@ -2937,66 +2966,82 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
             '[frxDBDatasetFX_ITENS."FHCI_ESPECIE_MOEDA"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo11: TfrxMemoView
           AllowVectorExport = True
           Left = 145.206974120000000000
           Top = 1.889763780000010000
           Width = 67.275590550000000000
-          Height = 18.897637795275600000
+          Height = 18.897637800000000000
+          DataSet = frxdbdtstIMPRIME_FX_ITENS
+          DataSetName = 'frxDBDatasetFX_ITENS'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            '[frxDBDatasetFX_ITENS."FHCI_VALOR_GAVETA"]')
+            
+              '[<frxDBDatasetFX_ITENS."FHCI_VALOR_GAVETA"> - <frxDBDatasetFX_IT' +
+              'ENS."FHCI_VALOR_SUPRIMENTO">]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo15: TfrxMemoView
           AllowVectorExport = True
           Left = 77.364705900000000000
           Top = 1.889763780000010000
           Width = 67.275590550000000000
-          Height = 18.897637795275600000
+          Height = 18.897637800000000000
+          DataField = 'FHCI_VALOR_MOEDA'
+          DataSet = frxdbdtstIMPRIME_FX_ITENS
+          DataSetName = 'frxDBDatasetFX_ITENS'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            '[frxDBDatasetFX_ITENS."FHCI_TOTAL_MOEDA"]')
+            '[frxDBDatasetFX_ITENS."FHCI_VALOR_MOEDA"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo16: TfrxMemoView
           AllowVectorExport = True
-          Left = 212.472070870000000000
+          Left = 213.448441500000000000
           Top = 1.889763780000010000
-          Width = 58.960629920000000000
+          Width = 45.770078740000000000
           Height = 18.897637800000000000
+          DataSet = frxdbdtstIMPRIME_FX_ITENS
+          DataSetName = 'frxDBDatasetFX_ITENS'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
-            '[frxDBDatasetFX_ITENS."FHCI_DIFERENCA"]')
+            
+              '[(<frxDBDatasetFX_ITENS."FHCI_VALOR_MOEDA"> + <frxDBDatasetFX_IT' +
+              'ENS."FHCI_VALOR_SUPRIMENTO">) - <frxDBDatasetFX_ITENS."FHCI_VALO' +
+              'R_GAVETA">]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
       end
       object PageFooter1: TfrxPageFooter
@@ -3007,24 +3052,24 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         FillGap.Right = 0
         Frame.Typ = []
         Height = 96.130488570000000000
-        Top = 733.228820000000000000
-        Width = 287.244280000000000000
+        Top = 850.394250000000000000
+        Width = 260.787570000000000000
         object Memo53: TfrxMemoView
           AllowVectorExport = True
           Left = 0.755905510000000000
-          Top = 0.755905510000047700
-          Width = 266.456690470000000000
+          Top = 0.755905510000048000
+          Width = 258.897637800000000000
           Height = 94.828044210000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
           Frame.Typ = []
           Memo.UTF8W = (
             '.'
             ''
-            'Ass. ________________________________________'
+            'Ass. ______________________________________________'
             ''
             ''
             ''
@@ -3040,23 +3085,23 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         FillGap.Right = 0
         Frame.Typ = []
         Height = 20.787401570000000000
-        Top = 264.567100000000000000
-        Width = 287.244280000000000000
+        Top = 268.346630000000000000
+        Width = 260.787570000000000000
         object Memo31: TfrxMemoView
           AllowVectorExport = True
           Left = 0.952380950000000000
-          Top = 1.133858270000019000
-          Width = 270.236220470000000000
+          Top = 1.133858270000020000
+          Width = 258.897637800000000000
           Height = 18.897650000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haCenter
           Memo.UTF8W = (
-            '**************** SUPRIMENTO ****************')
+            '*************** SUPRIMENTO ***************')
           ParentFont = False
           VAlign = vaCenter
         end
@@ -3069,8 +3114,8 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         FillGap.Right = 0
         Frame.Typ = []
         Height = 41.574783620000000000
-        Top = 309.921460000000000000
-        Width = 287.244280000000000000
+        Top = 313.700990000000000000
+        Width = 260.787570000000000000
         OnBeforePrint = 'SuprimentosOnBeforePrint'
         DataSet = frxdbdtstIMPRIME_FX_SUPRIMENTO
         DataSetName = 'frxDBDatasetFX_SUPRIMENTO'
@@ -3078,14 +3123,17 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         object Memo32: TfrxMemoView
           AllowVectorExport = True
           Left = 171.031123550000000000
-          Top = 1.649968569999999000
-          Width = 100.157477870000000000
+          Top = 1.649968570000000000
+          Width = 88.818887870000000000
           Height = 18.897637800000000000
+          DataField = 'ORCS_VALOR'
+          DataSet = frxdbdtstIMPRIME_FX_SUPRIMENTO
+          DataSetName = 'frxDBDatasetFX_SUPRIMENTO'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
@@ -3094,11 +3142,12 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
             '[frxDBDatasetFX_SUPRIMENTO."ORCS_VALOR"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo33: TfrxMemoView
           AllowVectorExport = True
           Left = 0.921259840000000000
-          Top = 1.649968569999999000
+          Top = 1.649968570000000000
           Width = 166.299320000000000000
           Height = 18.897637800000000000
           DataField = 'ORCS_ESPECIE_MOEDA'
@@ -3106,7 +3155,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           DataSetName = 'frxDBDatasetFX_SUPRIMENTO'
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
@@ -3115,19 +3164,20 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
             '[frxDBDatasetFX_SUPRIMENTO."ORCS_ESPECIE_MOEDA"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object frxDBDatasetFX_SUPRIMENTOORCS_OBS: TfrxMemoView
           AllowVectorExport = True
           Left = 1.000000000000000000
-          Top = 19.976189999999970000
-          Width = 270.236220470000000000
+          Top = 19.976190000000000000
+          Width = 258.897630470000000000
           Height = 18.897637800000000000
           DataField = 'ORCS_OBS'
           DataSet = frxdbdtstIMPRIME_FX_SUPRIMENTO
           DataSetName = 'frxDBDatasetFX_SUPRIMENTO'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = [ftBottom]
@@ -3135,6 +3185,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
             '[frxDBDatasetFX_SUPRIMENTO."ORCS_OBS"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
       end
       object CabecalhoSangria: TfrxHeader
@@ -3145,23 +3196,23 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         FillGap.Right = 0
         Frame.Typ = []
         Height = 22.677180000000000000
-        Top = 374.173470000000000000
-        Width = 287.244280000000000000
+        Top = 377.953000000000000000
+        Width = 260.787570000000000000
         object Memo34: TfrxMemoView
           AllowVectorExport = True
           Left = 0.952380950000000000
-          Top = 1.133858270000019000
-          Width = 270.236220470000000000
+          Top = 1.133858270000020000
+          Width = 258.897637800000000000
           Height = 18.897650000000000000
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
           Font.Height = -11
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haCenter
           Memo.UTF8W = (
-            '****************** SANGRIA ******************')
+            '***************** SANGRIA *****************')
           ParentFont = False
           VAlign = vaCenter
         end
@@ -3174,8 +3225,8 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         FillGap.Right = 0
         Frame.Typ = []
         Height = 41.574783620000000000
-        Top = 419.527830000000000000
-        Width = 287.244280000000000000
+        Top = 423.307360000000000000
+        Width = 260.787570000000000000
         OnBeforePrint = 'SangriasOnBeforePrint'
         DataSet = frxdbdtstIMPRIME_FX_SANGRIA
         DataSetName = 'frxDBDatasetFX_SANGRIA'
@@ -3183,14 +3234,17 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         object Memo35: TfrxMemoView
           AllowVectorExport = True
           Left = 171.031123550000000000
-          Top = 1.274581899999987000
-          Width = 100.157477870000000000
+          Top = 1.274581899999990000
+          Width = 88.818887870000000000
           Height = 18.897637800000000000
+          DataField = 'ORCS_VALOR'
+          DataSet = frxdbdtstIMPRIME_FX_SANGRIA
+          DataSetName = 'frxDBDatasetFX_SANGRIA'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
@@ -3203,7 +3257,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         object Memo36: TfrxMemoView
           AllowVectorExport = True
           Left = 0.921259840000000000
-          Top = 1.274581899999987000
+          Top = 1.274581899999990000
           Width = 166.299320000000000000
           Height = 18.897637800000000000
           DataField = 'ORCS_ESPECIE_MOEDA'
@@ -3211,7 +3265,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           DataSetName = 'frxDBDatasetFX_SANGRIA'
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = []
@@ -3224,15 +3278,15 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         object Memo37: TfrxMemoView
           AllowVectorExport = True
           Left = 0.921259840000000000
-          Top = 20.354049999999970000
-          Width = 270.236220470000000000
+          Top = 20.354050000000000000
+          Width = 258.897637800000000000
           Height = 18.897637800000000000
           DataField = 'ORCS_OBS'
           DataSet = frxdbdtstIMPRIME_FX_SANGRIA
           DataSetName = 'frxDBDatasetFX_SANGRIA'
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
           Frame.Typ = [ftBottom]
@@ -3249,48 +3303,35 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Height = 166.299232130000000000
-        Top = 544.252320000000100000
-        Width = 287.244280000000000000
+        Height = 158.740172130000000000
+        Top = 668.976810000000000000
+        Width = 260.787570000000000000
         OnBeforePrint = 'ReportSummary1OnBeforePrint'
-        object Memo23: TfrxMemoView
-          AllowVectorExport = True
-          Top = 106.000000000000000000
-          Width = 274.015750470000000000
-          Height = 22.677092130000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = []
-          Frame.Typ = [ftTop, ftBottom]
-          ParentFont = False
-          WordWrap = False
-        end
         object Memo5: TfrxMemoView
           AllowVectorExport = True
-          Left = 168.279673750000000000
-          Top = 2.450426440000001000
-          Width = 100.157477870000000000
+          Left = 169.031123550000000000
+          Top = 2.450426440000000000
+          Width = 92.598427640000000000
           Height = 15.118107800000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetFX_CAPA."FHC_QTDE_VENDA"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo7: TfrxMemoView
           AllowVectorExport = True
           Left = 1.968878890000000000
-          Top = 2.450426440000001000
+          Top = 2.450426440000000000
           Width = 166.299320000000000000
           Height = 15.118107800000000000
           Font.Charset = ANSI_CHARSET
@@ -3298,37 +3339,39 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haBlock
           Memo.UTF8W = (
             'QTDE VENDAS:')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo9: TfrxMemoView
           AllowVectorExport = True
-          Left = 168.279673750000000000
-          Top = 17.131918550000020000
-          Width = 100.157477870000000000
+          Left = 169.031123550000000000
+          Top = 17.131918550000000000
+          Width = 92.598427640000000000
           Height = 15.118107800000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetFX_CAPA."FHC_VALOR_VENDA"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo12: TfrxMemoView
           AllowVectorExport = True
           Left = 1.968878890000000000
-          Top = 17.131918550000020000
+          Top = 17.131918550000000000
           Width = 166.299320000000000000
           Height = 15.118107800000000000
           Font.Charset = ANSI_CHARSET
@@ -3336,37 +3379,39 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haBlock
           Memo.UTF8W = (
             'TOTAL VENDA (R$):')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo13: TfrxMemoView
           AllowVectorExport = True
-          Left = 168.279673750000000000
-          Top = 32.816129069999990000
-          Width = 100.157477870000000000
+          Left = 169.031123550000000000
+          Top = 46.816129070000000000
+          Width = 92.598427640000000000
           Height = 15.118107800000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetFX_CAPA."FHC_VALOR_SAN"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo14: TfrxMemoView
           AllowVectorExport = True
           Left = 1.968878890000000000
-          Top = 32.816129069999990000
+          Top = 46.816129070000000000
           Width = 166.299320000000000000
           Height = 15.118107800000000000
           Font.Charset = ANSI_CHARSET
@@ -3374,37 +3419,39 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haBlock
           Memo.UTF8W = (
-            'SANGRIA (R$):')
+            'SANGRIA (R$)(-) :')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo17: TfrxMemoView
           AllowVectorExport = True
-          Left = 168.279673750000000000
-          Top = 48.299009049999990000
-          Width = 100.157477870000000000
+          Left = 169.031123550000000000
+          Top = 62.299009050000000000
+          Width = 92.598427640000000000
           Height = 15.118107800000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetFX_CAPA."FHC_VALOR_SUP"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo18: TfrxMemoView
           AllowVectorExport = True
           Left = 1.968878890000000000
-          Top = 48.299009049999990000
+          Top = 62.299009050000000000
           Width = 166.299320000000000000
           Height = 15.118107800000000000
           Font.Charset = ANSI_CHARSET
@@ -3412,35 +3459,37 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haBlock
           Memo.UTF8W = (
-            'SUPRIMENTO (R$):')
+            'SUPRIMENTO (R$)(+):')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object mmTotalCaixa: TfrxMemoView
           AllowVectorExport = True
-          Left = 168.279673750000000000
-          Top = 63.299009050000000000
-          Width = 100.157477870000000000
+          Left = 169.031123550000000000
+          Top = 93.314779050000000000
+          Width = 92.598427640000000000
           Height = 15.118107800000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haRight
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo20: TfrxMemoView
           AllowVectorExport = True
           Left = 1.968878890000000000
-          Top = 63.299009050000000000
+          Top = 93.314779050000000000
           Width = 166.299320000000000000
           Height = 15.118107800000000000
           Font.Charset = ANSI_CHARSET
@@ -3448,37 +3497,39 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haBlock
           Memo.UTF8W = (
-            'TOTAL CAIXA (R$):')
+            'TOTAL DINHEIRO (R$)(=):')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo29: TfrxMemoView
           AllowVectorExport = True
-          Left = 168.279673750000000000
-          Top = 93.632342379999950000
-          Width = 100.157477870000000000
+          Left = 169.031123550000000000
+          Top = 123.632342380000000000
+          Width = 92.598427640000000000
           Height = 15.118107800000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetFX_CAPA."FHC_VALOR_DIFERENCA"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo30: TfrxMemoView
           AllowVectorExport = True
           Left = 1.968878890000000000
-          Top = 93.632342379999950000
+          Top = 123.632342380000000000
           Width = 166.299320000000000000
           Height = 15.118107800000000000
           Font.Charset = ANSI_CHARSET
@@ -3486,37 +3537,39 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haBlock
           Memo.UTF8W = (
             'DIFERENCA (R$):')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo38: TfrxMemoView
           AllowVectorExport = True
-          Left = 168.279673750000000000
-          Top = 78.424859999999960000
-          Width = 100.157477870000000000
+          Left = 169.031123550000000000
+          Top = 108.424860000000000000
+          Width = 92.598427640000000000
           Height = 15.118107800000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetFX_CAPA."FHC_VALOR_TAXA"]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object Memo39: TfrxMemoView
           AllowVectorExport = True
           Left = 1.968878890000000000
-          Top = 78.424859999999960000
+          Top = 108.424860000000000000
           Width = 166.299320000000000000
           Height = 15.118107800000000000
           Font.Charset = ANSI_CHARSET
@@ -3524,35 +3577,37 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haBlock
           Memo.UTF8W = (
             'TAXA ENTREGA (R$):')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object mmTotalDinheiro: TfrxMemoView
           AllowVectorExport = True
-          Left = 168.090324860000000000
-          Top = 110.504020000000000000
-          Width = 100.157477870000000000
+          Left = 169.031123550000000000
+          Top = 138.504020000000000000
+          Width = 92.598427640000000000
           Height = 15.118107800000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haRight
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
         object mmTituloDinheiro: TfrxMemoView
           AllowVectorExport = True
-          Left = 1.779530000000000000
-          Top = 110.504020000000000000
+          Left = 1.968878890000000000
+          Top = 138.504020000000000000
           Width = 166.299320000000000000
           Height = 15.118107800000000000
           Font.Charset = ANSI_CHARSET
@@ -3560,31 +3615,41 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haBlock
           Memo.UTF8W = (
             'TOTAL DINHEIRO (R$):')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo6: TfrxMemoView
+          AllowVectorExport = True
+          Left = 169.031123550000000000
+          Top = 78.031539999999900000
+          Width = 92.598427640000000000
+          Height = 15.118107800000000000
+          DisplayFormat.FormatStr = '%2.2n'
+          DisplayFormat.Kind = fkNumeric
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = [ftBottom]
+          HAlign = haRight
+          Memo.UTF8W = (
+            
+              '[(<frxDBDatasetFX_CAPA."FHC_VALOR_VENDA"> + <frxDBDatasetFX_CAPA' +
+              '."FHC_VALOR_SUP">) - <frxDBDatasetFX_CAPA."FHC_VALOR_SAN">]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
         end
         object Memo19: TfrxMemoView
           AllowVectorExport = True
-          Top = 128.504020000000000000
-          Width = 274.015750470000000000
-          Height = 22.677092130000000000
-          Font.Charset = ANSI_CHARSET
-          Font.Color = clBlack
-          Font.Height = -11
-          Font.Name = 'Tahoma'
-          Font.Style = []
-          Frame.Typ = [ftTop, ftBottom]
-          ParentFont = False
-          WordWrap = False
-        end
-        object Memo22: TfrxMemoView
-          AllowVectorExport = True
-          Left = 1.779530000000000000
-          Top = 132.283550000000000000
+          Left = 1.968878890000000000
+          Top = 78.031539999999900000
           Width = 166.299320000000000000
           Height = 15.118107800000000000
           Font.Charset = ANSI_CHARSET
@@ -3592,46 +3657,269 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
           Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = [fsBold]
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haBlock
           Memo.UTF8W = (
-            'TOTAL OS (R$):')
+            'TOTAL CAIXA (R$)(=):')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
         end
-        object Memo40: TfrxMemoView
+        object mmTotalCartao: TfrxMemoView
           AllowVectorExport = True
-          Left = 168.279673750000000000
-          Top = 132.283550000000000000
-          Width = 100.157477870000000000
+          Left = 169.031123550000000000
+          Top = 32.015770000000000000
+          Width = 92.598427640000000000
           Height = 15.118107800000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
           Font.Charset = ANSI_CHARSET
           Font.Color = clBlack
-          Font.Height = -11
+          Font.Height = -9
           Font.Name = 'Tahoma'
           Font.Style = []
-          Frame.Typ = []
+          Frame.Typ = [ftBottom]
           HAlign = haRight
-          Memo.UTF8W = (
-            '[SUM(<frxDBDatasetFX_OS."OS_VALOR_TOTAL">,OS)]')
           ParentFont = False
           WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo22: TfrxMemoView
+          AllowVectorExport = True
+          Left = 1.968878890000000000
+          Top = 32.015770000000000000
+          Width = 166.299320000000000000
+          Height = 15.118107800000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = [fsBold]
+          Frame.Typ = [ftBottom]
+          HAlign = haBlock
+          Memo.UTF8W = (
+            'TOTAL CARTAO (R$):')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
         end
       end
-      object OS: TfrxMasterData
+      object MasterData1: TfrxMasterData
         FillType = ftBrush
         FillGap.Top = 0
         FillGap.Left = 0
         FillGap.Bottom = 0
         FillGap.Right = 0
         Frame.Typ = []
-        Top = 483.779840000000000000
-        Width = 287.244280000000000000
-        DataSet = frxdbdtstIMPRIME_FECHAMENTO_OS
-        DataSetName = 'frxDBDatasetFX_OS'
+        Height = 37.795300000000000000
+        Top = 570.709030000000000000
+        Width = 260.787570000000000000
+        DataSet = frxdbdtstIMPRIME_GELADEIRA
+        DataSetName = 'frxDBDatasetFX_GELADEIRA'
         RowCount = 0
+        object Memo21: TfrxMemoView
+          AllowVectorExport = True
+          Top = 17.352195710000000000
+          Width = 258.897637800000000000
+          Height = 19.653543310000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo23: TfrxMemoView
+          AllowVectorExport = True
+          Left = 122.206974120000000000
+          Top = 19.352895180000000000
+          Width = 67.275590550000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetFX_GELADEIRA."QUANTIDADE_VENDIDA"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo40: TfrxMemoView
+          AllowVectorExport = True
+          Left = 54.364705900000000000
+          Top = 19.352895180000000000
+          Width = 67.275590550000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetFX_GELADEIRA."VITI_QTDE"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo41: TfrxMemoView
+          AllowVectorExport = True
+          Left = 190.448441500000000000
+          Top = 19.352895180000000000
+          Width = 67.275590550000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            '[frxDBDatasetFX_GELADEIRA."QUANTIDADE_DISPONIVEL"]')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo42: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.952380950000000000
+          Width = 258.897637800000000000
+          Height = 17.007874020000000000
+          DataSet = DMOrcamento.frxDBDtsCupom
+          DataSetName = 'frxDBDtsCupom'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            '[frxDBDatasetFX_GELADEIRA."PRD_DESCRICAO"]')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+      end
+      object Header1: TfrxHeader
+        FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
+        Height = 60.472480000000000000
+        Top = 487.559370000000000000
+        Width = 260.787570000000000000
+        object Memo43: TfrxMemoView
+          AllowVectorExport = True
+          Top = 42.131725710000000000
+          Width = 258.897637800000000000
+          Height = 19.653543310000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = [ftTop, ftBottom]
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo44: TfrxMemoView
+          AllowVectorExport = True
+          Left = 122.206974120000000000
+          Top = 44.132425180000000000
+          Width = 67.275590550000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'VENDIDO')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo45: TfrxMemoView
+          AllowVectorExport = True
+          Left = 54.364705900000000000
+          Top = 44.132425180000000000
+          Width = 67.275590550000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'ENTRADA')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo46: TfrxMemoView
+          AllowVectorExport = True
+          Left = 190.448441500000000000
+          Top = 44.132425180000000000
+          Width = 67.275590550000000000
+          Height = 15.118120000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = []
+          HAlign = haRight
+          Memo.UTF8W = (
+            'RESTANTE')
+          ParentFont = False
+          VAlign = vaCenter
+        end
+        object Memo47: TfrxMemoView
+          AllowVectorExport = True
+          Left = 0.952380950000000000
+          Top = 21.000000000000000000
+          Width = 258.897637800000000000
+          Height = 17.007874020000000000
+          DataSet = DMOrcamento.frxDBDtsCupom
+          DataSetName = 'frxDBDtsCupom'
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -9
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = []
+          Memo.UTF8W = (
+            'DESCRICAO DO PRODUTO')
+          ParentFont = False
+          WordWrap = False
+          VAlign = vaCenter
+        end
+        object Memo48: TfrxMemoView
+          AllowVectorExport = True
+          Top = 1.000000000000000000
+          Width = 258.897637800000000000
+          Height = 18.897650000000000000
+          Font.Charset = ANSI_CHARSET
+          Font.Color = clBlack
+          Font.Height = -11
+          Font.Name = 'Tahoma'
+          Font.Style = []
+          Frame.Typ = [ftBottom]
+          HAlign = haCenter
+          Memo.UTF8W = (
+            '************* GELADEIRA/VITRINE ************')
+          ParentFont = False
+          VAlign = vaCenter
+        end
       end
     end
   end
@@ -3721,6 +4009,25 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       Origin = 'FCG_SOMAR_OS'
       Size = 1
     end
+    object fdqryTB_FX_CX_CONFIGFCG_POR_DATA: TStringField
+      FieldName = 'FCG_POR_DATA'
+      Origin = 'FCG_POR_DATA'
+      Size = 1
+    end
+    object fdqryTB_FX_CX_CONFIGFCG_ABRIR_GAVETA: TStringField
+      FieldName = 'FCG_ABRIR_GAVETA'
+      Origin = 'FCG_ABRIR_GAVETA'
+      Size = 1
+    end
+    object fdqryTB_FX_CX_CONFIGFCG_CONTA_CAIXA: TIntegerField
+      FieldName = 'FCG_CONTA_CAIXA'
+      Origin = 'FCG_CONTA_CAIXA'
+    end
+    object fdqryTB_FX_CX_CONFIGFCG_CAIXA_FILIAL: TStringField
+      FieldName = 'FCG_CAIXA_FILIAL'
+      Origin = 'FCG_CAIXA_FILIAL'
+      Size = 1
+    end
   end
   object dsTB_FX_CX_CONFIG: TDataSource
     DataSet = fdqryTB_FX_CX_CONFIG
@@ -3754,9 +4061,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         #39'PIX SAQUE'#39
       '    end as orcs_especie_moeda,'
       '    tb_orcamento_san_sup.orcs_obs,'
-      
-        '    tb_orcamento_san_sup.orcs_valor                             ' +
-        '            '
+      '    tb_orcamento_san_sup.orcs_valor'
       
         'from tb_orcamento_san_sup                                       ' +
         '            '
@@ -3773,17 +4078,18 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         '   and                                                          ' +
         '            '
       
-        '      (tb_orcamento_san_sup.orcs_fechamento_caixa = :orcs_fecham' +
-        'ento) '
+        '      ((tb_orcamento_san_sup.orcs_fechamento_caixa = :orcs_fecha' +
+        'mento) or'
+      '      (tb_orcamento_san_sup.orcs_dt_emissao = :orcs_dt_emissao))'
+      ''
       
         '   and                                                          ' +
         '            '
       
         '      (tb_orcamento_san_sup.orcs_tipo = '#39'S'#39')                    ' +
         '          '
-      
-        '   )                                                            ' +
-        '            '
+      '   )'
+      ''
       
         'order by tb_orcamento_san_sup.orcs_id                           ' +
         '            ')
@@ -3798,6 +4104,11 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       item
         Name = 'ORCS_FECHAMENTO'
         DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'ORCS_DT_EMISSAO'
+        DataType = ftDate
         ParamType = ptInput
       end>
     object fdqryIMPRIMIR_FECHAMENTO_SUPORCS_ESPECIE_MOEDA: TStringField
@@ -3868,8 +4179,11 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         '   and                                                          ' +
         '            '
       
-        '      (tb_orcamento_san_sup.orcs_fechamento_caixa = :orcs_fecham' +
-        'ento) '
+        '      ((tb_orcamento_san_sup.orcs_fechamento_caixa = :orcs_fecha' +
+        'mento) or'
+      
+        '      (tb_orcamento_san_sup.orcs_dt_emissao = :orcs_dt_emissao))' +
+        ' '
       
         '   and                                                          ' +
         '            '
@@ -3889,10 +4203,16 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
         Name = 'ORCS_EMPRESA'
         DataType = ftInteger
         ParamType = ptInput
+        Value = Null
       end
       item
         Name = 'ORCS_FECHAMENTO'
         DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'ORCS_DT_EMISSAO'
+        DataType = ftDate
         ParamType = ptInput
       end>
     object fdqryIMPRIMIR_FECHAMENTO_SANORCS_ESPECIE_MOEDA: TStringField
@@ -4183,7 +4503,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
     Top = 419
   end
   object frxREL_SUP_SAN: TfrxReport
-    Version = '2022.1.3'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -5067,6 +5387,7 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       '    tb_bordero_recebimento.bdr_valor_recebido_dinheiro,'
       '    tb_bordero_recebimento.bdr_valor_recebido_cartao,'
       '    tb_bordero_recebimento.bdr_valor_recebido_total,'
+      '    tb_bordero_recebimento.bdr_valor_recebido_pix,'
       '    tb_bordero_recebimento.bdr_valor_total_receber,'
       '    tb_bordero_recebimento.bdr_usuario,'
       '    tb_bordero_recebimento.bdr_status,'
@@ -5251,6 +5572,15 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       DisplayLabel = 'Mov. Banc'#225'ria'
       FieldName = 'BDR_VALOR_MOV_BANCARIA'
       Origin = 'BDR_VALOR_MOV_BANCARIA'
+      DisplayFormat = ',0.00'
+      EditFormat = ',0.00'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_BORDERO_RECBDR_VALOR_RECEBIDO_PIX: TBCDField
+      DisplayLabel = 'Valor PIX'
+      FieldName = 'BDR_VALOR_RECEBIDO_PIX'
+      Origin = 'BDR_VALOR_RECEBIDO_PIX'
       DisplayFormat = ',0.00'
       EditFormat = ',0.00'
       Precision = 18
@@ -5761,7 +6091,9 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       '   ('
       '      (tb_ordem_servico.os_empresa = :os_empresa)'
       '   and '
-      '      (tb_ordem_servico.os_fechamento = :os_fechamento)'
+      '      ((tb_ordem_servico.os_fechamento = :os_fechamento) or'
+      '      (tb_ordem_servico.os_dt_emissao = :os_dt_emissao))'
+      ''
       '   and'
       '      (tb_ordem_servico.os_status <> '#39'C'#39')'
       '   )'
@@ -5778,6 +6110,11 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
       item
         Name = 'OS_FECHAMENTO'
         DataType = ftInteger
+        ParamType = ptInput
+      end
+      item
+        Name = 'OS_DT_EMISSAO'
+        DataType = ftDate
         ParamType = ptInput
       end>
     object fdqryIMPRIMIR_FECHAMENTO_OSOS_EMPRESA: TIntegerField
@@ -5865,5 +6202,139 @@ object DMFechamentoCaixa: TDMFechamentoCaixa
     DataSetOptions = []
     Left = 1028
     Top = 467
+  end
+  object fdqryLISTA_MOV_GELADEIRA: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = fdtrnsFechamentoCaixa
+    SQL.Strings = (
+      'SELECT '
+      '    vi.vit_id,'
+      '    vi.vit_dt_emissao,'
+      '    p.prd_id,'
+      '    p.prd_descricao,'
+      '    SUM(vti.viti_qtde) AS viti_qtde,'
+      
+        '    SUM(COALESCE(v.quantidade_vendida, 0)) AS quantidade_vendida' +
+        ','
+      
+        '    (SUM(vti.viti_qtde) - SUM(COALESCE(v.quantidade_vendida, 0))' +
+        ') AS quantidade_disponivel'
+      'FROM '
+      '    tb_vitrine_itens vti'
+      'JOIN '
+      
+        '    tb_produto p ON vti.viti_empresa = p.prd_empresa AND vti.vit' +
+        'i_produto = p.prd_id'
+      'JOIN '
+      
+        '    tb_vitrine vi ON vi.vit_empresa = vti.viti_empresa AND vi.vi' +
+        't_id = vti.viti_vitrine'
+      'LEFT JOIN '
+      '    (SELECT '
+      '         pv.prdm_empresa,'
+      '         pv.prdm_dt_movimento,'
+      '         pv.prdm_produto,'
+      '         pv.prdm_origem_movimento,'
+      '         pv.prdm_tipo,'
+      '         SUM(pv.prdm_quantidade) AS quantidade_vendida'
+      '     FROM '
+      '         tb_produto_movimento pv'
+      '     GROUP BY'
+      '         pv.prdm_empresa,'
+      '         pv.prdm_dt_movimento,'
+      '         pv.prdm_produto,'
+      '         pv.prdm_origem_movimento,'
+      '         pv.prdm_tipo) v'
+      '    ON vti.viti_empresa = v.prdm_empresa'
+      '       AND vti.viti_produto = v.prdm_produto'
+      '       AND vi.vit_dt_emissao = v.prdm_dt_movimento'
+      
+        '       AND (v.prdm_origem_movimento = '#39'ORCAMENTO'#39' OR v.prdm_orig' +
+        'em_movimento = '#39'BX.COMPOSICAO'#39')'
+      '       AND (v.prdm_tipo = '#39'SAI'#39')'
+      'WHERE'
+      '    vi.vit_empresa = :vit_empresa'
+      '    AND (vi.vit_status = '#39'A'#39')'
+      'GROUP BY '
+      '    vi.vit_id,'
+      '    vi.vit_dt_emissao,'
+      '    p.prd_id,'
+      '    p.prd_descricao'
+      'ORDER BY '
+      '    p.prd_id;')
+    Left = 93
+    Top = 376
+    ParamData = <
+      item
+        Name = 'VIT_EMPRESA'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object fdqryLISTA_MOV_GELADEIRAVIT_ID: TIntegerField
+      DisplayLabel = 'C'#243'digo'
+      FieldName = 'VIT_ID'
+      Origin = 'VIT_ID'
+      Required = True
+    end
+    object fdqryLISTA_MOV_GELADEIRAVIT_DT_EMISSAO: TDateField
+      DisplayLabel = 'Dt. Emiss'#227'o'
+      FieldName = 'VIT_DT_EMISSAO'
+      Origin = 'VIT_DT_EMISSAO'
+    end
+    object fdqryLISTA_MOV_GELADEIRAPRD_ID: TIntegerField
+      DisplayLabel = 'C'#243'd. Produto'
+      FieldName = 'PRD_ID'
+      Origin = 'PRD_ID'
+      Required = True
+    end
+    object fdqryLISTA_MOV_GELADEIRAPRD_DESCRICAO: TStringField
+      DisplayLabel = 'Descri'#231#227'o do Produto'
+      FieldName = 'PRD_DESCRICAO'
+      Origin = 'PRD_DESCRICAO'
+      Size = 120
+    end
+    object fdqryLISTA_MOV_GELADEIRAVITI_QTDE: TBCDField
+      DisplayLabel = 'Entrada'
+      FieldName = 'VITI_QTDE'
+      Origin = 'VITI_QTDE'
+      Precision = 18
+      Size = 2
+    end
+    object fdqryLISTA_MOV_GELADEIRAQUANTIDADE_VENDIDA: TBCDField
+      DisplayLabel = 'Qtde Vendida'
+      FieldName = 'QUANTIDADE_VENDIDA'
+      Origin = 'QUANTIDADE_VENDIDA'
+      Precision = 18
+    end
+    object fdqryLISTA_MOV_GELADEIRAQUANTIDADE_DISPONIVEL: TBCDField
+      DisplayLabel = 'Qtde Dispon'#237'vel'
+      FieldName = 'QUANTIDADE_DISPONIVEL'
+      Origin = 'QUANTIDADE_DISPONIVEL'
+      Precision = 18
+    end
+  end
+  object dsLISTA_MOV_GELADEIRA: TDataSource
+    AutoEdit = False
+    DataSet = fdqryLISTA_MOV_GELADEIRA
+    Left = 93
+    Top = 425
+  end
+  object frxdbdtstIMPRIME_GELADEIRA: TfrxDBDataset
+    UserName = 'frxDBDatasetFX_GELADEIRA'
+    CloseDataSource = False
+    FieldAliases.Strings = (
+      'VIT_ID=VIT_ID'
+      'VIT_DT_EMISSAO=VIT_DT_EMISSAO'
+      'PRD_ID=PRD_ID'
+      'PRD_DESCRICAO=PRD_DESCRICAO'
+      'VITI_QTDE=VITI_QTDE'
+      'QUANTIDADE_VENDIDA=QUANTIDADE_VENDIDA'
+      'QUANTIDADE_DISPONIVEL=QUANTIDADE_DISPONIVEL')
+    DataSet = fdqryLISTA_MOV_GELADEIRA
+    BCDToCurrency = False
+    DataSetOptions = []
+    Left = 1028
+    Top = 515
   end
 end

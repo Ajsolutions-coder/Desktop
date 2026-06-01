@@ -36,7 +36,7 @@ uses
   FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet,
   FireDAC.Comp.Client, cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls,
   cxTextEdit, cxMaskEdit, cxDropDownEdit, cxCheckBox, System.Actions,
-  Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
+  Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls, dxSkinWXI, dxUIAClasses;
 
 type
   TFrmMovPedidoVenda = class(TFrmCadPadrao)
@@ -123,7 +123,6 @@ type
     statPrincipal: TStatusBar;
     tmrAtualizar: TTimer;
     cxgrdbclmnPEV_RECEBIMENTO: TcxGridDBColumn;
-    mniAlterarpedidoparaConsignado1: TMenuItem;
     cxgrdbclmnCadastroDBTableView1TRANSP_RSOCIAL_NOME: TcxGridDBColumn;
     cxgrdbclmnCadastroDBTableView1COL_APELIDO2: TcxGridDBColumn;
     btnNFe: TcxButton;
@@ -136,6 +135,7 @@ type
     actEmCarga: TAction;
     actOrcamento: TAction;
     actBloqueado: TAction;
+    mntmImprimirBoletos1: TMenuItem;
     procedure btnIncluirClick(Sender: TObject);
     procedure btnVisualizarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -169,12 +169,15 @@ type
     procedure actEmCargaExecute(Sender: TObject);
     procedure actOrcamentoExecute(Sender: TObject);
     procedure actBloqueadoExecute(Sender: TObject);
+    procedure mntmImprimirBoletos1Click(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
     procedure AbrirFormularioFaturamento();
     procedure ZerarTempo();
     procedure AbrirFormularioNota();
+
+    procedure ImprimirBoletos;
   public
     { Public declarations }
   end;
@@ -192,7 +195,7 @@ implementation
 uses UDMPedidoVenda, UManPedidoVenda, UFtrPedidoVenda, UClassPedidoVenda,
   UManPedidoVendaFat, UManPedidoVendaImprimir,
   UClassNotaFiscalEmitida, UClassBoleto, UClassRegistroUtilizado, UDMBase,
-  UManPedidoVendaConfig, URelPedidoVendaEtiquetas, UManImpressaoEtiquetaPedidoVenda, UManLiberacaoSenha, UManPedidoVendaImprimirOS, UManNotaFiscalEmitida, UClassCliente;
+  UManPedidoVendaConfig, URelPedidoVendaEtiquetas, UManImpressaoEtiquetaPedidoVenda, UManLiberacaoSenha, UManPedidoVendaImprimirOS, UManNotaFiscalEmitida, UClassCliente, UCadBoletoConf;
 
 { TFrmMovPedidoVenda }
 
@@ -385,6 +388,8 @@ begin
 end;
 
 procedure TFrmMovPedidoVenda.btnConfiguraClick(Sender: TObject);
+var
+  vHintNFe: THintWindow;
 begin
   if (Assigned(FrmManLiberacaoSenha)) then
     Exit;
@@ -404,6 +409,15 @@ begin
     end;
   finally
     FreeAndNil(FrmManLiberacaoSenha);
+  end;
+
+  // CARREGAR PARÂMETROS DO SISTEMA
+  vHintNFe := TGlobal.GetInstance.MensagemAviso('ATUALIZANDO PARAMETROS DO SISTEMA...', 1000);
+  try
+    TGlobal.GetInstance.CarregarParametrosSistema(TGlobal.GetInstance.EmpId, TGlobal.GetInstance.UsuId);
+    //FrmPrincipal.CarregarParametrosSistema();
+  finally
+    FreeAndNil(vHintNFe);
   end;
 
   //Abrur a Query de Configuração
@@ -746,6 +760,61 @@ begin
     btnNFe.Visible := False;
 end;
 
+procedure TFrmMovPedidoVenda.ImprimirBoletos;
+var
+  vStatusNF: string;
+  vBoletoConf: integer;
+  pAbertura: TParametro;
+begin
+  try
+    pAbertura.pInteger01 := DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger;
+
+    UClassPedidoVenda.IniciarCadastro('V', pAbertura);
+
+    if (DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_NOTA_FISCAL.AsInteger > 0) then
+    begin
+      vStatusNF := UClassNotaFiscalEmitida.RetornarStatuNotaFiscal(DMPedidoVenda.fdqryTB_PEDIDO_VENDAPEV_NOTA_FISCAL.AsInteger, DMPedidoVenda.fdtrnsPedidoVenda);
+      if (vStatusNF <> 'T') and (vStatusNF <> 'E') then
+        raise Exception.Create('Não é possível gerar Boleto de Venda vinculada a Nota fiscal que não foi Transmitida.');
+    end;
+    // Boletos
+    vBoletoConf := UClassBoleto.RetornarConfiguracaoPadrao();
+    if (vBoletoConf = 0) then
+    begin
+      if (MessageDlg('Configuração padrão de boletos não informada, deseja configura-lo?', mtConfirmation, mbYesNo, 0) = mrYes) then
+      begin
+        Application.CreateForm(TFrmCadBoletoConf, FrmCadBoletoConf);
+        try
+          FrmCadBoletoConf.ShowModal;
+        finally
+          FreeAndNil(FrmCadBoletoConf);
+        end;
+      end
+      else
+      begin
+        UClassPedidoVenda.FinalizarCadastro('CON', 'V');
+        Exit;
+      end;
+    end;
+    try
+      UClassPedidoVenda.GerarBoletos(vBoletoConf);
+      UClassPedidoVenda.FinalizarCadastro('CON', 'V');
+    except
+      on E: Exception do
+      begin
+        UClassPedidoVenda.FinalizarCadastro('CON', 'V');
+        MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
+      end;
+    end;
+  except
+    on E: Exception do
+    begin
+      UClassPedidoVenda.FinalizarCadastro('CON', 'V');
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
+    end;
+  end;
+end;
+
 procedure TFrmMovPedidoVenda.ImprimirEtiquetas1Click(Sender: TObject);
 begin
   inherited;
@@ -791,6 +860,12 @@ begin
      email := DMPedidoVenda.fdqryLISTA_PEDIDO_VENDACLI_EMAIL.asstring;
 
   EnviarEmailImpressao(DMPedidoVenda.fdqryLISTA_PEDIDO_VENDAPEV_ID.AsInteger, email);
+end;
+
+procedure TFrmMovPedidoVenda.mntmImprimirBoletos1Click(Sender: TObject);
+begin
+  inherited;
+  ImprimirBoletos;
 end;
 
 procedure TFrmMovPedidoVenda.tmrAtualizarTimer(Sender: TObject);

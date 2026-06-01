@@ -30,7 +30,7 @@ uses
   dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, ACBrUtil;
+  dxSkinVisualStudio2013Light, ACBrUtil, dxUIAClasses, dxSkinWXI;
 
 type
   TFrmLogin = class(TForm)
@@ -76,7 +76,7 @@ var
 implementation
 
 {$R *.dfm}
-uses UClassGlobal, UClassEmpresa, UClassUsuario, UDMBase;
+uses UClassGlobal, UClassEmpresa, UClassUsuario, UDMBase, UDMEmpresa;
 
 procedure TFrmLogin.btnDemoClick(Sender: TObject);
 begin
@@ -144,19 +144,33 @@ begin
   end;
 end;
 
-procedure TFrmLogin.btnSair2Click(Sender: TObject);
-begin
-  btnSair.Click;
-end;
-
 procedure TFrmLogin.btnSairClick(Sender: TObject);
 begin
-  Close;
+  ModalResult := mrCancel;
+end;
+
+procedure TFrmLogin.btnSair2Click(Sender: TObject);
+begin
+  ModalResult := mrCancel;
 end;
 
 procedure TFrmLogin.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
-  UClassEmpresa.FecharQueryLista;
+  Timer.Enabled := False;
+
+  try
+    cbbEmpresa.EditValue := '';
+
+    if Assigned(cbbEmpresa.Properties.ListSource) then
+      cbbEmpresa.Properties.ListSource := nil;
+  except
+  end;
+
+  try
+    UClassEmpresa.FecharQueryLista;
+  except
+
+  end;
 end;
 
 procedure TFrmLogin.FormCreate(Sender: TObject);
@@ -215,13 +229,34 @@ end;
 
 procedure TFrmLogin.FormShow(Sender: TObject);
 begin
-  pnlLogin.Left :=  Round((Screen.Width / 2) - (pnlLogin.Width / 2));
-  pnlLogin.Top :=  Round((Screen.Height / 2) - (pnlLogin.Height / 2));
+  pnlLogin.Left := Round((Screen.Width / 2) - (pnlLogin.Width / 2));
+  pnlLogin.Top  := Round((Screen.Height / 2) - (pnlLogin.Height / 2));
   vTentativas := 0;
   try
     UClassEmpresa.AbrirQueryLista('A');
-    //edtUsuario.Text := TGlobal.GetInstance.UsuLogin;
-    //edtSenha.Text := TGlobal.GetInstance.UsuSenha;
+
+    if (DMEmpresa.fdqryLISTA_EMPRESA.RecordCount = 1) then
+    begin
+      // Só uma empresa — seleciona automaticamente
+      cbbEmpresa.EditValue := DMEmpresa.fdqryLISTA_EMPRESAEMP_FANTASIA.AsString;
+      edtUsuario.SetFocus;
+    end
+    else
+    begin
+      // Mais de uma empresa — tenta selecionar a empresa principal
+      DMEmpresa.fdqryLISTA_EMPRESA.First;
+      while not DMEmpresa.fdqryLISTA_EMPRESA.Eof do
+      begin
+        if DMEmpresa.fdqryLISTA_EMPRESA.FieldByName('EMP_PRINCIPAL').AsString = 'S' then
+        begin
+          cbbEmpresa.EditValue := DMEmpresa.fdqryLISTA_EMPRESA.FieldByName('EMP_FANTASIA').AsString;
+          edtUsuario.SetFocus;
+          Break;
+        end;
+        DMEmpresa.fdqryLISTA_EMPRESA.Next;
+      end;
+    end;
+
     lblRodape.Caption := 'Versão: ' +
                          TGlobal.GetInstance.VersaoExe +
                          ' Release: ' +
@@ -230,7 +265,7 @@ begin
   except
     on E : Exception do
     begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil),mtWarning,[mbOk], 0);
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
       Application.Terminate;
     end;
   end;

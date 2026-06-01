@@ -22,7 +22,13 @@ uses
   Vcl.AppEvnts, ACBrBase, ACBrEnterTab, Vcl.ComCtrls, Vcl.Buttons, Vcl.ExtCtrls,
   Vcl.Mask, JvExMask, JvToolEdit, JvDBControls, cxMemo, JvBaseEdits,
   JvExStdCtrls, JvCombobox, JvDBCombobox, cxCheckBox, dxSkinscxPCPainter, cxCustomData, cxFilter, cxData, cxDataStorage, cxNavigator, Data.DB, cxDBData, cxImageComboBox, cxGridLevel,
-  cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridCustomView, cxGrid;
+  cxGridCustomTableView, cxGridTableView, cxGridDBTableView, cxGridCustomView, cxGrid,
+  dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
+  dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
+  dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses, Vcl.Menus, cxButtons, cxMaskEdit, cxDropDownEdit, cxLookupEdit,
+  cxDBLookupEdit, cxDBLookupComboBox;
 
 type
   TfrmManApto = class(TFrmManPadrao)
@@ -49,6 +55,10 @@ type
     chkManutencao: TcxCheckBox;
     dbedtAP_OCUPACAO: TJvDBCalcEdit;
     Label1: TLabel;
+    Label2: TLabel;
+    dbcbbAP_BLOCO: TcxDBLookupComboBox;
+    btnIncluirGrupo: TSpeedButton;
+    btnAlterarGrupo: TSpeedButton;
     procedure FormShow(Sender: TObject);
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
@@ -63,6 +73,8 @@ type
     procedure btnIncluirItemClick(Sender: TObject);
     procedure btnAlterarItemClick(Sender: TObject);
     procedure btnExcluirItemClick(Sender: TObject);
+    procedure btnIncluirGrupoClick(Sender: TObject);
+    procedure btnAlterarGrupoClick(Sender: TObject);
   private
     { Private declarations }
     procedure AjustarControlesTela;
@@ -84,7 +96,7 @@ var
 implementation
 
 uses
-  UDMApto, UClassGlobal, UClassApto, UntPesquisar, UDMTipoApto, UClassTipoApto, UManTipoApto, UManTabelaPrecoApto;
+  UDMApto, UClassGlobal, UClassApto, UntPesquisar, UDMTipoApto, UClassTipoApto, UManTipoApto, UManTabelaPrecoApto, UDMBlocoApto, UManBlocoApto;
 
 {$R *.dfm}
 
@@ -115,7 +127,9 @@ begin
   pnlDados.Enabled := True;
   pgcManutencao.ActivePage := tsDadosPrincipais;
   pnlDadosPrincipais.Enabled := (Acao = 'I') or (Acao = 'A');
+
   CarregarTabelaTipoApto;
+
   if ((Acao = 'I') or (Acao = 'A')) then
       dbedtAP_ID.SetFocus;
 
@@ -136,7 +150,30 @@ begin
     chkManutencao.Enabled := True;
     chkManutencao.Checked := True;
   end;
+
   vAttStatus := True; // Depois que já alterou o Checkbox de acordo com status muda a variavel para True, apartir de agora atualiza status conforme alteração do checkbox
+end;
+
+procedure TfrmManApto.btnAlterarGrupoClick(Sender: TObject);
+var
+  vAberturaBloco: TParametro;
+begin
+  inherited;
+  ActiveControl := nil;
+  try
+    if (not (DMApto.fdqryTB_APTOAP_BLOCO.AsInteger > 0))then
+      Exit;
+    vAberturaBloco.pInteger01 := DMApto.fdqryTB_APTOAP_BLOCO.AsInteger;
+    try
+      frmManBlocoApto := TfrmManBlocoApto.Create(Self, 'A', vAberturaBloco);
+      frmManBlocoApto.ShowModal;
+    finally
+      frmManBlocoApto.Release;
+      DMBlocoApto.fdqryLISTA_BLOCO_APTO.Refresh;
+    end;
+  finally
+    dbcbbAP_BLOCO.SetFocus;
+  end;
 end;
 
 procedure TfrmManApto.btnAlterarItemClick(Sender: TObject);
@@ -208,6 +245,21 @@ begin
     end;
   finally
     dbedtAP_TIPO_AP.SetFocus;
+  end;
+end;
+
+procedure TfrmManApto.btnIncluirGrupoClick(Sender: TObject);
+var
+  vAberturaBloco: TParametro;
+begin
+  inherited;
+  vAberturaBloco.pInteger01 := 0;
+  try
+    frmManBlocoApto := TfrmManBlocoApto.Create(Self, 'I', vAberturaBloco);
+    frmManBlocoApto.ShowModal;
+  finally
+    frmManBlocoApto.Release;
+    DMBlocoApto.fdqryLISTA_BLOCO_APTO.Refresh
   end;
 end;
 

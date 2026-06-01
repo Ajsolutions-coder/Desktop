@@ -180,6 +180,7 @@ procedure IniciarCadastro(Acao: string; pAbertura: TParametro);
 begin
   if not(Assigned(pAbertura.pTransacao)) then
     DMFolhaPagamento.fdtrnsFolhaPagamento.StartTransaction;
+
   DMFolhaPagamento.fdqryTB_FOLHA_PAGAMENTO.Close;
   if (Acao = 'I') then
   begin

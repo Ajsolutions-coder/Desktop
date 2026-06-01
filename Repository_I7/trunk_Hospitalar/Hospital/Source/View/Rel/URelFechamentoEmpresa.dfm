@@ -2,29 +2,34 @@ inherited frmRelFechamentoEmpresa: TfrmRelFechamentoEmpresa
   Caption = 'frmRelFechamentoEmpresa'
   ClientHeight = 261
   ClientWidth = 599
+  StyleElements = [seFont, seClient, seBorder]
   ExplicitWidth = 615
   ExplicitHeight = 300
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 201
     Width = 599
-    ExplicitTop = 202
-    ExplicitWidth = 603
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitTop = 201
+    ExplicitWidth = 599
     inherited btnCancelar: TBitBtn
-      Left = 357
-      ExplicitLeft = 357
+      Left = 353
+      DoubleBuffered = True
+      ExplicitLeft = 353
       ExplicitTop = 2
     end
     inherited btnConfirmar: TBitBtn
-      Left = 479
+      Left = 475
+      DoubleBuffered = True
       OnClick = btnConfirmarClick
-      ExplicitLeft = 479
+      ExplicitLeft = 475
       ExplicitTop = 2
     end
   end
   inherited pnlDados: TPanel
     Width = 599
     Height = 201
+    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 599
     ExplicitHeight = 201
     inherited pgcManutencao: TPageControl
@@ -38,6 +43,7 @@ inherited frmRelFechamentoEmpresa: TfrmRelFechamentoEmpresa
         inherited pnlFiltros: TPanel
           Width = 587
           Height = 169
+          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 587
           ExplicitHeight = 169
           object pnl2: TPanel
@@ -181,7 +187,6 @@ inherited frmRelFechamentoEmpresa: TfrmRelFechamentoEmpresa
               Checked = True
               State = cbChecked
               TabOrder = 2
-              ExplicitLeft = 493
             end
           end
           object pnl21: TPanel
@@ -195,12 +200,11 @@ inherited frmRelFechamentoEmpresa: TfrmRelFechamentoEmpresa
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 587
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 7
               Top = 7
-              Width = 573
+              Width = 569
               Height = 69
               Align = alClient
               Caption = '| Empresa |'
@@ -281,10 +285,11 @@ inherited frmRelFechamentoEmpresa: TfrmRelFechamentoEmpresa
         ExplicitWidth = 587
         ExplicitHeight = 169
         inherited pnlConfRDPrint: TPanel
-          Width = 591
-          Height = 170
-          ExplicitWidth = 591
-          ExplicitHeight = 170
+          Width = 587
+          Height = 169
+          StyleElements = [seFont, seClient, seBorder]
+          ExplicitWidth = 587
+          ExplicitHeight = 169
         end
       end
     end

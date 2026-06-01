@@ -2,14 +2,12 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
   Caption = 'Manuten'#231#227'o de Acerto de Estoque'
   ClientHeight = 391
   ClientWidth = 530
-  StyleElements = [seFont, seClient, seBorder]
   ExplicitWidth = 546
   ExplicitHeight = 430
   TextHeight = 13
   inherited pnlControles: TPanel
     Top = 331
     Width = 530
-    StyleElements = [seFont, seClient, seBorder]
     ExplicitTop = 331
     ExplicitWidth = 530
     inherited btnCancelar: TcxButton
@@ -20,7 +18,8 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
     inherited btnConfirmar: TcxButton
       Left = 326
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 326
+      ExplicitLeft = 320
+      ExplicitTop = 4
     end
     inherited btnFechar: TcxButton
       Left = 427
@@ -34,7 +33,6 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
   inherited pnlDados: TPanel
     Width = 530
     Height = 331
-    StyleElements = [seFont, seClient, seBorder]
     ExplicitWidth = 530
     ExplicitHeight = 331
     inherited pgcManutencao: TPageControl
@@ -48,7 +46,6 @@ inherited FrmManAcertoEstoque: TFrmManAcertoEstoque
         inherited pnlDadosPrincipais: TPanel
           Width = 518
           Height = 299
-          StyleElements = [seFont, seClient, seBorder]
           ExplicitWidth = 518
           ExplicitHeight = 299
           object lblCodigo: TLabel

@@ -29,7 +29,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations;
+  dxScrollbarAnnotations, dxUIAClasses, dxSkinWXI;
 
 type
   TFrmFinalizaOrcamentoPrazo = class(TForm)
@@ -795,34 +795,45 @@ begin
   DMOrcamento.fdqryLISTA_RECEBIMENTO.Refresh;
 end;
 
-procedure TFrmFinalizaOrcamentoPrazo.dbedtORC_CLIENTEButtonClick(
-  Sender: TObject);
+procedure TFrmFinalizaOrcamentoPrazo.dbedtORC_CLIENTEButtonClick(Sender: TObject);
 begin
+  inherited;
+
   UClassOrcamento.AbrirQueryPesquisaCliente;
   try
-    // Abre tela para finalizar Cupom
-    if (FrmOrcamentoPesquisaCliente.ShowModal = mrOk) then
-    begin
-      //Pego o codigo do cliente
-      DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.AsInteger := DMOrcamento.fdqryPESQUISA_CLIENTECLI_ID.AsInteger;
-      CarregarDadosCliente;
-
-      if not(DMOrcamento.fdqryTB_ECFECF_MOSTRAR_DEB_VCTO.AsString = 'S') Then
-        pgcPrazo.ActivePage := tsParcelas
-      else
-        pgcPrazo.ActivePage := tsNotasVencidas;
-
-      if not(DMOrcamento.fdqryTB_ECFECF_MOSTRAR_DEB_VCTO.AsString = 'S')Then
+    FrmOrcamentoPesquisaCliente := TFrmOrcamentoPesquisaCliente.Create(Self);
+    try
+      if (FrmOrcamentoPesquisaCliente.ShowModal = mrOk) then
       begin
-        btnGerarRecebimento.SetFocus;
-        //Aqui gero tudo se estiver configurado na conta do cliente
-        if ((vPrazoCli > 0) and (vParcelaCli > 0)) then
-          btnGerarRecebimentoClick(Sender);
-      end
-      else
-      begin
-        btnGerarRecebimento.SetFocus;
+        if DMOrcamento.fdqryPESQUISA_CLIENTE.Active and
+           not DMOrcamento.fdqryPESQUISA_CLIENTE.IsEmpty
+        then
+        begin
+          if not (DMOrcamento.fdqryTB_ORCAMENTO.State in [dsEdit, dsInsert]) then
+            DMOrcamento.fdqryTB_ORCAMENTO.Edit;
+
+          DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.AsInteger :=
+            DMOrcamento.fdqryPESQUISA_CLIENTECLI_ID.AsInteger;
+
+          CarregarDadosCliente;
+
+          if not (DMOrcamento.fdqryTB_ECFECF_MOSTRAR_DEB_VCTO.AsString = 'S') then
+            pgcPrazo.ActivePage := tsParcelas
+          else
+            pgcPrazo.ActivePage := tsNotasVencidas;
+
+          if btnGerarRecebimento.CanFocus then
+            btnGerarRecebimento.SetFocus;
+
+          if not (DMOrcamento.fdqryTB_ECFECF_MOSTRAR_DEB_VCTO.AsString = 'S') then
+          begin
+            if ((vPrazoCli > 0) and (vParcelaCli > 0)) then
+              btnGerarRecebimentoClick(Sender);
+          end;
+        end;
       end;
+    finally
+      FreeAndNil(FrmOrcamentoPesquisaCliente);
     end;
   finally
     UClassOrcamento.FecharQueryPesquisaCliente;

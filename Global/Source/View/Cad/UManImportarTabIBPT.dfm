@@ -1,15 +1,14 @@
 inherited frmManImportarTabIBPT: TfrmManImportarTabIBPT
   Caption = 'Importar Tabela IBPT'
-  ClientHeight = 286
+  ClientHeight = 302
   ClientWidth = 553
-  ExplicitWidth = 559
-  ExplicitHeight = 315
-  PixelsPerInch = 96
+  ExplicitWidth = 569
+  ExplicitHeight = 341
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 240
+    Top = 242
     Width = 553
-    ExplicitTop = 240
+    ExplicitTop = 226
     ExplicitWidth = 553
     object lblArquivo: TLabel [0]
       Left = 10
@@ -30,31 +29,35 @@ inherited frmManImportarTabIBPT: TfrmManImportarTabIBPT
       Visible = False
       WordWrap = True
     end
-    inherited btnFechar: TBitBtn
-      Left = 403
-      Top = 9
+    inherited btnCancelar: TcxButton
+      Left = 122
       Width = 143
-      ExplicitLeft = 403
-      ExplicitTop = 9
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 122
       ExplicitWidth = 143
     end
-    inherited btnCancelar: TBitBtn
-      Left = 256
-      Top = 8
+    inherited btnConfirmar: TcxButton
+      Left = 265
       Width = 143
-      ExplicitLeft = 256
-      ExplicitTop = 8
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 259
+      ExplicitTop = 0
       ExplicitWidth = 143
     end
-    inherited btnConfirmar: TBitBtn
-      Left = 403
+    inherited btnFechar: TcxButton
+      Left = 408
       Width = 143
-      ExplicitLeft = 403
+      LookAndFeel.SkinName = ''
+      ExplicitLeft = 408
       ExplicitWidth = 143
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
+      TabOrder = 4
     end
     object btnDownload: TBitBtn
-      Left = 109
-      Top = 8
+      Left = 15
+      Top = 4
       Width = 143
       Height = 30
       Caption = 'Baixar IBPT [F2]'
@@ -177,29 +180,28 @@ inherited frmManImportarTabIBPT: TfrmManImportarTabIBPT
       NumGlyphs = 2
       ParentFont = False
       TabOrder = 3
+      Visible = False
       OnClick = btnDownloadClick
     end
   end
   inherited pnlDados: TPanel
     Width = 553
-    Height = 240
+    Height = 242
     ExplicitWidth = 553
-    ExplicitHeight = 240
+    ExplicitHeight = 226
     inherited pgcManutencao: TPageControl
       Width = 549
-      Height = 236
+      Height = 238
       ExplicitWidth = 549
-      ExplicitHeight = 236
+      ExplicitHeight = 222
       inherited tsDadosPrincipais: TTabSheet
-        ExplicitLeft = 4
-        ExplicitTop = 24
         ExplicitWidth = 541
-        ExplicitHeight = 208
+        ExplicitHeight = 210
         inherited pnlDadosPrincipais: TPanel
           Width = 541
-          Height = 208
+          Height = 210
           ExplicitWidth = 541
-          ExplicitHeight = 208
+          ExplicitHeight = 194
           object pnlArquivo: TPanel
             Left = 2
             Top = 2

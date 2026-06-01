@@ -30,7 +30,7 @@ uses
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
   dxSkinVisualStudio2013Light, Vcl.Menus, dxDateRanges, dxScrollbarAnnotations,
-  cxButtons;
+  cxButtons, dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmManFichaProducao = class(TFrmManPadrao)
@@ -374,7 +374,7 @@ end;
 procedure TFrmManFichaProducao.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsAuditoria) then
+  if (pgcManutencao.ActivePage.Name = 'tsAuditoria') then
   begin
     // Abrir Query Auditoria
     UClassAuditoria.AbrirQueryAuditoriaRegistro('TB_FICHA_PRODUCAO', DMFichaProducao.fdqryTB_FICHA_PRODUCAOFPRD_ID.AsString, DMFichaProducao.fdtrnsFichaProducao);
@@ -386,7 +386,7 @@ function TFrmManFichaProducao.ValidarCampos(var mensagem: string;
 begin
   if not(TGlobal.GetInstance.ValidarCampos(mensagem, 'DATA PRODUÇÃO', DMFichaProducao.fdqryTB_FICHA_PRODUCAOFPRD_DT_PRODUCAO.AsString)) then
   begin
-    pgcManutencao.ActivePage := tsDadosPrincipais;
+    pgcManutencao.ActivePageIndex := tsDadosPrincipais.PageIndex;
     dbedtFPRD_DT_PRODUCAO.SetFocus;
     Result := False;
     Exit;

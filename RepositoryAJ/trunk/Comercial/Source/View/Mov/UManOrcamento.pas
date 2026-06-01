@@ -38,7 +38,8 @@ uses
   cxDBLabel, JvExExtCtrls, JvShape, JvHtControls, Vcl.ControlList,
   cxCustomListBox, cxListBox, dxLayoutContainer, cxGridViewLayoutContainer,
   cxGridLayoutView, cxGridDBLayoutView, cxGridCustomLayoutView,
-  cxGridBandedTableView, cxGridDBBandedTableView;
+  cxGridBandedTableView, cxGridDBBandedTableView, dxSkinWXI, dxUIAClasses,
+  cxCheckBox, cxCalc, cxPC;
 
 type
   TFrmManOrcamento = class(TFrmManPadrao)
@@ -49,7 +50,6 @@ type
     cxStyle1: TcxStyle;
     cxStyle2: TcxStyle;
     cxStyle3: TcxStyle;
-    btnParcelas: TBitBtn;
     btnSair: TBitBtn;
     cxGridPopupMenu1: TcxGridPopupMenu;
     btnDevolucao: TBitBtn;
@@ -58,18 +58,6 @@ type
     btnPesoRapido: TBitBtn;
     pnlCentral: TPanel;
     pnlCupom: TPanel;
-    pnlTotais: TPanel;
-    pnl3: TPanel;
-    lbl3: TLabel;
-    lbl2: TLabel;
-    dbedtORC_VALOR_TOTAL: TcxDBCurrencyEdit;
-    dbedtORC_NR_ITENS: TcxDBCurrencyEdit;
-    pnl4: TPanel;
-    Label9: TLabel;
-    lblMensagem: TLabel;
-    Label11: TLabel;
-    dbedtORC_CLIENTE: TcxDBTextEdit;
-    cxdbmskdtORC_CLIENTE_CNPJ_CPF: TcxDBMaskEdit;
     actmgrLegenda: TActionManager;
     actAcrescimoItem: TAction;
     actCancelarItem: TAction;
@@ -160,11 +148,11 @@ type
     pnl2: TPanel;
     jvshp5: TJvShape;
     edtRazaoSocial: TcxTextEdit;
-    btnCancelar1: TcxButton;
-    btnCancelar2: TcxButton;
-    btnCancelar3: TcxButton;
-    btnCancelar4: TcxButton;
-    cxButton1: TcxButton;
+    btnExcluirItem: TcxButton;
+    btnExcluirItemSelecionado: TcxButton;
+    btnSuprimento: TcxButton;
+    btnSangria: TcxButton;
+    btnFinalizar1: TcxButton;
     cxButton2: TcxButton;
     btnOpcoes: TcxButton;
     pmOpcoes: TPopupMenu;
@@ -178,8 +166,29 @@ type
     mntmIndentificarCliente1: TMenuItem;
     mntmInformarCPF1: TMenuItem;
     mntmPesquisarProduto1: TMenuItem;
-    cxButton3: TcxButton;
+    btnSair1: TcxButton;
     mntmAcrescimoItem1: TMenuItem;
+    btnParcelas: TcxButton;
+    actnmngrLegenda: TActionManager;
+    actNormal: TAction;
+    actPromocao: TAction;
+    actPromQtde: TAction;
+    actDesconto: TAction;
+    pnlTotais: TPanel;
+    pnl3: TPanel;
+    lbl3: TLabel;
+    lbl2: TLabel;
+    dbedtORC_VALOR_TOTAL: TcxDBCurrencyEdit;
+    dbedtORC_NR_ITENS: TcxDBCurrencyEdit;
+    pnl4: TPanel;
+    Label9: TLabel;
+    lblMensagem: TLabel;
+    Label11: TLabel;
+    dbedtORC_CLIENTE: TcxDBTextEdit;
+    cxdbmskdtORC_CLIENTE_CNPJ_CPF: TcxDBMaskEdit;
+    acttb1: TActionToolBar;
+    act1: TAction;
+    actAlterado: TAction;
     procedure FormShow(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure edtProdutoIDKeyDown(Sender: TObject; var Key: Word;
@@ -245,6 +254,24 @@ type
     procedure mntmBuscarpesobalanca1Click(Sender: TObject);
     procedure mntmIndentificarCliente1Click(Sender: TObject);
     procedure mntmPesquisarProduto1Click(Sender: TObject);
+    procedure btnSuprimentoClick(Sender: TObject);
+    procedure btnSangriaClick(Sender: TObject);
+    procedure btnFinalizar1Click(Sender: TObject);
+    procedure btnSair1Click(Sender: TObject);
+    procedure gridItensDBTableView1Editing(Sender: TcxCustomGridTableView;
+      AItem: TcxCustomGridTableItem; var AAllow: Boolean);
+    procedure gridItensDBTableView1ORCI_QUANTIDADEPropertiesValidate(
+      Sender: TObject; var DisplayValue: TcxEditValue; var ErrorText: TCaption;
+      var Error: Boolean);
+    procedure gridItensDBTableView1ORCI_VALOR_UNITARIOPropertiesValidate(
+      Sender: TObject; var DisplayValue: TcxEditValue; var ErrorText: TCaption;
+      var Error: Boolean);
+    procedure actNormalExecute(Sender: TObject);
+    procedure actPromocaoExecute(Sender: TObject);
+    procedure actPromQtdeExecute(Sender: TObject);
+    procedure actDescontoExecute(Sender: TObject);
+    procedure act1Execute(Sender: TObject);
+    procedure actAlteradoExecute(Sender: TObject);
   private
     { Private declarations }
     procedure AjustarControlesTela(pSituacao: string);
@@ -285,6 +312,10 @@ var
   vTabelaPreco: TTabelaPreco;
   vFonteGrid: Integer;
   vClientePreco: string;
+
+  FQuantidadeAnterior: Currency;
+  FValorUnitarioAnterior: Currency;
+  FValidandoItem: Boolean;
 
 implementation
 
@@ -383,90 +414,105 @@ end;
 procedure TFrmManOrcamento.AbrirTelaPesquisaProduto(pText: string);
 var
   vSqlPadraoPesquisa: string;
+  vFrmPesquisa: TFrmOrcamentoPesquisaProduto;
 begin
   try
-    //Abrir tela pesquisa produto
     vSqlPadraoPesquisa := DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Text;
     UClassOrcamento.AbrirQueryPesquisaProduto;
-    Application.CreateForm(TFrmOrcamentoPesquisaProduto, FrmOrcamentoPesquisaProduto);
-    try
 
+    // Instancia local, sem usar a variavel global e sem Application.CreateForm
+    vFrmPesquisa := TFrmOrcamentoPesquisaProduto.Create(nil);
+    try
       if not(Trim(edtProdutoID.Text) = EmptyStr) then
       begin
-        FrmOrcamentoPesquisaProduto.vTexto := Trim(edtProdutoID.Text);
-        FrmOrcamentoPesquisaProduto.vTipoConsulta := 0;
+        vFrmPesquisa.vTexto := Trim(edtProdutoID.Text);
+        vFrmPesquisa.vTipoConsulta := 0;
       end;
 
-      if (FrmOrcamentoPesquisaProduto.ShowModal = mrOk) then
+      if (vFrmPesquisa.ShowModal = mrOk) then
       begin
-        // Vende o item pesquisado
-        VenderProduto('ID', DMOrcamento.fdqryPESQUISA_PRODUTOPRD_ID.AsString, False)
+        VenderProduto('ID', DMOrcamento.fdqryPESQUISA_PRODUTOPRD_ID.AsString, False);
       end;
     finally
-      //Fechar query pesquisa produto
-      UClassOrcamento.FecharQueryPesquisaProduto;
-      DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Text := vSqlPadraoPesquisa;
-      FreeAndNil(FrmOrcamentoPesquisaProduto);
-      // Forçar atualizar itens e recalcular orçamento independente do que aconteceu
-      UClassOrcamento.AbrirQueryListaItem(ParametroAbertura);
-      // Calcular Total
-      UClassOrcamento.CalcularOrcamento;
+      // Esses finalizadores precisam ser blindados pra um nao impedir o outro
+      try
+        UClassOrcamento.FecharQueryPesquisaProduto;
+      except
+      end;
 
-      AjustarControlesTela('SHOW');
+      try
+        DMOrcamento.fdqryPESQUISA_PRODUTO.SQL.Text := vSqlPadraoPesquisa;
+      except
+      end;
+
+      FreeAndNil(vFrmPesquisa);
+
+      try
+        UClassOrcamento.AbrirQueryListaItem(ParametroAbertura);
+        UClassOrcamento.CalcularOrcamento;
+        AjustarControlesTela('SHOW');
+      except
+      end;
     end;
+
   except
     on E: Exception do
     begin
-      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil),mtWarning,[mbOk],0);
+      MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, nil), mtWarning, [mbOk], 0);
       Self.Close;
     end;
   end;
 end;
 
 procedure TFrmManOrcamento.AbrirVendaComCliente;
+var
+  vFrmPesquisa: TFrmOrcamentoPesquisaCliente;
 begin
-  //if ((Acao = 'I') and not(DMOrcamento.fdqryTB_ORCAMENTOORC_VALOR_TOTAL.AsCurrency > 0)) then
-  if ((Acao = 'I') or (Acao = 'A')) then
-  begin
-    if (UClassOrcamento.VerificarSeOrcamentoTemPgto(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger) = 0) then
-    begin
-      try
-        UClassOrcamento.AbrirQueryPesquisaCliente((DMOrcamento.fdqryTB_ECFECF_TIPO_CONSULTA.AsString = 'S'));
-        // Abre tela para finalizar Cupom
-        if (FrmOrcamentoPesquisaCliente.ShowModal = mrOk) then
+  if not((Acao = 'I') or (Acao = 'A')) then
+    Exit;
+
+  if (UClassOrcamento.VerificarSeOrcamentoTemPgto(DMOrcamento.fdqryTB_ORCAMENTOORC_ID.AsInteger) <> 0) then
+    Exit;
+
+  vFrmPesquisa := TFrmOrcamentoPesquisaCliente.Create(nil);
+  try
+    UClassOrcamento.AbrirQueryPesquisaCliente((DMOrcamento.fdqryTB_ECFECF_TIPO_CONSULTA.AsString = 'S'));
+    try
+      if (vFrmPesquisa.ShowModal = mrOk) then
+      begin
+        DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.AsInteger := DMOrcamento.fdqryPESQUISA_CLIENTECLI_ID.AsInteger;
+        DMOrcamento.fdqryTB_ORCAMENTOORC_PLACA.AsString := DMOrcamento.fdqryPESQUISA_CLIENTEVEI_PLACA.AsString;
+
+        if (DMOrcamento.fdqryPESQUISA_CLIENTECLI_VENDEDOR.AsInteger > 0) then
+          DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger := DMOrcamento.fdqryPESQUISA_CLIENTECLI_VENDEDOR.AsInteger;
+
+        if (DMOrcamento.fdqryPESQUISA_CLIENTECLI_SUPERVISOR.AsInteger > 0) then
+          DMOrcamento.fdqryTB_ORCAMENTOORC_SUPERVISOR.AsInteger := DMOrcamento.fdqryPESQUISA_CLIENTECLI_SUPERVISOR.AsInteger;
+
+        if (DMOrcamento.fdqryPESQUISA_CLIENTECLI_TABELA_PRECO.AsInteger > 0) then
         begin
-          //Pego o codigo do cliente
-          DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.AsInteger := DMOrcamento.fdqryPESQUISA_CLIENTECLI_ID.AsInteger;
-          DMOrcamento.fdqryTB_ORCAMENTOORC_PLACA.AsString := DMOrcamento.fdqryPESQUISA_CLIENTEVEI_PLACA.AsString;
-
-          if (DMOrcamento.fdqryPESQUISA_CLIENTECLI_VENDEDOR.AsInteger > 0) then
-            DMOrcamento.fdqryTB_ORCAMENTOORC_VENDEDOR.AsInteger := DMOrcamento.fdqryPESQUISA_CLIENTECLI_VENDEDOR.AsInteger;
-
-          if (DMOrcamento.fdqryPESQUISA_CLIENTECLI_SUPERVISOR.AsInteger > 0) then
-            DMOrcamento.fdqryTB_ORCAMENTOORC_SUPERVISOR.AsInteger := DMOrcamento.fdqryPESQUISA_CLIENTECLI_SUPERVISOR.AsInteger;
-
-          if (DMOrcamento.fdqryPESQUISA_CLIENTECLI_TABELA_PRECO.AsInteger > 0) then
-          begin
-            DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO.AsInteger := DMOrcamento.fdqryPESQUISA_CLIENTECLI_TABELA_PRECO.AsInteger;
-            CarregarDadosTabelaPreco;
-          end;
-
-          if (TGlobal.GetInstance.EmpTipoEmpresa = 'P') then
-          begin
-            if (DMOrcamento.fdqryTB_ORCAMENTO.State in [dsEdit, dsInsert]) then
-              DMOrcamento.fdqryTB_ORCAMENTO.Post;
-
-            if (DMOrcamento.fdtrnsOrcamento.Active) then
-              DMOrcamento.fdtrnsOrcamento.Commit;
-
-            if not(DMOrcamento.fdqryTB_ORCAMENTO.State in [dsInsert, dsEdit]) then
-              DMOrcamento.fdqryTB_ORCAMENTO.Edit;
-          end;
+          DMOrcamento.fdqryTB_ORCAMENTOORC_TABELA_PRECO.AsInteger := DMOrcamento.fdqryPESQUISA_CLIENTECLI_TABELA_PRECO.AsInteger;
+          CarregarDadosTabelaPreco;
         end;
-      finally
+
+        if (TGlobal.GetInstance.EmpTipoEmpresa = 'P') then
+        begin
+          if (DMOrcamento.fdqryTB_ORCAMENTO.State in [dsEdit, dsInsert]) then
+            DMOrcamento.fdqryTB_ORCAMENTO.Post;
+          if (DMOrcamento.fdtrnsOrcamento.Active) then
+            DMOrcamento.fdtrnsOrcamento.Commit;
+          if not(DMOrcamento.fdqryTB_ORCAMENTO.State in [dsInsert, dsEdit]) then
+            DMOrcamento.fdqryTB_ORCAMENTO.Edit;
+        end;
+      end;
+    finally
+      try
         UClassOrcamento.FecharQueryPesquisaCliente;
+      except
       end;
     end;
+  finally
+    FreeAndNil(vFrmPesquisa);
   end;
 end;
 
@@ -554,6 +600,18 @@ begin
   //
 end;
 
+procedure TFrmManOrcamento.actPromocaoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmManOrcamento.actPromQtdeExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
 procedure TFrmManOrcamento.actFinalizarExecute(Sender: TObject);
 begin
   inherited;
@@ -584,6 +642,12 @@ begin
   //
 end;
 
+procedure TFrmManOrcamento.actAlteradoExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
 procedure TFrmManOrcamento.actAlteraPrecoExecute(Sender: TObject);
 begin
   inherited;
@@ -596,6 +660,18 @@ begin
   //
 end;
 
+procedure TFrmManOrcamento.actNormalExecute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
+procedure TFrmManOrcamento.act1Execute(Sender: TObject);
+begin
+  inherited;
+//
+end;
+
 procedure TFrmManOrcamento.actAcrescimoItemExecute(Sender: TObject);
 begin
   inherited;
@@ -606,6 +682,12 @@ procedure TFrmManOrcamento.actCancelarItemExecute(Sender: TObject);
 begin
   inherited;
   //
+end;
+
+procedure TFrmManOrcamento.actDescontoExecute(Sender: TObject);
+begin
+  inherited;
+//
 end;
 
 procedure TFrmManOrcamento.actDescontoItemExecute(Sender: TObject);
@@ -903,6 +985,12 @@ begin
   end;
 end;
 
+procedure TFrmManOrcamento.btnFinalizar1Click(Sender: TObject);
+begin
+  inherited;
+  btnFinalizarClick(Sender);
+end;
+
 procedure TFrmManOrcamento.btnFinalizarClick(Sender: TObject);
 var
  MeuKey: word;
@@ -948,6 +1036,16 @@ begin
   end;
 end;
 
+procedure TFrmManOrcamento.btnSair1Click(Sender: TObject);
+var
+  KeyCode: Word; // <--- Declare uma variável local
+begin
+  inherited;
+  // Se o objetivo é apenas simular a tecla F3 no FormKeyDown:
+  KeyCode := VK_INSERT; // <--- Atribua a constante à variável
+  FormKeyDown(Self, KeyCode, []); // <--- Passe a variável aqui
+end;
+
 procedure TFrmManOrcamento.btnSairClick(Sender: TObject);
 begin
   inherited;
@@ -968,6 +1066,18 @@ begin
       MessageDlg(TGlobal.GetInstance.TraduzirErro(E.Message, DMOrcamento.fdqryTB_ORCAMENTO), mtWarning, [mbOK], 0);
     end;
   end;
+end;
+
+procedure TFrmManOrcamento.btnSangriaClick(Sender: TObject);
+begin
+  inherited;
+  mntmSuprimento1Click(Sender);
+end;
+
+procedure TFrmManOrcamento.btnSuprimentoClick(Sender: TObject);
+begin
+  inherited;
+  mntmSangria1Click(Sender);
 end;
 
 procedure TFrmManOrcamento.BuscarProduto;
@@ -1134,7 +1244,20 @@ procedure TFrmManOrcamento.CarregarImagemProduto;
 var
   vCaminhoLogo: string;
 begin
-  vCaminhoLogo := ExtractFilePath(Application.ExeName) + 'Imagens\SemFoto.png';
+  vCaminhoLogo := ExtractFilePath(Application.ExeName) + 'Imagens\Venda';
+
+  if FilesExists(vCaminhoLogo + '.png') then
+    vCaminhoLogo := vCaminhoLogo + '.png'
+  else
+  if FilesExists(vCaminhoLogo + '.jpg') then
+    vCaminhoLogo := vCaminhoLogo + '.jpg'
+  else
+  if FilesExists(vCaminhoLogo + '.jpeg') then
+    vCaminhoLogo := vCaminhoLogo + '.jpeg'
+  else
+  if FilesExists(vCaminhoLogo + '.bmp') then
+    vCaminhoLogo := vCaminhoLogo + '.bmp';
+
   if FilesExists(vCaminhoLogo) then
     imgProduto.Picture.LoadFromFile(vCaminhoLogo)
   else
@@ -1363,7 +1486,7 @@ procedure TFrmManOrcamento.FormCreate(Sender: TObject);
 begin
   inherited;
   // Abrir Tela Pesquisa Cliente
-  Application.CreateForm(TFrmOrcamentoPesquisaCliente, FrmOrcamentoPesquisaCliente);
+  //FrmOrcamentoPesquisaCliente := TFrmOrcamentoPesquisaCliente.Create(Application);
 end;
 
 procedure TFrmManOrcamento.FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -1496,9 +1619,8 @@ begin
   if ((Shift = [ssCtrl]) and (Key = Ord('G'))) then
   begin
     if (UClassOrcamento.VerificarPermissao('Abrir Gaveta')) then
-    begin
-      UClassOrcamento.AbrirGaveta;
-    end;
+      UClassOrcamento.AbrirGaveta(True);
+
     Exit;
   end
   else
@@ -1674,12 +1796,13 @@ end;
 procedure TFrmManOrcamento.FormShow(Sender: TObject);
 var
   ArquivoINI : TIniFile;
+  R: TRect;
 begin
   inherited;
   try
-    //Self.Height := 734;
-    //Self.Width := 1030;
-    Self.WindowState := wsMaximized;
+//    Self.WindowState := wsMaximized;
+//    R := Screen.MonitorFromWindow(Handle).WorkareaRect;
+//    SetBounds(R.Left, R.Top, R.Right - R.Left, R.Bottom - R.Top);
 
     // Carregar Configuração do grid
     if FileExists(ExtractFilePath(Application.ExeName) + '\Grids\' + Self.Name + '.ini') then
@@ -1726,6 +1849,9 @@ begin
       end;
     end;
 
+    gridItensDBTableView1ORCI_QUANTIDADE.Properties.Buttons[0].Visible := False;
+    gridItensDBTableView1ORCI_VALOR_UNITARIO.Properties.Buttons[0].Visible := False;
+
   except
     on E : Exception do
     begin
@@ -1770,6 +1896,31 @@ begin
   end;
 end;
 
+procedure TFrmManOrcamento.gridItensDBTableView1Editing(
+  Sender: TcxCustomGridTableView; AItem: TcxCustomGridTableItem;
+  var AAllow: Boolean);
+begin
+  inherited;
+
+  if not DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Active then
+    Exit;
+
+  if DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.IsEmpty then
+    Exit;
+
+  if AItem = gridItensDBTableView1ORCI_QUANTIDADE then
+  begin
+    FQuantidadeAnterior :=
+      DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_QUANTIDADE.AsCurrency;
+  end
+  else
+  if AItem = gridItensDBTableView1ORCI_VALOR_UNITARIO then
+  begin
+    FValorUnitarioAnterior :=
+      DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_VALOR_UNITARIO.AsCurrency;
+  end;
+end;
+
 procedure TFrmManOrcamento.gridItensDBTableView1FocusedRecordChanged(
   Sender: TcxCustomGridTableView; APrevFocusedRecord,
   AFocusedRecord: TcxCustomGridRecord; ANewItemRecordFocusingChanged: Boolean);
@@ -1805,6 +1956,142 @@ begin
     UClassOrcamento.AbrirQueryListaItem(ParametroAbertura);
     UClassOrcamento.CalcularOrcamento;
     AjustarControlesTela('CANCELADO');
+  end;
+end;
+
+procedure TFrmManOrcamento.gridItensDBTableView1ORCI_QUANTIDADEPropertiesValidate(
+  Sender: TObject; var DisplayValue: Variant; var ErrorText: TCaption;
+  var Error: Boolean);
+var
+  vQuantidade: Currency;
+  vValorUnitario: Currency;
+begin
+  inherited;
+
+  if FValidandoItem then
+    Exit;
+
+  if not DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Active then
+    Exit;
+
+  if DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.IsEmpty then
+    Exit;
+
+  vQuantidade := StrToCurrDef(VarToStr(DisplayValue), 0);
+
+  FValidandoItem := True;
+  try
+    if vQuantidade <= 0 then
+    begin
+      MessageDlg('Quantidade não pode ser zerada.', mtWarning, [mbOK], 0);
+
+      DisplayValue := FQuantidadeAnterior;
+      Error := False;
+
+      if not (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.State in [dsEdit, dsInsert]) then
+        DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Edit;
+
+      DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_QUANTIDADE.AsCurrency :=
+        FQuantidadeAnterior;
+
+      gridItensDBTableView1.DataController.RefreshExternalData;
+      Exit;
+    end;
+
+    vValorUnitario :=
+      DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_VALOR_UNITARIO.AsCurrency;
+
+    if not (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.State in [dsEdit, dsInsert]) then
+      DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Edit;
+
+    DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_QUANTIDADE.AsCurrency := vQuantidade;
+
+    gridItensDBTableView1.DataController.PostEditingData;
+
+    AlteraValorProdutoOrcamentoItem(vValorUnitario, vQuantidade);
+
+    DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Refresh;
+    gridItensDBTableView1.DataController.RefreshExternalData;
+
+  finally
+    FValidandoItem := False;
+  end;
+end;
+
+procedure TFrmManOrcamento.gridItensDBTableView1ORCI_VALOR_UNITARIOPropertiesValidate(
+  Sender: TObject; var DisplayValue: Variant; var ErrorText: TCaption;
+  var Error: Boolean);
+var
+  vValorUnitario: Currency;
+  vQuantidade: Currency;
+begin
+  inherited;
+
+  if FValidandoItem then
+    Exit;
+
+  if not DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Active then
+    Exit;
+
+  if DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.IsEmpty then
+    Exit;
+
+  vValorUnitario := StrToCurrDef(VarToStr(DisplayValue), 0);
+
+  FValidandoItem := True;
+  try
+    if vValorUnitario <= 0 then
+    begin
+      MessageDlg('Valor unitário não pode ser zerado.', mtWarning, [mbOK], 0);
+
+      DisplayValue := FValorUnitarioAnterior;
+      Error := False;
+
+      if not (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.State in [dsEdit, dsInsert]) then
+        DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Edit;
+
+      DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_VALOR_UNITARIO.AsCurrency :=
+        FValorUnitarioAnterior;
+
+      gridItensDBTableView1.DataController.RefreshExternalData;
+      Exit;
+    end;
+
+    vQuantidade :=
+      DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_QUANTIDADE.AsCurrency;
+
+    if vQuantidade <= 0 then
+    begin
+      MessageDlg('Quantidade inválida para recalcular o item.', mtWarning, [mbOK], 0);
+
+      DisplayValue := FValorUnitarioAnterior;
+      Error := False;
+
+      if not (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.State in [dsEdit, dsInsert]) then
+        DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Edit;
+
+      DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_VALOR_UNITARIO.AsCurrency :=
+        FValorUnitarioAnterior;
+
+      gridItensDBTableView1.DataController.RefreshExternalData;
+      Exit;
+    end;
+
+    if not (DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.State in [dsEdit, dsInsert]) then
+      DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Edit;
+
+    DMOrcamento.fdqryLISTA_ORCAMENTO_ITEMORCI_VALOR_UNITARIO.AsCurrency :=
+      vValorUnitario;
+
+    gridItensDBTableView1.DataController.PostEditingData;
+
+    AlteraValorProdutoOrcamentoItem(vValorUnitario, vQuantidade);
+
+    DMOrcamento.fdqryLISTA_ORCAMENTO_ITEM.Refresh;
+    gridItensDBTableView1.DataController.RefreshExternalData;
+
+  finally
+    FValidandoItem := False;
   end;
 end;
 
@@ -2118,6 +2405,12 @@ begin
     try
       if (DMOrcamento.fdqryTB_ECFECF_PRECO_PADRAO.AsString = 'C') then
         vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoCusto;
+
+      if ((TGlobal.GetInstance.EmpcUsarPrecoPrazoProduto = 'S') and
+         (DMOrcamento.fdqryTB_ORCAMENTOORC_CLIENTE.AsInteger <>
+          DMOrcamento.fdqryTB_ECFECF_CODIGO_CONSUMIDOR.AsInteger))
+      then
+        vObjProduto.PrdPrecoVenda := vObjProduto.PrdPrecoPrazo;
 
       if (vObjProduto.PrdID = 0) then
       begin

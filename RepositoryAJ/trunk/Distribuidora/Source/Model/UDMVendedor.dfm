@@ -1,13 +1,6 @@
 ﻿object DMVendedor: TDMVendedor
-  OldCreateOrder = False
   Height = 687
   Width = 1174
-  object fdtrnsVendedor: TFDTransaction
-    Options.AutoStop = False
-    Connection = DMBase.fdconBase
-    Left = 96
-    Top = 16
-  end
   object fdqryLISTA_VENDEDOR: TFDQuery
     Connection = DMBase.fdconBase
     Transaction = fdtrnsVendedor
@@ -731,11 +724,12 @@
       'VALOR_COMISSAO=VALOR_COMISSAO')
     DataSet = fdqryREL_COMISSAO_SINTETICO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 462
     Top = 115
   end
   object frxrprtCOMISSAO_SINTETICO: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -798,6 +792,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -807,6 +802,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -816,6 +812,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -825,6 +822,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -833,6 +831,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -841,6 +840,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -856,12 +856,19 @@
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
       Frame.Typ = [ftBottom]
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 105.826840000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.149660000000000000
           Width = 755.906000000000000000
           Height = 22.677180000000000000
@@ -874,6 +881,7 @@
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Width = 374.173470000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -881,11 +889,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 34.236240000000000000
           Width = 374.173470000000000000
           Height = 18.897650000000000000
@@ -894,12 +904,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 64.252010000000000000
           Width = 60.472480000000000000
           Height = 15.118120000000000000
@@ -909,12 +921,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 151.960730000000000000
           Top = 64.252053940000000000
           Width = 37.795300000000000000
@@ -925,12 +939,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Date: TfrxMemoView
+          AllowVectorExport = True
           Left = 65.031540000000000000
           Top = 64.252053940000000000
           Width = 79.370130000000000000
@@ -941,12 +957,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Time: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 64.252010000000000000
           Width = 64.252010000000000000
@@ -957,12 +975,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 4.338590000000000000
           Width = 359.055350000000000000
@@ -972,6 +992,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -979,6 +1000,7 @@
           VAlign = vaCenter
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Top = 84.929190000000010000
           Width = 52.913388270000000000
           Height = 18.897650000000000000
@@ -987,12 +1009,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 56.692950000000000000
           Top = 84.929190000000010000
           Width = 309.921460000000000000
@@ -1002,11 +1026,13 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Vendedor')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 501.913730000000000000
           Top = 83.149660000000000000
           Width = 60.472440940000000000
@@ -1016,12 +1042,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '(%)')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 566.386210000000000000
           Top = 83.149660000000000000
           Width = 90.708661420000000000
@@ -1031,12 +1059,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 660.858690000000000000
           Top = 83.149660000000000000
           Width = 90.708661420000000000
@@ -1046,6 +1076,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
@@ -1054,6 +1085,11 @@
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 24.566943780000000000
         Top = 185.196970000000000000
         Width = 755.906000000000000000
@@ -1063,6 +1099,7 @@
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 24.566943780000000000
           DisplayFormat.FormatStr = '%2.2n'
@@ -1076,25 +1113,30 @@
           ParentFont = False
         end
         object frxDBDataset1PDV_VENDEDOR: TfrxMemoView
+          AllowVectorExport = True
           Left = 3.779530000000000000
           Top = 3.889763780000010000
           Width = 49.133858270000000000
           Height = 18.897650000000000000
           DataSetName = 'frxDBDatasetComissao'
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VDR_ID"]')
         end
         object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 56.692950000000000000
           Top = 3.889763780000010000
           Width = 421.205010000000000000
           Height = 18.897650000000000000
           DataSetName = 'frxDBDatasetComissao'
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VDR_FANTASIA_APELIDO"]')
         end
         object frxDBDataset1VDR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 501.913730000000000000
           Top = 3.889763780000010000
           Width = 60.472480000000000000
@@ -1102,11 +1144,13 @@
           DataSetName = 'frxDBDatasetComissao'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VDR_COMISSAO"]')
         end
         object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          AllowVectorExport = True
           Left = 566.386210000000000000
           Top = 3.889763780000010000
           Width = 90.708720000000000000
@@ -1114,11 +1158,13 @@
           DataSetName = 'frxDBDatasetComissao'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VALOR_TOTAL"]')
         end
         object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 660.858690000000000000
           Top = 3.889763780000010000
           Width = 90.708661420000000000
@@ -1126,6 +1172,7 @@
           DataSetName = 'frxDBDatasetComissao'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VALOR_COMISSAO"]')
@@ -1133,33 +1180,47 @@
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 328.819110000000000000
         Width = 755.906000000000000000
       end
       object Footer1: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 34.015770000000000000
         Top = 234.330860000000000000
         Width = 755.906000000000000000
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 562.606680000000000000
           Top = 3.779529999999994000
           Width = 94.488249999999990000
           Height = 18.897650000000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoSintetico."VALOR_TOTAL">,MasterData1)]')
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 660.858690000000000000
           Top = 3.779529999999994000
           Width = 90.708661420000000000
           Height = 18.897650000000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -1168,18 +1229,22 @@
         end
       end
       object Memo4: TfrxMemoView
+        AllowVectorExport = True
         Top = 328.716760000000000000
         Height = 18.897650000000000000
         AutoWidth = True
+        Frame.Typ = []
         Memo.UTF8W = (
           '[Date] [Time]')
       end
       object Memo5: TfrxMemoView
         Align = baRight
+        AllowVectorExport = True
         Left = 680.315400000000000000
         Top = 328.716760000000000000
         Width = 75.590600000000000000
         Height = 18.897650000000000000
+        Frame.Typ = []
         HAlign = haRight
         Memo.UTF8W = (
           'P'#225'gina [Page#]')
@@ -1339,11 +1404,12 @@
       'VALOR_COMISSAO=VALOR_COMISSAO')
     DataSet = fdqryREL_COMISSAO_ANALITICO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 662
     Top = 115
   end
   object frxrprtCOMISSAO_ANALITICO: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -1406,6 +1472,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -1415,6 +1482,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -1424,6 +1492,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -1433,6 +1502,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -1441,6 +1511,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -1449,6 +1520,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -1464,12 +1536,19 @@
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
       Frame.Typ = [ftBottom]
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 105.826840000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.149660000000000000
           Width = 755.906000000000000000
           Height = 22.677180000000000000
@@ -1482,6 +1561,7 @@
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Width = 374.173470000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -1489,11 +1569,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 34.236240000000000000
           Width = 374.173470000000000000
           Height = 18.897650000000000000
@@ -1502,12 +1584,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 64.252010000000000000
           Width = 60.472480000000000000
           Height = 15.118120000000000000
@@ -1517,12 +1601,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 151.960730000000000000
           Top = 64.252053940000000000
           Width = 37.795300000000000000
@@ -1533,12 +1619,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Date: TfrxMemoView
+          AllowVectorExport = True
           Left = 65.031540000000000000
           Top = 64.252053940000000000
           Width = 79.370130000000000000
@@ -1549,12 +1637,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Time: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 64.252010000000000000
           Width = 64.252010000000000000
@@ -1565,12 +1655,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 4.338590000000000000
           Width = 359.055350000000000000
@@ -1580,6 +1672,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -1587,6 +1680,7 @@
           VAlign = vaCenter
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Top = 87.929190000000000000
           Width = 68.031508270000000000
           Height = 15.118120000000000000
@@ -1595,12 +1689,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Venda')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 87.929190000000000000
           Width = 359.055350000000000000
@@ -1610,11 +1706,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Raz'#227'o Social')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 86.149660000000000000
           Width = 75.590541420000000000
@@ -1624,12 +1722,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 86.149660000000000000
           Width = 75.590541420000000000
@@ -1639,12 +1739,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 87.929190000000000000
           Width = 64.252010000000000000
@@ -1654,6 +1756,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Faturado')
@@ -1662,6 +1765,11 @@
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 24.566943780000000000
         Top = 230.551330000000000000
         Width = 755.906000000000000000
@@ -1671,6 +1779,7 @@
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 24.566943780000000000
           Font.Charset = DEFAULT_CHARSET
@@ -1678,9 +1787,11 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object frxDBDataset1PDV_VENDEDOR: TfrxMemoView
+          AllowVectorExport = True
           Top = 3.889763780000010000
           Width = 68.031496060000000000
           Height = 15.118120000000000000
@@ -1691,12 +1802,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."PDV_ID"]')
           ParentFont = False
         end
         object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 3.889763780000010000
           Width = 359.055169370000000000
@@ -1709,11 +1822,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."CLI_RSOCIAL_NOME"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 3.889763780000010000
           Width = 75.590600000000000000
@@ -1728,12 +1843,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."VALOR_TOTAL"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 3.889763780000010000
           Width = 75.590541420000000000
@@ -1746,12 +1863,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."VALOR_COMISSAO"]')
           ParentFont = False
         end
         object frxDBDatasetComissaoAnaliticoPDV_DT_FATURAMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 3.889763780000010000
           Width = 64.252010000000000000
@@ -1764,6 +1883,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."RIT_DT_ACAO"]')
@@ -1772,11 +1892,17 @@
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 35.015770000000000000
         Top = 408.189240000000000000
         Width = 755.906000000000000000
         object Memo3: TfrxMemoView
           Align = baWidth
+          AllowVectorExport = True
           Top = 4.897650000000000000
           Width = 755.906000000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -1789,14 +1915,17 @@
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 12.897650000000000000
           Height = 18.897650000000000000
           AutoWidth = True
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 12.897650000000000000
           Width = 75.590600000000000000
@@ -1815,11 +1944,17 @@
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 185.196970000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetComissaoAnalitico."VDR_FANTASIA_APELIDO"'
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 3.779530000000000000
           Top = 4.779529999999990000
           Width = 90.708720000000000000
@@ -1829,11 +1964,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Vendedor:')
           ParentFont = False
         end
         object frxDBDatasetComissaoAnaliticoVDR_FANTASIA_APELIDO: TfrxMemoView
+          AllowVectorExport = True
           Left = 96.677180000000000000
           Top = 3.779529999999990000
           Width = 177.637910000000000000
@@ -1846,6 +1983,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."VDR_FANTASIA_APELIDO"]')
           ParentFont = False
@@ -1853,11 +1991,17 @@
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 279.685220000000000000
         Width = 755.906000000000000000
         object Memo19: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -1869,6 +2013,7 @@
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -1878,12 +2023,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoAnalitico."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -1895,6 +2042,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -1903,6 +2051,7 @@
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000000000
           Top = 2.000000000000000000
           Width = 94.488250000000000000
@@ -1912,6 +2061,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendedor:')
@@ -1920,10 +2070,16 @@
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 362.834880000000000000
         Width = 755.906000000000000000
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 3.779530000000020000
           Width = 75.590551180000000000
@@ -1933,12 +2089,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoAnalitico."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 3.779530000000020000
           Width = 75.590551180000000000
@@ -1950,6 +2108,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -1958,6 +2117,7 @@
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.653543307087000000
           Top = 3.779530000000020000
           Width = 94.488250000000000000
@@ -1967,6 +2127,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -2152,11 +2313,12 @@
       'REC_DOCUMENTO=REC_DOCUMENTO')
     DataSet = fdqryREL_COMISSAO_DETALHADO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 846
     Top = 115
   end
   object frxrprtCOMISSAO_DETALHADO: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -2219,6 +2381,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -2228,6 +2391,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -2237,6 +2401,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -2246,6 +2411,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -2254,6 +2420,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -2262,6 +2429,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -2277,12 +2445,19 @@
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
       Frame.Typ = [ftBottom]
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 102.047310000000000000
         Top = 18.897650000000000000
         Width = 755.905999999999900000
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.149660000000000000
           Width = 755.906000000000000000
           Height = 18.897650000000000000
@@ -2295,6 +2470,7 @@
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Width = 374.173470000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2302,11 +2478,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 34.236240000000000000
           Width = 374.173470000000000000
           Height = 18.897650000000000000
@@ -2315,12 +2493,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 64.252010000000000000
           Width = 60.472480000000000000
           Height = 15.118120000000000000
@@ -2330,12 +2510,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 151.960730000000000000
           Top = 64.252053940000000000
           Width = 37.795300000000000000
@@ -2346,12 +2528,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Date: TfrxMemoView
+          AllowVectorExport = True
           Left = 65.031540000000000000
           Top = 64.252053940000000000
           Width = 79.370130000000000000
@@ -2362,12 +2546,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Time: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 64.252010000000000000
           Width = 64.252010000000000000
@@ -2378,12 +2564,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 4.338590000000000000
           Width = 359.055350000000000000
@@ -2393,6 +2581,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -2400,6 +2589,7 @@
           VAlign = vaCenter
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Top = 84.929190000000010000
           Width = 68.031508270000000000
           Height = 15.118120000000000000
@@ -2408,12 +2598,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Documento')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 84.929190000000010000
           Width = 359.055350000000000000
@@ -2423,11 +2615,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Raz'#227'o Social')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 84.929190000000010000
           Width = 75.590541420000000000
@@ -2437,12 +2631,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 84.929190000000010000
           Width = 75.590541420000000000
@@ -2452,12 +2648,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 84.929190000000010000
           Width = 64.252010000000000000
@@ -2467,12 +2665,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Faturado')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 496.897960000000000000
           Top = 84.929190000000010000
           Width = 98.267780000000000000
@@ -2484,6 +2684,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Forma Pgto')
           ParentFont = False
@@ -2491,6 +2692,11 @@
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 24.566943780000000000
         Top = 226.771800000000000000
         Width = 755.905999999999900000
@@ -2500,6 +2706,7 @@
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.905999999999900000
           Height = 24.566943780000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2507,9 +2714,11 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object frxDBDataset1PDV_VENDEDOR: TfrxMemoView
+          AllowVectorExport = True
           Top = 3.889763780000010000
           Width = 68.031496060000000000
           Height = 15.118120000000000000
@@ -2520,12 +2729,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."REC_DOCUMENTO"]')
           ParentFont = False
         end
         object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 3.889763780000010000
           Width = 356.055169370000000000
@@ -2537,11 +2748,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."CLI_RSOCIAL_NOME"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 3.889763780000010000
           Width = 75.590599999999990000
@@ -2555,12 +2768,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."VALOR_TOTAL"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 3.889763780000010000
           Width = 75.590541420000000000
@@ -2574,12 +2789,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."VALOR_COMISSAO"]')
           ParentFont = False
         end
         object frxDBDatasetComissaoAnaliticoPDV_DT_FATURAMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 3.889763780000010000
           Width = 64.252010000000000000
@@ -2591,12 +2808,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."RIT_DT_ACAO"]')
           ParentFont = False
         end
         object frxDBDatasetComissaoAnaliticoTIPO_PAGAMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 496.897960000000000000
           Top = 3.889763780000010000
           Width = 98.267780000000000000
@@ -2608,6 +2827,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."TIPO_PAGAMENTO"]')
           ParentFont = False
@@ -2615,10 +2835,16 @@
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 400.630180000000000000
         Width = 755.905999999999900000
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 0.897649999999998700
           Width = 430.866420000000000000
@@ -2629,12 +2855,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 0.897649999999998700
           Width = 75.590600000000000000
@@ -2644,6 +2872,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -2652,11 +2881,17 @@
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 181.417440000000000000
         Width = 755.905999999999900000
         Condition = 'frxDBDatasetComissaoDetalhado."VDR_FANTASIA_APELIDO"'
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 3.779530000000000000
           Top = 4.779529999999994000
           Width = 90.708720000000000000
@@ -2666,11 +2901,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Vendedor:')
           ParentFont = False
         end
         object frxDBDatasetComissaoAnaliticoVDR_FANTASIA_APELIDO: TfrxMemoView
+          AllowVectorExport = True
           Left = 96.677180000000000000
           Top = 4.779529999999994000
           Width = 177.637910000000000000
@@ -2682,6 +2919,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."VDR_FANTASIA_APELIDO"]')
           ParentFont = False
@@ -2689,11 +2927,17 @@
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897650000000000000
         Top = 275.905690000000000000
         Width = 755.905999999999900000
         object Memo19: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.905999999999900000
           Height = 18.897650000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -2705,6 +2949,7 @@
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000010000
@@ -2716,12 +2961,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoDetalhado."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 2.000000000000000000
           Width = 75.590551180000010000
@@ -2733,6 +2980,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -2741,6 +2989,7 @@
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000000000
           Top = 2.000000000000000000
           Width = 94.488250000000000000
@@ -2750,6 +2999,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendedor:')
@@ -2758,10 +3008,16 @@
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 355.275820000000000000
         Width = 755.905999999999900000
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 3.779530000000022000
           Width = 75.590551180000010000
@@ -2773,12 +3029,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoDetalhado."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 3.779530000000022000
           Width = 75.590551180000010000
@@ -2790,6 +3048,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -2798,6 +3057,7 @@
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.653543307087000000
           Top = 3.779530000000022000
           Width = 94.488250000000000000
@@ -2807,6 +3067,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -3742,7 +4003,7 @@
     end
   end
   object frxrprtGRAFICO_VENDEDOR: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -3778,8 +4039,11 @@
       RightMargin = 10.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object Memo1: TfrxMemoView
         Align = baWidth
+        AllowVectorExport = True
         Width = 1046.929810000000000000
         Height = 60.472480000000000000
         Font.Charset = DEFAULT_CHARSET
@@ -3787,6 +4051,7 @@
         Font.Height = -32
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         HAlign = haCenter
         Memo.UTF8W = (
           '[vTituloRelatorio]')
@@ -4137,11 +4402,12 @@
       'CR_VLR_COMISSAO_MULTA=CR_VLR_COMISSAO_MULTA')
     DataSet = fdmComissaoRec
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 96
     Top = 421
   end
   object frxComissaoRec: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -4351,6 +4617,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -4360,6 +4627,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -4369,6 +4637,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -4378,6 +4647,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -4386,6 +4656,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -4394,6 +4665,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -4408,14 +4680,22 @@
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       PrintIfEmpty = False
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 907.087200000000000000
         Width = 755.906000000000000000
         object Memo28: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4428,6 +4708,7 @@
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763779999953000
           Width = 446.179344760000000000
           Height = 17.007874015748000000
@@ -4437,12 +4718,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 1.889763779999953000
           Width = 75.590600000000000000
@@ -4452,6 +4735,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -4460,12 +4744,18 @@
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 79.370081180000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         OnBeforePrint = 'PageHeader1OnBeforePrint'
         object mmTitCabecalho: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 58.582677160000000000
           Width = 755.906000000000000000
           Height = 20.787404020000000000
@@ -4479,6 +4769,7 @@
           VAlign = vaCenter
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763779999999000
           Width = 374.173470000000000000
           Height = 26.456710000000000000
@@ -4487,11 +4778,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Relat'#243'rio Comiss'#227'o por Recebimento')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 28.724409450000000000
           Width = 374.173470000000000000
           Height = 26.456710000000000000
@@ -4500,11 +4793,13 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 1.889763779999999000
           Width = 359.055350000000000000
@@ -4514,6 +4809,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -4522,6 +4818,7 @@
         end
         object mmTitVendedor: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 58.582679610000000000
           Width = 281.574793390000000000
           Height = 20.787401570000000000
@@ -4530,6 +4827,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Representante')
           ParentFont = False
@@ -4537,6 +4835,7 @@
         end
         object mmTitPorcento: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 299.485158570000000000
           Top = 58.582679610000000000
           Width = 54.803149610000000000
@@ -4546,6 +4845,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'M'#233'dia(%)')
@@ -4554,6 +4854,7 @@
         end
         object mmTitJuros: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 531.386210000000000000
           Top = 58.582679605196800000
           Width = 73.700787400000000000
@@ -4563,6 +4864,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Juros')
@@ -4571,6 +4873,7 @@
         end
         object mmTitComissao: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 58.582679605196800000
           Width = 73.700787400000000000
@@ -4580,6 +4883,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
@@ -4588,6 +4892,7 @@
         end
         object mmTitTotal: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 356.095238100000000000
           Top = 58.582679605196800000
           Width = 98.462692160000000000
@@ -4597,6 +4902,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
@@ -4605,6 +4911,7 @@
         end
         object mmTitDevolvido: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 456.190476190000000000
           Top = 58.582679605196800000
           Width = 73.700787400000000000
@@ -4614,6 +4921,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Devolvido')
@@ -4622,6 +4930,7 @@
         end
         object mmTitMulta: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 606.761904760000000000
           Top = 58.582679605196800000
           Width = 73.700787400000000000
@@ -4631,6 +4940,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Multa')
@@ -4640,6 +4950,11 @@
       end
       object Sintetico: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677165350000000000
         Top = 158.740260000000000000
         Width = 755.906000000000000000
@@ -4650,6 +4965,7 @@
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677165350000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4661,6 +4977,7 @@
           ParentFont = False
         end
         object mmNomeVendedor: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763780000010000
           Width = 296.692913390000000000
           Height = 18.897637800000000000
@@ -4671,6 +4988,7 @@
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetComissaoRec."CR_VENDEDOR"] - [frxDBDatasetComissaoR' +
@@ -4680,6 +4998,7 @@
           VAlign = vaCenter
         end
         object mmPorcento: TfrxMemoView
+          AllowVectorExport = True
           Left = 299.485158570000000000
           Top = 1.889763780000010000
           Width = 54.803149610000000000
@@ -4694,6 +5013,7 @@
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRec."CR_COMISSAO"]')
@@ -4702,6 +5022,7 @@
           VAlign = vaCenter
         end
         object mmJuros: TfrxMemoView
+          AllowVectorExport = True
           Left = 531.386210000000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -4716,6 +5037,7 @@
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRec."CR_VLR_JUROS"]')
@@ -4724,6 +5046,7 @@
           VAlign = vaCenter
         end
         object mmComissao: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -4735,6 +5058,7 @@
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[<frxDBDatasetComissaoRec."CR_VLR_COMISSAO">]')
@@ -4743,6 +5067,7 @@
           VAlign = vaCenter
         end
         object mmTotal: TfrxMemoView
+          AllowVectorExport = True
           Left = 356.095238100000000000
           Top = 1.889763780000010000
           Width = 98.462692160000000000
@@ -4757,6 +5082,7 @@
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRec."CR_VLR_RECEBIDO"]')
@@ -4765,6 +5091,7 @@
           VAlign = vaCenter
         end
         object mmDevolvido: TfrxMemoView
+          AllowVectorExport = True
           Left = 456.190476190000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -4779,6 +5106,7 @@
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRec."CR_VLR_DEVOLVIDO"]')
@@ -4787,6 +5115,7 @@
           VAlign = vaCenter
         end
         object mmMulta: TfrxMemoView
+          AllowVectorExport = True
           Left = 606.761904760000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -4801,6 +5130,7 @@
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRec."CR_VLR_MULTA"]')
@@ -4811,6 +5141,11 @@
       end
       object RecRecebimentos: TfrxDetailData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 268.346630000000000000
         Width = 755.906000000000000000
@@ -4823,6 +5158,7 @@
         RowCount = 0
         object mmoLinhaRec: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -4834,6 +5170,7 @@
           ParentFont = False
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889775980000024000
           Width = 75.590568270000000000
           Height = 17.007874020000000000
@@ -4845,6 +5182,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecLista."REC_ORIGEM"]')
@@ -4853,6 +5191,7 @@
           VAlign = vaCenter
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 77.502473810000000000
           Top = 1.889775980000024000
           Width = 52.913385826771600000
@@ -4864,6 +5203,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecLista."REC_ID_ORIGEM"]')
@@ -4872,6 +5212,7 @@
           VAlign = vaCenter
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 310.811023620000000000
           Top = 1.889778429999979000
           Width = 255.118120000000000000
@@ -4881,6 +5222,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[<frxDBDatasetComissaoRecLista."REC_CLIENTE">] - [<frxDBDatasetC' +
@@ -4890,6 +5232,7 @@
           VAlign = vaCenter
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889778429999979000
           Width = 73.700787400000000000
@@ -4903,6 +5246,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecLista."VALOR_COMISSAO"]')
@@ -4911,6 +5255,7 @@
           VAlign = vaCenter
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Left = 568.283847790000000000
           Top = 1.889778429999979000
           Width = 39.685029610000000000
@@ -4922,6 +5267,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             
@@ -4932,6 +5278,7 @@
           VAlign = vaCenter
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 1.889778429999979000
           Width = 73.700787400000000000
@@ -4945,6 +5292,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecLista."VALOR_RECEBIDO"]')
@@ -4953,6 +5301,7 @@
           VAlign = vaCenter
         end
         object Memo31: TfrxMemoView
+          AllowVectorExport = True
           Left = 131.761904760000000000
           Top = 1.889775980000024000
           Width = 52.913420000000000000
@@ -4964,6 +5313,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecLista."REC_ID"]')
@@ -4972,6 +5322,7 @@
           VAlign = vaCenter
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 248.857142860000000000
           Top = 2.099566670000002000
           Width = 60.472480000000000000
@@ -4984,6 +5335,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecLista."RIT_DT_ACAO"]')
@@ -4992,6 +5344,7 @@
           VAlign = vaCenter
         end
         object Memo53: TfrxMemoView
+          AllowVectorExport = True
           Left = 187.000000000000000000
           Top = 1.889775980000024000
           Width = 60.472480000000000000
@@ -5004,6 +5357,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecLista."REC_DT_EMISSAO"]')
@@ -5014,11 +5368,17 @@
       end
       object Cabecalho_Recebimento: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 41.574803150000000000
         Top = 204.094620000000000000
         Width = 755.906000000000000000
         object Memo6: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 41.574803150000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5035,6 +5395,7 @@
         end
         object Memo3: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 20.787399130000010000
           Width = 755.906000000000000000
           Height = 20.787404020000000000
@@ -5049,6 +5410,7 @@
         end
         object Memo12: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 20.787399130000010000
           Width = 75.590568270000000000
           Height = 20.787404020000000000
@@ -5057,6 +5419,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Origem')
@@ -5065,6 +5428,7 @@
         end
         object Memo13: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 77.502473810000000000
           Top = 20.787399130000010000
           Width = 52.913385826771600000
@@ -5074,6 +5438,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
@@ -5082,6 +5447,7 @@
         end
         object Memo14: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 310.811023620000000000
           Top = 20.787401579999990000
           Width = 255.118120000000000000
@@ -5091,6 +5457,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Cliente')
           ParentFont = False
@@ -5098,6 +5465,7 @@
         end
         object Memo17: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 20.787401579999990000
           Width = 73.700787400000000000
@@ -5107,6 +5475,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
@@ -5115,6 +5484,7 @@
         end
         object Memo18: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 568.283847790000000000
           Top = 20.787401579999990000
           Width = 39.685029610000000000
@@ -5124,6 +5494,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '(%)')
@@ -5132,6 +5503,7 @@
         end
         object Memo19: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 20.787401579999990000
           Width = 73.700787400000000000
@@ -5141,6 +5513,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Recebido')
@@ -5149,6 +5522,7 @@
         end
         object Memo30: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 131.761904760000000000
           Top = 20.787399130000010000
           Width = 52.913420000000000000
@@ -5158,6 +5532,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Rec.')
@@ -5166,6 +5541,7 @@
         end
         object Memo10: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 248.857142860000000000
           Top = 20.787399130000010000
           Width = 60.472480000000000000
@@ -5177,6 +5553,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Dt. Rcbto')
@@ -5186,6 +5563,7 @@
         end
         object Memo11: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 187.000000000000000000
           Top = 20.787399130000010000
           Width = 60.472480000000000000
@@ -5197,6 +5575,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Emiss'#227'o')
@@ -5207,10 +5586,16 @@
       end
       object Rodape_Recebimentos: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 313.700990000000000000
         Width = 755.906000000000000000
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763780000010000
           Width = 75.590568270000000000
           Height = 17.007874020000000000
@@ -5219,12 +5604,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde: [COUNT(RecRecebimentos)]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -5238,6 +5625,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -5248,6 +5636,7 @@
           VAlign = vaCenter
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -5261,6 +5650,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -5271,6 +5661,7 @@
           VAlign = vaCenter
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 534.386210000000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -5282,6 +5673,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total:')
@@ -5292,11 +5684,17 @@
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 861.732840000000000000
         Width = 755.906000000000000000
         object Memo95: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5309,6 +5707,7 @@
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 531.386210000000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -5322,12 +5721,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoRec."CR_VLR_JUROS">,Sintetico)]')
           ParentFont = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -5339,12 +5740,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoRec."CR_VLR_COMISSAO">,Sintetico)]')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Left = 356.190476190000000000
           Top = 1.889763779999953000
           Width = 98.462692160000000000
@@ -5358,12 +5761,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoRec."CR_VLR_RECEBIDO">,Sintetico)]')
           ParentFont = False
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Left = 456.285714280000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -5377,12 +5782,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoRec."CR_VLR_DEVOLVIDO">,Sintetico)]')
           ParentFont = False
         end
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Left = 606.761904760000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -5396,12 +5803,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoRec."CR_VLR_MULTA">,Sintetico)]')
           ParentFont = False
         end
         object Memo96: TfrxMemoView
+          AllowVectorExport = True
           Left = 281.000000000000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -5413,6 +5822,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -5423,6 +5833,11 @@
       end
       object RecDevolvidos: TfrxDetailData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 423.307360000000000000
         Width = 755.906000000000000000
@@ -5435,6 +5850,7 @@
         RowCount = 0
         object mmoLinhaDev: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5446,6 +5862,7 @@
           ParentFont = False
         end
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889775980000024000
           Width = 75.590568270000000000
           Height = 17.007874020000000000
@@ -5456,6 +5873,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecDev."REC_ORIGEM"]')
@@ -5464,6 +5882,7 @@
           VAlign = vaCenter
         end
         object Memo34: TfrxMemoView
+          AllowVectorExport = True
           Left = 77.502473810000000000
           Top = 1.889775980000024000
           Width = 60.472480000000000000
@@ -5476,6 +5895,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecDev."REC_ID_ORIGEM"]')
@@ -5484,6 +5904,7 @@
           VAlign = vaCenter
         end
         object Memo35: TfrxMemoView
+          AllowVectorExport = True
           Left = 202.294682380000000000
           Top = 1.889778429999979000
           Width = 348.850393700787000000
@@ -5493,6 +5914,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[<frxDBDatasetComissaoRecDev."REC_CLIENTE">] - [<frxDBDatasetCom' +
@@ -5507,6 +5929,7 @@
             end>
         end
         object Memo36: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889778429999979000
           Width = 73.700787400000000000
@@ -5521,6 +5944,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecDev."VALOR_COMISSAO_DEVOLVIDO"]')
@@ -5529,6 +5953,7 @@
           VAlign = vaCenter
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Left = 553.283847790000000000
           Top = 1.889778429999979000
           Width = 54.803149610000000000
@@ -5540,6 +5965,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             
@@ -5550,6 +5976,7 @@
           VAlign = vaCenter
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 1.889778429999979000
           Width = 73.700787400000000000
@@ -5564,6 +5991,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecDev."VALOR_DEVOLVIDO"]')
@@ -5572,6 +6000,7 @@
           VAlign = vaCenter
         end
         object Memo39: TfrxMemoView
+          AllowVectorExport = True
           Left = 139.761904760000000000
           Top = 1.889775980000024000
           Width = 60.472480000000000000
@@ -5584,6 +6013,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecDev."REC_ID"]')
@@ -5594,11 +6024,17 @@
       end
       object Cabecalho_Devolvidos: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 41.574803150000000000
         Top = 359.055350000000000000
         Width = 755.906000000000000000
         object Memo40: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 41.574803150000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5615,6 +6051,7 @@
         end
         object Memo41: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 20.787399129999980000
           Width = 755.906000000000000000
           Height = 20.787404020000000000
@@ -5629,6 +6066,7 @@
         end
         object Memo42: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 20.787399129999980000
           Width = 75.590568270000000000
           Height = 20.787404020000000000
@@ -5637,6 +6075,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Origem')
@@ -5645,6 +6084,7 @@
         end
         object Memo43: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 77.502473810000000000
           Top = 20.787399129999980000
           Width = 60.472480000000000000
@@ -5654,6 +6094,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
@@ -5662,6 +6103,7 @@
         end
         object Memo44: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 203.247063330000000000
           Top = 20.787401579999990000
           Width = 348.850393700000000000
@@ -5671,6 +6113,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Cliente')
           ParentFont = False
@@ -5678,6 +6121,7 @@
         end
         object Memo45: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 20.787401579999990000
           Width = 73.700787400000000000
@@ -5687,6 +6131,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
@@ -5695,6 +6140,7 @@
         end
         object Memo46: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 553.283847790000000000
           Top = 20.787401579999990000
           Width = 54.803149610000000000
@@ -5704,6 +6150,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '(%)')
@@ -5712,6 +6159,7 @@
         end
         object Memo47: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 20.787401579999990000
           Width = 73.700787400000000000
@@ -5721,6 +6169,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Recebido')
@@ -5729,6 +6178,7 @@
         end
         object Memo48: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 139.761904760000000000
           Top = 20.787399129999980000
           Width = 60.472480000000000000
@@ -5738,6 +6188,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Rec.')
@@ -5747,10 +6198,16 @@
       end
       object Rodape_Devolucao: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 468.661720000000000000
         Width = 755.906000000000000000
         object Memo49: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763780000010000
           Width = 75.590568270000000000
           Height = 17.007874020000000000
@@ -5759,12 +6216,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde: [COUNT(RecDevolvidos)]')
           ParentFont = False
           WordWrap = False
         end
         object Memo50: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -5778,6 +6237,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -5788,6 +6248,7 @@
           VAlign = vaCenter
         end
         object Memo51: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -5801,6 +6262,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -5811,6 +6273,7 @@
           VAlign = vaCenter
         end
         object Memo52: TfrxMemoView
+          AllowVectorExport = True
           Left = 534.386210000000000000
           Top = 1.889763780000010000
           Width = 73.700787400000000000
@@ -5822,6 +6285,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total:')
@@ -5832,6 +6296,11 @@
       end
       object RecJuros: TfrxDetailData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 578.268090000000000000
         Width = 755.906000000000000000
@@ -5844,6 +6313,7 @@
         RowCount = 0
         object mmoLinhaJur: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -5855,6 +6325,7 @@
           ParentFont = False
         end
         object Memo54: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889775979999968000
           Width = 75.590568270000000000
           Height = 17.007874020000000000
@@ -5866,6 +6337,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecJuros."REC_ORIGEM"]')
@@ -5874,6 +6346,7 @@
           VAlign = vaCenter
         end
         object Memo55: TfrxMemoView
+          AllowVectorExport = True
           Left = 77.502473810000000000
           Top = 1.889775979999968000
           Width = 60.472480000000000000
@@ -5886,6 +6359,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecJuros."REC_ORIGEM"]')
@@ -5894,6 +6368,7 @@
           VAlign = vaCenter
         end
         object Memo56: TfrxMemoView
+          AllowVectorExport = True
           Left = 202.294682380000000000
           Top = 1.889778429999979000
           Width = 348.850393700787000000
@@ -5903,6 +6378,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[<frxDBDatasetComissaoRecJuros."REC_CLIENTE">] - [<frxDBDatasetC' +
@@ -5917,6 +6393,7 @@
             end>
         end
         object Memo57: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889778429999979000
           Width = 73.700787400000000000
@@ -5931,6 +6408,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecJuros."VALOR_COMISSAO_JUROS"]')
@@ -5939,6 +6417,7 @@
           VAlign = vaCenter
         end
         object Memo58: TfrxMemoView
+          AllowVectorExport = True
           Left = 553.283847790000000000
           Top = 1.889778429999979000
           Width = 54.803149610000000000
@@ -5950,6 +6429,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             
@@ -5960,6 +6440,7 @@
           VAlign = vaCenter
         end
         object Memo59: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 1.889778429999979000
           Width = 73.700787400000000000
@@ -5974,6 +6455,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecJuros."VALOR_JUROS"]')
@@ -5982,6 +6464,7 @@
           VAlign = vaCenter
         end
         object Memo60: TfrxMemoView
+          AllowVectorExport = True
           Left = 139.761904760000000000
           Top = 1.889775979999968000
           Width = 60.472480000000000000
@@ -5994,6 +6477,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecJuros."REC_ID"]')
@@ -6004,11 +6488,17 @@
       end
       object Cabecalho_Juros: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 41.574803150000000000
         Top = 514.016080000000000000
         Width = 755.906000000000000000
         object Memo61: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 41.574803150000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6025,6 +6515,7 @@
         end
         object Memo62: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 20.787399130000040000
           Width = 755.906000000000000000
           Height = 20.787404020000000000
@@ -6039,6 +6530,7 @@
         end
         object Memo63: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 20.787399130000040000
           Width = 75.590568270000000000
           Height = 20.787404020000000000
@@ -6047,6 +6539,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Origem')
@@ -6055,6 +6548,7 @@
         end
         object Memo64: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 77.502473810000000000
           Top = 20.787399130000040000
           Width = 60.472480000000000000
@@ -6064,6 +6558,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
@@ -6072,6 +6567,7 @@
         end
         object Memo65: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 202.294682380000000000
           Top = 20.787401580000050000
           Width = 348.850393700000000000
@@ -6081,6 +6577,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Cliente')
           ParentFont = False
@@ -6088,6 +6585,7 @@
         end
         object Memo66: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 20.787401580000050000
           Width = 73.700787400000000000
@@ -6097,6 +6595,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
@@ -6105,6 +6604,7 @@
         end
         object Memo67: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 553.283847790000000000
           Top = 20.787401580000050000
           Width = 54.803149610000000000
@@ -6114,6 +6614,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '(%)')
@@ -6122,6 +6623,7 @@
         end
         object Memo68: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 20.787401580000050000
           Width = 73.700787400000000000
@@ -6131,6 +6633,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Recebido')
@@ -6139,6 +6642,7 @@
         end
         object Memo69: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 139.761904760000000000
           Top = 20.787399130000040000
           Width = 60.472480000000000000
@@ -6148,6 +6652,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Rec.')
@@ -6157,10 +6662,16 @@
       end
       object Rodape_Juros: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 623.622450000000000000
         Width = 755.906000000000000000
         object Memo70: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763779999953000
           Width = 75.590568270000000000
           Height = 17.007874020000000000
@@ -6169,12 +6680,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde: [COUNT(RecJuros)]')
           ParentFont = False
           WordWrap = False
         end
         object Memo71: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -6188,6 +6701,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -6198,6 +6712,7 @@
           VAlign = vaCenter
         end
         object Memo72: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -6211,6 +6726,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoRecJuros."VALOR_JUROS">,RecJuros)]')
@@ -6219,6 +6735,7 @@
           VAlign = vaCenter
         end
         object Memo73: TfrxMemoView
+          AllowVectorExport = True
           Left = 534.386210000000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -6230,6 +6747,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total:')
@@ -6240,6 +6758,11 @@
       end
       object RecMultas: TfrxDetailData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 733.228820000000000000
         Width = 755.906000000000000000
@@ -6252,6 +6775,7 @@
         RowCount = 0
         object mmoLinhaMul: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -6263,6 +6787,7 @@
           ParentFont = False
         end
         object Memo75: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889775979999968000
           Width = 75.590568270000000000
           Height = 17.007874020000000000
@@ -6274,6 +6799,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecMulta."REC_ORIGEM"]')
@@ -6282,6 +6808,7 @@
           VAlign = vaCenter
         end
         object Memo76: TfrxMemoView
+          AllowVectorExport = True
           Left = 77.502473810000000000
           Top = 1.889775979999968000
           Width = 60.472480000000000000
@@ -6294,6 +6821,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecMulta."REC_ID_ORIGEM"]')
@@ -6302,6 +6830,7 @@
           VAlign = vaCenter
         end
         object Memo77: TfrxMemoView
+          AllowVectorExport = True
           Left = 202.294682380000000000
           Top = 1.889778429999979000
           Width = 348.850393700787000000
@@ -6311,6 +6840,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[<frxDBDatasetComissaoRecMulta."REC_CLIENTE">] - [<frxDBDatasetC' +
@@ -6325,6 +6855,7 @@
             end>
         end
         object Memo78: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889778429999979000
           Width = 73.700787400000000000
@@ -6339,6 +6870,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecMulta."VALOR_COMISSAO_MULTA"]')
@@ -6347,6 +6879,7 @@
           VAlign = vaCenter
         end
         object Memo79: TfrxMemoView
+          AllowVectorExport = True
           Left = 553.283847790000000000
           Top = 1.889778429999979000
           Width = 54.803149610000000000
@@ -6358,6 +6891,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             
@@ -6368,6 +6902,7 @@
           VAlign = vaCenter
         end
         object Memo80: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 1.889778429999979000
           Width = 73.700787400000000000
@@ -6382,6 +6917,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecMulta."VALOR_MULTA"]')
@@ -6390,6 +6926,7 @@
           VAlign = vaCenter
         end
         object Memo81: TfrxMemoView
+          AllowVectorExport = True
           Left = 139.761904760000000000
           Top = 1.889775979999968000
           Width = 60.472480000000000000
@@ -6402,6 +6939,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoRecMulta."REC_ID"]')
@@ -6412,11 +6950,17 @@
       end
       object Cabecalho_Multa: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 41.574803149606300000
         Top = 668.976810000000000000
         Width = 755.906000000000000000
         object Memo82: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 41.574803149606300000
           Font.Charset = DEFAULT_CHARSET
@@ -6433,6 +6977,7 @@
         end
         object Memo83: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 20.787399129606340000
           Width = 755.906000000000000000
           Height = 20.787404020000000000
@@ -6447,6 +6992,7 @@
         end
         object Memo84: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Top = 20.787399129606340000
           Width = 75.590568270000000000
           Height = 20.787404020000000000
@@ -6455,6 +7001,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Origem')
@@ -6463,6 +7010,7 @@
         end
         object Memo85: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 77.502473810000000000
           Top = 20.787399129606340000
           Width = 60.472480000000000000
@@ -6472,6 +7020,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
@@ -6480,6 +7029,7 @@
         end
         object Memo86: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 202.294682380000000000
           Top = 20.787401579606350000
           Width = 348.850393700000000000
@@ -6489,6 +7039,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Cliente')
           ParentFont = False
@@ -6496,6 +7047,7 @@
         end
         object Memo87: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 20.787401579606350000
           Width = 73.700787400000000000
@@ -6505,6 +7057,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
@@ -6513,6 +7066,7 @@
         end
         object Memo88: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 553.283847790000000000
           Top = 20.787401579606350000
           Width = 54.803149610000000000
@@ -6522,6 +7076,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '(%)')
@@ -6530,6 +7085,7 @@
         end
         object Memo89: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 20.787401579606350000
           Width = 73.700787400000000000
@@ -6539,6 +7095,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Recebido')
@@ -6547,6 +7104,7 @@
         end
         object Memo90: TfrxMemoView
           Align = baBottom
+          AllowVectorExport = True
           Left = 139.761904760000000000
           Top = 20.787399129606340000
           Width = 60.472480000000000000
@@ -6556,6 +7114,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Rec.')
@@ -6565,10 +7124,16 @@
       end
       object Footer2: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 778.583180000000000000
         Width = 755.906000000000000000
         object Memo91: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763779999953000
           Width = 75.590568270000000000
           Height = 17.007874020000000000
@@ -6577,12 +7142,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde: [COUNT(RecMultas)]')
           ParentFont = False
           WordWrap = False
         end
         object Memo92: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -6596,6 +7163,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -6606,6 +7174,7 @@
           VAlign = vaCenter
         end
         object Memo93: TfrxMemoView
+          AllowVectorExport = True
           Left = 609.761904760000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -6619,6 +7188,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoRecMulta."VALOR_MULTA">,RecMultas)]')
@@ -6627,6 +7197,7 @@
           VAlign = vaCenter
         end
         object Memo94: TfrxMemoView
+          AllowVectorExport = True
           Left = 534.386210000000000000
           Top = 1.889763779999953000
           Width = 73.700787400000000000
@@ -6638,6 +7209,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total:')
@@ -6951,6 +7523,7 @@
       'REC_DT_EMISSAO=REC_DT_EMISSAO')
     DataSet = fdqryComissaoRecLista
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 282
     Top = 321
   end
@@ -6970,6 +7543,7 @@
       'VALOR_COMISSAO_DEVOLVIDO=VALOR_COMISSAO_DEVOLVIDO')
     DataSet = fdqryComissaoRecDev
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 282
     Top = 421
   end
@@ -7125,6 +7699,7 @@
       'VALOR_COMISSAO_JUROS=VALOR_COMISSAO_JUROS')
     DataSet = fdqryComissaoRecJuros
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 462
     Top = 321
   end
@@ -7280,6 +7855,7 @@
       'VALOR_COMISSAO_MULTA=VALOR_COMISSAO_MULTA')
     DataSet = fdqryComissaoRecMulta
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 462
     Top = 421
   end
@@ -7704,6 +8280,7 @@
   end
   object fdqryREL_RESUMO_VENDAS: TFDQuery
     Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
     SQL.Strings = (
       'select'
       
@@ -7818,11 +8395,12 @@
       'VALOR_COMISSAO=VALOR_COMISSAO')
     DataSet = fdqryREL_RESUMO_VENDAS
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 1027
     Top = 115
   end
   object frxREL_RESUMO_VENDAS: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -7894,6 +8472,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -7903,6 +8482,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -7912,6 +8492,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -7921,6 +8502,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -7929,6 +8511,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -7937,6 +8520,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -7952,12 +8536,19 @@
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
       Frame.Typ = [ftBottom]
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 92.598425196850390000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Top = 73.149660000000000000
           Width = 755.906000000000000000
           Height = 18.897650000000000000
@@ -7970,6 +8561,7 @@
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Width = 525.354670000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -7977,11 +8569,13 @@
           Font.Height = -19
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 30.236240000000000000
           Width = 525.354670000000000000
           Height = 26.456710000000000000
@@ -7990,12 +8584,14 @@
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 57.252010000000000000
           Width = 253.228510000000000000
           Height = 15.118120000000000000
@@ -8005,12 +8601,14 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: [Date] Hora: [Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 525.795610000000000000
           Top = 4.338590000000000000
           Width = 226.771800000000000000
@@ -8020,6 +8618,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -8027,6 +8626,7 @@
           VAlign = vaCenter
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 74.929190000000000000
           Width = 514.016080000000000000
@@ -8036,11 +8636,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Tabela de Pre'#231'o')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -8050,12 +8652,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -8065,12 +8669,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 519.614410000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -8080,6 +8686,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Comiss'#227'o')
@@ -8088,6 +8695,11 @@
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 24.566943780000000000
         Top = 219.212740000000000000
         Width = 755.906000000000000000
@@ -8097,6 +8709,7 @@
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 24.566943780000000000
           Font.Charset = DEFAULT_CHARSET
@@ -8104,9 +8717,11 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.692950000000000000
           Top = 3.889763780000010000
           Width = 514.016080000001000000
@@ -8119,11 +8734,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetResumoVendas."TABELA_DESCRICAO"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 3.889763780000010000
           Width = 75.590600000000000000
@@ -8138,12 +8755,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoVendas."VALOR_TOTAL"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 3.889763780000010000
           Width = 75.590541420000000000
@@ -8158,12 +8777,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoVendas."VALOR_COMISSAO"]')
           ParentFont = False
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Left = 519.614410000000000000
           Top = 3.779529999999994000
           Width = 75.590541420000000000
@@ -8177,6 +8798,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoVendas."TABELA_COMISSAO"]%')
@@ -8185,10 +8807,16 @@
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 408.189240000000000000
         Width = 755.906000000000000000
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 0.897649999999998700
           Width = 430.866420000000000000
@@ -8199,12 +8827,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 0.897649999999998700
           Width = 75.590600000000000000
@@ -8214,6 +8844,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -8222,11 +8853,17 @@
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 173.858380000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetResumoVendas."PEV_VENDEDOR"'
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -8239,6 +8876,7 @@
           ParentFont = False
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 3.779529999999994000
           Width = 90.708720000000000000
@@ -8248,11 +8886,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Vendedor:')
           ParentFont = False
         end
         object frxDBDatasetComissaoAnaliticoVDR_FANTASIA_APELIDO: TfrxMemoView
+          AllowVectorExport = True
           Left = 93.677180000000000000
           Top = 3.779529999999994000
           Width = 366.614410000000000000
@@ -8264,6 +8904,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetResumoVendas."PEV_VENDEDOR"] - [frxDBDatasetResumoV' +
@@ -8273,11 +8914,17 @@
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897650000000000000
         Top = 268.346630000000000000
         Width = 755.906000000000000000
         object Memo19: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897650000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -8289,6 +8936,7 @@
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -8300,12 +8948,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetResumoVendas."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -8317,12 +8967,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetResumoVendas."VALOR_COMISSAO">,MasterData1)]')
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000000000
           Top = 2.000000000000000000
           Width = 94.488250000000000000
@@ -8332,6 +8984,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendedor:')
@@ -8340,10 +8993,16 @@
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 37.795270710000000000
         Top = 347.716760000000000000
         Width = 755.906000000000000000
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 18.779530000000020000
           Width = 75.590551180000000000
@@ -8355,6 +9014,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -8363,6 +9023,7 @@
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000000000
           Top = 18.779530000000020000
           Width = 94.488250000000000000
@@ -8372,12 +9033,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
           ParentFont = False
         end
         object memDevolvido: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 2.779530000000022000
           Width = 75.590551180000000000
@@ -8389,12 +9052,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[vDevolucao]')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 2.779530000000022000
           Width = 75.590551180000000000
@@ -8406,12 +9071,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[vComissao]')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000000000
           Top = 2.779530000000022000
           Width = 94.488250000000000000
@@ -8421,12 +9088,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Devolvido:')
           ParentFont = False
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 18.779530000000020000
           Width = 75.590551180000000000
@@ -8438,6 +9107,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -8450,6 +9120,7 @@
   end
   object fdqryREL_RESUMO_ANALITICO: TFDQuery
     Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
     SQL.Strings = (
       'select'
       '    sp_relatorio_resumo_analitico.pev_vendedor,'
@@ -8611,11 +9282,12 @@
       'LOCAL_VENDA=LOCAL_VENDA')
     DataSet = fdqryREL_RESUMO_ANALITICO
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 1027
     Top = 268
   end
   object frxREL_RESUMO_ANALITICO: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -8686,6 +9358,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -8695,6 +9368,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -8704,6 +9378,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -8713,6 +9388,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -8721,6 +9397,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -8729,6 +9406,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -8744,12 +9422,19 @@
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
       Frame.Typ = [ftBottom]
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 92.598425200000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Top = 73.149660000000000000
           Width = 755.906000000000000000
           Height = 18.897650000000000000
@@ -8762,6 +9447,7 @@
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Width = 525.354670000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -8769,11 +9455,13 @@
           Font.Height = -19
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 30.236239999999990000
           Width = 525.354670000000100000
           Height = 26.456710000000000000
@@ -8782,12 +9470,14 @@
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 57.252010000000000000
           Width = 272.126160000000000000
           Height = 15.118120000000000000
@@ -8797,12 +9487,14 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: [Date] Hora: [Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 525.795610000000000000
           Top = 4.338590000000000000
           Width = 226.771800000000000000
@@ -8812,6 +9504,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -8819,6 +9512,7 @@
           VAlign = vaCenter
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 236.023810000000000000
           Top = 74.929190000000000000
           Width = 359.055350000000000000
@@ -8828,11 +9522,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Raz'#227'o Social')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -8842,12 +9538,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -8857,12 +9555,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Top = 74.929190000000000000
           Width = 75.590541420000000000
           Height = 15.118120000000000000
@@ -8871,12 +9571,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Local Venda')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.370130000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -8886,12 +9588,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Left = 157.519790000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -8901,6 +9605,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'C'#243'd. Venda')
@@ -8909,6 +9614,11 @@
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 24.566943780000000000
         Top = 264.567100000000000000
         Width = 755.906000000000000000
@@ -8918,6 +9628,7 @@
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 24.566943780000000000
           Font.Charset = DEFAULT_CHARSET
@@ -8925,9 +9636,11 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           ParentFont = False
         end
         object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 236.023810000000000000
           Top = 3.889763780000010000
           Width = 359.055350000000000000
@@ -8939,6 +9652,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetResumoAnalitico."CLIENTE_ID"] - [frxDBDatasetResumo' +
@@ -8946,6 +9660,7 @@
           ParentFont = False
         end
         object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 3.889763780000010000
           Width = 75.590600000000000000
@@ -8960,12 +9675,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoAnalitico."VALOR_TOTAL"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 3.889763780000010000
           Width = 75.590541420000000000
@@ -8980,12 +9697,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoAnalitico."VALOR_COMISSAO"]')
           ParentFont = False
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Top = 3.889763780000010000
           Width = 75.590541420000000000
           Height = 15.118120000000000000
@@ -8999,12 +9718,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoAnalitico."LOCAL_VENDA"]')
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.370130000000000000
           Top = 3.889763780000010000
           Width = 75.590541420000000000
@@ -9017,12 +9738,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoAnalitico."DATA_VENDA"]')
           ParentFont = False
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Left = 157.519790000000000000
           Top = 3.889763780000010000
           Width = 75.590541420000000000
@@ -9035,6 +9758,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoAnalitico."VENDA_ID"]')
@@ -9043,10 +9767,16 @@
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 495.118430000000000000
         Width = 755.906000000000000000
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 0.897649999999998700
           Width = 430.866420000000000000
@@ -9057,12 +9787,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 0.897649999999998700
           Width = 75.590600000000000000
@@ -9072,6 +9804,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -9080,11 +9813,17 @@
       end
       object GroupHeader1: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 173.858380000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetResumoAnalitico."NOME_VENDEDOR"'
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677165354330710000
           Font.Charset = DEFAULT_CHARSET
@@ -9097,6 +9836,7 @@
           ParentFont = False
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 3.779529999999994000
           Width = 529.134200000000000000
@@ -9106,6 +9846,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             
               'Nome Vendedor: [frxDBDatasetResumoAnalitico."PEV_VENDEDOR"] - [f' +
@@ -9115,11 +9856,17 @@
       end
       object GroupFooter2: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897650000000000000
         Top = 313.700990000000000000
         Width = 755.906000000000000000
         object Memo19: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897650000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9131,6 +9878,7 @@
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -9142,12 +9890,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetResumoAnalitico."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -9159,6 +9909,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -9167,6 +9918,7 @@
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 484.441250000000000000
           Top = 2.000000000000000000
           Width = 109.606370000000000000
@@ -9176,6 +9928,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Tabela Pre'#231'o:')
@@ -9184,10 +9937,16 @@
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 37.795275590000000000
         Top = 434.645950000000000000
         Width = 755.906000000000000000
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 17.779530000000020000
           Width = 75.590551180000000000
@@ -9199,6 +9958,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -9207,6 +9967,7 @@
           ParentFont = False
         end
         object Memo30: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000100000
           Top = 17.779530000000020000
           Width = 94.488250000000000000
@@ -9216,12 +9977,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
           ParentFont = False
         end
         object memDevolvido: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 1.779530000000022000
           Width = 75.590551180000000000
@@ -9233,12 +9996,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[vDevolucao]')
           ParentFont = False
         end
         object Memo31: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 1.779530000000022000
           Width = 75.590551180000000000
@@ -9250,12 +10015,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[vComissao]')
           ParentFont = False
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000100000
           Top = 1.779530000000022000
           Width = 94.488250000000000000
@@ -9265,12 +10032,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Devolvido:')
           ParentFont = False
         end
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 17.779530000000020000
           Width = 75.590551180000000000
@@ -9282,6 +10051,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -9292,10 +10062,16 @@
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 355.275820000000000000
         Width = 755.906000000000000000
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 1.889763780000010000
           Width = 75.590551180000000000
@@ -9307,12 +10083,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetResumoAnalitico."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 1.889763780000010000
           Width = 75.590551180000000000
@@ -9324,6 +10102,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -9332,6 +10111,7 @@
           ParentFont = False
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 484.441250000000000000
           Top = 1.889763780000010000
           Width = 109.606370000000000000
@@ -9341,6 +10121,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendedor:')
@@ -9349,11 +10130,17 @@
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 219.212740000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetResumoAnalitico."TABELA_DESCRICAO"'
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9366,6 +10153,7 @@
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 3.779529999999994000
           Width = 529.134199999999900000
@@ -9375,6 +10163,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             
               'Tabela de Pre'#231'o:  [frxDBDatasetResumoAnalitico."TABELA_DESCRICAO' +
@@ -9392,6 +10181,7 @@
   end
   object fdqryREL_RESUMO_ITENS: TFDQuery
     Connection = DMBase.fdconBase
+    Transaction = fdtrnsVendedor
     SQL.Strings = (
       'select'
       '    sp_relatorio_resumo_itens.pev_vendedor,'
@@ -9599,11 +10389,12 @@
       'VALOR_ACRESCIMO=VALOR_ACRESCIMO')
     DataSet = fdqryREL_RESUMO_ITENS
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 1027
     Top = 421
   end
   object frxREL_RESUMO_ITENS: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -9666,6 +10457,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -9675,6 +10467,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -9684,6 +10477,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -9693,6 +10487,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -9701,6 +10496,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -9709,6 +10505,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -9724,12 +10521,19 @@
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
       Frame.Typ = [ftBottom]
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 92.598425200000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Top = 73.149660000000000000
           Width = 755.906000000000000000
           Height = 18.897650000000000000
@@ -9742,6 +10546,7 @@
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Width = 525.354670000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9749,11 +10554,13 @@
           Font.Height = -19
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 30.236240000000000000
           Width = 525.354670000000000000
           Height = 26.456710000000000000
@@ -9762,12 +10569,14 @@
           Font.Height = -9
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 57.252010000000000000
           Width = 272.126160000000000000
           Height = 15.118120000000000000
@@ -9777,12 +10586,14 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: [Date] Hora: [Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 525.795610000000000000
           Top = 4.338590000000000000
           Width = 226.771800000000000000
@@ -9792,6 +10603,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -9799,6 +10611,7 @@
           VAlign = vaCenter
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 236.023810000000000000
           Top = 74.929190000000000000
           Width = 359.055350000000000000
@@ -9808,11 +10621,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Raz'#227'o Social')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -9822,12 +10637,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Top = 74.929190000000000000
           Width = 75.590541420000000000
           Height = 15.118120000000000000
@@ -9836,12 +10653,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Local Venda')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 79.370130000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -9851,12 +10670,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Data')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Left = 157.519790000000000000
           Top = 74.929190000000000000
           Width = 75.590541420000000000
@@ -9866,6 +10687,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'C'#243'd. Venda')
@@ -9874,10 +10696,16 @@
       end
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 570.709030000000000000
         Width = 755.906000000000000000
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 0.897649999999998700
           Width = 430.866420000000000000
@@ -9888,12 +10716,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 0.897649999999998700
           Width = 75.590600000000000000
@@ -9903,6 +10733,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -9911,11 +10742,17 @@
       end
       object GroupHeader1: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 173.858380000000000000
         Width = 755.906000000000000000
         Condition = '<frxDBDatasetResumoItens."NOME_VENDEDOR">'
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677165354330700000
           Font.Charset = DEFAULT_CHARSET
@@ -9928,6 +10765,7 @@
           ParentFont = False
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 3.779529999999994000
           Width = 529.134200000000000000
@@ -9937,6 +10775,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             
               'Nome Vendedor: [frxDBDatasetResumoItens."PEV_VENDEDOR"] - [frxDB' +
@@ -9951,11 +10790,17 @@
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 219.212740000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetResumoItens."TABELA_DESCRICAO"'
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677165350000000000
           Font.Charset = DEFAULT_CHARSET
@@ -9968,6 +10813,7 @@
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.779530000000000000
           Top = 3.779529999999994000
           Width = 529.134200000000000000
@@ -9977,6 +10823,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             
               'Tabela de Pre'#231'o:  [frxDBDatasetResumoItens."TABELA_DESCRICAO"] /' +
@@ -9992,6 +10839,11 @@
       end
       object MasterData2: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 321.260050000000000000
         Width = 755.906000000000000000
@@ -9999,6 +10851,7 @@
         DataSetName = 'frxDBDatasetResumoItens'
         RowCount = 0
         object frxDBDatasetResumoItensPRODUTO_ID: TfrxMemoView
+          AllowVectorExport = True
           Top = 3.779530000000022000
           Width = 75.590541420000000000
           Height = 15.118110240000000000
@@ -10010,12 +10863,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."PRODUTO_ID"]')
           ParentFont = False
         end
         object frxDBDatasetResumoItensPRODUTO_DESCRICAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 78.370130000000000000
           Top = 3.779530000000022000
           Width = 408.189240000000000000
@@ -10028,11 +10883,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."PRODUTO_DESCRICAO"]')
           ParentFont = False
         end
         object frxDBDatasetResumoItensPRODUTO_UNIDADE: TfrxMemoView
+          AllowVectorExport = True
           Left = 489.543600000000000000
           Top = 3.779530000000022000
           Width = 34.015770000000000000
@@ -10045,11 +10902,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."PRODUTO_UNIDADE"]')
           ParentFont = False
         end
         object frxDBDatasetResumoItensPRODUTO_QTD: TfrxMemoView
+          AllowVectorExport = True
           Left = 526.236550000000000000
           Top = 3.779530000000022000
           Width = 71.811070000000000000
@@ -10064,12 +10923,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."PRODUTO_QTD"]')
           ParentFont = False
         end
         object frxDBDatasetResumoItensPRODUTO_UNIT: TfrxMemoView
+          AllowVectorExport = True
           Left = 600.488560000000000000
           Top = 3.779530000000022000
           Width = 75.590600000000000000
@@ -10084,12 +10945,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."PRODUTO_UNIT"]')
           ParentFont = False
         end
         object frxDBDatasetResumoItensPRODUTO_TOTAL: TfrxMemoView
+          AllowVectorExport = True
           Left = 677.858690000000000000
           Top = 3.779530000000022000
           Width = 75.590541420000000000
@@ -10104,6 +10967,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."PRODUTO_TOTAL"]')
@@ -10112,12 +10976,18 @@
       end
       object GroupHeader3: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 34.015770000000000000
         Top = 264.567100000000000000
         Width = 755.906000000000000000
         Condition = '<frxDBDatasetResumoItens."VENDA_ID">'
         object Memo1: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 34.015770000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -10130,6 +11000,7 @@
           ParentFont = False
         end
         object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 237.023810000000000000
           Top = 3.779530000000022000
           Width = 328.819110000000000000
@@ -10141,6 +11012,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             
               '[frxDBDatasetResumoItens."CLIENTE_ID"] - [frxDBDatasetResumoIten' +
@@ -10153,6 +11025,7 @@
             end>
         end
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Left = 1.000000000000000000
           Top = 3.779530000000022000
           Width = 75.590541420000000000
@@ -10164,12 +11037,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."LOCAL_VENDA"]')
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Left = 80.370130000000000000
           Top = 3.779530000000022000
           Width = 75.590541420000000000
@@ -10181,12 +11056,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."DATA_VENDA"]')
           ParentFont = False
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Left = 158.519790000000000000
           Top = 3.779530000000022000
           Width = 75.590541420000000000
@@ -10198,12 +11075,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."VENDA_ID"]')
           ParentFont = False
         end
         object Memo41: TfrxMemoView
+          AllowVectorExport = True
           Top = 18.456709999999990000
           Width = 75.590541420000000000
           Height = 15.118110240000000000
@@ -10214,12 +11093,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
           ParentFont = False
         end
         object Memo42: TfrxMemoView
+          AllowVectorExport = True
           Left = 78.370130000000000000
           Top = 18.456709999999990000
           Width = 408.189240000000000000
@@ -10231,11 +11112,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Descri'#231#227'o do Produto')
           ParentFont = False
         end
         object Memo43: TfrxMemoView
+          AllowVectorExport = True
           Left = 489.543600000000000000
           Top = 18.456709999999990000
           Width = 34.015770000000000000
@@ -10247,11 +11130,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Unid.')
           ParentFont = False
         end
         object Memo44: TfrxMemoView
+          AllowVectorExport = True
           Left = 526.236550000000000000
           Top = 18.456709999999990000
           Width = 71.811070000000000000
@@ -10263,12 +11148,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Quantidade')
           ParentFont = False
         end
         object Memo45: TfrxMemoView
+          AllowVectorExport = True
           Left = 600.488560000000000000
           Top = 18.456709999999990000
           Width = 75.590600000000000000
@@ -10280,12 +11167,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Unit'#225'rio')
           ParentFont = False
         end
         object Memo46: TfrxMemoView
+          AllowVectorExport = True
           Left = 677.858690000000000000
           Top = 18.456709999999990000
           Width = 75.590541420000000000
@@ -10297,6 +11186,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Item')
@@ -10305,11 +11195,17 @@
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 366.614410000000000000
         Width = 755.906000000000000000
         object Memo18: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -10321,6 +11217,7 @@
           ParentFont = False
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 602.047620000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10332,12 +11229,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Valor Total: [frxDBDatasetResumoItens."VALOR_TOTAL"]')
           ParentFont = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 446.464750000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10349,12 +11248,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Acr'#233's.:')
           ParentFont = False
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Left = 286.944960000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10364,12 +11265,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Desconto:')
           ParentFont = False
         end
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Left = 362.874150000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10381,12 +11284,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."VALOR_DESCONTO"]')
           ParentFont = False
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Left = 521.614410000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10398,12 +11303,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."VALOR_ACRESCIMO"]')
           ParentFont = False
         end
         object Memo30: TfrxMemoView
+          AllowVectorExport = True
           Left = 677.858680240000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10415,6 +11322,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetResumoItens."VALOR_TOTAL"]')
@@ -10423,11 +11331,17 @@
       end
       object GroupFooter2: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 408.189240000000000000
         Width = 755.906000000000000000
         object Memo21: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -10439,6 +11353,7 @@
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 602.047620000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10450,12 +11365,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total Tab: [frxDBDatasetResumoItens."VALOR_TOTAL"]')
           ParentFont = False
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 435.685220000000000000
           Top = 2.000000000000000000
           Width = 79.370081180000000000
@@ -10467,12 +11384,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Com Tab:')
           ParentFont = False
         end
         object Memo31: TfrxMemoView
+          AllowVectorExport = True
           Left = 514.614410000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10484,6 +11403,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -10492,6 +11412,7 @@
           ParentFont = False
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 677.858680240000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10503,6 +11424,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetResumoItens."PRODUTO_TOTAL">,MasterData2)]')
@@ -10511,11 +11433,17 @@
       end
       object GroupFooter3: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 449.764070000000000000
         Width = 755.906000000000000000
         object Memo33: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -10527,6 +11455,7 @@
           ParentFont = False
         end
         object Memo34: TfrxMemoView
+          AllowVectorExport = True
           Left = 602.047620000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10538,12 +11467,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Tot Vend: [frxDBDatasetResumoItens."VALOR_TOTAL"]')
           ParentFont = False
         end
         object Memo35: TfrxMemoView
+          AllowVectorExport = True
           Left = 435.685220000000000000
           Top = 2.000000000000000000
           Width = 79.370081180000000000
@@ -10555,12 +11486,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Com Vend:')
           ParentFont = False
         end
         object Memo36: TfrxMemoView
+          AllowVectorExport = True
           Left = 514.614410000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10572,6 +11505,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -10580,6 +11514,7 @@
           ParentFont = False
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Left = 677.858680240000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -10591,6 +11526,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetResumoItens."PRODUTO_TOTAL">,MasterData2)]')
@@ -10599,11 +11535,17 @@
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 529.134199999999900000
         Width = 755.906000000000000000
         object Memo40: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -10615,6 +11557,7 @@
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.268090000000000000
           Top = 1.889763779999953000
           Width = 79.370081180000000000
@@ -10626,12 +11569,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendido: [frxDBDatasetResumoItens."VALOR_TOTAL"]')
           ParentFont = False
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 428.126160000000000000
           Top = 1.889763779999953000
           Width = 86.929141180000000000
@@ -10643,12 +11588,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Comiss'#227'o:')
           ParentFont = False
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 514.614410000000000000
           Top = 1.889763779999953000
           Width = 75.590551180000000000
@@ -10660,6 +11607,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -10668,6 +11616,7 @@
           ParentFont = False
         end
         object Memo39: TfrxMemoView
+          AllowVectorExport = True
           Left = 677.858680240000000000
           Top = 1.889763779999953000
           Width = 75.590551180000000000
@@ -10679,6 +11628,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetResumoItens."PRODUTO_TOTAL">,MasterData2)]')
@@ -10688,7 +11638,7 @@
     end
   end
   object frxCOMISSAO_ANALITICO_MR: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -10755,6 +11705,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -10764,6 +11715,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -10773,6 +11725,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -10782,6 +11735,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -10790,6 +11744,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -10798,6 +11753,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -10813,12 +11769,19 @@
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
       Frame.Typ = [ftBottom]
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 105.826840000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.149660000000000000
           Width = 755.906000000000000000
           Height = 22.677180000000000000
@@ -10831,6 +11794,7 @@
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Width = 374.173470000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -10838,11 +11802,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 34.236240000000000000
           Width = 374.173470000000000000
           Height = 18.897650000000000000
@@ -10851,12 +11817,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 64.252010000000000000
           Width = 60.472480000000000000
           Height = 15.118120000000000000
@@ -10866,12 +11834,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 151.960730000000000000
           Top = 64.252053940000000000
           Width = 37.795300000000000000
@@ -10882,12 +11852,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Date: TfrxMemoView
+          AllowVectorExport = True
           Left = 65.031540000000000000
           Top = 64.252053940000000000
           Width = 79.370130000000000000
@@ -10898,12 +11870,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Time: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 64.252010000000000000
           Width = 64.252010000000000000
@@ -10914,12 +11888,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 4.338590000000000000
           Width = 359.055350000000000000
@@ -10929,6 +11905,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -10936,6 +11913,7 @@
           VAlign = vaCenter
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Top = 87.929190000000000000
           Width = 68.031508270000000000
           Height = 15.118120000000000000
@@ -10944,12 +11922,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Venda')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 87.929190000000000000
           Width = 359.055350000000000000
@@ -10959,11 +11939,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Raz'#227'o Social')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 86.149660000000000000
           Width = 75.590541420000000000
@@ -10973,12 +11955,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 86.149660000000000000
           Width = 75.590541420000000000
@@ -10988,12 +11972,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 87.929190000000000000
           Width = 64.252010000000000000
@@ -11003,6 +11989,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Faturado')
@@ -11011,6 +11998,11 @@
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637795275590000
         Top = 291.023810000000000000
         Width = 755.906000000000000000
@@ -11020,6 +12012,7 @@
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637795275590000
           Font.Charset = DEFAULT_CHARSET
@@ -11031,6 +12024,7 @@
           ParentFont = False
         end
         object frxDBDataset1PDV_VENDEDOR: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.511811023622047000
           Width = 68.031496060000000000
           Height = 15.118120000000000000
@@ -11041,12 +12035,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."PDV_ID"]')
           ParentFont = False
         end
         object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 1.511811023622047000
           Width = 359.055169370000000000
@@ -11059,11 +12055,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."CLI_RSOCIAL_NOME"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 1.511811023622047000
           Width = 75.590600000000000000
@@ -11078,12 +12076,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."VALOR_TOTAL"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 1.511811023622047000
           Width = 75.590541420000000000
@@ -11096,12 +12096,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."VALOR_COMISSAO"]')
           ParentFont = False
         end
         object frxDBDatasetComissaoAnaliticoPDV_DT_FATURAMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 1.511811023622047000
           Width = 64.252010000000000000
@@ -11114,6 +12116,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnalitico."RIT_DT_ACAO"]')
@@ -11122,12 +12125,18 @@
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 245.669450000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetComissaoAnalitico."VDR_FANTASIA_APELIDO"'
         object Memo16: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -11147,11 +12156,17 @@
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 332.598640000000000000
         Width = 755.906000000000000000
         object Memo19: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -11163,6 +12178,7 @@
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -11172,12 +12188,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoAnalitico."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -11189,6 +12207,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -11197,6 +12216,7 @@
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000000000
           Top = 2.000000000000000000
           Width = 94.488250000000000000
@@ -11206,6 +12226,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendedor:')
@@ -11214,10 +12235,16 @@
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 415.748300000000000000
         Width = 755.906000000000000000
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 3.779530000000020000
           Width = 75.590551180000000000
@@ -11227,12 +12254,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoAnalitico."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 3.779530000000020000
           Width = 75.590551180000000000
@@ -11244,6 +12273,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -11252,6 +12282,7 @@
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.653543307087000000
           Top = 3.779530000000020000
           Width = 94.488250000000000000
@@ -11261,6 +12292,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -11269,11 +12301,17 @@
       end
       object Header1: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 37.795300000000000000
         Top = 185.196970000000000000
         Width = 755.906000000000000000
         object Memo6: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 37.795300000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -11299,12 +12337,20 @@
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object PageHeader2: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 105.826840000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.149660000000000000
           Width = 755.906000000000000000
           Height = 22.677180000000000000
@@ -11317,6 +12363,7 @@
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Width = 374.173470000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -11324,11 +12371,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Top = 34.236240000000000000
           Width = 374.173470000000000000
           Height = 18.897650000000000000
@@ -11337,12 +12386,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Top = 64.252010000000000000
           Width = 60.472480000000000000
           Height = 15.118120000000000000
@@ -11352,12 +12403,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Left = 151.960730000000000000
           Top = 64.252053940000000000
           Width = 37.795300000000000000
@@ -11368,12 +12421,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Left = 65.031540000000000000
           Top = 64.252053940000000000
           Width = 79.370130000000000000
@@ -11384,12 +12439,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 64.252010000000000000
           Width = 64.252010000000000000
@@ -11400,12 +12457,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 4.338590000000000000
           Width = 359.055350000000000000
@@ -11415,6 +12474,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -11422,6 +12482,7 @@
           VAlign = vaCenter
         end
         object Memo30: TfrxMemoView
+          AllowVectorExport = True
           Top = 87.929190000000000000
           Width = 68.031508270000000000
           Height = 15.118120000000000000
@@ -11430,12 +12491,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Venda')
           ParentFont = False
         end
         object Memo31: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 87.929190000000000000
           Width = 359.055350000000000000
@@ -11445,11 +12508,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Raz'#227'o Social')
           ParentFont = False
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 86.149660000000000000
           Width = 75.590541420000000000
@@ -11459,12 +12524,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 86.149660000000000000
           Width = 75.590541420000000000
@@ -11474,12 +12541,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo34: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 87.929190000000000000
           Width = 64.252010000000000000
@@ -11489,6 +12558,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Recebido')
@@ -11497,11 +12567,17 @@
       end
       object Header2: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 37.795300000000000000
         Top = 185.196970000000000000
         Width = 755.906000000000000000
         object Memo35: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 37.795300000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -11520,6 +12596,11 @@
       end
       object MasterData2: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637795275590000
         Top = 291.023810000000000000
         Width = 755.906000000000000000
@@ -11529,6 +12610,7 @@
         RowCount = 0
         object Memo36: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637795275590000
           Font.Charset = DEFAULT_CHARSET
@@ -11540,6 +12622,7 @@
           ParentFont = False
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.511811023622047000
           Width = 68.031496060000000000
           Height = 15.118120000000000000
@@ -11550,12 +12633,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnaliticoMR."PDV_ID"]')
           ParentFont = False
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 1.511811023622047000
           Width = 359.055169370000000000
@@ -11567,11 +12652,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnaliticoMR."CLI_RSOCIAL_NOME"]')
           ParentFont = False
         end
         object Memo39: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 1.511811023622047000
           Width = 75.590600000000000000
@@ -11585,12 +12672,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnaliticoMR."VALOR_TOTAL"]')
           ParentFont = False
         end
         object Memo40: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 1.511811023622047000
           Width = 75.590541420000000000
@@ -11602,12 +12691,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnaliticoMR."VALOR_COMISSAO"]')
           ParentFont = False
         end
         object Memo41: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 1.511811023622047000
           Width = 64.252010000000000000
@@ -11619,6 +12710,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoAnaliticoMR."RIT_DT_ACAO"]')
@@ -11627,12 +12719,18 @@
       end
       object GroupHeader1: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 245.669450000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetComissaoAnaliticoMR."VDR_FANTASIA_APELIDO"'
         object Memo42: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -11652,11 +12750,17 @@
       end
       object GroupFooter2: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 332.598640000000000000
         Width = 755.906000000000000000
         object Memo44: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -11668,6 +12772,7 @@
           ParentFont = False
         end
         object Memo45: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -11677,6 +12782,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -11685,6 +12791,7 @@
           ParentFont = False
         end
         object Memo46: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -11696,6 +12803,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -11704,6 +12812,7 @@
           ParentFont = False
         end
         object Memo47: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000000000
           Top = 2.000000000000000000
           Width = 94.488250000000000000
@@ -11713,6 +12822,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendedor:')
@@ -11721,10 +12831,16 @@
       end
       object ReportSummary2: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 415.748300000000000000
         Width = 755.906000000000000000
         object Memo48: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 3.779530000000000000
           Width = 75.590551180000000000
@@ -11734,6 +12850,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -11742,6 +12859,7 @@
           ParentFont = False
         end
         object Memo49: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 3.779530000000000000
           Width = 75.590551180000000000
@@ -11753,6 +12871,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -11761,6 +12880,7 @@
           ParentFont = False
         end
         object Memo50: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.653543307087000000
           Top = 3.779530000000000000
           Width = 94.488250000000000000
@@ -11770,6 +12890,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -11779,7 +12900,7 @@
     end
   end
   object frxCOMISSAO_SINTETICO_MR: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -11846,6 +12967,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -11855,6 +12977,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -11864,6 +12987,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -11873,6 +12997,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -11881,6 +13006,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -11889,6 +13015,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -11903,12 +13030,20 @@
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 105.826840000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.149660000000000000
           Width = 755.906000000000000000
           Height = 22.677180000000000000
@@ -11921,6 +13056,7 @@
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Width = 374.173470000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -11928,11 +13064,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 34.236240000000000000
           Width = 374.173470000000000000
           Height = 18.897650000000000000
@@ -11941,12 +13079,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 64.252010000000000000
           Width = 60.472480000000000000
           Height = 15.118120000000000000
@@ -11956,6 +13096,7 @@
           Font.Height = -12
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
@@ -11963,6 +13104,7 @@
           VAlign = vaCenter
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 151.960730000000000000
           Top = 64.252010000000000000
           Width = 37.795300000000000000
@@ -11973,6 +13115,7 @@
           Font.Height = -12
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
@@ -11980,6 +13123,7 @@
           VAlign = vaCenter
         end
         object Date: TfrxMemoView
+          AllowVectorExport = True
           Left = 65.031540000000000000
           Top = 64.252010000000000000
           Width = 79.370130000000000000
@@ -11990,6 +13134,7 @@
           Font.Height = -12
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
@@ -11997,6 +13142,7 @@
           VAlign = vaCenter
         end
         object Time: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 64.252010000000000000
           Width = 64.252010000000000000
@@ -12007,6 +13153,7 @@
           Font.Height = -12
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
@@ -12014,6 +13161,7 @@
           VAlign = vaCenter
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 4.338590000000000000
           Width = 359.055350000000000000
@@ -12023,6 +13171,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -12030,6 +13179,7 @@
           VAlign = vaCenter
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Top = 84.929190000000000000
           Width = 52.913388270000000000
           Height = 18.897650000000000000
@@ -12038,12 +13188,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 56.692950000000000000
           Top = 84.929190000000000000
           Width = 309.921460000000000000
@@ -12053,11 +13205,13 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Vendedor')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 501.913730000000000000
           Top = 83.149660000000000000
           Width = 60.472440940000000000
@@ -12067,12 +13221,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '(%)')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 566.386210000000000000
           Top = 83.149660000000000000
           Width = 90.708661420000000000
@@ -12082,12 +13238,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 660.858690000000000000
           Top = 83.149660000000000000
           Width = 90.708661420000000000
@@ -12097,12 +13255,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
+          AllowVectorExport = True
           Left = 268.346630000000000000
           Top = 64.252010000000000000
           Width = 75.590600000000000000
@@ -12112,6 +13272,7 @@
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina: [Page#]')
@@ -12122,6 +13283,11 @@
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 24.566943780000000000
         Top = 245.669450000000000000
         Width = 755.906000000000000000
@@ -12131,6 +13297,7 @@
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 24.566943780000000000
           DisplayFormat.FormatStr = '%2.2n'
@@ -12144,25 +13311,30 @@
           ParentFont = False
         end
         object frxDBDataset1PDV_VENDEDOR: TfrxMemoView
+          AllowVectorExport = True
           Left = 3.779530000000000000
           Top = 3.889763780000010000
           Width = 49.133858270000000000
           Height = 18.897650000000000000
           DataSetName = 'frxDBDatasetComissao'
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VDR_ID"]')
         end
         object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 56.692950000000000000
           Top = 3.889763780000010000
           Width = 421.205010000000000000
           Height = 18.897650000000000000
           DataSetName = 'frxDBDatasetComissao'
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VDR_FANTASIA_APELIDO"]')
         end
         object frxDBDataset1VDR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 501.913730000000000000
           Top = 3.889763780000010000
           Width = 60.472480000000000000
@@ -12170,11 +13342,13 @@
           DataSetName = 'frxDBDatasetComissao'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VDR_COMISSAO"]')
         end
         object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          AllowVectorExport = True
           Left = 566.386210000000000000
           Top = 3.889763780000010000
           Width = 90.708720000000000000
@@ -12182,11 +13356,13 @@
           DataSetName = 'frxDBDatasetComissao'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VALOR_TOTAL"]')
         end
         object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 660.858690000000000000
           Top = 3.889763780000010000
           Width = 90.708661420000000000
@@ -12194,6 +13370,7 @@
           DataSetName = 'frxDBDatasetComissao'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSintetico."VALOR_COMISSAO"]')
@@ -12201,27 +13378,36 @@
       end
       object Footer1: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 34.015770000000000000
         Top = 294.803340000000000000
         Width = 755.906000000000000000
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 562.606680000000000000
           Top = 3.779530000000000000
           Width = 94.488250000000000000
           Height = 18.897650000000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoSintetico."VALOR_TOTAL">,MasterData1)]')
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 660.858690000000000000
           Top = 3.779530000000000000
           Width = 90.708661420000000000
           Height = 18.897650000000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -12231,11 +13417,17 @@
       end
       object Header1: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 37.795300000000000000
         Top = 185.196970000000000000
         Width = 755.906000000000000000
         object Memo6: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 37.795300000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -12261,13 +13453,21 @@
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object Header2: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 37.795300000000000000
         Top = 185.196970000000000000
         Width = 755.906000000000000000
         object Memo3: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 37.795300000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -12286,6 +13486,11 @@
       end
       object MasterData2: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 24.566943780000000000
         Top = 245.669450000000000000
         Width = 755.906000000000000000
@@ -12295,6 +13500,7 @@
         RowCount = 0
         object Memo7: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 24.566943780000000000
           DisplayFormat.FormatStr = '%2.2n'
@@ -12308,6 +13514,7 @@
           ParentFont = False
         end
         object Memo16: TfrxMemoView
+          AllowVectorExport = True
           Left = 3.779530000000000000
           Top = 3.889763780000000000
           Width = 49.133858270000000000
@@ -12315,11 +13522,13 @@
           DataField = 'VDR_ID'
           DataSet = frxdbdtstCOMISSAO_SINT_MR
           DataSetName = 'frxDBDatasetComissaoSinteticoMR'
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSinteticoMR."VDR_ID"]')
         end
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 56.692950000000000000
           Top = 3.889763780000000000
           Width = 421.205010000000000000
@@ -12327,10 +13536,12 @@
           DataField = 'VDR_FANTASIA_APELIDO'
           DataSet = frxdbdtstCOMISSAO_SINT_MR
           DataSetName = 'frxDBDatasetComissaoSinteticoMR'
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSinteticoMR."VDR_FANTASIA_APELIDO"]')
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 501.913730000000000000
           Top = 3.889763780000000000
           Width = 60.472480000000000000
@@ -12340,11 +13551,13 @@
           DataSetName = 'frxDBDatasetComissaoSinteticoMR'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSinteticoMR."VDR_COMISSAO"]')
         end
         object Memo19: TfrxMemoView
+          AllowVectorExport = True
           Left = 566.386210000000000000
           Top = 3.889763780000000000
           Width = 90.708720000000000000
@@ -12354,11 +13567,13 @@
           DataSetName = 'frxDBDatasetComissaoSinteticoMR'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSinteticoMR."VALOR_TOTAL"]')
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 660.858690000000000000
           Top = 3.889763780000000000
           Width = 90.708661420000000000
@@ -12368,6 +13583,7 @@
           DataSetName = 'frxDBDatasetComissaoSinteticoMR'
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoSinteticoMR."VALOR_COMISSAO"]')
@@ -12375,16 +13591,23 @@
       end
       object Footer2: TfrxFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 34.015770000000000000
         Top = 294.803340000000000000
         Width = 755.906000000000000000
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 562.606680000000000000
           Top = 3.779530000000000000
           Width = 94.488250000000000000
           Height = 18.897650000000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -12392,12 +13615,14 @@
               ')]')
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 660.858690000000000000
           Top = 3.779530000000000000
           Width = 90.708661420000000000
           Height = 18.897650000000000000
           DisplayFormat.FormatStr = '%2.2n'
           DisplayFormat.Kind = fkNumeric
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -12405,6 +13630,7 @@
               'ta2)]')
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Left = 2.779530000000000000
           Top = 0.779530000000000000
           Width = 381.732530000000000000
@@ -12414,6 +13640,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             
@@ -12425,10 +13652,16 @@
       end
       object PageHeader2: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 105.826840000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.149660000000000000
           Width = 755.906000000000000000
           Height = 22.677180000000000000
@@ -12441,6 +13674,7 @@
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Width = 374.173470000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -12448,11 +13682,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Top = 34.236240000000000000
           Width = 374.173470000000000000
           Height = 18.897650000000000000
@@ -12461,12 +13697,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Top = 64.252010000000000000
           Width = 60.472480000000000000
           Height = 15.118120000000000000
@@ -12476,6 +13714,7 @@
           Font.Height = -12
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: ')
           ParentFont = False
@@ -12483,6 +13722,7 @@
           VAlign = vaCenter
         end
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Left = 151.960730000000000000
           Top = 64.252010000000000000
           Width = 37.795300000000000000
@@ -12493,6 +13733,7 @@
           Font.Height = -12
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
@@ -12500,6 +13741,7 @@
           VAlign = vaCenter
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Left = 65.031540000000000000
           Top = 64.252010000000000000
           Width = 79.370130000000000000
@@ -12510,6 +13752,7 @@
           Font.Height = -12
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date]')
           ParentFont = False
@@ -12517,6 +13760,7 @@
           VAlign = vaCenter
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 64.252010000000000000
           Width = 64.252010000000000000
@@ -12527,6 +13771,7 @@
           Font.Height = -12
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
@@ -12534,6 +13779,7 @@
           VAlign = vaCenter
         end
         object Memo30: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 4.338590000000000000
           Width = 359.055350000000000000
@@ -12543,6 +13789,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -12550,6 +13797,7 @@
           VAlign = vaCenter
         end
         object Memo31: TfrxMemoView
+          AllowVectorExport = True
           Top = 84.929190000000000000
           Width = 52.913388270000000000
           Height = 18.897650000000000000
@@ -12558,12 +13806,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'digo')
           ParentFont = False
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 56.692950000000000000
           Top = 84.929190000000000000
           Width = 309.921460000000000000
@@ -12573,11 +13823,13 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Nome Vendedor')
           ParentFont = False
         end
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Left = 501.913730000000000000
           Top = 83.149660000000000000
           Width = 60.472440940000000000
@@ -12587,12 +13839,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '(%)')
           ParentFont = False
         end
         object Memo34: TfrxMemoView
+          AllowVectorExport = True
           Left = 566.386210000000000000
           Top = 83.149660000000000000
           Width = 90.708661420000000000
@@ -12602,12 +13856,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo35: TfrxMemoView
+          AllowVectorExport = True
           Left = 660.858690000000000000
           Top = 83.149660000000000000
           Width = 90.708661420000000000
@@ -12617,12 +13873,14 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo36: TfrxMemoView
+          AllowVectorExport = True
           Left = 268.346630000000000000
           Top = 64.252010000000000000
           Width = 75.590600000000000000
@@ -12632,6 +13890,7 @@
           Font.Height = -12
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina: [Page#]')
@@ -12828,12 +14087,12 @@
       'VALOR_COMISSAO=VALOR_COMISSAO')
     DataSet = fdqryREL_COMISSAO_SINT_MR
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 96
     Top = 571
   end
   object fdqryREL_COMISSAO_ANA_MR: TFDQuery
     Connection = DMBase.fdconBase
-    Transaction = fdtrnsVendedor
     SQL.Strings = (
       'select'
       '  tb_recebimento_item.rit_dt_acao,'
@@ -12980,6 +14239,7 @@
       'VALOR_COMISSAO=VALOR_COMISSAO')
     DataSet = fdqryREL_COMISSAO_ANA_MR
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 278
     Top = 571
   end
@@ -13160,11 +14420,12 @@
       'REC_DOCUMENTO=REC_DOCUMENTO')
     DataSet = fdqryREL_COMISSAO_DET_MR
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 462
     Top = 571
   end
   object frxrprtCOMISSAO_DET_MR: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -13231,6 +14492,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -13240,6 +14502,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -13249,6 +14512,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -13258,6 +14522,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -13266,6 +14531,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -13274,6 +14540,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -13289,12 +14556,19 @@
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
       Frame.Typ = [ftBottom]
+      MirrorMode = []
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 102.047310000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.149660000000000000
           Width = 755.906000000000000000
           Height = 18.897650000000000000
@@ -13307,6 +14581,7 @@
           ParentFont = False
         end
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Width = 374.173470000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -13314,11 +14589,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 34.236240000000000000
           Width = 374.173470000000000000
           Height = 18.897650000000000000
@@ -13327,12 +14604,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Top = 64.252010000000000000
           Width = 139.842610000000000000
           Height = 15.118120000000000000
@@ -13342,12 +14621,14 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: [Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 151.960730000000000000
           Top = 64.252053940000000000
           Width = 37.795300000000000000
@@ -13358,12 +14639,14 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Time: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 64.252010000000000000
           Width = 64.252010000000000000
@@ -13374,12 +14657,14 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 4.338590000000000000
           Width = 359.055350000000000000
@@ -13389,6 +14674,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -13396,6 +14682,7 @@
           VAlign = vaCenter
         end
         object Memo10: TfrxMemoView
+          AllowVectorExport = True
           Top = 84.929190000000000000
           Width = 68.031508270000000000
           Height = 15.118120000000000000
@@ -13404,12 +14691,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Documento')
           ParentFont = False
         end
         object Memo11: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 84.929190000000000000
           Width = 359.055350000000000000
@@ -13419,11 +14708,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Raz'#227'o Social')
           ParentFont = False
         end
         object Memo13: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 84.929190000000000000
           Width = 75.590541420000000000
@@ -13433,12 +14724,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo14: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 84.929190000000000000
           Width = 75.590541420000000000
@@ -13448,12 +14741,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 84.929190000000000000
           Width = 64.252010000000000000
@@ -13463,12 +14758,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Faturado')
           ParentFont = False
         end
         object Memo20: TfrxMemoView
+          AllowVectorExport = True
           Left = 496.897960000000000000
           Top = 84.929190000000000000
           Width = 98.267780000000000000
@@ -13480,11 +14777,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Forma Pgto')
           ParentFont = False
         end
         object Memo3: TfrxMemoView
+          AllowVectorExport = True
           Left = 291.023810000000000000
           Top = 64.252010000000000000
           Width = 75.590600000000000000
@@ -13494,6 +14793,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -13502,6 +14802,11 @@
       end
       object MasterData1: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637795275590000
         Top = 287.244280000000000000
         Width = 755.906000000000000000
@@ -13511,6 +14816,7 @@
         RowCount = 0
         object mmoLinha: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637795275590000
           Font.Charset = DEFAULT_CHARSET
@@ -13522,6 +14828,7 @@
           ParentFont = False
         end
         object frxDBDataset1PDV_VENDEDOR: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.511811023622047000
           Width = 68.031496060000000000
           Height = 15.118120000000000000
@@ -13532,12 +14839,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."REC_DOCUMENTO"]')
           ParentFont = False
         end
         object frxDBDataset1VDR_RSOCIAL_NOME: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 1.511811023622047000
           Width = 356.055169370000000000
@@ -13549,11 +14858,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."CLI_RSOCIAL_NOME"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_TOTAL: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 1.511811023622047000
           Width = 75.590600000000000000
@@ -13567,12 +14878,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."VALOR_TOTAL"]')
           ParentFont = False
         end
         object frxDBDataset1VALOR_COMISSAO: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 1.511811023622047000
           Width = 75.590541420000000000
@@ -13586,12 +14899,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."VALOR_COMISSAO"]')
           ParentFont = False
         end
         object frxDBDatasetComissaoAnaliticoPDV_DT_FATURAMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 1.511811023622047000
           Width = 64.252010000000000000
@@ -13603,12 +14918,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."RIT_DT_ACAO"]')
           ParentFont = False
         end
         object frxDBDatasetComissaoAnaliticoTIPO_PAGAMENTO: TfrxMemoView
+          AllowVectorExport = True
           Left = 496.897960000000000000
           Top = 1.511811023622047000
           Width = 98.267780000000000000
@@ -13620,6 +14937,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhado."TIPO_PAGAMENTO"]')
           ParentFont = False
@@ -13627,12 +14945,18 @@
       end
       object GroupHeader2: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 241.889920000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetComissaoDetalhado."VDR_FANTASIA_APELIDO"'
         object Memo16: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -13652,11 +14976,17 @@
       end
       object GroupFooter1: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897650000000000000
         Top = 328.819110000000000000
         Width = 755.906000000000000000
         object Memo19: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897650000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -13668,6 +14998,7 @@
           ParentFont = False
         end
         object Memo1: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -13679,12 +15010,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoDetalhado."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo15: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -13696,6 +15029,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -13704,6 +15038,7 @@
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000000000
           Top = 2.000000000000000000
           Width = 94.488250000000000000
@@ -13713,6 +15048,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendedor:')
@@ -13721,10 +15057,16 @@
       end
       object ReportSummary1: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 408.189240000000000000
         Width = 755.906000000000000000
         object Memo17: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 3.779530000000020000
           Width = 75.590551180000000000
@@ -13736,12 +15078,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoDetalhado."VALOR_TOTAL">,MasterData1)]')
           ParentFont = False
         end
         object Memo18: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 3.779530000000020000
           Width = 75.590551180000000000
@@ -13753,6 +15097,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -13761,6 +15106,7 @@
           ParentFont = False
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.653543307087000000
           Top = 3.779530000000020000
           Width = 94.488250000000000000
@@ -13770,6 +15116,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -13778,11 +15125,17 @@
       end
       object Header1: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 37.795300000000000000
         Top = 181.417440000000000000
         Width = 755.906000000000000000
         object Memo50: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 37.795300000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -13808,12 +15161,20 @@
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       object PageHeader2: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 102.047310000000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         object Memo6: TfrxMemoView
+          AllowVectorExport = True
           Top = 83.149660000000000000
           Width = 755.906000000000000000
           Height = 18.897650000000000000
@@ -13826,6 +15187,7 @@
           ParentFont = False
         end
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Width = 374.173470000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -13833,11 +15195,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vTituloRelatorio]')
           ParentFont = False
         end
         object Memo23: TfrxMemoView
+          AllowVectorExport = True
           Top = 34.236240000000000000
           Width = 374.173470000000000000
           Height = 18.897650000000000000
@@ -13846,12 +15210,14 @@
           Font.Height = -13
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
           WordWrap = False
         end
         object Memo24: TfrxMemoView
+          AllowVectorExport = True
           Top = 64.252010000000000000
           Width = 139.842610000000000000
           Height = 15.118120000000000000
@@ -13861,12 +15227,14 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Emiss'#227'o: [Date]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo25: TfrxMemoView
+          AllowVectorExport = True
           Left = 151.960730000000000000
           Top = 64.252053940000000000
           Width = 37.795300000000000000
@@ -13877,12 +15245,14 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Hora: ')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo27: TfrxMemoView
+          AllowVectorExport = True
           Left = 194.315090000000000000
           Top = 64.252010000000000000
           Width = 64.252010000000000000
@@ -13893,12 +15263,14 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Time]')
           ParentFont = False
           VAlign = vaBottom
         end
         object Memo28: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 4.338590000000000000
           Width = 359.055350000000000000
@@ -13908,6 +15280,7 @@
           Font.Height = -13
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -13915,6 +15288,7 @@
           VAlign = vaCenter
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Top = 84.929190000000000000
           Width = 68.031508270000000000
           Height = 15.118120000000000000
@@ -13923,12 +15297,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Documento')
           ParentFont = False
         end
         object Memo30: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 84.929190000000000000
           Width = 359.055350000000000000
@@ -13938,11 +15314,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Raz'#227'o Social')
           ParentFont = False
         end
         object Memo31: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 84.929190000000000000
           Width = 75.590541420000000000
@@ -13952,12 +15330,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Total')
           ParentFont = False
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 84.929190000000000000
           Width = 75.590541420000000000
@@ -13967,12 +15347,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
           ParentFont = False
         end
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 84.929190000000000000
           Width = 64.252010000000000000
@@ -13982,12 +15364,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Faturado')
           ParentFont = False
         end
         object Memo34: TfrxMemoView
+          AllowVectorExport = True
           Left = 496.897960000000000000
           Top = 84.929190000000000000
           Width = 98.267780000000000000
@@ -13999,11 +15383,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Forma Pgto')
           ParentFont = False
         end
         object Memo35: TfrxMemoView
+          AllowVectorExport = True
           Left = 291.023810000000000000
           Top = 64.252010000000000000
           Width = 75.590600000000000000
@@ -14013,6 +15399,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -14021,6 +15408,11 @@
       end
       object MasterData2: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897637800000000000
         Top = 287.244280000000000000
         Width = 755.906000000000000000
@@ -14030,6 +15422,7 @@
         RowCount = 0
         object Memo4: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897637800000000000
           Font.Charset = DEFAULT_CHARSET
@@ -14041,6 +15434,7 @@
           ParentFont = False
         end
         object Memo5: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.511811020000000000
           Width = 68.031496060000000000
           Height = 15.118120000000000000
@@ -14051,12 +15445,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhadoMR."REC_DOCUMENTO"]')
           ParentFont = False
         end
         object Memo36: TfrxMemoView
+          AllowVectorExport = True
           Left = 135.692950000000000000
           Top = 1.511811020000000000
           Width = 356.055169370000000000
@@ -14068,11 +15464,13 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhadoMR."CLI_RSOCIAL_NOME"]')
           ParentFont = False
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Left = 598.386210000000000000
           Top = 1.511811020000000000
           Width = 75.590600000000000000
@@ -14086,12 +15484,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhadoMR."VALOR_TOTAL"]')
           ParentFont = False
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 676.858690000000000000
           Top = 1.511811020000000000
           Width = 75.590541420000000000
@@ -14105,12 +15505,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhadoMR."VALOR_COMISSAO"]')
           ParentFont = False
         end
         object Memo39: TfrxMemoView
+          AllowVectorExport = True
           Left = 68.692950000000000000
           Top = 1.511811020000000000
           Width = 64.252010000000000000
@@ -14122,12 +15524,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhadoMR."RIT_DT_ACAO"]')
           ParentFont = False
         end
         object Memo40: TfrxMemoView
+          AllowVectorExport = True
           Left = 496.897960000000000000
           Top = 1.511811020000000000
           Width = 98.267780000000000000
@@ -14139,6 +15543,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoDetalhadoMR."TIPO_PAGAMENTO"]')
           ParentFont = False
@@ -14146,12 +15551,18 @@
       end
       object GroupHeader1: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 241.889920000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetComissaoDetalhadoMR."VDR_FANTASIA_APELIDO"'
         object Memo41: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677180000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -14171,11 +15582,17 @@
       end
       object GroupFooter2: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 18.897650000000000000
         Top = 328.819110000000000000
         Width = 755.906000000000000000
         object Memo43: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 18.897650000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -14187,6 +15604,7 @@
           ParentFont = False
         end
         object Memo44: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -14198,6 +15616,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -14206,6 +15625,7 @@
           ParentFont = False
         end
         object Memo45: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 2.000000000000000000
           Width = 75.590551180000000000
@@ -14217,6 +15637,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -14225,6 +15646,7 @@
           ParentFont = False
         end
         object Memo46: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.559370000000000000
           Top = 2.000000000000000000
           Width = 94.488250000000000000
@@ -14234,6 +15656,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Vendedor:')
@@ -14242,10 +15665,16 @@
       end
       object ReportSummary2: TfrxReportSummary
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 408.189240000000000000
         Width = 755.906000000000000000
         object Memo47: TfrxMemoView
+          AllowVectorExport = True
           Left = 597.165740000000000000
           Top = 3.779530000000000000
           Width = 75.590551180000000000
@@ -14257,6 +15686,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -14265,6 +15695,7 @@
           ParentFont = False
         end
         object Memo48: TfrxMemoView
+          AllowVectorExport = True
           Left = 675.638161420000000000
           Top = 3.779530000000000000
           Width = 75.590551180000000000
@@ -14276,6 +15707,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -14284,6 +15716,7 @@
           ParentFont = False
         end
         object Memo49: TfrxMemoView
+          AllowVectorExport = True
           Left = 499.653543307087000000
           Top = 3.779530000000000000
           Width = 94.488250000000000000
@@ -14293,6 +15726,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total Geral:')
@@ -14301,11 +15735,17 @@
       end
       object Header2: TfrxHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 37.795300000000000000
         Top = 181.417440000000000000
         Width = 755.906000000000000000
         object Memo51: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 37.795300000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -14535,11 +15975,12 @@
       'VALOR_COMISSAO=VALOR_COMISSAO')
     DataSet = fdqryCOMISSAO_PARMASOFT
     BCDToCurrency = False
+    DataSetOptions = []
     Left = 662
     Top = 571
   end
   object frxCOMISSAO_PARMASOFT: TfrxReport
-    Version = '5.3.16'
+    Version = '2023.1'
     DotMatrixReport = False
     IniFile = '\Software\Fast Reports'
     PreviewOptions.Buttons = [pbPrint, pbLoad, pbSave, pbExport, pbZoom, pbFind, pbOutline, pbPageSetup, pbTools, pbEdit, pbNavigator, pbExportQuick]
@@ -14587,6 +16028,7 @@
         Font.Height = -16
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -14596,6 +16038,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = clBlack
       end
       item
@@ -14605,6 +16048,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
         Fill.BackColor = 52479
       end
       item
@@ -14614,6 +16058,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
       end
       item
         Name = 'Group footer'
@@ -14622,6 +16067,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = [fsBold]
+        Frame.Typ = []
       end
       item
         Name = 'Header line'
@@ -14630,6 +16076,7 @@
         Font.Height = -13
         Font.Name = 'Arial'
         Font.Style = []
+        Frame.Typ = []
         Frame.Width = 2.000000000000000000
       end>
     object Data: TfrxDataPage
@@ -14644,14 +16091,22 @@
       RightMargin = 5.000000000000000000
       TopMargin = 10.000000000000000000
       BottomMargin = 10.000000000000000000
+      Frame.Typ = []
+      MirrorMode = []
       PrintIfEmpty = False
       object PageFooter1: TfrxPageFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 20.787401570000000000
         Top = 366.614410000000000000
         Width = 755.906000000000000000
         object Memo28: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 20.787401570000000000
           Font.Charset = DEFAULT_CHARSET
@@ -14664,6 +16119,7 @@
           ParentFont = False
         end
         object Memo4: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763779999950000
           Width = 446.179344760000000000
           Height = 17.007874015748000000
@@ -14673,12 +16129,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[Date] [Time]')
           ParentFont = False
         end
         object Memo5: TfrxMemoView
           Align = baRight
+          AllowVectorExport = True
           Left = 680.315400000000000000
           Top = 1.889763779999950000
           Width = 75.590600000000000000
@@ -14688,6 +16146,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'P'#225'gina [Page#]')
@@ -14696,11 +16155,17 @@
       end
       object PageHeader1: TfrxPageHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 60.472431180000000000
         Top = 18.897650000000000000
         Width = 755.906000000000000000
         OnBeforePrint = 'PageHeader1OnBeforePrint'
         object Memo8: TfrxMemoView
+          AllowVectorExport = True
           Top = 1.889763780000000000
           Width = 374.173470000000000000
           Height = 26.456710000000000000
@@ -14709,11 +16174,13 @@
           Font.Height = -21
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             'Comiss'#227'o por Recebimento Parmasoft')
           ParentFont = False
         end
         object vDescFiltro: TfrxMemoView
+          AllowVectorExport = True
           Top = 28.724409450000000000
           Width = 374.173470000000000000
           Height = 26.456710000000000000
@@ -14722,11 +16189,13 @@
           Font.Height = -11
           Font.Name = 'Microsoft Sans Serif'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[vDescFiltros]')
           ParentFont = False
         end
         object vNomeEmpresa: TfrxMemoView
+          AllowVectorExport = True
           Left = 393.512060000000000000
           Top = 1.889763780000000000
           Width = 359.055350000000000000
@@ -14736,6 +16205,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[vNomeEmpresa]')
@@ -14745,6 +16215,11 @@
       end
       object Sintetico: TfrxMasterData
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677165350000000000
         Top = 238.110390000000000000
         Width = 755.906000000000000000
@@ -14754,6 +16229,7 @@
         RowCount = 0
         object mmoLinhaRec: TfrxMemoView
           Align = baClient
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 22.677165350000000000
           Font.Charset = DEFAULT_CHARSET
@@ -14765,6 +16241,7 @@
           ParentFont = False
         end
         object Memo21: TfrxMemoView
+          AllowVectorExport = True
           Left = 206.763713620000000000
           Top = 2.889778430000000000
           Width = 396.850418110000000000
@@ -14777,6 +16254,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           Memo.UTF8W = (
             '[frxDBDatasetComissaoParmasoft."CLI_RSOCIAL_NOME"]')
           ParentFont = False
@@ -14784,6 +16262,7 @@
           VAlign = vaCenter
         end
         object Memo22: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 2.889778430000000000
           Width = 73.700787400000000000
@@ -14798,6 +16277,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoParmasoft."VALOR_COMISSAO"]')
@@ -14806,6 +16286,7 @@
           VAlign = vaCenter
         end
         object Memo29: TfrxMemoView
+          AllowVectorExport = True
           Left = 606.761904760000000000
           Top = 2.889778430000000000
           Width = 73.700787400000000000
@@ -14820,6 +16301,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoParmasoft."RIT_VALOR"]')
@@ -14828,6 +16310,7 @@
           VAlign = vaCenter
         end
         object Memo31: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.761904760000000000
           Top = 2.889775980000000000
           Width = 79.370130000000000000
@@ -14840,6 +16323,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[frxDBDatasetComissaoParmasoft."REC_ID"]')
@@ -14848,6 +16332,7 @@
           VAlign = vaCenter
         end
         object Memo2: TfrxMemoView
+          AllowVectorExport = True
           Left = 144.196970000000000000
           Top = 3.099566669999970000
           Width = 60.472480000000000000
@@ -14860,6 +16345,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoParmasoft."CLI_ID"]')
@@ -14868,6 +16354,7 @@
           VAlign = vaCenter
         end
         object Memo53: TfrxMemoView
+          AllowVectorExport = True
           Left = 81.857142860000000000
           Top = 2.889775980000000000
           Width = 60.472480000000000000
@@ -14880,6 +16367,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = []
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             '[frxDBDatasetComissaoParmasoft."RIT_DT_ACAO"]')
@@ -14890,12 +16378,18 @@
       end
       object Cabeçalho: TfrxGroupHeader
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 76.724409448818910000
         Top = 139.842610000000000000
         Width = 755.906000000000000000
         Condition = 'frxDBDatasetComissaoParmasoft."VDR_FANTASIA_APELIDO"'
         StartNewPage = True
         object Memo33: TfrxMemoView
+          AllowVectorExport = True
           Top = 31.149660000000000000
           Width = 755.906000000000000000
           Height = 45.354333150000000000
@@ -14912,6 +16406,7 @@
           ParentFont = False
         end
         object Memo34: TfrxMemoView
+          AllowVectorExport = True
           Top = 55.716589130000000000
           Width = 755.906000000000000000
           Height = 20.787404020000000000
@@ -14925,6 +16420,7 @@
           VAlign = vaCenter
         end
         object Memo37: TfrxMemoView
+          AllowVectorExport = True
           Left = 206.763713620000000000
           Top = 55.716589130000000000
           Width = 396.850418110000000000
@@ -14934,12 +16430,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Cliente')
           ParentFont = False
           VAlign = vaCenter
         end
         object Memo38: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 55.716589130000000000
           Width = 73.700787400000000000
@@ -14949,6 +16447,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Comiss'#227'o')
@@ -14956,6 +16455,7 @@
           VAlign = vaCenter
         end
         object Memo40: TfrxMemoView
+          AllowVectorExport = True
           Left = 606.761904760000000000
           Top = 55.716589130000000000
           Width = 73.700787400000000000
@@ -14965,6 +16465,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Vlr Recebido')
@@ -14972,6 +16473,7 @@
           VAlign = vaCenter
         end
         object Memo41: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.761904760000000000
           Top = 55.716589130000000000
           Width = 79.370130000000000000
@@ -14981,6 +16483,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'C'#243'd. Rec.')
@@ -14988,6 +16491,7 @@
           VAlign = vaCenter
         end
         object Memo42: TfrxMemoView
+          AllowVectorExport = True
           Left = 81.857142860000000000
           Top = 55.716589130000000000
           Width = 60.472480000000000000
@@ -14999,6 +16503,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'Dt. Rcbto')
@@ -15007,6 +16512,7 @@
           VAlign = vaCenter
         end
         object Memo12: TfrxMemoView
+          AllowVectorExport = True
           Left = 144.196970000000000000
           Top = 55.716589130000000000
           Width = 60.472480000000000000
@@ -15018,6 +16524,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haCenter
           Memo.UTF8W = (
             'C'#243'digo')
@@ -15027,6 +16534,7 @@
         end
         object Memo1: TfrxMemoView
           Align = baWidth
+          AllowVectorExport = True
           Width = 755.906000000000000000
           Height = 30.236240000000000000
           Font.Charset = DEFAULT_CHARSET
@@ -15050,10 +16558,16 @@
       end
       object Rodape_Recebimentos: TfrxGroupFooter
         FillType = ftBrush
+        FillGap.Top = 0
+        FillGap.Left = 0
+        FillGap.Bottom = 0
+        FillGap.Right = 0
+        Frame.Typ = []
         Height = 22.677180000000000000
         Top = 283.464750000000000000
         Width = 755.906000000000000000
         object Memo7: TfrxMemoView
+          AllowVectorExport = True
           Left = 0.761904760000000000
           Top = 2.779530000000000000
           Width = 75.590568270000000000
@@ -15063,12 +16577,14 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           Memo.UTF8W = (
             'Qtde: [COUNT(Sintetico)]')
           ParentFont = False
           WordWrap = False
         end
         object Memo9: TfrxMemoView
+          AllowVectorExport = True
           Left = 681.866564020000000000
           Top = 2.779530000000000000
           Width = 73.700787400000000000
@@ -15082,6 +16598,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             
@@ -15092,6 +16609,7 @@
           VAlign = vaCenter
         end
         object Memo26: TfrxMemoView
+          AllowVectorExport = True
           Left = 606.761904760000000000
           Top = 2.779530000000000000
           Width = 73.700787400000000000
@@ -15105,6 +16623,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             '[SUM(<frxDBDatasetComissaoParmasoft."RIT_VALOR">,Sintetico)]')
@@ -15113,6 +16632,7 @@
           VAlign = vaCenter
         end
         object Memo32: TfrxMemoView
+          AllowVectorExport = True
           Left = 534.165740000000000000
           Top = 2.779530000000000000
           Width = 73.700787400000000000
@@ -15124,6 +16644,7 @@
           Font.Height = -11
           Font.Name = 'Arial'
           Font.Style = [fsBold]
+          Frame.Typ = []
           HAlign = haRight
           Memo.UTF8W = (
             'Total:')
@@ -15133,5 +16654,10 @@
         end
       end
     end
+  end
+  object fdtrnsVendedor: TFDTransaction
+    Connection = DMBase.fdconBase
+    Left = 96
+    Top = 11
   end
 end

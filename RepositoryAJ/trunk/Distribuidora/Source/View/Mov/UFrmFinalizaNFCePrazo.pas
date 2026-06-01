@@ -27,7 +27,8 @@ uses
   dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations;
+  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
+  dxUIAClasses, dxSkinWXI;
 
 type
   TFrmFinalizaNFCePrazo = class(TForm)
@@ -184,7 +185,7 @@ end;
 procedure TFrmFinalizaNFCePrazo.btnCancelarClick(Sender: TObject);
 begin
   try
-    UClassNotaFiscalEmitida.CancelarFinanceiroPrazoNFCe;
+    UClassNotaFiscalEmitida.CancelarFinanceiroPrazoNFCe('NFCE');
     if (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsString = EmptyStr) then
       DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger := DMNFCe.fdqryTB_NFCeECF_CODIGO_CONSUMIDOR.AsInteger;
     vPodeFechar := True;
@@ -305,7 +306,7 @@ end;
 
 procedure TFrmFinalizaNFCePrazo.dbedtNF_CLIENTEChange(Sender: TObject);
 begin
-  UClassNotaFiscalEmitida.CancelarFinanceiroPrazoNFCe;
+  UClassNotaFiscalEmitida.CancelarFinanceiroPrazoNFCe('NFCE');
 end;
 
 procedure TFrmFinalizaNFCePrazo.dbedtNF_CLIENTEExit(Sender: TObject);
@@ -388,7 +389,7 @@ begin
     vMsgRcbtoVcto := EmptyStr;
     vMsgLimite    := EmptyStr;
 
-    UClassNotaFiscalEmitida.CancelarFinanceiroPrazoNFCe;
+    UClassNotaFiscalEmitida.CancelarFinanceiroPrazoNFCe('NFCE');
 
     try
       vPercComissaoRecebimento := 0;
@@ -474,7 +475,7 @@ begin
     vMsgCheque    := EmptyStr;
     vMsgRcbtoVcto := EmptyStr;
     vMsgLimite    := EmptyStr;
-    UClassNotaFiscalEmitida.CancelarFinanceiroPrazoNFCe;
+    UClassNotaFiscalEmitida.CancelarFinanceiroPrazoNFCe('NFCE');
 
     if (edtParcelas.AsInteger > 0) and (edtIntervalo.AsInteger > 0) and (DMNotaFiscalEmitida.fdqryTB_NOTA_FISCALNF_CLIENTE.AsInteger > 0) then
     begin

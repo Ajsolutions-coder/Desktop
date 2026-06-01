@@ -1,5 +1,5 @@
 inherited frmMovNotaSerieD: TfrmMovNotaSerieD
-  Caption = 'Sistema de Gest'#227'o - Movimenta'#231#227'o'
+  Caption = 'Nota S'#233'rie D'
   ClientHeight = 607
   ClientWidth = 856
   OnClose = FormClose
@@ -18,24 +18,29 @@ inherited frmMovNotaSerieD: TfrmMovNotaSerieD
       ExplicitWidth = 846
       inherited btnFiltrar: TBitBtn
         Left = 12
+        DoubleBuffered = True
         OnClick = btnFiltrarClick
         ExplicitLeft = 12
       end
       inherited btnVisualizar: TBitBtn
         Left = 115
+        DoubleBuffered = True
         ExplicitLeft = 115
       end
       inherited btnIncluir: TBitBtn
         Left = 218
+        DoubleBuffered = True
         ExplicitLeft = 218
       end
       inherited btnAlterar: TBitBtn
         Left = 321
+        DoubleBuffered = True
         ExplicitLeft = 321
       end
       inherited btnExcluir: TBitBtn
         Left = 456
         Top = 79
+        DoubleBuffered = True
         Enabled = False
         Visible = False
         ExplicitLeft = 456
@@ -43,16 +48,19 @@ inherited frmMovNotaSerieD: TfrmMovNotaSerieD
       end
       inherited btnCancelar: TBitBtn
         Left = 424
+        DoubleBuffered = True
         ExplicitLeft = 424
       end
       inherited btnImprimir: TBitBtn
         Left = 527
         Top = 6
+        DoubleBuffered = True
         ExplicitLeft = 527
         ExplicitTop = 6
       end
       inherited btnSair: TBitBtn
         Left = 731
+        DoubleBuffered = True
         ExplicitLeft = 731
       end
       inherited btnOpcoes: TcxButton
@@ -63,6 +71,7 @@ inherited frmMovNotaSerieD: TfrmMovNotaSerieD
     inherited cxgrdCadastro: TcxGrid
       Width = 846
       Height = 440
+      ExplicitTop = 5
       ExplicitWidth = 846
       ExplicitHeight = 440
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView

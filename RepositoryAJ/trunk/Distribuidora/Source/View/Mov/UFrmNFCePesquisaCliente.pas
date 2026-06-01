@@ -23,7 +23,11 @@ uses
   Vcl.ExtCtrls, dxSkinsForm, Vcl.ImgList, cxImageComboBox, dxGDIPlusClasses,
   Vcl.Buttons, cxContainer, cxTextEdit, cxMemo, cxDBEdit, dxSkinMetropolis,
   dxSkinMetropolisDark, dxSkinOffice2013DarkGray, dxSkinOffice2013LightGray,
-  UClassCliente;
+  UClassCliente, dxUIAClasses, dxSkinBasic, dxSkinOffice2016Colorful,
+  dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
+  dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
+  dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxDateRanges, dxScrollbarAnnotations;
 
 type
   TFrmNFCePesquisaCliente = class(TForm)
@@ -31,7 +35,6 @@ type
     cxStyleRepository1: TcxStyleRepository;
     cxStyle1: TcxStyle;
     cxStyle2: TcxStyle;
-    dxskncntrlr1: TdxSkinController;
     cxStyle3: TcxStyle;
     cxStyle4: TcxStyle;
     cxStyle5: TcxStyle;

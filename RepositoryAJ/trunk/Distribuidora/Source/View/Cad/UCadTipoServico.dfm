@@ -3,10 +3,7 @@ inherited FrmCadTipoServico: TFrmCadTipoServico
   OnClose = FormClose
   TextHeight = 13
   inherited pnlDados: TPanel
-    ExplicitWidth = 1151
     inherited pnlControles: TPanel
-      ExplicitTop = 485
-      ExplicitWidth = 1141
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -36,6 +33,9 @@ inherited FrmCadTipoServico: TFrmCadTipoServico
         LookAndFeel.SkinName = ''
         ExplicitLeft = 409
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       inherited cbbFiltro: TcxComboBox
@@ -54,8 +54,8 @@ inherited FrmCadTipoServico: TFrmCadTipoServico
       end
     end
     inherited cxgrdCadastro: TcxGrid
-      ExplicitWidth = 1141
-      ExplicitHeight = 407
+      Height = 386
+      ExplicitHeight = 383
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMTipoServico.dsLISTA_TIPO_SERVICO
         object cxgrdCadastroDBTableView1TPS_ID: TcxGridDBColumn
@@ -68,9 +68,8 @@ inherited FrmCadTipoServico: TFrmCadTipoServico
         end
       end
     end
-    inherited pnlButoon: TPanel
-      ExplicitTop = 458
-      ExplicitWidth = 1141
+    inherited pgbStatus: TcxProgressBar
+      Top = 437
     end
   end
   inherited pnlTitulo: TPanel

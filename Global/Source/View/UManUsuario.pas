@@ -37,7 +37,8 @@ uses
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
   dxScrollbarAnnotations, dxBarBuiltInMenu, Vcl.ToolWin, Vcl.ActnMan,
-  Vcl.ActnCtrls, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls;
+  Vcl.ActnCtrls, System.Actions, Vcl.ActnList, Vcl.PlatformDefaultStyleActnCtrls,
+  dxSkinWXI, dxUIAClasses, cxPC;
 
 type
   TFrmManUsuario = class(TFrmManPadrao)
@@ -49,14 +50,14 @@ type
     Label4: TLabel;
     dbedtUSU_SENHA: TcxDBTextEdit;
     cxDBTextEdit4: TcxDBTextEdit;
-    tsPermissoes: TTabSheet;
+    tsPermissoes: TcxTabSheet;
     pnlControlePermissoes: TPanel;
     btnIncluir: TBitBtn;
     btnAlterar: TBitBtn;
     btnExcluir: TBitBtn;
     Label5: TLabel;
     dbcbbUSU_PERFIL: TcxDBLookupComboBox;
-    tsAcessos: TTabSheet;
+    tsAcessos: TcxTabSheet;
     pnlPermissoes: TPanel;
     cxgrdPermissoes: TcxGrid;
     GridAcessoDBTableView: TcxGridDBTableView;
@@ -113,39 +114,12 @@ type
     pmCancelar: TPopupMenu;
     Cancelar1: TMenuItem;
     Sair1: TMenuItem;
-    grpOpcoes: TGroupBox;
-    chckUSU_FINALIZAR_ORCAMENTO: TcxDBCheckBox;
-    chckUSU_VER_CUSTO: TcxDBCheckBox;
-    chckUSU_FILTRAR_FINANCEIRO: TcxDBCheckBox;
-    chckUSU_FILTRAR_ORCAMENTO: TcxDBCheckBox;
-    GroupBox1: TGroupBox;
-    dbchkUSU_PROD_ACABADO: TcxDBCheckBox;
-    dbchkUSU_MAT_PRIMA: TcxDBCheckBox;
-    cxDBCheckBox3: TcxDBCheckBox;
-    dbchkUSU_USO_CONSUMO: TcxDBCheckBox;
-    cxDBCheckBox1: TcxDBCheckBox;
-    cxDBCheckBox2: TcxDBCheckBox;
-    tsPedidoVenda: TTabSheet;
-    Panel1: TPanel;
-    grp1: TGroupBox;
     chckUSU_PRIVILEGIO_ADMINISTRADOR: TcxDBCheckBox;
-    cxDBCheckBox7: TcxDBCheckBox;
-    grpCensuraPedidoVenda: TGroupBox;
-    chckUSU_PEDIDO_FORMA_PGTO: TcxDBCheckBox;
-    chckUSU_PEDIDO_ALTERAR_VEND: TcxDBCheckBox;
-    cxDBCheckBox5: TcxDBCheckBox;
-    cxDBCheckBox4: TcxDBCheckBox;
-    grpCensuraCliente: TGroupBox;
-    chckUSU_CLIENTE_STATUS: TcxDBCheckBox;
-    chckUSU_CLIENTE_F6: TcxDBCheckBox;
     chckUSU_SIMULAR_TABLET: TcxDBCheckBox;
     lblAssociar: TLabel;
     dbedtUSU_VENDEDOR: TJvDBComboEdit;
     edtVendedor: TcxTextEdit;
     lbl21: TLabel;
-    chckUSU_VER_CUSTO_PRE_VENDA: TcxDBCheckBox;
-    lbl3: TLabel;
-    chckUSU_PEDIDO_COMISSAO: TcxDBCheckBox;
     dbedtUSU_SETOR_MOV: TJvDBComboEdit;
     Label6: TLabel;
     edtNomeSetor: TcxTextEdit;
@@ -156,6 +130,53 @@ type
     actAtivo: TAction;
     actInativo: TAction;
     actFinalizado: TAction;
+    grpConfEmail: TGroupBox;
+    Label56: TLabel;
+    Label57: TLabel;
+    Label58: TLabel;
+    Label59: TLabel;
+    Label60: TLabel;
+    Label10: TLabel;
+    Label11: TLabel;
+    dbedtUSU_EMAIL_HOST: TcxDBTextEdit;
+    dbedtUSU_EMAIL_PORTA: TcxDBTextEdit;
+    dbedtUSU_EMAIL_LOGIN: TcxDBTextEdit;
+    dbedtUSU_EMAIL_SENHA: TcxDBTextEdit;
+    dbedtUSU_EMAIL_REPLAY: TcxDBTextEdit;
+    grpOpcoesEnvio: TGroupBox;
+    pnlTopoEmail: TPanel;
+    dbchkUSU_EMAIL_SSL: TcxDBCheckBox;
+    dbchkUSU_EMAIL_TSL: TcxDBCheckBox;
+    Panel3: TPanel;
+    dbchkUSU_EMAIL_THREAD: TcxDBCheckBox;
+    dbchkUSU_EMAIL_CONFIRMA: TcxDBCheckBox;
+    dbedtUSU_EMAIL_NOME: TcxDBTextEdit;
+    dbedtUSU_EMAIL_REPLAY_NOME: TcxDBTextEdit;
+    pnl1: TPanel;
+    grpCensuraPedidoVenda: TGroupBox;
+    chckUSU_PEDIDO_FORMA_PGTO: TcxDBCheckBox;
+    chckUSU_PEDIDO_ALTERAR_VEND: TcxDBCheckBox;
+    chckUSU_PEDIDO_VALOR_UNITARIO: TcxDBCheckBox;
+    chckUSU_PEDIDO_QUANTIDADE: TcxDBCheckBox;
+    chckUSU_PEDIDO_COMISSAO: TcxDBCheckBox;
+    grpOpcoes: TGroupBox;
+    chckUSU_FINALIZAR_ORCAMENTO: TcxDBCheckBox;
+    chckUSU_VER_CUSTO: TcxDBCheckBox;
+    chckUSU_FILTRAR_FINANCEIRO: TcxDBCheckBox;
+    chckUSU_FILTRAR_ORCAMENTO: TcxDBCheckBox;
+    chckUSU_FILTRAR_ORCAMENTO1: TcxDBCheckBox;
+    chckUSU_VER_CUSTO_PRE_VENDA: TcxDBCheckBox;
+    pnl2: TPanel;
+    grp2: TGroupBox;
+    chckUSU_PROD_ACABADO: TcxDBCheckBox;
+    chckUSU_MAT_PRIMA: TcxDBCheckBox;
+    chckUSU_EMBALAGEM: TcxDBCheckBox;
+    chckUSU_USO_CONSUMO: TcxDBCheckBox;
+    chckUSU_BALANCA: TcxDBCheckBox;
+    chckUSU_SERVICO: TcxDBCheckBox;
+    grpCensuraCliente: TGroupBox;
+    chckUSU_CLIENTE_STATUS: TcxDBCheckBox;
+    chckUSU_CLIENTE_F6: TcxDBCheckBox;
     procedure btnCancelarClick(Sender: TObject);
     procedure btnConfirmarClick(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -238,7 +259,7 @@ begin
   btnAlterar.Enabled := ((Acao = 'I') or (Acao = 'A')) and (DMUsuario.fdqryLISTA_USU_PERMISSOES.RecordCount > 0);
   btnExcluir.Enabled := ((Acao = 'I') or (Acao = 'A')) and (DMUsuario.fdqryLISTA_USU_PERMISSOES.RecordCount > 0);
 
-  chckUSU_PRIVILEGIO_ADMINISTRADOR.Visible := TGlobal.GetInstance.UsuId = 0;
+  //chckUSU_PRIVILEGIO_ADMINISTRADOR.Visible := TGlobal.GetInstance.UsuId = 0;
 
   //Habilita a parte de simular o tablet no sistema
   if (ExtractFileName(Application.ExeName) = 'ParmaIndustrial.exe') or
@@ -250,9 +271,6 @@ begin
     chckUSU_SIMULAR_TABLETPropertiesChange(Self);
     CarregarDadosVendedor;
   end;
-
-  //Libero as censura do pedido
-  tsPedidoVenda.TabVisible := (TGlobal.GetInstance.UsuPrivilegioAdm = 'S');
 
   CarregarDadosSetorMov;
 
@@ -542,7 +560,7 @@ procedure TFrmManUsuario.FormKeyDown(Sender: TObject; var Key: Word;
   Shift: TShiftState);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsPermissoes) then
+  if (pgcManutencao.ActivePage.Name = 'tsPermissoes') then
   begin
     if (key = VK_F2) and (btnIncluir.Enabled) then
       btnIncluir.Click

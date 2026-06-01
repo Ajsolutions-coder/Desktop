@@ -2,20 +2,23 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
   Caption = 'Guias'
   ClientHeight = 615
   ClientWidth = 1244
+  StyleElements = [seFont, seClient, seBorder]
   OnDestroy = FormDestroy
-  ExplicitWidth = 1256
-  ExplicitHeight = 653
+  ExplicitWidth = 1260
+  ExplicitHeight = 654
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 1244
     Height = 574
-    ExplicitWidth = 1240
-    ExplicitHeight = 573
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 1244
+    ExplicitHeight = 574
     inherited pnlControles: TPanel
       Top = 509
       Width = 1234
-      ExplicitTop = 508
-      ExplicitWidth = 1230
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 509
+      ExplicitWidth = 1234
       inherited btnIncluir: TcxButton
         LookAndFeel.SkinName = ''
       end
@@ -48,6 +51,9 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
         LookAndFeel.SkinName = ''
         TabOrder = 9
         ExplicitLeft = 812
+      end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
       end
       object btnFaturar: TBitBtn
         Left = 913
@@ -205,42 +211,53 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     end
     inherited pnlFiltro: TPanel
       Width = 1234
-      ExplicitWidth = 1230
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitWidth = 1234
       inherited lb1: TLabel
         Left = 19
+        StyleElements = [seFont, seClient, seBorder]
         ExplicitLeft = 19
       end
+      inherited lb2: TLabel
+        StyleElements = [seFont, seClient, seBorder]
+      end
+      inherited Label3: TLabel
+        StyleElements = [seFont, seClient, seBorder]
+      end
       inherited cbbFiltro: TcxComboBox
-        ExplicitWidth = 313
+        ExplicitWidth = 317
         Width = 317
       end
       inherited chkTodaParte: TcxCheckBox
         Left = 1139
-        ExplicitLeft = 1135
+        ExplicitLeft = 1139
+        ExplicitWidth = 75
       end
       inherited edtPesquisaRapida: TcxTextEdit
-        ExplicitWidth = 462
+        ExplicitWidth = 466
         Width = 466
       end
       inherited btnFiltrar: TcxButton
         Left = 1152
         LookAndFeel.SkinName = ''
         OnClick = btnFiltrarClick
-        ExplicitLeft = 1148
+        ExplicitLeft = 1152
       end
       inherited btnConfigura: TcxButton
         Left = 1070
         LookAndFeel.SkinName = ''
         OnClick = btnConfiguraClick
-        ExplicitLeft = 1066
+        ExplicitLeft = 1070
       end
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 1234
       Height = 401
-      ExplicitWidth = 1230
-      ExplicitHeight = 400
+      ExplicitWidth = 1234
+      ExplicitHeight = 401
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
+        FilterBox.Visible = fvNever
+        FindPanel.DisplayMode = fpdmManual
         OnFocusedRecordChanged = cxgrdCadastroDBTableView1FocusedRecordChanged
         DataController.DataSource = DMPedidoVenda.dsLISTA_PEDIDO_VENDA
         DataController.Summary.FooterSummaryItems = <
@@ -259,6 +276,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
             Kind = skSum
             FieldName = 'PEV_SALDO_FLEX'
           end>
+        OptionsCustomize.ColumnFiltering = False
         object cxgrdCadastroDBTableView1PEV_STATUS: TcxGridDBColumn
           DataBinding.FieldName = 'PEV_STATUS'
           PropertiesClassName = 'TcxImageComboBoxProperties'
@@ -367,18 +385,37 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     inherited pnlButoon: TPanel
       Top = 482
       Width = 1234
-      ExplicitTop = 481
-      ExplicitWidth = 1230
+      StyleElements = [seFont, seClient, seBorder]
+      ExplicitTop = 482
+      ExplicitWidth = 1234
+      object lbl1: TLabel [0]
+        Left = 1021
+        Top = 1
+        Width = 212
+        Height = 25
+        Align = alRight
+        Alignment = taRightJustify
+        AutoSize = False
+        Caption = 'Aperte [F5] para atualizar a grade.'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        Layout = tlCenter
+        WordWrap = True
+      end
       inherited acttb1: TActionToolBar
-        Width = 1232
+        Width = 1020
         ActionManager = actmgrLegenda
-        ExplicitWidth = 1228
+        ExplicitWidth = 1232
       end
     end
     inherited pgbStatus: TcxProgressBar
       Top = 458
-      ExplicitTop = 457
-      ExplicitWidth = 1230
+      ExplicitTop = 458
+      ExplicitWidth = 1234
       ExplicitHeight = 24
       Width = 1234
     end
@@ -386,7 +423,8 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
   inherited pnlTitulo: TPanel
     Width = 1244
     Caption = 'Cadastro de Guias'
-    ExplicitWidth = 1240
+    StyleElements = [seFont, seClient, seBorder]
+    ExplicitWidth = 1244
     object btnConfiguracao: TBitBtn
       AlignWithMargins = True
       Left = 1206
@@ -476,7 +514,6 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
       ParentShowHint = False
       ShowHint = True
       TabOrder = 0
-      ExplicitLeft = 1202
     end
   end
   inherited cxstylrpstryCores: TcxStyleRepository
@@ -1156,6 +1193,7 @@ inherited FrmMovPedidoVenda: TFrmMovPedidoVenda
     end
   end
   object tmrAtualizacao: TTimer
+    Interval = 5000
     OnTimer = tmrAtualizacaoTimer
     Left = 616
     Top = 312

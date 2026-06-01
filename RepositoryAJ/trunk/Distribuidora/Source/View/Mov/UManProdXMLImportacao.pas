@@ -14,7 +14,8 @@ uses
   dxSkinBasic, dxSkinOffice2016Colorful, dxSkinOffice2016Dark,
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
-  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light;
+  dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxSkinWXI,
+  dxUIAClasses;
 
 type
   TfrmManProdXMLImportacao = class(TFrmManPadrao)
@@ -132,8 +133,8 @@ begin
       FrmPesquisarProdutos.vTipoEstoque := 'F';
       if (FrmPesquisarProdutos.ShowModal = mrOk) then
       begin
-        DMNotaFiscalRecebida.fdqryTB_PROD_XML_IMPPXI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
-        ParametroAbertura.pInteger01 := DMProduto.fdqryPESQUISA_PRODUTO_ESTOQUEPRD_ID.AsInteger;
+        DMNotaFiscalRecebida.fdqryTB_PROD_XML_IMPPXI_PRODUTO.AsInteger := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
+        ParametroAbertura.pInteger01 := DMProduto.fdqryPESQUISA_PRODUTOPRD_ID.AsInteger;
       end
       else
         dbedtPXI_PRODUTO.SetFocus;

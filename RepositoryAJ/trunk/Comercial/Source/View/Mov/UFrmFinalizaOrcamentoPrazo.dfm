@@ -35,12 +35,10 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
     ParentFont = False
     ShowCaption = False
     TabOrder = 0
-    ExplicitWidth = 1152
-    ExplicitHeight = 623
     object pnlBotoes: TPanel
       Left = 2
-      Top = 573
-      Width = 1148
+      Top = 572
+      Width = 1144
       Height = 48
       Align = alBottom
       BevelInner = bvLowered
@@ -59,7 +57,7 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
         Left = 5
         Top = 5
         Width = 254
-        Height = 19
+        Height = 38
         Align = alLeft
         Alignment = taCenter
         Caption = '[F4] Alterar Parcelas/Intervalo'
@@ -70,9 +68,10 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
         Font.Style = [fsBold]
         ParentFont = False
         Layout = tlCenter
+        ExplicitHeight = 19
       end
       object btnConfirmar: TBitBtn
-        Left = 1005
+        Left = 1001
         Top = 5
         Width = 138
         Height = 38
@@ -106,7 +105,7 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
         OnClick = btnConfirmarClick
       end
       object btnCancelar: TBitBtn
-        Left = 867
+        Left = 863
         Top = 5
         Width = 138
         Height = 38
@@ -143,8 +142,8 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
     object pnlPgtoMostra: TPanel
       Left = 2
       Top = 2
-      Width = 1148
-      Height = 571
+      Width = 1144
+      Height = 570
       Align = alClient
       Padding.Left = 3
       Padding.Top = 3
@@ -155,7 +154,7 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
         AlignWithMargins = True
         Left = 7
         Top = 7
-        Width = 1134
+        Width = 1130
         Height = 74
         Align = alTop
         BevelInner = bvRaised
@@ -169,7 +168,6 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
         ParentFont = False
         ShowCaption = False
         TabOrder = 0
-        ExplicitWidth = 1138
         DesignSize = (
           1130
           74)
@@ -425,7 +423,6 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
           TabOrder = 2
           ZeroEmpty = False
           DecimalPlacesAlwaysShown = False
-          ExplicitLeft = 726
         end
         object edtIntervalo: TJvCalcEdit
           Left = 912
@@ -507,7 +504,6 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
           TabOrder = 4
           ZeroEmpty = False
           DecimalPlacesAlwaysShown = False
-          ExplicitLeft = 920
         end
         object dbedtORC_CLIENTE: TJvDBComboEdit
           Left = 15
@@ -658,7 +654,6 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
           StyleDisabled.Color = clWindow
           StyleDisabled.TextColor = clBackground
           TabOrder = 1
-          ExplicitWidth = 525
           Width = 517
         end
         object btnGerarRecebimento: TBitBtn
@@ -676,7 +671,6 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
           ParentFont = False
           TabOrder = 5
           OnClick = btnGerarRecebimentoClick
-          ExplicitLeft = 1016
         end
         object edtEntrada: TJvCalcEdit
           Left = 815
@@ -758,7 +752,6 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
           TabOrder = 3
           ZeroEmpty = False
           DecimalPlacesAlwaysShown = False
-          ExplicitLeft = 823
         end
       end
       object pnlCupom: TPanel
@@ -783,13 +776,11 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
         ParentFont = False
         ShowCaption = False
         TabOrder = 1
-        ExplicitWidth = 1134
-        ExplicitHeight = 477
         object pgcPrazo: TcxPageControl
           Left = 5
           Top = 5
-          Width = 1124
-          Height = 426
+          Width = 1120
+          Height = 425
           Align = alClient
           Font.Charset = DEFAULT_CHARSET
           Font.Color = clWindowText
@@ -801,30 +792,25 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
           Properties.ActivePage = tsParcelas
           Properties.CustomButtons.Buttons = <>
           OnChange = pgcPrazoChange
-          ClientRectBottom = 422
-          ClientRectLeft = 4
+          ClientRectBottom = 425
           ClientRectRight = 1120
           ClientRectTop = 34
           object tsParcelas: TcxTabSheet
             Caption = 'Parcelas'
             ImageIndex = 0
-            ExplicitLeft = 0
-            ExplicitTop = 0
-            ExplicitWidth = 0
-            ExplicitHeight = 0
             object pnlParcelas: TPanel
               Left = 0
               Top = 0
-              Width = 1116
-              Height = 388
+              Width = 1120
+              Height = 391
               Align = alClient
               ParentBackground = False
               TabOrder = 0
               object cxgrdRecebimentos: TcxGrid
                 Left = 1
                 Top = 1
-                Width = 1114
-                Height = 319
+                Width = 1118
+                Height = 322
                 Align = alClient
                 Font.Charset = DEFAULT_CHARSET
                 Font.Color = clWindowText
@@ -956,8 +942,8 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
               end
               object pnlAlterarParcelas: TPanel
                 Left = 1
-                Top = 320
-                Width = 1114
+                Top = 323
+                Width = 1118
                 Height = 67
                 Align = alBottom
                 BevelInner = bvRaised
@@ -974,7 +960,7 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
                 ParentFont = False
                 TabOrder = 1
                 object btnAlterarParcelas: TBitBtn
-                  Left = 579
+                  Left = 583
                   Top = 2
                   Width = 265
                   Height = 60
@@ -1320,7 +1306,7 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
                   end
                 end
                 object btnDesfazerParcelas: TBitBtn
-                  Left = 844
+                  Left = 848
                   Top = 2
                   Width = 265
                   Height = 60
@@ -1456,15 +1442,11 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
           object tsNotasVencidas: TcxTabSheet
             Caption = 'Notas em Aberto'
             ImageIndex = 1
-            ExplicitLeft = 0
-            ExplicitTop = 0
-            ExplicitWidth = 0
-            ExplicitHeight = 0
             object cxgrdRecAbertos: TcxGrid
               Left = 0
               Top = 61
-              Width = 1116
-              Height = 260
+              Width = 1120
+              Height = 263
               Align = alClient
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clWindowText
@@ -1681,7 +1663,7 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
             object pnl1: TPanel
               Left = 0
               Top = 0
-              Width = 1116
+              Width = 1120
               Height = 61
               Align = alTop
               BevelInner = bvRaised
@@ -1942,8 +1924,8 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
             end
             object pnlLegendaRec: TPanel
               Left = 0
-              Top = 321
-              Width = 1116
+              Top = 324
+              Width = 1120
               Height = 67
               Align = alBottom
               BevelInner = bvRaised
@@ -1960,7 +1942,7 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
               ParentFont = False
               TabOrder = 2
               object btnBorderoRec: TBitBtn
-                Left = 845
+                Left = 849
                 Top = 2
                 Width = 266
                 Height = 60
@@ -2612,8 +2594,8 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
         end
         object pnlMsgRecebimento: TPanel
           Left = 5
-          Top = 431
-          Width = 1124
+          Top = 430
+          Width = 1120
           Height = 41
           Align = alBottom
           TabOrder = 1
@@ -2621,7 +2603,7 @@ object FrmFinalizaOrcamentoPrazo: TFrmFinalizaOrcamentoPrazo
             AlignWithMargins = True
             Left = 4
             Top = 4
-            Width = 1116
+            Width = 1112
             Height = 33
             Align = alClient
             Alignment = taCenter

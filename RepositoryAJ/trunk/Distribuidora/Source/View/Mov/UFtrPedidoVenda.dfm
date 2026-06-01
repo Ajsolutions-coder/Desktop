@@ -1,50 +1,52 @@
 inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
   Caption = 'Filtro de Pedido de Venda'
-  ClientHeight = 421
+  ClientHeight = 428
   ClientWidth = 899
-  ExplicitWidth = 911
-  ExplicitHeight = 459
+  ExplicitWidth = 915
+  ExplicitHeight = 467
   TextHeight = 13
   inherited pnlControles: TPanel
-    Top = 361
+    Top = 368
     Width = 899
-    ExplicitTop = 360
-    ExplicitWidth = 895
+    ExplicitTop = 361
+    ExplicitWidth = 899
     inherited btnCancelar: TcxButton
       Left = 594
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 590
+      ExplicitLeft = 594
     end
     inherited btnConfirmar: TcxButton
       Left = 695
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 689
-      ExplicitTop = 4
+      ExplicitLeft = 695
     end
     inherited btnFechar: TcxButton
       Left = 796
       LookAndFeel.SkinName = ''
-      ExplicitLeft = 792
+      ExplicitLeft = 796
+    end
+    inherited btn1: TBitBtn
+      DoubleBuffered = True
     end
   end
   inherited pnlDados: TPanel
     Width = 899
-    Height = 361
-    ExplicitWidth = 895
-    ExplicitHeight = 360
+    Height = 368
+    ExplicitWidth = 899
+    ExplicitHeight = 361
     inherited pgcManutencao: TPageControl
       Width = 895
-      Height = 357
-      ExplicitWidth = 891
-      ExplicitHeight = 356
+      Height = 364
+      ExplicitWidth = 895
+      ExplicitHeight = 357
       inherited tsDadosPrincipais: TTabSheet
         ExplicitWidth = 887
-        ExplicitHeight = 329
+        ExplicitHeight = 336
         inherited pnlDadosPrincipais: TPanel
           Width = 887
-          Height = 329
-          ExplicitWidth = 883
-          ExplicitHeight = 328
+          Height = 336
+          ExplicitWidth = 887
+          ExplicitHeight = 329
           object pnl1: TPanel
             Left = 2
             Top = 2
@@ -56,7 +58,6 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 0
-            ExplicitWidth = 879
             object grpStatus: TGroupBox
               AlignWithMargins = True
               Left = 113
@@ -205,7 +206,6 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 4
-              ExplicitWidth = 328
               object lbl1: TLabel
                 Left = 120
                 Top = 17
@@ -312,7 +312,6 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 1
-            ExplicitWidth = 879
             object grpCliente: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -410,7 +409,6 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 1
-              ExplicitWidth = 433
               object edtCodigoVendedor: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -511,7 +509,6 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 2
-            ExplicitWidth = 879
             object grpTipoFrete: TGroupBox
               AlignWithMargins = True
               Left = 754
@@ -527,7 +524,6 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 2
-              ExplicitLeft = 750
               object cbbTipoFrete: TJvComboBox
                 Left = 10
                 Top = 32
@@ -568,7 +564,6 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Font.Style = [fsBold]
               ParentFont = False
               TabOrder = 1
-              ExplicitWidth = 305
               object edtCodigoTransportador: TJvComboEdit
                 Left = 10
                 Top = 32
@@ -722,7 +717,6 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
             Padding.Right = 3
             Padding.Bottom = 3
             TabOrder = 3
-            ExplicitWidth = 879
             object grpNatOp: TGroupBox
               AlignWithMargins = True
               Left = 7
@@ -820,7 +814,6 @@ inherited FrmFtrPedidoVenda: TFrmFtrPedidoVenda
               Padding.Bottom = 3
               ParentFont = False
               TabOrder = 1
-              ExplicitWidth = 433
               object edtCodigoFormaPgto: TJvComboEdit
                 Left = 13
                 Top = 32

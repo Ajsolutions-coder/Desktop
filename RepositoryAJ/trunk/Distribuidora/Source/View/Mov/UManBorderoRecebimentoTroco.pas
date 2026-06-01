@@ -21,7 +21,12 @@ uses
   dxSkinXmas2008Blue, Vcl.StdCtrls, cxTextEdit, Vcl.Mask, JvExMask, JvToolEdit,
   cxGroupBox, cxRadioGroup, cxStyles, cxClasses, Vcl.AppEvnts, ACBrBase,
   ACBrEnterTab, Vcl.ComCtrls, Vcl.Buttons, Vcl.ExtCtrls, UDMBorderoRecebimento,
-  UClassGlobal, UClassCaixa, UntPesquisar, UDMCaixa;
+  UClassGlobal, UClassCaixa, UntPesquisar, UDMCaixa, dxSkinBasic,
+  dxSkinOffice2016Colorful, dxSkinOffice2016Dark, dxSkinOffice2019Black,
+  dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray, dxSkinOffice2019White,
+  dxSkinTheBezier, dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, Vcl.Menus,
+  dxBarBuiltInMenu, cxPC, cxButtons;
 
 type
   TFrmManBorderoRecTroco = class(TFrmManPadrao)

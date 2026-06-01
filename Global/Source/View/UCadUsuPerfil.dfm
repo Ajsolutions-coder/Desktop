@@ -1,8 +1,7 @@
 inherited FrmCadUsuPerfil: TFrmCadUsuPerfil
   Caption = 'Perfil de Usu'#225'rio'
   ClientWidth = 685
-  OnDestroy = FormDestroy
-  ExplicitWidth = 697
+  ExplicitWidth = 701
   TextHeight = 13
   inherited pnlDados: TPanel
     Width = 685
@@ -51,10 +50,13 @@ inherited FrmCadUsuPerfil: TFrmCadUsuPerfil
         TabOrder = 5
         ExplicitLeft = 610
       end
+      inherited btn1: TBitBtn
+        DoubleBuffered = True
+      end
     end
     inherited pnlFiltro: TPanel
       Width = 675
-      ExplicitWidth = 671
+      ExplicitWidth = 675
       inherited cbbFiltro: TcxComboBox
         Properties.Items.Strings = (
           'PERFIL'
@@ -85,6 +87,7 @@ inherited FrmCadUsuPerfil: TFrmCadUsuPerfil
     end
     inherited cxgrdCadastro: TcxGrid
       Width = 675
+      Height = 386
       ExplicitWidth = 675
       inherited cxgrdCadastroDBTableView1: TcxGridDBTableView
         DataController.DataSource = DMUsuarioPerfil.dsLISTA_USU_PERFIL
@@ -143,6 +146,10 @@ inherited FrmCadUsuPerfil: TFrmCadUsuPerfil
         Width = 673
         ExplicitWidth = 673
       end
+    end
+    inherited pgbStatus: TcxProgressBar
+      Top = 437
+      Width = 675
     end
   end
   inherited pnlTitulo: TPanel

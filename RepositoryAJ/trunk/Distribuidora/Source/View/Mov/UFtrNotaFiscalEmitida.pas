@@ -36,7 +36,7 @@ uses
   dxSkinOffice2019Black, dxSkinOffice2019Colorful, dxSkinOffice2019DarkGray,
   dxSkinOffice2019White, dxSkinTheBezier, dxSkinVisualStudio2013Blue,
   dxSkinVisualStudio2013Dark, dxSkinVisualStudio2013Light, dxDateRanges,
-  dxScrollbarAnnotations, dxSkinWXI, dxUIAClasses;
+  dxScrollbarAnnotations, dxSkinWXI, dxUIAClasses, dxBarBuiltInMenu, cxPC;
 
 type
   TFrmFtrNotaFiscalEmitida = class(TFrmManPadrao)
@@ -515,7 +515,7 @@ end;
 procedure TFrmFtrNotaFiscalEmitida.pgcManutencaoChange(Sender: TObject);
 begin
   inherited;
-  if (pgcManutencao.ActivePage = tsProdutos) then
+  if (pgcManutencao.ActivePage.Name = 'tsProdutos') then
     edtCodigoEscolha.SetFocus;
 end;
 

@@ -49,8 +49,6 @@ object FrmOrcamentoLiberaAcao: TFrmOrcamentoLiberaAcao
       ParentFont = False
       ShowCaption = False
       TabOrder = 0
-      ExplicitTop = 249
-      ExplicitWidth = 433
       object btnSair: TBitBtn
         AlignWithMargins = True
         Left = 312
@@ -200,9 +198,6 @@ object FrmOrcamentoLiberaAcao: TFrmOrcamentoLiberaAcao
         Spacing = 10
         TabOrder = 0
         OnClick = btnSairClick
-        ExplicitLeft = 310
-        ExplicitTop = 8
-        ExplicitHeight = 30
       end
     end
     object pnlDadosPrincipais: TPanel
@@ -216,8 +211,6 @@ object FrmOrcamentoLiberaAcao: TFrmOrcamentoLiberaAcao
       ParentBackground = False
       ShowCaption = False
       TabOrder = 1
-      ExplicitTop = 4
-      ExplicitHeight = 591
       object pnlAcao: TPanel
         Left = 2
         Top = 2
@@ -277,8 +270,7 @@ object FrmOrcamentoLiberaAcao: TFrmOrcamentoLiberaAcao
         Height = 142
         Align = alTop
         BevelOuter = bvNone
-        TabOrder = 1
-        ExplicitTop = 188
+        TabOrder = 2
         object jvshp3: TJvShape
           AlignWithMargins = True
           Left = 3
@@ -326,6 +318,7 @@ object FrmOrcamentoLiberaAcao: TFrmOrcamentoLiberaAcao
           ParentFont = False
           PasswordChar = '*'
           TabOrder = 0
+          TextHint = '***'
           OnKeyDown = edtSenhaKeyDown
         end
       end
@@ -336,7 +329,7 @@ object FrmOrcamentoLiberaAcao: TFrmOrcamentoLiberaAcao
         Height = 120
         Align = alTop
         BevelOuter = bvNone
-        TabOrder = 2
+        TabOrder = 1
         object jvshp2: TJvShape
           AlignWithMargins = True
           Left = 3

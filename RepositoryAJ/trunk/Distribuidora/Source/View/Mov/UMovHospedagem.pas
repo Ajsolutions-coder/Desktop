@@ -4,7 +4,7 @@ interface
 
 uses
   Winapi.Windows, Winapi.Messages, System.SysUtils, System.Variants, System.Classes, Vcl.Graphics,
-  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UMovPadrao, cxGraphics, cxLookAndFeels,
+  Vcl.Controls, Vcl.Forms, Vcl.Dialogs, UCadPadrao, cxGraphics, cxLookAndFeels,
   cxLookAndFeelPainters, Vcl.Menus, dxSkinsCore, dxSkinBlack, dxSkinBlue,
   dxSkinBlueprint, dxSkinCaramel, dxSkinCoffee, dxSkinDarkRoom, dxSkinDarkSide,
   dxSkinDevExpressDarkStyle, dxSkinDevExpressStyle, dxSkinFoggy,
@@ -38,11 +38,16 @@ uses
   dxSkinOffice2016Dark, dxSkinOffice2019Black, dxSkinOffice2019Colorful,
   dxSkinOffice2019DarkGray, dxSkinOffice2019White, dxSkinTheBezier,
   dxSkinVisualStudio2013Blue, dxSkinVisualStudio2013Dark,
-  dxSkinVisualStudio2013Light, dxDateRanges, dxScrollbarAnnotations,
-  dxBarBuiltInMenu, cxImageList;
+  dxSkinVisualStudio2013Light, dxSkinWXI, dxUIAClasses, dxDateRanges,
+  dxScrollbarAnnotations, dxBarBuiltInMenu, cxImageList, UMovPadrao,
+  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param,
+  FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf,
+  FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, FireDAC.Comp.Client,
+  cxProgressBar, Vcl.ToolWin, Vcl.ActnMan, Vcl.ActnCtrls, cxMaskEdit,
+  cxDropDownEdit;
 
 type
-  TFrmMovHospedagem = class(TFrmMovPadrao)
+  TFrmMovHospedagem = class(TFrmCadPadrao)
     cxgrdCadastroDBTableView1HOS_ID: TcxGridDBColumn;
     cxgrdCadastroDBTableView1HOS_DT_SAIDA: TcxGridDBColumn;
     cxgrdCadastroDBTableView1HOS_CLIENTE: TcxGridDBColumn;
@@ -67,13 +72,6 @@ type
     cxgrdCadastroDBTableView1TAP_ABREV: TcxGridDBColumn;
     cxgrdCadastroDBTableView1AP_DESCRICAO: TcxGridDBColumn;
     cxgrdCadastroDBTableView1AP_ID: TcxGridDBColumn;
-    btnChegada: TBitBtn;
-    btnSaida: TBitBtn;
-    btnTrocarQuarto: TBitBtn;
-    lbl1: TLabel;
-    edtData: TJvDateEdit;
-    edtApto: TcxTextEdit;
-    Label2: TLabel;
     cxdtnvgtrCalendario: TcxDateNavigator;
     cxstylcalendar: TcxStyle;
     cxstyltitulo: TcxStyle;
@@ -100,8 +98,63 @@ type
     gridItensDBTableViewCadastroDBTableView1AP_DESCRICAO: TcxGridDBColumn;
     cxGridLevel3: TcxGridLevel;
     gridItensDBTableViewCadastroDBTableView1AP_SITUACAO: TcxGridDBColumn;
+    ImprimirFichaHspede1: TMenuItem;
+    cxgrdValoresCapa: TcxGrid;
+    cxgrdbtblvwValoresCapa: TcxGridDBTableView;
+    gridItensDBTableViewValoresHOSV_DATA_VALOR: TcxGridDBColumn;
+    gridItensDBTableViewValoresHOSV_QTDE_HOSPEDE: TcxGridDBColumn;
+    gridItensDBTableViewValoresHOSV_NOVO_VALOR: TcxGridDBColumn;
+    cxGridBandedTableView2: TcxGridBandedTableView;
+    cxgrdlvlValoresCapa: TcxGridLevel;
+    gridItensDBTableView1CadastroDBTableView1HOS_PLACA: TcxGridDBColumn;
+    AbriroCaixa1: TMenuItem;
+    mniAlterarApartamentoManuteno1: TMenuItem;
+    mniN2: TMenuItem;
+    mniAlterarRecebimento1: TMenuItem;
+    statPrincipal: TStatusBar;
+    tmrAtualizar: TTimer;
+    lbl1: TLabel;
+    Label2: TLabel;
+    edtData: TJvDateEdit;
+    edtApto: TcxTextEdit;
+    pnlLegenda: TPanel;
+    grpLegenda: TGroupBox;
+    lbl7: TLabel;
     pnl1: TPanel;
+    GroupBox2: TGroupBox;
+    Label3: TLabel;
+    Image1: TImage;
+    Image2: TImage;
+    Label4: TLabel;
+    Image3: TImage;
+    Label5: TLabel;
+    Image4: TImage;
+    Label6: TLabel;
+    Image5: TImage;
+    Label7: TLabel;
+    GroupBox3: TGroupBox;
+    Label1: TLabel;
+    Image6: TImage;
+    Image7: TImage;
+    Label8: TLabel;
+    Image8: TImage;
+    Label9: TLabel;
     pgcDetalhe: TPageControl;
+    tsReservas: TTabSheet;
+    Panel1: TPanel;
+    cxGrid1: TcxGrid;
+    cxGridDBTableView1: TcxGridDBTableView;
+    gridItensDBTableView1GridDBTableView1HOS_DT_CHEGADA: TcxGridDBColumn;
+    gridItensDBTableView1GridDBTableView1HOS_HR_CHEGADA: TcxGridDBColumn;
+    gridItensDBTableView1GridDBTableView1HOS_DT_SAIDA: TcxGridDBColumn;
+    gridItensDBTableView1GridDBTableView1HOS_HR_SAIDA: TcxGridDBColumn;
+    gridItensDBTableView1GridDBTableView1HOS_CLIENTE: TcxGridDBColumn;
+    gridItensDBTableView1GridDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn;
+    gridItensDBTableView1GridDBTableView1HOS_PESSOA_RESERVOU: TcxGridDBColumn;
+    gridItensDBTableView1GridDBTableView1HOS_TELEFONE_RESERVOU: TcxGridDBColumn;
+    gridItensDBTableView1GridDBTableView1HOS_QTDE_HOSPEDE: TcxGridDBColumn;
+    cxGridBandedTableView3: TcxGridBandedTableView;
+    cxGridLevel1: TcxGridLevel;
     tsHospedes: TTabSheet;
     pnlHospedes: TPanel;
     cxgrdHospedes: TcxGrid;
@@ -136,54 +189,6 @@ type
     cxgrdbtblvwProdutosHPRD_DT_LANCAMENTO: TcxGridDBColumn;
     cxGridBandedTableView1: TcxGridBandedTableView;
     cxGridLevel2: TcxGridLevel;
-    GroupBox2: TGroupBox;
-    Label3: TLabel;
-    Image1: TImage;
-    Image2: TImage;
-    Label4: TLabel;
-    Image3: TImage;
-    Label5: TLabel;
-    Image4: TImage;
-    Label6: TLabel;
-    Image5: TImage;
-    Label7: TLabel;
-    GroupBox3: TGroupBox;
-    Label1: TLabel;
-    Image6: TImage;
-    Image7: TImage;
-    Label8: TLabel;
-    Image8: TImage;
-    Label9: TLabel;
-    lbl7: TLabel;
-    btnFiltrarHospedagem: TBitBtn;
-    ImprimirFichaHspede1: TMenuItem;
-    tsReservas: TTabSheet;
-    Panel1: TPanel;
-    cxGrid1: TcxGrid;
-    cxGridDBTableView1: TcxGridDBTableView;
-    cxGridBandedTableView3: TcxGridBandedTableView;
-    cxGridLevel1: TcxGridLevel;
-    gridItensDBTableView1GridDBTableView1HOS_DT_CHEGADA: TcxGridDBColumn;
-    gridItensDBTableView1GridDBTableView1HOS_HR_CHEGADA: TcxGridDBColumn;
-    gridItensDBTableView1GridDBTableView1HOS_DT_SAIDA: TcxGridDBColumn;
-    gridItensDBTableView1GridDBTableView1HOS_HR_SAIDA: TcxGridDBColumn;
-    gridItensDBTableView1GridDBTableView1HOS_CLIENTE: TcxGridDBColumn;
-    gridItensDBTableView1GridDBTableView1CLI_RSOCIAL_NOME: TcxGridDBColumn;
-    gridItensDBTableView1GridDBTableView1HOS_PESSOA_RESERVOU: TcxGridDBColumn;
-    gridItensDBTableView1GridDBTableView1HOS_TELEFONE_RESERVOU: TcxGridDBColumn;
-    gridItensDBTableView1GridDBTableView1HOS_QTDE_HOSPEDE: TcxGridDBColumn;
-    cxgrdValoresCapa: TcxGrid;
-    cxgrdbtblvwValoresCapa: TcxGridDBTableView;
-    gridItensDBTableViewValoresHOSV_DATA_VALOR: TcxGridDBColumn;
-    gridItensDBTableViewValoresHOSV_QTDE_HOSPEDE: TcxGridDBColumn;
-    gridItensDBTableViewValoresHOSV_NOVO_VALOR: TcxGridDBColumn;
-    cxGridBandedTableView2: TcxGridBandedTableView;
-    cxgrdlvlValoresCapa: TcxGridLevel;
-    gridItensDBTableView1CadastroDBTableView1HOS_PLACA: TcxGridDBColumn;
-    AbriroCaixa1: TMenuItem;
-    mniAlterarApartamentoManuteno1: TMenuItem;
-    mniN2: TMenuItem;
-    mniAlterarRecebimento1: TMenuItem;
     tsHistorico: TTabSheet;
     pnl2: TPanel;
     cxgrdHistorico: TcxGrid;
@@ -194,10 +199,13 @@ type
     cxgrdbclmnItensDBTableViewHistoricoHOS_HR_CHEGADA: TcxGridDBColumn;
     cxgrdbclmnItensDBTableViewHistoricoHOS_DT_SAIDA: TcxGridDBColumn;
     cxgrdbclmnItensDBTableViewHistoricoHOS_HR_SAIDA: TcxGridDBColumn;
+    cxgrdbclmnHOS_VALOR_DIARIA: TcxGridDBColumn;
     cxgrdbclmnItensDBTableViewHistoricoHOS_VALOR_TOTAL: TcxGridDBColumn;
     cxgrdbndtblvw1: TcxGridBandedTableView;
     cxgrdlvlHistorico: TcxGridLevel;
-    cxgrdbclmnHOS_VALOR_DIARIA: TcxGridDBColumn;
+    btnTrocarQuarto: TcxButton;
+    btnChegada: TcxButton;
+    btnSaida: TcxButton;
     procedure FormShow(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure btnVisualizarClick(Sender: TObject);
@@ -214,7 +222,6 @@ type
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure btnSaidaClick(Sender: TObject);
     procedure btnExcluirClick(Sender: TObject);
-    procedure btnConfiguracaoClick(Sender: TObject);
     procedure AlterarStatusApartamento1Click(Sender: TObject);
     procedure ListagemdeReserva1Click(Sender: TObject);
     procedure ListagemManuteno1Click(Sender: TObject);
@@ -228,6 +235,9 @@ type
     procedure AbriroCaixa1Click(Sender: TObject);
     procedure mniAlterarApartamentoManuteno1Click(Sender: TObject);
     procedure mniAlterarRecebimento1Click(Sender: TObject);
+    procedure tmrAtualizarTimer(Sender: TObject);
+    procedure btnFiltrarClick(Sender: TObject);
+    procedure btnConfiguraClick(Sender: TObject);
   private
     { Private declarations }
     procedure AbrirFormularioManutencao();
@@ -235,6 +245,7 @@ type
     procedure AbrirTrocaQuarto();
     procedure Filtrar(pMostrarTudo: string);
     procedure VerificaInicioDia(pVerifica: Boolean);
+    procedure ZerarTempo();
 
   public
     { Public declarations }
@@ -246,6 +257,7 @@ var
   vDataFiltro: TDate;
   vDiaIniciado: TIniciarDia;
   vCaixaAberto: Boolean;
+  vTimePreparacao: TDateTime;
 
 implementation
 
@@ -412,7 +424,7 @@ begin
   AbrirFormularioManutencao;
 end;
 
-procedure TFrmMovHospedagem.btnConfiguracaoClick(Sender: TObject);
+procedure TFrmMovHospedagem.btnConfiguraClick(Sender: TObject);
 begin
   inherited;
   Application.CreateForm(TFrmManHospedagemConf, FrmManHospedagemConf);
@@ -425,12 +437,32 @@ begin
 
   if (DMHospedagem.fdqryTB_HOSP_CONFIGHSPC_ATUA_PREV_SAIDA.AsString = 'S') then
     UClassHospedagem.AtualizarPrevisaoSaida;
+
+  if (DMHospedagem.fdqryTB_HOSP_CONFIGHSPC_TEMPO_ATUALIZACAO.AsInteger > 0) then
+  begin
+    tmrAtualizar.Enabled := True;
+    statPrincipal.Visible := True;
+    ZerarTempo;
+  end
+  else
+    statPrincipal.Visible := True;
 end;
 
 procedure TFrmMovHospedagem.btnExcluirClick(Sender: TObject);
 begin
   inherited;
   AbrirFormularioManutencao;
+end;
+
+procedure TFrmMovHospedagem.btnFiltrarClick(Sender: TObject);
+begin
+  inherited;
+  if vMostrarTudo = 'N' then
+    vMostrarTudo := 'S'
+  else
+    vMostrarTudo := 'N';
+
+  Filtrar(vMostrarTudo);
 end;
 
 procedure TFrmMovHospedagem.btnFiltrarHospedagemClick(Sender: TObject);
@@ -589,8 +621,6 @@ begin
   UClassHospedagem.FecharQueryListaApto();
   DMHospedagem.fdqryTB_HOSP_CONFIG.Close;
   DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Text := SqlPadrao;
-  FrmMovHospedagem.Release;
-  FrmMovHospedagem := nil;
   FreeAndNil(vDiaIniciado);
 end;
 
@@ -621,7 +651,7 @@ procedure TFrmMovHospedagem.FormShow(Sender: TObject);
 begin
   vAction:='act_Mov_Hospedagem';
   inherited;
-  rolCalendario.Collapse;
+  //rolCalendario.Collapse;
   // Guarda Sql Query
   SqlPadrao := DMHospedagem.fdqryLISTA_HOSPEDAGEM.SQL.Text;
   // Abrir a Query que apresenta os dados no GRID
@@ -634,13 +664,13 @@ begin
     if (DMHospedagem.fdqryTB_HOSP_CONFIG.RecordCount = 0) then
     begin
       MessageDlg('Favor efetuar a configuração para hospedagem.', mtInformation, [mbOK], 0);
-      btnConfiguracaoClick(Self);
+      btnConfiguraClick(Self);
     end
     else
     if not(DMHospedagem.fdqryTB_HOSP_CONFIGHSPC_HORA_FEC_CX.AsDateTime > 0) then
     begin
       MessageDlg('Favor efetuar a configuração para o horário do fechamento de caixa.', mtInformation, [mbOK], 0);
-      btnConfiguracaoClick(Self);
+      btnConfiguraClick(Self);
     end;
   end;
 
@@ -650,7 +680,12 @@ begin
   vMostrarTudo := 'N';
 
   VerificaInicioDia(False);
-  pnlTitulo.Enabled := True;
+
+  if (DMHospedagem.fdqryTB_HOSP_CONFIGHSPC_TEMPO_ATUALIZACAO.AsInteger > 0) then
+  begin
+    statPrincipal.Visible := True;
+    ZerarTempo;
+  end;
 end;
 
 procedure TFrmMovHospedagem.ImprimirFichaHspede1Click(Sender: TObject);
@@ -799,6 +834,27 @@ begin
   cxgrdCadastro.SetFocus;
 end;
 
+procedure TFrmMovHospedagem.tmrAtualizarTimer(Sender: TObject);
+begin
+  inherited;
+  //Mostra horas
+  //statPrincipal.Panels[0].Text := 'Data: ' + DateToStr(getDate) + '  -  Hora: ' + TimeToStr(getNow);
+  //Se atualização estiver configurado
+  if (DMHospedagem.fdqryTB_HOSP_CONFIGHSPC_TEMPO_ATUALIZACAO.AsInteger > 0) then
+  begin
+    if (vTimePreparacao > STrToTime('00:00:00')) then
+    begin
+      vTimePreparacao := vTimePreparacao - StrToTime('00:00:01');
+      statPrincipal.Panels[0].Text := 'Próxima atualização ' + TimeToStr(vTimePreparacao);
+      if (TimeToStr(vTimePreparacao) = '00:00:00') then
+      begin
+        DMHospedagem.fdqryLISTA_HOSPEDAGEM.Refresh;
+        ZerarTempo;
+      end;
+    end;
+  end;
+end;
+
 procedure TFrmMovHospedagem.VerificaInicioDia(pVerifica: Boolean);
 var
   vDataMovimento: TDate;
@@ -836,6 +892,11 @@ begin
     btnSaida.Enabled := False
   else
     btnSaida.Enabled := True;
+end;
+
+procedure TFrmMovHospedagem.ZerarTempo;
+begin
+  vTimePreparacao := StrToTime('00:00:' + FormatFloat('00', DMHospedagem.fdqryTB_HOSP_CONFIGHSPC_TEMPO_ATUALIZACAO.AsInteger));
 end;
 
 end.

@@ -1,5 +1,4 @@
 object DMDashBoard: TDMDashBoard
-  OldCreateOrder = True
   Height = 577
   Width = 792
   object fdqryRECEBER_TIPO: TFDQuery
@@ -26,17 +25,15 @@ object DMDashBoard: TDMDashBoard
         'erto(tb_recebimento.rec_empresa, tb_recebimento.rec_id, current_' +
         'date)) * iif(tb_recebimento.rec_tipo = '#39'CR'#39', -1, 1)) as VALOR_AB' +
         'ERTO,'
-      '    tb_forma_pagto.fpg_id as esp_id,'
+      '    tb_especie_moeda.esp_id,'
+      '    tb_especie_moeda.esp_sequencia,'
       
-        '    coalesce(tb_forma_pagto.fpg_descricao, '#39'N'#195'O INFORMADO'#39') as e' +
-        'sp_descricao'
+        '    coalesce(tb_especie_moeda.esp_descricao, '#39'N'#195'O INFORMADO'#39') as' +
+        ' esp_descricao'
       'from tb_recebimento'
       
-        '   left outer join tb_forma_pagto on (tb_recebimento.rec_empresa' +
-        ' = tb_forma_pagto.fpg_empresa) and'
-      
-        '                                     (tb_recebimento.rec_forma_p' +
-        'agto = tb_forma_pagto.fpg_id)'
+        '   left outer join tb_especie_moeda on (tb_recebimento.rec_espec' +
+        'ie_moeda = tb_especie_moeda.esp_id)'
       'where'
       '    (tb_recebimento.rec_empresa = :rec_empresa)'
       '  and '
@@ -49,14 +46,17 @@ object DMDashBoard: TDMDashBoard
       '    (tb_recebimento.rec_status <> '#39'NG'#39')'
       '  and '
       '    (tb_recebimento.rec_tipo <> '#39'CR'#39')'
-      'group by esp_id,'
-      '         esp_descricao'
+      'group by tb_especie_moeda.esp_id,'
+      '    tb_especie_moeda.esp_sequencia,'
+      '    tb_especie_moeda.esp_descricao'
       
         'having sum((select coalesce(valor_aberto, 0) from sp_recebimento' +
         '_aberto(tb_recebimento.rec_empresa, tb_recebimento.rec_id, curre' +
         'nt_date)) * iif(tb_recebimento.rec_tipo = '#39'CR'#39', -1, 1)) <> 0'
       ''
-      'order by esp_descricao'
+      
+        'order by tb_especie_moeda.esp_sequencia, tb_especie_moeda.esp_de' +
+        'scricao'
       '')
     Left = 64
     Top = 96
@@ -85,6 +85,11 @@ object DMDashBoard: TDMDashBoard
       Origin = 'ESP_ID'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
       Required = True
+    end
+    object fdqryRECEBER_TIPOESP_SEQUENCIA: TIntegerField
+      DisplayLabel = 'Seq.'
+      FieldName = 'ESP_SEQUENCIA'
+      Origin = 'ESP_SEQUENCIA'
     end
     object fdqryRECEBER_TIPOESP_DESCRICAO: TStringField
       DisplayLabel = 'Tipo Documento'
@@ -275,6 +280,7 @@ object DMDashBoard: TDMDashBoard
     Top = 140
   end
   object fdtrnsDashboard: TFDTransaction
+    Options.Isolation = xiReadCommitted
     Connection = DMBase.fdconBase
     Left = 56
     Top = 16
@@ -666,6 +672,8 @@ object DMDashBoard: TDMDashBoard
       '      (tb_pedido_venda.pev_empresa = :empresa)'
       '   and'
       '      (tb_pedido_venda.pev_status = '#39'F'#39')'
+      '   and'
+      '      (tb_pedido_venda.PEV_PEDIDO_ENTREGA is null)'
       '   and'
       
         '       (tb_pedido_venda.pev_dt_faturamento between :dt_inicial a' +
