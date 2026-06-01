@@ -1,0 +1,153 @@
+unit UDMClassTrib;
+
+interface
+
+uses
+  System.SysUtils, System.Classes, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf,
+  FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, Data.DB,
+  FireDAC.Comp.DataSet, FireDAC.Comp.Client;
+
+type
+  TDMClassTrib = class(TDataModule)
+    fdtransClassTrib: TFDTransaction;
+    fdqryPESQUISA_CLASS_TRIB: TFDQuery;
+    dsPESQUISA_CLASS_TRIB: TDataSource;
+    fdqryTB_CLASS_TRIB: TFDQuery;
+    fdqryTB_CLASS_TRIBCTRB_CODIGO: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_DESCRICAO: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_REDUCAO_BC: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_TRIBUTACAO_REGULAR: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_CREDITO_PRESUMIDO: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_CST: TStringField;
+    dsTB_CLASS_TRIB: TDataSource;
+    fdqryLISTA_CLASS_TRIB: TFDQuery;
+    dsLITA_CLASS_TRIB: TDataSource;
+    fdqryLISTA_CLASS_TRIBCTRB_CODIGO: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_DESCRICAO: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_PERC_REDUCAO_IBS: TBCDField;
+    fdqryLISTA_CLASS_TRIBCTRB_PERC_REDUCAO_CBS: TBCDField;
+    fdqryLISTA_CLASS_TRIBCTRB_REDUCAO_BC: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_TRIBUTACAO_REGULAR: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_CREDITO_PRESUMIDO: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_CST: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_CODIGO: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_DESCRICAO: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_EXIGE_TRIBUTACAO: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_REDUCAO_BC: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_REDUCAO_ALIQUOTA: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_TRANSFERENCIA_CREDITO: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_DIFERIMENTO: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_MONOFASICA: TStringField;
+    fdqryLISTA_CLASS_TRIBSITUACAO: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_STATUS: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_ESTORNO_CREDITO: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_NFE: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_NFCE: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_CTE: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_CTE_OS: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_NF3E: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_BPE: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_NFCOM: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_NFSE: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_BPE_TM: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_BPE_TA: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_NFAG: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_NFSVIA: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_NFABI: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_NFGAS: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_DERE: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_PERC_REDUCAO_IBS: TBCDField;
+    fdqryTB_CLASS_TRIBCTRB_PERC_REDUCAO_CBS: TBCDField;
+    fdqryLISTA_CLASS_TRIBCTRB_NFE: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_NFCE: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_CTE: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_CTE_OS: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_NF3E: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_BPE: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_NFCOM: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_NFSE: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_BPE_TM: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_BPE_TA: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_NFAG: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_NFSVIA: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_NFABI: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_NFGAS: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_DERE: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_ESTORNO_CREDITO: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_STATUS: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_STATUS: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_CPRES_IBS_ZFM: TStringField;
+    fdqryLISTA_CLASS_TRIBCST_AJUSTE_CREDITO: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_LEGISLACAO: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_LEGISLACAO: TStringField;
+    fdqryANEXO_NCM: TFDQuery;
+    dsANEXO_NCM: TDataSource;
+    fdqryTB_CLASS_TRIBCTRB_TIPO_ALIQ: TStringField;
+    fdqryLISTA_CLASS_TRIBCTRB_TIPO_ALIQ: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_STATUS: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_CODIGO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_DESCRICAO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_PERC_REDUCAO_IBS: TBCDField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_PERC_REDUCAO_CBS: TBCDField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_REDUCAO_BC: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_TRIBUTACAO_REGULAR: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_CREDITO_PRESUMIDO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_ESTORNO_CREDITO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_STATUS: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_CST: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_CODIGO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_DESCRICAO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_EXIGE_TRIBUTACAO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_REDUCAO_BC: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_REDUCAO_ALIQUOTA: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_TRANSFERENCIA_CREDITO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_DIFERIMENTO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_MONOFASICA: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_CPRES_IBS_ZFM: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCST_AJUSTE_CREDITO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_NFE: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_NFCE: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_CTE: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_CTE_OS: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_NF3E: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_BPE: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_NFCOM: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_NFSE: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_BPE_TM: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_BPE_TA: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_NFAG: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_NFSVIA: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_NFABI: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_NFGAS: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_DERE: TStringField;
+    fdqryPESQUISA_CLASS_TRIBSITUACAO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_LEGISLACAO: TStringField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_TIPO_ALIQ: TStringField;
+    fdqryTB_CLASS_TRIBCTRB_ANEXO: TIntegerField;
+    fdqryLISTA_CLASS_TRIBCTRB_ANEXO: TIntegerField;
+    fdqryPESQUISA_CLASS_TRIBCTRB_ANEXO: TIntegerField;
+    fdqryANEXO_NCMANX_CODIGO: TIntegerField;
+    fdqryANEXO_NCMANX_NCM_NBS: TStringField;
+    fdqryANEXO_NCMANX_TIPO_ANEXO: TStringField;
+    fdqryANEXO_NCMANX_INICIO_VIG: TSQLTimeStampField;
+    fdqryANEXO_NCMANX_FIM_VIG: TSQLTimeStampField;
+    fdqryANEXO_NCMNCM_DESCRICAO: TStringField;
+  private
+    { Private declarations }
+  public
+    { Public declarations }
+  end;
+
+var
+  DMClassTrib: TDMClassTrib;
+
+implementation
+
+{%CLASSGROUP 'Vcl.Controls.TControl'}
+
+uses UDMBase;
+
+{$R *.dfm}
+
+end.

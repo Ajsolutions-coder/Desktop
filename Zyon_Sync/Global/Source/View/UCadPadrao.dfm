@@ -1,0 +1,1406 @@
+object FrmCadPadrao: TFrmCadPadrao
+  Left = 0
+  Top = 0
+  ClientHeight = 591
+  ClientWidth = 1151
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  KeyPreview = True
+  Position = poScreenCenter
+  OnActivate = FormActivate
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  TextHeight = 13
+  object pnlDados: TPanel
+    Left = 0
+    Top = 41
+    Width = 1151
+    Height = 550
+    Align = alClient
+    BevelInner = bvRaised
+    BevelOuter = bvLowered
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -11
+    Font.Name = 'Tahoma'
+    Font.Style = []
+    Padding.Left = 3
+    Padding.Top = 3
+    Padding.Right = 3
+    Padding.Bottom = 3
+    ParentFont = False
+    ShowCaption = False
+    TabOrder = 0
+    object pnlControles: TPanel
+      Left = 5
+      Top = 485
+      Width = 1141
+      Height = 60
+      Align = alBottom
+      BevelInner = bvRaised
+      BevelOuter = bvLowered
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      Padding.Left = 3
+      Padding.Right = 3
+      Padding.Bottom = 3
+      ParentFont = False
+      ShowCaption = False
+      TabOrder = 2
+      ExplicitTop = 484
+      ExplicitWidth = 1137
+      object btnIncluir: TcxButton
+        Left = 106
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Incluir [F2]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 55
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 0
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnIncluirClick
+      end
+      object btnAlterar: TcxButton
+        Left = 207
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Alterar [F3]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 1
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 1
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnAlterarClick
+      end
+      object btnVisualizar: TcxButton
+        Left = 5
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Visualizar [F4]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 87
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 2
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnVisualizarClick
+      end
+      object btnExcluir: TcxButton
+        Left = 308
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Excluir [F10]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 2
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 3
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnExcluirClick
+      end
+      object btnCancelar: TcxButton
+        Left = 409
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Cancelar [F11]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 58
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 4
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnCancelarClick
+      end
+      object btnImprimir: TcxButton
+        Left = 510
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Imprimir [F8]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 48
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 5
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object btnOpcoes: TcxButton
+        Left = 611
+        Top = 2
+        Width = 100
+        Height = 53
+        Align = alLeft
+        Caption = 'Op'#231#245'es [F6]'
+        DropDownMenu = pmOpcoes
+        Kind = cxbkOfficeDropDown
+        LookAndFeel.NativeStyle = True
+        OptionsImage.ImageIndex = 107
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 6
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object btnSair: TcxButton
+        Left = 711
+        Top = 2
+        Width = 101
+        Height = 53
+        Align = alLeft
+        Caption = 'Fechar [ESC]'
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.ImageIndex = 57
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 7
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        OnClick = btnSairClick
+      end
+      object btn1: TBitBtn
+        Left = 1002
+        Top = 24
+        Width = 75
+        Height = 25
+        Caption = 'btn1'
+        Enabled = False
+        TabOrder = 8
+        Visible = False
+      end
+    end
+    object pnlFiltro: TPanel
+      Left = 5
+      Top = 5
+      Width = 1141
+      Height = 46
+      Align = alTop
+      BevelOuter = bvNone
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      Padding.Left = 3
+      Padding.Top = 3
+      Padding.Right = 3
+      Padding.Bottom = 3
+      ParentBackground = False
+      ParentFont = False
+      TabOrder = 0
+      DesignSize = (
+        1141
+        46)
+      object lb2: TLabel
+        Left = 10
+        Top = 1
+        Width = 112
+        Height = 13
+        Caption = 'Texto a ser pesquisado'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+      end
+      object cbbFiltro: TcxComboBox
+        Left = 10
+        Top = 87
+        Anchors = [akLeft, akTop, akRight]
+        AutoSize = False
+        Enabled = False
+        Properties.DropDownListStyle = lsEditFixedList
+        Properties.Items.Strings = (
+          'CONTEM'
+          'COMECA'
+          'TERMINA')
+        TabOrder = 0
+        Text = 'CONTEM'
+        Visible = False
+        Height = 21
+        Width = 79
+      end
+      object edtFiltro: TcxTextEdit
+        Left = 10
+        Top = 17
+        AutoSize = False
+        Properties.CharCase = ecUpperCase
+        Properties.OnChange = edtFiltroPropertiesChange
+        TabOrder = 2
+        TextHint = 'Digite aqui para procurar'
+        OnKeyDown = edtFiltroKeyDown
+        Height = 21
+        Width = 501
+      end
+      object chkTodaParte: TcxCheckBox
+        Left = 1038
+        Top = 86
+        Anchors = [akTop, akRight]
+        Caption = 'Toda Parte'
+        Enabled = False
+        ParentFont = False
+        Properties.Alignment = taLeftJustify
+        Properties.FullFocusRect = True
+        State = cbsChecked
+        Style.Font.Charset = DEFAULT_CHARSET
+        Style.Font.Color = clWindowText
+        Style.Font.Height = -11
+        Style.Font.Name = 'Tahoma'
+        Style.Font.Style = []
+        Style.IsFontAssigned = True
+        StyleFocused.BorderColor = clWindowFrame
+        StyleFocused.Color = clBtnFace
+        StyleFocused.TextStyle = []
+        StyleHot.TextStyle = []
+        TabOrder = 3
+        Visible = False
+        ExplicitLeft = 1034
+      end
+      object edtPesquisaRapida: TcxTextEdit
+        Left = 655
+        Top = 45
+        Anchors = [akLeft, akRight]
+        AutoSize = False
+        Enabled = False
+        Properties.CharCase = ecUpperCase
+        Properties.OnChange = edtPesquisaRapidaPropertiesChange
+        TabOrder = 1
+        Visible = False
+        Height = 21
+        Width = 365
+      end
+      object btnConfigura: TcxButton
+        Left = 1098
+        Top = 3
+        Width = 40
+        Height = 40
+        Align = alRight
+        Anchors = [akTop, akBottom]
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.Glyph.SourceDPI = 96
+        OptionsImage.Glyph.Data = {
+          89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+          6100000036744558745469746C6500506167652053657475703B53657475703B
+          437573746F6D697A3B44657369676E3B53657474696E673B50726F70657274EE
+          3B616D000002D949444154785E5D926F68D55518C73FCFD9D5BBBBCAB1ED6612
+          B817DA16D606A2D48B819B8631ADC1DD2632962C31442C29885E0C5FCC17D11B
+          85486C6D8C18283A169984C3406A5B39596CB3EC8F7B61AE568381BAD9FEE96A
+          F7FECE394FDCDFEF0AD28B2FCF730E87CFF3FD3E1C014CFBB91F078D3135008A
+          820280AA003EAAEA51A2739009AEBE77B06AA7AA66628011A4E670F36688083C
+          D2FCEF18955367AE6D03F200628058F5A090CE38145005EF7D2800C420C6A028
+          F9AB0CCE7A0011110C202EF0003855BC579C73749CEEE3D889D3B47F7A81C1A1
+          1F58496742A02A58EB00A4E9401B06C087178A6A240F14AC56F2DCBF54569471
+          E7DE029DDD1748AF04E180C02A805867A30881F37855B2551010A1796F1D3DBD
+          17F96E68944307F7F175FF1097FB8769A8DB8E7591036F5D2E82F3A1ED0F3FEE
+          E1CAF075026B43C8ABAFBCC4C4C424730FD2943FB381D16B37B0D662BD05C0B9
+          1C20081C59C8CCEC3C77671618F87694E5E57F181EFD85977756E39C52589C64
+          6171299CEE5C2E420E40105922CF1892C922161797397EF20C4B4BCB54566EC2
+          3A65FAF62CB1BC58B8C092C244142102448D88E1B9674BB9317E931D3BAA686B
+          3DC4AE5DDB49AC29C27B47F2C922366E2CE5FB919FD8B4A118C0645D3FDC4138
+          7D776D35537F4DD1D1D5C357FD63FC393DC7AD5B9304D6B39276A4EA77F3F3F8
+          1F8C8FFF0A10FFA6EF130901D60322240A1EE368EB5B3CBDB6902F3F3FCFBB47
+          DEA6F3D449BEE8ED21C838A6EEDCA7A131C5C2D23C5BAB524D403C06908DA0C0
+          9A82D53C9E88F1C6FE3DBCBE2F85B5D1720706AFF0D9D96EEA9BF6F3FBF41CF5
+          7B52D9257FE455E604C83FDC7AFE722C9E5FE3158C107D260511E5A99227A828
+          2F616CE42A37277EA3B1E54DC0B3AE28CEFBC73EF85B0003C4815580E4C42395
+          876F926B4B5FDBFC62CD89869623220867BBDA674455011011D69755E3BD0D23
+          791F69EB0BDBB83E728999DB9302240A8BD7353FBFA5F6B87AE5FEFCDD77FE03
+          B7507F361277596D0000000049454E44AE426082}
+        OptionsImage.ImageIndex = 91
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 4
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        ExplicitLeft = 1094
+      end
+      object btnFiltrar: TcxButton
+        Left = 1058
+        Top = 3
+        Width = 40
+        Height = 40
+        Align = alRight
+        Anchors = [akTop, akBottom]
+        LookAndFeel.NativeStyle = True
+        LookAndFeel.SkinName = ''
+        OptionsImage.Glyph.SourceDPI = 96
+        OptionsImage.Glyph.Data = {
+          89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+          610000000D744558745469746C650046696C7465723B851A65D1000002F74944
+          4154785E8D8F5F6895751CC63FEFEFBC6767C7FD3936D9DA6C4D1C934A6D69AC
+          6568175612EDA22E922E0C026B1289371526DE04090606322AB088A8CE8523D2
+          B06E840645CDF2D071D669D63437B744F7A78EE7BC67676767EF9FDFFBFBD64E
+          1C41BAE903CFCDC3F37D78BE161550037B3626BA3B134FD544ACED96D02DA149
+          5862D61A6DD081990A8270C1F3F485C5B2FEF6BB4B852FDF1F9E758010400D1D
+          DAF2DCF9637D85D9D4BB529A494950BA2E7A694E8C2E491838E217C7C4CDA6C5
+          191B9489532FCBD0FE9EF90F7775F603B60D441AE3767253FFA74C8FA418F928
+          C9FC1FBFB2307581786394BA448CF86D719A3774B3724D17AD9B1F62CDF69D8D
+          A7F7EFFE0018B401A575985B1CFF7855DB3D3DB4F71E418C0FE2810455A1CB45
+          16A72F136627F8EBFC7182C0E4016503522A055F3B572F3F13ADAF45D5AE4645
+          5BD0CE59DC1B3FB094BF48E98ACF5CE61AD1DA286D773753704A145D3D0C1805
+          84738EFB597662127FBE882E8E63821C461B24D4183FC42FBB28CB22561FC520
+          CC4C15B996F34E0281052C6BC5E9D7367D7357EFFDBD4D6BBB5871E7C3883B8D
+          9B3B43393B41FEB7224BD9322B5B1B28B93EE9D4CC4F2F9EBAFE0850548000DE
+          998BCEDEC9918C333B9AC119FB8AA55C16AF50C05BF0F15D8F585D94BCB348E6
+          DC4C61F8CAC23EA00C080043AF7603445FD8D67AEFE72FADCF7CFFC656193DF6
+          A4FC9EEC935FDE7940CEBE7E9F7CB1A74B061E6F1EEDEBAADB0CC4008B2A2776
+          AF63E4C83680E8ED0DD196379F687F6B7057A7E4D30764F293AD927CBA435EE9
+          4D1C6D8AAB56A006B0DE7E6C155538F9FC3AD2871FE4DCE12D000AB863F0D94E
+          298D0DC8D5E33B24B9B343800E40A50E6E2475603D038F36510D635916A27545
+          E9433D06D0CB9EAA6F2752538BA52C8020757083C118440C556CA012A8146055
+          3F532AA210BB0589C4AB05AA726C04446E2DA884750895350098654FC59A5191
+          18CA5600464243955B17D88A3FE70D8854CBCBE337DCA327FA77EC1511A63CF5
+          1EB0F8E3CF59FE2F11A001680356038D15EFBFF03753A478F1BA92061B000000
+          0049454E44AE426082}
+        OptionsImage.ImageIndex = 91
+        OptionsImage.Images = DMBase.ilControles
+        OptionsImage.Layout = blGlyphTop
+        TabOrder = 5
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = [fsBold]
+        ParentFont = False
+        ExplicitLeft = 1054
+      end
+    end
+    object cxgrdCadastro: TcxGrid
+      Left = 5
+      Top = 51
+      Width = 1141
+      Height = 386
+      Align = alClient
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = []
+      ParentFont = False
+      TabOrder = 1
+      ExplicitWidth = 1137
+      ExplicitHeight = 406
+      object cxgrdCadastroDBTableView1: TcxGridDBTableView
+        OnMouseUp = cxgrdCadastroDBTableView1MouseUp
+        Navigator.Buttons.CustomButtons = <>
+        ScrollbarAnnotations.CustomAnnotations = <>
+        OnCellDblClick = cxgrdCadastroDBTableView1CellDblClick
+        DataController.Filter.Options = [fcoCaseInsensitive]
+        DataController.Summary.DefaultGroupSummaryItems = <>
+        DataController.Summary.FooterSummaryItems = <>
+        DataController.Summary.SummaryGroups = <>
+        FilterRow.InfoText = 'Clique aqui para definir filtro'
+        FilterRow.Visible = True
+        FilterRow.ApplyChanges = fracImmediately
+        OptionsCustomize.ColumnsQuickCustomization = True
+        OptionsData.CancelOnExit = False
+        OptionsData.Deleting = False
+        OptionsData.DeletingConfirmation = False
+        OptionsData.Editing = False
+        OptionsData.Inserting = False
+        OptionsSelection.CellSelect = False
+        OptionsSelection.HideSelection = True
+        OptionsView.CellAutoHeight = True
+        OptionsView.Footer = True
+        OptionsView.Indicator = True
+        Styles.Content = cxstylCor1
+        Styles.ContentEven = cxstylCor2
+        Styles.Selection = cxstylCorSel
+        OnColumnHeaderClick = cxgrdCadastroDBTableView1ColumnHeaderClick
+      end
+      object cxgrdCadastroLevel1: TcxGridLevel
+        GridView = cxgrdCadastroDBTableView1
+      end
+    end
+    object pnlButoon: TPanel
+      Left = 5
+      Top = 458
+      Width = 1141
+      Height = 27
+      Align = alBottom
+      TabOrder = 3
+      ExplicitTop = 457
+      ExplicitWidth = 1137
+      object acttb1: TActionToolBar
+        Left = 1
+        Top = 1
+        Width = 1139
+        Height = 25
+        Align = alClient
+        Caption = 'acttb1'
+        Color = clMenuBar
+        ColorMap.DisabledFontColor = 10461087
+        ColorMap.HighlightColor = clWhite
+        ColorMap.BtnSelectedFont = clBlack
+        ColorMap.UnusedColor = clWhite
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clBlack
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        Font.Style = []
+        ParentFont = False
+        Spacing = 0
+        ExplicitWidth = 1135
+      end
+    end
+    object pgbStatus: TcxProgressBar
+      Left = 5
+      Top = 437
+      Align = alBottom
+      ParentFont = False
+      Position = 100.000000000000000000
+      Properties.AnimationSpeed = 2
+      Properties.BarStyle = cxbsAnimation
+      Properties.BeginColor = 6750054
+      Properties.EndColor = clHighlight
+      Properties.OverloadBeginColor = clHighlight
+      Properties.OverloadEndColor = clHighlight
+      Properties.PeakColor = clHighlight
+      Properties.PeakValue = 100.000000000000000000
+      Properties.ShowTextStyle = cxtsText
+      Properties.SolidTextColor = True
+      Properties.Text = 'Aguarde... Pesquisando registros. Isso pode demorar um pouco.'
+      Style.Font.Charset = DEFAULT_CHARSET
+      Style.Font.Color = clBlack
+      Style.Font.Height = -13
+      Style.Font.Name = 'Tahoma'
+      Style.Font.Style = [fsBold]
+      Style.LookAndFeel.NativeStyle = True
+      Style.IsFontAssigned = True
+      StyleDisabled.LookAndFeel.NativeStyle = True
+      StyleFocused.LookAndFeel.NativeStyle = True
+      StyleHot.LookAndFeel.NativeStyle = True
+      TabOrder = 4
+      Visible = False
+      Width = 1141
+    end
+  end
+  object pnlTitulo: TPanel
+    Left = 0
+    Top = 0
+    Width = 1151
+    Height = 41
+    Align = alTop
+    BevelInner = bvRaised
+    BevelOuter = bvLowered
+    Caption = 'Cadastro '
+    Enabled = False
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -16
+    Font.Name = 'Tahoma'
+    Font.Style = [fsBold]
+    ParentFont = False
+    TabOrder = 1
+    Visible = False
+    ExplicitWidth = 1147
+  end
+  object cxstylrpstryCores: TcxStyleRepository
+    Left = 32
+    Top = 456
+    PixelsPerInch = 96
+    object cxstylCor1: TcxStyle
+      AssignedValues = [svColor]
+      Color = clWindow
+    end
+    object cxstylCor2: TcxStyle
+      AssignedValues = [svColor]
+      Color = clGradientInactiveCaption
+    end
+    object cxstylCor3: TcxStyle
+      AssignedValues = [svColor, svFont]
+      Color = clCream
+      Font.Charset = DEFAULT_CHARSET
+      Font.Color = clWindowText
+      Font.Height = -11
+      Font.Name = 'Tahoma'
+      Font.Style = [fsBold]
+    end
+    object cxstylCorSel: TcxStyle
+      AssignedValues = [svColor, svTextColor]
+      Color = 11468799
+      TextColor = clBlack
+    end
+  end
+  object ApplicationEvents: TApplicationEvents
+    Left = 224
+    Top = 456
+  end
+  object cxGridPopupMenu1: TcxGridPopupMenu
+    Grid = cxgrdCadastro
+    PopupMenus = <>
+    Left = 56
+    Top = 272
+  end
+  object pmOpcoes: TPopupMenu
+    Images = DMBase.ilOpcoes
+    Left = 56
+    Top = 216
+    object ImprimirDados: TMenuItem
+      Caption = 'Imprimir Relat'#243'rio'
+      ImageIndex = 3
+      OnClick = ImprimirDadosClick
+    end
+    object Exportar1: TMenuItem
+      Caption = 'Exportar'
+      ImageIndex = 4
+      object ExportarrExcel: TMenuItem
+        Bitmap.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000000000
+          0002000000090000000E0000000F000000100000001000000011000000110000
+          00110000001200000012000000110000000C0000000300000000000000000000
+          00087B5043C0AB705CFFAB6F5AFFAB705CFFAA6F5BFFAA6E59FFA96F5AFFAA6D
+          59FFAA6C59FFAA6C59FFA96C58FF794D3FC30000000B00000000000000000000
+          000CAD735FFFFDFBF9FFFBF5F2FFFAF5F1FFFAF4F0FFFAF4EFFFFAF2EEFFFAF1
+          EDFFF8F1ECFFF8F0EBFFF8F0EAFFD5B6ADFF00000011000000003E5803AD5D81
+          05FF5C8004FF5B7F04FF5A7E03FF5A7D03FF587C02FF577B02FF567902FF5679
+          01FF557800FF537700FF547700FF537600FF537600FF385000AD5E8306FFFAF6
+          F6FF5D8105FFF9F5F3FF5C7F04FFF8F2F1FFF7F2EFFFA7B678FFF7EFEDFFF6EE
+          EBFFA6B476FF557801FFF4ECE7FF547700FFF3EAE5FF537600FF5F8406FFFBF7
+          F6FF5D8205FFF9F5F4FF5C8004FFF8F4F2FF5A7E03FF597D03FF587C02FFA8B6
+          78FFF6EEEBFF567901FFF5EDE8FF537700FFF4EBE6FF537600FF618507FFADBE
+          7FFFFBF7F6FFACBD7DFF5B8104FFF9F5F2FF5B7F04FF5A7E03FFA9B879FFF6F1
+          EEFF597B03FF557A01FFA6B376FFF5EDE8FFA4B274FF547700FF608606FFFCF8
+          F8FF5F8406FFFBF7F6FF5F8206FFFAF5F3FF5C8004FF5B7F04FFF8F3F0FF5A7D
+          03FF587C02FF577A02FFF6EEEAFF547801FFF4ECE8FF537700FF618607FFFBFA
+          F9FF618507FFFAF8F7FF5D8306FFFAF7F5FF5D8105FF5D8005FFAAB97BFFF8F2
+          F0FFF7F2EFFF597C02FFF6EFECFF557A01FFF5EDE9FF557801FF425B05AD6186
+          07FF608507FF5F8506FF5F8406FF5E8306FF5E8305FF5D8105FF5D8005FF5B7F
+          04FF5A7E03FF577C03FF567B02FF577B02FF567A01FF3A5201AD000000000000
+          0006C18F7FFFFEFEFEFFFAF6F3FFFAF5F3FFFBF6F2FFFBF5F1FFFBF5F0FFFBF5
+          F0FFFAF4EFFFFAF4EEFFFDF9F8FFDEC3BAFF0000000B00000000000000000000
+          0006C49382FFFFFEFEFFFBF7F4FFFBF6F4FFFBF6F4FFFCF6F3FFFCF6F3FFFCF4
+          F2FFFBF5F1FFFBF5F0FFFDFBF9FFBF8C7BFF0000000B00000000000000000000
+          0005C79985FFFFFEFEFFFCF8F7FFFCF8F6FFFCF7F5FFFCF7F5FFFBF6F4FFFBF6
+          F4FFFCF6F3FFFCF6F2FFFDFCFAFFC28F7FFF0000000A00000000000000000000
+          0004C99A89FFFFFFFEFFFFFFFEFFFFFEFEFFFFFEFEFFFEFEFEFFFEFEFEFFFEFE
+          FDFFFEFEFDFFFEFDFDFFFEFDFDFFC49382FF0000000800000000000000000000
+          0002977567C0CA9C8BFFCA9C8BFFC99C8AFFC99B89FFC99B8AFFCA9A88FFC89A
+          88FFC99987FFC79887FFC89886FF927163C20000000500000000000000000000
+          0001000000020000000300000004000000040000000500000005000000050000
+          0006000000060000000600000006000000050000000100000000}
+        Caption = 'Exportar Excel'
+        ImageIndex = 0
+        OnClick = ExportarrExcelClick
+      end
+      object ExportarTexto1: TMenuItem
+        Bitmap.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000020000
+          00090000000E0000000F00000010000000100000001100000011000000110000
+          001200000012000000110000000C000000030000000000000000000000087B50
+          43C0AB705CFFAB6F5AFFAB705CFFAA6F5BFFAA6E59FFA96F5AFFAA6D59FFAA6C
+          59FFAA6C59FFA96C58FF794D3FC30000000B00000000000000000000000CAD73
+          5FFFFDFBF9FFFBF5F2FFFAF5F1FFFAF4F0FFFAF4EFFFFAF2EEFFFAF1EDFFF8F1
+          ECFFF8F0EBFFF8F0EAFFD5B6ADFF0000001100000000000000000000000CB077
+          62FFFDFBFAFF736962FF665C55FF645951FF60574FFF5E544CFF5C5149FF594E
+          47FF564C44FF554B42FF53473FFF50463DFF4F443BFF4D423AFF0000000BB079
+          66FFFDFBFBFF756B64FF675D56FFFAF7F6FF635851FF5F554EFFF9F4F2FF5B50
+          48FFF7F1EFFF564C44FF544841FFF7EEECFF50453DFF4F443BFF0000000AB37C
+          69FFFEFCFBFF766E66FF695F57FFFAF7F6FF645951FF61574FFFF8F5F3FF5D51
+          4BFFF7F3F0FF574D45FF554B42FFF6EFEDFF51463FFF4F453BFF00000009B67F
+          6CFFFEFDFCFF797169FF6A6058FFFAF8F7FF655C54FF635950FF928984FFF8F4
+          F2FF8E857FFF594F47FF564C44FFF7EFEEFF53473FFF50453DFF00000009B983
+          71FFFEFDFCFF7B736CFF6C615BFFFBF9F7FF665D55FF655B53FFF9F6F5FF5F55
+          4DFFF9F3F2FF5B5048FF584E46FFF7F0EEFF544840FF51473FFF00000008BC88
+          77FFFEFEFDFF7E746DFFFBF9F8FFFBF9F8FFFAF8F7FF665C55FFF9F7F5FF6156
+          4FFFF9F5F3FF5C5149FFF8F2EFFFF7F1EFFFF7F0EDFF534840FF00000007BF8C
+          7AFFFEFEFDFF7F7570FF7D746CFF7A706AFF766E66FF746A63FF706760FF6E63
+          5BFF6A6058FF665C54FF635850FF60554EFF5C524BFF5A4F47FF00000006C18F
+          7FFFFEFEFEFFFAF6F3FFFAF5F3FFFBF6F2FFFBF5F1FFFBF5F0FFFBF5F0FFFAF4
+          EFFFFAF4EEFFFDF9F8FFDEC3BAFF0000000B000000000000000000000006C493
+          82FFFFFEFEFFFBF7F4FFFBF6F4FFFBF6F4FFFCF6F3FFFCF6F3FFFCF4F2FFFBF5
+          F1FFFBF5F0FFFDFBF9FFBF8C7BFF0000000B000000000000000000000005C799
+          85FFFFFEFEFFFCF8F7FFFCF8F6FFFCF7F5FFFCF7F5FFFBF6F4FFFBF6F4FFFCF6
+          F3FFFCF6F2FFFDFCFAFFC28F7FFF0000000A000000000000000000000004C99A
+          89FFFFFFFEFFFFFFFEFFFFFEFEFFFFFEFEFFFEFEFEFFFEFEFEFFFEFEFDFFFEFE
+          FDFFFEFDFDFFFEFDFDFFC49382FF000000080000000000000000000000029775
+          67C0CA9C8BFFCA9C8BFFC99C8AFFC99B89FFC99B8AFFCA9A88FFC89A88FFC999
+          87FFC79887FFC89886FF927163C2000000050000000000000000000000010000
+          0002000000030000000400000004000000050000000500000005000000060000
+          0006000000060000000600000005000000010000000000000000}
+        Caption = 'Exportar Texto'
+        ImageIndex = 2
+        OnClick = ExportarTexto1Click
+      end
+      object ExportarHTML: TMenuItem
+        Bitmap.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000020000
+          00090000000E0000000F00000010000000100000001100000011000000110000
+          001200000012000000110000000C000000030000000000000000000000087B50
+          43C0AB705CFFAB6F5AFFAB705CFFAA6F5BFFAA6E59FFA96F5AFFAA6D59FFAA6C
+          59FFAA6C59FFA96C58FF794D3FC30000000B00000000000000000000000CAD73
+          5FFFFDFBF9FFFBF5F2FFFAF5F1FFFAF4F0FFFAF4EFFFFAF2EEFFFAF1EDFFF8F1
+          ECFFF8F0EBFFF8F0EAFFD5B6ADFF0000001100000000000000000000000CB077
+          62FFFDFBFAFFD0A27DFFBD7D49FFBB7B47FFB87943FFB67741FFB4753FFFB274
+          3DFFAF7239FFAE7037FFAD6F35FFAB6E33FFA96C32FF714920AD0000000BB079
+          66FFFDFBFBFFC07F4CFFFAF6F6FFBC7C47FFF9F5F3FFB77942FFB57741FFF7F2
+          EFFFB1743CFFAF7239FFF6EEEBFFAC6F35FFF4EDE9FFA86C30FF0000000AB37C
+          69FFFEFCFBFFC0804DFFFBF7F6FFBE7D49FFF9F5F4FFB97B44FFB77942FFF8F2
+          F0FFB2743DFFB0733CFFF6F0ECFFAD7036FFF5EEEAFFA96D32FF00000009B67F
+          6CFFFEFDFCFFC1814EFFFBF8F7FFFBF7F6FFFAF6F5FFBA7B47FFB87A43FFF9F4
+          F1FFB4753FFFB2733CFFF6F1EEFFAD7037FFF6EEEAFFAB6E33FF00000009B983
+          71FFFEFDFCFFC28150FFFCF8F8FFC0804BFFFBF7F6FFBC7C48FFBA7B46FFF9F4
+          F3FFB57640FFB3753FFFF7F1EFFFF7F0EDFFF6F0ECFFAB6F35FF00000008BC88
+          77FFFEFEFDFFC38251FFFBFAF9FFC1804CFFFAF8F7FFBD7E49FFFAF7F5FFFAF5
+          F4FFF9F4F2FFB5763FFFF8F2F0FFC79C74FFF6F0EDFFAD6F35FF00000007BF8C
+          7AFFFEFEFDFFD5A885FFC28250FFC1814EFFC0804CFFBF7E4AFFBC7D49FFBA7B
+          46FFB87A43FFB67741FFB3753FFFB1743CFFAF723AFF754D25AD00000006C18F
+          7FFFFEFEFEFFFAF6F3FFFAF5F3FFFBF6F2FFFBF5F1FFFBF5F0FFFBF5F0FFFAF4
+          EFFFFAF4EEFFFDF9F8FFDEC3BAFF0000000B000000000000000000000006C493
+          82FFFFFEFEFFFBF7F4FFFBF6F4FFFBF6F4FFFCF6F3FFFCF6F3FFFCF4F2FFFBF5
+          F1FFFBF5F0FFFDFBF9FFBF8C7BFF0000000B000000000000000000000005C799
+          85FFFFFEFEFFFCF8F7FFFCF8F6FFFCF7F5FFFCF7F5FFFBF6F4FFFBF6F4FFFCF6
+          F3FFFCF6F2FFFDFCFAFFC28F7FFF0000000A000000000000000000000004C99A
+          89FFFFFFFEFFFFFFFEFFFFFEFEFFFFFEFEFFFEFEFEFFFEFEFEFFFEFEFDFFFEFE
+          FDFFFEFDFDFFFEFDFDFFC49382FF000000080000000000000000000000029775
+          67C0CA9C8BFFCA9C8BFFC99C8AFFC99B89FFC99B8AFFCA9A88FFC89A88FFC999
+          87FFC79887FFC89886FF927163C2000000050000000000000000000000010000
+          0002000000030000000400000004000000050000000500000005000000060000
+          0006000000060000000600000005000000010000000000000000}
+        Caption = 'Exportar HTML'
+        ImageIndex = 1
+        OnClick = ExportarHTMLClick
+      end
+    end
+    object ExpandirAgrupamentos1: TMenuItem
+      Caption = 'Expandir Agrupamentos'
+      ImageIndex = 5
+      OnClick = ExpandirAgrupamentos1Click
+    end
+    object FecharGrupos1: TMenuItem
+      Caption = 'Fechar Agrupamentos'
+      ImageIndex = 6
+      OnClick = FecharGrupos1Click
+    end
+    object SalvarGrade1: TMenuItem
+      Caption = 'Salvar Grade'
+      ImageIndex = 7
+      OnClick = SalvarGrade1Click
+    end
+    object RestaurarGradeDefault1: TMenuItem
+      Caption = 'Resetar Grade'
+      ImageIndex = 20
+      OnClick = RestaurarGradeDefault1Click
+    end
+    object mntmControledeImpresso1: TMenuItem
+      Caption = 'Controle de Impress'#227'o'
+      ImageIndex = 28
+      OnClick = mntmControledeImpresso1Click
+    end
+    object mntmImpressoporEmail1: TMenuItem
+      Caption = 'Impress'#227'o por E-mail'
+      ImageIndex = 9
+    end
+  end
+  object dxComponentPrinter: TdxComponentPrinter
+    CurrentLink = dxComponentPrinterLink1
+    PreviewOptions.ShowExplorer = True
+    Version = 0
+    Left = 56
+    Top = 336
+    PixelsPerInch = 96
+    object dxComponentPrinterLink1: TdxGridReportLink
+      Active = True
+      Component = cxgrdCadastro
+      DateFormat = 0
+      PageNumberFormat = pnfNumeral
+      PrinterPage.DMPaper = 9
+      PrinterPage.Footer = 6350
+      PrinterPage.GrayShading = True
+      PrinterPage.Header = 6350
+      PrinterPage.Margins.Bottom = 12700
+      PrinterPage.Margins.Left = 12700
+      PrinterPage.Margins.Right = 12700
+      PrinterPage.Margins.Top = 12700
+      PrinterPage.PageHeader.LeftTitle.Strings = (
+        '')
+      PrinterPage.PageSize.X = 210000
+      PrinterPage.PageSize.Y = 297000
+      PrinterPage._dxMeasurementUnits_ = 0
+      PrinterPage._dxLastMU_ = 2
+      ReportDocument.CreationDate = 46067.438118784720000000
+      TimeFormat = 0
+      OptionsCards.AutoWidth = True
+      OptionsCards.InterCardsSpaceHorz = 2
+      OptionsCards.InterCardsSpaceVert = 2
+      OptionsCards.KeepSameHeight = False
+      OptionsSelection.ProcessExactSelection = True
+      OptionsSize.AutoWidth = True
+      OptionsView.Caption = False
+      PixelsPerInch = 96
+      BuiltInReportLink = True
+    end
+  end
+  object ilOpcoes: TcxImageList
+    SourceDPI = 96
+    FormatVersion = 1
+    DesignInfo = 13107504
+    ImageInfo = <
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000000000
+          0002000000090000000E0000000F000000100000001000000011000000110000
+          00110000001200000012000000110000000C0000000300000000000000000000
+          00087B5043C0AB705CFFAB6F5AFFAB705CFFAA6F5BFFAA6E59FFA96F5AFFAA6D
+          59FFAA6C59FFAA6C59FFA96C58FF794D3FC30000000B00000000000000000000
+          000CAD735FFFFDFBF9FFFBF5F2FFFAF5F1FFFAF4F0FFFAF4EFFFFAF2EEFFFAF1
+          EDFFF8F1ECFFF8F0EBFFF8F0EAFFD5B6ADFF00000011000000003E5803AD5D81
+          05FF5C8004FF5B7F04FF5A7E03FF5A7D03FF587C02FF577B02FF567902FF5679
+          01FF557800FF537700FF547700FF537600FF537600FF385000AD5E8306FFFAF6
+          F6FF5D8105FFF9F5F3FF5C7F04FFF8F2F1FFF7F2EFFFA7B678FFF7EFEDFFF6EE
+          EBFFA6B476FF557801FFF4ECE7FF547700FFF3EAE5FF537600FF5F8406FFFBF7
+          F6FF5D8205FFF9F5F4FF5C8004FFF8F4F2FF5A7E03FF597D03FF587C02FFA8B6
+          78FFF6EEEBFF567901FFF5EDE8FF537700FFF4EBE6FF537600FF618507FFADBE
+          7FFFFBF7F6FFACBD7DFF5B8104FFF9F5F2FF5B7F04FF5A7E03FFA9B879FFF6F1
+          EEFF597B03FF557A01FFA6B376FFF5EDE8FFA4B274FF547700FF608606FFFCF8
+          F8FF5F8406FFFBF7F6FF5F8206FFFAF5F3FF5C8004FF5B7F04FFF8F3F0FF5A7D
+          03FF587C02FF577A02FFF6EEEAFF547801FFF4ECE8FF537700FF618607FFFBFA
+          F9FF618507FFFAF8F7FF5D8306FFFAF7F5FF5D8105FF5D8005FFAAB97BFFF8F2
+          F0FFF7F2EFFF597C02FFF6EFECFF557A01FFF5EDE9FF557801FF425B05AD6186
+          07FF608507FF5F8506FF5F8406FF5E8306FF5E8305FF5D8105FF5D8005FF5B7F
+          04FF5A7E03FF577C03FF567B02FF577B02FF567A01FF3A5201AD000000000000
+          0006C18F7FFFFEFEFEFFFAF6F3FFFAF5F3FFFBF6F2FFFBF5F1FFFBF5F0FFFBF5
+          F0FFFAF4EFFFFAF4EEFFFDF9F8FFDEC3BAFF0000000B00000000000000000000
+          0006C49382FFFFFEFEFFFBF7F4FFFBF6F4FFFBF6F4FFFCF6F3FFFCF6F3FFFCF4
+          F2FFFBF5F1FFFBF5F0FFFDFBF9FFBF8C7BFF0000000B00000000000000000000
+          0005C79985FFFFFEFEFFFCF8F7FFFCF8F6FFFCF7F5FFFCF7F5FFFBF6F4FFFBF6
+          F4FFFCF6F3FFFCF6F2FFFDFCFAFFC28F7FFF0000000A00000000000000000000
+          0004C99A89FFFFFFFEFFFFFFFEFFFFFEFEFFFFFEFEFFFEFEFEFFFEFEFEFFFEFE
+          FDFFFEFEFDFFFEFDFDFFFEFDFDFFC49382FF0000000800000000000000000000
+          0002977567C0CA9C8BFFCA9C8BFFC99C8AFFC99B89FFC99B8AFFCA9A88FFC89A
+          88FFC99987FFC79887FFC89886FF927163C20000000500000000000000000000
+          0001000000020000000300000004000000040000000500000005000000050000
+          0006000000060000000600000006000000050000000100000000}
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000020000
+          00090000000E0000000F00000010000000100000001100000011000000110000
+          001200000012000000110000000C000000030000000000000000000000087B50
+          43C0AB705CFFAB6F5AFFAB705CFFAA6F5BFFAA6E59FFA96F5AFFAA6D59FFAA6C
+          59FFAA6C59FFA96C58FF794D3FC30000000B00000000000000000000000CAD73
+          5FFFFDFBF9FFFBF5F2FFFAF5F1FFFAF4F0FFFAF4EFFFFAF2EEFFFAF1EDFFF8F1
+          ECFFF8F0EBFFF8F0EAFFD5B6ADFF0000001100000000000000000000000CB077
+          62FFFDFBFAFFD0A27DFFBD7D49FFBB7B47FFB87943FFB67741FFB4753FFFB274
+          3DFFAF7239FFAE7037FFAD6F35FFAB6E33FFA96C32FF714920AD0000000BB079
+          66FFFDFBFBFFC07F4CFFFAF6F6FFBC7C47FFF9F5F3FFB77942FFB57741FFF7F2
+          EFFFB1743CFFAF7239FFF6EEEBFFAC6F35FFF4EDE9FFA86C30FF0000000AB37C
+          69FFFEFCFBFFC0804DFFFBF7F6FFBE7D49FFF9F5F4FFB97B44FFB77942FFF8F2
+          F0FFB2743DFFB0733CFFF6F0ECFFAD7036FFF5EEEAFFA96D32FF00000009B67F
+          6CFFFEFDFCFFC1814EFFFBF8F7FFFBF7F6FFFAF6F5FFBA7B47FFB87A43FFF9F4
+          F1FFB4753FFFB2733CFFF6F1EEFFAD7037FFF6EEEAFFAB6E33FF00000009B983
+          71FFFEFDFCFFC28150FFFCF8F8FFC0804BFFFBF7F6FFBC7C48FFBA7B46FFF9F4
+          F3FFB57640FFB3753FFFF7F1EFFFF7F0EDFFF6F0ECFFAB6F35FF00000008BC88
+          77FFFEFEFDFFC38251FFFBFAF9FFC1804CFFFAF8F7FFBD7E49FFFAF7F5FFFAF5
+          F4FFF9F4F2FFB5763FFFF8F2F0FFC79C74FFF6F0EDFFAD6F35FF00000007BF8C
+          7AFFFEFEFDFFD5A885FFC28250FFC1814EFFC0804CFFBF7E4AFFBC7D49FFBA7B
+          46FFB87A43FFB67741FFB3753FFFB1743CFFAF723AFF754D25AD00000006C18F
+          7FFFFEFEFEFFFAF6F3FFFAF5F3FFFBF6F2FFFBF5F1FFFBF5F0FFFBF5F0FFFAF4
+          EFFFFAF4EEFFFDF9F8FFDEC3BAFF0000000B000000000000000000000006C493
+          82FFFFFEFEFFFBF7F4FFFBF6F4FFFBF6F4FFFCF6F3FFFCF6F3FFFCF4F2FFFBF5
+          F1FFFBF5F0FFFDFBF9FFBF8C7BFF0000000B000000000000000000000005C799
+          85FFFFFEFEFFFCF8F7FFFCF8F6FFFCF7F5FFFCF7F5FFFBF6F4FFFBF6F4FFFCF6
+          F3FFFCF6F2FFFDFCFAFFC28F7FFF0000000A000000000000000000000004C99A
+          89FFFFFFFEFFFFFFFEFFFFFEFEFFFFFEFEFFFEFEFEFFFEFEFEFFFEFEFDFFFEFE
+          FDFFFEFDFDFFFEFDFDFFC49382FF000000080000000000000000000000029775
+          67C0CA9C8BFFCA9C8BFFC99C8AFFC99B89FFC99B8AFFCA9A88FFC89A88FFC999
+          87FFC79887FFC89886FF927163C2000000050000000000000000000000010000
+          0002000000030000000400000004000000050000000500000005000000060000
+          0006000000060000000600000005000000010000000000000000}
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000020000
+          00090000000E0000000F00000010000000100000001100000011000000110000
+          001200000012000000110000000C000000030000000000000000000000087B50
+          43C0AB705CFFAB6F5AFFAB705CFFAA6F5BFFAA6E59FFA96F5AFFAA6D59FFAA6C
+          59FFAA6C59FFA96C58FF794D3FC30000000B00000000000000000000000CAD73
+          5FFFFDFBF9FFFBF5F2FFFAF5F1FFFAF4F0FFFAF4EFFFFAF2EEFFFAF1EDFFF8F1
+          ECFFF8F0EBFFF8F0EAFFD5B6ADFF0000001100000000000000000000000CB077
+          62FFFDFBFAFF736962FF665C55FF645951FF60574FFF5E544CFF5C5149FF594E
+          47FF564C44FF554B42FF53473FFF50463DFF4F443BFF4D423AFF0000000BB079
+          66FFFDFBFBFF756B64FF675D56FFFAF7F6FF635851FF5F554EFFF9F4F2FF5B50
+          48FFF7F1EFFF564C44FF544841FFF7EEECFF50453DFF4F443BFF0000000AB37C
+          69FFFEFCFBFF766E66FF695F57FFFAF7F6FF645951FF61574FFFF8F5F3FF5D51
+          4BFFF7F3F0FF574D45FF554B42FFF6EFEDFF51463FFF4F453BFF00000009B67F
+          6CFFFEFDFCFF797169FF6A6058FFFAF8F7FF655C54FF635950FF928984FFF8F4
+          F2FF8E857FFF594F47FF564C44FFF7EFEEFF53473FFF50453DFF00000009B983
+          71FFFEFDFCFF7B736CFF6C615BFFFBF9F7FF665D55FF655B53FFF9F6F5FF5F55
+          4DFFF9F3F2FF5B5048FF584E46FFF7F0EEFF544840FF51473FFF00000008BC88
+          77FFFEFEFDFF7E746DFFFBF9F8FFFBF9F8FFFAF8F7FF665C55FFF9F7F5FF6156
+          4FFFF9F5F3FF5C5149FFF8F2EFFFF7F1EFFFF7F0EDFF534840FF00000007BF8C
+          7AFFFEFEFDFF7F7570FF7D746CFF7A706AFF766E66FF746A63FF706760FF6E63
+          5BFF6A6058FF665C54FF635850FF60554EFF5C524BFF5A4F47FF00000006C18F
+          7FFFFEFEFEFFFAF6F3FFFAF5F3FFFBF6F2FFFBF5F1FFFBF5F0FFFBF5F0FFFAF4
+          EFFFFAF4EEFFFDF9F8FFDEC3BAFF0000000B000000000000000000000006C493
+          82FFFFFEFEFFFBF7F4FFFBF6F4FFFBF6F4FFFCF6F3FFFCF6F3FFFCF4F2FFFBF5
+          F1FFFBF5F0FFFDFBF9FFBF8C7BFF0000000B000000000000000000000005C799
+          85FFFFFEFEFFFCF8F7FFFCF8F6FFFCF7F5FFFCF7F5FFFBF6F4FFFBF6F4FFFCF6
+          F3FFFCF6F2FFFDFCFAFFC28F7FFF0000000A000000000000000000000004C99A
+          89FFFFFFFEFFFFFFFEFFFFFEFEFFFFFEFEFFFEFEFEFFFEFEFEFFFEFEFDFFFEFE
+          FDFFFEFDFDFFFEFDFDFFC49382FF000000080000000000000000000000029775
+          67C0CA9C8BFFCA9C8BFFC99C8AFFC99B89FFC99B8AFFCA9A88FFC89A88FFC999
+          87FFC79887FFC89886FF927163C2000000050000000000000000000000010000
+          0002000000030000000400000004000000050000000500000005000000060000
+          0006000000060000000600000005000000010000000000000000}
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000000000
+          000000000000000000030000000C000000120000001400000014000000150000
+          0015000000140000000D00000003000000000000000000000000000000000000
+          00000000000000000009896256C2BD8A78FFBE8A78FFBD8A78FFBD8978FFBD89
+          78FFBE8978FF876356C30000000B000000000000000000000000000000030000
+          000E0000001500000021C08D7CFFF6EEE9FFF5EDE9FFF5EDE9FFF5ECE8FFF4EC
+          E8FFF5ECE7FFBF8D7BFF00000026000000180000000F000000040000000C7B50
+          42C5A76E5BFF9F6755FFC2917FFFF7F0ECFFE2B47DFFE2B37AFFE1B077FFE0AE
+          72FFF6EEEAFFC2907FFF845545FF895847FF613E32C70000000E00000011BB7E
+          6BFFECD9CCFFE3CEBEFFC59483FFF9F2F0FFE4B984FFE3B781FFE3B47CFFE0B1
+          76FFF7F0EDFFC59483FFE0CBBCFFEBD8CBFFB67763FF0000001400000010BE85
+          71FFF1E5DAFFECDBD0FF7A4835FF7A4835FF7A4835FF7A4835FF7A4835FF7A48
+          35FF7A4835FF7A4835FFEBDBCFFFF1E2D8FFB97C69FF000000130000000EC28B
+          78FFF5EEE7FFF2E7DDFFF2E7DEFFF3E7DEFFF2E5DEFFF3E5DEFFF2E7DDFFF2E7
+          DDFFF2E7DEFFF2E7DDFFF2E5DEFFF5EDE6FFBC826EFF000000120000000CC793
+          7FFFFAF4F1FFCDBEB8FF6F5448FF614337FF614035FF5F3F34FF5E3F33FF5D3D
+          32FF5D3D34FF6A4C44FFCABCB6FFF9F5F1FFC18875FF000000100000000ACC99
+          86FFFDFAFAFF7D6054FF745043FF744F43FF744E43FF734E43FF734E42FF724D
+          42FF724C41FF724C40FF73584DFFFDFAFAFFC58F7CFF0000000E00000008CF9F
+          8DFFFFFFFFFF7A5A4CFF8E695AFFF9F4F1FFF0E6E0FFF0E5DFFFEFE5DEFFEFE5
+          DEFFF6EFEBFF866253FF704F43FFFFFFFFFFCA9683FF0000000B00000005BE95
+          84E9F5ECE8FF866656FF977262FFFAF6F4FFF2E8E3FFF1E8E1FFF1E7E2FFF1E7
+          E1FFF8F2EEFF8E6A5BFF7A5B4CFFF5EAE6FFBA8E7DEA00000008000000023429
+          2545A78375CC947262FFA07B6AFFFCF9F8FFF3EBE6FFF4EAE5FFF2EAE5FFF3EA
+          E3FFF9F5F3FF977263FF876658FFA68072CE3428234800000003000000000000
+          0001000000030000000AC89B89FFFDFBFAFFF5EDE8FFF4EDE8FFF5EDE7FFF5EC
+          E7FFFBF7F6FFC59685FF00000011000000040000000200000000000000000000
+          00000000000000000005CA9E8DFFFEFCFCFFF7F0ECFFF6EFEBFFF7EFEBFFF5EF
+          EAFFFCFAF8FFC89A89FF00000009000000000000000000000000000000000000
+          00000000000000000003CDA291FFFEFEFDFFFEFDFDFFFEFDFCFFFEFCFCFFFEFC
+          FBFFFDFBFAFFCB9F8DFF00000007000000000000000000000000000000000000
+          000000000000000000019A796DBFCFA493FFCEA493FFCEA493FFCEA492FFCDA3
+          91FFCDA391FF98786BC100000004000000000000000000000000}
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000020000
+          000A0000000F0000001000000010000000100000001100000011000000110000
+          001100000011000000100000000B000000030000000000000000000000094633
+          2CC160453BFF644A41FFB87D4EFFB97A4AFFB47444FFB06C3DFFA76436FFA764
+          36FF583D36FF5B3E37FF3B2821C20000000A00000000000000000000000D6F53
+          47FF947869FF6A4F46FFD8B07BFFD7AE77FFD7AB74FFD6A970FFD5A66DFFD4A5
+          6AFF5D413AFF684B41FF543931FF0000000E00000000000000000000000C7357
+          4AFF987D6EFF70564BFFFFFFFFFFF6EFEAFFF6EFE9FFF6EEE9FFF5EEE9FFF6EE
+          E8FF62473FFF715348FF573B33FF0000000F00000000000000000000000B785C
+          4EFF9D8273FF765C50FFFFFFFFFFF7F0EBFFF7F0EBFFF7EFEBFFF6EFEAFFF6EF
+          EAFF684E44FF72554BFF593E35FF0000000E00000000000000000000000A7C60
+          50FFA28777FF7B6154FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFBFBFBFFF1F1
+          F1FF89756EFF8A7269FF5F443BFF0000000C0000000000000000000000097F63
+          54FFA78E7DFF977A6AFF967969FF957967FF84695CFF705548FF8F7B73FF0B67
+          37FF295D3CFF81746BFF806C63FF0000000C0000000000000000000000088367
+          57FFAB9382FF634A41FF614740FF5E463DFF5C443CFF5B433BFF776761FF0A67
+          37FF2AAF7FFF106137FF5B6352FF00000016000000030000000000000007866A
+          59FFAF9788FF674E44FFF3EAE4FFE8D9CEFFE9DFD7FFE5DBD5FFD8CFC9FF0B6A
+          3BFF4EDCB2FF27C48DFF0C7746FF022E179C000201190000000500000006886D
+          5CFFB39C8CFF6B5248FFF4ECE6FFEBE3DCFF47916BFF046B38FF046B38FF056B
+          38FF3AD7A5FF37D6A2FF32D3A0FF199966FF044A26D5000D063A000000058B70
+          5EFFB7A091FF70564DFFF6EFEAFFEBE4DFFF167E4EFF84EDD1FF52E1B6FF4DDF
+          B3FF48DDAFFF44DBACFF3FD9A9FF3AD7A6FF32BE8EFF0F6A3FF6000000048E72
+          60FFBBA595FF755A50FFF7F1ECFFF1EEEBFF188252FFB8F7E7FFB4F5E6FFAFF4
+          E4FF85EDD2FF52E1B7FF4DDFB3FF5DE2BBFF66D0AEFF16794CF6000000026A56
+          49BF8F7361FF795E54FF765D52FFAFA19CFF3B8963FF0D814DFF0D804DFF0D80
+          4CFF95F1DAFF65E7C2FF83ECCFFF57B28FFF065932D2010E0832000000010000
+          000200000003000000030000000300000005000000090000000C000000140D7B
+          4BF2AEF6E5FF94E5CEFF339167FD033A1F910001010F00000003000000000000
+          0000000000000000000000000000000000000000000000000000000000070F7F
+          4EF287CBB3FF106D42E6011C0F4C000000060000000100000000000000000000
+          0000000000000000000000000000000000000000000000000000000000051081
+          52F1034B2AAE0007041700000003000000010000000000000000}
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00BD4C0000FF00FF00FF00FF00FF00FF008424050084240500842405008424
+          050084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000BD4C0000BD4C0000C24F000084240500FFC17900E58E4000D36E
+          1A0084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000FF00FF00FF00FF00FF00FF008323040084240500842305008323
+          040084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000FF00FF00FF00FF00FF00FF008424050084240500842405008424
+          050084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000BD4C0000BD4C0000BD4C000084240500FFC17900E58E4000D36E
+          1A0084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000FF00FF00FF00FF00FF00FF008323040084240500842305008323
+          040084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000FF00FF00FF00FF00FF00FF008424050084240500842405008424
+          050084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000BD4C0000BD4C0000BD4C000084240500FFC17900E58E4000D36E
+          1A0084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00BD4C0000FF00FF00FF00FF00FF00FF008323040084240500842305008323
+          040084240500FF00FF0018640C001C620C00FF00FF00FF00FF00842405008424
+          0500842405008424050084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF001C650D001C660E00FF00FF00FF00FF0084240500FFC1
+          7900E58E4000D36E1A0084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF001B670F001874160018781800187617001A6D12001C650D00832304008424
+          0500842305008323040084240500FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF001B670F0019731600187E1C00187B1B001A6C11001C650D00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF001879190018791900FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF001B6910001B691000FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00CC670100FF00FF00FF00FF00FF00FF009C3B0D009C3B0D009C3B0D009C3B
+          0D009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100CC670100CC670100D06A00009C3B0D00FFCF9200EBA45A00DD88
+          2E009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100FF00FF00FF00FF00FF00FF009B390B009C3B0D009C3A0D009B3A
+          0C009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100FF00FF00FF00FF00FF00FF009C3B0D009C3B0D009C3B0D009C3B
+          0D009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100CC670100CC670100CC6701009C3B0D00FFCF9200EBA45A00DD88
+          2E009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100FF00FF00FF00FF00FF00FF009B390B009C3B0D009C3A0D009B3A
+          0C009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100FF00FF00FF00FF00FF00FF009C3B0D009C3B0D009C3B0D009C3B
+          0D009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100CC670100CC670100CC6701009C3B0D00FFCF9200EBA45A00DD88
+          2E009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00CC670100FF00FF00FF00FF00FF00FF009B390B009C3B0D009C3A0D009B3A
+          0C009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF009C3B0D009C3B
+          0D009C3B0D009C3B0D009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000017DD000017DD00FF00FF000017DD000017DD009C3B0D00FFCF
+          9200EBA45A00DD882E009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000017DD000017DD000017DD000017DD000017DD009B390B009C3B
+          0D009C3A0D009B3A0C009C3B0D00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF000017DD000017DD000017DD00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000017DD000017DD000017DD000017DD000017DD00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF000017DD000017DD00FF00FF000017DD000017DD00}
+        MaskColor = clFuchsia
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000008484
+          84FF848484FF848484FF848484FF848484FF848484FF848484FF848484FF8484
+          84FF848484FF848484FF00000000000000000000000000000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FF00000000000000000000000000000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FF00000000000000000000000000000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FF848484FF848484FF848484FF00000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FFFFFFFFFFFFFFFFFF848484FF00000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FFFFFFFFFFFFFFFFFF848484FF00000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FFFFFFFFFFFFFFFFFF848484FF00000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FFFFFFFFFFFFFFFFFF848484FF00000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FFFFFFFFFFFFFFFFFF848484FF00000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF848484FF8484
+          84FF848484FF848484FFFFFFFFFFFFFFFFFF848484FF00000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF848484FFFFFF
+          FFFF9D9D9DFFE6E6E6FFFFFFFFFFFFFFFFFF848484FF00000000000000008484
+          84FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF848484FF9D9D
+          9DFFE6E6E6FFFFFFFFFFFFFFFFFFFFFFFFFF848484FF00000000000000008484
+          84FF848484FF848484FF848484FF848484FF848484FF848484FF848484FFE6E6
+          E6FFFFFFFFFF848484FF848484FF848484FF848484FF00000000000000000000
+          00000000000000000000848484FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FFFAFAFAFA7B7B7BDD1A1A1A3300000000000000000000
+          00000000000000000000848484FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+          FFFFFFFFFFFF848484FF7B7B7BDD1A1A1A330000000000000000000000000000
+          00000000000000000000848484FF848484FF848484FF848484FF848484FF8484
+          84FF838383FE848484FF1A1A1A33000000000000000000000000}
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00B7818300B781
+          8300B7818300B7818300B7818300B7818300B7818300B7818300B7818300B781
+          8300B7818300B7818300B7818300FF00FF00FF00FF00FF00FF00B7818300FDEF
+          D900F4E1C900E4CFB400D1BCA000CDB79800DAC09A00E4C59900E9C89600EDCB
+          9600EECC9700F3D19900B7818300FF00FF00FF00FF00FF00FF00B4817600FEF3
+          E300F8E7D30049464500373C3E0051606100AE9C8200BFA88900D0B48D00E4C3
+          9300EDCB9600F3D19900B7818300FF00FF00FF00FF00FF00FF00B4817600FFF7
+          EB00F9EBDA00B0A598001B617D00097CA80018556F0066625B00A7947900C5AC
+          8600DCBD8D00EECD9500B7818300FF00FF00FF00FF00FF00FF00BA8E8500FFFC
+          F400FAEFE400F2E5D6003872860029799A008D787F00956D6F00795953009D8B
+          7300BAA38000D9BC8C00B47F8100FF00FF00FF00FF00FF00FF00BA8E8500FFFF
+          FD00FBF4EC00FAEFE300A5B3B1007C707800E5A6A300C8929200A47272007657
+          510095856C00AF997800A8777900FF00FF00FF00FF00FF00FF00CB9A8200FFFF
+          FF00FEF9F500FBF3EC00F4EBDF0085787C00EEB7B500DAA6A600C38E8E009E6E
+          6E0073564F0093836B00996E6F00FF00FF00FF00FF00FF00FF00CB9A8200FFFF
+          FF00FFFEFD00FDF8F400FBF3EC00F0E4D900A3797800E9B5B500D9A5A500C48F
+          8F009D6D6D00775952008F676900FF00FF00FF00FF00FF00FF00DCA88700FFFF
+          FF00FFFFFF00FFFEFD00FEF9F400FBF3EB00E8D9CE009E747300E8B5B500D8A4
+          A400C18D8D009D6C6C007D555600FF00FF00FF00FF00FF00FF00DCA88700FFFF
+          FF00FFFFFF00FFFFFF00FFFEFD00FDF9F400FBF3EB00E0CFC500A1767600ECB9
+          B900D6A2A200C68E8E00965F5D00585C6000FF00FF00FF00FF00E3B18E00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFEFD00FDF8F300FDF6EC00DAC5BC00AC80
+          8000F3BCBB00A3878C003392B30019ADCC0019ADCC00FF00FF00E3B18E00FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFEFC00FFFEF900E3CFC900AA7A
+          7100B2787300469CBA000FCAF40000A4E600021EAA0000009900EDBD9200FFFF
+          FF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00FFFFFF00E4D4D200B885
+          7A00DCA76A0010A5CF0004A8E6000936C900092CC3000318AE00EDBD9200FCF7
+          F400FCF7F300FBF6F300FBF6F300FAF5F300F9F5F300F9F5F300E1D0CE00B885
+          7A00CF9B8600FF00FF00077DCD004860F100204ADD000416AA00EDBD9200DCA8
+          8700DCA88700DCA88700DCA88700DCA88700DCA88700DCA88700DCA88700B885
+          7A00FF00FF00FF00FF00FF00FF003E4BDB00192DC400FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00C058
+          5900A5787800CBBEBC00F1EDEB00E5E6E500A3575600A53F3F00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00C4716D00CD64
+          6400A46868009D454400E5D9D800FEFEFE00A9585700A53F3F00B55C5D00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00C4716D00CD64
+          6400B57A7A009F555400B1A1A000F1EDEB0005720A0005720A00087F0F000572
+          0A00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00C16F6B00C058
+          5900C8717100CB807F00C3727200CA787800C16F6B00CD64640005720A000C99
+          18000A91140005720A00FF00FF00FF00FF00FF00FF00FF00FF00B7645E00D09C
+          9A00EEDCDC00EEDCDC00EEDCDC00EED8D700EFE3E100D28E8D00AD4C4D000572
+          0A000FA31B000A91140005720A00FF00FF00FF00FF00FF00FF00B7645E00E6CC
+          CA00F3F8F700EAE9E900EAE9E900EAE9E900F2F6F500D28E8D00AD4C4D00B781
+          830005720A0011A9200005720A00B7818300B7818300B7818300B7645E00E5C6
+          C500E5E6E500DBD7D700DDD9D900DDD9D900EAE9E900D28E8D00AD4C4D00FAE7
+          C60005720A001FB6350005720A00F3D29800F9DB9B00B7818300B7645E00E5C6
+          C500EAE9E900E5E6E500E5E6E500E5E6E500EFE3E100D5918F0005720A000572
+          0A0005720A0033C5520005720A0005720A0005720A00B7818300FF00FF00D2B6
+          B500EAE9E900E5D9D800E5D9D800E5D9D800EAE9E900C285840005720A0034B3
+          510053DB800046D16C002BBB45001EA5300005720A00B7818300FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00CAA39800FDF9F5000572
+          0A0048CB700060ED940030B34B0005720A00F6DBAC00B7818300FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00D1A69300FEFEFE00FDF9
+          F50005720A003CBB5D0005720A00F5DDC100FBE2BA00B7818300FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00E2B89800FEFEFE00FEFE
+          FE00FDF9F50005720A00F9EAD900FDEDD500F4E6C700B7818300FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00E2B89800FEFEFE00FEFE
+          FE00FEFEFE00FDF9F500FCF3E800B5837800B5837800B7818300FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00EBC39F00FEFEFE00FEFE
+          FE00FEFEFE00FEFEFE00FAF7F400B5837800E8AA6100CD8C6200FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00F0C8A100FAF7F400FAF7
+          F400FAF7F400FDF9F500F6F0EF00B5837800D59E7D00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00EBC39F00DDAE9400E0B3
+          9600DCA88700DCA88700DCA88700B5837800FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000FF00FF00FF00
+          FF00FF00FF00FF00FF0000669A0000669A0000669A0000669A0000669A000066
+          9A0000669A0000669A0000669A0000669A0000669A00FF00FF00FF00FF00FF00
+          FF00FF00FF0000669A002497BF0049E4FF0000BFFF0000BFFF0000BFFF0000BF
+          FF0000BFFF0000BFFF0000BFFF0000BFFF00048CBF0000669A00A0502700954B
+          2500B17C60001679A5006CDEEC002493BA00206D9500387B9D00387B9D00387B
+          9D0000669A00166B9700206D95000388BB0008BCED000173A600AB4E2100FEF4
+          E900FEF6EC001177A50094FBFC001E7BA600FEEBD600FEE9D200EEE1CD000066
+          9A000BA3D3002679A200FEEBD4001378A60007CCFD000172A500AB4E2100FEF8
+          F200FEF8F3001B7FAB0099FFFE002B91B6002F7DA3003E86A70000669A0045DD
+          F80027BFE6001D749D002F7EA4000183B60005CEFF000175A900AB4E2100D682
+          0000E6B36400477E8A003DA3C20099FFFE0081FFFE0081FFFE0085F8FE006CF0
+          FE004FE0F8002EC2E6001BBCE60009CFFF00018FC20000669A00AB4E2100FEFE
+          FE00FEFDFB00E6EEF0003F7B8C0000669A0000669A0000669A0098FFFE008DFB
+          FE0066E1F20000669A0000669A0000669A00306B8A00FF00FF00AB4E2100FEFE
+          FE00FEFEFE00FEFEFD00E6B46600FEFAF600FEF8F100CEDBDD0000669A008FF5
+          F80070D8E500267AA300FEEBD600FEE7CD00934F2C00FF00FF00AB4E2100FEFE
+          FE00FEFEFE00FEFEFE00D6820000FEFCF900FEF9F300FEF9F300EEEEE9000066
+          9A0056BCD2002679A100FEE2C200FEDFBD008F482300FF00FF00AB4E2100D682
+          0000D6820000D6820000D6820000D6820000D6820000D7850600E6B46600E6B4
+          660000669A00206A8300D6820000D68200008F482300FF00FF00AB4E2100FEFE
+          FE00FEFEFE00FEFEFE00D6820000FEFEFE00FEFEFE00FEFDFB00FEFAF500E6B4
+          6600FEF7EF00FEEFDE00FEEBD600FEE7CD008E472200FF00FF00AB4E2100E4E4
+          E400E4E4E400E4E4E400D6820000E4E4E400E4E4E400E4E4E400E4E4E400D682
+          0000E4E2E100E4E0DC00E4DED600E4DACF00944D2900FF00FF00AE5C2700AE61
+          2200AD5F2000AD5F2000AD5F2000AD5F2000AD5F2000AD5F2000AD5F2100AF62
+          2500AE612200AF622500AC602400AA6128008F482300FF00FF00AE5C2700EE97
+          3300EE973300EE973300EE973300EE973300EE973300EE973300EE973300EE97
+          3300EE973300EE973300EE973300EE973300B95D1900FF00FF00FF00FF00CB73
+          1A00CC731A00CC731A00CC731A00CC731A00CC731A00CC731A00CC741A00CD75
+          1B00CC731800CD751B00CA721A00C8721E00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00
+          FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00FF00}
+        MaskColor = clFuchsia
+      end
+      item
+        Image.Data = {
+          36040000424D3604000000000000360000002800000010000000100000000100
+          2000000000000004000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000000000070000
+          000B0000000C0000000C0000000C0000000C0000000C0000000C0000000C0000
+          000C0000000C0000000D0000000D0000000C0000000800000002825B4DBEB57E
+          6CFFB47D6BFFB47C6AFFB47C6AFFB37B6AFFB37B69FFB37B69FFB27A68FFB27A
+          67FFB27967FFB17967FFB27866FFB17866FF7F5549BF00000007B88170FFFCF8
+          F6FFFCF7F5FFFBF7F4FFFBF7F4FFFBF7F4FFFBF7F3FFFBF6F3FFFAF5F3FFFBF5
+          F2FFFBF5F2FFFAF5F1FFFAF5F1FFFAF4F1FFB27968FF0000000BBA8573FFFCF9
+          F7FFF8EFEAFFF8EFEAFFF8EFE9FFF8EFE9FFF7EFE9FFF8EFE9FFF7EEE8FFF7EE
+          E7FFF7EEE7FFF7EDE7FFF7EDE6FFFBF6F2FFB47C6AFF0000000BBC8877FFFDFB
+          F9FFF9F1EDFF4F3D36FFF9F1EBFFF8F0EBFFF8F0EBFFF9F0EAFFF8F0EAFFF8EF
+          EAFFF8EFEAFF4E3B34FFF7EFE9FFFBF7F5FFB67F6DFF0000000ABF8B7AFFFDFB
+          FAFFF9F3EFFF59463DFFC3B8B3FF513E37FFD9D0CBFF503E37FFC2B7B1FF4F3D
+          36FFD9CEC9FF57443BFFF8F0EBFFFCF9F7FFB98271FF00000009C18F7EFFFEFC
+          FCFFFAF4F1FF5B483EFFC7BCB6FF5B473EFFDCD3CDFF59463DFFC6BBB6FF5946
+          3DFFDBD2CCFF59463CFFF9F1EDFFFDFAF8FFBB8675FF00000008C49482FFFEFD
+          FDFFFBF6F3FF5D493FFFC8BEB9FF5C483EFFDDD4D0FF5C473EFFC8BCB7FF5B47
+          3DFFDCD3CEFF5A463DFFF9F3F0FFFDFBFAFFBD8A78FF00000008C69786FFFEFE
+          FDFFFCF7F5FF5E4A40FFC9BFBBFF5D4A3FFFDDD5D2FF5D493FFFC8BEB9FF5C49
+          3FFFDDD5D0FF5C493EFFFAF4F1FFFEFCFBFFBF8D7CFF00000007C89B8AFFFFFE
+          FEFFFCF8F7FF5F4C41FFCAC0BCFF5F4B41FFDED7D4FF5E4B40FFCAC0BBFF5E4A
+          40FFDDD6D2FF5E4A40FFFBF7F4FFFEFDFCFFC39180FF00000006CB9E8DFFFFFF
+          FEFFFCFAF9FFFDFAF9FFFCF9F8FFFDF9F7FFFCF9F8FFFCF9F7FFFCF9F7FFFDF8
+          F7FFFCF8F6FFFCF8F6FFFCF8F6FFFEFEFDFFC59484FF00000006CDA191FFFFFF
+          FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFEFFFFFEFEFFFFFEFEFFFFFE
+          FEFFFFFEFEFFFFFEFEFFFFFEFEFFFFFEFEFFC89987FF000000059A796DBFCFA3
+          93FFCEA393FFCEA292FFCDA292FFCDA191FFCDA090FFCDA08FFFCC9F8FFFCB9F
+          8EFFCC9E8EFFCB9D8DFFCB9D8CFFCA9D8CFF967467C000000003000000020000
+          0003000000030000000300000003000000030000000300000003000000030000
+          0003000000040000000400000004000000030000000200000001000000000000
+          0000000000000000000000000000000000000000000000000000000000000000
+          0000000000000000000000000000000000000000000000000000}
+      end
+      item
+        ImageClass = 'TdxSmartImage'
+        Image.Data = {
+          89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+          610000001E744558745469746C65004C65747465723B652D6D61696C3B656D61
+          696C3B6D61696C1A9193DA0000021E49444154785EA5534D68134114FEDE6613
+          AB260A226211440F165AF45228086253A98A0A391951A482DA83B7EA45417A92
+          5AB18822B482820495824A5144A9882DF8D322FE81084A053535918A34E92A96
+          68BAD99DE7ECEB364B45F19037FBCD7BB36FE67BDFECEC1033A3123350A15140
+          02FA6BFEDFC61A8A2E5C7DFA206C9A4DCCC0CC76022F1D64A60C2480D76CBBF4
+          F8506BBCD9CC64F34DED6D9B511531E12A2E7313F9E19F720DC2CFA28D8EB303
+          8D328C45E7E3F6E05BA4B379E81C1C47A1E438B04B1AAE8EB5774A2E1CD711D2
+          37EF3EE3F8995B8846E7C937343D695BE2B5181C1EC1FBD1716C5A5F8BA2CD70
+          5D112E954321608EEE7A6F0CE1CBD7491CD8B71597FA5E8828C35580528CFA35
+          2B411442776A0006B1B7482A870C0851FB895E14A718DB13EBC0CA2B20E4647A
+          951804A580D88218AA972E4157CF1DB4EEDE80E5CB16219D19C7A9EE9BA8ABAB
+          41CDAA153034A3CB04C7615F81AB84316715B43C0BDB9A57A36547232E5F7F88
+          E4FED33897BA8B3DBB36229968C0843589FCB7C22C0538DA759F473EE6F8E2B5
+          E76C7DFFC5394BC01F4627F8E5EB8C209DB5BC77924FE9794F5E8DF1C163FD0C
+          2046873BEF71F5E22AB4241BA040FEB91308812F1B110C30AEF43DC3A7B1027A
+          3A120BCDBCF5036D7BD7C275088A957FDA1C6096313844D899A8C791CE7E4998
+          91B0F1E8E4F9E1B8549EF90BE5D14DD6976301F90AC3110C017008C05C0DD3BF
+          13FFBF0B81445BA358F175FE0D92BE263C728CE3430000000049454E44AE4260
+          82}
+        FileName = 'Images\Mail\Mail_16x16.png'
+        Keywords = 'Mail;Mail'
+      end
+      item
+        ImageClass = 'TdxSmartImage'
+        Image.Data = {
+          89504E470D0A1A0A0000000D49484452000000100000001008060000001FF3FF
+          610000001C744558745469746C650047726F75704669656C6473436F6C6C6563
+          74696F6E3B6973BB820000024349444154785E85914F4814511CC7BF3B3309A5
+          E5A13A44C74E4151F4EFA2EEB2FD113C78A9A4E8908148668251E4A54BFF4E05
+          091B14684605B6541674900D410D4D82C0A23C1816798CD6D85CDA769B37EFFD
+          7EF57B3BEB62827D87C78F37CCFBCC7CE7E331332E253FE0E2B16DEE857B93C3
+          8838316286DC272A4D809860023D96E8A8D9C7CC1A613C192A20198E26C48E1F
+          DE8222400E41000BF3EEC37751002E80C58040D97D44051A0565F0E55B011C42
+          242C172D3CE740B208109005048A9157840AC1B2032E1D46C4029526489600FC
+          22800A85C2C883E4DBBDF6ED14FE038110C130A0D5EF5100E664F7CB6245C3A5
+          2FB0154C5F57BC21ECE8942722E1129691DA3D67E3B227D95B40EFB9DABF4B5A
+          42B527C671BB33EAB55E1F1623D1D0C412235AA9578FAE34EEF7F04F82C0D86A
+          DA207AA6ADA66C243C6CC27DF7CDD15A91E01D69B90A0A3BAFA9AE66E90BA0F2
+          FCD1EDD8B8D245CE3778FE717EB1112346026BC4ABAC5ACDF399CC1031CF361E
+          D86561E97457A2B77700339F6671A7EF3256AD7043235432B260CE53BE42E7E9
+          A6FAB9B90CF6ECDE6CBBEA40B7AC5D578DE9E9CFF89ECEE259FF04C8948D1003
+          819F1F07A0BDEC8F4CC3606A62B0BDF5A073ADBBDFD23BDA9A70ABE729E57E66
+          9AB66E5A3F1C5A40795A9674F03D6D0C8808BFF23E5CD7B1FE7379DFBAAFA8A8
+          CA337316CBC433DAA4E2753BF1FACD144EB51EB28091B149C4EA7638EFA76652
+          D2737980D1B891E81F62E6AF81D2CDE2F8C9C0D07D666C60703D24CB03281211
+          C700928F5F3443C27442B4C9FA5FFE006F61904F4E7CFA690000000049454E44
+          AE426082}
+        FileName = 'Images\Snap\GroupFieldsCollection_16x16.png'
+        Keywords = 'Snap;GroupFieldsCollection'
+      end>
+  end
+  object tmrPesquisa: TTimer
+    Enabled = False
+    OnTimer = tmrPesquisaTimer
+    Left = 496
+    Top = 272
+  end
+  object fdqryTB_FILTROS: TFDQuery
+    Connection = DMBase.fdconBase
+    Transaction = DMBase.fdtrnsBase
+    SQL.Strings = (
+      'select '
+      '    *'
+      'from tb_filtros'
+      'where '
+      '   ('
+      '      (tb_filtros.ftr_id = :ftr_id)'
+      '   )')
+    Left = 752
+    Top = 176
+    ParamData = <
+      item
+        Name = 'FTR_ID'
+        DataType = ftInteger
+        ParamType = ptInput
+        Value = Null
+      end>
+    object fdqryTB_FILTROSFTR_ID: TIntegerField
+      FieldName = 'FTR_ID'
+      Origin = 'FTR_ID'
+      ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
+      Required = True
+    end
+    object fdqryTB_FILTROSFTR_USUARIO: TIntegerField
+      FieldName = 'FTR_USUARIO'
+      Origin = 'FTR_USUARIO'
+    end
+    object fdqryTB_FILTROSFTR_FILTROS: TBlobField
+      FieldName = 'FTR_FILTROS'
+      Origin = 'FTR_FILTROS'
+    end
+    object fdqryTB_FILTROSFTR_PERIODO: TStringField
+      FieldName = 'FTR_PERIODO'
+      Origin = 'FTR_PERIODO'
+      Size = 1
+    end
+    object fdqryTB_FILTROSFTR_TELA: TStringField
+      FieldName = 'FTR_TELA'
+      Origin = 'FTR_TELA'
+      Size = 100
+    end
+    object fdqryTB_FILTROSFTR_PADRAO: TStringField
+      FieldName = 'FTR_PADRAO'
+      Origin = 'FTR_PADRAO'
+      Size = 1
+    end
+    object fdqryTB_FILTROSFTR_DESCRICAO_TELA: TStringField
+      FieldName = 'FTR_DESCRICAO_TELA'
+      Origin = 'FTR_DESCRICAO_TELA'
+      Size = 100
+    end
+    object fdqryTB_FILTROSFTR_USUARIO_ADM: TIntegerField
+      FieldName = 'FTR_USUARIO_ADM'
+      Origin = 'FTR_USUARIO_ADM'
+    end
+    object fdqryTB_FILTROSFTR_NAO_FILTRAR: TStringField
+      FieldName = 'FTR_NAO_FILTRAR'
+      Origin = 'FTR_NAO_FILTRAR'
+      Size = 1
+    end
+    object fdqryTB_FILTROSFTR_PAGINAR: TStringField
+      DisplayLabel = 'Paginar'
+      FieldName = 'FTR_PAGINAR'
+      Origin = 'FTR_PAGINAR'
+      Size = 1
+    end
+    object fdqryTB_FILTROSFTR_MAX_REG: TIntegerField
+      DisplayLabel = 'Limite m'#225'xima de registros'
+      FieldName = 'FTR_MAX_REG'
+      Origin = 'FTR_MAX_REG'
+      DisplayFormat = ',0'
+      EditFormat = ',0'
+    end
+  end
+  object ACBrEnterTab: TACBrEnterTab
+    EnterAsTab = True
+    Left = 264
+    Top = 384
+  end
+end
